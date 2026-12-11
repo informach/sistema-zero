@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { COPY } from '../../pinta/src/core/copy'
 import { openPintaAuthorityProof } from './helpers/pintaAuthorityRealm'
+import { expandPintaMapOptions } from './pinta-map-options'
 
 test('minimapa existente navega por teclado e ponteiro sem alterar as células', async ({
   page,
@@ -45,10 +46,7 @@ test('minimapa existente navega por teclado e ponteiro sem alterar as células',
   if (await tip.isVisible()) await tip.click()
   const panels = page.getByText(COPY.scene.mapPanels, { exact: true })
   if (await panels.isVisible()) await panels.click()
-  await expect(page.getByLabel('Nível das ferramentas', { exact: true })).toHaveCount(0)
-  await expect(
-    page.getByRole('button', { name: 'Mais opções do mapa', exact: true }),
-  ).toHaveAttribute('aria-expanded', 'false')
+  await expandPintaMapOptions(page)
   const minimap = page.getByRole('button', { name: COPY.scene.navegarPeloMinimapa, exact: true })
   await expect(minimap).toBeVisible()
   await expect(minimap.locator('canvas')).toHaveAttribute('width', '192')

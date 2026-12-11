@@ -141,6 +141,7 @@ function fixture(school?: ReturnType<typeof schoolExecutionRequestFixture>) {
         getPalette: unexpected,
         setPalette: unexpected,
         setCreatorToolPreference: unexpected,
+        setPlatformPreference: unexpected,
       },
       clock,
     }),

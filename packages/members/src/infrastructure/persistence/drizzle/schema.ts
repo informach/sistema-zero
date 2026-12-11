@@ -2134,7 +2134,11 @@ export const leagueMembership = members.table(
   {
     id: uuid('id').primaryKey(),
     userId: uuid('user_id').notNull(),
-    accountId: uuid('account_id').notNull(),
+    accountId: uuid('account_id'),
+    institutionProfileId: uuid('institution_profile_id').generatedAlwaysAs(
+      sql`case when account_id is null then user_id else null end`,
+    ),
+    institutionOriginSha256: varchar('institution_origin_sha256', { length: 64 }),
     audience: courseAudienceEnum('audience').notNull().default('kids'),
     weekKey: text('week_key').notNull(),
     tier: text('tier').notNull(),
@@ -2146,6 +2150,11 @@ export const leagueMembership = members.table(
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
   },
   (t) => [
+    ...institutionalSubjectConstraints(
+      'league_membership',
+      { ...t, subjectId: t.userId, creatorAccountSnapshotId: t.accountId },
+      sql`${t.audience}='kids'`,
+    ),
     uniqueIndex('league_membership_user_week_uq').on(t.userId, t.audience, t.weekKey),
     // Coorte da semana (audiência, semana, faixa, tier): o board e o fechamento varrem por aqui.
     index('league_membership_band_cohort_idx').on(t.audience, t.weekKey, t.band, t.tier),
@@ -8021,7 +8030,7 @@ export const editorialTracks = members.table(
     check('editorial_tracks_audience_check', sql`${t.audience} in ('kids','adult')`),
     check(
       'editorial_tracks_age_band_check',
-      sql`${t.ageBand} is null or (${t.ageBand} in (${sqlList(AGE_BANDS)}) and (${t.audience} = 'adult') = (${t.ageBand} = 'realizador'))`,
+      sql`${t.ageBand} is null or (${t.ageBand} in (${sqlList(AGE_BANDS)}) and (${t.audience} <> 'adult' or ${t.ageBand} = 'realizador'))`,
     ),
     check('editorial_tracks_status_check', sql`${t.status} in ('draft','published')`),
     check(

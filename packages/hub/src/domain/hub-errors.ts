@@ -251,3 +251,10 @@ export class KidsOnlyError extends DomainError {
     super(message)
   }
 }
+
+export class MuralBandChangedError extends DomainError {
+  readonly code = 'MURAL_BAND_CHANGED'
+  constructor() {
+    super('Sua faixa mudou. Atualize o mural para continuar.')
+  }
+}

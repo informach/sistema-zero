@@ -27,6 +27,8 @@ export type ThreadStudioMeta =
 
 /** Tópico (postagem) de um canal. `body` é Markdown. */
 export interface Thread {
+  /** Personal age at publication. Legacy null is retained in the public portfolio only. */
+  publishedKidsBand?: import('@sistemazero/core/age-bands').AgeBand | null
   authorSubject?: HubSubjectSnapshot | null
   viewerOwns?: boolean
   id: string

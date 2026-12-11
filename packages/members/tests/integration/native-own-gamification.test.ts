@@ -47,6 +47,24 @@ const actual = (role: 'customer' | 'admin' = 'customer'): CurrentLearningActorAu
     ),
 })
 
+test('contexto privado tem rota própria, sem XP, celebração ou escolha da idade por query', async () => {
+  const h = buildApp({ ownGamificationAuthority: actual() })
+  const response = await h.app.handle(
+    new Request('http://localhost/members/kids/platform-context?ageBand=realizador', {
+      headers: studyHeaders,
+    }),
+  )
+  expect(response.status).toBe(200)
+  expect(response.headers.get('cache-control')).toBe('private, no-store')
+  expect(await response.json()).toEqual({ presentationBand: null, state: 'unavailable' })
+  const denied = await h.app.handle(
+    new Request('http://localhost/members/kids/platform-context', {
+      headers: { ...studyHeaders, 'x-auth-kids-context': 'parent' },
+    }),
+  )
+  expect(denied.status).toBe(403)
+})
+
 test('G3 me usa A na Jornada/fatos quando Study atual é de B distinto, sem depender de compra de B', async () => {
   const profileId = randomUUID(),
     creator = randomUUID(),

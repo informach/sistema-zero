@@ -177,6 +177,8 @@ beforeEach(() => {
   globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = String(input)
     const method = init?.method ?? 'GET'
+    if (url === '/api/members/preferences')
+      return Response.json({ error: { code: 'NOT_FOUND' } }, { status: 404 })
     pedidos.push({ url, method, body: init?.body ? JSON.parse(String(init.body)) : undefined })
     const resposta = respostas[`${method} ${url}`]
     return resposta ? resposta() : Response.json({ error: { code: 'NOT_FOUND' } }, { status: 404 })

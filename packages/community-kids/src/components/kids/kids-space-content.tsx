@@ -1,5 +1,6 @@
 'use client'
 
+import { AGE_BAND_DEFINITIONS, AGE_BANDS, type AgeBand } from '@sistemazero/core/age-bands'
 import {
   AttachmentUploader,
   type UploadedAttachment,
@@ -89,6 +90,7 @@ type KidsSpaceDiscussion = {
 }
 
 type KidsSpaceComposer = {
+  curation?: { band: AgeBand | ''; onChange: (value: AgeBand | '') => void }
   canComposeInChannel: boolean
   showNew: boolean
   onToggleNew: () => void
@@ -107,6 +109,8 @@ type KidsSpaceComposer = {
 }
 
 type KidsSpaceFeed = {
+  state?: 'loading' | 'ready' | 'unavailable'
+  onRetry?: () => void
   threads: HubThreadView[]
   challengeThreads: HubThreadView[]
   challenge: { key: string; title: string; emoji: string } | null
@@ -192,7 +196,22 @@ export function KidsSpaceContent(props: KidsSpaceContentProps) {
 
       <KidsBand tone={isWall ? 'menta' : 'ceu'}>
         {isWall ? (
-          (detail ?? <WallFeed feed={feed} viewerId={viewerId} discussion={discussion} />)
+          <>
+            {composer.curation && composer.canComposeInChannel ? (
+              <section className="kids-carta mb-5 p-4">
+                <button
+                  type="button"
+                  className="sz-btn-gradient min-h-11"
+                  onClick={composer.onToggleNew}
+                  aria-expanded={composer.showNew}
+                >
+                  Publicar seleção da equipe
+                </button>
+                {composer.showNew ? <ThreadComposer composer={composer} busy={busy} /> : null}
+              </section>
+            ) : null}
+            {detail ?? <WallFeed feed={feed} viewerId={viewerId} discussion={discussion} />}
+          </>
         ) : (
           // `grid-cols-1` (= `minmax(0,1fr)`) no celular: a coluna `auto` de sempre crescia até
           // a fileira INTEIRA de canais (a lista rola de lado dentro do painel, mas o painel
@@ -269,6 +288,23 @@ function ReportDialog({ report }: { report: KidsSpaceReport }) {
   )
 }
 
+function FeedStatus({ feed }: { feed: KidsSpaceFeed }) {
+  return (
+    <div role="status" className="kids-carta space-y-3 p-6 text-center">
+      <p>
+        {feed.state === 'loading'
+          ? 'Buscando as publicações…'
+          : 'Não conseguimos trazer as publicações agora.'}
+      </p>
+      {feed.state === 'unavailable' ? (
+        <button type="button" className="sz-btn-gradient min-h-11" onClick={feed.onRetry}>
+          Tentar novamente
+        </button>
+      ) : null}
+    </div>
+  )
+}
+
 /** "Carregar mais", na pílula de contorno das telas-modelo. */
 function LoadMore({ feed, label }: { feed: KidsSpaceFeed; label: string }) {
   if (!feed.threadsHasMore) return null
@@ -342,7 +378,9 @@ function ForumChannel({
       ) : null}
 
       <div className="mt-5">
-        {feed.threads.length === 0 ? (
+        {feed.state && feed.state !== 'ready' ? (
+          <FeedStatus feed={feed} />
+        ) : feed.threads.length === 0 ? (
           <div className="flex flex-col items-center rounded-[1.25rem] border-[1.5px] border-border bg-background px-6 py-12 text-center md:py-[4.5rem]">
             <span className="grid size-[4.75rem] place-items-center rounded-full bg-(--band-ceu)">
               <Bot className="size-9" strokeWidth={1.5} aria-hidden />
@@ -423,6 +461,24 @@ function ThreadComposer({ composer, busy }: { composer: KidsSpaceComposer; busy:
   }, [])
   return (
     <div className="space-y-3 rounded-[1.25rem] bg-background p-4">
+      {composer.curation ? (
+        <label className="block text-sm font-bold" htmlFor="curation-age-band">
+          Faixa da publicação
+          <select
+            id="curation-age-band"
+            className="mt-2 min-h-11 w-full rounded-xl border-2 border-input bg-card px-3"
+            value={composer.curation.band}
+            onChange={(event) => composer.curation?.onChange(event.target.value as AgeBand | '')}
+          >
+            <option value="">Escolha uma faixa</option>
+            {AGE_BANDS.map((band) => (
+              <option key={band} value={band}>
+                {AGE_BAND_DEFINITIONS[band].defaultName}
+              </option>
+            ))}
+          </select>
+        </label>
+      ) : null}
       <div className="flex flex-wrap gap-1.5">
         {SUGGESTION_STARTERS.map((suggestion) => (
           <button
@@ -494,6 +550,7 @@ function WallFeed({
   viewerId: string
   discussion: KidsSpaceDiscussion
 }) {
+  if (feed.state && feed.state !== 'ready') return <FeedStatus feed={feed} />
   if (feed.threads.length === 0) {
     return (
       // Estado vazio de verdade, e não a caixa tracejada cinza: aqui o Zappy faz o

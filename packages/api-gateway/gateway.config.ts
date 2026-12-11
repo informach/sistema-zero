@@ -2527,6 +2527,16 @@ const config: GatewayConfigInput = {
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
     {
+      id: 'members-kids-platform-context',
+      methods: ['GET'],
+      pathPattern: '/members/kids/platform-context',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
+    },
+    {
       id: 'members-gamification-me',
       methods: ['GET'],
       pathPattern: '/members/gamification/me',
@@ -2716,6 +2726,16 @@ const config: GatewayConfigInput = {
     // — qualquer conta ATIVA da comunidade lê (peer-viewable). O BFF junta com a
     // identidade do auth e GATEIA pela flag dos pais. `/members/profiles/*` (3 segmentos)
     // não colide com `/members/courses…` nem com o wildcard `/members/admin/*`.
+    {
+      id: 'members-public-portfolio',
+      methods: ['GET'],
+      pathPattern: '/members/profiles/:profileId/public/portfolio',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
     {
       id: 'members-profile-public',
       methods: ['GET'],

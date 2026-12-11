@@ -83,7 +83,7 @@ describe('o quadro manual continua disponível com a conversa de IA desligada', 
       body: {
         tools: kidsTools(['studio', 'pinta', 'molda', 'pensa', 'ai']),
         parentControls: { aiChat: by !== 'parent' },
-        schoolControls: { aiChat: false, rule: 'desligado', reason: 'faixa' },
+        schoolControls: { aiChat: by !== 'school' },
       },
     })
     expect((await clientProps()).aiAllowed).toBe(false)

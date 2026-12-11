@@ -18,7 +18,7 @@ export function createCurrentLearningActorHttpGateway(options: {
   fetchImpl?: (url: URL, init: RequestInit) => Promise<Response>
 }): CurrentLearningActorAuthority {
   return {
-    async resolve(input: LearningDeliveryActor) {
+    async resolve(input: LearningDeliveryActor, signal?: AbortSignal) {
       const capture = beginCurrentLearningActor(
           input,
           options.clock,
@@ -39,6 +39,7 @@ export function createCurrentLearningActorHttpGateway(options: {
       ): Promise<unknown> => {
         try {
           capture.assertCurrent()
+          if (signal?.aborted) return capture.failUnavailable()
           if (!options.baseUrl?.trim() || !options.internalToken?.trim())
             return capture.failUnavailable()
           const url = new URL(path, options.baseUrl)
@@ -52,7 +53,11 @@ export function createCurrentLearningActorHttpGateway(options: {
               'x-internal-token': options.internalToken,
             },
             body: JSON.stringify(body),
-            signal: AbortSignal.any([aborted.signal, AbortSignal.timeout(capture.remainingMs)]),
+            signal: AbortSignal.any([
+              aborted.signal,
+              AbortSignal.timeout(capture.remainingMs),
+              ...(signal ? [signal] : []),
+            ]),
           })
           capture.assertCurrent()
           if (response.status !== 200) return capture.failUnavailable()

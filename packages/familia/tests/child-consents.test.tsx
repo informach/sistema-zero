@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, mock, test } from 'bun:test'
 import { DEFAULT_PARENT_CONTROLS } from '@sistemazero/core/parent-controls'
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { ChildConsents } from '../src/app/(app)/minha-familia/_components/child-consents'
 import { ChildLimits } from '../src/app/(app)/minha-familia/_components/child-limits'
 
@@ -52,14 +52,60 @@ function review(overrides: Record<string, unknown> = {}) {
   }
 }
 
-function open(name: RegExp) {
+async function open(name: RegExp) {
   const summary = screen.getByText(name)
-  const details = summary.closest('details') as HTMLDetailsElement
-  details.open = true
-  fireEvent(details, new Event('toggle'))
+  const details = summary.closest('details')
+  if (!(details instanceof HTMLDetailsElement)) throw new Error('Finalidade sem controle nativo.')
+  await act(async () => {
+    const toggled = new Promise<void>((resolve) =>
+      details.addEventListener('toggle', () => resolve(), { once: true }),
+    )
+    details.open = true
+    await toggled
+  })
 }
 
 describe('autorizações da criança', () => {
+  test.each([
+    'document',
+    'storage',
+  ] as const)('troca de sessão retira texto, escolhas e comandos do cartão: %s', async (eventKind) => {
+    const calls = serve(() => Response.json(review()))
+    render(<ChildConsents profileId={PERFIL} name="Gabriel" />)
+    await open(/Conversa com o Zappy/)
+    await screen.findByText('O Zappy conversa sobre a aula.')
+    fireEvent.click(screen.getByRole('checkbox'))
+    await act(async () => {
+      window.dispatchEvent(
+        eventKind === 'document'
+          ? new Event('sz:session-changed')
+          : new StorageEvent('storage', {
+              key: 'sz:kids:session-change',
+              newValue: 'outra-sessao',
+            }),
+      )
+    })
+    expect(screen.queryByText('O Zappy conversa sobre a aula.') === null).toBe(true)
+    expect(screen.queryByRole('button', { name: 'Autorizar esta versão' }) === null).toBe(true)
+    expect(calls).toHaveLength(1)
+  })
+
+  test('troca de sessão cancela a leitura e descarta o texto que chega depois', async () => {
+    const deferred = Promise.withResolvers<Response>()
+    const calls = serve(() => deferred.promise)
+    render(<ChildConsents profileId={PERFIL} name="Gabriel" />)
+    await open(/Conversa com o Zappy/)
+    await waitFor(() => expect(calls).toHaveLength(1))
+    await act(async () => {
+      window.dispatchEvent(new Event('sz:session-changed'))
+    })
+    expect(calls[0]?.init?.signal?.aborted).toBe(true)
+    await act(async () => {
+      deferred.resolve(Response.json(review()))
+    })
+    expect(screen.queryByText('O Zappy conversa sobre a aula.') === null).toBe(true)
+  })
+
   test('Auth abre enquanto Members está pendente e a decisão permanece aberta quando os limites chegam', async () => {
     const controls = Promise.withResolvers<Response>()
     const calls = serve((url) => {
@@ -69,7 +115,7 @@ describe('autorizações da criança', () => {
     })
     render(<ChildLimits profileId={PERFIL} name="Gabriel" />)
     expect(screen.getByText('Abrindo os limites…')).toBeTruthy()
-    open(/Conversa com o Zappy/)
+    await open(/Conversa com o Zappy/)
     await screen.findByText('O Zappy conversa sobre a aula.')
     expect(calls.filter((call) => call.url.includes('/consents?'))).toHaveLength(1)
     controls.resolve(Response.json({ controls: DEFAULT_PARENT_CONTROLS }))
@@ -136,7 +182,7 @@ describe('autorizações da criança', () => {
       )
     })
     render(<ChildConsents profileId={PERFIL} name="Gabriel" />)
-    open(/Conversa com o Zappy/)
+    await open(/Conversa com o Zappy/)
     await screen.findByText('O Zappy conversa sobre a aula.')
     const get = new URL(calls[0]?.url ?? '', 'https://kids.test')
     expect(get.searchParams.get('purpose')).toBe('conversational_ai')
@@ -178,7 +224,7 @@ describe('autorizações da criança', () => {
       ),
     )
     render(<ChildConsents profileId={PERFIL} name="Gabriel" />)
-    open(/Voz para recados/)
+    await open(/Voz para recados/)
     await screen.findByText(/Não há um texto publicado/)
     expect(screen.queryByRole('button', { name: /Autorizar|Não autorizar/ }) === null).toBe(true)
   })
@@ -188,7 +234,7 @@ describe('autorizações da criança', () => {
       Response.json({ error: { code: 'PARENT_SESSION_REQUIRED', message: 'x' } }, { status: 403 }),
     )
     render(<ChildConsents profileId={PERFIL} name="Gabriel" />)
-    open(/Câmera na oficina/)
+    await open(/Câmera na oficina/)
     await screen.findByText(/Use a própria sessão do responsável/)
     expect(screen.queryByRole('button', { name: /Autorizar|Não autorizar|Retirar/ }) === null).toBe(
       true,
@@ -198,7 +244,7 @@ describe('autorizações da criança', () => {
   test('login antigo pede para entrar de novo antes de aceitar', async () => {
     serve(() => Response.json(review({ reauthenticationRequired: true, canAllow: false })))
     render(<ChildConsents profileId={PERFIL} name="Gabriel" />)
-    open(/Conversa com o Zappy/)
+    await open(/Conversa com o Zappy/)
     const link = await screen.findByRole('link', { name: 'Entrar novamente para decidir' })
     expect(link.getAttribute('href')?.startsWith('/minha-familia/confirmar?next=')).toBe(true)
     expect(screen.queryByRole('button', { name: 'Autorizar esta versão' }) === null).toBe(true)

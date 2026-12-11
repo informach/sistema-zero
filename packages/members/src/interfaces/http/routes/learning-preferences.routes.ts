@@ -1,5 +1,6 @@
 import { CreatorToolPreferencePatchSchema } from '@sistemazero/core/creator-tools'
 import { UnauthorizedError } from '@sistemazero/core/http'
+import { KidsPlatformPreferencePatchSchema } from '@sistemazero/core/kids-platform'
 import { PALETTES } from '@sistemazero/core/palette'
 import { Elysia } from 'elysia'
 import { z } from 'zod'
@@ -49,12 +50,15 @@ export function learningPreferencesRoutes(deps: {
         const context = await storageRequest.resolve()
         return 'palette' in body
           ? deps.preferences.save(context, body.palette)
-          : deps.preferences.saveCreatorTool(context, body)
+          : 'platform' in body
+            ? deps.preferences.savePlatform(context, body)
+            : deps.preferences.saveCreatorTool(context, body)
       },
       {
         body: z.union([
           z.strictObject({ palette: z.enum(PALETTES).nullable() }),
           CreatorToolPreferencePatchSchema,
+          KidsPlatformPreferencePatchSchema,
         ]),
       },
     )

@@ -15,7 +15,9 @@ export async function loadLiveTodayReadonly(
   now = new Date(),
 ): Promise<LiveTodayView | null> {
   try {
-    const res = await gateway.gatewayFetchReadonly<LiveCatalogView>('/members/live/catalog')
+    const res = await gateway.gatewayFetchReadonly<LiveCatalogView>('/members/live/catalog', {
+      timeoutMs: 1500,
+    })
     if (res.status !== 200 || !res.body) return null
     return pickLiveToday(res.body, now)
   } catch {

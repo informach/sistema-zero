@@ -14,7 +14,13 @@ import { HELP_NAV } from './nav'
  *    a barra de abas de 5 não cabe mais um item.
  * Sem contador: ajuda não tem "novos".
  */
-export function HelpShortcut({ variant = 'icon' }: { variant?: 'icon' | 'pill' }) {
+export function HelpShortcut({
+  variant = 'icon',
+  label = HELP_NAV.label,
+}: {
+  variant?: 'icon' | 'pill'
+  label?: string
+}) {
   const pathname = usePathname()
   const active = pathname === HELP_NAV.href || pathname.startsWith(`${HELP_NAV.href}/`)
 
@@ -32,7 +38,7 @@ export function HelpShortcut({ variant = 'icon' }: { variant?: 'icon' | 'pill' }
         )}
       >
         <CircleHelp className="size-4 shrink-0" aria-hidden />
-        <span className="min-w-0 flex-1 truncate">{HELP_NAV.label}</span>
+        <span className="min-w-0 flex-1 truncate">{label}</span>
       </Link>
     )
   }
@@ -41,7 +47,7 @@ export function HelpShortcut({ variant = 'icon' }: { variant?: 'icon' | 'pill' }
     <Link
       href={HELP_NAV.href}
       prefetch={false}
-      aria-label={HELP_NAV.label}
+      aria-label={label}
       aria-current={active ? 'page' : undefined}
       className="relative inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-(--menu-vidro) text-(--menu-texto) transition-colors hover:bg-white/12 hover:text-white"
     >

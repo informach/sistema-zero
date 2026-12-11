@@ -27,6 +27,7 @@ export type ContentMutationScope =
     }
 
 export interface CreateThreadInput {
+  publishedKidsBand?: import('@sistemazero/core/age-bands').AgeBand | null
   context?: HubActorIdentityContext
   id: string
   channelId: string
@@ -53,6 +54,8 @@ export interface CreateThreadInput {
 
 /** Criação de um post de VITRINE (Mural) — auto-publicado pela criança (idempotente). */
 export interface CreateShowcaseThreadInput {
+  status?: 'visible' | 'pending'
+  publishedKidsBand?: import('@sistemazero/core/age-bands').AgeBand | null
   /**
    * Achados 1 e 2 do Hub: o sujeito de quem publica do Estúdio livre ou da oficina (a sessão de
    * agora, qualificada no serviço). Gravado com o tópico em `general_content_subjects`; a publicação
@@ -104,6 +107,8 @@ export interface CreateShowcaseThreadInput {
 
 /** Trocar o post de mural (lote 17, seção 4.4): o MESMO registro muda de canal. */
 export interface MoveShowcaseThreadInput {
+  publishedKidsBand?: import('@sistemazero/core/age-bands').AgeBand | null
+  status?: 'pending' | 'visible'
   threadId: string
   /** O post precisa ser do próprio autor (a troca nunca alcança post alheio). */
   authorId: string
@@ -115,6 +120,8 @@ export interface MoveShowcaseThreadInput {
 
 /** Atualização do post de vitrine pela própria criança (republicar o mesmo projeto). */
 export interface UpdateShowcaseThreadInput {
+  expectedPublishedBand?: import('@sistemazero/core/age-bands').AgeBand | null
+  status?: 'pending' | 'visible'
   learningAuthority?: LearningPublicationAuthority
   expectedChannelId: string
   authorId: string
@@ -160,6 +167,7 @@ export interface CreateCommentInput {
 export type ThreadSort = 'activity' | 'recent' | 'plays'
 
 export interface ListThreadsOpts {
+  publishedKidsBand?: import('@sistemazero/core/age-bands').AgeBand
   context?: HubActorIdentityContext
   /** Vê os pendentes DESTE autor além dos visíveis (o autor vê o próprio aguardando). */
   viewerId: string
@@ -215,6 +223,23 @@ export interface AuthorActivity {
 }
 
 export interface ThreadRepository {
+  publicPortfolio?(
+    authorId: string,
+    cursor: { at: string; id: string } | null,
+    limit: number,
+  ): Promise<{
+    items: {
+      id: string
+      title: string
+      playId: string | null
+      coverImageUrl: string | null
+      createdAt: Date
+      cursorAt: string
+      publishedKidsBand: import('@sistemazero/core/age-bands').AgeBand | null
+    }[]
+    hasMore: boolean
+  }>
+
   prepareStudioPublication(input: StudioReservationInput): Promise<StudioReservationOutcome>
   finalizeStudioPublication(
     reservationId: string,
@@ -352,6 +377,7 @@ export interface ThreadRepository {
     authorId: string,
     limit: number,
     context?: HubActorIdentityContext,
+    muralBand?: import('@sistemazero/core/age-bands').AgeBand | null,
   ): Promise<Thread[]>
   /** Página de tópicos (pinned primeiro, depois lastActivityAt desc). `hasMore` se veio `limit+1`. */
   listThreads(
@@ -362,6 +388,7 @@ export interface ThreadRepository {
   latestActivityByChannel(
     channelIds: string[],
     context?: HubActorIdentityContext,
+    muralBand?: import('@sistemazero/core/age-bands').AgeBand,
   ): Promise<Map<string, Date>>
   /** Edição do tópico (concorrência otimista por `version`). `false` se conflito. */
   updateThread(thread: Thread, context?: HubActorIdentityContext): Promise<boolean>

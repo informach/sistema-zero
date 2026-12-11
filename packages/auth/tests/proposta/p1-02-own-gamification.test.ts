@@ -332,6 +332,7 @@ describe.skipIf(!configured)('G3 próprio com Auth e Members reais', () => {
     })
     expect(staffBody).not.toHaveProperty('coins.unlimited')
     expect(staffBody).not.toHaveProperty('kidsJourney')
+    expect(staffBody).not.toHaveProperty('coins.unlimited')
     await s.db.update(users).set({ role: 'customer', version: 2 }).where(eq(users.id, staff.userId))
     const changedRole = await s.membersRequest(`${own}/me?audience=kids`, {
         headers: staffHeaders,

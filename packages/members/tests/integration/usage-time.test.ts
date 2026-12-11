@@ -112,6 +112,20 @@ describe('tempo de uso: o batimento', () => {
     expect(ctx.usageTimeRepo.clocks.size).toBe(1)
   })
 
+  test('o estudo próprio do perfil conta mesmo com papel de equipe na conta', async () => {
+    const ctx = buildApp({ internalToken: TOKEN, now: NOW })
+    const { accountId, profileId } = ids()
+    const response = await beat(
+      ctx,
+      childHeaders(profileId, accountId, {
+        'x-auth-user-role': 'admin',
+        'x-auth-user-status': 'active',
+      }),
+    )
+    expect(await response.json()).toMatchObject({ counted: true, todaySeconds: 0 })
+    expect(ctx.usageTimeRepo.clocks.size).toBe(1)
+  })
+
   test('sessão da conta (responsável) não conta', async () => {
     const ctx = buildApp({ internalToken: TOKEN, now: NOW })
     const { accountId } = ids()

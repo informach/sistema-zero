@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import type { AccessConfig } from '../../src/domain/access/access-config'
-import { buildApp, jsonRequest, studentHeaders } from '../helpers'
+import { adminHeaders, buildApp, jsonRequest } from '../helpers'
 
 /**
  * Filtros do Mural (09/2026): "Todos os jogos" (atividade, fixados primeiro), "Mais
@@ -37,12 +37,12 @@ async function montar() {
     requiresApproval: null,
     status: 'active',
   })
-  const user = randomUUID()
+  // Curadoria da equipe: os cenários de faixa e moderação são exercitados em kids-cohorts.
   const criar = async (title: string) => {
     agora += 60_000
     const res = await ctx.app.handle(
       jsonRequest('POST', `/hub/channels/${channel.id}/threads`, {
-        headers: studentHeaders(user),
+        headers: adminHeaders(),
         body: { title, body: `Jogo ${title}` },
       }),
     )
@@ -71,7 +71,7 @@ async function montar() {
   const listar = async (query: string) => {
     const res = await ctx.app.handle(
       jsonRequest('GET', `/hub/channels/${channel.id}/threads${query}`, {
-        headers: studentHeaders(user),
+        headers: adminHeaders(),
       }),
     )
     return { status: res.status, body: (await res.json()) as Page }

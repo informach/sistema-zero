@@ -238,6 +238,7 @@ export interface GamificationMeView {
    * Trilhas por faixa (T4): a faixa de quem aprende (criança: a efetiva; adulto: Realizador). O
    * serviço sempre preenche; o repositório não a conhece.
    */
+  platform?: import('@sistemazero/core/kids-platform').KidsPlatformContext
   ageBand?: import('@sistemazero/core/age-bands').LearnerAgeBandView
   /**
    * Trilhas por faixa (T8): as ferramentas de quem aprende (a faixa, o guardado e a Jornada antiga)

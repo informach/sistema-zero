@@ -1,5 +1,6 @@
 import { HubAccessCheckService } from './application/access-check/hub-access-check.service'
 import { createCurrentLearningActorHttpGateway } from './infrastructure/gateways/current-learning-actor-http.gateway'
+import { createProfileAgeBandsHttpGateway } from './infrastructure/gateways/profile-age-bands-http.gateway'
 import type { Database } from './infrastructure/persistence/drizzle/db'
 import { createHubAccessReader } from './infrastructure/persistence/drizzle/hub-access.reader'
 
@@ -24,6 +25,11 @@ export function createHubAccessCheck(input: {
             clock,
           }),
           reader: createHubAccessReader(db, clock),
+          ages: createProfileAgeBandsHttpGateway({
+            baseUrl: env.AUTH_BASE_URL,
+            internalToken: env.AUTH_INTERNAL_TOKEN,
+            timeoutMs: 1500,
+          }),
         }),
       },
     },

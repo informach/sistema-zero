@@ -1,5 +1,26 @@
-import { and, eq, or, type SQLWrapper, sql } from 'drizzle-orm'
+import { and, eq, gt, isNull, lte, or, type SQLWrapper, sql } from 'drizzle-orm'
+import { activeAccountPredicate } from './account-deletion-state'
 import { guardianAuthorities, profileGuardians, profiles } from './schema'
+
+/** Relação nominal corrente. O leitor acrescenta ciclo do perfil e finalidade da operação. */
+export function currentGuardianAuthorityPredicate(
+  userId: string | SQLWrapper,
+  profileId: string | SQLWrapper,
+  now: Date,
+) {
+  return and(
+    eq(profileGuardians.profileId, profileId),
+    eq(profileGuardians.userId, userId),
+    eq(profileGuardians.state, 'active'),
+    activeAccountPredicate(),
+    lte(profileGuardians.startsAt, now),
+    or(isNull(profileGuardians.endsAt), gt(profileGuardians.endsAt, now)),
+    guardianAuthorityMatchesActivation(),
+    eq(guardianAuthorities.state, 'confirmed'),
+    lte(guardianAuthorities.assessedAt, now),
+    or(isNull(guardianAuthorities.expiresAt), gt(guardianAuthorities.expiresAt, now)),
+  )
+}
 
 /** Qualquer relação explícita impede a ponte pelo dono antigo, inclusive revogada ou restrita. */
 export function profileHasGuardianHistory() {

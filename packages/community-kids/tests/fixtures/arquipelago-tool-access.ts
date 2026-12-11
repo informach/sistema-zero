@@ -104,7 +104,7 @@ test('respeita as ferramentas da faixa, o produto, a paleta e a indisponibilidad
     situacao: 'disponivel',
     viewerId: 'crianca',
     toolAccess: moldaToolAccessFromTools(comMoldaBasico) ?? null,
-    creatorBand: comMoldaBasico.band,
+    creatorBand: 'construtor',
     studioAvailable: false,
   })
   learner = null

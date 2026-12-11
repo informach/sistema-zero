@@ -1,4 +1,5 @@
 import type { CreativeToolId } from '@sistemazero/core/journey'
+import { kidsPageCopy } from '@sistemazero/core/kids-platform'
 import { LiveCreationList } from '@sistemazero/member-shell/components/live/live-creation-list'
 import { Sparkles } from 'lucide-react'
 import Link from 'next/link'
@@ -7,12 +8,14 @@ import { Thumb } from '@/components/kids/band-tracks/track-parts'
 import { CreatorWorks } from '@/components/kids/creator-works'
 import { KidsBand } from '@/components/kids/kids-band'
 import { KidsPageHeader } from '@/components/kids/kids-page-header'
+import { LearningOrientation } from '@/components/kids/learning-orientation'
 import { bandName } from '@/lib/band-tracks'
 import { comunidadeContinuarUrl } from '@/lib/links'
 import { nextBandToolsLine } from '@/lib/next-band-tools'
 import { TOOL_SIGNATURE } from '@/lib/tool-signature'
 import { getCreativeTools, type KidsCreativeTool } from '@/server/creative-tools'
 import { ageBandsReadonly } from '@/server/members'
+import { getKidsPlatformContext } from '@/server/platform-context'
 
 export const dynamic = 'force-dynamic'
 
@@ -38,12 +41,15 @@ function opens(tool: KidsCreativeTool): boolean {
  * e as criações da criança. Saíram o herói dos cursos e os modos da Jornada.
  */
 export default async function CriarPage() {
-  const [{ tools, learner }, catalog] = await Promise.all([
+  const [{ tools, learner }, catalog, platform] = await Promise.all([
     getCreativeTools(),
     ageBandsReadonly().catch(() => null),
+    getKidsPlatformContext(),
   ])
-  const ordered = ORDEM.flatMap((id) => tools.filter((tool) => tool.id === id))
-  const earned = tools.filter((tool) => tool.state === 'available')
+  const band = platform.presentationBand
+  const young = band === 'faisca' || band === 'explorador'
+  const order = young ? (['pinta', 'molda', 'estudio-completo', 'pensa'] as const) : ORDEM
+  const ordered = order.flatMap((id) => tools.filter((tool) => tool.id === id))
   const primeira = ordered.find(opens)
   const aviso = nextBandToolsLine(
     learner,
@@ -53,7 +59,7 @@ export default async function CriarPage() {
   return (
     <KidsBand tone="creme" innerClassName="flex flex-col gap-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <KidsPageHeader title="Criar" subtitle="Suas ferramentas e tudo o que você já criou." />
+        <KidsPageHeader title="Criar" subtitle={kidsPageCopy(band).create} />
         {primeira ? (
           <Link
             href={TOOL_SIGNATURE[primeira.id].href}
@@ -65,53 +71,56 @@ export default async function CriarPage() {
         ) : null}
       </div>
 
+      <LearningOrientation band={band} />
       <ul className="m-0 grid list-none gap-4 p-0 [grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr))]">
-        {ordered.map((tool) => {
-          const assinatura = TOOL_SIGNATURE[tool.id]
-          const ferramenta = FERRAMENTAS[tool.id]
-          const status = statusLine(tool, (band) => bandName(band, catalog))
-          const corpo = (
-            <>
-              <Thumb color={ferramenta.cor} label={assinatura.nome} className="h-28 w-full" />
-              <span className="mt-3 block font-extrabold text-lg">{assinatura.nome}</span>
-              <span className="mt-1 block text-muted-foreground text-sm">
-                {ferramenta.descricao}
-              </span>
-              {status ? <span className="mt-2 block font-bold text-sm">{status}</span> : null}
-            </>
-          )
-          return (
-            <li key={tool.id} className="h-full">
-              {opens(tool) ? (
-                <Link
-                  href={assinatura.href}
-                  prefetch={false}
-                  className="kids-carta block h-full p-4"
-                >
-                  {corpo}
-                </Link>
-              ) : tool.studioCurriculum === 'empty' ? (
-                // O Estúdio sem blocos ainda: os blocos vêm das trilhas, então o cartão leva até elas.
-                <Link href="/trilhas" prefetch={false} className="kids-carta block h-full p-4">
-                  {corpo}
-                </Link>
-              ) : (
-                <div className="kids-carta h-full p-4 opacity-60">{corpo}</div>
-              )}
-            </li>
-          )
-        })}
+        {ordered
+          .filter((tool) => !young || tool.state === 'available' || tool.state === 'unavailable')
+          .map((tool) => {
+            const assinatura = TOOL_SIGNATURE[tool.id]
+            const ferramenta = FERRAMENTAS[tool.id]
+            const status = statusLine(tool, (band) => bandName(band, catalog))
+            const corpo = (
+              <>
+                <Thumb color={ferramenta.cor} label={assinatura.nome} className="h-28 w-full" />
+                <span className="mt-3 block font-extrabold text-lg">{assinatura.nome}</span>
+                <span className="mt-1 block text-muted-foreground text-sm">
+                  {ferramenta.descricao}
+                </span>
+                {status ? <span className="mt-2 block font-bold text-sm">{status}</span> : null}
+              </>
+            )
+            return (
+              <li key={tool.id} className="h-full">
+                {opens(tool) ? (
+                  <Link
+                    href={assinatura.href}
+                    prefetch={false}
+                    className="kids-carta block h-full p-4"
+                  >
+                    {corpo}
+                  </Link>
+                ) : tool.studioCurriculum === 'empty' ? (
+                  // O Estúdio sem blocos ainda: os blocos vêm das trilhas, então o cartão leva até elas.
+                  <Link href="/trilhas" prefetch={false} className="kids-carta block h-full p-4">
+                    {corpo}
+                  </Link>
+                ) : (
+                  <div className="kids-carta h-full p-4 opacity-60">{corpo}</div>
+                )}
+              </li>
+            )
+          })}
       </ul>
 
-      {aviso ? (
+      {aviso && !young ? (
         <p className="flex items-center gap-3 rounded-[1.25rem] bg-(--band-ceu) px-5 py-4 font-bold text-sm">
           <Sparkles className="size-5 shrink-0" aria-hidden="true" />
           {aviso}
         </p>
       ) : null}
 
-      {earned.length ? (
-        <div className="rounded-[1.75rem] bg-card p-5 md:p-7">
+      {ordered.length ? (
+        <div id="acervo" className="rounded-[1.75rem] bg-card p-5 md:p-7">
           <Suspense
             fallback={
               <p role="status" className="font-semibold text-muted-foreground text-sm">
@@ -119,7 +128,10 @@ export default async function CriarPage() {
               </p>
             }
           >
-            <CreatorWorks available={earned.map((tool) => tool.id)} />
+            <CreatorWorks
+              available={ordered.filter(opens).map((tool) => tool.id)}
+              plannerAvailable={learner?.capabilities.includes('pensa') ?? false}
+            />
           </Suspense>
         </div>
       ) : null}

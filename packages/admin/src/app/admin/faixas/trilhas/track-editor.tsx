@@ -27,7 +27,6 @@ import { useConfirm } from '@/components/admin/use-confirm'
 import { apiGet, apiSend } from '@/lib/api'
 import {
   areaCoversBand,
-  audienceForBand,
   bandName,
   challengeBandOf,
   hasItem,
@@ -182,6 +181,7 @@ export function TrackEditor({
       item.id !== trackId &&
       next !== null &&
       item.ageBand === next &&
+      item.audience === form.audience &&
       item.areaSlug === form.areaSlug,
   )
   const challengeItems = form.items.filter((item) => item.challenge)
@@ -194,7 +194,7 @@ export function TrackEditor({
     set({
       ageBand: band,
       nextTrackId: keepNext ? form.nextTrackId : null,
-      audience: trackId ? form.audience : band ? audienceForBand(band) : form.audience,
+      audience: form.audience,
       // Sem faixa anterior, nenhum item vale como desafio.
       items:
         challengeBandOf(band) === null
@@ -263,8 +263,7 @@ export function TrackEditor({
   }
 
   // Os adultos ficam no Realizador; as crianças, nas outras faixas (as duas também têm a livre).
-  const bandOptions: readonly AgeBand[] =
-    form.audience === 'adult' ? ['realizador'] : AGE_BANDS.filter((band) => band !== 'realizador')
+  const bandOptions: readonly AgeBand[] = form.audience === 'adult' ? ['realizador'] : AGE_BANDS
   const areaOptions = sortAreas(
     areas.filter(
       (item) =>
@@ -388,12 +387,12 @@ export function TrackEditor({
               <Field
                 label="Aplicativo"
                 htmlFor="trilha-app"
-                hint="A faixa Realizador e as áreas para pais são do Família; as outras faixas, do Kids. Não muda depois de criar."
+                hint="Realizador pode ter trilhas no Kids ou no Família. O público é escolhido aqui e não muda depois de criar."
               >
                 <Select
                   id="trilha-app"
                   value={form.audience}
-                  disabled={!editable || form.ageBand !== null}
+                  disabled={!editable || (form.ageBand !== null && form.ageBand !== 'realizador')}
                   onChange={(event) =>
                     set({
                       audience: event.target.value === 'adult' ? 'adult' : 'kids',
@@ -771,7 +770,7 @@ function usePreviousTracks(
             !item.archived &&
             item.areaSlug === areaSlug &&
             item.ageBand === prevBand &&
-            item.audience === audienceForBand(prevBand),
+            item.audience === form?.audience,
         )
         .map((item) => item.id)
     : []

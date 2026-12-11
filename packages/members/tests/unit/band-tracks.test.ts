@@ -220,7 +220,6 @@ describe('a autoria das trilhas por faixa (T6)', () => {
         'desafio',
       ],
       [{ ageBand: 'faisca', areaSlug: 'ciencias' }, 'não tem trilha nesta faixa'],
-      [{ ageBand: 'realizador' }, 'Realizador é dos adultos'],
       [{ areaSlug: null }, 'tem uma área'],
       [{ areaSlug: 'para-pais' }, 'para pais'],
     ] as const)
@@ -388,4 +387,33 @@ describe('a autoria das trilhas por faixa (T6)', () => {
     expect(await service.stats(track.id)).toMatchObject({ started: 32, continued: 13 })
     expect(await recusa(() => service.stats(randomUUID()))).toStartWith('BAND_TRACK_NOT_FOUND')
   })
+})
+
+test('Realizador Kids conserva público, atividades e a separação da trilha seguinte adulta', async () => {
+  const { service, add } = montar()
+  const course = add(curso('realizador'))
+  const activity = add({ kind: 'activity', id: randomUUID(), ageBand: 'realizador' })
+  const kids = await service.create(
+    ADMIN,
+    trilha({
+      ageBand: 'realizador',
+      items: [
+        { kind: 'course', id: course.id, challenge: false },
+        { kind: 'activity', id: activity.id, challenge: false },
+      ],
+    }),
+  )
+  expect(kids.audience).toBe('kids')
+  expect(kids.ageBand).toBe('realizador')
+  expect(kids.items).toHaveLength(2)
+  const adult = await service.create(ADMIN, trilha({ audience: 'adult', ageBand: 'realizador' }))
+  expect(
+    await recusa(() =>
+      service.create(ADMIN, trilha({ ageBand: 'visionario', nextTrackId: adult.id })),
+    ),
+  ).toContain('mesmo aplicativo')
+  expect(
+    (await service.create(ADMIN, trilha({ ageBand: 'visionario', nextTrackId: kids.id })))
+      .nextTrackId,
+  ).toBe(kids.id)
 })

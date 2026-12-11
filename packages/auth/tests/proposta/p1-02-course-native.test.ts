@@ -615,6 +615,7 @@ describe.skipIf(!configured)('P1-02 E6/E7: curso e conquista pela identidade atu
         'x-auth-user-id': staff.userId,
         'x-auth-user-role': 'staff',
         'x-auth-user-status': 'active',
+        'x-consumer-id': 'admin-bff',
         'x-auth-regular-session-id': staff.sessionId,
         [SESSION_EXPIRATION_HEADER]: new Date(Date.now() + 3600000).toISOString(),
       },

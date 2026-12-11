@@ -7,7 +7,7 @@ import {
   expectAuthorityUnavailable,
   json,
   kid,
-  publishFree,
+  publishApprovedFree,
   seedCreatorsMural,
   seedWallGame,
 } from '../institution-walls'
@@ -48,12 +48,13 @@ describe('o mural da instituição fora do perfil público e do Admin do hub', (
       new Set(['estudio-completo', 'mural-dos-criadores']),
     )
     expect(
-      (await publishFree(ctx, child.headers, 'mural-dos-criadores', { title: 'No Mural' })).status,
+      (await publishApprovedFree(ctx, child.headers, 'mural-dos-criadores', { title: 'No Mural' }))
+        .status,
     ).toBe(200)
     // O mural da escola está contido: a publicação nova é recusada. O jogo "Na escola" é um que já
     // estava lá antes da contenção.
     await expectAuthorityUnavailable(
-      await publishFree(ctx, child.headers, school.slug, { title: 'Recusado na escola' }),
+      await publishApprovedFree(ctx, child.headers, school.slug, { title: 'Recusado na escola' }),
     )
     await seedWallGame(ctx, school.slug, 'anos-finais', child, {
       title: 'Na escola',

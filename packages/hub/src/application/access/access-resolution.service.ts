@@ -1,3 +1,4 @@
+import { type AgeBand, isAgeBand } from '@sistemazero/core/age-bands'
 import { CREATOR_SHOWCASE_SLUGS, creatorCommunityAccessRef } from '@sistemazero/core/creations'
 import type { FamilyTier } from '@sistemazero/core/family-tier'
 import type { HubCommunityTarget } from '@sistemazero/core/hub-access'
@@ -13,12 +14,8 @@ import { HubInstitutionAuthorityUnavailableError } from '../../domain/identity/h
 import type { HubAccessAuthority, HubAccessSource } from '../../domain/ports/hub-access-source.port'
 import type { InstitutionWallRepository } from '../../domain/ports/institution-wall-repository.port'
 import type { MembersGateway } from '../../domain/ports/members-gateway.port'
-import {
-  institutionWallAccess,
-  NO_WALL_ACCESS,
-  studentWallLink,
-  type WallAccess,
-} from '../../domain/space/institution-wall'
+import { ValidationError } from '../../domain/shared/errors'
+import { NO_WALL_ACCESS, type WallAccess } from '../../domain/space/institution-wall'
 import type { Audience, Channel, Space } from '../../domain/space/space'
 import type { MicroCache } from '../../infrastructure/cache/micro-cache'
 
@@ -58,6 +55,7 @@ export interface Actor {
 }
 
 interface CourseAccess {
+  personalBand?: AgeBand | null
   profileSpaces?: ReadonlyMap<
     string,
     { readRefs: ReadonlySet<string>; publishRefs: ReadonlySet<string> }
@@ -130,13 +128,75 @@ const NO_COURSE_ACCESS: CourseAccess = {
  */
 export class AccessResolutionService {
   constructor(
-    private readonly members: MembersGateway,
+    readonly _members: MembersGateway,
     /** Participantes do mural da clínica (lote 17). Ausente = ninguém participa (fechado). */
     private readonly walls?: InstitutionWallRepository,
     /** Micro-cache do participante (`wall:<espaço>:<perfil>`), TTL do `accessCacheTtlMs`. */
     private readonly wallCache?: MicroCache<boolean>,
     private readonly qualifiedAccess?: HubAccessSource,
   ) {}
+  private readonly personalBands = new WeakMap<Actor, Promise<AgeBand | null>>()
+  private async personalBand(actor: Actor): Promise<AgeBand | null> {
+    let result = this.personalBands.get(actor)
+    if (!result) {
+      result = this.resolveCourseAccess(actor, [], []).then((facts) => facts.personalBand ?? null)
+      this.personalBands.set(actor, result)
+    }
+    const band = await result
+    actor.currentIdentity?.assertCurrent()
+    actor.currentAccess?.assertCurrent()
+    return band
+  }
+  isAgeFilteredSpace(space: Space): boolean {
+    return space.audience === 'kids' && !space.institution
+  }
+  async cohortAllows(
+    actor: Actor,
+    space: Space,
+    mode: 'read' | 'publish' = 'read',
+  ): Promise<boolean> {
+    if (actor.privileged) return !space.institution
+    const identity = actor.currentIdentity
+    if (!identity) return false
+    identity.assertCurrent()
+    if (identity.kind === 'adult_account') return space.audience === 'adult'
+    if (space.audience !== 'kids' || space.institution) return false
+    const band = await this.personalBand(actor)
+    return band !== null && (mode === 'read' || band !== 'faisca')
+  }
+  async actorBand(actor: Actor): Promise<AgeBand | null> {
+    const identity = actor.currentIdentity
+    if (!identity) throw new HubActorIdentityUnavailableError()
+    identity.assertCurrent()
+    if (identity.kind === 'adult_account') return null
+    const band = await this.personalBand(actor)
+    if (!band) throw new HubActorIdentityUnavailableError()
+    return band
+  }
+  async socialBand(actor: Actor, space: Space): Promise<AgeBand | null> {
+    return this.isAgeFilteredSpace(space) ? this.actorBand(actor) : null
+  }
+  /** Additional content boundary; license and content visibility remain mandatory. */
+  async threadInAudience(
+    actor: Actor,
+    space: Space,
+    thread: { publishedKidsBand?: AgeBand | null },
+  ): Promise<boolean> {
+    if (!this.isAgeFilteredSpace(space) || actor.privileged) return true
+    return (
+      thread.publishedKidsBand != null &&
+      thread.publishedKidsBand === (await this.socialBand(actor, space))
+    )
+  }
+  async publicationBand(actor: Actor, space: Space, requested?: AgeBand): Promise<AgeBand | null> {
+    if (!this.isAgeFilteredSpace(space)) return null
+    if (actor.privileged) {
+      if (requested === undefined) return 'realizador'
+      if (!isAgeBand(requested)) throw new ValidationError('Escolha a faixa da publicação.')
+      return requested
+    }
+    return this.socialBand(actor, space)
+  }
   private async liveMural(actor: Actor): Promise<boolean> {
     try {
       return (await this.resolveCourseAccess(actor, [], [])).liveMural === 'allowed'
@@ -154,33 +214,11 @@ export class AccessResolutionService {
     )
   }
 
-  // ── O mural de cada instituição (lote 17) ─────────────────────────────────
-
-  /**
-   * Na clínica, o perfil está em `wall_participants` daquele servidor? Só pergunta ao banco quem
-   * tem o vínculo de aluno daquela instituição. Falha na leitura = fechado (não participa).
-   */
-  private async wallParticipant(actor: Actor, space: Space): Promise<boolean> {
-    if (space.institution?.kind !== 'clinica' || !this.walls) return false
-    if (!studentWallLink(space, actor.institutions) || !UUID_PATTERN.test(actor.userId))
-      return false
-    const key = `wall:${space.id}:${actor.userId}`
-    const cached = this.wallCache?.get(key)
-    if (cached !== undefined) return cached
-    try {
-      const value = await this.walls.isParticipant(space.id, actor.userId)
-      this.wallCache?.set(key, value)
-      return value
-    } catch {
-      return false
-    }
-  }
-
   /**
    * O que o ator pode no mural da instituição (a regra pura de `institution-wall.ts`), com o
    * participante lido do banco. Fora de mural de instituição: nada.
    */
-  async wallAccess(actor: Actor, space: Space, channel?: Channel | null): Promise<WallAccess> {
+  async wallAccess(_actor: Actor, space: Space, _channel?: Channel | null): Promise<WallAccess> {
     if (!space.institution) return NO_WALL_ACCESS
     // F1 não possui produtor atual de autoridade institucional; claims históricas não bastam.
     throw new HubInstitutionAuthorityUnavailableError()
@@ -329,7 +367,11 @@ export class AccessResolutionService {
   private readConfig(space: Space): AccessConfig {
     const config = space.accessConfig
     if (config.visibility !== 'community_gated') return config
-    if (space.slug === MURAL_SLUG && config.communities?.includes(MURAL_FULL_ACCESS))
+    if (
+      space.slug === MURAL_SLUG &&
+      space.wallKind === 'criadores' &&
+      config.communities?.includes(MURAL_FULL_ACCESS)
+    )
       return { ...config, communities: [...config.communities, MURAL_VISITOR_ACCESS] }
     if (
       space.slug === ADULT_MURAL_SLUG &&
@@ -348,10 +390,13 @@ export class AccessResolutionService {
   async resolveSpaceVisibility(
     actor: Actor,
     spaces: Space[],
-  ): Promise<{ space: Space; accessible: boolean; canInteract: boolean }[]> {
+  ): Promise<
+    { space: Space; accessible: boolean; canInteract: boolean; cohortAllowed: boolean }[]
+  > {
     if (actor.privileged)
       return spaces.map((space) => ({
         space,
+        cohortAllowed: !space.institution,
         accessible: !space.institution,
         canInteract: !space.institution,
       }))
@@ -384,13 +429,18 @@ export class AccessResolutionService {
     return Promise.all(
       spaces.map(async (space) => {
         if (space.institution) {
-          return { space, accessible: false, canInteract: false }
+          return { space, accessible: false, canInteract: false, cohortAllowed: false }
         }
         const parentOff = this.clubeProfile(actor, space) !== undefined && clubeOff
+        const cohortRead = await this.cohortAllows(actor, space).catch(() => false)
+        const cohortWrite =
+          cohortRead && (await this.cohortAllows(actor, space, 'publish').catch(() => false))
         return {
           space,
+          cohortAllowed: cohortRead,
           accessible:
             !parentOff &&
+            cohortRead &&
             ((this.isMural(space) && liveMural) ||
               this.evaluate(this.readConfig(space), actor, space.audience, access, {
                 spaceId: space.id,
@@ -398,6 +448,7 @@ export class AccessResolutionService {
               })),
           canInteract:
             !parentOff &&
+            cohortWrite &&
             ((this.isMural(space) && liveMural) ||
               this.evaluate(space.accessConfig, actor, space.audience, access, {
                 spaceId: space.id,
@@ -417,11 +468,13 @@ export class AccessResolutionService {
   async canAccessSpace(actor: Actor, space: Space): Promise<boolean> {
     if (space.institution) return (await this.wallAccess(actor, space)).read
     if (actor.privileged) return true
+    if (!(await this.cohortAllows(actor, space))) return false
     if (this.isMural(space) && (await this.liveMural(actor))) return true
     return this.evaluateWithFetch(this.readConfig(space), actor, space)
   }
 
   async canInteractSpace(actor: Actor, space: Space): Promise<boolean> {
+    if (!(await this.cohortAllows(actor, space, 'publish'))) return false
     if (space.institution) return (await this.wallAccess(actor, space)).interact
     if (actor.privileged) return true
     if (this.isMural(space) && (await this.liveMural(actor))) return true
@@ -437,8 +490,18 @@ export class AccessResolutionService {
       return { accessible: false, canInteract: false, unavailable: true }
     }
     if (actor.privileged) return { accessible: true, unavailable: false, canInteract: true }
+    try {
+      if (!(await this.cohortAllows(actor, space)))
+        return { accessible: false, unavailable: false, canInteract: false }
+    } catch {
+      return { accessible: false, unavailable: true, canInteract: false }
+    }
     if (this.isMural(space) && (await this.liveMural(actor)))
-      return { accessible: true, unavailable: false, canInteract: true }
+      return {
+        accessible: true,
+        unavailable: false,
+        canInteract: await this.cohortAllows(actor, space, 'publish'),
+      }
     const readConfig = this.readConfig(space)
     if (readConfig.visibility === 'course_gated' || readConfig.visibility === 'community_gated') {
       try {
@@ -460,10 +523,12 @@ export class AccessResolutionService {
             spaceId: space.id,
             mode: 'read',
           }),
-          canInteract: this.evaluate(space.accessConfig, actor, space.audience, access, {
-            spaceId: space.id,
-            mode: 'publish',
-          }),
+          canInteract:
+            (await this.cohortAllows(actor, space, 'publish')) &&
+            this.evaluate(space.accessConfig, actor, space.audience, access, {
+              spaceId: space.id,
+              mode: 'publish',
+            }),
           unavailable: false,
         }
       } catch {
@@ -471,7 +536,11 @@ export class AccessResolutionService {
       }
     }
     const accessible = this.evaluate(readConfig, actor, space.audience, NO_COURSE_ACCESS)
-    return { accessible, canInteract: accessible, unavailable: false }
+    return {
+      accessible,
+      canInteract: accessible && (await this.cohortAllows(actor, space, 'publish')),
+      unavailable: false,
+    }
   }
 
   async canAccessChannel(actor: Actor, space: Space, channel: Channel): Promise<boolean> {
@@ -502,6 +571,7 @@ export class AccessResolutionService {
 
   /** Filtra os canais de um servidor visível (o space já foi liberado pelo chamador). */
   async filterVisibleChannels(actor: Actor, space: Space, channels: Channel[]): Promise<Channel[]> {
+    if (!(await this.cohortAllows(actor, space))) return []
     const candidates = channels
     if (space.institution) return []
     if (actor.privileged) return candidates
@@ -623,6 +693,7 @@ export class AccessResolutionService {
     context.assertCurrent()
     return {
       liveMural: facts.liveMural,
+      personalBand: facts.personalBand,
       granted: new Set(facts.granted),
       hasMaster: facts.hasMaster,
       hasMasterKids: facts.hasMasterKids,

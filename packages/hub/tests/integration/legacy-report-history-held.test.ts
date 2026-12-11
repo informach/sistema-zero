@@ -2,7 +2,13 @@ import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { z } from 'zod'
 import type { MyModerationView } from '../../src/application/moderation/feedback.service'
-import { adminHeaders, buildApp, jsonRequest, studentHeaders } from '../helpers'
+import {
+  adminHeaders,
+  buildApp,
+  jsonRequest,
+  postApprovedThreadRequest,
+  studentHeaders,
+} from '../helpers'
 import { historicalReport } from '../support/historical-report-fixture'
 
 /** Valida o DTO real inteiro: propriedade extra também falha, sem esconder vazamento no parse. */
@@ -41,7 +47,7 @@ const FeedbackResponse = z
  * Não é qualificação Auth/PostgreSQL nem consulta a dados de ambiente.
  */
 test('histórico de denúncia não pode revelar relato/denunciante ao staff comum', async () => {
-  const ctx = buildApp(),
+  const ctx = buildApp({ fixturePersonalBand: 'construtor' }),
     space = await ctx.repo.createSpace({
       slug: randomUUID(),
       name: 'Fixture histórica',
@@ -94,7 +100,7 @@ test('histórico de denúncia não pode revelar relato/denunciante ao staff comu
 })
 
 test('hold vale para Admin e resolução não muda evidência histórica', async () => {
-  const ctx = buildApp(),
+  const ctx = buildApp({ fixturePersonalBand: 'construtor' }),
     space = await ctx.repo.createSpace({
       slug: randomUUID(),
       name: 'Histórico',
@@ -166,7 +172,7 @@ test('hold vale para Admin e resolução não muda evidência histórica', async
 
 test('Study não recebe relato nem desfecho; remoção própria e recurso mantêm avisos', async () => {
   let now = new Date()
-  const ctx = buildApp({ clock: () => new Date(now.getTime()) }),
+  const ctx = buildApp({ fixturePersonalBand: 'construtor', clock: () => new Date(now.getTime()) }),
     profile = randomUUID(),
     headers = studentHeaders(profile, {
       'x-auth-kids-context': 'student',
@@ -192,7 +198,8 @@ test('Study não recebe relato nem desfecho; remoção própria e recurso mantê
     requiresApproval: false,
     status: 'active',
   })
-  const created = await ctx.app.handle(
+  const created = await postApprovedThreadRequest(
+    ctx.app,
     jsonRequest('POST', `/hub/channels/${channel.id}/threads`, {
       headers,
       body: { title: 'Minha publicação', body: 'Corpo público' },

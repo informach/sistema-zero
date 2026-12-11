@@ -1,3 +1,4 @@
+import { AGE_BANDS } from '@sistemazero/core/age-bands'
 import type { ShowcasePublicationFact } from '@sistemazero/core/hub-showcase-delivery'
 import type { InstitutionalLearningProvenance } from '@sistemazero/core/learning-identity'
 import { communityAgreementReceipts } from './community-agreements.schema'
@@ -95,6 +96,8 @@ export const hub = pgSchema('hub')
 
 // ── Enums ────────────────────────────────────────────────────────────────────
 export const audienceEnum = hub.enum('audience', ['adult', 'kids'])
+// Coluna nova e nullable: o enum restringe valores sem CHECK que varra tópicos históricos.
+export const kidsPublicationBandEnum = hub.enum('kids_publication_band', AGE_BANDS)
 export const spaceStatusEnum = hub.enum('space_status', ['active', 'archived'])
 export const visibilityEnum = hub.enum('visibility', [
   'public',
@@ -262,6 +265,7 @@ export const threads = hub.table(
     // ── Vitrine (Mural dos Criadores) ──
     // Post de PROJETO auto-publicado pela criança. O fórum redige o `authorId` de
     // terceiros (privacidade); a vitrine mostra o PRIMEIRO NOME via este snapshot.
+    publishedKidsBand: kidsPublicationBandEnum('published_kids_band'),
     isShowcase: boolean('is_showcase').notNull().default(false),
     authorDisplayName: text('author_display_name'),
     // Perfil do autor é PÚBLICO (opt-in dos pais, snapshot no create) — o BFF expõe o
@@ -307,6 +311,16 @@ export const threads = hub.table(
     index('threads_channel_status_activity_idx').on(t.channelId, t.status, t.lastActivityAt),
     // Fila de aprovação por autor (ver os próprios pendentes).
     index('threads_author_status_idx').on(t.authorId, t.status),
+    index('threads_mural_band_page_idx').on(
+      t.channelId,
+      t.publishedKidsBand,
+      t.status,
+      t.lastActivityAt,
+      t.id,
+    ),
+    index('threads_public_portfolio_idx')
+      .on(t.authorId, t.createdAt, t.id)
+      .where(sql`${t.isShowcase} = true and ${t.status} = 'visible'`),
     // "Suas publicações tiradas do ar" (lote 7): só o que a equipe moderou.
     index('threads_author_moderated_idx')
       .on(t.authorId, t.moderatedAt)

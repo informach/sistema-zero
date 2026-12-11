@@ -1128,6 +1128,7 @@ export interface HubMyThreadView {
 /** `GET /members/gamification/me` — widgets (sidebar/home) e vitrine do perfil. */
 export interface GamificationMeView {
   /** Trilhas por faixa (T4): a faixa efetiva de quem está na sessão. */
+  platform?: import('@sistemazero/core/kids-platform').KidsPlatformContext
   ageBand?: import('@sistemazero/core/age-bands').LearnerAgeBandView
   /**
    * Trilhas por faixa (T8): as ferramentas de criação de quem está na sessão (a faixa somada ao que
@@ -1900,6 +1901,7 @@ export const SUBSCRIPTION_STATUS_LABELS: Record<string, string> = {
 
 /** Servidor visto pelo aluno (sem accessConfig — detalhe interno do hub). */
 export interface HubSpaceView {
+  audienceBand?: import('@sistemazero/core/age-bands').AgeBand
   id: string
   slug: string
   name: string
@@ -2114,6 +2116,7 @@ export interface HubCommentView {
 
 /** Página por cursor opaco (tópicos/comentários). */
 export interface HubPage<T> {
+  audienceBand?: import('@sistemazero/core/age-bands').AgeBand
   items: T[]
   nextCursor: string | null
   hasMore: boolean

@@ -13,6 +13,7 @@ import { GetCreationDownloadService } from '../../members/src/application/creati
 import { DrizzleCreationsRepository } from '../../members/src/infrastructure/persistence/drizzle/creations.repository'
 import { DrizzleStudioUnlockRepository } from '../../members/src/infrastructure/persistence/drizzle/studio-unlock.repository'
 import { nativePensa } from '../../members/tests/db/pensa-native-fixture'
+import { SERVER_BLOCK_CATALOG } from '../../studio/src/blockly/blockCatalog'
 import { createEmptyProject } from '../../studio/src/core/project'
 
 mock.module('server-only', () => ({}))
@@ -22,12 +23,19 @@ const { loadPensaContext } = await import('../../member-shell/src/server/pensa/c
 const { workPensa } = await import('../../member-shell/src/server/pensa/planning')
 
 const fixture = await nativePensa('pensa_browser', true, true)
-// The planner scenario explicitly starts with this earned course block. The staff role
-// does not provide a whole extension catalog, and the game installs its engine later.
+// O estudo da equipe usa a faixa real, sem catálogo inteiro por papel.
+// Este cenário começa com repertório de um curso anterior, congelado no SQL descartável.
 await new DrizzleStudioUnlockRepository(fixture.conn.db).freezeGrants(
   { userId: fixture.actor.profileId, accountId: fixture.actor.accountId },
   'kids',
-  [{ courseId: crypto.randomUUID(), blocks: ['sz_gk_setup'] }],
+  [
+    {
+      courseId: '90000000-0000-4000-8000-000000000006',
+      blocks: SERVER_BLOCK_CATALOG.filter((entry) => entry.extension === 'game-2d-advanced').map(
+        (entry) => entry.type,
+      ),
+    },
+  ],
 )
 const downloads = new GetCreationDownloadService(new DrizzleCreationsRepository(fixture.conn.db))
 const user: SessionUser = {

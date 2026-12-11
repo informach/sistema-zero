@@ -23,8 +23,10 @@ type ThreadJson = {
 }
 
 async function seedMural(ctx: Ctx) {
+  ctx.members.fixturePersonalBand = 'construtor'
   const space = await ctx.repo.createSpace({
     slug: 'mural-dos-criadores',
+    wallKind: 'criadores',
     name: 'Mural dos Criadores',
     description: null,
     iconUrl: null,
@@ -146,7 +148,7 @@ describe('republicar o mesmo projeto atualiza o post do Mural', () => {
     expect(result.thread.challengeKey).toBe('m:2026-06')
     // Atualizar não é publicar de novo: sem XP/marco/desafio repetido.
     expect(ctx.members.standaloneShowcases.length).toBe(notified)
-    expect(ctx.members.challengeNotifications).toHaveLength(1)
+    expect(ctx.members.challengeNotifications).toHaveLength(0) // Ainda aguarda a aprovação da primeira publicação.
     expect(ctx.threadRepo.threads).toHaveLength(1)
   })
 
@@ -225,7 +227,7 @@ describe('republicar o mesmo projeto atualiza o post do Mural', () => {
     ctx.members.communitiesByUser.set(accountId, new Set(['estudio-completo']))
     const headers = child(accountId)
     const first = await publish(ctx, STANDALONE, headers, standaloneBody({ sourceProjectId: 'p1' }))
-    await ctx.threadRepo.setThreadStatus(first.thread.id, 'hidden', ['visible'], now)
+    await ctx.threadRepo.setThreadStatus(first.thread.id, 'hidden', ['visible', 'pending'], now)
     const hidden = await post(ctx, `${STANDALONE}/update`, headers, {
       ...standaloneBody({ sourceProjectId: 'p1' }),
       playId: first.thread.playId,

@@ -1,0 +1,99 @@
+import { AgeBandSchema } from '@sistemazero/core/age-bands'
+import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
+import { PathnameContext } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
+import { createRoot } from 'react-dom/client'
+import { AppSidebar } from '../../src/components/kids/app-sidebar'
+import { TrackExplorer } from '../../src/components/kids/band-tracks/track-explorer'
+import { FocusModeProvider } from '../../src/components/kids/focus-mode'
+import { FaiscaHome } from '../../src/components/kids/home/faisca-home'
+import { HomeEntry } from '../../src/components/kids/home/home-entry'
+import { MobileTabbar, MobileTopbar } from '../../src/components/kids/mobile-nav'
+import { PlatformPreferences } from '../../src/components/kids/platform-preferences'
+import { PlatformSupports } from '../../src/components/kids/platform-supports'
+import { homeModel } from '../../src/lib/home-model'
+import type { SessionUserWithAvatar } from '../../src/lib/types'
+import { emptyHome, homeCourse, homeCreation } from './home-data'
+import { learningTrack } from './learning-track'
+
+// Real UI and presentation models; controlled transport/Next navigation are visual boundaries only.
+// This fixture does not prove Auth, BFF, database authorization or deployed application readiness.
+// Native anchor navigation retains the fixture persona, which production resolves from its session.
+const params = new URLSearchParams(location.search)
+const band = AgeBandSchema.parse(params.get('band') ?? sessionStorage.getItem('visual-band'))
+sessionStorage.setItem('visual-band', band)
+const state = params.get('state') ?? 'start'
+const viewerId = '11111111-1111-4111-8111-111111111111'
+const user: SessionUserWithAvatar = {
+  id: viewerId,
+  email: '',
+  firstName: 'Lia',
+  lastName: '',
+  role: 'customer',
+  status: 'active',
+  activeProfile: { accountId: '22222222-2222-4222-8222-222222222222', name: 'Lia' },
+  avatarUrl: null,
+}
+function navigate(href: string) {
+  const next = new URL(href, location.origin)
+  next.searchParams.set('band', band)
+  next.searchParams.set('state', state)
+  location.assign(next)
+}
+const router = {
+  bfcacheId: 'kids-platform-qa',
+  back: () => history.back(),
+  forward: () => history.forward(),
+  refresh: () => location.reload(),
+  hmrRefresh() {},
+  push: navigate,
+  replace: navigate,
+  prefetch() {},
+}
+const sources = emptyHome()
+if (state === 'resume') sources.creations = [{ items: [homeCreation], complete: true }]
+if (state === 'review') sources.courses = [homeCourse(3)]
+if (state === 'unavailable') {
+  sources.courses = null
+  sources.attempts = null
+}
+const model = homeModel(sources)
+const entry = <HomeEntry band={band} model={model} />
+function Fixture() {
+  return (
+    <AppRouterContext.Provider value={router}>
+      <PathnameContext.Provider value={location.pathname}>
+        <PlatformSupports viewerId={viewerId} band={band} readOnly={false}>
+          <FocusModeProvider viewerId={viewerId}>
+            <div className="flex min-h-screen">
+              <AppSidebar user={user} gamification={null} presentationBand={band} />
+              <div className="min-w-0 flex-1">
+                <MobileTopbar user={user} gamification={null} presentationBand={band} />
+                <main
+                  className="mx-auto max-w-5xl space-y-6 px-4 pt-6 pb-28 md:px-8"
+                  data-ready="true"
+                >
+                  {location.pathname === '/trilhas' ? (
+                    <TrackExplorer track={learningTrack()} viewerId={viewerId} band={band} />
+                  ) : location.pathname === '/perfil' ? (
+                    <PlatformPreferences />
+                  ) : band === 'faisca' ? (
+                    <FaiscaHome greetName="Lia" pintaAvailable continueSlot={entry} />
+                  ) : (
+                    <>
+                      <h1 className="sz-display text-3xl">Olá, Lia!</h1>
+                      {entry}
+                    </>
+                  )}
+                </main>
+                <MobileTabbar presentationBand={band} arquipelagoLiberado={params.has('game')} />
+              </div>
+            </div>
+          </FocusModeProvider>
+        </PlatformSupports>
+      </PathnameContext.Provider>
+    </AppRouterContext.Provider>
+  )
+}
+const root = document.getElementById('root')
+if (!root) throw Error('Missing visual qualification root')
+createRoot(root).render(<Fixture />)

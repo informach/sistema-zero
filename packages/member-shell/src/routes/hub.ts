@@ -1,3 +1,4 @@
+import { AgeBandSchema } from '@sistemazero/core/age-bands'
 import 'server-only'
 import { randomUUID } from 'node:crypto'
 import { isInstitutionGrade } from '@sistemazero/core/institutions'
@@ -46,6 +47,7 @@ const okRedacted = (r: GatewayResponse, viewerId: string | null) =>
 const BODY = z.string().min(1).max(50_000)
 const ATTACHMENT_IDS = z.array(z.string().uuid()).max(HUB_ATTACHMENT_LIMITS.maxPerPost).optional()
 const CreateThread = z.object({
+  targetAgeBand: AgeBandSchema.optional(),
   title: z.string().min(1).max(300),
   body: BODY,
   // Referência opcional a um jogo do Mural ("Mostrar meu jogo no Clube") — o hub valida
@@ -238,6 +240,7 @@ export function createHubRoutes(deps: {
       if (!id) return invalid()
       const r = await hub.createThread(id, {
         title: parsed.data.title,
+        targetAgeBand: parsed.data.targetAgeBand,
         // Neutraliza imagem externa no corpo de UGC (pixel-rastreador) já na origem.
         body: stripImageMarkdown(parsed.data.body),
         // Referência a um jogo do Mural ("Mostrar meu jogo") — o hub valida a visibilidade.

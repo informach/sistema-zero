@@ -479,6 +479,8 @@ export function createMembersClient(
     audience === 'adult' ? `adult-${createHash('sha256').update(id).digest('hex')}` : id
 
   const { audience } = opts
+  // Leituras auxiliares do Início não podem reter a navegação por 60 segundos.
+  const homeReadOptions = audience === 'kids' ? { timeoutMs: 1500 } : {}
   /** A vitrine do curso: a do app, ou a do curso para pais (sem `?audience=`, o Members decide). */
   const courseAudienceQuery = (options?: CourseReadOptions) =>
     audience === 'adult' && !options?.parents ? { query: { audience } } : undefined
@@ -504,6 +506,7 @@ export function createMembersClient(
   const gamificationReadonlyCached = cache(
     (withRanking: boolean): Promise<GatewayResponse<GamificationMeView>> =>
       gw.gatewayFetchReadonly('/members/gamification/me', {
+        ...homeReadOptions,
         query: { audience, ...(withRanking ? { ranking: 'true' } : {}) },
       }),
   )
@@ -514,7 +517,8 @@ export function createMembersClient(
   )
   // Trilhas por faixa (U1): a página e o Início pedem no mesmo render. Request-scoped.
   const bandTracksReadonlyCached = cache(
-    (): Promise<GatewayResponse<unknown>> => gw.gatewayFetchReadonly('/members/band-tracks'),
+    (): Promise<GatewayResponse<unknown>> =>
+      gw.gatewayFetchReadonly('/members/band-tracks', homeReadOptions),
   )
   const ageBandsReadonlyCached = cache(
     (): Promise<GatewayResponse<unknown>> => gw.gatewayFetchReadonly('/members/age-bands'),
@@ -536,6 +540,7 @@ export function createMembersClient(
   const studioUnlocksReadonlyCached = cache(
     (source?: 'course'): Promise<GatewayResponse<StudioUnlocksView>> =>
       gw.gatewayFetchReadonly('/members/studio/unlocks', {
+        ...homeReadOptions,
         query: { audience, ...(source ? { source } : {}) },
       }),
   )
@@ -551,6 +556,7 @@ export function createMembersClient(
   const creativeToolsAccessReadonlyCached = cache(
     (): Promise<GatewayResponse<ProductAccessView>> =>
       gw.gatewayFetchReadonly('/members/access', {
+        ...homeReadOptions,
         query: {
           refs: `${STUDIO_ACCESS_REF},${PINTA_ACCESS_REF},${MOLDA_ACCESS_REF},${PENSA_ACCESS_REF}`,
           audience,
@@ -2104,6 +2110,7 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
     createThread(
       channelId: string,
       body: {
+        targetAgeBand?: import('@sistemazero/core/age-bands').AgeBand
         title: string
         body: string
         /** Referência opcional a um jogo do Mural ("Mostrar meu jogo no Clube"). */

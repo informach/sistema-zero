@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { expect, type Page, test } from '@playwright/test'
+import { expandPintaMapOptions } from './pinta-map-options'
 
 const root = resolve(import.meta.dirname, '../../..')
 const directory = resolve(root, '.tmp/pinta-library-e2e')
@@ -52,10 +53,7 @@ test('biblioteca: arrastar arte real e conjunto, cancelar, desfazer e reabrir', 
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
   if (await tip.isVisible()) await tip.click()
   if (isMobile) await page.getByText('Peças, camadas e detalhes', { exact: true }).click()
-  await expect(page.getByLabel('Nível das ferramentas', { exact: true })).toHaveCount(0)
-  await expect(
-    page.getByRole('button', { name: 'Mais opções do mapa', exact: true }),
-  ).toHaveAttribute('aria-expanded', 'false')
+  await expandPintaMapOptions(page)
   await page.getByRole('button', { name: 'Objetos', exact: true }).click()
   const preview = page.getByRole('img', { name: 'Prévia do desenho no cenário', exact: true })
   async function start(name: string) {
