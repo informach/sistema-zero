@@ -12,6 +12,7 @@ import { KidsPlatformContextSchema } from '../../packages/core/src/kids-platform
 import { learnerToolsView } from '../../packages/core/src/creator-tools'
 import { PensaBoardListSchema, PensaProjectListItemSchema } from '../../packages/core/src/pensa'
 import { ActivityAttemptCardSchema } from '../../packages/core/src/activity-attempts'
+import { childGuideWelcomeSeenKey, childGuideAvatarDismissedKey, childGuideStartDismissedKey } from '../../packages/community-kids/src/lib/guide'
 
 // Isolated runner only: no staging URL, real token, user or database is used.
 const baseline = resolve(process.env.QA_BASELINE_ROOT!)
@@ -154,6 +155,12 @@ try {
         const token = await new SignJWT({ email: 'synthetic@example.test', firstName: 'QA', lastName: '', role: 'customer', status: 'active', typ: 'access', app: 'kids', pfl: { accountId, name: 'QA' }, kids: { kind: 'student', sessionId: '44444444-4444-4444-8444-444444444444', deviceId: '55555555-5555-4555-8555-555555555555', grantId: '66666666-6666-4666-8666-666666666666' } })
           .setProtectedHeader({ alg: 'RS256', kid: jwk.kid }).setSubject(profile.id).setIssuer(issuer).setAudience('kids-ssr-qa').setIssuedAt().setExpirationTime('1h').sign(privateKey)
         const context = await browser.newContext({ viewport: { width: 1441, height: 936 }, ignoreHTTPSErrors: true })
+        // Returning learner, browser cache cold: the same previously-dismissed legacy guide
+        // in both versions. First-use presentation is qualified separately in the 84-case matrix.
+        await context.addInitScript(({ expectedOrigin, welcome, avatar, start }) => {
+          if (location.origin !== expectedOrigin) return
+          localStorage.setItem(welcome, '1'); localStorage.setItem(start, '1'); sessionStorage.setItem(avatar, '1')
+        }, { expectedOrigin: origin, welcome: childGuideWelcomeSeenKey(profile.id), avatar: childGuideAvatarDismissedKey(profile.id), start: childGuideStartDismissedKey(profile.id) })
         await context.addCookies(['__Host-sz_kids_access', '__Host-sz_kids_refresh'].map(name => ({ name, value: name.endsWith('access') ? token : 'isolated-refresh-not-used', url: origin, secure: true, httpOnly: true, sameSite: 'Lax' as const })))
         const page = await context.newPage()
         let phase = 'navigation'
@@ -190,7 +197,7 @@ try {
   assert.deepEqual(invalid, [], 'Every fixture route must be explicit and valid')
   assert.deepEqual(pageErrors, [])
   assert.equal(externalRequests.size, 0)
-  const receipt = { kind: 'controlled-next-ssr-comparison', baseline: '3adf1b9eb6edae1fc435754bf6518530100a6c7c', candidate: 'a61e0cc88e202713382f2b419b3cd511c374cf3a', capturedAt: new Date().toISOString(), protocol: 'Actual standalone production Next builds, same runner/Chromium/viewport, RS256 synthetic student sessions and current Members in-memory HTTP implementation, same empty learner work/course fixtures and owned creator tools, fixed backend clock and 20ms gateway delay; no staging credentials or data. Alternating A/B order, fresh browser context per band/route then immediate warm load. 3 samples per cell, not p95. Fonts and first visible keyboard-focusable Pinta destination ready; editor itself is not entered.', rows, pageErrors, failedRequests, invalid, externalRequests: [...externalRequests], gatewayRoutes: Object.fromEntries(observed) }
+  const receipt = { kind: 'controlled-next-ssr-comparison', baseline: '3adf1b9eb6edae1fc435754bf6518530100a6c7c', candidate: 'a61e0cc88e202713382f2b419b3cd511c374cf3a', capturedAt: new Date().toISOString(), protocol: 'Actual standalone production Next builds, same runner/Chromium/viewport, RS256 synthetic student sessions and current Members in-memory HTTP implementation, same empty learner work/course fixtures and owned creator tools, fixed backend clock and 20ms gateway delay; no staging credentials or data. Returning learner: legacy welcome/avatar/start guide flags previously dismissed identically in both versions; cold refers to browser cache, not first use. Alternating A/B order, fresh browser context per band/route then immediate warm load. 3 samples per cell, not p95. Fonts and a creation entry confirmed by trial click and keyboard focus; editor itself is not entered.', rows, pageErrors, failedRequests, invalid, externalRequests: [...externalRequests], gatewayRoutes: Object.fromEntries(observed) }
   writeFileSync(join(artifacts, 'controlled-ssr-comparison.json'), JSON.stringify(receipt, null, 2) + '\n')
   console.log(JSON.stringify({ rows: rows.length, pageErrors: pageErrors.length, invalid: invalid.length }))
 } finally {
