@@ -27,6 +27,49 @@ const unchangedManagedBuild = (before, after, approved) =>
     .filter((key) => !pathFields.includes(key))
     .every((key) => same(before[key], after[key]))
 
+// Migração versionada dos servidores para receber SIGTERM no processo Bun.
+// Esta fase não escreve deploy: o apply seguinte reconfere o plano e o aplica.
+function approvedServerStart(change) {
+  if (change.field !== 'deploy') return false
+  const name = change.address.slice('service.'.length)
+  if (
+    ![
+      'api-gateway',
+      'auth',
+      'catalog',
+      'fiscal',
+      'helpdesk',
+      'institutions',
+      'marketing',
+      'members',
+      'messaging',
+      'payments',
+      'referrals',
+    ].includes(name)
+  )
+    return false
+  const group = name === 'institutions' ? 'staging-services' : 'services'
+  const approved = JSON.parse(
+    readFileSync(new URL(`../../.railway/${group}/${name}.json`, import.meta.url), 'utf8'),
+  ).deploy
+  const { before, after, details } = change
+  return (
+    object(before) &&
+    object(after) &&
+    object(approved) &&
+    before.startCommand === `bun run --filter @sistemazero/${name} start` &&
+    typeof approved.startCommand === 'string' &&
+    after.startCommand === approved.startCommand &&
+    [...new Set([...Object.keys(after), ...Object.keys(approved)])]
+      .filter((key) => key !== 'startCommand')
+      .every((key) => same(before[key], after[key])) &&
+    Array.isArray(details) &&
+    details.length === 1 &&
+    typeof details[0] === 'string' &&
+    details[0].startsWith('deploy.startCommand (')
+  )
+}
+
 function approvedBuild(address) {
   if (!Object.hasOwn(serviceIds, address)) throw new Error('Consumidor de build desconhecido')
   const name = address.slice('service.'.length)
@@ -50,6 +93,7 @@ export function buildPathsPatch(plan, config, tree) {
   validatePinnedPlan(plan, 'staging', tree)
   const services = {}
   for (const change of plan.changeSet.changes) {
+    if (approvedServerStart(change)) continue
     const id = Object.hasOwn(serviceIds, change.address) ? serviceIds[change.address] : undefined
     if (!id && !['service.auth', 'service.members'].includes(change.address)) continue
     const before = change.before
@@ -116,7 +160,9 @@ export async function reconcileBuildPaths(plan, config, tree, ports) {
   for (const serviceId of ids) {
     const address = Object.keys(serviceIds).find((key) => serviceIds[key] === serviceId)
     const approved = approvedBuild(address)
-    const before = plan.changeSet.changes.find((change) => change.address === address).before
+    const before = plan.changeSet.changes.find(
+      (change) => change.address === address && change.field === 'build',
+    ).before
     if (
       !object(actual.services?.[serviceId]?.build) ||
       !same(withoutPaths(actual.services[serviceId].build), withoutPaths(before)) ||
