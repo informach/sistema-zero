@@ -46,8 +46,9 @@ export function GuardianLessonNotesCard({ profileId }: { profileId: string }) {
       })
     return () => controller.abort()
   }, [profileId])
-  if (read.profileId !== profileId || read.status === 'loading') return null
-  if (read.status === 'unavailable')
+  if (read.profileId !== profileId) return null
+  if (read.status === 'loading') return null
+  if (read.status !== 'ready')
     return (
       <section className="sz-card flex flex-col gap-2 p-6" aria-label="O que contou nas aulas">
         <h2 className="sz-display text-xl">O que contou nas aulas</h2>
