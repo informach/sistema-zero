@@ -22,6 +22,7 @@ import {
 import { ScreenHeader } from '../components/screens/ScreenHeader'
 import type { PensaHostAdapter } from '../core/types'
 import { BoardCanvas } from './BoardCanvas'
+import { exploradorStarterBoard } from './exploradorStarterBoard'
 import { faiscaStarterBoard } from './faiscaStarterBoard'
 import { NodeEditor } from './NodeEditor'
 import { usePensaBoard } from './usePensaBoard'
@@ -435,7 +436,13 @@ function BoardWorkspace({
               className="pz-card pz-board__new"
               disabled={adapter.readOnly}
               onClick={() =>
-                state.create(presentation.band === 'faisca' ? faiscaStarterBoard() : undefined)
+                state.create(
+                  presentation.band === 'faisca'
+                    ? faiscaStarterBoard()
+                    : presentation.band === 'explorador'
+                      ? exploradorStarterBoard()
+                      : undefined,
+                )
               }
             >
               <PlusIcon size={32} />

@@ -6,8 +6,9 @@ for (const band of AGE_BANDS)
     await page.setViewportSize({ width: 1280, height: 900 })
     await page.goto(`/?faixa=${band}&shell=0`)
     // A Faísca começa pelo quadro de Quem?, Onde? e O que acontece? (6 lugares), e o texto é
-    // para o adulto escrever, recolhido no painel da ideia.
-    const inicio = band === 'faisca' ? 6 : 0
+    // para o adulto escrever, recolhido no painel da ideia. O Explorador começa pelo plano do jogo
+    // (Começo, Acontece, Final, Do que preciso, O que eu quero fazer e Meus passos: 15 lugares).
+    const inicio = band === 'faisca' ? 6 : band === 'explorador' ? 15 : 0
     await page.getByRole('button', { name: 'Nova ideia' }).click()
     const saved = page.getByRole('status').filter({ hasText: 'Guardado na conta' })
     await expect(saved).toBeVisible()
