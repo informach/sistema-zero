@@ -81,7 +81,9 @@ await runKidsComponentBrowser(
         assert.deepEqual(saved[0].answers, { conheca: 'botoes' })
         const before = navigations.length
         await page.locator('.sz-lesson-nav-next').click()
-        await page.getByText('Continuar aprendendo', { exact: true }).first().waitFor()
+        // O cabeçalho repetido fica oculto na pele imersiva; a ação de conclusão é a entrada
+        // acessível exclusiva da segunda parte, independentemente desse cabeçalho visual.
+        await page.getByRole('button', { name: 'Concluir aula', exact: true }).waitFor()
         assert.equal(navigations.length, before + 1)
         assert.deepEqual(navigations.at(-1), { sectionId: 'second' })
         assert.equal(await tour.count(), 0)
