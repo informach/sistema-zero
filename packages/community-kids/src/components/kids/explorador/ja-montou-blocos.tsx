@@ -14,10 +14,15 @@ import { savePlatformPreference } from '@/lib/save-platform-preference'
 export function JaMontouBlocos({
   viewerId,
   resposta,
+  faixa = 'explorador',
 }: {
   viewerId: string
   resposta: boolean | undefined
+  /** O Construtor pergunta pelos jogos com blocos, no tamanho dos botões dele. */
+  faixa?: 'explorador' | 'construtor'
 }) {
+  const construtor = faixa === 'construtor'
+  const tam = construtor ? 'fx-botao--co' : 'fx-botao--ex'
   const router = useRouter()
   const [escolha, setEscolha] = useState(resposta)
   const [erro, setErro] = useState(false)
@@ -51,18 +56,22 @@ export function JaMontouBlocos({
       </span>
       <div className="min-w-0 flex-1">
         <h2 id="ja-montou-blocos" className="font-black text-xl">
-          Você já montou blocos de programação antes?
+          {construtor
+            ? 'Você já fez jogos com blocos?'
+            : 'Você já montou blocos de programação antes?'}
         </h2>
         <p className="font-bold text-(--sz-ink-muted)">
           {erro
             ? 'Não conseguimos guardar agora. Tente de novo.'
-            : 'Assim a gente sabe por onde começar.'}
+            : construtor
+              ? 'Com pouca experiência, começamos por um projeto de entrada. Dá para mudar depois.'
+              : 'Assim a gente sabe por onde começar.'}
         </p>
       </div>
       <div className="flex flex-wrap gap-3" role="group" aria-label="Sua resposta">
         {[
           { valor: false, texto: 'Ainda não' },
-          { valor: true, texto: 'Já montei' },
+          { valor: true, texto: construtor ? 'Já fiz' : 'Já montei' },
         ].map(({ valor, texto }) => (
           <button
             key={texto}
@@ -72,8 +81,8 @@ export function JaMontouBlocos({
             onClick={() => responder(valor)}
             className={
               escolha === valor
-                ? 'fx-botao fx-botao--ex min-h-12 px-4 text-lg'
-                : 'fx-botao fx-botao--ex fx-botao--branco min-h-12 px-4 text-lg'
+                ? `fx-botao ${tam} min-h-12 px-4 text-lg`
+                : `fx-botao ${tam} fx-botao--branco min-h-12 px-4 text-lg`
             }
             style={
               escolha === valor

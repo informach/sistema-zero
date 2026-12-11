@@ -108,6 +108,31 @@ await runKidsComponentBrowser(
               await main.getByRole('status').filter({ hasText: 'não carregaram' }).waitFor()
               await main.getByRole('button', { name: 'Tentar de novo' }).waitFor()
             }
+          } else if (band === 'construtor') {
+            // O Construtor usa o Início do Explorador um passo menor: o plano da aula, três propostas.
+            await main.getByRole('heading', { name: 'Olá, Lia!', exact: true }).waitFor()
+            if (state === 'start') {
+              await main.getByText(`${starts[index]}.`, { exact: true }).waitFor()
+              const escolhas = main.getByRole('navigation', { name: 'Escolha como começar' })
+              assert.equal(await escolhas.getByRole('link').count(), 3)
+              await main.getByRole('button', { name: 'Já fiz', exact: true }).waitFor()
+            }
+            if (state === 'resume') {
+              assert.equal(
+                await main
+                  .getByRole('link', { name: 'Continuar', exact: true })
+                  .getAttribute('href'),
+                '/pinta?desenho=existente',
+              )
+              await main.getByRole('complementary', { name: 'Seu dia' }).waitFor()
+              await main.getByText(/Os 2 últimos descem/).waitFor()
+            }
+            if (state === 'review')
+              await main.getByRole('list', { name: 'Seu plano nesta aula' }).waitFor()
+            if (state === 'unavailable') {
+              await main.getByRole('status').filter({ hasText: 'não carregaram' }).waitFor()
+              await main.getByRole('button', { name: 'Tentar de novo' }).waitFor()
+            }
           } else if (state === 'start') {
             await main.getByRole('heading', { name: starts[index], exact: true }).waitFor()
             assert.equal(
@@ -118,7 +143,7 @@ await runKidsComponentBrowser(
             )
             assert.equal(await main.getByText(/0%|crie seu avatar/i).count(), 0)
           }
-          if (!['faisca', 'explorador'].includes(band) && state === 'resume') {
+          if (!['faisca', 'explorador', 'construtor'].includes(band) && state === 'resume') {
             assert.equal(
               await main.getByRole('link', { name: 'Continuar', exact: true }).getAttribute('href'),
               '/pinta?desenho=existente',
@@ -126,11 +151,11 @@ await runKidsComponentBrowser(
             await main.getByText('Relembrar por onde continuar').click()
             await main.getByText(/Reabra Meu desenho/).waitFor()
           }
-          if (!['faisca', 'explorador'].includes(band) && state === 'review')
+          if (!['faisca', 'explorador', 'construtor'].includes(band) && state === 'review')
             await main
               .getByRole('heading', { name: 'O que você quer experimentar agora?' })
               .waitFor()
-          if (!['faisca', 'explorador'].includes(band) && state === 'unavailable') {
+          if (!['faisca', 'explorador', 'construtor'].includes(band) && state === 'unavailable') {
             await main
               .getByRole('status')
               .filter({ hasText: 'Não conseguimos consultar' })

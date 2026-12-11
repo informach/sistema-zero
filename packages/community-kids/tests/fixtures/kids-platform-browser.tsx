@@ -166,10 +166,12 @@ function Fixture() {
                     <TrackExplorer track={learningTrack()} viewerId={viewerId} band={band} />
                   ) : location.pathname === '/perfil' ? (
                     <PlatformPreferences />
-                  ) : band === 'explorador' ? (
+                  ) : band === 'explorador' || band === 'construtor' ? (
                     <ExploradorHome
+                      faixa={band}
                       greetName="Lia"
                       pintaAvailable
+                      pensaAvailable
                       model={model}
                       creations={sources.creations.flatMap((read) => read.items)}
                       partes={
@@ -217,10 +219,10 @@ function Fixture() {
                         },
                       ]}
                       liga={{
-                        tier: 'bronze',
+                        tier: band === 'construtor' ? 'prata' : 'bronze',
                         weekKey: 'w:2026-12-07',
                         promotionCount: 7,
-                        relegationCount: 0,
+                        relegationCount: band === 'construtor' ? 2 : 0,
                         entries: [],
                         myPosition: 5,
                       }}
