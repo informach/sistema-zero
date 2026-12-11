@@ -55,5 +55,18 @@ provedor pelo BFF duplicaria o executor e perderia seus mecanismos de reconcilia
 
 ## Estado
 
-Planejamento concluído; implementação ainda não iniciada. Nenhuma migration ou configuração
-foi aplicada por este item. A revisão F08/F17 permanece em branch independente.
+Fundação implementada e isolada: contratos estritos, projeção em lote e executor Payments
+preservando a origem CUSTOMER e o ator real. A fronteira exige HMAC, token interno e finalidade
+do Funil e recusa contexto humano. O consumidor financeiro vem da autenticação do serviço,
+nunca do corpo. Core/Payments/Gateway passaram nos três tipos completos em c0231057d9,
+execução48754005444; SQL3 testes/11 asserções, borda HTTP1/15 e focais13/60, sem falhas.
+
+A primeira rodada e52aa19c24 passou nos três tipos, mas a fixture SQL tentou salvar de novo
+um agregado com versão inicial já persistida (23505/subscriptions_pkey). A fixture agora relê
+a versão gravada antes da alteração. A segunda rodada passou também esse cenário.
+
+0043_family_renewal_requests foi gerada pelo script oficial, apenas uma tabela nova com índices
+e constraints; journal43 posterior ao42. Nenhum schema, dado ou configuração deste item foi
+aplicado a staging. A autoridade financeira compartilha o leitor atual do Auth com os demais
+fluxos; nove testes focais/38 asserções aprovados. Store, ciclo, avisos e interface permanecem
+em implementação. F08/F17 seguem em branch independente.

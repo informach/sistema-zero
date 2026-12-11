@@ -1090,7 +1090,63 @@ export const riderReviewAcceptances = funil.table(
   ],
 )
 
+/** Human-confirmed renewal cancellation. The immutable contract and recipients survive retries. */
+export const familyRenewalRequests = funil.table(
+  'family_renewal_requests',
+  {
+    id: uuid('id').primaryKey(),
+    familyId: uuid('family_id').notNull(),
+    actorId: uuid('actor_id').notNull(),
+    orderId: uuid('order_id')
+      .notNull()
+      .references(() => familyOrders.id, { onDelete: 'restrict' }),
+    chargeId: uuid('charge_id')
+      .notNull()
+      .references(() => orderCharges.id, { onDelete: 'restrict' }),
+    subscriptionId: uuid('subscription_id').notNull(),
+    recipientAccountIds: uuid('recipient_account_ids').array().notNull(),
+    notifiedAccountIds: uuid('notified_account_ids').array().notNull().default(sql`'{}'::uuid[]`),
+    state: text('state').$type<'requested' | 'canceled' | 'needs_review'>().notNull(),
+    requestedAt: timestamp('requested_at', { withTimezone: true }).notNull(),
+    completedAt: timestamp('completed_at', { withTimezone: true }),
+    attempts: integer('attempts').notNull().default(0),
+    nextAttemptAt: timestamp('next_attempt_at', { withTimezone: true }),
+    leaseToken: uuid('lease_token'),
+    leaseUntil: timestamp('lease_until', { withTimezone: true }),
+    lastError: text('last_error'),
+  },
+  (t) => [
+    uniqueIndex('family_renewal_requests_subscription_uq').on(t.subscriptionId),
+    index('family_renewal_requests_family_idx').on(t.familyId, t.requestedAt, t.id),
+    index('family_renewal_requests_due_idx')
+      .on(t.nextAttemptAt, t.id)
+      .where(sql`${t.nextAttemptAt} is not null`),
+    check(
+      'family_renewal_requests_state_ck',
+      sql`${t.state} in ('requested','canceled','needs_review')`,
+    ),
+    check(
+      'family_renewal_requests_completion_ck',
+      sql`(${t.state}='canceled')=(${t.completedAt} is not null)`,
+    ),
+    check(
+      'family_renewal_requests_recipients_ck',
+      sql`cardinality(${t.recipientAccountIds}) between 1 and 2 and array_position(${t.recipientAccountIds},null) is null and ${t.actorId}=any(${t.recipientAccountIds}) and (cardinality(${t.recipientAccountIds})=1 or ${t.recipientAccountIds}[1]<>${t.recipientAccountIds}[2]) and ${t.notifiedAccountIds}<@${t.recipientAccountIds}`,
+    ),
+    check('family_renewal_requests_attempts_ck', sql`${t.attempts}>=0`),
+    check(
+      'family_renewal_requests_lease_ck',
+      sql`(${t.leaseToken} is null)=(${t.leaseUntil} is null)`,
+    ),
+    check(
+      'family_renewal_requests_dates_ck',
+      sql`isfinite(${t.requestedAt}) and (${t.completedAt} is null or (isfinite(${t.completedAt}) and ${t.completedAt}>=${t.requestedAt})) and (${t.nextAttemptAt} is null or (isfinite(${t.nextAttemptAt}) and ${t.nextAttemptAt}>=${t.requestedAt})) and (${t.leaseUntil} is null or (isfinite(${t.leaseUntil}) and ${t.leaseUntil}>${t.requestedAt}))`,
+    ),
+  ],
+)
+
 export const schema = {
+  familyRenewalRequests,
   riderReviewAcceptances,
   familyOrders,
   componentEarlyExits,

@@ -15,13 +15,10 @@ import {
   FamilyOrderConflictError,
   OrderDependencyUnavailableError,
 } from './ports'
+import type { FamilyRenewalFamilySource } from './renewal-authority'
 
-/** Não promove resposta ausente, perfil estrangeiro ou leitura vencida a autoridade/cobertura. */
-export function gatewayFamilyAuthority(
-  gateway: GatewayClient,
-  clock: () => Date = () => new Date(),
-): FamilyAuthority {
-  const read = async (input: FamilyCommerceAuthorityRequest) => {
+function familyCommerceScopeReader(gateway: GatewayClient, clock: () => Date) {
+  return async (input: FamilyCommerceAuthorityRequest) => {
     const request = FamilyCommerceAuthorityRequestSchema.parse(input),
       startedAt = clock()
     const response = await gateway.postSigned('/auth/internal/family-commerce-authority', request)
@@ -66,6 +63,14 @@ export function gatewayFamilyAuthority(
       },
     }
   }
+}
+
+/** Não promove resposta ausente, perfil estrangeiro ou leitura vencida a autoridade/cobertura. */
+export function gatewayFamilyAuthority(
+  gateway: GatewayClient,
+  clock: () => Date = () => new Date(),
+): FamilyAuthority {
+  const read = familyCommerceScopeReader(gateway, clock)
   return {
     async buyerFamily(accountId, familyId) {
       const { result, assertCurrent, remainingMs } = await read({
@@ -118,6 +123,29 @@ export function gatewayFamilyAuthority(
       if (result.op !== 'course_credit_scope' || result.familyId !== familyId)
         throw new OrderDependencyUnavailableError('P1-02', 'Resposta dos adultos divergente.')
       return result.family?.adultAccountIds ?? null
+    },
+  }
+}
+
+/** The existing current billing scope also identifies the two notice recipients. */
+export function gatewayFamilyRenewalFamilySource(
+  gateway: GatewayClient,
+  clock: () => Date = () => new Date(),
+): FamilyRenewalFamilySource {
+  const read = familyCommerceScopeReader(gateway, clock)
+  return {
+    async capture(accountId, familyId) {
+      const proof = await read({ op: 'course_credit_scope', accountId, familyId })
+      if (proof.result.op !== 'course_credit_scope' || proof.result.familyId !== familyId)
+        throw new OrderDependencyUnavailableError('P1-02', 'Resposta familiar divergente.')
+      if (!proof.result.family)
+        throw new FamilyOrderConflictError('A conta não administra a cobrança desta família.')
+      return {
+        familyId,
+        adultAccountIds: proof.result.family.adultAccountIds,
+        assertCurrent: proof.assertCurrent,
+        remainingMs: proof.remainingMs,
+      }
     },
   }
 }
