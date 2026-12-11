@@ -39,15 +39,17 @@ import { pythonSdkDockerSandbox } from './fixtures/python-sdk-docker'
 assert.equal(process.env.GITHUB_ACTIONS, 'true', 'Heavy benchmark runs on GitHub only')
 const root = path.resolve(import.meta.dirname, '../../..')
 const missionMode = process.argv.includes('--verify-mission')
+const conceptMode = process.argv.includes('--concepts')
 const wrongMission = process.argv.includes('--wrong')
 const revokeMission = process.argv.includes('--revoke')
 const syntaxMission = process.argv.includes('--syntax')
 assert(missionMode || (!wrongMission && !revokeMission && !syntaxMission))
+assert(!conceptMode || missionMode, 'Concept qualification requires the canonical mission grader')
 assert([wrongMission, revokeMission, syntaxMission].filter(Boolean).length <= 1)
 const output = path.join(
   root,
   missionMode
-    ? `.cache/private-objective-mission/${syntaxMission ? 'syntax' : revokeMission ? 'revoked' : wrongMission ? 'wrong' : 'correct'}`
+    ? `.cache/private-objective-mission/${conceptMode ? 'concepts-' : ''}${syntaxMission ? 'syntax' : revokeMission ? 'revoked' : wrongMission ? 'wrong' : 'correct'}`
     : '.cache/private-namespace-benchmark',
 )
 const originalArtifact = process.env.SDK_CURATION_ORIGINAL_ARTIFACT
@@ -152,6 +154,54 @@ if (missionMode) {
       content: syntaxMission ? 'def juntar(x,y): return )\n' : 'def juntar(x,y): return x+y\n',
     },
     'requirements.txt': { kind: 'file', content: '' },
+  }
+}
+if (conceptMode) {
+  // The reference entrypoint is deliberately unexecutable. Compiler/SDK
+  // discovery must never run it or construct its project-owned Turtle.
+  model.tree['helper.py'] = {
+    kind: 'file',
+    content: [
+      'import turtle as arte',
+      't = arte.Turtle()',
+      'def braco(passos):',
+      '    t.forward(passos)',
+      '    t.circle(5)',
+      '    t.back(2)',
+      '    if passos >= 0:',
+      '        t.dot(5)',
+      '    else:',
+      '        t.dot(3)',
+      '    return passos + 1',
+      'for etapa in range(1):',
+      '    braco(5)',
+      '',
+    ].join('\n'),
+  }
+  project.tree['play.py'] = {
+    kind: 'file',
+    content: 'import calculo as caixa\nprint("STUDENT_EXECUTED_ONCE")\n',
+  }
+  project.tree['calculo.py'] = {
+    kind: 'file',
+    content: syntaxMission
+      ? 'def desenhar(x): return )\n'
+      : [
+          'import turtle as ferramentas',
+          'pena = ferramentas.Turtle()',
+          'def desenhar(distancia):',
+          `    pena.${wrongMission ? 'backward' : 'fd'}(distancia)`,
+          '    pena.circle(5)',
+          '    pena.backward(2)',
+          '    if distancia >= 0:',
+          '        pena.dot(5)',
+          '    else:',
+          '        pena.dot(3)',
+          '    return distancia + 1',
+          'for vez in range(1):',
+          '    desenhar(5)',
+          '',
+        ].join('\n'),
   }
 }
 const snapshot = await preparePythonExecutionSnapshot(project)
@@ -465,11 +515,16 @@ if (missionMode) {
       rule: {
         type: 'functionReturns',
         module: 'helper.py',
-        name: 'somar',
-        cases: [
-          { args: [1, 2], expected: 3 },
-          { args: [2, -2], expected: 0 },
-        ],
+        name: conceptMode ? 'braco' : 'somar',
+        cases: conceptMode
+          ? [
+              { args: [1], expected: 2 },
+              { args: [-2], expected: -1 },
+            ]
+          : [
+              { args: [1, 2], expected: 3 },
+              { args: [2, -2], expected: 0 },
+            ],
       },
     },
     {
@@ -488,6 +543,29 @@ if (missionMode) {
       },
     },
   ]
+  if (conceptMode) {
+    // Five method goals + loop + function cover the seven currently authored
+    // Turtle criteria; variable and conditional cover the remaining concept forms.
+    const rules = [
+      { type: 'callsFunction' as const, name: 't.forward' },
+      { type: 'callsFunction' as const, name: 't.circle' },
+      { type: 'callsFunction' as const, name: 't.back' },
+      { type: 'callsFunction' as const, name: 't.dot' },
+      { type: 'callsFunction' as const, name: 't.dot' },
+      { type: 'usesLoop' as const },
+      { type: 'definesFunction' as const, name: 'braco' },
+      { type: 'declaresVariable' as const, name: 't' },
+      { type: 'usesConditional' as const },
+    ]
+    for (const [index, rule] of rules.entries())
+      checks.push({
+        id: `concept-${index}`,
+        label: `Conceito ${index}`,
+        programmingLanguage: 'python',
+        profileId: release.profileId,
+        rule: { ...rule, file: 'helper.py' },
+      })
+  }
   let executionRetired = false,
     runtimeStopped = false
   const checker = new PythonProjectCheckerService({
@@ -500,6 +578,14 @@ if (missionMode) {
       assert.equal(submitted.revision, metadata.revision)
       assert(!JSON.stringify(options.mission).includes('expected'))
       assert(!JSON.stringify(options.mission).includes('somar'))
+      if (conceptMode) {
+        assert(!JSON.stringify(options.mission).includes('braco'))
+        assert.equal(
+          options.structure,
+          false,
+          'Native concepts must not request duplicate structural extraction',
+        )
+      }
       await options.authorize(submitted, options.signal)
       const owned = await pythonSdkDockerSandbox(path.join(output, 'execute'), image, 'mission')
       const executed = await runIsolatedPythonMissions({
@@ -548,8 +634,19 @@ if (missionMode) {
     })
     assert(!revokeMission && !syntaxMission, 'An invalid context returned a verdict')
     assert.equal(result.passed, !wrongMission)
-    assert.equal(result.results.find((item) => item.checkId === 'function')?.passed, !wrongMission)
+    assert.equal(
+      result.results.find((item) => item.checkId === 'function')?.passed,
+      conceptMode || !wrongMission,
+    )
     assert.equal(result.results.find((item) => item.checkId === 'output')?.passed, true)
+    if (conceptMode) {
+      const concepts = result.results.filter((item) => item.kind === 'structure')
+      assert.equal(concepts.length, 9)
+      assert.deepEqual(
+        concepts.map(({ passed }) => passed),
+        [!wrongMission, true, true, true, true, true, true, true, true],
+      )
+    }
   } catch (error) {
     if (!revokeMission && !syntaxMission) throw error
     if (syntaxMission) assert(error instanceof Error && error.message.includes('não compila'))
@@ -570,6 +667,7 @@ if (missionMode) {
     authority:
       'controlled QA source receipts/authorization and SDK HTTP; real CPython, SDK curation, Members namespace/grader and isolated mission runner',
     wrongMission,
+    concepts: conceptMode,
     revoked: revokeMission,
     syntax: syntaxMission,
     rejected,

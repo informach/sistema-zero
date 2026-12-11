@@ -97,6 +97,12 @@ jobs:
           bun --no-env-file packages/studio-runtime/tests/python-namespace-benchmark.ts --verify-mission --wrong
           bun --no-env-file packages/studio-runtime/tests/python-namespace-benchmark.ts --verify-mission --revoke
           bun --no-env-file packages/studio-runtime/tests/python-namespace-benchmark.ts --verify-mission --syntax
+      - name: Provar conceitos Turtle, nomes livres e recusas no grader e SDK reais
+        run: |
+          bun --no-env-file packages/studio-runtime/tests/python-namespace-benchmark.ts --verify-mission --concepts
+          bun --no-env-file packages/studio-runtime/tests/python-namespace-benchmark.ts --verify-mission --concepts --wrong
+          bun --no-env-file packages/studio-runtime/tests/python-namespace-benchmark.ts --verify-mission --concepts --revoke
+          bun --no-env-file packages/studio-runtime/tests/python-namespace-benchmark.ts --verify-mission --concepts --syntax
       - name: Provar análise de fontes e inspeção no compilador real
         run: |
           bun packages/studio-runtime/tests/python-source-analysis-smoke.ts
