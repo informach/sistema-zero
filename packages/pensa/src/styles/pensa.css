@@ -3510,6 +3510,17 @@
   font: 800 23px var(--pz-font-sans);
   pointer-events: none;
 }
+.pensa-planner .pz-board__node-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  margin: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  color: var(--pz-ink);
+  font: 800 23px var(--pz-font-sans);
+  line-height: 25px;
+}
 .pensa-planner .pz-board__node .pz-board__labels {
   font-size: 13px;
   fill: var(--pz-muted);
