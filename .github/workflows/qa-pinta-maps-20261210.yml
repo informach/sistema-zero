@@ -1,0 +1,50 @@
+name: QA temporário — mapas do Pinta na apresentação por faixa
+on:
+  push:
+    branches: ['qa/familia-staging-integracao-20261210']
+    paths:
+      - '.github/workflows/qa-pinta-maps-20261210.yml'
+      - 'packages/studio/e2e/pinta-map-options.ts'
+      - 'packages/studio/e2e/pinta-*-scenes.flow.ts'
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  actions: read
+jobs:
+  scenes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - name: Preparar fontes Ubuntu assinadas
+        run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - run: bun install --frozen-lockfile
+      - name: Instalar Chromium
+        working-directory: packages/studio
+        run: bunx playwright install --with-deps chromium
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts --no-audit --no-fund --prefix packages/studio-runtime/runtime
+      - uses: actions/download-artifact@v4
+        with:
+          name: multiplayer-kernel-1af5efdd7f81f2f21695f61e9b2799e3f15c1a99
+          run-id: 48681034778
+          github-token: ${{ github.token }}
+          path: .cache/multiplayer-sim
+      - name: Exigir que o kernel recebido corresponda às fontes atuais, ABI e hash fixado
+        run: bun --no-env-file scripts/multiplayer/qualified-kernel.ts
+      - name: Conferir todos os cenários e pixels em desktop e toque
+        working-directory: packages/studio
+        run: bun run test:e2e:pinta-scenes
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: pinta-maps-review-diagnostics
+          path: packages/studio/.cache/pinta-scenes-results
+          if-no-files-found: warn

@@ -4,7 +4,7 @@ import { resolve } from 'node:path'
 import { expect, type Page, test } from '@playwright/test'
 import { isObjectLayer, isTilesetKind, type TilemapAsset } from '../../pinta/src/core/project'
 import { importPintaJson } from '../../pinta/src/export/projectJson'
-import { expandPintaMapOptions } from './pinta-map-options'
+import { expandPintaMapOptions, expandPintaMapTools } from './pinta-map-options'
 
 const root = resolve(import.meta.dirname, '../../..')
 const fixture = resolve(root, '.tmp/pinta-resources-e2e/resources.pinta.json')
@@ -52,7 +52,7 @@ test('espalhar arte privada religa cada cópia e conserva recursos no cancelamen
     if (map?.kind !== 'tilemap') throw Error('Mapa esperado')
     return map
   }
-  await page.getByRole('button', { name: 'Mais ferramentas', exact: true }).click()
+  await expandPintaMapTools(page)
   const original = await saved()
   await page.getByRole('button', { name: 'Espalhar desenhos', exact: true }).click()
   await page.getByLabel('Tamanho do pincel (casas)', { exact: true }).selectOption('1')

@@ -2,7 +2,11 @@ import { execFileSync } from 'node:child_process'
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { expect, type Page, test } from '@playwright/test'
-import { expandPintaMapOptions, setPintaMapPanelsOpen } from './pinta-map-options'
+import {
+  expandPintaMapOptions,
+  expandPintaMapTools,
+  setPintaMapPanelsOpen,
+} from './pinta-map-options'
 
 const root = resolve(import.meta.dirname, '../../..'),
   directory = resolve(root, '.tmp/pinta-scatter-e2e')
@@ -57,7 +61,7 @@ test('espalhar pixel, vetor e conjunto: prévia determinística, cancelamento, h
   if (isMobile) await page.getByText('Peças, camadas e detalhes', { exact: true }).click()
   await expandPintaMapOptions(page)
   await page.getByRole('button', { name: 'Objetos', exact: true }).click()
-  await page.getByRole('button', { name: 'Mais ferramentas', exact: true }).click()
+  await expandPintaMapTools(page)
   async function source(name: string) {
     if (isMobile) await setPintaMapPanelsOpen(page, true)
     const card = page.getByRole('button', { name: `Pôr ${name} no mapa`, exact: true })
