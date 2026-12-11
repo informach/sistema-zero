@@ -13,7 +13,11 @@ import {
 import { galleryToPintaJson, importPintaJson } from '../../pinta/src/export/projectJson'
 import { exportPintaScene } from '../../pinta/src/export/scene'
 import { objectBounds } from '../../pinta/src/tiles/objectGeometry'
-import { expandPintaMapOptions, setPintaMapPanelsOpen } from './pinta-map-options'
+import {
+  expandPintaMapOptions,
+  expandPintaMapTools,
+  setPintaMapPanelsOpen,
+} from './pinta-map-options'
 
 const root = resolve(import.meta.dirname, '../../..'),
   directory = resolve(root, '.tmp/pinta-level-design-e2e')
@@ -190,7 +194,7 @@ test('autoria profissional: caminhos, áreas, porta, propriedades e grupo sobrev
     await field(COPY.tiles.objectName, name)
     await page.getByLabel(COPY.tiles.objectRole, { exact: true }).selectOption(value)
   }
-  await page.getByRole('button', { name: 'Mais ferramentas', exact: true }).click()
+  await expandPintaMapTools(page)
   await page.getByRole('button', { name: COPY.tiles.objectShapes.polyline, exact: true }).click()
   for (const [x, y] of [
     [16, 16],

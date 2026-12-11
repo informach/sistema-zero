@@ -270,251 +270,285 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     await connection?.close()
   })
 
-  beforeEach(async () => {
-    await connection.sql`truncate institutions.profile_merge_receipts, institutions.workshop_schedules, institutions.workshop_offerings, institutions.educator_delegations, institutions.class_sessions, institutions.assignment_messages, institutions.assignment_threads, institutions.assignment_instructions, institutions.assignment_students, institutions.class_enrollments, institutions.learner_registrations, institutions.import_batches, institutions.implantation_steps, institutions.charges, institutions.contract_modules, institutions.contracts, institutions.class_teachers, institutions.classes, institutions.school_years, institutions.identity_intents, institutions.enrollment_authorization_decisions, institutions.assignment_results, institutions.assignment_recipients, institutions.assignments, institutions.enrollments, institutions.staff_entries, institutions.invitations, institutions.institutions`
-    // E1: as duas são escolas (a clínica e a parceira saíram); só a grade.
-    const a = await staff.createInstitution({
-      kind: 'escola',
-      name: 'Escola A',
-      slug: 'escola-a',
-      contractModes: ['grade'],
-      document: null,
-      createdBy: ACTOR.id,
-    })
-    const b = await staff.createInstitution({
-      kind: 'escola',
-      name: 'Escola B',
-      slug: 'escola-b',
-      contractModes: ['grade'],
-      document: null,
-      createdBy: ACTOR.id,
-    })
-    if (!a || !b) throw new Error('seed')
-    A = a.id
-    B = b.id
-    await staff.recordStaffEntry(A, ACTOR, 'Entrada da equipe na escola A')
-    await staff.recordStaffEntry(B, ACTOR, 'Entrada da equipe na escola B')
-    const expiresAt = new Date(Date.now() + 14 * 86_400_000)
-    await new DrizzleTenantInstitutionRepository(connection.db, A).createInvitation({
-      email: 'prof@escola-a.com',
-      role: 'professor',
-      tokenHash: hash(),
-      invitedBy: ACTOR.id,
-      expiresAt,
-    })
-    await new DrizzleTenantInstitutionRepository(connection.db, B).createInvitation({
-      email: 'pro@clinica-b.com',
-      role: 'professor',
-      tokenHash: hash(),
-      invitedBy: ACTOR.id,
-      expiresAt,
-    })
-    // Lote 14: uma inscrição esperando o pagamento em cada uma, gravada pelo espaço dela, com a
-    // decisão da família (E1: sem o código; `code_id` fica nulo, como histórico).
-    const semear = async (institutionId: string, accountId: string, grade: 'ef4' | null) => {
-      const rows = await withInstitution(connection.db, institutionId, async (tx) => {
-        const inserted = await tx.execute<{ id: string }>(sql`
-          insert into institutions.enrollments (institution_id, account_id, child_name, child_birth_date,
-            child_ref, grade, authorization_version, authorization_text, authorized_at)
-          values (${institutionId}, ${accountId}, 'Criança Semente', '2017-04-10',
-            ${novoRef('Criança Semente', '2017-04-10')}, ${grade}, ${ENROLLMENT_AUTHORIZATION_VERSION},
-            'Texto da autorização.', now())
-          returning id`)
-        const id = inserted[0]?.id ?? ''
-        await tx.execute(sql`
-          insert into institutions.enrollment_authorization_decisions (institution_id, enrollment_id,
-            profile_id, actor_id, version, text, decided_at)
-          values (${institutionId}, ${id}, null, ${accountId}, ${ENROLLMENT_AUTHORIZATION_VERSION},
-            'Texto da autorização.', now())`)
-        return id
+  async function resetSeed(beforeCommit: () => void = () => {}) {
+    const prepared = await connection.db.transaction(async (seedTx) => {
+      const seedStaff = new DrizzleStaffInstitutionRepository(seedTx)
+      let A: string,
+        B: string,
+        inscricaoA: string,
+        inscricaoB: string,
+        tarefaA: string,
+        tarefaB: string
+      let semente: { A: Seed; B: Seed }
+      await seedTx.execute(
+        sql`truncate institutions.profile_merge_receipts, institutions.workshop_schedules, institutions.workshop_offerings, institutions.educator_delegations, institutions.class_sessions, institutions.assignment_messages, institutions.assignment_threads, institutions.assignment_instructions, institutions.assignment_students, institutions.class_enrollments, institutions.learner_registrations, institutions.import_batches, institutions.implantation_steps, institutions.charges, institutions.contract_modules, institutions.contracts, institutions.class_teachers, institutions.classes, institutions.school_years, institutions.identity_intents, institutions.enrollment_authorization_decisions, institutions.assignment_results, institutions.assignment_recipients, institutions.assignments, institutions.enrollments, institutions.staff_entries, institutions.invitations, institutions.institutions`,
+      )
+      // E1: as duas são escolas (a clínica e a parceira saíram); só a grade.
+      const a = await seedStaff.createInstitution({
+        kind: 'escola',
+        name: 'Escola A',
+        slug: 'escola-a',
+        contractModes: ['grade'],
+        document: null,
+        createdBy: ACTOR.id,
       })
-      return rows
-    }
-    inscricaoA = await semear(A, FAMILIA_A, 'ef4')
-    inscricaoB = await semear(B, FAMILIA_B, 'ef4')
-    await withStaff(connection.db, (tx) =>
-      tx.execute(sql`
-      insert into institutions.identity_intents (source_ref,institution_id,entity_kind,entity_id,subject_id,subject_kind,institution_kind,role,grade,version,state,payload)
-      values (${`enrollment:${inscricaoA}:${PERFIL_SEMENTE_A}`}, ${A}, 'enrollment', ${inscricaoA}, ${PERFIL_SEMENTE_A}, 'profile', 'escola', 'aluno', 'ef4', 1, 'ended', '{}'::jsonb),
-             (${`enrollment:${inscricaoB}:${PERFIL_SEMENTE_B}`}, ${B}, 'enrollment', ${inscricaoB}, ${PERFIL_SEMENTE_B}, 'profile', 'escola', 'aluno', 'ef4', 1, 'ended', '{}'::jsonb)`),
-    )
-    // Lote 18: uma tarefa passada em cada uma, com um destinatário (a inscrição semeada da própria
-    // instituição) e um resultado, gravados pela equipe.
-    const lessons = JSON.stringify([{ id: AULA, number: 1, title: 'Aula 1' }])
-    const tarefas = await withStaff(connection.db, (tx) =>
-      tx.execute<{ id: string; institution_id: string }>(sql`
-        insert into institutions.assignments (institution_id, kind, status, created_by, created_by_role,
-          lesson_set_id, lesson_set_title, course_id, course_title, lesson_ids, lessons,
-          plan_profile_id, starts_at, passed_at, accept_late, objective)
-        values (${A}, 'tarefa', 'ativa', ${ACTOR.id}, 'gestao', ${CONJUNTO}, 'Semente A', ${CURSO}, 'Curso',
-                array[${AULA}]::uuid[], ${lessons}::jsonb, null, now() - interval '1 day', now() - interval '1 day', true, null),
-               (${B}, 'tarefa', 'ativa', ${ACTOR.id}, 'professor', ${CONJUNTO}, 'Semente B', ${CURSO}, 'Curso',
-                array[${AULA}]::uuid[], ${lessons}::jsonb, null, now() - interval '1 day', now() - interval '1 day', true, null)
-        returning id, institution_id`),
-    )
-    tarefaA = tarefas.find((r) => r.institution_id === A)?.id ?? ''
-    tarefaB = tarefas.find((r) => r.institution_id === B)?.id ?? ''
-    await withStaff(connection.db, async (tx) => {
-      await tx.execute(sql`
-        insert into institutions.assignment_recipients (assignment_id, institution_id, profile_id, enrollment_id)
-        values (${tarefaA}, ${A}, ${PERFIL_SEMENTE_A}, ${inscricaoA}),
-               (${tarefaB}, ${B}, ${PERFIL_SEMENTE_B}, ${inscricaoB})`)
-      await tx.execute(sql`
-        insert into institutions.assignment_results (assignment_id, institution_id, profile_id, cutoff_at,
-          lessons_total, lessons_done, objectives_total, objectives_passed, quizzes_total, quizzes_passed,
-          verifications, lessons_done_at, did_lessons, done_before_start)
-        values (${tarefaA}, ${A}, ${PERFIL_SEMENTE_A}, now(), 1, 1, 0, 0, 0, 0, 0, now(), true, false),
-               (${tarefaB}, ${B}, ${PERFIL_SEMENTE_B}, now(), 1, 1, 0, 0, 0, 0, 0, now(), true, false)`)
-    })
-    // E2: em cada escola, um ano letivo, uma turma, quem dá aula, um contrato em vigor, a Biblioteca
-    // Escolar, uma cobrança e um passo da implantação, gravados pela equipe.
-    const escolaE2 = await withStaff(connection.db, async (tx) => {
-      const ids: Record<string, Seed> = {}
-      for (const [institutionId, user] of [
-        [A, PROF_SEMENTE_A],
-        [B, PROF_SEMENTE_B],
-      ] as const) {
-        const [ano] = await tx.execute<{ id: string }>(sql`
-          insert into institutions.school_years (institution_id, label, starts_on, ends_on, status)
-          values (${institutionId}, '2027', '2027-02-01', '2027-12-15', 'ativo') returning id`)
-        const [turma] = await tx.execute<{ id: string }>(sql`
-          insert into institutions.classes (institution_id, school_year_id, name, grade, shift, age_band)
-          values (${institutionId}, ${ano?.id}, '5º A', 'ef5', 'manha', 'construtor') returning id`)
-        await tx.execute(sql`
-          insert into institutions.class_teachers (class_id, institution_id, user_id)
-          values (${turma?.id}, ${institutionId}, ${user})`)
-        const [contrato] = await tx.execute<{ id: string }>(sql`
-          insert into institutions.contracts (institution_id, status, seats, max_teachers, price_bands,
-            implantation_cents, starts_on, created_by)
-          values (${institutionId}, 'ativo', 20, 4, ${JSON.stringify(SCHOOL_PRICE_BANDS)}::jsonb, 149000,
-            '2027-02-01', ${ACTOR.id}) returning id`)
-        await tx.execute(sql`
-          insert into institutions.contract_modules (contract_id, institution_id, module, all_classes)
-          values (${contrato?.id}, ${institutionId}, 'biblioteca_escolar', true)`)
-        const [cobranca] = await tx.execute<{ id: string }>(sql`
-          insert into institutions.charges (institution_id, contract_id, kind, month, seats, amount_cents,
-            due_on, pix_text, created_by)
-          values (${institutionId}, ${contrato?.id}, 'mensal', '2027-03', 20, 298000, '2027-03-10',
-            'PIX-SEMENTE', ${ACTOR.id}) returning id`)
-        const [passo] = await tx.execute<{ id: string }>(sql`
-          insert into institutions.implantation_steps (institution_id, contract_id, kind, title)
-          values (${institutionId}, ${contrato?.id}, 'passo', 'Criar as turmas') returning id`)
-        // E3: a planilha salva, o cadastro do aluno e a matrícula ativa na turma.
-        const [planilha] = await tx.execute<{ id: string }>(sql`
-          insert into institutions.import_batches (institution_id, school_year_id, status, file_name,
-            row_count, created_by, applied_at)
-          values (${institutionId}, ${ano?.id}, 'aplicada', 'alunos.csv', 1, ${ACTOR.id}, now())
-          returning id`)
-        const [cadastro] = await tx.execute<{ id: string }>(sql`
-          insert into institutions.learner_registrations (institution_id, stable_key, name_key,
-            full_name, birth_date, class_name, class_id, source_batch_id, status)
-          values (${institutionId}, 'nome:aluno semente|2016-03-14', 'nome:aluno semente|2016-03-14',
-            'Aluno Semente', '2016-03-14', '5º A', ${turma?.id}, ${planilha?.id}, 'matriculada')
-          returning id`)
-        const [matricula] = await tx.execute<{ id: string }>(sql`
-          insert into institutions.class_enrollments (institution_id, class_id, registration_id,
-            status, activated_at)
-          values (${institutionId}, ${turma?.id}, ${cadastro?.id}, 'ativa', now()) returning id`)
-        // E4: a atividade aberta da turma (a aula da Jornada presa à revisão), quem recebeu, a
-        // instrução, a conversa com um recado e a aula em sala aberta.
-        const [atividade] = await tx.execute<{ id: string }>(sql`
-          insert into institutions.assignments (institution_id, kind, status, created_by,
-            created_by_role, class_id, content_kind, content_ref_id, content_revision_id,
-            content_title, content_parent_id, content_parent_title, content_number, audience,
-            instruction_version, starts_at, passed_at)
-          values (${institutionId}, 'tarefa', 'ativa', ${user}, 'professor', ${turma?.id},
-            'jornada_aula', ${AULA}, ${REVISAO}, 'A luz do farol', ${CURSO}, 'A Chave do Farol', 3,
-            'turma', 1, now(), now()) returning id`)
-        await tx.execute(sql`
-          insert into institutions.assignment_instructions (assignment_id, institution_id, version,
-            body, created_by)
-          values (${atividade?.id}, ${institutionId}, 1, 'Teste o farol com e sem a chave.', ${user})`)
-        const [recebido] = await tx.execute<{ id: string }>(sql`
-          insert into institutions.assignment_students (assignment_id, institution_id,
-            class_enrollment_id, content_revision_id, instruction_version, added_by)
-          values (${atividade?.id}, ${institutionId}, ${matricula?.id}, ${REVISAO}, 1, ${user})
-          returning id`)
-        const [conversa] = await tx.execute<{ id: string }>(sql`
-          insert into institutions.assignment_threads (institution_id, assignment_id,
-            class_enrollment_id)
-          values (${institutionId}, ${atividade?.id}, ${matricula?.id}) returning id`)
-        const [recado] = await tx.execute<{ id: string }>(sql`
-          insert into institutions.assignment_messages (institution_id, thread_id, author_kind,
-            author_user_id, body)
-          values (${institutionId}, ${conversa?.id}, 'professor', ${user}, 'Boa pergunta!')
-          returning id`)
-        const [aula] = await tx.execute<{ id: string }>(sql`
-          insert into institutions.class_sessions (institution_id, class_id, opened_by, closes_at)
-          values (${institutionId}, ${turma?.id}, ${user}, now() + interval '50 minutes')
-          returning id`)
-        // Oficinas da escola E-2: a delegação de quem dá aula na turma.
-        const [delegacao] = await tx.execute<{ id: string }>(sql`
-          insert into institutions.educator_delegations (institution_id, user_id, label, actions,
-            all_classes, formats, starts_on, ends_on, created_by)
-          values (${institutionId}, ${user}, 'professor', '["conduct"]'::jsonb, true,
-            '["onsite"]'::jsonb, '2027-02-01', '2027-06-30', ${ACTOR.id})
-          returning id`)
-        // E-3: a oferta da escola (um curso publicado, o recorte das aulas).
-        const [oferta] = await tx.execute<{ id: string }>(sql`
-          insert into institutions.workshop_offerings (institution_id, course_id, course_title, format,
-            title, lessons, created_by, updated_by)
-          values (${institutionId}, ${CURSO}, 'Curso', 'onsite', 'Oficina semente',
-            ${JSON.stringify([{ id: AULA, title: 'Aula' }])}::jsonb, ${user}, ${user})
-          returning id`)
-        // E-4: a agenda da oferta na turma, com quem dá aula conduzindo.
-        const [agenda] = await tx.execute<{ id: string }>(sql`
-          insert into institutions.workshop_schedules (institution_id, offering_id, offering_version,
-            offering_title, format, class_id, conductor_user_ids, encounters, starts_at, ends_at,
-            created_by)
-          values (${institutionId}, ${oferta?.id}, 1, 'Oficina semente', 'onsite', ${turma?.id},
-            ${JSON.stringify([user])}::jsonb,
-            ${JSON.stringify([{ lessonId: AULA, startsAt: '2027-03-10T16:00:00.000Z', endsAt: '2027-03-10T17:00:00.000Z' }])}::jsonb,
-            '2027-03-10T16:00:00.000Z', '2027-03-10T17:00:00.000Z', ${user})
-          returning id`)
-        if (
-          !ano ||
-          !atividade ||
-          !aula ||
-          !cadastro ||
-          !cobranca ||
-          !contrato ||
-          !conversa ||
-          !delegacao ||
-          !oferta ||
-          !agenda ||
-          !matricula ||
-          !passo ||
-          !planilha ||
-          !recado ||
-          !recebido ||
-          !turma
-        )
-          throw new Error('A semente escolar precisa estar completa.')
-        ids[institutionId] = {
-          ano: ano.id,
-          turma: turma.id,
-          contrato: contrato.id,
-          cobranca: cobranca.id,
-          passo: passo.id,
-          planilha: planilha.id,
-          cadastro: cadastro.id,
-          matricula: matricula.id,
-          atividade: atividade.id,
-          recebido: recebido.id,
-          conversa: conversa.id,
-          delegacao: delegacao.id,
-          oferta: oferta.id,
-          agenda: agenda.id,
-          recado: recado.id,
-          aula: aula.id,
-        }
+      const b = await seedStaff.createInstitution({
+        kind: 'escola',
+        name: 'Escola B',
+        slug: 'escola-b',
+        contractModes: ['grade'],
+        document: null,
+        createdBy: ACTOR.id,
+      })
+      if (!a || !b) throw new Error('seed')
+      A = a.id
+      B = b.id
+      await seedStaff.recordStaffEntry(A, ACTOR, 'Entrada da equipe na escola A')
+      await seedStaff.recordStaffEntry(B, ACTOR, 'Entrada da equipe na escola B')
+      const expiresAt = new Date(Date.now() + 14 * 86_400_000)
+      await new DrizzleTenantInstitutionRepository(seedTx, A).createInvitation({
+        email: 'prof@escola-a.com',
+        role: 'professor',
+        tokenHash: hash(),
+        invitedBy: ACTOR.id,
+        expiresAt,
+      })
+      await new DrizzleTenantInstitutionRepository(seedTx, B).createInvitation({
+        email: 'pro@clinica-b.com',
+        role: 'professor',
+        tokenHash: hash(),
+        invitedBy: ACTOR.id,
+        expiresAt,
+      })
+      // Lote 14: uma inscrição esperando o pagamento em cada uma, gravada pelo espaço dela, com a
+      // decisão da família (E1: sem o código; `code_id` fica nulo, como histórico).
+      const semear = async (institutionId: string, accountId: string, grade: 'ef4' | null) => {
+        const rows = await withInstitution(seedTx, institutionId, async (tx) => {
+          const inserted = await tx.execute<{ id: string }>(sql`
+            insert into institutions.enrollments (institution_id, account_id, child_name, child_birth_date,
+              child_ref, grade, authorization_version, authorization_text, authorized_at)
+            values (${institutionId}, ${accountId}, 'Criança Semente', '2017-04-10',
+              ${novoRef('Criança Semente', '2017-04-10')}, ${grade}, ${ENROLLMENT_AUTHORIZATION_VERSION},
+              'Texto da autorização.', now())
+            returning id`)
+          const id = inserted[0]?.id ?? ''
+          await tx.execute(sql`
+            insert into institutions.enrollment_authorization_decisions (institution_id, enrollment_id,
+              profile_id, actor_id, version, text, decided_at)
+            values (${institutionId}, ${id}, null, ${accountId}, ${ENROLLMENT_AUTHORIZATION_VERSION},
+              'Texto da autorização.', now())`)
+          return id
+        })
+        return rows
       }
-      return ids
+      inscricaoA = await semear(A, FAMILIA_A, 'ef4')
+      inscricaoB = await semear(B, FAMILIA_B, 'ef4')
+      await withStaff(seedTx, (tx) =>
+        tx.execute(sql`
+        insert into institutions.identity_intents (source_ref,institution_id,entity_kind,entity_id,subject_id,subject_kind,institution_kind,role,grade,version,state,payload)
+        values (${`enrollment:${inscricaoA}:${PERFIL_SEMENTE_A}`}, ${A}, 'enrollment', ${inscricaoA}, ${PERFIL_SEMENTE_A}, 'profile', 'escola', 'aluno', 'ef4', 1, 'ended', '{}'::jsonb),
+               (${`enrollment:${inscricaoB}:${PERFIL_SEMENTE_B}`}, ${B}, 'enrollment', ${inscricaoB}, ${PERFIL_SEMENTE_B}, 'profile', 'escola', 'aluno', 'ef4', 1, 'ended', '{}'::jsonb)`),
+      )
+      // Lote 18: uma tarefa passada em cada uma, com um destinatário (a inscrição semeada da própria
+      // instituição) e um resultado, gravados pela equipe.
+      const lessons = JSON.stringify([{ id: AULA, number: 1, title: 'Aula 1' }])
+      const tarefas = await withStaff(seedTx, (tx) =>
+        tx.execute<{ id: string; institution_id: string }>(sql`
+          insert into institutions.assignments (institution_id, kind, status, created_by, created_by_role,
+            lesson_set_id, lesson_set_title, course_id, course_title, lesson_ids, lessons,
+            plan_profile_id, starts_at, passed_at, accept_late, objective)
+          values (${A}, 'tarefa', 'ativa', ${ACTOR.id}, 'gestao', ${CONJUNTO}, 'Semente A', ${CURSO}, 'Curso',
+                  array[${AULA}]::uuid[], ${lessons}::jsonb, null, now() - interval '1 day', now() - interval '1 day', true, null),
+                 (${B}, 'tarefa', 'ativa', ${ACTOR.id}, 'professor', ${CONJUNTO}, 'Semente B', ${CURSO}, 'Curso',
+                  array[${AULA}]::uuid[], ${lessons}::jsonb, null, now() - interval '1 day', now() - interval '1 day', true, null)
+          returning id, institution_id`),
+      )
+      tarefaA = tarefas.find((r) => r.institution_id === A)?.id ?? ''
+      tarefaB = tarefas.find((r) => r.institution_id === B)?.id ?? ''
+      await withStaff(seedTx, async (tx) => {
+        await tx.execute(sql`
+          insert into institutions.assignment_recipients (assignment_id, institution_id, profile_id, enrollment_id)
+          values (${tarefaA}, ${A}, ${PERFIL_SEMENTE_A}, ${inscricaoA}),
+                 (${tarefaB}, ${B}, ${PERFIL_SEMENTE_B}, ${inscricaoB})`)
+        await tx.execute(sql`
+          insert into institutions.assignment_results (assignment_id, institution_id, profile_id, cutoff_at,
+            lessons_total, lessons_done, objectives_total, objectives_passed, quizzes_total, quizzes_passed,
+            verifications, lessons_done_at, did_lessons, done_before_start)
+          values (${tarefaA}, ${A}, ${PERFIL_SEMENTE_A}, now(), 1, 1, 0, 0, 0, 0, 0, now(), true, false),
+                 (${tarefaB}, ${B}, ${PERFIL_SEMENTE_B}, now(), 1, 1, 0, 0, 0, 0, 0, now(), true, false)`)
+      })
+      // E2: em cada escola, um ano letivo, uma turma, quem dá aula, um contrato em vigor, a Biblioteca
+      // Escolar, uma cobrança e um passo da implantação, gravados pela equipe.
+      const escolaE2 = await withStaff(seedTx, async (tx) => {
+        const ids: Record<string, Seed> = {}
+        for (const [institutionId, user] of [
+          [A, PROF_SEMENTE_A],
+          [B, PROF_SEMENTE_B],
+        ] as const) {
+          const [ano] = await tx.execute<{ id: string }>(sql`
+            insert into institutions.school_years (institution_id, label, starts_on, ends_on, status)
+            values (${institutionId}, '2027', '2027-02-01', '2027-12-15', 'ativo') returning id`)
+          const [turma] = await tx.execute<{ id: string }>(sql`
+            insert into institutions.classes (institution_id, school_year_id, name, grade, shift, age_band)
+            values (${institutionId}, ${ano?.id}, '5º A', 'ef5', 'manha', 'construtor') returning id`)
+          await tx.execute(sql`
+            insert into institutions.class_teachers (class_id, institution_id, user_id)
+            values (${turma?.id}, ${institutionId}, ${user})`)
+          const [contrato] = await tx.execute<{ id: string }>(sql`
+            insert into institutions.contracts (institution_id, status, seats, max_teachers, price_bands,
+              implantation_cents, starts_on, created_by)
+            values (${institutionId}, 'ativo', 20, 4, ${JSON.stringify(SCHOOL_PRICE_BANDS)}::jsonb, 149000,
+              '2027-02-01', ${ACTOR.id}) returning id`)
+          await tx.execute(sql`
+            insert into institutions.contract_modules (contract_id, institution_id, module, all_classes)
+            values (${contrato?.id}, ${institutionId}, 'biblioteca_escolar', true)`)
+          const [cobranca] = await tx.execute<{ id: string }>(sql`
+            insert into institutions.charges (institution_id, contract_id, kind, month, seats, amount_cents,
+              due_on, pix_text, created_by)
+            values (${institutionId}, ${contrato?.id}, 'mensal', '2027-03', 20, 298000, '2027-03-10',
+              'PIX-SEMENTE', ${ACTOR.id}) returning id`)
+          const [passo] = await tx.execute<{ id: string }>(sql`
+            insert into institutions.implantation_steps (institution_id, contract_id, kind, title)
+            values (${institutionId}, ${contrato?.id}, 'passo', 'Criar as turmas') returning id`)
+          // E3: a planilha salva, o cadastro do aluno e a matrícula ativa na turma.
+          const [planilha] = await tx.execute<{ id: string }>(sql`
+            insert into institutions.import_batches (institution_id, school_year_id, status, file_name,
+              row_count, created_by, applied_at)
+            values (${institutionId}, ${ano?.id}, 'aplicada', 'alunos.csv', 1, ${ACTOR.id}, now())
+            returning id`)
+          const [cadastro] = await tx.execute<{ id: string }>(sql`
+            insert into institutions.learner_registrations (institution_id, stable_key, name_key,
+              full_name, birth_date, class_name, class_id, source_batch_id, status)
+            values (${institutionId}, 'nome:aluno semente|2016-03-14', 'nome:aluno semente|2016-03-14',
+              'Aluno Semente', '2016-03-14', '5º A', ${turma?.id}, ${planilha?.id}, 'matriculada')
+            returning id`)
+          const [matricula] = await tx.execute<{ id: string }>(sql`
+            insert into institutions.class_enrollments (institution_id, class_id, registration_id,
+              status, activated_at)
+            values (${institutionId}, ${turma?.id}, ${cadastro?.id}, 'ativa', now()) returning id`)
+          // E4: a atividade aberta da turma (a aula da Jornada presa à revisão), quem recebeu, a
+          // instrução, a conversa com um recado e a aula em sala aberta.
+          const [atividade] = await tx.execute<{ id: string }>(sql`
+            insert into institutions.assignments (institution_id, kind, status, created_by,
+              created_by_role, class_id, content_kind, content_ref_id, content_revision_id,
+              content_title, content_parent_id, content_parent_title, content_number, audience,
+              instruction_version, starts_at, passed_at)
+            values (${institutionId}, 'tarefa', 'ativa', ${user}, 'professor', ${turma?.id},
+              'jornada_aula', ${AULA}, ${REVISAO}, 'A luz do farol', ${CURSO}, 'A Chave do Farol', 3,
+              'turma', 1, now(), now()) returning id`)
+          await tx.execute(sql`
+            insert into institutions.assignment_instructions (assignment_id, institution_id, version,
+              body, created_by)
+            values (${atividade?.id}, ${institutionId}, 1, 'Teste o farol com e sem a chave.', ${user})`)
+          const [recebido] = await tx.execute<{ id: string }>(sql`
+            insert into institutions.assignment_students (assignment_id, institution_id,
+              class_enrollment_id, content_revision_id, instruction_version, added_by)
+            values (${atividade?.id}, ${institutionId}, ${matricula?.id}, ${REVISAO}, 1, ${user})
+            returning id`)
+          const [conversa] = await tx.execute<{ id: string }>(sql`
+            insert into institutions.assignment_threads (institution_id, assignment_id,
+              class_enrollment_id)
+            values (${institutionId}, ${atividade?.id}, ${matricula?.id}) returning id`)
+          const [recado] = await tx.execute<{ id: string }>(sql`
+            insert into institutions.assignment_messages (institution_id, thread_id, author_kind,
+              author_user_id, body)
+            values (${institutionId}, ${conversa?.id}, 'professor', ${user}, 'Boa pergunta!')
+            returning id`)
+          const [aula] = await tx.execute<{ id: string }>(sql`
+            insert into institutions.class_sessions (institution_id, class_id, opened_by, closes_at)
+            values (${institutionId}, ${turma?.id}, ${user}, now() + interval '50 minutes')
+            returning id`)
+          // Oficinas da escola E-2: a delegação de quem dá aula na turma.
+          const [delegacao] = await tx.execute<{ id: string }>(sql`
+            insert into institutions.educator_delegations (institution_id, user_id, label, actions,
+              all_classes, formats, starts_on, ends_on, created_by)
+            values (${institutionId}, ${user}, 'professor', '["conduct"]'::jsonb, true,
+              '["onsite"]'::jsonb, '2027-02-01', '2027-06-30', ${ACTOR.id})
+            returning id`)
+          // E-3: a oferta da escola (um curso publicado, o recorte das aulas).
+          const [oferta] = await tx.execute<{ id: string }>(sql`
+            insert into institutions.workshop_offerings (institution_id, course_id, course_title, format,
+              title, lessons, created_by, updated_by)
+            values (${institutionId}, ${CURSO}, 'Curso', 'onsite', 'Oficina semente',
+              ${JSON.stringify([{ id: AULA, title: 'Aula' }])}::jsonb, ${user}, ${user})
+            returning id`)
+          // E-4: a agenda da oferta na turma, com quem dá aula conduzindo.
+          const [agenda] = await tx.execute<{ id: string }>(sql`
+            insert into institutions.workshop_schedules (institution_id, offering_id, offering_version,
+              offering_title, format, class_id, conductor_user_ids, encounters, starts_at, ends_at,
+              created_by)
+            values (${institutionId}, ${oferta?.id}, 1, 'Oficina semente', 'onsite', ${turma?.id},
+              ${JSON.stringify([user])}::jsonb,
+              ${JSON.stringify([{ lessonId: AULA, startsAt: '2027-03-10T16:00:00.000Z', endsAt: '2027-03-10T17:00:00.000Z' }])}::jsonb,
+              '2027-03-10T16:00:00.000Z', '2027-03-10T17:00:00.000Z', ${user})
+            returning id`)
+          if (
+            !ano ||
+            !atividade ||
+            !aula ||
+            !cadastro ||
+            !cobranca ||
+            !contrato ||
+            !conversa ||
+            !delegacao ||
+            !oferta ||
+            !agenda ||
+            !matricula ||
+            !passo ||
+            !planilha ||
+            !recado ||
+            !recebido ||
+            !turma
+          )
+            throw new Error('A semente escolar precisa estar completa.')
+          ids[institutionId] = {
+            ano: ano.id,
+            turma: turma.id,
+            contrato: contrato.id,
+            cobranca: cobranca.id,
+            passo: passo.id,
+            planilha: planilha.id,
+            cadastro: cadastro.id,
+            matricula: matricula.id,
+            atividade: atividade.id,
+            recebido: recebido.id,
+            conversa: conversa.id,
+            delegacao: delegacao.id,
+            oferta: oferta.id,
+            agenda: agenda.id,
+            recado: recado.id,
+            aula: aula.id,
+          }
+        }
+        return ids
+      })
+      const seedA = escolaE2[A],
+        seedB = escolaE2[B]
+      if (!seedA || !seedB) throw new Error('As duas escolas precisam de sementes completas.')
+      semente = { A: seedA, B: seedB }
+      beforeCommit()
+      return { A, B, inscricaoA, inscricaoB, tarefaA, tarefaB, semente }
     })
-    const seedA = escolaE2[A],
-      seedB = escolaE2[B]
-    if (!seedA || !seedB) throw new Error('As duas escolas precisam de sementes completas.')
-    semente = { A: seedA, B: seedB }
+    ;({ A, B, inscricaoA, inscricaoB, tarefaA, tarefaB, semente } = prepared)
+  }
+
+  // A preparação de dois espaços completos tem orçamento próprio; casos conservam seus prazos.
+  beforeEach(() => resetSeed(), 30_000)
+
+  test('semente abortada conserva os dados e referências da preparação anterior', async () => {
+    const previous = { A, B }
+    const cause = new Error('preparação sintética interrompida')
+    expect(
+      await erroDe(() =>
+        resetSeed(() => {
+          throw cause
+        }),
+      ),
+    ).toBe(cause)
+    const rows = await connection.sql<{ id: string }[]>`
+      select id from institutions.institutions where id in (${previous.A}, ${previous.B})`
+    expect(rows.map((row) => row.id).sort()).toEqual([previous.A, previous.B].sort())
+    expect({ A, B }).toEqual(previous)
   })
 
   test('toda tabela do schema tem FORCE ROW LEVEL SECURITY e as duas políticas', async () => {

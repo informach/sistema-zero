@@ -14,7 +14,6 @@ export async function LearningDocument({
   if (parent?.carrier !== 'regular') return children
   return (
     <>
-      <meta name="sz-session" content={parent.sessionId} />
       <DocumentSessionBoundary
         checkUrl="/api/familia/sessao"
         storageKey="sz:familia:session-change"

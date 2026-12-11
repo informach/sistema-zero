@@ -399,3 +399,35 @@ A comparação de desempenho após integração passou nos três apps:4867780714
 F35 GREEN:6daaf3/48679963854/job149627890089 passou o mesmo caso SQL físico2117ms. Focais acumulados27/123 de Core/coortes/orçamento passaram. Workflows temporários do relógio e da medição retirados após colher os artefatos. Prova e limites em docs/qa/familia-ranking-prazo-20261210.md; a árvore consolidada ainda exige qualificação completa antes da publicação.
 
 Integração adicional PR340/47772c189a:57arquivos apósa61, sem conflito; código de celebração por curso, vocabulário leve e correções Pensa preservados. Focais136/560 passaram. Cobertura incremental separada em familia-integracao-ferramentas-2026-12-10.md. Cancelado por nós somente o CI próprio655ff6/48675971688, sem falhas na última leitura, depois de conferir o novo CI66c38e/48680465260 no SHA exato; cancelamento não é aprovação. Nenhum CI/deploy da outra frente foi cancelado. O66c38e foi iniciado antes do novo avanço477 e não qualifica sozinho a combinação atual.
+
+### F36 — preparação institucional podia deixar dados parciais entre casos (em qualificação)
+
+SQL66c38e/48680469145/Institutions149629679006:74casos passaram; um beforeEach ultrapassou5s e continuou gravando. O próximo preparo recebeu seed ausente e a instrução antiga continuou como erro fora dos casos. Não foi negativa RLS inesperada. Reprodução mínima66fa37/48682401841/job149636365993: interromper a preparação depois das inserções apagou as duas escolas anteriores; caso falhou692ms com conjunto recebido vazio. Preparação agora em uma transação, com os mesmos repositórios/papéis reais por savepoints; IDs só são publicados após commit. Falha reverte TRUNCATE e todas as inserções. O preparo de duas escolas completas tem orçamento próprio30s; os prazos/asserções dos casos e políticas de produção permanecem iguais. SQL completo institucional e tipos posteriores ainda necessários.
+
+### F37 — teste de estudo normal declarava o consumidor do Admin (em qualificação)
+
+SQL1af5ef/48681039377/Auth149631647827:686casos DB passaram; proposta60/61, falhou só o novo caso de equipe no Família. O corpo retornou content_preview porque a própria fixture enviou x-consumer-id=admin-bff. Reprodução mínima66fa37/48682401841/job149636366612 confirmou a mesma falha59ms. A fixture passa a enviar member-shell como o BFF real; o trecho de prévia continua explicitamente admin-bff. Não alterar a autorização produtiva para satisfazer a fixture. GREEN da coleção e estudo real ainda necessário.
+
+F36/F37 GREEN4e155b/48682939134:Institutions149638230293 passou77casos/22,84s e tipos; Auth149638230759 passou os10casos do arquivo/16,21s. Regressões de rollback e origem real aprovadas. Workflow temporário retirado após coleta. Prova em docs/qa/familia-fixtures-20261210.md.
+
+### F38 — referências de runtime flutuantes trocavam a base do mesmo código (em qualificação)
+
+Sondas SSH readonly guardadas observaram os12serviços Bun flutuantes em1.4.5, enquanto Auth/Members preservam suas bases1.4.4 fixadas. Família/Kids/Escola responderamNode22.24.0; todos no SHAa61e0cc88e. Fixados os19Dockerfiles flutuantes pelas versões observadas e digests do índice oficial verificados contra SHA256 dos bytes. Sem alteração dos runtimes específicos previamente fixados. Smoke remoto dos digests/instruções, CI acumulado e publicação ainda necessários; não há deploy desta correção por enquanto. Recibos/limites em docs/qa/familia-imagens-staging-20261210.md.
+
+O deploy oficiala61/48669828649/tentativa2 terminou SUCCESS, job149616481331. A primeira falha SSH foi recuperada pela retomada da outra frente; não alegar mudança de código para corrigir transporte sem evidência da causa. A nova staging47772c está integrada na revisão e tem seu próprio CI/deploy. Produção continua somente leitura.
+
+F38 GREEN99ad2c/48685574133/job149647306785:as duas imagens executaram as versões esperadas e os19Dockerfiles passaram no check sem avisos. O primeiro smoke394c6d/48684818796 recusou o nome do booleano de exigência do portão; renomeado para PARENT_GATE_REQUIRED, preservando o segredo separado e sua exigência. Quatro testes/14asserções do launcher passaram. Não houve supressão de regra Docker. Workflow temporário retirado após prova; build/deploy da árvore consolidada ainda necessário.
+
+### F39 — cenários Pinta pressupunham controles fechados para todas as faixas (em qualificação)
+
+CI1af5ef/48681034778/149633653177 apresentou18falhas: nas faixas com mapa já completo não há botão Mais opções do mapa; três fluxos também tentavam abrir ferramentas já expandidas. Artefatos DOM/traces confirmaram a grade e checkbox avançado presentes e a barra Recolher ferramentas expandida. Helper agora confere o estado real e uma opção avançada; expansão da barra é idempotente. Asserções de pixels/persistência, prazos e ausência de retries mantidos. Prova completa desktop/toque48685871885/b5e405a em andamento; detalhes em docs/qa/familia-pinta-cenarios-20261210.md.
+
+O painel Cloudflare foi reaberto, mas voltou ao login; solicitada autenticação da aba, sem coleta de credenciais. A conferência anterior da zona não se torna leitura fresca por essa tentativa. A sessão Família também continua pendente de entrada do usuário. A revisão geral, F08 e governança F17 seguem abertas.
+
+F39 GREENb5e405/48685871885/job149648345486:60cenários passaram2,6min em desktop/toque, zero retries; pixels, histórico, importação, cancelamento, reabertura e pacote Phaser foram preservados. Verificador oficial confirmou kernel/ABI/fontes atuais antes dos casos. Workflow temporário retirado após prova. O CI completo1af5ef/48681034778 terminou reprovado exclusivamente por ci-banco/F37 e chromium1/F39, com o agregadorci acompanhando a negativa; não é qualificação da árvore final. Nova rodada consolidada necessária antes da promoção.
+
+### F40 — Início sem a sessão documental exigida pelos resumos dos filhos (em qualificação)
+
+Navegação autenticada real: quatro leituras de uso/limites retornaram409. A meta da sessão existia apenas em layouts internos. Publicação centralizada no layout autenticado, com a régua parental existente e sem leitura remota extra; quatro publicações repetidas retiradas. Reprodução pelo layout/cartão/transporte reais falhou antes e passou depois. A troca de sessão continua recusada409; suporte e sessão sem sid não recebem prova. Sete testes focais externos aprovados, incluindo três casos no subprocesso. CI acumulado, deploy e reconferência autenticada ainda necessários. Recibo: docs/qa/familia-documento-inicio-20261210.md.
+
+O usuário confirmou que entrará na conta de teste. Aba Família foi trazida à frente; não navegar nem atualizar durante a digitação. A resposta não significa que a sessão já está autenticada.

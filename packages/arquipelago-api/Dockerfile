@@ -2,7 +2,7 @@
 # IMPORTANTE: o contexto de build é a RAIZ do monorepo (não esta pasta), pois o
 # Bun precisa do workspace inteiro para instalar as dependências (inclui
 # @sistemazero/core).
-FROM oven/bun:1
+FROM oven/bun:1.4.5@sha256:3aa040e5445efa09d75bb428a64ba50db13e2b3ac9b6b0c7f145615f62b2ee18
 
 WORKDIR /app
 ENV NODE_ENV=production

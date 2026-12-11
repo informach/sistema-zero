@@ -163,12 +163,7 @@ async function FamilyMuralPage() {
   const state = readFamilyShowcase(response)
   return (
     <>
-      {regular ? (
-        <>
-          <meta name="sz-session" content={regular.sessionId} />
-          <FamilyMuralSessionBoundary />
-        </>
-      ) : null}
+      {regular ? <FamilyMuralSessionBoundary /> : null}
       <PageBand
         kicker="Mural dos Criadores"
         title="Comunidade"
