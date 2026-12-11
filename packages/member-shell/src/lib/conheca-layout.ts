@@ -80,6 +80,8 @@ export function conhecaCardLayout(
               chosen.y + chosen.h - h,
             ),
     width: w,
-    maxHeight: chosen.h,
+    // A altura renderizada nunca pode exceder a usada para posicionar: a fonte/largura pode
+    // mudar antes de o ResizeObserver informar a nova altura natural do conteúdo.
+    maxHeight: h,
   }
 }

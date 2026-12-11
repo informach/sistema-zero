@@ -34,7 +34,7 @@ import {
   Volume2,
   X,
 } from 'lucide-react'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import {
   EXPANDED_ACTIVITY,
@@ -143,17 +143,6 @@ export function ConhecaTour({
     observer.observe(element)
     return () => observer.disconnect()
   }, [])
-  useEffect(() => {
-    const resize = () =>
-      setViewport((current) =>
-        current.width === window.innerWidth && current.height === window.innerHeight
-          ? current
-          : { width: window.innerWidth, height: window.innerHeight },
-      )
-    window.addEventListener('resize', resize)
-    return () => window.removeEventListener('resize', resize)
-  }, [])
-
   const passo = indice >= 0 ? roteiro.passos[indice] : undefined
   const alvoAtual: ConhecaAlvo | 'proxima' | null =
     fase === 'fim'
@@ -199,7 +188,7 @@ export function ConhecaTour({
   }, [fase])
 
   // Mede o controle e o lugar de desenhar a cada quadro (o player muda de layout ao ampliar).
-  useEffect(() => {
+  useLayoutEffect(() => {
     let quadro = 0
     let el: HTMLElement | null = null
     let ultimaBusca = 0
@@ -215,8 +204,23 @@ export function ConhecaTour({
       setCaixa((atual) => (mesmaCaixa(atual, nova) ? atual : nova))
       quadro = window.requestAnimationFrame(medir)
     }
+    const resize = () => {
+      setViewport((current) =>
+        current.width === window.innerWidth && current.height === window.innerHeight
+          ? current
+          : { width: window.innerWidth, height: window.innerHeight },
+      )
+      // O alvo acompanha o mesmo resize da janela, antes de um desenho com a posição antiga.
+      window.cancelAnimationFrame(quadro)
+      el = null
+      medir(performance.now())
+    }
     medir(performance.now())
-    return () => window.cancelAnimationFrame(quadro)
+    window.addEventListener('resize', resize)
+    return () => {
+      window.cancelAnimationFrame(quadro)
+      window.removeEventListener('resize', resize)
+    }
   }, [alvoAtual])
 
   // O foco vai para o controle que brilha (teclado e leitor de tela chegam direto nele).
