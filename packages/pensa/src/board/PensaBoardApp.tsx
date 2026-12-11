@@ -22,6 +22,7 @@ import {
 import { ScreenHeader } from '../components/screens/ScreenHeader'
 import type { PensaHostAdapter } from '../core/types'
 import { BoardCanvas } from './BoardCanvas'
+import { construtorStarterBoard } from './construtorStarterBoard'
 import { exploradorStarterBoard } from './exploradorStarterBoard'
 import { faiscaStarterBoard } from './faiscaStarterBoard'
 import { NodeEditor } from './NodeEditor'
@@ -441,7 +442,9 @@ function BoardWorkspace({
                     ? faiscaStarterBoard()
                     : presentation.band === 'explorador'
                       ? exploradorStarterBoard()
-                      : undefined,
+                      : presentation.band === 'construtor'
+                        ? construtorStarterBoard()
+                        : undefined,
                 )
               }
             >
