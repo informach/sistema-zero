@@ -175,7 +175,10 @@ import {
   type DbConnection,
 } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleDesktopSessionRepository } from '../../src/infrastructure/persistence/drizzle/desktop-session.repository'
-import { DrizzleFamilyRepository } from '../../src/infrastructure/persistence/drizzle/family.repository'
+import {
+  DrizzleFamilyRepository,
+  readGuardianAuthority,
+} from '../../src/infrastructure/persistence/drizzle/family.repository'
 import { DrizzleFamilyIdentityBackfillRepository } from '../../src/infrastructure/persistence/drizzle/family-identity-backfill.repository'
 import { DrizzleGuardianAuthorizationRepository } from '../../src/infrastructure/persistence/drizzle/guardian-authorization.repository'
 import { DrizzleGuardianInvitationRepository } from '../../src/infrastructure/persistence/drizzle/guardian-invitation.repository'
@@ -8582,6 +8585,25 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
         false,
       ),
     ).toBeNull()
+  })
+
+  test('cadeia nominal: a validade da resposta termina no primeiro vencimento da origem', async () => {
+    const f = await invitationChainFixture(),
+      until = new Date(now.getTime() + 500)
+    await current()
+      .db.update(guardianAuthorities)
+      .set({ expiresAt: until })
+      .where(eq(guardianAuthorities.id, f.rootAuthorityId))
+    const answer = await readGuardianAuthority(
+      current().db,
+      f.successorId,
+      f.profileId,
+      'read_progress',
+      now,
+      false,
+    )
+    expect(answer?.guardian.userId).toBe(f.successorId)
+    expect(answer?.validUntil).toEqual(until)
   })
 
   test('cadeia nominal: permissão fora do aceite é recusada sem alterar a prova', async () => {
