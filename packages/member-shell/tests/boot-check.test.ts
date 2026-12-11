@@ -7,6 +7,10 @@ const script = fileURLToPath(new URL('../scripts/boot-check.mjs', import.meta.ur
 
 /** Sobe o launcher como o CMD da imagem, sem nenhuma env do app: a validação recusa e sai. */
 function boot(...args: string[]) {
+  return bootWithEnv({}, ...args)
+}
+
+function bootWithEnv(environment: Record<string, string>, ...args: string[]) {
   const child = spawnSync('node', [script, ...args], {
     encoding: 'utf8',
     timeout: 10_000,
@@ -15,6 +19,7 @@ function boot(...args: string[]) {
       PATH: process.env.PATH,
       ...(process.env.SystemRoot ? { SystemRoot: process.env.SystemRoot } : {}),
       NODE_ENV: 'production',
+      ...environment,
     },
   })
   return { status: child.status, stderr: child.stderr }
@@ -25,6 +30,18 @@ function boot(...args: string[]) {
  * env. O nome vem do CMD do Dockerfile; sem ele, o nome histórico do Família.
  */
 describe('boot-check: o nome do app na recusa', () => {
+  test('a exigência do portão é um booleano; a chave continua sendo uma configuração separada', () => {
+    const missing = bootWithEnv({ PARENT_GATE_REQUIRED: '1' })
+    expect(missing.status).toBe(1)
+    expect(missing.stderr.includes('PARENT_GATE_HMAC_SECRET com pelo menos 32 chars')).toBe(true)
+    const supplied = bootWithEnv({
+      PARENT_GATE_REQUIRED: '1',
+      PARENT_GATE_HMAC_SECRET: 'chave-sintetica-do-teste-sem-servidor'.padEnd(40, 'x'),
+    })
+    expect(supplied.status).toBe(1)
+    expect(supplied.stderr.includes('PARENT_GATE_HMAC_SECRET com pelo menos 32 chars')).toBe(false)
+  })
+
   test('o Escola se identifica pelo argumento do CMD', () => {
     const result = boot('--app=@sistemazero/escola')
     expect(result.status).toBe(1)

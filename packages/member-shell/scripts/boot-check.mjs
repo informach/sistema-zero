@@ -58,7 +58,7 @@ if (prod) {
       )
     }
   }
-  if (process.env.REQUIRE_PARENT_GATE_HMAC_SECRET === '1') {
+  if (process.env.PARENT_GATE_REQUIRED === '1') {
     const parentGateSecret = process.env.PARENT_GATE_HMAC_SECRET?.trim()
     if (!parentGateSecret || parentGateSecret.length < 32) {
       problems.push('PARENT_GATE_HMAC_SECRET com pelo menos 32 chars (portão dos pais)')
