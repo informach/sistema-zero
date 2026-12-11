@@ -85,6 +85,61 @@ function request(method = 'GET', body?: unknown, headers: Record<string, string>
 }
 const context = (id: string = caseId) => ({ params: Promise.resolve({ id }) })
 
+test('busca e prévia conferem argumentos e escopo antes de mostrar dados nominais', async () => {
+  const f = fixture()
+  for (const query of [
+    '?kind=profile&q=',
+    '?kind=profile&q=Pessoa&role=admin',
+    '?kind=profile&q=Pessoa&q=Outro',
+    '?kind=person&q=Pessoa&limit=26',
+  ])
+    expect((await f.handlers.lookup(request('GET', undefined, {}, query))).status).toBe(400)
+  expect(f.calls).toHaveLength(0)
+  f.reply({
+    kind: 'profile',
+    q: 'Pessoa',
+    items: [{ id: profileId, label: 'Perfil sintético', hint: 'Nascimento a regularizar' }],
+    nextCursor: null,
+  })
+  expect(
+    (await f.handlers.lookup(request('GET', undefined, {}, '?kind=profile&q=Pessoa'))).status,
+  ).toBe(200)
+  f.reply({ kind: 'person', q: 'Pessoa', items: [], nextCursor: null })
+  expect(
+    (await f.handlers.lookup(request('GET', undefined, {}, '?kind=profile&q=Pessoa'))).status,
+  ).toBe(503)
+  const query = `?profileId=${profileId}&targetUserId=${targetUserId}`,
+    view = {
+      profileId,
+      targetUserId,
+      profileLabel: 'Perfil sintético',
+      targetLabel: 'Pessoa sintética',
+      birthDate: '2015-01-01',
+      parentalStage: 'minor',
+      expectedGuardianVersion: null,
+      targetActive: true,
+      currentGuardian: false,
+      hasConfirmedAuthority: false,
+      permissions: [],
+    }
+  f.reply(view)
+  expect((await f.handlers.preview(request('GET', undefined, {}, query))).status).toBe(200)
+  for (const change of [{ profileId: randomUUID() }, { targetUserId: randomUUID() }]) {
+    f.reply({ ...view, ...change })
+    expect((await f.handlers.preview(request('GET', undefined, {}, query))).status).toBe(503)
+  }
+  const before = f.calls.length
+  expect(
+    (await f.handlers.preview(request('GET', undefined, {}, `${query}&expectedGuardianVersion=1`)))
+      .status,
+  ).toBe(400)
+  expect(
+    (await f.handlers.preview(request('GET', undefined, { 'x-sz-session': randomUUID() }, query)))
+      .status,
+  ).toBe(409)
+  expect(f.calls).toHaveLength(before)
+})
+
 test('equipe precisa de papel atual, conta ativa e SID próprio do documento antes de encaminhar', async () => {
   for (const session of [
     Response.json({ error: { code: 'UNAUTHORIZED' } }, { status: 401 }),

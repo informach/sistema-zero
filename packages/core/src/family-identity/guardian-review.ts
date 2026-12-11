@@ -22,7 +22,7 @@ export type GuardianReviewOperation = z.infer<typeof GuardianReviewOperationSche
 /** Busca privada e limitada para selecionar pessoas e perfis por nome, sem IDs digitados. */
 export const GuardianReviewLookupQuerySchema = z.strictObject({
   kind: z.enum(['profile', 'person']),
-  q: z.string().trim().min(3).max(120),
+  q: z.string().trim().min(1).max(120),
   after: IdentityUuidSchema.nullable().default(null),
   limit: z.number().int().min(1).max(25).default(25),
 })
@@ -50,6 +50,7 @@ export const GuardianReviewPreviewSchema = GuardianReviewPreviewQuerySchema.exte
   profileLabel: GuardianReviewProfileLabelSchema,
   targetLabel: GuardianReviewProfileLabelSchema,
   birthDate: z.iso.date().nullable(),
+  parentalStage: z.enum(['minor', 'unknown', 'adult']),
   expectedGuardianVersion: VersionSchema.nullable(),
   targetActive: z.boolean(),
   currentGuardian: z.boolean(),

@@ -8891,6 +8891,13 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       .where(eq(users.id, f.principalId))
     const personal = await f.reviews.lookup(actor(f.principalId), { kind: 'profile', q: suffix })
     expect(personal.items.map((row) => row.id)).toEqual([unrelated.profileId])
+    await current().db.update(profiles).set({ name: 'Lu' }).where(eq(profiles.id, f.profileId))
+    await current()
+      .db.update(profiles)
+      .set({ name: 'Luz' })
+      .where(eq(profiles.id, unrelated.profileId))
+    const short = await f.reviews.lookup(actor(f.staffId), { kind: 'profile', q: 'Lu' })
+    expect(short.items.map((row) => row.id)).toEqual([f.profileId])
     await current().db.update(users).set({ role: 'customer' }).where(eq(users.id, f.staffId))
     expect(
       await rejectionOf(() => f.reviews.lookup(actor(f.staffId), { kind: 'person', q: suffix })),
@@ -8919,6 +8926,21 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       hasConfirmedAuthority: true,
     })
     expect(await current().db.select().from(guardianReviewCases)).toEqual(before)
+    await current()
+      .db.update(users)
+      .set({ firstName: '', lastName: '' })
+      .where(eq(users.id, candidateId))
+    const [candidate] = await current()
+      .db.select({ email: users.email })
+      .from(users)
+      .where(eq(users.id, candidateId))
+    if (!candidate) throw new Error('Conta da prova ausente')
+    expect(await f.reviews.preview(actor(f.staffId), query, true)).toMatchObject({
+      targetLabel: 'Conta sem nome informado',
+    })
+    expect(
+      (await f.reviews.lookup(actor(f.staffId), { kind: 'person', q: candidate.email })).items,
+    ).toMatchObject([{ id: candidateId, label: 'Conta sem nome informado', hint: candidate.email }])
     expect(
       await current()
         .db.select()

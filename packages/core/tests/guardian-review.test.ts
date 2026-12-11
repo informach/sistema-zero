@@ -33,7 +33,7 @@ test('seleção nominal exige busca limitada e não aceita papel ou fatos declar
   const query = { kind: 'profile', q: 'Pessoa', limit: 25 }
   expect(GuardianReviewLookupQuerySchema.safeParse(query).success).toBe(true)
   for (const change of [
-    { q: 'ab' },
+    { q: '' },
     { limit: 26 },
     { kind: 'guardian' },
     { role: 'admin' },

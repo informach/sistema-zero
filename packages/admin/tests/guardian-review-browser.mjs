@@ -7,15 +7,19 @@ import { runConsoleBrowser } from './fixtures/run-console-browser.mjs'
 const sid = '33333333-aaaa-4333-8333-333333333333',
   nominalId = randomUUID(),
   endId = randomUUID(),
+  preparationProfileId = randomUUID(),
+  preparationPersonId = randomUUID(),
   rows = new Map(),
   decisions = [],
   proofCalls = [],
+  preparations = [],
   reviewedAt = '2026-12-11T12:10:00.000Z'
 let recent = false,
   firstQueue = true,
   lostNominal = true,
   staleEnding = true,
-  lostDecline = true
+  lostDecline = true,
+  lostPreparation = true
 function receipt(caseId, changes = {}) {
   return {
     caseId,
@@ -51,6 +55,77 @@ await runConsoleBrowser({
   artifactName: 'responsaveis-admin',
   handle: async ({ url, method, body, headers, send }) => {
     assert.equal(headers['x-sz-session'], sid, 'Toda chamada sensível preserva o SID do documento.')
+    if (method === 'GET' && url.pathname === '/api/guardian-review-cases/lookup') {
+      const kind = url.searchParams.get('kind')
+      assert(['profile', 'person'].includes(kind))
+      return send({
+        kind,
+        q: url.searchParams.get('q'),
+        items: [
+          {
+            id: kind === 'profile' ? preparationProfileId : preparationPersonId,
+            label: kind === 'profile' ? 'Lia da preparação' : 'Conta destinatária',
+            hint: kind === 'profile' ? 'Nascimento: 01/01/2015' : 'destinataria@example.test',
+          },
+        ],
+        nextCursor: null,
+      })
+    }
+    if (method === 'GET' && url.pathname === '/api/guardian-review-cases/preview') {
+      assert.equal(url.searchParams.get('profileId'), preparationProfileId)
+      assert.equal(url.searchParams.get('targetUserId'), preparationPersonId)
+      return send({
+        profileId: preparationProfileId,
+        targetUserId: preparationPersonId,
+        profileLabel: 'Lia da preparação',
+        targetLabel: 'Conta destinatária',
+        birthDate: '2015-01-01',
+        parentalStage: 'minor',
+        expectedGuardianVersion: null,
+        targetActive: true,
+        currentGuardian: false,
+        hasConfirmedAuthority: false,
+        permissions: [],
+      })
+    }
+    if (method === 'POST' && url.pathname === '/api/guardian-review-cases') {
+      assert.deepEqual(Object.keys(body).sort(), [
+        'expectedGuardianVersion',
+        'operation',
+        'permissions',
+        'profileId',
+        'reason',
+        'requestId',
+        'targetUserId',
+      ])
+      assert.equal(body.profileId, preparationProfileId)
+      assert.equal(body.targetUserId, preparationPersonId)
+      assert.equal(body.expectedGuardianVersion, null)
+      assert.equal(body.operation, 'recognize_guardianship')
+      assert.deepEqual(body.permissions, ['read_progress'])
+      if (preparations.length) assert.deepEqual(body, preparations[0])
+      preparations.push(body)
+      if (!rows.has(body.requestId))
+        rows.set(
+          body.requestId,
+          receipt(body.requestId, {
+            profileId: preparationProfileId,
+            targetUserId: preparationPersonId,
+            profileLabel: 'Lia da preparação',
+            permissions: ['read_progress'],
+          }),
+        )
+      if (lostPreparation) {
+        lostPreparation = false
+        return error(
+          send,
+          'FAMILY_AUTHORITY_UNAVAILABLE',
+          503,
+          'Resposta da preparação indisponível.',
+        )
+      }
+      return send(rows.get(body.requestId), 201)
+    }
     if (method === 'GET' && url.pathname === '/api/guardian-review-cases') {
       if (firstQueue) {
         firstQueue = false
@@ -98,7 +173,12 @@ await runConsoleBrowser({
           custodyKind: 'family_account',
         },
         target: {
-          name: row.caseId === nominalId ? 'Pessoa destinatária' : 'Pessoa em disputa',
+          name:
+            row.caseId === nominalId
+              ? 'Pessoa destinatária'
+              : row.targetUserId === preparationPersonId
+                ? 'Conta destinatária'
+                : 'Pessoa em disputa',
           active: true,
           guardianVersion: row.caseId === nominalId ? null : 1,
           authorityRef: null,
@@ -173,6 +253,13 @@ await runConsoleBrowser({
     await page.getByRole('button', { name: 'Conferir caso', exact: true }).first().click()
     await page.getByRole('heading', { name: 'Confirme a sua identidade', exact: true }).waitFor()
     assert.equal(decisions.length, 0)
+    await page.getByRole('button', { name: 'Fechar', exact: true }).click()
+    assert.equal(
+      await page.getByRole('heading', { name: 'Confirme a sua identidade', exact: true }).count(),
+      0,
+    )
+    await page.getByRole('button', { name: 'Rever fatos atuais', exact: true }).click()
+    await page.getByRole('heading', { name: 'Confirme a sua identidade', exact: true }).waitFor()
     await page.getByRole('button', { name: 'Pedir um código por e-mail', exact: true }).click()
     await page
       .getByRole('status')
@@ -249,6 +336,56 @@ await runConsoleBrowser({
       .waitFor()
     assert.equal(decisions.filter((item) => item.id === nominalId).length, 2)
     assert.equal(decisions.filter((item) => item.id === endId).length, 3)
+    const profileSearch = page.getByRole('search', { name: 'Perfil a analisar', exact: true }),
+      personSearch = page.getByRole('search', {
+        name: 'Pessoa cujo vínculo será analisado',
+        exact: true,
+      })
+    await profileSearch.getByRole('textbox').fill('Lia')
+    await profileSearch.getByRole('button', { name: 'Buscar', exact: true }).click()
+    await page
+      .getByRole('list', { name: 'Resultados: Perfil a analisar', exact: true })
+      .getByRole('button')
+      .click()
+    await personSearch.getByRole('textbox').fill('Pessoa')
+    await personSearch.getByRole('button', { name: 'Buscar', exact: true }).click()
+    await page
+      .getByRole('list', { name: 'Resultados: Pessoa cujo vínculo será analisado', exact: true })
+      .getByRole('button')
+      .click()
+    await page
+      .getByLabel('Alteração a analisar', { exact: true })
+      .selectOption('recognize_guardianship')
+    const prepareButton = page.getByRole('button', {
+      name: 'Preparar caso para análise',
+      exact: true,
+    })
+    assert.equal(await prepareButton.isDisabled(), true)
+    await page.getByRole('checkbox', { name: 'Acompanhar o progresso', exact: true }).check()
+    await page
+      .getByRole('checkbox', {
+        name: 'Conferi que selecionei a pessoa e o perfil corretos.',
+        exact: true,
+      })
+      .check()
+    await prepareButton.click()
+    await page
+      .getByRole('status')
+      .filter({ hasText: 'Resposta da preparação indisponível.' })
+      .waitFor()
+    assert.equal(await profileSearch.getByRole('textbox').isDisabled(), true)
+    assert.equal(await personSearch.getByRole('textbox').isDisabled(), true)
+    await page.getByRole('button', { name: 'Repetir o mesmo pedido', exact: true }).click()
+    await page.getByRole('status').filter({ hasText: 'Caso preparado para análise.' }).waitFor()
+    assert.equal(preparations.length, 2)
+    assert.equal(rows.get(preparations[0].requestId).state, 'pending_review')
+    assert.equal(decisions.length, 5, 'Preparar não decide nem concede acesso.')
+    await page.getByRole('button', { name: 'Registrar decisão', exact: true }).waitFor()
+    assert.equal(
+      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+      true,
+    )
+    await page.screenshot({ path: join(artifacts, 'preparacao-320.png'), fullPage: true })
     console.log(
       'OK: Admin em cinco larguras, SID documental, identidade recente sem repetir prova, conferência explícita, conflito e resposta perdida com mesmo nonce; fontes HTTP controladas, sem mensagens ou casos reais.',
     )

@@ -15,11 +15,13 @@ import {
 /** Uma mesma confirmação para decisões sensíveis; a decisão continua sendo uma ação explícita. */
 export function AdminStepUpPanel({
   onDone,
+  onConfirmed,
   description = 'Digite a senha da sua conta ou peça um código por e-mail. Depois, tente a ação de novo.',
   documentSessionId,
   idPrefix,
 }: {
   onDone: () => void
+  onConfirmed?: () => void
   description?: string
   documentSessionId?: string
   idPrefix?: string
@@ -58,7 +60,7 @@ export function AdminStepUpPanel({
         if (!mounted.current) return
         setPassword('')
         setCode('')
-        onDone()
+        ;(onConfirmed ?? onDone)()
       } else {
         const result = await apiSend<unknown>(
           '/api/session/step-up/request',

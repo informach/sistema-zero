@@ -81,6 +81,11 @@ export async function readReviewSubject(
   return row
 }
 export type GuardianReviewSubject = Awaited<ReturnType<typeof readReviewSubject>>
+export function reviewTargetLabel(subject: GuardianReviewSubject) {
+  return (
+    `${subject.target.firstName} ${subject.target.lastName}`.trim() || 'Conta sem nome informado'
+  )
+}
 
 export function reviewSubjectHash(
   subject: GuardianReviewSubject,
@@ -200,7 +205,7 @@ export function reviewInspection(
         version: row.version,
         profileLabel: row.profileLabel,
         profileDisplayName: subject.profile.name,
-        targetDisplayName: `${subject.target.firstName} ${subject.target.lastName}`,
+        targetDisplayName: reviewTargetLabel(subject),
         subjectHash,
         currentGuardians,
         operation: row.operation,
@@ -215,7 +220,7 @@ export function reviewInspection(
       custodyKind: subject.profile.custodyKind,
     },
     target: {
-      name: `${subject.target.firstName} ${subject.target.lastName}`.trim(),
+      name: reviewTargetLabel(subject),
       active: subject.target.active,
       guardianVersion: subject.guardian?.authorizationVersion ?? null,
       authorityRef: subject.guardian?.authorityDecisionRef ?? null,

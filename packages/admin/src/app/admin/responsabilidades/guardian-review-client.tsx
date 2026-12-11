@@ -8,12 +8,13 @@ import {
 } from '@sistemazero/core/family-identity/guardian-review'
 import { Button } from '@sistemazero/ui/button'
 import { Card } from '@sistemazero/ui/card'
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { AdminHeader } from '@/components/admin/admin-header'
 import { AdminStepUpPanel } from '@/components/admin/session-step-up-panel'
 import { apiSend } from '@/lib/api'
 import { formatDate } from '@/lib/format'
 import { GUARDIAN_PERMISSION_LABELS } from '@/lib/guardianship-policies'
+import { GuardianReviewPreparation } from './guardian-review-preparation'
 import { guardianReviewFailure, useGuardianReviewRead } from './use-guardian-review-read'
 
 type Decision = Omit<DecideGuardianReview, 'caseId'>
@@ -38,9 +39,12 @@ export function GuardianReviewClient({
     [pending, setPending] = useState<Decision | null>(null),
     [working, setWorking] = useState(false),
     [message, setMessage] = useState<string | null>(null),
-    [stepUp, setStepUp] = useState(false),
+    [stepUp, setStepUp] = useState<{ afterConfirmation?: () => void } | null>(null),
     mounted = useRef(true),
     inFlight = useRef(false)
+  const requestStepUp = useCallback((afterConfirmation?: () => void) => {
+    setStepUp({ afterConfirmation })
+  }, [])
   const { load: queue, reload: reloadQueue } = useGuardianReviewRead(
     `/api/guardian-review-cases${after ? `?after=${encodeURIComponent(after)}` : ''}`,
     GuardianReviewPageSchema,
@@ -60,7 +64,7 @@ export function GuardianReviewClient({
     setDecision('')
     setConfirmed(false)
     setMessage(null)
-    setStepUp(false)
+    setStepUp(null)
   }
   function refreshInspection() {
     resetAnalysis()
@@ -79,8 +83,8 @@ export function GuardianReviewClient({
   }, [])
   useEffect(() => {
     if (inspection.state === 'error' && inspection.code === 'PARENT_REAUTH_REQUIRED')
-      setStepUp(true)
-  }, [inspection])
+      requestStepUp(() => void reloadInspection())
+  }, [inspection, requestStepUp, reloadInspection])
 
   async function decide() {
     if (
@@ -128,7 +132,7 @@ export function GuardianReviewClient({
       if (!mounted.current) return
       const error = guardianReviewFailure(cause)
       setMessage(error.message)
-      if (error.code === 'PARENT_REAUTH_REQUIRED') setStepUp(true)
+      if (error.code === 'PARENT_REAUTH_REQUIRED') requestStepUp()
       if (error.code === 'GUARDIAN_VERSION_CONFLICT') {
         setPending(null)
         setConfirmed(false)
@@ -154,12 +158,24 @@ export function GuardianReviewClient({
       {stepUp ? (
         <AdminStepUpPanel
           documentSessionId={documentSessionId}
+          onConfirmed={() => {
+            setStepUp(null)
+            stepUp.afterConfirmation?.()
+          }}
           onDone={() => {
-            setStepUp(false)
-            if (inspection.state === 'error') void reloadInspection()
+            setStepUp(null)
           }}
         />
       ) : null}
+      <GuardianReviewPreparation
+        documentSessionId={documentSessionId}
+        onRequestStepUp={requestStepUp}
+        disabled={working}
+        onCreated={(receipt) => {
+          selectCase(receipt.caseId)
+          void reloadQueue()
+        }}
+      />
       <Card className="space-y-4 p-5 md:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-lg font-semibold">Aguardando análise</h2>

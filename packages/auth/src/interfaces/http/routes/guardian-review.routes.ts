@@ -49,7 +49,7 @@ export function guardianReviewRoutes(deps: {
         query: t.Object({
           ...pageFields,
           kind: t.Union([t.Literal('profile'), t.Literal('person')]),
-          q: t.String({ minLength: 3, maxLength: 120 }),
+          q: t.String({ minLength: 1, maxLength: 120 }),
         }),
         response: { 200: GuardianReviewLookupPageSchema },
       },

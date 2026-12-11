@@ -1,8 +1,12 @@
 import {
   DecideGuardianReviewSchema,
   GuardianReviewInspectionSchema,
+  GuardianReviewLookupPageSchema,
+  GuardianReviewLookupQuerySchema,
   GuardianReviewPageQuerySchema,
   GuardianReviewPageSchema,
+  GuardianReviewPreviewQuerySchema,
+  GuardianReviewPreviewSchema,
   GuardianReviewReceiptSchema,
   PrepareGuardianReviewSchema,
 } from '@sistemazero/core/family-identity/guardian-review'
@@ -47,6 +51,12 @@ const error = (code: string, status: number) =>
   response({ error: { code, message: messages[code] } }, status)
 const invalid = () => error('VALIDATION_ERROR', 400)
 const unavailable = () => error('FAMILY_AUTHORITY_UNAVAILABLE', 503)
+function strictSearch(request: Request, allowed: readonly string[]) {
+  const search = new URL(request.url).searchParams
+  for (const key of search.keys())
+    if (!allowed.includes(key) || search.getAll(key).length !== 1) return null
+  return search
+}
 
 /** Sessão própria estrita da equipe + SID do documento; o Auth repete papel, janela e conflito. */
 export function createGuardianReviewAdminHandlers(deps: Dependencies) {
@@ -124,11 +134,58 @@ export function createGuardianReviewAdminHandlers(deps: Dependencies) {
     return parsed.success ? response(parsed.data, status) : unavailable()
   }
   return {
+    lookup: (request: Request) =>
+      run(request, async () => {
+        const search = strictSearch(request, ['kind', 'q', 'after', 'limit'])
+        if (!search) return invalid()
+        const rawLimit = search.get('limit')
+        if (rawLimit !== null && !/^\d+$/.test(rawLimit)) return invalid()
+        const query = GuardianReviewLookupQuerySchema.safeParse({
+          kind: search.get('kind'),
+          q: search.get('q'),
+          after: search.get('after'),
+          limit: rawLimit === null ? undefined : Number(rawLimit),
+        })
+        if (!query.success) return invalid()
+        return checked(
+          request,
+          '/auth/admin/guardian-review-lookup',
+          { query: query.data },
+          GuardianReviewLookupPageSchema.refine(
+            (page) =>
+              page.kind === query.data.kind &&
+              page.q === query.data.q &&
+              page.items.length <= query.data.limit &&
+              (page.nextCursor === null ||
+                (page.items.length === query.data.limit &&
+                  page.nextCursor === page.items.at(-1)?.id)),
+          ),
+        )
+      }),
+    preview: (request: Request) =>
+      run(request, async () => {
+        const search = strictSearch(request, ['profileId', 'targetUserId'])
+        if (!search) return invalid()
+        const query = GuardianReviewPreviewQuerySchema.safeParse({
+          profileId: search.get('profileId'),
+          targetUserId: search.get('targetUserId'),
+        })
+        if (!query.success) return invalid()
+        return checked(
+          request,
+          '/auth/admin/guardian-review-preview',
+          { query: query.data },
+          GuardianReviewPreviewSchema.refine(
+            (view) =>
+              view.profileId === query.data.profileId &&
+              view.targetUserId === query.data.targetUserId,
+          ),
+        )
+      }),
     list: (request: Request) =>
       run(request, async () => {
-        const search = new URL(request.url).searchParams
-        for (const key of search.keys())
-          if (!['after', 'limit'].includes(key) || search.getAll(key).length !== 1) return invalid()
+        const search = strictSearch(request, ['after', 'limit'])
+        if (!search) return invalid()
         const rawLimit = search.get('limit')
         if (rawLimit !== null && !/^\d+$/.test(rawLimit)) return invalid()
         const query = GuardianReviewPageQuerySchema.safeParse({

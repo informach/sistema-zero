@@ -48,6 +48,7 @@ import {
   reviewInspection,
   reviewStaffConflict,
   reviewSubjectHash,
+  reviewTargetLabel,
 } from './guardian-review-state'
 import { readForOwnRegularSession } from './own-regular-read'
 import {
@@ -96,11 +97,13 @@ export class DrizzleGuardianReviewRepository implements GuardianReviewRepository
         const subject = await readReviewSubject(tx, context, query.targetUserId)
         await requireReviewStaff(tx, context, actor, subject)
         if (!subject.target.active && !subject.guardian) throw new ProfileNotFoundError()
+        const stage = familyDependentStage(subject.profile.birthDate, saoPauloDayKey(context.now()))
         return GuardianReviewPreviewSchema.parse({
           ...query,
           profileLabel: subject.profile.name,
-          targetLabel: `${subject.target.firstName} ${subject.target.lastName}`.trim(),
+          targetLabel: reviewTargetLabel(subject),
           birthDate: subject.profile.birthDate,
+          parentalStage: stage === 'minor' || stage === 'unknown' ? stage : 'adult',
           expectedGuardianVersion: subject.guardian?.authorizationVersion ?? null,
           targetActive: subject.target.active,
           currentGuardian: context.guardians.has(query.targetUserId),

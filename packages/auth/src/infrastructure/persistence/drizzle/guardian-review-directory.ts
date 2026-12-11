@@ -19,7 +19,9 @@ export function lookupGuardianReviewSubjects(
   input: GuardianReviewLookupQuery,
 ) {
   const query = GuardianReviewLookupQuerySchema.parse(input),
-    pattern = `%${query.q.replace(/[\\%_]/g, '\\$&')}%`
+    literal = query.q.replace(/[\\%_]/g, '\\$&'),
+    pattern =
+      query.q.length < 3 ? (query.kind === 'profile' ? literal : `${literal} %`) : `%${literal}%`
   return readForOwnRegularSession(db, clock, actor, async (tx, window) => {
     await requireReviewStaff(
       tx,
@@ -64,7 +66,7 @@ export function lookupGuardianReviewSubjects(
         : await tx
             .select({
               id: users.id,
-              label: sql<string>`trim(${users.firstName} || ' ' || ${users.lastName})`,
+              label: sql<string>`coalesce(nullif(trim(${users.firstName} || ' ' || ${users.lastName}),''),'Conta sem nome informado')`,
               hint: users.email,
             })
             .from(users)
