@@ -1,4 +1,4 @@
-import { Fragment, type JSX, useMemo } from 'react'
+import { Fragment, type JSX, useEffect, useMemo, useState } from 'react'
 import { useStore } from 'zustand'
 import { useShallow } from 'zustand/react/shallow'
 import { IconPause, IconPlay, IconRefresh } from '#ui'
@@ -201,6 +201,7 @@ export function InvestigatePanel(): JSX.Element {
             <IconStep />
             {t('inv.step')}
           </button>
+          {inventor ? <CameraLenta instance={ui} pausado /> : null}
           {stopButton}
         </div>
       </article>
@@ -240,6 +241,7 @@ export function InvestigatePanel(): JSX.Element {
               {t('inv.pause')}
             </button>
           ) : null}
+          {inventor && reading.canPause ? <CameraLenta instance={ui} pausado={false} /> : null}
           {stopButton}
         </div>
       </article>
@@ -396,6 +398,7 @@ function ValuesCard({
               )}
             </div>
             {tabela && value.rows ? <TabelaDaColecao value={value} /> : null}
+            {tabela ? <OndeEsta value={value} /> : null}
           </Fragment>
         )
       })}
@@ -451,6 +454,77 @@ function TabelaDaColecao({ value }: { value: InvestigationValue }): JSX.Element 
       <p className="m-0 mt-1 text-xs text-sz-fg-soft">
         {algumMudou ? INVENTOR_COPY.fichas.mudou : INVENTOR_COPY.fichas.igual}
       </p>
+    </div>
+  )
+}
+
+/** O passo da câmera lenta: um quadro a cada tanto (perto de 7 quadros por segundo). */
+const PASSO_DA_CAMERA_LENTA_MS = 150
+
+/**
+ * A câmera lenta do Inventor (prancha F5): o jogo pausa e avança um quadro de cada vez, sozinho,
+ * pela mesma pausa do motor que o Avançar 1 quadro usa. Nada muda no jogo; desligar deixa pausado.
+ */
+function CameraLenta({ instance, pausado }: { instance: object; pausado: boolean }): JSX.Element {
+  const [ligada, setLigada] = useState(false)
+  useEffect(() => {
+    if (!ligada) return
+    const passo = window.setInterval(
+      () => sendDevtoolsCommand(instance, 'step'),
+      PASSO_DA_CAMERA_LENTA_MS,
+    )
+    return () => window.clearInterval(passo)
+  }, [ligada, instance])
+  return (
+    <button
+      type="button"
+      aria-pressed={ligada}
+      className={`sz-pro-btn sz-pro-btn--sm${ligada ? ' sz-pro-btn--primary' : ''}`}
+      onClick={() => {
+        if (!ligada && !pausado) sendDevtoolsCommand(instance, 'pause')
+        setLigada(!ligada)
+      }}
+    >
+      {ligada ? INVENTOR_COPY.ondeEsta.lentaParar : INVENTOR_COPY.ondeEsta.lenta}
+    </button>
+  )
+}
+
+const POSICAO = /^x (-?[\d.,]+) · y (-?[\d.,]+)(?: · z (-?[\d.,]+))?$/
+
+/**
+ * "Onde está" do Inventor (prancha F5): a posição de um personagem com cada número explicado em
+ * palavras. Com o z (o Jogo 3D), o y é a altura e a mesa começa no 0; sem ele (2D), o y desce.
+ */
+function OndeEsta({ value }: { value: InvestigationValue }): JSX.Element | null {
+  const m = POSICAO.exec(value.text)
+  if (!m) return null
+  const [, x, y, z] = m
+  const C = INVENTOR_COPY.ondeEsta
+  const linhas = z
+    ? [
+        ['x', x, C.x3d],
+        ['y', y, C.y3d],
+        ['z', z, C.z3d],
+      ]
+    : [
+        ['x', x, C.x2d],
+        ['y', y, C.y2d],
+      ]
+  return (
+    <div className="pb-2 text-xs" data-sz-inventor-onde-esta="">
+      <p className="m-0 font-bold">{C.titulo(value.name)}</p>
+      <ul className="m-0 list-none p-0">
+        {linhas.map(([eixo, numero, texto]) => (
+          <li key={eixo}>
+            <span className="font-mono font-bold">
+              {eixo} {numero}
+            </span>
+            : {texto}
+          </li>
+        ))}
+      </ul>
+      {z ? <p className="m-0 mt-1 text-sz-fg-soft">{C.mesa}</p> : null}
     </div>
   )
 }

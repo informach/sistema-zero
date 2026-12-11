@@ -264,7 +264,7 @@ describe('a ponte da aba Investigar', () => {
       },
     }
     const reader = Object.freeze({
-      names: () => ['pontos', 'heroi', 'nome', 'acao', 'itens', 'drones'],
+      names: () => ['pontos', 'heroi', 'nome', 'acao', 'itens', 'drones', 'nave'],
       get: (name: string) =>
         ({
           pontos: { v: 2.5 },
@@ -272,6 +272,7 @@ describe('a ponte da aba Investigar', () => {
           nome: { v: 'Zé' },
           acao: { v: () => 1 },
           itens: { v: [1, 2, 3] },
+          nave: { v: { position: { x: 1.5, y: 2, z: -3 }, name: 'nave' } },
           drones: {
             v: [
               { nome: 'D1', vida: 3, mover: () => 1 },
@@ -390,6 +391,8 @@ describe('a ponte da aba Investigar', () => {
           ],
         },
       },
+      // O objeto 3D pela posição, com o z.
+      { name: 'nave', text: 'x 1,5 · y 2 · z -3' },
     ])
     game.command('resume')
     expect(game.calls).toEqual(['pause', 'resume'])

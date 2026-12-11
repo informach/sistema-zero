@@ -284,7 +284,9 @@ export function buildDevtoolsBridgeRuntime(
     if (Array.isArray(value)) return value.length === 1 ? labels.listOne : labels.listMany.split('{count}').join(String(value.length));
     if (kind === 'object') {
       try {
-        if (typeof value.x === 'number' && typeof value.y === 'number') return 'x ' + number(value.x) + ' · y ' + number(value.y);
+        // Um objeto 3D guarda a posição em position; o z entra quando existe (o Jogo 3D).
+        var at = value.position && typeof value.position.x === 'number' ? value.position : value;
+        if (typeof at.x === 'number' && typeof at.y === 'number') return 'x ' + number(at.x) + ' · y ' + number(at.y) + (typeof at.z === 'number' ? ' · z ' + number(at.z) : '');
       } catch (error) {}
       return labels.object;
     }

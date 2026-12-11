@@ -39,6 +39,17 @@ export const INVENTOR_COPY = {
     outras: (nome: string, n: number) =>
       `${n === 1 ? 'Outra pilha usa' : `Outras ${n} pilhas usam`} ${nome}. Teste ${n === 1 ? 'ela' : 'elas'} também:`,
   },
+  ondeEsta: {
+    titulo: (nome: string) => `Onde está ${nome} agora`,
+    x3d: 'anda para a direita',
+    y3d: 'é a altura',
+    z3d: 'anda para o fundo',
+    x2d: 'anda para a direita',
+    y2d: 'anda para baixo',
+    mesa: 'A mesa começa no 0, no canto de trás à esquerda. Cada casa vale 1.',
+    lenta: 'Câmera lenta',
+    lentaParar: 'Parar a câmera lenta',
+  },
   mural: {
     zappy: (n: number) => `blocos com apoio do Zappy (${n})`,
     comoJogar: 'Como jogar',
