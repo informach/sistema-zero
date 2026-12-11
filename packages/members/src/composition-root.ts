@@ -86,6 +86,7 @@ import { GrantManualEntitlementService } from './application/grant-manual-entitl
 import { GetGuardianCourseProgressService } from './application/guardians/get-guardian-course-progress.service'
 import { GetGuardianDashboardService } from './application/guardians/get-guardian-dashboard.service'
 import { GetGuardianGamesService } from './application/guardians/get-guardian-games.service'
+import { GetGuardianLessonNotesService } from './application/guardians/get-guardian-lesson-notes.service'
 import { HelpService } from './application/help/help.service'
 import { IssueCertificateService } from './application/issue-certificate/issue-certificate.service'
 import { LearningJourneyCourseAuthority } from './application/journey-executions/journey-course-authority'
@@ -96,6 +97,7 @@ import { LearnerSectionProgressionService } from './application/learning/learner
 import { LearningService } from './application/learning/learning.service'
 import { LearningImportService } from './application/learning/learning-import.service'
 import { LearningOwnIdentityService } from './application/learning/learning-own-identity.service'
+import { LessonLearnerNotesService } from './application/learning/lesson-learner-notes.service'
 import { LessonSectionGate } from './application/learning/lesson-section-gate'
 import { PintaLessonModelAuthoringService } from './application/learning/pinta-lesson-model-authoring.service'
 import { PintaLessonModelSourceService } from './application/learning/pinta-lesson-model-source.service'
@@ -282,6 +284,7 @@ import { DrizzleLearningRepository } from './infrastructure/persistence/drizzle/
 import { DrizzleLessonCurriculumRefsRepository } from './infrastructure/persistence/drizzle/lesson-curriculum-refs.repository'
 import { DrizzleLessonDraftRepository } from './infrastructure/persistence/drizzle/lesson-draft.repository'
 import { DrizzleLessonEvidenceRepository } from './infrastructure/persistence/drizzle/lesson-evidence.repository'
+import { DrizzleLessonLearnerNoteRepository } from './infrastructure/persistence/drizzle/lesson-learner-note.repository'
 import { DrizzleLessonSetRepository } from './infrastructure/persistence/drizzle/lesson-set.repository'
 import { DrizzleLiveRepository } from './infrastructure/persistence/drizzle/live.repository'
 import { DrizzleLiveBenefitsRepository } from './infrastructure/persistence/drizzle/live-benefits.repository'
@@ -1148,6 +1151,13 @@ export async function createApplication(env: Env): Promise<Application> {
     reader: new DrizzleGuardianCourseProgressReader(db, clock),
     clock,
   })
+  // O que a criança conta na aula (11/12/2026): a aula grava e lê; o responsável lê os recentes.
+  const lessonLearnerNotes = new DrizzleLessonLearnerNoteRepository(db)
+  const guardianLessonNotes = new GetGuardianLessonNotesService({
+    authority: guardianAuthority,
+    notes: lessonLearnerNotes,
+    clock,
+  })
   // Trilhas por faixa (T6b e U2): as trilhas de quem está na sessão e as do filho no resumo dos pais.
   const learnerTracks = new LearnerTracksService({
     actors: createCurrentLearningActorHttpGateway({
@@ -2003,6 +2013,7 @@ export async function createApplication(env: Env): Promise<Application> {
       service: guardianProgress,
       dashboard: guardianDashboard,
       games: guardianGames,
+      lessonNotes: guardianLessonNotes,
       internalToken: env.INTERNAL_API_TOKEN,
     },
     ...commerceFulfillmentHttpDeps({ db, clock, env, live: liveService }),
@@ -2152,6 +2163,12 @@ export async function createApplication(env: Env): Promise<Application> {
       authorizeStudioRuntime: authorizeAuthoringRuntime,
       internalToken: env.INTERNAL_API_TOKEN,
       requireAdminEnabled: env.REQUIRE_ADMIN,
+      notes: new LessonLearnerNotesService({
+        lessons: learningExecution,
+        content: learningRepository,
+        notes: lessonLearnerNotes,
+        clock,
+      }),
     },
     env,
     logger,
