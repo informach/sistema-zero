@@ -79,7 +79,11 @@ describe('fronteira privada da renovação familiar', () => {
       expect((await f.routes.cancel.POST(request(command))).status >= 400).toBe(true)
       expect(f.calls.length).toBe(0)
     }
-    for (const headers of [{ 'x-sz-session': target.orderId }, { 'x-sz-viewer': target.orderId }]) {
+    const conflictingHeaders: Record<string, string>[] = [
+      { 'x-sz-session': target.orderId },
+      { 'x-sz-viewer': target.orderId },
+    ]
+    for (const headers of conflictingHeaders) {
       const f = fixture()
       expect((await f.routes.cancel.POST(request(command, headers))).status).toBe(409)
       expect(f.calls.length).toBe(0)

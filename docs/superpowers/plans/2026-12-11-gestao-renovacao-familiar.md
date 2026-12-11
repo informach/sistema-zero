@@ -81,7 +81,7 @@ Checkpoint09576e88f1/48759796183/job149896456720:25 testes SQL/117 asserções, 
 reverteu em510ms na janela original de500ms. As migrations0043/0044 só rodaram no banco
 descartável. O ciclo, a composição e a borda documental estão sendo conectados; não publicados.
 
-Checkpoint6cbc466450/48760860216:Auth SQL7/28 em2,15s e demais SQL aprovados; seis dos sete
+Checkpoint6cbc466450/48760860216:Auth SQL7/28 em2,15s e demais SQL aprovados; cinco dos seis
 typechecks passaram. Funnel recusou a leitura de cursor opcional dentro do callback, corrigida
 com uma constante local, sem cast. O diretório financeiro usa duas leituras limitadas, nomes
 públicos e permissão atual, sem e-mail ou dados fiscais. A nova rodada ainda precisa qualificar
