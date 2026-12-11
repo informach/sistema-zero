@@ -3,6 +3,8 @@ import { act, cleanup, fireEvent, render } from '@testing-library/react'
 import { ArquitetoAulaConcluida } from '../src/components/kids/arquiteto/arquiteto-aula'
 
 const originalFetch = globalThis.fetch
+const fetchDouble = (reply: () => Promise<Response>): typeof fetch =>
+  Object.assign(reply, { preconnect() {} })
 afterEach(() => {
   cleanup()
   globalThis.fetch = originalFetch
@@ -21,7 +23,7 @@ const props = {
 }
 
 test('Escape fecha a celebração pelo comando real do componente', () => {
-  globalThis.fetch = async () => Response.json({ league: null })
+  globalThis.fetch = fetchDouble(async () => Response.json({ league: null }))
   let closed = 0
   render(
     <ArquitetoAulaConcluida
@@ -37,7 +39,9 @@ test('Escape fecha a celebração pelo comando real do componente', () => {
 })
 
 test('esconder o ranking retira também a posição já recebida na celebração', async () => {
-  globalThis.fetch = async () => Response.json({ league: { tier: 'ouro', position: 4 } })
+  globalThis.fetch = fetchDouble(async () =>
+    Response.json({ league: { tier: 'ouro', position: 4 } }),
+  )
   const ui = render(<ArquitetoAulaConcluida {...props} />)
   await ui.findByText('na liga')
   ui.rerender(<ArquitetoAulaConcluida {...props} mostrarLiga={false} />)
@@ -46,10 +50,12 @@ test('esconder o ranking retira também a posição já recebida na celebração
 
 test('trocar de sessão retira a posição e invalida uma resposta ainda em trânsito', async () => {
   let respond: (value: Response) => void = () => {}
-  globalThis.fetch = () =>
-    new Promise<Response>((resolve) => {
-      respond = resolve
-    })
+  globalThis.fetch = fetchDouble(
+    () =>
+      new Promise<Response>((resolve) => {
+        respond = resolve
+      }),
+  )
   const ui = render(<ArquitetoAulaConcluida {...props} />)
   await act(async () => {
     window.dispatchEvent(new Event('sz:session-changed'))
