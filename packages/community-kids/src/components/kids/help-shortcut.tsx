@@ -75,7 +75,8 @@ export function HelpShortcut({
       prefetch={false}
       aria-label={label}
       aria-current={active ? 'page' : undefined}
-      className="relative inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-(--menu-vidro) text-(--menu-texto) transition-colors hover:bg-white/12 hover:text-white"
+      // `sz-topo-ajuda`: nas faixas da proposta visual vira o ladrilho amarelo (`faixa-aula.css`).
+      className="sz-topo-ajuda relative inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-(--menu-vidro) text-(--menu-texto) transition-colors hover:bg-white/12 hover:text-white"
     >
       <CircleHelp className="size-4" aria-hidden />
     </Link>

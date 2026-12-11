@@ -395,9 +395,7 @@ export function AppSidebar({
           variant={visual ?? 'pill'}
           label={kidsPlatformPresentation(presentationBand).helpLabel}
         />
-        <RecadosBell
-          variant={visual === 'explorador' || visual === 'construtor' ? visual : 'pill'}
-        />
+        <RecadosBell variant={visual ?? 'pill'} />
         {gamification ? <StreakWidget gamification={gamification} /> : null}
         <UserMenu
           user={user}
