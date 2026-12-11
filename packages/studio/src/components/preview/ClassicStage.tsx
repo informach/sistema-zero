@@ -12,6 +12,7 @@ import { useStudioConfig } from '../../studio/config'
 import { useT } from '../../studio/i18n'
 import { useStudioLayout } from '../../studio/layoutContext'
 import { proLayoutTier } from '../layout/layoutBreakpoints'
+import { ConstrutorConferencia } from './ConstrutorConferencia'
 import { ProStageState, type ProStageSubject } from './ProStageState'
 import { STAGE_PILL } from './stagePill'
 
@@ -117,6 +118,7 @@ export function ClassicStage({
           {fullscreen.active ? <IconMinimize /> : <IconMaximize />}
         </button>
       </header>
+      {subject === 'game' ? <ConstrutorConferencia /> : null}
       <div className="relative min-h-0 flex-1">
         {children}
         {state &&

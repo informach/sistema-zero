@@ -46,6 +46,7 @@ export const en: Record<string, string> = {
   'pro.dock.messages.program': 'Program messages',
   'pro.dock.problems': 'Problems',
   'pro.dock.investigate': 'Investigate',
+  'pro.dock.values': 'Game values',
   'pro.dock.performance': 'Performance',
   'pro.dock.tests': 'My tests',
   'pro.dock.multiplayer': 'Four players',
