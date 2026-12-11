@@ -86,7 +86,7 @@ Base3ad; recebidaa61e0cc88e.544 arquivos. A lista registra o escopo, não aprova
 - [ ] `packages/community-kids/src/app/(app)/como-fazer/page.tsx` — a conferir
 - [ ] `packages/community-kids/src/app/(app)/comunidade/page.tsx` — a conferir
 - [ ] `packages/community-kids/src/app/(app)/crianca/[profileId]/page.tsx` — a conferir
-- [ ] `packages/community-kids/src/app/(app)/criar/page.tsx` — a conferir
+- [x] `packages/community-kids/src/app/(app)/criar/page.tsx` — revisado: quadro manual por licença; apresentação separada do planejador/IA; navegação Explorador conferida
 - [ ] `packages/community-kids/src/app/(app)/cursos/[slug]/aulas/[lessonId]/lesson-player-client.tsx` — a conferir
 - [ ] `packages/community-kids/src/app/(app)/cursos/[slug]/aulas/[lessonId]/page.tsx` — a conferir
 - [ ] `packages/community-kids/src/app/(app)/cursos/[slug]/page.tsx` — imports integrados; qualificação pendente
@@ -97,7 +97,7 @@ Base3ad; recebidaa61e0cc88e.544 arquivos. A lista registra o escopo, não aprova
 - [ ] `packages/community-kids/src/app/(app)/oficinas/aulas/[id]/live-room-client.tsx` — a conferir
 - [ ] `packages/community-kids/src/app/(app)/oficinas/page.tsx` — a conferir
 - [ ] `packages/community-kids/src/app/(app)/page.tsx` — imports integrados; qualificação pendente
-- [ ] `packages/community-kids/src/app/(app)/pensa/page.tsx` — a conferir
+- [x] `packages/community-kids/src/app/(app)/pensa/page.tsx` — revisado: quadro manual preservado; planejador/ajuda exigem capacidades e controles atuais
 - [ ] `packages/community-kids/src/app/(app)/perfil/page.tsx` — a conferir
 - [ ] `packages/community-kids/src/app/(app)/pinta/page.tsx` — a conferir
 - [ ] `packages/community-kids/src/app/(app)/quarto/page.tsx` — a conferir
@@ -187,7 +187,7 @@ Base3ad; recebidaa61e0cc88e.544 arquivos. A lista registra o escopo, não aprova
 - [ ] `packages/core/src/creator-tools/capabilities.ts` — a conferir
 - [ ] `packages/core/src/creator-tools/creator-tools.test.ts` — a conferir
 - [ ] `packages/core/src/creator-tools/index.ts` — a conferir
-- [ ] `packages/core/src/creator-tools/learner-tools.ts` — a conferir
+- [x] `packages/core/src/creator-tools/learner-tools.ts` — revisado: política de idade, retenção histórica e quadro manual separados;9testes focais passaram
 - [ ] `packages/core/src/creator-tools/pedagogical-presentation.test.ts` — a conferir
 - [ ] `packages/core/src/creator-tools/pedagogical-presentation.ts` — a conferir
 - [ ] `packages/core/src/creator-tools/presentation-presets.ts` — a conferir
@@ -342,7 +342,7 @@ Base3ad; recebidaa61e0cc88e.544 arquivos. A lista registra o escopo, não aprova
 - [ ] `packages/members/src/application/learning/staff-learning-preview.ts` — a conferir
 - [ ] `packages/members/src/application/mappers/views.ts` — a conferir
 - [ ] `packages/members/src/application/parent-controls/parent-controls.service.ts` — a conferir
-- [ ] `packages/members/src/application/pensa/board.service.ts` — a conferir
+- [x] `packages/members/src/application/pensa/board.service.ts` — revisado: quadro manual usa a autoridade canônica de ciclo de vida e licença; não concede IA
 - [ ] `packages/members/src/application/profile-preferences/learning-preferences.service.ts` — a conferir
 - [ ] `packages/members/src/application/profiles/get-public-profile.service.ts` — a conferir
 - [ ] `packages/members/src/application/profiles/kids-peer-access.service.ts` — a conferir
