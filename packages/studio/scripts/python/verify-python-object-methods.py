@@ -65,7 +65,7 @@ case('project-module-receiver', 'import helper\nhelper.pena.forward(5)\n', 'help
 case('project-module-method-alias', 'import helper\nhelper.mover(5)\n', 'helper', ['mover'], 'forward', files={'helper.py': 'import turtle\npena = turtle.Turtle()\nmover = pena.fd\n'})
 case('imported-project-receiver', 'from helper import pena as desenho\ndesenho.forward(5)\n', 'desenho', ['forward'], 'forward', files={'helper.py': 'import turtle\npena = turtle.Turtle()\n'})
 case('project-slot-mutated', 'import helper\nhelper.pena = replacement\nhelper.pena.forward(5)\n', 'helper', ['pena', 'forward'], None, files={'helper.py': 'import turtle\npena = turtle.Turtle()\n'})
-case('dynamic-getattr', start + 'getattr(caneta, "forward")(5)\ncaneta.forward(5)\n', 'caneta', ['forward'], None)
+case('dynamic-getattr', start + 'getattr(caneta, "forward")(5)\ncaneta.forward(5)\n', 'caneta', ['forward'], 'technical')
 case('never-execute-learner', start + 'caneta.forward(5)\nraise RuntimeError("never execute")\nwhile True: pass\n', 'caneta', ['forward'], 'forward')
 
 Path('python-object-method-fixtures.json').write_text(json.dumps(cases, ensure_ascii=False), encoding='utf-8')

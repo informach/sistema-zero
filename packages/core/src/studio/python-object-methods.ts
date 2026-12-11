@@ -89,6 +89,10 @@ export function prepareStudioPythonObjectMethods(input: {
       throw new ProjectSymbolResolutionError()
     return result.status === 'candidate' ? result.value : { kind: 'unknown' }
   }
+  // Validate the namespace/SDK context even when a captured from-import can be
+  // followed without any member lookup. The implicit module slot proves only
+  // context metadata; its value is never used as an object/class declaration.
+  lookup('__main__', ['__name__'])
   const data = new Map(
     files.map((file) => {
       const events = new Map<string, number>()
