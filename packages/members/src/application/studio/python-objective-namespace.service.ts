@@ -199,6 +199,14 @@ export class PythonObjectiveNamespaceService {
         receiptSha256: string
       }
     >()
+    const declarationProjections = new Map<
+      StudioPythonSourceInputId,
+      {
+        namespace: ReturnType<typeof prepareStudioPythonNamespace>
+        objects: ReturnType<typeof prepareStudioPythonObjectAnalysis>
+        receiptSha256: string
+      }
+    >()
     let closed = false
     let retirement: Promise<void> | undefined
     let pending: Promise<unknown> | undefined
@@ -224,6 +232,7 @@ export class PythonObjectiveNamespaceService {
         issuedResults.clear()
         originalDeployments.clear()
         namespaceProjections.clear()
+        declarationProjections.clear()
       })()
       retirement = next
       try {
@@ -354,6 +363,7 @@ export class PythonObjectiveNamespaceService {
           capturePool.get(previousKey)?.consumers.delete(id)
           captureForInput.delete(id)
           namespaceProjections.delete(id)
+          declarationProjections.delete(id)
           sdkLeases.delete(id)
         }
         let captured = capturePool.get(key)
@@ -512,33 +522,40 @@ export class PythonObjectiveNamespaceService {
             await lease.attest()
             try {
               const declarations = objectRequests !== undefined || identityRequests !== undefined
+              const cached = declarations ? declarationProjections.get(id) : undefined
+              if (cached && cached.receiptSha256 !== lease.receipt.receiptSha256)
+                throw new StudioPythonProjectCheckUnavailableError()
               const prepareNamespace = declarations
                 ? prepareStudioPythonImportCandidates
                 : prepareStudioPythonNamespace
-              const namespace = prepareNamespace({
-                revision: target.revision,
-                runtimeManifestSha256: target.configuration.runtime.manifestSha256,
-                compilerFeatures: features,
-                entrypoint: target.configuration.python.entrypoint,
-                directories: target.directories,
-                files: target.files.map((file) => ({
-                  path: file.path,
-                  ...(facts.get(file.path) ? { bindings: facts.get(file.path) } : {}),
-                })),
-                sdk: lease.sdk,
-                discoverSdk: true,
-              })
-              const objectAnalysis = declarations
-                ? prepareStudioPythonObjectAnalysis({
-                    files: analysis.files.map((file) => {
-                      const bindings = file.structure?.bindings
-                      if (!bindings) throw new StudioPythonProjectCheckUnavailableError()
-                      return { path: file.path, bindings }
-                    }),
-                    namespace,
-                    sdk: lease.sdk,
-                  })
-                : undefined
+              const namespace =
+                cached?.namespace ??
+                prepareNamespace({
+                  revision: target.revision,
+                  runtimeManifestSha256: target.configuration.runtime.manifestSha256,
+                  compilerFeatures: features,
+                  entrypoint: target.configuration.python.entrypoint,
+                  directories: target.directories,
+                  files: target.files.map((file) => ({
+                    path: file.path,
+                    ...(facts.get(file.path) ? { bindings: facts.get(file.path) } : {}),
+                  })),
+                  sdk: lease.sdk,
+                  discoverSdk: true,
+                })
+              const objectAnalysis =
+                cached?.objects ??
+                (declarations
+                  ? prepareStudioPythonObjectAnalysis({
+                      files: analysis.files.map((file) => {
+                        const bindings = file.structure?.bindings
+                        if (!bindings) throw new StudioPythonProjectCheckUnavailableError()
+                        return { path: file.path, bindings }
+                      }),
+                      namespace,
+                      sdk: lease.sdk,
+                    })
+                  : undefined)
               const objectMethods =
                 objectAnalysis && objectRequests
                   ? objectRequests.map((request) => ({
@@ -615,6 +632,12 @@ export class PythonObjectiveNamespaceService {
               if (!declarations)
                 namespaceProjections.set(id, {
                   namespace,
+                  receiptSha256: lease.receipt.receiptSha256,
+                })
+              else if (objectAnalysis)
+                declarationProjections.set(id, {
+                  namespace,
+                  objects: objectAnalysis,
                   receiptSha256: lease.receipt.receiptSha256,
                 })
               issuedResults.set(resultSha256, {
@@ -735,11 +758,23 @@ export class PythonObjectiveNamespaceService {
             references.map((item, index) => [item.id, index]),
           )
           const projections = new Map<StudioPythonSourceInputId, NamespaceResult>()
+          const declarations = new Map<StudioPythonSourceInputId, NamespaceResult>()
+          // Explicit, attested native origins enable scoped/object identities.
+          // A report without that evidence cannot gain SDK object types by name.
+          const scoped = report.inputs.every((input) =>
+            input.files.every((file) => file.structure?.bindings.origins !== undefined),
+          )
           const project = (id: StudioPythonSourceInputId) => {
             const snapshot = batch.inputs.find((item) => item.id === id)?.snapshot
             if (!snapshot) throw new StudioPythonProjectCheckUnavailableError()
-            const result = projections.get(id)
-            const projected = result ? namespaceProjections.get(id) : undefined
+            const declared = declarations.get(id)
+            const result = declared ?? projections.get(id)
+            const prepared = declared ? declarationProjections.get(id) : undefined
+            const projected = declared
+              ? prepared
+              : result
+                ? namespaceProjections.get(id)
+                : undefined
             if (
               result &&
               (!projected ||
@@ -751,6 +786,7 @@ export class PythonObjectiveNamespaceService {
               entrypoint: snapshot.configuration.python.entrypoint,
               files: roleFiles(id),
               ...(projected ? { namespace: projected.namespace } : {}),
+              ...(prepared ? { objectAnalysis: prepared.objects } : {}),
             }
           }
           const prepareFiles = () =>
@@ -777,7 +813,37 @@ export class PythonObjectiveNamespaceService {
             return result
           }
           const ensureNamespaces = async () => {
-            for (const input of report.inputs) await projection(input.id)
+            for (const input of report.inputs) {
+              if (scoped && !declarations.has(input.id)) {
+                const queries: ObjectIdentityRequest[] = roleFiles(input.id).flatMap((file) => [
+                  ...(file.bindings.accesses?.items ?? []).map((access) => ({
+                    file: file.path,
+                    kind: 'access' as const,
+                    access: access.id,
+                  })),
+                  ...[
+                    ...new Set(
+                      file.bindings.imports.flatMap((item) =>
+                        item.kind === 'star' ? [] : [item.binding],
+                      ),
+                    ),
+                  ].map((binding) => ({ file: file.path, kind: 'binding' as const, binding })),
+                ])
+                for (let offset = 0; offset < queries.length; offset += 1024) {
+                  const result = await resolveNamespace(
+                    input.id,
+                    [],
+                    undefined,
+                    [],
+                    [],
+                    undefined,
+                    queries.slice(offset, offset + 1024),
+                  )
+                  declarations.set(input.id, result)
+                }
+              }
+              await projection(input.id)
+            }
             fileRoles = prepareFiles()
             resolvers.clear()
             importIdentities.clear()
@@ -796,6 +862,41 @@ export class PythonObjectiveNamespaceService {
               throw new StudioPythonProjectCheckUnavailableError()
             return target
           }
+          const identifyAccess = ({
+            owner,
+            file,
+            access,
+          }: {
+            owner: number | null
+            file: string
+            access: string
+          }): string | undefined => {
+            const input = owner === null ? { id: 'learner' as const } : references[owner]
+            if (!input) throw new StudioPythonProjectCheckUnavailableError()
+            const original = owner === null ? file : fileRoles.modelFile(owner, file)
+            if (!original) throw new StudioPythonProjectCheckUnavailableError()
+            let identify = accessIdentities.get(input.id)
+            if (!identify) {
+              const data = project(input.id)
+              identify = prepareStudioPythonAccessIdentities({
+                files: data.files,
+                namespace: data.namespace,
+                ...(data.objectAnalysis ? { objectAnalysis: data.objectAnalysis } : {}),
+                fileRole: (path) => (owner === null ? path : fileRoles.target(owner, path)),
+                declarationRole: (request) => {
+                  if (owner === null) return { file: request.file, binding: request.binding }
+                  const role = fileRoles.target(owner, request.file)
+                  if (!role) throw new StudioPythonProjectCheckUnavailableError()
+                  const target = resolver({ ...request, file: role })
+                  if (target.status !== 'mapped')
+                    throw new StudioPythonProjectCheckUnavailableError()
+                  return target
+                },
+              })
+              accessIdentities.set(input.id, identify)
+            }
+            return identify(original, access)
+          }
           const resolver = (request: StudioPythonRoleRequest): StudioPythonRoleTarget => {
             let resolve = resolvers.get(request.file)
             if (!resolve) {
@@ -813,6 +914,7 @@ export class PythonObjectiveNamespaceService {
                     identify = prepareStudioPythonImportIdentities({
                       files: data.files,
                       namespace: data.namespace,
+                      ...(data.objectAnalysis ? { objectAnalysis: data.objectAnalysis } : {}),
                       fileRole: (path) => (owner === null ? path : fileRoles.target(owner, path)),
                       declarationRole: (request) => {
                         if (owner === null) return { file: request.file, binding: request.binding }
@@ -828,32 +930,8 @@ export class PythonObjectiveNamespaceService {
                   }
                   return identify(original, binding)
                 },
-                accessIdentity: ({ owner, file, access }) => {
-                  const input = owner === null ? { id: 'learner' as const } : references[owner]
-                  if (!input) throw new StudioPythonProjectCheckUnavailableError()
-                  const original = owner === null ? file : fileRoles.modelFile(owner, file)
-                  if (!original) throw new StudioPythonProjectCheckUnavailableError()
-                  let identify = accessIdentities.get(input.id)
-                  if (!identify) {
-                    const data = project(input.id)
-                    identify = prepareStudioPythonAccessIdentities({
-                      files: data.files,
-                      namespace: data.namespace,
-                      fileRole: (path) => (owner === null ? path : fileRoles.target(owner, path)),
-                      declarationRole: (request) => {
-                        if (owner === null) return { file: request.file, binding: request.binding }
-                        const role = fileRoles.target(owner, request.file)
-                        if (!role) throw new StudioPythonProjectCheckUnavailableError()
-                        const target = resolver({ ...request, file: role })
-                        if (target.status !== 'mapped')
-                          throw new StudioPythonProjectCheckUnavailableError()
-                        return target
-                      },
-                    })
-                    accessIdentities.set(input.id, identify)
-                  }
-                  return identify(original, access)
-                },
+                accessIdentity: identifyAccess,
+                ...(scoped ? { scopedAccessIdentity: identifyAccess } : {}),
                 references: references.map((input, index) => {
                   const path = fileRoles.modelFile(index, request.file)
                   if (!path) return []
@@ -866,6 +944,15 @@ export class PythonObjectiveNamespaceService {
             }
             return resolve(request)
           }
+          if (
+            scoped &&
+            report.inputs.some((input) =>
+              roleFiles(input.id).some(
+                (file) => file.bindings.imports.length || file.bindings.accesses?.items.length,
+              ),
+            )
+          )
+            await ensureNamespaces()
           for (const item of selections) {
             const select = () => {
               item.storageFile = storageFile(item.reference.file)

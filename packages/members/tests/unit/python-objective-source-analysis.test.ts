@@ -663,7 +663,7 @@ function namespaceReport(report: StudioPythonSourceBatchReport, module?: string,
 }
 
 // Controlled compiler/transport facts; actual CPython semantics are exercised by
-// the 60 compiled projects in objectives-python.yml, not by this fixture.
+// the compiled projects in objectives-python.yml, not by this fixture.
 async function objectMethodFixture(knownConstructor = true) {
   const f = await fixture(true)
   f.setReport((report) => {
@@ -772,7 +772,14 @@ async function objectMethodFixture(knownConstructor = true) {
       }
     return result
   })
-  f.setSdkCapture((open) => ({
+  f.setSdkCapture(turtleSdkCapture)
+  return f
+}
+
+function turtleSdkCapture(
+  open: Awaited<ReturnType<typeof verifyStudioPythonSdkOpen>>,
+): StudioPythonNamespaceSdk {
+  return {
     runtimeManifestSha256: open.request.target.configuration.runtime.manifestSha256,
     projectRevision: open.request.target.revision,
     modules: [
@@ -805,14 +812,264 @@ async function objectMethodFixture(knownConstructor = true) {
               methods: [
                 { name: 'fd', canonical: 'forward' },
                 { name: 'forward', canonical: 'forward' },
+                { name: 'back', canonical: 'backward' },
+                { name: 'backward', canonical: 'backward' },
               ],
             },
           ]
         : [],
     },
-  }))
-  return f
+  }
 }
+
+async function scopedMethodsFixture(nativeOrigins = true) {
+  const f = await fixture(true, 'supported')
+  f.project.tree['main.py'] = {
+    kind: 'file',
+    content:
+      'def voltar():\n import turtle as tools\n pen=tools.Turtle()\n pen.backward(5)\ndef desenhar():\n import turtle as tools\n pen=tools.Turtle()\n pen.fd(5)\n',
+  }
+  const model = structuredClone(f.project)
+  model.tree['main.py'] = {
+    kind: 'file',
+    content:
+      'def original():\n import turtle as tools\n pen=tools.Turtle()\n pen.forward(5)\ndef outra():\n import turtle as tools\n pen=tools.Turtle()\n pen.back(5)\n',
+  }
+  f.setSdkCapture(turtleSdkCapture)
+  f.setReport((report) => {
+    const output = namespaceReport(report)
+    for (const input of output.inputs)
+      for (const file of input.files) {
+        if (!file.structure) throw new Error('Facts required')
+        const learner = input.id === 'learner'
+        const functions = learner ? ['voltar', 'desenhar'] : ['original', 'outra']
+        const methods = learner ? ['backward', 'fd'] : ['forward', 'back']
+        file.structure.bindings = StudioPythonBindingsSchema.parse({
+          version: 2,
+          status: 'complete',
+          issues: [],
+          scopes: [
+            { id: 's0', parent: null, kind: 'module', name: 'top', line: 0 },
+            ...functions.map((name, index) => ({
+              id: `s${index + 1}`,
+              parent: 's0',
+              kind: 'function',
+              name,
+              line: index * 4 + 1,
+            })),
+          ],
+          symbols: functions.flatMap((name, index) => {
+            const scope = `s${index + 1}`
+            const imported = `b${index * 3 + 1}`
+            const pen = `b${index * 3 + 2}`
+            return [
+              {
+                id: `b${index * 3}`,
+                scope: 's0',
+                name,
+                kinds: ['function'],
+                reads: 0,
+                writes: 1,
+                definitions: [
+                  {
+                    kind: 'function',
+                    scope: 's0',
+                    category: 'function',
+                    tokens: [
+                      ['shape', 'a'.repeat(64)],
+                      ['binding', imported],
+                      ['access', `a${index * 2}`],
+                      ['binding', pen],
+                      ['access', `a${index * 2 + 1}`],
+                    ],
+                  },
+                ],
+              },
+              {
+                id: imported,
+                scope,
+                name: 'tools',
+                kinds: ['import'],
+                reads: 1,
+                writes: 1,
+                definitions: [
+                  {
+                    kind: 'import',
+                    scope,
+                    category: 'import',
+                    tokens: [['shape', 'b'.repeat(64)]],
+                  },
+                ],
+              },
+              {
+                id: pen,
+                scope,
+                name: 'pen',
+                kinds: ['variable'],
+                reads: 1,
+                writes: 1,
+                definitions: [
+                  {
+                    kind: 'variable',
+                    scope,
+                    category: 'expression',
+                    tokens: [['shape', 'c'.repeat(64)]],
+                  },
+                ],
+              },
+            ]
+          }),
+          imports: functions.map((_, index) => ({
+            kind: 'module',
+            scope: `s${index + 1}`,
+            binding: `b${index * 3 + 1}`,
+            module: 'turtle',
+            bound: 'module',
+          })),
+          calls: functions.flatMap((_, index) => [
+            {
+              scope: `s${index + 1}`,
+              binding: `b${index * 3 + 1}`,
+              name: 'tools',
+              path: ['Turtle'],
+            },
+            {
+              scope: `s${index + 1}`,
+              binding: `b${index * 3 + 2}`,
+              name: 'pen',
+              path: [methods[index]],
+            },
+          ]),
+          accesses: {
+            version: 1,
+            items: functions.flatMap((_, index) => [
+              {
+                id: `a${index * 2}`,
+                scope: `s${index + 1}`,
+                binding: `b${index * 3 + 1}`,
+                path: ['Turtle'],
+                mode: 'read',
+              },
+              {
+                id: `a${index * 2 + 1}`,
+                scope: `s${index + 1}`,
+                binding: `b${index * 3 + 2}`,
+                path: [methods[index]],
+                mode: 'read',
+              },
+            ]),
+          },
+          ...(nativeOrigins
+            ? {
+                origins: {
+                  version: 1,
+                  deletes: [],
+                  items: functions.map((_, index) => ({
+                    binding: `b${index * 3 + 2}`,
+                    definition: 0,
+                    value: { kind: 'call', index: index * 2 },
+                  })),
+                },
+              }
+            : {}),
+          namespace: {
+            version: 1,
+            all: null,
+            issues: [],
+            events: functions.map((_, index) => ({ kind: 'binding', binding: `b${index * 3}` })),
+            reservedImports: [0, 1],
+            mutations: [],
+            unstable: [],
+          },
+        })
+      }
+    return output
+  })
+  return { f, input: { ...f.input, references: f.makeReferences(model, model) } }
+}
+
+const scopedFunctionProbe = [
+  {
+    symbol: { file: 'main.py', name: 'original', kind: 'function' as const },
+    probe: { type: 'projectFunctionReturns' as const, id: 'draw', args: [[]] },
+  },
+]
+
+test('private host maps reordered renamed scoped SDK methods into a normal original-program probe without rewriting source', async () => {
+  const { f, input } = await scopedMethodsFixture()
+  const original = structuredClone(f.project)
+  const lease = await f.namespaceService.analyze(input)
+  try {
+    const result = await lease.resolveSymbols(scopedFunctionProbe)
+    expect(result.roles?.[0]?.target.name).toBe('desenhar')
+    expect(result.probes?.[0]?.probe.address).toMatchObject({
+      path: ['desenhar'],
+      modules: [{ name: '__main__', file: 'main.py' }],
+    })
+    expect(result.modules.filter((module) => module.source === 'project')).toHaveLength(1)
+    expect(result.declarationImports).toBeUndefined()
+    expect(result.objectMethods).toBeUndefined()
+    expect(result.objectIdentities).toBeUndefined()
+    expect(result.sdkDependencies?.map((item) => item.inputId)).toEqual(['initial', 'solution'])
+    expect(f.project).toEqual(original)
+    expect(
+      f.sdkRequests.every(
+        (request) =>
+          request.request.target.configuration.runtime.manifestSha256 ===
+          original.runtime.manifestSha256,
+      ),
+    ).toBe(true)
+    await lease.attest([result])
+    const admitted = f.sdkRequests.length
+    const repeated = await lease.resolveSymbols(scopedFunctionProbe)
+    expect(repeated.roles).toEqual(result.roles)
+    expect(f.sdkRequests).toHaveLength(admitted)
+    await lease.attest([result, repeated])
+    expect(f.peakSdkJobs()).toBeLessThanOrEqual(3)
+    expect(f.calls.some((path) => path.includes('/executions'))).toBe(false)
+  } finally {
+    await lease.retire()
+  }
+  expect(f.liveSdkJobs()).toBe(0)
+})
+
+test('private scoped SDK roles require native object origins and never infer method aliases from spelling', async () => {
+  const { f, input } = await scopedMethodsFixture(false)
+  const lease = await f.namespaceService.analyze(input)
+  try {
+    await expect(lease.resolveSymbols(scopedFunctionProbe)).rejects.toThrow()
+  } finally {
+    await lease.retire()
+  }
+  expect(f.liveSdkJobs()).toBe(0)
+})
+
+test('recapturing a scoped role dependency invalidates its already issued executable probe', async () => {
+  const { f, input } = await scopedMethodsFixture()
+  const lease = await f.namespaceService.analyze(input)
+  try {
+    const result = await lease.resolveSymbols(scopedFunctionProbe)
+    await lease.attest([result])
+    await lease.resolve('initial', [{ module: 'math', path: ['sqrt'] }])
+    await expect(lease.attest([result])).rejects.toThrow()
+  } finally {
+    await lease.retire()
+  }
+  expect(f.liveSdkJobs()).toBe(0)
+})
+
+test('withdrawn reference authorization prevents cached scoped identities from releasing a probe', async () => {
+  const { f, input } = await scopedMethodsFixture()
+  const lease = await f.namespaceService.analyze(input)
+  try {
+    await lease.resolveSymbols(scopedFunctionProbe)
+    f.withdrawReferences()
+    await expect(lease.resolveSymbols(scopedFunctionProbe)).rejects.toThrow()
+  } finally {
+    await lease.retire()
+  }
+  expect(f.liveSdkJobs()).toBe(0)
+})
 
 test('host seals deferred object-method candidates against original SDK leases without probes or global locals', async () => {
   const f = await objectMethodFixture()
