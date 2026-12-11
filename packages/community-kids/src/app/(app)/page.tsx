@@ -26,6 +26,7 @@ import { COURSE_STATE_RANK, courseState } from '@/lib/course-state'
 import { rankingShownFor } from '@/lib/gamification-label'
 import { homeModel } from '@/lib/home-model'
 import { showChallengeCard } from '@/lib/kids-walls-screens'
+import { metaDoDia } from '@/lib/meta-do-dia'
 import { getHomeCourseCollection, getHomeLearningData } from '@/server/home-data'
 import { getMyWallsReadonly } from '@/server/hub'
 import {
@@ -172,6 +173,7 @@ export default async function HomePage() {
             pintaAvailable={pintaAvailable}
             viewerId={user?.id ?? null}
             priorBlocks={learning.preference?.priorBlocks}
+            priorCode={learning.preference?.priorCode}
           />
         ) : band === 'faisca' ? (
           <FaiscaHome
@@ -285,6 +287,7 @@ async function ExploradorInicio(
               moedas: g.coins?.unlimited ? null : (g.coins?.balance ?? null),
               xp: g.xp,
               mostrarDias: parentShowsStreak(g),
+              meta: metaDoDia(g.streak.xpToday),
             }
           : null
       }

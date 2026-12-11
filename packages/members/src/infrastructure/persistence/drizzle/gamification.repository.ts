@@ -1039,6 +1039,30 @@ export class DrizzleGamificationRepository implements GamificationRepository {
       .sort()
   }
 
+  async sumXpOnDate(userId: string, audience: CourseAudience, date: string): Promise<number> {
+    await this.beforeSql()
+    const day = sql<string>`to_char(${xpEvents.createdAt} at time zone 'America/Sao_Paulo', 'YYYY-MM-DD')`
+    // A janela em UTC folga um dia de cada lado; o filtro exato é pelo dia civil de São Paulo.
+    const from = new Date(`${date}T00:00:00Z`)
+    from.setUTCDate(from.getUTCDate() - 1)
+    const to = new Date(`${date}T00:00:00Z`)
+    to.setUTCDate(to.getUTCDate() + 2)
+    const rows = await this.db
+      .select({ total: sql<string | null>`sum(${xpEvents.amount})` })
+      .from(xpEvents)
+      .where(
+        and(
+          eq(xpEvents.userId, userId),
+          eq(xpEvents.audience, audience),
+          gt(xpEvents.amount, 0),
+          gte(xpEvents.createdAt, from),
+          lt(xpEvents.createdAt, to),
+          sql`${day} = ${date}`,
+        ),
+      )
+    return Number(rows[0]?.total ?? 0)
+  }
+
   async getStudioUnlockRevision(userId: string, audience: CourseAudience): Promise<string> {
     await this.beforeSql()
     const rows = await this.db

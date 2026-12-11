@@ -14,6 +14,20 @@ export const KidsPlatformPreferencesSchema = z.strictObject({
    * trancado nem liberado por ela. Ausente = ainda não respondeu.
    */
   priorBlocks: z.boolean().optional(),
+  /**
+   * A resposta "Já escrevi código" da primeira vez do Inventor (proposta visual de 11/12/2026,
+   * prancha P2: "O que você já fez?"). Com ela o Estúdio sugere a Ponte desde a primeira aula; nada
+   * fica trancado nem liberado. Ausente = ainda não respondeu ou respondeu outra coisa.
+   */
+  priorCode: z.boolean().optional(),
+  /**
+   * "Como prefiro receber ajuda" (Inventor, prancha P13). Só a apresentação da ajuda muda: o
+   * exemplo antes da explicação, a explicação falada e a ajuda só por mensagem (ninguém chama a
+   * criança na frente da turma). O guia pede conversar sobre formas de receber ajuda.
+   */
+  helpExampleFirst: z.boolean().optional(),
+  helpSpoken: z.boolean().optional(),
+  helpPrivate: z.boolean().optional(),
   age25NoticeDismissed: z.boolean().optional(),
 })
 export type KidsPlatformPreferences = Readonly<z.infer<typeof KidsPlatformPreferencesSchema>>
