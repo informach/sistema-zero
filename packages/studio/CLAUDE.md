@@ -5906,6 +5906,23 @@ Pinta: h1 display `t('projects.heroTitle')` ("Meus Jogos") + subtítulo `t('proj
   `Ordenar projetos`, `Buscar projeto…`, `Abrir`, `Mais ações`, etc. — `ProjectList.test.tsx`
   trava o copy do cabeçalho E esses nomes.
 
+
+### A lista por faixa (11/12/2026)
+
+`ProjectList` pergunta `useCreatorGalleryBand()` (`@sistemazero/ui/creator-gallery-band`, que lê
+`creatorBandVisual` do core; a faixa chega pelo `CreatorPresentationProvider` que o
+`studio-full-client` já põe em volta da lista). Sem faixa e do Inventor em diante, nada muda. Nas
+três faixas o "+ Novo projeto" do cabeçalho e o cartão novo da grade saem: o botão grande da
+abertura chama o MESMO `openCreation` (a Cena Viva na Faísca/Explorador). Faísca: "Criar um jogo"
+enorme com o Zappy, a linha 2 no "Procurar" (`<details>`), `ProjectCard layout="block"` (`h-80`,
+nome `text-xl`, "⋯" de 56px, "Abrir" grande, sem a data) na `.sz-tool-grid--blocks`. Explorador:
+a frase e o "Novo jogo", cartões de sempre. Construtor: "Na sua faixa: Jogo 2D", a cabeça
+`.sz-tool-table__head` e `ProjectCard layout="row"` dentro de `.sz-tool-table` (grade no
+`studio.css`, fora de camada: capa de 72px, nome com "JavaScript · Blocos", "Mudou hoje", "Abrir";
+o rodapé vira `display: contents`), com o "Ordenar" que já existia. O menu "⋯" (renomear,
+duplicar, exportar, apagar) é o mesmo nos três. Testes: `ProjectList.hostChrome.cases.tsx`
+("ProjectList × faixa").
+
 ## Vitrine de kits + micro-celebração (07/2026)
 
 - **`KitGallery`** (`src/projects/KitGallery.tsx`, interno): vitrine "Que jogo você quer criar?"
