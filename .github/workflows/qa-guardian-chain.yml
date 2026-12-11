@@ -133,6 +133,8 @@ jobs:
           bun --no-env-file test packages/members/tests/unit/family-profile-allocations.test.ts
           packages/members/tests/unit/family-dependency-facts-gateway.test.ts
           packages/members/tests/unit/family-dependency-admission.test.ts
+          packages/members/tests/access-decision-service.test.ts
+          packages/members/tests/access-rights-decision.test.ts
           packages/members/tests/unit/multiplayer-hosting.test.ts
           packages/members/tests/unit/multiplayer-hosting-coverage.test.ts
       - name: Migrations oficiais e alocações no PostgreSQL real
