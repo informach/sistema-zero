@@ -1100,6 +1100,16 @@ export const LessonLearnerNoteBody = t.Object(
   },
   { additionalProperties: false },
 )
+export const LessonLearnerDrawingBody = t.Object(
+  {
+    kind: t.Literal('reflexao'),
+    key: t.String({ minLength: 1, maxLength: 300 }),
+    width: t.Integer({ minimum: 1, maximum: 640 }),
+    height: t.Integer({ minimum: 1, maximum: 400 }),
+    bytes: t.Integer({ minimum: 1, maximum: 256 * 1024 }),
+  },
+  { additionalProperties: false },
+)
 export const LearningHelpBody = t.Object({
   requestId: t.Optional(t.String({ format: 'uuid' })),
   sectionId: Id,

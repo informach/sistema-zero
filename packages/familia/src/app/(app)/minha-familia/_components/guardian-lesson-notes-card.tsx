@@ -2,6 +2,8 @@
 
 import {
   type LessonLearnerNoteKind,
+  type ParentLessonDrawings,
+  ParentLessonDrawingsSchema,
   type ParentLessonNotes,
   ParentLessonNotesSchema,
 } from '@sistemazero/core/learning/lesson-learner-notes'
@@ -15,29 +17,85 @@ const TIPO: Record<LessonLearnerNoteKind, string> = {
   aprendi: 'O que aprendeu',
 }
 
+type Note = ParentLessonNotes['notes'][number]
+type Drawing = ParentLessonDrawings['drawings'][number]
+/** Uma linha do cartão: o texto, o desenho ou os dois (a reflexão da mesma aula). */
+type Item = Omit<Note, 'text'> & { text: string | null; drawing: Drawing | null }
+
 type Read =
   | { profileId: string; status: 'loading' | 'unavailable' }
-  | { profileId: string; status: 'ready'; notes: ParentLessonNotes['notes'] }
+  | { profileId: string; status: 'ready'; items: readonly Item[] }
 
 /**
- * "O que contou nas aulas" (11/12/2026): o que a criança escreveu ou falou na aula — a previsão
- * antes de rodar, o que aprendeu e o que mudou —, os mais recentes primeiro. Só leitura: é a fala
- * da criança, do jeito que ela escreveu. Sem registros, o cartão não aparece.
+ * Junta os textos e os desenhos: o desenho da reflexão entra na linha do "O que mudou" da mesma
+ * aula; sem o texto, vira uma linha só dele. Os mais recentes primeiro.
+ */
+export function juntarTextosEDesenhos(
+  notes: ParentLessonNotes['notes'],
+  drawings: ParentLessonDrawings['drawings'],
+): Item[] {
+  const items: Item[] = notes.map((note) => ({ ...note, drawing: null }))
+  for (const drawing of drawings) {
+    const reflexao = items.find(
+      (item) => item.kind === drawing.kind && item.lessonId === drawing.lessonId && !item.drawing,
+    )
+    if (reflexao) reflexao.drawing = drawing
+    else
+      items.push({
+        lessonId: drawing.lessonId,
+        lessonTitle: drawing.lessonTitle,
+        courseTitle: drawing.courseTitle,
+        sectionTitle: null,
+        kind: drawing.kind,
+        text: null,
+        spoken: false,
+        updatedAt: drawing.updatedAt,
+        drawing,
+      })
+  }
+  return items.sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt))
+}
+
+/** Os desenhos são um acréscimo: sem eles (fora do ar), o cartão mostra só os textos. */
+async function readDrawings(profileId: string, signal: AbortSignal) {
+  try {
+    const response = await fetch(
+      `/api/familia/children/${encodeURIComponent(profileId)}/lesson-drawings`,
+      { cache: 'no-store', signal },
+    )
+    const parsed = ParentLessonDrawingsSchema.safeParse(response.ok ? await response.json() : null)
+    return parsed.success && parsed.data.profileId === profileId ? parsed.data.drawings : []
+  } catch {
+    return []
+  }
+}
+
+/**
+ * "O que contou nas aulas" (11/12/2026): o que a criança escreveu, falou ou desenhou na aula — a
+ * previsão antes de rodar, o que aprendeu e o que mudou —, os mais recentes primeiro. Só leitura: é
+ * a fala da criança, do jeito que ela contou. O desenho (Explorador) vem por um link curto do
+ * bucket privado. Sem registros, o cartão não aparece.
  */
 export function GuardianLessonNotesCard({ profileId }: { profileId: string }) {
   const [read, setRead] = useState<Read>({ profileId, status: 'loading' })
   useEffect(() => {
     const controller = new AbortController()
     setRead({ profileId, status: 'loading' })
-    fetch(`/api/familia/children/${encodeURIComponent(profileId)}/lesson-notes`, {
+    const notes = fetch(`/api/familia/children/${encodeURIComponent(profileId)}/lesson-notes`, {
       cache: 'no-store',
       signal: controller.signal,
     })
+    const drawings = readDrawings(profileId, controller.signal)
+    notes
       .then(async (response) => {
         const parsed = ParentLessonNotesSchema.safeParse(response.ok ? await response.json() : null)
         setRead(
           parsed.success && parsed.data.profileId === profileId
-            ? { profileId, status: 'ready', notes: parsed.data.notes }
+            ? {
+                profileId,
+                status: 'ready',
+                items: juntarTextosEDesenhos(parsed.data.notes, await drawings),
+              }
             : { profileId, status: 'unavailable' },
         )
       })
@@ -57,7 +115,7 @@ export function GuardianLessonNotesCard({ profileId }: { profileId: string }) {
         </p>
       </section>
     )
-  if (!read.notes.length) return null
+  if (!read.items.length) return null
   return (
     <section className="sz-card flex flex-col gap-4 p-6" aria-labelledby="contou-nas-aulas">
       <div>
@@ -65,11 +123,11 @@ export function GuardianLessonNotesCard({ profileId }: { profileId: string }) {
           O que contou nas aulas
         </h2>
         <p className="text-muted-foreground text-sm">
-          O que a criança escreveu ou falou nas aulas, do jeito que ela contou.
+          O que a criança escreveu, falou ou desenhou nas aulas, do jeito que ela contou.
         </p>
       </div>
       <ul className="flex flex-col gap-3">
-        {read.notes.map((nota) => (
+        {read.items.map((nota) => (
           <li
             key={`${nota.lessonId}:${nota.kind}:${nota.sectionTitle ?? ''}`}
             className="rounded-xl bg-muted/50 px-4 py-3"
@@ -78,7 +136,17 @@ export function GuardianLessonNotesCard({ profileId }: { profileId: string }) {
               {TIPO[nota.kind]} · {nota.lessonTitle}
               {nota.sectionTitle ? ` · ${nota.sectionTitle}` : ''}
             </p>
-            <p className="mt-1 break-words">“{nota.text}”</p>
+            {nota.text ? <p className="mt-1 break-words">“{nota.text}”</p> : null}
+            {nota.drawing ? (
+              <img
+                src={nota.drawing.url}
+                alt={`Desenho da criança · ${nota.lessonTitle}`}
+                width={nota.drawing.width}
+                height={nota.drawing.height}
+                loading="lazy"
+                className="mt-2 w-full max-w-xs rounded-lg bg-white"
+              />
+            ) : null}
             <p className="mt-1 flex items-center gap-1.5 text-muted-foreground text-xs">
               {nota.courseTitle} ·{' '}
               {new Date(nota.updatedAt).toLocaleDateString('pt-BR', {

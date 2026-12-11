@@ -643,6 +643,7 @@ function ResumedLessonPlayer({
                 viewerId={viewerId}
                 contexto={lesson.title}
                 voz={voiceInput}
+                desenhar
               />
             )
           }

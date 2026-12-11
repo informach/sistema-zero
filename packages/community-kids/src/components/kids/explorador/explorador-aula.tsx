@@ -19,6 +19,7 @@ import Link from 'next/link'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/cn'
 import type { GamificationDelta } from '@/lib/types'
+import { DesenhoNoFim } from '../desenho-da-crianca'
 import { corDa } from '../faisca/faisca-parts'
 import { KidsMascot } from '../mascot'
 import { ContarNoFim } from '../texto-da-crianca'
@@ -235,8 +236,9 @@ function Ladrilho({
 
 /**
  * O "Conte o que você mudou" do fim da aula do Explorador (prancha P7): a reflexão da aula, escrita
- * ou falada (o guia aceita relato oral e palavras curtas), guardada na conta (11/12/2026). O
- * aparelho fica só como reserva se a gravação falhar.
+ * ou falada (o guia aceita relato oral, desenho e palavras curtas), guardada na conta (11/12/2026).
+ * O aparelho fica só como reserva se a gravação falhar. Com `desenhar`, a criança também pode
+ * responder com um desenho no quadro pequeno do Pinta, guardado na conta (`DesenhoNoFim`).
  */
 export function ExploradorConte({
   lessonId,
@@ -245,6 +247,7 @@ export function ExploradorConte({
   voz,
   inicial = '',
   aoGuardar,
+  desenhar = false,
 }: {
   lessonId: string
   viewerId: string | null
@@ -253,8 +256,10 @@ export function ExploradorConte({
   voz: boolean
   inicial?: string
   aoGuardar?: (nota: LessonLearnerNote) => void
+  /** O desenho como resposta (a aula do Explorador; o Construtor segue com texto e voz). */
+  desenhar?: boolean
 }) {
-  return (
+  const contar = (
     <ContarNoFim
       titulo="Conte o que você mudou"
       destino={viewerId ? { lessonId, sectionId: null, kind: 'reflexao' } : null}
@@ -266,6 +271,13 @@ export function ExploradorConte({
       aoGuardar={aoGuardar}
       placeholder="Eu mudei…"
     />
+  )
+  if (!desenhar) return contar
+  return (
+    <>
+      {contar}
+      <DesenhoNoFim lessonId={lessonId} viewerId={viewerId} />
+    </>
   )
 }
 
