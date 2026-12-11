@@ -629,3 +629,10 @@ positiva em elementos cujo transition-property inicial é all. O cartão calcula
 ainda aparecia em601px, sobre o botão, com duas transições ativas. A geometria do passeio
 passa a declarar transition-property:none; as animações próprias do dedo/anel permanecem.
 Não foi adicionado atraso à prova nem removida a verificação de interseção.
+
+GREENf90cdef795/48824680577/job150122566901: a prova do player real passou nas três
+faixas, quatro tamanhos (incluindo320×568), redimensionamento, gravação única, clique real
+na ajuda/avanço e trava de conclusão. CapturasFaísca/Explorador320×568 foram inspecionadas:
+cartão dentro da janela, próximo controle livre e conteúdo alto com rolagem.
+O workflow temporário foi retirado; a prova permanece no CI e na suíteUI oficiais.
+Isso ainda não qualifica a composição inteira nem confirma publicação em staging.
