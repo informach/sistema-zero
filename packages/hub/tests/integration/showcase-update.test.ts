@@ -152,6 +152,51 @@ describe('republicar o mesmo projeto atualiza o post do Mural', () => {
     expect(ctx.threadRepo.threads).toHaveLength(1)
   })
 
+  test('a autoria do Arquiteto vai com o post; o update sem os campos preserva e com eles troca', async () => {
+    const accountId = randomUUID()
+    ctx.members.communitiesByUser.set(accountId, new Set(['estudio-completo']))
+    const headers = child(accountId)
+    const first = await publish(
+      ctx,
+      STANDALONE,
+      headers,
+      standaloneBody({
+        sourceProjectId: 'p-autoria',
+        authorship: {
+          decision: '  Escolhi o pulo por tempo: passou nos três casos.  ',
+          credits: 'Sons do Zappy',
+          zappy: 'ideias',
+          nextTest: '',
+        },
+      }),
+    )
+    const authorship = (thread: ThreadJson) =>
+      (thread as ThreadJson & { authorship: Record<string, string> | null }).authorship
+    expect(authorship(first.thread)).toEqual({
+      decision: 'Escolhi o pulo por tempo: passou nos três casos.',
+      credits: 'Sons do Zappy',
+      zappy: 'ideias',
+    })
+    const kept = await post(ctx, `${STANDALONE}/update`, headers, {
+      ...standaloneBody({ sourceProjectId: 'p-autoria' }),
+      playId: first.thread.playId,
+    })
+    expect(authorship(((await kept.json()) as { thread: ThreadJson }).thread)?.zappy).toBe('ideias')
+    const changed = await post(ctx, `${STANDALONE}/update`, headers, {
+      ...standaloneBody({ sourceProjectId: 'p-autoria' }),
+      playId: first.thread.playId,
+      authorship: { zappy: 'nenhuma' },
+    })
+    expect(authorship(((await changed.json()) as { thread: ThreadJson }).thread)).toEqual({
+      zappy: 'nenhuma',
+    })
+    const recusado = await post(ctx, STANDALONE, headers, {
+      ...standaloneBody({ sourceProjectId: 'p-outro' }),
+      authorship: { zappy: 'tudo' },
+    })
+    expect(recusado.status).toBe(400)
+  })
+
   test('sem capa nova o post mantém a capa atual', async () => {
     const accountId = randomUUID()
     ctx.members.communitiesByUser.set(accountId, new Set(['estudio-completo']))

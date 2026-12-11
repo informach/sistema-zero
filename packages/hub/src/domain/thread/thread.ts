@@ -25,6 +25,40 @@ export type ContentStatus = 'pending' | 'visible' | 'hidden' | 'deleted' | 'reje
 export type ThreadStudioMeta =
   import('@sistemazero/core/studio/public-metadata').StudioPublicProjectMetadata
 
+/**
+ * A autoria do projeto publicado no Mural (proposta visual do Arquiteto, 11/12/2026, pranchas G4,
+ * P11 e C2): o que a criança decidiu e por quê, o que ainda quer testar, os créditos e se teve ajuda
+ * do Zappy. Texto da criança, opcional, mostrado no post; nunca fronteira de segurança.
+ */
+export interface ThreadAuthorship {
+  decision?: string
+  nextTest?: string
+  credits?: string
+  zappy?: 'nenhuma' | 'ideias' | 'codigo'
+}
+
+export const AUTHORSHIP_TEXT_MAX = 400
+
+/** Só os campos conhecidos, aparados e no teto; vazio vira `null` (o post fica sem o quadro). */
+export function sanitizeAuthorship(raw: unknown): ThreadAuthorship | null {
+  if (!raw || typeof raw !== 'object') return null
+  const source = raw as Record<string, unknown>
+  const text = (value: unknown) =>
+    typeof value === 'string' && value.trim()
+      ? value.trim().slice(0, AUTHORSHIP_TEXT_MAX)
+      : undefined
+  const out: ThreadAuthorship = {}
+  const decision = text(source.decision),
+    nextTest = text(source.nextTest),
+    credits = text(source.credits)
+  if (decision) out.decision = decision
+  if (nextTest) out.nextTest = nextTest
+  if (credits) out.credits = credits
+  if (source.zappy === 'nenhuma' || source.zappy === 'ideias' || source.zappy === 'codigo')
+    out.zappy = source.zappy
+  return Object.keys(out).length ? out : null
+}
+
 /** Tópico (postagem) de um canal. `body` é Markdown. */
 export interface Thread {
   /** Personal age at publication. Legacy null is retained in the public portfolio only. */
@@ -60,6 +94,8 @@ export interface Thread {
   challengeKey: string | null
   /** Metadado do projeto (vitrine do Estúdio) — selo de nível do remix. `null` = post antigo/sem projeto. */
   studioMeta: ThreadStudioMeta | null
+  /** A autoria do projeto (o quadro "O que eu decidi" no post). Ausente/`null` = sem o quadro. */
+  authorship?: ThreadAuthorship | null
   /**
    * Última vez que a criança ATUALIZOU o jogo publicado (selo "Atualizado" no card).
    * `null` = nunca atualizado. Não muda `createdAt`, `lastActivityAt` nem a ordem do Mural.

@@ -92,6 +92,7 @@ export interface CreateShowcaseThreadInput {
   challengeKey?: string | null
   /** Metadado do projeto ({pro, extensions[]}, já saneado pelo service) — selo de nível do remix. */
   studioMeta?: ThreadStudioMeta | null
+  authorship?: import('../thread/thread').ThreadAuthorship | null
   /** Chave de idempotência (hash perfil:curso:cadeia[:clientKey]) — UNIQUE; conflito devolve o existente. */
   idempotencyKey: string
   /**
@@ -133,6 +134,8 @@ export interface UpdateShowcaseThreadInput {
   /** `null`/ausente = mantém a capa atual. */
   coverImageUrl?: string | null
   studioMeta: ThreadStudioMeta | null
+  /** Ausente preserva a autoria do post (republicar sem os campos não apaga). */
+  authorship?: import('../thread/thread').ThreadAuthorship | null
   now: Date
 }
 

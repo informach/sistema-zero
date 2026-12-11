@@ -63,7 +63,12 @@ import {
 } from '../../domain/showcase/learning-publication-authority'
 import { studentWallLink, studentWallSegment } from '../../domain/space/institution-wall'
 import type { Channel, Space } from '../../domain/space/space'
-import type { Thread, ThreadStudioMeta } from '../../domain/thread/thread'
+import {
+  sanitizeAuthorship,
+  type Thread,
+  type ThreadAuthorship,
+  type ThreadStudioMeta,
+} from '../../domain/thread/thread'
 import type {
   AccessResolutionService,
   AccountCommunityAccess,
@@ -170,6 +175,8 @@ export interface CreateShowcaseFromStudioCommand {
   clientIdempotencyKey: string
   /** Metadado do projeto ({pro, extensions[]}) — selo de nível do remix (cosmético). */
   studioMeta?: ThreadStudioMeta | null
+  /** A autoria escrita pela criança (decisão, créditos, ajuda do Zappy); ausente = sem o quadro. */
+  authorship?: ThreadAuthorship | null
 }
 
 export interface CreateStandaloneShowcaseCommand {
@@ -196,6 +203,8 @@ export interface CreateStandaloneShowcaseCommand {
   challengeKey?: string | null
   /** Metadado do projeto ({pro, extensions[]}) — selo de nível do remix (cosmético). */
   studioMeta?: ThreadStudioMeta | null
+  /** A autoria escrita pela criança (decisão, créditos, ajuda do Zappy); ausente = sem o quadro. */
+  authorship?: ThreadAuthorship | null
   /**
    * Id do projeto no Estúdio livre: com ele, republicar o mesmo projeto ATUALIZA o post.
    * Ausente (cliente antigo) = cada publicação cria um post, como antes.
@@ -684,6 +693,7 @@ export class ShowcaseService {
       body: string
       coverImageUrl: string | null
       studioMeta: ThreadStudioMeta | null
+      authorship?: ThreadAuthorship | null
       learningAuthority?: LearningPublicationAuthority
     },
   ) {
@@ -707,6 +717,7 @@ export class ShowcaseService {
       body: input.body,
       coverImageUrl: input.coverImageUrl,
       studioMeta: input.studioMeta,
+      ...(input.authorship !== undefined ? { authorship: input.authorship } : {}),
       now: mutationAt,
     })
     if (!result) throw new PostingNotAllowedError('Esta publicação não pode mais ser atualizada')
@@ -1268,6 +1279,7 @@ export class ShowcaseService {
       coverImageUrl,
       playId: cmd.playId,
       studioMeta: sanitizeStudioMeta(cmd.studioMeta),
+      authorship: sanitizeAuthorship(cmd.authorship),
       coursePublication: {
         userId: actor.userId,
         accountId: publicationAccountId,
@@ -1295,6 +1307,8 @@ export class ShowcaseService {
         body,
         coverImageUrl: cmd.coverImageUrl,
         studioMeta: candidate.studioMeta ?? null,
+        // Republicar sem os campos (Estúdio antigo) preserva a autoria; com eles, troca.
+        ...(cmd.authorship !== undefined ? { authorship: candidate.authorship ?? null } : {}),
       })
     const prepare = mode === 'prepare'
     if (prepare) {
@@ -1543,6 +1557,7 @@ export class ShowcaseService {
           : []),
       ],
       studioMeta: sanitizeStudioMeta(cmd.studioMeta),
+      authorship: sanitizeAuthorship(cmd.authorship),
       idempotencyKey,
       showcaseSourceKey: cmd.liveWorkspace
         ? this.liveSourceKey(actor, cmd.liveWorkspace.id)
@@ -1565,6 +1580,8 @@ export class ShowcaseService {
         body,
         coverImageUrl,
         studioMeta: candidate.studioMeta ?? null,
+        // Republicar sem os campos (Estúdio antigo) preserva a autoria; com eles, troca.
+        ...(cmd.authorship !== undefined ? { authorship: candidate.authorship ?? null } : {}),
       })
     }
     const prepare = mode === 'prepare'

@@ -289,6 +289,10 @@ export const threads = hub.table(
     // publish, COSMÉTICO (selo "remix a partir do nível X" no card). O gate real do
     // remix é do cliente (snapshot jogável) + do próprio Estúdio na abertura.
     studioMeta: jsonb('studio_meta').$type<ThreadStudioMeta>(),
+    // A autoria do projeto (Arquiteto, 11/12/2026): decisão, próximo teste, créditos e a ajuda do
+    // Zappy, escritos pela criança na publicação. Nulo = post sem o quadro.
+    authorship:
+      jsonb('authorship').$type<import('../../../domain/thread/thread').ThreadAuthorship>(),
     // Identidade do PROJETO (hash autor+aula/oficina/projeto): republicar o mesmo
     // projeto ATUALIZA este post. Zerada quando o post é apagado/recusado.
     showcaseSourceKey: text('showcase_source_key'),

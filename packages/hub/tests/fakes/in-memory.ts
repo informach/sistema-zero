@@ -591,6 +591,7 @@ export class InMemoryThreadRepository implements ThreadRepository {
       input.coverImageUrl && t.coverImageUrl !== input.coverImageUrl ? t.coverImageUrl : null
     t.body = input.body
     t.studioMeta = input.studioMeta
+    if (input.authorship !== undefined) t.authorship = input.authorship
     if (input.title) t.title = input.title
     if (input.coverImageUrl) t.coverImageUrl = input.coverImageUrl
     t.gameUpdatedAt = input.now
@@ -774,6 +775,7 @@ export class InMemoryThreadRepository implements ThreadRepository {
       playsCount: 0,
       challengeKey: input.challengeKey ?? null,
       studioMeta: input.studioMeta ?? null,
+      authorship: input.authorship ?? null,
       gameUpdatedAt: null,
       authorGrade: input.authorGrade ?? null,
       lastActivityAt: input.now,
