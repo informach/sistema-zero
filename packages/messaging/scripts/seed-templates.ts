@@ -20,6 +20,7 @@ import { DrizzleTemplateRepository } from '../src/infrastructure/persistence/dri
 import { activityDemoRetentionTemplates } from './activity-demo-retention-templates'
 import { familyAnnualRenewalTemplates } from './family-annual-renewal-templates'
 import { familyPauseTemplates } from './family-pause-templates'
+import { familyRenewalTemplates } from './family-renewal-templates'
 import { subscriptionRecoveryTemplates } from './subscription-recovery-templates'
 
 // Logos EMBUTIDAS no e-mail (attachment inline + Content-ID, padrão do
@@ -219,6 +220,7 @@ export const seeds = [
   ...familyPauseTemplates({ emailLayout, p, ctaButton, fallbackLink }),
   ...activityDemoRetentionTemplates({ emailLayout, p, ctaButton, fallbackLink }),
   ...familyAnnualRenewalTemplates({ emailLayout, p, ctaButton, fallbackLink }),
+  ...familyRenewalTemplates({ emailLayout, p, ctaButton, fallbackLink }),
   ...(['kids-welcome', 'kids-new-access'] as const).flatMap((key) => {
     const first = key === 'kids-welcome'
     const greeting = first

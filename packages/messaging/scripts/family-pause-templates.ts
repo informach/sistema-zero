@@ -1,16 +1,6 @@
 import type { CreateTemplateInput } from '../src/domain/template/template.aggregate'
 
-interface EmailBlocks {
-  emailLayout(input: {
-    preheader: string
-    title: string
-    content: string
-    footerNote: string
-  }): string
-  p(html: string): string
-  ctaButton(label: string, href: string): string
-  fallbackLink(href: string): string
-}
+import type { EmailBlocks } from './email-blocks'
 
 /**
  * Lembrete da pausa mensal (proposta Família, "Pausa mensal": cancelar a próxima renovação e
