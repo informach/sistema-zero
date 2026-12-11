@@ -5,23 +5,14 @@ import {
 } from '@sistemazero/core/studio/student-test-runs'
 import { Elysia } from 'elysia'
 import { z } from 'zod'
-import type {
-  StudentTestRunSubject,
-  StudentTestRunsRepository,
-} from '../../../domain/ports/student-test-runs.port'
+import type { StudentTestRunsService } from '../../../application/creations/student-test-runs.service'
 import { assertInternalCaller } from '../auth'
 import { ownPersonaActor, ownPersonaReadActor } from '../own-persona-actor'
 
 export interface StudentTestRunsRoutesDeps {
-  runs: StudentTestRunsRepository
+  runs: Pick<StudentTestRunsService, 'save' | 'failing' | 'latest'>
   clock: () => Date
   internalToken?: string
-}
-
-function subjectOf(actor: ReturnType<typeof ownPersonaActor>): StudentTestRunSubject {
-  return actor.kind === 'learner_profile'
-    ? { kind: 'learner_profile', id: actor.actor.profileId }
-    : { kind: 'adult_account', id: actor.accountId }
 }
 
 /**
@@ -39,19 +30,19 @@ export function studentTestRunsRoutes(deps: StudentTestRunsRoutesDeps) {
     .put(
       '',
       async ({ headers, body }) => {
-        await deps.runs.save(subjectOf(ownPersonaActor(headers)), body, deps.clock())
+        await deps.runs.save(ownPersonaActor(headers), body)
         return { saved: true }
       },
       { body: StudentTestRunInputSchema },
     )
     .get('/failing', async ({ headers }) => {
       const since = new Date(deps.clock().getTime() - STUDENT_TEST_RUN_RECENT_DAYS * 86_400_000)
-      return deps.runs.failing(subjectOf(ownPersonaReadActor(headers)), since, 3)
+      return deps.runs.failing(ownPersonaReadActor(headers), since, 3)
     })
     .get(
       '/projects/:projectId',
       async ({ headers, params }) => ({
-        run: await deps.runs.latest(subjectOf(ownPersonaReadActor(headers)), params.projectId),
+        run: await deps.runs.latest(ownPersonaReadActor(headers), params.projectId),
       }),
       { params: z.strictObject({ projectId: z.string().min(1).max(80) }) },
     )

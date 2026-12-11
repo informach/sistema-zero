@@ -41,6 +41,7 @@ import {
   lessons,
   modules,
   pedagogicalCreationEvents,
+  studioStudentTestRuns,
   teacherMessages,
   teacherThreadStaffReads,
   teacherThreads,
@@ -297,6 +298,20 @@ async function seed(kidsCreatorId?: string) {
         criteriaVersion: 1,
       })),
     )
+  await db()
+    .insert(studioStudentTestRuns)
+    .values(
+      (['adult_account', 'learner_profile'] as const).map((subjectKind) => ({
+        subjectKind,
+        subjectId: accountId,
+        projectId: 'test-project',
+        projectName: 'Teste',
+        total: 1,
+        passed: 1,
+        firstFailed: null,
+        ranAt: now,
+      })),
+    )
   return { accountId, kidsLesson, adultLesson, kidsCourse, adultCourse }
 }
 async function count(table: PgTable, where: SQL | undefined) {
@@ -328,7 +343,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         },
         receipt = await peer.purge(command)
       expect(receipt.state).toBe('peer_purged')
-      expect(receipt.policy).toBe('members-adult-namespace-v8')
+      expect(receipt.policy).toBe('members-adult-namespace-v9')
       expect(receipt.privateCleanup).toMatchObject({
         state: 'confirmed',
         operationId: receipt.operationId,
@@ -337,6 +352,16 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       })
       expect(receipt.deleted.adult_profiles).toBe(1)
       expect(receipt.deleted.pedagogical_creation_events).toBe(1)
+      expect(receipt.deleted.studio_student_test_runs).toBe(1)
+      expect(
+        await count(
+          studioStudentTestRuns,
+          and(
+            eq(studioStudentTestRuns.subjectId, s.accountId),
+            eq(studioStudentTestRuns.subjectKind, 'learner_profile'),
+          ),
+        ),
+      ).toBe(1)
       expect(
         await count(
           pedagogicalCreationEvents,
@@ -1059,7 +1084,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         target: { kind: 'adult_account', accountId },
         expectedPurposeHash: '1'.repeat(64),
       })
-      expect(receipt.policy).toBe('members-adult-namespace-v8')
+      expect(receipt.policy).toBe('members-adult-namespace-v9')
       expect(receipt.deleted).toMatchObject({
         teacher_threads: 1,
         teacher_messages: 2,

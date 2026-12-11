@@ -46,7 +46,7 @@ test('o resultado dos testes é gravado e lido só para o perfil da sessão', as
     firstFailed: 'Teto baixo',
   })
   expect(ok.status).toBe(200)
-  expect(saved[0]?.subject).toEqual({ kind: 'learner_profile', id: profileId })
+  expect(saved[0]?.subject).toMatchObject({ kind: 'learner_profile', actor: { profileId } })
   expect(
     (await put({ projectId: 'p1', projectName: 'x', total: 2, passed: 3, firstFailed: null }))
       .status,
