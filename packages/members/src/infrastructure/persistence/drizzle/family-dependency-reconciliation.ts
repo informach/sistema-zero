@@ -1,5 +1,6 @@
 import { and, eq } from 'drizzle-orm'
 import type { PreparedFamilyDependency } from '../../../domain/access-rights/prepared-family-dependency'
+import { FamilyDependencyUnavailableError } from '../../../domain/access-rights/family-dependency.errors'
 import { type AccessSourceTransaction, sourceKey } from './access-source-ledger'
 import type { FamilyDependencySource } from '../../../domain/ports/family-dependency-facts.port'
 import { setAccessSqlBudget } from './access-sql-budget'
@@ -28,6 +29,9 @@ export async function reconcileFamilyDependencyOn(
   source: typeof accessGrantSources.$inferSelect,
   dependency: PreparedFamilyDependency,
 ) {
+  if (source.kind !== 'purchase' || source.beneficiaryKind !== 'family')
+    throw new FamilyDependencyUnavailableError()
+  const identity: FamilyDependencySource = { kind: source.kind, id: source.id }
   const budget = async () => {
     await setAccessSqlBudget(tx, dependency.remainingMs())
     dependency.assertCurrent()
@@ -62,7 +66,7 @@ export async function reconcileFamilyDependencyOn(
       row.version >= 2_147_483_647
     )
       continue
-    const fact = dependency.reconciliation(source, candidate)
+    const fact = dependency.reconciliation(identity, candidate)
     const at = dependency.assertCurrent()
     const cut = fact ? new Date(fact.dependentUntil) : null
     const due = cut !== null && cut <= at

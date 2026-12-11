@@ -217,7 +217,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       })
     }
 
-    test('catálogo completo: seleção tardia e repetição preservam o corte da identidade', async () => {
+    test('catálogo completo: seleção tardia e repetição preservam a identidade e aceitam a idade atual', async () => {
       const command = familyPurchase()
       expect(await purchases().fulfill(command)).toMatchObject({ status: 'completed' })
       const fixture = purchaseFixture(command),
@@ -246,11 +246,20 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       })
       expect(JSON.stringify(selection)).toBe(before)
       expect(current.calls()).toBe(2)
-      const changed = admission(fixture, { until: () => '2027-11-10T03:00:00.000Z' })
-      await expect(
-        purchases(changed.dependency).selectProfiles({ ...selection, operationId: randomUUID() }),
-      ).rejects.toBeInstanceOf(FamilyDependencyUnavailableError)
-      expect((await allocation(id))?.familyDependentUntil).toEqual(new Date(cutoff))
+      const changed = admission(fixture, {
+        until: () => '2027-11-10T03:00:00.000Z',
+        ageVersion: () => 8,
+      })
+      const refreshed = await purchases(changed.dependency).selectProfiles({
+        ...selection,
+        operationId: randomUUID(),
+      })
+      expect(refreshed.allocationIds).toEqual(first.allocationIds)
+      expect(await allocation(id)).toMatchObject({
+        familyDependentUntil: new Date('2027-11-10T03:00:00.000Z'),
+        familyDependencyAgeVersion: 8,
+        version: 2,
+      })
     })
 
     test.each([

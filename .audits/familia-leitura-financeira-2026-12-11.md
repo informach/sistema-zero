@@ -2,6 +2,14 @@
 
 ## Capacidade/reconciliação candidata — ainda sem implantação
 
+QA48895747143 em8f81: o teste antigo esperava recusa quando o corte atual mudava;
+essa expectativa foi substituída por nova checagem e preservação da mesma
+alocação, com ageVersion8. Quatro novos SQL também revelaram parse estrito de
+source com version excedente no leitor interno: agora projeta kind/id, como a
+admissão já fazia. O gate de tipos apontou kind:string da linha SQL; o gravador
+agora confere purchase/family e passa uma identidade tipada sem cast.18 testes35
+asserções focais passaram após essas correções; repetir a qualificação remota.
+
 9b8887d505 corrige somente a captura do profileId estreitado no callback do teste.
 Na árvore89852704, Members passou127 focais439 asserções e119 SQL589 asserções;
 o único gate restante era esse erro de tipos no teste. Não confundir com a nova

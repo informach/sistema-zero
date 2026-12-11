@@ -74,7 +74,7 @@ export class DrizzleFamilyDependencyReconciliationRepository
   }
 
   async reconcile(input: FamilyDependencySource, dependency: PreparedFamilyDependency) {
-    const source = SourceSchema.parse(input)
+    const source = SourceSchema.parse({ kind: input.kind, id: input.id })
     try {
       const result = await this.db.transaction(async (tx) => {
         const budget = async () => {
