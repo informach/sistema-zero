@@ -17,6 +17,7 @@ import { AdminStepUpPanel } from '@/components/admin/session-step-up-panel'
 import { useRenewalOperation } from './use-renewal-operation'
 
 const BASE = '/api/payments/mensalidade-familia/renovacoes'
+const ACTION_BUTTON_CLASS = 'h-auto min-h-11 max-w-full whitespace-normal py-2'
 const date = (value: string) =>
   new Date(value).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' })
 type Cursor = z.output<typeof FamilyRenewalReviewPageSchema>['nextCursor']
@@ -76,7 +77,7 @@ export function FamilyRenewalReviewClient({
             A retomada preserva a escolha original do cliente e o período já pago.
           </p>
         </div>
-        <Button variant="outline" disabled={loading} onClick={load}>
+        <Button className={ACTION_BUTTON_CLASS} variant="outline" disabled={loading} onClick={load}>
           Atualizar pedidos
         </Button>
       </div>
@@ -98,8 +99,13 @@ export function FamilyRenewalReviewClient({
                 Abrir família
               </a>
               <div>
-                <Button variant="outline" onClick={() => setSelected(item)}>
-                  Conferir pedido de {date(item.requestedAt)}
+                <Button
+                  className={ACTION_BUTTON_CLASS}
+                  variant="outline"
+                  aria-label={`Conferir pedido de ${date(item.requestedAt)}`}
+                  onClick={() => setSelected(item)}
+                >
+                  Conferir pedido
                 </Button>
               </div>
             </li>
@@ -109,6 +115,7 @@ export function FamilyRenewalReviewClient({
       <div className="flex flex-wrap gap-2">
         {previous.length > 0 && (
           <Button
+            className={ACTION_BUTTON_CLASS}
             variant="outline"
             disabled={loading}
             onClick={() => {
@@ -121,6 +128,7 @@ export function FamilyRenewalReviewClient({
         )}
         {page?.nextCursor && (
           <Button
+            className={ACTION_BUTTON_CLASS}
             variant="outline"
             disabled={loading}
             onClick={() => {
@@ -260,7 +268,12 @@ function RenewalInspection({
       <h3 className="font-semibold">
         Conferência do pedido solicitado em {date(item.requestedAt)}
       </h3>
-      <Button variant="outline" disabled={busy || accepted} onClick={() => void act('inspect')}>
+      <Button
+        className={ACTION_BUTTON_CLASS}
+        variant="outline"
+        disabled={busy || accepted}
+        onClick={() => void act('inspect')}
+      >
         {inspection ? 'Conferir novamente' : 'Ler conferência atual'}
       </Button>
       {inspection && (
@@ -294,7 +307,7 @@ function RenewalInspection({
                 </span>
               </label>
               <Button
-                className="h-auto min-h-11 max-w-full whitespace-normal py-2"
+                className={ACTION_BUTTON_CLASS}
                 disabled={busy || !confirmed || expired}
                 onClick={() => void act('retry')}
               >

@@ -30,6 +30,12 @@ A tela usa a mesma inspeção/nonce em nova tentativa, confirmação explícita,
 repetição automática e invalidação na troca de sessão. Prova nativa foi adicionada às
 suítes oficiais; ainda não rodada para esta composição.
 
+Rodada6cd534ad6d/48826299846: o SQL e o tipo Funil passaram. A prova nativa chegou à
+inspeção e reproduziu excedente horizontal em320px: o botão repetia a data inteira do
+pedido em uma linha. O rótulo visível foi simplificado (a data já está no cartão) e todas
+as ações deste painel receberam altura mínima44px, largura limitada e quebra natural.
+A verificação original de excedente foi mantida, sem aumentar a janela.
+
 Pendentes deste achado: qualificação do fluxo visual e da composição, avisos de
 encerramento operacional e qualificação da composição. Revisão geralF08/F17 e inventários
 da proposta continuam abertos. Nenhuma promoção/deploy foi realizado neste checkpoint.
