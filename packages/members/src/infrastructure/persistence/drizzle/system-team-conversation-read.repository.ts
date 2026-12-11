@@ -22,7 +22,7 @@ import {
   learningConversationMessages as messages,
   learningConversationStaffReads as reads,
 } from './schema'
-import { isSchoolOwnedHelpConversation } from './school-owned-help-conversation'
+import { schoolOwnedHelpConversation } from './school-owned-help-conversation'
 import { transientSqlFailure } from './transient-sql-failure'
 
 /** One atomic bounded batch; no synthetic learner authority or materialization. */
@@ -46,7 +46,14 @@ export class DrizzleSystemTeamConversationReadRepository
         const remaining = Math.max(1, current.deadline - current.assertCurrent())
         await tx.execute(sql`select set_config('statement_timeout',${`${remaining}ms`},true)`)
         await tx.execute(sql`set local time zone 'UTC'`)
-        const initial = await tx.select().from(conversations).where(inArray(conversations.id, ids)),
+        const selectedRows = await tx
+            .select({
+              row: conversations,
+              schoolOwned: schoolOwnedHelpConversation(sql`members.learning_conversations.id`),
+            })
+            .from(conversations)
+            .where(inArray(conversations.id, ids)),
+          initial = selectedRows.map(({ row }) => row),
           selected = new Map(command.items.map((item) => [item.conversationId, item]))
         const assertTarget = (row: typeof conversations.$inferSelect) => {
           const item = selected.get(row.id)
@@ -68,9 +75,8 @@ export class DrizzleSystemTeamConversationReadRepository
           throw new ContentNotFoundError('Conversa não encontrada.')
         for (const row of initial) assertTarget(row)
         // A ajuda da oficina da escola é da escola (F2 da P1-14): a equipe do Sistema Zero não a marca.
-        for (const row of initial)
-          if (await isSchoolOwnedHelpConversation(tx, row.id))
-            throw new ContentNotFoundError('Conversa não encontrada.')
+        if (selectedRows.some(({ schoolOwned }) => schoolOwned))
+          throw new ContentNotFoundError('Conversa não encontrada.')
         for (const id of [
           ...new Set([
             staffId,

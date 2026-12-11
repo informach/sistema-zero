@@ -5,6 +5,8 @@ on:
     paths:
       - packages/members/tests/db/learning-storage-context.test.ts
       - packages/members/src/infrastructure/persistence/drizzle/system-team-conversation-read.repository.ts
+      - packages/members/src/infrastructure/persistence/drizzle/school-owned-help-conversation.ts
+      - packages/members/tests/db/support-routing.test.ts
       - .github/workflows/qa-familia-conversation-performance.yml
 permissions:
   contents: read
@@ -40,3 +42,11 @@ jobs:
         run: >-
           bun --no-env-file test packages/members/tests/db/learning-storage-context.test.ts
           --test-name-pattern 'perfil de consultas da leitura em lote'
+      - name: Privacidade escolar, atomicidade e regressões da leitura em lote
+        env:
+          ACCESS_RIGHTS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/sistemazero
+          ACCESS_RIGHTS_TEST_REQUIRED: '1'
+        run: >-
+          bun --no-env-file test packages/members/tests/db/support-routing.test.ts
+          packages/members/tests/db/learning-storage-context.test.ts
+          --test-name-pattern 'leitura em lote|P1-14: ajuda'

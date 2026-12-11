@@ -38,12 +38,14 @@ import {
   helpRequests,
   helpRouteEvents,
   helpRoutes,
+  learningConversationStaffReads,
   learningConversationMessages as teacherMessages,
   learningConversations as teacherThreads,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleSchoolWorkshopHelpConversations } from '../../src/infrastructure/persistence/drizzle/school-workshop-help.repository'
 import { DrizzleSupportRoutingRepository } from '../../src/infrastructure/persistence/drizzle/support-routing.repository'
 import { DrizzleSystemTeamConversationInboxReader } from '../../src/infrastructure/persistence/drizzle/system-team-conversation-inbox.reader'
+import { DrizzleSystemTeamConversationReadRepository } from '../../src/infrastructure/persistence/drizzle/system-team-conversation-read.repository'
 import { DrizzleSystemTeamConversationTargetReader } from '../../src/infrastructure/persistence/drizzle/system-team-conversation-target.reader'
 import { createHelpConversationWriter } from '../../src/infrastructure/support-routing/help-conversation-writer'
 import { activateEmptyConversationSourceFixture } from '../support/conversation-cutover-fixture'
@@ -600,6 +602,41 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         'CONTENT_NOT_FOUND',
       )
       expect((await staff.summary(staffActor)).awaitingTeam.count).toBe(before.awaitingTeam.count)
+      const other = child(),
+        normal = await service.request({ ...input(other), command: generalCommand() }),
+        proof = await staffAuthority.read({ actor: staffActor, action: 'read' })
+      if (normal.state !== 'delivered' || proof.state !== 'resolved')
+        throw new Error('Fonte da prova indisponível')
+      const reads = new DrizzleSystemTeamConversationReadRepository(database.connection.db, clock),
+        normalItem = {
+          subject: { kind: 'learner_profile' as const, profileId: other.profileId },
+          conversationId: normal.conversationId,
+          throughSequence: 1,
+        }
+      expect(
+        await failure(
+          reads.mark(proof, {
+            audience: 'kids',
+            items: [
+              normalItem,
+              {
+                subject: { kind: 'learner_profile', profileId: kid.profileId },
+                conversationId: result.conversationId,
+                throughSequence: 1,
+              },
+            ],
+          }),
+        ),
+      ).toBe('CONTENT_NOT_FOUND')
+      expect(
+        await database.connection.db
+          .select()
+          .from(learningConversationStaffReads)
+          .where(eq(learningConversationStaffReads.conversationId, normal.conversationId)),
+      ).toHaveLength(0)
+      expect(await reads.mark(proof, { audience: 'kids', items: [normalItem] })).toEqual({
+        conversations: [{ id: normal.conversationId, readSequence: 1, changed: true }],
+      })
       // A educadora da escola lê e responde; a família lê a conversa nos Recados.
       const school = new DrizzleSchoolWorkshopHelpConversations(database.connection.db, clock)
       const [listed] = await school.list([OCCURRENCE], EDUCATOR)
