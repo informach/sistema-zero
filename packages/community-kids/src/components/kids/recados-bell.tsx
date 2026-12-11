@@ -16,12 +16,13 @@ import { cn } from '@/lib/cn'
  *  - `bell` (top bar do celular): o círculo com o ícone, porque a tab bar de 5 abas
  *    não cabe mais um item;
  *  - `explorador` (rodapé do menu do Explorador, proposta visual de 11/12/2026): o item com o
- *    ladrilho, do tamanho dos itens do menu, e o número num selo vermelho.
+ *    ladrilho, do tamanho dos itens do menu, e o número num selo vermelho;
+ *  - `construtor`: o mesmo item, no tamanho do menu do Construtor.
  */
 export function RecadosBell({
   variant = 'bell',
 }: {
-  variant?: 'bell' | 'pill' | 'explorador' | 'arquiteto'
+  variant?: 'bell' | 'pill' | 'faisca' | 'explorador' | 'construtor' | 'arquiteto'
 }) {
   const pathname = usePathname()
   const count = useTeacherUnread(pathname)
@@ -64,19 +65,25 @@ export function RecadosBell({
     )
   }
 
-  if (variant === 'explorador') {
+  if (variant === 'faisca' || variant === 'explorador' || variant === 'construtor') {
+    // O item do menu com o ladrilho, no tamanho de cada faixa (a Faísca sem modificador).
+    const tam = variant === 'construtor' ? 'co' : variant === 'explorador' ? 'ex' : null
     return (
       <Link
         href="/recados"
         prefetch={false}
         aria-current={active ? 'page' : undefined}
-        className="fx-menu-item fx-menu-item--ex"
+        className={tam ? `fx-menu-item fx-menu-item--${tam}` : 'fx-menu-item'}
       >
         <span
-          className="fx-ladrilho fx-ladrilho--ex"
+          className={tam ? `fx-ladrilho fx-ladrilho--${tam}` : 'fx-ladrilho'}
           style={{ '--fx-cor': '#2a3656' } as CSSProperties}
         >
-          <Mail className="size-6" strokeWidth={2.25} aria-hidden />
+          <Mail
+            className={tam === 'co' ? 'size-5' : tam ? 'size-6' : 'size-7'}
+            strokeWidth={2.25}
+            aria-hidden
+          />
         </span>
         <span className="min-w-0 flex-1 truncate">
           Recados
@@ -136,7 +143,7 @@ export function RecadosBell({
       href="/recados"
       prefetch={false}
       aria-label={label}
-      className="relative inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-(--menu-vidro) text-(--menu-texto) transition-colors hover:bg-white/12 hover:text-white"
+      className="sz-topo-recados relative inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-(--menu-vidro) text-(--menu-texto) transition-colors hover:bg-white/12 hover:text-white"
     >
       <Mail className="size-4" aria-hidden />
       {count > 0 ? (

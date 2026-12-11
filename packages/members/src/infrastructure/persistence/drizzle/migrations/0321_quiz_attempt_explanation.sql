@@ -1,1 +1,0 @@
-ALTER TABLE "members"."quiz_attempts" ADD COLUMN "explanation" text;

@@ -82,3 +82,20 @@ test('a tela: o Continuar vai à aula de agora e as trancadas não são links', 
   expect(view.getByText('60 XP')).toBeTruthy()
   expect(view.getByText('Certificado')).toBeTruthy()
 })
+
+test('Construtor: o mesmo curso, com "As aulas do curso" e sem o Ouvir', () => {
+  const view = render(<ExploradorCurso course={curso()} faixa="construtor" />)
+  expect(view.getByRole('heading', { name: 'As aulas do curso' })).toBeTruthy()
+  expect(view.queryByRole('button', { name: /Ouvir/ }) === null).toBe(true)
+  expect(view.getByRole('link', { name: /Continuar/ }).className).toContain('fx-botao--co')
+})
+
+test('Faísca: as aulas abaixo do herói, em blocos; a trancada não é link', async () => {
+  const { FaiscaAulasDoCurso } = await import('../src/components/kids/faixa/curso-faixa')
+  const view = render(<FaiscaAulasDoCurso course={curso()} />)
+  expect(view.getByRole('heading', { name: 'As aulas' })).toBeTruthy()
+  const links = view.getAllByRole('link').map((link) => link.getAttribute('href'))
+  expect(links.includes('/cursos/repete-tres-vezes/aulas/b')).toBe(true)
+  expect(links.includes('/cursos/repete-tres-vezes/aulas/c')).toBe(false)
+  expect(view.getByText('Agora')).toBeTruthy()
+})

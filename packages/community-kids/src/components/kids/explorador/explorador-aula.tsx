@@ -1,30 +1,38 @@
 'use client'
 
 import type { SectionProgressView } from '@sistemazero/core/learning'
+import type { LessonLearnerNote } from '@sistemazero/core/learning/lesson-learner-notes'
 import type { ProjectCheckOutcome } from '@sistemazero/member-shell/components/lesson-player-context'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
-import { Check, CircleHelp, Coins, Target, X, Zap } from 'lucide-react'
+import { Check, CircleHelp, Coins, Flame, MessageCircle, Target, X, Zap } from 'lucide-react'
 import Link from 'next/link'
-import { type ReactNode, useEffect, useRef } from 'react'
+import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/cn'
 import type { GamificationDelta } from '@/lib/types'
 import { corDa } from '../faisca/faisca-parts'
 import { KidsMascot } from '../mascot'
+import { ContarNoFim } from '../texto-da-crianca'
 
 /**
  * A barra de cima da aula do Explorador (proposta visual de 11/12/2026, pranchas P5 a P7): o X que
  * volta ao curso, a barra de progresso, as moedas e o Me ajuda sempre à vista.
+ *
+ * O Construtor (prancha P5 da proposta dele) mostra também o nome da aula, e o botão é o "Preciso
+ * de ajuda" da própria aula (o pedido que vai para a equipe), levado para cima.
  */
 export function ExploradorAulaTopo({
   cursoHref,
   cursoNome,
   percentual,
   moedas,
+  aulaNome,
 }: {
   cursoHref: string
   cursoNome: string
   percentual: number
   moedas: number | null
+  /** O nome da aula, à esquerda da barra (Construtor). Com ele, o botão é o "Preciso de ajuda". */
+  aulaNome?: string
 }) {
   return (
     <div className="mx-auto flex w-full max-w-[1100px] items-center gap-4">
@@ -36,6 +44,9 @@ export function ExploradorAulaTopo({
       >
         <X className="size-7" strokeWidth={3} aria-hidden />
       </Link>
+      {aulaNome ? (
+        <b className="hidden max-w-[16rem] shrink truncate font-black md:block">{aulaNome}</b>
+      ) : null}
       <div
         role="progressbar"
         aria-label="Quanto da aula você já fez"
@@ -56,16 +67,54 @@ export function ExploradorAulaTopo({
           <span className="sr-only"> moedas Zappy</span>
         </span>
       ) : null}
-      <Link
-        href="/como-fazer"
-        prefetch={false}
-        className="fx-botao fx-botao--ex min-h-12 shrink-0 px-4 text-base text-(--sz-ink)"
-        style={corDa('ajuda')}
-      >
-        <CircleHelp className="size-5" aria-hidden />
-        <span className="hidden sm:inline">Me ajuda</span>
-      </Link>
+      {aulaNome ? (
+        <PrecisoDeAjuda />
+      ) : (
+        <Link
+          href="/como-fazer"
+          prefetch={false}
+          className="fx-botao fx-botao--ex min-h-12 shrink-0 px-4 text-base text-(--sz-ink)"
+          style={corDa('ajuda')}
+        >
+          <CircleHelp className="size-5" aria-hidden />
+          <span className="hidden sm:inline">Me ajuda</span>
+        </Link>
+      )}
     </div>
+  )
+}
+
+/**
+ * O "Preciso de ajuda" no alto da aula do Construtor: abre o pedido de ajuda da parte (o botão do
+ * rodapé da aula). Sem ele na tela (a aula não oferece o pedido), leva ao Como fazer.
+ */
+function PrecisoDeAjuda() {
+  const [temPedido, setTemPedido] = useState(true)
+  useEffect(() => {
+    setTemPedido(document.querySelector('.sz-lesson-nav-help') !== null)
+  }, [])
+  const classe = 'fx-botao fx-botao--co fx-botao--branco min-h-11 shrink-0 px-4 text-base'
+  if (!temPedido)
+    return (
+      <Link href="/como-fazer" prefetch={false} className={classe}>
+        <CircleHelp className="size-5" aria-hidden />
+        <span className="hidden sm:inline">Como fazer</span>
+      </Link>
+    )
+  return (
+    <button
+      type="button"
+      className={classe}
+      onClick={() => {
+        const pedido = document.querySelector<HTMLButtonElement>('.sz-lesson-nav-help')
+        if (!pedido) return setTemPedido(false)
+        if (pedido.getAttribute('aria-expanded') !== 'true') pedido.click()
+        pedido.scrollIntoView({ block: 'center' })
+      }}
+    >
+      <MessageCircle className="size-5" aria-hidden />
+      <span className="hidden sm:inline">Preciso de ajuda</span>
+    </button>
   )
 }
 
@@ -175,9 +224,48 @@ function Ladrilho({
 }
 
 /**
+ * O "Conte o que você mudou" do fim da aula do Explorador (prancha P7): a reflexão da aula, escrita
+ * ou falada (o guia aceita relato oral e palavras curtas), guardada na conta (11/12/2026). O
+ * aparelho fica só como reserva se a gravação falhar.
+ */
+export function ExploradorConte({
+  lessonId,
+  viewerId,
+  contexto,
+  voz,
+  inicial = '',
+  aoGuardar,
+}: {
+  lessonId: string
+  viewerId: string | null
+  contexto: string
+  /** A fala ligada pelos pais (a mesma capacidade do "Preciso de ajuda"). */
+  voz: boolean
+  inicial?: string
+  aoGuardar?: (nota: LessonLearnerNote) => void
+}) {
+  return (
+    <ContarNoFim
+      titulo="Conte o que você mudou"
+      destino={viewerId ? { lessonId, sectionId: null, kind: 'reflexao' } : null}
+      reserva={viewerId ? `sz:reflexao:${viewerId}:${lessonId}` : null}
+      viewerId={viewerId}
+      contexto={contexto}
+      voz={voz}
+      inicial={inicial}
+      aoGuardar={aoGuardar}
+      placeholder="Eu mudei…"
+    />
+  )
+}
+
+/**
  * O fim da aula do Explorador (proposta visual de 11/12/2026, prancha P7): o Zappy comemorando, os
  * três ladrilhos (XP, moedas e previsões certas) e o "Conte o que você mudou" (`conte`), antes do
  * Continuar. O guia: aceitar relato oral, desenho ou palavras curtas para mostrar o que aprendeu.
+ *
+ * No Construtor (prancha P7) os ladrilhos são XP, moedas, casos testados e a sequência de dias, e o
+ * `conte` é o "O que você aprendeu a fazer?".
  */
 export function ExploradorAulaConcluida({
   ganhos,
@@ -187,9 +275,15 @@ export function ExploradorAulaConcluida({
   cursoHref,
   conte,
   onFechar,
+  casos = null,
+  sequencia = false,
 }: {
   ganhos: GamificationDelta | null
   previsoes: { certas: number; total: number } | null
+  /** Os casos que bateram na última verificação (Construtor). */
+  casos?: { batem: number; total: number } | null
+  /** Mostra a sequência de dias (Construtor, quando os pais deixam). */
+  sequencia?: boolean
   publicacaoPendente?: boolean
   proximaHref: string | null
   cursoHref: string
@@ -236,6 +330,22 @@ export function ExploradorAulaConcluida({
             rotulo="Previsões"
             valor={`${previsoes.certas} de ${previsoes.total}`}
             icone={<Target className="size-7" aria-hidden />}
+          />
+        ) : null}
+        {casos && casos.total > 0 ? (
+          <Ladrilho
+            cor="#58a700"
+            rotulo="Casos testados"
+            valor={`${casos.batem} de ${casos.total}`}
+            icone={<Check className="size-7" strokeWidth={3} aria-hidden />}
+          />
+        ) : null}
+        {sequencia && ganhos && ganhos.streak.current > 0 ? (
+          <Ladrilho
+            cor="#ff9600"
+            rotulo="Sequência"
+            valor={ganhos.streak.current === 1 ? '1 dia' : `${ganhos.streak.current} dias`}
+            icone={<Flame className="size-7" fill="currentColor" strokeWidth={1.5} aria-hidden />}
           />
         ) : null}
       </div>

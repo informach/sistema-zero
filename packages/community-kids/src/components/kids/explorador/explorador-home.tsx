@@ -1,5 +1,5 @@
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
-import { Blocks, ChevronRight, Palette, Play } from 'lucide-react'
+import { Blocks, ChevronRight, Lightbulb, Palette, Play } from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import type { HomeAction, HomeCreation, homeModel } from '@/lib/home-model'
@@ -16,6 +16,7 @@ import {
   MissoesCartao,
   type ParteDaAula,
   PartesDaAula,
+  PlanoDasPartes,
 } from './explorador-parts'
 import { JaMontouBlocos } from './ja-montou-blocos'
 
@@ -33,6 +34,10 @@ export interface ExploradorHomeNumeros {
  * Duolingo: à esquerda o que fazer agora (a retomada com as partes da aula, ou as duas escolhas da
  * primeira vez) e as criações; à direita as missões, a liga e a semana dos dias seguidos. No topo,
  * os números que o Explorador já tem: dias seguidos, moedas e XP.
+ *
+ * O Construtor (proposta de 11/12/2026, pranchas P1 e P2) usa a mesma tela um passo menor: "Olá",
+ * sem o Ouvir, a retomada com o plano da aula em Feito, Fazendo e A fazer, três propostas na
+ * primeira vez (a trilha, o Pinta e o Pensa) e a liga dizendo também quem desce.
  */
 export function ExploradorHome({
   greetName,
@@ -47,6 +52,8 @@ export function ExploradorHome({
   rankingShown,
   viewerId,
   priorBlocks,
+  faixa = 'explorador',
+  pensaAvailable = false,
 }: {
   greetName: string | null
   model: ReturnType<typeof homeModel>
@@ -61,34 +68,61 @@ export function ExploradorHome({
   rankingShown: boolean
   viewerId: string | null
   priorBlocks: boolean | undefined
+  faixa?: 'explorador' | 'construtor'
+  /** O Pensa liberado para a criança (a terceira proposta da primeira vez do Construtor). */
+  pensaAvailable?: boolean
 }) {
-  const greeting = greetName ? `Oi, ${greetName}!` : 'Oi!'
   const { state, primary } = model
   const primeiraVez = state === 'start' || !primary
+  const construtor = faixa === 'construtor'
+  const greeting = construtor
+    ? `Olá${greetName ? `, ${greetName}` : ''}!`
+    : greetName
+      ? `Oi, ${greetName}!`
+      : 'Oi!'
   return (
     <div className="flex flex-col gap-7">
-      <header className="flex flex-wrap items-center gap-4">
-        <h1 className="sz-display text-5xl">{greeting}</h1>
-        <ZappyOuvirButton
-          textos={[
-            greeting,
-            primeiraVez
-              ? 'Escolha uma experiência para começar.'
-              : `Vamos continuar? ${primary?.title ?? ''}.`,
-          ]}
-          className="fx-ouvir px-5"
-        />
-        {numeros ? (
-          <div className="ml-auto">
+      {construtor ? (
+        <header className="flex flex-wrap items-center gap-4">
+          <div className="min-w-0 flex-[1_1_16rem]">
+            <h1 className="sz-display text-4xl md:text-5xl">{greeting}</h1>
+            <p className="mt-1 font-bold text-(--sz-ink-muted) text-lg">
+              {primeiraVez ? 'Comece um projeto do seu jeito.' : 'Continue seu projeto.'}
+            </p>
+          </div>
+          {numeros ? (
             <ExploradorNumeros
               dias={numeros.dias}
               moedas={numeros.moedas}
               xp={numeros.xp}
               mostrarDias={numeros.mostrarDias}
             />
-          </div>
-        ) : null}
-      </header>
+          ) : null}
+        </header>
+      ) : (
+        <header className="flex flex-wrap items-center gap-4">
+          <h1 className="sz-display text-5xl">{greeting}</h1>
+          <ZappyOuvirButton
+            textos={[
+              greeting,
+              primeiraVez
+                ? 'Escolha uma experiência para começar.'
+                : `Vamos continuar? ${primary?.title ?? ''}.`,
+            ]}
+            className="fx-ouvir px-5"
+          />
+          {numeros ? (
+            <div className="ml-auto">
+              <ExploradorNumeros
+                dias={numeros.dias}
+                moedas={numeros.moedas}
+                xp={numeros.xp}
+                mostrarDias={numeros.mostrarDias}
+              />
+            </div>
+          ) : null}
+        </header>
+      )}
       {liveSlot}
       {model.hasReadFailure ? (
         <div role="status" className="fx-carta flex flex-col gap-3 p-5">
@@ -100,18 +134,32 @@ export function ExploradorHome({
         <div className="flex min-w-0 flex-1 flex-col gap-7">
           {primeiraVez ? (
             <>
-              <PrimeiraVez primary={primary} pintaAvailable={pintaAvailable} />
-              {viewerId ? <JaMontouBlocos viewerId={viewerId} resposta={priorBlocks} /> : null}
+              {construtor ? (
+                <PrimeiraVezConstrutor
+                  primary={primary}
+                  pintaAvailable={pintaAvailable}
+                  pensaAvailable={pensaAvailable}
+                />
+              ) : (
+                <PrimeiraVez primary={primary} pintaAvailable={pintaAvailable} />
+              )}
+              {viewerId ? (
+                <JaMontouBlocos viewerId={viewerId} resposta={priorBlocks} faixa={faixa} />
+              ) : null}
             </>
           ) : primary ? (
-            <Retomar primary={primary} partes={partes} resume={state === 'resume'} />
+            construtor ? (
+              <RetomarConstrutor primary={primary} partes={partes} resume={state === 'resume'} />
+            ) : (
+              <Retomar primary={primary} partes={partes} resume={state === 'resume'} />
+            )
           ) : null}
-          <SuasCriacoes creations={creations} />
+          <SuasCriacoes creations={creations} construtor={construtor} />
         </div>
         {primeiraVez ? null : (
           <aside aria-label="Seu dia" className="flex flex-col gap-5 xl:w-[21.25rem] xl:shrink-0">
             <MissoesCartao missoes={missoes} />
-            {rankingShown ? <LigaCartao liga={liga} /> : null}
+            {rankingShown ? <LigaCartao liga={liga} descida={construtor} /> : null}
             {numeros?.mostrarDias ? (
               <DiasCartao dias={numeros.dias} semana={numeros.semana} hoje={numeros.hoje} />
             ) : null}
@@ -119,6 +167,81 @@ export function ExploradorHome({
         )}
       </div>
     </div>
+  )
+}
+
+/** A arte da retomada: a capa do curso ou a cena da praia. */
+function arteDaRetomada(primary: HomeAction): string {
+  return (
+    primary.coverImageUrl ??
+    cenaComposta({
+      fundo: 'praia',
+      extras: casas(820, 1060, 470) + brilho(1000, 410),
+      pecas: [
+        { id: 'estrela', x: 1000, y: 410, escala: 1.3 },
+        { id: 'gato', x: 330, y: 440, escala: 1.9 },
+      ],
+    })
+  )
+}
+
+function sobreDaRetomada(primary: HomeAction): string {
+  return primary.kind === 'course'
+    ? primary.progress
+      ? `Curso · aula ${Math.min(primary.progress.completedLessons + 1, primary.progress.totalLessons)} de ${primary.progress.totalLessons}`
+      : 'Curso'
+    : primary.kind === 'creation'
+      ? 'Sua criação'
+      : primary.kind === 'activity'
+        ? 'Atividade'
+        : 'Proposta'
+}
+
+/** A retomada do Construtor: a arte ao lado e o plano da aula em Feito, Fazendo e A fazer. */
+function RetomarConstrutor({
+  primary,
+  partes,
+  resume,
+}: {
+  primary: HomeAction
+  partes: readonly ParteDaAula[]
+  resume: boolean
+}) {
+  return (
+    <section
+      aria-labelledby="construtor-retomar"
+      className="fx-carta flex flex-col overflow-hidden md:flex-row"
+    >
+      <div className="h-48 shrink-0 md:h-auto md:w-[18rem]">
+        <img
+          src={arteDaRetomada(primary)}
+          alt=""
+          className="size-full object-cover"
+          width={600}
+          height={600}
+        />
+      </div>
+      <div className="flex min-w-0 flex-1 flex-col gap-3 p-6">
+        <span className="font-black text-[#0b7a54] text-sm uppercase tracking-[0.06em]">
+          {sobreDaRetomada(primary)}
+        </span>
+        <h2 id="construtor-retomar" className="sz-display text-3xl">
+          {primary.title}
+        </h2>
+        {primary.description ? (
+          <p className="font-bold text-(--sz-ink-muted)">{primary.description}</p>
+        ) : null}
+        <PlanoDasPartes partes={partes} />
+        <FaiscaBotao
+          href={primary.href}
+          grande
+          className="fx-botao--co mt-auto self-start"
+          icone={<Play className="size-5" fill="currentColor" aria-hidden />}
+        >
+          {resume ? 'Continuar' : 'Começar'}
+        </FaiscaBotao>
+      </div>
+    </section>
   )
 }
 
@@ -131,26 +254,8 @@ function Retomar({
   partes: readonly ParteDaAula[]
   resume: boolean
 }) {
-  const arte =
-    primary.coverImageUrl ??
-    cenaComposta({
-      fundo: 'praia',
-      extras: casas(820, 1060, 470) + brilho(1000, 410),
-      pecas: [
-        { id: 'estrela', x: 1000, y: 410, escala: 1.3 },
-        { id: 'gato', x: 330, y: 440, escala: 1.9 },
-      ],
-    })
-  const sobre =
-    primary.kind === 'course'
-      ? primary.progress
-        ? `Curso · aula ${Math.min(primary.progress.completedLessons + 1, primary.progress.totalLessons)} de ${primary.progress.totalLessons}`
-        : 'Curso'
-      : primary.kind === 'creation'
-        ? 'Sua criação'
-        : primary.kind === 'activity'
-          ? 'Atividade'
-          : 'Proposta'
+  const arte = arteDaRetomada(primary)
+  const sobre = sobreDaRetomada(primary)
   return (
     <section
       aria-labelledby="explorador-retomar"
@@ -262,18 +367,126 @@ function PrimeiraVez({
   )
 }
 
+/**
+ * A primeira vez do Construtor (prancha P2): a proposta da faixa com o Zappy e três projetos
+ * pequenos para escolher, cada um com o que a criança faz nele.
+ */
+function PrimeiraVezConstrutor({
+  primary,
+  pintaAvailable,
+  pensaAvailable,
+}: {
+  primary: HomeAction | null
+  pintaAvailable: boolean
+  pensaAvailable: boolean
+}) {
+  const trilha =
+    primary &&
+    (primary.kind === 'course' || primary.kind === 'activity' || primary.kind === 'track')
+      ? primary
+      : null
+  const cenaEstudio = cenaComposta({
+    fundo: 'praia',
+    extras: casas(700, 1060, 470),
+    pecas: [
+      { id: 'gato', x: 420, y: 440, escala: 2.2 },
+      { id: 'estrela', x: 980, y: 420, escala: 1.4 },
+    ],
+  })
+  return (
+    <>
+      <section
+        aria-labelledby="construtor-comecar"
+        className="fx-carta flex flex-wrap items-center gap-5 p-6"
+      >
+        <KidsMascot expression="happy" className="size-24 shrink-0" />
+        <div className="flex min-w-0 flex-[1_1_16rem] flex-col gap-2">
+          <h2 id="construtor-comecar" className="sz-display text-3xl">
+            Conheça a proposta, organize as partes e teste uma escolha sua
+          </h2>
+          <p className="font-bold text-(--sz-ink-muted) text-lg">
+            Escolha um projeto pequeno. Você monta uma versão que funciona e depois melhora.
+          </p>
+        </div>
+      </section>
+      <nav
+        aria-label="Escolha como começar"
+        className={pensaAvailable ? 'grid gap-5 md:grid-cols-3' : 'grid gap-5 md:grid-cols-2'}
+      >
+        <Escolha
+          href={trilha ? trilha.href : '/trilhas'}
+          titulo={trilha ? trilha.title : 'Começar a trilha'}
+          frase="Monte uma versão pequena e teste uma regra."
+          etiqueta="Primeiro projeto"
+          ferramenta="estudio-completo"
+          baixa
+          arte={<img src={cenaEstudio} alt="" className="size-full object-cover" />}
+        />
+        <Escolha
+          href={pintaAvailable ? '/pinta' : '/criar'}
+          titulo={pintaAvailable ? 'Personagem animado' : 'Criar do seu jeito'}
+          frase={
+            pintaAvailable
+              ? 'Desenhe o herói em quadros e use no seu jogo.'
+              : 'Escolha uma ferramenta e organize as partes.'
+          }
+          etiqueta="Arte"
+          ferramenta="pinta"
+          baixa
+          arte={
+            <span className="grid size-full place-items-center">
+              <span className="fx-peca size-24" style={{ color: FAISCA_COR.pinta.cor }}>
+                <Palette className="size-12" aria-hidden />
+              </span>
+            </span>
+          }
+        />
+        {pensaAvailable ? (
+          <Escolha
+            href="/pensa"
+            titulo="Plano do meu jogo"
+            frase="Organize as partes antes de montar."
+            etiqueta="Plano"
+            ferramenta="pensa"
+            baixa
+            arte={
+              <span className="grid size-full place-items-center">
+                <span className="fx-peca size-24" style={{ color: FAISCA_COR.pensa.cor }}>
+                  <Lightbulb className="size-12" aria-hidden />
+                </span>
+              </span>
+            }
+          />
+        ) : null}
+      </nav>
+    </>
+  )
+}
+
+const FUNDO_DA_ESCOLHA = {
+  'estudio-completo': '#e2ebff',
+  pinta: '#efe9fe',
+  pensa: '#fff1de',
+} as const
+
 function Escolha({
   href,
   titulo,
   frase,
   ferramenta,
   arte,
+  etiqueta,
+  baixa = false,
 }: {
   href: string
   titulo: string
   frase: string
-  ferramenta: 'estudio-completo' | 'pinta'
+  ferramenta: 'estudio-completo' | 'pinta' | 'pensa'
   arte: ReactNode
+  /** O selo acima do título (Construtor). */
+  etiqueta?: string
+  /** A arte mais baixa (as três escolhas do Construtor). */
+  baixa?: boolean
 }) {
   const { Icone, parte } = FAISCA_FERRAMENTA[ferramenta]
   return (
@@ -283,8 +496,8 @@ function Escolha({
       className="fx-carta flex flex-col overflow-hidden transition-transform hover:-translate-y-0.5"
     >
       <span
-        className="relative block h-56"
-        style={{ background: ferramenta === 'pinta' ? '#efe9fe' : '#e2ebff' }}
+        className={baixa ? 'relative block h-40' : 'relative block h-56'}
+        style={{ background: FUNDO_DA_ESCOLHA[ferramenta] }}
       >
         {arte}
         <span
@@ -295,28 +508,40 @@ function Escolha({
           <Icone className="size-6" />
         </span>
       </span>
-      <span className="flex flex-col gap-1.5 p-6">
-        <span className="sz-display text-3xl">{titulo}</span>
+      <span className={baixa ? 'flex flex-col gap-1.5 p-5' : 'flex flex-col gap-1.5 p-6'}>
+        {etiqueta ? (
+          <span className="self-start rounded-full bg-(--sz-ground-alt) px-3 py-1 font-black text-(--sz-ink-muted) text-xs uppercase tracking-[0.06em]">
+            {etiqueta}
+          </span>
+        ) : null}
+        <span className={baixa ? 'sz-display text-2xl' : 'sz-display text-3xl'}>{titulo}</span>
         <span className="font-bold text-(--sz-ink-muted)">{frase}</span>
       </span>
     </Link>
   )
 }
 
-function SuasCriacoes({ creations }: { creations: readonly HomeCreation[] }) {
+function SuasCriacoes({
+  creations,
+  construtor,
+}: {
+  creations: readonly HomeCreation[]
+  construtor: boolean
+}) {
   if (!creations.length) return null
   return (
     <section aria-labelledby="explorador-criacoes" className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-4">
         <h2 id="explorador-criacoes" className="sz-display text-3xl">
-          Suas criações
+          {construtor ? 'Meus projetos' : 'Suas criações'}
         </h2>
         <Link
           href="/criar"
           prefetch={false}
           className="ml-auto inline-flex min-h-11 items-center gap-1 font-black text-(--sz-action) text-lg"
         >
-          Ver todas <ChevronRight className="size-5" strokeWidth={3} aria-hidden />
+          {construtor ? 'Meu acervo' : 'Ver todas'}{' '}
+          <ChevronRight className="size-5" strokeWidth={3} aria-hidden />
         </Link>
       </div>
       <ul className="m-0 grid list-none gap-5 p-0 sm:grid-cols-3">

@@ -3455,6 +3455,23 @@
   cursor: pointer;
   background: var(--pz-yellow-tint);
 }
+/* A tela inicial por faixa (11/12/2026): as peças `sz-tool-band-*`, `sz-tool-block` e
+   `sz-tool-table` vêm do `tool-chrome.css`; aqui só o encaixe no quadro livre. */
+.pensa-planner .pz-board__band-tools {
+  margin-top: 20px;
+  gap: 12px;
+}
+.pensa-planner .pz-board__gallery--blocks {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+}
+.pensa-planner .pz-board__thumb {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  color: var(--pz-ink);
+}
+.pensa-planner .sz-tool-table {
+  margin-top: 8px;
+}
 .pensa-planner .pz-board__title {
   display: block;
   max-width: 480px;

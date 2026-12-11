@@ -10,7 +10,7 @@ import { Button } from '@sistemazero/ui/button'
 import { Dialog } from '@sistemazero/ui/dialog'
 import { Textarea } from '@sistemazero/ui/textarea'
 import { Bot, ChevronRight, MessageCircle, Plus, Send } from 'lucide-react'
-import { type ReactNode, useEffect, useRef } from 'react'
+import { type ReactNode, useContext, useEffect, useRef } from 'react'
 import type { RemixLock } from '@/lib/remix-lock'
 import type {
   HubChannelView,
@@ -20,12 +20,22 @@ import type {
   HubThreadView,
 } from '@/lib/types'
 import { channelPresentation, emptyStateParts } from './channel-presentation'
+import { ComunidadeAbas } from './construtor/comunidade-abas'
 import { KidsBand } from './kids-band'
-import { GamePicker, ShowcaseCard, Tag, ThreadDetail } from './kids-space-detail'
+import {
+  ComunidadeConstrutorContext,
+  ComunidadeFaixaContext,
+  GamePicker,
+  ShowcaseCard,
+  Tag,
+  ThreadDetail,
+} from './kids-space-detail'
 import {
   ChannelsPanel,
   ClubeClosing,
   ClubeHeader,
+  EspacoFechamentoDaFaixa,
+  EspacoTopoDaFaixa,
   MuralClosing,
   MuralHeader,
 } from './kids-space-sections'
@@ -58,6 +68,8 @@ type KidsSpaceContext = {
   viewerId: string
   spaceChannelIds: string[]
   onOpenThreadById: (id: string) => void
+  /** O "Mostrar uma criação" do Mural do Explorador (pedido ao adulto); `null` = o de sempre. */
+  mostrarNoMural?: ReactNode
 }
 
 type KidsSpaceNavigation = {
@@ -155,6 +167,8 @@ export function KidsSpaceContent(props: KidsSpaceContentProps) {
   const { isWall, space, viewerId, spaceChannelIds } = context
   const { channels, channel } = navigation
   const { thread } = discussion
+  const construtor = useContext(ComunidadeConstrutorContext)
+  const faixa = useContext(ComunidadeFaixaContext)
 
   const detail = thread ? (
     <ThreadDetail
@@ -184,7 +198,26 @@ export function KidsSpaceContent(props: KidsSpaceContentProps) {
   return (
     <>
       <KidsBand tone="creme">
-        {isWall ? (
+        {construtor ? (
+          <ComunidadeAbas atual={isWall ? '/mural-dos-criadores' : '/clube-dos-criadores'} />
+        ) : null}
+        {faixa ? (
+          <EspacoTopoDaFaixa
+            faixa={faixa}
+            space={space}
+            wall={isWall}
+            sort={feed.sort}
+            onSortChange={feed.onSortChange}
+            viewerId={viewerId}
+            channelIds={spaceChannelIds}
+            onOpenThreadById={context.onOpenThreadById}
+            acao={
+              isWall && context.mostrarNoMural && space.canInteract && discussion.onRemix !== null
+                ? context.mostrarNoMural
+                : null
+            }
+          />
+        ) : isWall ? (
           <MuralHeader
             space={space}
             sort={feed.sort}
@@ -201,7 +234,7 @@ export function KidsSpaceContent(props: KidsSpaceContentProps) {
         )}
       </KidsBand>
 
-      <KidsBand tone={isWall ? 'menta' : 'ceu'}>
+      <KidsBand tone={faixa ? 'creme' : isWall ? 'menta' : 'ceu'}>
         {isWall ? (
           <>
             {composer.curation && composer.canComposeInChannel ? (
@@ -245,10 +278,18 @@ export function KidsSpaceContent(props: KidsSpaceContentProps) {
         )}
       </KidsBand>
 
-      <KidsBand tone="lilas">
+      <KidsBand tone={faixa ? 'creme' : 'lilas'}>
         {/* O remix e o "Publicar" pedem a MESMA coisa (Estúdio livre na jornada), então
             a presença do `onRemix` é a régua do botão de publicar. */}
-        {isWall ? (
+        {faixa ? (
+          <EspacoFechamentoDaFaixa
+            faixa={faixa}
+            wall={isWall}
+            canPublish={discussion.onRemix !== null}
+            canInteract={space.canInteract}
+            pedidoAoAdulto={Boolean(context.mostrarNoMural)}
+          />
+        ) : isWall ? (
           <MuralClosing canPublish={discussion.onRemix !== null} canInteract={space.canInteract} />
         ) : (
           <ClubeClosing />

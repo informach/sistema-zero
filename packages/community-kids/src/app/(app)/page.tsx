@@ -164,7 +164,8 @@ export default async function HomePage() {
   const model = homeModel(
     learning.sources,
     learning.preference?.goal,
-    (visual === 'explorador' || arquiteto) && learning.preference?.priorBlocks === true,
+    (visual === 'explorador' || visual === 'construtor' || arquiteto) &&
+      learning.preference?.priorBlocks === true,
   )
   const greetName = user?.activeProfile?.name ?? user?.firstName ?? null
   const courses = learning.collection?.viewMode === 'study' ? learning.collection.courses : []
@@ -219,8 +220,10 @@ export default async function HomePage() {
             viewerId={user?.id ?? null}
             jaProgramou={jaProgramouDe(learning.preference)}
           />
-        ) : visual === 'explorador' ? (
+        ) : visual === 'explorador' || visual === 'construtor' ? (
           <ExploradorInicio
+            faixa={visual}
+            pensaAvailable={tools.some((tool) => tool.id === 'pensa' && tool.state === 'available')}
             greetName={greetName}
             model={model}
             creations={learning.sources.creations
@@ -278,6 +281,7 @@ export default async function HomePage() {
           </details>
         ) : null}
       </KidsBand>
+      {/* As faixas da proposta visual levam a trilha para o Aprender; o Início fica no projeto. */}
       {tracks && !visual && !arquiteto && model.state !== 'start' ? (
         <KidsBand tone="creme" innerClassName="flex flex-col gap-6 pt-0">
           <CurrentTrackCard view={tracks} catalog={null} withReward={false} />

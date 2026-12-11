@@ -50,25 +50,29 @@ const ITEM_BASE =
 export function FaiscaNavLink({
   item,
   active,
-  compacto = false,
+  tamanho,
 }: {
   item: NavItem
   active: boolean
-  /** O tamanho do Explorador. */
-  compacto?: boolean
+  /** O tamanho do Explorador (`ex`) ou do Construtor (`co`); sem ele, o da Faísca. */
+  tamanho?: 'ex' | 'co'
 }) {
   const Icon = item.icon
   return (
     <ArquipelagoNavLink
       href={item.href}
       aria-current={active ? 'page' : undefined}
-      className={cn('fx-menu-item', compacto && 'fx-menu-item--ex')}
+      className={cn('fx-menu-item', tamanho && `fx-menu-item--${tamanho}`)}
     >
       <span
-        className={cn('fx-ladrilho', compacto && 'fx-ladrilho--ex')}
+        className={cn('fx-ladrilho', tamanho && `fx-ladrilho--${tamanho}`)}
         style={corDa(FAISCA_PARTE_DO_MENU[item.href] ?? 'inicio')}
       >
-        <Icon className={compacto ? 'size-6' : 'size-7'} strokeWidth={2.25} aria-hidden />
+        <Icon
+          className={tamanho === 'co' ? 'size-5' : tamanho ? 'size-6' : 'size-7'}
+          strokeWidth={2.25}
+          aria-hidden
+        />
       </span>
       {item.label}
     </ArquipelagoNavLink>
@@ -130,6 +134,7 @@ export function NavGroup({
   aberto,
   onToggle,
   tile = false,
+  ladrilho = false,
 }: {
   item: NavItem
   filhos: NavChild[]
@@ -138,8 +143,63 @@ export function NavGroup({
   onToggle: (open: boolean) => void
   /** O ladrilho colorido do Arquiteto. */
   tile?: boolean
+  /**
+   * O Construtor (proposta visual de 11/12/2026): o ladrilho colorido atrás do ícone, como nos
+   * itens sem filhos, e os filhos alinhados ao nome.
+   */
+  ladrilho?: boolean
 }) {
   const dentro = isNavActive(pathname, item.href, navMatch(item))
+  if (ladrilho)
+    return (
+      <details
+        open={aberto}
+        onToggle={(event) => {
+          const open = (event.currentTarget as HTMLDetailsElement).open
+          if (open !== aberto) onToggle(open)
+        }}
+        className="group shrink-0"
+      >
+        <summary
+          data-dentro={dentro ? 'true' : undefined}
+          className="fx-menu-item fx-menu-item--co cursor-pointer list-none [&::-webkit-details-marker]:hidden"
+        >
+          <span
+            className="fx-ladrilho fx-ladrilho--co"
+            style={corDa(FAISCA_PARTE_DO_MENU[item.href] ?? 'inicio')}
+          >
+            <Icon className="size-5" strokeWidth={2.25} aria-hidden />
+          </span>
+          {item.label}
+          <ChevronDown
+            className="ml-auto size-4 shrink-0 text-(--menu-icone) transition-transform group-open:rotate-180"
+            aria-hidden
+          />
+        </summary>
+        <ul className="mt-0.5 mb-1 flex flex-col gap-0.5 pl-[3.25rem]">
+          {filhos.map((child) => {
+            const active = isNavActive(pathname, child.href)
+            return (
+              <li key={child.href}>
+                <Link
+                  href={child.href}
+                  prefetch={false}
+                  aria-current={active ? 'page' : undefined}
+                  className={cn(
+                    'flex min-h-10 items-center rounded-[0.75rem] px-3 font-bold text-[0.9375rem] transition-colors',
+                    active
+                      ? 'bg-(--menu-2) text-white shadow-[inset_0_0_0_2px_var(--sz-action-light)]'
+                      : 'text-(--menu-texto) hover:bg-(--menu-vidro) hover:text-white',
+                  )}
+                >
+                  {child.label}
+                </Link>
+              </li>
+            )
+          })}
+        </ul>
+      </details>
+    )
   return (
     <details
       open={aberto}
@@ -253,6 +313,10 @@ export function AppSidebar({
   const [aberto, setAberto] = useState<string | null>(null)
   // biome-ignore lint/correctness/useExhaustiveDependencies: só o pathname reseta a escolha
   useEffect(() => setAberto(null), [pathname])
+  // Os grupos que a criança do Construtor fechou nesta página.
+  const [fechados, setFechados] = useState<string[]>([])
+  // biome-ignore lint/correctness/useExhaustiveDependencies: só o pathname reabre os grupos
+  useEffect(() => setFechados([]), [pathname])
   const abertoAgora = openGroupFor(pathname, aberto)
   const visual = bandVisual(presentationBand)
   const tile = bandTheme(presentationBand) === 'arquiteto'
@@ -308,7 +372,9 @@ export function AppSidebar({
                 key={item.href}
                 item={item}
                 active={active}
-                compacto={visual === 'explorador'}
+                tamanho={
+                  visual === 'explorador' ? 'ex' : visual === 'construtor' ? 'co' : undefined
+                }
               />
             )
           if (!filhos.length)
@@ -319,8 +385,19 @@ export function AppSidebar({
               item={item}
               filhos={filhos}
               pathname={pathname}
-              aberto={abertoAgora === item.href}
-              onToggle={(open) => setAberto(open ? item.href : null)}
+              // No Construtor os grupos ficam abertos (a criança vê Estúdio, Pinta, Molda e
+              // Pensa sem procurar); fechar um continua possível até a próxima página.
+              aberto={
+                visual === 'construtor' ? !fechados.includes(item.href) : abertoAgora === item.href
+              }
+              onToggle={(open) =>
+                visual === 'construtor'
+                  ? setFechados((antes) =>
+                      open ? antes.filter((href) => href !== item.href) : [...antes, item.href],
+                    )
+                  : setAberto(open ? item.href : null)
+              }
+              ladrilho={visual === 'construtor'}
               tile={tile}
             />
           )
@@ -339,20 +416,10 @@ export function AppSidebar({
         ) : null}
         {/* O "Como fazer" acima dos Recados (decisão da dona, 26/09/2026): atalho, não seção. */}
         <HelpShortcut
-          variant={
-            tile
-              ? 'arquiteto'
-              : visual === 'faisca'
-                ? 'faisca'
-                : visual === 'explorador'
-                  ? 'explorador'
-                  : 'pill'
-          }
+          variant={tile ? 'arquiteto' : (visual ?? 'pill')}
           label={kidsPlatformPresentation(presentationBand).helpLabel}
         />
-        <RecadosBell
-          variant={tile ? 'arquiteto' : visual === 'explorador' ? 'explorador' : 'pill'}
-        />
+        <RecadosBell variant={tile ? 'arquiteto' : (visual ?? 'pill')} />
         {gamification && tile ? (
           <ArqStats gamification={gamification} menu />
         ) : gamification ? (

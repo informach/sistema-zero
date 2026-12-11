@@ -1,4 +1,4 @@
-import { creatorBandLayout } from '@sistemazero/core/creator-tools'
+import { creatorBandIsConstrutor, creatorBandLayout } from '@sistemazero/core/creator-tools'
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import { type ReactNode, useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
@@ -541,6 +541,14 @@ function SceneCanvasAttempt({
   )
   const isArea = (name: SceneCanvasTool) => name === 'box' || name === 'lasso'
   const presentation = useCreatorPresentation()
+  // O Explorador e o Construtor (propostas visuais de 11/12/2026): as casas da mesa nas bordas do
+  // chão, letras nas linhas e números nas colunas (`SceneGroundLabels`).
+  const casasNaMesa =
+    creatorBandLayout(presentation?.band) === 'explorador' ||
+    creatorBandIsConstrutor(presentation?.band)
+  useEffect(() => {
+    view.viewport?.setGroundLabels?.(casasNaMesa)
+  }, [view.viewport, casasNaMesa])
   const [expandedTools, setExpandedTools] = useState(false)
   const availableMainTools =
     slots?.areaTools === undefined ? tools : tools.filter((name) => !isArea(name))

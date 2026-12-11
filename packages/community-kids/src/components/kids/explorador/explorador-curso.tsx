@@ -53,15 +53,20 @@ const SELO: Record<Estado, { texto: string; classe: string }> = {
  * nome com o Ouvir e o Continuar; as aulas do curso em cartões com o estado (feita, agora, depois);
  * e o quadro do que o curso dá. Fiel aos dados: as partes são as aulas reais do curso, e a aula
  * trancada pela ordem aparece com o cadeado, como na trilha do curso.
+ *
+ * O Construtor (prancha P4 da proposta dele) usa a mesma tela um passo menor e sem o Ouvir.
  */
 export function ExploradorCurso({
   course,
   ordem,
+  faixa = 'explorador',
 }: {
   course: StudyCourseDetailView
   /** A posição do curso na trilha ("Curso 2 de 6"), quando se sabe. */
   ordem?: string | null
+  faixa?: 'explorador' | 'construtor'
 }) {
+  const construtor = faixa === 'construtor'
   const aulas = aulasDoCurso(course)
   const agora = aulas.find((aula) => aula.estado === 'agora') ?? null
   const premios = premiosDoCurso(course)
@@ -83,7 +88,9 @@ export function ExploradorCurso({
         aria-labelledby="explorador-curso"
         className="fx-carta flex flex-col overflow-hidden lg:flex-row"
       >
-        <div className="h-56 shrink-0 lg:h-auto lg:w-[32rem]">
+        <div
+          className={cn('h-56 shrink-0 lg:h-auto', construtor ? 'lg:w-[28rem]' : 'lg:w-[32rem]')}
+        >
           <img src={arte} alt="" className="size-full object-cover" width={1180} height={600} />
         </div>
         <div className="flex flex-1 flex-col gap-4 p-6 md:p-8">
@@ -92,13 +99,18 @@ export function ExploradorCurso({
             {course.progress.totalLessons} aulas feitas
           </span>
           <div className="flex flex-wrap items-center gap-3">
-            <h1 id="explorador-curso" className="sz-display text-4xl md:text-5xl">
+            <h1
+              id="explorador-curso"
+              className={cn('sz-display', construtor ? 'text-4xl' : 'text-4xl md:text-5xl')}
+            >
               {course.title}
             </h1>
-            <ZappyOuvirButton
-              textos={[course.title, course.subtitle ?? '']}
-              className="fx-ouvir shrink-0"
-            />
+            {construtor ? null : (
+              <ZappyOuvirButton
+                textos={[course.title, course.subtitle ?? '']}
+                className="fx-ouvir shrink-0"
+              />
+            )}
           </div>
           {course.subtitle ? <p className="font-bold text-lg">{course.subtitle}</p> : null}
           <div className="mt-auto flex flex-wrap gap-3 pt-2">
@@ -106,7 +118,7 @@ export function ExploradorCurso({
               <FaiscaBotao
                 href={continuar}
                 grande
-                className="fx-botao--ex"
+                className={construtor ? 'fx-botao--co' : 'fx-botao--ex'}
                 icone={<Play className="size-6" fill="currentColor" aria-hidden />}
               >
                 {course.progress.completedLessons > 0 ? 'Continuar' : 'Começar'}
@@ -119,12 +131,14 @@ export function ExploradorCurso({
       <section aria-labelledby="explorador-aulas" className="flex flex-col gap-4">
         <div className="flex items-center gap-3">
           <h2 id="explorador-aulas" className="sz-display text-3xl">
-            As partes do curso
+            {construtor ? 'As aulas do curso' : 'As partes do curso'}
           </h2>
-          <ZappyOuvirButton
-            textos={aulas.map((aula, index) => `${index + 1}. ${aula.titulo}`)}
-            className="fx-ouvir shrink-0"
-          />
+          {construtor ? null : (
+            <ZappyOuvirButton
+              textos={aulas.map((aula, index) => `${index + 1}. ${aula.titulo}`)}
+              className="fx-ouvir shrink-0"
+            />
+          )}
         </div>
         <ol className="m-0 grid list-none gap-5 p-0 sm:grid-cols-2 xl:grid-cols-4">
           {aulas.map((aula, index) => {

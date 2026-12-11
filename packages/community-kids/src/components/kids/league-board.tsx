@@ -1,8 +1,8 @@
-import { ArrowUp, ChevronDown, ChevronUp, Trophy } from 'lucide-react'
+import { ArrowDown, ArrowUp, ChevronDown, ChevronUp, Trophy } from 'lucide-react'
 import Link from 'next/link'
 import { AvatarWithAura } from '@/components/kids/avatar-with-aura'
 import { cn } from '@/lib/cn'
-import { LEAGUE_TIERS, nextTier, tierInfo } from '@/lib/league-info'
+import { LEAGUE_TIERS, nextTier, prevTier, tierInfo } from '@/lib/league-info'
 import type { LeagueMeView } from '@/lib/types'
 
 /**
@@ -19,6 +19,7 @@ export function LeagueBoard({
   league,
   bandLabel = null,
   divisoes = false,
+  descida = false,
 }: {
   league: LeagueMeView
   /** O nome da faixa da liga ("Explorador"); `null` sem a faixa. */
@@ -29,12 +30,22 @@ export function LeagueBoard({
    * Duolingo.
    */
   divisoes?: boolean
+  /**
+   * O Construtor (prancha P12 da proposta dele): também a linha "Descem para a Liga X" antes do
+   * primeiro que desce e o aviso de quantos descem. Na primeira divisão ninguém desce, então ali
+   * não há linha nem seta de descida.
+   */
+  descida?: boolean
 }) {
   const info = tierInfo(league.tier)
   const total = league.entries.length
   const friendly = league.promotionCount === 0 && league.relegationCount === 0
   const me = league.entries.find((entry) => entry.isMe) ?? null
   const above = nextTier(league.tier)
+  const below = prevTier(league.tier)
+  // Quantos descem de verdade: na primeira divisão o members ainda marca os últimos, mas não há
+  // para onde descer.
+  const descem = descida && below === null ? 0 : league.relegationCount
   const criadores = `${total} ${total === 1 ? 'criador' : 'criadores'}${bandLabel ? ` da faixa ${bandLabel}` : ''}`
 
   return (
@@ -102,10 +113,28 @@ export function LeagueBoard({
             promo &&
             above !== null &&
             (league.entries[i + 1]?.position ?? Number.POSITIVE_INFINITY) > league.promotionCount
-          const releg = !friendly && e.position > total - league.relegationCount
+          const releg = !friendly && descem > 0 && e.position > total - descem
+          const primeiroQueDesce =
+            descida &&
+            releg &&
+            below !== null &&
+            !(i > 0 && (league.entries[i - 1]?.position ?? 0) > total - descem)
           // O 1º nome do colega (ausente → "Colega"); a própria criança sem nome é "Você".
           const name = e.firstName ?? (e.isMe ? 'Você' : 'Colega')
           return [
+            ...(primeiroQueDesce && below
+              ? [
+                  <li
+                    key="desce"
+                    aria-hidden
+                    className="flex items-center gap-3 px-3 py-1 font-black text-(--sz-hot) text-sm uppercase tracking-[0.06em]"
+                  >
+                    <ArrowDown className="size-5" strokeWidth={3} />
+                    Descem para a Liga {tierInfo(below).labelPt}
+                    <span className="h-0.5 flex-1 bg-current opacity-40" />
+                  </li>,
+                ]
+              : []),
             <li
               // Ranking estático (server-rendered, sem reordenação/estado no cliente) e a
               // posição empata (competition ranking) → o índice é a chave estável correta.
@@ -184,6 +213,9 @@ export function LeagueBoard({
           : above
             ? `Os ${league.promotionCount} primeiros sobem para a Liga ${tierInfo(above).labelPt} no domingo. Bora pro topo!`
             : `A Liga ${info.labelPt} é a mais alta. Bora pro topo!`}
+        {descida && !friendly && descem > 0 && below
+          ? ` ${descem === 1 ? 'O último desce' : `Os ${descem} últimos descem`} para a Liga ${tierInfo(below).labelPt}.`
+          : ''}
       </p>
     </div>
   )

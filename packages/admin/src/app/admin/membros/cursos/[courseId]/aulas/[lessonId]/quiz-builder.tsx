@@ -1,6 +1,12 @@
 'use client'
 
-import { JEITO_PREDICTION_SCENES, validatePredictionQuiz } from '@sistemazero/core/learning'
+import {
+  CENA_VIVA_PREDICTION_SCENE,
+  CENA_VIVA_PREDICTION_SCENE_NAME,
+  cenaVivaPredictionStageInicial,
+  JEITO_PREDICTION_SCENES,
+  validatePredictionQuiz,
+} from '@sistemazero/core/learning'
 import {
   falaDaExplicacaoDoQuiz,
   falaDaPerguntaDoQuiz,
@@ -15,6 +21,7 @@ import { Tabs } from '@sistemazero/ui/tabs'
 import { Plus, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import { JsonImportPanel } from '@/components/admin/json-import-panel'
+import { CenaVivaPrevisaoEditor } from '@/components/editor/cena-viva-previsao-editor'
 import { RichTextEditor } from '@/components/editor/rich-text-editor'
 import { SectionSkillsField } from '@/components/editor/section-skills-field'
 import { ZappySpeechEditor, type ZappySpeechRow } from '@/components/editor/zappy-speech-editor'
@@ -219,12 +226,19 @@ export function QuizBuilder({
                   <Select
                     id={`prediction-${q.id}`}
                     value={q.predictionScene ?? ''}
-                    onChange={(e) =>
+                    onChange={(e) => {
+                      const predictionScene = (e.target.value ||
+                        undefined) as QuizQuestion['predictionScene']
+                      // O palco só existe na Cena Viva: nasce com ela (a praia e o gato no começo)
+                      // e sai com a troca para outra cena.
                       patchQuestion(q.id, {
-                        predictionScene: (e.target.value ||
-                          undefined) as QuizQuestion['predictionScene'],
+                        predictionScene,
+                        predictionStage:
+                          predictionScene === CENA_VIVA_PREDICTION_SCENE
+                            ? (q.predictionStage ?? cenaVivaPredictionStageInicial())
+                            : undefined,
                       })
-                    }
+                    }}
                   >
                     <option value="">Sem demonstração (quiz comum)</option>
                     <option value="garden-touch">Jardim: toque nas pedras</option>
@@ -282,8 +296,19 @@ export function QuizBuilder({
                         {nome}
                       </option>
                     ))}
+                    {/* ⭐ A Cena Viva (Explorador, 11/12/2026): o palco é montado logo abaixo. */}
+                    <option value={CENA_VIVA_PREDICTION_SCENE}>
+                      {CENA_VIVA_PREDICTION_SCENE_NAME}
+                    </option>
                   </Select>
                 </Field>
+                {q.predictionScene === CENA_VIVA_PREDICTION_SCENE && q.predictionStage ? (
+                  <CenaVivaPrevisaoEditor
+                    id={`prediction-stage-${q.id}`}
+                    value={q.predictionStage}
+                    onChange={(predictionStage) => patchQuestion(q.id, { predictionStage })}
+                  />
+                ) : null}
                 <div className="flex items-start justify-between gap-2">
                   <span className="text-xs font-semibold text-muted-foreground">
                     Pergunta {qi + 1}

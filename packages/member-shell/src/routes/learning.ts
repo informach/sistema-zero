@@ -1,4 +1,9 @@
 import { isLearningAnswers, SectionProjectLiveContextSchema } from '@sistemazero/core/learning'
+import {
+  LessonLearnerNoteInputSchema,
+  LessonLearnerNoteSavedSchema,
+  LessonLearnerNotesSchema,
+} from '@sistemazero/core/learning/lesson-learner-notes'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { isReadonlyImpersonation } from '../lib/act'
@@ -207,6 +212,59 @@ export function createLearningRoutes({
   const learningHelp = { POST: learningHandler('section-help', 'POST') }
 
   const learningProjectCheck = { POST: learningHandler('project-check', 'POST') }
+  /**
+   * O que a criança conta na aula (11/12/2026): ler os registros da aula e gravar um. O Members
+   * confere a aula e o perfil da sessão; aqui só a forma, o tamanho e a resposta (uma resposta fora
+   * do contrato vira 502, nunca "guardado").
+   */
+  async function learnerNotes(
+    req: Request,
+    ctx: { params: Promise<{ lessonId: string }> },
+    method: 'GET' | 'PUT',
+  ) {
+    const denied = await authorizeViewer(req, method === 'PUT')
+    if (denied) return denied
+    const { lessonId } = await ctx.params
+    if (!z.uuid().safeParse(lessonId).success) return invalidInput()
+    let body: unknown
+    if (method === 'PUT') {
+      const raw = await req.text()
+      if (new TextEncoder().encode(raw).length > 4096)
+        return NextResponse.json(
+          { error: { code: 'PAYLOAD_TOO_LARGE', message: 'O texto passou do limite.' } },
+          { status: 413 },
+        )
+      try {
+        const parsed = LessonLearnerNoteInputSchema.safeParse(JSON.parse(raw))
+        if (!parsed.success) return invalidInput()
+        body = parsed.data
+      } catch {
+        return invalidInput()
+      }
+    }
+    const result = await gateway.gatewayFetch(
+      `/members/lessons/${encodeURIComponent(lessonId)}/learner-notes`,
+      method === 'PUT' ? { method, body, signal: req.signal } : { method, signal: req.signal },
+    )
+    const headers = { 'Cache-Control': 'private, no-store' }
+    if (result.status !== 200)
+      return NextResponse.json(
+        result.body ?? {
+          error: { code: 'UPSTREAM_ERROR', message: 'Não foi possível guardar agora.' },
+        },
+        { status: result.status, headers },
+      )
+    const valid =
+      method === 'PUT'
+        ? LessonLearnerNoteSavedSchema.safeParse(result.body)
+        : LessonLearnerNotesSchema.safeParse(result.body)
+    if (!valid.success || ('lessonId' in valid.data && valid.data.lessonId !== lessonId))
+      return NextResponse.json(
+        { error: { code: 'UPSTREAM_ERROR', message: 'A operação não foi confirmada.' } },
+        { status: 502, headers },
+      )
+    return NextResponse.json(valid.data, { headers })
+  }
   const learningProjectCheckWarm = { POST: learningHandler('project-check-warm', 'POST') }
   return {
     learningResume: {
@@ -242,6 +300,12 @@ export function createLearningRoutes({
     learningProjectCheck,
     learningProjectCheckWarm,
     learningActionCheck: { POST: learningHandler('action-check', 'POST') },
+    learningNotes: {
+      GET: (req: Request, ctx: { params: Promise<{ lessonId: string }> }) =>
+        learnerNotes(req, ctx, 'GET'),
+      PUT: (req: Request, ctx: { params: Promise<{ lessonId: string }> }) =>
+        learnerNotes(req, ctx, 'PUT'),
+    },
     quizAttempts: { POST: learningHandler('quiz-attempts', 'POST') },
     studioSubmit: { POST: learningHandler('studio-submission', 'POST') },
     pintaSubmit: { POST: learningHandler('pinta-submission', 'POST') },

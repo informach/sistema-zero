@@ -24,6 +24,7 @@ import { SchoolWallSend } from './school-wall-send'
 import { useLessonRuntime } from './use-lesson-runtime'
 
 import '@sistemazero/studio/styles.css'
+import { creatorBandIsConstrutor } from '@sistemazero/core/creator-tools'
 import type {
   EditableStudioProject as Project,
   StudioHandle,
@@ -1528,6 +1529,7 @@ function LessonStudioBlockView({
               faisca: cena.faisca,
               blockWords: true,
               explorador: cena.explorador,
+              construtor: creatorBandIsConstrutor(player?.creatorBand),
             }}
             proRuntime={proRuntime}
             runtimeEnvironment={lessonRuntime.environment}

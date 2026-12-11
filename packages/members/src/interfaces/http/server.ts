@@ -134,6 +134,7 @@ import { livePublicationRoutes } from './routes/live-publication.routes'
 import { liveWorkspaceRoutes } from './routes/live-workspaces.routes'
 import { type MembersRoutesDeps, membersRoutes } from './routes/members.routes'
 import { multiplayerHostingRoutes } from './routes/multiplayer-hosting.routes'
+import { muralPedidosRoutes } from './routes/mural-pedidos.routes'
 import {
   type NativeFreeCreationsRoutesDeps,
   nativeFreeCreationsRoutes,
@@ -194,6 +195,8 @@ import { type WebhooksRoutesDeps, webhooksRoutes } from './routes/webhooks.route
 export interface HttpDeps {
   parentReportAcceptance?: Parameters<typeof parentReportAcceptanceRoutes>[0]
   guardianProgress?: Parameters<typeof guardianProgressRoutes>[0]
+  /** Os pedidos do Mural do Explorador: a criança pede, o responsável decide (11/12/2026). */
+  muralPedidos?: Parameters<typeof muralPedidosRoutes>[0]
   /** P1-03: direitos positivos (S2S, equipe e responsável). */
   accessRightsInternal?: Parameters<typeof accessRightsInternalRoutes>[0]
   /** Etapa 5.1 do Multiplayer: quem pode hospedar, pela regra do editor (S2S, token próprio). */
@@ -573,6 +576,11 @@ export function createServer(deps: HttpDeps) {
   app.use(
     guardianProgressRoutes(
       deps.guardianProgress ?? { service: undefined, internalToken: deps.members.internalToken },
+    ),
+  )
+  app.use(
+    muralPedidosRoutes(
+      deps.muralPedidos ?? { service: undefined, internalToken: deps.members.internalToken },
     ),
   )
   app.use(

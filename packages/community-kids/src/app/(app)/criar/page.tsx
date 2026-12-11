@@ -8,20 +8,24 @@ import { ArquitetoCriacoes } from '@/components/kids/arquiteto/arquiteto-criacoe
 import { Orientacao } from '@/components/kids/arquiteto/arquiteto-home'
 import { ARQ_FERRAMENTA } from '@/components/kids/arquiteto/ferramentas'
 import { Thumb } from '@/components/kids/band-tracks/track-parts'
+import { ConstrutorAcervo } from '@/components/kids/construtor/construtor-acervo'
 import { CreatorWorks } from '@/components/kids/creator-works'
+import { ConstrutorTopo } from '@/components/kids/explorador/explorador-parts'
 import { FaiscaApoios } from '@/components/kids/faisca/faisca-apoios'
 import { FaiscaFerramentas } from '@/components/kids/faisca/faisca-criar'
-import { corDa, FaiscaCabecalho } from '@/components/kids/faisca/faisca-parts'
+import { corDa, FAISCA_COR, FaiscaCabecalho } from '@/components/kids/faisca/faisca-parts'
+import { FAISCA_FERRAMENTA } from '@/components/kids/home/faisca-home'
 import { KidsBand } from '@/components/kids/kids-band'
 import { KidsPageHeader } from '@/components/kids/kids-page-header'
 import { LearningOrientation } from '@/components/kids/learning-orientation'
 import { bandName } from '@/lib/band-tracks'
-import { bandTheme, bandVisual } from '@/lib/band-visual'
+import { bandTheme, bandVisual, jeitoPequeno } from '@/lib/band-visual'
 import { readCreationsGrid } from '@/lib/home-data-read'
 import { comunidadeContinuarUrl } from '@/lib/links'
 import { nextBandToolsLine } from '@/lib/next-band-tools'
 import { TOOL_SIGNATURE } from '@/lib/tool-signature'
 import { getCreativeTools, type KidsCreativeTool } from '@/server/creative-tools'
+import { getCreationArchive } from '@/server/home-data'
 import { ageBandsReadonly } from '@/server/members'
 import { listOwnCreationIndex } from '@/server/own-creation-index'
 import { getPensaOpenQuestions } from '@/server/pensa-open-questions'
@@ -209,7 +213,7 @@ export default async function CriarPage() {
       </KidsBand>
     )
   }
-  if (visual) {
+  if (jeitoPequeno(visual)) {
     // O Criar da Faísca (blocos de cor por ferramenta) e o do Explorador (cartões com a frase do que
     // cada ferramenta faz, os atalhos por ferramenta e Nova criação): propostas visuais de 11/12/2026.
     const frases: Record<CreativeToolId, string> =
@@ -287,7 +291,7 @@ export default async function CriarPage() {
           </nav>
         ) : null}
         {ordered.length ? (
-          <div id="acervo" className="kids-carta p-5 md:p-7">
+          <div id="acervo">
             <Suspense
               fallback={
                 <p role="status" className="font-semibold text-lg text-muted-foreground">
@@ -298,10 +302,141 @@ export default async function CriarPage() {
               <CreatorWorks
                 available={ordered.filter(opens).map((tool) => tool.id)}
                 plannerAvailable={learner?.capabilities.includes('pensa') ?? false}
+                visual={visual}
               />
             </Suspense>
           </div>
         ) : null}
+      </KidsBand>
+    )
+  }
+  if (visual === 'construtor') {
+    // O Criar do Construtor (proposta visual de 11/12/2026, prancha P8): as ferramentas com o nível
+    // de cada uma nesta faixa, o Novo projeto e o Meu acervo numa lista só.
+    const plannerAvailable = learner?.capabilities.includes('pensa') ?? false
+    const comZappy = learner?.capabilities.includes('ai') ?? false
+    const nivel: Record<CreativeToolId, { frase: string; selo: string | null }> = {
+      'estudio-completo': {
+        frase: 'Monte jogos com blocos: regras, valores e fases.',
+        selo: 'Jogo 2D',
+      },
+      pinta: { frase: 'Desenhe com camadas, quadros e mapas.', selo: 'Completo' },
+      molda: { frase: 'Modele em 3D com vistas e materiais.', selo: 'Intermediário' },
+      pensa: {
+        frase: comZappy ? 'Planeje com o quadro e o Zappy.' : 'Planeje com o quadro.',
+        selo: comZappy ? 'Com o Zappy' : null,
+      },
+    }
+    const visiveis = ordered.filter(
+      (tool) => tool.state === 'available' || tool.state === 'unavailable',
+    )
+    const abertas = ordered.filter(opens).map((tool) => tool.id)
+    const acervo = await getCreationArchive(abertas, plannerAvailable).catch(() => null)
+    return (
+      <KidsBand tone="creme" innerClassName="flex flex-col gap-7">
+        <ConstrutorTopo
+          titulo="Criar"
+          frase={kidsPageCopy(band).create}
+          extra={
+            primeira ? (
+              <Link
+                href={TOOL_SIGNATURE[primeira.id].href}
+                prefetch={false}
+                className="fx-botao fx-botao--co"
+                style={corDa('inicio')}
+              >
+                <Plus className="size-5" aria-hidden />
+                Novo projeto
+              </Link>
+            ) : null
+          }
+        />
+        <ul className="m-0 grid list-none gap-4 p-0 md:grid-cols-2">
+          {visiveis.map((tool) => {
+            const { Icone, parte } = FAISCA_FERRAMENTA[tool.id]
+            const cor = FAISCA_COR[parte].cor
+            const status = statusLine(tool, (b) => bandName(b, catalog))
+            const corpo = (
+              <>
+                <span
+                  aria-hidden
+                  className="grid size-14 shrink-0 place-items-center rounded-2xl text-white shadow-[inset_0_-4px_0_rgb(0_0_0/0.2)]"
+                  style={{ background: cor }}
+                >
+                  <Icone className="size-7" />
+                </span>
+                <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                  <span className="flex flex-wrap items-center gap-2">
+                    <b className="sz-display text-2xl">{TOOL_SIGNATURE[tool.id].nome}</b>
+                    {nivel[tool.id].selo ? (
+                      <span
+                        className="rounded-full px-2.5 py-0.5 font-black text-xs uppercase tracking-[0.06em]"
+                        style={{ background: `color-mix(in oklab, ${cor} 14%, white)`, color: cor }}
+                      >
+                        {nivel[tool.id].selo}
+                      </span>
+                    ) : null}
+                  </span>
+                  <span className="font-bold text-(--sz-ink-muted) text-sm">
+                    {status ?? nivel[tool.id].frase}
+                  </span>
+                </span>
+              </>
+            )
+            const classe = 'fx-carta flex h-full items-center gap-4 p-4'
+            return (
+              <li key={tool.id}>
+                {opens(tool) ? (
+                  <Link href={TOOL_SIGNATURE[tool.id].href} prefetch={false} className={classe}>
+                    {corpo}
+                  </Link>
+                ) : tool.studioCurriculum === 'empty' ? (
+                  <Link href="/trilhas" prefetch={false} className={classe}>
+                    {corpo}
+                  </Link>
+                ) : (
+                  <div className={`${classe} opacity-60`}>{corpo}</div>
+                )}
+              </li>
+            )
+          })}
+        </ul>
+        {acervo ? (
+          <ConstrutorAcervo criacoes={acervo.items} completo={acervo.complete} />
+        ) : (
+          <p role="status" className="font-bold">
+            Não conseguimos abrir o Meu acervo agora. Suas criações continuam guardadas.
+          </p>
+        )}
+        {ordered.length ? (
+          <details id="acervo" className="fx-carta-plana p-5 md:p-6">
+            <summary className="min-h-11 cursor-pointer font-black text-lg">
+              Ver por ferramenta (renomear, apagar e mais)
+            </summary>
+            <div className="mt-4">
+              <Suspense
+                fallback={
+                  <p role="status" className="font-semibold text-muted-foreground text-sm">
+                    Buscando suas criações…
+                  </p>
+                }
+              >
+                <CreatorWorks
+                  available={abertas}
+                  plannerAvailable={plannerAvailable}
+                  visual={visual}
+                />
+              </Suspense>
+            </div>
+          </details>
+        ) : null}
+        {aviso ? (
+          <p className="flex items-center gap-3 self-start rounded-[1.25rem] bg-[#eef3ff] px-5 py-3 font-bold text-[#1343b8]">
+            <Sparkles className="size-5 shrink-0" aria-hidden="true" />
+            {aviso}
+          </p>
+        ) : null}
+        <LiveCreationList membershipHref={comunidadeContinuarUrl('criar-oficinas-ao-vivo')} />
       </KidsBand>
     )
   }

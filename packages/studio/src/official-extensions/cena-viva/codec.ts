@@ -161,8 +161,12 @@ export function buildCenaScene(scripts: CenaScript[], data: unknown): CenaScene 
 
 export interface CenaCodeTools {
   pad: string
-  /** Os statements compilados, `extra` níveis abaixo do statement atual. */
-  body(statements: JSStatement[], extra: number): string
+  /**
+   * Os statements compilados, `extra` níveis abaixo do statement atual. `line` é a linha do
+   * corpo contada a partir da primeira linha do statement (0 é ela mesma; sem ela, a seguinte): o
+   * mapa de origem precisa dela para cada roteiro da cena, que começa bem abaixo do `cena({`.
+   */
+  body(statements: JSStatement[], extra: number, line?: number): string
 }
 
 const quote = (value: string) => JSON.stringify(value)
@@ -193,10 +197,20 @@ export function cenaStatementToCode(node: CenaStatement, tools: CenaCodeTools): 
         `${pad}    { quem: ${quote(m.quem)}, coluna: ${m.coluna}, linha: ${m.linha}${m.auto ? ', auto: true' : ''} },`,
     )
     .join('\n')
+  const head = [
+    `${pad}${CENA_GLOBAL}.cena({`,
+    `${pad}  palco: ${quote(node.stage.palco)},`,
+    `${pad}  inicio: ${quote(node.stage.inicio)},`,
+    ...(node.stage.escolhido ? [`${pad}  escolhido: ${quote(node.stage.escolhido)},`] : []),
+    cast ? `${pad}  elenco: [\n${cast}\n${pad}  ],` : `${pad}  elenco: [],`,
+  ].join('\n')
+  // A linha de cada roteiro conta as anteriores (o corpo de cada "fazer" é compilado na linha em
+  // que fica, para o mapa de origem apontar o bloco certo: é o que acende o bloco que roda).
+  let line = head.split('\n').length + 1
   const scripts = node.scripts
     .map((script) => {
-      const inner = tools.body(script.body, 4)
-      return [
+      const inner = tools.body(script.body, 4, line + 5)
+      const lines = [
         `${pad}    {`,
         `${pad}      quando: ${quote(script.quando)},`,
         `${pad}      quem: ${quote(script.quem)},`,
@@ -206,14 +220,12 @@ export function cenaStatementToCode(node: CenaStatement, tools: CenaCodeTools): 
         `${pad}      },`,
         `${pad}    },`,
       ].join('\n')
+      line += lines.split('\n').length
+      return lines
     })
     .join('\n')
   return [
-    `${pad}${CENA_GLOBAL}.cena({`,
-    `${pad}  palco: ${quote(node.stage.palco)},`,
-    `${pad}  inicio: ${quote(node.stage.inicio)},`,
-    ...(node.stage.escolhido ? [`${pad}  escolhido: ${quote(node.stage.escolhido)},`] : []),
-    cast ? `${pad}  elenco: [\n${cast}\n${pad}  ],` : `${pad}  elenco: [],`,
+    head,
     scripts ? `${pad}  roteiros: [\n${scripts}\n${pad}  ],` : `${pad}  roteiros: [],`,
     `${pad}});`,
   ].join('\n')

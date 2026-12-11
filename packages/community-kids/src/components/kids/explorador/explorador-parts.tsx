@@ -1,9 +1,9 @@
 import type { SectionProgressView } from '@sistemazero/core/learning'
-import { Check, Coins, Flame, Route, Target, Trophy, Zap } from 'lucide-react'
+import { Check, Coins, Flame, Pencil, Route, Target, Trophy, Zap } from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/cn'
-import { knownTier, nextTier, tierInfo } from '@/lib/league-info'
+import { knownTier, nextTier, prevTier, tierInfo } from '@/lib/league-info'
 import { missionLabel } from '@/lib/mission-label'
 import type { LeagueMeView, MissionView } from '@/lib/types'
 
@@ -162,11 +162,20 @@ export function MissoesCartao({ missoes }: { missoes: readonly MissionView[] }) 
 }
 
 /** A liga: a divisão, a posição e quantos sobem. */
-export function LigaCartao({ liga }: { liga: LeagueMeView | null }) {
+export function LigaCartao({
+  liga,
+  descida = false,
+}: {
+  liga: LeagueMeView | null
+  /** O Construtor também lê quem desce (o guia: regras à vista). */
+  descida?: boolean
+}) {
   if (!liga || !knownTier(liga.tier)) return null
   const info = tierInfo(liga.tier)
   const acima = nextTier(liga.tier)
-  const amistosa = liga.promotionCount === 0 && liga.relegationCount === 0
+  // Na primeira divisão ninguém desce, mesmo que a semana marque os últimos.
+  const desce = descida && prevTier(liga.tier) !== null ? liga.relegationCount : 0
+  const amistosa = liga.promotionCount === 0 && desce === 0
   return (
     <ExploradorCarta
       titulo={`Liga ${info.labelPt}`}
@@ -188,6 +197,7 @@ export function LigaCartao({ liga }: { liga: LeagueMeView | null }) {
               : acima
                 ? `Os ${liga.promotionCount} primeiros sobem.`
                 : 'Esta é a liga mais alta.'}{' '}
+            {desce > 0 ? `${desce === 1 ? 'O último desce.' : `Os ${desce} últimos descem.`} ` : ''}
             {/* A semana da liga fecha na virada de domingo para segunda (São Paulo). */}
             Termina no domingo.
           </span>
@@ -249,6 +259,30 @@ export function DiasCartao({
   )
 }
 
+/**
+ * O topo das páginas do Construtor (proposta visual de 11/12/2026): o título, a frase da página e,
+ * à direita, os números. Sem o Ouvir: nesta faixa a criança já lê sozinha.
+ */
+export function ConstrutorTopo({
+  titulo,
+  frase,
+  extra,
+}: {
+  titulo: string
+  frase?: string
+  extra?: ReactNode
+}) {
+  return (
+    <header className="flex flex-wrap items-center gap-4">
+      <div className="min-w-0 flex-[1_1_16rem]">
+        <h1 className="sz-display text-4xl md:text-5xl">{titulo}</h1>
+        {frase ? <p className="mt-1 font-bold text-(--sz-ink-muted) text-lg">{frase}</p> : null}
+      </div>
+      {extra}
+    </header>
+  )
+}
+
 /** Uma parte da aula como a criança vê: feita, a de agora ou depois. */
 export interface ParteDaAula {
   titulo: string
@@ -267,6 +301,50 @@ export function partesDaAula(progress: SectionProgressView | null | undefined): 
     }
     return { titulo: secao.title, estado: 'depois' }
   })
+}
+
+/**
+ * As partes da aula como o plano do Construtor (proposta visual de 11/12/2026, prancha P1): Feito,
+ * Fazendo e A fazer, uma linha por parte, para a criança ver o que já fez e o que falta.
+ */
+export function PlanoDasPartes({ partes }: { partes: readonly ParteDaAula[] }) {
+  if (!partes.length) return null
+  const rotulo = { feito: 'Feito', agora: 'Fazendo', depois: 'A fazer' } as const
+  return (
+    <ol aria-label="Seu plano nesta aula" className="m-0 flex list-none flex-col gap-1.5 p-0">
+      {partes.map((parte, index) => (
+        <li
+          // biome-ignore lint/suspicious/noArrayIndexKey: a ordem das partes é fixa na aula
+          key={index}
+          aria-current={parte.estado === 'agora' ? 'step' : undefined}
+          className={cn(
+            'flex min-h-9 items-center gap-2.5 rounded-xl font-bold',
+            parte.estado === 'agora' && 'bg-(--sz-over-action) px-2.5 text-(--sz-action)',
+            parte.estado === 'depois' && 'text-(--sz-ink-muted)',
+          )}
+        >
+          <span
+            aria-hidden
+            className={cn(
+              'grid size-6 shrink-0 place-items-center rounded-lg',
+              parte.estado === 'feito' && 'bg-[#2fbf71] text-white',
+              parte.estado === 'agora' && 'bg-(--sz-action) text-white',
+              parte.estado === 'depois' && 'shadow-[inset_0_0_0_2px_var(--sz-line)]',
+            )}
+          >
+            {parte.estado === 'feito' ? (
+              <Check className="size-4" strokeWidth={3} />
+            ) : parte.estado === 'agora' ? (
+              <Pencil className="size-3.5" strokeWidth={2.5} />
+            ) : null}
+          </span>
+          <span className="min-w-0">
+            {rotulo[parte.estado]}: {parte.titulo}
+          </span>
+        </li>
+      ))}
+    </ol>
+  )
 }
 
 /** As bolinhas das partes da aula, com o nome embaixo. */

@@ -110,6 +110,17 @@ export function creatorBandLayout(band: AgeBand | null | undefined): CreatorBand
   return band === 'faisca' || band === 'explorador' ? band : null
 }
 
+/**
+ * O Construtor (9–10 anos) tem ajustes próprios nas ferramentas (proposta visual de 11/12/2026:
+ * valores do jogo, Começo, versões, o Zappy que confere, o "onde está" do Molda), mas NÃO o jeito da
+ * Faísca/Explorador: por isso não entra em `creatorBandLayout`, que muda o trilho e as barras.
+ */
+export function creatorBandIsConstrutor(band: AgeBand | null | undefined): boolean {
+  return band === 'construtor'
+}
+
+export { type CreatorBandVisual, creatorBandVisual } from './band-visual'
+
 /** Pure projection. The host supplies the effective band and confirmed access preferences. */
 export function creatorPedagogicalPresentation(
   tool: PedagogicalCreatorTool,

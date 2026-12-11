@@ -3314,6 +3314,41 @@ const config: GatewayConfigInput = {
       transforms: membersInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
+    // "O que contou nas aulas" no acompanhamento do Família: só a sessão do responsável (a política
+    // Kids fecha `/members/parents/*` à criança; o Members confere `read_progress` no Auth).
+    {
+      id: 'members-guardian-lesson-notes',
+      methods: ['GET'],
+      pathPattern: '/members/parents/children/:profileId/lesson-notes',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    // Os pedidos do Mural do Explorador no Família (11/12/2026): só a sessão do responsável (a
+    // política Kids fecha `/members/parents/*` à criança; o Members confere `manage_consents`).
+    {
+      id: 'members-guardian-mural-pedidos',
+      methods: ['GET'],
+      pathPattern: '/members/parents/children/:profileId/mural-pedidos',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-guardian-mural-pedidos-decisao',
+      methods: ['POST'],
+      pathPattern: '/members/parents/children/:profileId/mural-pedidos/:id/decisao',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
     {
       id: 'members-usage-heartbeat',
       methods: ['POST'],
@@ -3683,6 +3718,77 @@ const config: GatewayConfigInput = {
       authorize: { statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    // O que a criança conta na aula (11/12/2026): a reflexão do Explorador, a previsão de cada parte
+    // e o "aprendi" do Construtor. A política Kids já deixa a criança em `/members/lessons/*` (o
+    // crachá da escola não alcança: a lista dele é fechada); o Members confere aula e perfil.
+    {
+      id: 'members-lesson-learner-notes-get',
+      methods: ['GET'],
+      pathPattern: '/members/lessons/:lessonId/learner-notes',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-lesson-learner-notes-put',
+      methods: ['PUT'],
+      pathPattern: '/members/lessons/:lessonId/learner-notes',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    // "Mostrar uma criação" no Mural do Explorador (11/12/2026): a criança pede para um adulto, e a
+    // publicação do Estúdio confere o pedido aprovado e o fecha. A política Kids já deixa a criança
+    // em `/members/*` (o crachá da escola não alcança: a lista dele é fechada); o Members aceita só o
+    // perfil da criança na própria sessão.
+    {
+      id: 'members-mural-pedidos-get',
+      methods: ['GET'],
+      pathPattern: '/members/mural/pedidos',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-mural-pedidos-post',
+      methods: ['POST'],
+      pathPattern: '/members/mural/pedidos',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 20, windowMs: 60_000, by: 'principal' },
+      // A miniatura da criação vai junto (data URL de até 20 mil caracteres).
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    {
+      id: 'members-mural-pedidos-liberacao',
+      methods: ['GET'],
+      pathPattern: '/members/mural/pedidos/liberacao',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-mural-pedidos-publicado',
+      methods: ['POST'],
+      pathPattern: '/members/mural/pedidos/:id/publicado',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
     },
     {

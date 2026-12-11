@@ -2,11 +2,14 @@ import { TRACK_REWARD_CELEBRATION_DAYS } from '@sistemazero/core/age-bands'
 import type { CreativeToolId } from '@sistemazero/core/journey'
 import { PintaAccountSession } from '@sistemazero/member-shell/components/creator/pinta-account-session'
 import { ImpersonationBanner } from '@sistemazero/member-shell/components/impersonation-banner'
+import { VozDoZappyNaPlataforma } from '@sistemazero/member-shell/components/voz-zappy-plataforma'
 import { AcessoSchema } from '@sistemazero/member-shell/lib/arquipelago-contracts'
+import { isPrivilegedRole } from '@sistemazero/member-shell/lib/studio-tier'
 import { redirect } from 'next/navigation'
 import { cache, Suspense } from 'react'
 import { AppSidebar } from '@/components/kids/app-sidebar'
 import { CelebrationWatcher } from '@/components/kids/celebration-watcher'
+import { FaixaNaRaiz } from '@/components/kids/faixa/faixa-na-raiz'
 import { FocusModeProvider, SidebarFallback } from '@/components/kids/focus-mode'
 import { FocusModeToggle } from '@/components/kids/focus-mode-toggle'
 import { KidsLessonCopy } from '@/components/kids/kids-lesson-copy'
@@ -20,6 +23,7 @@ import { SessionBoundary } from '@/components/kids/session-boundary'
 import { UsageChrome } from '@/components/kids/usage-chrome'
 import { actorLabel } from '@/lib/act'
 import { bandName } from '@/lib/band-tracks'
+import { bandVisual } from '@/lib/band-visual'
 import { getEnv } from '@/lib/env'
 import { rankingShownFor } from '@/lib/gamification-label'
 import type { GamificationMeView } from '@/lib/types'
@@ -115,17 +119,20 @@ async function SidebarChrome({ session }: { session: Session }) {
     walls,
   ] = await Promise.all([loadChrome(session), menuTools(), jogoLiberado(), getMyWallsReadonly()])
   return (
-    <AppSidebar
-      user={user}
-      presentationBand={presentationBand}
-      gamification={gamification}
-      avatarPhotoUrl={avatarPhotoUrl}
-      tools={tools}
-      arquipelagoLiberado={arquipelagoLiberado}
-      walls={navWallsOf(walls)}
-      parentAreaHref={parentAreaHref()}
-      bandLabel={bandLabel}
-    />
+    <>
+      <FaixaNaRaiz visual={bandVisual(presentationBand)} />
+      <AppSidebar
+        user={user}
+        presentationBand={presentationBand}
+        gamification={gamification}
+        avatarPhotoUrl={avatarPhotoUrl}
+        tools={tools}
+        arquipelagoLiberado={arquipelagoLiberado}
+        walls={navWallsOf(walls)}
+        parentAreaHref={parentAreaHref()}
+        bandLabel={bandLabel}
+      />
+    </>
   )
 }
 
@@ -246,6 +253,13 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const session = await getSession()
   if (!session) redirect('/login/aluno')
   if (session.act && !session.activeProfile) redirect('/perfis')
+  // A voz do Zappy no Ouvir da plataforma (11/12/2026, `docs/voz-do-zappy.md`): o perfil da criança
+  // ou a equipe, com a chave do ElevenLabs no serviço. O suporte em leitura segue na voz do
+  // navegador (a rota também o recusa).
+  const vozDoZappy =
+    Boolean(getEnv().ELEVENLABS_API_KEY) &&
+    !session.act &&
+    (session.kids ? session.kids.kind === 'student' : isPrivilegedRole(session.role))
 
   return (
     <PlatformRenovationNotice
@@ -300,7 +314,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
                   <PlatformFrame>
                     <KidsLessonCopy>
                       <PintaAccountSession audience="kids" session={session}>
-                        {children}
+                        <VozDoZappyNaPlataforma ativa={vozDoZappy}>
+                          {children}
+                        </VozDoZappyNaPlataforma>
                       </PintaAccountSession>
                     </KidsLessonCopy>
                   </PlatformFrame>

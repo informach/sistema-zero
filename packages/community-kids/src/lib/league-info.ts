@@ -31,6 +31,12 @@ export function tierInfo(tier: string): TierInfo {
   return knownTier(tier) ? TIER_INFO[tier] : { labelPt: tier, emoji: '🏅', color: '#9aa3ab' }
 }
 
+/** A divisão de baixo (para onde os últimos descem); `null` na primeira ou numa desconhecida. */
+export function prevTier(tier: string): string | null {
+  if (!knownTier(tier)) return null
+  return TIER_ORDER[TIER_ORDER.indexOf(tier) - 1] ?? null
+}
+
 /** A divisão de cima (para onde os primeiros sobem); `null` na última ou numa desconhecida. */
 export function nextTier(tier: string): string | null {
   if (!knownTier(tier)) return null

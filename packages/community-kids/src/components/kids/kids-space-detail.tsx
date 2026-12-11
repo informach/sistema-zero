@@ -14,6 +14,7 @@ import {
   Flag,
   Gamepad2,
   Hammer,
+  Heart,
   Lock,
   MessageCircle,
   Play,
@@ -21,8 +22,17 @@ import {
   RefreshCw,
   Send,
 } from 'lucide-react'
-import { memo, type ReactNode, useCallback, useMemo, useState } from 'react'
+import {
+  createContext,
+  memo,
+  type ReactNode,
+  useCallback,
+  useContext,
+  useMemo,
+  useState,
+} from 'react'
 import { toast } from 'sonner'
+import type { BandVisual } from '@/lib/band-visual'
 import { cn } from '@/lib/cn'
 import type { RemixLock } from '@/lib/remix-lock'
 import type { HubCommentView, HubMyThreadView, HubThreadView } from '@/lib/types'
@@ -245,6 +255,32 @@ function PlayLinkActions({
   )
 }
 
+/**
+ * A Comunidade do Construtor (proposta visual de 11/12/2026, prancha P9): o cartão do Mural mostra
+ * as reações que o post já recebeu, e a caixa de resposta oferece os começos de um comentário que
+ * ajuda ("Gostei de…", "Uma ideia:", "Como você fez…?"). Ligada pela página, só nesta faixa.
+ */
+export const ComunidadeConstrutorContext = createContext(false)
+
+/**
+ * A faixa da proposta visual no Mural e no Clube (redesenho por faixa, 11/12/2026): o topo, os
+ * filtros, os cartões e o fechamento no desenho `fx-*`. `null` = o espaço de sempre.
+ */
+export const ComunidadeFaixaContext = createContext<BandVisual | null>(null)
+
+/** Os começos de um bom comentário: do que gostou, uma ideia e uma pergunta. */
+export const COMECOS_DE_COMENTARIO = [
+  { rotulo: 'Gostei de…', texto: 'Gostei de ' },
+  { rotulo: 'Uma ideia:', texto: 'Uma ideia: ' },
+  { rotulo: 'Como você fez…?', texto: 'Como você fez ' },
+] as const
+
+/** Junta o começo escolhido ao que já está escrito na resposta. */
+export function comComeco(atual: string, comeco: string): string {
+  const base = atual.trim()
+  return base ? `${base} ${comeco}` : comeco
+}
+
 export function ShowcaseCard({
   thread,
   viewerId,
@@ -263,11 +299,25 @@ export function ShowcaseCard({
   const plays = thread.playsCount ?? 0
   // O jogo foi atualizado depois de publicado: o selo avisa; data e ordem não mudam.
   const updated = showcaseUpdatedLabel(thread)
+  const construtor = useContext(ComunidadeConstrutorContext)
+  const faixa = useContext(ComunidadeFaixaContext)
+  // O Mural do Explorador (proposta visual de 11/12/2026, prancha P9): cartões grandes com a capa, o
+  // nome, quem fez e o coração com as reações, sem o texto longo da descrição.
+  const explorador = faixa === 'explorador'
+  const reacoes =
+    construtor || explorador
+      ? thread.reactions.reduce((total, reacao) => total + reacao.count, 0)
+      : 0
   // O cartão do Mural das telas-modelo (11/09/2026): branco liso, capa em cima (2:1),
   // título em Baloo, autor com a bolinha, a descrição em até 4 linhas, os contadores e
   // as pílulas de jogar embaixo.
   return (
-    <article className="kids-carta group flex w-full flex-col overflow-hidden">
+    <article
+      className={cn(
+        faixa ? 'fx-carta' : 'kids-carta',
+        'group flex w-full flex-col overflow-hidden',
+      )}
+    >
       <button
         type="button"
         onClick={onOpen}
@@ -288,7 +338,9 @@ export function ShowcaseCard({
           )}
         </div>
         <div className="flex flex-1 flex-col p-5">
-          <p className="sz-display line-clamp-2 text-xl">{thread.title}</p>
+          <p className={cn('sz-display line-clamp-2', explorador ? 'text-2xl' : 'text-xl')}>
+            {thread.title}
+          </p>
           {/* Card é um <button> (abre o post) → não aninhar âncora aqui; o nome vira
               link clicável DENTRO do post aberto (ThreadDetail) e nos comentários. */}
           {thread.authorDisplayName ? (
@@ -296,7 +348,13 @@ export function ShowcaseCard({
               <AuthorBadge
                 item={thread}
                 viewerId={viewerId}
-                nameNode={`por ${thread.authorDisplayName}`}
+                nameNode={
+                  explorador ? (
+                    <span className="font-bold text-base">{thread.authorDisplayName}</span>
+                  ) : (
+                    `por ${thread.authorDisplayName}`
+                  )
+                }
               />
             </p>
           ) : null}
@@ -305,12 +363,31 @@ export function ShowcaseCard({
               link) — seguro por construção. NÃO é "members-authoritative": se um dia
               fluir markdown aqui, use `renderUgcMarkdown` (restrito), como em
               ThreadDetail/CommentRow — nunca `renderMarkdown` cru. */}
-          <p className="mt-3 line-clamp-4 text-muted-foreground text-sm">{thread.body}</p>
+          {explorador ? null : (
+            <p className="mt-3 line-clamp-4 text-muted-foreground text-sm">{thread.body}</p>
+          )}
           <p className="mt-auto flex items-center gap-4 pt-3 text-[0.8125rem] text-muted-foreground">
             <span className="inline-flex items-center gap-1.5">
               <MessageCircle className="size-4" aria-hidden />
               <span className="sr-only">Comentários:</span> {thread.commentCount}
             </span>
+            {explorador ? (
+              <span className="inline-flex items-center gap-1.5 rounded-[0.875rem] bg-[#fde7f0] px-3 py-1.5 font-black text-[#c8246f] text-base">
+                <Heart className="size-5" strokeWidth={1.8} aria-hidden />
+                <span className="sr-only">Reações:</span> {reacoes}
+              </span>
+            ) : reacoes > 0 ? (
+              <span className="inline-flex items-center gap-1.5">
+                <span aria-hidden>
+                  {[...thread.reactions]
+                    .sort((a, b) => b.count - a.count)
+                    .slice(0, 2)
+                    .map((reacao) => reacao.emoji)
+                    .join('')}
+                </span>
+                <span className="sr-only">Reações:</span> {reacoes}
+              </span>
+            ) : null}
             {/* Jogo recém-publicado não anuncia "0 jogadas": era assim antes do redesenho, e
                 o zero na cara de quem acabou de publicar não ajuda em nada. */}
             {plays > 0 ? (
@@ -499,6 +576,7 @@ export function ThreadDetail({
   /** Cadeado do remix: o jogo usa ferramentas que os cursos ainda não deram — ver `PlayLinkActions`. */
   remixLock?: RemixLock | null
 }) {
+  const construtor = useContext(ComunidadeConstrutorContext)
   // memo: o corpo do tópico não muda quando um comentário recebe reação.
   const threadBody = useMemo(() => renderUgcMarkdown(thread.body), [thread.body])
   const plays = thread.playsCount ?? 0
@@ -603,6 +681,22 @@ export function ThreadDetail({
         </div>
       ) : (
         <div className="kids-carta space-y-2 p-4">
+          {construtor ? (
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-bold text-muted-foreground text-sm">Comece com:</span>
+              {COMECOS_DE_COMENTARIO.map((comeco) => (
+                <button
+                  key={comeco.rotulo}
+                  type="button"
+                  disabled={busy}
+                  onClick={() => setReplyBody(comComeco(replyBody, comeco.texto))}
+                  className="min-h-10 rounded-full bg-(--sz-ground-alt) px-3.5 font-extrabold text-sm"
+                >
+                  {comeco.rotulo}
+                </button>
+              ))}
+            </div>
+          ) : null}
           <RichEditor value={replyBody} onChange={setReplyBody} ariaLabel="Resposta" compact />
           <AttachmentUploader
             value={replyAttachments}

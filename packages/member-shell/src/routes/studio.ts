@@ -62,6 +62,7 @@ import type {
 import type { GatewayResponse } from '../server/gateway'
 import { optimizeImage } from '../server/image-optimizer'
 import { type MediaModule, mediaErrorResponse, rejectOversizedRequest } from '../server/media'
+import type { MuralPedidoGate } from '../server/mural-pedido-gate'
 import {
   bufferFromStream,
   MediaNotConfiguredError,
@@ -360,11 +361,51 @@ function commitCountPlay(ip: string, playId: string): void {
  * - `GET  /api/studio/play/:id` — PÚBLICO (sem login): stream do projeto do R2 (mesma origem).
  * - `POST /api/studio/cleanup` — S2S do hub (HMAC): apaga os artefatos R2 ao MODERAR-apagar o post.
  */
+/** A frase da recusa quando o Explorador tenta publicar sem o pedido aprovado. */
+export const MURAL_PEDIDO_NECESSARIO =
+  'Para mostrar no Mural, peça para um adulto primeiro: no Mural, toque em Mostrar uma criação.'
+
+/**
+ * O pedido aprovado do projeto, para o Explorador publicar no Mural dos Criadores. Fora do
+ * Explorador, `null` (publica como sempre). Sem o pedido aprovado, a recusa que a tela mostra.
+ */
+async function muralPedidoAprovado(
+  gate: MuralPedidoGate,
+  projetoId: string | null,
+  signal: AbortSignal,
+): Promise<string | null | NextResponse> {
+  if (!(await gate.exigePedido(signal))) return null
+  const recusa = NextResponse.json(
+    { error: { code: 'MURAL_PEDIDO_NECESSARIO', message: MURAL_PEDIDO_NECESSARIO } },
+    { status: 403 },
+  )
+  if (!projetoId) return recusa
+  try {
+    return (await gate.pedidoAprovado(projetoId, signal)) ?? recusa
+  } catch {
+    return NextResponse.json(
+      {
+        error: {
+          code: 'MURAL_PEDIDO_INDISPONIVEL',
+          message: 'Não deu para conferir o pedido do Mural agora. Tente de novo daqui a pouco.',
+        },
+      },
+      { status: 503 },
+    )
+  }
+}
+
 export function createStudioRoutes(deps: {
   hub: HubClient
   members: MembersClient
   media: MediaModule
   audience?: 'adult' | 'kids'
+  /**
+   * Mural do Explorador (11/12/2026): a publicação livre no Mural dos Criadores da criança de 7 e 8
+   * anos só passa com o pedido aprovado por um adulto. Ausente (o adulto, os testes antigos) = sem
+   * pedido, como sempre.
+   */
+  muralPedidos?: MuralPedidoGate
 }) {
   const { hub, members, media } = deps
   const audience = deps.audience ?? 'kids'
@@ -1352,6 +1393,24 @@ export function createStudioRoutes(deps: {
             { status: access.status >= 500 ? 503 : 403 },
           )
       }
+      // Mural do Explorador: no Mural dos Criadores, a criança de 7 e 8 anos publica só o projeto
+      // que um adulto aprovou (o pedido sai do Mural, a decisão do Família). A oficina ao vivo e o
+      // mural da escola seguem as regras deles.
+      let pedidoAprovado: string | null = null
+      if (
+        deps.muralPedidos &&
+        audience === 'kids' &&
+        !liveSnapshot &&
+        wallSlug === muralSpaceSlug
+      ) {
+        const gate = await muralPedidoAprovado(deps.muralPedidos, sourceProjectId, req.signal)
+        if (gate instanceof NextResponse) return gate
+        pedidoAprovado = gate
+      }
+      const fecharPedido = (response: NextResponse, playIdPublicado: string) =>
+        pedidoAprovado && response.status === 200 && deps.muralPedidos
+          ? deps.muralPedidos.publicado(pedidoAprovado, playIdPublicado).then(() => response)
+          : response
       const snapshotHash = createHash('sha256').update(projectBytes).digest('hex')
       const preparation = resolvePreparation(
         await hub.prepareShowcaseThreadStudioStandalone({
@@ -1389,7 +1448,7 @@ export function createStudioRoutes(deps: {
       if (preparation instanceof NextResponse) return preparation
       if (preparation.state === 'existing') {
         if (!publicationProject) return invalid()
-        return updateExistingPublication({
+        const updated = await updateExistingPublication({
           req,
           sessionId: sess.id,
           owner,
@@ -1433,6 +1492,7 @@ export function createStudioRoutes(deps: {
               ...(authorship !== undefined ? { authorship } : {}),
             }),
         })
+        return fecharPedido(updated, preparation.playId)
       }
       const { playId, reservationId } = preparation
       try {
@@ -1620,14 +1680,17 @@ export function createStudioRoutes(deps: {
       if (r.body.thread.status !== 'visible') {
         return NextResponse.json({ error: { code: 'SHOWCASE_NOT_VISIBLE' } }, { status: 409 })
       }
-      return NextResponse.json(
-        {
-          muralUrl: wallUrl(wallSlug, threadId),
-          playUrl: `/jogar/${resolvedPlayId}`,
-          ...(retained(publicationProject) ? { publicationId: resolvedPlayId } : {}),
-          deduped: r.body.deduped,
-        },
-        { status: 200 },
+      return fecharPedido(
+        NextResponse.json(
+          {
+            muralUrl: wallUrl(wallSlug, threadId),
+            playUrl: `/jogar/${resolvedPlayId}`,
+            ...(retained(publicationProject) ? { publicationId: resolvedPlayId } : {}),
+            deduped: r.body.deduped,
+          },
+          { status: 200 },
+        ),
+        resolvedPlayId,
       )
     },
   }

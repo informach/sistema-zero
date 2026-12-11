@@ -142,6 +142,39 @@ async function boardRead(read: Read, editable: boolean): Promise<HomeCreationRea
   }
 }
 
+/**
+ * O Meu acervo do Construtor (proposta visual de 11/12/2026, prancha P8): as criações de todas as
+ * ferramentas numa lista só, da mais nova para a mais antiga, com os mesmos leitores do Início
+ * (só metadados: nome, data, miniatura e o endereço para abrir).
+ */
+export async function readCreationArchive({
+  read,
+  cloudIndex,
+  available,
+  plannerAvailable,
+  limit = 12,
+}: {
+  read: Read
+  cloudIndex?: HomeReaders['cloudIndex']
+  /** As ferramentas que abrem para a criança (as outras listam, mas levam ao Criar). */
+  available: readonly CreativeTool[]
+  plannerAvailable: boolean
+  limit?: number
+}): Promise<{ items: HomeCreation[]; complete: boolean }> {
+  const abre = new Set(available)
+  const reads = await Promise.all([
+    ...CLOUD.map((space) => cloudRead(read, space, abre.has(space.id), cloudIndex, limit)),
+    boardRead(read, abre.has('pensa')),
+    ...(plannerAvailable ? [pensaRead(read)] : []),
+  ])
+  return {
+    items: reads
+      .flatMap((pagina) => pagina.items)
+      .sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt)),
+    complete: reads.every((pagina) => pagina.complete),
+  }
+}
+
 /** The discriminant selects preview or study before any personal reader is opened. */
 function validateCollection(result: HomeCourseRead): HomeCourseRead {
   if (result?.status === 200) {

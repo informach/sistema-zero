@@ -1,3 +1,4 @@
+import { creatorBandLayout } from '@sistemazero/core/creator-tools'
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 /**
  * Caixa de ferramentas do editor VETORIAL, com a MESMA anatomia da caixa do
@@ -24,6 +25,7 @@ import {
   Crosshair,
   Grid3x3,
   Image,
+  Layers,
   Lock,
   LockOpen,
   Maximize,
@@ -73,6 +75,10 @@ export function VectorToolbox({
   const showGuides = useSession((state) => state.showGuides)
   const guidesLocked = useSession((state) => state.guidesLocked)
   const guideCount = useSession((state) => state.guides.length)
+  const showParts = useSession((state) => state.showParts)
+  // Explorador: as Partes (camadas) moram em "Mais ferramentas", como as outras ferramentas que a
+  // criança descobre depois; o botão abre e fecha a seção na coluna da direita.
+  const explorador = creatorBandLayout(presentation?.band) === 'explorador'
   const { tool, setTool, zoomToFit } = useVectorEditor()
   const assetId = useEditor((state) => state.asset.id)
   const allowTools = useToolCuration()
@@ -202,6 +208,21 @@ export function VectorToolbox({
     ],
     allowTools,
   ).map((entry) => <Fragment key={entry.id}>{entry.node}</Fragment>)
+  // Fora da curadoria de propósito: as camadas nunca foram ferramenta curada (o painel sempre
+  // esteve na coluna), então nenhuma lista da aula pode esconder o único caminho até elas.
+  if (explorador) {
+    extraNodes.push(
+      <ToolButton
+        key="parts"
+        instrument
+        tone="quiet"
+        icon={Layers}
+        label="Partes"
+        active={showParts}
+        onClick={() => session.getState().toggleParts()}
+      />,
+    )
+  }
 
   // Grupo vazio SOME junto com o divisor dele — senão a caixa curada fica com traços separando nada.
   const groups: Array<{ name: string; nodes: JSX.Element[] }> = [

@@ -209,3 +209,82 @@ test('primeira vez: as duas escolhas e a pergunta dos blocos guardam a resposta'
     globalThis.fetch = original
   }
 })
+
+test('Construtor: Olá, o plano da aula em Feito/Fazendo/A fazer e a liga com quem desce', () => {
+  const view = render(
+    <ExploradorHome
+      faixa="construtor"
+      greetName="Davi"
+      model={homeModel({ ...emptyHome(), courses: [homeCourse(1, 'aula-2')] })}
+      creations={[homeCreation]}
+      pintaAvailable
+      partes={[
+        { titulo: 'pegar a chave', estado: 'feito' },
+        { titulo: 'abrir a porta', estado: 'agora' },
+        { titulo: 'testar os casos', estado: 'depois' },
+      ]}
+      numeros={numeros}
+      missoes={missoes}
+      liga={{ ...liga, tier: 'prata', relegationCount: 2 }}
+      rankingShown
+      viewerId="v"
+      priorBlocks={undefined}
+    />,
+  )
+  expect(view.getByRole('heading', { level: 1, name: 'Olá, Davi!' })).toBeTruthy()
+  expect(view.getByText('Continue seu projeto.')).toBeTruthy()
+  const plano = view.getByRole('list', { name: 'Seu plano nesta aula' })
+  expect(plano.textContent).toContain('Feito: pegar a chave')
+  expect(plano.textContent).toContain('Fazendo: abrir a porta')
+  expect(plano.textContent).toContain('A fazer: testar os casos')
+  expect(plano.querySelector('[aria-current="step"]')?.textContent).toContain('abrir a porta')
+  expect(view.getByText(/Os 2 últimos descem\./)).toBeTruthy()
+  expect(view.getByRole('heading', { name: 'Meus projetos' })).toBeTruthy()
+  expect(view.getByRole('link', { name: /Meu acervo/ }).getAttribute('href')).toBe('/criar')
+})
+
+test('Construtor: no Bronze ninguém desce, mesmo com a semana marcando os últimos', () => {
+  const view = render(
+    <ExploradorHome
+      faixa="construtor"
+      greetName="Davi"
+      model={homeModel({ ...emptyHome(), courses: [homeCourse(1, 'aula-2')] })}
+      creations={[]}
+      pintaAvailable
+      partes={[]}
+      numeros={numeros}
+      missoes={[]}
+      liga={{ ...liga, relegationCount: 2 }}
+      rankingShown
+      viewerId="v"
+      priorBlocks={undefined}
+    />,
+  )
+  expect(view.queryByText(/descem/) === null).toBe(true)
+})
+
+test('Construtor, primeira vez: três propostas com o Pensa e a pergunta dos jogos com blocos', () => {
+  const view = render(
+    <ExploradorHome
+      faixa="construtor"
+      greetName={null}
+      model={homeModel(emptyHome())}
+      creations={[]}
+      pintaAvailable
+      pensaAvailable
+      partes={[]}
+      numeros={null}
+      missoes={[]}
+      liga={null}
+      rankingShown
+      viewerId="v"
+      priorBlocks={undefined}
+    />,
+  )
+  expect(view.getByRole('heading', { level: 1, name: 'Olá!' })).toBeTruthy()
+  const escolhas = view.getByRole('navigation', { name: 'Escolha como começar' })
+  expect(escolhas.querySelectorAll('a')).toHaveLength(3)
+  expect(view.getByRole('link', { name: /Plano do meu jogo/ }).getAttribute('href')).toBe('/pensa')
+  expect(view.getByRole('heading', { name: 'Você já fez jogos com blocos?' })).toBeTruthy()
+  expect(view.getByRole('button', { name: 'Já fiz' })).toBeTruthy()
+})

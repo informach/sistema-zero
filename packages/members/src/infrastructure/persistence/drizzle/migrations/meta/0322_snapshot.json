@@ -1,6 +1,6 @@
 {
-  "id": "9dc8688c-2ae0-4769-80d7-3be3254c48dc",
-  "prevId": "4674a4c9-e781-4440-9a33-7c9cba7edc8c",
+  "id": "dc9193cc-4f95-4cd1-89f4-652d81a2a000",
+  "prevId": "2481600c-a1ee-448f-97e0-305343023377",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -23239,6 +23239,135 @@
       },
       "isRLSEnabled": false
     },
+    "members.lesson_learner_notes": {
+      "name": "lesson_learner_notes",
+      "schema": "members",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "profile_id": {
+          "name": "profile_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "lesson_id": {
+          "name": "lesson_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "section_id": {
+          "name": "section_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "kind": {
+          "name": "kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "text": {
+          "name": "text",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "spoken": {
+          "name": "spoken",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "lesson_learner_notes_recent_idx": {
+          "name": "lesson_learner_notes_recent_idx",
+          "columns": [
+            {
+              "expression": "profile_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "updated_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "lesson_learner_notes_lesson_id_lessons_id_fk": {
+          "name": "lesson_learner_notes_lesson_id_lessons_id_fk",
+          "tableFrom": "lesson_learner_notes",
+          "tableTo": "lessons",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "lesson_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "lesson_learner_notes_key_uq": {
+          "name": "lesson_learner_notes_key_uq",
+          "nullsNotDistinct": true,
+          "columns": [
+            "profile_id",
+            "lesson_id",
+            "section_id",
+            "kind"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "lesson_learner_notes_kind_check": {
+          "name": "lesson_learner_notes_kind_check",
+          "value": "\"members\".\"lesson_learner_notes\".\"kind\" in ('reflexao', 'previsao', 'aprendi')"
+        },
+        "lesson_learner_notes_section_check": {
+          "name": "lesson_learner_notes_section_check",
+          "value": "(\"members\".\"lesson_learner_notes\".\"kind\" = 'previsao') = (\"members\".\"lesson_learner_notes\".\"section_id\" is not null)"
+        },
+        "lesson_learner_notes_text_check": {
+          "name": "lesson_learner_notes_text_check",
+          "value": "char_length(\"members\".\"lesson_learner_notes\".\"text\") between 1 and 280"
+        }
+      },
+      "isRLSEnabled": false
+    },
     "members.lesson_material_downloads": {
       "name": "lesson_material_downloads",
       "schema": "members",
@@ -26947,6 +27076,164 @@
         "morada_houses_institution_origin_ck": {
           "name": "morada_houses_institution_origin_ck",
           "value": "(\n      (\"members\".\"morada_houses\".\"account_id\" is not null and \"members\".\"morada_houses\".\"institution_profile_id\" is null and \"members\".\"morada_houses\".\"institution_origin_sha256\" is null)\n      or (\"members\".\"morada_houses\".\"audience\"='kids' and \"members\".\"morada_houses\".\"account_id\" is null and\n        \"members\".\"morada_houses\".\"institution_profile_id\"=\"members\".\"morada_houses\".\"user_id\" and \"members\".\"morada_houses\".\"institution_origin_sha256\" is not null)\n    ) is true"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "members.mural_requests": {
+      "name": "mural_requests",
+      "schema": "members",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "profile_id": {
+          "name": "profile_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "project_id": {
+          "name": "project_id",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "title": {
+          "name": "title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "cover": {
+          "name": "cover",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "refusal_note": {
+          "name": "refusal_note",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "play_id": {
+          "name": "play_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "decided_at": {
+          "name": "decided_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "published_at": {
+          "name": "published_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "mural_requests_profile_idx": {
+          "name": "mural_requests_profile_idx",
+          "columns": [
+            {
+              "expression": "profile_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "mural_requests_open_uq": {
+          "name": "mural_requests_open_uq",
+          "columns": [
+            {
+              "expression": "profile_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "project_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "where": "\"members\".\"mural_requests\".\"status\" in ('pendente', 'aprovado')",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "mural_requests_status_check": {
+          "name": "mural_requests_status_check",
+          "value": "\"members\".\"mural_requests\".\"status\" in ('pendente', 'aprovado', 'recusado', 'publicado')"
+        },
+        "mural_requests_title_check": {
+          "name": "mural_requests_title_check",
+          "value": "char_length(\"members\".\"mural_requests\".\"title\") between 1 and 120"
+        },
+        "mural_requests_description_check": {
+          "name": "mural_requests_description_check",
+          "value": "\"members\".\"mural_requests\".\"description\" is null or char_length(\"members\".\"mural_requests\".\"description\") between 1 and 140"
+        },
+        "mural_requests_cover_check": {
+          "name": "mural_requests_cover_check",
+          "value": "\"members\".\"mural_requests\".\"cover\" is null or (\"members\".\"mural_requests\".\"cover\" like 'data:image/%' and char_length(\"members\".\"mural_requests\".\"cover\") <= 20000)"
+        },
+        "mural_requests_refusal_check": {
+          "name": "mural_requests_refusal_check",
+          "value": "(\"members\".\"mural_requests\".\"refusal_note\" is null or (\"members\".\"mural_requests\".\"status\" = 'recusado' and char_length(\"members\".\"mural_requests\".\"refusal_note\") between 1 and 140))"
+        },
+        "mural_requests_decision_check": {
+          "name": "mural_requests_decision_check",
+          "value": "(\"members\".\"mural_requests\".\"status\" = 'pendente') = (\"members\".\"mural_requests\".\"decided_at\" is null)"
+        },
+        "mural_requests_published_check": {
+          "name": "mural_requests_published_check",
+          "value": "(\"members\".\"mural_requests\".\"status\" = 'publicado') = (\"members\".\"mural_requests\".\"published_at\" is not null and \"members\".\"mural_requests\".\"play_id\" is not null)"
         }
       },
       "isRLSEnabled": false

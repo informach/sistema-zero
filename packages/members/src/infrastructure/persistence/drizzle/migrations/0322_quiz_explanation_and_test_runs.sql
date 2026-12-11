@@ -11,4 +11,5 @@ CREATE TABLE "members"."studio_student_test_runs" (
 	CONSTRAINT "studio_student_test_runs_ck" CHECK ("members"."studio_student_test_runs"."subject_kind" in ('adult_account','learner_profile') and "members"."studio_student_test_runs"."total" between 1 and 20 and "members"."studio_student_test_runs"."passed" between 0 and "members"."studio_student_test_runs"."total")
 );
 --> statement-breakpoint
+ALTER TABLE "members"."quiz_attempts" ADD COLUMN "explanation" text;--> statement-breakpoint
 CREATE INDEX "studio_student_test_runs_recent_idx" ON "members"."studio_student_test_runs" USING btree ("subject_kind","subject_id","ran_at");

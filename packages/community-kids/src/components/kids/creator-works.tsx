@@ -4,6 +4,7 @@ import { ArrowUpRight } from 'lucide-react'
 import Link from 'next/link'
 import { z } from 'zod'
 import { KidsSectionHeader } from '@/components/kids/kids-section-header'
+import type { BandVisual } from '@/lib/band-visual'
 import { TOOL_SIGNATURE } from '@/lib/tool-signature'
 import { listOwnCreationIndex } from '@/server/own-creation-index'
 import { getSession } from '@/server/session'
@@ -29,9 +30,12 @@ const PILULA =
 export async function CreatorWorks({
   available,
   plannerAvailable = false,
+  visual = null,
 }: {
   available: CreativeToolId[]
   plannerAvailable?: boolean
+  /** A faixa da proposta visual (redesenho por faixa, 11/12/2026). */
+  visual?: BandVisual | null
 }) {
   const [groups, plans, session, boardResponse] = await Promise.all([
     Promise.all(
@@ -74,11 +78,27 @@ export async function CreatorWorks({
   )
   return (
     <section aria-labelledby="creator-works-heading">
-      <KidsSectionHeader
-        id="creator-works-heading"
-        title="Minhas criações"
-        subtitle="Criações guardadas na conta e seus planos. O que ainda está só neste aparelho fica na galeria de cada ferramenta."
-      />
+      {visual ? (
+        <div className="mb-5 flex flex-col gap-1">
+          <h2
+            id="creator-works-heading"
+            className={visual === 'faisca' ? 'sz-display text-4xl' : 'sz-display text-3xl'}
+          >
+            {visual === 'construtor' ? 'Por ferramenta' : 'Minhas criações'}
+          </h2>
+          <p className="font-bold text-(--sz-ink-muted) text-lg">
+            {visual === 'faisca'
+              ? 'O que você guardou em cada lugar.'
+              : 'O que está guardado na conta, em cada ferramenta.'}
+          </p>
+        </div>
+      ) : (
+        <KidsSectionHeader
+          id="creator-works-heading"
+          title="Minhas criações"
+          subtitle="Criações guardadas na conta e seus planos. O que ainda está só neste aparelho fica na galeria de cada ferramenta."
+        />
+      )}
       <div className="grid gap-6 md:grid-cols-2">
         {groups.map((space) => {
           const items =
@@ -87,6 +107,7 @@ export async function CreatorWorks({
               : null
           return (
             <GaleriaCard
+              visual={visual}
               key={space.id}
               id={space.id}
               title={space.title}
@@ -118,6 +139,7 @@ export async function CreatorWorks({
           )
         })}
         <GaleriaCard
+          visual={visual}
           id="pensa"
           title="Ideias do Pensa"
           linkLabel="Abrir minhas ideias"
@@ -140,6 +162,7 @@ export async function CreatorWorks({
         </GaleriaCard>
         {plannerAvailable ? (
           <GaleriaCard
+            visual={visual}
             id="pensa"
             title="Planos do Pensa"
             linkLabel="Abrir meus planos"

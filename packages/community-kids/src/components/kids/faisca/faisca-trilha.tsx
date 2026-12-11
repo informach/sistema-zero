@@ -45,6 +45,7 @@ export function FaiscaTrilha({
   compacta = false,
   rotulo = 'Sua trilha',
   lado,
+  passos,
 }: {
   track: LearnerTrackView
   viewerId: string
@@ -55,6 +56,8 @@ export function FaiscaTrilha({
   rotulo?: string
   /** A coluna da direita do Explorador; sem ela fica a da Faísca. */
   lado?: ReactNode
+  /** Os passos de aprender da faixa, no banner (Construtor: "Organize uma pequena criação"). */
+  passos?: readonly string[]
 }) {
   const [view, setView] = useState<'path' | 'list'>(initialView ?? 'path')
   const [aviso, setAviso] = useState('')
@@ -88,6 +91,19 @@ export function FaiscaTrilha({
           </h2>
           {track.objective ? (
             <p className="max-w-2xl font-bold text-lg opacity-95">{track.objective}</p>
+          ) : null}
+          {passos?.length ? (
+            <ol
+              aria-label="Como aprender nesta trilha"
+              className="m-0 max-w-2xl list-none p-0 font-bold opacity-90"
+            >
+              {passos.map((passo, index) => (
+                <li key={passo} className="inline">
+                  {index ? <span aria-hidden> · </span> : null}
+                  {passo}
+                </li>
+              ))}
+            </ol>
           ) : null}
         </div>
         {compacta ? (
