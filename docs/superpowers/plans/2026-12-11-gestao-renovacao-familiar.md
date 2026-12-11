@@ -123,3 +123,41 @@ Antes de promover:conferir também o comprador que deixou de ser participante fi
 preservando o direito de interromper sua própria contratação com confirmação e avisos atuais,
 sem conceder guarda ou acesso à família. A nova recusa da rota antiga não pode deixar essa
 pessoa sem saída. Encerramentos de equipe/operadora e needs_review seguem em implementação.
+
+Checkpoint d8b883a05d/48769245846:os12 jobs passaram, incluindo oito tipos completos,
+SQL Funil28/149 em12,48s (avisos anuais e oito cenários de renovação), Auth e Payments,
+fronteira HTTP e Chromium com a escolha de pausa. A rodada f2b3efeb66 havia encontrado duas
+falhas SQL e de tipos:billing_cycle usa intervalMonths, não months; corrigido no leitor e na
+admissão, com assertiva explícita da pausa mensal. Nenhuma migration aplicada em staging.
+
+## Continuação — comprador fora da família e avisos operacionais
+
+O comprador original continua podendo interromper a própria contratação, mesmo depois de sair
+da família. A autoridade vem da sessão própria atual e de family_orders.account_id do contrato
+imutável. Isso não concede participação, guarda, acesso aos perfis nem nomes dos adultos atuais.
+O outro adulto financeiro usa a permissão atual já implementada. Ambos chegam à mesma intenção
+e ao mesmo executor, com confirmação recente, sem restaurar o cancelamento direto por e-mail.
+
+1. Auth:fonte interna específica billing_recipients para o Funil, por família, devolvendo apenas
+   os0–2 adultos financeiros atuais e janela de2s. Compartilhar predicados/validação do diretório,
+   sem transformar a leitura em autorização para o comprador nem inventar um membro ativo.
+2. Funil:consulta limitada de contratos comprados pela conta regular, independente da participação
+   atual. Reutilizar SQL/paginação/snapshot/hash da consulta familiar. Antes de admitir pedido
+   do comprador, conferir account_id+pedido+cobrança+assinatura e reconferir na transação.
+3. Autoridade selada distingue participante financeiro e comprador original. No segundo caso,
+   vincular conta e alvo exatos; destinatários atuais podem não conter o comprador. Ajustar as
+   constraints pelo gerador oficial, mantendo invariantes específicas da autoridade humana.
+   A resposta própria confirma o pedido; avisos vão aos adultos financeiros afetados.
+4. Conta:mostrar também os contratos adquiridos pela própria conta, sem usar uma família fictícia
+   no diretório. Compartilhar a lista/diálogo de renovação e pausa. A escolha do modo de autoridade
+   fica no servidor; campos enviados pelo navegador nunca comprovam que alguém é comprador.
+5. Encerramento operacional:registrar aviso factual a partir do evento canônico do Payments,
+   sem inserir ADMIN/NONPAYMENT/operadora como ator parental na intenção humana. Fila durável,
+   idempotência por evento/contrato, destinatários atuais e nenhum HTTP sob locks. Reaproveitar
+   a fonte billing_recipients e o envio mínimo; não confundir pedido com confirmação efetiva.
+6. Operação:needs_review precisa de fila/inspeção privada e alerta. Retomar só com fatos atuais
+   que correspondam à contratação e ao pedido originais; sem botão de forçar cancelamento,
+   troca arbitrária de alvo ou simples edição de estado. Reautenticação e registro nominal.
+7. Qualificar comprador que saiu, terceiro, comprador com e-mail alterado, outro adulto atual,
+   família sem participantes, recusa/tempo da fonte, concorrência e avisos em ambos os caminhos.
+   Atualizar a prova pública de navegador e todos os tipos/SQL antes de integrar/publicar.
