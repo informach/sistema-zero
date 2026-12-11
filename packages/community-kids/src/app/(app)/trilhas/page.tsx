@@ -30,7 +30,7 @@ import {
   trackAction,
   trackProgressLine,
 } from '@/lib/band-tracks'
-import { bandVisual } from '@/lib/band-visual'
+import { bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
 import { rankingShownFor } from '@/lib/gamification-label'
 import {
   ageBandsReadonly,
@@ -72,7 +72,7 @@ export default async function TrilhasPage() {
   // os números no topo; o Construtor, os passos de aprender da faixa no banner.
   const visual = bandVisual(platform.presentationBand)
   const faisca = visual !== null
-  const construtor = visual === 'construtor'
+  const construtor = jeitoDeProjeto(visual)
   // `explorador` aqui é "tem a coluna do dia": o Explorador e o Construtor.
   const explorador = visual === 'explorador' || construtor
   const [gamification, missions, league] = explorador

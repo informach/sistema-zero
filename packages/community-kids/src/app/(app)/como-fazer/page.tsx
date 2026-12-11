@@ -15,6 +15,7 @@ import { KidsEmptyState } from '@/components/kids/kids-empty-state'
 import { KidsPageHeader } from '@/components/kids/kids-page-header'
 import { KidsSectionHeader } from '@/components/kids/kids-section-header'
 import { KidsMascot } from '@/components/kids/mascot'
+import { bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
 import { listHelpCollectionsReadonly, listHelpTutorialsReadonly } from '@/server/members'
 import { getKidsPlatformContext } from '@/server/platform-context'
 
@@ -143,7 +144,7 @@ export default async function ComoFazerPage() {
       </KidsBand>
     )
 
-  if (band === 'construtor')
+  if (jeitoDeProjeto(bandVisual(band)))
     return (
       // O Como fazer do Construtor (proposta visual de 11/12/2026, prancha P13): a busca aberta no
       // alto, os assuntos em cartões e o "Não achou?" que leva aos Recados.

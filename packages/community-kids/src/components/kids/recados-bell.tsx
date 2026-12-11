@@ -5,6 +5,7 @@ import { Mail } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import type { CSSProperties } from 'react'
+import { tamanhoFx } from '@/lib/band-visual'
 import { cn } from '@/lib/cn'
 
 /**
@@ -22,7 +23,7 @@ import { cn } from '@/lib/cn'
 export function RecadosBell({
   variant = 'bell',
 }: {
-  variant?: 'bell' | 'pill' | 'explorador' | 'construtor'
+  variant?: 'bell' | 'pill' | 'explorador' | 'construtor' | 'inventor'
 }) {
   const pathname = usePathname()
   const count = useTeacherUnread(pathname)
@@ -36,8 +37,8 @@ export function RecadosBell({
         ? '1 recado novo da equipe'
         : `${count} recados novos da equipe`
 
-  if (variant === 'explorador' || variant === 'construtor') {
-    const tam = variant === 'construtor' ? 'co' : 'ex'
+  if (variant === 'explorador' || variant === 'construtor' || variant === 'inventor') {
+    const tam = tamanhoFx(variant) ?? 'ex'
     return (
       <Link
         href="/recados"
@@ -49,7 +50,7 @@ export function RecadosBell({
           className={`fx-ladrilho fx-ladrilho--${tam}`}
           style={{ '--fx-cor': '#2a3656' } as CSSProperties}
         >
-          <Mail className={tam === 'co' ? 'size-5' : 'size-6'} strokeWidth={2.25} aria-hidden />
+          <Mail className={tam === 'ex' ? 'size-6' : 'size-5'} strokeWidth={2.25} aria-hidden />
         </span>
         <span className="min-w-0 flex-1 truncate">
           Recados

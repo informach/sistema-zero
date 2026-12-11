@@ -16,7 +16,7 @@ import { KidsBand } from '@/components/kids/kids-band'
 import { KidsPageHeader } from '@/components/kids/kids-page-header'
 import { LearningOrientation } from '@/components/kids/learning-orientation'
 import { bandName } from '@/lib/band-tracks'
-import { bandVisual, jeitoPequeno } from '@/lib/band-visual'
+import { bandVisual, jeitoDeProjeto, jeitoPequeno } from '@/lib/band-visual'
 import { comunidadeContinuarUrl } from '@/lib/links'
 import { nextBandToolsLine } from '@/lib/next-band-tools'
 import { TOOL_SIGNATURE } from '@/lib/tool-signature'
@@ -161,7 +161,7 @@ export default async function CriarPage() {
       </KidsBand>
     )
   }
-  if (visual === 'construtor') {
+  if (jeitoDeProjeto(visual)) {
     // O Criar do Construtor (proposta visual de 11/12/2026, prancha P8): as ferramentas com o nível
     // de cada uma nesta faixa, o Novo projeto e o Meu acervo numa lista só.
     const plannerAvailable = learner?.capabilities.includes('pensa') ?? false

@@ -8,7 +8,7 @@ import { ChevronDown } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
-import { bandVisual } from '@/lib/band-visual'
+import { bandVisual, jeitoDeProjeto, tamanhoFx } from '@/lib/band-visual'
 import { cn } from '@/lib/cn'
 import { rankingShownFor } from '@/lib/gamification-label'
 import type { GamificationMeView, SessionUserWithAvatar } from '@/lib/types'
@@ -53,8 +53,8 @@ export function FaiscaNavLink({
 }: {
   item: NavItem
   active: boolean
-  /** O tamanho do Explorador (`ex`) ou do Construtor (`co`); sem ele, o da Faísca. */
-  tamanho?: 'ex' | 'co'
+  /** O tamanho do Explorador (`ex`), do Construtor (`co`) ou do Inventor (`in`); sem ele, o da Faísca. */
+  tamanho?: 'ex' | 'co' | 'in'
 }) {
   const Icon = item.icon
   return (
@@ -68,7 +68,9 @@ export function FaiscaNavLink({
         style={corDa(FAISCA_PARTE_DO_MENU[item.href] ?? 'inicio')}
       >
         <Icon
-          className={tamanho === 'co' ? 'size-5' : tamanho ? 'size-6' : 'size-7'}
+          className={
+            tamanho === 'co' || tamanho === 'in' ? 'size-5' : tamanho ? 'size-6' : 'size-7'
+          }
           strokeWidth={2.25}
           aria-hidden
         />
@@ -112,6 +114,7 @@ export function NavGroup({
   aberto,
   onToggle,
   ladrilho = false,
+  tamanho = 'co',
 }: {
   item: NavItem
   filhos: NavChild[]
@@ -123,6 +126,8 @@ export function NavGroup({
    * itens sem filhos, e os filhos alinhados ao nome.
    */
   ladrilho?: boolean
+  /** O tamanho do ladrilho: o do Construtor (`co`) ou o do Inventor (`in`, um passo mais denso). */
+  tamanho?: 'co' | 'in'
 }) {
   const Icon = item.icon
   const dentro = isNavActive(pathname, item.href, navMatch(item))
@@ -138,10 +143,10 @@ export function NavGroup({
       >
         <summary
           data-dentro={dentro ? 'true' : undefined}
-          className="fx-menu-item fx-menu-item--co cursor-pointer list-none [&::-webkit-details-marker]:hidden"
+          className={`fx-menu-item fx-menu-item--${tamanho} cursor-pointer list-none [&::-webkit-details-marker]:hidden`}
         >
           <span
-            className="fx-ladrilho fx-ladrilho--co"
+            className={`fx-ladrilho fx-ladrilho--${tamanho}`}
             style={corDa(FAISCA_PARTE_DO_MENU[item.href] ?? 'inicio')}
           >
             <Icon className="size-5" strokeWidth={2.25} aria-hidden />
@@ -350,9 +355,7 @@ export function AppSidebar({
                 key={item.href}
                 item={item}
                 active={active}
-                tamanho={
-                  visual === 'explorador' ? 'ex' : visual === 'construtor' ? 'co' : undefined
-                }
+                tamanho={tamanhoFx(visual) ?? undefined}
               />
             )
           if (!filhos.length) return <NavLink key={item.href} item={item} active={active} />
@@ -363,7 +366,9 @@ export function AppSidebar({
               filhos={filhos}
               pathname={pathname}
               // No Construtor os grupos ficam abertos (a criança vê Estúdio, Pinta, Molda e
-              // Pensa sem procurar); fechar um continua possível até a próxima página.
+              // Pensa sem procurar); fechar um continua possível até a próxima página. O Inventor
+              // tem também Oficinas e Ranking no menu: só o grupo da página atual abre, como na
+              // proposta dele (prancha P8), para o menu caber sem rolar.
               aberto={
                 visual === 'construtor' ? !fechados.includes(item.href) : abertoAgora === item.href
               }
@@ -374,7 +379,8 @@ export function AppSidebar({
                     )
                   : setAberto(open ? item.href : null)
               }
-              ladrilho={visual === 'construtor'}
+              ladrilho={jeitoDeProjeto(visual)}
+              tamanho={visual === 'inventor' ? 'in' : 'co'}
             />
           )
         })}
@@ -396,7 +402,7 @@ export function AppSidebar({
           label={kidsPlatformPresentation(presentationBand).helpLabel}
         />
         <RecadosBell
-          variant={visual === 'explorador' || visual === 'construtor' ? visual : 'pill'}
+          variant={visual === 'explorador' || jeitoDeProjeto(visual) ? visual : 'pill'}
         />
         {gamification ? <StreakWidget gamification={gamification} /> : null}
         <UserMenu

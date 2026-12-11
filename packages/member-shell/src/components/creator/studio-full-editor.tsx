@@ -4,7 +4,7 @@ import type {
   CreatorPedagogicalPresentation,
   CreatorPresentationResolution,
 } from '@sistemazero/core/creator-tools'
-import { creatorBandIsConstrutor } from '@sistemazero/core/creator-tools'
+import { creatorBandDeProjeto, creatorBandIsInventor } from '@sistemazero/core/creator-tools'
 import { useFreeStudioRuntime } from '@sistemazero/member-shell/components/studio/use-free-runtime'
 import type { StudioTier } from '@sistemazero/member-shell/lib/studio-tier'
 import type {
@@ -334,8 +334,10 @@ export function StudioFullEditor({
               firstStepsTour: true,
               faisca: cena.faisca,
               explorador: cena.explorador,
-              // O Construtor: valores do jogo, Começo, conferência, versões e o "De onde veio".
-              construtor: creatorBandIsConstrutor(pedagogicalPresentation?.band),
+              // O Construtor: valores do jogo, Começo, conferência, versões e o "De onde veio". O
+              // Inventor recebe o mesmo e o que é dele (partes do projeto, fichas, Ponte explicada).
+              construtor: creatorBandDeProjeto(pedagogicalPresentation?.band),
+              inventor: creatorBandIsInventor(pedagogicalPresentation?.band),
               blockWords: pedagogicalPresentation?.supports.words ?? cena.blockWords,
             }}
             onPromoteToPro={handlePromoteToPro}

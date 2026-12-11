@@ -64,9 +64,9 @@ export function ExploradorCurso({
   course: StudyCourseDetailView
   /** A posição do curso na trilha ("Curso 2 de 6"), quando se sabe. */
   ordem?: string | null
-  faixa?: 'explorador' | 'construtor'
+  faixa?: 'explorador' | 'construtor' | 'inventor'
 }) {
-  const construtor = faixa === 'construtor'
+  const construtor = faixa === 'construtor' || faixa === 'inventor'
   const aulas = aulasDoCurso(course)
   const agora = aulas.find((aula) => aula.estado === 'agora') ?? null
   const premios = premiosDoCurso(course)

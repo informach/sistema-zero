@@ -2,7 +2,9 @@ import { describe, expect, test } from 'bun:test'
 import { AGE_BANDS } from '../age-bands'
 import {
   CreatorPedagogicalPresentationSchema,
+  creatorBandDeProjeto,
   creatorBandIsConstrutor,
+  creatorBandIsInventor,
   creatorBandLayout,
   creatorPedagogicalPresentation,
   PEDAGOGICAL_CREATOR_TOOLS,
@@ -67,6 +69,19 @@ test('o jeito de tela próprio vale só para a Faísca e o Explorador', () => {
 test('o Construtor tem a pergunta própria e não o jeito das faixas pequenas', () => {
   expect(creatorBandIsConstrutor('construtor')).toBe(true)
   expect(creatorBandIsConstrutor('explorador')).toBe(false)
+  expect(creatorBandIsConstrutor('inventor')).toBe(false)
   expect(creatorBandIsConstrutor(null)).toBe(false)
   expect(creatorBandLayout('construtor')).toBeNull()
+})
+
+test('o Inventor tem a pergunta própria e recebe o jeito de projeto do Construtor', () => {
+  expect(creatorBandIsInventor('inventor')).toBe(true)
+  expect(creatorBandIsInventor('construtor')).toBe(false)
+  expect(creatorBandIsInventor(null)).toBe(false)
+  expect(creatorBandLayout('inventor')).toBeNull()
+  expect(creatorBandDeProjeto('construtor')).toBe(true)
+  expect(creatorBandDeProjeto('inventor')).toBe(true)
+  expect(creatorBandDeProjeto('explorador')).toBe(false)
+  expect(creatorBandDeProjeto('arquiteto')).toBe(false)
+  expect(creatorBandDeProjeto(undefined)).toBe(false)
 })

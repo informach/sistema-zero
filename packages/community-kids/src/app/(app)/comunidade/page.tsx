@@ -19,6 +19,7 @@ import { KidsClosingCard } from '@/components/kids/kids-closing-card'
 import { KidsFeatureCard } from '@/components/kids/kids-feature-card'
 import { KidsPageHeader } from '@/components/kids/kids-page-header'
 import { KidsSectionHeader } from '@/components/kids/kids-section-header'
+import { bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
 import { creatorsNotInPlan } from '@/lib/kids-walls-screens'
 import { getMyWallsReadonly } from '@/server/hub'
 import { getGamificationReadonly, getTeacherThreadsUnreadReadonly } from '@/server/members'
@@ -110,7 +111,7 @@ export default async function ComunidadePage() {
   return (
     <>
       <KidsBand tone="creme">
-        {band === 'construtor' ? <ComunidadeAbas atual="/comunidade" /> : null}
+        {jeitoDeProjeto(bandVisual(band)) ? <ComunidadeAbas atual="/comunidade" /> : null}
         <KidsPageHeader
           eyebrow="Criar fica melhor em companhia"
           eyebrowIcon={Users}

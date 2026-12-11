@@ -21,7 +21,7 @@ import { KidsBand } from '@/components/kids/kids-band'
 import { LiveTodayCard } from '@/components/kids/live-today-card'
 import { KidsMascot } from '@/components/kids/mascot'
 import { OwnContinuationNotice } from '@/components/kids/platform-frame'
-import { bandVisual } from '@/lib/band-visual'
+import { bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
 import { COURSE_STATE_RANK, courseState } from '@/lib/course-state'
 import { rankingShownFor } from '@/lib/gamification-label'
 import { homeModel } from '@/lib/home-model'
@@ -122,7 +122,7 @@ export default async function HomePage() {
   const model = homeModel(
     learning.sources,
     learning.preference?.goal,
-    (visual === 'explorador' || visual === 'construtor') &&
+    (visual === 'explorador' || jeitoDeProjeto(visual)) &&
       learning.preference?.priorBlocks === true,
   )
   const greetName = user?.activeProfile?.name ?? user?.firstName ?? null
@@ -159,7 +159,7 @@ export default async function HomePage() {
         <Suspense fallback={null}>
           <OwnContinuationNotice />
         </Suspense>
-        {visual === 'explorador' || visual === 'construtor' ? (
+        {visual === 'explorador' || jeitoDeProjeto(visual) ? (
           <ExploradorInicio
             faixa={visual}
             pensaAvailable={tools.some((tool) => tool.id === 'pensa' && tool.state === 'available')}

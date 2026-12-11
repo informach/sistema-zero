@@ -1,4 +1,4 @@
-import { creatorBandIsConstrutor, creatorBandLayout } from '@sistemazero/core/creator-tools'
+import { creatorBandDeProjeto, creatorBandLayout } from '@sistemazero/core/creator-tools'
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import type { CSSProperties } from 'react'
 import { COPY } from '../../../core/copy'
@@ -62,7 +62,7 @@ export function SceneNodeProperties({
   const faisca = creatorBandLayout(band) !== null
   const explorador = creatorBandLayout(band) === 'explorador'
   // O Construtor (prancha F3): a casa da peça na mesa à vista e os números exatos recolhidos.
-  const construtor = creatorBandIsConstrutor(band)
+  const construtor = creatorBandDeProjeto(band)
   const chosenMode = workshop.tool
   // O portão: mover, girar e mudar tamanho são `model.pieces`; o ponto de giro e as medidas,
   // `model.precise`. Trancado não aparece.

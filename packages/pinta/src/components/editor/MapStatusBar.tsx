@@ -4,7 +4,7 @@
  * dispara no pointermove SEM re-renderizar o editor inteiro — senão os até 64
  * thumbs do picker repintariam a 60fps).
  */
-import { creatorBandIsConstrutor } from '@sistemazero/core/creator-tools'
+import { creatorBandDeProjeto } from '@sistemazero/core/creator-tools'
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import type { JSX } from 'react'
 import { useEffect, useState } from 'react'
@@ -34,7 +34,7 @@ export function MapStatusBar({
   const [hover, setHover] = useState<CellPos | null>(null)
   // O Construtor (proposta visual de 11/12/2026, prancha F2): a casa em letra e número, o jeito das
   // linhas e colunas que o guia pede nesta faixa.
-  const casa = creatorBandIsConstrutor(useCreatorPresentation()?.band)
+  const casa = creatorBandDeProjeto(useCreatorPresentation()?.band)
   useEffect(() => {
     register(setHover)
     return () => register(() => {})

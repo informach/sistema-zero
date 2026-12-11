@@ -60,7 +60,7 @@ import { LessonCelebration } from '@/components/kids/lesson-celebration'
 import { useLessonCompletionRefresh } from '@/components/kids/lesson-completion-refresh'
 import { KidsMascotAnimated, prefetchZappyAnimation } from '@/components/kids/mascot-animated'
 import { apiSend } from '@/lib/api'
-import { bandVisual, jeitoPequeno } from '@/lib/band-visual'
+import { bandVisual, jeitoDeProjeto, jeitoPequeno } from '@/lib/band-visual'
 import { cn } from '@/lib/cn'
 import { kidsLessonCompletionMessage } from '@/lib/lesson-completion-message'
 import { conclusaoRecusada } from '@/lib/lesson-copy'
@@ -218,7 +218,7 @@ function ResumedLessonPlayer({
   const explorador = visual === 'explorador'
   // O Construtor (prancha P5 a P7 da proposta dele): o plano em A fazer/Fazendo/Feito, a previsão
   // antes de rodar, a lista de casos depois de cada verificação e o "o que aprendi" no fim.
-  const construtor = visual === 'construtor'
+  const construtor = jeitoDeProjeto(visual)
   const [previsoes, setPrevisoes] = useState<Record<string, boolean>>({})
   // Vale a primeira resposta de cada pergunta (a previsão), não a que vem depois de ver o teste.
   const aoPrever = useCallback(

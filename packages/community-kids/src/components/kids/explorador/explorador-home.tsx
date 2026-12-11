@@ -68,13 +68,13 @@ export function ExploradorHome({
   rankingShown: boolean
   viewerId: string | null
   priorBlocks: boolean | undefined
-  faixa?: 'explorador' | 'construtor'
+  faixa?: 'explorador' | 'construtor' | 'inventor'
   /** O Pensa liberado para a criança (a terceira proposta da primeira vez do Construtor). */
   pensaAvailable?: boolean
 }) {
   const { state, primary } = model
   const primeiraVez = state === 'start' || !primary
-  const construtor = faixa === 'construtor'
+  const construtor = faixa === 'construtor' || faixa === 'inventor'
   const greeting = construtor
     ? `Olá${greetName ? `, ${greetName}` : ''}!`
     : greetName

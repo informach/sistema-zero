@@ -13,7 +13,7 @@ import { KidsBand } from '@/components/kids/kids-band'
 import { LearningOrientation } from '@/components/kids/learning-orientation'
 import { LearningView } from '@/components/kids/learning-view'
 import { PublicationStatus } from '@/components/kids/publication-status'
-import { bandVisual } from '@/lib/band-visual'
+import { bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
 import { coursePublicationLesson } from '@/lib/course-badge'
 import { resolveCourseBack } from '@/lib/course-return'
 import { courseMuralHref } from '@/lib/kids-walls-screens'
@@ -74,16 +74,13 @@ export default async function CoursePage({
   const visual = bandVisual(platform.presentationBand)
   const faisca = visual === 'faisca'
   // O Construtor usa o Curso do Explorador um passo menor (prancha P4 da proposta dele).
-  const explorador = visual === 'explorador' || visual === 'construtor'
+  const explorador = visual === 'explorador' || jeitoDeProjeto(visual)
   return (
     <>
       {explorador ? (
         <KidsBand tone="creme" innerClassName="flex flex-col gap-6 pt-6 md:pt-8">
           <KidsBackButton href={back.href} label={back.label} showLabel className="shrink-0" />
-          <ExploradorCurso
-            course={course}
-            faixa={visual === 'construtor' ? 'construtor' : 'explorador'}
-          />
+          <ExploradorCurso course={course} faixa={jeitoDeProjeto(visual) ? visual : 'explorador'} />
         </KidsBand>
       ) : faisca ? (
         <KidsBand tone="creme" innerClassName="flex flex-col gap-6 pt-6 pb-2 md:pt-8">

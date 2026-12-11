@@ -25,7 +25,7 @@ import { OwnContinuationNotice } from '@/components/kids/platform-frame'
 import { PlatformPreferences } from '@/components/kids/platform-preferences'
 import { StreakProtection } from '@/components/kids/streak-protection'
 import { completedTracks } from '@/lib/band-tracks'
-import { bandVisual } from '@/lib/band-visual'
+import { bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
 import { PALETTE_COOKIE } from '@/lib/cookies'
 import { rankingShownFor } from '@/lib/gamification-label'
 import { canOpenFreeStudio } from '@/lib/studio-cta'
@@ -68,7 +68,7 @@ export default async function ProfilePage() {
   // O Explorador e o Construtor veem o percurso aberto, em números grandes (propostas visuais de
   // 11/12/2026, pranchas P11).
   const visual = bandVisual(band)
-  const explorador = visual === 'explorador' || visual === 'construtor'
+  const explorador = visual === 'explorador' || jeitoDeProjeto(visual)
   // A cor vem do MESMO espelho que o layout raiz leu: é o que pinta a tela no primeiro quadro.
   // O seletor confere com o servidor depois de montar (espelho de seis horas é POR APARELHO).
   const paletteEscolhida = paletteValueOf((await cookies()).get(PALETTE_COOKIE)?.value)
@@ -149,7 +149,7 @@ export default async function ProfilePage() {
             />
             <FaiscaEspacoTopo nome={profile.name} fotoDoAvatar={avatarPhotoUrl} trilhas={tracks} />
           </>
-        ) : visual === 'construtor' ? (
+        ) : jeitoDeProjeto(visual) ? (
           <ConstrutorTopo titulo="Meu espaço" frase={copy.space} />
         ) : explorador ? (
           <FaiscaCabecalho titulo="Meu espaço" fala={['Meu espaço', copy.space]} />

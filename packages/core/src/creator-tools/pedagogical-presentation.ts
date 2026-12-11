@@ -119,6 +119,24 @@ export function creatorBandIsConstrutor(band: AgeBand | null | undefined): boole
   return band === 'construtor'
 }
 
+/**
+ * O Inventor (11–12 anos, proposta visual de 11/12/2026, pranchas F1 a F9): as partes do projeto,
+ * as fichas, a Ponte explicada, o Zappy que pede casos e as vistas do Molda. Como o Construtor, não
+ * entra em `creatorBandLayout`.
+ */
+export function creatorBandIsInventor(band: AgeBand | null | undefined): boolean {
+  return band === 'inventor'
+}
+
+/**
+ * As faixas de projeto, Construtor e Inventor: o Inventor recebe tudo o que as ferramentas mostram
+ * ao Construtor (valores do jogo, lista de conferência, versões, o Zappy que confere, as casas do
+ * mapa e da mesa) e acrescenta o que é dele. Quem pergunta "é o jeito do Construtor?" usa esta.
+ */
+export function creatorBandDeProjeto(band: AgeBand | null | undefined): boolean {
+  return band === 'construtor' || band === 'inventor'
+}
+
 /** Pure projection. The host supplies the effective band and confirmed access preferences. */
 export function creatorPedagogicalPresentation(
   tool: PedagogicalCreatorTool,

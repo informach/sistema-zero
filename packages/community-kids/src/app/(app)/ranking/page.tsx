@@ -7,7 +7,7 @@ import { FocusRefresh } from '@/components/kids/focus-refresh'
 import { KidsPageHeader } from '@/components/kids/kids-page-header'
 import { backToSection } from '@/components/kids/nav'
 import { bandName } from '@/lib/band-tracks'
-import { bandVisual } from '@/lib/band-visual'
+import { bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
 import { canOpenFreeStudio } from '@/lib/studio-cta'
 import type { LeagueMeView, RankingLeaderboardView } from '@/lib/types'
 import {
@@ -90,8 +90,8 @@ export default async function RankingPage() {
         }
         canPublish={canPublish}
         bandLabel={bandLabel}
-        divisoes={bandVisual(band) === 'explorador' || bandVisual(band) === 'construtor'}
-        descida={bandVisual(band) === 'construtor'}
+        divisoes={bandVisual(band) === 'explorador' || jeitoDeProjeto(bandVisual(band))}
+        descida={jeitoDeProjeto(bandVisual(band))}
       />
     </>
   )
