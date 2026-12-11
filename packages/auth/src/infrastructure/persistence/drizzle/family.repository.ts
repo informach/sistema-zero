@@ -39,6 +39,7 @@ import {
 } from './guardian-age-state'
 import {
   currentGuardianAuthorityPredicate,
+  guardianAuthorityDeadline,
   guardianAuthorityMatchesActivation,
 } from './guardian-authority-state'
 import {
@@ -138,7 +139,7 @@ export async function readGuardianAuthority(
   const [row] = await db
     .select({
       guardian: profileGuardians,
-      authorityExpiresAt: guardianAuthorities.expiresAt,
+      authorityExpiresAt: guardianAuthorityDeadline(invitationDepth),
       birthDate: profiles.birthDate,
       delegation: profileAdultDelegations,
     })
@@ -259,7 +260,7 @@ export class DrizzleFamilyRepository implements FamilyRepository {
               .select({
                 userId: profileGuardians.userId,
                 endsAt: profileGuardians.endsAt,
-                expiresAt: guardianAuthorities.expiresAt,
+                expiresAt: guardianAuthorityDeadline(),
               })
               .from(profileGuardians)
               .innerJoin(users, eq(users.id, profileGuardians.userId))

@@ -8,6 +8,7 @@ import type { GuardianAuthorizationRepository } from '../../../domain/ports/guar
 import type { Database } from './db'
 import { guardianParentalAgeDeadline, guardianParentalAgePredicate } from './guardian-age-state'
 import {
+  guardianAuthorityDeadline,
   guardianAuthorityMatchesActivation,
   profileHasGuardianHistory,
 } from './guardian-authority-state'
@@ -49,7 +50,7 @@ export class DrizzleGuardianAuthorizationRepository implements GuardianAuthoriza
           authorizationVersion: profileGuardians.authorizationVersion,
           endsAt: profileGuardians.endsAt,
         },
-        authority: { id: guardianAuthorities.id, expiresAt: guardianAuthorities.expiresAt },
+        authority: { id: guardianAuthorities.id, expiresAt: guardianAuthorityDeadline() },
       })
       .from(refreshTokenFamilies)
       .innerJoin(users, eq(users.id, refreshTokenFamilies.userId))

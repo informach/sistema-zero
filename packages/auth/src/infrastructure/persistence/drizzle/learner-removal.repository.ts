@@ -46,7 +46,10 @@ import { adultLearnerOwnerPredicate } from './adult-learner-study-state'
 import type { Database } from './db'
 import { readGuardianAuthority } from './family.repository'
 import { guardianMinorAgePredicate, guardianParentalAgeDeadline } from './guardian-age-state'
-import { currentGuardianAuthorityPredicate } from './guardian-authority-state'
+import {
+  currentGuardianAuthorityPredicate,
+  guardianAuthorityDeadline,
+} from './guardian-authority-state'
 import { readForOwnRegularSession } from './own-regular-read'
 import { readForCurrentParent, withCurrentParentCommand } from './parent-session-state'
 import {
@@ -226,7 +229,7 @@ async function removalGuardianAuthority(
     .select({
       birthDate: profiles.birthDate,
       guardianUntil: profileGuardians.endsAt,
-      proofUntil: guardianAuthorities.expiresAt,
+      proofUntil: guardianAuthorityDeadline(),
     })
     .from(profileGuardians)
     .innerJoin(profiles, eq(profiles.id, profileGuardians.profileId))
@@ -612,7 +615,7 @@ export class DrizzleLearnerRemovalRepository {
           name: profiles.name,
           birthDate: profiles.birthDate,
           guardianUntil: profileGuardians.endsAt,
-          proofUntil: guardianAuthorities.expiresAt,
+          proofUntil: guardianAuthorityDeadline(),
         })
         .from(operations)
         .innerJoin(
@@ -656,7 +659,7 @@ export class DrizzleLearnerRemovalRepository {
         .select({
           birthDate: profiles.birthDate,
           guardianUntil: profileGuardians.endsAt,
-          proofUntil: guardianAuthorities.expiresAt,
+          proofUntil: guardianAuthorityDeadline(),
         })
         .from(profileGuardians)
         .innerJoin(profiles, eq(profiles.id, profileGuardians.profileId))

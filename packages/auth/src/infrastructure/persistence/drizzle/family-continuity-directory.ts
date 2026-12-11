@@ -7,7 +7,7 @@ import { and, asc, eq, gt, isNotNull, isNull, notExists, or, sql } from 'drizzle
 import type { RegularSessionActor } from '../../../domain/ports/regular-session-step-up-repository.port'
 import type { Database } from './db'
 import { profileAutonomousAgePredicate } from './guardian-age-state'
-import { profileHasGuardianHistory } from './guardian-authority-state'
+import { guardianAuthorityDeadline, profileHasGuardianHistory } from './guardian-authority-state'
 import { readForOwnRegularSession } from './own-regular-read'
 import { currentContinuityGuardianPredicate } from './profile-continuity-confirmer'
 import {
@@ -37,7 +37,7 @@ export async function readFamilyContinuityDirectory(
           profileId: profiles.id,
           label: sql<string>`coalesce(nullif(btrim(${profiles.publicNickname}),''),'Perfil familiar')`,
           guardianUntil: profileGuardians.endsAt,
-          authorityUntil: guardianAuthorities.expiresAt,
+          authorityUntil: guardianAuthorityDeadline(),
           invitationId: profileContinuityInvitations.id,
           invitationUntil: profileContinuityInvitations.expiresAt,
           confirmerId: profileContinuityInvitations.confirmerUserId,

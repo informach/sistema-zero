@@ -14,7 +14,10 @@ import type { ParentReportDeliveryRepository } from '../../../domain/ports/paren
 import { ParentReportDeliveryUnavailableError } from '../../../domain/profile/parent-report-delivery.errors'
 import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
-import { guardianAuthorityMatchesActivation } from './guardian-authority-state'
+import {
+  guardianAuthorityDeadline,
+  guardianAuthorityMatchesActivation,
+} from './guardian-authority-state'
 import { legacyProfileRegistrationPredicate } from './legacy-profile-read'
 import {
   guardianAuthorities,
@@ -42,7 +45,7 @@ function eligible(now: Date) {
   return sql`
     select ${projection},${profileGuardians.authorizationVersion} as authorization_version,
       'guardian'::text as basis,${profileGuardians.endsAt} as guardian_ends_at,
-      ${guardianAuthorities.expiresAt} as authority_expires_at
+      ${guardianAuthorityDeadline()} as authority_expires_at
     from ${profileGuardians}
     join ${users} on ${users.id}=${profileGuardians.userId}
     join ${profiles} on ${profiles.id}=${profileGuardians.profileId}

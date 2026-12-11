@@ -61,17 +61,44 @@ function initialDeclarationValid(authorityId: SQLWrapper, permissions: SQLWrappe
   )`
 }
 
-/** Uma prova só vale para a base pela qual a guarda foi ativada, conservando a finalidade original. */
-export function guardianAuthorityMatchesActivation(
-  now: Date,
-  invitationDepth = GUARDIAN_INVITATION_MAX_DEPTH,
-) {
+/** A mesma caminhada por PK serve à validade e ao menor prazo da resposta. */
+function guardianAuthorityLineage(invitationDepth: number) {
   if (
     !Number.isInteger(invitationDepth) ||
     invitationDepth < 0 ||
     invitationDepth > GUARDIAN_INVITATION_MAX_DEPTH
   )
     throw new Error('Limite da cadeia nominal inválido.')
+  // A âncora é SQL qualificado: em SELECT de tabela única, Drizzle retiraria o
+  // qualificador da coluna interpolada e a comparação passaria a usar a própria leaf.
+  return sql`with recursive lineage as (
+          select leaf.*, 0 as depth, array[leaf.id] as visited
+          from auth.guardian_authorities leaf where leaf.id=auth.guardian_authorities.id
+          union all
+          select parent.*, child.depth+1, child.visited || parent.id
+          from lineage child
+          join auth.guardian_authorities parent
+            on parent.id=child.parent_authority_id and parent.profile_id=child.profile_id
+          where child.method='invitation_chain' and child.depth < ${invitationDepth}
+            and not parent.id=any(child.visited)
+        )`
+}
+
+export function guardianAuthorityDeadline(invitationDepth = GUARDIAN_INVITATION_MAX_DEPTH) {
+  return sql<Date | null>`case when ${guardianAuthorities.method}='invitation_chain' then (
+    ${guardianAuthorityLineage(invitationDepth)}
+    select min(expires_at) from lineage
+  ) else ${guardianAuthorities.expiresAt} end`.mapWith((value: unknown) => {
+    if (value === null) return null
+    return value instanceof Date ? value : new Date(String(value))
+  })
+}
+
+/** Uma prova só vale para a base pela qual a guarda foi ativada, conservando a finalidade original. */
+export function guardianAuthorityMatchesActivation(
+  now: Date,
+  invitationDepth = GUARDIAN_INVITATION_MAX_DEPTH,
+) {
   return or(
     and(
       eq(profileGuardians.activationBasis, 'preserved_legacy_owner'),
@@ -86,17 +113,7 @@ export function guardianAuthorityMatchesActivation(
       // A saída do vínculo não revoga a prova. Fraude, prazo, política e escopo são
       // reconferidos em toda a linhagem, numa consulta limitada por PK e sem ciclos.
       sql`exists (
-        with recursive lineage as (
-          select leaf.*, 0 as depth, array[leaf.id] as visited
-          from auth.guardian_authorities leaf where leaf.id=${guardianAuthorities.id}
-          union all
-          select parent.*, child.depth+1, child.visited || parent.id
-          from lineage child
-          join auth.guardian_authorities parent
-            on parent.id=child.parent_authority_id and parent.profile_id=child.profile_id
-          where child.method='invitation_chain' and child.depth < ${invitationDepth}
-            and not parent.id=any(child.visited)
-        )
+        ${guardianAuthorityLineage(invitationDepth)}
         select 1 where
           exists(select 1 from lineage root where root.method <> 'invitation_chain')
           and not exists (

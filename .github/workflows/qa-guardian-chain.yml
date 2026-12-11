@@ -34,7 +34,11 @@ jobs:
         env:
           FAMILY_IDENTITY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review_tests
           FAMILY_IDENTITY_TEST_REQUIRED: '1'
-        run: bun --no-env-file test tests/db/family-identity.test.ts
+        run: >-
+          bun --no-env-file test tests/db/family-identity.test.ts
+          tests/db/guardian-subject-context.test.ts tests/db/parent-report-delivery.test.ts
+          tests/db/guardianship-policy.test.ts tests/db/family-continuity.test.ts
+          tests/db/guardian-session-carriers.test.ts
   types:
     runs-on: ubuntu-24.04
     timeout-minutes: 25

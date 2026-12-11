@@ -11,6 +11,7 @@ import type { RegularSessionActor } from '../../../domain/ports/regular-session-
 import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
 import { continuityUnavailable } from './family-continuity-claim-state'
+import { guardianAuthorityDeadline } from './guardian-authority-state'
 import { readForOwnRegularSession } from './own-regular-read'
 import { currentContinuityGuardianPredicate } from './profile-continuity-confirmer'
 import {
@@ -67,7 +68,7 @@ export function readAdultLearnerPreferences(
           label: sql<string>`coalesce(nullif(btrim(${users.firstName}),''),'Responsável anterior')`,
           eligible: sql<boolean>`coalesce(${nominal},false)`,
           guardianUntil: profileGuardians.endsAt,
-          authorityUntil: guardianAuthorities.expiresAt,
+          authorityUntil: guardianAuthorityDeadline(),
           delegation: profileAdultDelegations,
         })
         .from(profileGuardians)

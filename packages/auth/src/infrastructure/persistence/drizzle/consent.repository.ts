@@ -32,7 +32,10 @@ import { consentDecisionView, consentPolicyView } from './consent-state'
 import type { Database } from './db'
 import { readGuardian } from './family.repository'
 import { guardianMinorAgePredicate, guardianParentalAgeDeadline } from './guardian-age-state'
-import { guardianAuthorityMatchesActivation } from './guardian-authority-state'
+import {
+  guardianAuthorityDeadline,
+  guardianAuthorityMatchesActivation,
+} from './guardian-authority-state'
 import { readCurrentParentSession, readCurrentSupportSession } from './parent-session-state'
 import { readCurrentRegularSession } from './regular-session-state'
 import {
@@ -483,7 +486,7 @@ export class DrizzleConsentRepository implements ConsentRepository {
               authorizationVersion: profileGuardians.authorizationVersion,
               authorityDecisionRef: profileGuardians.authorityDecisionRef,
               endsAt: profileGuardians.endsAt,
-              proofEnd: guardianAuthorities.expiresAt,
+              proofEnd: guardianAuthorityDeadline(),
             })
             .from(profileGuardians)
             .innerJoin(users, eq(users.id, profileGuardians.userId))

@@ -180,6 +180,7 @@ import {
   readGuardianAuthority,
 } from '../../src/infrastructure/persistence/drizzle/family.repository'
 import { DrizzleFamilyIdentityBackfillRepository } from '../../src/infrastructure/persistence/drizzle/family-identity-backfill.repository'
+import { guardianAuthorityDeadline } from '../../src/infrastructure/persistence/drizzle/guardian-authority-state'
 import { DrizzleGuardianAuthorizationRepository } from '../../src/infrastructure/persistence/drizzle/guardian-authorization.repository'
 import { DrizzleGuardianInvitationRepository } from '../../src/infrastructure/persistence/drizzle/guardian-invitation.repository'
 import { DrizzleHistoryIdentityInspectionRepository } from '../../src/infrastructure/persistence/drizzle/history-identity-inspection.repository'
@@ -8604,6 +8605,16 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     )
     expect(answer?.guardian.userId).toBe(f.successorId)
     expect(answer?.validUntil).toEqual(until)
+    const unrelated = await household()
+    await current()
+      .db.update(guardianAuthorities)
+      .set({ expiresAt: new Date(now.getTime() + 1) })
+      .where(eq(guardianAuthorities.profileId, unrelated.profileId))
+    const [singleTable] = await current()
+      .db.select({ deadline: guardianAuthorityDeadline() })
+      .from(guardianAuthorities)
+      .where(eq(guardianAuthorities.id, f.successorAuthorityId))
+    expect(singleTable?.deadline).toEqual(until)
   })
 
   test('cadeia nominal: permissão fora do aceite é recusada sem alterar a prova', async () => {

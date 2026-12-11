@@ -12,7 +12,7 @@ import type { LearnerStorageRepository } from '../../../domain/ports/learner-sto
 import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
 import { readGuardian } from './family.repository'
-import { profileHasGuardianHistory } from './guardian-authority-state'
+import { guardianAuthorityDeadline, profileHasGuardianHistory } from './guardian-authority-state'
 import { guardianSessionState, verifyGuardianSessionRow } from './parent-session-state'
 import {
   familyAccounts,
@@ -250,7 +250,7 @@ export class DrizzleAccessIdentityRepository implements AccessIdentityRepository
     const guardian = await readGuardian(this.db, actor.actorId, profile.id, permission, now, false)
     if (guardian) {
       const [authority] = await this.db
-        .select({ expiresAt: guardianAuthorities.expiresAt })
+        .select({ expiresAt: guardianAuthorityDeadline() })
         .from(guardianAuthorities)
         .where(
           and(

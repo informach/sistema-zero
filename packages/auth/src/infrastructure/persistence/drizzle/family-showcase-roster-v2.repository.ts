@@ -17,6 +17,7 @@ import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
 import { guardedProfileDirectoryPredicate } from './guarded-profile-directory'
 import { guardianParentalAgeDeadline } from './guardian-age-state'
+import { guardianAuthorityDeadline } from './guardian-authority-state'
 import { legacyProfileReadPredicate } from './legacy-profile-read'
 import { ownedProfilePredicate, requireProfileOwner } from './owned-profile'
 import { readCurrentRegularSession } from './regular-session-state'
@@ -151,7 +152,7 @@ export class DrizzleFamilyShowcaseRosterV2Repository implements FamilyShowcaseRo
               .select({
                 ...profileColumns,
                 endsAt: profileGuardians.endsAt,
-                authorityEndsAt: guardianAuthorities.expiresAt,
+                authorityEndsAt: guardianAuthorityDeadline(),
                 delegationEndsAt: profileAdultDelegations.expiresAt,
               })
               .from(profileGuardians)

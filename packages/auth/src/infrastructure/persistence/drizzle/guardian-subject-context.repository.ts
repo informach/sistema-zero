@@ -13,7 +13,10 @@ import type { GuardianSubjectContextRepository } from '../../../domain/ports/gua
 import { GuardianSubjectContextUnavailableError } from '../../../domain/profile/guardian-subject-context.errors'
 import type { Database } from './db'
 import { guardianMinorAgePredicate, guardianParentalAgeDeadline } from './guardian-age-state'
-import { guardianAuthorityMatchesActivation } from './guardian-authority-state'
+import {
+  guardianAuthorityDeadline,
+  guardianAuthorityMatchesActivation,
+} from './guardian-authority-state'
 import { readLearnerProfileLifecycleFacts } from './learner-profile-lifecycle'
 import { readLearnerProfileRegistrationFacts } from './learning-event-lifecycle-facts'
 import { readCurrentParentSession } from './parent-session-state'
@@ -135,7 +138,7 @@ export class DrizzleGuardianSubjectContextRepository implements GuardianSubjectC
               authorizationVersion: profileGuardians.authorizationVersion,
               authorityDecisionRef: profileGuardians.authorityDecisionRef,
               endsAt: profileGuardians.endsAt,
-              authorityExpiresAt: guardianAuthorities.expiresAt,
+              authorityExpiresAt: guardianAuthorityDeadline(),
             })
             .from(profileGuardians)
             .innerJoin(

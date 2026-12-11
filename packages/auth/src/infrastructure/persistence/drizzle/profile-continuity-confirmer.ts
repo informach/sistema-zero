@@ -2,6 +2,7 @@ import { and, eq, gt, isNull, lte, or } from 'drizzle-orm'
 import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
 import {
+  guardianAuthorityDeadline,
   guardianAuthorityMatchesActivation,
   profileHasGuardianHistory,
 } from './guardian-authority-state'
@@ -43,7 +44,7 @@ export async function readContinuityConfirmer(
       guardianVersion: profileGuardians.authorizationVersion,
       endsAt: profileGuardians.endsAt,
       authorityId: guardianAuthorities.id,
-      authorityEndsAt: guardianAuthorities.expiresAt,
+      authorityEndsAt: guardianAuthorityDeadline(),
     })
     .from(profiles)
     .innerJoin(users, eq(users.id, userId))

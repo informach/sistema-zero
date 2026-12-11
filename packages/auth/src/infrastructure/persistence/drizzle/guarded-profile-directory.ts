@@ -12,7 +12,10 @@ import {
   guardianParentalAgePredicate,
   guardianParentalPermissions,
 } from './guardian-age-state'
-import { guardianAuthorityMatchesActivation } from './guardian-authority-state'
+import {
+  guardianAuthorityDeadline,
+  guardianAuthorityMatchesActivation,
+} from './guardian-authority-state'
 import {
   guardianAuthorities,
   profileAdultDelegations,
@@ -40,7 +43,7 @@ export async function readGuardedProfileDirectoryRows(
       admission: profiles.admissionState,
       custodyKind: profiles.custodyKind,
       guardianEndsAt: profileGuardians.endsAt,
-      authorityExpiresAt: guardianAuthorities.expiresAt,
+      authorityExpiresAt: guardianAuthorityDeadline(),
       guardian: {
         role: profileGuardians.role,
         permissions: profileGuardians.permissions,
