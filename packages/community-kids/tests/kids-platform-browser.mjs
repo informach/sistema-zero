@@ -71,7 +71,12 @@ await runKidsComponentBrowser(
                   .getAttribute('href'),
                 '/pinta?desenho=existente',
               )
-            if (state === 'review') await main.getByRole('heading', { name: 'Meu jogo' }).waitFor()
+            // Rever: o curso concluído não é a proposta principal; o herói oferece a próxima (a ferramenta).
+            if (state === 'review')
+              assert.equal(
+                await main.getByRole('link', { name: 'Abrir', exact: true }).getAttribute('href'),
+                '/pinta',
+              )
             if (state === 'unavailable') {
               await main.getByRole('status').filter({ hasText: 'não carregaram' }).waitFor()
               await main.getByRole('button', { name: 'Tentar de novo' }).waitFor()
