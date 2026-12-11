@@ -4,8 +4,13 @@ import { ProjectSymbolResolutionError } from '../learning/project-symbol-resolut
 import { StudioPortablePathSchema } from './project-environment'
 import { copyStudioProjectJson } from './project-json'
 import { StudioPythonBindingsSchema } from './python-bindings'
+import { assertStudioPythonImportStateAccess } from './python-import-state'
 import { STUDIO_PYTHON_INSPECTION_LIMITS } from './python-inspection'
-import type { prepareStudioPythonNamespace, StudioPythonNamespaceValue } from './python-namespace'
+import type {
+  prepareStudioPythonNamespace,
+  StudioPythonNamespaceImport,
+  StudioPythonNamespaceValue,
+} from './python-namespace'
 import { StudioPythonNamespaceSdkSchema } from './python-namespace-sdk'
 import { STUDIO_PYTHON_STRUCTURE_LIMITS as limits } from './python-structure-limits'
 import type { StudioPythonRoleFile } from './python-symbol-roles'
@@ -15,6 +20,9 @@ type Site = { file: string; call: number }
 type Value =
   | { kind: 'unknown' }
   | { kind: 'module'; module: string }
+  // Canonical SDK root retained only for import-state refusal, not arbitrary
+  // attribute lookup or construction/type inference.
+  | { kind: 'external'; module: string; name: string }
   | { kind: 'class'; owner: Class }
   | { kind: 'object'; owner: Class; site: Site }
   | { kind: 'method'; owner: Class; site: Site; attribute: string; method: string }
@@ -71,6 +79,9 @@ export function prepareStudioPythonObjectMethods(input: {
   )
   const namespaceLookup = input.namespace.lookup
   const modules = input.namespace.modules()
+  const sdkModules = new Set(
+    modules.filter((module) => module.source === 'sdk').map((module) => module.module),
+  )
   const imports = input.namespace.importGraph()
   const fileModules = new Map<string, string[]>()
   for (const module of modules)
@@ -123,12 +134,12 @@ export function prepareStudioPythonObjectMethods(input: {
       ] as const
     }),
   )
-  const importValues = new Map<string, StudioPythonNamespaceValue[]>()
+  const importValues = new Map<string, StudioPythonNamespaceImport[]>()
   for (const edge of imports)
     if (edge.binding && edge.value) {
       const id = key(edge.from.file, edge.binding)
       const values = importValues.get(id) ?? []
-      values.push(edge.value)
+      values.push(edge)
       importValues.set(id, values)
     }
   const dirtyClasses = new Set<string>(),
@@ -143,7 +154,9 @@ export function prepareStudioPythonObjectMethods(input: {
       if (value.kind === 'module') return { kind: 'module', module: value.module }
       if (value.kind === 'external') {
         const owner = { module: value.module, name: value.name }
-        return classes.has(classKey(owner)) ? { kind: 'class', owner } : unknown()
+        return classes.has(classKey(owner))
+          ? { kind: 'class', owner }
+          : { kind: 'external', module: value.module, name: value.name }
       }
       if (value.kind === 'declaration') return binding(value.file, value.binding, depth + 1)
       return unknown()
@@ -170,6 +183,9 @@ export function prepareStudioPythonObjectMethods(input: {
       for (const member of path) {
         spend()
         if (current.kind === 'module') current = projected(current.module, [member], depth + 1)
+        // Carry the original SDK root through opaque member paths solely for
+        // the shared import-state guard. It can never become a class or method.
+        else if (current.kind === 'external') continue
         else if (current.kind === 'object') {
           if (
             guarded &&
@@ -240,7 +256,13 @@ export function prepareStudioPythonObjectMethods(input: {
       try {
         if (symbol.kinds.includes('import')) {
           const edges = importValues.get(identity)
-          if (edges?.length === 1 && edges[0]) value = fromNamespace(edges[0], depth + 1)
+          const edge = edges?.length === 1 ? edges[0] : undefined
+          if (edge?.value) {
+            value =
+              edge.value.kind === 'unknown' && edge.retained?.file && edge.retained.binding
+                ? binding(edge.retained.file, edge.retained.binding, depth + 1)
+                : fromNamespace(edge.value, depth + 1)
+          }
         } else if (symbol.kinds.includes('variable')) {
           const ownerModules = fileModules.get(file)
           const module = ownerModules?.length === 1 ? ownerModules[0] : undefined
@@ -269,6 +291,19 @@ export function prepareStudioPythonObjectMethods(input: {
     return { reference, binding }
   }
   const raw = makeResolver(false)
+  const assertImportState = (value: Value, path: readonly string[], write: boolean) => {
+    spend(path.length + 1)
+    const canonical: StudioPythonNamespaceValue =
+      value.kind === 'class' || value.kind === 'object' || value.kind === 'method'
+        ? { kind: 'external', module: value.owner.module, name: value.owner.name }
+        : value
+    assertStudioPythonImportStateAccess(canonical, path, write, (module) => sdkModules.has(module))
+  }
+  for (const file of files)
+    for (const call of file.bindings.calls) {
+      assertImportState(raw.reference(file.path, { ...call, path: [] }, 0), call.path, false)
+      assertImportState(raw.reference(file.path, call, 0), [], false)
+    }
   // Invalidate writes through receiver aliases by construction site. Unknown
   // escapes and SDK/module mutations cannot certify an unchanged lookup.
   for (const file of files)
@@ -277,6 +312,7 @@ export function prepareStudioPythonObjectMethods(input: {
       spend()
       const symbol = data.get(file.path)?.symbols.get(access.binding)
       const value = symbol ? raw.binding(file.path, access.binding, 0) : unknown()
+      assertImportState(value, access.path, true)
       if (value.kind === 'object') {
         const attributes = dirtySites.get(siteKey(value.site)) ?? new Set<string>()
         const attribute = access.path[0]

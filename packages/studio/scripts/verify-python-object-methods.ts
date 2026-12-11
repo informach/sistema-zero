@@ -2,7 +2,10 @@ import assert from 'node:assert/strict'
 import { z } from 'zod'
 import { ProjectSymbolResolutionError } from '../../core/src/learning/project-symbol-resolution'
 import { StudioPythonBindingsSchema } from '../../core/src/studio/python-bindings'
-import { prepareStudioPythonNamespace } from '../../core/src/studio/python-namespace'
+import {
+  prepareStudioPythonImportCandidates,
+  prepareStudioPythonNamespace,
+} from '../../core/src/studio/python-namespace'
 import { StudioPythonNamespaceSdkSchema } from '../../core/src/studio/python-namespace-sdk'
 import { prepareStudioPythonObjectMethods } from '../../core/src/studio/python-object-methods'
 import { PYTHON_PUBLIC_NAMESPACE_FEATURE } from '../../core/src/studio/python-runtime-features'
@@ -37,6 +40,29 @@ const sdk = StudioPythonNamespaceSdkSchema.parse({
     })),
   },
 })
+sdk.modules.push(
+  {
+    name: 'sys',
+    kind: 'module',
+    preloaded: false,
+    starExports: 'public',
+    members: [{ name: 'path', module: null }],
+  },
+  {
+    name: 'toolkit',
+    kind: 'package',
+    preloaded: false,
+    starExports: 'public',
+    members: [{ name: 'pen', module: 'toolkit.pen' }],
+  },
+  {
+    name: 'toolkit.pen',
+    kind: 'module',
+    preloaded: false,
+    starExports: 'public',
+    members: [{ name: 'Turtle', module: null, origin: { module: 'turtle', member: 'Turtle' } }],
+  },
+)
 const fixtures = z
   .array(
     z.strictObject({
@@ -45,9 +71,11 @@ const fixtures = z
       query: z.strictObject({ file: z.string(), name: z.string(), path: z.array(z.string()) }),
       expected: z.string().nullable(),
       owner: z.string(),
+      deferred: z.boolean(),
+      preloaded: z.boolean(),
     }),
   )
-  .min(38)
+  .min(60)
   .parse(await Bun.file(process.argv[2] ?? '').json())
 let checked = 0
 function verifyFixture(fixture: (typeof fixtures)[number]) {
@@ -63,18 +91,61 @@ function verifyFixture(fixture: (typeof fixtures)[number]) {
   const index = matching[0]
   assert.notEqual(index, undefined, fixture.name)
   const prepare = () => {
-    const namespace = prepareStudioPythonNamespace({
+    const fixtureSdk = StudioPythonNamespaceSdkSchema.parse({
+      ...sdk,
+      modules: sdk.modules.map((module) => ({
+        ...module,
+        preloaded: (module.name === 'turtle' && fixture.preloaded) || module.preloaded,
+      })),
+    })
+    const input = {
       revision,
       runtimeManifestSha256: pin,
       compilerFeatures: [PYTHON_PUBLIC_NAMESPACE_FEATURE],
       entrypoint: 'main.py',
       files: fixture.files,
       directories: [],
-      sdk,
-    })
+      sdk: fixtureSdk,
+    }
+    const regular = prepareStudioPythonNamespace(input)
+    const before = {
+      modules: regular.modules(),
+      imports: regular.importGraph(),
+      members: regular.members('__main__'),
+    }
+    const namespace = fixture.deferred ? prepareStudioPythonImportCandidates(input) : regular
+    assert.deepEqual(
+      {
+        modules: regular.modules(),
+        imports: regular.importGraph(),
+        members: regular.members('__main__'),
+      },
+      before,
+      `Independent projection: ${fixture.name}`,
+    )
+    assert.equal(
+      regular.importGraph().some((edge) => edge.deferred),
+      false,
+    )
+    for (const edge of namespace.importGraph())
+      if (edge.deferred) {
+        const file = fixture.files.find((file) => file.path === edge.from.file)
+        const nativeImport = file?.bindings.imports[edge.index]
+        assert.ok(
+          nativeImport && nativeImport.kind !== 'star' && nativeImport.binding === edge.binding,
+        )
+        assert.equal(
+          file?.bindings.scopes.find((scope) => scope.id === nativeImport.scope)?.kind,
+          'function',
+        )
+      }
     return {
       namespace,
-      resolve: prepareStudioPythonObjectMethods({ files: fixture.files, sdk, namespace }),
+      resolve: prepareStudioPythonObjectMethods({
+        files: fixture.files,
+        sdk: fixtureSdk,
+        namespace,
+      }),
     }
   }
   if (fixture.expected === 'technical') {

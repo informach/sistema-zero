@@ -14,7 +14,7 @@ limits = support['LIMITS']
 cases = []
 
 
-def case(name, source, root, path, expected, *, files=None, query_file='main.py', owner='turtle'):
+def case(name, source, root, path, expected, *, files=None, query_file='main.py', owner='turtle', deferred=False, preloaded=False):
     sources = {'main.py': source, **(files or {})}
     facts = []
     for filename, text in sources.items():
@@ -25,7 +25,7 @@ def case(name, source, root, path, expected, *, files=None, query_file='main.py'
         assert report['ok'] and not report['diagnostics'], (name, report)
         facts.append({'path': filename, 'bindings': report['structure']['bindings']})
     cases.append({'name': name, 'files': facts, 'query': {'file': query_file, 'name': root, 'path': path},
-                  'expected': expected, 'owner': owner})
+                  'expected': expected, 'owner': owner, 'deferred': deferred, 'preloaded': preloaded})
 
 
 start = 'import turtle as arte\ncaneta = arte.Turtle()\n'
@@ -67,6 +67,29 @@ case('imported-project-receiver', 'from helper import pena as desenho\ndesenho.f
 case('project-slot-mutated', 'import helper\nhelper.pena = replacement\nhelper.pena.forward(5)\n', 'helper', ['pena', 'forward'], None, files={'helper.py': 'import turtle\npena = turtle.Turtle()\n'})
 case('dynamic-getattr', start + 'getattr(caneta, "forward")(5)\ncaneta.forward(5)\n', 'caneta', ['forward'], 'technical')
 case('never-execute-learner', start + 'caneta.forward(5)\nraise RuntimeError("never execute")\nwhile True: pass\n', 'caneta', ['forward'], 'forward')
+
+case('deferred-module-import', 'def desenhar():\n    import turtle as arte\n    pena = arte.Turtle()\n    pena.fd(5)\n', 'pena', ['fd'], 'forward', deferred=True)
+case('deferred-member-import', 'def desenhar():\n    from turtle import Turtle as criar\n    pena = criar()\n    pena.fd(5)\n', 'pena', ['fd'], 'forward', deferred=True)
+case('deferred-constructor-and-method-aliases', 'def desenhar():\n    import turtle\n    criar = turtle.Turtle\n    pena = criar()\n    mover = pena.fd\n    mover(5)\n', 'mover', [], 'forward', deferred=True)
+case('deferred-project-receiver', 'def desenhar():\n    import helper as mundo\n    mundo.pena.fd(5)\n', 'mundo', ['pena', 'fd'], 'forward', deferred=True, files={'helper.py': 'import turtle\npena = turtle.Turtle()\n'})
+case('deferred-project-method-alias', 'def desenhar():\n    from helper import mover as andar\n    andar(5)\n', 'andar', [], 'forward', deferred=True, files={'helper.py': 'import turtle\npena = turtle.Turtle()\nmover = pena.fd\n'})
+case('deferred-top-level-method-import', 'from helper import mover as andar\nandar(5)\n', 'andar', [], 'forward', deferred=True, files={'helper.py': 'import turtle\npena = turtle.Turtle()\nmover = pena.fd\n'})
+case('deferred-top-level-method-import-reassigned', 'from helper import mover as andar\nandar(5)\n', 'andar', [], None, deferred=True, files={'helper.py': 'import turtle\npena = turtle.Turtle()\nmover = pena.fd\nmover = unrelated\n'})
+case('deferred-relative-member', 'import pkg.task\n', 'pena', ['fd'], 'forward', deferred=True, query_file='pkg/task.py', files={'pkg/__init__.py': '', 'pkg/task.py': 'def desenhar():\n    from .helper import criar\n    pena = criar()\n    pena.fd(5)\n', 'pkg/helper.py': 'from turtle import Turtle as criar\n'})
+case('deferred-dotted-as', 'def desenhar():\n    import toolkit.pen as arte\n    pena = arte.Turtle()\n    pena.fd(5)\n', 'pena', ['fd'], 'forward', deferred=True)
+case('deferred-dotted-root', 'def desenhar():\n    import toolkit.pen\n    pena = toolkit.pen.Turtle()\n    pena.fd(5)\n', 'pena', ['fd'], 'forward', deferred=True)
+case('deferred-own-file-outranks-SDK', 'def desenhar():\n    import turtle\n    pena = turtle.Turtle()\n    pena.fd(5)\n', 'pena', ['fd'], None, deferred=True, files={'turtle.py': 'class Turtle: pass\n'})
+case('deferred-preloaded-SDK-outranks-own-file', 'def desenhar():\n    import turtle\n    pena = turtle.Turtle()\n    pena.fd(5)\n', 'pena', ['fd'], 'forward', deferred=True, preloaded=True, files={'turtle.py': 'class Turtle: pass\n'})
+case('deferred-parameter-shadow', 'def desenhar(arte):\n    import turtle as arte\n    pena = arte.Turtle()\n    pena.fd(5)\n', 'pena', ['fd'], None, deferred=True)
+case('deferred-import-reassigned', 'def desenhar():\n    import turtle as arte\n    arte = other\n    pena = arte.Turtle()\n    pena.fd(5)\n', 'pena', ['fd'], None, deferred=True)
+case('deferred-import-deleted', 'def desenhar():\n    import turtle as arte\n    del arte\n    pena = arte.Turtle()\n    pena.fd(5)\n', 'pena', ['fd'], None, deferred=True)
+case('deferred-distinct-function-scopes', 'def um():\n    import turtle as arte\n    primeira = arte.Turtle()\n    primeira.fd(5)\ndef dois():\n    import other as arte\n    segunda = arte.Turtle()\n    segunda.forward(5)\n', 'primeira', ['fd'], 'forward', deferred=True)
+case('deferred-other-function-owner', 'def um():\n    import turtle as arte\n    primeira = arte.Turtle()\n    primeira.fd(5)\ndef dois():\n    import other as arte\n    segunda = arte.Turtle()\n    segunda.forward(5)\n', 'segunda', ['forward'], 'forward', deferred=True, owner='other')
+case('deferred-shadowed-package-child', 'def desenhar():\n    import toolkit.pen as arte\n    pena = arte.Turtle()\n    pena.fd(5)\n', 'pena', ['fd'], 'technical', deferred=True, files={'toolkit/__init__.py': 'from . import pen\npen = 3\n', 'toolkit/pen.py': 'from turtle import Turtle\n'})
+case('deferred-missing-SDK-is-not-guessed', 'def desenhar():\n    import unavailable\n    pena = unavailable.Turtle()\n    pena.fd(5)\n', 'pena', ['fd'], 'technical', deferred=True)
+case('deferred-import-state-via-project-reexport-and-local-alias', 'def desenhar():\n    from helper import shared as lista\n    copia = lista\n    copia.append("unsafe")\n    import turtle\n    pena = turtle.Turtle()\n    pena.fd(5)\n', 'pena', ['fd'], 'technical', deferred=True, files={'helper.py': 'from sys import path as shared\n'})
+case('deferred-import-state-via-project-module', 'def desenhar():\n    import helper\n    helper.state.append("unsafe")\n    import turtle\n    pena = turtle.Turtle()\n    pena.fd(5)\n', 'pena', ['fd'], 'technical', deferred=True, files={'helper.py': 'from sys import path as state\n'})
+case('deferred-never-executed', 'def desenhar():\n    from turtle import Turtle as criar\n    pena = criar()\n    pena.fd(5)\n    raise RuntimeError("never execute")\n    while True: pass\n', 'pena', ['fd'], 'forward', deferred=True)
 
 Path('python-object-method-fixtures.json').write_text(json.dumps(cases, ensure_ascii=False), encoding='utf-8')
 print(f'Native object methods: {len(cases)} compiled-only projects; no constructor or fixture code executed.')

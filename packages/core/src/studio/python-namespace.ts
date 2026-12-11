@@ -7,6 +7,7 @@ import {
   studioPortableFileConflict,
 } from './project-environment'
 import { type StudioPythonBindings, StudioPythonBindingsSchema } from './python-bindings'
+import { assertStudioPythonImportStateAccess } from './python-import-state'
 import { STUDIO_PYTHON_INSPECTION_LIMITS } from './python-inspection'
 import { StudioPythonSdkNamespaceRequiredError } from './python-namespace-demand'
 import {
@@ -60,6 +61,10 @@ export type StudioPythonNamespaceImport = {
   index: number
   binding?: string
   value?: StudioPythonNamespaceValue
+  /** Declaration inside a function; never evidence that the import ran. */
+  deferred?: true
+  /** Captured lexical storage for an opaque imported value, never a live value. */
+  retained?: StudioPythonNamespaceStorage
 }
 
 type Slot = { storage: StudioPythonNamespaceStorage; value: StudioPythonNamespaceValue }
@@ -87,7 +92,7 @@ const cloneValue = (value: StudioPythonNamespaceValue): StudioPythonNamespaceVal
  * The SDK contract belongs to the original execution pin, NOT the new compiler.
  * Only imports reached by module declarations are projected. lookup never imports.
  */
-export function prepareStudioPythonNamespace(input: {
+export type StudioPythonNamespaceInput = {
   revision: string
   runtimeManifestSha256: string
   compilerFeatures: readonly string[]
@@ -97,7 +102,21 @@ export function prepareStudioPythonNamespace(input: {
   sdk: StudioPythonNamespaceSdk
   /** Private host only: request missing SDK inventory instead of treating the supplied contract as closed. */
   discoverSdk?: true
-}) {
+}
+
+export function prepareStudioPythonNamespace(input: StudioPythonNamespaceInput) {
+  return projectNamespace(input, false)
+}
+
+/** Separate declaration-only projection. It can reach imports inside functions,
+ * but does not execute them or alter an existing module/probe projection.
+ * Use only for static candidates; no initialization, execution or grading proof.
+ */
+export function prepareStudioPythonImportCandidates(input: StudioPythonNamespaceInput) {
+  return projectNamespace(input, true)
+}
+
+function projectNamespace(input: StudioPythonNamespaceInput, includeDeferredImports: boolean) {
   let work = limits.nodes * 8,
     chars = STUDIO_PYTHON_INSPECTION_LIMITS.reportBytes * 2
   const spend = (count = 1) => {
@@ -195,10 +214,16 @@ export function prepareStudioPythonNamespace(input: {
     index: number,
     value?: StudioPythonNamespaceValue,
     binding?: string,
+    deferred = false,
   ) => {
     spend()
     if (!from.file) unresolved()
     if (importGraph.length >= limits.nodes) throw new ProjectStructureAnalysisLimitError()
+    const item = from.facts?.imports[index]
+    const retained =
+      includeDeferredImports && value?.kind === 'unknown' && item?.kind === 'member'
+        ? loaded.slots.get(item.imported)?.storage
+        : undefined
     importGraph.push({
       from: { module: from.id, file: from.file },
       loaded: { module: loaded.id, file: loaded.file, source: loaded.source },
@@ -206,6 +231,8 @@ export function prepareStudioPythonNamespace(input: {
       index,
       ...(binding ? { binding } : {}),
       ...(value ? { value: cloneValue(value) } : {}),
+      ...(deferred ? { deferred: true as const } : {}),
+      ...(retained?.file && retained.binding ? { retained: { ...retained } } : {}),
     })
   }
   const cachedAliases = new Map<string, Module>()
@@ -435,6 +462,26 @@ export function prepareStudioPythonNamespace(input: {
       }
     }
   }
+  // Both module initializers and deferred declarations use the same loader,
+  // member fallback and dotted-as traversal. No second Python importer exists.
+  const importedValue = (
+    item: Exclude<StudioPythonBindings['imports'][number], { kind: 'star' }>,
+    loaded: Module,
+  ): StudioPythonNamespaceValue => {
+    if (item.kind === 'member') return cloneValue(member(loaded, item.imported))
+    if (item.bound === 'root') return moduleValue(load(item.module.split('.')[0] ?? unresolved()))
+    const parts = item.module.split('.')
+    if (parts.length > 1) {
+      let current = load(parts[0] ?? unresolved())
+      for (const part of parts.slice(1)) {
+        const slot = read(current, part)
+        if (slot?.value.kind !== 'module') unresolved()
+        current = modules.get(slot.value.module) ?? unresolved()
+      }
+      if (current !== loaded) unresolved()
+    }
+    return moduleValue(loaded)
+  }
   const project = (id: string, file: string | null, path: string, kind: Module['kind']): Module => {
     const bindings = file === null ? null : (files.get(file)?.bindings ?? unresolved())
     const namespace = bindings?.namespace
@@ -532,25 +579,7 @@ export function prepareStudioPythonNamespace(input: {
           }
         } else {
           const symbol = symbols.get(item.binding) ?? unresolved()
-          let value: StudioPythonNamespaceValue
-          if (item.kind === 'member') value = cloneValue(member(loaded, item.imported))
-          else if (item.bound === 'root')
-            value = moduleValue(load(item.module.split('.')[0] ?? unresolved()))
-          else {
-            // CPython dotted-as imports traverse the package's attributes. A
-            // shadowed child must not acquire the cached module's identity.
-            const parts = item.module.split('.')
-            if (parts.length > 1) {
-              let current = load(parts[0] ?? unresolved())
-              for (const part of parts.slice(1)) {
-                const slot = read(current, part)
-                if (slot?.value.kind !== 'module') unresolved()
-                current = modules.get(slot.value.module) ?? unresolved()
-              }
-              if (current !== loaded) unresolved()
-            }
-            value = moduleValue(loaded)
-          }
+          const value = importedValue(item, loaded)
           recordImport(module, loaded, item.kind, step.index, value, item.binding)
           setSlot(module, symbol.name, value, symbol.id, event)
         }
@@ -619,6 +648,31 @@ export function prepareStudioPythonNamespace(input: {
   for (const descriptor of sdk.modules) if (descriptor.preloaded) loadSdk(descriptor.name)
   for (const alias of sdk.cacheAliases ?? []) cachedAliases.set(alias.name, loadSdk(alias.module))
   project('__main__', entrypoint, entrypoint.slice(0, -3), 'module')
+  if (includeDeferredImports) {
+    // Loading another source can append to sourceModules. Visit each reached
+    // source once; imports remain native file/index/binding identities and never
+    // create global slots for function-local names.
+    for (const module of sourceModules) {
+      const functionScopes = new Set(
+        module.facts?.scopes.filter((scope) => scope.kind === 'function').map((scope) => scope.id),
+      )
+      for (const [index, item] of (module.facts?.imports ?? []).entries()) {
+        spend()
+        if (!functionScopes.has(item.scope) || module.opaque) continue
+        if (item.kind === 'star') unresolved()
+        const loaded = load(baseName(module, item))
+        recordImport(
+          module,
+          loaded,
+          item.kind,
+          index,
+          importedValue(item, loaded),
+          item.binding,
+          true,
+        )
+      }
+    }
+  }
   for (const module of sourceModules)
     for (const path of module.facts?.namespace?.mutations ?? []) invalidate(module, path)
   const importState = (
@@ -627,39 +681,12 @@ export function prepareStudioPythonNamespace(input: {
     write: boolean,
   ) => {
     spend(path.length + 1)
-    let name: string, member: string | undefined
-    if (value.kind === 'module') {
-      const owner = modules.get(value.module) ?? unresolved()
-      if (path.some((part) => ['__path__', '__package__', '__spec__', '__loader__'].includes(part)))
-        unresolved()
-      if (owner.source !== 'sdk') return
-      name = owner.id
-      member = path[0]
-    } else if (value.kind === 'external') {
-      name = value.module
-      member = value.name
-    } else return
-    if (
-      name.split('.')[0] === 'importlib' ||
-      (name === 'sys' &&
-        member !== undefined &&
-        ['path', 'modules', 'meta_path', 'path_hooks', 'path_importer_cache'].includes(member)) ||
-      (name === 'builtins' &&
-        (write ||
-          (member !== undefined &&
-            [
-              '__import__',
-              'exec',
-              'eval',
-              'globals',
-              'locals',
-              'vars',
-              'setattr',
-              'delattr',
-              'compile',
-            ].includes(member))))
+    assertStudioPythonImportStateAccess(
+      value,
+      path,
+      write,
+      (name) => (modules.get(name) ?? unresolved()).source === 'sdk',
     )
-      unresolved()
   }
   for (const module of sourceModules) {
     const roots = new Map(
@@ -718,6 +745,8 @@ export function prepareStudioPythonNamespace(input: {
         index: edge.index,
         ...(edge.binding ? { binding: edge.binding } : {}),
         ...(edge.value ? { value: cloneValue(edge.value) } : {}),
+        ...(edge.deferred ? { deferred: true as const } : {}),
+        ...(edge.retained ? { retained: { ...edge.retained } } : {}),
       })),
     // Bounded snapshots of already reached dictionary slots. No import, dynamic
     // getattr or source execution is performed; caller still owns live leases.

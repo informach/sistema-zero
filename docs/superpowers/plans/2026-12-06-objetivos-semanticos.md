@@ -21,6 +21,15 @@ studio-runtime e execução isolada; QA e medições no GitHub/serviços remotos
 `feat/objectives-complete-20261206`, no worktree `D:/sz-jornada-hotfix-20261206`. A correção de
 acesso da Jornada já está nas stagings; estes lotes semânticos continuam isolados.
 
+**Em revisão — imports dentro de funções:** projeção declarativa separada, reutilizando
+o mesmo carregador/member lookup/import dotted-as. Não cria globais com nomes locais
+nem altera uma projeção já preparada para probes. O consumidor passa a conservar a
+origem léxica de aliases opacos importados e a aplicar a mesma recusa de alterações
+no mecanismo de importação, inclusive após reexports/aliases locais. Preparados 60
+projetos nativos (os 38 anteriores mais 22) e cinco testes do guard compartilhado;
+ainda sem resultado remoto deste lote. Não representa execução/inicialização nem
+aprovação de objetivo. Sem alteração dos leitores ou integração de saída.
+
 **Incremento qualificado — candidatos a métodos de objetos:** consumidor Core cruza as
 origens nativas com os módulos/imports já projetados e a identidade de classe/método do
 SDK original. Inclui aliases de construtor, receptor e método, homônimos, arquivos próprios
