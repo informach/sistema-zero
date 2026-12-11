@@ -466,6 +466,8 @@ export interface CourseDetailView {
   /** Published, unlocked lesson containing the course publication action. */
   showcaseLessonId?: string | null
   materialLessonIds?: string[]
+  /** O curso tem certificado (o members manda desde o Explorador visual; opcional). */
+  hasCertificate?: boolean
   slug: string
   title: string
   subtitle: string | null

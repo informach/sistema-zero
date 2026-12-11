@@ -155,8 +155,13 @@ function Fixture() {
                       concluidas={1}
                       total={3}
                     />
-                  ) : location.pathname === '/trilhas' && band === 'faisca' ? (
-                    <FaiscaTrilha track={learningTrack()} viewerId={viewerId} />
+                  ) : location.pathname === '/trilhas' &&
+                    (band === 'faisca' || band === 'explorador') ? (
+                    <FaiscaTrilha
+                      track={learningTrack()}
+                      viewerId={viewerId}
+                      compacta={band === 'explorador'}
+                    />
                   ) : location.pathname === '/trilhas' ? (
                     <TrackExplorer track={learningTrack()} viewerId={viewerId} band={band} />
                   ) : location.pathname === '/perfil' ? (

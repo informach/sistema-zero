@@ -1,3 +1,4 @@
+import { parentShowsStreak } from '@sistemazero/core/parent-controls'
 import { isReadonlyImpersonation } from '@sistemazero/member-shell/lib/act'
 import type { NativeCourseCollectionView } from '@sistemazero/member-shell/lib/types'
 import Link from 'next/link'
@@ -13,6 +14,8 @@ import {
   TrackProgressBar,
 } from '@/components/kids/band-tracks/track-parts'
 import { CourseCard } from '@/components/kids/course-card'
+import { ExploradorLadoAprender } from '@/components/kids/explorador/explorador-aprender'
+import { ExploradorNumeros } from '@/components/kids/explorador/explorador-parts'
 import { FaiscaApoios } from '@/components/kids/faisca/faisca-apoios'
 import { FaiscaCabecalho } from '@/components/kids/faisca/faisca-parts'
 import { FaiscaTrilha } from '@/components/kids/faisca/faisca-trilha'
@@ -26,7 +29,15 @@ import {
   trackAction,
   trackProgressLine,
 } from '@/lib/band-tracks'
-import { ageBandsReadonly, bandTracksReadonly } from '@/server/members'
+import { bandVisual } from '@/lib/band-visual'
+import { rankingShownFor } from '@/lib/gamification-label'
+import {
+  ageBandsReadonly,
+  bandTracksReadonly,
+  getGamificationReadonly,
+  getLeagueReadonly,
+  getMissionsReadonly,
+} from '@/server/members'
 import { getKidsPlatformContext } from '@/server/platform-context'
 import { getPlatformPreferences } from '@/server/platform-preferences'
 import { getSession } from '@/server/session'
@@ -55,8 +66,19 @@ export default async function TrilhasPage() {
     getPlatformPreferences(),
   ])
   if (!view) throw new Error('Não foi possível abrir as trilhas agora. Tente de novo.')
-  // A Faísca vê a trilha principal direto em caminho (proposta visual de 11/12/2026, prancha P3).
-  const faisca = platform.presentationBand === 'faisca'
+  // A Faísca e o Explorador veem a trilha principal direto em caminho (propostas visuais de
+  // 11/12/2026, pranchas P3). O Explorador traz ainda a coluna do dia e os números no topo.
+  const visual = bandVisual(platform.presentationBand)
+  const faisca = visual !== null
+  const explorador = visual === 'explorador'
+  const [gamification, missions, league] = explorador
+    ? await Promise.all([
+        getGamificationReadonly({ withRanking: true }).catch(() => null),
+        getMissionsReadonly().catch(() => null),
+        getLeagueReadonly().catch(() => null),
+      ])
+    : [null, null, null]
+  const g = gamification?.status === 200 ? gamification.body : null
   const band = view.band.band
   const main = mainTrack(view)
   const others = [...view.official.filter((track) => track.id !== main?.id), ...view.free]
@@ -78,7 +100,20 @@ export default async function TrilhasPage() {
         <FaiscaCabecalho
           titulo="Aprender"
           fala={['Aprender', main ? `Sua trilha: ${main.name}.` : 'Escolha uma trilha.']}
-          extra={<FaiscaApoios />}
+          extra={
+            explorador ? (
+              g ? (
+                <ExploradorNumeros
+                  dias={g.streak.current}
+                  moedas={g.coins?.unlimited ? null : (g.coins?.balance ?? null)}
+                  xp={g.xp}
+                  mostrarDias={parentShowsStreak(g)}
+                />
+              ) : null
+            ) : (
+              <FaiscaApoios />
+            )
+          }
         />
       ) : null}
       {faisca && main ? (
@@ -88,6 +123,23 @@ export default async function TrilhasPage() {
           viewerId={session.id}
           initialView={preferences?.trackView}
           readOnly={isReadonlyImpersonation(session)}
+          compacta={explorador}
+          rotulo={
+            explorador && band
+              ? `${areaName(main.areaSlug, catalog) ?? 'Sua trilha'} · ${bandName(band, catalog)}`
+              : 'Sua trilha'
+          }
+          lado={
+            explorador ? (
+              <ExploradorLadoAprender
+                view={view}
+                catalog={catalog}
+                missoes={missions?.status === 200 ? (missions.body?.daily ?? []) : []}
+                liga={league?.status === 200 ? league.body : null}
+                rankingShown={rankingShownFor(g)}
+              />
+            ) : undefined
+          }
         />
       ) : null}
       <header className={faisca ? 'hidden' : 'flex flex-wrap items-start justify-between gap-4'}>
@@ -150,7 +202,7 @@ export default async function TrilhasPage() {
         </section>
       ) : null}
 
-      {challenges.length > 0 ? (
+      {challenges.length > 0 && !(explorador && main) ? (
         <section
           aria-labelledby="desafios"
           className="flex flex-col gap-3 rounded-3xl border-2 border-[#c98c00] border-dashed bg-[#fffaf0] p-6"
@@ -190,7 +242,7 @@ export default async function TrilhasPage() {
         </section>
       ) : null}
 
-      {view.allAges.length > 0 || view.review.length > 0 ? (
+      {view.allAges.length > 0 || (view.review.length > 0 && !(explorador && main)) ? (
         <div className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,21.25rem),1fr))]">
           {view.allAges.length > 0 ? (
             <section aria-labelledby="todas-as-idades" className="kids-carta flex flex-col p-7">
@@ -202,7 +254,7 @@ export default async function TrilhasPage() {
               ))}
             </section>
           ) : null}
-          {view.review.length > 0 ? (
+          {view.review.length > 0 && !(explorador && main) ? (
             <section aria-labelledby="relembrar" className="kids-carta flex flex-col p-7">
               <h2 id="relembrar" className="sz-display text-[1.375rem]">
                 Para relembrar

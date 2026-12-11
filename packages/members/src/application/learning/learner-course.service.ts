@@ -149,6 +149,7 @@ export class LearnerCourseService {
       ...(state.milestones ? { milestones: state.milestones } : {}),
       materialLessonIds: state.materialLessonIds.filter((id) => !locked.has(id)),
       showcaseLessonId: state.showcaseLessonIds.find((id) => !locked.has(id)) ?? null,
+      ...(state.hasCertificate !== undefined ? { hasCertificate: state.hasCertificate } : {}),
     }
   }
   async progress(request: LearningCourseRequest, slug: string) {

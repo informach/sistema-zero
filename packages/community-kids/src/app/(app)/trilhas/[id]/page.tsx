@@ -10,6 +10,7 @@ import { FaiscaTrilha } from '@/components/kids/faisca/faisca-trilha'
 import { KidsBand } from '@/components/kids/kids-band'
 import { LearningOrientation } from '@/components/kids/learning-orientation'
 import { areaName, bandName, challengeGroups } from '@/lib/band-tracks'
+import { bandVisual } from '@/lib/band-visual'
 import { ageBandsReadonly, bandTrackReadonly, bandTracksReadonly } from '@/server/members'
 import { getKidsPlatformContext } from '@/server/platform-context'
 import { getPlatformPreferences } from '@/server/platform-preferences'
@@ -47,7 +48,8 @@ export default async function TrilhaPage({ params }: { params: Promise<{ id: str
       : []
   const challengeCount = challenges.reduce((sum, group) => sum + group.items.length, 0)
   const area = areaName(track.areaSlug, catalog)
-  if (platform.presentationBand === 'faisca')
+  const visual = bandVisual(platform.presentationBand)
+  if (visual)
     return (
       <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
         <Link
@@ -60,7 +62,7 @@ export default async function TrilhaPage({ params }: { params: Promise<{ id: str
         <FaiscaCabecalho
           titulo={track.name}
           fala={[track.name, track.objective]}
-          extra={<FaiscaApoios />}
+          extra={visual === 'faisca' ? <FaiscaApoios /> : null}
         />
         <FaiscaTrilha
           key={`${session.id}:${track.id}`}
@@ -68,6 +70,12 @@ export default async function TrilhaPage({ params }: { params: Promise<{ id: str
           viewerId={session.id}
           initialView={preferences?.trackView}
           readOnly={isReadonlyImpersonation(session)}
+          compacta={visual === 'explorador'}
+          rotulo={
+            visual === 'explorador' && track.ageBand
+              ? `${area ?? 'Trilha'} · ${bandName(track.ageBand, catalog)}`
+              : 'Sua trilha'
+          }
         />
         {challengeCount > 0 ? (
           <Link

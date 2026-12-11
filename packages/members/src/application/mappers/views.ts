@@ -737,6 +737,8 @@ export interface CourseDetailView {
   milestones?: CourseMilestonesView
   showcaseLessonId?: string | null
   materialLessonIds?: string[]
+  /** O curso tem certificado (um bloco de certificado publicado). Kids, para o Explorador. */
+  hasCertificate?: boolean
   slug: string
   title: string
   subtitle: string | null
