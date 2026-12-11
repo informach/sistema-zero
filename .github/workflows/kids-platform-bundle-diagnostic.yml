@@ -64,9 +64,6 @@ jobs:
       QA_CANDIDATE_ROOT: ${{ github.workspace }}/candidate
       QA_BASELINE_SHA: 4b66a87166f8e11069a8c949c3b3387612d34de0
       QA_CANDIDATE_SHA: ${{ inputs.candidate_ref }}
-      QA_ARTIFACTS: ${{ runner.temp }}/kids-ssr-comparison
-      QA_TLS_KEY: ${{ runner.temp }}/kids-qa.key
-      QA_TLS_CERT: ${{ runner.temp }}/kids-qa.crt
     steps:
       - uses: actions/checkout@v5
       - uses: oven-sh/setup-bun@v2
@@ -95,12 +92,19 @@ jobs:
       - working-directory: packages/community-kids
         run: bunx playwright install --with-deps chromium
       - name: Comparação sem profiler
+        env:
+          QA_ARTIFACTS: ${{ runner.temp }}/kids-ssr-comparison
+          QA_TLS_KEY: ${{ runner.temp }}/kids-qa.key
+          QA_TLS_CERT: ${{ runner.temp }}/kids-qa.crt
         run: |
           openssl req -x509 -newkey rsa:2048 -nodes -keyout "$QA_TLS_KEY" -out "$QA_TLS_CERT" -days 1 -subj '/CN=localhost' -addext 'subjectAltName=DNS:localhost' 2>/dev/null
           bun scripts/qa/kids-platform-ssr-comparison.ts
       - name: Perfil separado da mesma origem
         if: always()
         env:
+          QA_ARTIFACTS: ${{ runner.temp }}/kids-ssr-comparison
+          QA_TLS_KEY: ${{ runner.temp }}/kids-qa.key
+          QA_TLS_CERT: ${{ runner.temp }}/kids-qa.crt
           QA_PROFILE: 'true'
         run: bun scripts/qa/kids-platform-ssr-comparison.ts
       - uses: actions/upload-artifact@v4
