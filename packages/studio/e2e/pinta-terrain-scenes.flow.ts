@@ -77,7 +77,7 @@ test('terrenos: duas folhas, materiais, gestos, prévia, cancelamento, históric
   const cdp = await page.context().newCDPSession(page)
   const cpuSlowdown = Number(info.project.metadata.cpuSlowdown ?? 1)
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: cpuSlowdown })
-  await page.goto(`/?namespace=terrain-${info.project.name}-${Date.now()}`)
+  await page.goto(`/?faixa=construtor&namespace=terrain-${info.project.name}-${Date.now()}`)
   await page
     .locator('input[type=file]')
     .first()
@@ -231,7 +231,7 @@ test('espalhar peças conserva a semente, a densidade e um desfazer por gesto', 
   await cdp.send('Emulation.setCPUThrottlingRate', {
     rate: Number(info.project.metadata.cpuSlowdown ?? 1),
   })
-  await page.goto(`/?namespace=scatter-${info.project.name}-${Date.now()}`)
+  await page.goto(`/?faixa=inventor&namespace=scatter-${info.project.name}-${Date.now()}`)
   await page
     .locator('input[type=file]')
     .first()
@@ -308,7 +308,7 @@ test('Começar: criar o bosque pronto e pintar materiais sem preparar regras', a
   await cdp.send('Emulation.setCPUThrottlingRate', {
     rate: Number(info.project.metadata.cpuSlowdown ?? 1),
   })
-  await page.goto(`/?namespace=prepared-terrain-${info.project.name}-${Date.now()}`)
+  await page.goto(`/?faixa=faisca&namespace=prepared-terrain-${info.project.name}-${Date.now()}`)
   await page.getByRole('button', { name: 'Criar novo', exact: true }).click()
   await page.getByRole('button', { name: /Modelos prontos/ }).click()
   await page.getByRole('button', { name: /Bosque com terrenos/ }).click()

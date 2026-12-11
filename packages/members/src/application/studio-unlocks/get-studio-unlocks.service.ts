@@ -11,7 +11,7 @@ import type {
 import type { LearnerBandService } from '../learner-band/learner-band.service'
 
 export interface StudioUnlocksView {
-  /** Blocos que a criança pode usar no Estúdio livre. Vazio = nenhum curso liberou nada. */
+  /** Repertório de curso/faixa; cada projeto ainda exige instalação e compatibilidade próprias. */
   blocks: string[]
 }
 
@@ -86,11 +86,16 @@ export class GetStudioUnlocksService {
    * A mesma união (congelada + atual), SÓ leitura: nunca congela nada. É a leitura S2S do jogo,
    * que não pode virar escrita no banco a cada visita de outro serviço.
    */
-  async read(userId: string, audience: CourseAudience): Promise<StudioUnlocksView> {
+  async read(
+    userId: string,
+    audience: CourseAudience,
+    options?: { source: 'course' },
+  ): Promise<StudioUnlocksView> {
     const [live, frozen, essential] = await Promise.all([
       this.gamification.listStudioUnlocksByCourse(userId, audience),
       this.unlocks.listGrants(userId, audience),
-      this.bandRepertoire(userId, audience),
+      // Course celebrations must not include silent grants, even at the next course revision.
+      options?.source === 'course' ? [] : this.bandRepertoire(userId, audience),
     ])
     const blocks = new Set<string>(essential)
     for (const list of [...frozen, ...live]) for (const type of list.blocks) blocks.add(type)

@@ -3,6 +3,7 @@ import { COPY } from '../../pinta/src/core/copy'
 
 /** A apresentação por faixa substituiu o seletor de nível por descoberta progressiva. */
 export async function expandPintaMapOptions(page: Page) {
+  await expect(page.getByLabel('Nível das ferramentas', { exact: true })).toHaveCount(0)
   const options = page.getByRole('button', {
     name: /^(Mais opções do mapa|Recolher opções do mapa)$/,
   })

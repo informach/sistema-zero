@@ -113,10 +113,10 @@ export function usePensaBoard(
     }
   }, [transport, readOnly, conflict, refresh])
   useEffect(() => {
-    if (!dirty || readOnly || busy || error || conflict) return
+    if (!board || !dirty || readOnly || busy || error || conflict) return
     const timer = setTimeout(() => void save(), 700)
     return () => clearTimeout(timer)
-  }, [dirty, readOnly, busy, error, conflict, save])
+  }, [board, dirty, readOnly, busy, error, conflict, save])
   function change(next: PensaBoardDocument) {
     if (readOnly || lock.current || pending.current || conflict || !board) return
     const checked = PensaBoardDocumentSchema.safeParse(next)
