@@ -28,7 +28,7 @@ export async function readLearnerLegacyOriginContext(
     at,
     beforeRead,
   )
-  const scope = learner ?? (await readSupportStudyScope(tx, support, actor, at))
+  const scope = learner ?? (await readSupportStudyScope(tx, support, actor, at, beforeRead))
   if (!scope) return null
   const intent = await readLearnerCreationIntent(tx, actor.profileId, () =>
     beforeRead(scope.validUntil),

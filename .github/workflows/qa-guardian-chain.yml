@@ -50,6 +50,7 @@ jobs:
           tests/db/guardian-session-carriers.test.ts tests/db/family-membership.test.ts
           tests/db/learner-removal-authority.test.ts tests/db/learner-removal-consensus.test.ts
           tests/db/profile-merge-consensus.test.ts
+          tests/db/support-child-view.test.ts
       - name: Composição pública da continuidade própria
         run: >-
           bun --no-env-file test packages/api-gateway/tests/unit/family-continuity-config.test.ts

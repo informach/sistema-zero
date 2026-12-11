@@ -31,8 +31,10 @@ export async function readSupportStudyScope(
   support: SupportSessionValidator | undefined,
   actor: LearnerStorageScopeRequest,
   at: Date,
+  beforeRead: (validUntil?: Date) => Promise<void>,
 ) {
   if (!support) return null
+  await beforeRead()
   const [family] = await tx
     .select({
       kidsContext: refreshTokenFamilies.kidsContext,
@@ -54,6 +56,7 @@ export async function readSupportStudyScope(
     .limit(1)
   if (family?.kidsContext?.kind !== 'support' || family.kidsContext.sessionId !== actor.sessionId)
     return null
+  await beforeRead(family.expiresAt)
   if (
     !(await support.validateSession(
       family.kidsContext,
@@ -64,7 +67,9 @@ export async function readSupportStudyScope(
     ))
   )
     return null
+  await beforeRead()
   const [profile] = await tx.select().from(profiles).where(eq(profiles.id, actor.profileId))
+  await beforeRead()
   const guardian = await readGuardianAuthority(
     tx,
     actor.userId,
