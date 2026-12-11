@@ -705,7 +705,15 @@ export class PythonObjectiveNamespaceService {
           const proofs: NamespaceResult[] = []
           try {
             await check()
-            const projects = []
+            const projects: {
+              id: StudioPythonSourceInputId
+              revision: string
+              runtimeManifestSha256: string
+              entrypoint: string
+              files: RoleFile[]
+              namespace: ReturnType<typeof prepareStudioPythonNamespace>
+              objects?: ReturnType<typeof prepareStudioPythonObjectAnalysis>
+            }[] = []
             for (const item of report.inputs) {
               const target = batch.inputs.find((input) => input.id === item.id)?.snapshot
               if (!target) throw new StudioPythonProjectCheckUnavailableError()

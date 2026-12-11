@@ -144,7 +144,8 @@ export class PythonProjectCheckerService {
       await authorize()
       const prepared = preparedMission
       if (prepared) await awaitWithSignal(() => prepared.assertCurrent(), signal)
-      if (preparedConcepts) await awaitWithSignal(() => preparedConcepts.assertCurrent(), signal)
+      const concepts = preparedConcepts
+      if (concepts) await awaitWithSignal(() => concepts.assertCurrent(), signal)
       signal.throwIfAborted()
     }
     const snapshot = await awaitWithSignal(() => preparePythonExecutionSnapshot(project), signal)
