@@ -330,6 +330,13 @@
       "when": 1796988411911,
       "tag": "0046_family_renewal_buyer_authority",
       "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "7",
+      "when": 1796989137178,
+      "tag": "0047_family_renewal_purchaser_page",
+      "breakpoints": true
     }
   ]
 }

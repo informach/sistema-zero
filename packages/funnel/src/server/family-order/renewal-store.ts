@@ -1,29 +1,18 @@
-import {
-  FamilyRenewalReceiptSchema,
-  type FamilyRenewalTarget,
-} from '@sistemazero/core/commerce/family-renewal'
+import { FamilyRenewalReceiptSchema } from '@sistemazero/core/commerce/family-renewal'
 import { createAuthorityWindow } from '@sistemazero/core/contracts'
-import { isFamilyBaseDelivery } from '@sistemazero/core/family-commerce'
-import { and, desc, eq, inArray, isNotNull, isNull, lte, or, sql } from 'drizzle-orm'
+import { and, eq, inArray, isNotNull, isNull, lte, or, sql } from 'drizzle-orm'
 import type { Database } from '../../db/client'
-import {
-  familyOrders,
-  familyRenewalRequests,
-  fulfillmentOperations,
-  orderCharges,
-} from '../../db/schema'
-import { familyBaseDeliveryPredicate } from './family-base-delivery.sql'
-import {
-  FamilyOrderConflictError,
-  FamilyOrderInventoryUnavailableError,
-  FamilyOrderNotFoundError,
-} from './ports'
+import { familyOrders, familyRenewalRequests, orderCharges } from '../../db/schema'
+import { FamilyOrderConflictError, FamilyOrderNotFoundError } from './ports'
 import type { FamilyRenewalStore } from './renewal'
-import { readOrderSnapshot } from './snapshot'
+import {
+  readFamilyRenewalContract as contract,
+  familyRenewalInventoryError as inventoryError,
+  readFamilyRenewalContracts,
+  sameRenewalRequestTarget as sameTarget,
+} from './renewal-contracts.reader'
 
 type RequestRow = typeof familyRenewalRequests.$inferSelect
-const inventoryError = () =>
-  new FamilyOrderInventoryUnavailableError('Contrato familiar indisponível para conferência.')
 const receipt = (row: RequestRow) =>
   FamilyRenewalReceiptSchema.parse({
     operationId: row.id,
@@ -34,42 +23,6 @@ const receipt = (row: RequestRow) =>
     completedAt: row.completedAt?.toISOString() ?? null,
     reminderDays: row.reminderDays,
   })
-function sameTarget(row: RequestRow, familyId: string, target: FamilyRenewalTarget) {
-  return (
-    row.familyId === familyId &&
-    row.orderId === target.orderId &&
-    row.chargeId === target.chargeId &&
-    row.subscriptionId === target.subscriptionId
-  )
-}
-function contract(
-  order: typeof familyOrders.$inferSelect,
-  charge: typeof orderCharges.$inferSelect,
-) {
-  const parsed = readOrderSnapshot(order)
-  if (
-    !parsed.ok ||
-    order.snapshotInvalidAt ||
-    charge.orderId !== order.id ||
-    charge.kind !== 'subscription' ||
-    !charge.subscriptionId
-  )
-    throw inventoryError()
-  const bases = parsed.snapshot.components.filter(
-    (component) =>
-      charge.componentIds.includes(component.id) && isFamilyBaseDelivery(component.delivery),
-  )
-  const base = bases[0]
-  if (
-    bases.length !== 1 ||
-    !base ||
-    !base.autoRenew ||
-    base.duration.kind !== 'billing_cycle' ||
-    base.billingAgreementRef !== charge.agreementRef
-  )
-    throw inventoryError()
-  return base
-}
 
 export function createFamilyRenewalStore(
   db: Database,
@@ -77,101 +30,47 @@ export function createFamilyRenewalStore(
 ): FamilyRenewalStore {
   return {
     async list(input, authority) {
-      authority.assertFamilyListAccess(input.familyId)
-      return authority.account.read(db, async (tx, beforeSql) => {
+      const assertScope = () => authority.assertFamilyListAccess(input.familyId)
+      return readFamilyRenewalContracts(
+        db,
+        { kind: 'family', familyId: input.familyId },
+        input,
+        authority.account,
+        assertScope,
+      )
+    },
+    async listOwned(input, account) {
+      const assertScope = () => account.assertAccount(account.accountId)
+      return readFamilyRenewalContracts(
+        db,
+        { kind: 'purchaser', accountId: account.accountId },
+        input,
+        account,
+        assertScope,
+      )
+    },
+    async ownsContract(familyId, target, account) {
+      account.assertAccount(account.accountId)
+      return account.read(db, async (tx, beforeSql) => {
         await beforeSql()
-        const rows = await tx
-          .select({ order: familyOrders, charge: orderCharges, request: familyRenewalRequests })
+        const [row] = await tx
+          .select({ order: familyOrders, charge: orderCharges })
           .from(familyOrders)
           .innerJoin(orderCharges, eq(orderCharges.orderId, familyOrders.id))
-          .leftJoin(
-            familyRenewalRequests,
-            eq(familyRenewalRequests.subscriptionId, orderCharges.subscriptionId),
-          )
           .where(
             and(
-              eq(familyOrders.familyId, input.familyId),
-              eq(orderCharges.kind, 'subscription'),
-              isNotNull(orderCharges.subscriptionId),
-              input.cursor
-                ? sql`(${familyOrders.createdAt},${familyOrders.id},${orderCharges.id}) < (${input.cursor.createdAt}::timestamptz,${input.cursor.orderId}::uuid,${input.cursor.chargeId}::uuid)`
-                : undefined,
-              sql`exists(select 1 from jsonb_array_elements(${familyOrders.snapshot}->'components') as component(value)
-              where ${orderCharges.componentIds} @> jsonb_build_array(component.value->>'id')
-              and ${familyBaseDeliveryPredicate(sql`component.value->'delivery'`)})`,
+              eq(familyOrders.accountId, account.accountId),
+              eq(familyOrders.familyId, familyId),
+              eq(familyOrders.id, target.orderId),
+              eq(orderCharges.id, target.chargeId),
+              eq(orderCharges.subscriptionId, target.subscriptionId),
             ),
           )
-          .orderBy(desc(familyOrders.createdAt), desc(familyOrders.id), desc(orderCharges.id))
-          .limit(input.limit + 1)
-        const page = rows
-          .slice(0, input.limit)
-          .map((row) => ({ ...row, base: contract(row.order, row.charge) }))
-        await beforeSql()
-        const periods = page.length
-          ? await tx
-              .select({
-                orderId: fulfillmentOperations.orderId,
-                componentId: fulfillmentOperations.componentId,
-                end: sql<
-                  string | null
-                >`max((${fulfillmentOperations.period}->>'endsAt')::timestamptz)::text`,
-              })
-              .from(fulfillmentOperations)
-              .where(
-                and(
-                  eq(fulfillmentOperations.state, 'completed'),
-                  or(
-                    ...page.map((row) =>
-                      and(
-                        eq(fulfillmentOperations.orderId, row.order.id),
-                        eq(fulfillmentOperations.componentId, row.base.id),
-                      ),
-                    ),
-                  ),
-                ),
-              )
-              .groupBy(fulfillmentOperations.orderId, fulfillmentOperations.componentId)
-          : []
-        const ends = new Map(periods.map((row) => [`${row.orderId}:${row.componentId}`, row.end]))
-        const items = page.map((row) => {
-          if (
-            !row.charge.subscriptionId ||
-            (row.request &&
-              !sameTarget(row.request, input.familyId, {
-                orderId: row.order.id,
-                chargeId: row.charge.id,
-                subscriptionId: row.charge.subscriptionId,
-              }))
-          )
-            throw inventoryError()
-          const end = ends.get(`${row.order.id}:${row.base.id}`)
-          const paidUntil = end ? new Date(end).toISOString() : null
-          return {
-            target: {
-              orderId: row.order.id,
-              chargeId: row.charge.id,
-              subscriptionId: row.charge.subscriptionId,
-            },
-            label: row.base.description,
-            paidUntil,
-            requestState: row.request?.state ?? null,
-            pauseAvailable:
-              row.base.duration.kind === 'billing_cycle' && row.base.duration.intervalMonths === 1,
-          }
-        })
-        const last = page.at(-1)
-        authority.assertFor(input.familyId)
-        return {
-          items,
-          nextCursor:
-            rows.length > input.limit && last
-              ? {
-                  createdAt: last.order.createdAt.toISOString(),
-                  orderId: last.order.id,
-                  chargeId: last.charge.id,
-                }
-              : null,
-        }
+          .limit(1)
+        if (!row) return false
+        contract(row.order, row.charge)
+        account.assertCurrent()
+        return true
       })
     },
     async request(input, authority) {
@@ -186,6 +85,9 @@ export function createFamilyRenewalStore(
               and(
                 eq(familyOrders.id, input.target.orderId),
                 eq(familyOrders.familyId, input.familyId),
+                authority.kind === 'original_purchaser'
+                  ? eq(familyOrders.accountId, authority.actorId)
+                  : undefined,
               ),
             )
             .for('update')

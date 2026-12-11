@@ -1,6 +1,9 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'bun:test'
 import { resolve } from 'node:path'
-import { FamilyRenewalPageRequestSchema } from '@sistemazero/core/commerce/family-renewal'
+import {
+  FamilyOwnedRenewalQuerySchema,
+  FamilyRenewalPageRequestSchema,
+} from '@sistemazero/core/commerce/family-renewal'
 import { eq } from 'drizzle-orm'
 import { drizzle } from 'drizzle-orm/postgres-js'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
@@ -65,8 +68,8 @@ describe.skipIf(!baseUrl)('renovação familiar — intenção e retomada no Pos
     }
   }, 10000)
 
-  async function fixture(familyId: string = crypto.randomUUID()) {
-    const adults: string[] = [crypto.randomUUID(), crypto.randomUUID()]
+  async function fixture(familyId: string = crypto.randomUUID(), purchaserId?: string) {
+    const adults: string[] = [purchaserId ?? crypto.randomUUID(), crypto.randomUUID()]
     const accountId = adults[0]
     if (!accountId) throw new Error('Fixture sem adulto')
     const orderId = crypto.randomUUID(),
@@ -228,7 +231,7 @@ describe.skipIf(!baseUrl)('renovação familiar — intenção e retomada no Pos
       )
     const intruder = crypto.randomUUID()
     expect(await rejection(store.request(f.command, await buyer(intruder)))).toMatchObject({
-      code: 'FAMILY_ORDER_CONFLICT',
+      code: 'FAMILY_ORDER_NOT_FOUND',
     })
     expect((await db.select().from(familyRenewalRequests)).length).toBe(0)
     const accepted = await store.request(f.command, await buyer(f.accountId))
@@ -239,7 +242,7 @@ describe.skipIf(!baseUrl)('renovação familiar — intenção e retomada no Pos
     expect(row?.actorId).toBe(f.accountId)
     // Conhecer a operação do comprador não dá ao terceiro um recibo nem um novo efeito.
     expect(await rejection(store.request(f.command, await buyer(intruder)))).toMatchObject({
-      code: 'FAMILY_ORDER_CONFLICT',
+      code: 'FAMILY_ORDER_NOT_FOUND',
     })
     const own = await buyer(f.accountId)
     expect(
@@ -344,6 +347,46 @@ describe.skipIf(!baseUrl)('renovação familiar — intenção e retomada no Pos
     expect(ids).toEqual([first.command.target.orderId, second.command.target.orderId].sort())
     expect(ids.includes(third.command.target.orderId)).toBe(false)
     expect(tail.nextCursor).toBeNull()
+  })
+
+  test('a página do comprador atravessa famílias e exclui contratos de outro comprador da mesma família', async () => {
+    const first = await fixture(),
+      second = await fixture(crypto.randomUUID(), first.accountId)
+    const other = await fixture(first.command.familyId)
+    const store = createFamilyRenewalStore(db, () => now)
+    const account = () =>
+      syntheticFamilyAccountAuthority('renewal-contracts', first.accountId, {}, () => now)
+    const query = FamilyOwnedRenewalQuerySchema.parse({ limit: 1 })
+    const page = await store.listOwned(query, await account())
+    expect(page.items.length).toBe(1)
+    if (!page.nextCursor) throw new Error('Página própria sem continuação')
+    const tail = await store.listOwned({ ...query, cursor: page.nextCursor }, await account())
+    expect([...page.items, ...tail.items].map((item) => item.target.orderId).sort()).toEqual(
+      [first.command.target.orderId, second.command.target.orderId].sort(),
+    )
+    expect([...page.items, ...tail.items].map((item) => item.familyId).sort()).toEqual(
+      [first.command.familyId, second.command.familyId].sort(),
+    )
+    expect(tail.nextCursor).toBeNull()
+    expect(
+      await store.ownsContract(first.command.familyId, first.command.target, await account()),
+    ).toBe(true)
+    expect(
+      await store.ownsContract(first.command.familyId, other.command.target, await account()),
+    ).toBe(false)
+    expect(
+      await store.ownsContract(crypto.randomUUID(), first.command.target, await account()),
+    ).toBe(false)
+    const stranger = await syntheticFamilyAccountAuthority(
+      'renewal-contracts',
+      crypto.randomUUID(),
+      {},
+      () => now,
+    )
+    expect((await store.listOwned(query, stranger)).items).toEqual([])
+    expect(await store.ownsContract(first.command.familyId, first.command.target, stranger)).toBe(
+      false,
+    )
   })
 
   test('outra família, alteração do snapshot e reutilização da operação para outro alvo não criam intenção', async () => {

@@ -189,3 +189,20 @@ Próxima qualificação:o Payments aceita também family_renewal_multi_family_fa
 canal privado, com até25 pares família/alvo e uma consulta SQL. O formato antigo continua aceito.
 Correlação confere finalidade, família e alvo por posição. Focais11/61, incluindo HTTP real,
 passaram; nova prova SQL das25 famílias e tipos completos ainda necessários.
+
+Lote entre famílias qualificado em f7d0493fca/48774255267:todos os jobs aprovados. A consulta
+própria agora compartilha o leitor SQL, contrato/hash e períodos com a consulta familiar, mas
+filtra account_id antes do limite. A conferência de posse usa conta/família/pedido/cobrança/
+assinatura. O cancelamento do comprador filtra também o dono antes do replay, retornando a mesma
+ausência para contrato inexistente ou alheio.0047 cria o índice da paginação por comprador.
+Novo SQL cobre duas famílias, outro comprador na mesma família, continuação e ausência.
+Ainda falta conectar a entrada pública e o seletor de modo da tela.
+
+Inventário remoto somente leitura em11/12/2026 11:43UTC, nos serviços explícitos de staging:
+Funil0 pedidos,0 assinaturas ligadas e tabela family_renewal_requests ausente; Payments0
+assinaturas family-order-v1. Fontes dos dois serviços:eb1a1ed6a6. O índice novo não alcança
+contratações existentes nesse ambiente. Recibo local renewal-inventory.json e sondas PID1
+signal-runtime-3e9f118f-validated-launch.json; nenhum dado ou estado financeiro alterado.
+Antes da publicação final, revalidar esse inventário e considerar consolidar as migrations
+provisórias não aplicadas pelo gerador oficial, preservando a história já aplicada e os recibos
+dos commits qualificados. Não editar SQL gerado, journal, snapshot ou timestamps à mão.

@@ -551,6 +551,7 @@ export const familyOrders = funil.table(
     uniqueIndex('family_orders_idempotency_uq').on(t.accountId, t.idempotencyKey),
     index('family_orders_family_idx').on(t.familyId, t.state),
     index('family_orders_renewal_page_idx').on(t.familyId, t.createdAt, t.id),
+    index('family_orders_purchaser_page_idx').on(t.accountId, t.createdAt, t.id),
     index('family_orders_state_idx').on(t.state, t.updatedAt),
     index('family_orders_attention_page_idx').on(t.createdAt, t.id),
     check('family_orders_state_check', sql`${t.state} in (${sqlList(FAMILY_ORDER_STATES)})`),

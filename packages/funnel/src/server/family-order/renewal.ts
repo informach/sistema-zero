@@ -1,4 +1,5 @@
 import {
+  type FamilyOwnedRenewalQuery,
   type FamilyRenewalCancelRequest,
   FamilyRenewalCancelRequestSchema,
   type FamilyRenewalCursor,
@@ -22,6 +23,7 @@ import { CurrentFamilyRenewalAuthority, type FamilyRenewalFamilySource } from '.
 
 export const FAMILY_RENEWAL_REQUESTED_TEMPLATE = 'family-renewal-cancellation-requested'
 export type FamilyRenewalCandidate = Readonly<{
+  familyId: string
   target: FamilyRenewalTarget
   label: string
   paidUntil: string | null
@@ -38,6 +40,17 @@ export type FamilyRenewalClaim = Readonly<{
   leaseUntil: string
 }>
 export interface FamilyRenewalStore {
+  ownsContract(
+    familyId: string,
+    target: FamilyRenewalTarget,
+    account: CurrentFamilyAccountAuthority,
+  ): Promise<boolean>
+  listOwned(
+    input: FamilyOwnedRenewalQuery,
+    account: CurrentFamilyAccountAuthority,
+  ): Promise<
+    Readonly<{ items: readonly FamilyRenewalCandidate[]; nextCursor: FamilyRenewalCursor | null }>
+  >
   list(
     input: FamilyRenewalPageRequest,
     authority: CurrentFamilyRenewalAuthority,

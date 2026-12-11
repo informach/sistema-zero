@@ -1,0 +1,1 @@
+CREATE INDEX "family_orders_purchaser_page_idx" ON "funil"."family_orders" USING btree ("account_id","created_at","id");
