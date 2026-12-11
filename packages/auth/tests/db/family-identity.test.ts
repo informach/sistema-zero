@@ -9472,6 +9472,28 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     )
   }
 
+  test('API legada de retirada não encerra a guarda sem a concordância da outra pessoa', async () => {
+    const f = await governanceFixture(),
+      a = await parentSession(f.principalId),
+      app = guardianGovernanceHttpApp()
+    const response = await app.handle(
+      new Request(`http://auth.test/auth/profiles/${f.profileId}/guardians/${f.recipientId}`, {
+        method: 'DELETE',
+        headers: a.headers,
+        body: JSON.stringify({ expectedVersion: 1, requestId: randomUUID() }),
+      }),
+    )
+    expect(response.status).toBe(409)
+    expect(await response.json()).toMatchObject({ error: { code: 'GUARDIAN_AGREEMENT_REQUIRED' } })
+    expect((await governanceGuardian(f.profileId, f.recipientId)).state).toBe('active')
+    expect(
+      await current()
+        .db.select()
+        .from(guardianChanges)
+        .where(eq(guardianChanges.profileId, f.profileId)),
+    ).toEqual([])
+  })
+
   test('API de governança: pedido e confirmação usam as duas sessões reais sem retirar ao pedir', async () => {
     const f = await governanceFixture(),
       a = await parentSession(f.principalId),
