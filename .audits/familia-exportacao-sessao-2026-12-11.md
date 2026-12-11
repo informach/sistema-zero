@@ -38,3 +38,10 @@ Focais acumulados:41 testes/116 asserções em exportações/BFF/privacidade do 
 zero falhas. Biome/diff check passaram. GREEN SQL e tipos posteriores obrigatórios;
 a preparação permanece privada. Conferir ainda os orçamentos e o commit dos helpers
 compartilhados na revisão temporal geral; esta prova não conclui F08/F17.
+
+Primeira execução da integração4e2a7bcd29/48848114407/job150205934951:99 casos
+aprovados/uma falha. O caminho com registro anterior já apagou e recusou a gravação
+e leitura atrasadas. O caminho sem registro parou antes das recusas porque a fixture
+exigia0 numa contagem que o recibo esparso omite. Ajustada somente essa expectativa
+para undefined; a contagem1 segue obrigatória quando houve registro, assim como
+ausência de linha/âncora e as duas recusas. Novo GREEN necessário.

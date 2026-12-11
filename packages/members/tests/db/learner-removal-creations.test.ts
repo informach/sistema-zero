@@ -119,7 +119,8 @@ describe.skipIf(!accessRightsDatabaseUrl)('exclusão da criança: as criações 
         }
       if (hadExport) await exports.registrar(input)
       const receipt = await purge(account, profile)
-      expect(receipt.deleted.creation_exports).toBe(hadExport ? 1 : 0)
+      // O recibo esparso omite tabelas sem linhas; uma exportação anterior exige a contagem real.
+      expect(receipt.deleted.creation_exports).toBe(hadExport ? 1 : undefined)
       expect(await rows('creation_exports', 'profile_id', profile)).toBe(0)
       await expect(exports.registrar(input)).rejects.toThrow()
       await expect(exports.recentes(context, 'pinta', 100)).rejects.toThrow()
