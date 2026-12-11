@@ -132,6 +132,16 @@ describe.skipIf(!url)('junção com concordância dos responsáveis afetados', (
     expect(
       await s.repository.read({ actorId: s.second.userId, sessionId: s.second.sessionId }, s.runId),
     ).toMatchObject({ state: 'preview', consent: { required: 2, confirmed: 1, canConfirm: true } })
+    expect(
+      await s.repository.candidates(
+        { actorId: s.second.userId, sessionId: s.second.sessionId },
+        s.child.id,
+        {
+          organizes: async () => new Set(),
+          hasWork: async () => false,
+        },
+      ),
+    ).toMatchObject([{ runId: s.runId, state: 'preview', target: { profileId: s.child.id } }])
     const stranger = await fixture.session()
     await expect(
       s.repository.read({ actorId: stranger.userId, sessionId: stranger.sessionId }, s.runId),

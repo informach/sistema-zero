@@ -1,14 +1,12 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import path from 'node:path'
 import {
   LearnerRemovalConfirmationRecordSchema,
   learnerRemovalPeerReceiptHash,
   learnerRemovalPurposeHash,
 } from '@sistemazero/core/account-removal/learner'
-import { profileMergeChoicesHash } from '@sistemazero/core/profile-merge'
+import { PROFILE_MERGE_PEERS, profileMergeChoicesHash } from '@sistemazero/core/profile-merge'
 import { eq } from 'drizzle-orm'
-import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { SchoolAccessService } from '../../src/application/school-access/school-access.service'
 import { AccountRemovalRequiredError } from '../../src/domain/family/family.errors'
 import type { AccessTokenClaims } from '../../src/domain/ports/token-issuer.port'
@@ -17,13 +15,12 @@ import {
   ProfileMergeConflictError,
   ProfileMergeNotAllowedError,
 } from '../../src/domain/profile-merge/errors'
-import { UserAggregate } from '../../src/domain/user/user.aggregate'
-import { Email } from '../../src/domain/value-objects/email'
-import {
-  createDbConnection,
-  type DbConnection,
-} from '../../src/infrastructure/persistence/drizzle/db'
+import { isRecentParentAuth } from '../../src/domain/study-access/policy'
+import type { UserAggregate } from '../../src/domain/user/user.aggregate'
+import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
+import { DrizzleGuardianAuthorizationRepository } from '../../src/infrastructure/persistence/drizzle/guardian-authorization.repository'
 import { DrizzleLearnerRemovalRepository } from '../../src/infrastructure/persistence/drizzle/learner-removal.repository'
+import { readCurrentParentSession } from '../../src/infrastructure/persistence/drizzle/parent-session-state'
 import {
   DrizzleProfileMergeRepository,
   type ProfileMergeLease,
@@ -43,13 +40,14 @@ import { DrizzleSchoolAccessRepository } from '../../src/infrastructure/persiste
 import { DrizzleUserRepository } from '../../src/infrastructure/persistence/drizzle/user.repository'
 import { createJoseTokenIssuer } from '../../src/infrastructure/security/jose-token-issuer'
 import { hs256Signing, TEST_AUDIENCE, TEST_ISSUER } from '../helpers'
+import { familyShowcaseAuthFixture } from '../support/family-showcase-v2-fixture'
 
 /**
  * Lote M do Sistema Zero Escola no PostgreSQL real: a junção do perfil da escola no da família,
  * lado Auth. As três coortes começam só com o vínculo certo, uma junção viva por perfil, o propósito
  * dos pares, a cerca e o vínculo com a volta. Banco próprio de teste (`TEST_DATABASE_URL`, com
- * "test" no nome); sem ele a suíte se pula. O consentimento (a sessão do responsável) é provado no
- * serviço; aqui a junção passa a `running` pelo SQL.
+ * "test" no nome); sem ele a suíte se pula. Login, guarda e consentimento usam os serviços e o
+ * banco reais. Só a admissão do trabalhador é antecipada após a concordância completa.
  */
 const databaseUrl = process.env.TEST_DATABASE_URL
 const STAFF = '33333333-3333-4333-8333-333333333333'
@@ -77,8 +75,11 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
   let merges: DrizzleProfileMergeRepository
   let users: DrizzleUserRepository
   let adult: UserAggregate
+  let adultSessionId: string
+  let fixture: Awaited<ReturnType<typeof familyShowcaseAuthFixture>>
+  let homeFamilyId: string | null = null
   let SCHOOL = randomUUID()
-  const later = new Date(Date.now() + 60_000)
+  let later: Date
 
   const school = () =>
     new SchoolAccessService({
@@ -90,34 +91,31 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
         accessTtlSeconds: 900,
       }),
       guardians: {
-        resolveParentSession: async (userId, sessionId) => ({
-          actor: { actorId: userId, sessionId },
-          recentAuthentication: true,
-        }),
+        resolveParentSession: async (userId, sessionId) => {
+          const now = new Date(),
+            session = await readCurrentParentSession(conn.db, userId, sessionId, now)
+          return session
+            ? {
+                actor: session.actor,
+                recentAuthentication: isRecentParentAuth(session.authenticatedAt, now),
+              }
+            : null
+        },
       },
-      guardianAuthority: {
-        authorize: async (request) => ({
-          actor: request.actor,
-          profileId: request.profileId,
-          permission: request.permission,
-          allowed: true,
-          authorizationVersion: 1,
-          validUntil: new Date(Date.now() + 1500).toISOString(),
-        }),
-      },
+      guardianAuthority: new DrizzleGuardianAuthorizationRepository(conn.db),
       provisionalWork: { hasWork: async () => false },
     })
 
-  const actor = () => ({ actorId: adult.id, sessionId: randomUUID() })
-  const claimsOf = (user: UserAggregate): AccessTokenClaims => ({
-    sub: user.id,
-    sid: randomUUID(),
+  const actor = () => ({ actorId: adult.id, sessionId: adultSessionId })
+  const claimsOf = (): AccessTokenClaims => ({
+    sub: adult.id,
+    sid: adultSessionId,
     authTime: Math.floor(Date.now() / 1000),
-    email: user.email,
-    firstName: user.firstName,
-    lastName: user.lastName,
-    role: user.role,
-    status: user.status,
+    email: adult.email,
+    firstName: adult.firstName,
+    lastName: adult.lastName,
+    role: adult.role,
+    status: adult.status,
     app: 'familia',
   })
 
@@ -125,34 +123,22 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
     if (!databaseUrl) throw new Error('TEST_DATABASE_URL é obrigatório para esta suíte')
     if (!new URL(databaseUrl).pathname.includes('test'))
       throw new Error('Use banco dedicado de teste')
-    conn = createDbConnection(databaseUrl, { max: 8 })
-    await conn.sql`set client_min_messages = warning`
-    await migrate(conn.db, {
-      migrationsFolder: path.join(
-        import.meta.dir,
-        '../../src/infrastructure/persistence/drizzle/migrations',
-      ),
-      migrationsTable: 'auth_migrations',
-      migrationsSchema: 'drizzle',
-    })
+    fixture = await familyShowcaseAuthFixture(databaseUrl)
+    conn = fixture.connection
     schoolRepository = new DrizzleSchoolAccessRepository(conn.db)
     merges = new DrizzleProfileMergeRepository(conn.db)
     users = new DrizzleUserRepository(conn.db)
-  })
+  }, 60_000)
   afterAll(async () => {
-    await conn?.close()
+    await fixture?.close()
   })
   beforeEach(async () => {
     SCHOOL = randomUUID()
-    adult = UserAggregate.register({
-      id: randomUUID(),
-      email: Email.create(`juncao-${randomUUID()}@example.com`),
-      passwordHash: 'unused-test-hash',
-      firstName: 'Mariana',
-      lastName: 'Costa',
-      role: 'customer',
-    })
-    await users.create(adult)
+    const session = await fixture.session()
+    adult = session.user
+    adultSessionId = session.sessionId
+    homeFamilyId = null
+    later = new Date(Date.now() + 60_000)
   })
 
   async function learnerWithTicket(birthDate = '2016-03-14') {
@@ -175,7 +161,7 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
     return { registrationId, provisionalId: profileId, code: issued.code }
   }
 
-  async function familyChild(birthDate: string | null = '2016-03-14') {
+  async function legacyFamilyChild(birthDate: string | null = '2016-03-14') {
     const id = randomUUID()
     const now = new Date()
     await conn.db.insert(profiles).values({
@@ -190,6 +176,41 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
     return id
   }
 
+  async function nominateGuardian(profileId: string) {
+    if (!homeFamilyId) {
+      homeFamilyId = randomUUID()
+      await conn.db.insert(familyAccounts).values({
+        id: homeFamilyId,
+        state: 'active',
+        principalUserId: adult.id,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      })
+    }
+    // A migração nominal conserva o criador histórico; não duplica nem troca a autoria do perfil.
+    await conn.db
+      .update(profiles)
+      .set({
+        familyId: homeFamilyId,
+        custodyKind: 'family_account',
+        custodyInstitutionId: null,
+        custodyRegistrationId: null,
+      })
+      .where(eq(profiles.id, profileId))
+    await fixture.guardian(
+      profileId,
+      adult.id,
+      ['read_progress', 'organize_activities', 'manage_consents'],
+      'principal',
+    )
+  }
+
+  async function familyChild(birthDate: string | null = '2016-03-14') {
+    const id = await legacyFamilyChild(birthDate)
+    await nominateGuardian(id)
+    return id
+  }
+
   async function ticketIdOf(code: string) {
     const [row] = await conn.db
       .select({ id: institutionAccessTickets.id })
@@ -200,17 +221,52 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
   }
 
   async function running(runId: string) {
+    const [row] = await conn.db
+      .select()
+      .from(profileMergeRuns)
+      .where(eq(profileMergeRuns.id, runId))
+    if (!row) throw new Error('Junção sintética ausente.')
+    const pair = { sourceProfileId: row.sourceProfileId, targetProfileId: row.targetProfileId }
+    await merges.storePreview(runId, {
+      peers: PROFILE_MERGE_PEERS.map((peer) => ({
+        peer,
+        runId,
+        pair,
+        moves: {},
+        kept: {},
+        items: [],
+        inventoryHash: 'a'.repeat(64),
+        previewedAt: new Date().toISOString(),
+      })),
+    })
+    const view = await merges.read(actor(), runId)
+    if (!view.preview) throw new Error('Prévia real ausente.')
+    const authority = new DrizzleGuardianAuthorizationRepository(conn.db)
+    const authorize = async (profileId: string) => {
+      const proof = await authority.authorize(
+        {
+          actor: { userId: adult.id, sessionId: adultSessionId },
+          profileId,
+          permission: 'organize_activities',
+        },
+        new Date(),
+      )
+      if (!proof.allowed) throw new Error('Guarda nominal real ausente.')
+      return new Date(proof.validUntil)
+    }
+    const target = await authorize(row.targetProfileId),
+      source = row.origin === 'taken_provisional' ? await authorize(row.sourceProfileId) : null
+    const approved = await merges.consent(
+      actor(),
+      runId,
+      { previewHash: view.preview.previewHash, choices: {}, acknowledged: true },
+      { target, source },
+    )
+    if (approved.state !== 'consented')
+      throw new Error('O trabalhador exige concordância completa.')
     await conn.db
       .update(profileMergeRuns)
-      .set({
-        state: 'running',
-        preview: [],
-        previewHash: 'a'.repeat(64),
-        previewExpiresAt: later,
-        consentRecord: { choices: {} },
-        consentHash: 'b'.repeat(64),
-        consentedAt: new Date(),
-      })
+      .set({ state: 'running' })
       .where(eq(profileMergeRuns.id, runId))
   }
 
@@ -245,21 +301,23 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
 
   async function takenPair() {
     const student = await learnerWithTicket()
-    await school().redeemTicket(claimsOf(adult), {
+    await school().redeemTicket(claimsOf(), {
       code: student.code,
       birthDate: '2016-03-14',
       mode: 'take_provisional',
     })
+    await nominateGuardian(student.provisionalId)
     return { student, target: await familyChild() }
   }
 
   test('coorte b: o perfil assumido junta com o outro perfil da família, e a volta restaura', async () => {
     const student = await learnerWithTicket()
-    await school().redeemTicket(claimsOf(adult), {
+    await school().redeemTicket(claimsOf(), {
       code: student.code,
       birthDate: '2016-03-14',
       mode: 'take_provisional',
     })
+    await nominateGuardian(student.provisionalId)
     const target = await familyChild()
     const runId = randomUUID()
     const { run, created } = await merges.startFromProfiles(
@@ -441,11 +499,12 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
 
   test('as recusas: nascimento diferente, F provisório, sem vínculo', async () => {
     const student = await learnerWithTicket()
-    await school().redeemTicket(claimsOf(adult), {
+    await school().redeemTicket(claimsOf(), {
       code: student.code,
       birthDate: '2016-03-14',
       mode: 'take_provisional',
     })
+    await nominateGuardian(student.provisionalId)
     const otherBirth = await familyChild('2015-01-01')
     expect(
       await failure(
@@ -485,27 +544,28 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
 
   test('os candidatos da página do filho: o assumido aparece para o outro perfil da conta', async () => {
     const student = await learnerWithTicket()
-    await school().redeemTicket(claimsOf(adult), {
+    await school().redeemTicket(claimsOf(), {
       code: student.code,
       birthDate: '2016-03-14',
       mode: 'take_provisional',
     })
+    await nominateGuardian(student.provisionalId)
     const target = await familyChild()
-    const fromTarget = await merges.candidates({ actorId: adult.id }, target, {
+    const fromTarget = await merges.candidates(actor(), target, {
       organizes: async (ids) => new Set(ids),
       hasWork: async () => true,
     })
     expect(fromTarget.map((entry) => [entry.origin, entry.source.profileId])).toEqual([
       ['taken_provisional', student.provisionalId],
     ])
-    const fromSource = await merges.candidates({ actorId: adult.id }, student.provisionalId, {
+    const fromSource = await merges.candidates(actor(), student.provisionalId, {
       organizes: async (ids) => new Set(ids),
       hasWork: async () => true,
     })
     expect(fromSource.map((entry) => entry.target.profileId)).toEqual([target])
     // Sem organizar S, nada.
     expect(
-      await merges.candidates({ actorId: adult.id }, target, {
+      await merges.candidates(actor(), target, {
         organizes: async () => new Set([target]),
         hasWork: async () => true,
       }),
@@ -518,14 +578,15 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
       { sourceProfileId: student.provisionalId, targetProfileId: target },
       { target: later, source: later },
     )
-    const mine = await merges.candidates({ actorId: adult.id }, target, {
+    const mine = await merges.candidates(actor(), target, {
       organizes: async (ids) => new Set(ids),
       hasWork: async () => true,
     })
     expect(mine.map((entry) => [entry.runId, entry.state])).toEqual([[runId, 'previewing']])
     // Outro adulto que organiza os dois não é o dono de S: o par da coorte b nem aparece.
+    const stranger = await fixture.session()
     expect(
-      await merges.candidates({ actorId: randomUUID() }, target, {
+      await merges.candidates({ actorId: stranger.userId, sessionId: stranger.sessionId }, target, {
         organizes: async (ids) => new Set(ids),
         hasWork: async () => true,
       }),
@@ -535,15 +596,8 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
   test('H1: a coorte b só junta perfis da mesma conta, pelo dono de S', async () => {
     const { student, target } = await takenPair()
     // F de outra conta (um responsável companheiro com o próprio perfil) não serve.
-    const other = UserAggregate.register({
-      id: randomUUID(),
-      email: Email.create(`juncao-outra-${randomUUID()}@example.com`),
-      passwordHash: 'unused-test-hash',
-      firstName: 'Bruno',
-      lastName: 'Lima',
-      role: 'customer',
-    })
-    await users.create(other)
+    const otherSession = await fixture.session(),
+      other = otherSession.user
     const foreign = randomUUID()
     const now = new Date()
     await conn.db.insert(profiles).values({
@@ -558,7 +612,7 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
     expect(
       await failure(
         merges.startFromProfiles(
-          { actorId: other.id, sessionId: randomUUID() },
+          { actorId: other.id, sessionId: otherSession.sessionId },
           randomUUID(),
           { sourceProfileId: student.provisionalId, targetProfileId: foreign },
           { target: later, source: later },
@@ -569,7 +623,7 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
     expect(
       await failure(
         merges.startFromProfiles(
-          { actorId: other.id, sessionId: randomUUID() },
+          { actorId: other.id, sessionId: otherSession.sessionId },
           randomUUID(),
           { sourceProfileId: student.provisionalId, targetProfileId: target },
           { target: later, source: later },
@@ -759,8 +813,8 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
       })
       return id
     }
-    const other = await familyChild()
-    const ended = await familyChild()
+    const other = await legacyFamilyChild()
+    const ended = await legacyFamilyChild()
     await rawRun(other, ended, 'expired')
     expect(await removals.finalize(await operation(ended), ['members'])).toBe('finalized')
     expect(await conn.db.select().from(profiles).where(eq(profiles.id, ended))).toEqual([])
@@ -770,7 +824,7 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
         .from(profileMergeRuns)
         .where(eq(profileMergeRuns.targetProfileId, ended)),
     ).toEqual([])
-    const holding = await familyChild()
+    const holding = await legacyFamilyChild()
     await rawRun(other, holding, 'previewing')
     expect(await removals.finalize(await operation(holding), ['members'])).toBe('review')
     expect(
@@ -780,8 +834,8 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
   })
 
   test('H6: a cascata da conta legada apaga as junções terminadas e recusa as que prendem', async () => {
-    const first = await familyChild()
-    const second = await familyChild()
+    const first = await legacyFamilyChild()
+    const second = await legacyFamilyChild()
     const live = await rawRun(first, second, 'previewing')
     expect(await failure(users.deleteById(adult.id))).toBeInstanceOf(AccountRemovalRequiredError)
     await conn.db

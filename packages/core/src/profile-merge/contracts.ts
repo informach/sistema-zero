@@ -467,7 +467,7 @@ export type StartProfileMergeCommand = z.infer<typeof StartProfileMergeCommandSc
  * e de onde vem o par. Só ids, nomes e a escola.
  */
 export const ProfileMergeCandidateSchema = z.strictObject({
-  origin: z.enum(['linked_archived', 'taken_provisional']),
+  origin: ProfileMergeOriginSchema,
   source: ProfileMergeProfileRefSchema,
   target: ProfileMergeProfileRefSchema,
   institutionName: z.string().trim().max(160).nullable(),

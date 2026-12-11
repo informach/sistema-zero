@@ -835,13 +835,15 @@ export class DrizzleProfileMergeRepository {
    * Members). A junção de outro adulto aparece com o estado e sem o id (só quem começou a lê).
    */
   async candidates(
-    actor: Pick<ProfileMergeActor, 'actorId'>,
+    actor: ProfileMergeActor,
     profileId: string,
     deps: {
       organizes: (profileIds: string[]) => Promise<Set<string>>
       hasWork: (profileId: string) => Promise<boolean>
     },
   ): Promise<ProfileMergeCandidate[]> {
+    const waiting = await this.consentCandidates(actor, profileId)
+    if (waiting.length) return waiting
     const [self] = await this.db.select().from(profiles).where(eq(profiles.id, profileId)).limit(1)
     if (!self) return []
     type Pair = {
@@ -961,6 +963,65 @@ export class DrizzleProfileMergeRepository {
   }
 
   // ── O consentimento ───────────────────────────────────────────────────────────────────────
+
+  /** Pedidos afetando este perfil são encontráveis por cada signatário na própria sessão. */
+  private consentCandidates(
+    actor: ProfileMergeActor,
+    profileId: string,
+  ): Promise<ProfileMergeCandidate[]> {
+    return readForOwnRegularSession(
+      this.db,
+      this.clock,
+      { userId: actor.actorId, sessionId: actor.sessionId },
+      async (tx, window) => {
+        const current = await readGuardianActionProfilesOn(
+          tx,
+          [profileId],
+          window.now,
+          window.budget,
+        )
+        const own = current.get(profileId)?.get(actor.actorId)
+        if (!own) return []
+        window.narrow(own.until)
+        await window.budget()
+        const rows = await tx
+          .select()
+          .from(runs)
+          .where(
+            and(
+              profileMergeRunsOf([profileId]),
+              inArray(runs.state, ['preview', 'consented', 'running', 'reverting', 'failed']),
+            ),
+          )
+          .orderBy(asc(runs.id))
+          .limit(3)
+        if (rows.length > 2) throw new ProfileMergeConsentMismatchError()
+        const result: ProfileMergeCandidate[] = []
+        for (const row of rows) {
+          const raw = row.pendingConsent ?? row.consentRecord
+          if (!raw) continue
+          const record = ProfileMergeConsentRecordSchema.parse(raw)
+          if (!record.guardians?.some((party) => party.userId === actor.actorId)) continue
+          if (
+            row.state === 'preview' &&
+            (!row.previewExpiresAt || row.previewExpiresAt <= window.now)
+          )
+            continue
+          await window.budget()
+          const view = await this.viewOf(tx, row, actor.actorId)
+          result.push({
+            origin: row.origin,
+            source: view.source,
+            target: view.target,
+            institutionName: view.institutionName,
+            runId: row.id,
+            state: row.state,
+          })
+        }
+        return result
+      },
+    )
+  }
 
   /**
    * O consentimento do responsável que começou, com login recente: o hash da prévia que ele viu e

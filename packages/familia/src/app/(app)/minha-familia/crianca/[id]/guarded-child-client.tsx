@@ -203,9 +203,7 @@ export function GuardedChildClient({
           {item.id === 'jogo' && tab === 'jogo' ? (
             <ArquipelagoDoFilho perfilId={profile.profileId} nome={profile.label} />
           ) : null}
-          {item.id === 'perfil' &&
-          tab === 'perfil' &&
-          profile.guardian.permissions.includes('organize_activities') ? (
+          {item.id === 'perfil' && tab === 'perfil' ? (
             // O espaço vai no próprio cartão: sem par para juntar (ou com a junção desligada), a
             // página fica igual à de antes, sem um vão vazio.
             <ProfileMergeCard
