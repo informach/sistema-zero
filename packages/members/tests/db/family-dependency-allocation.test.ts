@@ -690,7 +690,11 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         .where(eq(profileAllocations.id, allocationId))
       const selection = {
         profileId,
-        resource: { kind: 'free_tool' as const, tool: 'pinta' as const },
+        resource: {
+          kind: 'activity_library' as const,
+          libraryId: randomUUID(),
+          catalogAudience: 'family' as const,
+        },
         action: 'start' as const,
       }
       // Synthetic source frames, actual Core capture, SQL source/allocation and source locks.

@@ -2,6 +2,12 @@
 
 ## Atualização da qualificação e do início nativo
 
+QA48892272868 emffea: o novo SQL pediu free_tool/Pinta, que a fixture de catálogo
+digital não concede. Recebeu not_covered corretamente; corrigido o teste para uma
+biblioteca familiar realmente coberta, sem ampliar a regra de licença. Os tipos
+Core/Auth e demais observados passaram; aguardar o resultado completo e a nova
+execução do SQL corrigido antes de declarar qualificação.
+
 0fdcfdf80a qualificou o início com31 testes78 asserções locais; o gate remoto
 encontrou que o construtor aceitava também o ramo denied de LearnerStorageScope.
 A assinatura agora exige Extract<..., state:resolved>; nenhum cast ou supressão.
