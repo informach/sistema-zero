@@ -1,6 +1,11 @@
 import type { GiftBlock, PurchaseBlock } from '@sistemazero/core/commerce'
 import type { CertificateSignatureRole } from '@sistemazero/core/course/certificate'
-import type { InteractiveBlock, JeitoPredictionScene } from '@sistemazero/core/learning'
+import type {
+  CenaVivaPredictionScene,
+  CenaVivaPredictionStage,
+  InteractiveBlock,
+  JeitoPredictionScene,
+} from '@sistemazero/core/learning'
 import { PintaLessonModelSchema } from '@sistemazero/core/learning/pinta-lesson-model'
 
 export type { GiftBlock, PurchaseBlock } from '@sistemazero/core/commerce'
@@ -185,6 +190,10 @@ export interface QuizQuestion {
     | 'arma-placar'
     // ⭐ O Jogo do Meu Jeito reescrito (29/11/2026): a lista única do core.
     | JeitoPredictionScene
+    // ⭐ A Cena Viva (Explorador, 11/12/2026).
+    | CenaVivaPredictionScene
+  /** O palco parado da Cena Viva antes da previsão (só com a cena `cena-viva`). */
+  predictionStage?: CenaVivaPredictionStage
   prompt: string
   choices: QuizChoice[]
   correctChoiceIds: string[]

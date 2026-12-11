@@ -1,0 +1,128 @@
+# Redesenho por faixa: tudo o que ficou igual para todo mundo
+
+Pedido da Helena em 11/12/2026: as propostas da Faísca, do Explorador e do Construtor redesenharam as
+telas principais, mas muitas páginas, blocos e componentes ficaram como eram. Ela pediu para varrer
+cada cantinho da plataforma e das ferramentas e adequar tudo à faixa, e para o "Ouvir" usar a voz do
+Zappy (ElevenLabs) em vez da voz do navegador.
+
+Branch: `qa/construtor-visual-20261211` (já com o Explorador). A sessão do Inventor empilha em cima e
+cobre as mesmas telas para o Inventor.
+
+## Régua
+
+- Cada tela usa a linguagem que a faixa já tem nas telas prontas: as peças `fx-*` (`app/faisca.css`)
+  no tamanho da faixa (Faísca sem modificador, `--ex` no Explorador, `--co` no Construtor), os
+  topos `FaiscaCabecalho` (Faísca e Explorador, com o Ouvir) e `ConstrutorTopo` (Construtor, sem o
+  Ouvir), os cartões `fx-carta`/`fx-carta-plana`, os ladrilhos coloridos por parte da plataforma.
+- Faísca: blocos grandes de cor, poucas palavras, o Zappy fala. Explorador: cartões com frase curta,
+  números grandes. Construtor: listas e quadros organizados, regras à vista, sem o Ouvir.
+- As faixas sem proposta (Inventor em diante, e perfis sem faixa) continuam com as telas comuns.
+- Nada de dado novo inventado: cada tela mostra o que o sistema já sabe.
+
+## Varredura (11/12/2026)
+
+R = redesenhada, P = parcial, I = igual. Detalhe completo da varredura no histórico da sessão; o
+resumo:
+
+| Tela | Faísca | Explorador | Construtor |
+| --- | --- | --- | --- |
+| Início | R (falta "Outros cursos" e avisos de baixo) | R (idem) | R (idem) |
+| Aprender | P (só topo e trilha principal) | P | P |
+| Trilha | R (perde "Nesta trilha você vai") | R (idem) | R (idem) |
+| Desafio da faixa seguinte | I | I | I |
+| Curso | P (lista de aulas igual) | R | R |
+| Aula | P (navegação, Concluir, lista de aulas, quiz, previsão, verificação, vídeo iguais) | P | P |
+| Criar | P (acervo igual) | P (acervo igual) | P (lista por ferramenta e oficinas iguais) |
+| Galeria do Estúdio, Pinta, Molda e Pensa | I | I | I |
+| Meu espaço | P (só o topo; quarto e avatar duplicados) | P (topo e números) | P (topo e números) |
+| Certificados, quarto, avatar | I | I | I |
+| Comunidade, Mural, Clube | I | I | P (abas, reações, começos) |
+| Recados e conversa | I | I | I |
+| Ranking | I | P (só a liga) | P (só a liga) |
+| Como fazer (subpáginas) | I | I | I |
+| Atividades, bibliotecas, oficinas | I | I | I |
+| Barra de cima do celular e tablet | I | I | I |
+| Bloqueios, erros, carregando, festas, perfil público | I | I | I |
+| Botões "Ouvir" fora das telas da faixa | I | I | I |
+
+## Lotes
+
+| Lote | O quê |
+| --- | --- |
+| R1 | Aprender inteiro nas três faixas: outras trilhas, desafios, para todas as idades, relembrar, outros cursos, explorar atividades, sem trilha principal e erros; "Nesta trilha você vai" de volta na trilha; a página do desafio |
+| R2 | Galerias das quatro ferramentas por faixa (Estúdio, Pinta, Molda, Pensa) |
+| R3 | "Ouvir": o botão no jeito da faixa em todo lugar e a voz do Zappy (ver abaixo) |
+| R4 | Recados e a conversa |
+| R5 | Meu espaço inteiro, certificados e os topos do quarto e do avatar |
+| R6 | Criar: o acervo por ferramenta e as oficinas |
+| R7 | Curso da Faísca (as aulas abaixo do herói), avisos de publicação e período de acesso |
+| R8 | Aula: navegação entre partes, Concluir, lista de aulas, quiz, previsão, verificação do projeto e vídeo |
+| R9 | Comunidade, Mural e Clube nas três faixas |
+| R10 | Ranking nas três faixas |
+| R11 | Barra de cima do celular e do tablet |
+| R12 | Como fazer (subpáginas), atividades, bibliotecas e oficinas |
+| R13 | Bloqueios das ferramentas, erros, carregando, festas, perfil público e jogar |
+
+## Feito (11/12/2026)
+
+| Lote | Commit | O quê |
+| --- | --- | --- |
+| R1 | fddc878e93 | Aprender abaixo da trilha (`components/kids/faixa/aprender-faixa.tsx`), "Nesta trilha você vai", página do desafio |
+| R3a | 856933066e | O Ouvir comum no jeito da faixa em qualquer tela (`FaixaNaRaiz` + `sz-zappy-ouvir`) |
+| R4 | fa26a3d4f3 | Recados e a conversa |
+| R5 | 2d085c1905 | Meu espaço inteiro e certificados |
+| R6 | 097fa151a1 | Acervo do Criar por ferramenta |
+| R7 | a84a010df0 | Aulas do curso da Faísca em blocos, avisos do curso |
+| R8 | 0942c4f1f5 | Peças comuns da aula (`app/faixa-aula.css`, `data-sz-faixa`) |
+| R9 | 5f7c126e92 | Comunidade, Mural e Clube |
+| R10 | 3170c96e8a | Ranking e a pele da faixa nas telas comuns (`kids-carta`, `sz-btn-gradient`, `kids-tabs` em `main[data-sz-pagina]`) |
+| R11 | 154d797b24 | Barra de cima do celular e do tablet, Recados da Faísca no menu |
+| R12/R13 | edd2d82929 | O topo comum (`kids-page-header`) nas subpáginas, atividades, bibliotecas, oficinas, bloqueios e erros |
+
+A pele da faixa depende de `data-sz-faixa-plataforma` no `<html>`, posto pelo menu depois de carregar:
+na primeira pintura as peças comuns aparecem no desenho de sempre por um instante.
+
+## A voz do Zappy no "Ouvir"
+
+Hoje o "Ouvir" toca o MP3 do ElevenLabs só quando a frase foi gerada na autoria da aula; fora disso
+cai na voz do navegador. Para a plataforma inteira:
+
+- Os textos fixos das telas (títulos, frases e botões que o Ouvir lê) e os títulos que o admin
+  escreve (trilhas, cursos, aulas, assuntos do Como fazer) ganham MP3 gerado uma vez e guardado no R2,
+  pelo mesmo caminho da voz das aulas (chave = texto falado, voz do André, `AndrePro`).
+- A geração fica no servidor, com a chave só no servidor e uma lista do que pode ser gerado (texto da
+  plataforma ou título publicado). A criança nunca manda texto livre para o ElevenLabs.
+- O nome da criança NÃO vai para o ElevenLabs (dado pessoal de criança num serviço de fora): a voz
+  diz "Oi!" e o nome fica escrito na tela.
+- Sem o MP3 (gerando ou fora do ar), o botão espera a geração; se falhar, cai na voz do navegador
+  como hoje, para não deixar a criança sem a leitura.
+
+## Feito depois (11/12/2026, tarde)
+
+- R2 galerias das quatro ferramentas por faixa (`ui/creator-gallery-band.tsx`, Estúdio, Pinta, Molda,
+  Pensa); na Faísca as ações ficam à vista (o menu no cartão foi recusado por ela).
+- R3b a voz do Zappy no "Ouvir" da plataforma (`POST /api/voz-zappy/falas`, sem o nome da criança,
+  cache no R2 com a key do admin, cota em memória); ver `docs/voz-do-zappy.md`.
+- Registros da criança na conta (members 0320 `lesson_learner_notes`): a previsão e o "o que aprendi"
+  do Construtor, o "Conte o que você mudou" do Explorador, e o cartão "O que contou nas aulas" no
+  Família.
+- Pinta/Molda: letras e números no mapa e no chão, "Onde está" do Explorador, giro de 45°, Partes do
+  Pinta só quando abertas. Estúdio: a dica fixa do Zappy no Explorador.
+
+## Ainda falta
+
+- Explorador: Mural em grade com "Mostrar uma criação" e o pedido ao adulto (aprovação no Família);
+  motor da Cena Viva (bloco aceso, "vez N de M", número das estrelas, Começo, "Uma mudança, um
+  teste", versões); a cena da Cena Viva no bloco de previsão.
+- Construtor: publicado e imagem exportada no acervo; versões dentro do projeto de blocos; marca
+  "veio do Zappy" no bloco; origem estruturada no post e primeiro comentário no cartão do Mural;
+  valores reais ("aconteceu") na verificação.
+
+## Pendências de antes (lista original)
+
+- Explorador: reflexão da aula na conta (L4), Mural com o pedido aos pais (L6), motor da Cena Viva
+  (bloco aceso, "vez N de M", estrelas, Começo, "Uma mudança, um teste"), dica fixa do Zappy no
+  Estúdio, cena da previsão e o visual do Explorador no quiz de previsão.
+- Construtor: previsão e "o que aprendi" na conta, publicado e imagem no acervo, versões dentro do
+  projeto, marca "veio do Zappy" no bloco, origem estruturada no post e primeiro comentário no
+  cartão, valores reais na verificação.

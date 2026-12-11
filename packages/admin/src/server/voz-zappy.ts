@@ -1,15 +1,20 @@
 import 'server-only'
 import { createHash } from 'node:crypto'
 import {
+  assinaturaDoCacheDaVozDoZappy,
   chaveDeVoz,
+  keyDaVozDoZappyPeloHash,
   normalizarRoteiroDoZappy,
+  payloadDaSinteseDoZappy,
   type SceneVozes,
   VOZ_LIMITS,
+  ZAPPY_VOZ_FORMATO,
+  ZAPPY_VOZ_MODELO,
+  ZAPPY_VOZ_PADRAO,
 } from '@sistemazero/core/learning/scene'
 import { getEnv } from '@/lib/env'
 import { mapPool } from '@/lib/pool'
 import type { FalaParaGerarVozDoZappy } from '@/lib/voz-zappy-limites'
-import { assinaturaDoCacheDaVozDoZappy, payloadDaSinteseDoZappy } from '@/lib/voz-zappy-roteiro'
 import { MediaNotConfiguredError, r2ObjectExists, r2PublicUrl, r2PutObject } from '@/server/r2'
 
 /**
@@ -30,7 +35,9 @@ import { MediaNotConfiguredError, r2ObjectExists, r2PublicUrl, r2PutObject } fro
  */
 
 /** Voz própria do Zappy. A env permite trocar a voz sem alterar o código. */
-const VOZ_PADRAO = 'uj19ZrP8mFHr1twXk7aq'
+// ⚠️ Os três (voz, modelo, formato) moram no core desde 11/12/2026: o "Ouvir" da plataforma do Kids
+// gera no MESMO bucket e com a MESMA key, e reaproveita o que a autoria já gerou (e vice-versa).
+const VOZ_PADRAO = ZAPPY_VOZ_PADRAO
 
 /**
  * `eleven_multilingual_v2`: o modelo com português de verdade.
@@ -39,14 +46,14 @@ const VOZ_PADRAO = 'uj19ZrP8mFHr1twXk7aq'
  * volume inteiro das aulas cabe num mês do menor plano. Os modelos `flash`/`turbo` custam metade
  * dos créditos e existem para síntese em tempo real — que é justamente o que este desenho evita.
  */
-const MODELO = 'eleven_multilingual_v2'
+const MODELO = ZAPPY_VOZ_MODELO
 
 /**
  * MP3 44.1 kHz 64 kbps: voz limpa em arquivo pequeno (uma instrução fica na casa de 30 KB).
  * ⚠️ Faixas maiores (128 kbps, PCM) exigem plano superior no ElevenLabs e não melhoram nada
  * numa fala falada em caixa de som de tablet.
  */
-const FORMATO = 'mp3_44100_64'
+const FORMATO = ZAPPY_VOZ_FORMATO
 
 // O teto por pedido mora em `lib/voz-zappy-limites` porque o BOTÃO também precisa dele (este
 // arquivo é `server-only`). Reexportado para quem já o importava daqui.
@@ -94,7 +101,7 @@ export function keyDaVoz(roteiro: string, voiceId: string): string {
   const hash = createHash('sha256')
     .update(assinaturaDoCacheDaVozDoZappy({ voiceId, model: MODELO, roteiro }))
     .digest('hex')
-  return `aulas/voz/${hash.slice(0, 32)}.mp3`
+  return keyDaVozDoZappyPeloHash(hash)
 }
 /** Cache signature only. It neither requires an API key nor synthesizes an empty utterance. */
 export function perfilDaVozDoZappy(): string {

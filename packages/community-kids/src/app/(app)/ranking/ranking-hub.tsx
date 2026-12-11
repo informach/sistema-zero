@@ -48,6 +48,8 @@ export function RankingHub({
   hiddenByParent = false,
   canPublish = false,
   bandLabel = null,
+  divisoes = false,
+  descida = false,
 }: {
   /** O cabeçalho da página (vem do servidor, que é dono do texto). As abas moram logo
    *  abaixo dele, na mesma faixa creme, como nas telas-modelo. */
@@ -70,6 +72,10 @@ export function RankingHub({
   canPublish?: boolean
   /** O nome da faixa do placar ("Explorador"); `null` sem a faixa. */
   bandLabel?: string | null
+  /** A fila das divisões da liga (o Explorador). */
+  divisoes?: boolean
+  /** O Construtor: a linha de quem desce na liga (ver `LeagueBoard`). */
+  descida?: boolean
 }) {
   const [tab, setTab] = useState<'general' | 'league'>('general')
   // O "Tentar de novo" RECARREGA a página (o placar vem do servidor), e a aba viajava junto:
@@ -174,7 +180,7 @@ export function RankingHub({
           description={RANKING_OFF_DESCRIPTION}
         />
       ) : league ? (
-        <LeagueBoard league={league} bandLabel={bandLabel} />
+        <LeagueBoard league={league} bandLabel={bandLabel} divisoes={divisoes} descida={descida} />
       ) : (
         <Unavailable
           message="Sua liga não pôde ser carregada agora."

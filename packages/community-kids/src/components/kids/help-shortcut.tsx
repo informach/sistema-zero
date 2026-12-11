@@ -19,23 +19,31 @@ export function HelpShortcut({
   variant = 'icon',
   label = HELP_NAV.label,
 }: {
-  variant?: 'icon' | 'pill' | 'faisca'
+  variant?: 'icon' | 'pill' | 'faisca' | 'explorador' | 'construtor'
   label?: string
 }) {
   const pathname = usePathname()
   const active = pathname === HELP_NAV.href || pathname.startsWith(`${HELP_NAV.href}/`)
 
-  if (variant === 'faisca') {
-    // O "Me ajuda" da Faísca: o ladrilho amarelo, do tamanho dos itens do menu.
+  if (variant === 'faisca' || variant === 'explorador' || variant === 'construtor') {
+    // O atalho da ajuda com o ladrilho amarelo, do tamanho dos itens do menu da faixa.
+    const tam = variant === 'explorador' ? 'ex' : variant === 'construtor' ? 'co' : null
     return (
       <Link
         href={HELP_NAV.href}
         prefetch={false}
         aria-current={active ? 'page' : undefined}
-        className="fx-menu-item"
+        className={cn('fx-menu-item', tam && `fx-menu-item--${tam}`)}
       >
-        <span className="fx-ladrilho text-(--sz-ink)" style={corDa('ajuda')}>
-          <CircleHelp className="size-7" strokeWidth={2.25} aria-hidden />
+        <span
+          className={cn('fx-ladrilho text-(--sz-ink)', tam && `fx-ladrilho--${tam}`)}
+          style={corDa('ajuda')}
+        >
+          <CircleHelp
+            className={tam === 'co' ? 'size-5' : tam ? 'size-6' : 'size-7'}
+            strokeWidth={2.25}
+            aria-hidden
+          />
         </span>
         <span className="min-w-0 flex-1 truncate">{label}</span>
       </Link>
@@ -67,7 +75,8 @@ export function HelpShortcut({
       prefetch={false}
       aria-label={label}
       aria-current={active ? 'page' : undefined}
-      className="relative inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-(--menu-vidro) text-(--menu-texto) transition-colors hover:bg-white/12 hover:text-white"
+      // `sz-topo-ajuda`: nas faixas da proposta visual vira o ladrilho amarelo (`faixa-aula.css`).
+      className="sz-topo-ajuda relative inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-(--menu-vidro) text-(--menu-texto) transition-colors hover:bg-white/12 hover:text-white"
     >
       <CircleHelp className="size-4" aria-hidden />
     </Link>

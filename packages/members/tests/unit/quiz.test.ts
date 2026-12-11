@@ -8,7 +8,9 @@ import {
   QUIZ_RETRY_COOLDOWN_MS,
   type QuizAttemptSummary,
   toMemberFacingQuizContent,
+  validateQuizAuthoring,
 } from '../../src/domain/course/quiz'
+import { LessonBlockContentSchema } from '../../src/interfaces/http/dtos'
 
 const quiz: QuizBlock = {
   kind: 'quiz',
@@ -219,4 +221,63 @@ test.each([
   expect(JSON.stringify(member)).not.toContain('correctChoiceIds')
   expect(JSON.stringify(member)).not.toContain('explanation')
   expect(gradeQuizAttempt(authored, { q1: ['b'] }).questions[0]?.correct).toBe(true)
+})
+
+describe('a Cena Viva no bloco de previsão (Explorador, 11/12/2026)', () => {
+  const palco = {
+    cenario: 'floresta' as const,
+    elenco: [
+      { quem: 'gato' as const, coluna: 0, linha: 2 },
+      { quem: 'estrela' as const, coluna: 3, linha: 2 },
+    ],
+    estrelas: 1,
+  }
+  const comCena = (q: Partial<QuizBlock['questions'][number]>): QuizBlock => ({
+    kind: 'quiz',
+    passingScore: 100,
+    questions: [{ ...quiz.questions[0]!, correctChoiceIds: ['b'], ...q }],
+  })
+
+  test('o palco vai para a criança inteiro e sem chave a mais; o gabarito, não', () => {
+    const authored = comCena({
+      predictionScene: 'cena-viva',
+      predictionStage: { ...palco, extra: 'x' } as never,
+    })
+    const member = toMemberFacingQuizContent(authored)
+    expect(member.questions[0]?.predictionScene).toBe('cena-viva')
+    expect(member.questions[0]?.predictionStage).toEqual(palco)
+    expect(JSON.stringify(member)).not.toContain('correctChoiceIds')
+    expect(JSON.stringify(member)).not.toContain('explanation')
+  })
+
+  test('a borda declara a cena e o palco (sem isso o normalize do Elysia apagaria o palco)', () => {
+    type Esquema = {
+      properties?: Record<string, Esquema & { const?: unknown }>
+      anyOf?: (Esquema & { const?: unknown })[]
+      items?: Esquema
+    }
+    const variantes = (LessonBlockContentSchema as Esquema).anyOf ?? []
+    const doQuiz = variantes.find((v) => v.properties?.kind?.const === 'quiz')
+    const pergunta = doQuiz?.properties?.questions?.items?.properties
+    expect((pergunta?.predictionScene?.anyOf ?? []).map((v) => v.const)).toContain('cena-viva')
+    const doPalco = pergunta?.predictionStage?.properties
+    expect(Object.keys(doPalco ?? {}).sort()).toEqual(['cenario', 'elenco', 'estrelas'])
+    expect(Object.keys(doPalco?.elenco?.items?.properties ?? {}).sort()).toEqual([
+      'coluna',
+      'linha',
+      'quem',
+    ])
+  })
+
+  test('a autoria exige o palco na Cena Viva e recusa palco em outra cena', () => {
+    expect(
+      validateQuizAuthoring(comCena({ predictionScene: 'cena-viva', predictionStage: palco })),
+    ).toBeNull()
+    expect(validateQuizAuthoring(comCena({ predictionScene: 'cena-viva' }))).toContain(
+      'Monte o palco da Cena Viva',
+    )
+    expect(
+      validateQuizAuthoring(comCena({ predictionScene: 'garden-touch', predictionStage: palco })),
+    ).toBe('O palco da previsão só vale com a cena da Cena Viva')
+  })
 })

@@ -19,6 +19,13 @@ import { MAX_INSTITUTION_LINK_CLAIMS } from '@sistemazero/core/institutions'
 import {
   ART_SLOT_NAME_MAX_CHARS,
   ART_SLOT_NAME_PATTERN,
+  CENA_VIVA_PREDICTION_SCENE,
+  CENA_VIVA_PREVISAO_CENARIOS,
+  CENA_VIVA_PREVISAO_COLUNAS,
+  CENA_VIVA_PREVISAO_LINHAS,
+  CENA_VIVA_PREVISAO_MAX_ELENCO,
+  CENA_VIVA_PREVISAO_MAX_ESTRELAS,
+  CENA_VIVA_PREVISAO_PERSONAGENS,
   CONHECA_TEMAS,
   JEITO_PREDICTION_SCENE_IDS,
   MATERIALS_TEXT_MAX_CHARS,
@@ -1189,7 +1196,26 @@ const QuizBlockSchema = t.Object({
           t.Literal('arma-placar'),
           // ⭐ O Jogo do Meu Jeito reescrito (29/11/2026): a lista única do core.
           ...JEITO_PREDICTION_SCENE_IDS.map((scene) => t.Literal(scene)),
+          // ⭐ A Cena Viva (Explorador, 11/12/2026): o palco vem do `predictionStage`.
+          t.Literal(CENA_VIVA_PREDICTION_SCENE),
         ]),
+      ),
+      // O palco parado da Cena Viva antes da previsão (core `scene/cena-viva-previsao.ts`). Sem
+      // declará-lo, o normalize do Elysia o apagaria. A régua inteira (um de cada personagem, uma
+      // figura por casa, só com a cena `cena-viva`) é a do core, no `validateQuizAuthoring`.
+      predictionStage: t.Optional(
+        t.Object({
+          cenario: t.UnionEnum(CENA_VIVA_PREVISAO_CENARIOS),
+          elenco: t.Array(
+            t.Object({
+              quem: t.UnionEnum(CENA_VIVA_PREVISAO_PERSONAGENS),
+              coluna: t.Integer({ minimum: 0, maximum: CENA_VIVA_PREVISAO_COLUNAS - 1 }),
+              linha: t.Integer({ minimum: 0, maximum: CENA_VIVA_PREVISAO_LINHAS - 1 }),
+            }),
+            { minItems: 1, maxItems: CENA_VIVA_PREVISAO_MAX_ELENCO },
+          ),
+          estrelas: t.Optional(t.Integer({ minimum: 0, maximum: CENA_VIVA_PREVISAO_MAX_ESTRELAS })),
+        }),
       ),
       prompt: t.String({ minLength: 1, maxLength: 5000 }),
       choices: t.Array(

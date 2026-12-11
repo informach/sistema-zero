@@ -34,6 +34,7 @@ export function ChildProgress({
       read={child ? { kind: 'ok', value: child } : { kind: 'unavailable' }}
       aside={aside}
       canEditDetails
+      decidePedidosDoMural
     />
   )
 }

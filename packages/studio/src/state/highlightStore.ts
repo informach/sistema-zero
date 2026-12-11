@@ -48,6 +48,12 @@ interface HighlightStore {
     target: RevealTarget
     nonce: number
   } | null
+  /**
+   * As linhas do script.js que a Cena Viva roda agora, no jeito do Explorador (o bloco aceso,
+   * proposta visual de 11/12/2026, L8): a prévia publica o aviso do palco e o editor de blocos
+   * acende o bloco de cada linha pelo mapa de origem. Vazio = nada aceso. Escrito com `setState`.
+   */
+  cenaRunningLines: readonly number[]
   setRuntimeMark: (mark: RuntimeMark | null) => void
   revealBlock: (target: RevealTarget) => void
   selectBlock: (id: string | null) => void
@@ -79,6 +85,7 @@ export function createHighlightStore(): StoreApi<HighlightStore> {
   return createStore<HighlightStore>((set) => ({
     runtimeMark: null,
     revealRequest: null,
+    cenaRunningLines: [],
     setRuntimeMark: (runtimeMark) => set({ runtimeMark }),
     revealBlock: (target) =>
       set((s) => ({ revealRequest: { target, nonce: (s.revealRequest?.nonce ?? 0) + 1 } })),
@@ -110,6 +117,7 @@ export function createHighlightStore(): StoreApi<HighlightStore> {
         tutorTarget: null,
         runtimeMark: null,
         revealRequest: null,
+        cenaRunningLines: [],
       }),
   }))
 }

@@ -79,6 +79,11 @@ export interface LessonPlayerContextValue {
    */
   onProjectCheckResult?: (result: ProjectCheckOutcome) => void
   /**
+   * Cada previsão conferida (o bloco de previsão: "O que vai acontecer?"). O fim da aula do
+   * Explorador conta as previsões certas a partir daqui; quem corrige continua sendo o servidor.
+   */
+  onPredictionResult?: (result: { questionId: string; correct: boolean }) => void
+  /**
    * Os objetivos da parte cujo projeto é o deste bloco Estúdio: a VISTA (rótulo, dica, extra), o
    * resultado guardado da última verificação (`savedResults`, da mesma revisão) e o que é preciso
    * para conferir de novo. Quem confere é o servidor.

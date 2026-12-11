@@ -8,6 +8,12 @@ export const KidsPlatformPreferencesSchema = z.strictObject({
   /** Compatibilidade de dados: esta preferência antiga não autoriza participação. */
   ranking: z.boolean().optional(),
   goal: z.enum(['guided', 'explore']).optional(),
+  /**
+   * A resposta da primeira vez do Explorador, "Você já montou blocos de programação antes?"
+   * (proposta visual de 11/12/2026). Define só o ponto de entrada sugerido na trilha; nada fica
+   * trancado nem liberado por ela. Ausente = ainda não respondeu.
+   */
+  priorBlocks: z.boolean().optional(),
   age25NoticeDismissed: z.boolean().optional(),
 })
 export type KidsPlatformPreferences = Readonly<z.infer<typeof KidsPlatformPreferencesSchema>>

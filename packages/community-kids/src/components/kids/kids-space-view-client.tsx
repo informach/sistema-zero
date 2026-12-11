@@ -7,6 +7,7 @@ import { toast } from 'sonner'
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
 import { KidsSpaceSkeleton } from '@/components/kids/kids-space-skeleton'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
+import type { BandVisual } from '@/lib/band-visual'
 import { type RemixLock, type RemixTier, remixLockOf } from '@/lib/remix-lock'
 import type {
   HubChannelView,
@@ -18,6 +19,7 @@ import type {
 } from '@/lib/types'
 import { KidsLockedSpace } from './kids-locked-space'
 import { KidsSpaceContent, type KidsSpaceContentProps } from './kids-space-content'
+import { ComunidadeConstrutorContext, ComunidadeFaixaContext } from './kids-space-detail'
 import { type MuralSort, sortQuery } from './mural-sort'
 import { AuthorBadge, type AuthorItem, displayAuthor, toggleReaction } from './space-author'
 import { pickInitialChannel } from './space-channel'
@@ -56,6 +58,9 @@ export function KidsSpaceViewClient({
   remixTier = null,
   challenge = null,
   parentOffView,
+  construtor = false,
+  faixa = null,
+  mostrarNoMural = null,
 }: {
   slug: string
   viewerId: string
@@ -96,6 +101,15 @@ export function KidsSpaceViewClient({
    * o `lockedView` (que tem compra): o fechamento é uma escolha da família.
    */
   parentOffView?: ReactNode
+  /** A faixa Construtor: as abas da Comunidade, as reações no cartão e os começos de comentário. */
+  construtor?: boolean
+  /** A faixa da proposta visual: o espaço no desenho `fx-*` (redesenho por faixa). */
+  faixa?: BandVisual | null
+  /**
+   * O "Mostrar uma criação" do Mural do Explorador (pedido ao adulto, 11/12/2026), montado pela
+   * página. `null` = o publicar de sempre.
+   */
+  mostrarNoMural?: ReactNode
 }) {
   const isWall = mode === 'wall'
   const [space, setSpace] = useState<HubSpaceView | null>(null)
@@ -533,6 +547,7 @@ export function KidsSpaceViewClient({
       viewerId,
       spaceChannelIds,
       onOpenThreadById: openThreadById,
+      mostrarNoMural,
     },
     navigation: { channels, channel, onSelectChannel: selectChannel },
     discussion: {
@@ -597,5 +612,11 @@ export function KidsSpaceViewClient({
     busy,
   }
 
-  return <KidsSpaceContent {...contentProps} />
+  return (
+    <ComunidadeFaixaContext.Provider value={faixa}>
+      <ComunidadeConstrutorContext.Provider value={construtor}>
+        <KidsSpaceContent {...contentProps} />
+      </ComunidadeConstrutorContext.Provider>
+    </ComunidadeFaixaContext.Provider>
+  )
 }

@@ -19,6 +19,12 @@ import { adjustScene, preserveSceneBase } from './sceneAdjustment'
 import type { useSceneWorkshop } from './useSceneWorkshop'
 
 const AXIS_KEYS = ['x', 'y', 'z'] as const
+export type RotateStep = 90 | 45
+const QUARTO: readonly RotateStep[] = [90]
+/** Os giros com oitavos (Construtor): o quarto e o oitavo de volta. */
+export const QUARTOS_E_OITAVOS: readonly RotateStep[] = [90, 45]
+/** O nome de cada giro como a criança lê no botão. */
+const FRACAO: Record<RotateStep, string> = { 90: '¼', 45: '⅛' }
 /** "Colocar no chão" e "Colocar em cima": dois cartões iguais lado a lado, o ícone em cima. */
 const PLACE_BUTTON =
   'flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl border-[1.5px] border-mld-border bg-mld-surface px-2 py-2 text-center text-[0.8125rem] font-bold leading-tight text-mld-text transition hover:border-mld-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mld-accent disabled:cursor-not-allowed disabled:opacity-50 aria-pressed:border-mld-accent aria-pressed:bg-mld-accent/10 aria-pressed:text-mld-accent'
@@ -28,6 +34,7 @@ export function SceneTransformSteps({
   toolOverride,
   simples = false,
   rotulo = 'Ajustar por cliques',
+  rotateSteps = QUARTO,
 }: {
   workshop: ReturnType<typeof useSceneWorkshop>
   /**
@@ -42,6 +49,11 @@ export function SceneTransformSteps({
   simples?: boolean
   /** O nome do grupo para o leitor de tela (Tamanho, Mover, Girar). */
   rotulo?: string
+  /**
+   * Os giros de cada toque, em graus. O padrão é o quarto de volta (90°); o Construtor (proposta
+   * visual de 11/12/2026, prancha F5) gira também em oitavos (45°), ao lado dos quartos.
+   */
+  rotateSteps?: readonly RotateStep[]
 }) {
   const { selected, run } = workshop
   const tool = toolOverride ?? workshop.tool
@@ -51,6 +63,7 @@ export function SceneTransformSteps({
   if (tool !== 'move' && tool !== 'rotate' && tool !== 'scale') return null
   const axes = ['Lado · X', 'Altura · Y', 'Frente e fundo · Z']
   const toolLabel = { move: 'Mover', rotate: 'Girar', scale: 'Tamanho' }[tool]
+  const oitavos = tool === 'rotate' && rotateSteps.includes(45)
   function rotate(values: Vec3) {
     if (workshop.mode !== 'animation') {
       run((source) => adjustScene(source, selected, 'rotate', values))
@@ -94,9 +107,9 @@ export function SceneTransformSteps({
       actions.end(accepted)
     }
   }
-  function step(axis: number, direction: number) {
+  function step(axis: number, direction: number, degrees: RotateStep = 90) {
     const values: Vec3 = [0, 0, 0]
-    values[axis] = direction * (tool === 'rotate' ? 90 : workshop.measurementStep)
+    values[axis] = direction * (tool === 'rotate' ? degrees : workshop.measurementStep)
     if (tool === 'rotate') rotate(values)
     else measure(values)
   }
@@ -182,26 +195,51 @@ export function SceneTransformSteps({
             <span className="min-w-0 flex-1 font-semibold text-mld-text">
               {SCENE_SHELL_COPY.axes[axis]}
             </span>
-            <button
-              type="button"
-              className="mld-step"
-              disabled={disabled}
-              aria-label={`${toolLabel} ${label} menos`}
-              onClick={() => step(axis, -1)}
-            >
-              <Minus aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              className="mld-step"
-              disabled={disabled}
-              aria-label={`${toolLabel} ${label} mais`}
-              onClick={() => step(axis, 1)}
-            >
-              <Plus aria-hidden="true" />
-            </button>
+            {oitavos ? (
+              // Construtor: os quatro giros por eixo com a fração escrita no botão (¼ e ⅛); os
+              // do quarto mantêm o nome acessível de sempre.
+              rotateSteps.flatMap((degrees) =>
+                ([-1, 1] as const).map((direction) => (
+                  <button
+                    key={`${degrees}${direction}`}
+                    type="button"
+                    className="mld-step text-sm font-bold"
+                    disabled={disabled}
+                    aria-label={`${toolLabel} ${label} ${direction < 0 ? 'menos' : 'mais'}${degrees === 45 ? ' um oitavo' : ''}`}
+                    onClick={() => step(axis, direction, degrees)}
+                  >
+                    {direction < 0 ? '−' : '+'}
+                    {FRACAO[degrees]}
+                  </button>
+                )),
+              )
+            ) : (
+              <>
+                <button
+                  type="button"
+                  className="mld-step"
+                  disabled={disabled}
+                  aria-label={`${toolLabel} ${label} menos`}
+                  onClick={() => step(axis, -1)}
+                >
+                  <Minus aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  className="mld-step"
+                  disabled={disabled}
+                  aria-label={`${toolLabel} ${label} mais`}
+                  onClick={() => step(axis, 1)}
+                >
+                  <Plus aria-hidden="true" />
+                </button>
+              </>
+            )}
           </div>
         ))}
+      {oitavos && (
+        <p className="text-sm text-mld-muted">Cada ¼ gira um quarto de volta; cada ⅛, um oitavo.</p>
+      )}
       {tool === 'move' && workshop.mode !== 'animation' && (
         <div className="grid grid-cols-2 gap-1.5 pt-1">
           <button

@@ -1,15 +1,18 @@
+import { kidsLearningGuidance } from '@sistemazero/core/kids-platform'
 import { isReadonlyImpersonation } from '@sistemazero/member-shell/lib/act'
 import { Check } from 'lucide-react'
 import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
 import { TrackExplorer } from '@/components/kids/band-tracks/track-explorer'
 import { BandChip, TrackProgressBar } from '@/components/kids/band-tracks/track-parts'
+import { ConstrutorTopo } from '@/components/kids/explorador/explorador-parts'
 import { FaiscaApoios } from '@/components/kids/faisca/faisca-apoios'
 import { corDa, FaiscaCabecalho } from '@/components/kids/faisca/faisca-parts'
 import { FaiscaTrilha } from '@/components/kids/faisca/faisca-trilha'
 import { KidsBand } from '@/components/kids/kids-band'
 import { LearningOrientation } from '@/components/kids/learning-orientation'
 import { areaName, bandName, challengeGroups } from '@/lib/band-tracks'
+import { bandVisual } from '@/lib/band-visual'
 import { ageBandsReadonly, bandTrackReadonly, bandTracksReadonly } from '@/server/members'
 import { getKidsPlatformContext } from '@/server/platform-context'
 import { getPlatformPreferences } from '@/server/platform-preferences'
@@ -47,7 +50,10 @@ export default async function TrilhaPage({ params }: { params: Promise<{ id: str
       : []
   const challengeCount = challenges.reduce((sum, group) => sum + group.items.length, 0)
   const area = areaName(track.areaSlug, catalog)
-  if (platform.presentationBand === 'faisca')
+  const visual = bandVisual(platform.presentationBand)
+  // O Explorador e o Construtor usam a trilha compacta (nós menores, nome ao lado).
+  const compacta = visual === 'explorador' || visual === 'construtor'
+  if (visual)
     return (
       <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
         <Link
@@ -57,18 +63,56 @@ export default async function TrilhaPage({ params }: { params: Promise<{ id: str
         >
           ‹ Aprender
         </Link>
-        <FaiscaCabecalho
-          titulo={track.name}
-          fala={[track.name, track.objective]}
-          extra={<FaiscaApoios />}
-        />
+        {visual === 'construtor' ? (
+          <ConstrutorTopo titulo={track.name} />
+        ) : (
+          <FaiscaCabecalho
+            titulo={track.name}
+            fala={[track.name, track.objective]}
+            extra={visual === 'faisca' ? <FaiscaApoios /> : null}
+          />
+        )}
         <FaiscaTrilha
           key={`${session.id}:${track.id}`}
           track={track}
           viewerId={session.id}
           initialView={preferences?.trackView}
           readOnly={isReadonlyImpersonation(session)}
+          compacta={compacta}
+          passos={visual === 'construtor' ? kidsLearningGuidance(visual).steps : undefined}
+          rotulo={
+            compacta && track.ageBand
+              ? `${area ?? 'Trilha'} · ${bandName(track.ageBand, catalog)}`
+              : 'Sua trilha'
+          }
         />
+        {track.goals.length > 0 ? (
+          // "Nesta trilha você vai", no jeito da faixa: o que a criança aprende, com o check.
+          <section
+            aria-labelledby="trilha-objetivos"
+            className="fx-carta-plana flex flex-col gap-3 p-5 md:p-6"
+          >
+            <h2
+              id="trilha-objetivos"
+              className={visual === 'faisca' ? 'sz-display text-3xl' : 'sz-display text-2xl'}
+            >
+              Nesta trilha você vai
+            </h2>
+            <ul className="m-0 grid list-none gap-2.5 p-0 md:grid-cols-2">
+              {track.goals.map((goal) => (
+                <li key={goal} className="flex items-start gap-3 font-bold text-lg">
+                  <span
+                    aria-hidden
+                    className="grid size-8 shrink-0 place-items-center rounded-full bg-[#2fbf71] text-white"
+                  >
+                    <Check className="size-5" strokeWidth={3} />
+                  </span>
+                  <span>{goal}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
         {challengeCount > 0 ? (
           <Link
             href={`/trilhas/desafio?trilha=${challenges[0]?.trackId ?? ''}`}

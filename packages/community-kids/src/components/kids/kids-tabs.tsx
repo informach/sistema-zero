@@ -40,7 +40,7 @@ export function KidsTabs<T extends string>({
       className={cn(
         // O fio do escuro é `ring` (sombra), e não `border`: a trilha mede os 56px do
         // modelo nos dois temas, sem o pixel da borda transparente do claro.
-        'flex w-full rounded-full bg-card p-1.5 ring-(--borda-carta) ring-1 sm:inline-flex sm:w-auto',
+        'kids-tabs flex w-full rounded-full bg-card p-1.5 ring-(--borda-carta) ring-1 sm:inline-flex sm:w-auto',
         className,
       )}
     >

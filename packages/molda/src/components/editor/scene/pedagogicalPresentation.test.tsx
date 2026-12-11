@@ -84,3 +84,159 @@ test('descobrir opções não amplia famílias negadas', async () => {
     editor.getState().dispose()
   }
 })
+
+test('Explorador: a peça escolhida tem Tamanho, Mover e Girar por toque, sem números, e as vistas em botões', async () => {
+  const editor = createDocumentEditorStore({
+    asset: animatedScene(),
+    sizeOf: structuredBytes,
+    persistence: { save: async () => {} },
+    autosaveMs: 60_000,
+  })
+  const probe = sceneViewportProbe()
+  const view = render(
+    <CreatorPresentationProvider value={creatorPedagogicalPresentation('molda', 'explorador')}>
+      <SceneWorkshop editor={editor} viewportFactory={probe.factory} />
+    </CreatorPresentationProvider>,
+  )
+  try {
+    await waitFor(() => expect(probe.ports.length).toBeGreaterThan(0))
+    fireEvent.click(screen.getByRole('button', { name: 'Escolher corpo' }))
+    for (const nome of ['Tamanho', 'Mover', 'Girar'])
+      expect(screen.queryByRole('heading', { name: nome }) !== null).toBe(true)
+    expect(screen.queryByRole('spinbutton') === null).toBe(true)
+    expect(screen.queryByRole('group', { name: 'Olhar de outro lado' }) !== null).toBe(true)
+    // "Onde está" na frase da prancha, com a casa do chão (letra e número) e sem coordenadas,
+    // nomes de eixo nem botões.
+    const onde = screen.getByRole('region', { name: 'Onde está' })
+    expect(
+      /^(Na casa [A-Z]+\d+|Da casa [A-Z]+\d+ à [A-Z]+\d+)$/.test(
+        onde.querySelector('p')?.textContent ?? '',
+      ),
+    ).toBe(true)
+    expect(onde.querySelectorAll('button, output, input').length).toBe(0)
+    expect(/Coluna|Linha|Altura/.test(onde.textContent ?? '')).toBe(false)
+  } finally {
+    view.unmount()
+    editor.getState().dispose()
+  }
+})
+
+test('Construtor: "Onde está" em casas da mesa, com − e +, e as medidas exatas recolhidas', async () => {
+  const editor = createDocumentEditorStore({
+    asset: animatedScene(),
+    sizeOf: structuredBytes,
+    persistence: { save: async () => {} },
+    autosaveMs: 60_000,
+  })
+  const probe = sceneViewportProbe()
+  const view = render(
+    <CreatorPresentationProvider value={creatorPedagogicalPresentation('molda', 'construtor')}>
+      <SceneWorkshop editor={editor} viewportFactory={probe.factory} />
+    </CreatorPresentationProvider>,
+  )
+  try {
+    await waitFor(() => expect(probe.ports.length).toBeGreaterThan(0))
+    fireEvent.click(screen.getByRole('button', { name: 'Escolher corpo' }))
+    const onde = screen.getByRole('region', { name: 'Onde está' })
+    const coluna = () => Number(onde.querySelectorAll('output')[0]?.textContent)
+    // A linha em letra, como nas bordas do chão; a coluna em número.
+    expect(/^[A-Z]+$/.test(onde.querySelectorAll('output')[1]?.textContent ?? '')).toBe(true)
+    const antes = coluna()
+    fireEvent.click(screen.getByRole('button', { name: 'Coluna mais um' }))
+    await waitFor(() => expect(coluna()).toBe(antes + 1))
+    expect(editor.getState().canUndo).toBe(true)
+    expect(screen.getByText('Medidas exatas').closest('details')?.open).toBe(false)
+  } finally {
+    view.unmount()
+    editor.getState().dispose()
+  }
+})
+
+for (const [band, esperado] of [
+  ['explorador', true],
+  ['construtor', true],
+  ['faisca', false],
+  ['inventor', false],
+] as const) {
+  test(`${band}: casas da mesa nas bordas do chão ${esperado ? 'ligadas' : 'desligadas'}`, async () => {
+    const editor = createDocumentEditorStore({
+      asset: animatedScene(),
+      sizeOf: structuredBytes,
+      persistence: { save: async () => {} },
+      autosaveMs: 60_000,
+    })
+    const probe = sceneViewportProbe()
+    const pedidos: boolean[] = []
+    const factory: typeof probe.factory = (canvas, callbacks, reducedMotion) => ({
+      ...probe.factory(canvas, callbacks, reducedMotion),
+      setGroundLabels: (visible: boolean) => {
+        pedidos.push(visible)
+      },
+    })
+    const view = render(
+      <CreatorPresentationProvider value={creatorPedagogicalPresentation('molda', band)}>
+        <SceneWorkshop editor={editor} viewportFactory={factory} />
+      </CreatorPresentationProvider>,
+    )
+    try {
+      await waitFor(() => expect(pedidos.length).toBeGreaterThan(0))
+      expect(pedidos.at(-1)).toBe(esperado)
+    } finally {
+      view.unmount()
+      editor.getState().dispose()
+    }
+  })
+}
+
+for (const band of ['construtor', 'inventor'] as const) {
+  test(`${band}: girar ${band === 'construtor' ? 'também em oitavos de volta' : 'só em quartos de volta'}`, async () => {
+    const editor = createDocumentEditorStore({
+      asset: animatedScene(),
+      sizeOf: structuredBytes,
+      persistence: { save: async () => {} },
+      autosaveMs: 60_000,
+    })
+    const probe = sceneViewportProbe()
+    const view = render(
+      <CreatorPresentationProvider value={creatorPedagogicalPresentation('molda', band)}>
+        <SceneWorkshop editor={editor} viewportFactory={probe.factory} />
+      </CreatorPresentationProvider>,
+    )
+    try {
+      await waitFor(() => expect(probe.ports.length).toBeGreaterThan(0))
+      fireEvent.click(screen.getByRole('button', { name: 'Escolher corpo' }))
+      fireEvent.click(screen.getByRole('button', { name: COPY.scene.rotate }))
+      fireEvent.click(screen.getByText('Ajustar por cliques'))
+      const quarto = screen.getByRole('button', { name: 'Girar Lado · X mais' })
+      const oitavo = screen.queryByRole('button', { name: 'Girar Lado · X mais um oitavo' })
+      if (band === 'inventor') {
+        expect(oitavo === null).toBe(true)
+        return
+      }
+      expect(oitavo !== null).toBe(true)
+      expect(quarto.textContent).toBe('+¼')
+      expect(oitavo?.textContent).toBe('+⅛')
+      const corpo = () =>
+        JSON.stringify(editor.getState().content.nodes.find((node) => node.name === 'corpo'))
+      const antes = corpo()
+      // Dois oitavos dão o mesmo giro que um quarto.
+      fireEvent.click(oitavo as HTMLElement)
+      await waitFor(() => expect(corpo() !== antes).toBe(true))
+      const umOitavo = corpo()
+      fireEvent.click(oitavo as HTMLElement)
+      await waitFor(() => expect(corpo() !== umOitavo).toBe(true))
+      const doisOitavos = JSON.parse(corpo()).transform
+      act(() => editor.getState().undo())
+      act(() => editor.getState().undo())
+      await waitFor(() => expect(corpo()).toBe(antes))
+      fireEvent.click(quarto)
+      await waitFor(() => expect(corpo() !== antes).toBe(true))
+      const umQuarto = JSON.parse(corpo()).transform
+      for (const [i, value] of (umQuarto.rotation as number[]).entries())
+        expect(Math.abs(value - doisOitavos.rotation[i])).toBeLessThan(1e-6)
+    } finally {
+      view.unmount()
+      editor.getState().dispose()
+    }
+  })
+}

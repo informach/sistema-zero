@@ -1,5 +1,31 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## A voz do Zappy no "Ouvir" da plataforma (11/12/2026)
+
+Desenho completo: `docs/voz-do-zappy.md`, "A voz do Zappy na plataforma".
+
+- `routes/voz-zappy-plataforma.ts` (`shell.routes.vozZappyFalas`, atalho só no Kids em
+  `api/voz-zappy/falas`): `{ textos }` (até 8) → `{ audios }` (URL pública ou `null`). Gera no
+  ElevenLabs e grava no bucket PÚBLICO com a MESMA key da autoria (`aulas/voz/<hash>.mp3`, funções
+  do core `learning/scene/voz-sintese.ts`); HEAD antes de gerar. Cota em memória (40 falas novas
+  por perfil por dia, 400 no processo). Só perfil de criança ou equipe; suporte 403; sem a chave 503.
+- ⚠️⚠️ **Armadilha principal: esta rota recebe TEXTO do navegador e grava áudio PÚBLICO.** Por isso
+  o nome da criança sai antes de qualquer coisa (`semNomeDaCrianca` em `lib/voz-zappy-plataforma.ts`)
+  e a régua do tutor passa depois. É a exceção à regra da narração privada ("nunca texto livre do
+  browser"): aqui só vale para texto DA PLATAFORMA. Um "Ouvir" novo sobre texto escrito por uma
+  pessoa (o que a criança falou, recado, título que a criança deu) passa `textoLivre` no
+  `ZappyOuvirButton`, e nunca chega à rota.
+- ⚠️ A key do MP3 tem de ser igual à do admin. Não monte o hash à mão: use
+  `assinaturaDoCacheDaVozDoZappy` + `keyDaVozDoZappyPeloHash` do core
+  (`core/src/learning/scene/voz-sintese.test.ts` fixa a key de um arquivo já gerado).
+- Cliente: `components/voz-zappy-plataforma.tsx` (provedor `VozDoZappyNaPlataforma`, ligado só no
+  layout da área da criança do Kids; memória `roteiro → URL` da página). O `ZappyOuvirButton` destrava
+  o áudio no clique (`prepararAudio` do `useSceneVoice`) antes de esperar a rota (iOS), mostra
+  "Carregando…" e cai na voz do navegador com a fala INTEIRA quando falta algum trecho. O balão
+  (`dialogue-block.tsx`) não usa isto.
+- Testes: `tests/voz-zappy-plataforma-route.test.ts` (rota) e
+  `community-kids/tests/zappy-ouvir-plataforma.test.tsx` (botão).
+
 ## Sala online do laboratório do Multiplayer (Etapa 6.4, 08/12/2026)
 
 - `routes/multiplayer.ts` (`shell.routes.multiplayer`): só a equipe (`isPrivilegedRole`; os outros
@@ -156,6 +182,23 @@
   devolve contagens. Teste: `tests/creation-history-copy-run.test.ts`.
 - **Teste:** `tests/creation-history-import-files.test.ts` (R2 e transporte falsos). Detalhes:
   `docs/implantacao/escola/README.md`, "Virada, lote V4: motor de importação (escuro)".
+
+## A previsão da aula no jeito do Explorador e a Cena Viva no quiz (11/12/2026)
+
+- **Cena `cena-viva`** no `PredictionQuiz`: `quiz-cena-viva-scene.tsx` (`CenaVivaQuizScene`) desenha o
+  palco PARADO que o autor montou (`question.predictionStage`, régua no core
+  `learning/scene/cena-viva-previsao.ts`) com as artes de `@sistemazero/studio/cena-viva-arte` e as
+  medidas do palco 2D (`palcoDaPrevisaoDataUrl`, `descricaoDoPalco` para o `alt`). Não anima: o
+  palco é o mesmo antes e depois da correção ("Antes de rodar"). Palco torto cai num texto, sem
+  derrubar a aula. O admin usa as mesmas funções na prévia do editor.
+- **Jeito do Explorador** (`creatorBandVisual(player.creatorBand) === 'explorador'`, só aqui): a
+  pergunta com o `ZappyOuvirButton` (MP3 do dicionário → rota da plataforma → voz do aparelho) no
+  lugar do balão, as alternativas em grade de cartões (`lib/figura-da-alternativa.ts`: a primeira
+  imagem `![alt](url)` da alternativa vira a figura do cartão) e o retorno "Você achou… /
+  Aconteceu…" em faixa verde/amarela (`data-sz-previsao-retorno`). A correção, o rascunho e o que
+  vai ao servidor são os mesmos; as outras faixas não mudam. CSS do tamanho em
+  `community-kids/src/app/faixa-aula.css` (`[data-sz-previsao]`).
+- Teste: `tests/prediction-quiz-explorador.test.tsx`.
 
 ## A Cena Viva na faixa: Faísca e Explorador (C7b-a, 07/12/2026)
 

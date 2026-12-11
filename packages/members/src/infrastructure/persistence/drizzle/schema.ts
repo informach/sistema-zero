@@ -157,6 +157,11 @@ import type {
   LessonSection,
   ProjectObjectiveResult,
 } from '@sistemazero/core/learning'
+import {
+  LESSON_LEARNER_NOTE_KINDS,
+  LESSON_LEARNER_NOTE_MAX,
+  type LessonLearnerNoteKind,
+} from '@sistemazero/core/learning/lesson-learner-notes'
 import type { LearningSubject } from '@sistemazero/core/learning-identity'
 import {
   LESSON_SET_MAX_LESSONS,
@@ -175,6 +180,15 @@ import type {
   LiveSession,
 } from '@sistemazero/core/live'
 import type { MoradaHouse } from '@sistemazero/core/morada'
+import {
+  PEDIDO_MURAL_ABERTOS,
+  PEDIDO_MURAL_CAPA_MAX,
+  PEDIDO_MURAL_DESCRICAO_MAX,
+  PEDIDO_MURAL_ESTADOS,
+  PEDIDO_MURAL_RECADO_MAX,
+  PEDIDO_MURAL_TITULO_MAX,
+  type PedidoMuralEstado,
+} from '@sistemazero/core/mural/pedidos'
 import type { Palette } from '@sistemazero/core/palette'
 import type { PensaOperationStep, PensaOperationView } from '@sistemazero/core/pensa'
 import type { ScholarshipRenewal, ScholarshipScope } from '@sistemazero/core/scholarships'
@@ -8401,6 +8415,108 @@ export const creatorJourneyAdultSyncs = members.table(
     check(
       'creator_journey_adult_syncs_version_check',
       sql`(${t.outcome} in ('synced', 'unchanged')) = (${t.adultPolicyVersion} is not null)`,
+    ),
+  ],
+)
+
+/**
+ * O que a criança escreve ou fala na aula, guardado na conta (11/12/2026): a reflexão do fim da aula
+ * do Explorador, a previsão de cada parte do Construtor e o "O que você aprendeu a fazer?" do fim da
+ * aula do Construtor. Um registro por perfil, aula, parte e tipo (`nulls not distinct`: a reflexão e
+ * o "aprendi" são da aula toda, sem parte); gravar de novo troca o texto. O responsável lê os
+ * recentes no acompanhamento do Família. É texto da criança: sai na exclusão do perfil e na purga
+ * da conta e vai com a junção do perfil da escola (`learner-removal-coverage.ts`,
+ * `members-merge-plan.ts`).
+ */
+export const lessonLearnerNotes = members.table(
+  'lesson_learner_notes',
+  {
+    id: uuid('id').primaryKey(),
+    profileId: uuid('profile_id').notNull(),
+    lessonId: uuid('lesson_id')
+      .notNull()
+      .references(() => lessons.id, { onDelete: 'cascade' }),
+    sectionId: uuid('section_id'),
+    kind: text('kind').$type<LessonLearnerNoteKind>().notNull(),
+    text: text('text').notNull(),
+    spoken: boolean('spoken').notNull().default(false),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    unique('lesson_learner_notes_key_uq')
+      .on(t.profileId, t.lessonId, t.sectionId, t.kind)
+      .nullsNotDistinct(),
+    index('lesson_learner_notes_recent_idx').on(t.profileId, t.updatedAt),
+    check(
+      'lesson_learner_notes_kind_check',
+      sql`${t.kind} in (${sqlList(LESSON_LEARNER_NOTE_KINDS)})`,
+    ),
+    check(
+      'lesson_learner_notes_section_check',
+      sql`(${t.kind} = 'previsao') = (${t.sectionId} is not null)`,
+    ),
+    check(
+      'lesson_learner_notes_text_check',
+      sql`char_length(${t.text}) between 1 and ${sql.raw(String(LESSON_LEARNER_NOTE_MAX))}`,
+    ),
+  ],
+)
+
+/**
+ * "Mostrar uma criação" no Mural do Explorador (proposta visual de 11/12/2026, pranchas P9 e P10): o
+ * pedido da criança de 7 e 8 anos para um adulto liberar um jogo do Estúdio no Mural. Não publica
+ * nada: o responsável aprova ou recusa no Família, e a publicação aprovada segue o caminho de sempre
+ * do Estúdio, que confere o pedido `aprovado` do projeto e o marca `publicado`. Um pedido aberto
+ * (`pendente` ou `aprovado`) por perfil e projeto. O nome e a miniatura são os da criação na conta,
+ * lidos pelo BFF. É dado da criança: sai na exclusão do perfil e na purga da conta e fica no perfil
+ * da escola na junção, como as criações (`learner-removal-coverage.ts`, `members-merge-plan.ts`).
+ */
+export const muralRequests = members.table(
+  'mural_requests',
+  {
+    id: uuid('id').primaryKey(),
+    profileId: uuid('profile_id').notNull(),
+    projectId: varchar('project_id', { length: 128 }).notNull(),
+    title: text('title').notNull(),
+    description: text('description'),
+    cover: text('cover'),
+    status: text('status').$type<PedidoMuralEstado>().notNull(),
+    refusalNote: text('refusal_note'),
+    playId: uuid('play_id'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    decidedAt: timestamp('decided_at', { withTimezone: true }),
+    publishedAt: timestamp('published_at', { withTimezone: true }),
+  },
+  (t) => [
+    index('mural_requests_profile_idx').on(t.profileId, t.createdAt),
+    uniqueIndex('mural_requests_open_uq')
+      .on(t.profileId, t.projectId)
+      .where(sql`${t.status} in (${sqlList(PEDIDO_MURAL_ABERTOS)})`),
+    check('mural_requests_status_check', sql`${t.status} in (${sqlList(PEDIDO_MURAL_ESTADOS)})`),
+    check(
+      'mural_requests_title_check',
+      sql`char_length(${t.title}) between 1 and ${sql.raw(String(PEDIDO_MURAL_TITULO_MAX))}`,
+    ),
+    check(
+      'mural_requests_description_check',
+      sql`${t.description} is null or char_length(${t.description}) between 1 and ${sql.raw(String(PEDIDO_MURAL_DESCRICAO_MAX))}`,
+    ),
+    check(
+      'mural_requests_cover_check',
+      sql`${t.cover} is null or (${t.cover} like 'data:image/%' and char_length(${t.cover}) <= ${sql.raw(String(PEDIDO_MURAL_CAPA_MAX))})`,
+    ),
+    check(
+      'mural_requests_refusal_check',
+      sql`(${t.refusalNote} is null or (${t.status} = 'recusado' and char_length(${t.refusalNote}) between 1 and ${sql.raw(String(PEDIDO_MURAL_RECADO_MAX))}))`,
+    ),
+    check(
+      'mural_requests_decision_check',
+      sql`(${t.status} = 'pendente') = (${t.decidedAt} is null)`,
+    ),
+    check(
+      'mural_requests_published_check',
+      sql`(${t.status} = 'publicado') = (${t.publishedAt} is not null and ${t.playId} is not null)`,
     ),
   ],
 )

@@ -1200,3 +1200,71 @@ describe('PreviewIframe — o Kit Plataforma troca de variante AO VIVO', () => {
     )
   })
 })
+
+/**
+ * O jeito do Explorador na prévia da Cena Viva (L8, 11/12/2026): a dica entra no documento só com
+ * `features.explorador`, e o aviso das linhas que rodam acende o bloco (as linhas vão ao
+ * `highlightStore`); um documento novo apaga. Sem o jeito (Faísca e as outras faixas), nada muda.
+ */
+describe('PreviewIframe — o jeito do Explorador na Cena Viva', () => {
+  beforeEach(() => {
+    useProjectStore.setState({ project: null, isDirty: false, saveError: null })
+    useUIStore.setState({ previewRunning: true })
+    useHighlightStore.setState({ cenaRunningLines: [] })
+  })
+  afterEach(() => {
+    cleanup()
+    useProjectStore.setState({ project: null, isDirty: false, saveError: null })
+    useUIStore.setState({ previewRunning: true })
+    useHighlightStore.setState({ cenaRunningLines: [] })
+  })
+
+  function cenaProject(): Project {
+    return {
+      ...createPreviewProject(),
+      installedExtensions: [{ id: 'cena-viva', version: '0.2.0', installedAt: 0 }],
+    }
+  }
+
+  async function renderWith(explorador: boolean) {
+    const { STANDALONE_CONFIG, StudioConfigProvider } = await import('../../studio/config')
+    useProjectStore.setState({ project: cenaProject(), isDirty: false, saveError: null })
+    render(
+      <StudioConfigProvider value={{ ...STANDALONE_CONFIG, explorador }}>
+        <PreviewIframe />
+      </StudioConfigProvider>,
+    )
+    fireEvent.load(screen.getByTitle('Pré-visualização'))
+    await waitFor(() => expect(getPreviewSrcDoc()).toContain('Preview automático'), {
+      timeout: 5000,
+    })
+  }
+
+  it('com o jeito, a dica vai ao documento e as linhas que rodam acendem; um jogo novo apaga', async () => {
+    await renderWith(true)
+    expect(getPreviewSrcDoc()).toContain('window.__szCenaVivaJeito = "explorador";')
+    const iframe = screen.getByTitle('Pré-visualização') as HTMLIFrameElement
+    const contentWindow = iframe.contentWindow
+    if (!contentWindow) throw new Error('O happy-dom não deu janela ao iframe')
+    const send = (data: unknown) =>
+      act(() => {
+        window.dispatchEvent(
+          new MessageEvent('message', { source: contentWindow, origin: 'null', data }),
+        )
+      })
+    // De outro projeto (um documento antigo) não acende nada.
+    send({ type: 'sz:cena-viva-passos', projectId: 'outro', linhas: [9] })
+    expect(useHighlightStore.getState().cenaRunningLines).toEqual([])
+    send({ type: 'sz:cena-viva-passos', projectId: 'project-preview', linhas: [9, 14] })
+    expect(useHighlightStore.getState().cenaRunningLines).toEqual([9, 14])
+    // Rodar de novo = documento novo: nada aceso até o motor avisar de novo.
+    act(() => useProRun.getState().actions?.reload?.())
+    await waitFor(() => expect(useHighlightStore.getState().cenaRunningLines).toEqual([]))
+  })
+
+  it('sem o jeito (Faísca e as outras faixas), a dica não entra no documento', async () => {
+    await renderWith(false)
+    // O motor cita a dica (lê se ela existe); o que não pode entrar é o script que a define.
+    expect(getPreviewSrcDoc().includes('window.__szCenaVivaJeito = "explorador";')).toBe(false)
+  })
+})

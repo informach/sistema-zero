@@ -1,10 +1,11 @@
 import { beforeEach, expect, test } from 'bun:test'
 import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { COPY } from '../../../core/copy'
-import { createVectorSpriteAsset } from '../../../core/project'
+import { createVectorBackgroundAsset, createVectorSpriteAsset } from '../../../core/project'
 import { createMemoryPersistence } from '../../../state/memoryPersistence'
 import { clearIdbMock } from '../../../testing/idbMock'
+import { DEFAULT_STYLE, makeRect } from '../../../vector/shapes'
 import { PintaApp } from '../../PintaApp'
 import { TOOLS, vectorToolsForBand } from './vectorTools'
 
@@ -63,4 +64,87 @@ test('fora da Faísca o trilho vetorial não ganha Borracha nem Balde', async ()
   const toolbar = within(screen.getByRole('toolbar', { name: COPY.a11y.tools }))
   expect(toolbar.queryByRole('button', { name: COPY.tools.eraser }) === null).toBe(true)
   expect(toolbar.queryByRole('button', { name: COPY.tools.fill }) === null).toBe(true)
+})
+
+test('no Explorador a barra é a de toque e a prévia dos quadros é Ver mexer', async () => {
+  const asset = createVectorSpriteAsset({ name: 'gato-pulando', frameSize: 32 })
+  render(
+    <PintaApp
+      persistence={createMemoryPersistence([asset])}
+      adapter={{
+        presentation: creatorPedagogicalPresentation('pinta', 'explorador'),
+        initialAssetId: asset.id,
+      }}
+    />,
+  )
+  await waitFor(() =>
+    expect(
+      screen.queryByText('Toque numa forma para mudar o tamanho, girar ou copiar.') !== null,
+    ).toBe(true),
+  )
+  // A prévia dos quadros se chama "Ver mexer"; as camadas (quando a criança as abre em Mais
+  // ferramentas) se chamam "Partes".
+  const texto = document.body.textContent ?? ''
+  expect(texto.includes('Ver mexer')).toBe(true)
+  expect(texto.includes(COPY.animation.preview)).toBe(false)
+  expect(texto.includes(COPY.layers.title)).toBe(false)
+})
+
+/** Um cenário com uma forma: sem forma o painel das camadas não aparece em faixa nenhuma. */
+function comUmaForma() {
+  return {
+    ...createVectorBackgroundAsset({ name: 'campo', width: 64, height: 64 }),
+    shapes: [makeRect({ x: 4, y: 4 }, { x: 30, y: 30 }, DEFAULT_STYLE)],
+  }
+}
+
+test('no Explorador as Partes só aparecem quando a criança as abre em Mais ferramentas', async () => {
+  const asset = comUmaForma()
+  render(
+    <PintaApp
+      persistence={createMemoryPersistence([asset])}
+      adapter={{
+        presentation: creatorPedagogicalPresentation('pinta', 'explorador'),
+        initialAssetId: asset.id,
+      }}
+    />,
+  )
+  await waitFor(() =>
+    expect(screen.queryByRole('toolbar', { name: COPY.a11y.tools }) !== null).toBe(true),
+  )
+  const partes = () => document.querySelector('section[aria-label="Partes"]') !== null
+  const toolbar = within(screen.getByRole('toolbar', { name: COPY.a11y.tools }))
+  expect(partes()).toBe(false)
+  expect(toolbar.queryByRole('button', { name: 'Partes' }) === null).toBe(true)
+  fireEvent.click(toolbar.getByRole('button', { name: 'Mais ferramentas' }))
+  fireEvent.click(toolbar.getByRole('button', { name: 'Partes' }))
+  await waitFor(() => expect(partes()).toBe(true))
+  expect(toolbar.getByRole('button', { name: 'Partes' }).getAttribute('aria-pressed')).toBe('true')
+  // Recolher a caixa não fecha as Partes: quem fecha é o mesmo botão.
+  fireEvent.click(toolbar.getByRole('button', { name: 'Recolher ferramentas' }))
+  expect(partes()).toBe(true)
+  fireEvent.click(toolbar.getByRole('button', { name: 'Mais ferramentas' }))
+  fireEvent.click(toolbar.getByRole('button', { name: 'Partes' }))
+  await waitFor(() => expect(partes()).toBe(false))
+})
+
+test('fora do Explorador as camadas continuam na coluna, sem o botão Partes', async () => {
+  const asset = comUmaForma()
+  render(
+    <PintaApp
+      persistence={createMemoryPersistence([asset])}
+      adapter={{
+        presentation: creatorPedagogicalPresentation('pinta', 'construtor'),
+        initialAssetId: asset.id,
+      }}
+    />,
+  )
+  await waitFor(() =>
+    expect(document.querySelector(`section[aria-label="${COPY.layers.title}"]`) !== null).toBe(
+      true,
+    ),
+  )
+  const toolbar = within(screen.getByRole('toolbar', { name: COPY.a11y.tools }))
+  fireEvent.click(toolbar.getByRole('button', { name: 'Mais ferramentas' }))
+  expect(toolbar.queryByRole('button', { name: 'Partes' }) === null).toBe(true)
 })

@@ -177,6 +177,7 @@ export function GuardedChildClient({
               name={profile.label}
               read={dashboard}
               canEditDetails={editsDetails}
+              decidePedidosDoMural={managesConsents}
             />
           ) : null}
           {item.id === 'escola' && school && tab === 'escola' ? (

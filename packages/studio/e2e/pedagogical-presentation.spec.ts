@@ -8,6 +8,7 @@ for (const band of AGE_BANDS) {
     const errors: string[] = []
     page.on('pageerror', (cause) => errors.push(cause.message))
     await page.goto(`/?faixa=${band}`)
+    // No playground a faixa vale só para o editor: a lista é a de sempre, com o "+ Novo projeto".
     await page.getByRole('button', { name: '+ Novo projeto', exact: true }).click()
     await page.getByRole('dialog').getByRole('textbox').fill('minha-ideia')
     await page.getByRole('button', { name: 'Criar e abrir', exact: true }).click()

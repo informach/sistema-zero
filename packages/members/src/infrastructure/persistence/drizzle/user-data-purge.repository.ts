@@ -59,6 +59,7 @@ import {
   lessonBlockProgress,
   lessonCompletions,
   lessonEvidence,
+  lessonLearnerNotes,
   lessonMaterialDownloads,
   lessonNavigation,
   lessonProgress,
@@ -66,6 +67,7 @@ import {
   masterySubmissions,
   missionClaims,
   moradaHouses,
+  muralRequests,
   parentControls,
   parentReportPrefs,
   parentReportsSent,
@@ -439,6 +441,10 @@ export class DrizzleUserDataPurgeRepository
       await tx.delete(entitlements).where(inArray(entitlements.userId, userIds))
       await tx.delete(lessonCompletions).where(inArray(lessonCompletions.userId, userIds))
       await tx.delete(lessonProgress).where(inArray(lessonProgress.userId, userIds))
+      // O que a criança escreveu ou falou na aula (a reflexão, a previsão e o "aprendi").
+      await tx.delete(lessonLearnerNotes).where(inArray(lessonLearnerNotes.profileId, userIds))
+      // Os pedidos do Mural do Explorador para um adulto.
+      await tx.delete(muralRequests).where(inArray(muralRequests.profileId, userIds))
       // Quem baixou cada material (Saúde do curso, Lote 11 da melhoria do admin).
       await tx
         .delete(lessonMaterialDownloads)
