@@ -63,3 +63,28 @@ Passaram 11 provas dirigidas: três apresentações (Faísca, Construtor e Inven
 repetida do helper) e quatro percursos em desktop/toque (mapa rolado, autoria profissional,
 espalhamento de objetos e recursos privados). Biome e diff-check dos quatro arquivos passaram.
 A publicação continua condicionada a uma nova execução completa de CI da composição corrigida.
+
+## Consumidor do estudo no teste nativo e nova base de staging
+
+A execução compartilhada `48687663653`, no SHA `d1093518ea`, aprovou os cenários dos mapas
+corrigidos e encontrou uma segunda conciliação incompleta, no teste nativo de cursos do Auth.
+O cenário de estudo normal conservava o cabeçalho `admin-bff` que a base usava para prévia.
+A resposta produtiva era corretamente editorial, e o veredicto estrito de estudo a recusava.
+
+A reprodução isolada falhou com esse mesmo `viewMode`. O estudo agora declara `member-shell`,
+o consumidor real do Família; o trecho de prévia continua declarando `admin-bff`. Permanecem
+as exigências de progresso real, ausência de matrícula virtual, recusa do catálogo infantil no
+estudo adulto e perda da prévia após a troca do papel atual. Nenhuma regra produtiva mudou.
+Passaram os 10 testes do arquivo com Auth, Members e PostgreSQL reais (63 asserções, 20,80 s),
+além de Biome e diff-check.
+
+Antes desse ajuste, foi incorporada a staging `aa76c7c8a63025e6b681941533500775babf0762`,
+preservando as correções concorrentes de ajuda escolar, blocos de aula e copy do Família/funil.
+Não há migration adicional nessa atualização.
+
+Na versão anterior estável `a61e0cc88e`, a conferência autenticada criou um quadro privado de
+QA no perfil Faísca, com texto e desenho. A reabertura conservou integralmente o arquivo
+exportado, os alvos mediram 56 px e a ajuda de IA não apareceu. A abertura do quadro existente
+mediu 3.532 ms com cache HTTP limpo e 1.937 ms aquecida, em Chromium 1441 × 936 sem throttle.
+São amostras únicas, incluindo galeria e abertura do quadro; não são p95. O perfil e o
+IndexedDB foram preservados. A comparação com o artefato publicado ainda está pendente.
