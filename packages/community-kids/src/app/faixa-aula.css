@@ -103,3 +103,55 @@ html[data-sz-faixa-plataforma] .sz-zappy-ouvir:not(.fx-ouvir) {
     0 0 0 2px var(--sz-line),
     0 4px 0 2px var(--sz-card-step);
 }
+
+/*
+ * A pele da faixa nas telas comuns da plataforma (redesenho por faixa, 11/12/2026): onde uma tela
+ * ainda usa as peças de sempre (cartões `kids-carta`, botões `sz-btn-gradient`, abas `kids-tabs`),
+ * elas ganham o desenho das faixas da proposta visual. Só nas páginas da plataforma
+ * (`main[data-sz-pagina]`), nunca dentro dos editores, que têm o desenho deles.
+ */
+html[data-sz-faixa-plataforma] [data-sz-pagina] .kids-carta {
+  border: 0;
+  border-radius: 1.75rem;
+  background: #fff;
+  box-shadow:
+    0 0 0 2px var(--sz-line),
+    0 5px 0 2px var(--sz-card-step);
+}
+html[data-sz-faixa-plataforma] [data-sz-pagina] .sz-btn-gradient:not(.sz-btn-contorno) {
+  min-height: 3.25rem;
+  border-radius: 1.125rem;
+  background: var(--sz-action);
+  box-shadow: 0 4px 0 var(--sz-action-step);
+  font-weight: 900;
+}
+html[data-sz-faixa-plataforma] [data-sz-pagina] .sz-btn-contorno {
+  min-height: 3.25rem;
+  border-radius: 1.125rem;
+  background: #fff;
+  color: var(--sz-ink);
+  box-shadow:
+    0 0 0 2px var(--sz-line),
+    0 4px 0 2px var(--sz-card-step);
+  font-weight: 900;
+}
+html[data-sz-faixa-plataforma] [data-sz-pagina] .kids-tabs {
+  border-radius: 1.25rem;
+  background: var(--sz-ground-alt);
+  box-shadow: none;
+}
+html[data-sz-faixa-plataforma] [data-sz-pagina] .kids-tabs > button {
+  min-height: 3rem;
+  border-radius: 1rem;
+  font-size: 1.0625rem;
+}
+html[data-sz-faixa-plataforma] [data-sz-pagina] .kids-tabs > button[aria-pressed="true"] {
+  background: #fff;
+  color: var(--sz-ink);
+  box-shadow: 0 3px 0 var(--sz-line);
+}
+html[data-sz-faixa-plataforma="faisca"] [data-sz-pagina] .sz-btn-gradient {
+  min-height: 4rem;
+  border-radius: 1.25rem;
+  font-size: 1.25rem;
+}

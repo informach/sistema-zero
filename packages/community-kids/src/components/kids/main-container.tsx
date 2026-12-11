@@ -86,6 +86,8 @@ export function MainContainer({ children }: { children: ReactNode }) {
         // por cima). A aula é do member-shell, compartilhada com a comunidade
         // adulta, então tudo o que é kids ali entra por CSS a partir daqui.
         className="kids-aula w-full flex-1 px-4 pt-6 pb-40 md:px-8 md:pt-8 md:pb-32"
+        // `data-sz-pagina`: tela da plataforma (não um editor), onde vale a pele da faixa.
+        data-sz-pagina=""
       >
         {children}
       </main>
@@ -95,6 +97,7 @@ export function MainContainer({ children }: { children: ReactNode }) {
     <main
       id="main-content"
       tabIndex={-1}
+      data-sz-pagina=""
       // O `pb-24` fica: a barra de abas do celular é `fixed` por cima do conteúdo.
       // `flex-col`: a última `KidsBand` cresce (`last:grow`) até o pé da janela, então
       // página curta termina na cor da última faixa, e não numa tira do fundo.

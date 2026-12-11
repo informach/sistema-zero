@@ -3,6 +3,8 @@ import { learnerTools } from '@sistemazero/member-shell/lib/learner-tools'
 import { readScoreboard } from '@sistemazero/member-shell/lib/scoreboard'
 import { Trophy } from 'lucide-react'
 import { redirect } from 'next/navigation'
+import { ConstrutorTopo } from '@/components/kids/explorador/explorador-parts'
+import { FaiscaCabecalho } from '@/components/kids/faisca/faisca-parts'
 import { FocusRefresh } from '@/components/kids/focus-refresh'
 import { KidsPageHeader } from '@/components/kids/kids-page-header'
 import { backToSection } from '@/components/kids/nav'
@@ -65,6 +67,8 @@ export default async function RankingPage() {
     unlocksRes,
   )
 
+  const visual = bandVisual(band)
+  const frase = `No ranking do mês vale o XP de ${month ?? 'cada mês'}. Na sua liga, a disputa recomeça toda semana. Você disputa com quem também está na ${bandLabel ? `faixa ${bandLabel}` : 'sua faixa'}.`
   return (
     <>
       <FocusRefresh />
@@ -73,13 +77,19 @@ export default async function RankingPage() {
       <RankingHub
         key={frame.key}
         header={
-          <KidsPageHeader
-            back={backToSection('/ranking')}
-            eyebrow={bandLabel ? `Placar da faixa ${bandLabel}` : 'Placar da sua faixa'}
-            eyebrowIcon={Trophy}
-            title="Ranking dos Criadores"
-            subtitle={`No ranking do mês vale o XP de ${month ?? 'cada mês'}. Na sua liga, a disputa recomeça toda semana. Você disputa com quem também está na ${bandLabel ? `faixa ${bandLabel}` : 'sua faixa'}.`}
-          />
+          visual === 'construtor' ? (
+            <ConstrutorTopo titulo="Ranking e liga" frase={frase} />
+          ) : visual ? (
+            <FaiscaCabecalho titulo="Ranking" fala={['Ranking dos Criadores', frase]} />
+          ) : (
+            <KidsPageHeader
+              back={backToSection('/ranking')}
+              eyebrow={bandLabel ? `Placar da faixa ${bandLabel}` : 'Placar da sua faixa'}
+              eyebrowIcon={Trophy}
+              title="Ranking dos Criadores"
+              subtitle={frase}
+            />
+          )
         }
         initialRanking={ranking}
         league={league}
