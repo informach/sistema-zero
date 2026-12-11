@@ -1807,3 +1807,56 @@ Não houve medição nova de latência pública ou ganho temporal demonstrado. A
 o loader Next final, a composição dos consumidores e a migração protegida continuam
 abertos. Sem integração/deploy ou mudança de projetos/progresso. Nenhum processo pesado
 foi executado no computador local.
+
+## Composição privada no mesmo grader — 11/12, qualificação em andamento
+
+Fonte executável `7fcc8e1c5f`, QA atual `ba19f210cd`. A sessão privada prepara em lote os
+seletores do plano canônico; o mesmo verificador executa e julga as observações reais.
+A resolução de caminhos agora admite também um membro de primeiro nível, conservando
+as provas de arquivo, declaração e instância. Isso permite combinar a função do módulo
+próprio e sua cópia importada sem substituir a lease entre lotes independentes.
+
+O contexto de referências é exclusivamente do servidor. Pedido, critérios e projeto
+são capturados antes das esperas; a revisão analisada precisa coincidir com a executada.
+Os recibos do namespace são conferidos antes/depois da execução; uma modificação no
+pedido emitido é recusada. O encerramento das sessões acontece antes do resultado;
+falha de limpeza impede aprovação. Cancelamento anterior à entrega de uma sessão
+provoca sua retirada assim que ela chega. A autorização é conferida novamente após
+o encerramento. Sintaxe inválida produz orientação de correção, sem fingir uma execução
+no SDK original nem gerar um resultado de objetivos a partir do compilador privado.
+
+Focal48757255538 APROVADO: 212 contratos, dois cenários reais RPC/SQLite no ciclo
+dos serviços e tipos Core/Members/runtime, incluindo runtime.test. Controles
+históricos comprovam o membro de primeiro nível recusado na fonte anterior e o dono
+escolar antigo divergente, com restauração dos arquivos antes do teste da candidata.
+A checagem inicial de tipos Members apontou captura de variável opcional na closure,
+corrigida. O teste inicial de sintaxe descartava também os fatos dos modelos válidos;
+a fixture passou a preservar esses fatos e alterar somente a falha do aluno.
+
+Matriz completa48757254279 APROVADA nos nove jobs: 1243 funcionais/28 grupos, cinco
+PostgreSQL, três de inventário, dez externos de observador/navegador/ciclo e tipos dos
+cinco pacotes, incluindo runtime.test. Inventário: 157 manifestos/1995 objetivos,
+zero falhas. Imagem48759997304 em execução. O perfil
+`eef1259c575a812c80f3948abf4041714f09a26a25a64bd018b825abf63b4a05` foi gerado e
+conferido remotamente. A imagem anterior não qualifica este incremento. Os novos casos
+nativos exercitam Members namespace/grader com compilação CPython, curadoria de SDK e
+execução isolada reais. Autoridade/recibos de fonte e HTTP de SDK são portas controladas
+de QA: esse ensaio não é aceite do ingresso hospedado/SQL, da autenticação pública ou
+da latência para o aluno. O modo funcional `--verify-mission` não executa o benchmark
+com três aquecimentos/dez amostras e não gera uma nova promessa de desempenho.
+
+A primeira imagem48756523412 passou os 51 cenários do executor e os 12 cenários/252
+observações de namespace, mas o novo ensaio do grader parou no catálogo controlado
+da fixture: a release declarava kinds/modes mais amplos que o perfil aprovado. A
+fixture agora declara somente Pro/código nesse modo funcional, preservando o modo
+original de benchmark. Essa rodada não qualifica a imagem. O upload de diagnóstico
+também apontou arquivo de fase UID1000/mode0600; os diagnósticos passam pela cópia de
+bytes do sandbox para arquivos do host, preservando as permissões. O host retém o
+container até a coleta e confirma sua retirada em finally. Os quatro casos novos
+passaram para o início do estágio nativo. Delta desde `7fcc8e1c5f`: somente QA/CI.
+
+Os leitores públicos não foram ativados. O contexto privado deste lote admite apenas
+execução; conceitos estruturais são recusados até concluir o vínculo léxico. Continuam
+abertos os demais objetos/fluxos exigidos pelo inventário, os leitores concretos, a
+migração protegida e a latência integral. Sem deploy, catálogo ou alteração de progresso;
+nenhum processo pesado local.

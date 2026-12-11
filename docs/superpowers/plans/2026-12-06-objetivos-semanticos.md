@@ -21,6 +21,21 @@ studio-runtime e execução isolada; QA e medições no GitHub/serviços remotos
 `feat/objectives-complete-20261206`, no worktree `D:/sz-jornada-hotfix-20261206`. A correção de
 acesso da Jornada já está nas stagings; estes lotes semânticos continuam isolados.
 
+**Em qualificação:** composição privada da execução na fonte `7fcc8e1c5f`. O namespace
+prepara um lote único de caminhos, incluindo membro de primeiro nível, e o mesmo grader
+executa o pedido canônico, reatesta os recibos e confirma a retirada das sessões antes
+de devolver um resultado. O contexto privado é host-only e ainda não foi ligado aos
+leitores públicos; critérios estruturais são recusados nesse contexto até seu vínculo
+léxico. Diagnóstico de sintaxe não é relabelado como execução no SDK original. O focal
+atual passou 212 contratos, incluindo os controles históricos e a captura tardia de
+sessão; tipos Core/Members/runtime aprovados. A matriz48757254279 também passou nos nove
+jobs, com 1243 funcionais/28 grupos e os gates de banco/inventário/observador/tipos.
+O ensaio novo da imagem48756523412 parou no catálogo da fixture: release com mais modos
+que o perfil aprovado. Corrigidos catálogo e coleta dos diagnósticos; imagem48759997304
+em execução, ainda sem aceite. QA atual `ba19f210cd`; código executável igual a `7fcc8e1c5f`.
+Perfil `eef1259c…` gerado/conferido no GitHub48755007597 e48755901901.
+A imagem anterior não qualifica a composição atual; nenhum deploy deste incremento.
+
 **Incremento mais recente qualificado:** ponte única entre a seleção verificada e o executor canônico
 Python, fonte `2c11d8c6a7`. O pedido mantém a identidade dos critérios privados e passa
 apenas ações, argumentos e endereços de módulos conferidos contra a revisão. A resposta
