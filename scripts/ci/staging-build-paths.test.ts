@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test'
+import { readFileSync } from 'node:fs'
 import adminDefinition from '../../.railway/services/admin.json'
 import gatewayDefinition from '../../.railway/services/api-gateway.json'
 import arquipelagoDefinition from '../../.railway/services/arquipelago-api.json'
@@ -244,6 +245,126 @@ function fixture() {
     config: { services: { [id]: { build: before } } },
   }
 }
+
+function gatewayStartChange() {
+  return {
+    ...fixture().plan.changeSet.changes[0]!,
+    address: 'service.api-gateway',
+    field: 'deploy',
+    before: {
+      ...gatewayDefinition.deploy,
+      startCommand: 'bun run --filter @sistemazero/api-gateway start',
+    },
+    after: gatewayDefinition.deploy,
+    details: ['deploy.startCommand (old → new)'],
+  }
+}
+
+test('comando de inicialização aprovado fica para o apply sem impedir a fase de caminhos', async () => {
+  const { plan } = fixture()
+  const pending = { ...plan, changeSet: { ...plan.changeSet, changes: [gatewayStartChange()] } }
+  let commits = 0
+  expect(buildPathsPatch(pending, { services: {} }, tree)).toEqual({ services: {} })
+  await expect(
+    reconcileBuildPaths(pending, { services: {} }, tree, {
+      async assertIdle() {},
+      async commit() {
+        commits++
+        return 'unexpected'
+      },
+    }),
+  ).resolves.toEqual({ count: 0 })
+  expect(commits).toBe(0)
+})
+
+test('plano dos onze servidores migra a inicialização sem produzir patch de build', () => {
+  const { plan } = fixture()
+  const changes = [
+    'api-gateway',
+    'auth',
+    'catalog',
+    'fiscal',
+    'helpdesk',
+    'institutions',
+    'marketing',
+    'members',
+    'messaging',
+    'payments',
+    'referrals',
+  ].map((name) => {
+    const group = name === 'institutions' ? 'staging-services' : 'services'
+    const approved = JSON.parse(
+      readFileSync(new URL(`../../.railway/${group}/${name}.json`, import.meta.url), 'utf8'),
+    ).deploy
+    return {
+      ...gatewayStartChange(),
+      address: `service.${name}`,
+      before: { ...approved, startCommand: `bun run --filter @sistemazero/${name} start` },
+      after: approved,
+    }
+  })
+  expect(
+    buildPathsPatch({ ...plan, changeSet: { ...plan.changeSet, changes } }, { services: {} }, tree),
+  ).toEqual({ services: {} })
+})
+
+test('exceção de inicialização recusa comandos não aprovados e mudanças adicionais', () => {
+  const { plan } = fixture()
+  const change = gatewayStartChange()
+  for (const unexpected of [
+    { ...change, after: { ...change.after, startCommand: 'bun unreviewed.ts' } },
+    { ...change, after: { ...change.after, healthcheckPath: '/unreviewed' } },
+    { ...change, details: [...change.details, 'deploy.healthcheckPath (a → b)'] },
+    { ...change, before: { ...change.before, startCommand: 'unreviewed-command' } },
+  ]) {
+    expect(() =>
+      buildPathsPatch(
+        { ...plan, changeSet: { ...plan.changeSet, changes: [unexpected] } },
+        { services: {} },
+        tree,
+      ),
+    ).toThrow()
+  }
+})
+
+test('comando e caminhos do mesmo serviço preservam a confirmação da base do build', async () => {
+  const { plan } = fixture()
+  const serviceId = '2b7748bc-d3e3-4aff-bd94-3f514b53c44f'
+  const desired = gatewayDefinition.build
+  const previous = { ...desired, watchPatterns: ['/old/**'] }
+  const pending = {
+    ...plan,
+    changeSet: {
+      ...plan.changeSet,
+      changes: [
+        gatewayStartChange(),
+        {
+          ...plan.changeSet.changes[0]!,
+          address: 'service.api-gateway',
+          before: previous,
+          after: desired,
+        },
+      ],
+    },
+  }
+  let reads = 0
+  await expect(
+    reconcileBuildPaths(pending, { services: { [serviceId]: { build: previous } } }, tree, {
+      async assertIdle() {},
+      async config() {
+        return { services: { [serviceId]: { build: ++reads === 1 ? previous : desired } } }
+      },
+      async commit(input: { patch: unknown; skipDeploys: boolean }) {
+        expect(input.patch).toEqual({
+          services: { [serviceId]: { build: { watchPatterns: desired.watchPatterns } } },
+        })
+        expect(input.skipDeploys).toBe(true)
+        return 'build-only'
+      },
+      async wait() {},
+    }),
+  ).resolves.toEqual({ count: 1, patchId: 'build-only' })
+})
 
 test('Members inclui Molda nos caminhos de build sem iniciar deployment', () => {
   const { plan } = fixture()
