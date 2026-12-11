@@ -81,6 +81,7 @@ mock.module('@/server/members', () => ({
   getLesson: async () => ({ status: 200, body: lesson }),
   getAvatarReadonly: noPrivate,
   getGamificationReadonly: noPrivate,
+  bandTracksReadonly: async () => null,
 }))
 mock.module('@/server/session', () => ({
   getSession: async () => ({

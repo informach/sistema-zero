@@ -19,7 +19,7 @@ import { coursePublicationLesson } from '@/lib/course-badge'
 import { resolveCourseBack } from '@/lib/course-return'
 import { courseMuralHref } from '@/lib/kids-walls-screens'
 import { getMyWallsReadonly } from '@/server/hub'
-import { getMyCourse } from '@/server/members'
+import { bandTracksReadonly, getMyCourse } from '@/server/members'
 import { getKidsPlatformContext } from '@/server/platform-context'
 import { getPlatformPreferences } from '@/server/platform-preferences'
 import { getSession } from '@/server/session'
@@ -76,12 +76,24 @@ export default async function CoursePage({
   const faisca = visual === 'faisca'
   // O Construtor usa o Curso do Explorador um passo menor (prancha P4 da proposta dele).
   const explorador = visual === 'explorador' || jeitoDeProjeto(visual)
+  // O Inventor vê "Antes de começar" com as trilhas para relembrar que o Members já oferece.
+  const relembrar =
+    visual === 'inventor'
+      ? ((await bandTracksReadonly().catch(() => null))?.review ?? []).map((track) => ({
+          id: track.id,
+          title: track.title,
+        }))
+      : []
   return (
     <>
       {explorador ? (
         <KidsBand tone="creme" innerClassName="flex flex-col gap-6 pt-6 md:pt-8">
           <KidsBackButton href={back.href} label={back.label} showLabel className="shrink-0" />
-          <ExploradorCurso course={course} faixa={jeitoDeProjeto(visual) ? visual : 'explorador'} />
+          <ExploradorCurso
+            course={course}
+            faixa={jeitoDeProjeto(visual) ? visual : 'explorador'}
+            antesDeComecar={relembrar}
+          />
         </KidsBand>
       ) : faisca ? (
         <KidsBand tone="creme" innerClassName="flex flex-col gap-6 pt-6 pb-2 md:pt-8">

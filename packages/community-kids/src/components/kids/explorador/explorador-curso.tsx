@@ -66,11 +66,17 @@ export function ExploradorCurso({
   course,
   ordem,
   faixa = 'explorador',
+  antesDeComecar = [],
 }: {
   course: StudyCourseDetailView
   /** A posição do curso na trilha ("Curso 2 de 6"), quando se sabe. */
   ordem?: string | null
   faixa?: 'explorador' | 'construtor' | 'inventor'
+  /**
+   * "Antes de começar" do Inventor (prancha P4): as trilhas das faixas anteriores que o Members já
+   * oferece para relembrar, abertas para rever antes do curso.
+   */
+  antesDeComecar?: readonly { id: string; title: string }[]
 }) {
   const construtor = faixa === 'construtor' || faixa === 'inventor'
   const inventor = faixa === 'inventor'
@@ -148,6 +154,31 @@ export function ExploradorCurso({
         </div>
       </section>
 
+      {inventor && antesDeComecar.length ? (
+        <section
+          aria-labelledby="inventor-antes"
+          className="fx-carta-plana flex flex-col gap-3 p-5 md:px-7"
+        >
+          <h2 id="inventor-antes" className="sz-display text-xl">
+            Antes de começar
+          </h2>
+          <p className="font-bold text-(--sz-ink-muted) text-[0.9375rem]">
+            Este curso usa o que você já viu. Se quiser relembrar, estas trilhas continuam abertas:
+          </p>
+          <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+            {antesDeComecar.slice(0, 3).map((trilha) => (
+              <li key={trilha.id}>
+                <Link
+                  href={`/trilhas/${trilha.id}`}
+                  className="fx-botao fx-botao--in fx-botao--branco min-h-11 px-4 text-base"
+                >
+                  {trilha.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
       <section aria-labelledby="explorador-aulas" className="flex flex-col gap-4">
         <div className="flex items-center gap-3">
           <h2 id="explorador-aulas" className="sz-display text-3xl">

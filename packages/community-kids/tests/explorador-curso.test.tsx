@@ -103,6 +103,23 @@ test('Inventor: o herói no roxo da faixa, o Continuar no tamanho dele e sem o O
   expect(continuar.className.includes('fx-botao--in')).toBe(true)
 })
 
+test('Inventor: "Antes de começar" com as trilhas para relembrar, só quando há', () => {
+  const view = render(
+    <ExploradorCurso
+      course={curso()}
+      faixa="inventor"
+      antesDeComecar={[{ id: 't1', title: 'Construtor: jogos com regras' }]}
+    />,
+  )
+  expect(view.getByRole('heading', { name: 'Antes de começar' })).toBeTruthy()
+  expect(
+    view.getByRole('link', { name: 'Construtor: jogos com regras' }).getAttribute('href'),
+  ).toBe('/trilhas/t1')
+  view.unmount()
+  const sem = render(<ExploradorCurso course={curso()} faixa="inventor" />)
+  expect(sem.queryByRole('heading', { name: 'Antes de começar' }) === null).toBe(true)
+})
+
 test('Faísca: as aulas abaixo do herói, em blocos; a trancada não é link', async () => {
   const { FaiscaAulasDoCurso } = await import('../src/components/kids/faixa/curso-faixa')
   const view = render(<FaiscaAulasDoCurso course={curso()} />)
