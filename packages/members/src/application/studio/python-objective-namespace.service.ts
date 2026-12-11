@@ -703,6 +703,11 @@ export class PythonObjectiveNamespaceService {
             (check) => check.rule.type !== 'behavior' && check.rule.type !== 'functionReturns',
           )
           const proofs: NamespaceResult[] = []
+          // Pure loop/conditional concepts without a file role use only the
+          // attested native facts; they do not need an SDK producer.
+          const needsNamespaces = requested.some(
+            ({ rule }) => 'name' in rule || ('file' in rule && rule.file !== undefined),
+          )
           try {
             await check()
             const projects: {
@@ -711,13 +716,15 @@ export class PythonObjectiveNamespaceService {
               runtimeManifestSha256: string
               entrypoint: string
               files: RoleFile[]
-              namespace: ReturnType<typeof prepareStudioPythonNamespace>
+              namespace?: ReturnType<typeof prepareStudioPythonNamespace>
               objects?: ReturnType<typeof prepareStudioPythonObjectAnalysis>
             }[] = []
             for (const item of report.inputs) {
               const target = batch.inputs.find((input) => input.id === item.id)?.snapshot
               if (!target) throw new StudioPythonProjectCheckUnavailableError()
-              const firstCall = roleFiles(item.id).find((file) => file.bindings.calls.length)
+              const firstCall = needsNamespaces
+                ? roleFiles(item.id).find((file) => file.bindings.calls.length)
+                : undefined
               if (firstCall)
                 proofs.push(
                   await resolveNamespace(
@@ -729,12 +736,17 @@ export class PythonObjectiveNamespaceService {
                     [{ file: firstCall.path, callIndex: 0 }],
                   ),
                 )
-              else proofs.push(await resolveNamespace(item.id, []))
+              else if (needsNamespaces) proofs.push(await resolveNamespace(item.id, []))
               const declaration = firstCall ? declarationProjections.get(item.id) : undefined
-              const prepared = firstCall ? declaration : namespaceProjections.get(item.id)
+              const prepared = needsNamespaces
+                ? firstCall
+                  ? declaration
+                  : namespaceProjections.get(item.id)
+                : undefined
               if (
-                !prepared ||
-                prepared.receiptSha256 !== sdkLeases.get(item.id)?.receipt.receiptSha256
+                needsNamespaces &&
+                (!prepared ||
+                  prepared.receiptSha256 !== sdkLeases.get(item.id)?.receipt.receiptSha256)
               )
                 throw new StudioPythonProjectCheckUnavailableError()
               projects.push({
@@ -743,14 +755,16 @@ export class PythonObjectiveNamespaceService {
                 runtimeManifestSha256: target.configuration.runtime.manifestSha256,
                 entrypoint: target.configuration.python.entrypoint,
                 files: roleFiles(item.id),
-                namespace: prepared.namespace,
+                ...(prepared ? { namespace: prepared.namespace } : {}),
                 ...(declaration ? { objects: declaration.objects } : {}),
               })
             }
             const current = projects.find((project) => project.id === 'learner')
             const references = projects.filter((project) => project.id !== 'learner')
             if (!current) throw new StudioPythonProjectCheckUnavailableError()
-            const fileRoles = prepareStudioPythonFileRoles({ current, references })
+            const fileRoles = needsNamespaces
+              ? prepareStudioPythonFileRoles({ current, references })
+              : undefined
             const sourceProject = (project: (typeof projects)[number]) => ({
               revision: project.revision,
               runtimeManifestSha256: project.runtimeManifestSha256,
@@ -767,7 +781,7 @@ export class PythonObjectiveNamespaceService {
               current: sourceProject(current),
               references: references.map(sourceProject),
               checks: requested.map((item) => ({ id: item.id, rule: item.rule })),
-              fileRole: (owner, file) => fileRoles.target(owner, file),
+              fileRole: (owner, file) => fileRoles?.target(owner, file),
             })
             const requests = new Map<string, StudioPythonRoleRequest>()
             const roleKey = (request: StudioPythonRoleRequest) => canonicalJson(request)

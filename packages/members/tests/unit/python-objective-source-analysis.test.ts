@@ -2848,6 +2848,35 @@ test.each([
   expect(f.liveSdkJobs()).toBe(0)
 })
 
+test('pure loop and conditional concepts use attested facts without admitting any SDK producer', async () => {
+  const { f, input } = await globalConceptFixture()
+  const checks: SectionPythonProjectCheck[] = [
+    {
+      id: 'loop',
+      label: 'Laço',
+      programmingLanguage: 'python',
+      profileId: f.project.runtime.profileId,
+      rule: { type: 'usesLoop' },
+    },
+    {
+      id: 'condition',
+      label: 'Condição',
+      programmingLanguage: 'python',
+      profileId: f.project.runtime.profileId,
+      rule: { type: 'usesConditional' },
+    },
+  ]
+  const checker = new PythonProjectCheckerService({
+    ...f.serviceOptions,
+    namespace: f.namespaceService,
+    validate: (options) => conceptHealthReport(options, true),
+  })
+  const result = await checker.grade({ ...input, checks })
+  expect(result.results.map((item) => item.passed)).toEqual([true, false])
+  expect(f.sdkRequests).toHaveLength(0)
+  expect(f.liveSdkJobs()).toBe(0)
+})
+
 test('private concepts capture their criteria and refuse unknown checks and recaptured SDK dependencies', async () => {
   const { f, input } = await globalConceptFixture()
   const lease = await f.namespaceService.analyze(input)
