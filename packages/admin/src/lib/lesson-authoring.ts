@@ -1,4 +1,5 @@
 import {
+  CONHECA_ROTEIROS,
   defaultLessonSection,
   isFinalProjectSection,
   isGalleryBlock,
@@ -77,6 +78,8 @@ export function lessonContentLabel(block: Block): string {
     case 'materials':
       // ⚠️ O plural de "material" é "materiais", não "materialis": o sufixo cai no `-l`.
       return c.title || `${c.items.length} ${c.items.length === 1 ? 'material' : 'materiais'}`
+    case 'conheca':
+      return CONHECA_ROTEIROS[c.tema]?.titulo ?? 'Conheça a aula'
   }
 }
 

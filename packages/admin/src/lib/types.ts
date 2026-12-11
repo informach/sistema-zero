@@ -541,6 +541,7 @@ export const LESSON_BLOCK_KINDS = [
   'gift',
   'purchase',
   'molda',
+  'conheca',
 ] as const
 export type LessonBlockKind = (typeof LESSON_BLOCK_KINDS)[number]
 
@@ -574,6 +575,7 @@ export const LESSON_BLOCK_KIND_LABELS: Record<LessonBlockKind, string> = {
   gift: 'Presente / bolsa',
   purchase: 'Compra / assinatura',
   molda: 'Molda (modelo 3D)',
+  conheca: 'Conheça a aula',
 }
 
 /** Poses que o balão de fala oferece (subconjunto do elenco do mascote). */
@@ -811,6 +813,12 @@ export interface PintaBlock {
  */
 export type MoldaBlock = import('@sistemazero/core/learning').MoldaLessonBlock
 
+/**
+ * Conheça a aula (11/12/2026): a experiência guiada do ambiente da aula. Só o tema; o jeito vem
+ * da faixa de quem joga. Régua no core (`conhecaBlockIssue`), a mesma do members.
+ */
+export type ConhecaBlock = import('@sistemazero/core/learning').ConhecaBlock
+
 /** Os tipos de item que cabem num bloco de materiais complementares. */
 export const MATERIAL_ITEM_KINDS = ['file', 'image', 'text', 'link', 'video'] as const
 export type MaterialItemKind = (typeof MATERIAL_ITEM_KINDS)[number]
@@ -849,6 +857,7 @@ export type LessonBlockContent =
   | StudioBlock
   | PintaBlock
   | MoldaBlock
+  | ConhecaBlock
   | CertificateBlock
   | ComingSoonBlock
   | MaterialsBlock
