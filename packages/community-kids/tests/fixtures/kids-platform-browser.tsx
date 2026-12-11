@@ -199,6 +199,7 @@ function Fixture() {
                               ],
                             }}
                             onFechar={() => {}}
+                            continuationAction={<a href="/aula-player">Continuar aula</a>}
                           />
                         )}
                       </>
@@ -265,7 +266,15 @@ function Fixture() {
                           allAges: [{ ...learningTrackItem(1), title: 'Jogo da memória' }],
                           challenges: {
                             band: 'inventor',
-                            items: [{ ...learningTrackItem(2), title: 'Desafio do labirinto' }],
+                            items: [
+                              {
+                                ...learningTrackItem(2),
+                                title: 'Desafio do labirinto',
+                                trackId: learningTrack().id,
+                                trackName: learningTrack().name,
+                                trackAreaSlug: learningTrack().areaSlug,
+                              },
+                            ],
                           },
                         }}
                         outras={[

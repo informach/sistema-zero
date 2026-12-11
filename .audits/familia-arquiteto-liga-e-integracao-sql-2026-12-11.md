@@ -44,3 +44,15 @@ todos os13 jobs:115 SQL/563 asserções e81 focais/320. O grupo1 SQL amplo passo
 1014 casos/7273 asserções, incluindo as bordas exatas P1-03 ajustadas. O grupo0
 permaneceu reprovado pela expectativa fixa acima, portanto não há alegação de
 SQL amplo verde nem de deploy concluído. Novas execuções devem provar a composição.
+
+O typecheck completoa68a6d4b31 identificou três campos ainda ausentes nas fixtures:
+lastCompletedAt do curso Arquiteto, continuationAction no espécime visual da
+resposta Faísca e a origem da trilha do desafio. Os campos foram preenchidos;
+a ação do espécime leva à fixture do player, onde a navegação real continua sendo
+provada separadamente. Nenhum cast foi reintroduzido.
+
+O mesmo CI encontrou teste instável de primeiro comentário do Hub: duas escritas
+no mesmo milissegundo, com UUIDs aleatórios, eram comparadas como ordem de inserção.
+Os adapters real e em memória ordenam por createdAt,id. A prova de sequência agora
+fornece instantes distintos pelo clock já injetável, sem sleep ou mudança do SQL.
+O cenário passou localmente1/8, mantendo a leitura única e a retirada do moderado.

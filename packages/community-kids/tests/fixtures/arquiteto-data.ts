@@ -187,7 +187,7 @@ export const arqCurso = (): StudyCourseDetailView => ({
   deliverable: 'Um jogo de plataforma com uma fase completa e a lista de casos que você testou.',
   materialLessonIds: ['a-1'],
   access: { accessType: 'course', expiresAt: null },
-  progress: { completedLessons: 3, totalLessons: 7, percent: 43 },
+  progress: { completedLessons: 3, totalLessons: 7, percent: 43, lastCompletedAt: null },
   continueLessonId: 'a-3',
   myRating: null,
   salesPageUrl: null,
