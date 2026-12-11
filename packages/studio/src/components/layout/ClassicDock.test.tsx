@@ -53,6 +53,37 @@ const runtimeError = {
 afterEach(cleanup)
 
 describe('ClassicDock', () => {
+  it('no Arquiteto, com casos de teste no projeto, a aba Meus testes já abre junto do palco', async () => {
+    const { CreatorPresentationProvider } = await import('@sistemazero/ui/creator-presentation')
+    for (const [band, aberta] of [
+      ['arquiteto', true],
+      ['inventor', false],
+    ] as const) {
+      const { stores, wrap } = setup()
+      const project = stores.project.getState().project
+      if (!project) throw new Error('sem projeto')
+      stores.project.setState({
+        project: {
+          ...project,
+          studentTests: [
+            {
+              id: 'teto',
+              name: 'Teto baixo',
+              rule: { type: 'behavior', steps: [], expect: { kind: 'noError' } },
+            },
+          ],
+        } as never,
+      })
+      render(
+        <CreatorPresentationProvider value={{ band } as never}>
+          {wrap(<ClassicDock />)}
+        </CreatorPresentationProvider>,
+      )
+      expect(stores.ui.getState().classicDock === 'tests').toBe(aberta)
+      cleanup()
+    }
+  })
+
   it('começa fechada: Mensagens do jogo, Problemas, Investigar, Desempenho e Meus testes, sem corpo aberto', () => {
     const { wrap } = setup()
     render(wrap(<ClassicDock />))
