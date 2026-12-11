@@ -119,7 +119,6 @@ export class DrizzleGuardianInvitationRepository implements GuardianInvitationRe
               .where(
                 and(
                   eq(guardianInvitations.id, input.replaces.invitationId),
-                  eq(guardianInvitations.issuedBy, input.actorUserId),
                   eq(guardianInvitations.profileId, input.profileId),
                 ),
               )
@@ -176,12 +175,7 @@ export class DrizzleGuardianInvitationRepository implements GuardianInvitationRe
     const [hint] = await this.db
       .select({ profileId: guardianInvitations.profileId })
       .from(guardianInvitations)
-      .where(
-        and(
-          eq(guardianInvitations.id, input.invitationId),
-          eq(guardianInvitations.issuedBy, input.actorUserId),
-        ),
-      )
+      .where(eq(guardianInvitations.id, input.invitationId))
       .limit(1)
     if (!hint) return { outcome: 'not_found' }
     return this.db.transaction(async (tx) => {

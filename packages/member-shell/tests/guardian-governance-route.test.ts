@@ -81,7 +81,15 @@ test('governança BFF: sessão própria, mesmo documento e origem antecedem qual
     null,
     { ...parent, regularSessionId: undefined },
     { ...parent, act: { sub: targetId, mode: 'write' as const } },
-    { ...parent, kids: { kind: 'parent' as const, sessionId: sid } },
+    {
+      ...parent,
+      kids: {
+        kind: 'student' as const,
+        sessionId: sid,
+        deviceId: randomUUID(),
+        grantId: randomUUID(),
+      },
+    },
     { ...parent, activeProfile: { accountId: actorId, name: 'Teste' } },
   ]) {
     const f = fixture(user)
