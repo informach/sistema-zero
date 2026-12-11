@@ -6,6 +6,7 @@ import {
   type LearningIndicators,
 } from '@sistemazero/core/learning-indicators'
 import { type SQL, sql } from 'drizzle-orm'
+import { canonicalLessonIndicatorFact } from './canonical-lesson-indicators'
 import type { Database } from './db'
 import {
   activityAttempts,
@@ -19,9 +20,11 @@ import {
   learningConversations,
   learningCourseRatings,
   lessonCompletions,
+  lessonEvidence,
   lessonProgress,
   lessonQuestionGroupMessages,
   lessonQuestionGroups,
+  lessonSectionProgress,
   lessons,
   modules,
   usageTimeDays,
@@ -70,6 +73,14 @@ function withoutTestPeople(column: SQL, ids: readonly string[]): SQL {
     union select user_id from ${kidsJourneyEarned} where account_id in (${list})
     union select user_id from ${usageTimeDays} where account_id in (${list})
   )`
+}
+
+function withoutTestConversation(
+  alias: 'c' | 'conversation' | 'other_conversation',
+  ids: readonly string[],
+): SQL {
+  if (!ids.length) return sql``
+  return sql`and (case when ${sql.raw(`${alias}.subject_kind`)}='adult_account' then ${sql.raw(`${alias}.subject_id`)} not in (${uuidList(ids)}) else coalesce(${sql.raw(`${alias}.creator_account_snapshot_id`)} not in (${uuidList(ids)}),true) end)`
 }
 
 type Drop = LearningIndicators['biggestDrops'][number]
@@ -137,6 +148,20 @@ export class DrizzleLearningIndicatorsRepository {
     /** `null` = todos os cursos; uma lista = só estes (o professor, Lote 16). */
     courseIds?: readonly string[] | null
   }): Promise<LearningIndicators> {
+    if (input.courseIds?.length === 0) return this.readSnapshot(this.db, input)
+    return this.db.transaction(
+      async (tx) => {
+        await tx.execute(sql`select set_config('statement_timeout','10000ms',true)`)
+        return this.readSnapshot(tx, input)
+      },
+      { isolationLevel: 'repeatable read', accessMode: 'read only' },
+    )
+  }
+
+  private async readSnapshot(
+    db: Pick<Database, 'execute'>,
+    input: Parameters<DrizzleLearningIndicatorsRepository['read']>[0],
+  ): Promise<LearningIndicators> {
     const courseIds = input.courseIds ?? null
     const window = { from: input.from.toISOString(), to: input.to.toISOString() }
     // Professor sem curso: nada a ler.
@@ -169,15 +194,25 @@ export class DrizzleLearningIndicatorsRepository {
     const ids = input.excludeAccountIds
     const now = sql`${input.now.toISOString()}::timestamptz`
 
-    const [activation, usage, bandRows, steps, ratings, lessonRows, starters, topics, asked] =
-      await Promise.all([
-        // Adultos cujo PRIMEIRO acesso a curso da Família começou no período (quem já tinha e
-        // ganhou de novo não é novo); ativou quem abriu ou concluiu uma aula de curso da Família em
-        // até 7 dias (a posição guarda só a última abertura, então quem abriu cedo e voltou depois
-        // conta pela conclusão).
-        !platformWide
-          ? none
-          : this.db.execute<{ newParents: number; activated: number }>(sql`
+    const [
+      activation,
+      usage,
+      bandRows,
+      steps,
+      ratings,
+      lessonRows,
+      starters,
+      topics,
+      asked,
+      diagnostics,
+    ] = await Promise.all([
+      // Adultos cujo PRIMEIRO acesso a curso da Família começou no período (quem já tinha e
+      // ganhou de novo não é novo); ativou quem abriu ou concluiu uma aula de curso da Família em
+      // até 7 dias (a posição guarda só a última abertura, então quem abriu cedo e voltou depois
+      // conta pela conclusão).
+      !platformWide
+        ? none
+        : db.execute<{ newParents: number; activated: number; unqualified: number }>(sql`
           with grants as (
             select * from (
               select e.user_id, min(e.granted_at) as granted_at
@@ -192,20 +227,33 @@ export class DrizzleLearningIndicatorsRepository {
             where granted_at >= ${from}
               and granted_at <= least(${to}, ${now} - interval '7 days')
           )
-          select count(*)::int as "newParents",
-            count(*) filter (where exists (
-                select 1 from ${lessonProgress} p join ${courses} c on c.id = p.course_id
-                where p.user_id = g.user_id and c.audience = 'adult'
-                  and p.updated_at between g.granted_at and g.granted_at + interval '7 days')
-              or exists (
-                select 1 from ${lessonCompletions} lc join ${courses} c on c.id = lc.course_id
-                where lc.user_id = g.user_id and c.audience = 'adult'
-                  and lc.completed_at between g.granted_at and g.granted_at + interval '7 days')
-            )::int as activated
-          from grants g`),
-        !platformWide
-          ? none
-          : this.db.execute<{ week: string; active: number; minutes: number }>(sql`
+          , cohort as (
+            select g.user_id,
+              (exists(select 1 from ${lessonProgress} p join ${courses} c on c.id=p.course_id
+                where p.user_id=g.user_id and p.subject_kind='adult_account' and c.audience='adult'
+                  and p.updated_at between g.granted_at and g.granted_at+interval '7 days' and ${canonicalLessonIndicatorFact('p', ids)})
+               or exists(select 1 from ${lessonCompletions} lc join ${courses} c on c.id=lc.course_id
+                where lc.user_id=g.user_id and lc.subject_kind='adult_account' and c.audience='adult'
+                  and lc.completed_at between g.granted_at and g.granted_at+interval '7 days' and ${canonicalLessonIndicatorFact('lc', ids)})
+               or exists(select 1 from ${lessonEvidence} evidence join ${lessons} l on l.id=evidence.lesson_id join ${courses} c on c.id=l.course_id
+                where evidence.user_id=g.user_id and evidence.subject_kind='adult_account' and c.audience='adult'
+                  and evidence.created_at between g.granted_at and g.granted_at+interval '7 days' and ${canonicalLessonIndicatorFact('evidence', ids)})
+               or exists(select 1 from ${lessonSectionProgress} milestone join ${lessons} l on l.id=milestone.lesson_id join ${courses} c on c.id=l.course_id
+                where milestone.user_id=g.user_id and milestone.subject_kind='adult_account' and c.audience='adult'
+                  and milestone.completed_at between g.granted_at and g.granted_at+interval '7 days' and ${canonicalLessonIndicatorFact('milestone', ids)})) as activated,
+              (exists(select 1 from ${lessonProgress} p join ${courses} c on c.id=p.course_id
+                where p.user_id=g.user_id and p.subject_kind='adult_account' and c.audience='adult'
+                  and p.updated_at between g.granted_at and g.granted_at+interval '7 days' and not (${canonicalLessonIndicatorFact('p', ids)}))
+               or exists(select 1 from ${lessonCompletions} lc join ${courses} c on c.id=lc.course_id
+                where lc.user_id=g.user_id and lc.subject_kind='adult_account' and c.audience='adult'
+                  and lc.completed_at between g.granted_at and g.granted_at+interval '7 days' and not (${canonicalLessonIndicatorFact('lc', ids)}))) as unknown
+            from grants g
+          )
+          select count(*)::int as "newParents",count(*) filter(where activated)::int as activated,
+            count(*) filter(where unknown and not activated)::int as unqualified from cohort`),
+      !platformWide
+        ? none
+        : db.execute<{ week: string; active: number; minutes: number }>(sql`
           select to_char(date_trunc('week', d.day::timestamp), 'YYYY-MM-DD') as week,
             count(distinct d.user_id) filter (where d.seconds > 0)::int as active,
             (coalesce(sum(d.seconds), 0) / 60)::int as minutes
@@ -213,82 +261,96 @@ export class DrizzleLearningIndicatorsRepository {
           where d.day between ${weeks[0]}::date and ${lastDay}::date
             ${withoutTestAccounts(sql`d.account_id`, ids)}
           group by 1`),
-        !platformWide
-          ? none
-          : this.db.execute<{ band: AgeBand; children: number }>(sql`
+      !platformWide
+        ? none
+        : db.execute<{ band: AgeBand; children: number }>(sql`
           select s.band, count(*)::int as children from ${learnerBandSnapshots} s
-          where s.band is not null ${withoutTestPeople(sql`s.profile_id`, ids)}
+          join ${canonicalLearnerProfiles} cp on cp.profile_id=s.profile_id and cp.deleted_at is null
+          where s.band is not null ${withoutTestAccounts(sql`coalesce(cp.creator_account_snapshot_id,'00000000-0000-0000-0000-000000000000'::uuid)`, ids)}
           group by s.band`),
-        !platformWide
-          ? none
-          : this.db.execute<{ state: string; attempts: number; people: number }>(sql`
+      !platformWide
+        ? none
+        : db.execute<{ state: string; attempts: number; people: number }>(sql`
           select a.state, count(*)::int as attempts, count(distinct a.profile_id)::int as people from ${activityAttempts} a
           where a.started_at between ${from} and ${to}
             ${withoutTestAccounts(sql`a.creator_account_id`, ids)}
           group by a.state`),
-        this.db.execute<{ courseId: string; title: string; average: string; ratings: number }>(sql`
+      db.execute<{ courseId: string; title: string; average: string; ratings: number }>(sql`
           select r.course_id as "courseId", c.title, (avg(r.rating_half) / 2.0)::numeric(4, 2) as average,
             count(*)::int as ratings
           from ${learningCourseRatings} r join ${courses} c on c.id = r.course_id
           where true ${withoutTestAccounts(sql`r.creator_account_snapshot_id`, ids)} ${onlyCourses(sql`r.course_id`)}
           group by r.course_id, c.title having count(*) >= 10
           order by average asc limit 50`),
-        this.db.execute<{
-          courseId: string
-          courseTitle: string
-          lessonId: string
-          lessonTitle: string
-          completed: number
-        }>(sql`
+      db.execute<{
+        courseId: string
+        courseTitle: string
+        lessonId: string
+        lessonTitle: string
+        completed: number
+      }>(sql`
           select l.course_id as "courseId", c.title as "courseTitle", l.id as "lessonId",
             l.title as "lessonTitle", coalesce(done.people, 0)::int as completed
           from ${lessons} l
           join ${modules} m on m.id = l.module_id
           join ${courses} c on c.id = l.course_id
           left join (
-            select lesson_id, count(distinct user_id) as people from ${lessonCompletions} lc
-            where true ${withoutTestPeople(sql`lc.user_id`, ids)}
+            select lesson_id, count(distinct (subject_kind,user_id)) as people from ${lessonCompletions} lc
+            where ${canonicalLessonIndicatorFact('lc', ids)}
             group by lesson_id
           ) as done on done.lesson_id = l.id
           where l.is_published and c.status = 'published' ${onlyCourses(sql`l.course_id`)}
           order by l.course_id, m.sort_order, l.sort_order`),
-        this.db.execute<{ courseId: string; people: number }>(sql`
-          select course_id as "courseId", count(distinct user_id)::int as people from (
-            select user_id, course_id from ${lessonProgress}
+      db.execute<{ courseId: string; people: number }>(sql`
+          select course_id as "courseId", count(distinct (subject_kind,user_id))::int as people from (
+            select p.subject_kind,p.user_id,p.course_id from ${lessonProgress} p where ${canonicalLessonIndicatorFact('p', ids)} ${onlyCourses(sql`p.course_id`)}
             union
-            select user_id, course_id from ${lessonCompletions}
+            select lc.subject_kind,lc.user_id,lc.course_id from ${lessonCompletions} lc where ${canonicalLessonIndicatorFact('lc', ids)} ${onlyCourses(sql`lc.course_id`)}
           ) as started
-          where true ${withoutTestPeople(sql`started.user_id`, ids)}
+          where true
           group by course_id`),
-        this.db.execute<{
-          groupId: string
-          subject: string
-          lessonTitle: string
-          courseTitle: string
-          questions: number
-        }>(sql`
+      db.execute<{
+        groupId: string
+        subject: string
+        lessonTitle: string
+        courseTitle: string
+        questions: number
+      }>(sql`
           select g.id as "groupId", g.subject, l.title as "lessonTitle", c.title as "courseTitle",
             count(*)::int as questions
           from ${lessonQuestionGroupMessages} gm
           join ${lessonQuestionGroups} g on g.id = gm.group_id
           join ${learningConversationMessages} m on m.id = gm.message_id
+          join ${learningConversations} conversation on conversation.id=m.conversation_id and conversation.course_id=g.course_id and conversation.lesson_id=g.lesson_id
           join ${lessons} l on l.id = g.lesson_id
           join ${courses} c on c.id = g.course_id
-          where m.created_at between ${from} and ${to}
-            ${withoutTestPeople(sql`m.author_id`, ids)} ${onlyCourses(sql`g.course_id`)}
+          where m.created_at between ${from} and ${to} and m.author_role='student' and m.help_context is not null
+            ${withoutTestConversation('conversation', ids)} ${onlyCourses(sql`g.course_id`)}
           group by g.id, g.subject, l.title, c.title
+          having count(distinct (conversation.subject_kind,conversation.subject_id))>=10 and (
+            (select count(distinct (other_conversation.subject_kind,other_conversation.subject_id)) from ${learningConversationMessages} other_message join ${learningConversations} other_conversation on other_conversation.id=other_message.conversation_id
+             where other_message.created_at between ${from} and ${to} and other_conversation.context_type='lesson_section' and other_message.author_role='student' and other_message.help_context is not null
+             ${withoutTestConversation('other_conversation', ids)} ${onlyCourses(sql`other_conversation.course_id`)}
+             and not exists(select 1 from ${lessonQuestionGroupMessages} other_group where other_group.group_id=g.id and other_group.message_id=other_message.id))
+          ) not between 1 and 9
           order by questions desc limit 10`),
-        // Todas as perguntas abertas nas aulas no período, com a mesma régua da triagem (Lote 10).
-        this.db.execute<{ questions: number }>(sql`
-          select count(*)::int as questions
+      // Todas as perguntas abertas nas aulas no período, com a mesma régua da triagem (Lote 10).
+      db.execute<{ questions: number; people: number }>(sql`
+          select count(*)::int as questions,count(distinct (c.subject_kind,c.subject_id))::int as people
           from ${learningConversationMessages} m
           join ${learningConversations} c on c.id = m.conversation_id
           where c.context_type = 'lesson_section' and c.lesson_id is not null
             and c.last_message_at >= ${from}
             and m.author_role = 'student' and m.help_context is not null
             and m.created_at between ${from} and ${to}
-            ${withoutTestPeople(sql`m.author_id`, ids)} ${onlyCourses(sql`c.course_id`)}`),
-      ])
+            ${withoutTestConversation('c', ids)} ${onlyCourses(sql`c.course_id`)}`),
+      db.execute<{ facts: number; people: number }>(sql`
+        select count(*)::int as facts,count(distinct (subject_kind,user_id))::int as people from (
+          select p.subject_kind,p.user_id from ${lessonProgress} p where p.updated_at between ${from} and ${to} and not (${canonicalLessonIndicatorFact('p', [])}) ${withoutTestPeople(sql`p.user_id`, ids)} ${onlyCourses(sql`p.course_id`)}
+          union all
+          select lc.subject_kind,lc.user_id from ${lessonCompletions} lc where lc.completed_at between ${from} and ${to} and not (${canonicalLessonIndicatorFact('lc', [])}) ${withoutTestPeople(sql`lc.user_id`, ids)} ${onlyCourses(sql`lc.course_id`)}
+        ) pending`),
+    ])
 
     const activationRow = [...activation][0]
     const rawNewParents = Number(activationRow?.newParents ?? 0)
@@ -301,7 +363,20 @@ export class DrizzleLearningIndicatorsRepository {
     return {
       window,
       scope: platformWide ? 'tudo' : 'meus_cursos',
-      parentActivation: indicatorActivation(rawNewParents, rawActivated),
+      coverage: {
+        version: 2,
+        lessonFacts: 'canonical_namespace',
+        commercialCohort: 'legacy_entitlements',
+        bandHistory: 'new_events_only',
+        toolSaves: 'confirmed_cloud_versions',
+        unqualifiedLessonFacts:
+          (diagnostics[0]?.people ?? 0) >= 10 ? indicatorCount(diagnostics[0]?.facts ?? 0) : null,
+        unqualifiedLessonPeople: indicatorCount(diagnostics[0]?.people ?? 0),
+      },
+      parentActivation:
+        (activationRow?.unqualified ?? 0) > 0
+          ? { newParents: indicatorCount(rawNewParents), activated: null, rate: null }
+          : indicatorActivation(rawNewParents, rawActivated),
       weeklyUsage: platformWide
         ? weeks.map((weekStart) => {
             const row = byWeek.get(weekStart)
@@ -338,7 +413,12 @@ export class DrizzleLearningIndicatorsRepository {
         })),
         starterMap,
       ),
-      questionsAsked: Number([...asked][0]?.questions ?? 0),
+      questionsAsked:
+        Number(asked[0]?.questions ?? 0) === 0
+          ? 0
+          : (asked[0]?.people ?? 0) >= 10
+            ? Number(asked[0]?.questions ?? 0)
+            : null,
       questionTopics: [...topics].map((row) => ({
         groupId: String(row.groupId),
         subject: String(row.subject),

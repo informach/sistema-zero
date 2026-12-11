@@ -70,10 +70,36 @@ describe.skipIf(!accessRightsDatabaseUrl)('as ferramentas por faixa no Postgres'
     sql()`insert into members.learner_band_snapshots (profile_id, band, source, age_band, computed_on)
           values (${profileId}, ${band}, 'age', ${band}, current_date)`
 
+  test('edições concorrentes aceitam uma revisão e registram somente mudanças confirmadas', async () => {
+    const band = 'visionario' as const
+    const actor = randomUUID()
+    try {
+      const initial = await tools.save(band, ['studio'], actor, null)
+      const results = await Promise.allSettled([
+        tools.save(band, ['studio', 'pinta'], actor, initial.revision),
+        tools.save(band, ['studio', 'molda'], actor, initial.revision),
+      ])
+      expect(results.filter((result) => result.status === 'fulfilled')).toHaveLength(1)
+      const rejected = results.find((result) => result.status === 'rejected')
+      expect(rejected?.status === 'rejected' && rejected.reason.code).toBe(
+        'BAND_AUTHORING_CONFLICT',
+      )
+      const history = await tools.history(band)
+      expect(history).toHaveLength(2)
+      expect(history.every((entry) => entry.actorId === actor)).toBe(true)
+      expect((await tools.entries()).find((entry) => entry.band === band)?.revision).toBe(
+        history[0]?.revision,
+      )
+    } finally {
+      await sql()`delete from members.age_band_tool_policy_history where band = ${band}`
+      await sql()`delete from members.age_band_tool_policy where band = ${band}`
+    }
+  })
+
   test('a política: grava, troca e o banco recusa faixa ou ferramenta desconhecida', async () => {
     expect((await tools.policy()).size).toBe(0)
-    await tools.save('faisca', ['studio', 'pinta'], randomUUID())
-    await tools.save('faisca', ['studio', 'pinta', 'pensa'], randomUUID())
+    const initial = await tools.save('faisca', ['studio', 'pinta'], randomUUID(), null)
+    await tools.save('faisca', ['studio', 'pinta', 'pensa'], randomUUID(), initial.revision)
     expect(await tools.policy()).toEqual(new Map([['faisca', ['studio', 'pinta', 'pensa']]]))
     expect(
       await failure(sql()`insert into members.age_band_tool_policy (band, capabilities, updated_by)
@@ -154,11 +180,21 @@ describe.skipIf(!accessRightsDatabaseUrl)('as ferramentas por faixa no Postgres'
     )
 
     // A política editada da faixa vale no lugar do padrão.
-    await tools.save('explorador', ['studio'], randomUUID())
+    await tools.save(
+      'explorador',
+      ['studio'],
+      randomUUID(),
+      (await tools.entries()).find((entry) => entry.band === 'explorador')?.revision ?? null,
+    )
     expect([...(await leitura())].sort()).toEqual(['bridge', 'molda-intermediate', 'studio'])
 
     // Sem retrato, a primeira faixa; a equipe, tudo (mesmo com o Realizador editado).
-    await tools.save('realizador', ['studio'], randomUUID())
+    await tools.save(
+      'realizador',
+      ['studio'],
+      randomUUID(),
+      (await tools.entries()).find((entry) => entry.band === 'realizador')?.revision ?? null,
+    )
     const nova = randomUUID()
     expect(
       [
@@ -278,7 +314,12 @@ describe.skipIf(!accessRightsDatabaseUrl)('as ferramentas por faixa no Postgres'
       connection.db.transaction((tx) =>
         learnerToolCapabilitiesOn(tx, { kind: 'adult_account', accountId: conta }, false),
       )
-    await tools.save('realizador', ['studio'], randomUUID())
+    await tools.save(
+      'realizador',
+      ['studio'],
+      randomUUID(),
+      (await tools.entries()).find((entry) => entry.band === 'realizador')?.revision ?? null,
+    )
     try {
       expect([...(await leitura())]).toEqual(['studio'])
       await sql()`insert into members.adult_journey_grants (user_id, capability, policy_version, granted_at)

@@ -35,6 +35,12 @@ describe.skipIf(!accessRightsDatabaseUrl)('exclusão da criança: as criações 
       values (${randomUUID()},'kids',${profile},${account},${tool},${item},'Obra','pro',${iso},${iso},${iso},1,'r',7)`
     await q`insert into members.private_narrations (id,profile_id,account_id,chars,attempts,status,lease_id,lease_until,created_at)
     values (${randomUUID().replaceAll('-', '')},${profile},${account},10,1,'ready',${randomUUID()},${iso},${iso})`
+    for (const [subject, key] of [
+      ['learner_profile', 'a'],
+      ['adult_account', 'b'],
+    ] as const)
+      await q`insert into members.pedagogical_creation_events(event_key,subject_kind,subject_id,subject_generation,tool,item_id,revision,occurred_at,source,document_version,criteria_version)
+      values (${key.repeat(32) + profile.replaceAll('-', '')},${subject},${profile},${iso},'pensa','quadro',1,${iso},'pensa_board',1,1)`
     return { account, profile }
   }
   const purge = (account: string, profile: string, operationId: string = randomUUID()) =>
@@ -61,6 +67,10 @@ describe.skipIf(!accessRightsDatabaseUrl)('exclusão da criança: as criações 
     const operationId = randomUUID()
     const receipt = await purge(account, profile, operationId)
 
+    expect(receipt.deleted.pedagogical_creation_events).toBe(1)
+    const [event] =
+      await sql()`select subject_kind from members.pedagogical_creation_events where subject_id=${profile}`
+    expect(event?.subject_kind).toBe('adult_account')
     expect(receipt.deleted.creations).toBe(2)
     expect(receipt.deleted.private_narrations).toBe(1)
     expect(receipt.queued.creation_prefixes).toBeGreaterThan(0)

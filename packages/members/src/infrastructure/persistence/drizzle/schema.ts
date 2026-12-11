@@ -1,3 +1,4 @@
+import type { PedagogicalVerifiedContent } from '@sistemazero/core/pedagogical-events'
 import { activityAttemptObjects } from './activity-attempt-objects.schema'
 import {
   activityDemoPrivateObjects,
@@ -790,6 +791,19 @@ export const ageBandToolPolicy = members.table(
       sql`jsonb_typeof(${t.capabilities}) = 'array' and ${t.capabilities} <@ to_jsonb(array[${sqlList(TOOL_CAPABILITIES)}]::text[])`,
     ),
   ],
+)
+
+/** Immutable snapshots of accepted editorial tool-policy changes. */
+export const ageBandToolPolicyHistory = members.table(
+  'age_band_tool_policy_history',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    band: text('band').$type<AgeBand>().notNull(),
+    capabilities: jsonb('capabilities').$type<ToolCapability[]>().notNull(),
+    updatedBy: uuid('updated_by').notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [index('age_band_tool_policy_history_band_at_idx').on(t.band, t.updatedAt)],
 )
 
 /**
@@ -3024,6 +3038,90 @@ export const learningConversations = members.table(
   ],
 )
 
+export const pedagogicalCreationEvents = members.table(
+  'pedagogical_creation_events',
+  {
+    eventKey: varchar('event_key', { length: 64 }).primaryKey(),
+    subjectKind: text('subject_kind').$type<'adult_account' | 'learner_profile'>().notNull(),
+    subjectId: uuid('subject_id').notNull(),
+    subjectGeneration: timestamp('subject_generation', {
+      withTimezone: true,
+      precision: 6,
+      mode: 'string',
+    }).notNull(),
+    creatorAccountSnapshotId: uuid('creator_account_snapshot_id'),
+    tool: text('tool').$type<'pensa' | 'molda' | 'studio' | 'pinta'>().notNull(),
+    itemId: varchar('item_id', { length: 64 }).notNull(),
+    revision: integer('revision').notNull(),
+    occurredAt: timestamp('occurred_at', { withTimezone: true }).notNull(),
+    recordedAt: timestamp('recorded_at', { withTimezone: true }).notNull().defaultNow(),
+    source: text('source').$type<'native_commit' | 'pensa_board' | 'pensa_backfill'>().notNull(),
+    sessionKey: varchar('session_key', { length: 64 }),
+    effectiveBand: text('effective_band').$type<import('@sistemazero/core/age-bands').AgeBand>(),
+    chronologicalBand:
+      text('chronological_band').$type<import('@sistemazero/core/age-bands').AgeBand>(),
+    bandSnapshotAt: timestamp('band_snapshot_at', { withTimezone: true }),
+    guideEdition: text('guide_edition'),
+    presentationVersion: integer('presentation_version'),
+    documentVersion: integer('document_version').notNull(),
+    policyRevision: text('policy_revision'),
+    documentSha256: varchar('document_sha256', { length: 64 }),
+    extensionVersions:
+      jsonb('extension_versions').$type<readonly { id: string; version: string }[]>(),
+    semanticSha256: varchar('semantic_sha256', { length: 64 }),
+    hasContent: boolean('has_content'),
+    contentChanged: boolean('content_changed'),
+    firstProjectSave: boolean('first_project_save'),
+    serverRevision: text('server_revision'),
+    criteriaVersion: integer('criteria_version').notNull(),
+  },
+  (t) => [
+    index('pedagogical_creation_events_subject_idx').on(
+      t.subjectKind,
+      t.subjectId,
+      t.subjectGeneration,
+      t.tool,
+      t.itemId,
+    ),
+    index('pedagogical_creation_events_period_idx').on(t.occurredAt, t.tool, t.effectiveBand),
+    check(
+      'pedagogical_creation_events_revision_check',
+      sql`${t.revision} >= 1 and ${t.documentVersion} >= 1 and ${t.criteriaVersion} >= 1`,
+    ),
+    check(
+      'pedagogical_creation_events_subject_check',
+      sql`${t.subjectKind} in ('adult_account','learner_profile')`,
+    ),
+    check(
+      'pedagogical_creation_events_bands_check',
+      sql`(${t.effectiveBand} is null or ${t.effectiveBand} in (${sqlList(AGE_BANDS)})) and (${t.chronologicalBand} is null or ${t.chronologicalBand} in (${sqlList(AGE_BANDS)}))`,
+    ),
+    check(
+      'pedagogical_creation_events_tool_check',
+      sql`${t.tool} in ('pensa','molda','studio','pinta')`,
+    ),
+  ],
+)
+
+export const pedagogicalObservations = members.table(
+  'pedagogical_observations',
+  {
+    id: uuid().notNull(),
+    revision: integer().notNull(),
+    conversationId: uuid()
+      .notNull()
+      .references(() => learningConversations.id, { onDelete: 'cascade' }),
+    record: jsonb()
+      .$type<import('@sistemazero/core/pedagogical-observations').PedagogicalObservationRevision>()
+      .notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.id, t.revision] }),
+    index('pedagogical_observations_conversation_idx').on(t.conversationId),
+    check('pedagogical_observations_revision_check', sql`${t.revision} >= 1`),
+  ],
+)
+
 export const learningConversationMessages = members.table(
   'learning_conversation_messages',
   {
@@ -4095,6 +4193,9 @@ function creationFields() {
     pendingUnit: uuid('pending_unit'),
     pendingBinding: jsonb('pending_binding').$type<PintaCausalBinding>(),
     pendingAttestation: jsonb('pending_attestation').$type<PintaCausalAttestation>(),
+    pendingPedagogicalContent: jsonb(
+      'pending_pedagogical_content',
+    ).$type<PedagogicalVerifiedContent>(),
     backfillTicket: jsonb('backfill_ticket').$type<{
       binding: PintaCausalBackfillBinding
       storageRef: string
@@ -7845,6 +7946,8 @@ export const schema = {
   teacherThreads,
   teacherMessages,
   learningConversations,
+  pedagogicalObservations,
+  pedagogicalCreationEvents,
   learningConversationMessages,
   learningConversationStaffReads,
   conversationHistoryPlans,

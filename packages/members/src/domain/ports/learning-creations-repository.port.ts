@@ -40,6 +40,7 @@ export type LearningCreationUpload = Omit<
   Item
 export type LearningCreationCommit = Item & {
   revision: number
+  pedagogicalContent?: import('@sistemazero/core/pedagogical-events').PedagogicalVerifiedContent
   numberedProof?: NumberedCreationProof
   limits: CreationUploadInput['limits']
   uploadedParts?: readonly string[]

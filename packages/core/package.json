@@ -7,6 +7,12 @@
   "module": "src/index.ts",
   "exports": {
     "./kids-platform": "./src/kids-platform/index.ts",
+    "./pedagogical-events": "./src/pedagogical-events/index.ts",
+    "./pedagogical-observations": "./src/pedagogical-observations/index.ts",
+    "./pedagogical-planning": "./src/pedagogical-planning/index.ts",
+    "./pedagogical-guide/observation": "./src/pedagogical-guide/observation.ts",
+    "./pedagogical-guide/planning": "./src/pedagogical-guide/planning.ts",
+    "./pedagogical-guide": "./src/pedagogical-guide/index.ts",
     "./age-bands": "./src/age-bands/index.ts",
     "./age-bands/vocabulary": "./src/age-bands/vocabulary.ts",
     "./learning-difficulty": "./src/learning-difficulty/index.ts",
@@ -185,7 +191,9 @@
     "./multiplayer/invitation": "./src/multiplayer/invitation.ts",
     "./creations/content-fingerprint": "./src/creations/content-fingerprint.ts",
     "./http/await-with-signal": "./src/http/await-with-signal.ts",
-    "./security/sha256": "./src/security/sha256.ts"
+    "./security/sha256": "./src/security/sha256.ts",
+    "./pedagogical-indicators": "./src/pedagogical-indicators/index.ts",
+    "./pedagogical-guide/indicator-references": "./src/pedagogical-guide/indicator-references.ts"
   },
   "scripts": {
     "gen:activity-manifests": "bun ../../docs/aulas-interativas/manifestos-bibliotecas/generate.ts",

@@ -1,5 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 import { ForbiddenError } from '@sistemazero/core/http'
+import { guideReferenceCatalog } from '@sistemazero/core/pedagogical-guide/planning'
+import { draftGuidePlanning } from '@sistemazero/core/pedagogical-planning'
+import { observationFixture } from '../../../core/tests/fixtures/pedagogical-observation'
 import { InstitutionSchoolActivitiesService } from '../../src/application/institution-school-activities.service'
 import { UpstreamUnavailableError } from '../../src/domain/invitation'
 import {
@@ -106,6 +109,121 @@ function montar() {
 
 const jornada = { kind: 'jornada_aula', lessonId: AULA }
 const biblioteca = { kind: 'biblioteca_atividade', activityId: ATIVIDADE }
+
+test('indicadores e catálogo pedagógico são restritos à turma autorizada de agora', async () => {
+  const { service, quinto } = montar(),
+    filters = { from: '2026-12-11', to: '2027-03-09' }
+  const report = await service.pedagogicalIndicators(A, quinto, filters, paula)
+  expect(report.scope).toBe('class')
+  expect(report.stock).toBeNull()
+  expect(report.groups.some((g) => g.id === 'usage')).toBe(false)
+  expect(
+    await falha(() => service.pedagogicalIndicators(A, quinto, filters, marcos)),
+  ).toBeInstanceOf(SchoolNotFoundError)
+  expect(
+    await falha(() => service.pedagogicalIndicatorContents(A, quinto, {}, marcos)),
+  ).toBeInstanceOf(SchoolNotFoundError)
+  expect(
+    await falha(() =>
+      service.pedagogicalIndicators(A, quinto, { ...filters, profileId: perfil(1) }, paula),
+    ),
+  ).toBeInstanceOf(SchoolInvalidError)
+  expect(
+    await falha(() =>
+      service.pedagogicalIndicators(A, quinto, { from: '2026-02-30', to: '2027-03-09' }, paula),
+    ),
+  ).toBeInstanceOf(SchoolInvalidError)
+  expect((await service.pedagogicalIndicatorContents(A, quinto, {}, paula)).items).toEqual([])
+})
+
+test('observações assinadas: repetição, correção e outro aluno não misturam registros', async () => {
+  const { service, quinto, ana, bia } = montar()
+  const created = await service.create(A, { classId: quinto, content: jornada, open: true }, paula)
+  const id = created.activity.id,
+    command = {
+      id: crypto.randomUUID(),
+      expectedRevision: 0,
+      observation: observationFixture(),
+      correctionReason: '',
+    }
+  const first = await service.savePedagogicalObservation(A, id, ana, command, paula)
+  expect(first.history[0]).toMatchObject({ createdBy: PAULA, revision: 1, planningRevision: 0 })
+  expect(
+    (await service.savePedagogicalObservation(A, id, ana, command, paula)).history,
+  ).toHaveLength(1)
+  expect((await service.pedagogicalObservations(A, id, bia, paula)).history).toHaveLength(0)
+  await expect(service.pedagogicalObservations(A, id, ana, marcos)).rejects.toBeInstanceOf(
+    SchoolNotFoundError,
+  )
+  const correction = {
+    ...command,
+    expectedRevision: 1,
+    correctionReason: 'Ajustei o apoio registrado durante a tarefa.',
+    observation: {
+      ...command.observation,
+      supports: 'Leitura compartilhada; o aluno decidiu sozinho.',
+    },
+  }
+  const revised = await service.savePedagogicalObservation(A, id, ana, correction, paula)
+  expect(revised.history.map((r) => r.revision)).toEqual([2, 1])
+  expect(revised.history[1]?.observation.supports).toBe(command.observation.supports)
+  await expect(
+    service.savePedagogicalObservation(
+      A,
+      id,
+      ana,
+      {
+        ...correction,
+        observation: {
+          ...correction.observation,
+          action: 'Outra correção sem reler a versão atual.',
+        },
+      },
+      paula,
+    ),
+  ).rejects.toBeInstanceOf(SchoolConflictError)
+  expect(JSON.stringify(await service.get(A, id, paula))).not.toContain('Próximo passo')
+})
+
+test('planejamento privado: autoria, histórico, conflito e escopo da turma', async () => {
+  const { service, quinto } = montar()
+  const plan = draftGuidePlanning(guideReferenceCatalog('construtor'))
+  const created = await service.create(
+    A,
+    { classId: quinto, content: jornada, pedagogicalPlan: plan },
+    paula,
+  )
+  expect(JSON.stringify(created)).not.toContain('sourceSha256')
+  const id = created.activity.id
+  const first = await service.pedagogicalPlan(A, id, paula)
+  expect(first.history[0]).toMatchObject({ revision: 1, createdBy: PAULA, instructionVersion: 0 })
+  await expect(service.pedagogicalPlan(A, id, marcos)).rejects.toBeInstanceOf(SchoolNotFoundError)
+  await expect(
+    service.savePedagogicalPlan(A, id, { plan, expectedRevision: 0 }, paula),
+  ).rejects.toBeInstanceOf(SchoolConflictError)
+  const second = await service.savePedagogicalPlan(
+    A,
+    id,
+    {
+      plan: { ...plan, observableAction: 'Decide e explica seu próximo passo.' },
+      expectedRevision: 1,
+    },
+    paula,
+  )
+  expect(second.history.map((r) => r.revision)).toEqual([2, 1])
+  expect(second.history[1]?.plan.observableAction).toBe('')
+  await expect(
+    service.savePedagogicalPlan(
+      A,
+      id,
+      { plan: { ...plan, objectiveRefs: ['2026-12-06:p1'] }, expectedRevision: 2 },
+      paula,
+    ),
+  ).rejects.toBeInstanceOf(SchoolInvalidError)
+  const publicView = await service.get(A, id, paula)
+  expect(publicView.instructions).toHaveLength(0)
+  expect(JSON.stringify(publicView)).not.toContain('sourceSha256')
+})
 
 describe('a atividade da escola (E4)', () => {
   test('a professora cria o rascunho e atribui: cada aluno ativo recebe a revisão de agora e a versão da instrução', async () => {

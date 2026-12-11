@@ -1,3 +1,4 @@
+import type { PedagogicalVerifiedContent } from '@sistemazero/core/pedagogical-events'
 import 'server-only'
 import {
   PintaCausalArchiveItemSchema,
@@ -216,7 +217,11 @@ export interface PintaCausalDoor {
     | {
         actor: PintaCausalActor
         readOnly: boolean
-        call(path: string, payload: unknown): Promise<GatewayResponse>
+        call(
+          path: string,
+          payload: unknown,
+          pedagogicalContent?: PedagogicalVerifiedContent,
+        ): Promise<GatewayResponse>
         storage: Storage
       }
   >
@@ -225,7 +230,12 @@ export interface PintaCausalDoor {
 type CausalIo = {
   actor: PintaCausalActor
   readOnly: boolean
-  internal(actor: PintaCausalActor, path: string, payload: unknown): Promise<unknown>
+  internal(
+    actor: PintaCausalActor,
+    path: string,
+    payload: unknown,
+    pedagogicalContent?: PedagogicalVerifiedContent,
+  ): Promise<unknown>
   storage: Storage
 }
 
@@ -276,7 +286,7 @@ export function createPintaCausalRoutes({
       return await operation({
         actor: auth.actor,
         readOnly: auth.readOnly,
-        internal: (_actor, path, payload) => internal(auth.call, path, payload),
+        internal: (_actor, path, payload, facts) => internal(auth.call, path, payload, facts),
         storage: auth.storage,
       })
     } catch (failure) {
@@ -287,11 +297,16 @@ export function createPintaCausalRoutes({
   }
 
   async function internal(
-    call: (path: string, payload: unknown) => Promise<GatewayResponse>,
+    call: (
+      path: string,
+      payload: unknown,
+      facts?: PedagogicalVerifiedContent,
+    ) => Promise<GatewayResponse>,
     path: string,
     payload: unknown,
+    facts?: PedagogicalVerifiedContent,
   ): Promise<unknown> {
-    const response = await call(path, payload)
+    const response = await call(path, payload, facts)
     if (response.status < 200 || response.status >= 300) {
       const body = UpstreamErrorBody.safeParse(response.body)
       throw new UpstreamFailure(
@@ -510,14 +525,23 @@ export function createPintaCausalRoutes({
             if (plan.binding.opId !== opId || plan.binding.itemId !== itemId) return wrongReply()
             return plan
           }
+          let facts: PedagogicalVerifiedContent | undefined
           const receipt = await attestPintaMember(
             storage,
             actor,
             await load(params.itemId),
             load,
             req.signal,
+            (content) => {
+              facts = content
+            },
           )
-          await internal(actor, 'units/attest', checked(PintaCausalAttestationSchema, receipt))
+          await internal(
+            actor,
+            'units/attest',
+            checked(PintaCausalAttestationSchema, receipt),
+            facts,
+          )
           return reply({ verified: true })
         }),
     },

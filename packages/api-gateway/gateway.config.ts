@@ -4668,6 +4668,17 @@ const config: GatewayConfigInput = {
     // rotas exatas separadas (mesmo padrão da autoria de cursos). Não colidem
     // com `/members/admin/members*` nem com `/members/admin/courses/*`.
     {
+      id: 'members-admin-pedagogical-observation-write',
+      methods: ['POST'],
+      pathPattern: '/members/admin/teacher-threads/:id/pedagogical-observations',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      maxBodyBytes: 64 * 1024,
+      rateLimit: { max: 60, windowMs: 60000, by: 'principal' },
+    },
+    {
       id: 'members-admin-teacher-threads-read',
       methods: ['GET'],
       pathPattern: '/members/admin/teacher-threads/*',

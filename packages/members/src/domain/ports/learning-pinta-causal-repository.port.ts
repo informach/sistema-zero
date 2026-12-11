@@ -13,6 +13,7 @@ import type {
   PintaCausalSnapshotPage,
   PintaCausalStatus,
 } from '@sistemazero/core/creations/pinta-causal'
+import type { PedagogicalVerifiedContent } from '@sistemazero/core/pedagogical-events'
 import type { LearningCreationContext } from '../creations/learning-creation-context'
 
 export interface LearningPintaStoredItem {
@@ -88,6 +89,7 @@ export interface LearningPintaCausalRepository {
   attest(
     context: LearningCreationContext,
     input: PintaCausalAttestation,
+    pedagogicalContent?: PedagogicalVerifiedContent,
   ): Promise<{ verified: boolean }>
   abort(
     context: LearningCreationContext,

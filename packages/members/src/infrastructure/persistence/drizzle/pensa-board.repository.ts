@@ -1,4 +1,5 @@
 import { InvalidStateTransitionError, ValidationError } from '@sistemazero/core/errors'
+import { pensaHasContent } from '@sistemazero/core/pedagogical-events'
 import {
   PensaBoardDocumentSchema,
   type PensaBoardSave,
@@ -7,12 +8,15 @@ import {
   type PensaOpenQuestion,
   pensaOpenQuestions,
 } from '@sistemazero/core/pensa'
+import { sha256Hex } from '@sistemazero/core/security'
 import { and, desc, eq, isNull, sql } from 'drizzle-orm'
 import type { LearningCreationContext } from '../../../domain/creations/learning-creation-context'
 import { PensaProjectError } from '../../../domain/pensa/project.errors'
 import type { PensaBoardRepository } from '../../../domain/ports/pensa-board-repository.port'
+import { canonicalJson } from '../../../domain/shared/stable-json'
 import type { Database } from './db'
 import { withLearningStorageRead, withLearningStorageWrite } from './learning-storage-context'
+import { recordPedagogicalCreationEvent } from './pedagogical-creation-events'
 import { pensaBoards, pensaBoardVersions } from './schema'
 
 function scope(context: LearningCreationContext) {
@@ -273,6 +277,27 @@ export class DrizzlePensaBoardRepository implements PensaBoardRepository {
           sql`delete from ${pensaBoardVersions} where board_id=${id}::uuid and revision <= ${revision - 20}`,
         )
         context.assertCurrent()
+        const hash = sha256Hex(canonicalJson(input.document))
+        await recordPedagogicalCreationEvent(
+          tx,
+          context,
+          {
+            tool: 'pensa',
+            itemId: id,
+            revision,
+            at,
+            documentVersion: input.document.version,
+            source: 'pensa_board',
+            firstProjectSave: first,
+            content: {
+              version: 1,
+              jsonSha256: hash,
+              semanticSha256: hash,
+              hasContent: pensaHasContent(input.document),
+            },
+          },
+          budget,
+        )
         return { board: view(saved), conflict: false }
       },
     )

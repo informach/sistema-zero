@@ -186,6 +186,7 @@ const MORE_DELETE_STEPS: { key: string; where: (p: string) => SQL }[] = [
   { key: 'entitlements', where: byUser },
   { key: 'teacher_broadcast_recipients', where: byProfile },
   { key: 'system_team_broadcast_recipients', where: byProfile },
+  { key: 'pedagogical_creation_events', where: bySubject },
   { key: 'learning_conversations', where: bySubject },
   { key: 'zappy_conversations', where: byUser },
   { key: 'kids_journey_earned', where: byUser },

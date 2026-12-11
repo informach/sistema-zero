@@ -1,9 +1,12 @@
 'use client'
 
+import { AGE_BAND_DEFINITIONS, AGE_BANDS, type AgeBand } from '@sistemazero/core/age-bands'
 import {
   SCHOOL_ACTIVITY_INSTRUCTION_MAX,
   type SchoolClassStudentView,
 } from '@sistemazero/core/institutions'
+import { type GuidePlanning, GuidePlanningSchema } from '@sistemazero/core/pedagogical-planning'
+import { PedagogicalPlanningEditor } from '@sistemazero/ui/pedagogical-planning'
 import { useRouter } from 'next/navigation'
 import { type ReactNode, useMemo, useRef, useState } from 'react'
 import { escolaFetch, resultMessage } from '@/lib/escola-api'
@@ -65,6 +68,8 @@ export function AtribuirForm(props: AtribuirFormProps) {
   const request = useRef<{ key: string; id: string } | null>(null)
   const [audience, setAudience] = useState<'turma' | 'alunos'>(props.initialAudience ?? 'turma')
   const [picked, setPicked] = useState<string[]>([])
+  const [planningBand, setPlanningBand] = useState<AgeBand | ''>('')
+  const [pedagogicalPlan, setPedagogicalPlan] = useState<GuidePlanning>()
   const [instruction, setInstruction] = useState('')
   const [dueOn, setDueOn] = useState('')
   const [atHome, setAtHome] = useState(true)
@@ -99,8 +104,21 @@ export function AtribuirForm(props: AtribuirFormProps) {
       return setError('Escolha pelo menos um aluno da lista.')
     setLoading(open ? 'atribuir' : 'rascunho')
     setError(null)
+    if (
+      pedagogicalPlan &&
+      (!GuidePlanningSchema.safeParse(pedagogicalPlan).success ||
+        pedagogicalPlan.ageBand !== planningBand)
+    ) {
+      setLoading(null)
+      setError('Revise o planejamento e a faixa de referência antes de salvar.')
+      return
+    }
     const key = JSON.stringify([
       props.classId,
+      instruction,
+      dueOn,
+      atHome,
+      pedagogicalPlan,
       audience,
       audience === 'alunos' ? [...picked].sort() : [],
       props.content.kind,
@@ -116,6 +134,7 @@ export function AtribuirForm(props: AtribuirFormProps) {
     const result = await escolaFetch<{ activity?: { id?: string } }>('/api/escola/atividades', {
       body: {
         requestId,
+        ...(pedagogicalPlan ? { pedagogicalPlan } : {}),
         classId: props.classId,
         content,
         instruction: instruction.trim() ? instruction : null,
@@ -225,6 +244,40 @@ export function AtribuirForm(props: AtribuirFormProps) {
                 ))}
               </fieldset>
             )
+          ) : null}
+        </section>
+        <section className="escola-card" aria-labelledby="p5-planejamento">
+          <h2 className="escola-cap" id="p5-planejamento">
+            Planejamento pelo guia
+          </h2>
+          <p className="escola-sm escola-sub">
+            Opcional. Contextualize a tarefa e os apoios; isso não altera a faixa da turma.
+          </p>
+          <label className="escola-field" htmlFor="p5-faixa">
+            Faixa de referência
+            <select
+              id="p5-faixa"
+              className="escola-input"
+              value={planningBand}
+              disabled={loading !== null}
+              onChange={(event) => setPlanningBand(event.target.value as AgeBand | '')}
+            >
+              <option value="">Escolha uma faixa</option>
+              {AGE_BANDS.map((b) => (
+                <option key={b} value={b}>
+                  {AGE_BAND_DEFINITIONS[b].defaultName}
+                </option>
+              ))}
+            </select>
+          </label>
+          {planningBand ? (
+            <PedagogicalPlanningEditor
+              band={planningBand}
+              value={pedagogicalPlan}
+              onChange={setPedagogicalPlan}
+              disabled={loading !== null}
+              appearance="school"
+            />
           ) : null}
         </section>
         <section className="escola-card" aria-labelledby="p5-como">

@@ -9,10 +9,12 @@ import {
   type PedagogicalClassification,
   PedagogicalClassificationSchema,
 } from '@sistemazero/core/learning-difficulty'
+import type { GuidePlanning } from '@sistemazero/core/pedagogical-planning'
 import { Badge } from '@sistemazero/ui/badge'
 import { Button } from '@sistemazero/ui/button'
 import { Input } from '@sistemazero/ui/input'
 import { Field } from '@sistemazero/ui/label'
+import { PedagogicalPlanningEditor } from '@sistemazero/ui/pedagogical-planning'
 import { Select } from '@sistemazero/ui/select'
 import { Textarea } from '@sistemazero/ui/textarea'
 import { useId, useState } from 'react'
@@ -27,6 +29,7 @@ type ClassificationForm = {
   rationale: string
   prerequisites: string
   supports: string
+  guidePlanning?: GuidePlanning
 }
 
 const lines = (value: string) =>
@@ -46,6 +49,7 @@ function formOf(value?: PedagogicalClassification): ClassificationForm {
     rationale: value?.rationale ?? '',
     prerequisites: value?.prerequisites.join('\n') ?? '',
     supports: value?.supports.join('\n') ?? '',
+    ...(value?.guidePlanning ? { guidePlanning: value.guidePlanning } : {}),
   }
 }
 
@@ -99,11 +103,17 @@ export function PedagogicalClassificationsEditor({
       prerequisites: lines(form.prerequisites),
       supports: lines(form.supports),
       rubricVersion: 1,
+      ...(form.guidePlanning ? { guidePlanning: form.guidePlanning } : {}),
     })
     if (!parsed.success) {
       setError(
-        'Escolha a faixa e a dificuldade, escreva o tema e complete o objetivo e a justificativa com pelo menos 10 caracteres. Confira também os limites dos campos e a ordem do intervalo.',
+        parsed.error.issues.find((issue) => issue.code === 'custom')?.message ??
+          'Escolha a faixa e a dificuldade, escreva o tema e complete o objetivo e a justificativa com pelo menos 10 caracteres. Confira também os limites dos campos e a ordem do intervalo.',
       )
+      return
+    }
+    if (parsed.data.guidePlanning && parsed.data.guidePlanning.ageBand !== parsed.data.ageBand) {
+      setError('Reveja os vínculos do guia para a faixa escolhida.')
       return
     }
     const classification = parsed.data
@@ -159,6 +169,11 @@ export function PedagogicalClassificationsEditor({
                 </Badge>
               </div>
               <p className="text-sm">{item.objective}</p>
+              <p className="text-sm text-muted-foreground">
+                {item.guidePlanning?.status === 'reviewed'
+                  ? `Planejamento pelo guia revisado · edição ${item.guidePlanning.guideEdition}`
+                  : 'Planejamento pelo guia · a revisar'}
+              </p>
               <p className="text-sm text-muted-foreground">{item.rationale}</p>
               <div className="flex flex-wrap gap-2">
                 <Button
@@ -319,6 +334,18 @@ export function PedagogicalClassificationsEditor({
               <option value="reviewed">Revisada editorialmente</option>
             </Select>
           </Field>
+          {editing.form.ageBand ? (
+            <PedagogicalPlanningEditor
+              band={editing.form.ageBand}
+              value={editing.form.guidePlanning}
+              disabled={disabled}
+              onChange={(guidePlanning) => set({ guidePlanning })}
+            />
+          ) : (
+            <p className="text-sm text-muted-foreground">
+              Escolha a faixa para planejar com o guia.
+            </p>
+          )}
           <p className="text-sm text-muted-foreground">
             A revisão editorial confirma a classificação do conteúdo. Ela não declara validação com
             estudantes nem domínio de quem fez a atividade.

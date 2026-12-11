@@ -1619,7 +1619,7 @@ describe('Instituições no gateway', () => {
         'POST',
         `${espaco}/activities`,
         'institutions-space-school-activity-create',
-        16 * 1024,
+        64 * 1024,
         20_000,
         20,
       ],

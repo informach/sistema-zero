@@ -18,6 +18,7 @@ import {
   NumberedCreationTicketSchema,
 } from '@sistemazero/core/creations/numbered-intent'
 import { readVerifiedCreationGzip, UnverifiedGzipContent } from '@sistemazero/core/http/gzip-file'
+import type { PedagogicalVerifiedContent } from '@sistemazero/core/pedagogical-events'
 import { assetFromJson, assetToJson, MOLDA_LIMITS } from '@sistemazero/molda/assets'
 import { readSceneDocument, sceneToJson } from '@sistemazero/molda/scene-document'
 import {
@@ -28,6 +29,7 @@ import {
 import { z } from 'zod'
 import type { SessionUser } from '../lib/types'
 import { captureFreeToolAccessRead } from './free-tool-access-read'
+import { verifiedPedagogicalContent } from './pedagogical-content-facts'
 import {
   type r2GetObjectUgc,
   type r2PresignPutUgc,
@@ -346,7 +348,7 @@ async function documentMatches(text: string, ticket: NumberedCreationTicket) {
       new Date(document.asset.updatedAt).toISOString() !== ticket.metadata.itemUpdatedAt
     )
       invalid()
-    return
+    return verifiedPedagogicalContent('pinta', document.asset, text, document.authorial)
   }
   const raw: unknown = JSON.parse(text)
   if (ticket.metadata.formatVersion === 1) {
@@ -360,6 +362,7 @@ async function documentMatches(text: string, ticket: NumberedCreationTicket) {
       new Date(asset.updatedAt).toISOString() !== ticket.metadata.itemUpdatedAt
     )
       invalid()
+    return verifiedPedagogicalContent('molda', asset, text, assetToJson(asset))
   } else {
     const read = readSceneDocument(raw)
     if (read.status !== 'valid') invalid()
@@ -372,11 +375,13 @@ async function documentMatches(text: string, ticket: NumberedCreationTicket) {
       new Date(document.updatedAt).toISOString() !== ticket.metadata.itemUpdatedAt
     )
       invalid()
+    return verifiedPedagogicalContent('molda', document, text, sceneToJson(document))
   }
 }
 /** Só lê os bytes do endereço aceito. O chamador confirma depois com nova fonte Auth atual. */
 export async function verifyNativeNumberedUpload(input: {
   intent: CapturedNativeNumberedCreation
+  onVerifiedContent?: (content: PedagogicalVerifiedContent) => void
   open: typeof r2GetObjectUgc
   signal: AbortSignal
 }): Promise<NumberedCreationProof> {
@@ -410,7 +415,8 @@ export async function verifyNativeNumberedUpload(input: {
     )
     input.intent.assertIntentCurrent()
     try {
-      await documentMatches(verified.text, ticket)
+      const content = await documentMatches(verified.text, ticket)
+      input.onVerifiedContent?.(content)
     } catch {
       signal.throwIfAborted()
       throw new NativeNumberedFileInvalidError()

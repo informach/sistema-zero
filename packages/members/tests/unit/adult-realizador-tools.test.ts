@@ -14,7 +14,20 @@ function setup(granted: Record<string, CreatorCapability[]> = {}) {
   const policy = new Map<AgeBand, CreatorCapability[]>()
   const asked: string[] = []
   const service = new ToolAccessService({
-    policy: { policy: async () => new Map(policy), save: async () => {} },
+    policy: {
+      policy: async () => new Map(policy),
+      entries: async () =>
+        [...policy].map(([band, capabilities]) => ({
+          band,
+          capabilities,
+          revision: '2026-12-11T00:00:00.000000Z',
+        })),
+      history: async () => [],
+      save: async (band, capabilities) => {
+        policy.set(band, [...capabilities])
+        return { capabilities, revision: '2026-12-11T00:00:00.000001Z' }
+      },
+    },
     learners: {
       retained: async () => [],
       retain: async () => {},
