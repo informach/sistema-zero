@@ -18,4 +18,6 @@ EXPOSE 3019
 # Roda como usuário sem privilégios (a imagem oven/bun já provê o usuário `bun`).
 USER bun
 
-CMD ["bun", "run", "--filter", "@sistemazero/multiplayer", "start"]
+# O Bun é o processo principal: o SIGTERM do Railway chega ao servidor, que drena as salas
+# (`app.drained`). Por `bun run --filter … start` o sinal não chegava (medido no staging em 11/12).
+CMD ["bun", "packages/multiplayer/src/index.ts"]
