@@ -16,7 +16,7 @@
   },
   "deploy": {
     "preDeployCommand": ["bun run --filter @sistemazero/marketing db:migrate"],
-    "startCommand": "bun run --filter @sistemazero/marketing start",
+    "startCommand": "bun packages/marketing/src/index.ts",
     "healthcheckPath": "/readyz",
     "restartPolicyMaxRetries": 3
   }

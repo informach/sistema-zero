@@ -15,7 +15,7 @@
   },
   "deploy": {
     "preDeployCommand": ["bun run --filter @sistemazero/helpdesk db:migrate"],
-    "startCommand": "bun run --filter @sistemazero/helpdesk start",
+    "startCommand": "bun packages/helpdesk/src/index.ts",
     "healthcheckPath": "/readyz",
     "restartPolicyMaxRetries": 3
   }

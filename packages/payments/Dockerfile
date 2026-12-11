@@ -25,4 +25,4 @@ COPY --from=dependencies /app/packages/payments/src ./packages/payments/src
 COPY --from=dependencies /app/packages/payments/scripts ./packages/payments/scripts
 EXPOSE 3001
 USER bun
-CMD ["bun", "run", "--filter", "@sistemazero/payments", "start"]
+CMD ["bun", "packages/payments/src/index.ts"]

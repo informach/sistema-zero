@@ -725,6 +725,9 @@ jobs:
       - name: Instalar dependências (lockfile congelado)
         run: bun install --frozen-lockfile
 
+      - name: Conferir SIGTERM dos serviços nos runtimes implantados
+        run: node scripts/qa/service-signal.mjs
+
       - name: Auditar dependências da imagem do Studio Pro
         working-directory: packages/studio-runtime
         run: bun run audit:image

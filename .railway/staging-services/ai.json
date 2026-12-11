@@ -14,7 +14,7 @@
   },
   "deploy": {
     "preDeployCommand": ["bun run --filter @sistemazero/ai db:migrate"],
-    "startCommand": "bun run --filter @sistemazero/ai start",
+    "startCommand": "bun packages/ai/src/index.ts",
     "healthcheckPath": "/readyz",
     "restartPolicyMaxRetries": 3
   }

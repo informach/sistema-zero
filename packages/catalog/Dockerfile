@@ -25,4 +25,4 @@ COPY --from=dependencies /app/packages/catalog/src ./packages/catalog/src
 COPY --from=dependencies /app/packages/catalog/scripts ./packages/catalog/scripts
 EXPOSE 3003
 USER bun
-CMD ["bun", "run", "--filter", "@sistemazero/catalog", "start"]
+CMD ["bun", "packages/catalog/src/index.ts"]

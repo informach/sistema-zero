@@ -12,6 +12,7 @@
     "Conferir declarações portáteis da conversão Pro",
     "Conferir bootstrap portátil do Multiplayer",
     "Verificar barreira de manutenção",
+    "Conferir SIGTERM dos serviços nos runtimes implantados",
     "Auditar dependências da imagem do Studio Pro",
     "Construir imagem do Studio Pro",
     "Verificar imagem e objetivos dos kits no sandbox sem rede",

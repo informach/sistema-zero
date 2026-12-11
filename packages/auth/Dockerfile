@@ -28,9 +28,9 @@ COPY packages/auth/scripts/migrate.ts packages/auth/scripts/migration-operations
 COPY packages/core/package.json packages/core/tsconfig.json ./packages/core/
 COPY packages/core/src ./packages/core/src
 # O controlador de releases pode iniciar a mesma imagem em manutenção, sem
-# importar o Auth nem iniciar seus jobs. O CMD normal permanece inalterado.
+# importar o Auth nem iniciar seus jobs. O CMD normal inicia o servidor diretamente.
 COPY scripts/release/start.mjs ./scripts/release/start.mjs
 
 EXPOSE 3002
 USER bun
-CMD ["bun", "run", "--filter", "@sistemazero/auth", "start"]
+CMD ["bun", "packages/auth/src/index.ts"]

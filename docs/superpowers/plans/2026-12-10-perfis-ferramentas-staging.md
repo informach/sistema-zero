@@ -63,3 +63,34 @@ Passaram 11 provas dirigidas: três apresentações (Faísca, Construtor e Inven
 repetida do helper) e quatro percursos em desktop/toque (mapa rolado, autoria profissional,
 espalhamento de objetos e recursos privados). Biome e diff-check dos quatro arquivos passaram.
 A publicação continua condicionada a uma nova execução completa de CI da composição corrigida.
+
+## Atualização integrada e revisão do texto dos quadros
+
+A composição `3b5a202ba0` preserva as correções concorrentes da Família e a correção da
+releitura do tíquete nativo do Estúdio (`274eba84b2`/`4e5d7d2bf5`). Esta deriva o escopo do
+`storageViewer` autorizado, incluindo proveniência institucional. A reprodução independente
+confirmou a mesma causa; a variante redundante do PR #344 foi fechada sem integração.
+No código integrado passaram oito testes SQL com 50 asserções e 58 testes focados com
+624 asserções: 28 apresentações, apoios, política da equipe, essenciais e origens das concessões.
+
+Na conferência autenticada Faísca, Pensa, Molda e Pinta guardaram criações privadas novas
+e as reabriram. Pensa e Pinta conservaram exportações nativas integrais idênticas; Molda
+conservou peças, posição e cor. O projeto novo do Estúdio foi exportado para segurança;
+a validação de sua confirmação na conta aguarda a publicação da correção acima.
+Nenhum trabalho anterior foi alterado. A autorização do segundo aparelho exige confirmação
+renovada do responsável no fluxo normal da Família; não se alteram controles ou flags.
+
+A revisão visual encontrou texto escapando do cartão do Pensa: a quebra por 22 caracteres
+ignorava as métricas da fonte, com linhas chegando a 254–261 unidades num cartão de 230.
+O texto agora quebra na área interna de 194, com a mesma Nunito 800/23, entrelinha 25,
+cores e dimensões. Frases, palavras sem espaços e textos longos ficam contidos em quatro
+linhas; a legenda da imagem ocupa uma linha. O conteúdo completo continua no documento,
+nome acessível e editor. Sem token novo, mudança de schema ou formato salvo.
+
+Passaram 21 casos de layout nas sete faixas, desktop/tablet sem rolagem horizontal,
+revisão visual de Faísca, cinco testes de edição/gravação (35 asserções), typecheck e
+diff-check. Os três avisos de especificidade CSS são anteriores, em seletores não alterados.
+Os nove percursos existentes do Chromium passaram (1,1 min): sete faixas e os fluxos de
+imagem privada, grupos, versões, exportação/importação, reabertura e 100 registros.
+A conclusão da publicação permanece condicionada ao CI canônico e à conferência funcional
+da versão publicada, incluindo o mesmo projeto do Estúdio e a preservação dos arquivos QA.
