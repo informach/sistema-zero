@@ -416,6 +416,76 @@ describe.skipIf(!configuredUrl)('pertença adulta à família no PostgreSQL real
     })
   })
 
+  test.each([
+    'leave',
+    'remove',
+  ] as const)('saída financeira %s conserva a guarda nominal confirmada', async (kind) => {
+    const s = stack()
+    const principal = await adult('Ana', 'Prado')
+    const home = await household(principal.id)
+    const partner = await adult('Bruno', 'Prado')
+    const principalSession = await session(s, principal)
+    await s.membership.issueInvitation(
+      principalSession.actor,
+      home.familyId,
+      { recipientEmail: partner.email, requestId: randomUUID() },
+      true,
+    )
+    const partnerSession = await session(s, partner)
+    await s.membership.acceptInvitation(
+      partnerSession.actor,
+      {
+        token: tokenFrom(s.messaging),
+        requestId: randomUUID(),
+        termsVersion: FAMILY_PARTICIPATION_TERMS_VERSION,
+        acceptTerms: true,
+      },
+      true,
+    )
+    // A guarda é confirmada por criança, pelo convite de responsável que já existia.
+    const childInvite = await s.invitations.issue(
+      principalSession.actor,
+      {
+        profileId: home.profileId,
+        recipientEmail: partner.email,
+        permissions: ['read_progress'],
+        requestId: randomUUID(),
+        replaces: null,
+      },
+      true,
+    )
+    if (!childInvite.delivery) throw new Error('Convite sem segredo.')
+    await s.invitations.accept(partnerSession.actor, childInvite.delivery.token, randomUUID(), true)
+    expect((await s.guardians.listGuardedProfiles(partnerSession.actor)).profiles).toHaveLength(1)
+
+    const exit =
+      kind === 'leave'
+        ? await s.membership.leave(
+            partnerSession.actor,
+            home.familyId,
+            { requestId: randomUUID() },
+            true,
+          )
+        : await s.membership.removeAdult(
+            principalSession.actor,
+            home.familyId,
+            partner.id,
+            { requestId: randomUUID() },
+            true,
+          )
+    expect(exit.endedGuardianships).toEqual([])
+    const [guardian] = await current()
+      .db.select()
+      .from(profileGuardians)
+      .where(eq(profileGuardians.userId, partner.id))
+    expect(guardian).toMatchObject({ state: 'active', authorizationVersion: 1, endsAt: null })
+    expect(
+      (await s.guardians.listGuardedProfiles(partnerSession.actor)).profiles.map(
+        (profile) => profile.profileId,
+      ),
+    ).toEqual([home.profileId])
+  })
+
   test('saída: registra quem saiu e as guardas que terminaram, com espera de 30 dias', async () => {
     const s = stack()
     const principal = await adult('Ana', 'Prado')

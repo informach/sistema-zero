@@ -8716,6 +8716,89 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     return { ...home, recipientId: other.userId, permissions, governance: governanceService() }
   }
 
+  test('gestão equivalente: responsável convidado com permissão administra a mesma criança', async () => {
+    const f = await governanceFixture()
+    const service = new GuardianService(repository, () => now)
+    const view = await service.readManagement(actor(f.recipientId), { profileId: f.profileId })
+    expect(view.guardians.map((guardian) => guardian.userId).sort()).toEqual(
+      [f.principalId, f.recipientId].sort(),
+    )
+    expect(view.authorizationVersion).toBe(1)
+  })
+
+  test('gestão equivalente: responsável convidado emite, permite conferir e retira seu próprio convite', async () => {
+    const f = await governanceFixture()
+    const nextId = await newUser()
+    const [next] = await current()
+      .db.select({ email: users.email })
+      .from(users)
+      .where(eq(users.id, nextId))
+    if (!next) throw new Error('Destinatário de teste ausente.')
+    const service = invitationService()
+    const issued = await service.issue(
+      actor(f.recipientId),
+      {
+        profileId: f.profileId,
+        recipientEmail: next.email,
+        permissions: ['read_progress'],
+        requestId: randomUUID(),
+        replaces: null,
+      },
+      true,
+    )
+    if (!issued.delivery) throw new Error('Convite de teste sem segredo.')
+    expect(await service.preview(actor(nextId), issued.delivery.token)).toMatchObject({
+      state: 'pending',
+    })
+    await service.withdraw(
+      actor(f.recipientId),
+      {
+        invitationId: issued.invitationId,
+        expectedVersion: issued.version,
+        requestId: randomUUID(),
+      },
+      true,
+    )
+    const token = issued.delivery.token
+    expect(
+      await rejectionOf(() => service.accept(actor(nextId), token, randomUUID(), true)),
+    ).toBeInstanceOf(ForbiddenError)
+    expect((await governanceGuardian(f.profileId, f.recipientId)).role).toBe('companion')
+  })
+
+  test('gestão equivalente: convite emitido pelo responsável convidado confirma a próxima prova nominal', async () => {
+    const f = await governanceFixture()
+    const nextId = await newUser()
+    const [user] = await current()
+      .db.select({ email: users.email })
+      .from(users)
+      .where(eq(users.id, nextId))
+    if (!user) throw new Error('Destinatário de teste ausente.')
+    const service = invitationService()
+    const issued = await service.issue(
+      actor(f.recipientId),
+      {
+        profileId: f.profileId,
+        recipientEmail: user.email,
+        permissions: ['read_progress'],
+        requestId: randomUUID(),
+        replaces: null,
+      },
+      true,
+    )
+    if (!issued.delivery) throw new Error('Convite de teste sem segredo.')
+    expect(
+      await service.accept(actor(nextId), issued.delivery.token, randomUUID(), true),
+    ).toMatchObject({ profileId: f.profileId, authorizationVersion: 1 })
+    expect(
+      await repository.authorizeGuardian(nextId, f.profileId, 'read_progress', now, false),
+    ).not.toBeNull()
+    expect(
+      await repository.authorizeGuardian(nextId, f.profileId, 'manage_consents', now, false),
+    ).toBeNull()
+    expect((await governanceGuardian(f.profileId, f.recipientId)).role).toBe('companion')
+  })
+
   async function governanceGuardian(profileId: string, userId: string) {
     const [row] = await current()
       .db.select()
