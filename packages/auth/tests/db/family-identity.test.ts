@@ -275,6 +275,7 @@ import { staffConversationAuthorityRoutes } from '../../src/interfaces/http/rout
 import { staffLearningPreviewRoutes } from '../../src/interfaces/http/routes/staff-learning-preview.routes'
 import { staffRecipientDirectoryRoutes } from '../../src/interfaces/http/routes/staff-recipient-directory.routes'
 import { hs256Signing, TEST_AUDIENCE, TEST_ISSUER } from '../helpers'
+import { removalScheduleSnapshotBarrier } from '../support/removal-schedule-snapshot-barrier'
 
 const configuredUrl = process.env.FAMILY_IDENTITY_TEST_DATABASE_URL
 if (process.env.FAMILY_IDENTITY_TEST_REQUIRED === '1' && !configuredUrl)
@@ -1958,6 +1959,53 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     expect(resumed.leaseToken).not.toBe(old.leaseToken)
     expect(await first.failed(old, 'ADULT_REMOVAL_CASE_CONFLICT')).toBe(false)
     expect(await first.failed(resumed, 'UNKNOWN')).toBe(true)
+  })
+
+  test('agendamento: snapshot anterior não sobrescreve o lease publicado por outra réplica', async () => {
+    await isolateRemovalSchedule()
+    const f = await confirmedDetachment()
+    let time = now.getTime()
+    const schedule = new DrizzleAdultRemovalSchedule(
+        current().db,
+        () => new Date(time),
+        randomUUID,
+      ),
+      initial = await schedule.claim()
+    if (!initial) throw new Error('Operação inicial ausente.')
+    expect(await schedule.failed(initial, 'UNKNOWN')).toBe(true)
+    time += 60_000
+    const barrier = await removalScheduleSnapshotBarrier(current(), f.command.operationId),
+      staleSchedule = new DrizzleAdultRemovalSchedule(
+        barrier.database,
+        () => new Date(time),
+        randomUUID,
+      ),
+      pending = staleSchedule.claim().then(
+        (value) => ({ value, error: null }),
+        (error: unknown) => ({ value: null, error }),
+      )
+    try {
+      await barrier.waitUntilBlocked()
+      const currentClaim = await schedule.claim()
+      if (!currentClaim) throw new Error('A réplica atual não reivindicou a operação.')
+      expect(currentClaim.operationId).toBe(f.command.operationId)
+      await barrier.release()
+      const stale = await pending
+      expect(stale.error).toBeNull()
+      expect(stale.value).toBeNull()
+      const [stored] = await current()
+        .db.select()
+        .from(adultRemovalExecution)
+        .where(eq(adultRemovalExecution.operationId, currentClaim.operationId))
+      expect(stored).toMatchObject({
+        leaseToken: currentClaim.leaseToken,
+        attemptCount: currentClaim.attemptCount,
+      })
+    } finally {
+      await barrier.release()
+      await pending
+      await barrier.close()
+    }
   })
 
   test('agendamento: resposta aguardando lock não altera tentativa depois do vencimento do lease', async () => {

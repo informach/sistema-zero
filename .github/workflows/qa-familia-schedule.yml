@@ -1,0 +1,45 @@
+name: QA temporário — concorrência de agendamento
+on:
+  push:
+    branches: [qa/familia-staging-integracao-20261210]
+    paths:
+      - packages/auth/src/infrastructure/persistence/drizzle/adult-removal-schedule.repository.ts
+      - packages/auth/tests/db/family-identity.test.ts
+      - packages/auth/tests/support/removal-schedule-snapshot-barrier.ts
+      - .github/workflows/qa-familia-schedule.yml
+permissions:
+  contents: read
+jobs:
+  schedule:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: marketing_review_tests
+        ports: [15439:5432]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile
+      - name: Snapshot, duas réplicas, lease, finalização e rollback
+        working-directory: packages/auth
+        env:
+          FAMILY_IDENTITY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review_tests
+          FAMILY_IDENTITY_TEST_REQUIRED: '1'
+        run: bun --no-env-file test tests/db/family-identity.test.ts --test-name-pattern 'agendamento:'
+      - name: Tipos completos do Auth integrado
+        env:
+          NODE_OPTIONS: --max-old-space-size=8192
+        run: bun run --cwd packages/auth typecheck

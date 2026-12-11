@@ -469,3 +469,15 @@ Isso prova encerramento da aplicação nessa troca; não inventa código de saí
 Auth e aplicativos seguem sendo acompanhados até o término da onda. A atualização
 concorrente8b757b/PR348 só acrescentou recibos e fechamento do escopo Kids, preservada
 por merge; não conclui esta revisão integral nem F08/F17.
+
+
+### F46 — snapshot antigo sobrescreve lease de outra réplica (em qualificação)
+
+O job SQL da frente de continuidade encontrou dois claims da mesma operação.
+Reprodução isolada real48746522564/b7a614: uma barreira de SELECT fixa o snapshot
+antes de outro worker publicar o lease; o upsert antigo o sobrescreveu. CAS agora
+reconfere o lease vigente, estado, vencimento, contador e finalização e retorna
+as tentativas efetivamente gravadas. Seleção seguinte é fresca, limitada e exclui
+candidatos disputados. GREEN isolado e cadeia em48747391305/622391; transplante
+independente para a árvore geral em qualificação, sem publicar F08/F17 ou migrations.
+Detalhes: docs/qa/familia-agendamento-concorrente-20261211.md.
