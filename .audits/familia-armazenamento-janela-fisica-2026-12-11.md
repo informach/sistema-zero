@@ -32,3 +32,11 @@ As decisões completas continuam exigindo permitido antes e negado no fim; o cas
 permitido começa um minuto antes, mantendo o limite operacional original de2s.
 Não há tolerância de expiração, relógio de produção falso ou seam para os testes.
 O GREEN da bateria ampla ainda precisa confirmar essa composição.
+
+GREEN específico d20a945879/48853019381:todos os13 jobs passaram. Members:
+115 testes SQL/563 asserções, incluindo as três recusas novas, e81 focais/320.
+Grupo1 amplo48853017254/150223277040:1014 aprovados, zero falhas,7273 asserções.
+Grupo0:854 aprovados, uma falha em native-own-gamification por esperar timeout1s
+exato depois do tempo físico consumido (997ms). Sua prova agora exige um tempo
+positivo e não crescente após cada chamada (limites1000ms,1500ms,omitido),
+mantendo1000ms como teto inicial. Nova prova ampla ainda necessária.
