@@ -1,0 +1,44 @@
+name: QA temporário — classificação da dependência familiar
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  admission:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: fase1_auth
+        ports:
+          - 15451:5432
+        options: >-
+          --health-cmd pg_isready --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    env:
+      NODE_OPTIONS: --max-old-space-size=8192
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile
+      - name: Classificação SQL e preparo factual antes das travas
+        working-directory: packages/members
+        env:
+          ACCESS_RIGHTS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15451/fase1_auth
+          ACCESS_RIGHTS_TEST_REQUIRED: '1'
+        run: >-
+          bun --no-env-file test tests/db/family-dependency-source.test.ts
+          tests/unit/family-dependency-admission.test.ts
+          tests/unit/family-dependency-facts-gateway.test.ts
+          tests/unit/family-profile-allocations.test.ts
+      - name: Tipos do Members
+        run: bun run --cwd packages/members typecheck
