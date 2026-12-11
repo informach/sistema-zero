@@ -5,8 +5,8 @@ import {
   RecurringAmountLookupViewSchema,
 } from '@sistemazero/core/commerce/family-order'
 import type { GatewayClient } from '../../lib/gateway-client'
+import type { CurrentFamilyOperationsAuthority } from './family-operations-authority'
 import { OrderDependencyUnavailableError } from './ports'
-import type { CurrentRiderReviewAuthority } from './rider-review-authority'
 
 export interface RiderReviewReceiptSource {
   read(
@@ -19,7 +19,7 @@ export function readRiderReviewReceipt(
   source: RiderReviewReceiptSource,
   subscriptionId: string,
   input: RecurringAmountCommand,
-  authority: CurrentRiderReviewAuthority,
+  authority: CurrentFamilyOperationsAuthority,
 ): Promise<RecurringAmountLookupView> {
   const command = RecurringAmountCommandSchema.parse(input)
   return authority.observe(async (remainingMs) => {

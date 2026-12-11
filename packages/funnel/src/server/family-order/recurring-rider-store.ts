@@ -23,6 +23,7 @@ import {
   recurringRiders,
   riderReviewAcceptances,
 } from '../../db/schema'
+import type { CurrentFamilyOperationsAuthority } from './family-operations-authority'
 import type { RiderPlan } from './plan'
 import {
   FamilyOrderConflictError,
@@ -41,7 +42,6 @@ import {
   recurringRiderKey,
   riderRetryDelay,
 } from './recurring-riders'
-import type { CurrentRiderReviewAuthority } from './rider-review-authority'
 import { readOrderSnapshot } from './snapshot'
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
@@ -583,7 +583,7 @@ export function createRecurringRiderStore(db: Database): RecurringRiderStore {
     return rider ? effect(tx, rider) : null
   }
   function reviewLocked<T>(
-    authority: CurrentRiderReviewAuthority,
+    authority: CurrentFamilyOperationsAuthority,
     action: 'rider-review-retry' | 'rider-review-end',
     command: unknown,
     ref: { orderId: string; componentId: string },
@@ -649,7 +649,7 @@ export function createRecurringRiderStore(db: Database): RecurringRiderStore {
     action: 'rider-review-retry' | 'rider-review-end',
     command: typeof riderReviewAcceptances.$inferInsert.command,
     change: PendingRiderChange,
-    authority: CurrentRiderReviewAuthority,
+    authority: CurrentFamilyOperationsAuthority,
     beforeSql: () => Promise<void>,
   ) {
     const proof = authority.acceptance(action, command)

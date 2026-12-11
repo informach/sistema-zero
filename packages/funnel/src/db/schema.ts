@@ -1128,6 +1128,9 @@ export const familyRenewalRequests = funil.table(
     index('family_renewal_requests_due_idx')
       .on(t.nextAttemptAt, t.id)
       .where(sql`${t.nextAttemptAt} is not null`),
+    index('family_renewal_requests_review_idx')
+      .on(t.requestedAt, t.id)
+      .where(sql`${t.state} <> 'canceled'`),
     check(
       'family_renewal_requests_state_ck',
       sql`${t.state} in ('requested','canceled','needs_review')`,
@@ -1165,7 +1168,51 @@ export const familyRenewalRequests = funil.table(
   ],
 )
 
+/** Inspeção e retomada operacionais; conserva o pedido humano original sem substituí-lo. */
+export const familyRenewalInspections = funil.table(
+  'family_renewal_inspections',
+  {
+    id: uuid('id').primaryKey(),
+    operationId: uuid('operation_id')
+      .notNull()
+      .references(() => familyRenewalRequests.id, { onDelete: 'restrict' }),
+    actorId: uuid('actor_id').notNull(),
+    actorSessionId: uuid('actor_session_id').notNull(),
+    actorRole: text('actor_role').$type<import('@sistemazero/core/identity').TeamRole>().notNull(),
+    inspectionHash: text('inspection_hash').notNull(),
+    sourceHash: text('source_hash').notNull(),
+    snapshot: jsonb('snapshot')
+      .$type<import('@sistemazero/core/commerce/family-renewal-review').FamilyRenewalInspection>()
+      .notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    retryRequestId: uuid('retry_request_id'),
+    retriedAt: timestamp('retried_at', { withTimezone: true }),
+  },
+  (t) => [
+    index('family_renewal_inspections_operation_idx').on(t.operationId, t.createdAt, t.id),
+    uniqueIndex('family_renewal_inspections_retry_uq').on(t.retryRequestId),
+    check(
+      'family_renewal_inspections_role_ck',
+      sql`${t.actorRole} in ('staff','admin','superadmin')`,
+    ),
+    check(
+      'family_renewal_inspections_hash_ck',
+      sql`${t.inspectionHash} ~ '^[0-9a-f]{64}$' and ${t.sourceHash} ~ '^[0-9a-f]{64}$'`,
+    ),
+    check(
+      'family_renewal_inspections_retry_ck',
+      sql`(${t.retryRequestId} is null)=(${t.retriedAt} is null)`,
+    ),
+    check(
+      'family_renewal_inspections_dates_ck',
+      sql`isfinite(${t.createdAt}) and isfinite(${t.expiresAt}) and ${t.expiresAt}>${t.createdAt} and ${t.expiresAt}<=${t.createdAt}+interval '15 minutes' and (${t.retriedAt} is null or (isfinite(${t.retriedAt}) and ${t.retriedAt}>=${t.createdAt} and ${t.retriedAt}<${t.expiresAt}))`,
+    ),
+  ],
+)
+
 export const schema = {
+  familyRenewalInspections,
   familyRenewalRequests,
   riderReviewAcceptances,
   familyOrders,

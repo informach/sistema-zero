@@ -6,12 +6,14 @@ import {
   FamilyRenewalPageRequestSchema,
   familyRenewalFactContracts,
 } from '@sistemazero/core/commerce/family-renewal'
+import { FamilyRenewalReviewQuerySchema } from '@sistemazero/core/commerce/family-renewal-review'
 import { eq, sql } from 'drizzle-orm'
 import { drizzle } from 'drizzle-orm/postgres-js'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import postgres from 'postgres'
 import {
   familyOrders,
+  familyRenewalInspections,
   familyRenewalRequests,
   fulfillmentOperations,
   orderCharges,
@@ -25,9 +27,11 @@ import {
   CurrentFamilyRenewalAuthority,
   type FamilyRenewalFamilySource,
 } from '../../src/server/family-order/renewal-authority'
+import { createFamilyRenewalReviewStore } from '../../src/server/family-order/renewal-review-store'
 import { createFamilyRenewalStore } from '../../src/server/family-order/renewal-store'
 import { syntheticFamilyAccountAuthority } from '../fixtures/family-account-authority'
 import { acceptancesFor, familyQuote, MONTHLY_PLAN } from '../fixtures/family-order'
+import { syntheticRiderReviewAuthority } from '../fixtures/rider-review-authority'
 
 const baseUrl = process.env.FAMILY_ORDERS_TEST_DATABASE_URL
 if (process.env.FAMILY_ORDERS_TEST_REQUIRED === '1' && !baseUrl)
@@ -61,6 +65,7 @@ describe.skipIf(!baseUrl)('renovação familiar — intenção e retomada no Pos
   }, 60000)
   beforeEach(async () => {
     now = new Date('2026-12-11T12:00:00.000Z')
+    await db.delete(familyRenewalInspections)
     await db.delete(familyRenewalRequests)
   })
   afterAll(async () => {
@@ -165,6 +170,144 @@ describe.skipIf(!baseUrl)('renovação familiar — intenção e retomada no Pos
       )
     return { command, adults, accountId, authority, built, source }
   }
+
+  async function reviewFixture() {
+    const f = await fixture()
+    await createFamilyRenewalStore(db, () => now).request(f.command, await f.authority())
+    await db
+      .update(familyRenewalRequests)
+      .set({ state: 'needs_review', lastError: 'contract_refused' })
+      .where(eq(familyRenewalRequests.id, f.command.operationId))
+    return { ...f, reviews: createFamilyRenewalReviewStore(db, () => now) }
+  }
+  async function inspectReview(
+    f: Awaited<ReturnType<typeof reviewFixture>>,
+    role: 'staff' | 'admin' = 'admin',
+  ) {
+    const command = { operationId: f.command.operationId, requestId: crypto.randomUUID() }
+    return f.reviews.inspect(
+      command,
+      await syntheticRiderReviewAuthority('renewal-inspect', command, () => now, role),
+    )
+  }
+  test('equipe lista e confere sem inventar cancelamento, autoria, destinatários ou poder de retomada', async () => {
+    const f = await reviewFixture()
+    const query = FamilyRenewalReviewQuerySchema.parse({})
+    const page = await f.reviews.list(
+      query,
+      await syntheticRiderReviewAuthority('renewal-reviews', query, () => now, 'staff'),
+    )
+    expect(page.items.map((row) => row.operationId)).toEqual([f.command.operationId])
+    expect(page.nextCursor).toBeNull()
+    const inspection = await inspectReview(f, 'staff')
+    expect(inspection.contract).toBe('matched')
+    expect(inspection.canRetry).toBe(false)
+    expect(Object.keys(inspection.snapshot).sort()).toEqual([
+      'attempts',
+      'familyId',
+      'issue',
+      'nextAttemptAt',
+      'operationId',
+      'requestedAt',
+      'state',
+      'target',
+      'workerActive',
+    ])
+    const [row] = await db.select().from(familyRenewalRequests)
+    expect(row?.state).toBe('needs_review')
+    expect(row?.actorId).toBe(f.accountId)
+    expect(row?.recipientAccountIds).toEqual(f.adults)
+    const [ledger] = await db.select().from(familyRenewalInspections)
+    expect(ledger?.actorRole).toBe('staff')
+    expect(ledger?.actorSessionId).toBeTruthy()
+  })
+  test('admin retoma a mesma intenção uma única vez; recibo perdido é histórico, sem mudar autor ou avisos', async () => {
+    const f = await reviewFixture()
+    const [before] = await db.select().from(familyRenewalRequests)
+    const inspection = await inspectReview(f)
+    expect(inspection.canRetry).toBe(true)
+    const command = {
+      operationId: f.command.operationId,
+      inspectionId: inspection.inspectionId,
+      inspectionHash: inspection.inspectionHash,
+      requestId: crypto.randomUUID(),
+      confirmed: true as const,
+    }
+    const retry = async (body = command) =>
+      f.reviews.retry(body, await syntheticRiderReviewAuthority('renewal-retry', body, () => now))
+    const receipt = await retry()
+    expect(receipt.state).toBe('accepted')
+    const [after] = await db.select().from(familyRenewalRequests)
+    expect(after).toEqual({ ...before, state: 'requested', lastError: null, nextAttemptAt: now })
+    now = new Date(+now + 16 * 60000)
+    expect(await retry()).toEqual(receipt)
+    expect(await rejection(retry({ ...command, requestId: crypto.randomUUID() }))).toMatchObject({
+      code: 'FAMILY_ORDER_CONFLICT',
+    })
+  })
+  test('inspeção não sobrevive à mudança da fonte, lease, expiração, operador ou finalidade', async () => {
+    const f = await reviewFixture()
+    const inspection = await inspectReview(f)
+    const command = {
+      operationId: f.command.operationId,
+      inspectionId: inspection.inspectionId,
+      inspectionHash: inspection.inspectionHash,
+      requestId: crypto.randomUUID(),
+      confirmed: true as const,
+    }
+    const retry = async (actorId?: string) =>
+      f.reviews.retry(
+        command,
+        await syntheticRiderReviewAuthority('renewal-retry', command, () => now, 'admin', actorId),
+      )
+    expect(await rejection(retry(crypto.randomUUID()))).toMatchObject({
+      code: 'FAMILY_ORDER_CONFLICT',
+    })
+    await db
+      .update(familyRenewalRequests)
+      .set({ attempts: 1 })
+      .where(eq(familyRenewalRequests.id, f.command.operationId))
+    expect(await rejection(retry())).toMatchObject({ code: 'FAMILY_ORDER_CONFLICT' })
+    await db
+      .update(familyRenewalRequests)
+      .set({ attempts: 0, leaseToken: crypto.randomUUID(), leaseUntil: new Date(+now + 60000) })
+      .where(eq(familyRenewalRequests.id, f.command.operationId))
+    expect(await rejection(retry())).toMatchObject({ code: 'FAMILY_ORDER_CONFLICT' })
+    await db
+      .update(familyRenewalRequests)
+      .set({ leaseToken: null, leaseUntil: null })
+      .where(eq(familyRenewalRequests.id, f.command.operationId))
+    now = new Date(+now + 15 * 60000)
+    expect(await rejection(retry())).toMatchObject({ code: 'FAMILY_ORDER_CONFLICT' })
+    const [row] = await db.select().from(familyRenewalRequests)
+    expect(row?.state).toBe('needs_review')
+    expect((await db.select().from(familyRenewalInspections))[0]?.retryRequestId).toBeNull()
+  })
+  test('fila filtra antes do limite e pagina sem perder microssegundos do PostgreSQL', async () => {
+    const hidden = await fixture()
+    await createFamilyRenewalStore(db, () => now).request(hidden.command, await hidden.authority())
+    const f = await reviewFixture(),
+      g = await reviewFixture()
+    await db.execute(
+      sql`update ${familyRenewalRequests} set requested_at='2026-12-11T11:59:59.000001Z' where id=${f.command.operationId}::uuid`,
+    )
+    await db.execute(
+      sql`update ${familyRenewalRequests} set requested_at='2026-12-11T11:59:59.000002Z' where id=${g.command.operationId}::uuid`,
+    )
+    const list = async (raw: unknown) => {
+      const query = FamilyRenewalReviewQuerySchema.parse(raw)
+      return f.reviews.list(
+        query,
+        await syntheticRiderReviewAuthority('renewal-reviews', query, () => now),
+      )
+    }
+    const first = await list({ limit: 1 })
+    expect(first.items.map((row) => row.operationId)).toEqual([f.command.operationId])
+    expect(first.nextCursor?.requestedAt).toBe('2026-12-11T11:59:59.000001Z')
+    const second = await list({ limit: 1, cursor: first.nextCursor })
+    expect(second.items.map((row) => row.operationId)).toEqual([g.command.operationId])
+    expect(second.nextCursor).toBeNull()
+  })
 
   test('segundo adulto confirma o mesmo contrato e conserva o pagador, a autoria do primeiro pedido e os dois avisos', async () => {
     const f = await fixture(),
@@ -789,6 +932,7 @@ describe.skipIf(!baseUrl)('renovação familiar — intenção e retomada no Pos
         action: 'renewal-cancel',
         body: f.command,
         clock: () => new Date(),
+        requireRecentAuthentication: true,
         read: async (request) => ({
           state: 'resolved',
           request,
@@ -797,6 +941,7 @@ describe.skipIf(!baseUrl)('renovação familiar — intenção e retomada no Pos
           userVersion: 1,
           checkedAt: at.toISOString(),
           validUntil: new Date(+at + 500).toISOString(),
+          authentication: { authenticatedAt: at.toISOString(), passwordSet: false },
         }),
       })
       const authority = await CurrentFamilyRenewalAuthority.capture(

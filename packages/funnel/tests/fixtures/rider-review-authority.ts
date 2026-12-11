@@ -1,15 +1,15 @@
-import type { RiderReviewAction } from '../../src/server/family-order/rider-review-authority'
-import { CurrentRiderReviewAuthority } from '../../src/server/family-order/rider-review-authority'
+import type { FamilyOperationsAction } from '../../src/server/family-order/family-operations-authority'
+import { CurrentFamilyOperationsAuthority } from '../../src/server/family-order/family-operations-authority'
 
 /** Fonte Auth sintética explícita; usa o capturador nominal real, não prova Auth HTTP. */
 export function syntheticRiderReviewAuthority(
-  action: RiderReviewAction,
+  action: FamilyOperationsAction,
   body: unknown,
   clock: () => Date = () => new Date(),
   role: 'staff' | 'admin' = 'admin',
   actorId = '70000000-0000-4000-8000-000000000065',
 ) {
-  return CurrentRiderReviewAuthority.capture({
+  return CurrentFamilyOperationsAuthority.capture({
     actor: {
       userId: actorId,
       sessionId: '70000000-0000-4000-8000-000000000066',
@@ -30,6 +30,14 @@ export function syntheticRiderReviewAuthority(
         userVersion: 1,
         checkedAt: new Date(at).toISOString(),
         validUntil: new Date(at + 2000).toISOString(),
+        ...(request.includeAuthentication
+          ? {
+              authentication: {
+                authenticatedAt: new Date(at).toISOString(),
+                passwordSet: true,
+              },
+            }
+          : {}),
       }
     },
   })

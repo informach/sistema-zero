@@ -1,17 +1,17 @@
 import type { GatewayClient } from '../../lib/gateway-client'
 import { FamilyAccountAuthorityUnavailableError } from './account-authority'
 import {
-  CurrentRiderReviewAuthority,
-  type RiderReviewAuthoritySource,
-} from './rider-review-authority'
+  CurrentFamilyOperationsAuthority,
+  type FamilyOperationsAuthoritySource,
+} from './family-operations-authority'
 
-export function gatewayRiderReviewAuthority(
+export function gatewayFamilyOperationsAuthority(
   gateway: GatewayClient,
   clock: () => Date = () => new Date(),
-): RiderReviewAuthoritySource {
+): FamilyOperationsAuthoritySource {
   return {
     capture: (actor, action, body) =>
-      CurrentRiderReviewAuthority.capture({
+      CurrentFamilyOperationsAuthority.capture({
         actor,
         action,
         body,

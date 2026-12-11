@@ -1,11 +1,15 @@
 import { expect, test } from 'bun:test'
 import type { OwnRegularSessionRequest } from '@sistemazero/core/account-session'
 import { SESSION_EXPIRATION_HEADER } from '@sistemazero/core/security'
-import { FamilyAccountAuthorityUnavailableError } from '../../src/server/family-order/account-authority'
 import {
-  CurrentRiderReviewAuthority,
-  RiderReviewRoleDeniedError,
-} from '../../src/server/family-order/rider-review-authority'
+  FamilyAccountAuthorityUnavailableError,
+  FamilyAccountReauthenticationRequiredError,
+} from '../../src/server/family-order/account-authority'
+import {
+  CurrentFamilyOperationsAuthority,
+  type FamilyOperationsAction,
+  FamilyOperationsRoleDeniedError,
+} from '../../src/server/family-order/family-operations-authority'
 import { handleRiderReviewAction } from '../../src/server/family-order/rider-review-http'
 import { syntheticRiderReviewAuthority } from '../fixtures/rider-review-authority'
 
@@ -22,6 +26,14 @@ function fixture(role: 'customer' | 'staff' | 'admin' = 'admin') {
     userVersion: 0,
     checkedAt: new Date(start).toISOString(),
     validUntil: new Date(start + 1000).toISOString(),
+    ...(request.includeAuthentication
+      ? {
+          authentication: {
+            authenticatedAt: new Date(start).toISOString(),
+            passwordSet: true,
+          },
+        }
+      : {}),
   })
   const input = {
     actor: { userId, sessionId, sessionExpiresAt: new Date(start + 1500).toISOString() },
@@ -45,12 +57,12 @@ const failure = (promise: Promise<unknown>) =>
 test('role vem do frame atual: staff lê, mas customer/staff não escrevem', async () => {
   for (const role of ['customer', 'staff'] as const) {
     const f = fixture(role)
-    expect(await failure(CurrentRiderReviewAuthority.capture(f.input))).toBeInstanceOf(
-      RiderReviewRoleDeniedError,
+    expect(await failure(CurrentFamilyOperationsAuthority.capture(f.input))).toBeInstanceOf(
+      FamilyOperationsRoleDeniedError,
     )
   }
   const f = fixture('staff')
-  const cap = await CurrentRiderReviewAuthority.capture({
+  const cap = await CurrentFamilyOperationsAuthority.capture({
     ...f.input,
     action: 'rider-reviews',
     body: { limit: 25, after: null },
@@ -61,7 +73,7 @@ test('frame divergente é indisponibilidade, nunca papel tomado do header/objeto
   const f = fixture('customer')
   expect(
     await failure(
-      CurrentRiderReviewAuthority.capture({
+      CurrentFamilyOperationsAuthority.capture({
         ...f.input,
         read: async (request) => ({
           ...(await f.input.read(request)),
@@ -72,9 +84,68 @@ test('frame divergente é indisponibilidade, nunca papel tomado do header/objeto
     ),
   ).toBeInstanceOf(FamilyAccountAuthorityUnavailableError)
 })
+test('operações da equipe exigem senha preparada e mutações usam a autenticação persistida', async () => {
+  const f = fixture()
+  for (const passwordSet of [false, true]) {
+    const captured = () =>
+      CurrentFamilyOperationsAuthority.capture({
+        ...f.input,
+        action: 'renewal-inspect',
+        body: { operationId: userId, requestId: sessionId },
+        read: async (request) => ({
+          ...(await f.input.read(request)),
+          authentication: {
+            authenticatedAt: new Date(start - 3600000).toISOString(),
+            passwordSet,
+          },
+        }),
+      })
+    expect(await failure(captured())).toBeInstanceOf(
+      passwordSet ? FamilyAccountReauthenticationRequiredError : FamilyOperationsRoleDeniedError,
+    )
+  }
+  expect(
+    await failure(
+      CurrentFamilyOperationsAuthority.capture({
+        ...f.input,
+        read: async (request) => ({ ...(await f.input.read(request)), authentication: undefined }),
+      }),
+    ),
+  ).toBeInstanceOf(FamilyAccountAuthorityUnavailableError)
+})
+test('inspeção é nominal: staff confere sem retomar; admin retoma somente o comando capturado', async () => {
+  const body = { operationId: userId, requestId: sessionId }
+  for (const role of ['staff', 'admin'] as const) {
+    const f = fixture(role)
+    const cap = await CurrentFamilyOperationsAuthority.capture({
+      ...f.input,
+      action: 'renewal-inspect',
+      body,
+    })
+    expect(cap.canPerform('renewal-retry')).toBe(role === 'admin')
+    expect(cap.operator('renewal-inspect', body)).toEqual({
+      accountId: userId,
+      sessionId,
+      role,
+      at: new Date(start),
+    })
+    expect(() => cap.operator('renewal-retry', body)).toThrow()
+    expect(() => cap.operator('renewal-inspect', { ...body, requestId: userId })).toThrow()
+    if (role === 'staff')
+      expect(
+        await failure(
+          CurrentFamilyOperationsAuthority.capture({
+            ...f.input,
+            action: 'renewal-retry',
+            body,
+          }),
+        ),
+      ).toBeInstanceOf(FamilyOperationsRoleDeniedError)
+  }
+})
 test('ação/corpo exatos e janela menor ficam presos; retrocesso não reabre', async () => {
   const f = fixture()
-  const cap = await CurrentRiderReviewAuthority.capture(f.input)
+  const cap = await CurrentFamilyOperationsAuthority.capture(f.input)
   cap.assertFor(f.input.action, f.input.body)
   expect(() => cap.assertFor('rider-review-retry', f.input.body)).toThrow()
   expect(() => cap.assertFor(f.input.action, { ...f.input.body, key: 'other' })).toThrow()
@@ -142,11 +213,8 @@ test('HTTP conserva token/anti-suporte/limites/input estrito e 503 distinto de s
   const deps = {
     internalToken: 'test',
     authority: {
-      capture: async (
-        _actor: unknown,
-        action: 'rider-reviews' | 'rider-review-retry' | 'rider-review-end',
-        body: unknown,
-      ) => syntheticRiderReviewAuthority(action, body),
+      capture: async (_actor: unknown, action: FamilyOperationsAction, body: unknown) =>
+        syntheticRiderReviewAuthority(action, body),
     },
     riders: {
       async reviews() {
@@ -203,7 +271,7 @@ test('HTTP conserva token/anti-suporte/limites/input estrito e 503 distinto de s
     ...deps,
     authority: {
       capture: async (actor) =>
-        CurrentRiderReviewAuthority.capture({
+        CurrentFamilyOperationsAuthority.capture({
           actor,
           action: 'rider-review-end',
           body: command,

@@ -14,6 +14,7 @@ import {
   type RecurringAmountReceipt,
 } from '@sistemazero/core/commerce/family-order'
 import type { CurrentFamilyAccountAuthority } from './account-authority'
+import type { CurrentFamilyOperationsAuthority } from './family-operations-authority'
 import {
   type FamilyAuthority,
   FamilyOrderConflictError,
@@ -23,7 +24,6 @@ import {
   type RecurringAmounts,
 } from './ports'
 import { CurrentRiderFamilyAuthority } from './recurring-rider-authority'
-import type { CurrentRiderReviewAuthority } from './rider-review-authority'
 import {
   type RiderReviewReceiptSource,
   readRiderReviewReceipt,
@@ -121,7 +121,7 @@ export interface RecurringRiderStore {
   /** Equipe: as extras em conferência, as mais antigas primeiro (até 100). */
   reviews(
     page: FamilyRiderReviewPageRequest,
-    authority: CurrentRiderReviewAuthority,
+    authority: CurrentFamilyOperationsAuthority,
   ): Promise<FamilyRiderReviewList>
   /**
    * Equipe, sob a trava da família: devolve a extra em conferência ao relógio com a MESMA mudança
@@ -133,7 +133,7 @@ export interface RecurringRiderStore {
     ref: RiderRef,
     key: string,
     now: Date,
-    authority: CurrentRiderReviewAuthority,
+    authority: CurrentFamilyOperationsAuthority,
   ): Promise<PreparedRiderChange | null>
   /**
    * Equipe, sob a trava da família: encerra a extra em conferência que nunca entrou na
@@ -143,18 +143,18 @@ export interface RecurringRiderStore {
     ref: RiderRef,
     input: Readonly<{ key: string; note: string }>,
     now: Date,
-    authority: CurrentRiderReviewAuthority,
+    authority: CurrentFamilyOperationsAuthority,
     expected: PreparedRiderChange,
     lookup: RecurringAmountLookupView,
   ): Promise<FamilyRiderReviewOutcome | null>
   reviewIntent(
     input: Readonly<{ orderId: string; componentId: string; key: string; note: string }>,
-    authority: CurrentRiderReviewAuthority,
+    authority: CurrentFamilyOperationsAuthority,
   ): Promise<(PreparedRiderChange & { acceptedOutcome?: FamilyRiderReviewOutcome }) | null>
   /** Como a extra está agora (para a resposta da ação da equipe). */
   outcome(
     ref: RiderRef,
-    authority: CurrentRiderReviewAuthority,
+    authority: CurrentFamilyOperationsAuthority,
     command: unknown,
   ): Promise<FamilyRiderReviewOutcome | null>
   /** `null` quando a extra não é desta família. */
@@ -337,7 +337,7 @@ export function createRecurringRiders(
     /** Equipe: as extras em conferência (a mensalidade não se confirmou sozinha). */
     async reviews(
       raw: unknown,
-      authority: CurrentRiderReviewAuthority,
+      authority: CurrentFamilyOperationsAuthority,
     ): Promise<FamilyRiderReviewList> {
       const page = FamilyRiderReviewPageRequestSchema.parse(raw)
       authority.assertFor('rider-reviews', page)
@@ -353,7 +353,7 @@ export function createRecurringRiders(
      */
     async retryReview(
       raw: unknown,
-      authority: CurrentRiderReviewAuthority,
+      authority: CurrentFamilyOperationsAuthority,
     ): Promise<FamilyRiderReviewOutcome> {
       const input = FamilyRiderReviewRetryRequestSchema.parse(raw)
       authority.assertFor('rider-review-retry', input)
@@ -377,7 +377,7 @@ export function createRecurringRiders(
      */
     async endReview(
       raw: unknown,
-      authority: CurrentRiderReviewAuthority,
+      authority: CurrentFamilyOperationsAuthority,
     ): Promise<FamilyRiderReviewOutcome> {
       const input = FamilyRiderReviewEndRequestSchema.parse(raw)
       authority.assertFor('rider-review-end', input)

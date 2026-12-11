@@ -14,12 +14,12 @@ import { ReadOwnRegularSessionService } from '../../../auth/src/application/inte
 import { DrizzleOwnRegularSessionRepository } from '../../../auth/src/infrastructure/persistence/drizzle/own-regular-session.repository'
 import { familyShowcaseAuthFixture } from '../../../auth/tests/support/family-showcase-v2-fixture'
 import { orderCharges, recurringRiders, riderReviewAcceptances, schema } from '../../src/db/schema'
+import { CurrentFamilyOperationsAuthority } from '../../src/server/family-order/family-operations-authority'
 import { createRecurringRiderStore } from '../../src/server/family-order/recurring-rider-store'
 import {
   createRecurringRiders,
   recurringRiderKey,
 } from '../../src/server/family-order/recurring-riders'
-import { CurrentRiderReviewAuthority } from '../../src/server/family-order/rider-review-authority'
 import { syntheticRiderReviewAuthority } from '../fixtures/rider-review-authority'
 
 const base = process.env.FAMILY_ORDERS_TEST_DATABASE_URL
@@ -165,24 +165,24 @@ describe.skipIf(!base)('FAM65–68: conferência nominal, comando original e cur
       clock: () => new Date(),
       read: own.execute.bind(own),
     }
-    expect(await rejection(CurrentRiderReviewAuthority.capture(input))).toMatchObject({
-      code: 'RIDER_REVIEW_FORBIDDEN',
+    expect(await rejection(CurrentFamilyOperationsAuthority.capture(input))).toMatchObject({
+      code: 'FAMILY_OPERATIONS_FORBIDDEN',
     })
     await auth.connection.sql`update auth.users set role='staff' where id=${actor.userId}`
-    expect((await CurrentRiderReviewAuthority.capture(input)).actorId).toBe(actor.userId)
+    expect((await CurrentFamilyOperationsAuthority.capture(input)).actorId).toBe(actor.userId)
     expect(
       await rejection(
-        CurrentRiderReviewAuthority.capture({ ...input, action: 'rider-review-retry' }),
+        CurrentFamilyOperationsAuthority.capture({ ...input, action: 'rider-review-retry' }),
       ),
-    ).toMatchObject({ code: 'RIDER_REVIEW_FORBIDDEN' })
+    ).toMatchObject({ code: 'FAMILY_OPERATIONS_FORBIDDEN' })
     await auth.connection.sql`update auth.users set role='admin' where id=${actor.userId}`
     expect(
-      (await CurrentRiderReviewAuthority.capture({ ...input, action: 'rider-review-retry' }))
+      (await CurrentFamilyOperationsAuthority.capture({ ...input, action: 'rider-review-retry' }))
         .actorId,
     ).toBe(actor.userId)
     await auth.connection
       .sql`update auth.refresh_token_families set revoked_at=now() where id=${actor.sessionId}`
-    expect(await rejection(CurrentRiderReviewAuthority.capture(input))).toMatchObject({
+    expect(await rejection(CurrentFamilyOperationsAuthority.capture(input))).toMatchObject({
       code: 'FAMILY_ACCOUNT_AUTHORITY_DENIED',
     })
   }, 10000)
@@ -388,7 +388,7 @@ describe.skipIf(!base)('FAM65–68: conferência nominal, comando original e cur
     })
     await entered
     const at = new Date(),
-      cap = await CurrentRiderReviewAuthority.capture({
+      cap = await CurrentFamilyOperationsAuthority.capture({
         actor: {
           userId: randomUUID(),
           sessionId: randomUUID(),
@@ -405,6 +405,14 @@ describe.skipIf(!base)('FAM65–68: conferência nominal, comando original e cur
           userVersion: 1,
           checkedAt: at.toISOString(),
           validUntil: new Date(+at + 200).toISOString(),
+          ...(request.includeAuthentication
+            ? {
+                authentication: {
+                  authenticatedAt: at.toISOString(),
+                  passwordSet: true,
+                },
+              }
+            : {}),
         }),
       })
     try {
@@ -428,7 +436,7 @@ describe.skipIf(!base)('FAM65–68: conferência nominal, comando original e cur
       'create constraint trigger fam65_delay after update on funil.recurring_riders deferrable initially deferred for each row execute function funil.fam65_delay()',
     )
     const at = new Date(),
-      cap = await CurrentRiderReviewAuthority.capture({
+      cap = await CurrentFamilyOperationsAuthority.capture({
         actor: {
           userId: randomUUID(),
           sessionId: randomUUID(),
@@ -445,6 +453,14 @@ describe.skipIf(!base)('FAM65–68: conferência nominal, comando original e cur
           userVersion: 1,
           checkedAt: at.toISOString(),
           validUntil: new Date(+at + 200).toISOString(),
+          ...(request.includeAuthentication
+            ? {
+                authentication: {
+                  authenticatedAt: at.toISOString(),
+                  passwordSet: true,
+                },
+              }
+            : {}),
         }),
       })
     try {
