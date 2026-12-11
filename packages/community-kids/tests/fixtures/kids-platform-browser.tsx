@@ -22,6 +22,7 @@ import { PlatformPreferences } from '../../src/components/kids/platform-preferen
 import { PlatformSupports } from '../../src/components/kids/platform-supports'
 import { homeModel } from '../../src/lib/home-model'
 import type { SessionUserWithAvatar } from '../../src/lib/types'
+import { FaiscaLessonNavigationFixture } from './faisca-lesson-navigation'
 import { emptyHome, homeCourse, homeCreation } from './home-data'
 import { learningTrack } from './learning-track'
 
@@ -82,7 +83,9 @@ function Fixture() {
                   className="mx-auto max-w-5xl space-y-6 px-4 pt-6 pb-28 md:px-8"
                   data-ready="true"
                 >
-                  {location.pathname === '/criar' ? (
+                  {location.pathname === '/aula-player' ? (
+                    <FaiscaLessonNavigationFixture viewerId={viewerId} />
+                  ) : location.pathname === '/criar' ? (
                     <FaiscaFerramentas
                       ferramentas={[
                         { id: 'pinta', nome: 'Pinta', frase: 'Desenhar e pintar', href: '/pinta' },
@@ -131,6 +134,11 @@ function Fixture() {
                         />
                       ) : (
                         <FaiscaRespostaFaixa
+                          continuationAction={
+                            <button type="button" className="fx-botao fx-botao--g">
+                              Continuar
+                            </button>
+                          }
                           resposta={{
                             passed: state !== 'quase',
                             objectives: [

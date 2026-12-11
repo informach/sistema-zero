@@ -24,12 +24,27 @@ const starts = [
 const widths = [375, 768, 1280]
 const records = []
 let failPreference = false
+const navigations = []
 await runKidsComponentBrowser(
   {
     entry: 'tests/fixtures/kids-platform-browser.tsx',
     artifacts: 'kids-platform',
     sessionId: '33333333-3333-4333-8333-333333333333',
     async api(req, url, send) {
+      if (url.pathname === '/api/members/lessons/faisca-navigation/navigation') {
+        assert.equal(req.method, 'POST')
+        assert.equal(req.headers['x-sz-viewer'], '11111111-1111-4111-8111-111111111111')
+        assert.equal(req.headers['x-sz-session'], '33333333-3333-4333-8333-333333333333')
+        const chunks = []
+        for await (const chunk of req) chunks.push(chunk)
+        const command = JSON.parse(Buffer.concat(chunks).toString())
+        if (command.opening) return send({ ok: true })
+        assert.deepEqual(command, { sectionId: 'second' })
+        navigations.push(command)
+        return navigations.length === 1
+          ? send({ error: { code: 'UNAVAILABLE' } }, 503)
+          : send({ ok: true })
+      }
       if (url.pathname === '/api/members/teacher-threads/unread-count') return send({ count: 0 })
       if (url.pathname === '/api/members/preferences') {
         assert.equal(req.method, 'PUT')
@@ -234,6 +249,37 @@ await runKidsComponentBrowser(
       await ouvir.click()
       await page.screenshot({ path: join(artifacts, 'faisca-ouvir.png'), fullPage: true })
     }
+    await page.setViewportSize({ width: 320, height: 1000 })
+    await page.goto(`${origin}/aula-player?band=faisca`)
+    await page.getByRole('heading', { name: 'Preparar', exact: true }).waitFor()
+    await page.getByRole('button', { name: 'Mostrar resultado', exact: true }).click()
+    const feedback = page.getByTestId('resposta-faixa')
+    const next = feedback.getByRole('button', { name: 'Próxima parte', exact: true })
+    await next.click()
+    await page.getByRole('alert').waitFor()
+    await page.getByRole('heading', { name: 'Preparar', exact: true }).waitFor()
+    assert.equal(navigations.length, 1)
+    await next.focus()
+    await page.keyboard.press('Enter')
+    await page.getByRole('heading', { name: 'Melhorar', exact: true }).waitFor()
+    await feedback.waitFor({ state: 'hidden' })
+    assert.equal(navigations.length, 2)
+    await page.getByRole('button', { name: 'Mostrar resultado', exact: true }).click()
+    const complete = feedback.getByRole('button', { name: 'Concluir aula', exact: true })
+    assert.equal(await complete.isDisabled(), true)
+    await page.getByRole('checkbox', { name: 'Permitir concluir na prova' }).check()
+    await complete.click()
+    await feedback.waitFor({ state: 'hidden' })
+    await page.getByText('Aula concluída pela ação real', { exact: true }).waitFor()
+    await assertFonts()
+    assert.equal(
+      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+      true,
+    )
+    await page.screenshot({
+      path: join(artifacts, 'faisca-aula-navegacao-320.png'),
+      fullPage: true,
+    })
     writeFileSync(
       join(artifacts, 'matrix.json'),
       JSON.stringify(
@@ -241,6 +287,12 @@ await runKidsComponentBrowser(
           boundary:
             'real components/CSS/fonts; controlled transport; not authenticated deployed E2E',
           speechOffered,
+          faiscaNavigation: {
+            requests: navigations.length,
+            failurePreservedSection: true,
+            keyboardRecovery: true,
+            completionGuard: true,
+          },
           records,
         },
         null,

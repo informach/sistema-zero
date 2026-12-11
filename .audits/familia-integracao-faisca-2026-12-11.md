@@ -10,6 +10,11 @@ preservar essa ocorrência e investigar a reprodutibilidade sem aumentar prazos 
 A árvore anterior f1495dfb02 passou SQL, tipos e interfaces; CI global segue sendo acompanhado.
 
 ## Inventário
+
+F50: navegação da resposta acoplada a seletores globais, reproduzida e corrigida por composição
+com a ação real do player. Prova local66/237; prova nativa ampliada e ainda não executada.
+Detalhes em docs/qa/familia-faisca-navegacao-20261211.md. Não encerra a revisão dos56 arquivos.
+
 - [ ] packages/community-kids/src/app/(app)/como-fazer/page.tsx
 - [ ] packages/community-kids/src/app/(app)/criar/page.tsx
 - [ ] packages/community-kids/src/app/(app)/cursos/[slug]/aulas/[lessonId]/lesson-player-client.tsx

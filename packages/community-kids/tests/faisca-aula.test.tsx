@@ -1,4 +1,5 @@
 import { afterEach, expect, mock, test } from 'bun:test'
+import type { SectionProgressView } from '@sistemazero/core/learning'
 import { cleanup, fireEvent, render } from '@testing-library/react'
 import {
   estrelasDestaAula,
@@ -9,11 +10,24 @@ import {
 
 afterEach(cleanup)
 
-const secao = (status: 'locked' | 'available' | 'completed') =>
-  ({ id: status, status, pendingItems: [] }) as never
+const secao = (
+  status: 'locked' | 'available' | 'completed',
+): SectionProgressView['sections'][number] => ({
+  id: status,
+  title: status,
+  status,
+  pending: [],
+  pendingItems: [],
+})
+const progress: SectionProgressView = {
+  revision: 'r',
+  completed: 1,
+  total: 2,
+  percent: 50,
+  sections: [secao('completed'), secao('available')],
+}
 
 test('as estrelas da aula seguem os fatos confirmados', () => {
-  const progress = { revision: 'r', sections: [secao('completed'), secao('available')] } as never
   expect(estrelasDestaAula({ progress, resposta: null, concluida: false })).toBe(1)
   expect(
     estrelasDestaAula({ progress, resposta: { passed: true, objectives: [] }, concluida: false }),
@@ -22,7 +36,6 @@ test('as estrelas da aula seguem os fatos confirmados', () => {
 })
 
 test('o progresso conta as partes feitas e a de agora pela metade', () => {
-  const progress = { revision: 'r', sections: [secao('completed'), secao('available')] } as never
   expect(partesFeitas(progress, { index: 1, total: 2 })).toBe(75)
   expect(partesFeitas(undefined, { index: 0, total: 2 })).toBe(25)
 })
@@ -39,6 +52,7 @@ test('a faixa diz Isso! com o objetivo cumprido e Quase! com a dica do que falta
     <FaiscaRespostaFaixa
       resposta={{ passed: true, objectives: [objetivo(true)] }}
       onFechar={fechar}
+      continuationAction={<button type="button">Continuar</button>}
     />,
   )
   expect(ok.getByRole('status').textContent).toContain('Isso! O gato chegou na estrela')
@@ -48,6 +62,7 @@ test('a faixa diz Isso! com o objetivo cumprido e Quase! com a dica do que falta
     <FaiscaRespostaFaixa
       resposta={{ passed: false, objectives: [objetivo(false)] }}
       onFechar={fechar}
+      continuationAction={null}
     />,
   )
   expect(falta.getByRole('status').textContent).toContain('Quase! Use a seta para a direita')
@@ -70,4 +85,21 @@ test('a festa do fim mostra o que a criança fez e leva à próxima aula', () =>
   expect(view.getByRole('link', { name: 'Continuar' }).getAttribute('href')).toBe(
     '/cursos/c/aulas/2',
   )
+})
+
+test('a resposta usa a ação recebida do player sem procurar outro botão na página', () => {
+  const continuar = mock(() => {})
+  const view = render(
+    <FaiscaRespostaFaixa
+      resposta={{ passed: true, objectives: [] }}
+      onFechar={() => {}}
+      continuationAction={
+        <button type="button" onClick={continuar}>
+          Continuar
+        </button>
+      }
+    />,
+  )
+  fireEvent.click(view.getByRole('button', { name: 'Continuar' }))
+  expect(continuar).toHaveBeenCalledTimes(1)
 })

@@ -5,7 +5,7 @@ import type { ProjectCheckOutcome } from '@sistemazero/member-shell/components/l
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import { Check, RotateCcw, Users, X } from 'lucide-react'
 import Link from 'next/link'
-import { type CSSProperties, useEffect, useRef } from 'react'
+import { type ReactNode, useEffect, useRef } from 'react'
 import { estrelasDaAula } from '@/lib/faisca-stars'
 import { KidsMascot } from '../mascot'
 import { corDa, FaiscaEstrelas } from './faisca-parts'
@@ -93,9 +93,11 @@ export function FaiscaAulaTopo({
 export function FaiscaRespostaFaixa({
   resposta,
   onFechar,
+  continuationAction,
 }: {
   resposta: ProjectCheckOutcome
   onFechar: () => void
+  continuationAction: ReactNode
 }) {
   const faixa = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -107,14 +109,6 @@ export function FaiscaRespostaFaixa({
   const texto = resposta.passed
     ? `Isso! ${feito?.label ?? 'Você conseguiu.'}`
     : `Quase! ${falta?.hint ?? falta?.label ?? 'Olhe de novo e tente outra vez.'}`
-  function seguir() {
-    onFechar()
-    const proximo = document.querySelector<HTMLButtonElement>(
-      '.sz-lesson-nav-immersive .sz-lesson-nav-next, .sz-lesson-nav-immersive button.sz-btn-gradient',
-    )
-    if (proximo && !proximo.disabled) proximo.click()
-    else proximo?.focus()
-  }
   return (
     <div
       ref={faixa}
@@ -143,14 +137,7 @@ export function FaiscaRespostaFaixa({
         <ZappyOuvirButton textos={[texto]} className="fx-ouvir shrink-0" />
       </div>
       {resposta.passed ? (
-        <button
-          type="button"
-          onClick={seguir}
-          className="fx-botao fx-botao--g"
-          style={{ '--fx-cor': '#58a700', '--fx-degrau': '#3f7a00' } as CSSProperties}
-        >
-          Continuar
-        </button>
+        continuationAction
       ) : (
         <button
           type="button"
