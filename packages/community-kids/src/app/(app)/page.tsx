@@ -10,7 +10,7 @@ import {
   ParaRetomar,
   ParaRetomarItem,
 } from '@/components/kids/arquiteto/arquiteto-home'
-import { jaProgramouDe } from '@/components/kids/arquiteto/ja-programou'
+import { jaProgramouDe } from '@/components/kids/arquiteto/ja-programou-resposta'
 import { BandChip } from '@/components/kids/band-tracks/track-parts'
 import { ChallengeCard } from '@/components/kids/challenge-card'
 import { CourseCard } from '@/components/kids/course-card'

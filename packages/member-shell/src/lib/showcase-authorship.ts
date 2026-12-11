@@ -16,8 +16,10 @@ export type ShowcaseAuthorship = z.infer<typeof ShowcaseAuthorshipSchema>
 /** O campo `authorship` do formulário de publicar (JSON); inválido ou ausente = sem autoria. */
 export function parseShowcaseAuthorship(
   raw: FormDataEntryValue | null,
-): ShowcaseAuthorship | undefined {
+): ShowcaseAuthorship | null | undefined {
   if (typeof raw !== 'string' || !raw) return undefined
+  // `null`: a criança apagou a autoria de um post que tinha (o hub tira o quadro).
+  if (raw === 'null') return null
   try {
     const parsed = ShowcaseAuthorshipSchema.safeParse(JSON.parse(raw))
     return parsed.success ? parsed.data : undefined

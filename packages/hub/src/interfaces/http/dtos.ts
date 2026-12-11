@@ -356,6 +356,14 @@ export const ThreadListQuery = t.Object({
   grade: t.Optional(t.Union(INSTITUTION_GRADES.map((grade) => t.Literal(grade)))),
   /** Lote 17: "Os meus" (só os posts do próprio autor). */
   mine: t.Optional(t.Literal('1')),
+  /** "Minha turma" (Arquiteto): ids de perfil separados por vírgula (até 60), do BFF. */
+  authors: t.Optional(
+    t.String({
+      maxLength: 60 * 37,
+      pattern:
+        '^$|^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}(,[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})*$',
+    }),
+  ),
 })
 
 /** `POST /hub/internal/showcase-move` (lote 17): qual jogo do próprio autor e para qual mural. */

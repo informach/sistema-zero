@@ -348,6 +348,35 @@ describe('ShareDialog', () => {
     })
   })
 
+  it('no Arquiteto, atualizar abre com a autoria do post e apagar tudo manda null', async () => {
+    const { CreatorPresentationProvider } = await import('@sistemazero/ui/creator-presentation')
+    seedProject()
+    const adapter = makeAdapter({
+      status: mock(async () => ({
+        published: true,
+        playId: 'p1',
+        description: 'Um jogo de nave que desvia de asteroides.',
+        authorship: { credits: 'Sons do Zappy' },
+      })),
+    })
+    render(
+      <CreatorPresentationProvider value={{ band: 'arquiteto' } as never}>
+        <ShareDialog open onClose={() => {}} adapter={adapter} />
+      </CreatorPresentationProvider>,
+    )
+    const creditos = (await screen.findByDisplayValue('Sons do Zappy')) as HTMLTextAreaElement
+    fireEvent.change(creditos, { target: { value: '' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Gerar capa' }))
+    const publicar = () =>
+      screen.getAllByRole('button').find((b) => /Publicar|Atualizar/.test(b.textContent ?? '')) as
+        | HTMLButtonElement
+        | undefined
+    await waitFor(() => expect(publicar()?.disabled).toBe(false))
+    fireEvent.click(publicar() as HTMLButtonElement)
+    await waitFor(() => expect(adapter.publish).toHaveBeenCalledTimes(1))
+    expect(pubArg(adapter)?.authorship).toBeNull()
+  })
+
   it('fora do Arquiteto o diálogo não pede autoria', async () => {
     seedProject()
     render(<ShareDialog open onClose={() => {}} adapter={makeAdapter()} />)

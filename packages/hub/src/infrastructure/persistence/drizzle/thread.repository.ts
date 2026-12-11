@@ -1293,6 +1293,10 @@ export class DrizzleThreadRepository implements ThreadRepository {
     if (opts.challengeKey) filters.push(eq(threads.challengeKey, opts.challengeKey))
     if (opts.grade) filters.push(eq(threads.authorGrade, opts.grade))
     if (opts.authorId) filters.push(eq(threads.authorId, opts.authorId))
+    if (opts.authorIds)
+      filters.push(
+        opts.authorIds.length ? inArray(threads.authorId, [...opts.authorIds]) : sql`false`,
+      )
     if (opts.participantsOfSpace)
       filters.push(participantAuthor(threads.authorId, opts.participantsOfSpace))
     const challenge = filters.length > 0 ? and(...filters) : undefined

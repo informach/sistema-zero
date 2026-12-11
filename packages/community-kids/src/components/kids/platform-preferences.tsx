@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { bandTheme } from '@/lib/band-visual'
-import { jaProgramouDe } from './arquiteto/ja-programou'
+import { jaProgramouDe } from './arquiteto/ja-programou-resposta'
 import { usePlatformSupports } from './platform-supports'
 
 /** Apoios permanecem disponíveis independentemente da faixa, inclusive para adultos iniciantes. */

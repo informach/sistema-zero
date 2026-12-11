@@ -221,8 +221,24 @@ export function createHubRoutes(deps: {
       if (rawGrade !== null && !isInstitutionGrade(rawGrade)) return invalid()
       if (rawMine !== null && rawMine !== '1') return invalid()
       if (rawTurma !== null && (rawTurma !== '1' || audience !== 'kids')) return invalid()
+      // "Minha turma": os autores da turma da oficina ao vivo vão ao hub, que filtra ANTES de
+      // paginar. Sem turma (ou sem resposta), lista vazia: a tela oferece "Toda a faixa".
+      const turma =
+        rawTurma === '1'
+          ? await Promise.all([members.getMyClass().catch(() => null), viewerId()]).then(
+              ([read, me]) => {
+                const classroom = read?.status === 200 ? read.body?.classroom : null
+                return classroom && me
+                  ? [me, ...classroom.classmates.map((mate) => mate.profileId)].slice(0, 60)
+                  : // Sem turma: um id que não existe, para o hub devolver a página vazia (um
+                    // parâmetro vazio poderia sumir no caminho e trazer a faixa inteira).
+                    ['00000000-0000-0000-0000-000000000000']
+              },
+            )
+          : null
       const [r, vid] = await Promise.all([
         hub.listThreads(id, {
+          ...(turma ? { authors: turma } : {}),
           cursor: url.searchParams.get('cursor') ?? undefined,
           limit: num(url.searchParams.get('limit')),
           challenge: /^m:\d{4}-\d{2}$/.test(rawChallenge) ? rawChallenge : undefined,
@@ -232,25 +248,6 @@ export function createHubRoutes(deps: {
         }),
         viewerId(),
       ])
-      if (rawTurma === '1' && r.status === 200) {
-        // Antes da redação (que tira o autor de terceiros): a lista da página fica só com quem é
-        // da turma. Sem turma (ou sem resposta), lista vazia: a tela oferece "Toda a faixa".
-        const turma = await members.getMyClass().catch(() => null)
-        const ids = new Set(
-          turma?.status === 200 && turma.body?.classroom
-            ? [vid, ...turma.body.classroom.classmates.map((mate) => mate.profileId)]
-            : [],
-        )
-        const body = r.body as { items?: Array<{ authorId?: string | null }> } | null
-        if (body && Array.isArray(body.items))
-          return okRedactedWithAvatars(
-            {
-              ...r,
-              body: { ...body, items: body.items.filter((item) => ids.has(item.authorId ?? '')) },
-            },
-            vid,
-          )
-      }
       return okRedactedWithAvatars(r, vid)
     },
     POST: async (req: Request, ctx: { params: Promise<{ id: string }> }) => {

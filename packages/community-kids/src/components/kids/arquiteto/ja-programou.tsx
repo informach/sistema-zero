@@ -4,17 +4,7 @@ import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { cn } from '@/lib/cn'
 import { savePlatformPreference } from '@/lib/save-platform-preference'
-
-export type JaProgramouResposta = 'nunca' | 'blocos' | 'codigo'
-
-/** A resposta guardada nas preferências (`priorBlocks` e `priorCode`); ausente = não respondeu. */
-export function jaProgramouDe(
-  preference: { priorBlocks?: boolean; priorCode?: boolean } | null | undefined,
-): JaProgramouResposta | undefined {
-  if (preference?.priorBlocks === undefined) return undefined
-  if (!preference.priorBlocks) return 'nunca'
-  return preference.priorCode ? 'codigo' : 'blocos'
-}
+import type { JaProgramouResposta } from './ja-programou-resposta'
 
 const OPCOES: ReadonlyArray<{ valor: JaProgramouResposta; titulo: string; frase: string }> = [
   { valor: 'nunca', titulo: 'Nunca programei', frase: 'Começamos pelos blocos, com exemplos.' },

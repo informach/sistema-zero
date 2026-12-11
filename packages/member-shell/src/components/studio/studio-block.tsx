@@ -1255,7 +1255,7 @@ function LessonStudioBlockView({
       }) {
         const form = new FormData()
         // A autoria do projeto (Arquiteto): o BFF confere o formato e o hub saneia.
-        if (authorship) form.set('authorship', JSON.stringify(authorship))
+        if (authorship !== undefined) form.set('authorship', JSON.stringify(authorship))
         form.set('lessonId', lessonId)
         form.set('blockId', blockId)
         // O mural escolhido (lote 17): ausente = o Mural dos Criadores, o pedido de sempre.

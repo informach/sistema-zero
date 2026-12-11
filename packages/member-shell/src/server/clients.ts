@@ -2081,6 +2081,8 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
         grade?: InstitutionGrade
         /** Só os jogos do próprio autor ("Os meus", lote 17). */
         mine?: boolean
+        /** "Minha turma" (Arquiteto): só estes autores; lista vazia = nenhum post. */
+        authors?: readonly string[]
       } = {},
     ): Promise<GatewayResponse<HubPage<HubThreadView>>> {
       return gw.gatewayFetch(`/hub/channels/${enc(channelId)}/threads`, {
@@ -2092,6 +2094,7 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
           sort: params.sort,
           grade: params.grade,
           mine: params.mine ? '1' : undefined,
+          authors: params.authors ? params.authors.join(',') : undefined,
         },
       })
     },

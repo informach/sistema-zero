@@ -1,4 +1,4 @@
-import { and, eq, inArray, ne, sql } from 'drizzle-orm'
+import { and, desc, eq, inArray, isNotNull, ne, sql } from 'drizzle-orm'
 import type {
   LiveClassmatesReader,
   LiveClassroom,
@@ -17,7 +17,18 @@ export class DrizzleLiveClassmatesReader implements LiveClassmatesReader {
       })
       .from(liveEnrollments)
       .innerJoin(liveCohorts, eq(liveCohorts.id, liveEnrollments.cohortId))
-      .where(and(eq(liveEnrollments.learnerId, profileId), eq(liveEnrollments.status, 'active')))
+      .where(
+        and(
+          eq(liveEnrollments.learnerId, profileId),
+          eq(liveEnrollments.status, 'active'),
+          // Só turma de curso ao vivo (as do roteiro antigo foram arquivadas pela 0114) e que não
+          // está em rascunho nem arquivada: a mesma régua do catálogo.
+          isNotNull(liveCohorts.courseId),
+          sql`${liveCohorts.document}->>'status' not in ('draft', 'archived')`,
+        ),
+      )
+      // A turma mais nova primeiro, sempre a mesma entre visitas.
+      .orderBy(desc(sql`${liveCohorts.document}->>'createdAt'`), desc(liveCohorts.id))
       .limit(3)
     if (!mine.length) return []
     const mates = await this.db

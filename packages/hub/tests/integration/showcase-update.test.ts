@@ -197,6 +197,39 @@ describe('republicar o mesmo projeto atualiza o post do Mural', () => {
     expect(recusado.status).toBe(400)
   })
 
+  test('"Minha turma": a lista traz só os autores pedidos, antes da paginação', async () => {
+    const [a, b] = [randomUUID(), randomUUID()]
+    for (const id of [a, b]) ctx.members.communitiesByUser.set(id, new Set(['estudio-completo']))
+    const first = await publish(
+      ctx,
+      STANDALONE,
+      child(a),
+      standaloneBody({ sourceProjectId: 'pa' }),
+    )
+    await publish(ctx, STANDALONE, child(b), standaloneBody({ sourceProjectId: 'pb' }))
+    const thread = ctx.threadRepo.threads.find((t) => t.id === first.thread.id)
+    if (!thread) throw new Error('sem post')
+    for (const t of ctx.threadRepo.threads) t.status = 'visible'
+    const listar = async (query: string) => {
+      const res = await ctx.app.handle(
+        jsonRequest('GET', `/hub/channels/${thread.channelId}/threads${query}`, {
+          headers: child(b),
+        }),
+      )
+      expect(res.status).toBe(200)
+      return ((await res.json()) as { items: Array<{ id: string }> }).items.map((t) => t.id)
+    }
+    expect((await listar('')).length).toBe(2)
+    expect(await listar(`?authors=${a}`)).toEqual([first.thread.id])
+    expect(await listar('?authors=00000000-0000-0000-0000-000000000000')).toEqual([])
+    const ruim = await ctx.app.handle(
+      jsonRequest('GET', `/hub/channels/${thread.channelId}/threads?authors=nao-e-id`, {
+        headers: child(b),
+      }),
+    )
+    expect(ruim.status).toBe(400)
+  })
+
   test('sem capa nova o post mantém a capa atual', async () => {
     const accountId = randomUUID()
     ctx.members.communitiesByUser.set(accountId, new Set(['estudio-completo']))

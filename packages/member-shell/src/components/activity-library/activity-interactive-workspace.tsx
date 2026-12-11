@@ -141,7 +141,8 @@ export function ActivityInteractiveWorkspace({
       expectedVersion,
       stepId,
       action,
-      state: comConferiu(state, pedeConferiu ? conferiu : ''),
+      // Sem o campo (outra faixa ou app), o "Como você conferiu?" já guardado segue intacto.
+      state: pedeConferiu ? comConferiu(state, conferiu) : state,
       withSupport,
       support: { access: accessSupport, solutionHint: withSupport, openedHints: hintCount },
     }

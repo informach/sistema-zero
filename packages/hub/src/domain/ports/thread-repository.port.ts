@@ -186,6 +186,8 @@ export interface ListThreadsOpts {
   grade?: InstitutionGrade | null
   /** Só os posts deste autor ("Os meus", lote 17). */
   authorId?: string | null
+  /** Só os posts destes autores ("Minha turma" do Arquiteto: a turma da oficina ao vivo). */
+  authorIds?: readonly string[] | null
   /**
    * Clínica (lote 17): só os posts de quem é participante AGORA deste servidor. Tirar a
    * autorização tira da vista os jogos daquela criança.

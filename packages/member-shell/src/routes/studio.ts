@@ -1029,7 +1029,7 @@ export function createStudioRoutes(deps: {
               playId: preparation.playId,
               clientIdempotencyKey,
               studioMeta,
-              ...(authorship ? { authorship } : {}),
+              ...(authorship !== undefined ? { authorship } : {}),
             }),
         })
       }
@@ -1170,7 +1170,7 @@ export function createStudioRoutes(deps: {
         playId,
         clientIdempotencyKey,
         studioMeta,
-        ...(authorship ? { authorship } : {}),
+        ...(authorship !== undefined ? { authorship } : {}),
       })
       if (r.status !== 200 || !r.body) {
         return NextResponse.json(showcaseFailureBody(r.body, 'SHOWCASE_FAILED'), {
@@ -1430,7 +1430,7 @@ export function createStudioRoutes(deps: {
               clientIdempotencyKey,
               ...(sourceProjectId ? { sourceProjectId } : {}),
               studioMeta,
-              ...(authorship ? { authorship } : {}),
+              ...(authorship !== undefined ? { authorship } : {}),
             }),
         })
       }
@@ -1582,7 +1582,7 @@ export function createStudioRoutes(deps: {
         clientIdempotencyKey,
         challengeKey: liveSnapshot ? null : wallChallenge,
         studioMeta,
-        ...(authorship ? { authorship } : {}),
+        ...(authorship !== undefined ? { authorship } : {}),
         // A identidade do projeto vai também na finalização: é dela que o hub grava o
         // vínculo do post (sem isso, a próxima publicação criaria outro post).
         ...(sourceProjectId ? { sourceProjectId } : {}),
@@ -2135,6 +2135,8 @@ export function createStudioRoutes(deps: {
       playUrl: `/jogar/${thread.playId}`,
       title: thread.title,
       description: thread.body,
+      // A autoria do post (Arquiteto): o diálogo abre com ela para atualizar ou apagar.
+      authorship: thread.authorship ?? null,
       coverUrl: thread.coverImageUrl ?? null,
       hidden: thread.status !== 'visible',
       gameUpdatedAt: thread.gameUpdatedAt ?? null,

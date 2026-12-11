@@ -29,7 +29,8 @@ import type { ParteDaAula } from '../explorador/explorador-parts'
 import { cenaComposta } from '../faisca/cena-art'
 import { HomeRetry } from '../home/home-retry'
 import { ArqFaixa, ArqStats } from './arquiteto-parts'
-import { JaProgramou, type JaProgramouResposta } from './ja-programou'
+import { JaProgramou } from './ja-programou'
+import type { JaProgramouResposta } from './ja-programou-resposta'
 
 /** A aula de retomada lida no servidor: o nome, as partes e o objetivo da parte de agora. */
 export interface ArqRetomada {

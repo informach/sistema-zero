@@ -1081,6 +1081,7 @@ export class InMemoryThreadRepository implements ThreadRepository {
         (!opts.challengeKey || t.challengeKey === opts.challengeKey) &&
         (!opts.grade || t.authorGrade === opts.grade) &&
         (!opts.authorId || t.authorId === opts.authorId) &&
+        (!opts.authorIds || opts.authorIds.includes(t.authorId)) &&
         (!participants || participants.has(t.authorId)),
     )
     const sort = opts.sort ?? 'activity'

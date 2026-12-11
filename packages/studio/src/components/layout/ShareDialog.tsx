@@ -186,6 +186,10 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
     setJoinChallenge(false)
     setStatus(null)
     setAsNewPost(false)
+    setDecision('')
+    setNextTest('')
+    setCredits('')
+    setZappy('')
     setWalls(null)
     setPickedWall(null)
     pendingPublish.current = null
@@ -206,6 +210,13 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
             setDescription(value.description.trim().slice(0, MAX_DESCRIPTION))
           if (!editedFields.current.title && editableTitle && value.title?.trim())
             setTitle(value.title.trim().slice(0, MAX_TITLE))
+          // A autoria do post de agora (Arquiteto): atualizar começa com ela.
+          if (value.authorship) {
+            setDecision(value.authorship.decision ?? '')
+            setNextTest(value.authorship.nextTest ?? '')
+            setCredits(value.authorship.credits ?? '')
+            setZappy(value.authorship.zappy ?? '')
+          }
           // Só quando a criança ainda não escolheu outra capa enquanto o status carregava.
           if (value.coverUrl)
             setCover((chosen) =>
@@ -428,16 +439,21 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
           ? { challengeKey: adapter.challenge.key }
           : {}),
         ...(wallForPublish ? { wall: wallForPublish } : {}),
-        ...(autoria && (decision.trim() || nextTest.trim() || credits.trim() || zappy)
-          ? {
-              authorship: {
-                ...(decision.trim() ? { decision: decision.trim().slice(0, 400) } : {}),
-                ...(nextTest.trim() ? { nextTest: nextTest.trim().slice(0, 400) } : {}),
-                ...(credits.trim() ? { credits: credits.trim().slice(0, 400) } : {}),
-                ...(zappy ? { zappy } : {}),
-              },
-            }
-          : {}),
+        ...(autoria &&
+        !(decision.trim() || nextTest.trim() || credits.trim() || zappy) &&
+        status?.authorship
+          ? // Apagou tudo num post que tinha autoria: o quadro sai do post.
+            { authorship: null }
+          : autoria && (decision.trim() || nextTest.trim() || credits.trim() || zappy)
+            ? {
+                authorship: {
+                  ...(decision.trim() ? { decision: decision.trim().slice(0, 400) } : {}),
+                  ...(nextTest.trim() ? { nextTest: nextTest.trim().slice(0, 400) } : {}),
+                  ...(credits.trim() ? { credits: credits.trim().slice(0, 400) } : {}),
+                  ...(zappy ? { zappy } : {}),
+                },
+              }
+            : {}),
       }
       const identity = JSON.stringify(input)
       if (pendingPublish.current?.lifetime !== lifecycle.current) pendingPublish.current = null
