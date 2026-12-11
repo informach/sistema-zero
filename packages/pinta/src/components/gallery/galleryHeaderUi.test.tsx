@@ -258,8 +258,13 @@ describe('galeria: a tela inicial por faixa', () => {
     expect(nomes).toEqual(['arvore', 'nave'])
   })
 
-  it('Inventor e sem faixa: a galeria de sempre', async () => {
+  it('Inventor: a galeria do Construtor, com a tabela de projetos', async () => {
     await galeriaNaFaixa('inventor', 'nave')
+    expect(document.querySelector('[data-sz-gallery-band="construtor"]')).toBeTruthy()
+  })
+
+  it('Arquiteto e sem faixa: a galeria de sempre', async () => {
+    await galeriaNaFaixa('arquiteto', 'nave')
     expect(document.querySelector('.sz-tool-band-intro')).toBeNull()
     expect(screen.getByRole('button', { name: NEW_CARD_NAME })).toBeTruthy()
     expect(screen.getByRole('button', { name: `${COPY.gallery.rename} nave` })).toBeTruthy()

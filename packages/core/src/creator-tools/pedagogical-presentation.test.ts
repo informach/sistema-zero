@@ -91,8 +91,10 @@ test('a tela inicial das ferramentas tem apresentação própria até o Construt
   expect(creatorBandVisual('faisca')).toBe('faisca')
   expect(creatorBandVisual('explorador')).toBe('explorador')
   expect(creatorBandVisual('construtor')).toBe('construtor')
+  // O Inventor usa a galeria do Construtor.
+  expect(creatorBandVisual('inventor')).toBe('construtor')
   for (const band of AGE_BANDS.filter(
-    (b) => b !== 'faisca' && b !== 'explorador' && b !== 'construtor',
+    (b) => b !== 'faisca' && b !== 'explorador' && b !== 'construtor' && b !== 'inventor',
   )) {
     expect(creatorBandVisual(band)).toBeNull()
   }

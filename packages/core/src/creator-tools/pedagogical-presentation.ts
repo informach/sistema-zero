@@ -147,6 +147,8 @@ export function creatorBandDeProjeto(band: AgeBand | null | undefined): boolean 
  */
 export type CreatorBandVisual = 'faisca' | 'explorador' | 'construtor'
 export function creatorBandVisual(band: AgeBand | null | undefined): CreatorBandVisual | null {
+  // O Inventor (11–12) usa a galeria do Construtor: a tabela de projetos e o nível na faixa.
+  if (band === 'inventor') return 'construtor'
   return band === 'faisca' || band === 'explorador' || band === 'construtor' ? band : null
 }
 
