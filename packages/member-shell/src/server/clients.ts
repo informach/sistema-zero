@@ -84,6 +84,7 @@ import type {
   MissionClaimResult,
   MissionsMeView,
   MoldaSubmissionResultView,
+  MyClassView,
   MySubscriptionView,
   NativeCourseCollectionView,
   NativeCourseDetailView,
@@ -901,6 +902,14 @@ export function createMembersClient(
     /** Liga semanal do aluno (board + tier) — Server Component (sem refresh). */
     getLeagueReadonly(): Promise<GatewayResponse<LeagueMeView>> {
       return leagueReadonlyCached()
+    },
+    /** "Nossa turma": a turma da oficina ao vivo e os colegas (Route Handler, com refresh). */
+    getMyClass(): Promise<GatewayResponse<MyClassView>> {
+      return gw.gatewayFetch('/members/live/my-class')
+    },
+    /** "Nossa turma" para Server Components (sem refresh). */
+    getMyClassReadonly(): Promise<GatewayResponse<MyClassView>> {
+      return gw.gatewayFetchReadonly('/members/live/my-class', { timeoutMs: 1500 })
     },
     /** Liga semanal — Route Handler (com refresh): a posição na festa do fim da aula. */
     getLeague(): Promise<GatewayResponse<LeagueMeView>> {

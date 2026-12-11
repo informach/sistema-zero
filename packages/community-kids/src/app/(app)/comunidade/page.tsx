@@ -12,12 +12,14 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
+import { ArquitetoComunidade } from '@/components/kids/arquiteto/arquiteto-comunidade'
 import { CommunityHeroBlock } from '@/components/kids/community-hero'
 import { KidsBand } from '@/components/kids/kids-band'
 import { KidsClosingCard } from '@/components/kids/kids-closing-card'
 import { KidsFeatureCard } from '@/components/kids/kids-feature-card'
 import { KidsPageHeader } from '@/components/kids/kids-page-header'
 import { KidsSectionHeader } from '@/components/kids/kids-section-header'
+import { bandTheme } from '@/lib/band-visual'
 import { creatorsNotInPlan } from '@/lib/kids-walls-screens'
 import { getMyWallsReadonly } from '@/server/hub'
 import { getGamificationReadonly, getTeacherThreadsUnreadReadonly } from '@/server/members'
@@ -100,6 +102,12 @@ export default async function ComunidadePage() {
       </KidsBand>
     )
 
+  if (bandTheme(band) === 'arquiteto')
+    return (
+      <KidsBand tone="creme">
+        <ArquitetoComunidade recados={(await lerSelos()).recados} />
+      </KidsBand>
+    )
   // Os murais da criança (lote 17): o herói é o do Mural dos Criadores, e some para quem não o lê
   // pelo degrau da conta.
   const [selos, walls] = await Promise.all([lerSelos(), getMyWallsReadonly()])

@@ -2183,3 +2183,12 @@ export interface CreationDownloadUrlView {
   serverNow: string
   studioSealReceipt?: StudioSealedReceipt
 }
+
+/** `GET /members/live/my-class` — a turma da oficina ao vivo e os colegas (Arquiteto, C5/C1). */
+export interface MyClassView {
+  classroom: {
+    cohortId: string
+    title: string
+    classmates: Array<{ profileId: string; firstName: string | null }>
+  } | null
+}

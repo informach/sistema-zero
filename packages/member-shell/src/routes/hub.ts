@@ -216,8 +216,11 @@ export function createHubRoutes(deps: {
       // meus" (`mine=1`). Outro valor é pedido torto da própria tela: 400, nunca a lista inteira.
       const rawGrade = url.searchParams.get('grade')
       const rawMine = url.searchParams.get('mine')
+      // "Minha turma" (Arquiteto, prancha C1): só os autores da turma da oficina ao vivo.
+      const rawTurma = url.searchParams.get('turma')
       if (rawGrade !== null && !isInstitutionGrade(rawGrade)) return invalid()
       if (rawMine !== null && rawMine !== '1') return invalid()
+      if (rawTurma !== null && (rawTurma !== '1' || audience !== 'kids')) return invalid()
       const [r, vid] = await Promise.all([
         hub.listThreads(id, {
           cursor: url.searchParams.get('cursor') ?? undefined,
@@ -229,6 +232,25 @@ export function createHubRoutes(deps: {
         }),
         viewerId(),
       ])
+      if (rawTurma === '1' && r.status === 200) {
+        // Antes da redação (que tira o autor de terceiros): a lista da página fica só com quem é
+        // da turma. Sem turma (ou sem resposta), lista vazia: a tela oferece "Toda a faixa".
+        const turma = await members.getMyClass().catch(() => null)
+        const ids = new Set(
+          turma?.status === 200 && turma.body?.classroom
+            ? [vid, ...turma.body.classroom.classmates.map((mate) => mate.profileId)]
+            : [],
+        )
+        const body = r.body as { items?: Array<{ authorId?: string | null }> } | null
+        if (body && Array.isArray(body.items))
+          return okRedactedWithAvatars(
+            {
+              ...r,
+              body: { ...body, items: body.items.filter((item) => ids.has(item.authorId ?? '')) },
+            },
+            vid,
+          )
+      }
       return okRedactedWithAvatars(r, vid)
     },
     POST: async (req: Request, ctx: { params: Promise<{ id: string }> }) => {
