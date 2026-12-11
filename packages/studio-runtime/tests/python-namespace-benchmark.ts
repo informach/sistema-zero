@@ -2,6 +2,8 @@ import assert from 'node:assert/strict'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { canonicalJson, sha256Hex } from '@sistemazero/core/creations'
+import type { SectionPythonProjectCheck } from '@sistemazero/core/learning'
+import { verifyStudioPythonExecutionMetadata } from '@sistemazero/core/studio/python-execution-content'
 import {
   createStudioPythonSdkReceipt,
   StudioPythonSdkScopeSchema,
@@ -17,12 +19,16 @@ import {
 import { createStudioRuntimeRelease } from '@sistemazero/core/studio/runtime-catalog'
 import { PythonObjectiveNamespaceService } from '../../members/src/application/studio/python-objective-namespace.service'
 import { capturePythonObjectiveReferences } from '../../members/src/application/studio/python-objective-references'
+import { PythonProjectCheckerService } from '../../members/src/application/studio/python-project-checker.service'
+import { createStudioRuntimeHosts } from '../../members/src/domain/studio/runtime-hosts'
+import { createStudioRuntimePolicy } from '../../members/src/domain/studio/runtime-policy'
 import { authoringFixture } from '../../members/tests/fakes/studio-authoring-policy'
 import {
   buildPythonRuntimeDistribution,
   PYTHON_RELEASE_BUILD_OPTIONS,
 } from '../../studio/scripts/build-python-runtime'
 import { preparePythonExecutionSnapshot } from '../../studio/src/runtime/python/snapshot'
+import { runIsolatedPythonMissions } from '../src/python-mission'
 import { runIsolatedPythonSdkCuration } from '../src/python-sdk-isolation'
 import { runIsolatedPythonSourceAnalysis } from '../src/python-source-isolation'
 import { pythonSdkDockerSandbox } from './fixtures/python-sdk-docker'
@@ -32,12 +38,40 @@ import { pythonSdkDockerSandbox } from './fixtures/python-sdk-docker'
 // benchmark and not a public end-to-end latency/SLO measurement.
 assert.equal(process.env.GITHUB_ACTIONS, 'true', 'Heavy benchmark runs on GitHub only')
 const root = path.resolve(import.meta.dirname, '../../..')
-const output = path.join(root, '.cache/private-namespace-benchmark')
+const missionMode = process.argv.includes('--verify-mission')
+const wrongMission = process.argv.includes('--wrong')
+const revokeMission = process.argv.includes('--revoke')
+assert(missionMode || (!wrongMission && !revokeMission))
+const output = path.join(
+  root,
+  missionMode
+    ? `.cache/private-objective-mission/${revokeMission ? 'revoked' : wrongMission ? 'wrong' : 'correct'}`
+    : '.cache/private-namespace-benchmark',
+)
 const originalArtifact = process.env.SDK_CURATION_ORIGINAL_ARTIFACT
-const image = originalArtifact
+assert(
+  !missionMode || !originalArtifact,
+  'Mission composition qualifies the current candidate image',
+)
+let image = originalArtifact
   ? (await readFile(path.join(originalArtifact, 'image-id.txt'), 'utf8')).trim()
   : 'sistemazero-studio-runtime:verify'
 if (originalArtifact) assert.match(image, /^sha256:[a-f0-9]{64}$/)
+if (missionMode) {
+  const pin = Bun.spawn(['docker', 'image', 'inspect', image, '--format', '{{.Id}}'], {
+    stdout: 'pipe',
+    stderr: 'pipe',
+    windowsHide: true,
+  })
+  const [code, value, error] = await Promise.all([
+    pin.exited,
+    new Response(pin.stdout).text(),
+    new Response(pin.stderr).text(),
+  ])
+  assert.equal(code, 0, error)
+  image = value.trim()
+  assert.match(image, /^sha256:[a-f0-9]{64}$/)
+}
 await mkdir(output, { recursive: true })
 const build = await buildPythonRuntimeDistribution({
   ...PYTHON_RELEASE_BUILD_OPTIONS,
@@ -62,7 +96,7 @@ const release = await createStudioRuntimeRelease({
   programmingLanguage: 'python',
   kinds: ['classic', 'pro'],
   modes: ['blocks', 'bridge', 'code'],
-  capabilities: ['execute'],
+  capabilities: missionMode ? ['edit', 'execute'] : ['execute'],
   extensions: [],
   sourceTargets: ['browser', 'desktop'],
   requiredBrowserFeatures: ['wasm', 'worker', 'jspi', 'trusted-types'],
@@ -79,7 +113,8 @@ const selection = {
   releaseId: release.releaseId,
   manifestSha256: release.manifestSha256,
 }
-const project = (await authoringFixture('python', 'pro')).project
+const authoring = await authoringFixture('python', 'pro')
+const project = authoring.project
 assert(project.programmingLanguage === 'python' && project.kind === 'pro')
 project.id = 'namespace_benchmark_project'
 project.runtime = selection
@@ -94,7 +129,28 @@ project.tree = {
   },
   'requirements.txt': { kind: 'file', content: '' },
 }
+const model = structuredClone(project)
+if (missionMode) {
+  model.tree = {
+    'main.py': {
+      kind: 'file',
+      content: 'import helper as ferramenta\nraise RuntimeError("MODEL_MUST_NOT_EXECUTE")\n',
+    },
+    'helper.py': { kind: 'file', content: 'def somar(a,b): return a+b\n' },
+    'requirements.txt': { kind: 'file', content: '' },
+  }
+  project.python.entrypoint = 'play.py'
+  project.tree = {
+    'play.py': {
+      kind: 'file',
+      content: `import calculo as caixa\n${wrongMission ? 'def outra(a,b): return a-b\ncaixa.juntar = outra\n' : ''}print("STUDENT_EXECUTED_ONCE")\n`,
+    },
+    'calculo.py': { kind: 'file', content: 'def juntar(x,y): return x+y\n' },
+    'requirements.txt': { kind: 'file', content: '' },
+  }
+}
 const snapshot = await preparePythonExecutionSnapshot(project)
+const modelSnapshot = missionMode ? await preparePythonExecutionSnapshot(model) : snapshot
 const metadata = {
   ...snapshot,
   files: snapshot.files.map(({ bytes, ...file }) => ({ ...file, byteLength: bytes.byteLength })),
@@ -109,7 +165,17 @@ const batch = await prepareStudioPythonSourceBatch({
   },
   inputs: ['learner', 'initial', 'solution'].map((id) => ({
     id,
-    snapshot: structuredClone(metadata),
+    snapshot: structuredClone(
+      id === 'learner'
+        ? metadata
+        : {
+            ...modelSnapshot,
+            files: modelSnapshot.files.map(({ bytes, ...file }) => ({
+              ...file,
+              byteLength: bytes.byteLength,
+            })),
+          },
+    ),
   })),
 })
 const readRuntime = async (file: string) => Bun.file(path.join(build.directory, file)).stream()
@@ -126,8 +192,10 @@ const report = await runIsolatedPythonSourceAnalysis({
   assertCurrent() {},
   createSandbox: () => sourceSandbox.sandbox,
   readRuntime,
-  async readSource(_id, file) {
-    const item = snapshot.files.find((item) => item.path === file)
+  async readSource(id, file) {
+    const item = (id === 'learner' ? snapshot : modelSnapshot).files.find(
+      (item) => item.path === file,
+    )
     assert(item)
     return new Blob([item.bytes]).stream()
   },
@@ -135,6 +203,8 @@ const report = await runIsolatedPythonSourceAnalysis({
 assert(sourceSandbox.confirmed())
 const compileMs = performance.now() - compileStarted
 const owner = await sha256Hex(canonicalJson(['benchmark-account', 'benchmark-user']))
+let allowed = true,
+  sourceRetirements = 0
 const references = capturePythonObjectiveReferences({
   userId: 'benchmark-user',
   accountId: 'benchmark-account',
@@ -144,9 +214,11 @@ const references = capturePythonObjectiveReferences({
     id: 'benchmark/section',
     revision: 'e'.repeat(64),
   },
-  initial: project,
-  solution: project,
-  async assertCurrent() {},
+  initial: missionMode ? model : project,
+  solution: missionMode ? model : project,
+  async assertCurrent() {
+    assert(allowed, 'Reference context was revoked')
+  },
 })
 const sourceService = {
   async analyze(input: { signal: AbortSignal }) {
@@ -198,6 +270,7 @@ const sourceService = {
         return structuredClone(receipt)
       },
       async retire() {
+        if (!retired) sourceRetirements++
         retired = true
       },
     }
@@ -226,8 +299,12 @@ const fetchImpl = async (
   init?: Parameters<typeof fetch>[1],
 ) => {
   const request = new Request(input, init)
-  assert.equal(request.headers.get('Authorization'), 'Bearer controlled-benchmark-token')
   const route = new URL(request.url).pathname
+  if (route.startsWith('/v1/runtime-deployments/')) {
+    assert.equal(request.headers.get('Authorization'), null)
+    return Response.json({ release, distribution: build.manifest })
+  }
+  assert.equal(request.headers.get('Authorization'), 'Bearer controlled-benchmark-token')
   const body: unknown = await request.json()
   if (route === '/v1/python/sdk-curations') {
     const open = await verifyStudioPythonSdkOpen(body)
@@ -326,8 +403,8 @@ const fetchImpl = async (
     contextSha256: job.open.request.contextSha256,
     curatorSha256: job.open.request.curatorSha256,
     target: {
-      projectId: metadata.projectId,
-      revision: metadata.revision,
+      projectId: job.open.request.target.projectId,
+      revision: job.open.request.target.revision,
       runtimeManifestSha256: selection.manifestSha256,
     },
     sdkSha256: await sha256Hex(canonicalJson(sdk)),
@@ -340,6 +417,166 @@ const service = new PythonObjectiveNamespaceService({
   runtimeToken: 'controlled-benchmark-token',
   fetchImpl,
 })
+if (missionMode) {
+  const configuration = {
+    ...authoring.configuration,
+    catalog: {
+      profiles: [
+        ...authoring.configuration.catalog.profiles,
+        {
+          id: release.profileId,
+          languages: ['python' as const],
+          kinds: ['pro' as const],
+          modes: ['code' as const],
+          levels: ['avancado' as const],
+          releases: [{ id: release.releaseId, manifestSha256: release.manifestSha256 }],
+        },
+      ],
+      releases: [...authoring.configuration.catalog.releases, release],
+    },
+    releases: [
+      ...authoring.configuration.releases,
+      {
+        runtime: selection,
+        status: 'active' as const,
+        proTemplateIds: ['python-blank'],
+        blockIds: [],
+        categoryIds: [],
+      },
+    ],
+  }
+  const policy = await createStudioRuntimePolicy(
+    configuration,
+    createStudioRuntimeHosts(configuration.catalog, [
+      { runtime: selection, origin: 'https://controlled-benchmark.invalid' },
+    ]),
+  )
+  const checks: SectionPythonProjectCheck[] = [
+    {
+      id: 'function',
+      label: 'Calcular',
+      programmingLanguage: 'python',
+      profileId: release.profileId,
+      rule: {
+        type: 'functionReturns',
+        module: 'helper.py',
+        name: 'somar',
+        cases: [
+          { args: [1, 2], expected: 3 },
+          { args: [2, -2], expected: 0 },
+        ],
+      },
+    },
+    {
+      id: 'output',
+      label: 'Executar',
+      programmingLanguage: 'python',
+      profileId: release.profileId,
+      rule: {
+        type: 'behavior',
+        steps: [],
+        expect: {
+          target: { kind: 'console' },
+          compare: 'contains',
+          value: 'STUDENT_EXECUTED_ONCE',
+        },
+      },
+    },
+  ]
+  let executionRetired = false,
+    runtimeStopped = false
+  const checker = new PythonProjectCheckerService({
+    runtimeUrl: 'https://controlled-benchmark.invalid',
+    runtimeToken: 'controlled-benchmark-token',
+    policy,
+    namespace: service,
+    execute: async (options) => {
+      const submitted = await verifyStudioPythonExecutionMetadata(options.snapshot)
+      assert.equal(submitted.revision, metadata.revision)
+      assert(!JSON.stringify(options.mission).includes('expected'))
+      assert(!JSON.stringify(options.mission).includes('somar'))
+      await options.authorize(submitted, options.signal)
+      const owned = await pythonSdkDockerSandbox(path.join(output, 'execute'), image, 'mission')
+      const executed = await runIsolatedPythonMissions({
+        snapshot: submitted,
+        approvedDeployment: { release, distribution: build.manifest },
+        structure: options.structure,
+        mission: options.mission,
+        signal: options.signal,
+        assertCurrent() {
+          options.signal.throwIfAborted()
+          assert(allowed)
+        },
+        createSandbox: () => owned.sandbox,
+        readRuntime,
+        async readProject(file, signal) {
+          return new Blob([await options.read(file, signal)]).stream()
+        },
+        beforeExecution: () => options.authorize(submitted, options.signal),
+      })
+      executionRetired = owned.confirmed()
+      runtimeStopped = executed.executions?.every((entry) => entry.report.stopped) === true
+      assert(executionRetired && runtimeStopped)
+      assert(
+        executed.executions?.every(
+          (entry) => !entry.report.stdout.includes('MODEL_MUST_NOT_EXECUTE'),
+        ),
+      )
+      if (revokeMission) allowed = false
+      return executed
+    },
+  })
+  let result: Awaited<ReturnType<typeof checker.grade>> | undefined
+  let rejected = false
+  try {
+    result = await checker.grade({
+      userId: 'benchmark-user',
+      accountId: 'benchmark-account',
+      project,
+      checks,
+      references,
+      async authorize(signal) {
+        signal.throwIfAborted()
+        assert(allowed, 'Authority was revoked')
+        return {}
+      },
+    })
+    assert(!revokeMission, 'A revoked context returned a verdict')
+    assert.equal(result.passed, !wrongMission)
+    assert.equal(result.results.find((item) => item.checkId === 'function')?.passed, !wrongMission)
+    assert.equal(result.results.find((item) => item.checkId === 'output')?.passed, true)
+  } catch (error) {
+    if (!revokeMission) throw error
+    rejected = true
+  }
+  assert.equal(rejected, revokeMission)
+  assert(executionRetired && runtimeStopped)
+  assert.equal(sourceRetirements, 1)
+  assert([...jobs.values()].every((job) => job.retired))
+  assert(captures.every((capture) => capture.stoppedAndDestroyed))
+  const receipt = {
+    version: 1,
+    sourceSha: process.env.SOURCE_SHA ?? process.env.GITHUB_SHA,
+    image,
+    sdkSha256: build.hash,
+    authority:
+      'controlled QA source receipts/authorization and SDK HTTP; real CPython, SDK curation, Members namespace/grader and isolated mission runner',
+    wrongMission,
+    revoked: revokeMission,
+    rejected,
+    result,
+    targetRevision: metadata.revision,
+    protectedRevision: batch.inputs.find((item) => item.id === 'solution')?.snapshot.revision,
+    executionRetired,
+    runtimeStopped,
+    sourceRetirements,
+    sdkCaptures: captures.length,
+    sdkRetired: [...jobs.values()].every((job) => job.retired),
+  }
+  await writeFile(path.join(output, 'receipt.json'), JSON.stringify(receipt, null, 2))
+  console.log(JSON.stringify(receipt))
+  process.exit(0)
+}
 let golden: string | undefined
 const samples: {
   totalMs: number

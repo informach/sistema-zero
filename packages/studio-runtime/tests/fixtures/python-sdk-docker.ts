@@ -9,7 +9,7 @@ import { writePrivatePythonFile } from './python-private-files'
 export async function pythonSdkDockerSandbox(
   directory: string,
   image: string,
-  operation: 'sdk-curation' | 'source-analysis' = 'sdk-curation',
+  operation: 'sdk-curation' | 'source-analysis' | 'mission' = 'sdk-curation',
 ) {
   assert.equal(process.env.GITHUB_ACTIONS, 'true')
   await mkdir(directory, { recursive: true })
@@ -19,7 +19,8 @@ export async function pythonSdkDockerSandbox(
     operation === 'sdk-curation'
       ? '/opt/sz-runtime/python-sdk-curation.mjs'
       : '/opt/sz-runtime/python-source-analysis.mjs'
-  const workspace = operation === 'sdk-curation' ? 'python-inspection' : 'python-source-analysis'
+  const workspace = operation === 'source-analysis' ? 'python-source-analysis' : 'python-inspection'
+  let missionPhase = 0
   let disposed = false,
     confirmed = false
   let reservation: Promise<void> | undefined, destruction: Promise<void> | undefined
@@ -71,10 +72,18 @@ export async function pythonSdkDockerSandbox(
     },
     async exec(input, options) {
       check()
-      assert.equal(input, `node ${driver}`)
+      if (operation === 'mission') {
+        const drivers = [
+          'node /opt/sz-runtime/python-inspect.mjs',
+          'node /opt/sz-runtime/python-mission.mjs',
+        ]
+        assert.equal(input, drivers[missionPhase], 'Mission phases must execute once in order')
+        missionPhase++
+      } else assert.equal(input, `node ${driver}`)
       assert.equal(target(options.cwd), directory)
-      if (reservation) throw new Error('SDK producer may execute only once')
-      reservation = (async () => {
+      if (reservation && operation !== 'mission')
+        throw new Error('SDK producer may execute only once')
+      reservation ??= (async () => {
         const created = await command([
           'docker',
           'create',
@@ -102,12 +111,38 @@ export async function pythonSdkDockerSandbox(
           '--entrypoint',
           'node',
           image,
-          driver,
+          ...(operation === 'mission' ? ['-e', 'setInterval(() => {}, 60000)'] : [driver]),
         ])
         assert.equal(created.exitCode, 0, created.stderr)
       })()
       await reservation
       check()
+      if (operation === 'mission') {
+        if (missionPhase === 1) {
+          const started = await command(['docker', 'start', name])
+          assert.equal(started.exitCode, 0, started.stderr)
+          check()
+        }
+        const script =
+          missionPhase === 1
+            ? '/opt/sz-runtime/python-inspect.mjs'
+            : '/opt/sz-runtime/python-mission.mjs'
+        const result = await command([
+          'docker',
+          'exec',
+          '--workdir',
+          '/workspace/sdk-service',
+          name,
+          'node',
+          script,
+        ])
+        check()
+        await Bun.write(
+          path.join(directory, `mission-phase-${missionPhase}.json`),
+          JSON.stringify(result),
+        )
+        return { success: result.exitCode === 0, stdout: result.stdout, stderr: result.stderr }
+      }
       const started = await command(['docker', 'start', '--attach', name])
       check()
       await Bun.write(path.join(directory, 'process.json'), JSON.stringify(started))

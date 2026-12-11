@@ -2192,3 +2192,42 @@ test('private preparation binds the analyzed criteria and snapshot and rejects a
   }
   expect(f.liveSdkJobs()).toBe(0)
 })
+
+test('a namespace lease returned after grading cancellation is retired instead of escaping its owner', async () => {
+  const { f, input } = await renamedFilesFixture({ member: true })
+  const checks = semanticFunctionChecks(f.project.runtime.profileId)
+  const lease = await f.namespaceService.analyze({ ...input, checks })
+  await lease.resolve('learner', [{ module: '__main__', path: ['escolhida'] }])
+  expect(f.liveSdkJobs()).toBeGreaterThan(0)
+  const arrived = Promise.withResolvers<void>()
+  const release = Promise.withResolvers<void>()
+  const retired = Promise.withResolvers<void>()
+  const cancellation = new AbortController()
+  const checker = new PythonProjectCheckerService({
+    ...f.serviceOptions,
+    namespace: {
+      async analyze() {
+        arrived.resolve()
+        await release.promise
+        return {
+          ...lease,
+          async retire() {
+            await lease.retire()
+            retired.resolve()
+          },
+        }
+      },
+    },
+    execute: async () => {
+      throw new Error('A cancelled grade must not execute')
+    },
+  })
+  const pending = checker.grade({ ...input, checks, signal: cancellation.signal })
+  await arrived.promise
+  cancellation.abort(new Error('Cancelled before namespace handoff'))
+  await expect(pending).rejects.toThrow()
+  release.resolve()
+  await retired.promise
+  expect(f.liveSdkJobs()).toBe(0)
+  expect(f.calls.filter((path) => path === '/v1/python/source-inputs/remove')).toHaveLength(1)
+})
