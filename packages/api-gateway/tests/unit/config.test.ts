@@ -833,21 +833,21 @@ describe('loadGatewayConfig', () => {
 // invariantes que valem só sobre as rotas REAIS ficavam sem rede. O subprocesso prova
 // o carregamento com credenciais de fixture; as demais asserções conferem as rotas exportadas.
 describe('gateway.config.ts (configuração real)', () => {
-  async function bootRealConfig(bodyLimit?: string, paymentsSecret?: string) {
+  async function bootRealConfig(bodyLimit?: string, paymentsSecret?: string, fromRoot = false) {
     const child = Bun.spawn(
       [
         process.execPath,
         '--no-env-file',
         '-e',
-        `import { loadEnv } from './src/infrastructure/config/env';
-         import { loadGatewayConfig } from './src/infrastructure/config/load-gateway-config';
+        `import { loadEnv } from ${JSON.stringify(new URL('../../src/infrastructure/config/env.ts', import.meta.url).href)};
+         import { loadGatewayConfig } from ${JSON.stringify(new URL('../../src/infrastructure/config/load-gateway-config.ts', import.meta.url).href)};
          const config = await loadGatewayConfig(loadEnv(process.env));
          console.log(JSON.stringify({routes: config.routes.length,
            builderLimit: config.routes.find(r => r.id === 'members-internal-studio-builder')?.maxBodyBytes,
            paymentsRoutes: config.consumers.find(c => c.id === 'payments')?.allowedRouteIds}));`,
       ],
       {
-        cwd: fileURLToPath(new URL('../..', import.meta.url)),
+        cwd: fileURLToPath(new URL(fromRoot ? '../../../..' : '../..', import.meta.url)),
         env: {
           NODE_ENV: 'test',
           JWT_JWKS_URL: 'http://localhost/jwks',
@@ -878,6 +878,13 @@ describe('gateway.config.ts (configuração real)', () => {
       routes: realConfig.routes.length,
       builderLimit: 3_004_096,
     })
+  })
+
+  test('carrega a configuração padrão quando o servidor inicia na raiz do monorepo', async () => {
+    const result = await bootRealConfig(undefined, undefined, true)
+    expect(result.stderr).toBe('')
+    expect(result.code).toBe(0)
+    expect(JSON.parse(result.stdout).routes).toBe(realConfig.routes.length)
   })
 
   test('recusa teto explícito que impede o corpo do builder do Studio', async () => {
