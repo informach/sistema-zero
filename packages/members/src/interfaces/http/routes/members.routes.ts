@@ -753,12 +753,18 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       .get(
         '/studio/unlocks',
         async ({ headers, query }) =>
-          deps.getStudioUnlocks.execute(
-            resolveUserId(headers),
-            query.audience ?? 'kids',
-            resolveAccountId(headers),
-          ),
-        { query: AudienceQuery },
+          query.source === 'course'
+            ? deps.getStudioUnlocks.read(resolveUserId(headers), query.audience ?? 'kids', {
+                source: 'course',
+              })
+            : deps.getStudioUnlocks.execute(
+                resolveUserId(headers),
+                query.audience ?? 'kids',
+                resolveAccountId(headers),
+              ),
+        {
+          query: t.Object({ ...AudienceQuery.properties, source: t.Optional(t.Literal('course')) }),
+        },
       )
       .get(
         '/studio/free-options',

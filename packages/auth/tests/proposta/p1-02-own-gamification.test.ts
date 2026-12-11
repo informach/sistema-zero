@@ -328,8 +328,9 @@ describe.skipIf(!configured)('G3 próprio com Auth e Members reais', () => {
       staffBody: unknown = await staffMe.json()
     expect({ status: staffMe.status, body: staffBody }).toMatchObject({
       status: 200,
-      body: { coins: { balance: 0 } },
+      body: { coins: { balance: 0 }, xp: 0, ageBand: { band: 'realizador' } },
     })
+    expect(staffBody).not.toHaveProperty('coins.unlimited')
     expect(staffBody).not.toHaveProperty('kidsJourney')
     expect(staffBody).not.toHaveProperty('coins.unlimited')
     await s.db.update(users).set({ role: 'customer', version: 2 }).where(eq(users.id, staff.userId))

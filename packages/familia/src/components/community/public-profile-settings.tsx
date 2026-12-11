@@ -172,8 +172,8 @@ export function PublicProfileSettings({
             </h2>
             <p className="text-[0.9rem] text-muted-foreground">
               {ai.pensaUnlocked
-                ? 'O Zappy, o tutor do Estúdio, e o Pensa já estão liberados na sua jornada. Aqui você vê quantos créditos restam.'
-                : 'O Zappy, o tutor do Estúdio, já está liberado na sua jornada. Aqui você vê quantos créditos restam.'}
+                ? 'A ajuda do Zappy no Estúdio e no Pensa está disponível para sua conta. Aqui você vê quantos créditos restam.'
+                : 'A ajuda do Zappy no Estúdio está disponível para sua conta. Aqui você vê quantos créditos restam.'}
             </p>
           </div>
           <AiCreditsPanel credits={ai.credits} />

@@ -57,11 +57,11 @@ export function cursoAutismoVenda(
                 ? `Por ${prazo}, ${contado} da aprovação do pagamento. Nesse tempo, você pode rever as aulas e consultar a apostila sempre que quiser.`
                 : item.resposta,
             }
-          if (item.pergunta === 'Já tenho conta no Sistema Zero Kids. Preciso de outra?')
+          if (item.pergunta === 'Já tenho conta no Sistema Zero. Preciso de outra?')
             return {
               ...item,
               resposta:
-                'Use na compra o mesmo e-mail da sua conta, e o curso aparece na área dos pais que você já usa.',
+                'Use na compra o mesmo e-mail da sua conta. O curso aparece no Sistema Zero Família, na prateleira Para pais.',
             }
           return item
         }),
@@ -69,17 +69,17 @@ export function cursoAutismoVenda(
         {
           pergunta: 'Assino a Comunidade dos Criadores. Preciso comprar o curso?',
           resposta:
-            'Não. A assinatura da Comunidade dos Criadores inclui os cursos para pais. Entre na área dos pais e abra o curso em Cursos para pais.',
+            'Não. A assinatura da Comunidade dos Criadores inclui os cursos para pais. Entre no Sistema Zero Família e abra o curso em Aprender, na prateleira Para pais.',
         },
       ],
     },
     formato: {
       ...P.formato,
       itens: P.formato.itens.map((item) =>
-        item.titulo === 'Na área dos pais'
+        item.titulo === 'No Sistema Zero Família'
           ? {
               ...item,
-              texto: `O curso fica na sua conta do Sistema Zero Kids${prazo ? ` por ${prazo}` : ''}, no menu Cursos para pais, e termina com o certificado.`,
+              texto: `O curso fica no Sistema Zero Família${prazo ? ` por ${prazo}` : ''}, em Aprender, na prateleira Para pais, e termina com o certificado.`,
             }
           : item,
       ),

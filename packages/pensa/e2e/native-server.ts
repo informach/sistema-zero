@@ -70,9 +70,8 @@ async function gateway<T>(path: string, opts: CallOpts = {}): Promise<GatewayRes
 }
 const members = {
   ...createPensaClient({ gatewayFetch: gateway, gatewayFetchHmac: gateway }),
-  // This scenario qualifies the legacy planner's real credit ledger, not board assistance.
-  aiUsageConsume: async () => {
-    throw new Error('Manual board assistance is outside this native planner scenario')
+  async aiUsageConsume(): Promise<never> {
+    throw new Error('Board help is not used in this legacy planner scenario')
   },
   getAiCredits: async () => ({
     status: 200,

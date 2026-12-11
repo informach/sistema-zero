@@ -70,6 +70,8 @@ export type HelpWorkshopOriginReader = {
     occurrenceId: string,
   ): Promise<{
     educatorId: string
+    /** A escola dona da turma; nulo na oficina oficial do Sistema Zero. */
+    institutionId: string | null
     courseId: string
     lessonId: string | null
     title: string
@@ -473,7 +475,9 @@ export class HelpRequestService {
         throw helpErrors.unavailable()
       }
       case 'workshop_occurrence': {
-        // Oficina oficial: vai à equipe do encontro, conferida agora (vaga e acesso da criança).
+        // Vai à equipe do encontro, conferida agora (vaga e acesso da criança). Na turma de uma
+        // escola (F2 da P1-14, 10/12/2026) a conversa é DA ESCOLA: a educadora a atende no app
+        // Escola e a Caixa da equipe do Sistema Zero não a vê (decisão da dona).
         if (!this.deps.workshops) throw helpErrors.workshopUnavailable()
         const learner = await this.learner(input)
         const found = await this.deps.workshops.workshopHelpOrigin(
@@ -484,7 +488,13 @@ export class HelpRequestService {
         return {
           context: null,
           assertCurrent: null,
-          mediator: { kind: 'platform_educator', educatorId: found.educatorId },
+          mediator: found.institutionId
+            ? {
+                kind: 'institution',
+                institutionId: found.institutionId,
+                educatorId: found.educatorId,
+              }
+            : { kind: 'platform_educator', educatorId: found.educatorId },
           delivery: {
             audience: 'kids',
             contextType: 'workshop_occurrence',

@@ -177,21 +177,36 @@ export type HelpRequestRecord = Readonly<{
 /** Só o pedido guardado (pendente) pode ser reenviado ou cancelado. */
 export const canChangeRequest = (state: HelpRequestState) => state === 'route_pending'
 
-/** Decisão pedagógica aplicável na F1: Sistema Zero entrega; o resto não sai da família. */
+/** Decisão pedagógica aplicável: Sistema Zero ou a escola da oficina entregam; o resto não sai da família. */
 export type ApplicableDecision =
   | Readonly<{ kind: 'deliver'; decision: Extract<HelpRoutingDecision, { kind: 'routed' }> }>
   | Readonly<{ kind: 'pending'; reason: HelpPendingReason }>
 
 /**
- * A F1 só materializa destino do Sistema Zero. Destino institucional (política da F2) nunca é
- * entregue a um destinatário inexistente: o pedido fica guardado na família, como a principal
- * pendente. Canal formal não passa por aqui (o Helpdesk o atende); indisponível não grava nada.
+ * Rota que tem quem a receba. Sistema Zero sempre. A escola (F2 da P1-14, 10/12/2026) só quando
+ * a origem a mediou com a educadora conferida: a ajuda pedida na oficina de uma turma da escola,
+ * que a educadora atende no app Escola. A fila de coordenação da escola (ajuda geral com principal
+ * escolhida) ainda não tem leitor: continua guardada com a família.
+ */
+export function isDeliverableRoute(decision: Extract<HelpRoutingDecision, { kind: 'routed' }>) {
+  if (decision.owner.kind === 'platform') return true
+  return (
+    decision.reason === 'origin_owner' &&
+    decision.state === 'assigned' &&
+    decision.responsibleAdultId !== null
+  )
+}
+
+/**
+ * Destino institucional sem leitor nunca é entregue a um destinatário inexistente: o pedido fica
+ * guardado na família, como a principal pendente. Canal formal não passa por aqui (o Helpdesk o
+ * atende); indisponível não grava nada.
  */
 export function applicableDecision(decision: HelpRoutingDecision): ApplicableDecision {
   if (decision.kind === 'unavailable') throw helpErrors.unavailable()
   if (decision.kind === 'formal_channel') throw helpErrors.originInvalid()
   if (decision.kind === 'route_pending') return { kind: 'pending', reason: decision.reason }
-  if (decision.owner.kind === 'platform') return { kind: 'deliver', decision }
+  if (isDeliverableRoute(decision)) return { kind: 'deliver', decision }
   return { kind: 'pending', reason: 'principal_required' }
 }
 

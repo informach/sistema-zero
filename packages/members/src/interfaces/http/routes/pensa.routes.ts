@@ -128,8 +128,9 @@ export function pensaRoutes(deps: PensaRoutesDeps, audience: 'kids' | 'adult' = 
       assertInternalCaller(headers['x-internal-token'], deps.internalToken)
       if (audience === 'adult') {
         if (headers['x-auth-kids-context']) throw new AccessDeniedError('Use sua conta adulta.')
-        if (request.method !== 'GET' && request.method !== 'DELETE')
-          await canGenerate(actor(headers))
+        const who = actor(headers)
+        if (who.profileId !== who.accountId) throw new AccessDeniedError('Use sua conta adulta.')
+        if (request.method !== 'GET' && request.method !== 'DELETE') await canGenerate(who)
       }
       if (request.method !== 'GET' && headers['x-auth-impersonator-id'])
         pensaError('NOT_YOUR_MISSION', 'A sessão de suporte permite somente consultar.')

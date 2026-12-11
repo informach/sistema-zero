@@ -14,7 +14,7 @@ import { cursoDoPresente } from './presente-resgate'
  * da oferta do presente (nome do curso, prazo e Mural); não há seções editoriais de um curso
  * específico. Duas variantes:
  * - `pais`: curso PARA PAIS (`learner: 'parents'`), um presente para o pai ou a mãe, sem Mural,
- *   sem perfil do filho; depois do cadastro, o curso fica em Cursos para pais;
+ *   sem perfil do filho; depois do cadastro, o curso fica no Sistema Zero Família, em Aprender (prateleira Para pais);
  * - `curso`: outro curso de criança (Kids) ou adulto, com o nome e o prazo.
  * `PresenteCursoOferta.astro` renderiza todo texto visível a partir daqui.
  */
@@ -106,7 +106,7 @@ export function presenteCursoCopy(
       hero: {
         titulo: { antes: `${curso}: `, destaque: 'um curso para você, pai ou mãe.' },
         texto:
-          'Este presente é seu. O curso fica na área dos pais do Sistema Zero Kids, com aulas gravadas para você assistir quando puder.',
+          'Este presente é seu. O curso fica no Sistema Zero Família, com aulas gravadas para você assistir quando puder.',
         beneficios: ['Um curso para você, pai ou mãe', linhaDoAcesso, SEM_CARTAO],
         cta: 'Quero o meu curso',
       },
@@ -116,9 +116,9 @@ export function presenteCursoCopy(
         cartoes: [
           cartaoDoCurso,
           {
-            titulo: 'Na área dos pais',
+            titulo: 'No Sistema Zero Família',
             texto:
-              'Depois do cadastro, entre na área dos pais e abra o curso em Cursos para pais. Você assiste pelo navegador.',
+              'Depois do cadastro, entre no Sistema Zero Família e abra o curso em Aprender, na prateleira Para pais. Você assiste pelo navegador.',
           },
           gratuito,
         ],
@@ -127,7 +127,7 @@ export function presenteCursoCopy(
       resgatar: {
         etiqueta: 'Seu cadastro',
         titulo: 'Resgate o seu curso',
-        texto: `Cadastre a conta com os seus dados. Depois, entre na área dos pais e abra o curso em Cursos para pais.${prazoNoCadastro}`,
+        texto: `Cadastre a conta com os seus dados. Depois, entre no Sistema Zero Família e abra o curso em Aprender, na prateleira Para pais.${prazoNoCadastro}`,
       },
       barra,
       estados,
@@ -182,7 +182,7 @@ export function presenteCursoCopy(
     origem: PRESENTE_KIDS.origem,
     hero: {
       titulo: { antes: `${curso}, `, destaque: 'de presente para o seu filho.' },
-      texto: `Seu filho recebe o curso ${curso} na plataforma do Sistema Zero Kids, com aulas gravadas e orientação. Você faz o cadastro com os seus dados e, depois, cria o perfil dele na plataforma.`,
+      texto: `Seu filho recebe o curso ${curso} na plataforma do Sistema Zero Kids, com aulas gravadas e orientação. Você faz o cadastro com os seus dados e, depois, cria o perfil dele no Sistema Zero Família, em Minha família.`,
       beneficios: [
         'Pensado para crianças de 5 a 17 anos; abaixo de 9 anos, precisa de acompanhante',
         linhaDoAcesso,

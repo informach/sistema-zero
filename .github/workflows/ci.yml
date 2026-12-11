@@ -1400,6 +1400,8 @@ jobs:
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    # The complete suite plus 100 native room restarts exceeded one runner's 20m.
+    # Preserve every case and its deadline; distribute them across isolated runners.
     strategy:
       fail-fast: false
       matrix:
@@ -1428,7 +1430,7 @@ jobs:
         working-directory: packages/studio
         run: bunx playwright install --with-deps firefox
 
-      - name: E2E de segurança no Firefox
+      - name: E2E de segurança no Firefox (shard ${{ matrix.shard }}/2)
         working-directory: packages/studio
         run: bunx playwright test --project=firefox --grep-invert @webgl --shard=${{ matrix.shard }}/2
 

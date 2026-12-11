@@ -8,6 +8,7 @@
   "exports": {
     "./kids-platform": "./src/kids-platform/index.ts",
     "./age-bands": "./src/age-bands/index.ts",
+    "./age-bands/vocabulary": "./src/age-bands/vocabulary.ts",
     "./learning-difficulty": "./src/learning-difficulty/index.ts",
     "./band-authoring": "./src/band-authoring/index.ts",
     "./band-tracks": "./src/band-tracks/index.ts",

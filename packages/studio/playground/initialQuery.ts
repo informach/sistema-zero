@@ -1,17 +1,11 @@
-import type { AgeBand } from '@sistemazero/core/age-bands'
+import { isAgeBand } from '@sistemazero/core/age-bands/vocabulary'
 import { setOnDemandMountingForTests } from '../src/blockly/offscreenThreshold'
-import { STUDIO_ESSENTIAL_PACKAGES } from '../src/core/essentialPackages'
 
 // A lista inicial carrega antes do editor. Guarde os parâmetros de demonstração
 // aqui para a importação tardia do editor não lê-los depois do pushState.
 const initialQuery = new URLSearchParams(window.location.search)
-const requestedBand = initialQuery.get('faixa')
-// O catálogo publicado já contém as sete chaves canônicas. O parâmetro de demonstração
-// não precisa levar os schemas de identidade e Zod à entrada leve da listagem.
-export const PLAYGROUND_PEDAGOGICAL_BAND =
-  requestedBand !== null && Object.hasOwn(STUDIO_ESSENTIAL_PACKAGES, requestedBand)
-    ? (requestedBand as AgeBand)
-    : null
+const band = initialQuery.get('faixa')
+export const PLAYGROUND_PEDAGOGICAL_BAND = isAgeBand(band) ? band : null
 
 // `&montagem=inteira` (lote 3, comparação de dois braços do `scripts/measure-classic-opening.mjs`):
 // o projeto grande abre pelo caminho dos pequenos, sem a abertura adiada nem a montagem sob
