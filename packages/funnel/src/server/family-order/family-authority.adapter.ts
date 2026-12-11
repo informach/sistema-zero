@@ -16,7 +16,7 @@ import {
   OrderDependencyUnavailableError,
 } from './ports'
 import type { FamilyRenewalDirectorySource } from './renewal'
-import type { FamilyRenewalFamilySource } from './renewal-authority'
+import type { FamilyBillingRecipientSource, FamilyRenewalFamilySource } from './renewal-authority'
 
 function familyCommerceScopeReader(gateway: GatewayClient, clock: () => Date) {
   return async (input: FamilyCommerceAuthorityRequest) => {
@@ -30,10 +30,13 @@ function familyCommerceScopeReader(gateway: GatewayClient, clock: () => Date) {
       (parsed.data.op !== 'checkout_scope' &&
         parsed.data.op !== 'selection_scope' &&
         parsed.data.op !== 'course_credit_scope' &&
-        parsed.data.op !== 'billing_directory') ||
+        parsed.data.op !== 'billing_directory' &&
+        parsed.data.op !== 'billing_recipients') ||
       parsed.data.op !== request.op ||
       !isCurrentFamilyCommerceProof(parsed.data, startedAt, clock()) ||
-      parsed.data.accountId !== ('accountId' in request ? request.accountId : undefined)
+      ('accountId' in request
+        ? !('accountId' in parsed.data) || parsed.data.accountId !== request.accountId
+        : 'accountId' in parsed.data)
     )
       throw new OrderDependencyUnavailableError(
         'P1-02',
@@ -145,6 +148,26 @@ export function gatewayFamilyRenewalFamilySource(
       return {
         familyId,
         adultAccountIds: proof.result.family.adultAccountIds,
+        assertCurrent: proof.assertCurrent,
+        remainingMs: proof.remainingMs,
+      }
+    },
+  }
+}
+
+export function gatewayFamilyBillingRecipientSource(
+  gateway: GatewayClient,
+  clock: () => Date = () => new Date(),
+): FamilyBillingRecipientSource {
+  const read = familyCommerceScopeReader(gateway, clock)
+  return {
+    async capture(familyId) {
+      const proof = await read({ op: 'billing_recipients', familyId })
+      if (proof.result.op !== 'billing_recipients' || proof.result.familyId !== familyId)
+        throw new OrderDependencyUnavailableError('P1-02', 'Destinatários familiares divergentes.')
+      return {
+        familyId,
+        adultAccountIds: proof.result.adultAccountIds,
         assertCurrent: proof.assertCurrent,
         remainingMs: proof.remainingMs,
       }

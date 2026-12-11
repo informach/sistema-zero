@@ -293,6 +293,51 @@ describe.skipIf(!baseUrl)('autoridade comercial atual — SQL próprio', () => {
     expect(await repo.answer(request, now)).toMatchObject({ family: null })
   })
 
+  test('destinatários financeiros são atuais e limitados, sem autorizar o antigo comprador', async () => {
+    const own = await family(),
+      partner = await family(),
+      former = await family()
+    const repo = new DrizzleFamilyCommerceAuthorityRepository(connection.db, () => now)
+    const soon = new Date(+now + 800)
+    await connection.db.insert(familyMembers).values([
+      {
+        familyId: own.familyId,
+        userId: partner.accountId,
+        permissions: ['manage_family'],
+        startsAt: now,
+        endsAt: soon,
+      },
+      {
+        familyId: own.familyId,
+        userId: former.accountId,
+        permissions: ['manage_billing'],
+        startsAt: new Date(+now - 1000),
+        endsAt: now,
+      },
+    ])
+    const request = { op: 'billing_recipients' as const, familyId: own.familyId }
+    expect(await repo.answer(request, now)).toEqual({
+      ...request,
+      adultAccountIds: [own.accountId, partner.accountId].sort(),
+      checkedAt: now.toISOString(),
+      validUntil: soon.toISOString(),
+    })
+    expect(
+      await repo.answer(
+        { op: 'course_credit_scope', accountId: former.accountId, familyId: own.familyId },
+        now,
+      ),
+    ).toMatchObject({ family: null })
+    await connection.db
+      .update(familyMembers)
+      .set({ endsAt: now })
+      .where(eq(familyMembers.familyId, own.familyId))
+    expect(await repo.answer(request, now)).toMatchObject({ adultAccountIds: [] })
+    expect(await repo.answer({ ...request, familyId: crypto.randomUUID() }, now)).toMatchObject({
+      adultAccountIds: [],
+    })
+  })
+
   test('B conserva seleção na recuperação após saída de A sem promoção automática à cobrança', async () => {
     const a = await family(),
       b = await family(),

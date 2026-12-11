@@ -7,6 +7,32 @@ import {
   FamilyCommerceAuthorityResultSchema,
 } from '../src/family-identity'
 
+test('destinatários de avisos não carregam nem concedem autoridade de comprador ou guarda', () => {
+  const familyId = randomUUID(),
+    accountId = randomUUID()
+  const request = { op: 'billing_recipients', familyId }
+  expect(FamilyCommerceAuthorityRequestSchema.safeParse(request).success).toBe(true)
+  expect(FamilyCommerceAuthorityRequestSchema.safeParse({ ...request, accountId }).success).toBe(
+    false,
+  )
+  const value = {
+    ...request,
+    adultAccountIds: [],
+    checkedAt: '2026-12-11T12:00:00.000Z',
+    validUntil: '2026-12-11T12:00:02.000Z',
+  }
+  expect(FamilyCommerceAuthorityResultSchema.safeParse(value).success).toBe(true)
+  for (const invalid of [
+    { ...value, allowed: true },
+    { ...value, accountId },
+    { ...value, adultAccountIds: [accountId, accountId] },
+    { ...value, adultAccountIds: [accountId, randomUUID(), randomUUID()] },
+    { ...value, validUntil: '2026-12-11T12:00:02.001Z' },
+    { ...value, recipients: [{ email: 'privado@example.invalid' }] },
+  ])
+    expect(FamilyCommerceAuthorityResultSchema.safeParse(invalid).success).toBe(false)
+})
+
 test('seleção comercial atesta a conta, a família e exatamente os perfis pedidos', () => {
   const accountId = randomUUID(),
     familyId = randomUUID(),

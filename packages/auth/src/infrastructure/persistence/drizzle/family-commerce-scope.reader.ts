@@ -9,12 +9,20 @@ import { FamilyCommerceAuthorityUnavailableError } from '../../../domain/family/
 import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
 import { readFamilyBillingDirectory } from './family-billing-directory.reader'
+import { readCurrentFamilyBillingMembers } from './family-billing-members.reader'
 import { familyAccounts, familyMembers, profiles, users } from './schema'
 import { familyStudyStatePredicate } from './study-custody-state'
 
 type Request = Extract<
   FamilyCommerceAuthorityRequest,
-  { op: 'checkout_scope' | 'selection_scope' | 'course_credit_scope' | 'billing_directory' }
+  {
+    op:
+      | 'checkout_scope'
+      | 'selection_scope'
+      | 'course_credit_scope'
+      | 'billing_directory'
+      | 'billing_recipients'
+  }
 >
 
 /** Leitura atômica de identidade/permissão; o prazo começa antes de obter a conexão. */
@@ -35,6 +43,21 @@ export async function readFamilyCommerceScope(
   const result = await db.transaction(
     async (tx) => {
       await tx.execute(sql`set local statement_timeout = '2000ms'`)
+      if (request.op === 'billing_recipients') {
+        const members = await readCurrentFamilyBillingMembers(tx, [request.familyId], now)
+        if (members.length > FAMILY_ADULT_CAPACITY)
+          throw new FamilyCommerceAuthorityUnavailableError()
+        for (const member of members)
+          if (member.endsAt) until = Math.min(until, member.endsAt.getTime())
+        assertCurrent()
+        return FamilyCommerceAuthorityResultSchema.parse({
+          op: request.op,
+          familyId: request.familyId,
+          adultAccountIds: members.map((member) => member.userId),
+          checkedAt: now.toISOString(),
+          validUntil: new Date(until).toISOString(),
+        })
+      }
       if (request.op === 'billing_directory') {
         const directory = await readFamilyBillingDirectory(tx, request, now, (end) => {
           until = Math.min(until, end.getTime())

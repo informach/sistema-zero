@@ -4,18 +4,18 @@ import { z } from 'zod'
 import type { CurrentFamilyAccountAuthority } from './account-authority'
 import { FamilyOrderConflictError } from './ports'
 
+export type FamilyBillingParticipantsProof = Readonly<{
+  familyId: string
+  adultAccountIds: readonly string[]
+  assertCurrent(): void
+  remainingMs(): number
+}>
 export interface FamilyRenewalFamilySource {
-  capture(
-    accountId: string,
-    familyId: string,
-  ): Promise<
-    Readonly<{
-      familyId: string
-      adultAccountIds: readonly string[]
-      assertCurrent(): void
-      remainingMs(): number
-    }>
-  >
+  capture(accountId: string, familyId: string): Promise<FamilyBillingParticipantsProof>
+}
+/** Destinatários atuais somente; nunca prova que quem consulta pode cancelar o contrato. */
+export interface FamilyBillingRecipientSource {
+  capture(familyId: string): Promise<FamilyBillingParticipantsProof>
 }
 const Recipients = z
   .array(IdentityUuidSchema)

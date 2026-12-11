@@ -1,10 +1,11 @@
 import type { FamilyCommerceAuthorityRequest } from '@sistemazero/core/family-identity'
 import { FAMILY_ADULT_CAPACITY } from '@sistemazero/core/family-membership'
-import { and, asc, eq, gt, inArray, isNull, lte, or, sql } from 'drizzle-orm'
+import { and, asc, eq, gt, isNull, lte, or, sql } from 'drizzle-orm'
 import { FamilyCommerceAuthorityUnavailableError } from '../../../domain/family/family-commerce.errors'
 import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
-import { adultPublicIdentities, familyAccounts, familyMembers, users } from './schema'
+import { readCurrentFamilyBillingMembers } from './family-billing-members.reader'
+import { familyAccounts, familyMembers, users } from './schema'
 
 /** Two bounded reads in the caller's original RR/window; no emails, fiscal data or guardian inference. */
 export async function readFamilyBillingDirectory(
@@ -38,29 +39,11 @@ export async function readFamilyBillingDirectory(
   const selected = rows.slice(0, request.limit)
   for (const row of selected) if (row.endsAt) narrow(row.endsAt)
   if (!selected.length) return { families: [], nextCursor: null }
-  const adults = await db
-    .select({
-      familyId: familyMembers.familyId,
-      userId: familyMembers.userId,
-      nickname: adultPublicIdentities.nickname,
-      endsAt: familyMembers.endsAt,
-    })
-    .from(familyMembers)
-    .innerJoin(users, eq(users.id, familyMembers.userId))
-    .leftJoin(adultPublicIdentities, eq(adultPublicIdentities.userId, familyMembers.userId))
-    .where(
-      and(
-        inArray(
-          familyMembers.familyId,
-          selected.map((row) => row.familyId),
-        ),
-        activeAccountPredicate(),
-        lte(familyMembers.startsAt, now),
-        or(isNull(familyMembers.endsAt), gt(familyMembers.endsAt, now)),
-      ),
-    )
-    .orderBy(asc(familyMembers.familyId), asc(familyMembers.userId))
-    .limit(selected.length * FAMILY_ADULT_CAPACITY + 1)
+  const adults = await readCurrentFamilyBillingMembers(
+    db,
+    selected.map((row) => row.familyId),
+    now,
+  )
   const grouped = new Map<string, typeof adults>()
   for (const adult of adults) {
     if (adult.endsAt) narrow(adult.endsAt)

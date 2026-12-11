@@ -161,3 +161,10 @@ e ao mesmo executor, com confirmação recente, sem restaurar o cancelamento dir
 7. Qualificar comprador que saiu, terceiro, comprador com e-mail alterado, outro adulto atual,
    família sem participantes, recusa/tempo da fonte, concorrência e avisos em ambos os caminhos.
    Atualizar a prova pública de navegador e todos os tipos/SQL antes de integrar/publicar.
+
+Primeiro incremento dessa continuação:contrato interno billing_recipients e leitura atual no Auth,
+com janela original e limite de dois adultos; sem campo allowed, comprador, guarda ou dados de
+contato. O diretório e os avisos compartilham o leitor dos participantes, sem duplicar os
+predicados. Adaptador do Funil confere finalidade, família e prazo; ainda não altera a autoridade
+de cancelamento. Focais20/84 em4 arquivos passaram. SQL e oito tipos seguem para qualificação;
+os contratos próprios do comprador e os avisos operacionais ainda estão por implementar.
