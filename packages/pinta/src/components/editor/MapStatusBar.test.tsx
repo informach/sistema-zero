@@ -12,7 +12,7 @@ import { letraDaLinha, MapStatusBar } from './MapStatusBar'
 
 afterEach(cleanup)
 
-function barra(band: 'construtor' | 'inventor') {
+function barra(band: 'construtor' | 'inventor' | 'arquiteto') {
   let mostrar: (cell: CellPos | null) => void = () => {}
   render(
     <CreatorPresentationProvider value={creatorPedagogicalPresentation('pinta', band)}>
