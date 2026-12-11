@@ -80,7 +80,11 @@ async function setup() {
   const rooms = roomService(rig, { publications, policy, processId })
   const invitations = new InvitationService({ db: rig.db.orm, policy, clock: rig.clock.now })
   const host = teamActor()
-  const binding = publications.register(publicationBinding())
+  // A sala é de quem hospeda (como no projeto salvo, autor e anfitrião são a mesma conta):
+  // a família, nesta etapa, é a conta da autora da sala.
+  const binding = publications.register(
+    publicationBinding({ accountId: host.accountId, profileId: host.subjectId }),
+  )
   const room = await rooms.create(host, {
     origin: { kind: 'publication', publicationId: binding.publicationId },
     idempotencyKey: key(),
