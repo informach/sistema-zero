@@ -1,3 +1,10 @@
+import {
+  CreatorGalleryBandIntro,
+  type CreatorGalleryOrder,
+  CreatorGalleryOrderSelect,
+  sortCreatorGallery,
+  useCreatorGalleryBand,
+} from '@sistemazero/ui/creator-gallery-band'
 import { CreatorPresentationControls } from '@sistemazero/ui/creator-presentation-controls'
 /**
  * A galeria "Minhas criações 3D": cabeçalho com as ações, busca + filtro de
@@ -9,6 +16,12 @@ import { CreatorPresentationControls } from '@sistemazero/ui/creator-presentatio
  * linhas, céu com a grade e o cartão "Nova criação" na frente, lilás com o cartão de fechamento).
  * As receitas `sz-tool-*` vêm de `@sistemazero/ui/tool-chrome.css`, que o host importa (o kids e
  * o playground); o Molda só roda nesses dois.
+ *
+ * ⭐ 11/12/2026, a tela inicial por faixa (`useCreatorGalleryBand`): Faísca com o Zappy, o
+ * "Montar" enorme, blocos grandes e a busca no "Procurar"; Explorador com a frase e o "Novo
+ * modelo"; Construtor com "Na sua faixa: Intermediário", o "Novo projeto", a tabela de projetos e
+ * o "Ordenar". O botão grande abre o MESMO diálogo do "Criar novo", que sai do cabeçalho nessas
+ * faixas. Sem faixa e do Inventor em diante, nada muda.
  */
 import type { ChangeEvent, JSX } from 'react'
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -79,6 +92,8 @@ const GALLERY_GRID_CLASS = 'sz-tool-grid'
 
 export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX.Element {
   const { adapter, gallery, persistence, scene } = useMoldaApp()
+  const bandVisual = useCreatorGalleryBand()
+  const [order, setOrder] = useState<CreatorGalleryOrder>('recentes')
   const hostChrome = useMoldaHostChrome()
   const assets = useGallery((state) => state.assets)
   // A lista da geração seguinte não respondeu nesta leitura. A galeria v1 fica de pé, mas o
@@ -110,7 +125,13 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
 
   useEffect(() => () => packingAbortRef.current?.abort(), [])
 
-  const visible = useMemo(() => filterGalleryAssets(assets, filters), [assets, filters])
+  const visible = useMemo(() => {
+    const found = filterGalleryAssets(assets, filters)
+    // O "Ordenar" é da tabela do Construtor; nas outras faixas a lista segue como chega.
+    return bandVisual === 'construtor' && order !== 'recentes'
+      ? sortCreatorGallery(found, order, (asset) => asset)
+      : found
+  }, [assets, filters, bandVisual, order])
   const page = visible.slice(0, visibleLimit)
   const filtered = hasActiveGalleryFilters(filters)
 
@@ -316,6 +337,74 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
     </button>
   )
 
+  // Linha 2, 28px abaixo do título (a imagem): os chips de tipo à esquerda, com os ícones de linha
+  // no lugar dos emojis, e a busca à direita. Na Faísca ela mora no "Procurar"; no Construtor ganha
+  // o "Ordenar" da tabela.
+  const toolbar = (
+    <div className="sz-tool-toolbar mt-7">
+      <div className="sz-tool-toolbar__start">
+        <fieldset className="sz-tool-chips">
+          <legend className="sr-only">{COPY.a11y.kindFilter}</legend>
+          {KIND_FILTERS.map((kind) => {
+            const Icon = kind === 'all' ? null : KIND_ICONS[kind]
+            return (
+              <button
+                key={kind}
+                type="button"
+                aria-pressed={filters.kind === kind}
+                aria-label={COPY.gallery.filterAria[kind]}
+                onClick={() => changeFilters({ ...filters, kind })}
+                className="sz-tool-chip"
+              >
+                {Icon ? <Icon aria-hidden="true" /> : null}
+                {kind === 'all' ? COPY.gallery.filterAll : COPY.kinds[kind].plural}
+              </button>
+            )
+          })}
+        </fieldset>
+      </div>
+      <div className="sz-tool-toolbar__end">
+        {bandVisual === 'construtor' ? (
+          <CreatorGalleryOrderSelect value={order} onChange={setOrder} />
+        ) : null}
+        <label className="sz-tool-search-wrap">
+          <Search aria-hidden="true" />
+          <input
+            ref={searchRef}
+            type="search"
+            name="molda-gallery-search"
+            autoComplete="off"
+            value={filters.query}
+            onChange={(event) => changeFilters({ ...filters, query: event.target.value })}
+            onKeyDown={(event) => {
+              // Esc limpa a busca (o campo é da galeria: nenhum diálogo aberto aqui).
+              if (event.key === 'Escape' && filters.query) {
+                event.preventDefault()
+                changeFilters({ ...filters, query: '' })
+              }
+            }}
+            aria-label={COPY.gallery.search}
+            placeholder={COPY.gallery.searchPlaceholder}
+            className="sz-tool-search pr-11"
+          />
+          {filters.query ? (
+            <button
+              type="button"
+              aria-label={COPY.gallery.searchClear}
+              onClick={() => {
+                changeFilters({ ...filters, query: '' })
+                searchRef.current?.focus()
+              }}
+              className="absolute right-0 inline-flex size-10 items-center justify-center rounded-full text-mld-muted hover:bg-mld-border/40 hover:text-mld-text any-pointer-coarse:size-11"
+            >
+              <X aria-hidden="true" className="size-4" />
+            </button>
+          ) : null}
+        </label>
+      </div>
+    </div>
+  )
+
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       {/* A área que ROLA: as três faixas de borda a borda, que rolam juntas (o cabeçalho não fica
@@ -368,15 +457,17 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
                       {COPY.gallery.openStudio}
                     </button>
                   ) : null}
-                  <button
-                    ref={createButtonRef}
-                    type="button"
-                    className="sz-tool-pill sz-tool-pill--primary"
-                    onClick={() => setNewOpen(true)}
-                  >
-                    <Plus aria-hidden="true" />
-                    {COPY.gallery.create}
-                  </button>
+                  {bandVisual ? null : (
+                    <button
+                      ref={createButtonRef}
+                      type="button"
+                      className="sz-tool-pill sz-tool-pill--primary"
+                      onClick={() => setNewOpen(true)}
+                    >
+                      <Plus aria-hidden="true" />
+                      {COPY.gallery.create}
+                    </button>
+                  )}
                   {/* O campo de arquivo mora aqui, SEMPRE montado: o botão que o aciona fica no
                       cartão lilás, que só existe com a galeria carregada. */}
                   <input
@@ -391,70 +482,27 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
                 </div>
               </div>
 
+              {bandVisual ? (
+                <CreatorGalleryBandIntro
+                  tool="molda"
+                  visual={bandVisual}
+                  onStart={() => setNewOpen(true)}
+                />
+              ) : null}
               {ready && assets.length > 0 ? (
-                // Linha 2, 28px abaixo do título (a imagem): os chips de tipo à esquerda, com os
-                // ícones de linha no lugar dos emojis, e a busca à direita.
-                <div className="sz-tool-toolbar mt-7">
-                  <div className="sz-tool-toolbar__start">
-                    <fieldset className="sz-tool-chips">
-                      <legend className="sr-only">{COPY.a11y.kindFilter}</legend>
-                      {KIND_FILTERS.map((kind) => {
-                        const Icon = kind === 'all' ? null : KIND_ICONS[kind]
-                        return (
-                          <button
-                            key={kind}
-                            type="button"
-                            aria-pressed={filters.kind === kind}
-                            aria-label={COPY.gallery.filterAria[kind]}
-                            onClick={() => changeFilters({ ...filters, kind })}
-                            className="sz-tool-chip"
-                          >
-                            {Icon ? <Icon aria-hidden="true" /> : null}
-                            {kind === 'all' ? COPY.gallery.filterAll : COPY.kinds[kind].plural}
-                          </button>
-                        )
-                      })}
-                    </fieldset>
-                  </div>
-                  <div className="sz-tool-toolbar__end">
-                    <label className="sz-tool-search-wrap">
+                bandVisual === 'faisca' ? (
+                  // Faísca: poucas palavras na frente. Os filtros e a busca seguem guardados no
+                  // "Procurar" (aberto, é a mesma linha de sempre).
+                  <details className="mt-6">
+                    <summary className="sz-tool-pill sz-tool-pill--quiet w-fit cursor-pointer list-none">
                       <Search aria-hidden="true" />
-                      <input
-                        ref={searchRef}
-                        type="search"
-                        name="molda-gallery-search"
-                        autoComplete="off"
-                        value={filters.query}
-                        onChange={(event) =>
-                          changeFilters({ ...filters, query: event.target.value })
-                        }
-                        onKeyDown={(event) => {
-                          // Esc limpa a busca (o campo é da galeria: nenhum diálogo aberto aqui).
-                          if (event.key === 'Escape' && filters.query) {
-                            event.preventDefault()
-                            changeFilters({ ...filters, query: '' })
-                          }
-                        }}
-                        aria-label={COPY.gallery.search}
-                        placeholder={COPY.gallery.searchPlaceholder}
-                        className="sz-tool-search pr-11"
-                      />
-                      {filters.query ? (
-                        <button
-                          type="button"
-                          aria-label={COPY.gallery.searchClear}
-                          onClick={() => {
-                            changeFilters({ ...filters, query: '' })
-                            searchRef.current?.focus()
-                          }}
-                          className="absolute right-0 inline-flex size-10 items-center justify-center rounded-full text-mld-muted hover:bg-mld-border/40 hover:text-mld-text any-pointer-coarse:size-11"
-                        >
-                          <X aria-hidden="true" className="size-4" />
-                        </button>
-                      ) : null}
-                    </label>
-                  </div>
-                </div>
+                      Procurar
+                    </summary>
+                    {toolbar}
+                  </details>
+                ) : (
+                  toolbar
+                )
               ) : null}
             </div>
           </header>
@@ -483,7 +531,8 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
                 // que antes era um botão grande no meio da tela).
                 <div className="flex flex-col gap-6">
                   <p className="font-semibold text-base text-mld-muted">{COPY.gallery.empty}</p>
-                  <div className={GALLERY_GRID_CLASS}>{newCard}</div>
+                  {/* Nas faixas o convite é o botão grande da abertura. */}
+                  {bandVisual ? null : <div className={GALLERY_GRID_CLASS}>{newCard}</div>}
                 </div>
               ) : loaded && visible.length === 0 && filtered ? (
                 <div className="flex flex-col items-start gap-3">
@@ -500,14 +549,30 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
                 </div>
               ) : ready ? (
                 <>
+                  {bandVisual === 'construtor' ? (
+                    // A cabeça da tabela de projetos (decorativa: cada linha diz tudo no nome).
+                    <div className="sz-tool-table__head" aria-hidden="true">
+                      <span />
+                      <span>Nome</span>
+                      <span>Mudou</span>
+                      <span />
+                    </div>
+                  ) : null}
                   <ul
                     id="molda-gallery-grid"
                     aria-label={COPY.a11y.galleryGrid}
-                    className={GALLERY_GRID_CLASS}
+                    className={
+                      bandVisual === 'construtor'
+                        ? 'sz-tool-table'
+                        : bandVisual === 'faisca'
+                          ? `${GALLERY_GRID_CLASS} sz-tool-grid--blocks`
+                          : GALLERY_GRID_CLASS
+                    }
                   >
                     {/* O cartão novo é o PRIMEIRO item da grade, como na imagem-modelo; os testes
-                        o separam das criações por este marcador. */}
-                    {filtered ? null : (
+                        o separam das criações por este marcador. Nas faixas o convite é o botão
+                        grande da abertura. */}
+                    {filtered || bandVisual ? null : (
                       <li data-mld-new-card="" className="flex">
                         {newCard}
                       </li>
@@ -521,6 +586,13 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
                         onRename={setRenameTarget}
                         onDuplicate={(item) => void duplicate(item)}
                         onRemove={setRemoveTarget}
+                        layout={
+                          bandVisual === 'faisca'
+                            ? 'block'
+                            : bandVisual === 'construtor'
+                              ? 'row'
+                              : 'card'
+                        }
                       />
                     ))}
                   </ul>

@@ -2985,6 +2985,20 @@ rolam juntas dentro de `[data-mld-scroll-root]` (`.sz-tool-bands`, receitas de
   a galeria vazia) e `MoldaApp.hostChrome.test.tsx` (sem Provider, menu e seta antes do título, a
   conta em repouso, a seta com Ctrl, o selo que vence a conta, e a barra do editor).
 
+
+### A galeria por faixa (11/12/2026)
+
+`GalleryScreen` pergunta `useCreatorGalleryBand()` (`@sistemazero/ui/creator-gallery-band`, que lê
+`creatorBandVisual` do core). Sem faixa e do Inventor em diante, nada muda. Nas três faixas o
+"Criar novo" do cabeçalho e o cartão "Nova criação" saem: o botão grande da abertura abre o MESMO
+`NewAssetDialog`. Faísca: o Zappy e o "Montar" enorme, a busca/filtros no "Procurar"
+(`<details>`), `AssetCard layout="block"` na `.sz-tool-grid--blocks`, com as três ações no "⋯" de
+56px. Explorador: a frase e o "Novo modelo", cartões de sempre. Construtor: "Na sua faixa:
+Intermediário", a mesma `<ul id="molda-gallery-grid">` com a classe `sz-tool-table` e as linhas
+`layout="row"` (miniatura, tipo, "Mudou …", as três ações), o "Ordenar" na linha 2 (ordena ANTES da
+paginação). O `SceneStart` (projetos da oficina de cenas) NÃO mudou. Testes: `MoldaApp.test.tsx`
+("a tela inicial por faixa").
+
 ## A casca da oficina das telas-modelo (11/09/2026)
 
 O Modelar e o Animar no desenho das duas telas-modelo dela (lote 8 do plano
