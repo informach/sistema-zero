@@ -521,3 +521,15 @@ capacidade familiar com digitalCatalog=true e journey=false. Regressão dirigida
 falha; corrigida a exigência central para cobertura atual ou histórica, sem acrescentar Jornada
 fictícia nem aceitar capacidade sem cobertura. Os demais benefícios obrigatórios permanecem.
 Recibo e cuidados de implantação: docs/qa/familia-beneficios-sem-jornada-20261211.md.
+
+### Qualificação global de F48/F49 — correções de teste e instalação
+
+CI48759377023/a4e07db: typecheck-3 recusou a comparação do fixture anual com literais
+ampliados para string. A prova de preservação agora compara o hash canônico da entrega
+persistida com o original, sem coerção de tipos nem igualdade dependente da ordem do JSONB.
+Multiplayer parou antes das suítes: o feed Microsoft herdado do runner respondeu403;
+APT reportou também InRelease sem assinatura. A configuração seleciona a fonte Ubuntu
+deb822 já assinada pelo keyring original e um diretório de partes vazio, preservando os
+arquivos dos fornecedores. Nenhuma validação de assinatura foi relaxada. Contratos locais:
+RED2 falhas; GREEN21 testes/476 asserções. A instalação real e os tipos globais aguardam
+a próxima execução completa; estes contratos locais não qualificam as suítes remotas.

@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { configureUbuntuApt, useOfficialUbuntuArchive } from './configure-ubuntu-apt.mjs'
@@ -87,19 +87,24 @@ test('updates only existing APT source files and is idempotent on the real files
         'Types: deb\nURIs: mirror+file:/etc/apt/apt-mirrors.txt\nSuites: noble\nComponents: main\nSigned-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\n',
       'sources.list.d/third-party.list':
         'deb [signed-by=/usr/share/keyrings/vendor.gpg] https://vendor.invalid/ubuntu noble main\n',
+      'sources.list.d/microsoft-prod.list':
+        'deb [arch=amd64 signed-by=/usr/share/keyrings/microsoft-prod.gpg] https://packages.microsoft.com/ubuntu/24.04/prod noble main\n',
       'sources.list.d/old.list.save': 'http://azure.archive.ubuntu.com/ubuntu\n',
     }
     for (const [name, content] of Object.entries(sources))
       writeFileSync(join(directory, name), content)
-    expect(configureUbuntuApt(directory)).toEqual({ inspected: 4, changed: 2 })
+    expect(configureUbuntuApt(directory)).toEqual({ inspected: 5, changed: 2 })
     for (const [name, content] of Object.entries(sources))
       expect(readFileSync(join(directory, name), 'utf8')).toBe(
         name.endsWith('.save') ? content : useOfficialUbuntuArchive(content),
       )
-    expect(configureUbuntuApt(directory)).toEqual({ inspected: 4, changed: 0 })
+    expect(configureUbuntuApt(directory)).toEqual({ inspected: 5, changed: 0 })
     expect(readFileSync(join(directory, 'apt.conf.d/99sistema-zero-update-errors'), 'utf8')).toBe(
-      'APT::Update::Error-Mode \"any\";\n',
+      'APT::Update::Error-Mode "any";\n' +
+        'Dir::Etc::sourcelist "sources.list.d/ubuntu.sources";\n' +
+        'Dir::Etc::sourceparts "sistema-zero-sources.list.d";\n',
     )
+    expect(readdirSync(join(directory, 'sistema-zero-sources.list.d'))).toEqual([])
   } finally {
     rmSync(directory, { recursive: true, force: true })
   }
@@ -108,7 +113,23 @@ test('updates only existing APT source files and is idempotent on the real files
 test('does not invent sources when runner configuration is absent', () => {
   const directory = mkdtempSync(join(tmpdir(), 'ubuntu-apt-empty-'))
   try {
-    expect(() => configureUbuntuApt(directory)).toThrow('No APT source or mirror files found')
+    expect(() => configureUbuntuApt(directory)).toThrow('Signed Ubuntu deb822 sources are required')
+  } finally {
+    rmSync(directory, { recursive: true, force: true })
+  }
+})
+
+test('fails closed when Ubuntu has no archive keyring or the isolated source directory is populated', () => {
+  const directory = mkdtempSync(join(tmpdir(), 'ubuntu-apt-invalid-'))
+  try {
+    mkdirSync(join(directory, 'sources.list.d'))
+    const source = join(directory, 'sources.list.d/ubuntu.sources')
+    writeFileSync(source, 'Types: deb\nURIs: https://archive.ubuntu.com/ubuntu\n')
+    expect(() => configureUbuntuApt(directory)).toThrow('Signed Ubuntu deb822 sources are required')
+    writeFileSync(source, 'Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\n')
+    mkdirSync(join(directory, 'sistema-zero-sources.list.d'))
+    writeFileSync(join(directory, 'sistema-zero-sources.list.d/unexpected.list'), 'deb unexpected')
+    expect(() => configureUbuntuApt(directory)).toThrow('must be empty')
   } finally {
     rmSync(directory, { recursive: true, force: true })
   }

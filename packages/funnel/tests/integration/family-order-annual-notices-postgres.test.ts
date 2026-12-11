@@ -17,6 +17,7 @@ import {
 } from '../../src/db/schema'
 import { createAnnualNoticeStore } from '../../src/server/family-order/annual-notice-store'
 import { createAnnualRenewalNotices } from '../../src/server/family-order/annual-notices'
+import { snapshotSha256 } from '../../src/server/family-order/snapshot'
 
 /** Banco isolado fornecido explicitamente (cria um banco novo por bateria). */
 const url = process.env.FAMILY_ORDERS_TEST_DATABASE_URL
@@ -242,10 +243,9 @@ describe.skipIf(!url)('avisos do plano de 12 meses no PostgreSQL real', () => {
       .select({ snapshot: familyOrders.snapshot })
       .from(familyOrders)
       .where(eq(familyOrders.id, base.orderId))
-    expect(unchanged?.snapshot.components[0]?.delivery).toEqual({
-      ...baseDelivery,
-      resources: [catalog],
-    })
+    expect(snapshotSha256(unchanged?.snapshot.components[0]?.delivery)).toBe(
+      snapshotSha256({ ...baseDelivery, resources: [catalog] }),
+    )
   })
 
   test('FAM-37: 200 bases encerradas saem antes do LIMIT e a vigente201 progride', async () => {
