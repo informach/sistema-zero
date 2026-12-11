@@ -1939,3 +1939,65 @@ Quatro recibos privados:2676 bytes, digest ZIP
 `ffcab1bb85f57f302e19e8b7c83e15889bcd970f863c7823dd79e3327af49ffc`.
 O vínculo de construção/aliases do aluno, os leitores e a migração ainda não foram
 ativados. Sem integração externa/deploy ou alterações de projetos/progresso.
+
+## Origens de valores e exclusões léxicas — 11/12
+
+Fonte canônica final `6e3a36aae2`; contratos/perfil importados do GitHub em
+`1a3766100b`, com perfil
+`0e6d839dad2985ff1be5c7dfcaf0c0394478d812fc939e24f13e428d929a0811`.
+O campo opcional `bindings.origins.version=1` liga cada definição de variável ao
+caminho lido, à chamada AST exata ou a desconhecimento explícito. Exclusões têm
+binding/escopo próprios, sem inventar atribuição ou construção de objeto. Mantém
+reatribuições, sombra e nonlocal separados. Não certifica tipo/instância/execução.
+
+Native48789778812 APROVADO nos três jobs:22 novos CPython3.14.2,13 contratos Core
+e leitura separada dos22 relatórios; testes anteriores e reconciliação/Multiplayer
+preservados. Focal48788987087 APROVADO:217 contratos, sete nativos de classes SDK,
+dois ciclos RPC/SQLite e tipos Core/Members/runtime+runtime.test. Esse focal cobre
+o mesmo código desses pacotes, anterior apenas ao ajuste de diagnóstico no Python.
+Matriz48789785434 APROVADA nos nove jobs:1256 funcionais/29 grupos, cinco PostgreSQL,
+três de inventário, dez externos do observador/navegador/ciclo e tipos dos cinco
+pacotes+runtime.test. Inventário157/1995 sem falhas. Nova imagem48789780816 aprovada.
+
+Contagem de dados nos22 exemplos nativos, todos da mesma fonte e sem executar os
+programas durante a compilação:
+
+| Medida | Bytes |
+|---|---:|
+| JSON de bindings com o campo novo | 40987 |
+| Mesmo JSON removendo apenas origins | 37042 |
+| Contribuição do campo no corpus | 3945 |
+| Contrato Node playtest:342453 → 344588 | +2135 |
+| Contrato Node source-analysis:302113 → 304248 | +2135 |
+
+São medidas de volume; não constituem uma medição de latência nem comparação com
+outro SDK em execução. Sem aumento de cotas/prazos e sem promessa nova de velocidade.
+Artefato nativo:108673 bytes, digest ZIP GitHub
+`dfb917acd0820cea684c30a7460479b95290f2aca74f701f46ef4b71a8eb72bf`.
+Relatórios novos:46321 bytes; quatro têm exclusões. Arquivos/resumo em
+`output/origins-6e3a36/`. Os dados de desempenho integral ainda serão qualificados
+com o consumidor completo e o fluxo publicado. Nenhum processo pesado local.
+
+Imagem48789780816 APROVADA, fonte `6e3a36aae2`, ID
+`sha256:9803f3b605c3a012ab6093cbee0b7e3a3cad9a9772e1fecade0aed54977440ca`.
+SDK `e79c0df28d51a191d0409e1c405845677dcca5fccc6b5b684d258f926f455a84`.
+Conferidos quatro fluxos privados,51 missões/18 resolvidas,12 cenários/252 observações
+e seis curadorias. Retirada/parada e resultados esperados preservados. Turtle:
+11 classes/197010 bytes/257 páginas. Imagem só no GitHub:512356535 bytes, digest ZIP
+`dbdda9e5388c916526700ca8095f91943423fb122de868a71816c13413b5f9b8`.
+
+Emissão direta no SDK48795727178 APROVADA na QA `96097d6042`, mesma imagem e SDK
+conferidos por hash, sem reconstruir a imagem. Tipos runtime.test e seis curadorias
+aprovados; cinco controles de análise privada (três relatórios, dois rejeitados) e
+oito inspeções. O caso de origem demonstrou construtor/aliases/exclusão no compilador
+do SDK, sem executar os programas. Onze recibos com runtime parado; disposal confirmado
+nas oito inspeções e no adaptador de fontes. Os dois controles diretos de fontes
+usam `docker --rm` e não abrem adaptador/lease (`sourceRetired=false` nesse escopo).
+Não contabilizar esse flag como prova de encerramento de lease SQL.
+
+Artefato de emissão:5059 bytes, digest ZIP
+`2039d463fca5f6369b76357cf2e801d055573a18d8ebc328d92ac23f1cc7fab6`.
+Resumo em `output/origins-6e3a36/qualification-summary.json`. Depois da imagem,
+somente QA/CI/documentação; nenhum delta executável nesses pacotes. Ainda pendentes
+consumidor SDK/conceitos, ativação/migração, compatibilidade com leitores antigos/
+abas abertas e latência integral. Sem integração de saída ou deploy.
