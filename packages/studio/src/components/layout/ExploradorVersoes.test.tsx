@@ -4,13 +4,17 @@ import { act, cleanup, render, screen, waitFor } from '@testing-library/react'
 import { createEmptyProject, type Project } from '#core'
 import { StudioStoresContext } from '../../state/storesContext'
 import { createStudioStores } from '../../state/studioStores'
-import { STANDALONE_CONFIG, type StudioConfig, StudioConfigProvider } from '../../studio/config'
+import {
+  type ResolvedStudioConfig,
+  STANDALONE_CONFIG,
+  StudioConfigProvider,
+} from '../../studio/config'
 import { StudioOpenProjectProvider } from '../../studio/open-project'
 import { chaveDasVersoesDoExplorador, ExploradorVersoes, lerVersoes } from './ExploradorVersoes'
 
 const ID = '01J0000000000000000000VERS'
 
-function barra(config: Partial<StudioConfig>, opened: string[] = []) {
+function barra(config: Partial<ResolvedStudioConfig>, opened: string[] = []) {
   const stores = createStudioStores({ persistence: 'none' })
   const project = createEmptyProject(ID, 'Pega estrela')
   const copias: Project[] = []
