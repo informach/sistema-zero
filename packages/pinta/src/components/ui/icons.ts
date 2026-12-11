@@ -62,6 +62,7 @@ export {
   Hexagon,
   Image,
   Keyboard,
+  Layers,
   Link2,
   Lock,
   LockOpen,

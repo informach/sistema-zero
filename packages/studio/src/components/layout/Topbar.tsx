@@ -62,6 +62,7 @@ import { useStudioShare, useStudioShareDisabledReason } from '../../studio/share
 import { useStudioTheme } from '../../studio/theme'
 import { useStudioTutor } from '../../studio/tutor'
 import { projectHas3DMaterials } from '../assets/has3DConsumer'
+import { ExploradorVersoes } from './ExploradorVersoes'
 import { HostMenuButton } from './HostMenuButton'
 import { LoadingScreen } from './LoadingViews'
 import {
@@ -645,6 +646,8 @@ export function Topbar({ onExit, onPromoteToPro, canToggleTheme }: TopbarProps):
             </button>
           ) : null}
           {undoRedo && !undoInMenu ? <UndoRedo state={undoRedo} /> : null}
+          {/* Explorador: as Versões do projeto na barra (só ele; o componente confere). */}
+          <ExploradorVersoes iconOnly={iconOnly} />
           {sections.length > 0 && !config.faisca ? (
             <Menu
               trigger={<IconMore size={18} />}

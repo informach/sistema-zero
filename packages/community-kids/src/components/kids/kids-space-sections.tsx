@@ -17,11 +17,15 @@ import {
   ShieldCheck,
 } from 'lucide-react'
 import Link from 'next/link'
+import type { ReactNode } from 'react'
+import type { BandVisual } from '@/lib/band-visual'
 import { cn } from '@/lib/cn'
 import type { HubChannelView, HubSpaceView } from '@/lib/types'
 import { KidsBackButton } from './back-button'
 import { ClubeActivityBell } from './clube-activity-bell'
 import { ClubeCombinados, COMBINADOS } from './clube-combinados'
+import { ConstrutorTopo } from './explorador/explorador-parts'
+import { corDa, FaiscaCabecalho } from './faisca/faisca-parts'
 import { KidsChip } from './kids-chip'
 import { KidsClosingCard } from './kids-closing-card'
 import { KidsEyebrow } from './kids-eyebrow'
@@ -297,5 +301,155 @@ export function ClubeClosing() {
         </ul>
       }
     />
+  )
+}
+
+/**
+ * O topo do Mural e do Clube na faixa da proposta visual (redesenho por faixa, 11/12/2026): o
+ * título da faixa (com o Ouvir na Faísca e no Explorador), a frase do espaço e, no Mural, os
+ * filtros em botões grandes; o sino, os combinados e os avisos da equipe continuam.
+ */
+export function EspacoTopoDaFaixa({
+  faixa,
+  space,
+  wall,
+  sort,
+  onSortChange,
+  viewerId,
+  channelIds,
+  onOpenThreadById,
+  acao = null,
+}: {
+  faixa: BandVisual
+  space: HubSpaceView
+  wall: boolean
+  sort: MuralSort
+  onSortChange: (sort: MuralSort) => void
+  viewerId: string
+  channelIds: string[]
+  onOpenThreadById: (id: string) => void
+  /** O "Mostrar uma criação" do Explorador e os pedidos da criança, logo abaixo dos filtros. */
+  acao?: ReactNode
+}) {
+  const frase = space.description || kidsPageCopy(space.audienceBand ?? null).community
+  const tam = faixa === 'explorador' ? 'fx-botao--ex' : faixa === 'construtor' ? 'fx-botao--co' : ''
+  return (
+    <div className="flex flex-col gap-5">
+      {faixa === 'construtor' ? (
+        <ConstrutorTopo titulo={space.name} frase={frase} />
+      ) : (
+        <FaiscaCabecalho titulo={space.name} fala={[space.name, frase]} />
+      )}
+      <div className="flex flex-wrap items-center gap-3">
+        {wall ? (
+          <div role="group" aria-label="Ordem dos jogos" className="flex flex-wrap gap-2.5">
+            {MURAL_SORTS.filter(
+              (option) => space.audienceBand !== 'faisca' || option.value === 'activity',
+            ).map((option) => (
+              <button
+                key={option.value}
+                type="button"
+                aria-pressed={sort === option.value}
+                onClick={() => onSortChange(option.value)}
+                className={cn(
+                  'fx-botao min-h-12 px-5 text-lg',
+                  tam,
+                  sort !== option.value && 'fx-botao--branco',
+                )}
+                style={sort === option.value ? corDa('rosa') : undefined}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
+        ) : (
+          <>
+            <ClubeActivityBell
+              viewerId={viewerId}
+              channelIds={channelIds}
+              onOpenThread={onOpenThreadById}
+            />
+            <ClubeCombinados viewerId={viewerId} variant="heroi" />
+          </>
+        )}
+        <ModerationNotices />
+      </div>
+      {acao}
+    </div>
+  )
+}
+
+/** O fechamento do Mural e do Clube na faixa: um cartão com a frase e, no Mural, o publicar. */
+export function EspacoFechamentoDaFaixa({
+  faixa,
+  wall,
+  canPublish,
+  canInteract,
+  pedidoAoAdulto = false,
+}: {
+  faixa: BandVisual
+  wall: boolean
+  canPublish: boolean
+  canInteract: boolean
+  /** Explorador: mostrar passa pelo pedido ao adulto (o botão fica no topo, não aqui). */
+  pedidoAoAdulto?: boolean
+}) {
+  const tam = faixa === 'explorador' ? 'fx-botao--ex' : faixa === 'construtor' ? 'fx-botao--co' : ''
+  if (!wall)
+    return (
+      <section
+        aria-labelledby="clube-combinados-faixa"
+        className="fx-carta-plana flex flex-col gap-4 p-5 md:p-6"
+      >
+        <h2 id="clube-combinados-faixa" className="sz-display text-2xl">
+          Combinados do clube
+        </h2>
+        <ul className="m-0 grid list-none gap-3 p-0 md:grid-cols-2">
+          {COMBINADOS.map(({ text, icon: Icon }) => (
+            <li key={text} className="flex items-center gap-3 font-bold text-lg">
+              <span
+                aria-hidden
+                className="grid size-10 shrink-0 place-items-center rounded-xl bg-(--sz-ground-alt)"
+              >
+                <Icon className="size-5" />
+              </span>
+              {text}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  return (
+    <section className="fx-carta-plana flex flex-wrap items-center gap-5 p-5 md:p-6">
+      <span
+        aria-hidden
+        className="grid size-14 shrink-0 place-items-center rounded-2xl bg-[#fde7f0] text-[#c8246f]"
+      >
+        <Rocket className="size-7" />
+      </span>
+      <div className="min-w-0 flex-[1_1_16rem]">
+        <p className="font-black text-xl">
+          {canInteract ? 'Seu jogo também merece o mural' : 'Inspire-se com os jogos da turma'}
+        </p>
+        <p className="font-bold text-(--sz-ink-muted)">
+          {canInteract && canPublish && pedidoAoAdulto
+            ? 'Toque em Mostrar uma criação, lá em cima, e peça para um adulto da sua família.'
+            : canInteract && canPublish
+              ? 'Publique uma criação do Estúdio e a turma vai poder jogar e comentar.'
+              : 'Os jogos da turma chegam aqui pelo Estúdio. Jogue e comente.'}
+        </p>
+      </div>
+      {canInteract && canPublish && !pedidoAoAdulto ? (
+        <Link
+          href="/estudio"
+          prefetch={false}
+          className={cn('fx-botao', tam)}
+          style={corDa('rosa')}
+        >
+          Publicar um jogo
+          <ArrowRight className="size-5" aria-hidden />
+        </Link>
+      ) : null}
+    </section>
   )
 }

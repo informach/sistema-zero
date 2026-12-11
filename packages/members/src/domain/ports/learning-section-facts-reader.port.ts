@@ -7,7 +7,15 @@ import type { LearningLessonState } from './learning-lesson-state-repository.por
 export type LearningSectionFacts = Omit<
   CalculateSectionProgressInput,
   'lesson' | 'now' | 'settle'
-> & { publication: LearningLessonPublication; lessonState: LearningLessonState }
+> & {
+  publication: LearningLessonPublication
+  lessonState: LearningLessonState
+  /**
+   * Os temas do Conheça a aula que o dono já fez em QUALQUER aula (11/12/2026). Só é lido quando a
+   * aula tem o bloco; não entra no cálculo da progressão (o bloco nunca trava).
+   */
+  conhecaFeitos?: readonly string[]
+}
 
 export interface LearningSectionFactsReader {
   /** Lesson is loaded and authorized by the server, never accepted as client content. */

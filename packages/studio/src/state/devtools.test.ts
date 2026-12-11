@@ -107,6 +107,26 @@ describe('a janela da aba Investigar', () => {
     ])
   })
 
+  it('guarda o valor do começo de cada um (os Valores do jogo do Construtor)', () => {
+    const window = createInvestigationWindow()
+    window.getState().receive(reading([['pontos', '0']]))
+    window.getState().receive(
+      reading([
+        ['pontos', '30'],
+        ['chave', 'false'],
+      ]),
+    )
+    window.getState().receive(
+      reading([
+        ['pontos', '40'],
+        ['chave', 'true'],
+      ]),
+    )
+    expect(window.getState().starts).toEqual({ pontos: '0', chave: 'false' })
+    window.getState().clear()
+    expect(window.getState().starts).toEqual({})
+  })
+
   it('guarda o PRIMEIRO erro, com o quadro, as linhas e os valores daquele momento', () => {
     const window = createInvestigationWindow()
     window

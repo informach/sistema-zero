@@ -1,3 +1,4 @@
+import { creatorBandLayout } from '@sistemazero/core/creator-tools'
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 /**
  * Caixa de ferramentas do editor VETORIAL, com a MESMA anatomia da caixa do
@@ -12,7 +13,7 @@ import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
  */
 import { clsx } from 'clsx'
 import type { JSX } from 'react'
-import { Fragment, useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { COPY } from '../../../core/copy'
 import { filterTools, toolFallback } from '../../../core/toolCuration'
 import { isVectorGradient } from '../../../vector/model'
@@ -24,6 +25,7 @@ import {
   Crosshair,
   Grid3x3,
   Image,
+  Layers,
   Lock,
   LockOpen,
   Maximize,
@@ -36,7 +38,7 @@ import { TOOL_GRID } from '../toolGrid'
 import { useScrollMore } from '../useScrollMore'
 import { useVectorEditor, type VectorColorChannel } from './VectorEditorScope'
 import { VectorInsertAssetDialog } from './VectorInsertAssetDialog'
-import { gradientCss, TOOLS } from './vectorTools'
+import { gradientCss, vectorToolsForBand } from './vectorTools'
 
 export function VectorToolbox({
   orientation = 'vertical',
@@ -45,9 +47,18 @@ export function VectorToolbox({
 }): JSX.Element {
   const vertical = orientation === 'vertical'
   const presentation = useCreatorPresentation()
+  const faisca = presentation?.band === 'faisca'
+  const tools = useMemo(() => vectorToolsForBand(faisca), [faisca])
   const [expansion, setExpanded] = useState<boolean | null>(null)
   const expanded = expansion ?? presentation?.detail === 'expanded'
-  const primary = presentation ? new Set([...presentation.primaryActions, 'brush']) : null
+  // Na Faísca o Selecionar fica à vista: o Maior, o Menor e o Girar da barra pedem uma forma escolhida.
+  const primary = presentation
+    ? new Set([
+        ...presentation.primaryActions,
+        'brush',
+        ...(presentation.band === 'faisca' ? ['select'] : []),
+      ])
+    : null
   const disclosure = presentation ? (
     <ToolButton
       instrument
@@ -64,6 +75,10 @@ export function VectorToolbox({
   const showGuides = useSession((state) => state.showGuides)
   const guidesLocked = useSession((state) => state.guidesLocked)
   const guideCount = useSession((state) => state.guides.length)
+  const showParts = useSession((state) => state.showParts)
+  // Explorador: as Partes (camadas) moram em "Mais ferramentas", como as outras ferramentas que a
+  // criança descobre depois; o botão abre e fecha a seção na coluna da direita.
+  const explorador = creatorBandLayout(presentation?.band) === 'explorador'
   const { tool, setTool, zoomToFit } = useVectorEditor()
   const assetId = useEditor((state) => state.asset.id)
   const allowTools = useToolCuration()
@@ -74,9 +89,9 @@ export function VectorToolbox({
 
   // A ativa cortada viraria estado impossível: selecionada e fora da tela. Mesma régua do pixel.
   useEffect(() => {
-    const next = toolFallback(tool, TOOLS, allowTools)
+    const next = toolFallback(tool, tools, allowTools)
     if (next) setTool(next as typeof tool)
-  }, [tool, allowTools, setTool])
+  }, [tool, tools, allowTools, setTool])
 
   const divider = vertical ? (
     <hr className="pin-tool-divider" />
@@ -84,7 +99,7 @@ export function VectorToolbox({
     <span aria-hidden="true" className="mx-1 h-8 w-0.5 shrink-0 rounded bg-pin-border" />
   )
 
-  const drawNodes = filterTools(TOOLS, allowTools)
+  const drawNodes = filterTools(tools, allowTools)
     .filter((entry) => !primary || expanded || primary.has(entry.id) || entry.id === tool)
     .map((entry) => (
       <ToolButton
@@ -193,6 +208,21 @@ export function VectorToolbox({
     ],
     allowTools,
   ).map((entry) => <Fragment key={entry.id}>{entry.node}</Fragment>)
+  // Fora da curadoria de propósito: as camadas nunca foram ferramenta curada (o painel sempre
+  // esteve na coluna), então nenhuma lista da aula pode esconder o único caminho até elas.
+  if (explorador) {
+    extraNodes.push(
+      <ToolButton
+        key="parts"
+        instrument
+        tone="quiet"
+        icon={Layers}
+        label="Partes"
+        active={showParts}
+        onClick={() => session.getState().toggleParts()}
+      />,
+    )
+  }
 
   // Grupo vazio SOME junto com o divisor dele — senão a caixa curada fica com traços separando nada.
   const groups: Array<{ name: string; nodes: JSX.Element[] }> = [

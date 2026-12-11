@@ -410,6 +410,12 @@
   fill: currentColor;
   font: 700 9px / 1 var(--font-sans, ui-sans-serif, system-ui, sans-serif);
 }
+/* As casas do mapa no Construtor (`MapCasaRulers`): letra da linha e número da coluna, maiores
+   e mais firmes que os números da régua do vetor (são para ler a casa, não para medir). */
+[data-pinta-theme] .pin-ruler--casas text {
+  font-size: 11px;
+  font-weight: 800;
+}
 [data-pinta-theme] .pin-ruler__cursor {
   stroke: var(--color-pin-accent);
 }

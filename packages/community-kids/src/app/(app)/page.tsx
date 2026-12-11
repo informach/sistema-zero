@@ -1,10 +1,13 @@
 import { kidsPlatformPresentation } from '@sistemazero/core/kids-platform'
+import { parentShowsStreak } from '@sistemazero/core/parent-controls'
 import { CourseCollectionPreview } from '@sistemazero/member-shell/components/course-collection-preview'
 import { loadLiveTodayReadonly } from '@sistemazero/member-shell/server/live-today'
 import { Suspense } from 'react'
 import { BandChip } from '@/components/kids/band-tracks/track-parts'
 import { ChallengeCard } from '@/components/kids/challenge-card'
 import { CourseCard } from '@/components/kids/course-card'
+import { ExploradorHome } from '@/components/kids/explorador/explorador-home'
+import { partesDaAula } from '@/components/kids/explorador/explorador-parts'
 import { FamilyWatchNotice } from '@/components/kids/family-watch-notice'
 import { FocusRefresh } from '@/components/kids/focus-refresh'
 import { FaiscaHome } from '@/components/kids/home/faisca-home'
@@ -18,7 +21,9 @@ import { KidsBand } from '@/components/kids/kids-band'
 import { LiveTodayCard } from '@/components/kids/live-today-card'
 import { KidsMascot } from '@/components/kids/mascot'
 import { OwnContinuationNotice } from '@/components/kids/platform-frame'
+import { bandVisual } from '@/lib/band-visual'
 import { COURSE_STATE_RANK, courseState } from '@/lib/course-state'
+import { rankingShownFor } from '@/lib/gamification-label'
 import { homeModel } from '@/lib/home-model'
 import { showChallengeCard } from '@/lib/kids-walls-screens'
 import { getHomeCourseCollection, getHomeLearningData } from '@/server/home-data'
@@ -27,6 +32,9 @@ import {
   ageBandsReadonly,
   checkChallengeAccessReadonly,
   getChallengeReadonly,
+  getGamificationReadonly,
+  getLeagueReadonly,
+  getMissionsReadonly,
 } from '@/server/members'
 import { getKidsPlatformContext } from '@/server/platform-context'
 import { getSession } from '@/server/session'
@@ -54,6 +62,31 @@ async function CommunitySuggestion({ allowed }: { allowed: boolean }) {
       <ChallengeCard data={result.body} />
     </KidsBand>
   ) : null
+}
+
+/** O dia da semana em São Paulo: 0 = segunda … 6 = domingo (a semana dos dias seguidos). */
+function hojeNaSemana(now = new Date()): number {
+  const dia = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Sao_Paulo',
+    weekday: 'short',
+  }).format(now)
+  return Math.max(0, ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(dia))
+}
+
+/**
+ * As partes da aula de retomada (o Início do Explorador mostra em qual parte a criança está). Lê o
+ * detalhe da aula pela mesma rota da aula, que só lê. Falha = sem as bolinhas, nunca sem o Início.
+ */
+async function partesDaRetomada(href: string | undefined) {
+  const match = href?.match(/^\/cursos\/([^/?#]+)\/aulas\/([^/?#]+)/)
+  if (!match) return []
+  const lesson = await shell.gateway
+    .gatewayFetchReadonly<{ sectionProgress?: Parameters<typeof partesDaAula>[0] }>(
+      `/members/courses/${match[1]}/lessons/${match[2]}`,
+      { timeoutMs: 1500, query: { audience: 'kids' } },
+    )
+    .catch(() => null)
+  return lesson?.status === 200 ? partesDaAula(lesson.body?.sectionProgress) : []
 }
 
 async function PersonalBandChip({
@@ -84,8 +117,14 @@ export default async function HomePage() {
     loadLiveTodayReadonly(shell.gateway),
   ])
   const band = platform.presentationBand
+  const visual = bandVisual(band)
   const presentation = kidsPlatformPresentation(band)
-  const model = homeModel(learning.sources, learning.preference?.goal)
+  const model = homeModel(
+    learning.sources,
+    learning.preference?.goal,
+    (visual === 'explorador' || visual === 'construtor') &&
+      learning.preference?.priorBlocks === true,
+  )
   const greetName = user?.activeProfile?.name ?? user?.firstName ?? null
   const courses = learning.collection?.viewMode === 'study' ? learning.collection.courses : []
   const tracks = learning.sources.tracks
@@ -120,10 +159,28 @@ export default async function HomePage() {
         <Suspense fallback={null}>
           <OwnContinuationNotice />
         </Suspense>
-        {band === 'faisca' ? (
+        {visual === 'explorador' || visual === 'construtor' ? (
+          <ExploradorInicio
+            faixa={visual}
+            pensaAvailable={tools.some((tool) => tool.id === 'pensa' && tool.state === 'available')}
+            greetName={greetName}
+            model={model}
+            creations={learning.sources.creations
+              .flatMap((read) => read.items)
+              .sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt))}
+            liveSlot={liveToday ? <LiveTodayCard live={liveToday} /> : null}
+            pintaAvailable={pintaAvailable}
+            viewerId={user?.id ?? null}
+            priorBlocks={learning.preference?.priorBlocks}
+          />
+        ) : band === 'faisca' ? (
           <FaiscaHome
             greetName={greetName}
-            continueSlot={primary}
+            model={model}
+            creations={learning.sources.creations
+              .flatMap((read) => read.items)
+              .sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt))}
+            liveSlot={liveToday ? <LiveTodayCard live={liveToday} /> : null}
             pintaAvailable={pintaAvailable}
           />
         ) : (
@@ -163,7 +220,8 @@ export default async function HomePage() {
           </details>
         ) : null}
       </KidsBand>
-      {tracks && band !== 'faisca' && model.state !== 'start' ? (
+      {/* As faixas da proposta visual levam a trilha para o Aprender; o Início fica no projeto. */}
+      {tracks && !visual && model.state !== 'start' ? (
         <KidsBand tone="creme" innerClassName="flex flex-col gap-6 pt-0">
           <CurrentTrackCard view={tracks} catalog={null} withReward={false} />
           <ChallengeInviteCard view={tracks} />
@@ -195,5 +253,44 @@ export default async function HomePage() {
         </KidsBand>
       ) : null}
     </>
+  )
+}
+
+/** O Início do Explorador com os números, as missões e a liga (lidos aqui, todos best-effort). */
+async function ExploradorInicio(
+  props: Omit<
+    Parameters<typeof ExploradorHome>[0],
+    'partes' | 'numeros' | 'missoes' | 'liga' | 'rankingShown'
+  >,
+) {
+  const [gamification, missions, league, partes] = await Promise.all([
+    getGamificationReadonly({ withRanking: true }).catch(() => null),
+    getMissionsReadonly().catch(() => null),
+    getLeagueReadonly().catch(() => null),
+    props.model.primary?.kind === 'course'
+      ? partesDaRetomada(props.model.primary.href)
+      : Promise.resolve([]),
+  ])
+  const g = gamification?.status === 200 ? gamification.body : null
+  return (
+    <ExploradorHome
+      {...props}
+      partes={partes}
+      numeros={
+        g
+          ? {
+              dias: g.streak.current,
+              semana: g.streak.weekDays,
+              hoje: hojeNaSemana(),
+              moedas: g.coins?.unlimited ? null : (g.coins?.balance ?? null),
+              xp: g.xp,
+              mostrarDias: parentShowsStreak(g),
+            }
+          : null
+      }
+      missoes={missions?.status === 200 ? (missions.body?.daily ?? []) : []}
+      liga={league?.status === 200 ? league.body : null}
+      rankingShown={rankingShownFor(g)}
+    />
   )
 }

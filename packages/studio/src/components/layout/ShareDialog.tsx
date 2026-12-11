@@ -1,8 +1,9 @@
 import { aiQuotaScopeOf, isAiQuotaError } from '@sistemazero/core/ai-credits'
 import type { ChangeEvent, JSX } from 'react'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Button, IconCheckCircle, IconLink, Modal } from '#ui'
 import { isPythonProject } from '../../core/editableProject'
+import { ORIGEM_SEPARADOR, origensDoProjeto, semOrigem } from '../../core/projectOrigin'
 import { projectPublicationId } from '../../core/projectPublication'
 import { withoutProjectSession } from '../../core/projectSession'
 import { captureCoverFromProject } from '../../cover/coverCapture'
@@ -10,6 +11,7 @@ import { flushProjectOperations } from '../../state/projectOperations'
 import { captureProjectStorageScope } from '../../state/projectStorageRuntime'
 import { useProjectStore, useProjectStoreApi } from '../../state/projectStore'
 import { useStudioPersistence, useStudioRuntimeCapture } from '../../state/studioStores'
+import { useStudioConfig } from '../../studio/config'
 import { useT } from '../../studio/i18n'
 import { useStudioExecution } from '../../studio/observation'
 import {
@@ -108,6 +110,10 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
 
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')
+  // A faixa Construtor (prancha P10 da proposta de 11/12/2026): a conferência antes de mostrar e o
+  // "De onde veio" dos recursos, que vai junto com a descrição do post.
+  const construtor = useStudioConfig().construtor
+  const [conferido, setConferido] = useState({ own: false, origin: false, privacy: false })
   const [generating, setGenerating] = useState(false)
   const [aiUses, setAiUses] = useState(0)
   // Teto de IA da CONTA atingido (o host lança AI_QUOTA_EXCEEDED): esconde o
@@ -141,6 +147,22 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
   // Síncrono com a abertura: a IA espera saber se o post já tem descrição.
   const statusPendingRef = useRef(false)
   const editedFields = useRef({ title: false, description: 0 })
+  const origens = useMemo(() => origensDoProjeto(project?.assets), [project?.assets])
+  const prefixoDaOrigem = t('share.origin.prefix')
+  const textoDaOrigem = construtor
+    ? `${prefixoDaOrigem} ${
+        origens.length
+          ? origens.map((origem) => t(origem.chave, { count: origem.count })).join('; ')
+          : t('share.origin.none')
+      }`
+    : ''
+  // O espaço da descrição da criança: o "De onde veio" ocupa o fim dos 280 caracteres do post.
+  const limiteDaDescricao = construtor
+    ? Math.max(80, MAX_DESCRIPTION - textoDaOrigem.length - ORIGEM_SEPARADOR.length)
+    : MAX_DESCRIPTION
+  // Lido pelos efeitos da abertura sem refazê-los quando os recursos do projeto mudam.
+  const descricaoDaFaixa = useRef({ construtor, prefixoDaOrigem, limiteDaDescricao })
+  descricaoDaFaixa.current = { construtor, prefixoDaOrigem, limiteDaDescricao }
 
   // Reseta tudo a cada abertura (o componente fica montado entre aberturas).
   useEffect(() => {
@@ -177,6 +199,7 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
     setErrorMsg('')
     setCopied(false)
     setJoinChallenge(false)
+    setConferido({ own: false, origin: false, privacy: false })
     setStatus(null)
     setAsNewPost(false)
     setWalls(null)
@@ -196,7 +219,14 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
           setStatus(value)
           // Atualizar abre com o post de agora: a descrição e a capa que ele já tem.
           if (editedFields.current.description === 0 && value.description?.trim())
-            setDescription(value.description.trim().slice(0, MAX_DESCRIPTION))
+            setDescription(
+              (descricaoDaFaixa.current.construtor
+                ? semOrigem(value.description, descricaoDaFaixa.current.prefixoDaOrigem)
+                : value.description
+              )
+                .trim()
+                .slice(0, descricaoDaFaixa.current.limiteDaDescricao),
+            )
           if (!editedFields.current.title && editableTitle && value.title?.trim())
             setTitle(value.title.trim().slice(0, MAX_TITLE))
           // Só quando a criança ainda não escolheu outra capa enquanto o status carregava.
@@ -273,7 +303,7 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
     generate({ project, title: title.trim() || project.name })
       .then((draft) => {
         if (!current()) return
-        const clean = (draft ?? '').trim().slice(0, MAX_DESCRIPTION)
+        const clean = (draft ?? '').trim().slice(0, descricaoDaFaixa.current.limiteDaDescricao)
         if (clean && editedFields.current.description === descriptionRevision) setDescription(clean)
       })
       .catch((error: unknown) => {
@@ -326,7 +356,7 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
     generate({ project, title: title.trim() || project.name })
       .then((draft) => {
         if (!current()) return
-        const clean = (draft ?? '').trim().slice(0, MAX_DESCRIPTION)
+        const clean = (draft ?? '').trim().slice(0, descricaoDaFaixa.current.limiteDaDescricao)
         if (clean && editedFields.current.description === descriptionRevision) setDescription(clean)
       })
       .catch((error: unknown) => {
@@ -412,7 +442,12 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
       const input = {
         project: structuredClone(withoutProjectSession(latest)),
         title: title.trim() || latest.name,
-        description: description.trim().slice(0, MAX_DESCRIPTION),
+        description: construtor
+          ? `${description.trim().slice(0, limiteDaDescricao)}${ORIGEM_SEPARADOR}${textoDaOrigem}`.slice(
+              0,
+              MAX_DESCRIPTION,
+            )
+          : description.trim().slice(0, MAX_DESCRIPTION),
         coverDataUrl: cover?.kind === 'image' ? cover.dataUrl : null,
         useAdminCover: cover?.kind === 'preset',
         ...(updating && cover?.kind === 'current' ? { keepCover: true } : {}),
@@ -483,6 +518,7 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
   const ready =
     titleReady &&
     description.trim().length > 0 &&
+    (!construtor || (conferido.own && conferido.origin && conferido.privacy)) &&
     cover !== null &&
     !statusLoading &&
     !wallsLoading &&
@@ -729,19 +765,19 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
               autoComplete="off"
               aria-label={t('share.field.summary')}
               value={description}
-              maxLength={MAX_DESCRIPTION}
+              maxLength={limiteDaDescricao}
               rows={3}
               placeholder={t('share.step.describe.placeholder')}
               onChange={(e) => {
                 editedFields.current.description++
-                setDescription(e.target.value.slice(0, MAX_DESCRIPTION))
+                setDescription(e.target.value.slice(0, limiteDaDescricao))
               }}
               disabled={generating}
               className="w-full resize-none rounded-md border border-sz-border bg-sz-bg px-3 py-2 text-sm text-sz-fg disabled:opacity-60"
             />
             <div className="mt-1 flex items-center justify-between gap-2">
               <span className="text-sz-fg-mute text-xs">
-                {description.length}/{MAX_DESCRIPTION}
+                {description.length}/{limiteDaDescricao}
               </span>
               {/* Botão de IA SÓ quando o host fornece `generateDescription` (Estúdio
                   Completo) E a quota de IA da conta não esgotou. Na AULA não aparece —
@@ -781,6 +817,45 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
               </p>
             ) : null}
           </label>
+
+          {construtor ? (
+            <div className="grid gap-4 sm:grid-cols-2" data-sz-share-construtor="">
+              <fieldset className="space-y-1.5">
+                <legend className="mb-1 font-medium text-sz-fg-soft text-xs">
+                  {t('share.check.title')}
+                </legend>
+                {(['own', 'origin', 'privacy'] as const).map((chave) => (
+                  <label key={chave} className="flex items-start gap-2 text-sm text-sz-fg">
+                    <input
+                      type="checkbox"
+                      checked={conferido[chave]}
+                      disabled={publishing}
+                      onChange={(e) =>
+                        setConferido((antes) => ({ ...antes, [chave]: e.target.checked }))
+                      }
+                      className="mt-0.5 size-4"
+                    />
+                    {t(`share.check.${chave}`)}
+                  </label>
+                ))}
+              </fieldset>
+              <div className="space-y-1.5">
+                <span className="mb-1 block font-medium text-sz-fg-soft text-xs">
+                  {t('share.origin.title')}
+                </span>
+                <ul className="m-0 list-none space-y-1 p-0 text-sm text-sz-fg">
+                  {origens.length ? (
+                    origens.map((origem) => (
+                      <li key={origem.chave}>{t(origem.chave, { count: origem.count })}</li>
+                    ))
+                  ) : (
+                    <li>{t('share.origin.none')}</li>
+                  )}
+                </ul>
+                <p className="text-sz-fg-mute text-xs">{t('share.origin.note')}</p>
+              </div>
+            </div>
+          ) : null}
 
           {/* Capa */}
           <div className="space-y-2">

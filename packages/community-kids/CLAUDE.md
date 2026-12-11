@@ -1,5 +1,15 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## Visual por faixa: Faísca e Explorador (11/12/2026)
+
+- Quem decide é `src/lib/band-visual.ts` (`bandVisual(band) → 'faisca' | 'explorador' | null`); nas
+  ferramentas, `creatorBandLayout` do core. ⚠️ Nenhuma tela compara `band === 'faisca'` sozinha: as
+  duas faixas dividem as peças `fx-*` (`app/faisca.css`) e `components/kids/faisca/*`, e o Explorador
+  usa os modificadores `--ex` e os componentes de `components/kids/explorador/*`.
+- O tablet em pé usa a barra de baixo nas duas (`bandTabletBar`).
+- Na aula a faixa vem de `creatorBand` (a das ferramentas); nas páginas, de `presentationBand`.
+- O que já entrou e o que falta: `docs/implantacao/explorador-visual/README.md`.
+
 ## Aprender e dificuldade por faixa (09/12/2026)
 
 - O menu familiar chama `/trilhas` de **Aprender**. Cursos, bibliotecas e `/atividades` pertencem

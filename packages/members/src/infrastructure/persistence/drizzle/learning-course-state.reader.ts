@@ -24,12 +24,14 @@ export class DrizzleLearningCourseStateReader implements LearningCourseStateRead
         owner = learningSubjectCoordinates(identity),
         catalogue = new DrizzleCourseRepository(tx),
         rating = await readQualifiedLearningCourseRating(tx, identity, courseId),
-        materialLessonIds = await catalogue.listMaterialLessonIds(courseId)
+        materialLessonIds = await catalogue.listMaterialLessonIds(courseId),
+        hasCertificate = (await catalogue.findPublishedCertificateBlock(courseId)) !== null
       if (identity.kind === 'adult_account')
         return {
           ...state,
           rating,
           materialLessonIds,
+          hasCertificate,
           showcaseLessonIds: [],
           claimedUnitIds: null,
           milestones: null,
@@ -50,6 +52,7 @@ export class DrizzleLearningCourseStateReader implements LearningCourseStateRead
         ...state,
         rating,
         materialLessonIds,
+        hasCertificate,
         showcaseLessonIds,
         claimedUnitIds,
         milestones: milestones.get(courseId) ?? null,

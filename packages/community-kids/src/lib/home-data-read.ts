@@ -41,12 +41,21 @@ const creationPage = z.object({
         name: z.string(),
         itemUpdatedAt: z.string(),
         deletedAt: z.string().nullable().optional(),
+        /** A miniatura guardada com a criação (data URL pequena), quando há. */
+        thumb: z.string().nullable().optional(),
       }),
       z.object({ itemId: z.string(), deletedAt: z.string() }),
     ]),
   ),
   nextCursor: z.string().nullable().optional(),
 })
+/** Só a miniatura que o members guardaria: imagem em data URL, até 20 mil caracteres. */
+export function creationThumb(thumb: string | null | undefined): string | null {
+  return typeof thumb === 'string' && thumb.startsWith('data:image/') && thumb.length <= 20_000
+    ? thumb
+    : null
+}
+
 const CLOUD = [
   { id: 'estudio-completo', tool: 'studio', parameter: 'projeto' },
   { id: 'pinta', tool: 'pinta', parameter: 'desenho' },
@@ -58,13 +67,14 @@ async function cloudRead(
   space: (typeof CLOUD)[number],
   editable: boolean,
   cloudIndex?: HomeReaders['cloudIndex'],
+  limit = 4,
 ): Promise<HomeCreationRead> {
   const result = await safe(() =>
     cloudIndex
-      ? cloudIndex(space.tool, 4)
+      ? cloudIndex(space.tool, limit)
       : read(`/members/creations/${space.tool}`, {
           ...options,
-          query: { limit: 4 },
+          query: { limit },
         }),
   )
   const page = creationPage.safeParse(result?.status === 200 ? result.body : null)
@@ -79,8 +89,9 @@ async function cloudRead(
               ? `${TOOL_SIGNATURE[space.id].href}?${space.parameter}=${encodeURIComponent(item.itemId)}`
               : '/criar#acervo',
             description: `Guardado em ${TOOL_SIGNATURE[space.id].nome}.`,
-            coverImageUrl: null,
+            coverImageUrl: creationThumb(item.thumb),
             updatedAt: item.itemUpdatedAt,
+            tool: space.id,
           },
         ]
       : [],
@@ -108,6 +119,7 @@ async function pensaRead(read: Read): Promise<HomeCreationRead> {
       href: `/pensa?plano=${encodeURIComponent(project.id)}`,
       description: 'Seu plano guardado no Pensa.',
       coverImageUrl: null,
+      tool: 'pensa',
     })),
   }
 }
@@ -125,7 +137,41 @@ async function boardRead(read: Read, editable: boolean): Promise<HomeCreationRea
       href: editable ? `/pensa?quadro=${encodeURIComponent(board.id)}` : '/criar#acervo',
       description: 'Sua ideia guardada no Pensa.',
       coverImageUrl: null,
+      tool: 'pensa' as const,
     })),
+  }
+}
+
+/**
+ * O Meu acervo do Construtor (proposta visual de 11/12/2026, prancha P8): as criações de todas as
+ * ferramentas numa lista só, da mais nova para a mais antiga, com os mesmos leitores do Início
+ * (só metadados: nome, data, miniatura e o endereço para abrir).
+ */
+export async function readCreationArchive({
+  read,
+  cloudIndex,
+  available,
+  plannerAvailable,
+  limit = 12,
+}: {
+  read: Read
+  cloudIndex?: HomeReaders['cloudIndex']
+  /** As ferramentas que abrem para a criança (as outras listam, mas levam ao Criar). */
+  available: readonly CreativeTool[]
+  plannerAvailable: boolean
+  limit?: number
+}): Promise<{ items: HomeCreation[]; complete: boolean }> {
+  const abre = new Set(available)
+  const reads = await Promise.all([
+    ...CLOUD.map((space) => cloudRead(read, space, abre.has(space.id), cloudIndex, limit)),
+    boardRead(read, abre.has('pensa')),
+    ...(plannerAvailable ? [pensaRead(read)] : []),
+  ])
+  return {
+    items: reads
+      .flatMap((pagina) => pagina.items)
+      .sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt)),
+    complete: reads.every((pagina) => pagina.complete),
   }
 }
 

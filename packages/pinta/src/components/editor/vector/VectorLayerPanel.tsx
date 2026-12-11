@@ -199,8 +199,11 @@ const LayerRow = memo(function LayerRow({
 
 export function VectorLayerPanel({
   disclosure,
+  title = COPY.layers.title,
 }: {
   disclosure?: PanelDisclosure
+  /** O nome do painel (o Explorador chama as camadas de "Partes"). */
+  title?: string
 } = {}): JSX.Element | null {
   const { editor } = useEditorStores()
   const { doc, selectedIds, setSelectedIds, currentShapes, commitShapes } = useVectorEditor()
@@ -360,7 +363,7 @@ export function VectorLayerPanel({
   }
 
   return (
-    <Panel title={COPY.layers.title} className="w-68 shrink-0" disclosure={disclosure}>
+    <Panel title={title} className="w-68 shrink-0" disclosure={disclosure}>
       <ul ref={rowsRef} className="flex max-h-48 flex-col gap-1 overflow-y-auto p-0.5">
         {rows.map((shape) => (
           <LayerRow

@@ -1002,6 +1002,8 @@ export const COPY = {
     showCollision: 'Ver as colisões do mapa',
     statusSize: (cols: number, rows: number) => `${cols} colunas × ${rows} linhas`,
     statusCell: (col: number, row: number) => `Coluna ${col} · Linha ${row}`,
+    /** A casa no jeito do Construtor: linha em letra, coluna em número ("Linha D, coluna 5"). */
+    statusCasa: (rowLetter: string, col: number) => `Linha ${rowLetter}, coluna ${col}`,
     frontLayer: 'Camada da frente (aparece por cima do jogador)',
     frontBadge: 'frente',
     playMap: 'Jogar meu mapa',

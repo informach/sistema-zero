@@ -3024,6 +3024,29 @@
 [data-molda-theme] .mld-rig-labels > span[hidden] {
   display: none;
 }
+/* As casas da mesa no Explorador e no Construtor (`SceneGroundLabels`): a letra da linha e o
+   número da coluna nas bordas do chão, em cima do canvas e fora das fotos. */
+[data-molda-theme] .mld-ground-casas {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+[data-molda-theme] .mld-ground-casas > span {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  color: var(--color-mld-muted);
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1;
+  text-shadow:
+    0 0 3px var(--color-mld-surface),
+    0 0 3px var(--color-mld-surface);
+  font-variant-numeric: tabular-nums;
+}
+[data-molda-theme] .mld-ground-casas[hidden] {
+  display: none;
+}
 [data-molda-theme] .mld-timeline {
   --mld-timeline-label-width: 180px;
   overflow: visible;

@@ -42,8 +42,11 @@ import { useActionShortcuts } from './useActionShortcuts'
 
 export function PreviewPlayer({
   disclosure,
+  title = COPY.animation.preview,
 }: {
   disclosure?: PanelDisclosure
+  /** O nome do painel (o Explorador chama a prévia de "Ver mexer"). */
+  title?: string
 } = {}): JSX.Element | null {
   const { session } = useEditorStores()
   const asset = useEditor((state) => state.asset)
@@ -129,7 +132,7 @@ export function PreviewPlayer({
 
   return (
     <Panel
-      title={COPY.animation.preview}
+      title={title}
       disclosure={disclosure}
       collapsedActions={mini}
       bodyClassName="flex flex-col items-center gap-2.5 px-2 py-3"

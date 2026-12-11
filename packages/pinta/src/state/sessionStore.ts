@@ -92,6 +92,11 @@ export interface PintaSessionState {
   showGuides: boolean
   /** Travadas: não dá para arrastar nem apagar arrastando (para não mexer sem querer). */
   guidesLocked: boolean
+  /**
+   * As "Partes" (camadas) do VETOR no Explorador: nascem FECHADAS e a criança as abre no botão
+   * Partes de "Mais ferramentas" (proposta visual de 11/12/2026). Vista, não edição: sessão.
+   */
+  showParts: boolean
   zoom: number
   /** Degraus de zoom do editor (pixel e vetor usam escalas diferentes). */
   zoomLevels: readonly number[]
@@ -143,6 +148,7 @@ export interface PintaSessionState {
   clearGuides(): void
   toggleGuides(): void
   toggleGuidesLock(): void
+  toggleParts(): void
   setZoom(zoom: number): void
   zoomIn(): void
   zoomOut(): void
@@ -181,6 +187,7 @@ export function createSessionStore(initial?: Partial<PintaSessionState>): PintaS
     guides: [],
     showGuides: true,
     guidesLocked: false,
+    showParts: false,
     zoom: 8,
     zoomLevels: ZOOM_LEVELS,
     onion: false,
@@ -235,6 +242,7 @@ export function createSessionStore(initial?: Partial<PintaSessionState>): PintaS
     clearGuides: () => set((state) => (state.guides.length === 0 ? {} : { guides: [] })),
     toggleGuides: () => set((state) => ({ showGuides: !state.showGuides })),
     toggleGuidesLock: () => set((state) => ({ guidesLocked: !state.guidesLocked })),
+    toggleParts: () => set((state) => ({ showParts: !state.showParts })),
     setZoom: (zoom) => set({ zoom: Math.min(Math.max(zoom, 0.25), 48) }),
     zoomIn: () => set((state) => ({ zoom: nextZoom(state.zoomLevels, state.zoom, 1) })),
     zoomOut: () => set((state) => ({ zoom: nextZoom(state.zoomLevels, state.zoom, -1) })),

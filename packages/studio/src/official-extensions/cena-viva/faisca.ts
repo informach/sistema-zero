@@ -75,20 +75,39 @@ export function faiscaToolbox(
  * A categoria da Cena Viva na paleta comum (faixa Explorador, com palavras): sem a autorização
  * dos responsáveis, sem o "falar", como na paleta da Faísca.
  */
-export function cenaRegularCategory(options: { recordedSpeech?: boolean } = {}): ToolboxCategory {
-  if (options.recordedSpeech) return cenaVivaToolboxCategory
+export function cenaRegularCategory(
+  options: {
+    recordedSpeech?: boolean
+    /**
+     * O jeito do Explorador (proposta visual de 11/12/2026, prancha F1): cada gaveta vira o
+     * quadrado colorido com o ícone e o nome embaixo (o CSS é o de `cenaDrawerCss`, no escopo
+     * `[data-sz-explorador]`).
+     */
+    gavetas?: boolean
+  } = {},
+): ToolboxCategory {
   return {
     ...cenaVivaToolboxCategory,
-    contents: cenaVivaToolboxCategory.contents.map((item) =>
-      item.kind === 'category'
-        ? {
-            ...item,
-            contents: item.contents.filter(
+    contents: cenaVivaToolboxCategory.contents.map((item, index) => {
+      if (item.kind !== 'category') return item
+      const drawer = CENA_DRAWERS[index]
+      return {
+        ...item,
+        ...(options.gavetas && drawer
+          ? {
+              cssconfig: {
+                row: `blocklyToolboxCategory sz-cv-gaveta ${drawerClass(drawer.id)}`,
+                label: 'blocklyToolboxCategoryLabel sz-cv-gaveta-palavra',
+              },
+            }
+          : {}),
+        contents: options.recordedSpeech
+          ? item.contents
+          : item.contents.filter(
               (entry) => !(entry.kind === 'block' && entry.type === 'sz_cv_falar'),
             ),
-          }
-        : item,
-    ),
+      }
+    }),
   }
 }
 
@@ -127,18 +146,31 @@ export function cenaBlockFieldNames(type: string): readonly string[] {
  */
 export function cenaDrawerCss(): string {
   const scope = '[data-sz-faisca]'
+  const ex = '[data-sz-explorador]'
   const perDrawer = CENA_DRAWERS.map(
     (drawer) =>
-      `${scope} .${drawerClass(drawer.id)}{--sz-cv-cor:${drawer.colour};--sz-cv-icone:url("${drawer.icon}")}`,
+      `:is(${scope},${ex}) .${drawerClass(drawer.id)}{--sz-cv-cor:${drawer.colour};--sz-cv-icone:url("${drawer.icon}")}`,
   ).join('')
   return [
-    `${scope} .sz-cv-gaveta{background:var(--sz-cv-cor)!important;border:0!important;border-radius:12px;min-height:64px;min-width:56px;margin:6px 4px;padding:0!important;display:flex;align-items:center;justify-content:center;box-shadow:none}`,
-    `${scope} .sz-cv-gaveta .blocklyTreeRowContentContainer{display:flex;align-items:center;justify-content:center;width:100%;height:64px}`,
-    `${scope} .sz-cv-gaveta .blocklyTreeRowContentContainer::before{content:"";display:block;width:44px;height:44px;background:var(--sz-cv-icone) center/contain no-repeat}`,
+    // Proposta visual da Faísca (11/12/2026): gavetas de 76px com o degrau por baixo, como os
+    // botões da plataforma; a escolhida ganha o contorno branco e escuro.
+    `${scope} .sz-cv-gaveta{background:var(--sz-cv-cor)!important;border:0!important;border-radius:20px;min-height:76px;min-width:76px;margin:8px 6px;padding:0!important;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 -5px 0 rgb(0 0 0 / 0.2)}`,
+    `${scope} .sz-cv-gaveta .blocklyTreeRowContentContainer{display:flex;align-items:center;justify-content:center;width:100%;height:76px}`,
+    `${scope} .sz-cv-gaveta .blocklyTreeRowContentContainer::before{content:"";display:block;width:50px;height:50px;background:var(--sz-cv-icone) center/contain no-repeat}`,
     `${scope} .sz-cv-gaveta .blocklyToolboxCategoryIcon{display:none}`,
     `${scope} .sz-cv-gaveta-nome{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}`,
-    `${scope} .blocklyToolboxSelected.sz-cv-gaveta{outline:4px solid #ffffff;outline-offset:-4px}`,
+    `${scope} .blocklyToolboxSelected.sz-cv-gaveta{box-shadow:0 0 0 4px #ffffff,0 0 0 8px #0f1a33,inset 0 -5px 0 rgb(0 0 0 / 0.2)}`,
     '.cv-palavra.blocklyText,.cv-palavra .blocklyText{font-size:15px!important;font-weight:800}',
+    // Proposta visual do Explorador (11/12/2026, prancha F1): o quadrado colorido de 60px com o
+    // ícone e, embaixo, o NOME da gaveta (o Explorador lê palavras curtas com apoio da figura).
+    `${ex} .sz-cv-gaveta{border:0!important;background:transparent!important;margin:6px 4px;padding:0!important;display:flex;flex-direction:column;align-items:center}`,
+    `${ex} .sz-cv-gaveta .blocklyTreeRowContentContainer{display:flex;flex-direction:column;align-items:center;gap:4px;padding:2px 0}`,
+    `${ex} .sz-cv-gaveta .blocklyTreeRowContentContainer::before{content:"";display:block;width:60px;height:60px;border-radius:18px;background:var(--sz-cv-icone) center/36px no-repeat,var(--sz-cv-cor);box-shadow:inset 0 -4px 0 rgb(0 0 0 / 0.2)}`,
+    `${ex} .sz-cv-gaveta .blocklyToolboxCategoryIcon{display:none}`,
+    `${ex} .sz-cv-gaveta-palavra{font-size:14px!important;font-weight:900!important;color:var(--sz-ink,#0f1a33)!important;text-align:center;white-space:normal;line-height:1.1}`,
+    `${ex} .blocklyToolboxSelected.sz-cv-gaveta .blocklyTreeRowContentContainer::before{box-shadow:0 0 0 3px #ffffff,0 0 0 6px #0f1a33,inset 0 -4px 0 rgb(0 0 0 / 0.2)}`,
+    // O bloco que a Cena Viva roda agora (L8, prancha P6): o contorno amarelo aceso.
+    `${ex} .sz-cv-aceso>.blocklyPath{stroke:#ffe27a!important;stroke-width:4px!important;filter:drop-shadow(0 0 6px rgb(255 192 46 / 0.9))}`,
     perDrawer,
   ].join('\n')
 }

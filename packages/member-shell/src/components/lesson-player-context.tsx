@@ -29,6 +29,18 @@ export type LessonVideoControls = {
  * por `LessonBlocks` → `BlockRenderer`). Fora do player (não acontece hoje) os
  * blocos exibem a prévia sem watermark ou persistência de posição.
  */
+/** O que a página recebe de cada verificação do projeto. */
+export interface ProjectCheckOutcome {
+  /** Cumpriu o que a parte pede (sem obrigatórios, vale como cumprido). */
+  passed: boolean
+  objectives: readonly {
+    label: string
+    hint: string | null
+    optional: boolean
+    passed: boolean
+  }[]
+}
+
 export interface LessonPlayerContextValue {
   creatorPreferencesEndpoint?: import('../lib/creator-tool-preferences-client').CreatorToolPreferencesEndpoint
   creatorPreferencesReadOnly?: boolean
@@ -60,6 +72,17 @@ export interface LessonPlayerContextValue {
   refreshAfterLearning?: () => void
   /** Progresso confirmado na resposta da atividade; permite continuar antes do refresh. */
   onSectionProgress?: (progress: SectionProgressView) => void
+  /**
+   * O resultado de cada "Verificar projeto" (os objetivos da parte, cumpridos ou não). A faixa de
+   * resposta da Faísca no Kids ("Isso!" ou "Quase!") é desenhada pela página a partir daqui; quem
+   * confere continua sendo o servidor, e o cartão de objetivos segue igual.
+   */
+  onProjectCheckResult?: (result: ProjectCheckOutcome) => void
+  /**
+   * Cada previsão conferida (o bloco de previsão: "O que vai acontecer?"). O fim da aula do
+   * Explorador conta as previsões certas a partir daqui; quem corrige continua sendo o servidor.
+   */
+  onPredictionResult?: (result: { questionId: string; correct: boolean }) => void
   /**
    * Os objetivos da parte cujo projeto é o deste bloco Estúdio: a VISTA (rótulo, dica, extra), o
    * resultado guardado da última verificação (`savedResults`, da mesma revisão) e o que é preciso

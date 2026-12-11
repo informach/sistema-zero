@@ -1,0 +1,121 @@
+import type { LearnerTracksView } from '@sistemazero/core/band-tracks'
+import { BedDouble, Star, UserRound } from 'lucide-react'
+import { estrelasAcesas } from '@/lib/faisca-stars'
+import { KidsMascot } from '../mascot'
+import { corDa, FaiscaBotao, FaiscaEstrelas } from './faisca-parts'
+
+/** Os cursos das trilhas da criança, uma vez cada (as estrelas e os adesivos saem daqui). */
+export function cursosDasTrilhas(view: LearnerTracksView | null) {
+  if (!view) return []
+  const vistos = new Set<string>()
+  return [...view.official, ...view.free, ...view.review]
+    .flatMap((track) => track.items)
+    .filter((item) => {
+      if (item.kind !== 'course' || vistos.has(item.id)) return false
+      vistos.add(item.id)
+      return true
+    })
+}
+
+const CORES_DOS_ADESIVOS = ['#6d3bf5', '#e8a317', '#1b5cf3', '#0b7a54', '#c8246f', '#0e7c86']
+
+/**
+ * O topo do Meu espaço da Faísca (proposta visual de 11/12/2026, prancha P8): o avatar, o nome,
+ * as estrelas acesas nos cursos, os atalhos do personagem e do quarto e os adesivos (um por curso
+ * concluído). Os vazios mostram quantos ainda dá para ganhar.
+ */
+export function FaiscaEspacoTopo({
+  nome,
+  fotoDoAvatar,
+  trilhas,
+}: {
+  nome: string
+  fotoDoAvatar: string | null
+  trilhas: LearnerTracksView | null
+}) {
+  const cursos = cursosDasTrilhas(trilhas)
+  const estrelas = estrelasAcesas(
+    cursos.map((curso) => ({
+      concluidas: curso.lessons?.done ?? 0,
+      total: curso.lessons?.total ?? 0,
+    })),
+  )
+  const feitos = cursos.filter((curso) => curso.done)
+  const vagos = Math.max(0, Math.min(6, cursos.length) - feitos.length)
+  return (
+    <>
+      <section
+        aria-label={`O espaço de ${nome}`}
+        className="fx-hero flex flex-wrap items-end gap-8 px-8 pt-8"
+        style={corDa('espaco')}
+      >
+        <span className="relative -mb-1 grid size-60 shrink-0 place-items-center overflow-hidden rounded-t-full bg-[#ffe3b3]">
+          {fotoDoAvatar ? (
+            <img
+              src={fotoDoAvatar}
+              alt=""
+              width={240}
+              height={240}
+              className="size-full object-cover"
+            />
+          ) : (
+            <KidsMascot expression="happy" className="size-48" />
+          )}
+        </span>
+        <div className="flex min-w-0 flex-1 flex-col gap-4 pb-8">
+          <h2 className="sz-display fx-sombra text-6xl">{nome}</h2>
+          <span className="flex w-fit items-center gap-3 rounded-full bg-white/20 py-2 pr-5 pl-3">
+            <FaiscaEstrelas acesas={Math.min(3, estrelas)} className="size-9" />
+            <span className="font-black text-xl">
+              {estrelas === 1 ? '1 estrela acesa' : `${estrelas} estrelas acesas`}
+            </span>
+          </span>
+          <div className="flex flex-wrap gap-4">
+            <FaiscaBotao
+              href="/meu-avatar"
+              branco
+              icone={<UserRound className="size-7" aria-hidden />}
+            >
+              Meu personagem
+            </FaiscaBotao>
+            <FaiscaBotao href="/quarto" branco icone={<BedDouble className="size-7" aria-hidden />}>
+              Meu quarto
+            </FaiscaBotao>
+          </div>
+        </div>
+      </section>
+      {cursos.length ? (
+        <section aria-labelledby="faisca-adesivos" className="kids-carta flex flex-col gap-6 p-7">
+          <h2 id="faisca-adesivos" className="sz-display text-4xl">
+            Meus adesivos
+          </h2>
+          <ul className="m-0 grid list-none grid-cols-3 gap-6 p-0 md:grid-cols-6">
+            {feitos.map((curso, index) => (
+              <li key={curso.id} className="flex flex-col items-center gap-3 text-center">
+                <span
+                  className="grid size-28 -rotate-6 place-items-center rounded-full text-white shadow-[0_0_0_7px_#fff,0_0_0_9px_var(--sz-line),0_9px_0_9px_var(--sz-card-step)]"
+                  style={{ background: CORES_DOS_ADESIVOS[index % CORES_DOS_ADESIVOS.length] }}
+                >
+                  <Star className="size-14" fill="currentColor" aria-hidden />
+                </span>
+                <span className="font-black text-lg leading-tight">{curso.title}</span>
+              </li>
+            ))}
+            {Array.from({ length: vagos }, (_, index) => (
+              <li
+                // biome-ignore lint/suspicious/noArrayIndexKey: os vagos não têm identidade
+                key={`vago-${index}`}
+                aria-hidden
+                className="flex flex-col items-center"
+              >
+                <span className="grid size-28 place-items-center rounded-full border-[5px] border-[#c9d3e3] border-dashed bg-[#eef2f8] text-[#aebbd0]">
+                  <Star className="size-12" aria-hidden />
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+    </>
+  )
+}

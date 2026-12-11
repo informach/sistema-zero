@@ -19,6 +19,14 @@ import { MAX_INSTITUTION_LINK_CLAIMS } from '@sistemazero/core/institutions'
 import {
   ART_SLOT_NAME_MAX_CHARS,
   ART_SLOT_NAME_PATTERN,
+  CENA_VIVA_PREDICTION_SCENE,
+  CENA_VIVA_PREVISAO_CENARIOS,
+  CENA_VIVA_PREVISAO_COLUNAS,
+  CENA_VIVA_PREVISAO_LINHAS,
+  CENA_VIVA_PREVISAO_MAX_ELENCO,
+  CENA_VIVA_PREVISAO_MAX_ESTRELAS,
+  CENA_VIVA_PREVISAO_PERSONAGENS,
+  CONHECA_TEMAS,
   JEITO_PREDICTION_SCENE_IDS,
   MATERIALS_TEXT_MAX_CHARS,
   MAX_STUDIO_ART_SLOTS,
@@ -1188,7 +1196,26 @@ const QuizBlockSchema = t.Object({
           t.Literal('arma-placar'),
           // ⭐ O Jogo do Meu Jeito reescrito (29/11/2026): a lista única do core.
           ...JEITO_PREDICTION_SCENE_IDS.map((scene) => t.Literal(scene)),
+          // ⭐ A Cena Viva (Explorador, 11/12/2026): o palco vem do `predictionStage`.
+          t.Literal(CENA_VIVA_PREDICTION_SCENE),
         ]),
+      ),
+      // O palco parado da Cena Viva antes da previsão (core `scene/cena-viva-previsao.ts`). Sem
+      // declará-lo, o normalize do Elysia o apagaria. A régua inteira (um de cada personagem, uma
+      // figura por casa, só com a cena `cena-viva`) é a do core, no `validateQuizAuthoring`.
+      predictionStage: t.Optional(
+        t.Object({
+          cenario: t.UnionEnum(CENA_VIVA_PREVISAO_CENARIOS),
+          elenco: t.Array(
+            t.Object({
+              quem: t.UnionEnum(CENA_VIVA_PREVISAO_PERSONAGENS),
+              coluna: t.Integer({ minimum: 0, maximum: CENA_VIVA_PREVISAO_COLUNAS - 1 }),
+              linha: t.Integer({ minimum: 0, maximum: CENA_VIVA_PREVISAO_LINHAS - 1 }),
+            }),
+            { minItems: 1, maxItems: CENA_VIVA_PREVISAO_MAX_ELENCO },
+          ),
+          estrelas: t.Optional(t.Integer({ minimum: 0, maximum: CENA_VIVA_PREVISAO_MAX_ESTRELAS })),
+        }),
       ),
       prompt: t.String({ minLength: 1, maxLength: 5000 }),
       choices: t.Array(
@@ -1437,6 +1464,18 @@ const CertificateBlockSchema = t.Object({
  * aluno não vê os demais blocos/anexos e não conclui a aula — ver `toLessonDetailView`
  * e o gate do `mark-lesson-complete`.
  */
+/**
+ * Conheça a aula (11/12/2026): só o tema. A régua (e o aviso de parte sem o controle) é a do
+ * core (`conheca.ts`); o jeito vem da faixa de quem joga.
+ */
+const ConhecaBlockSchema = t.Object(
+  {
+    kind: t.Literal('conheca'),
+    tema: t.Union(CONHECA_TEMAS.map((tema) => t.Literal(tema))),
+  },
+  { additionalProperties: false },
+)
+
 const ComingSoonBlockSchema = t.Object({
   kind: t.Literal('coming_soon'),
   message: t.Optional(t.String({ maxLength: 500 })),
@@ -1538,6 +1577,7 @@ export const LessonBlockContentSchema = t.Union([
   StudioBlockSchema,
   PintaBlockSchema,
   MoldaBlockSchema,
+  ConhecaBlockSchema,
   CertificateBlockSchema,
   ComingSoonBlockSchema,
   MaterialsBlockSchema,

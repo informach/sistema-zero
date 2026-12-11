@@ -24,4 +24,5 @@ export const homeCreation = {
   description: 'Guardado em Pinta.',
   coverImageUrl: null,
   updatedAt: '2026-12-10T12:00:00Z',
+  tool: 'pinta' as const,
 }

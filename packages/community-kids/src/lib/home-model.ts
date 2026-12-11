@@ -1,5 +1,6 @@
 import { type ActivityAttemptCard, isOpenAttemptState } from '@sistemazero/core/activity-attempts'
 import type { LearnerTracksView } from '@sistemazero/core/band-tracks'
+import type { CreativeToolId } from '@sistemazero/core/journey'
 import { type HomeEvidence, kidsHomeState } from '@sistemazero/core/kids-platform'
 import { itemHref, mainTrack, nextItem } from './band-tracks'
 import { fromTrack } from './course-return'
@@ -16,10 +17,14 @@ export interface HomeAction {
   href: string
   description: string | null
   coverImageUrl: string | null
+  /** Só nos cursos: as aulas concluídas e o total (as estrelas da Faísca saem daqui). */
+  progress?: { completedLessons: number; totalLessons: number }
 }
 export interface HomeCreation extends HomeAction {
   kind: 'creation'
   updatedAt: string
+  /** A ferramenta onde a criação mora (o selo da miniatura na Faísca). */
+  tool?: CreativeToolId
 }
 export interface HomeCreationRead {
   items: readonly HomeCreation[]
@@ -40,6 +45,7 @@ function courseAction(course: HomeCourse, resume: boolean): HomeAction {
     title: course.title,
     description: course.subtitle,
     coverImageUrl: course.coverImageUrl,
+    progress: course.progress,
     href:
       resume && course.continueLessonId
         ? `${root}/aulas/${encodeURIComponent(course.continueLessonId)}`
@@ -58,8 +64,17 @@ const attemptAction = (attempt: ActivityAttemptCard): HomeAction => ({
 })
 const time = (value: string) => (Number.isFinite(Date.parse(value)) ? Date.parse(value) : 0)
 
-/** Fatos de início são distintos da simples oferta de cursos; falhas nunca viram coleção vazia. */
-export function homeModel(sources: HomeSources, goal: 'guided' | 'explore' = 'guided') {
+/**
+ * Fatos de início são distintos da simples oferta de cursos; falhas nunca viram coleção vazia.
+ * `priorBlocks` é a resposta da primeira vez do Explorador ("já montou blocos antes?"): com "sim",
+ * a etapa sugerida pula a primeira da trilha principal quando ela ainda não foi feita (a primeira
+ * continua aberta na trilha; nada fica trancado).
+ */
+export function homeModel(
+  sources: HomeSources,
+  goal: 'guided' | 'explore' = 'guided',
+  priorBlocks = false,
+) {
   const courses = sources.courses ?? []
   const chosen = pickContinueCourse(courses, sources.tracks)
   const continuingCourse =
@@ -102,7 +117,10 @@ export function homeModel(sources: HomeSources, goal: 'guided' | 'explore' = 'gu
   ]
   const state = kidsHomeState(evidence)
   const main = sources.tracks ? mainTrack(sources.tracks) : null
-  const next = main ? nextItem(main) : null
+  const first = main ? nextItem(main) : null
+  const skipFirst =
+    priorBlocks && main && first && first === main.items[0] && main.items[1] && !main.items[1].done
+  const next = skipFirst && main ? main.items[1] : first
   const nextHref = next && main ? itemHref(next, fromTrack(main.id)) : null
   const nextAction: HomeAction | null =
     next && nextHref

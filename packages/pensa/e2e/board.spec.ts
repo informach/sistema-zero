@@ -5,10 +5,29 @@ for (const band of AGE_BANDS)
   test(`quadro livre: ${band}`, async ({ page }, info) => {
     await page.setViewportSize({ width: 1280, height: 900 })
     await page.goto(`/?faixa=${band}&shell=0`)
-    await page.getByRole('button', { name: 'Nova ideia' }).click()
+    // A Faísca começa pelo quadro de Quem?, Onde? e O que acontece? (6 lugares), e o texto é
+    // para o adulto escrever, recolhido no painel da ideia. O Explorador começa pelo plano do jogo
+    // (Começo, Acontece, Final, Do que preciso, O que eu quero fazer e Meus passos: 15 lugares).
+    // O Construtor começa pelo projeto em A fazer/Fazendo/Feito, o mapa das fases, a ficha do
+    // herói e "De onde veio" (14 lugares).
+    const inicio =
+      band === 'faisca' ? 6 : band === 'explorador' ? 15 : band === 'construtor' ? 14 : 0
+    // A galeria da faixa tem o botão grande da faixa (`CREATOR_GALLERY_BAND_COPY` do ui).
+    const novo =
+      band === 'faisca'
+        ? 'Guardar uma ideia'
+        : band === 'construtor'
+          ? 'Novo projeto'
+          : 'Nova ideia'
+    // A galeria comum junta a frase ao nome do cartão: só o botão grande da faixa é exato.
+    await page
+      .getByRole('button', { name: novo, exact: novo !== 'Nova ideia' })
+      .first()
+      .click()
     const saved = page.getByRole('status').filter({ hasText: 'Guardado na conta' })
     await expect(saved).toBeVisible()
     await page.getByRole('button', { name: 'Ideia', exact: true }).click()
+    if (band === 'faisca') await page.getByText('Escrever (para um adulto)').click()
     const text = page.getByLabel('O que você está pensando?')
     await text.fill('Minha floresta')
     await expect(page.getByRole('button', { name: 'Desenhar', exact: true })).toBeDisabled()
@@ -29,7 +48,7 @@ for (const band of AGE_BANDS)
     await page.mouse.down()
     await page.mouse.move(rect.x + 300, rect.y + 260, { steps: 10 })
     await page.mouse.up()
-    await expect(page.locator('[data-node-id]')).toHaveCount(2)
+    await expect(page.locator('[data-node-id]')).toHaveCount(inicio + 2)
     await expect(saved).toBeVisible()
     await page.getByRole('button', { name: 'Mais opções', exact: true }).click()
     await page.getByRole('button', { name: 'Ver lista', exact: true }).click()
@@ -44,8 +63,12 @@ for (const band of AGE_BANDS)
     await page.screenshot({ path: info.outputPath(`${band}-tablet.png`) })
     expect(await page.locator('body').evaluate((el) => el.scrollWidth <= innerWidth)).toBe(true)
     await page.reload()
-    await page.getByRole('button', { name: 'Abrir quadro', exact: true }).click()
-    await expect(page.locator('[data-node-id]')).toHaveCount(2)
+    // No bloco da Faísca o botão de abrir leva o nome do quadro ("Abrir quadro <nome>").
+    await page
+      .getByRole('button', { name: /^Abrir quadro/ })
+      .first()
+      .click()
+    await expect(page.locator('[data-node-id]')).toHaveCount(inicio + 2)
     await page.getByRole('button', { name: 'Mais opções', exact: true }).click()
     await page.getByRole('button', { name: 'Versões', exact: true }).click()
     await expect(page.getByRole('heading', { name: 'Versões guardadas' })).toBeVisible()
