@@ -1,7 +1,9 @@
 import { isReadonlyImpersonation } from '@sistemazero/member-shell/lib/act'
-import { Check } from 'lucide-react'
+import { ArrowLeft, Check } from 'lucide-react'
 import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
+import { ArqFaixa } from '@/components/kids/arquiteto/arquiteto-parts'
+import { ArquitetoTrilha } from '@/components/kids/arquiteto/arquiteto-trilha'
 import { TrackExplorer } from '@/components/kids/band-tracks/track-explorer'
 import { BandChip, TrackProgressBar } from '@/components/kids/band-tracks/track-parts'
 import { FaiscaApoios } from '@/components/kids/faisca/faisca-apoios'
@@ -10,7 +12,8 @@ import { FaiscaTrilha } from '@/components/kids/faisca/faisca-trilha'
 import { KidsBand } from '@/components/kids/kids-band'
 import { LearningOrientation } from '@/components/kids/learning-orientation'
 import { areaName, bandName, challengeGroups } from '@/lib/band-tracks'
-import { bandVisual } from '@/lib/band-visual'
+import { bandTheme, bandVisual } from '@/lib/band-visual'
+import { XP_SOURCE_VALUES } from '@/lib/xp-sources'
 import { ageBandsReadonly, bandTrackReadonly, bandTracksReadonly } from '@/server/members'
 import { getKidsPlatformContext } from '@/server/platform-context'
 import { getPlatformPreferences } from '@/server/platform-preferences'
@@ -49,6 +52,121 @@ export default async function TrilhaPage({ params }: { params: Promise<{ id: str
   const challengeCount = challenges.reduce((sum, group) => sum + group.items.length, 0)
   const area = areaName(track.areaSlug, catalog)
   const visual = bandVisual(platform.presentationBand)
+  if (bandTheme(platform.presentationBand) === 'arquiteto')
+    return (
+      <KidsBand tone="creme" innerClassName="flex flex-col gap-6">
+        <ArquitetoTrilha
+          key={`${session.id}:${track.id}`}
+          track={track}
+          viewerId={session.id}
+          initialView={preferences?.trackView}
+          readOnly={isReadonlyImpersonation(session)}
+          cabecalho={
+            <div className="flex flex-col gap-2">
+              <Link
+                href="/trilhas"
+                prefetch={false}
+                className="inline-flex min-h-11 w-fit items-center gap-2 font-extrabold text-(--sz-action)"
+              >
+                <ArrowLeft className="size-5" aria-hidden />
+                Aprender
+              </Link>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                <h1 className="sz-display text-[2.375rem] leading-tight">{track.name}</h1>
+                {track.ageBand ? (
+                  <ArqFaixa band={track.ageBand} nome={bandName(track.ageBand, catalog)} />
+                ) : null}
+              </div>
+              {track.objective ? (
+                <p className="font-bold text-(--sz-ink-muted) text-[1.0625rem]">
+                  {track.objective}
+                </p>
+              ) : null}
+            </div>
+          }
+          progresso={
+            <div className="aq-carta flex flex-wrap items-center gap-5 px-5 py-4">
+              <div className="aq-kpi">
+                <b>
+                  {track.done} de {track.total}
+                </b>
+                <span>
+                  {track.items.every((item) => item.kind === 'course') ? 'cursos' : 'itens'}
+                </span>
+              </div>
+              <span className="aq-barra min-w-40" aria-hidden>
+                <i style={{ width: `${Math.max(3, percent)}%` }} />
+              </span>
+              {track.done < track.total ? (
+                <div className="aq-kpi items-end">
+                  <b>+{XP_SOURCE_VALUES.trilha} XP</b>
+                  <span>ao completar</span>
+                </div>
+              ) : (
+                <div className="aq-kpi items-end">
+                  <b className="text-[#0b7a3e]">Completa</b>
+                  <span>trilha feita</span>
+                </div>
+              )}
+            </div>
+          }
+          lado={
+            <>
+              {track.goals.length > 0 ? (
+                <section aria-labelledby="aq-metas" className="aq-carta flex flex-col gap-3 p-5">
+                  <h2 id="aq-metas" className="sz-display text-[1.3125rem]">
+                    Nesta trilha você vai
+                  </h2>
+                  <ul className="m-0 flex list-none flex-col gap-3 p-0">
+                    {track.goals.map((goal) => {
+                      const ponto = goal.indexOf('. ')
+                      return (
+                        <li key={goal} className="flex gap-2.5 font-bold text-[0.9375rem]">
+                          <Check
+                            className="mt-0.5 size-4 shrink-0 text-[#0b7a3e]"
+                            strokeWidth={3}
+                            aria-hidden
+                          />
+                          {ponto > 0 ? (
+                            <span>
+                              <b className="font-black">{goal.slice(0, ponto + 1)}</b>
+                              <span className="text-(--sz-ink-muted)">{goal.slice(ponto + 1)}</span>
+                            </span>
+                          ) : (
+                            <span>{goal}</span>
+                          )}
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </section>
+              ) : null}
+              {challengeCount > 0 ? (
+                <section aria-labelledby="aq-ir-alem" className="aq-carta flex flex-col gap-3 p-5">
+                  <h2 id="aq-ir-alem" className="sz-display text-[1.3125rem]">
+                    Quer ir além?
+                  </h2>
+                  <p className="font-bold text-[0.9375rem]">
+                    {challenges
+                      .flatMap((group) => group.items)
+                      .slice(0, 2)
+                      .map((item) => item.title)
+                      .join(' · ')}
+                  </p>
+                  <Link
+                    href={`/trilhas/desafio?trilha=${challenges[0]?.trackId ?? ''}`}
+                    prefetch={false}
+                    className="aq-botao aq-botao--branco"
+                  >
+                    {challengeCount === 1 ? 'Ver o desafio' : 'Ver os desafios'}
+                  </Link>
+                </section>
+              ) : null}
+            </>
+          }
+        />
+      </KidsBand>
+    )
   if (visual)
     return (
       <KidsBand tone="creme" innerClassName="flex flex-col gap-8">

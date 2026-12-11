@@ -13,6 +13,9 @@ const only = process.argv.slice(2)
 const telas = [
   ['inicio-retomar', '/?band=arquiteto&state=resume'],
   ['inicio-primeira-vez', '/?band=arquiteto&state=start'],
+  ['aprender', '/trilhas?band=arquiteto'],
+  ['trilha-lista', '/trilha?band=arquiteto&state=lista'],
+  ['trilha-mapa', '/trilha?band=arquiteto&state=mapa'],
 ].filter(([nome]) => !only.length || only.some((o) => nome.includes(o)))
 await runKidsComponentBrowser(
   {

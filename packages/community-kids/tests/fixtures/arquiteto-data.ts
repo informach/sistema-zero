@@ -1,4 +1,4 @@
-import type { LearnerTrackView } from '@sistemazero/core/band-tracks'
+import type { LearnerTracksView, LearnerTrackView } from '@sistemazero/core/band-tracks'
 import type { HomeCreation } from '../../src/lib/home-model'
 import type { GamificationMeView, LeagueMeView } from '../../src/lib/types'
 
@@ -86,3 +86,64 @@ export const arqCriacoes: HomeCreation[] = [
   updatedAt: `2026-12-1${index}T12:00:00Z`,
   tool: tool as HomeCreation['tool'],
 }))
+
+const outra = (
+  id: string,
+  areaSlug: string,
+  name: string,
+  objective: string,
+  done: number,
+  total: number,
+) => ({
+  ...arqTrilha(),
+  id,
+  areaSlug,
+  name,
+  objective,
+  done,
+  total,
+  items: arqTrilha().items.slice(0, total),
+})
+
+export const arqTracksView = (): LearnerTracksView =>
+  ({
+    band: { band: 'arquiteto' },
+    official: [
+      {
+        ...arqTrilha(),
+        objective:
+          'Nove cursos para planejar, comparar e testar jogos com partes que conversam entre si.',
+      },
+      outra('t-comp', 'computacao', 'Computação', 'Dados, redes e segurança', 1, 6),
+      outra('t-mat', 'matematica', 'Matemática', 'Funções, gráficos e probabilidade', 0, 5),
+      outra('t-arte', 'arte', 'Arte', 'Composição, ritmo e animação', 2, 4),
+    ],
+    challenges: {
+      band: 'visionario',
+      items: [
+        {
+          ...arqTrilha().items[5]!,
+          id: 'd1',
+          title: 'Inimigo com três estados',
+          subtitle: 'Patrulha, perseguição e fuga.',
+          done: false,
+          trackId: 't-v',
+          trackName: 'Jogos',
+          trackAreaSlug: 'criacao-de-jogos',
+        },
+        {
+          ...arqTrilha().items[6]!,
+          id: 'd2',
+          title: 'Recorde que não se perde',
+          subtitle: 'Guardar e ordenar os 5 melhores.',
+          done: false,
+          trackId: 't-v',
+          trackName: 'Jogos',
+          trackAreaSlug: 'criacao-de-jogos',
+        },
+      ],
+    },
+    free: [],
+    review: [],
+    allAges: [],
+  }) as unknown as LearnerTracksView

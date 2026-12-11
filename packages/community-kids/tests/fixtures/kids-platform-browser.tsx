@@ -3,11 +3,13 @@ import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared
 import { PathnameContext } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
 import { createRoot } from 'react-dom/client'
 import { AppSidebar } from '../../src/components/kids/app-sidebar'
+import { ArquitetoAprender } from '../../src/components/kids/arquiteto/arquiteto-aprender'
 import {
   ArquitetoHome,
   ParaRetomar,
   ParaRetomarItem,
 } from '../../src/components/kids/arquiteto/arquiteto-home'
+import { ArquitetoTrilha } from '../../src/components/kids/arquiteto/arquiteto-trilha'
 import { TrackExplorer } from '../../src/components/kids/band-tracks/track-explorer'
 import { ExploradorHome } from '../../src/components/kids/explorador/explorador-home'
 import { ChameUmAdulto } from '../../src/components/kids/faisca/chame-um-adulto'
@@ -28,7 +30,7 @@ import { PlatformPreferences } from '../../src/components/kids/platform-preferen
 import { PlatformSupports } from '../../src/components/kids/platform-supports'
 import { homeModel } from '../../src/lib/home-model'
 import type { SessionUserWithAvatar } from '../../src/lib/types'
-import { arqCriacoes, arqGamification, arqLiga, arqTrilha } from './arquiteto-data'
+import { arqCriacoes, arqGamification, arqLiga, arqTracksView, arqTrilha } from './arquiteto-data'
 import { emptyHome, homeCourse, homeCreation } from './home-data'
 import { learningTrack } from './learning-track'
 
@@ -164,6 +166,23 @@ function Fixture() {
                       capa={null}
                       concluidas={1}
                       total={3}
+                    />
+                  ) : location.pathname === '/trilhas' && band === 'arquiteto' ? (
+                    <ArquitetoAprender
+                      view={arqTracksView()}
+                      catalog={null}
+                      bandName="Arquiteto"
+                      gamification={arqGamification}
+                    />
+                  ) : location.pathname === '/trilha' && band === 'arquiteto' ? (
+                    <ArquitetoTrilha
+                      track={arqTrilha()}
+                      viewerId={viewerId}
+                      initialView={state === 'mapa' ? 'path' : 'list'}
+                      readOnly
+                      cabecalho={<h1 className="sz-display text-[2.375rem]">{arqTrilha().name}</h1>}
+                      progresso={<div className="aq-carta p-5">3 de 9 cursos</div>}
+                      lado={<div className="aq-carta p-5">Nesta trilha você vai</div>}
                     />
                   ) : location.pathname === '/trilhas' &&
                     (band === 'faisca' || band === 'explorador') ? (
