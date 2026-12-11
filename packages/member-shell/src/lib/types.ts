@@ -470,6 +470,10 @@ export interface CourseDetailView {
   materialLessonIds?: string[]
   /** O curso tem certificado (o members manda desde o Explorador visual; opcional). */
   hasCertificate?: boolean
+  /** "Você vai entregar" (o texto da autora; opcional para tolerar o members anterior). */
+  deliverable?: string | null
+  /** "Situações e mudanças" do curso usado como desafio (opcional para tolerar o anterior). */
+  situations?: string[]
   slug: string
   title: string
   subtitle: string | null
@@ -1185,6 +1189,8 @@ export interface GamificationMeView {
     vacationUntil?: string | null
     /** Segunda a domingo da semana atual: `true` onde houve atividade com XP (Kids). */
     weekDays?: boolean[]
+    /** O XP ganho hoje, dia civil de São Paulo (Kids): a meta do dia do Inventor. */
+    xpToday?: number
   }
   /** Catálogo COMPLETO na ordem do members — bloqueada tem `unlockedAt: null`. */
   badges: { slug: string; unlockedAt: string | null }[]
@@ -1790,6 +1796,8 @@ export interface LessonDetailView {
     LessonSection,
     'id' | 'title' | 'blockIds' | 'workspaceBlockId' | 'externalTool'
   > & {
+    /** O objetivo da parte em uma frase (vem só quando a autora escreveu). */
+    objective?: string
     completion?: SectionCompletionView | SectionCompletion
   })[]
   /** Presentation of an unconfigured lesson; completion still uses its original gates. */
@@ -1987,7 +1995,19 @@ export interface HubResolvedAttachment {
   validUntil: string
 }
 
+/** O comentário do cartão, depois da redação do BFF (`authorId` só o do próprio viewer). */
+export type HubPrimeiroComentario =
+  import('@sistemazero/core/mural/primeiro-comentario').PrimeiroComentarioDoPost & {
+    authorProfileId?: string | null
+    authorAvatarUrl?: string | null
+  }
+
 export interface HubThreadView {
+  /**
+   * A autoria do projeto publicado (proposta visual do Arquiteto): o que a criança decidiu, o que
+   * quer testar, os créditos e a ajuda do Zappy. Opcional: posts antigos e hub anterior.
+   */
+  authorship?: import('./showcase-authorship').ShowcaseAuthorship | null
   id: string
   version: number
   channelId: string
@@ -2039,6 +2059,16 @@ export interface HubThreadView {
    * sobre o snapshot jogável. Ausente/`null` = post antigo ou sem projeto.
    */
   studioMeta?: import('@sistemazero/core/studio/public-metadata').StudioPublicProjectMetadata | null
+  /**
+   * "De onde veio" dos recursos do projeto (Construtor, 11/12/2026). Ausente = o post não guarda a
+   * origem (antigo, com a frase no fim do `body`, ou de outra faixa); `[]` = tudo feito no Estúdio.
+   */
+  origem?: import('@sistemazero/core/mural/origem').OrigemDoPost
+  /**
+   * O primeiro comentário visível do post (cartão do Mural do Construtor, pedido com
+   * `primeiroComentario=1`). Redigido pelo BFF como qualquer comentário (`redactAuthors`).
+   */
+  primeiroComentario?: HubPrimeiroComentario
   reactions: HubReaction[]
   attachments: HubAttachmentView[]
   lastActivityAt: string
@@ -2177,4 +2207,13 @@ export interface CreationDownloadUrlView {
   parts: Array<{ hash: string; bytes: number; url: string }>
   serverNow: string
   studioSealReceipt?: StudioSealedReceipt
+}
+
+/** `GET /members/live/my-class` — a turma da oficina ao vivo e os colegas (Arquiteto, C5/C1). */
+export interface MyClassView {
+  classroom: {
+    cohortId: string
+    title: string
+    classmates: Array<{ profileId: string; firstName: string | null }>
+  } | null
 }

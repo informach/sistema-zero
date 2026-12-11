@@ -114,9 +114,9 @@ cai na voz do navegador. Para a plataforma inteira:
 - Explorador: Mural em grade com "Mostrar uma criação" e o pedido ao adulto (aprovação no Família);
   motor da Cena Viva (bloco aceso, "vez N de M", número das estrelas, Começo, "Uma mudança, um
   teste", versões); a cena da Cena Viva no bloco de previsão.
-- Construtor: publicado e imagem exportada no acervo; versões dentro do projeto de blocos; marca
-  "veio do Zappy" no bloco; origem estruturada no post e primeiro comentário no cartão do Mural;
-  valores reais ("aconteceu") na verificação.
+- Construtor: origem estruturada no post e primeiro comentário no cartão do Mural; valores reais
+  ("aconteceu") na verificação. (Publicado e imagem no acervo, versões no projeto e a marca do Zappy
+  entraram em 11/12/2026; falta a migration de `creation_exports`.)
 
 ## Pendências de antes (lista original)
 

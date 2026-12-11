@@ -117,7 +117,8 @@ export interface SceneViewportPort {
   /** Foto da criação guardada; `null` quando não há o que fotografar ou o palco não pode. */
   renderThumb(): string | null
   /** Clean photograph of the saved geometry. Session-only PNG; never a gallery stamp. */
-  captureImage?(size: number, angle: number): string | null
+  /** `elevation` é a altura do olhar (padrão 0.5); 0 olha de frente e um valor alto, de cima. */
+  captureImage?(size: number, angle: number, elevation?: number): string | null
   dispose(): void
 }
 

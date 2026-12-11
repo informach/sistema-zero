@@ -4,11 +4,22 @@ import type { SectionProgressView } from '@sistemazero/core/learning'
 import type { LessonLearnerNote } from '@sistemazero/core/learning/lesson-learner-notes'
 import type { ProjectCheckOutcome } from '@sistemazero/member-shell/components/lesson-player-context'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
-import { Check, CircleHelp, Coins, Flame, MessageCircle, Target, X, Zap } from 'lucide-react'
+import {
+  Check,
+  CircleHelp,
+  Coins,
+  Flame,
+  FlaskConical,
+  MessageCircle,
+  Target,
+  X,
+  Zap,
+} from 'lucide-react'
 import Link from 'next/link'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/cn'
 import type { GamificationDelta } from '@/lib/types'
+import { DesenhoNoFim } from '../desenho-da-crianca'
 import { corDa } from '../faisca/faisca-parts'
 import { KidsMascot } from '../mascot'
 import { ContarNoFim } from '../texto-da-crianca'
@@ -224,9 +235,23 @@ function Ladrilho({
 }
 
 /**
+ * As frases prontas do "Conte o que você mudou" (prancha P7): curtas, para 7–8 anos, e servem a
+ * qualquer aula (a prancha mostrava as de uma aula só, com o gato e o Repetir).
+ */
+export const FRASES_DO_EXPLORADOR = [
+  'Troquei um bloco',
+  'Mudei o número',
+  'Aconteceu outra coisa',
+  'Errei e descobri',
+] as const
+
+/**
  * O "Conte o que você mudou" do fim da aula do Explorador (prancha P7): a reflexão da aula, escrita
- * ou falada (o guia aceita relato oral e palavras curtas), guardada na conta (11/12/2026). O
- * aparelho fica só como reserva se a gravação falhar.
+ * ou falada (o guia aceita relato oral, desenho e palavras curtas), guardada na conta (11/12/2026).
+ * O aparelho fica só como reserva se a gravação falhar. Com `desenhar`, a criança também pode
+ * responder com um desenho no quadro pequeno do Pinta, guardado na conta (`DesenhoNoFim`). O
+ * "Escolher uma frase" da prancha são as `FRASES_DO_EXPLORADOR`: a frase vai para a caixa, a criança
+ * pode completar e guarda como o texto (a mesma reflexão que o Família lê).
  */
 export function ExploradorConte({
   lessonId,
@@ -235,6 +260,7 @@ export function ExploradorConte({
   voz,
   inicial = '',
   aoGuardar,
+  desenhar = false,
 }: {
   lessonId: string
   viewerId: string | null
@@ -243,8 +269,10 @@ export function ExploradorConte({
   voz: boolean
   inicial?: string
   aoGuardar?: (nota: LessonLearnerNote) => void
+  /** O desenho como resposta (a aula do Explorador; o Construtor segue com texto e voz). */
+  desenhar?: boolean
 }) {
-  return (
+  const contar = (
     <ContarNoFim
       titulo="Conte o que você mudou"
       destino={viewerId ? { lessonId, sectionId: null, kind: 'reflexao' } : null}
@@ -255,7 +283,15 @@ export function ExploradorConte({
       inicial={inicial}
       aoGuardar={aoGuardar}
       placeholder="Eu mudei…"
+      frases={FRASES_DO_EXPLORADOR}
     />
+  )
+  if (!desenhar) return contar
+  return (
+    <>
+      {contar}
+      <DesenhoNoFim lessonId={lessonId} viewerId={viewerId} />
+    </>
   )
 }
 
@@ -277,6 +313,7 @@ export function ExploradorAulaConcluida({
   onFechar,
   casos = null,
   sequencia = false,
+  investigacao = null,
 }: {
   ganhos: GamificationDelta | null
   previsoes: { certas: number; total: number } | null
@@ -284,6 +321,11 @@ export function ExploradorAulaConcluida({
   casos?: { batem: number; total: number } | null
   /** Mostra a sequência de dias (Construtor, quando os pais deixam). */
   sequencia?: boolean
+  /**
+   * Os testes e as hipóteses confirmadas da aula, do diário de testes (Inventor, prancha P7). Com
+   * algum teste, o título vira "Investigação concluída!".
+   */
+  investigacao?: { testes: number; confirmadas: number } | null
   publicacaoPendente?: boolean
   proximaHref: string | null
   cursoHref: string
@@ -309,7 +351,7 @@ export function ExploradorAulaConcluida({
         tabIndex={-1}
         className="sz-display text-5xl text-[#b98100] outline-none"
       >
-        Aula concluída!
+        {investigacao && investigacao.testes > 0 ? 'Investigação concluída!' : 'Aula concluída!'}
       </h2>
       <div className="flex w-full max-w-3xl flex-wrap gap-4">
         <Ladrilho
@@ -339,6 +381,22 @@ export function ExploradorAulaConcluida({
             valor={`${casos.batem} de ${casos.total}`}
             icone={<Check className="size-7" strokeWidth={3} aria-hidden />}
           />
+        ) : null}
+        {investigacao && investigacao.testes > 0 ? (
+          <>
+            <Ladrilho
+              cor="#6b3fd1"
+              rotulo="Testes"
+              valor={String(investigacao.testes)}
+              icone={<FlaskConical className="size-7" aria-hidden />}
+            />
+            <Ladrilho
+              cor="#58a700"
+              rotulo="Hipóteses"
+              valor={`${investigacao.confirmadas} de ${investigacao.testes}`}
+              icone={<Target className="size-7" aria-hidden />}
+            />
+          </>
         ) : null}
         {sequencia && ganhos && ganhos.streak.current > 0 ? (
           <Ladrilho

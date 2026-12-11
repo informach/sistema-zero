@@ -20,6 +20,7 @@ import {
   type LearningDeliveryActor,
   LearningDeliveryActorSchema,
 } from '@sistemazero/core/learning-identity'
+import { normalizarOrigem, type OrigemDoPost } from '@sistemazero/core/mural/origem'
 import { StudioPublicProjectMetadataSchema } from '@sistemazero/core/studio/public-metadata'
 import {
   STUDIO_UNRELEASED_EXTENSION_IDS,
@@ -63,7 +64,12 @@ import {
 } from '../../domain/showcase/learning-publication-authority'
 import { studentWallLink, studentWallSegment } from '../../domain/space/institution-wall'
 import type { Channel, Space } from '../../domain/space/space'
-import type { Thread, ThreadStudioMeta } from '../../domain/thread/thread'
+import {
+  sanitizeAuthorship,
+  type Thread,
+  type ThreadAuthorship,
+  type ThreadStudioMeta,
+} from '../../domain/thread/thread'
 import type {
   AccessResolutionService,
   AccountCommunityAccess,
@@ -170,6 +176,13 @@ export interface CreateShowcaseFromStudioCommand {
   clientIdempotencyKey: string
   /** Metadado do projeto ({pro, extensions[]}) — selo de nível do remix (cosmético). */
   studioMeta?: ThreadStudioMeta | null
+  /** A autoria escrita pela criança (decisão, créditos, ajuda do Zappy); ausente = sem o quadro. */
+  authorship?: ThreadAuthorship | null
+  /**
+   * "De onde veio" dos recursos do projeto (Construtor). Cosmético, como o `studioMeta`: o
+   * service normaliza e o que não for uma origem válida vira `null` (o post sai sem a linha).
+   */
+  origem?: OrigemDoPost | null
 }
 
 export interface CreateStandaloneShowcaseCommand {
@@ -196,6 +209,13 @@ export interface CreateStandaloneShowcaseCommand {
   challengeKey?: string | null
   /** Metadado do projeto ({pro, extensions[]}) — selo de nível do remix (cosmético). */
   studioMeta?: ThreadStudioMeta | null
+  /** A autoria escrita pela criança (decisão, créditos, ajuda do Zappy); ausente = sem o quadro. */
+  authorship?: ThreadAuthorship | null
+  /**
+   * "De onde veio" dos recursos do projeto (Construtor). Cosmético, como o `studioMeta`: o
+   * service normaliza e o que não for uma origem válida vira `null` (o post sai sem a linha).
+   */
+  origem?: OrigemDoPost | null
   /**
    * Id do projeto no Estúdio livre: com ele, republicar o mesmo projeto ATUALIZA o post.
    * Ausente (cliente antigo) = cada publicação cria um post, como antes.
@@ -372,6 +392,8 @@ export class ShowcaseService {
             description: input.body,
             studioMeta: input.studioMeta ?? null,
             challengeKey: 'challengeKey' in cmd ? (cmd.challengeKey ?? null) : null,
+            // Só quando há origem: a reserva preparada antes desta coluna mantém o mesmo hash.
+            ...(input.origem != null ? { origem: input.origem } : {}),
           }),
         )
         .digest('hex'),
@@ -513,6 +535,48 @@ export class ShowcaseService {
       { playId: query.adoptPlayId ?? undefined },
     )
     return { thread: found?.thread ?? null, wall: found?.wall ?? null }
+  }
+
+  /**
+   * Quais destes projetos do Estúdio livre do PRÓPRIO ator estão no Mural (o Meu acervo do
+   * Construtor, proposta visual de 11/12/2026): uma consulta só pelas chaves dos projetos, sem
+   * adoção de post antigo (a leitura não grava nada). Volta só o que tem post, com o mural, o estado
+   * e o link de jogar; o BFF monta o endereço do post.
+   */
+  async showcaseSources(actor: Actor, query: { spaceSlug: string; projectIds: readonly string[] }) {
+    actor = await this.accessActor(actor)
+    requireHubGeneralActor(actor).assertCurrent()
+    const audience: 'adult' | 'kids' = this.adultWalls.has(query.spaceSlug) ? 'adult' : 'kids'
+    const byKey = new Map(
+      [...new Set(query.projectIds)].map((projectId) => [
+        this.freeSourceKey(actor, audience, projectId),
+        projectId,
+      ]),
+    )
+    const rows = await this.threads.findShowcaseSourcesByKeys(actor.userId, [...byKey.keys()])
+    // Os murais dos posts (quase sempre um ou dois): uma leitura por mural, não por post.
+    const walls = new Map<string, string | null>()
+    for (const channelId of new Set(rows.map((row) => row.channelId))) {
+      const space = await this.read.findSpaceByChannelId(channelId)
+      walls.set(channelId, space?.slug ?? null)
+    }
+    return {
+      items: rows.flatMap((row) => {
+        const projectId = byKey.get(row.sourceKey)
+        const wall = walls.get(row.channelId)
+        return projectId && wall
+          ? [
+              {
+                projectId,
+                threadId: row.threadId,
+                playId: row.playId,
+                status: row.status,
+                wall: { slug: wall },
+              },
+            ]
+          : []
+      }),
+    }
   }
 
   /**
@@ -684,6 +748,8 @@ export class ShowcaseService {
       body: string
       coverImageUrl: string | null
       studioMeta: ThreadStudioMeta | null
+      authorship?: ThreadAuthorship | null
+      origem: OrigemDoPost | null
       learningAuthority?: LearningPublicationAuthority
     },
   ) {
@@ -707,6 +773,8 @@ export class ShowcaseService {
       body: input.body,
       coverImageUrl: input.coverImageUrl,
       studioMeta: input.studioMeta,
+      ...(input.authorship !== undefined ? { authorship: input.authorship } : {}),
+      origem: input.origem,
       now: mutationAt,
     })
     if (!result) throw new PostingNotAllowedError('Esta publicação não pode mais ser atualizada')
@@ -1268,6 +1336,8 @@ export class ShowcaseService {
       coverImageUrl,
       playId: cmd.playId,
       studioMeta: sanitizeStudioMeta(cmd.studioMeta),
+      authorship: sanitizeAuthorship(cmd.authorship),
+      origem: normalizarOrigem(cmd.origem),
       coursePublication: {
         userId: actor.userId,
         accountId: publicationAccountId,
@@ -1295,6 +1365,9 @@ export class ShowcaseService {
         body,
         coverImageUrl: cmd.coverImageUrl,
         studioMeta: candidate.studioMeta ?? null,
+        // Republicar sem os campos (Estúdio antigo) preserva a autoria; com eles, troca.
+        ...(cmd.authorship !== undefined ? { authorship: candidate.authorship ?? null } : {}),
+        origem: candidate.origem ?? null,
       })
     const prepare = mode === 'prepare'
     if (prepare) {
@@ -1543,6 +1616,8 @@ export class ShowcaseService {
           : []),
       ],
       studioMeta: sanitizeStudioMeta(cmd.studioMeta),
+      authorship: sanitizeAuthorship(cmd.authorship),
+      origem: normalizarOrigem(cmd.origem),
       idempotencyKey,
       showcaseSourceKey: cmd.liveWorkspace
         ? this.liveSourceKey(actor, cmd.liveWorkspace.id)
@@ -1565,6 +1640,9 @@ export class ShowcaseService {
         body,
         coverImageUrl,
         studioMeta: candidate.studioMeta ?? null,
+        // Republicar sem os campos (Estúdio antigo) preserva a autoria; com eles, troca.
+        ...(cmd.authorship !== undefined ? { authorship: candidate.authorship ?? null } : {}),
+        origem: candidate.origem ?? null,
       })
     }
     const prepare = mode === 'prepare'

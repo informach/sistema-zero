@@ -27,6 +27,7 @@ export type {
   PintaHostChromeHelp,
   PintaHostChromeMenu,
   PintaHostChromeStatus,
+  PintaImageExportFormat,
   PintaInitialCanvas,
   PintaInitialIntent,
   PintaRecoveryHelpReport,

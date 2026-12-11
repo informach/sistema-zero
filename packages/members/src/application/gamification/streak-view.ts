@@ -17,6 +17,8 @@ export interface StreakView {
    * atividade com XP. Só vem quando quem lê pediu os dias (a vitrine da criança).
    */
   weekDays?: boolean[]
+  /** O XP ganho hoje (dia civil de São Paulo). Vem junto com os dias, só na vitrine da criança. */
+  xpToday?: number
 }
 
 /** A segunda-feira e o domingo da semana de `today` (`YYYY-MM-DD`, aritmética UTC pura). */

@@ -2672,8 +2672,14 @@ export class LiveService {
     if (role === 'learner') {
       occurrence.teachers = {}
       occurrence.participants = participant ? [participant] : []
+      // A pergunta só para quem conduz chega só a quem a escreveu (e à equipe).
       occurrence.messages =
-        admitted && canOpen ? occurrence.messages.filter((message) => !message.removed) : []
+        admitted && canOpen
+          ? occurrence.messages.filter(
+              (message) =>
+                !message.removed && (message.toTeacher !== true || message.authorId === actor.id),
+            )
+          : []
     }
     // An unpublished recording (under review) never shows its Vimeo link or chapters to a child.
     if (role === 'learner' && !occurrence.recording.published) {
@@ -3172,7 +3178,14 @@ export class LiveService {
     })
   }
 
-  async chat(actor: LiveActor, sessionId: string, deviceId: string, raw: string) {
+  async chat(
+    actor: LiveActor,
+    sessionId: string,
+    deviceId: string,
+    raw: string,
+    /** A pergunta só para quem conduz (só a criança marca; a equipe fala com a turma). */
+    toTeacher = false,
+  ) {
     const message = text(raw, 500)
     if (/(?:https?:\/\/|www\.|(?:^|\s)[a-z0-9-]+\.(?:com|net|org|br)(?:[\s/]|$))/i.test(message))
       throw new ValidationError('Use o espaço de materiais para compartilhar links e arquivos.')
@@ -3215,6 +3228,7 @@ export class LiveService {
         createdAt: this.clock().toISOString(),
         removed: false,
         pinned: false,
+        ...(toTeacher && context.role === 'learner' ? { toTeacher: true as const } : {}),
       })
       return this.view(actor, context)
     })

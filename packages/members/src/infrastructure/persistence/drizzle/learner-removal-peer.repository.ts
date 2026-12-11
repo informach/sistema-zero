@@ -72,7 +72,7 @@ import {
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
 type Budget = () => Promise<void>
 /** A versão da regra do que este par apaga. Mudou a lista, muda a versão. */
-export const MEMBERS_LEARNER_POLICY = 'members-learner-v7'
+export const MEMBERS_LEARNER_POLICY = 'members-learner-v11'
 
 type Step = { key: string; table: PgTable; where: (profileId: string) => SQL | undefined }
 const kids = (user: AnyPgColumn, audience: AnyPgColumn) => (p: string) =>
@@ -186,6 +186,7 @@ const MORE_DELETE_STEPS: { key: string; where: (p: string) => SQL }[] = [
   { key: 'entitlements', where: byUser },
   { key: 'teacher_broadcast_recipients', where: byProfile },
   { key: 'system_team_broadcast_recipients', where: byProfile },
+  { key: 'pedagogical_creation_events', where: bySubject },
   { key: 'learning_conversations', where: bySubject },
   { key: 'zappy_conversations', where: byUser },
   { key: 'kids_journey_earned', where: byUser },
@@ -205,6 +206,13 @@ const MORE_DELETE_STEPS: { key: string; where: (p: string) => SQL }[] = [
   { key: 'lesson_learner_notes', where: byProfile },
   // Os pedidos do Mural do Explorador para um adulto (11/12/2026; a regra passou a `members-learner-v7`).
   { key: 'mural_requests', where: byProfile },
+  // As imagens que a criança baixou das criações (11/12/2026; a regra passou a `members-learner-v8`).
+  { key: 'creation_exports', where: byProfile },
+  // O desenho como resposta na aula (11/12/2026; a regra passou a `members-learner-v9`). O arquivo
+  // fica em `creations/<perfil>/aula-desenhos/`, retirado com a pasta como o áudio abaixo.
+  { key: 'lesson_learner_drawings', where: byProfile },
+  // O último resultado dos casos de teste de cada projeto (11/12/2026; a regra passou a `members-learner-v11`).
+  { key: 'studio_student_test_runs', where: bySubject },
   // O áudio fica em `creations/<perfil>/voice/`, que o apagamento das criações agenda (pasta
   // inteira); na pasta estreita, a operação vai à revisão (`shared_creation_folder`).
   { key: 'private_narrations', where: byProfile },

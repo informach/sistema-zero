@@ -4,6 +4,7 @@ import { REGULAR_SESSION_HEADER, SESSION_EXPIRATION_HEADER } from '@sistemazero/
 import { Elysia, t } from 'elysia'
 import type { LiveService } from '../../../application/live/live.service'
 import type { LiveHomeCopyService } from '../../../application/live/live-home-copy.service'
+import type { MyClassService } from '../../../application/live/my-class.service'
 import { LiveUnavailableError } from '../../../domain/live/live.errors'
 import type { LiveActor } from '../../../domain/ports/live-repository.port'
 import {
@@ -24,6 +25,8 @@ export interface LiveRoutesDeps {
   live: LiveService
   /** Item 10: o projeto de casa que a família traz para a oficina. */
   homeCopies?: LiveHomeCopyService
+  /** "Nossa turma" (Arquiteto): a turma ao vivo e os colegas de quem aprende. */
+  myClass?: MyClassService
   internalToken?: string
   requireAdminEnabled: boolean
 }
@@ -223,6 +226,10 @@ export function liveRoutes(deps: LiveRoutesDeps) {
       ({ headers, query }) => deps.live.catalog(resolveLiveActor(headers), 'learner', query),
       { query: catalogQuery },
     )
+    // "Nossa turma": a turma ao vivo de quem aprende e os colegas (só o próprio perfil).
+    .get('/my-class', ({ headers }) =>
+      deps.myClass ? deps.myClass.read(resolveLiveActor(headers).id) : { classroom: null },
+    )
     .get(
       '/sessions/:id',
       async ({ headers, params }) => deps.live.room(await roomActor(headers, params.id), params.id),
@@ -294,10 +301,20 @@ export function liveRoutes(deps: LiveRoutesDeps) {
     .post(
       '/sessions/:id/chat',
       async ({ headers, params, body }) =>
-        deps.live.chat(await roomActor(headers, params.id), params.id, body.deviceId, body.text),
+        deps.live.chat(
+          await roomActor(headers, params.id),
+          params.id,
+          body.deviceId,
+          body.text,
+          body.toTeacher === true,
+        ),
       {
         params: idParams,
-        body: t.Object({ deviceId: uuid(), text: t.String({ minLength: 1, maxLength: 500 }) }),
+        body: t.Object({
+          deviceId: uuid(),
+          text: t.String({ minLength: 1, maxLength: 500 }),
+          toTeacher: t.Optional(t.Boolean()),
+        }),
       },
     )
     .post(

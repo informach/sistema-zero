@@ -16,7 +16,7 @@ import {
   itemHref,
   trackAction,
 } from '@/lib/band-tracks'
-import type { BandVisual } from '@/lib/band-visual'
+import { type BandVisual, jeitoDeProjeto } from '@/lib/band-visual'
 import { cn } from '@/lib/cn'
 import { areaColor } from '../band-tracks/track-parts'
 import { corDa, type FaiscaParte } from '../faisca/faisca-parts'
@@ -103,7 +103,7 @@ export function FaixaCartao({
             alt=""
             className={cn(
               'shrink-0 rounded-2xl bg-white object-cover',
-              visual === 'construtor' ? 'size-16' : 'size-20',
+              jeitoDeProjeto(visual) ? 'size-16' : 'size-20',
             )}
           />
         ) : (
@@ -111,7 +111,11 @@ export function FaixaCartao({
             aria-hidden
             className={cn(
               'fx-ladrilho shrink-0',
-              visual === 'construtor' ? 'fx-ladrilho--co' : 'fx-ladrilho--ex',
+              visual === 'inventor'
+                ? 'fx-ladrilho--in'
+                : visual === 'construtor'
+                  ? 'fx-ladrilho--co'
+                  : 'fx-ladrilho--ex',
             )}
             style={estilo}
           >
@@ -122,7 +126,7 @@ export function FaixaCartao({
           <span
             className={cn(
               'font-black leading-tight [overflow-wrap:anywhere]',
-              visual === 'construtor' ? 'text-lg' : 'text-xl',
+              jeitoDeProjeto(visual) ? 'text-lg' : 'text-xl',
             )}
           >
             {titulo}

@@ -174,6 +174,77 @@ describe('tópicos e comentários', () => {
     ).toBe(200)
   })
 
+  test('primeiroComentario=1: cada post traz o primeiro comentário visível, numa leitura só', async () => {
+    const ctx = buildApp({ fixturePersonalBand: 'construtor' })
+    const { channelId } = await seedChannel(ctx)
+    const user = randomUUID()
+    const criar = async (title: string) =>
+      (await (
+        await ctx.app.handle(
+          jsonRequest('POST', `/hub/channels/${channelId}/threads`, {
+            headers: studentHeaders(user),
+            body: { title, body: 'Meu jogo' },
+          }),
+        )
+      ).json()) as { id: string }
+    const comentado = await criar('Com comentário')
+    const calado = await criar('Sem comentário')
+    const comentar = (body: string) =>
+      ctx.app.handle(
+        jsonRequest('POST', `/hub/threads/${comentado.id}/comments`, {
+          headers: studentHeaders(randomUUID(), { 'x-auth-profile-name': 'Ana' }),
+          body: { body },
+        }),
+      )
+    expect((await comentar('**Gostei** da porta! Uma ideia: um som.')).status).toBe(201)
+    expect((await comentar('Segundo comentário')).status).toBe(201)
+    // Os dois comentários podem cair no mesmo milissegundo, e aí o desempate é o id (aleatório):
+    // o segundo passa a ser claramente posterior, como na vida real.
+    const [comentarioA, comentarioB] = ctx.threadRepo.comments.filter(
+      (c) => c.threadId === comentado.id,
+    )
+    if (!comentarioA || !comentarioB) throw new Error('os dois comentários deviam existir')
+    comentarioB.createdAt = new Date(comentarioA.createdAt.getTime() + 60_000)
+
+    let leituras = 0
+    const ler = ctx.threadRepo.firstVisibleComments.bind(ctx.threadRepo)
+    ctx.threadRepo.firstVisibleComments = (ids, opts) => {
+      leituras++
+      return ler(ids, opts)
+    }
+    const listar = async (query: string) =>
+      (await (
+        await ctx.app.handle(
+          jsonRequest('GET', `/hub/channels/${channelId}/threads${query}`, {
+            headers: studentHeaders(user),
+          }),
+        )
+      ).json()) as {
+        items: Array<{ id: string; primeiroComentario?: { texto: string; authorKind: string } }>
+      }
+    const com = await listar('?primeiroComentario=1')
+    expect(leituras).toBe(1)
+    const porId = new Map(com.items.map((item) => [item.id, item]))
+    expect(porId.get(comentado.id)?.primeiroComentario?.texto).toBe(
+      'Gostei da porta! Uma ideia: um som.',
+    )
+    expect(porId.get(calado.id) && 'primeiroComentario' in porId.get(calado.id)!).toBe(false)
+
+    // Sem o pedido, a lista é a de sempre (e não lê comentário nenhum).
+    const sem = await listar('')
+    expect(leituras).toBe(1)
+    expect(sem.items.some((item) => 'primeiroComentario' in item)).toBe(false)
+
+    // O comentário tirado do ar pela moderação some do cartão; o seguinte visível entra.
+    const primeiro = ctx.threadRepo.comments.find((c) => c.threadId === comentado.id)
+    if (!primeiro) throw new Error('comentário não gravado')
+    primeiro.status = 'hidden'
+    const depois = await listar('?primeiroComentario=1')
+    expect(depois.items.find((item) => item.id === comentado.id)?.primeiroComentario?.texto).toBe(
+      'Segundo comentário',
+    )
+  })
+
   test('canal staff_only: aluno não abre tópico (403), staff abre', async () => {
     const ctx = buildApp({ fixturePersonalBand: 'construtor' })
     const { channelId } = await seedChannel(ctx, { channel: { postingPolicy: 'staff_only' } })

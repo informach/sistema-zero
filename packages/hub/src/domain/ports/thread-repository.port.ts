@@ -1,5 +1,6 @@
 import type { FamilyShowcaseCursor } from '@sistemazero/core/family-membership'
 import type { InstitutionGrade, InstitutionKind } from '@sistemazero/core/institutions'
+import type { OrigemDoPost } from '@sistemazero/core/mural/origem'
 import type { CursorPos } from '../../application/cursor'
 import type { HubActorIdentityContext } from '../identity/hub-actor-identity'
 import type { HubSubjectSnapshot } from '../identity/hub-general-context'
@@ -92,6 +93,9 @@ export interface CreateShowcaseThreadInput {
   challengeKey?: string | null
   /** Metadado do projeto ({pro, extensions[]}, já saneado pelo service) — selo de nível do remix. */
   studioMeta?: ThreadStudioMeta | null
+  authorship?: import('../thread/thread').ThreadAuthorship | null
+  /** "De onde veio" (já normalizado pelo service); ausente/`null` = sem origem. */
+  origem?: OrigemDoPost | null
   /** Chave de idempotência (hash perfil:curso:cadeia[:clientKey]) — UNIQUE; conflito devolve o existente. */
   idempotencyKey: string
   /**
@@ -133,6 +137,10 @@ export interface UpdateShowcaseThreadInput {
   /** `null`/ausente = mantém a capa atual. */
   coverImageUrl?: string | null
   studioMeta: ThreadStudioMeta | null
+  /** Ausente preserva a autoria do post (republicar sem os campos não apaga). */
+  authorship?: import('../thread/thread').ThreadAuthorship | null
+  /** A origem da publicação de agora: substitui a do post (`null` = o post fica sem origem). */
+  origem?: OrigemDoPost | null
   now: Date
 }
 
@@ -183,10 +191,19 @@ export interface ListThreadsOpts {
   grade?: InstitutionGrade | null
   /** Só os posts deste autor ("Os meus", lote 17). */
   authorId?: string | null
+  /** Só os posts destes autores ("Minha turma" do Arquiteto: a turma da oficina ao vivo). */
+  authorIds?: readonly string[] | null
   /**
    * Clínica (lote 17): só os posts de quem é participante AGORA deste servidor. Tirar a
    * autorização tira da vista os jogos daquela criança.
    */
+  participantsOfSpace?: string | null
+}
+
+export interface FirstVisibleCommentsOpts {
+  context?: HubActorIdentityContext
+  viewerId: string
+  /** Clínica (lote 17): só os comentários de quem é participante agora deste servidor. */
   participantsOfSpace?: string | null
 }
 
@@ -341,6 +358,15 @@ export interface ThreadRepository {
    * comentários são apagadas. Só post `visible` do próprio autor; senão `null`.
    */
   moveShowcaseThread(input: MoveShowcaseThreadInput): Promise<{ thread: Thread } | null>
+  /**
+   * Os posts de vitrine (não apagados/recusados) do PRÓPRIO autor que hoje representam cada uma
+   * destas chaves de projeto, numa consulta só (o Meu acervo do Construtor: quais criações estão no
+   * Mural). Chave sem post não volta.
+   */
+  findShowcaseSourcesByKeys(
+    authorId: string,
+    sourceKeys: readonly string[],
+  ): Promise<ShowcaseSourceRow[]>
   /** Post de vitrine (não apagado/recusado) que hoje representa o projeto. */
   findShowcaseBySourceKey(
     sourceKey: string,
@@ -426,9 +452,24 @@ export interface ThreadRepository {
     threadId: string,
     opts: ListCommentsOpts,
   ): Promise<{ items: Comment[]; hasMore: boolean }>
+  /**
+   * O PRIMEIRO comentário visível de cada tópico, numa leitura só (o cartão do Mural do
+   * Construtor). Só `visible` e fora da troca de mural; pendente, oculto ou apagado não entra,
+   * nem o pendente do próprio viewer. Tópico sem comentário assim não aparece na lista.
+   */
+  firstVisibleComments(threadIds: string[], opts: FirstVisibleCommentsOpts): Promise<Comment[]>
   updateComment(
     comment: Comment,
     expectedChannelId: string,
     context?: HubActorIdentityContext,
   ): Promise<boolean>
+}
+
+/** O post que representa uma chave de projeto (a leitura em lote do Meu acervo). */
+export interface ShowcaseSourceRow {
+  sourceKey: string
+  threadId: string
+  channelId: string
+  playId: string | null
+  status: Thread['status']
 }

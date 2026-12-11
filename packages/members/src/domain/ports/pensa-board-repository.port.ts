@@ -3,6 +3,7 @@ import type {
   PensaBoardSave,
   PensaBoardSaveResult,
   PensaBoardView,
+  PensaOpenQuestion,
 } from '@sistemazero/core/pensa'
 import type { LearningCreationContext } from '../creations/learning-creation-context'
 
@@ -19,4 +20,6 @@ export interface PensaBoardRepository {
     input: PensaBoardSave,
   ): Promise<PensaBoardSaveResult>
   delete(context: LearningCreationContext, id: string): Promise<void>
+  /** As dúvidas em aberto dos quadros do dono (registros do tipo Dúvida sem `resolved`). */
+  openQuestions(context: LearningCreationContext): Promise<PensaOpenQuestion[]>
 }

@@ -1,13 +1,20 @@
+import { kidsPlatformPresentation } from '@sistemazero/core/kids-platform'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import { Blocks, ChevronRight, Lightbulb, Palette, Play } from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import type { HomeAction, HomeCreation, homeModel } from '@/lib/home-model'
+import type { MetaDoDia } from '@/lib/meta-do-dia'
+import type { TemaDoInventor } from '@/lib/temas-do-inventor'
 import type { LeagueMeView, MissionView } from '@/lib/types'
 import { brilho, casas, cenaComposta } from '../faisca/cena-art'
 import { FAISCA_COR, FaiscaBotao } from '../faisca/faisca-parts'
 import { FAISCA_FERRAMENTA } from '../home/faisca-home'
 import { HomeRetry } from '../home/home-retry'
+import { EscolhaDoTema } from '../inventor/escolha-do-tema'
+import { HipoteseEmAberto } from '../inventor/hipotese-em-aberto'
+import { MetaDoDiaCartao, PartesEmGrade } from '../inventor/inventor-inicio'
+import { OQueJaFez } from '../inventor/o-que-ja-fez'
 import { KidsMascot } from '../mascot'
 import {
   DiasCartao,
@@ -27,6 +34,8 @@ export interface ExploradorHomeNumeros {
   moedas: number | null
   xp: number
   mostrarDias: boolean
+  /** A meta do dia do Inventor (o XP de hoje contra a meta); `null` sem a leitura. */
+  meta?: MetaDoDia | null
 }
 
 /**
@@ -38,6 +47,10 @@ export interface ExploradorHomeNumeros {
  * O Construtor (proposta de 11/12/2026, pranchas P1 e P2) usa a mesma tela um passo menor: "Olá",
  * sem o Ouvir, a retomada com o plano da aula em Feito, Fazendo e A fazer, três propostas na
  * primeira vez (a trilha, o Pinta e o Pensa) e a liga dizendo também quem desce.
+ *
+ * O Inventor (proposta de 11/12/2026, pranchas P1 e P2) usa a tela do Construtor: as partes da aula
+ * em grade com o estado, a hipótese em aberto do diário de testes, a meta do dia em anel na coluna e,
+ * na primeira vez, "O que você já fez?" com três respostas.
  */
 export function ExploradorHome({
   greetName,
@@ -52,6 +65,8 @@ export function ExploradorHome({
   rankingShown,
   viewerId,
   priorBlocks,
+  priorCode,
+  projectTheme,
   faixa = 'explorador',
   pensaAvailable = false,
 }: {
@@ -68,13 +83,18 @@ export function ExploradorHome({
   rankingShown: boolean
   viewerId: string | null
   priorBlocks: boolean | undefined
-  faixa?: 'explorador' | 'construtor'
+  /** O "Já escrevi código" da primeira vez do Inventor. */
+  priorCode?: boolean | undefined
+  /** O tema do primeiro projeto do Inventor (prancha P2). */
+  projectTheme?: TemaDoInventor | undefined
+  faixa?: 'explorador' | 'construtor' | 'inventor'
   /** O Pensa liberado para a criança (a terceira proposta da primeira vez do Construtor). */
   pensaAvailable?: boolean
 }) {
   const { state, primary } = model
   const primeiraVez = state === 'start' || !primary
-  const construtor = faixa === 'construtor'
+  const construtor = faixa === 'construtor' || faixa === 'inventor'
+  const inventor = faixa === 'inventor'
   const greeting = construtor
     ? `Olá${greetName ? `, ${greetName}` : ''}!`
     : greetName
@@ -87,7 +107,13 @@ export function ExploradorHome({
           <div className="min-w-0 flex-[1_1_16rem]">
             <h1 className="sz-display text-4xl md:text-5xl">{greeting}</h1>
             <p className="mt-1 font-bold text-(--sz-ink-muted) text-lg">
-              {primeiraVez ? 'Comece um projeto do seu jeito.' : 'Continue seu projeto.'}
+              {inventor
+                ? primeiraVez
+                  ? kidsPlatformPresentation('inventor').startTitle
+                  : kidsPlatformPresentation('inventor').resumeTitle
+                : primeiraVez
+                  ? 'Comece um projeto do seu jeito.'
+                  : 'Continue seu projeto.'}
             </p>
           </div>
           {numeros ? (
@@ -136,6 +162,7 @@ export function ExploradorHome({
             <>
               {construtor ? (
                 <PrimeiraVezConstrutor
+                  inventor={inventor}
                   primary={primary}
                   pintaAvailable={pintaAvailable}
                   pensaAvailable={pensaAvailable}
@@ -143,13 +170,24 @@ export function ExploradorHome({
               ) : (
                 <PrimeiraVez primary={primary} pintaAvailable={pintaAvailable} />
               )}
-              {viewerId ? (
+              {viewerId && inventor ? (
+                <>
+                  <OQueJaFez viewerId={viewerId} priorBlocks={priorBlocks} priorCode={priorCode} />
+                  <EscolhaDoTema viewerId={viewerId} tema={projectTheme} />
+                </>
+              ) : viewerId ? (
                 <JaMontouBlocos viewerId={viewerId} resposta={priorBlocks} faixa={faixa} />
               ) : null}
             </>
           ) : primary ? (
             construtor ? (
-              <RetomarConstrutor primary={primary} partes={partes} resume={state === 'resume'} />
+              <RetomarConstrutor
+                primary={primary}
+                partes={partes}
+                resume={state === 'resume'}
+                inventor={inventor}
+                viewerId={viewerId}
+              />
             ) : (
               <Retomar primary={primary} partes={partes} resume={state === 'resume'} />
             )
@@ -158,6 +196,7 @@ export function ExploradorHome({
         </div>
         {primeiraVez ? null : (
           <aside aria-label="Seu dia" className="flex flex-col gap-5 xl:w-[21.25rem] xl:shrink-0">
+            {inventor ? <MetaDoDiaCartao meta={numeros?.meta ?? null} /> : null}
             <MissoesCartao missoes={missoes} />
             {rankingShown ? <LigaCartao liga={liga} descida={construtor} /> : null}
             {numeros?.mostrarDias ? (
@@ -202,45 +241,65 @@ function RetomarConstrutor({
   primary,
   partes,
   resume,
+  inventor = false,
+  viewerId = null,
 }: {
   primary: HomeAction
   partes: readonly ParteDaAula[]
   resume: boolean
+  /** O Inventor: a hipótese em aberto e as partes em grade embaixo do cartão. */
+  inventor?: boolean
+  viewerId?: string | null
 }) {
   return (
     <section
       aria-labelledby="construtor-retomar"
-      className="fx-carta flex flex-col overflow-hidden md:flex-row"
+      className="fx-carta flex flex-col overflow-hidden"
     >
-      <div className="h-48 shrink-0 md:h-auto md:w-[18rem]">
-        <img
-          src={arteDaRetomada(primary)}
-          alt=""
-          className="size-full object-cover"
-          width={600}
-          height={600}
-        />
+      <div className="flex flex-col md:flex-row">
+        <div className="h-48 shrink-0 md:h-auto md:w-[18rem]">
+          <img
+            src={arteDaRetomada(primary)}
+            alt=""
+            className="size-full object-cover"
+            width={600}
+            height={600}
+          />
+        </div>
+        <div className="flex min-w-0 flex-1 flex-col gap-3 p-6">
+          <span
+            className={
+              inventor
+                ? 'font-black text-[#4b2a9a] text-sm uppercase tracking-[0.06em]'
+                : 'font-black text-[#0b7a54] text-sm uppercase tracking-[0.06em]'
+            }
+          >
+            {sobreDaRetomada(primary)}
+          </span>
+          <h2 id="construtor-retomar" className="sz-display text-3xl">
+            {primary.title}
+          </h2>
+          {primary.description ? (
+            <p className="font-bold text-(--sz-ink-muted)">{primary.description}</p>
+          ) : null}
+          {inventor ? <HipoteseEmAberto viewerId={viewerId} /> : <PlanoDasPartes partes={partes} />}
+          <FaiscaBotao
+            href={primary.href}
+            grande
+            className={
+              inventor ? 'fx-botao--in mt-auto self-start' : 'fx-botao--co mt-auto self-start'
+            }
+            icone={<Play className="size-5" fill="currentColor" aria-hidden />}
+          >
+            {resume ? (inventor ? 'Continuar o teste' : 'Continuar') : 'Começar'}
+          </FaiscaBotao>
+        </div>
       </div>
-      <div className="flex min-w-0 flex-1 flex-col gap-3 p-6">
-        <span className="font-black text-[#0b7a54] text-sm uppercase tracking-[0.06em]">
-          {sobreDaRetomada(primary)}
-        </span>
-        <h2 id="construtor-retomar" className="sz-display text-3xl">
-          {primary.title}
-        </h2>
-        {primary.description ? (
-          <p className="font-bold text-(--sz-ink-muted)">{primary.description}</p>
-        ) : null}
-        <PlanoDasPartes partes={partes} />
-        <FaiscaBotao
-          href={primary.href}
-          grande
-          className="fx-botao--co mt-auto self-start"
-          icone={<Play className="size-5" fill="currentColor" aria-hidden />}
-        >
-          {resume ? 'Continuar' : 'Começar'}
-        </FaiscaBotao>
-      </div>
+      {inventor && partes.length ? (
+        <div className="border-(--sz-line) border-t-2 bg-(--sz-ground-alt) p-4">
+          <PartesEmGrade partes={partes} />
+        </div>
+      ) : null}
     </section>
   )
 }
@@ -375,10 +434,13 @@ function PrimeiraVezConstrutor({
   primary,
   pintaAvailable,
   pensaAvailable,
+  inventor = false,
 }: {
   primary: HomeAction | null
   pintaAvailable: boolean
   pensaAvailable: boolean
+  /** O Inventor: a frase da faixa e o Zappy falando da versão pequena (prancha P2). */
+  inventor?: boolean
 }) {
   const trilha =
     primary &&
@@ -402,10 +464,14 @@ function PrimeiraVezConstrutor({
         <KidsMascot expression="happy" className="size-24 shrink-0" />
         <div className="flex min-w-0 flex-[1_1_16rem] flex-col gap-2">
           <h2 id="construtor-comecar" className="sz-display text-3xl">
-            Conheça a proposta, organize as partes e teste uma escolha sua
+            {inventor
+              ? 'Primeiro a gente faz uma versão pequena que funciona'
+              : 'Conheça a proposta, organize as partes e teste uma escolha sua'}
           </h2>
           <p className="font-bold text-(--sz-ink-muted) text-lg">
-            Escolha um projeto pequeno. Você monta uma versão que funciona e depois melhora.
+            {inventor
+              ? kidsPlatformPresentation('inventor').startDescription
+              : 'Escolha um projeto pequeno. Você monta uma versão que funciona e depois melhora.'}
           </p>
         </div>
       </section>

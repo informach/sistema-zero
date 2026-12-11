@@ -30,6 +30,7 @@ import {
 } from '@sistemazero/core/creations/studio-sealed-writer'
 import { awaitWithSignal } from '@sistemazero/core/http'
 import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
+import type { PedagogicalVerifiedContent } from '@sistemazero/core/pedagogical-events'
 import { STUDIO_PROJECT_SUPPORTED_FORMAT_VERSION } from '@sistemazero/core/studio'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
@@ -567,7 +568,11 @@ export function createNativeCreationRoutes(deps: {
         const lookup = await native.studioTicket({ ...selection, nonce, revision })
         const found = lookup.value
         if (found.committed) return confirmed(found)
+        let pedagogicalContent: PedagogicalVerifiedContent | undefined
         const proof = await proveNativeStudioWrite({
+          onVerifiedContent: (content) => {
+            pedagogicalContent = content
+          },
           ...lookup.privateRead(),
           expected: { ...selection, nonce, revision },
           storage,
@@ -579,6 +584,7 @@ export function createNativeCreationRoutes(deps: {
           catalogAudience: who.catalogAudience,
           revision,
           studioProof: proof,
+          ...(pedagogicalContent ? { pedagogicalContent } : {}),
         })
         return confirmed(done.value.studioSeal)
       }
@@ -800,7 +806,11 @@ export function createNativeCreationRoutes(deps: {
             ...lookup.privateRead(),
             expected: { ...selection, operationId: body.data.operationId },
           })
+          let pedagogicalContent: PedagogicalVerifiedContent | undefined
           const proof = await verifyNativeNumberedUpload({
+            onVerifiedContent: (content) => {
+              pedagogicalContent = content
+            },
             intent,
             open: storage.open,
             signal: req.signal,
@@ -809,6 +819,7 @@ export function createNativeCreationRoutes(deps: {
             ...selection,
             revision: intent.ticket.revision,
             numberedProof: proof,
+            ...(pedagogicalContent ? { pedagogicalContent } : {}),
           })
           return ok(
             readNativeNumberedConfirmation({

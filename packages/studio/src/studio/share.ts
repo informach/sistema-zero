@@ -1,3 +1,4 @@
+import type { OrigemDoPost } from '@sistemazero/core/mural/origem'
 import type { StudioPublication } from '@sistemazero/core/studio/python-publication'
 import { createContext, useContext } from 'react'
 import type { EditableStudioProject as Project } from '../core/editableProject'
@@ -65,6 +66,12 @@ export interface StudioSharePublishInput {
   /** Descrição final, já revisada/editada pela criança. */
   description: string
   /**
+   * "De onde veio" dos recursos do projeto (faixa Construtor): `[{tipo, quantidade}]`, com o tipo
+   * igual ao sufixo das chaves `share.origin.*`. Vai como dado do post (o host manda em `origem`);
+   * a descrição não leva mais a frase. Ausente fora do Construtor; `[]` = tudo feito no Estúdio.
+   */
+  origem?: OrigemDoPost
+  /**
    * Tag do DESAFIO do mês (`m:YYYY-MM`) — presente quando a criança marcou o
    * checkbox "Participar do Desafio" (só aparece com `adapter.challenge`). O
    * gate REAL (posse + mês) é do servidor, com drop silencioso da tag.
@@ -74,6 +81,11 @@ export interface StudioSharePublishInput {
   keepCover?: boolean
   /** "Publicar como jogo novo": cria outro post em vez de atualizar o que o projeto tem. */
   asNewPost?: boolean
+  /**
+   * A autoria do projeto (proposta visual do Arquiteto, prancha G4): o que decidiu e por quê, o
+   * que ainda quer testar, os créditos e a ajuda do Zappy. Só vai quando a criança escreveu algo.
+   */
+  authorship?: StudioShareAuthorship | null
   /**
    * O mural escolhido (o `id` de um {@link StudioShareWall}), só quando o host passa
    * `walls` e há escolha a fazer. Ausente = o mural de sempre do host (o Mural dos Criadores).
@@ -109,8 +121,18 @@ export const STUDIO_CREATORS_WALL_ID = 'mural-dos-criadores'
  * O que o host sabe do post do projeto no Mural. `unchanged` só vem quando o host
  * comparou o jogo (pedido com `compare`): `true` = nada mudou desde a última publicação.
  */
+/** A autoria do projeto no Mural (Arquiteto): decisão, próximo teste, créditos e ajuda do Zappy. */
+export interface StudioShareAuthorship {
+  decision?: string
+  nextTest?: string
+  credits?: string
+  zappy?: 'nenhuma' | 'ideias' | 'codigo'
+}
+
 export interface StudioShareStatus {
   published: boolean
+  /** A autoria do post de agora (o diálogo abre com ela). */
+  authorship?: StudioShareAuthorship | null
   playId?: string
   muralUrl?: string
   playUrl?: string

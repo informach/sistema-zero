@@ -2,6 +2,7 @@ import 'server-only'
 import { canonicalJson } from '@sistemazero/core/creations'
 import { FreeToolAccessReadReceiptSchema } from '@sistemazero/core/creations/free-tool-access'
 import { StudioSealedTicketResultSchema } from '@sistemazero/core/creations/studio-sealed-writer'
+import type { PedagogicalVerifiedContent } from '@sistemazero/core/pedagogical-events'
 import { z } from 'zod'
 import type { SessionUser } from '../lib/types'
 import { captureFreeToolAccessRead } from './free-tool-access-read'
@@ -18,6 +19,7 @@ const source = z.strictObject({
  * The caller must subsequently confirm_accepted through a new current Members call.
  */
 export async function proveNativeStudioWrite(input: {
+  onVerifiedContent?: (content: PedagogicalVerifiedContent) => void
   raw: unknown
   user: SessionUser
   expected: { itemId: string; nonce: string; revision: number; catalogAudience: 'kids' | 'adult' }
@@ -63,6 +65,7 @@ export async function proveNativeStudioWrite(input: {
   // This boundary deliberately ends the short lookup. Only the immutable accepted
   // ticket governs file work; no expired Auth frame is reused for final promotion.
   const proof = await proveStudioSealedWrite({
+    onVerifiedContent: input.onVerifiedContent,
     ticket,
     canonicalSubject: identity,
     storage: input.storage,

@@ -156,7 +156,8 @@ for (const [band, esperado] of [
   ['explorador', true],
   ['construtor', true],
   ['faisca', false],
-  ['inventor', false],
+  // O Inventor recebe o jeito de projeto do Construtor (creatorBandDeProjeto).
+  ['inventor', true],
 ] as const) {
   test(`${band}: casas da mesa nas bordas do chão ${esperado ? 'ligadas' : 'desligadas'}`, async () => {
     const editor = createDocumentEditorStore({
@@ -189,7 +190,8 @@ for (const [band, esperado] of [
 }
 
 for (const band of ['construtor', 'inventor'] as const) {
-  test(`${band}: girar ${band === 'construtor' ? 'também em oitavos de volta' : 'só em quartos de volta'}`, async () => {
+  // O Inventor recebe o jeito de projeto do Construtor, com o giro em oitavos.
+  test(`${band}: girar também em oitavos de volta`, async () => {
     const editor = createDocumentEditorStore({
       asset: animatedScene(),
       sizeOf: structuredBytes,
@@ -209,10 +211,6 @@ for (const band of ['construtor', 'inventor'] as const) {
       fireEvent.click(screen.getByText('Ajustar por cliques'))
       const quarto = screen.getByRole('button', { name: 'Girar Lado · X mais' })
       const oitavo = screen.queryByRole('button', { name: 'Girar Lado · X mais um oitavo' })
-      if (band === 'inventor') {
-        expect(oitavo === null).toBe(true)
-        return
-      }
       expect(oitavo !== null).toBe(true)
       expect(quarto.textContent).toBe('+¼')
       expect(oitavo?.textContent).toBe('+⅛')
@@ -240,3 +238,40 @@ for (const band of ['construtor', 'inventor'] as const) {
     }
   })
 }
+
+test('Inventor: frente, lado e cima juntas e o tamanho comparado com outra peça', async () => {
+  const editor = createDocumentEditorStore({
+    asset: animatedScene(),
+    sizeOf: structuredBytes,
+    persistence: { save: async () => {} },
+    autosaveMs: 60_000,
+  })
+  const probe = sceneViewportProbe()
+  const fotos: [number, number, number | undefined][] = []
+  const factory: typeof probe.factory = (canvas, callbacks, reducedMotion) => ({
+    ...probe.factory(canvas, callbacks, reducedMotion),
+    captureImage: (size: number, angle: number, elevation?: number) => {
+      fotos.push([size, angle, elevation])
+      return 'data:image/png;base64,AAAA'
+    },
+  })
+  const view = render(
+    <CreatorPresentationProvider value={creatorPedagogicalPresentation('molda', 'inventor')}>
+      <SceneWorkshop editor={editor} viewportFactory={factory} />
+    </CreatorPresentationProvider>,
+  )
+  try {
+    await waitFor(() => expect(probe.ports.length).toBeGreaterThan(0))
+    fireEvent.click(screen.getByRole('button', { name: 'Escolher corpo' }))
+    const painel = screen.getByRole('region', { name: 'Vistas e tamanho' })
+    expect(painel.textContent?.includes('Tamanho de corpo')).toBe(true)
+    const ver = screen.getByRole('button', { name: 'Ver frente, lado e cima' })
+    await waitFor(() => expect((ver as HTMLButtonElement).disabled).toBe(false))
+    fireEvent.click(ver)
+    expect(fotos.length).toBe(3)
+    expect(screen.getAllByRole('img', { name: /A criação vista de/ }).length).toBe(3)
+  } finally {
+    view.unmount()
+    editor.getState().dispose()
+  }
+})

@@ -1537,6 +1537,63 @@ export const assignmentStudents = institutionsSchema.table(
  * espaço lê e grava, nunca muda nem apaga). A versão de agora fica em
  * `assignments.instruction_version`.
  */
+export const assignmentPedagogicalObservations = institutionsSchema.table(
+  'assignment_pedagogical_observations',
+  {
+    id: uuid().notNull(),
+    revision: integer().notNull(),
+    institutionId: uuid().notNull(),
+    assignmentId: uuid().notNull(),
+    classEnrollmentId: uuid().notNull(),
+    record: jsonb()
+      .$type<import('@sistemazero/core/pedagogical-observations').PedagogicalObservationRevision>()
+      .notNull(),
+  },
+  (t) => [
+    primaryKey({ name: 'assignment_pedagogical_observations_pk', columns: [t.id, t.revision] }),
+    foreignKey({
+      name: 'assignment_pedagogical_observations_recipient_fk',
+      columns: [t.assignmentId, t.classEnrollmentId, t.institutionId],
+      foreignColumns: [
+        assignmentStudents.assignmentId,
+        assignmentStudents.classEnrollmentId,
+        assignmentStudents.institutionId,
+      ],
+    }).onDelete('cascade'),
+    index('assignment_pedagogical_observations_recipient_idx').on(
+      t.institutionId,
+      t.assignmentId,
+      t.classEnrollmentId,
+    ),
+    check('assignment_pedagogical_observations_revision_check', sql`${t.revision} >= 1`),
+  ],
+)
+
+export const assignmentPedagogicalPlans = institutionsSchema.table(
+  'assignment_pedagogical_plans',
+  {
+    assignmentId: uuid().notNull(),
+    institutionId: uuid().notNull(),
+    revision: integer().notNull(),
+    plan: jsonb().$type<import('@sistemazero/core/pedagogical-planning').GuidePlanning>().notNull(),
+    instructionVersion: integer().notNull(),
+    createdBy: uuid().notNull(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    primaryKey({ name: 'assignment_pedagogical_plans_pk', columns: [t.assignmentId, t.revision] }),
+    foreignKey({
+      name: 'assignment_pedagogical_plans_assignment_fk',
+      columns: [t.assignmentId, t.institutionId],
+      foreignColumns: [assignments.id, assignments.institutionId],
+    }).onDelete('cascade'),
+    check(
+      'assignment_pedagogical_plans_revision_check',
+      sql`${t.revision} >= 1 and ${t.instructionVersion} >= 0`,
+    ),
+  ],
+)
+
 export const assignmentInstructions = institutionsSchema.table(
   'assignment_instructions',
   {
@@ -1754,6 +1811,8 @@ export const schema = {
   classEnrollments,
   assignmentStudents,
   assignmentInstructions,
+  assignmentPedagogicalPlans,
+  assignmentPedagogicalObservations,
   assignmentThreads,
   assignmentMessages,
   classSessions,

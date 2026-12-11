@@ -196,6 +196,7 @@ export function ActivityPlayer({
   playStage: PlayStage,
   helpAction,
   onRestarted,
+  comoConferiu,
 }: Readonly<{
   initial: ActivityPlayerView
   api: ActivityPlayerApi
@@ -203,6 +204,8 @@ export function ActivityPlayer({
   playStage: ComponentType<ActivityPlayStageProps>
   helpAction?: ReactNode
   onRestarted?: (attemptId: string) => void
+  /** "Como você conferiu?" nas respostas (a faixa Arquiteto); ausente, como sempre. */
+  comoConferiu?: { viewerId: string | null }
 }>) {
   const [view, setView] = useState(initial)
   const [busy, setBusy] = useState(false)
@@ -565,6 +568,7 @@ export function ActivityPlayer({
               onView={setView}
               onBusy={setBusy}
               onDirty={setInteractionDirty}
+              comoConferiu={comoConferiu}
             />
           ) : null}
 

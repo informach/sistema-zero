@@ -9,6 +9,19 @@ import type { StaffConversationTarget } from '../conversations/learning-conversa
 
 /** Leitura privada da aula referida pela conversa já autorizada; nunca uma prévia de conteúdo. */
 export interface StaffLearnerLessonProgressReader {
+  observations(
+    authority: ResolvedStaffConversationAuthorization,
+    target: StaffConversationTarget,
+    conversationId: string,
+  ): Promise<import('@sistemazero/core/pedagogical-observations').PedagogicalObservationHistory>
+  saveObservation(
+    authority: ResolvedStaffConversationAuthorization,
+    target: StaffConversationTarget,
+    conversationId: string,
+    command: import('@sistemazero/core/pedagogical-observations').PedagogicalObservationSave,
+    authorName?: string | null,
+  ): Promise<import('@sistemazero/core/pedagogical-observations').PedagogicalObservationHistory>
+
   read(
     authority: ResolvedStaffConversationAuthorization,
     target: StaffConversationTarget,

@@ -1,16 +1,22 @@
 import { InvalidStateTransitionError, ValidationError } from '@sistemazero/core/errors'
+import { pensaHasContent } from '@sistemazero/core/pedagogical-events'
 import {
   PensaBoardDocumentSchema,
   type PensaBoardSave,
   PensaBoardSaveSchema,
   type PensaBoardView,
+  type PensaOpenQuestion,
+  pensaOpenQuestions,
 } from '@sistemazero/core/pensa'
+import { sha256Hex } from '@sistemazero/core/security'
 import { and, desc, eq, isNull, sql } from 'drizzle-orm'
 import type { LearningCreationContext } from '../../../domain/creations/learning-creation-context'
 import { PensaProjectError } from '../../../domain/pensa/project.errors'
 import type { PensaBoardRepository } from '../../../domain/ports/pensa-board-repository.port'
+import { canonicalJson } from '../../../domain/shared/stable-json'
 import type { Database } from './db'
 import { withLearningStorageRead, withLearningStorageWrite } from './learning-storage-context'
+import { recordPedagogicalCreationEvent } from './pedagogical-creation-events'
 import { pensaBoards, pensaBoardVersions } from './schema'
 
 function scope(context: LearningCreationContext) {
@@ -60,6 +66,41 @@ export class DrizzlePensaBoardRepository implements PensaBoardRepository {
           .limit(100)
         context.assertCurrent()
         return rows.map((row) => ({ ...row, updatedAt: row.updatedAt.toISOString() }))
+      },
+    )
+  }
+  /**
+   * As dúvidas em aberto: só os registros do tipo Dúvida saem do banco (jsonpath), dos 100
+   * quadros mais recentes; o filtro de `resolved` e o teto ficam na regra do core.
+   */
+  openQuestions(context: LearningCreationContext): Promise<PensaOpenQuestion[]> {
+    return withLearningStorageRead(
+      this.db,
+      context.storage,
+      this.clock,
+      async (tx, _who, budget) => {
+        context.assertCurrent()
+        await budget()
+        const rows = await tx
+          .select({
+            id: pensaBoards.id,
+            title: pensaBoards.title,
+            updatedAt: pensaBoards.updatedAt,
+            nodes: sql<unknown>`jsonb_path_query_array(${pensaBoards.document}, '$.nodes[*] ? (@.role == "question")')`,
+          })
+          .from(pensaBoards)
+          .where(and(scope(context), isNull(pensaBoards.deletedAt)))
+          .orderBy(desc(pensaBoards.updatedAt))
+          .limit(100)
+        context.assertCurrent()
+        return pensaOpenQuestions(
+          rows.map((row) => ({
+            id: row.id,
+            title: row.title,
+            updatedAt: row.updatedAt.toISOString(),
+            nodes: Array.isArray(row.nodes) ? row.nodes : [],
+          })),
+        )
       },
     )
   }
@@ -236,6 +277,27 @@ export class DrizzlePensaBoardRepository implements PensaBoardRepository {
           sql`delete from ${pensaBoardVersions} where board_id=${id}::uuid and revision <= ${revision - 20}`,
         )
         context.assertCurrent()
+        const hash = sha256Hex(canonicalJson(input.document))
+        await recordPedagogicalCreationEvent(
+          tx,
+          context,
+          {
+            tool: 'pensa',
+            itemId: id,
+            revision,
+            at,
+            documentVersion: input.document.version,
+            source: 'pensa_board',
+            firstProjectSave: first,
+            content: {
+              version: 1,
+              jsonSha256: hash,
+              semanticSha256: hash,
+              hasContent: pensaHasContent(input.document),
+            },
+          },
+          budget,
+        )
         return { board: view(saved), conflict: false }
       },
     )

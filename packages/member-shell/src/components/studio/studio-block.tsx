@@ -14,6 +14,7 @@ import {
 import { createProToolchainPreparer, proRuntimeProjectInput } from '../../lib/pro-toolchain'
 import { sessionFetch as fetch } from '../../lib/session-fetch'
 import { showcaseErrorMessage } from '../../lib/showcase-failure'
+import { studentTestRunReporter } from '../../lib/student-test-run-report'
 import {
   createStudioPublicationAdapter,
   createStudioShareStatus,
@@ -23,7 +24,7 @@ import { SchoolWallSend } from './school-wall-send'
 import { useLessonRuntime } from './use-lesson-runtime'
 
 import '@sistemazero/studio/styles.css'
-import { creatorBandIsConstrutor } from '@sistemazero/core/creator-tools'
+import { creatorBandDeProjeto, creatorBandIsInventor } from '@sistemazero/core/creator-tools'
 import type {
   EditableStudioProject as Project,
   StudioHandle,
@@ -69,6 +70,7 @@ import {
 import type { LessonDraftConflictOutcome, LessonDraftRemote } from '../../lib/lesson-draft-cloud'
 import { PendingLearningOperation } from '../../lib/pending-learning-operation'
 import { requestPersistentStorage } from '../../lib/persistent-storage'
+import { modoInicialDaAula } from '../../lib/studio-initial-mode'
 import {
   confirmStudioLessonContext,
   lessonContextScope,
@@ -416,6 +418,13 @@ function LessonStudioBlockView({
   })
   const { estudio, rascunho } = useLessonCopy()
   const lessonId = player?.lessonId ?? ''
+  const reportTests = studentTestRunReporter({
+    kind: 'lesson',
+    band: creatorPresentation.presentation?.band ?? null,
+    viewerId: player?.viewerId ?? null,
+    lessonId: player?.lessonId ?? null,
+    readOnly: Boolean(player?.creatorPreferencesReadOnly || admission?.readOnly),
+  })
   // Id estável por bloco E por PERFIL (`viewerId`): irmãos no mesmo navegador não misturam o
   // rascunho. ⚠️ Charset seguro (sem `:`): id inválido vira ULID aleatório → perde tudo no refresh.
   const projectId = lessonStudioProjectId(blockId, player?.viewerId)
@@ -547,6 +556,11 @@ function LessonStudioBlockView({
   // Confirmação antes de enviar: o envio destrava/regrava a entrega no professor —
   // um clique sem querer mandava um projeto vazio (relatado pela usuária).
   const [confirmOpen, setConfirmOpen] = useState(false)
+  // O resumo dos casos de teste no envio (proposta visual do Arquiteto, prancha A3): o último
+  // resultado guardado deste projeto. Best-effort: sem resposta, o diálogo fica como sempre.
+  const resumoTestes = useResumoDosTestes(
+    confirmOpen && creatorPresentation.presentation?.band === 'arquiteto' ? projectId : null,
+  )
   // Aviso anti-sobrescrita: reenviar o TEMPLATE por cima de uma entrega feita (editor semeado
   // do projeto inicial num navegador novo + "Reenviar" = perde o jogo entregue). Calculado ao
   // ABRIR o confirm (o projeto vivo só existe no handle) — não bloqueia, só avisa.
@@ -1252,9 +1266,15 @@ function LessonStudioBlockView({
         description,
         requestId,
         wall,
+        authorship,
+        origem,
       }) {
         const form = new FormData()
+        // A autoria do projeto (Arquiteto): o BFF confere o formato e o hub saneia.
+        if (authorship !== undefined) form.set('authorship', JSON.stringify(authorship))
         form.set('lessonId', lessonId)
+        // O "De onde veio" do Construtor: dado do post (a lista vazia também vai).
+        if (origem) form.set('origem', JSON.stringify(origem))
         form.set('blockId', blockId)
         // O mural escolhido (lote 17): ausente = o Mural dos Criadores, o pedido de sempre.
         if (wall) form.set('wall', wall)
@@ -1499,6 +1519,8 @@ function LessonStudioBlockView({
           <StudioLesson
             pedagogicalPresentation={creatorPresentation.presentation}
             presentationControls={creatorPresentation.controls}
+            // O resumo dos casos de teste (Arquiteto: o resumo no envio e o "Para retomar").
+            {...(reportTests ? { onStudentTestsRun: reportTests } : {})}
             key={studioVersion}
             ref={handleRef}
             initialProject={seed as Project}
@@ -1506,6 +1528,13 @@ function LessonStudioBlockView({
             allowBlocks={content.allowBlocks}
             allowCategories={content.allowCategories}
             allowedModes={cena.blocksOnly ? ['blocks'] : content.allowedModes}
+            // O Inventor que já escreveu código abre a parte na Ponte (prancha P2), quando ela deixa.
+            initialMode={modoInicialDaAula({
+              ponteAberta: player?.ponteAberta === true,
+              soBlocos: cena.blocksOnly,
+              pro: isProLesson,
+              allowedModes: content.allowedModes,
+            })}
             allowLevelReveal={content.allowLevelReveal}
             onChange={notifyProjectChange}
             pythonLevel={content.pythonLevel}
@@ -1516,7 +1545,8 @@ function LessonStudioBlockView({
               faisca: cena.faisca,
               blockWords: true,
               explorador: cena.explorador,
-              construtor: creatorBandIsConstrutor(player?.creatorBand),
+              construtor: creatorBandDeProjeto(player?.creatorBand),
+              inventor: creatorBandIsInventor(player?.creatorBand),
             }}
             proRuntime={proRuntime}
             runtimeEnvironment={lessonRuntime.environment}
@@ -1660,6 +1690,13 @@ function LessonStudioBlockView({
         {templateWarning ? (
           <p className="mt-3 text-sm font-medium text-destructive">{estudio.avisoProjetoInicial}</p>
         ) : null}
+        {resumoTestes ? (
+          <p role="status" className="mt-3 rounded-lg bg-muted/60 px-3 py-2 text-sm">
+            <b>Casos de teste:</b> {resumoTestes.passed} de {resumoTestes.total}{' '}
+            {resumoTestes.passed === 1 ? 'passou' : 'passaram'}
+            {resumoTestes.firstFailed ? ` · falhou: ${resumoTestes.firstFailed}` : ''}.
+          </p>
+        ) : null}
         <div className="mt-4 flex flex-col gap-1.5">
           <label htmlFor="studio-teacher-message" className="font-medium text-sm">
             {estudio.recado} <span className="font-normal text-muted-foreground">(opcional)</span>
@@ -1767,4 +1804,36 @@ function LessonStudioBlockView({
       </Dialog>
     </div>
   )
+}
+
+/** O último resultado dos casos de teste deste projeto, lido quando o envio abre. */
+function useResumoDosTestes(projectId: string | null) {
+  const [resumo, setResumo] = useState<{
+    total: number
+    passed: number
+    firstFailed: string | null
+  } | null>(null)
+  useEffect(() => {
+    setResumo(null)
+    if (!projectId) return
+    let vivo = true
+    fetch(`/api/studio/student-test-runs?projeto=${encodeURIComponent(projectId)}`, {
+      credentials: 'same-origin',
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then(
+        (
+          body: {
+            run?: { total: number; passed: number; firstFailed: string | null } | null
+          } | null,
+        ) => {
+          if (vivo && body?.run) setResumo(body.run)
+        },
+      )
+      .catch(() => undefined)
+    return () => {
+      vivo = false
+    }
+  }, [projectId])
+  return resumo
 }

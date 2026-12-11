@@ -8,8 +8,10 @@ import { Select } from '@sistemazero/ui/select'
 import { Switch } from '@sistemazero/ui/switch'
 import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
+import { CreatorBandMatrix } from '@/components/admin/creator-band-matrix'
 import { LoadError } from '@/components/admin/empty-state'
 import { ReadOnlyNotice } from '@/components/admin/read-only-notice'
+import { ToolPolicyHistory } from '@/components/admin/tool-policy-history'
 import { apiSend } from '@/lib/api'
 import {
   bandName,
@@ -30,7 +32,9 @@ import { canWriteRole } from '@/lib/types'
 import { errorMessage, FaixasHeader, Loading, Panel, useRead } from '../faixas-shared'
 
 type Policy = ReadonlyMap<AgeBand, readonly CreatorCapability[]>
-type ToolsResponse = { bands: { band: string; capabilities: CreatorCapability[] }[] }
+type ToolsResponse = {
+  bands: { band: string; capabilities: CreatorCapability[]; revision: string | null }[]
+}
 
 function policyOf(response: ToolsResponse): Policy {
   return new Map(
@@ -65,12 +69,14 @@ export function RecursosClient({ currentRole }: { currentRole: string }) {
   const [saved, setSaved] = useState<Policy | null>(null)
   const [draft, setDraft] = useState<Policy | null>(null)
   const [busy, setBusy] = useState(false)
+  const [revisions, setRevisions] = useState<ReadonlyMap<string, string | null>>(new Map())
 
   useEffect(() => {
     if (tools.load.state !== 'ready') return
     const policy = policyOf(tools.load.data)
     setSaved(policy)
     setDraft(policy)
+    setRevisions(new Map(tools.load.data.bands.map((entry) => [entry.band, entry.revision])))
   }, [tools.load])
 
   // Os nomes editados das faixas; sem eles (a leitura falhou), os nomes padrão.
@@ -89,19 +95,23 @@ export function RecursosClient({ currentRole }: { currentRole: string }) {
     setDraft((current) => (current ? withBand(current, band, capabilities) : current))
 
   const save = async () => {
-    if (!draft || !saved) return
+    if (!draft || !saved || busy) return
     setBusy(true)
     let next: Policy = saved
     try {
       // Uma faixa por vez: a que falhar fica com a mudança na tela e as anteriores ficam gravadas.
       for (const band of changed) {
-        const result = await apiSend<{ band: AgeBand; capabilities: CreatorCapability[] }>(
-          `/api/members/faixas/${band}/ferramentas`,
-          'PUT',
-          { capabilities: capsOf(draft, band) },
-        )
+        const result = await apiSend<{
+          band: AgeBand
+          capabilities: CreatorCapability[]
+          revision: string
+        }>(`/api/members/faixas/${band}/ferramentas`, 'PUT', {
+          capabilities: capsOf(draft, band),
+          expectedRevision: revisions.get(band) ?? null,
+        })
         next = withBand(next, band, result.capabilities)
         setSaved(next)
+        setRevisions((previous) => new Map(previous).set(band, result.revision))
       }
       setDraft(next)
       toast.success('Recursos das faixas salvos.')
@@ -134,6 +144,8 @@ export function RecursosClient({ currentRole }: { currentRole: string }) {
         <LoadError what="os recursos das faixas" onRetry={tools.reload} />
       ) : (
         <>
+          <CreatorBandMatrix policy={draft} />
+          <ToolPolicyHistory key={JSON.stringify([...revisions])} />
           <Panel title="O que cada faixa libera" titleId="recursos-titulo">
             <div className="overflow-x-auto">
               <table className="w-full min-w-[860px] text-[15px]">
@@ -258,8 +270,10 @@ export function RecursosClient({ currentRole }: { currentRole: string }) {
             </Panel>
             <Panel title="Regras" titleId="recursos-regras">
               <p className="text-sm text-muted-foreground">
-                Recurso liberado nunca é retirado. Dentro de uma aula ou atividade, vale o que o
-                item pede. Python e JavaScript continuam vindo dos blocos dos cursos concluídos.
+                As conquistas são preservadas. O acesso continua respeitando a idade, a faixa da
+                turma e as escolhas da família. Dentro de uma aula ou atividade, vale o que o item
+                pede. O repertório reúne os essenciais da faixa e os blocos conquistados nos cursos;
+                blocos de extensão exigem instalar a extensão no projeto.
               </p>
             </Panel>
           </div>

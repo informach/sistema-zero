@@ -190,6 +190,7 @@ export class DrizzleNativeOwnGamificationRepository implements NativeOwnGamifica
             getProfile: repo.getProfile.bind(repo),
             listBadges: repo.listBadges.bind(repo),
             listActivityDates: repo.listActivityDates.bind(repo),
+            sumXpOnDate: repo.sumXpOnDate.bind(repo),
             getStudioUnlockRevision: async () => revision ?? '',
             getRanking: async () => {
               throw new NativeOwnGamificationUnavailableError()

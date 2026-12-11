@@ -62,6 +62,14 @@ export function bandAuthoringRoutes(deps: BandAuthoringRoutesDeps) {
           deps.tools.updatePolicy({ userId: actor(headers).userId }, params.band, body),
         { params: t.Object({ band: t.String({ maxLength: 20 }) }), body: Body },
       )
+      .get(
+        '/members/admin/age-bands/:band/tools/history',
+        ({ headers, params }) => {
+          actor(headers)
+          return deps.tools.policyHistory(params.band)
+        },
+        { params: t.Object({ band: t.String({ maxLength: 20 }) }) },
+      )
       .post(
         '/members/admin/learning-areas',
         ({ headers, body, set }) => {

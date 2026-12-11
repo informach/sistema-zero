@@ -77,6 +77,8 @@ export default async function PintaPage() {
       allowTools={pintaAllowToolsFromTools(tools)}
       // Virada, lote V6: onde as criações moram (a leitura de acesso diz só fora do legacy).
       creationSource={res.body?.creationSource}
+      // O selo "Imagem" do Meu acervo do Construtor: a imagem baixada fica registrada na conta.
+      recordImageExports
     />
   )
 }

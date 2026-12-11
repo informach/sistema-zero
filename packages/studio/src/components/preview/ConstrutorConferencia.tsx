@@ -1,7 +1,7 @@
 import { type JSX, useEffect, useState } from 'react'
+import { javaScriptProject } from '../../core/editableProject'
 import { flushProjectOperations } from '../../state/projectOperations'
 import { useProjectStore, useProjectStoreApi } from '../../state/projectStore'
-import { useStudioPersistence } from '../../state/studioStores'
 import { useStudioConfig } from '../../studio/config'
 import { useT } from '../../studio/i18n'
 
@@ -11,7 +11,6 @@ type Caso = (typeof CASOS_DA_CONFERENCIA)[number]
 
 /** A chave da lista de um projeto, neste aparelho. */
 export const chaveDaConferencia = (projectId: string) => `sz:estudio:conferencia:${projectId}`
-const chaveDasVersoes = (projectId: string) => `sz:estudio:versoes:${projectId}`
 
 function ler(chave: string): Caso[] {
   try {
@@ -27,11 +26,11 @@ function ler(chave: string): Caso[] {
 /**
  * A faixa do Construtor embaixo do cabeçalho do palco (proposta visual de 11/12/2026, prancha F1):
  * a lista de conferência do jogo (começo, desafio, vitória, erro, reinício), marcada pela criança e
- * guardada neste aparelho por projeto, e, no Estúdio livre, o "Guardar como versão", que guarda uma
- * cópia com o número da versão para comparar depois.
+ * guardada neste aparelho por projeto, e, no Estúdio livre, o "Guardar como versão", que guarda os
+ * blocos de agora DENTRO do projeto ("Versão N", `saveBlockVersion`); a janela "Versões" da barra
+ * de cima lista e volta a qualquer uma.
  */
 export function ConstrutorConferencia(): JSX.Element | null {
-  // Só o Construtor monta a faixa (e o serviço de gravação que o Guardar como versão usa).
   return useStudioConfig().construtor ? <FaixaDoConstrutor /> : null
 }
 
@@ -39,7 +38,6 @@ function FaixaDoConstrutor(): JSX.Element | null {
   const t = useT()
   const config = useStudioConfig()
   const store = useProjectStoreApi()
-  const persistence = useStudioPersistence()
   const project = useProjectStore((s) => s.project)
   const projectId = project?.id ?? null
   const [marcados, setMarcados] = useState<Caso[]>([])
@@ -67,24 +65,12 @@ function FaixaDoConstrutor(): JSX.Element | null {
 
   const guardarVersao = async () => {
     setVersao({ estado: 'guardando' })
-    try {
-      await flushProjectOperations(store, projectId)
-      await persistence.save()
-      const copia = await store.getState().duplicateProject(projectId)
-      if (!copia) throw new Error('sem cópia')
-      let numero = 1
-      try {
-        numero = Number(window.localStorage.getItem(chaveDasVersoes(projectId)) ?? '0') + 1
-        window.localStorage.setItem(chaveDasVersoes(projectId), String(numero))
-      } catch {
-        // Sem armazenamento: a versão sai com o número 1.
-      }
-      const nome = t('construtor.version.name', { name: project.name, n: numero })
-      await store.getState().renameProject(copia.id, nome)
-      setVersao({ estado: 'ok', nome })
-    } catch {
-      setVersao({ estado: 'erro' })
-    }
+    // O que a criança acabou de encaixar entra na versão (as edições pendentes do editor).
+    await flushProjectOperations(store, projectId).catch(() => undefined)
+    const atuais = javaScriptProject(store.getState().project)?.blockVersions?.length ?? 0
+    const nome = t('construtor.version.name', { n: atuais + 1 })
+    const erro = store.getState().saveBlockVersion(nome)
+    setVersao(erro ? { estado: 'erro', nome: erro } : { estado: 'ok', nome })
   }
 
   return (
@@ -125,9 +111,10 @@ function FaixaDoConstrutor(): JSX.Element | null {
             </span>
           ) : versao?.estado === 'erro' ? (
             <span role="status" className="text-xs text-sz-fg-soft">
-              {t('construtor.version.error')}
+              {versao.nome ?? t('construtor.version.error')}
             </span>
           ) : null}
+
           <button
             type="button"
             className="sz-pro-btn sz-pro-btn--sm"

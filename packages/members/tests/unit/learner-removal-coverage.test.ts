@@ -36,6 +36,7 @@ const ROW_COPY = new Set(['original'])
 const CASCADED = new Set([
   'teacher_messages',
   'learning_conversation_messages',
+  'pedagogical_observations',
   'creation_subject_binding_renewals',
 ])
 

@@ -236,10 +236,19 @@ export interface MergeKeptTable {
 export const MEMBERS_MERGE_KEPT_TABLES: readonly MergeKeptTable[] = [
   { table: 'teacher_threads', owner: 'user_audience' },
   { table: 'learning_conversations', owner: 'subject' },
+  // Historical event identity/band never changes during a profile merge.
+  { table: 'pedagogical_creation_events', owner: 'subject', count: 'pedagogical_history' },
   { table: 'zappy_conversations', owner: 'user_only' },
   { table: 'help_requests', owner: 'profile' },
   // Os pedidos do Mural do Explorador ficam com as criações antigas de que falam (em S).
   { table: 'mural_requests', owner: 'profile' },
+  // As imagens baixadas ficam com as criações de que falam (em S).
+  { table: 'creation_exports', owner: 'profile' },
+  // O desenho da aula fica com o arquivo, que está na pasta de S (`creations/<S>/aula-desenhos/`).
+  { table: 'lesson_learner_drawings', owner: 'profile' },
+  // O último resultado dos casos de teste fica com os projetos de que fala (em S); a próxima
+  // rodada em F grava o dela.
+  { table: 'studio_student_test_runs', owner: 'subject' },
   { table: 'entitlements', owner: 'user_only' },
   { table: 'journey_executions', owner: 'profile' },
   { table: 'learner_band_snapshots', owner: 'profile' },
@@ -303,6 +312,7 @@ export const MEMBERS_MERGE_KEPT_TABLES: readonly MergeKeptTable[] = [
 export const MEMBERS_MERGE_FOLLOWING_TABLES: readonly { table: string; parent: string }[] = [
   { table: 'teacher_messages', parent: 'teacher_threads' },
   { table: 'learning_conversation_messages', parent: 'learning_conversations' },
+  { table: 'pedagogical_observations', parent: 'learning_conversations' },
   { table: 'help_routes', parent: 'help_requests' },
   { table: 'help_route_events', parent: 'help_requests' },
   { table: 'creation_subject_binding_renewals', parent: 'creation_subject_bindings' },

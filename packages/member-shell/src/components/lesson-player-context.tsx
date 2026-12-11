@@ -38,6 +38,12 @@ export interface ProjectCheckOutcome {
     hint: string | null
     optional: boolean
     passed: boolean
+    /**
+     * O que o jogo mostrou no fim (o valor da variável, a posição, o texto), quando a verificação
+     * leu um valor. Ausente nos objetivos de estrutura, na regra em JavaScript, no Python e com
+     * o executor antigo.
+     */
+    observado?: string
   }[]
 }
 
@@ -45,6 +51,11 @@ export interface LessonPlayerContextValue {
   creatorPreferencesEndpoint?: import('../lib/creator-tool-preferences-client').CreatorToolPreferencesEndpoint
   creatorPreferencesReadOnly?: boolean
   creatorBand?: import('@sistemazero/core/age-bands').AgeBand | null
+  /**
+   * O Inventor que respondeu "Já escrevi código" (proposta visual de 11/12/2026, prancha P2): o
+   * Estúdio da aula abre na Ponte quando a parte permite. Ausente = abre no modo salvo.
+   */
+  ponteAberta?: boolean
   /**
    * Virada, lote V6: onde as criações do sujeito moram, pela leitura da aula
    * (`lessonDraftSource`). `canonical`: o seletor da galeria lista do armazenamento canônico.

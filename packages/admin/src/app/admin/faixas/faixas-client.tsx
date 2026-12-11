@@ -4,6 +4,7 @@ import {
   AGE_BAND_DEFINITIONS,
   AGE_BANDS,
   type AgeBand,
+  compareAgeBands,
   isAgeBand,
 } from '@sistemazero/core/age-bands'
 import type {
@@ -23,6 +24,7 @@ import { Input } from '@sistemazero/ui/input'
 import { Field } from '@sistemazero/ui/label'
 import { Select } from '@sistemazero/ui/select'
 import { Textarea } from '@sistemazero/ui/textarea'
+import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
 import { LoadError } from '@/components/admin/empty-state'
@@ -113,6 +115,16 @@ export function FaixasClient({ currentRole }: { currentRole: string }) {
         <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
           <div className="min-w-0 space-y-6">
             <Panel title="Faixas" titleId="faixas-tabela">
+              <p className="mb-3 text-sm text-muted-foreground">
+                Idade orienta a oferta; observação orienta o apoio. A faixa da turma, a dificuldade
+                da tarefa e os apoios utilizados são informações diferentes.
+              </p>
+              <Link
+                href={`/admin/faixas/guia?faixa=${selected}`}
+                className="mb-4 inline-block text-sm font-semibold underline"
+              >
+                Consultar o referencial de {AGE_BAND_DEFINITIONS[selected].defaultName}
+              </Link>
               <div className="overflow-x-auto">
                 <table className="w-full text-[15px]">
                   <thead>
@@ -174,6 +186,85 @@ export function FaixasClient({ currentRole }: { currentRole: string }) {
                 As idades são fixas e não se sobrepõem. O que pode mudar: o nome que a criança vê, a
                 cor, a frase de cada faixa e o guia dos pais.
               </p>
+            </Panel>
+            <Panel title={`Oferta de ${AGE_BAND_DEFINITIONS[selected].defaultName}`}>
+              {matrix.load.state === 'ready' ? (
+                (() => {
+                  const tracks = matrix.load.data.tracks.filter(
+                    (track) => track.ageBand === selected && !track.archived,
+                  )
+                  const relevant = data.areas.filter(
+                    (area) =>
+                      !area.archived &&
+                      area.audience === 'learners' &&
+                      compareAgeBands(area.fromBand, selected) <= 0 &&
+                      compareAgeBands(selected, area.toBand) <= 0,
+                  )
+                  const gaps = relevant.filter(
+                    (area) =>
+                      !tracks.some(
+                        (track) => track.areaSlug === area.slug && track.status === 'published',
+                      ),
+                  )
+                  return (
+                    <div className="space-y-3 text-sm">
+                      <p>
+                        Publicadas: {tracks.filter((track) => track.status === 'published').length}{' '}
+                        · Em preparação:{' '}
+                        {tracks.filter((track) => track.status !== 'published').length}.
+                      </p>
+                      <p className="text-muted-foreground">
+                        Esta leitura mostra a organização da oferta. A presença de uma trilha não
+                        comprova cobertura de todos os objetivos nem aprendizagem dos alunos.
+                      </p>
+                      {!relevant.length ? (
+                        <p>Nenhuma área de aprendizagem configurada para esta faixa.</p>
+                      ) : gaps.length ? (
+                        <p>
+                          Áreas sem trilha publicada nesta faixa:{' '}
+                          {gaps.map((area) => area.name).join(', ')}.
+                        </p>
+                      ) : (
+                        <p>As áreas previstas para esta faixa têm trilha publicada.</p>
+                      )}
+                      {tracks.length ? (
+                        <ul className="space-y-2">
+                          {tracks.map((track) => (
+                            <li key={track.id}>
+                              <Link
+                                className="font-semibold underline"
+                                href={`/admin/faixas/trilhas/${track.id}`}
+                              >
+                                {track.name}
+                              </Link>
+                              {' · '}
+                              {track.status === 'published' ? 'Publicada' : 'Em preparação'}
+                              {' · '}
+                              {track.items} itens
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p>Nenhuma trilha cadastrada nesta faixa.</p>
+                      )}
+                      {matrix.load.data.itemsWithoutTrack.some(
+                        (item) => item.ageBand === selected,
+                      ) ? (
+                        <Link
+                          className="inline-block font-semibold underline"
+                          href="/admin/faixas/matriz"
+                        >
+                          Revisar conteúdos publicados sem trilha na matriz
+                        </Link>
+                      ) : null}
+                    </div>
+                  )
+                })()
+              ) : matrix.load.state === 'error' ? (
+                <LoadError what="a oferta desta faixa" onRetry={matrix.reload} />
+              ) : (
+                <Loading what="a oferta desta faixa" />
+              )}
             </Panel>
             <AreasPanel
               areas={data.areas}

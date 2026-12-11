@@ -38,4 +38,33 @@ describe('a semana dos dias seguidos', () => {
       '2026-12-09',
     ])
   })
+
+  test('o XP de hoje soma só os eventos positivos do dia civil de São Paulo', async () => {
+    const repo = new InMemoryGamificationRepository()
+    const base = { userId: 'u1', audience: 'kids' as const, sourceType: 'lesson_complete' as const }
+    repo.events.push(
+      // 01:30 UTC do dia 9 ainda é dia 8 em São Paulo: não conta no dia 9.
+      { ...base, sourceId: 'a', amount: 15, createdAt: new Date('2026-12-09T01:30:00Z') },
+      { ...base, sourceId: 'b', amount: 10, createdAt: new Date('2026-12-09T15:00:00Z') },
+      { ...base, sourceId: 'c', amount: 20, createdAt: new Date('2026-12-09T23:30:00Z') },
+      { ...base, sourceId: 'd', amount: 0, createdAt: new Date('2026-12-09T16:00:00Z') },
+      {
+        ...base,
+        audience: 'adult',
+        sourceId: 'e',
+        amount: 50,
+        createdAt: new Date('2026-12-09T16:00:00Z'),
+      },
+      {
+        ...base,
+        userId: 'u2',
+        sourceId: 'f',
+        amount: 50,
+        createdAt: new Date('2026-12-09T16:00:00Z'),
+      },
+    )
+    expect(await repo.sumXpOnDate('u1', 'kids', '2026-12-09')).toBe(30)
+    expect(await repo.sumXpOnDate('u1', 'kids', '2026-12-08')).toBe(15)
+    expect(await repo.sumXpOnDate('u1', 'kids', '2026-12-10')).toBe(0)
+  })
 })

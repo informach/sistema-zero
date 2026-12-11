@@ -833,8 +833,13 @@ describe('galeria: a tela inicial por faixa', () => {
     expect(nomes).toEqual([...nomes].sort((a, b) => (a ?? '').localeCompare(b ?? '', 'pt-BR')))
   })
 
-  test('Inventor: a galeria de sempre', async () => {
+  test('Inventor: a galeria do Construtor', async () => {
     await galeriaNaFaixa('inventor', [makeModel()])
+    expect(document.querySelector('[data-sz-gallery-band="construtor"]')).toBeTruthy()
+  })
+
+  test('Arquiteto: a galeria de sempre', async () => {
+    await galeriaNaFaixa('arquiteto', [makeModel()])
     expect(document.querySelector('.sz-tool-band-intro')).toBeNull()
     expect(screen.getByRole('button', { name: COPY.gallery.create })).toBeDefined()
     expect(screen.getByRole('button', { name: NEW_CARD_NAME })).toBeDefined()

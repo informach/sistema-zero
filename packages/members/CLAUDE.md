@@ -1,5 +1,41 @@
 # CLAUDE.md — @sistemazero/members
 
+## Resultados dos casos de teste e encerramento do sujeito (11/12/2026)
+
+`StudentTestRunsService` resolve a autoridade atual no Auth para toda leitura e gravação.
+O repositório recebe `LearningCreationContext`, usa as transações, travas de ciclo de vida e
+orçamento originais das criações privadas, e nunca aceita um sujeito arbitrário do navegador.
+O resultado informado pelo cliente é um resumo de execução, não prova de aprendizagem.
+A remoção infantil `members-learner-v11` inclui `studio_student_test_runs`; a adulta
+`members-adult-namespace-v9` inclui o mesmo dado no namespace adulto. A purga legada apaga
+esse resumo e os eventos pedagógicos adultos sem atingir perfis com UUID igual.
+Recibos das políticas anteriores continuam reconhecidos. Testes reais impedem recriação tardia.
+A remoção das conversas canônicas fixa UTC apenas na transação: seus hashes foram capturados
+em UTC e não podem depender do fuso padrão da conexão. A regressão usa America/Sao_Paulo.
+
+## O desenho como resposta na aula (11/12/2026, migration 0323)
+
+`lesson_learner_drawings` (Explorador, prancha P7 "Conte o que você mudou"): um desenho por perfil,
+aula e tipo (`reflexao`). O arquivo é um PNG refeito pelo BFF no bucket privado das criações, em
+`creations/<perfil>/aula-desenhos/<aula>/<id>.png` (`lessonLearnerDrawingKey` no core); a linha
+guarda a chave, as medidas e o tamanho. Rotas: `GET|PUT /members/lessons/:id/learner-drawing`
+(`?kind=reflexao` na leitura; a gravação confere que a chave é da pasta do perfil DA SESSÃO nesta
+aula e devolve `replacedKey`, o arquivo anterior que o BFF apaga) e
+`GET /members/parents/children/:id/lesson-drawings` (`read_progress`, os 12 recentes, com a chave só
+para o BFF do Família trocar por link). Mesmo serviço dos registros (`LessonLearnerNotesService`,
+`GetGuardianLessonNotesService`). Dado da criança: sai na exclusão do perfil (regra
+`members-learner-v9`) e na purga da conta; o arquivo sai com a pasta `creations/<perfil>/` nas duas.
+Na junção fica no perfil da escola (o arquivo está na pasta dele). Testes:
+`tests/unit/lesson-learner-notes.test.ts` e `tests/db/lesson-learner-notes.test.ts` (banco opt-in).
+
+## Imagem exportada das criações (11/12/2026, migration 0322)
+
+`creation_exports` (migration 0322, preservada na integração das frentes): a criança baixou a imagem de um desenho do Pinta e a conta guarda o formato
+(`png|gif|folha|svg`) e a data, um registro por perfil, ferramenta e criação (upsert). Não guarda o
+arquivo. `GET|POST /members/creation-exports` só para o perfil da criança na própria sessão
+(`criancaDaExportacao`, o mesmo critério dos pedidos do Mural). Sai na exclusão do perfil
+(introduzida em `members-learner-v8`; política atual `members-learner-v11`, incluindo o histórico pedagógico) e na purga, e fica no perfil da escola na junção.
+
 ## Releitura do tíquete nativo do Estúdio (10/12/2026, sem migration)
 
 `learningSubjectCoordinates` carrega `subjectKind` para SQL; não é o viewer do tíquete.

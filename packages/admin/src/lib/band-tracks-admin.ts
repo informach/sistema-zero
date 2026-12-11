@@ -604,7 +604,7 @@ export const MOLDA_LEVEL_OPTIONS: readonly { value: MoldaLevel; label: string }[
 /** As linhas de liga e desliga, na ordem da prancha (Pinta e Molda são de nível). */
 export const TOOL_SWITCH_ROWS: readonly { capability: CreatorCapability; label: string }[] = [
   { capability: 'studio', label: 'Estúdio em blocos' },
-  { capability: 'pensa', label: 'Pensa' },
+  { capability: 'pensa', label: 'Planejador com IA do Pensa' },
   { capability: 'ai', label: CREATOR_CAPABILITY_LABELS.ai },
   { capability: 'bridge', label: CREATOR_CAPABILITY_LABELS.bridge },
   { capability: 'pro', label: CREATOR_CAPABILITY_LABELS.pro },

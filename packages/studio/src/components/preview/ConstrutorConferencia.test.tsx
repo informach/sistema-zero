@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'bun:test'
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { createEmptyProject } from '#core'
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { createEmptyProject, type Project } from '#core'
 import { StudioStoresContext } from '../../state/storesContext'
 import { createStudioStores } from '../../state/studioStores'
 import { STANDALONE_CONFIG, StudioConfigProvider } from '../../studio/config'
@@ -13,7 +13,10 @@ const ID = '01J0000000000000000000CONF'
 function palco(construtor: boolean, extensions = false) {
   const stores = createStudioStores({ persistence: 'none' })
   stores.project.setState({
-    project: createEmptyProject(ID, 'Coleta na floresta'),
+    project: {
+      ...createEmptyProject(ID, 'Coleta na floresta'),
+      blocksState: { blocks: { languageVersion: 0, blocks: [] } },
+    },
     isDirty: false,
     saveError: null,
   })
@@ -28,6 +31,7 @@ function palco(construtor: boolean, extensions = false) {
       </StudioConfigProvider>
     </StudioStoresContext.Provider>,
   )
+  return stores
 }
 
 describe('a lista de conferência do Construtor', () => {
@@ -57,6 +61,28 @@ describe('a lista de conferência do Construtor', () => {
     cleanup()
     palco(true, true)
     expect(screen.getByRole('button', { name: 'Guardar como versão' })).toBeTruthy()
+  })
+
+  it('o Guardar como versão guarda os blocos DENTRO do projeto (sem cópia em Meus projetos)', async () => {
+    const stores = palco(true, true)
+    let copias = 0
+    stores.project.setState({
+      duplicateProject: async () => {
+        copias += 1
+        return null
+      },
+    })
+    act(() => screen.getByRole('button', { name: 'Guardar como versão' }).click())
+    await waitFor(() => {
+      if (!screen.queryByText('Guardada nas versões do projeto: Versão 1')) throw new Error('não')
+    })
+    expect(copias).toBe(0)
+    const project = stores.project.getState().project as Project
+    expect(project.blockVersions?.map((v) => v.name)).toEqual(['Versão 1'])
+    act(() => screen.getByRole('button', { name: 'Guardar como versão' }).click())
+    await waitFor(() => {
+      if (!screen.queryByText('Guardada nas versões do projeto: Versão 2')) throw new Error('não')
+    })
   })
 
   it('fora do Construtor o palco segue sem a faixa', () => {

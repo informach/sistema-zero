@@ -3,6 +3,8 @@
 import { CircleHelp } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import type { CSSProperties } from 'react'
+import { tamanhoFx } from '@/lib/band-visual'
 import { cn } from '@/lib/cn'
 import { corDa } from './faisca/faisca-parts'
 import { HELP_NAV } from './nav'
@@ -19,15 +21,20 @@ export function HelpShortcut({
   variant = 'icon',
   label = HELP_NAV.label,
 }: {
-  variant?: 'icon' | 'pill' | 'faisca' | 'explorador' | 'construtor'
+  variant?: 'icon' | 'pill' | 'faisca' | 'explorador' | 'construtor' | 'inventor' | 'arquiteto'
   label?: string
 }) {
   const pathname = usePathname()
   const active = pathname === HELP_NAV.href || pathname.startsWith(`${HELP_NAV.href}/`)
 
-  if (variant === 'faisca' || variant === 'explorador' || variant === 'construtor') {
+  if (
+    variant === 'faisca' ||
+    variant === 'explorador' ||
+    variant === 'construtor' ||
+    variant === 'inventor'
+  ) {
     // O atalho da ajuda com o ladrilho amarelo, do tamanho dos itens do menu da faixa.
-    const tam = variant === 'explorador' ? 'ex' : variant === 'construtor' ? 'co' : null
+    const tam = tamanhoFx(variant)
     return (
       <Link
         href={HELP_NAV.href}
@@ -40,10 +47,30 @@ export function HelpShortcut({
           style={corDa('ajuda')}
         >
           <CircleHelp
-            className={tam === 'co' ? 'size-5' : tam ? 'size-6' : 'size-7'}
+            className={tam === 'co' || tam === 'in' ? 'size-5' : tam ? 'size-6' : 'size-7'}
             strokeWidth={2.25}
             aria-hidden
           />
+        </span>
+        <span className="min-w-0 flex-1 truncate">{label}</span>
+      </Link>
+    )
+  }
+
+  if (variant === 'arquiteto') {
+    // O Arquiteto: o ladrilho pequeno amarelo, do tamanho dos itens do menu.
+    return (
+      <Link
+        href={HELP_NAV.href}
+        prefetch={false}
+        aria-current={active ? 'page' : undefined}
+        className="aq-menu-item"
+      >
+        <span
+          className="aq-tile text-(--sz-ink)"
+          style={{ '--aq-cor': '#ffc02e' } as CSSProperties}
+        >
+          <CircleHelp className="size-[1.125rem] text-(--sz-ink)" strokeWidth={2} aria-hidden />
         </span>
         <span className="min-w-0 flex-1 truncate">{label}</span>
       </Link>

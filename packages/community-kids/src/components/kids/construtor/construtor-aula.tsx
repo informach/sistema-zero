@@ -187,8 +187,9 @@ export function casosQueBatem(resposta: ProjectCheckOutcome) {
 
 /**
  * A lista de conferência da parte depois de cada verificação (prancha P6): cada objetivo como um
- * caso, o que se esperava (o objetivo), se aconteceu e se bate; com a previsão escrita ao lado.
- * Fiel aos dados: a verificação diz se cada objetivo aconteceu, não o valor que o jogo mostrou.
+ * caso, o que se esperava (o objetivo), o que aconteceu e se bate; com a previsão escrita ao lado.
+ * "Aconteceu" mostra o valor que o jogo mostrou no fim quando a verificação o leu (`observado`,
+ * objetivos "O jogo faz algo" de JavaScript e de Python); nos outros, "Sim" ou "Ainda não".
  */
 export function ConstrutorListaDeCasos({
   resposta,
@@ -235,7 +236,7 @@ export function ConstrutorListaDeCasos({
                     caso.passed ? 'text-[#0b7a54]' : 'text-[#b98100]',
                   )}
                 >
-                  {caso.passed ? 'Sim' : 'Ainda não'}
+                  {caso.observado ?? (caso.passed ? 'Sim' : 'Ainda não')}
                 </td>
                 <td className="px-3 py-2.5">
                   <span
@@ -288,9 +289,15 @@ export function ConstrutorListaDeCasos({
 export function ConstrutorRespostaFaixa({
   resposta,
   onFechar,
+  inventor = false,
 }: {
   resposta: ProjectCheckOutcome
   onFechar: () => void
+  /**
+   * O Inventor (prancha P6 da proposta dele): a faixa fala da hipótese ("Sua hipótese se
+   * confirmou" ou "Ainda não") e manda conferir as partes ligadas ou voltar à hipótese.
+   */
+  inventor?: boolean
 }) {
   const faixa = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -298,7 +305,11 @@ export function ConstrutorRespostaFaixa({
   }, [])
   const { batem, total } = casosQueBatem(resposta)
   const falta = resposta.objectives.find((objetivo) => !objetivo.optional && !objetivo.passed)
-  const titulo = `${resposta.passed ? 'Isso!' : 'Quase!'} ${batem} de ${total} ${total === 1 ? 'caso bate' : 'casos batem'}.`
+  const titulo = inventor
+    ? resposta.passed
+      ? 'Sua hipótese se confirmou'
+      : `Ainda não: ${batem} de ${total} ${total === 1 ? 'caso bate' : 'casos batem'}`
+    : `${resposta.passed ? 'Isso!' : 'Quase!'} ${batem} de ${total} ${total === 1 ? 'caso bate' : 'casos batem'}.`
   function seguir() {
     onFechar()
     const proximo = document.querySelector<HTMLButtonElement>(
@@ -344,16 +355,20 @@ export function ConstrutorRespostaFaixa({
           {titulo}
         </p>
         <p className={cn('font-bold', resposta.passed ? 'text-[#2b7000]' : 'text-[#5c4400]')}>
-          {resposta.passed
-            ? 'Compare com a sua previsão e siga para a próxima parte.'
-            : `${falta?.hint ?? `Olhe o caso "${falta?.label ?? ''}".`} Mude uma coisa e teste de novo.`}
+          {inventor
+            ? resposta.passed
+              ? 'Confira as partes que usam o que você mudou e siga. O teste está no seu diário.'
+              : `${falta?.hint ?? `O caso "${falta?.label ?? ''}" ainda falha.`} Volte à hipótese ou mude outra coisa.`
+            : resposta.passed
+              ? 'Compare com a sua previsão e siga para a próxima parte.'
+              : `${falta?.hint ?? `Olhe o caso "${falta?.label ?? ''}".`} Mude uma coisa e teste de novo.`}
         </p>
       </div>
       {resposta.passed ? (
         <button
           type="button"
           onClick={seguir}
-          className="fx-botao fx-botao--co fx-botao--g"
+          className={`fx-botao ${inventor ? 'fx-botao--in' : 'fx-botao--co'} fx-botao--g`}
           style={{ '--fx-cor': '#58a700', '--fx-degrau': '#3f7a00' } as CSSProperties}
         >
           Continuar
@@ -362,13 +377,13 @@ export function ConstrutorRespostaFaixa({
         <button
           type="button"
           onClick={onFechar}
-          className="fx-botao fx-botao--co fx-botao--g"
+          className={`fx-botao ${inventor ? 'fx-botao--in' : 'fx-botao--co'} fx-botao--g`}
           style={
             { '--fx-cor': '#ffc02e', '--fx-degrau': '#c98c00', color: '#3d2c00' } as CSSProperties
           }
         >
           <RotateCcw className="size-5" aria-hidden />
-          Testar de novo
+          {inventor ? 'Voltar à hipótese' : 'Testar de novo'}
         </button>
       )}
     </div>

@@ -389,6 +389,13 @@ describe('loadGatewayConfig', () => {
       authorize: { roles: ['superadmin', 'admin', 'staff'] },
     })
     expect(registry.resolve('POST', '/members/admin/pensa/funnel', 'v1')).toBeUndefined()
+    // As dúvidas em aberto do Pensa (Arquiteto) não caem na rota de um quadro.
+    expect(registry.resolve('GET', '/members/pensa/boards/open-questions', 'v1')?.route.id).toBe(
+      'members-pensa-board-open-questions',
+    )
+    expect(registry.resolve('PUT', '/members/pensa/boards/open-questions', 'v1')?.route.id).toBe(
+      'members-pensa-board',
+    )
     // The child's project by block stays under the authenticated child routes.
     expect(registry.resolve('GET', '/members/live/workspaces', 'v1')?.route.id).toBe('members-live')
     expect(

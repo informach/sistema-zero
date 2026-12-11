@@ -8,6 +8,7 @@ import {
   readHomeCourseCollection,
   readHomeLearningData,
 } from '@/lib/home-data-read'
+import { acervoMarcas } from './acervo-marcas'
 import { getCreativeTools } from './creative-tools'
 import { bandTracksReadonly } from './members'
 import { shell } from './shell-context'
@@ -33,5 +34,6 @@ export function getCreationArchive(available: readonly CreativeTool[], plannerAv
     cloudIndex: listOwnCreationIndex,
     available,
     plannerAvailable,
+    marcas: acervoMarcas,
   })
 }

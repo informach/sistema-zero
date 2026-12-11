@@ -217,6 +217,23 @@ describe('objetivos que rodam o jogo, no servidor', () => {
     expect(JSON.stringify(body)).not.toContain('anBlZw')
   })
 
+  test('a resposta leva o que o jogo mostrou (coluna "Aconteceu"), sem guardar no progresso', async () => {
+    const executor: ProjectExecutionChecker = {
+      async check(input) {
+        return {
+          results: input.objectives.map((o) => ({ id: o.id, passed: false, observado: '42' })),
+        }
+      },
+    }
+    const ctx = setup(executor)
+    const body = (await (await ctx.check(COM_LACO)).json()) as { results: unknown }
+    expect(body.results).toEqual([
+      { id: 'laco', passed: true },
+      { id: 'anda', passed: false, observado: '42' },
+    ])
+    expect(JSON.stringify((await ctx.read()).sectionProgress)).not.toContain('observado')
+  })
+
   test('o objetivo de execução que falha tranca a parte, mesmo com a estrutura certa', async () => {
     const ctx = setup(fakeExecutor(() => false).executor)
     const body = (await (await ctx.check(COM_LACO)).json()) as { passed: boolean; results: unknown }

@@ -18,7 +18,7 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
-import type { BandVisual } from '@/lib/band-visual'
+import { type BandVisual, jeitoDeProjeto, tamanhoFx } from '@/lib/band-visual'
 import { cn } from '@/lib/cn'
 import type { HubChannelView, HubSpaceView } from '@/lib/types'
 import { KidsBackButton } from './back-button'
@@ -31,7 +31,7 @@ import { KidsClosingCard } from './kids-closing-card'
 import { KidsEyebrow } from './kids-eyebrow'
 import { KidsHero } from './kids-hero'
 import { KidsPageHeader } from './kids-page-header'
-import { MURAL_SORTS, type MuralSort } from './mural-sort'
+import { MURAL_SORTS, type MuralSort, muralSortsFor } from './mural-sort'
 import { backToSection } from './nav'
 
 /**
@@ -51,10 +51,13 @@ export function MuralHeader({
   space,
   sort,
   onSortChange,
+  turma = false,
 }: {
   space: HubSpaceView
   sort: MuralSort
   onSortChange: (sort: MuralSort) => void
+  /** O Arquiteto com turma da oficina: "Minha turma / Toda a faixa". */
+  turma?: boolean
 }) {
   return (
     <>
@@ -71,17 +74,17 @@ export function MuralHeader({
       />
       <div className="mt-6 flex flex-wrap items-center justify-between gap-2.5">
         <div role="group" aria-label="Ordem dos jogos" className="flex flex-wrap gap-2.5">
-          {MURAL_SORTS.filter(
-            (option) => space.audienceBand !== 'faisca' || option.value === 'activity',
-          ).map((option) => (
-            <KidsChip
-              key={option.value}
-              selected={sort === option.value}
-              onClick={() => onSortChange(option.value)}
-            >
-              {option.label}
-            </KidsChip>
-          ))}
+          {muralSortsFor(turma)
+            .filter((option) => space.audienceBand !== 'faisca' || option.value === 'activity')
+            .map((option) => (
+              <KidsChip
+                key={option.value}
+                selected={sort === option.value}
+                onClick={() => onSortChange(option.value)}
+              >
+                {option.label}
+              </KidsChip>
+            ))}
         </div>
         <ZappyOuvirButton
           textos={[space.name, kidsPageCopy(space.audienceBand ?? null).community]}
@@ -332,10 +335,10 @@ export function EspacoTopoDaFaixa({
   acao?: ReactNode
 }) {
   const frase = space.description || kidsPageCopy(space.audienceBand ?? null).community
-  const tam = faixa === 'explorador' ? 'fx-botao--ex' : faixa === 'construtor' ? 'fx-botao--co' : ''
+  const tam = tamanhoFx(faixa ?? null) ? `fx-botao--${tamanhoFx(faixa ?? null)}` : ''
   return (
     <div className="flex flex-col gap-5">
-      {faixa === 'construtor' ? (
+      {jeitoDeProjeto(faixa ?? null) ? (
         <ConstrutorTopo titulo={space.name} frase={frase} />
       ) : (
         <FaiscaCabecalho titulo={space.name} fala={[space.name, frase]} />
@@ -394,7 +397,7 @@ export function EspacoFechamentoDaFaixa({
   /** Explorador: mostrar passa pelo pedido ao adulto (o botão fica no topo, não aqui). */
   pedidoAoAdulto?: boolean
 }) {
-  const tam = faixa === 'explorador' ? 'fx-botao--ex' : faixa === 'construtor' ? 'fx-botao--co' : ''
+  const tam = tamanhoFx(faixa ?? null) ? `fx-botao--${tamanhoFx(faixa ?? null)}` : ''
   if (!wall)
     return (
       <section

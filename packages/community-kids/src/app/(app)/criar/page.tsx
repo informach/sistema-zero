@@ -1,9 +1,13 @@
+import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
 import type { CreativeToolId } from '@sistemazero/core/journey'
 import { kidsPageCopy } from '@sistemazero/core/kids-platform'
 import { LiveCreationList } from '@sistemazero/member-shell/components/live/live-creation-list'
-import { Plus, Sparkles } from 'lucide-react'
+import { Code2, Plus, Sparkles } from 'lucide-react'
 import Link from 'next/link'
-import { Suspense } from 'react'
+import { type CSSProperties, Suspense } from 'react'
+import { ArquitetoCriacoes } from '@/components/kids/arquiteto/arquiteto-criacoes'
+import { Orientacao } from '@/components/kids/arquiteto/arquiteto-home'
+import { ARQ_FERRAMENTA } from '@/components/kids/arquiteto/ferramentas'
 import { Thumb } from '@/components/kids/band-tracks/track-parts'
 import { ConstrutorAcervo } from '@/components/kids/construtor/construtor-acervo'
 import { CreatorWorks } from '@/components/kids/creator-works'
@@ -16,14 +20,18 @@ import { KidsBand } from '@/components/kids/kids-band'
 import { KidsPageHeader } from '@/components/kids/kids-page-header'
 import { LearningOrientation } from '@/components/kids/learning-orientation'
 import { bandName } from '@/lib/band-tracks'
-import { bandVisual, jeitoPequeno } from '@/lib/band-visual'
+import { bandTheme, bandVisual, jeitoDeProjeto, jeitoPequeno } from '@/lib/band-visual'
+import { readCreationsGrid } from '@/lib/home-data-read'
 import { comunidadeContinuarUrl } from '@/lib/links'
 import { nextBandToolsLine } from '@/lib/next-band-tools'
 import { TOOL_SIGNATURE } from '@/lib/tool-signature'
 import { getCreativeTools, type KidsCreativeTool } from '@/server/creative-tools'
 import { getCreationArchive } from '@/server/home-data'
 import { ageBandsReadonly } from '@/server/members'
+import { listOwnCreationIndex } from '@/server/own-creation-index'
+import { getPensaOpenQuestions } from '@/server/pensa-open-questions'
 import { getKidsPlatformContext } from '@/server/platform-context'
+import { shell } from '@/server/shell-context'
 
 export const dynamic = 'force-dynamic'
 
@@ -33,6 +41,23 @@ const FERRAMENTAS: Record<CreativeToolId, { descricao: string; cor: string }> = 
   pinta: { descricao: 'Desenhe personagens e cenários.', cor: '#6b3fd1' },
   molda: { descricao: 'Monte peças em 3D.', cor: '#0e7c86' },
   pensa: { descricao: 'Registre e organize suas ideias.', cor: '#d97a00' },
+}
+
+/** O que cada ferramenta faz no Arquiteto (prancha P9) e a etiqueta do que ela tem. */
+const ARQ_CRIAR: Record<CreativeToolId, { frase: string; etiqueta: string }> = {
+  'estudio-completo': {
+    frase: 'Jogos com blocos, Ponte e código no Estúdio Pro.',
+    etiqueta: 'Blocos · Ponte · Pro',
+  },
+  pinta: {
+    frase: 'Personagens, cenários e animações quadro a quadro.',
+    etiqueta: 'Camadas · Quadros',
+  },
+  molda: { frase: 'Peças e cenários 3D com medidas exatas.', etiqueta: 'Vistas · Precisão' },
+  pensa: {
+    frase: 'Planos, critérios, fontes e decisões do projeto.',
+    etiqueta: 'Decisões · Versões',
+  },
 }
 
 /** A ordem da prancha: Estúdio, Pinta, Molda e Pensa. */
@@ -65,6 +90,130 @@ export default async function CriarPage() {
     (product) => tools.find((tool) => tool.id === product)?.owned !== false,
   )
   const visual = bandVisual(band)
+  if (bandTheme(band) === 'arquiteto') {
+    const abre = new Set(ordered.filter(opens).map((tool) => tool.id))
+    const [grade, duvidas] = await Promise.all([
+      readCreationsGrid({
+        read: shell.gateway.gatewayFetchReadonly,
+        cloudIndex: listOwnCreationIndex,
+        editable: (tool) => abre.has(tool),
+      }),
+      getPensaOpenQuestions(),
+    ])
+    // "3 dúvidas abertas" na etiqueta do quadro do Pensa (pelo endereço da criação).
+    const abertas = new Map<string, number>()
+    for (const duvida of duvidas) {
+      const href = `/pensa?quadro=${encodeURIComponent(duvida.boardId)}`
+      abertas.set(href, (abertas.get(href) ?? 0) + 1)
+    }
+    const etiquetas = Object.fromEntries(
+      [...abertas].map(([href, total]) => [
+        href,
+        total === 1 ? '1 dúvida aberta' : `${total} dúvidas abertas`,
+      ]),
+    )
+    return (
+      <KidsBand tone="creme" innerClassName="flex flex-col gap-6">
+        <div className="flex flex-wrap items-start gap-4">
+          <div className="min-w-0 flex-1">
+            <h1 className="sz-display text-[2.375rem] leading-tight">Criar</h1>
+            <p className="mt-1 font-bold text-(--sz-ink-muted) text-[1.0625rem]">
+              Integre componentes, compare soluções e revise o conjunto com critérios.
+            </p>
+          </div>
+          {primeira ? (
+            <Link
+              href={TOOL_SIGNATURE[primeira.id].href}
+              prefetch={false}
+              className="aq-botao shrink-0"
+            >
+              <Plus className="size-5" aria-hidden />
+              Nova criação
+            </Link>
+          ) : null}
+        </div>
+        <Orientacao />
+        <ul className="m-0 grid list-none gap-4 p-0 sm:grid-cols-2 xl:grid-cols-4">
+          {ordered.map((tool) => {
+            const { Icone, cor, nome } = ARQ_FERRAMENTA[tool.id]
+            const arq = ARQ_CRIAR[tool.id]
+            const status = statusLine(tool, (faixa) => bandName(faixa, catalog))
+            const corpo = (
+              <>
+                <span className="relative grid h-36 place-items-center bg-(--chao-alt)">
+                  <Icone className="size-16" style={{ color: cor }} aria-hidden />
+                  <span
+                    aria-hidden
+                    className="absolute top-3 left-3 grid size-9 place-items-center rounded-[0.625rem] text-white"
+                    style={{ background: cor }}
+                  >
+                    <Icone className="size-5" />
+                  </span>
+                </span>
+                <span className="flex flex-1 flex-col gap-1.5 p-4">
+                  <b className="sz-display text-[1.375rem]">{nome}</b>
+                  <span className="font-bold text-(--sz-ink-muted) text-sm">{arq.frase}</span>
+                  {status ? (
+                    <span className="font-bold text-sm">{status}</span>
+                  ) : (
+                    <span className="aq-etq mt-auto w-fit">{arq.etiqueta}</span>
+                  )}
+                </span>
+              </>
+            )
+            return (
+              <li key={tool.id}>
+                {opens(tool) || tool.studioCurriculum === 'empty' ? (
+                  <Link
+                    href={opens(tool) ? TOOL_SIGNATURE[tool.id].href : '/trilhas'}
+                    prefetch={false}
+                    className="aq-carta flex h-full flex-col overflow-hidden"
+                  >
+                    {corpo}
+                  </Link>
+                ) : (
+                  <div className="aq-carta flex h-full flex-col overflow-hidden opacity-60">
+                    {corpo}
+                  </div>
+                )}
+              </li>
+            )
+          })}
+        </ul>
+        {aviso ? (
+          <p className="flex items-center gap-3 rounded-[1.25rem] bg-(--band-ceu) px-5 py-4 font-bold text-sm">
+            <Sparkles className="size-5 shrink-0" aria-hidden="true" />
+            {aviso}
+          </p>
+        ) : null}
+        <ArquitetoCriacoes
+          criacoes={grade.items}
+          incompleta={!grade.complete}
+          etiquetas={etiquetas}
+        />
+        {ordered.length ? (
+          <details id="acervo" className="aq-carta p-5">
+            <summary className="min-h-11 cursor-pointer font-extrabold">
+              Organizar e arquivar criações
+            </summary>
+            <Suspense
+              fallback={
+                <p role="status" className="font-semibold text-muted-foreground text-sm">
+                  Buscando suas criações…
+                </p>
+              }
+            >
+              <CreatorWorks
+                available={ordered.filter(opens).map((tool) => tool.id)}
+                plannerAvailable={learner?.capabilities.includes('pensa') ?? false}
+              />
+            </Suspense>
+          </details>
+        ) : null}
+        <LiveCreationList membershipHref={comunidadeContinuarUrl('criar-oficinas-ao-vivo')} />
+      </KidsBand>
+    )
+  }
   if (jeitoPequeno(visual)) {
     // O Criar da Faísca (blocos de cor por ferramenta) e o do Explorador (cartões com a frase do que
     // cada ferramenta faz, os atalhos por ferramenta e Nova criação): propostas visuais de 11/12/2026.
@@ -162,20 +311,38 @@ export default async function CriarPage() {
       </KidsBand>
     )
   }
-  if (visual === 'construtor') {
+  if (jeitoDeProjeto(visual)) {
     // O Criar do Construtor (proposta visual de 11/12/2026, prancha P8): as ferramentas com o nível
     // de cada uma nesta faixa, o Novo projeto e o Meu acervo numa lista só.
     const plannerAvailable = learner?.capabilities.includes('pensa') ?? false
     const comZappy = learner?.capabilities.includes('ai') ?? false
+    // O Inventor (prancha P8 da proposta dele): o Estúdio com o Jogo 2D e o 3D desde o começo, a
+    // frase de cada ferramenta na faixa (a do core) e o aviso da Ponte, que chega nesta faixa.
+    const inventor = visual === 'inventor'
+    const comPonte = inventor && (learner?.capabilities.includes('bridge') ?? false)
+    const fraseDaFaixa = (tool: 'studio' | 'pinta' | 'molda' | 'pensa') =>
+      creatorPedagogicalPresentation(tool, 'inventor').help
     const nivel: Record<CreativeToolId, { frase: string; selo: string | null }> = {
       'estudio-completo': {
-        frase: 'Monte jogos com blocos: regras, valores e fases.',
-        selo: 'Jogo 2D',
+        frase: inventor
+          ? fraseDaFaixa('studio')
+          : 'Monte jogos com blocos: regras, valores e fases.',
+        selo: inventor ? 'Jogo 2D e 3D' : 'Jogo 2D',
       },
-      pinta: { frase: 'Desenhe com camadas, quadros e mapas.', selo: 'Completo' },
-      molda: { frase: 'Modele em 3D com vistas e materiais.', selo: 'Intermediário' },
+      pinta: {
+        frase: inventor ? fraseDaFaixa('pinta') : 'Desenhe com camadas, quadros e mapas.',
+        selo: 'Completo',
+      },
+      molda: {
+        frase: inventor ? fraseDaFaixa('molda') : 'Modele em 3D com vistas e materiais.',
+        selo: 'Intermediário',
+      },
       pensa: {
-        frase: comZappy ? 'Planeje com o quadro e o Zappy.' : 'Planeje com o quadro.',
+        frase: inventor
+          ? fraseDaFaixa('pensa')
+          : comZappy
+            ? 'Planeje com o quadro e o Zappy.'
+            : 'Planeje com o quadro.',
         selo: comZappy ? 'Com o Zappy' : null,
       },
     }
@@ -194,7 +361,7 @@ export default async function CriarPage() {
               <Link
                 href={TOOL_SIGNATURE[primeira.id].href}
                 prefetch={false}
-                className="fx-botao fx-botao--co"
+                className={inventor ? 'fx-botao fx-botao--in' : 'fx-botao fx-botao--co'}
                 style={corDa('inicio')}
               >
                 <Plus className="size-5" aria-hidden />
@@ -253,8 +420,13 @@ export default async function CriarPage() {
             )
           })}
         </ul>
+        {comPonte ? <NovoNaFaixaPonte /> : null}
         {acervo ? (
-          <ConstrutorAcervo criacoes={acervo.items} completo={acervo.complete} />
+          <ConstrutorAcervo
+            criacoes={acervo.items}
+            completo={acervo.complete}
+            inventor={inventor}
+          />
         ) : (
           <p role="status" className="font-bold">
             Não conseguimos abrir o Meu acervo agora. Suas criações continuam guardadas.
@@ -390,4 +562,44 @@ function statusLine(
     return tool.opensAt ? `Chega na faixa ${name(tool.opensAt)}` : 'Ainda não é da sua faixa'
   if (tool.state === 'not-included') return 'Não incluído nos acessos desta conta'
   return 'Não foi possível consultar agora'
+}
+
+/**
+ * "Novo na sua faixa: Ponte" (Inventor, prancha P8): a Ponte mostra cada bloco ao lado da linha de
+ * texto que faz a mesma coisa. Usar é escolha; os blocos continuam valendo.
+ */
+function NovoNaFaixaPonte() {
+  return (
+    <section
+      aria-labelledby="novo-ponte"
+      className="flex flex-wrap items-center gap-4 rounded-[1.75rem] bg-[#eee8fd] p-5 shadow-[0_0_0_2px_#cdbdf5]"
+    >
+      <span
+        aria-hidden
+        className="grid size-14 shrink-0 place-items-center rounded-2xl bg-[#6b3fd1] text-white"
+      >
+        <Code2 className="size-7" />
+      </span>
+      <div className="min-w-0 flex-[1_1_18rem]">
+        <p className="font-black text-[#4b2a9a] text-xs uppercase tracking-[0.08em]">
+          Novo na sua faixa
+        </p>
+        <h2 id="novo-ponte" className="font-black text-xl">
+          Ponte: veja seus blocos também em texto
+        </h2>
+        <p className="font-bold text-(--sz-ink-muted) text-sm">
+          No Estúdio, troque Blocos por Ponte. Cada bloco aparece ao lado da linha que faz a mesma
+          coisa. Você usa se quiser, e os blocos continuam valendo.
+        </p>
+      </div>
+      <Link
+        href="/estudio"
+        prefetch={false}
+        className="fx-botao fx-botao--in"
+        style={{ '--fx-cor': '#6b3fd1', '--fx-degrau': '#4a2a9c' } as CSSProperties}
+      >
+        Abrir o Estúdio
+      </Link>
+    </section>
+  )
 }

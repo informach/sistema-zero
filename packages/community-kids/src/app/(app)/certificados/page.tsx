@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { ConstrutorTopo } from '@/components/kids/explorador/explorador-parts'
 import { FaiscaCabecalho } from '@/components/kids/faisca/faisca-parts'
 import { KidsBand } from '@/components/kids/kids-band'
-import { bandVisual } from '@/lib/band-visual'
+import { bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
 import { getKidsPlatformContext } from '@/server/platform-context'
 
 export const dynamic = 'force-dynamic'
@@ -26,7 +26,7 @@ export default async function CertificatesPage() {
         >
           ‹ Meu espaço
         </Link>
-        {visual === 'construtor' ? (
+        {jeitoDeProjeto(visual) ? (
           <ConstrutorTopo titulo="Certificados" frase={frase} />
         ) : (
           <FaiscaCabecalho titulo="Certificados" fala={['Meus certificados', frase]} />
@@ -42,7 +42,7 @@ export default async function CertificatesPage() {
         <h1 className="sz-display text-3xl">Meus certificados</h1>
         <p className="mt-3 text-lg text-muted-foreground">{frase}</p>
       </header>
-      <OwnCertificates skin="kids" />
+      <OwnCertificates skin="kids" copyLink={band === 'arquiteto'} />
     </KidsBand>
   )
 }

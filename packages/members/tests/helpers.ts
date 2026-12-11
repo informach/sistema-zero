@@ -600,6 +600,12 @@ export function buildApp(
         : { band: gamification.bandOf(userId), ageBand: gamification.ageBandOf(userId) },
   }
   const ranking = new ListRankingService(gamification, avatarsByProfiles, clock)
+  // "Só para mim" (Arquiteto): os perfis aqui dentro aparecem sem nome nem foto para os colegas.
+  const rankingSelfOnlyIds = new Set<string>()
+  const rankingSelfOnly = {
+    selfOnly: async (ids: readonly string[]) =>
+      new Set(ids.filter((id) => rankingSelfOnlyIds.has(id))),
+  }
   const getRankingLeaderboard = new GetRankingLeaderboardService(
     gamification,
     ranking,
@@ -610,6 +616,7 @@ export function buildApp(
     accessCheck,
     parentControls,
     rankingBands,
+    rankingSelfOnly,
   )
 
   const legacyLeagueRules = new GetLeagueService(
@@ -621,6 +628,7 @@ export function buildApp(
     accessCheck,
     parentControls,
     rankingBands,
+    rankingSelfOnly,
   )
   const rankingFixtureRoles = new Map<string, string>()
   const env = {
@@ -1148,6 +1156,8 @@ export function buildApp(
         inbox: nativeConversations.inbox,
         reads: nativeConversations.reads,
         progress: opts.conversationProgress ?? {
+          observations: async () => ({ history: [], hasMore: false }),
+          saveObservation: async () => ({ history: [], hasMore: false }),
           read: async () => {
             throw new Error('Leitura privada de progresso não configurada na fixture.')
           },
@@ -1733,6 +1743,7 @@ export function buildApp(
     savedCourses,
     certificates,
     gamification,
+    rankingSelfOnlyIds,
     avatar,
     studioUnlocks,
     room,

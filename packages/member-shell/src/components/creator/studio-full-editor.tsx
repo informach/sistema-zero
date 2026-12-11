@@ -4,7 +4,7 @@ import type {
   CreatorPedagogicalPresentation,
   CreatorPresentationResolution,
 } from '@sistemazero/core/creator-tools'
-import { creatorBandIsConstrutor } from '@sistemazero/core/creator-tools'
+import { creatorBandDeProjeto, creatorBandIsInventor } from '@sistemazero/core/creator-tools'
 import { useFreeStudioRuntime } from '@sistemazero/member-shell/components/studio/use-free-runtime'
 import type { StudioTier } from '@sistemazero/member-shell/lib/studio-tier'
 import type {
@@ -26,6 +26,7 @@ import {
   assertPensaJavaScriptProject,
   PensaProjectLanguageRefused,
 } from '../../lib/pensa-studio-link'
+import { studentTestRunReporter } from '../../lib/student-test-run-report'
 import { reportStudioError } from '../../lib/studio-error'
 import { StudioRuntimeNotice } from '../studio/studio-runtime-notice'
 import { useFocusMode } from './focus-mode'
@@ -104,6 +105,11 @@ export function StudioFullEditor({
   /** Abre outro projeto da lista (a versão em blocos de um Pro convertido, proposta de 21/11). */
   onOpenProject?: (projectId: string) => void
 }) {
+  const reportTests = studentTestRunReporter({
+    kind: 'free',
+    viewerId,
+    band: pedagogicalPresentation?.band ?? null,
+  })
   const adapter = useMemo(() => mod.createLocalPersistenceAdapter(), [mod])
   const [state, setState] = useState<EditorState>({ status: 'loading' })
   const editorRef = useRef<StudioHandle>(null)
@@ -295,6 +301,8 @@ export function StudioFullEditor({
           <mod.StudioEditor
             pedagogicalPresentation={pedagogicalPresentation}
             presentationControls={presentationControls}
+            // O resumo dos casos de teste (Arquiteto: "Para retomar" no Início).
+            {...(reportTests ? { onStudentTestsRun: reportTests } : {})}
             ref={editorRef}
             initialProject={state.project}
             persistence={adapter}
@@ -334,8 +342,10 @@ export function StudioFullEditor({
               firstStepsTour: true,
               faisca: cena.faisca,
               explorador: cena.explorador,
-              // O Construtor: valores do jogo, Começo, conferência, versões e o "De onde veio".
-              construtor: creatorBandIsConstrutor(pedagogicalPresentation?.band),
+              // O Construtor: valores do jogo, Começo, conferência, versões e o "De onde veio". O
+              // Inventor recebe o mesmo e o que é dele (partes do projeto, fichas, Ponte explicada).
+              construtor: creatorBandDeProjeto(pedagogicalPresentation?.band),
+              inventor: creatorBandIsInventor(pedagogicalPresentation?.band),
               blockWords: pedagogicalPresentation?.supports.words ?? cena.blockWords,
             }}
             onPromoteToPro={handlePromoteToPro}
