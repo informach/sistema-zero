@@ -37,15 +37,25 @@ o Explorador entra na staging primeiro.
 
 - A previsão da parte: `sz:previsao:<perfil>:<aula>:<parte>`.
 - O "o que aprendi" da aula: `sz:aprendi:<perfil>:<aula>`.
-- A lista de conferência do projeto: `sz:estudio:conferencia:<projeto>`; o número da versão:
-  `sz:estudio:versoes:<projeto>`.
+- A lista de conferência do projeto: `sz:estudio:conferencia:<projeto>`.
+
+## Feito depois (11/12/2026, noite)
+
+- Marca "veio do Zappy" no bloco (9a97a8ca03): o bloco tirado da paleta depois de tocar na
+  sugestão do Zappy guarda `{"szZappy": true}` no `data`, com o selo roxo e o contorno tracejado;
+  "Tirar a marca do Zappy" no menu do bloco. Só no Construtor.
+- Selos do Meu acervo: "Publicado" (hub `showcase-sources`, 59f09fbdc6; "Ver" abre o post) e
+  "Imagem" (members `creation_exports`, ef42e29940 e ba72b9d5c6; o Pinta avisa ao baixar, 73fe3004d7).
+  ⚠️ A migration de `creation_exports` NÃO foi gerada (a staging tem outra 0320): gerar com
+  `db:generate` depois do merge da staging. Sem ela o selo "Imagem" não aparece (a leitura falha e o
+  selo some) e o registro do Pinta falha em silêncio.
+- Versões dentro do projeto de blocos (8546b7d2fe): `blockVersions` no documento; "Guardar como
+  versão" e a janela "Versões" (Explorador e Construtor) guardam e voltam sem cópia em Meus projetos.
 
 ## Pendente
 
-- Sem backend ainda: publicado e imagem exportada no índice do acervo; versões nomeadas dentro do
-  projeto de blocos (hoje é uma cópia em Meus projetos); previsão e "o que aprendi" na conta; marca
-  "veio do Zappy" no bloco; origem estruturada no post e primeiro comentário no cartão do Mural;
-  os valores reais ("aconteceu") na verificação do projeto.
+- Sem backend ainda: origem estruturada no post e primeiro comentário no cartão do Mural; os valores
+  reais ("aconteceu") na verificação do projeto.
 - Estúdio: o botão Começo no cabeçalho do palco não entrou, porque o "Rodar de novo" da barra já
   recomeça o jogo (decisão de 09/11/2026 de não duplicar o recomeçar no palco).
 - Conferência logada com um perfil Construtor na staging e medida de desempenho do Início, da aula e
