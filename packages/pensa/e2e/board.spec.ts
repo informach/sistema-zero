@@ -8,8 +8,18 @@ for (const band of AGE_BANDS)
     // A Faísca começa pelo quadro de Quem?, Onde? e O que acontece? (6 lugares), e o texto é
     // para o adulto escrever, recolhido no painel da ideia. O Explorador começa pelo plano do jogo
     // (Começo, Acontece, Final, Do que preciso, O que eu quero fazer e Meus passos: 15 lugares).
-    const inicio = band === 'faisca' ? 6 : band === 'explorador' ? 15 : 0
-    await page.getByRole('button', { name: 'Nova ideia' }).click()
+    // O Construtor começa pelo projeto em A fazer/Fazendo/Feito, o mapa das fases, a ficha do
+    // herói e "De onde veio" (14 lugares).
+    const inicio =
+      band === 'faisca' ? 6 : band === 'explorador' ? 15 : band === 'construtor' ? 14 : 0
+    // A galeria da faixa tem o botão grande da faixa (`CREATOR_GALLERY_BAND_COPY` do ui).
+    const novo =
+      band === 'faisca'
+        ? 'Guardar uma ideia'
+        : band === 'construtor'
+          ? 'Novo projeto'
+          : 'Nova ideia'
+    await page.getByRole('button', { name: novo, exact: true }).click()
     const saved = page.getByRole('status').filter({ hasText: 'Guardado na conta' })
     await expect(saved).toBeVisible()
     await page.getByRole('button', { name: 'Ideia', exact: true }).click()

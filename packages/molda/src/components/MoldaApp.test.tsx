@@ -793,15 +793,14 @@ describe('galeria: a tela inicial por faixa', () => {
     return grid
   }
 
-  test('Faísca: o "Montar" enorme abre o diálogo de criar, blocos grandes e as ações no "⋯"', async () => {
+  test('Faísca: o "Montar" enorme abre o diálogo de criar, blocos grandes e as ações à vista', async () => {
     const grid = await galeriaNaFaixa('faisca', [makeModel()])
     expect(screen.getByText('Vamos montar?')).toBeDefined()
     expect(screen.queryByRole('button', { name: COPY.gallery.create })).toBeNull()
     expect(screen.queryByRole('button', { name: NEW_CARD_NAME })).toBeNull()
     expect(grid.className).toContain('sz-tool-grid--blocks')
     expect(creations(grid)[0]?.className).toContain('sz-tool-block')
-    expect(screen.queryByRole('button', { name: `${COPY.gallery.duplicate} nave` })).toBeNull()
-    fireEvent.click(screen.getByRole('button', { name: 'Mais para nave' }))
+    expect(screen.queryByRole('button', { name: 'Mais para nave' })).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: `${COPY.gallery.duplicate} nave` }))
     await waitFor(() => expect(within(grid).queryByText('nave-2') !== null).toBe(true))
     const montar = screen.getByRole('button', { name: 'Montar' })

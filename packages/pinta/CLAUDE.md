@@ -835,7 +835,7 @@ rolam juntas dentro de `[data-pin-scroll-root]` (`.sz-tool-bands`, receitas de
 `creatorBandVisual` do core). Sem faixa e do Inventor em diante: tudo acima, sem mudança. Faísca: a
 abertura com o Zappy e o "Desenhar" ENORME (o do cabeçalho sai; o "Criar novo" fica), os filtros e
 a busca dentro do "Procurar" (`<details>`), o `AssetCard layout="block"` na `.sz-tool-grid--blocks`
-com as três ações no "⋯" de 56px (exceção ao "sem menu" do cartão, só nessa faixa, pedido dela).
+com as três ações à vista embaixo do bloco (sem menu: o "⋮" no cartão foi rejeitado por ela).
 Explorador: a frase e o "Novo desenho" (= o "Criar novo", que sai do cabeçalho), cartões de sempre.
 Construtor: "Na sua faixa: Completo", o "Novo projeto" (= "Criar novo"), a tabela
 (`layout="row"`, `<li>` dentro de `CreatorGalleryTable`) com "Mudou …" e o "Ordenar" na linha 2. O

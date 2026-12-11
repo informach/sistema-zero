@@ -13,13 +13,12 @@
  * diálogos de renomear/apagar seguem no GalleryScreen.
  *
  * ⭐ 11/12/2026, a tela inicial por faixa (`layout`): o pedido dela foi a galeria mudar por faixa.
- * Na Faísca (`block`) o desenho vira um bloco grande com o nome embaixo e as três ações num "⋯"
- * de 56px (a ÚNICA exceção à regra acima, e só nessa faixa: o pedido da faixa é "sem menus de
- * renomear/apagar na frente"); no Construtor (`row`) uma linha da tabela de projetos, com as três
+ * Na Faísca (`block`) o desenho vira um bloco grande com o nome embaixo e as três ações à vista
+ * (sem menu, pela regra acima); no Construtor (`row`) uma linha da tabela de projetos, com as três
  * ações à vista e quando mudou. Sem faixa, no Explorador e do Inventor em diante, o cartão de
  * sempre (`card`). As ações e os nomes acessíveis são os mesmos nos três.
  */
-import { CreatorGalleryItemMenu, creatorGalleryWhen } from '@sistemazero/ui/creator-gallery-band'
+import { creatorGalleryWhen } from '@sistemazero/ui/creator-gallery-band'
 import type { JSX } from 'react'
 import { memo, useEffect, useMemo, useRef, useState } from 'react'
 import {
@@ -498,7 +497,7 @@ export const AssetCard = memo(function AssetCard({
   )
 
   if (layout === 'block') {
-    // Faísca: o bloco grande (miniatura e nome num botão só) e o "⋯" com as três ações.
+    // Faísca: o bloco grande (miniatura e nome num botão só) e as três ações à vista embaixo.
     return (
       <div ref={rootRef} className={`sz-tool-block ${justCreated ? 'pin-card-pop' : ''}`}>
         <button
@@ -516,32 +515,11 @@ export const AssetCard = memo(function AssetCard({
             {asset.name}
           </span>
         </button>
-        <CreatorGalleryItemMenu
-          name={asset.name}
-          disabled={selectable}
-          actions={[
-            {
-              id: 'rename',
-              label: COPY.gallery.rename,
-              icon: <Pencil aria-hidden="true" />,
-              onSelect: () => onRename(asset.id),
-            },
-            {
-              id: 'duplicate',
-              label: COPY.gallery.duplicate,
-              icon: <Copy aria-hidden="true" />,
-              disabled: duplicating,
-              onSelect: () => void handleDuplicate(),
-            },
-            {
-              id: 'remove',
-              label: COPY.gallery.remove,
-              icon: <Trash2 aria-hidden="true" />,
-              danger: true,
-              onSelect: () => onRemove(asset.id),
-            },
-          ]}
-        />
+        {/* As três ações à vista, como no cartão de sempre: um menu "⋮"/"⋯" no cartão foi
+            rejeitado pela dona (ver o topo do arquivo). */}
+        <div className="sz-tool-block__actions flex flex-wrap justify-center gap-2">
+          {actionButtons}
+        </div>
       </div>
     )
   }

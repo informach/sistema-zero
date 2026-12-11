@@ -8,7 +8,17 @@ for (const band of AGE_BANDS) {
     const errors: string[] = []
     page.on('pageerror', (cause) => errors.push(cause.message))
     await page.goto(`/?faixa=${band}`)
-    await page.getByRole('button', { name: '+ Novo projeto', exact: true }).click()
+    // Nas faixas da proposta visual a galeria tem o botão grande da faixa no lugar do
+    // "+ Novo projeto" do cabeçalho (`CREATOR_GALLERY_BAND_COPY` do ui).
+    const novo =
+      band === 'faisca'
+        ? 'Criar um jogo'
+        : band === 'explorador'
+          ? 'Novo jogo'
+          : band === 'construtor'
+            ? 'Novo projeto'
+            : '+ Novo projeto'
+    await page.getByRole('button', { name: novo, exact: true }).click()
     await page.getByRole('dialog').getByRole('textbox').fill('minha-ideia')
     await page.getByRole('button', { name: 'Criar e abrir', exact: true }).click()
     await page.locator('.blocklySvg').first().waitFor()

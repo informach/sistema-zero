@@ -186,7 +186,6 @@ export default async function ComunidadePage() {
   return (
     <>
       <KidsBand tone="creme">
-        {jeitoDeProjeto(bandVisual(band)) ? <ComunidadeAbas atual="/comunidade" /> : null}
         <KidsPageHeader
           eyebrow="Criar fica melhor em companhia"
           eyebrowIcon={Users}
