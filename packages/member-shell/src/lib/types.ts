@@ -1172,6 +1172,8 @@ export interface GamificationMeView {
     onVacation?: boolean
     /** Fim das férias quando `onVacation` (data civil SP). */
     vacationUntil?: string | null
+    /** Segunda a domingo da semana atual: `true` onde houve atividade com XP (Kids). */
+    weekDays?: boolean[]
   }
   /** Catálogo COMPLETO na ordem do members — bloqueada tem `unlockedAt: null`. */
   badges: { slug: string; unlockedAt: string | null }[]

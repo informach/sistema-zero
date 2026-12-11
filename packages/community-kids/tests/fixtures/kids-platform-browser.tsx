@@ -4,6 +4,7 @@ import { PathnameContext } from 'next/dist/shared/lib/hooks-client-context.share
 import { createRoot } from 'react-dom/client'
 import { AppSidebar } from '../../src/components/kids/app-sidebar'
 import { TrackExplorer } from '../../src/components/kids/band-tracks/track-explorer'
+import { ExploradorHome } from '../../src/components/kids/explorador/explorador-home'
 import { ChameUmAdulto } from '../../src/components/kids/faisca/chame-um-adulto'
 import {
   FaiscaAulaConcluida,
@@ -160,6 +161,68 @@ function Fixture() {
                     <TrackExplorer track={learningTrack()} viewerId={viewerId} band={band} />
                   ) : location.pathname === '/perfil' ? (
                     <PlatformPreferences />
+                  ) : band === 'explorador' ? (
+                    <ExploradorHome
+                      greetName="Lia"
+                      pintaAvailable
+                      model={model}
+                      creations={sources.creations.flatMap((read) => read.items)}
+                      partes={
+                        state === 'resume'
+                          ? []
+                          : [
+                              { titulo: 'Veja', estado: 'feito' },
+                              { titulo: 'Mude', estado: 'agora' },
+                              { titulo: 'Teste', estado: 'depois' },
+                              { titulo: 'Conte', estado: 'depois' },
+                            ]
+                      }
+                      numeros={{
+                        dias: 4,
+                        semana: [true, true, true, true, false, false, false],
+                        hoje: 3,
+                        moedas: 120,
+                        xp: 340,
+                        mostrarDias: true,
+                      }}
+                      missoes={[
+                        {
+                          slug: 'aula',
+                          cadence: 'daily',
+                          goalType: 'lesson_complete',
+                          target: 1,
+                          progress: 1,
+                          completed: true,
+                          claimed: false,
+                          rewardXp: 10,
+                          rewardCoins: 5,
+                          periodKey: 'd',
+                        },
+                        {
+                          slug: 'quiz',
+                          cadence: 'daily',
+                          goalType: 'quiz_passed',
+                          target: 2,
+                          progress: 1,
+                          completed: false,
+                          claimed: false,
+                          rewardXp: 10,
+                          rewardCoins: 5,
+                          periodKey: 'd',
+                        },
+                      ]}
+                      liga={{
+                        tier: 'bronze',
+                        weekKey: 'w:2026-12-07',
+                        promotionCount: 7,
+                        relegationCount: 0,
+                        entries: [],
+                        myPosition: 5,
+                      }}
+                      rankingShown
+                      viewerId={viewerId}
+                      priorBlocks={undefined}
+                    />
                   ) : band === 'faisca' ? (
                     <FaiscaHome
                       greetName="Lia"

@@ -41,12 +41,21 @@ const creationPage = z.object({
         name: z.string(),
         itemUpdatedAt: z.string(),
         deletedAt: z.string().nullable().optional(),
+        /** A miniatura guardada com a criação (data URL pequena), quando há. */
+        thumb: z.string().nullable().optional(),
       }),
       z.object({ itemId: z.string(), deletedAt: z.string() }),
     ]),
   ),
   nextCursor: z.string().nullable().optional(),
 })
+/** Só a miniatura que o members guardaria: imagem em data URL, até 20 mil caracteres. */
+export function creationThumb(thumb: string | null | undefined): string | null {
+  return typeof thumb === 'string' && thumb.startsWith('data:image/') && thumb.length <= 20_000
+    ? thumb
+    : null
+}
+
 const CLOUD = [
   { id: 'estudio-completo', tool: 'studio', parameter: 'projeto' },
   { id: 'pinta', tool: 'pinta', parameter: 'desenho' },
@@ -79,7 +88,7 @@ async function cloudRead(
               ? `${TOOL_SIGNATURE[space.id].href}?${space.parameter}=${encodeURIComponent(item.itemId)}`
               : '/criar#acervo',
             description: `Guardado em ${TOOL_SIGNATURE[space.id].nome}.`,
-            coverImageUrl: null,
+            coverImageUrl: creationThumb(item.thumb),
             updatedAt: item.itemUpdatedAt,
             tool: space.id,
           },

@@ -86,6 +86,28 @@ await runKidsComponentBrowser(
                 .getByRole('navigation', { name: 'Escolha o que fazer' })
                 .getByRole('link', { name: new RegExp(parte) })
                 .waitFor()
+          } else if (band === 'explorador') {
+            // O Explorador tem o Início próprio (proposta visual de 11/12/2026): retomada, coluna do dia.
+            await main.getByRole('heading', { name: 'Oi, Lia!', exact: true }).waitFor()
+            if (state === 'start') {
+              await main.getByRole('heading', { name: starts[index], exact: true }).waitFor()
+              await main.getByRole('navigation', { name: 'Escolha como começar' }).waitFor()
+              await main.getByRole('button', { name: 'Já montei', exact: true }).waitFor()
+            }
+            if (state === 'resume') {
+              assert.equal(
+                await main
+                  .getByRole('link', { name: 'Continuar', exact: true })
+                  .getAttribute('href'),
+                '/pinta?desenho=existente',
+              )
+              await main.getByRole('complementary', { name: 'Seu dia' }).waitFor()
+              await main.getByText('Você está em 5º').waitFor()
+            }
+            if (state === 'unavailable') {
+              await main.getByRole('status').filter({ hasText: 'não carregaram' }).waitFor()
+              await main.getByRole('button', { name: 'Tentar de novo' }).waitFor()
+            }
           } else if (state === 'start') {
             await main.getByRole('heading', { name: starts[index], exact: true }).waitFor()
             assert.equal(
@@ -96,7 +118,7 @@ await runKidsComponentBrowser(
             )
             assert.equal(await main.getByText(/0%|crie seu avatar/i).count(), 0)
           }
-          if (band !== 'faisca' && state === 'resume') {
+          if (!['faisca', 'explorador'].includes(band) && state === 'resume') {
             assert.equal(
               await main.getByRole('link', { name: 'Continuar', exact: true }).getAttribute('href'),
               '/pinta?desenho=existente',
@@ -104,11 +126,11 @@ await runKidsComponentBrowser(
             await main.getByText('Relembrar por onde continuar').click()
             await main.getByText(/Reabra Meu desenho/).waitFor()
           }
-          if (band !== 'faisca' && state === 'review')
+          if (!['faisca', 'explorador'].includes(band) && state === 'review')
             await main
               .getByRole('heading', { name: 'O que você quer experimentar agora?' })
               .waitFor()
-          if (band !== 'faisca' && state === 'unavailable') {
+          if (!['faisca', 'explorador'].includes(band) && state === 'unavailable') {
             await main
               .getByRole('status')
               .filter({ hasText: 'Não conseguimos consultar' })

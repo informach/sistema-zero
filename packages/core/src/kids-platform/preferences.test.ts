@@ -32,4 +32,13 @@ describe('preferências independentes da plataforma', () => {
       expect(KidsPlatformPreferencePatchSchema.safeParse(value).success).toBe(false)
     expect(KidsPlatformPreferencePatchSchema.parse({ platform: null })).toEqual({ platform: null })
   })
+  test('guarda a resposta "já montou blocos?" e só aceita sim ou não', () => {
+    expect(
+      KidsPlatformPreferencePatchSchema.parse({ platform: { version: 1, priorBlocks: true } }),
+    ).toEqual({ platform: { version: 1, priorBlocks: true } })
+    expect(
+      KidsPlatformPreferencePatchSchema.safeParse({ platform: { version: 1, priorBlocks: 'sim' } })
+        .success,
+    ).toBe(false)
+  })
 })
