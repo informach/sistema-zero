@@ -3192,3 +3192,25 @@ biblioteca, com a mesma semântica para todos os status. Completar os conceitos 
 vínculo léxico e os casos exigidos pelo inventário, migrar critérios com backup/CAS,
 qualificar latência integral e reconciliar a staging final. Este lote não liga o
 namespace por fallback, não integra o motor parcial e não altera catálogo/progresso.
+
+#### Ponte de seleção verificada — desenho do incremento
+
+Estender o pedido canônico único com alvos internos projectValue/projectSpritePosition
+e chamadas projectFunctionReturns. Um construtor host exige o mapa completo dos
+objetivos não console e confere tipo, ID e argumentos; seleção ausente/incoerente
+falha, sem tentar o nome antigo. O plano privado de critérios/valores esperados
+permanece o mesmo. Os seletores literais continuam representando contratos públicos
+explícitos, dentro do mesmo executor; não criar outro grader ou outro formato de aluno.
+
+Cada execução resolvida devolve as observações brutas autenticadas por endereço,
+instâncias e frame, junto ao relatório de encerramento. Uma normalização compartilhada
+produz o formato canônico de comportamento/função; o receptor refaz e compara essa
+normalização, recusa prova faltante/trocada e confere hashes dos módulos contra o
+snapshot exato antes da execução. IDs de instância devem ser coerentes dentro do
+cenário. Resposta malformada/erro de identidade é técnico; exceção do programa ou
+tempo esgotado do código continua falha do programa, com encerramento comprovado.
+
+Qualificar contratos, controles negativos e a imagem real, incluindo nomes trocados,
+resposta errada, função ausente, módulo já carregado, posição aplicada e falha do
+programa. Regenerar contratos/perfil somente no GitHub. Não ligar ainda a composição
+de destinos ou migrar critérios antes desse aceite; nenhum deploy deste incremento.

@@ -22,6 +22,11 @@ import {
 } from './python-inspection'
 import { StudioPythonMissionProbeSchema } from './python-mission-observation'
 import {
+  PythonMissionSelectionSchema,
+  verifyPythonMissionSelection,
+} from './python-mission-selection'
+import { StudioPythonModuleAddressSchema } from './python-module-probe'
+import {
   StudioPythonPlaytestRecipeSchema,
   StudioPythonPlaytestReportSchema,
   verifyStudioPythonPlaytestReport,
@@ -50,6 +55,12 @@ const identifierPath = z
 const target = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('value'), path: identifierPath }),
   z.strictObject({ kind: z.literal('console') }),
+  z.strictObject({ kind: z.literal('projectValue'), address: StudioPythonModuleAddressSchema }),
+  z.strictObject({
+    kind: z.literal('projectSpritePosition'),
+    address: StudioPythonModuleAddressSchema,
+    axis: z.enum(['x', 'y']),
+  }),
   z.strictObject({
     kind: z.literal('spritePosition'),
     path: identifierPath,
@@ -83,12 +94,13 @@ const behavior = z.strictObject({
 export const PythonProjectExecutionProbeSchema = z.discriminatedUnion('type', [
   behavior,
   StudioPythonMissionProbeSchema.options[2].extend({ stdin: input }),
+  StudioPythonMissionProbeSchema.options[4].extend({ stdin: input }),
 ])
 export type PythonProjectExecutionProbe = z.infer<typeof PythonProjectExecutionProbeSchema>
 export function pythonMissionProbeBudget(probe: PythonProjectExecutionProbe) {
   return (
     (probe.stdin?.length ?? 0) * 1000 +
-    (probe.type === 'functionReturns'
+    (probe.type === 'functionReturns' || probe.type === 'projectFunctionReturns'
       ? probe.args.length * 2000
       : (probe.observation?.idleMs ?? 0) +
         probe.steps.reduce(
@@ -115,11 +127,14 @@ export const PythonProjectExecutionRequestSchema = z
           probe.type === 'behavior' &&
           (pythonMissionProbeBudget(probe) >
             EXECUTION_LIMITS.maxTotalWaitMs + EXECUTION_LIMITS.maxIdleBaselineMs ||
-            (probe.target.kind === 'spritePosition' &&
+            ((probe.target.kind === 'spritePosition' ||
+              probe.target.kind === 'projectSpritePosition') &&
               (!probe.observation ||
                 probe.steps.length !== 1 ||
                 probe.steps[0]?.action !== 'press')) ||
-            (probe.observation && probe.target.kind !== 'spritePosition')),
+            (probe.observation &&
+              probe.target.kind !== 'spritePosition' &&
+              probe.target.kind !== 'projectSpritePosition')),
       )
     )
       context.addIssue({
@@ -152,6 +167,63 @@ export function pythonMissionRecipe(probe: PythonProjectExecutionProbe) {
     requireGraphics: false,
   })
 }
+const resolvedBindingSchema = z.strictObject({
+  id: z.string().regex(/^[A-Za-z0-9_-]{1,100}$/),
+  probe: z.discriminatedUnion('type', [
+    StudioPythonMissionProbeSchema.options[3],
+    StudioPythonMissionProbeSchema.options[4],
+    StudioPythonMissionProbeSchema.options[5],
+  ]),
+})
+/** Host-only selectors from the verified namespace; no expected values cross this boundary. */
+export function bindPythonMissionRequest(plan: PythonProjectExecutionPlan, raw: unknown) {
+  const bindings = z
+    .array(resolvedBindingSchema)
+    .max(EXECUTION_LIMITS.maxObjectives)
+    .parse(
+      copyStudioProjectJson(raw, {
+        nodes: 20_000,
+        depth: 64,
+        textChars: PYTHON_MISSION_LIMITS.requestBytes,
+      }),
+    )
+  const remaining = new Map(bindings.map((binding) => [binding.id, binding.probe]))
+  if (remaining.size !== bindings.length) throw new Error('Seleções Python duplicadas.')
+  const request = pythonMissionRequest(plan)
+  const probes = request.probes.map((probe) => {
+    if (probe.type === 'behavior' && probe.target.kind === 'console') return probe
+    const selected = remaining.get(probe.id)
+    if (!selected) throw new Error('Falta a seleção verificada do objetivo Python.')
+    remaining.delete(probe.id)
+    if (probe.type === 'functionReturns') {
+      if (
+        selected.type !== 'projectFunctionReturns' ||
+        selected.id !== probe.id ||
+        canonicalJson(selected.args) !== canonicalJson(probe.args)
+      )
+        throw new Error('A seleção alterou os casos da função Python.')
+      return { ...selected, ...(probe.stdin ? { stdin: probe.stdin } : {}) }
+    }
+    if (probe.type !== 'behavior') throw new Error('Tipo de seleção Python incoerente.')
+    if (probe.target.kind === 'value' && selected.type === 'projectValue')
+      return { ...probe, target: { kind: 'projectValue' as const, address: selected.address } }
+    if (probe.target.kind === 'spritePosition' && selected.type === 'projectSprite')
+      return {
+        ...probe,
+        target: {
+          kind: 'projectSpritePosition' as const,
+          address: selected.address,
+          axis: probe.target.axis,
+        },
+      }
+    throw new Error('A seleção não corresponde ao alvo do objetivo Python.')
+  })
+  if (remaining.size) throw new Error('Seleção de um objetivo Python não solicitado.')
+  return PythonProjectExecutionRequestSchema.parse({ ...request, probes })
+}
+export function pythonMissionCanonicalType(probe: PythonProjectExecutionProbe) {
+  return probe.type === 'projectFunctionReturns' ? 'functionReturns' : probe.type
+}
 /** A concept-only objective still needs an actual responsive, error-free program. */
 export function pythonProjectStructureRecipe() {
   return StudioPythonPlaytestRecipeSchema.parse({
@@ -169,7 +241,11 @@ export const PythonMissionExecutionArtifactsSchema = z.strictObject({
   mission: PythonProjectExecutionReportSchema,
   executions: z
     .array(
-      z.strictObject({ id: z.string().min(1).max(100), report: StudioPythonPlaytestReportSchema }),
+      z.strictObject({
+        id: z.string().min(1).max(100),
+        report: StudioPythonPlaytestReportSchema,
+        selection: PythonMissionSelectionSchema.optional(),
+      }),
     )
     .min(1)
     .max(EXECUTION_LIMITS.maxObjectives),
@@ -182,7 +258,11 @@ export const PythonMissionValidationReportSchema = z.strictObject({
   mission: PythonProjectExecutionReportSchema.optional(),
   executions: z
     .array(
-      z.strictObject({ id: z.string().min(1).max(100), report: StudioPythonPlaytestReportSchema }),
+      z.strictObject({
+        id: z.string().min(1).max(100),
+        report: StudioPythonPlaytestReportSchema,
+        selection: PythonMissionSelectionSchema.optional(),
+      }),
     )
     .min(1)
     .max(EXECUTION_LIMITS.maxObjectives)
@@ -205,6 +285,26 @@ export async function verifyPythonMissionRequest(raw: unknown, snapshotInput: un
     request.identity.runtimeManifestSha256 !== snapshot.configuration.runtime.manifestSha256
   )
     throw new Error('As sondas não pertencem à revisão Python solicitada.')
+  for (const probe of request.probes) {
+    const address =
+      probe.type === 'projectFunctionReturns'
+        ? probe.address
+        : probe.type === 'behavior' &&
+            (probe.target.kind === 'projectValue' || probe.target.kind === 'projectSpritePosition')
+          ? probe.target.address
+          : undefined
+    for (const module of address?.modules ?? []) {
+      const file = snapshot.files.find(
+        (file) => file.path === module.file && file.kind === 'source',
+      )
+      if (
+        !file ||
+        file.sha256 !== module.sha256 ||
+        (module.name === '__main__' && module.file !== snapshot.configuration.python.entrypoint)
+      )
+        throw new Error('A seleção Python não pertence aos módulos da revisão solicitada.')
+    }
+  }
   return request
 }
 
@@ -242,7 +342,7 @@ export async function verifyPythonMissionValidationReport(
       if (
         execution?.id !== probe.id ||
         observation?.id !== probe.id ||
-        observation.type !== probe.type
+        observation.type !== pythonMissionCanonicalType(probe)
       )
         throw new Error('A execução omitiu ou trocou uma sonda Python.')
       await verifyStudioPythonPlaytestReport(execution.report, snapshot, pythonMissionRecipe(probe))
@@ -250,6 +350,7 @@ export async function verifyPythonMissionValidationReport(
         throw new Error('A execução Python não confirmou o encerramento.')
       if (canonicalJson(observation.errors ?? []) !== canonicalJson(execution.report.errors))
         throw new Error('A observação não preservou os erros da execução Python.')
+      verifyPythonMissionSelection(probe, execution.selection, observation, execution.report)
     }
     if (
       (report.status === 'passed') !==

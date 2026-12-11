@@ -8,9 +8,12 @@ import {
 } from '@sistemazero/core/learning'
 import { studioPythonExecutionRevision } from '@sistemazero/core/studio/python-execution-content'
 import {
+  bindPythonMissionRequest,
   pythonMissionRecipe,
   pythonMissionRequest,
+  verifyPythonMissionRequest,
 } from '@sistemazero/core/studio/python-mission-execution'
+import { verifyPythonMissionSelection } from '@sistemazero/core/studio/python-mission-selection'
 import { verifyStudioPythonPlaytestReport } from '@sistemazero/core/studio/python-playtest'
 import { studioPythonLogicalFiles } from '@sistemazero/core/studio/python-runtime-distribution'
 import { pythonFrameContentSecurityPolicy } from '@sistemazero/core/studio/python-runtime-policy'
@@ -118,6 +121,7 @@ const cases: {
   extension?: string
   asset?: boolean
   extraFiles?: Record<string, string>
+  resolved?: { name: string; module?: string; file?: string }
 }[] = [
   {
     name: 'function-input',
@@ -344,6 +348,128 @@ const cases: {
     asset: true,
   })),
 ]
+// The same canonical runner/judge must accept renamed selectors and still reject wrong logic.
+for (const correct of [true, false]) {
+  cases.push({
+    name: `resolved-value-${correct}`,
+    source: `minhas_moedas = ${correct ? 10 : 9}\n`,
+    objective: {
+      id: 'value',
+      rule: {
+        type: 'behavior',
+        steps: [],
+        expect: {
+          target: { kind: 'value', path: 'pontos_professor' },
+          compare: 'equals',
+          value: 10,
+        },
+      },
+    },
+    expected: correct,
+    resolved: { name: 'minhas_moedas' },
+  })
+  cases.push({
+    name: `resolved-function-${correct}`,
+    source: `def minha_conta(n):\n    return n ${correct ? '*' : '+'} 2\n`,
+    objective: {
+      id: 'function',
+      rule: {
+        type: 'functionReturns',
+        name: 'funcao_professor',
+        cases: [
+          { args: [3], expected: 6 },
+          { args: [-2], expected: -4 },
+        ],
+      },
+    },
+    expected: correct,
+    resolved: { name: 'minha_conta' },
+  })
+}
+cases.push(
+  {
+    name: 'resolved-function-missing',
+    source: 'minha_conta = 7\n',
+    objective: {
+      id: 'function',
+      rule: {
+        type: 'functionReturns',
+        name: 'funcao_professor',
+        cases: [{ args: [3], expected: 6 }],
+      },
+    },
+    expected: false,
+    resolved: { name: 'minha_conta' },
+  },
+  {
+    name: 'resolved-loaded-module',
+    source: 'import meus_calculos as jogo\n',
+    extraFiles: {
+      'meus_calculos.py':
+        'print("modulo carregado uma vez")\ndef minha_conta(n):\n    return n * 2\n',
+    },
+    objective: {
+      id: 'function',
+      rule: {
+        type: 'functionReturns',
+        name: 'funcao_professor',
+        module: 'professor.py',
+        cases: [
+          { args: [3], expected: 6 },
+          { args: [5], expected: 10 },
+        ],
+      },
+    },
+    expected: true,
+    resolved: { name: 'minha_conta', module: 'meus_calculos', file: 'meus_calculos.py' },
+  },
+  {
+    name: 'resolved-program-error',
+    source: 'raise ValueError("erro real do programa")\n',
+    objective: {
+      id: 'value',
+      rule: {
+        type: 'behavior',
+        steps: [],
+        expect: {
+          target: { kind: 'value', path: 'pontos_professor' },
+          compare: 'equals',
+          value: 10,
+        },
+      },
+    },
+    expected: false,
+    resolved: { name: 'minhas_moedas' },
+  },
+  {
+    name: 'resolved-unresponsive',
+    source: 'while True:\n    pass\n',
+    objective: {
+      id: 'value',
+      rule: {
+        type: 'behavior',
+        steps: [],
+        expect: {
+          target: { kind: 'value', path: 'pontos_professor' },
+          compare: 'equals',
+          value: 10,
+        },
+      },
+    },
+    expected: false,
+    resolved: { name: 'minhas_moedas' },
+  },
+)
+for (const original of cases.filter((item) =>
+  ['turtle-3', 'turtle--3', 'turtle-autonomous', 'pgzero--3', 'pgzero-3'].includes(item.name),
+)) {
+  cases.push({
+    ...original,
+    name: `resolved-${original.name}`,
+    source: original.source.replaceAll('heroi', 'meu_personagem'),
+    resolved: { name: 'meu_personagem' },
+  })
+}
 const selected = process.argv.find((arg) => arg.startsWith('--case='))?.slice(7)
 const group = process.argv.find((arg) => arg.startsWith('--group='))?.slice(8)
 assert.ok(!(selected && group), 'Select one case or one group')
@@ -426,7 +552,37 @@ for (const item of cases.filter(
     },
     [item.objective],
   )
-  const mission = pythonMissionRequest(plan)
+  const moduleFile = item.resolved?.file ?? 'main.py'
+  const selectedFile = projectFiles.find((file) => file.path === moduleFile)
+  assert.ok(selectedFile)
+  const address = {
+    path: [item.resolved?.name ?? 'unused'],
+    modules: [
+      { name: item.resolved?.module ?? '__main__', file: moduleFile, sha256: selectedFile.sha256 },
+    ],
+  }
+  const rule = item.objective.rule
+  const mission = item.resolved
+    ? bindPythonMissionRequest(plan, [
+        {
+          id: item.objective.id,
+          probe:
+            rule.type === 'functionReturns'
+              ? {
+                  type: 'projectFunctionReturns',
+                  id: item.objective.id,
+                  address,
+                  args: rule.cases.map((entry) => entry.args),
+                }
+              : {
+                  type:
+                    rule.expect.target.kind === 'spritePosition' ? 'projectSprite' : 'projectValue',
+                  address,
+                },
+        },
+      ])
+    : pythonMissionRequest(plan)
+  await verifyPythonMissionRequest(mission, snapshot)
   await writeFile(path.join(directory, 'project/main.py'), bytes)
   await writeFile(
     path.join(directory, 'python-mission-options.json'),
@@ -510,9 +666,34 @@ for (const item of cases.filter(
       pythonMissionRecipe(mission.probes[0]!),
     )
     assert.equal(report.stopped, true)
+    verifyPythonMissionSelection(
+      mission.probes[0]!,
+      raw.executions[0].selection,
+      raw.mission.observations[0],
+      report,
+    )
+    if (item.name === 'resolved-loaded-module')
+      assert.equal(report.stdout.trim(), 'modulo carregado uma vez')
     await writeFile(
       path.join(directory, 'judge.json'),
       JSON.stringify({ expected: item.expected, results }),
+    )
+    await writeFile(
+      path.join(directory, 'receipt.json'),
+      JSON.stringify({
+        version: 1,
+        name: item.name,
+        image,
+        sdk: build.hash,
+        projectId: snapshot.projectId,
+        revision: snapshot.revision,
+        runId: report.runId,
+        expected: item.expected,
+        passed: results[0]?.passed,
+        stopped: report.stopped,
+        selected: Boolean(item.resolved),
+        proof: Boolean(raw.executions[0].selection),
+      }),
     )
     console.log(
       JSON.stringify({ name: item.name, expected: item.expected, results, evidence: directory }),

@@ -108,9 +108,19 @@ jobs:
             .cache/studio-python-l0/namespace-probes-docker/**/result.json
             .cache/studio-python-l0/sdk-curation-docker/**/process.json
             .cache/studio-python-l0/sdk-curation-docker/**/result.json
+            .cache/studio-python-runtime/mission-docker/**/process.json
+            .cache/studio-python-runtime/mission-docker/**/python-mission-phase.json
+            .cache/studio-python-runtime/mission-docker/**/python-mission-result.json
           include-hidden-files: true
           if-no-files-found: ignore
           retention-days: 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mission-selection-receipts-${{ github.sha }}
+          path: .cache/studio-python-runtime/mission-docker/**/receipt.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
       - uses: actions/upload-artifact@v4
         with:
           name: namespace-probes-receipts-${{ github.sha }}
