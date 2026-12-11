@@ -481,3 +481,35 @@ as tentativas efetivamente gravadas. Seleção seguinte é fresca, limitada e ex
 candidatos disputados. GREEN isolado e cadeia em48747391305/622391; transplante
 independente para a árvore geral em qualificação, sem publicar F08/F17 ou migrations.
 Detalhes: docs/qa/familia-agendamento-concorrente-20261211.md.
+
+### F47 — renovação familiar restrita ao comprador (em implementação isolada)
+
+A proposta, capítulo7, permite que ambos os adultos financeiros administrem a renovação,
+sem expor cartão/dados fiscais do titular. A rota existente só atende o comprador por e-mail.
+Correção na branch qa/familia-renovacao-20261211: contratos separados, fatos em lote e executor
+reutilizando o Payments; três tipos completos, SQL e HTTP passaram em48754005444/c0231057d9.
+Intenção durável e autoridade financeira em implementação; não publicadas, sem migration
+aplicada. Plano: docs/superpowers/plans/2026-12-11-gestao-renovacao-familiar.md nessa branch.
+
+### F48 — filtro de avisos anuais exigia Jornada (qualificado focalmente)
+
+SQL exigia journey/kids e omitia a base digital_catalog/family reconhecida pelo Core.
+RED48754648312/a207b8; GREEN48755258398/f57f4e com20 casos e98 asserções no PostgreSQL real.
+Predicado compartilhado aplicado antes do limite, preservando as bases históricas e recusando
+biblioteca avulsa/sem capacidade. Seleção, lease, rechecagem e recibo conferidos; snapshot
+intacto, sem reintroduzir Jornada. Sem migrations. Recibo: docs/qa/familia-avisos-anuais-catalogo-20261211.md.
+
+### Conferência operacional após72f13
+
+CI oficial48734254266 e deploy concluídos. Consulta atual do Railway:27 serviços SUCCESS,
+nenhuma alteração pendente. Auth, Members, Família, Kids, Admin e Escola em72f13; Gateway
+conservoueb1a porque os fontes Gateway/Core não mudaram nesse intervalo. PID1 conferido e
+desligamento natural do Members anterior observado comSIGTERM/app.stopped, sem código de
+saída inventado. Salvamento e reabertura real do QA no Kids foram reconferidos após a publicação;
+protocolo e limites em docs/qa/familia-studio-ticket-20261210.md.
+
+Nova sondagem pública sem login:Gateway/health e páginas de login Família/Kids/Escola tiveram
+200 nas três amostras de cada destino; interfaces retornam private/no-store. Primeiras amostras
+levaram3,3–5,6s e posteriores264–539ms; conservar os dados frios, sem atribuir causalidade ou p95.
+Recibo local:public-health-after-72f13.json. Usuário autorizou continuar sem login: fluxos próprios
+da Família e nova inspeção DNS/TLS no painel Cloudflare permanecem sem essa prova atual.
