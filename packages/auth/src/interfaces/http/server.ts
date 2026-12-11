@@ -221,9 +221,10 @@ export interface HttpDeps {
   consents?: ConsentService
   /** Cadastro privado canônico do perfil pelo responsável (P1-02/A7); exige `familyManagement`. */
   parentProfileDetails?: Parameters<typeof parentProfileDetailsRoutes>[0]['details']
-  /** Exclusão definitiva do perfil da criança (proposta Família, 06/12/2026). */
+  /** Exclusão definitiva parental e própria, disponíveis com o mesmo worker completo. */
   learnerRemoval?: Parameters<typeof learnerRemovalRoutes>[0]['removal'] &
-    Parameters<typeof learnerRemovalPurposeRoutes>[0]['removal']
+    Parameters<typeof learnerRemovalPurposeRoutes>[0]['removal'] &
+    Parameters<typeof familyContinuityRemovalRoutes>[0]['removal']
   /** Lote M do Sistema Zero Escola: a junção do perfil da escola no da família. */
   profileMerges?: Parameters<typeof profileMergeRoutes>[0]['merges']
   parentAgeDeclarations?: Parameters<typeof parentAgeDeclarationRoutes>[0]['declarations']
