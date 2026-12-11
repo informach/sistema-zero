@@ -434,6 +434,32 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect(await continuity.runCycle()).toBe(0)
     })
 
+    test('leitura não libera a nova base por alocação legada sem metadados nem fatos Auth atuais', async () => {
+      const fixture = await seed(),
+        current = admission(fixture),
+        profileId = randomUUID(),
+        allocationId = randomUUID()
+      await current.service.allocate({
+        operationId: randomUUID(),
+        allocationId,
+        source: fixture.source,
+        profileId,
+      })
+      // Estado possível no rollout: a vaga anterior não traz o marco e a versão de idade.
+      await db()
+        .update(profileAllocations)
+        .set({ familyDependentUntil: null, familyDependencyAgeVersion: null })
+        .where(eq(profileAllocations.id, allocationId))
+      const selection = {
+        profileId,
+        resource: { kind: 'course', courseId: randomUUID() },
+        action: 'start',
+      } satisfies Parameters<typeof licenseCoverage>[0]
+      const coverage = licenseCoverage(selection, await fixture.rights.evidence(selection), clock())
+      expect(coverage.state).toBe('unavailable')
+      expect((await allocation(allocationId))?.state).toBe('active')
+    })
+
     test('sem prova Auth a nova vaga não é criada e não deixa recibo parcial', async () => {
       const { rights, source } = await seed()
       const command = {
