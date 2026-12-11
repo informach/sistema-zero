@@ -264,12 +264,19 @@ function ObjectivesCard({
       )
       player.onProjectCheckResult?.({
         passed: required.length === 0 || result.passed,
-        objectives: objectives.map((objective) => ({
-          label: objective.label,
-          hint: objective.hint ?? null,
-          optional: Boolean(objective.optional),
-          passed: Boolean(result.results.find((r) => r.id === objective.id)?.passed),
-        })),
+        objectives: objectives.map((objective) => {
+          const item = result.results.find((r) => r.id === objective.id)
+          return {
+            label: objective.label,
+            hint: objective.hint ?? null,
+            optional: Boolean(objective.optional),
+            passed: Boolean(item?.passed),
+            // O que o jogo mostrou (coluna "Aconteceu" do Construtor), quando a verificação leu.
+            ...(typeof item?.observado === 'string' && item.observado
+              ? { observado: item.observado }
+              : {}),
+          }
+        }),
       })
       const ganho = result.gamification?.xpAwarded ?? 0
       setXp(ganho > 0 ? ganho : null)
