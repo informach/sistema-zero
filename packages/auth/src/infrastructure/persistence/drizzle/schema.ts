@@ -19,6 +19,10 @@ import {
   PROFILE_GUARDIAN_PERMISSIONS,
   type ProfileGuardianPermission,
 } from '@sistemazero/core/family-identity'
+import type {
+  GuardianReviewEffect,
+  GuardianReviewOperation,
+} from '@sistemazero/core/family-identity/guardian-review'
 import {
   ADULT_NICKNAME_MAX,
   ADULT_NICKNAME_MIN,
@@ -1393,6 +1397,155 @@ export const guardianChanges = auth.table(
           or (${t.state}='declined' and ${t.resultGuardianVersion} is null and ${t.respondedByUserId}=${t.targetUserId})
           or (${t.state}='withdrawn' and ${t.resultGuardianVersion} is null and ${t.respondedByUserId}=${t.requestedByUserId})))
     )`,
+    ),
+  ],
+)
+
+/** Caso próprio de disputa/recuperação. Revisão da equipe e aceite nunca são concordâncias parentais. */
+export const guardianReviewCases = auth.table(
+  'guardian_review_cases',
+  {
+    id: uuid('id').primaryKey(),
+    profileId: uuid('profile_id')
+      .notNull()
+      .references(() => profiles.id, { onDelete: 'restrict' }),
+    targetUserId: uuid('target_user_id').notNull(),
+    reason: text('reason', { enum: ['dispute', 'recovery'] }).notNull(),
+    operation: text('operation').$type<GuardianReviewOperation>().notNull(),
+    origin: text('origin', { enum: ['guardian_dispute', 'self_recovery', 'staff'] }).notNull(),
+    openedByUserId: uuid('opened_by_user_id').notNull(),
+    openedBySessionId: uuid('opened_by_session_id').notNull(),
+    requestHash: text('request_hash').notNull(),
+    subjectHash: text('subject_hash').notNull(),
+    targetGuardianVersion: integer('target_guardian_version'),
+    targetAuthorityRef: uuid('target_authority_ref'),
+    proposedPermissions: text('proposed_permissions')
+      .array()
+      .$type<ProfileGuardianPermission[]>()
+      .notNull(),
+    state: text('state', {
+      enum: ['pending_review', 'awaiting_acceptance', 'approved', 'declined'],
+    }).notNull(),
+    version: integer('version').notNull().default(1),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    completedAt: timestamp('completed_at', { withTimezone: true }),
+    reviewedByUserId: uuid('reviewed_by_user_id'),
+    reviewedBySessionId: uuid('reviewed_by_session_id'),
+    reviewedAt: timestamp('reviewed_at', { withTimezone: true }),
+    inspectionHash: text('inspection_hash'),
+    reviewDecision: text('review_decision', { enum: ['approve', 'decline'] }),
+    reviewRequestId: uuid('review_request_id'),
+    reviewHash: text('review_hash'),
+    acceptedByUserId: uuid('accepted_by_user_id'),
+    acceptedBySessionId: uuid('accepted_by_session_id'),
+    acceptedAt: timestamp('accepted_at', { withTimezone: true }),
+    acceptanceRequestId: uuid('acceptance_request_id'),
+    acceptanceHash: text('acceptance_hash'),
+    resultAuthorityRef: uuid('result_authority_ref'),
+    resultGuardianVersion: integer('result_guardian_version'),
+    effects: jsonb('effects').$type<readonly GuardianReviewEffect[]>().notNull().default([]),
+  },
+  (t): PgTableExtraConfigValue[] => [
+    foreignKey({
+      name: 'guardian_review_cases_target_proof_fk',
+      columns: [t.targetAuthorityRef, t.profileId, t.targetUserId],
+      foreignColumns: [
+        guardianAuthorities.id,
+        guardianAuthorities.profileId,
+        guardianAuthorities.userId,
+      ],
+    }).onDelete('restrict'),
+    foreignKey({
+      name: 'guardian_review_cases_result_proof_fk',
+      columns: [t.resultAuthorityRef, t.profileId, t.targetUserId],
+      foreignColumns: [
+        guardianAuthorities.id,
+        guardianAuthorities.profileId,
+        guardianAuthorities.userId,
+      ],
+    }).onDelete('restrict'),
+    index('guardian_review_cases_queue_idx').on(t.state, t.id),
+    index('guardian_review_cases_profile_idx').on(t.profileId, t.id),
+    index('guardian_review_cases_target_idx').on(t.targetUserId, t.profileId, t.id),
+    index('guardian_review_cases_requester_idx').on(t.openedByUserId, t.profileId, t.id),
+    uniqueIndex('guardian_review_cases_review_nonce_uq')
+      .on(t.reviewedByUserId, t.reviewRequestId)
+      .where(sql`${t.reviewRequestId} is not null`),
+    uniqueIndex('guardian_review_cases_accept_nonce_uq')
+      .on(t.acceptedByUserId, t.acceptanceRequestId)
+      .where(sql`${t.acceptanceRequestId} is not null`),
+    check(
+      'guardian_review_cases_operation_ck',
+      sql`${t.operation} in ('end_guardianship','invalidate_authority','recognize_guardianship')`,
+    ),
+    check('guardian_review_cases_reason_ck', sql`${t.reason} in ('dispute','recovery')`),
+    check(
+      'guardian_review_cases_origin_ck',
+      sql`
+      (${t.origin}='staff' and ${t.openedByUserId}<>${t.targetUserId})
+      or (${t.origin}='guardian_dispute' and ${t.reason}='dispute' and ${t.operation}<>'recognize_guardianship' and ${t.openedByUserId}<>${t.targetUserId})
+      or (${t.origin}='self_recovery' and ${t.reason}='recovery' and ${t.operation}='recognize_guardianship' and ${t.openedByUserId}=${t.targetUserId} and ${t.targetGuardianVersion} is not null)
+    `,
+    ),
+    check(
+      'guardian_review_cases_state_ck',
+      sql`${t.state} in ('pending_review','awaiting_acceptance','approved','declined')`,
+    ),
+    check(
+      'guardian_review_cases_versions_ck',
+      sql`${t.version}>0 and
+      (${t.targetGuardianVersion} is null or ${t.targetGuardianVersion}>0) and
+      (${t.targetGuardianVersion} is null) = (${t.targetAuthorityRef} is null) and
+      (${t.operation}='recognize_guardianship' or ${t.targetGuardianVersion} is not null) and
+      (${t.resultGuardianVersion} is null or ${t.resultGuardianVersion}::bigint=coalesce(${t.targetGuardianVersion}::bigint,0)+1)`,
+    ),
+    check(
+      'guardian_review_cases_permissions_ck',
+      sql`
+      cardinality(${t.proposedPermissions}) between 0 and 4 and ${t.proposedPermissions}<@ ARRAY[${sqlList(PROFILE_GUARDIAN_PERMISSIONS)}]::text[] and
+      ((${t.operation}='recognize_guardianship' and cardinality(${t.proposedPermissions})>0)
+        or (${t.operation}<>'recognize_guardianship' and cardinality(${t.proposedPermissions})=0))`,
+    ),
+    check(
+      'guardian_review_cases_hashes_ck',
+      sql`
+      ${t.requestHash} ~ '^[0-9a-f]{64}$' and ${t.subjectHash} ~ '^[0-9a-f]{64}$' and
+      (${t.inspectionHash} is null or ${t.inspectionHash} ~ '^[0-9a-f]{64}$') and
+      (${t.reviewHash} is null or ${t.reviewHash} ~ '^[0-9a-f]{64}$') and
+      (${t.acceptanceHash} is null or ${t.acceptanceHash} ~ '^[0-9a-f]{64}$')`,
+    ),
+    check(
+      'guardian_review_cases_dates_ck',
+      sql`${t.expiresAt}>${t.createdAt} and ${t.expiresAt}<=${t.createdAt}+interval '7 days' and
+      (${t.reviewedAt} is null or (${t.reviewedAt}>=${t.createdAt} and ${t.reviewedAt}<${t.expiresAt})) and
+      (${t.completedAt} is null or (${t.completedAt}>=${t.reviewedAt} and ${t.completedAt}<${t.expiresAt}))`,
+    ),
+    check(
+      'guardian_review_cases_review_ck',
+      sql`
+      (${t.state}='pending_review' and ${t.reviewedByUserId} is null and ${t.reviewedBySessionId} is null and ${t.reviewedAt} is null and ${t.inspectionHash} is null and ${t.reviewDecision} is null and ${t.reviewRequestId} is null and ${t.reviewHash} is null)
+      or (${t.state}<>'pending_review' and ${t.reviewedByUserId} is not null and ${t.reviewedByUserId}<>${t.targetUserId} and ${t.reviewedBySessionId} is not null and ${t.reviewedAt} is not null and ${t.inspectionHash} is not null and ${t.reviewDecision} is not null and ${t.reviewRequestId} is not null and ${t.reviewHash} is not null and
+        ((${t.state}='declined' and ${t.reviewDecision}='decline') or (${t.state}<>'declined' and ${t.reviewDecision}='approve')))`,
+    ),
+    check(
+      'guardian_review_cases_acceptance_ck',
+      sql`
+      (${t.operation}='recognize_guardianship' and ${t.state}='approved' and ${t.acceptedByUserId}=${t.targetUserId} and ${t.acceptedByUserId} is not null and ${t.acceptedBySessionId} is not null and ${t.acceptedAt} is not null and ${t.acceptedAt}>=${t.reviewedAt} and ${t.acceptedAt}=${t.completedAt} and ${t.acceptanceRequestId} is not null and ${t.acceptanceHash} is not null)
+      or ((${t.operation}<>'recognize_guardianship' or ${t.state}<>'approved') and ${t.acceptedByUserId} is null and ${t.acceptedBySessionId} is null and ${t.acceptedAt} is null and ${t.acceptanceRequestId} is null and ${t.acceptanceHash} is null)`,
+    ),
+    check(
+      'guardian_review_cases_result_ck',
+      sql`
+      (${t.state}='approved' and ${t.completedAt} is not null and ${t.resultGuardianVersion} is not null and ${t.resultAuthorityRef} is not null and
+        ((${t.operation}='recognize_guardianship' and ${t.resultAuthorityRef} is distinct from ${t.targetAuthorityRef})
+          or (${t.operation}<>'recognize_guardianship' and ${t.resultAuthorityRef}=${t.targetAuthorityRef} and ${t.completedAt}=${t.reviewedAt})))
+      or (${t.state}='declined' and ${t.completedAt}=${t.reviewedAt} and ${t.completedAt} is not null and ${t.resultGuardianVersion} is null and ${t.resultAuthorityRef} is null)
+      or (${t.state} in ('pending_review','awaiting_acceptance') and ${t.completedAt} is null and ${t.resultGuardianVersion} is null and ${t.resultAuthorityRef} is null and (${t.state}<>'awaiting_acceptance' or ${t.operation}='recognize_guardianship'))`,
+    ),
+    check(
+      'guardian_review_cases_effects_ck',
+      sql`jsonb_typeof(${t.effects})='array' and jsonb_array_length(${t.effects})<=100 and (${t.state}='approved' or ${t.effects}='[]'::jsonb)`,
     ),
   ],
 )

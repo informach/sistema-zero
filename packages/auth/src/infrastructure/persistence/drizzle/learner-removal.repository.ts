@@ -63,6 +63,7 @@ import {
   guardianChanges,
   guardianCreationDeclarations,
   guardianInvitations,
+  guardianReviewCases,
   institutionAccessTickets,
   institutionBadges,
   institutionLearnerProfiles,
@@ -955,6 +956,7 @@ export class DrizzleLearnerRemovalRepository {
       )
       await plain(sql`delete from auth.profile_admissions where profile_id=${profileId}::uuid`)
       await chain('auth.profile_admission_attempts', 'predecessor_id')
+      await plain(sql`delete from ${guardianReviewCases} where profile_id=${profileId}::uuid`)
       await plain(sql`delete from ${guardianChanges} where profile_id=${profileId}::uuid`)
       await plain(sql`delete from ${profileGuardians} where profile_id=${profileId}::uuid`)
       await plain(sql`delete from ${guardianInvitations} where profile_id=${profileId}::uuid`)

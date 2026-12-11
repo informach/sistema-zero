@@ -63,8 +63,8 @@ O titular tem autonomia a partir dos18 anos conforme o plano de continuidade. A 
    O helper de revogação de estudo também recebe orçamento antes de cada SQL.
 5. Saída própria: um comando separado, com consentimento do próprio ator e outro
    responsável válido presente. Serializar saídas concorrentes para impedir
-   deixar a criança sem responsável. A posição técnica `principal` pode passar
-   ao remanescente; não muda pagador ou criador. Revisar todos os usos da função
+   deixar a criança sem responsável. Conservar a posição histórica de quem fica,
+   sem promover função, versão ou prova; não muda pagador ou criador. Revisar todos os usos da função
    de perfil para que ela não dê autoridade adicional: a autoridade vem das
    permissões e da prova. Não alterar `familyAccounts.principalUserId` como
    consequência de sair da guarda de uma criança.
@@ -99,3 +99,5 @@ O protocolo normal passou444 testes SQL e os cinco tipos em14a08/48718247682;2da
 10. Gerar a migration oficialmente; considerar exclusão do perfil e conservação mínima do recibo que sustenta a prova. Testar SQL real, negativas de caso/pessoa/versão/escopo, falta de aceite, conflito de interesse, papel e SID revogados, expiração, duas operações simultâneas, timeout/rollback e invalidação em cadeia. Qualificar tipos, interface, CI completo e staging antes de ativar. Não criar casos reais nem enviar mensagens reais para obter essas provas.
 
 O detalhamento acima é uma decisão de engenharia dentro da regra já confirmada para a equipe. Os contratos e a persistência deste caminho ainda não foram escritos; não atribuir a ele os testes do fluxo bilateral normal.
+
+Preparação seguinte, ainda isolada: contratos estritos de caso, revisão e aceite escritos; ledger aditivo `guardian_review_cases` gerado oficialmente na0065. As CHECKs e FKs separam pedido, revisão, espera de aceite e resultado; prova e pessoa são compostas com o perfil. O apagamento definitivo remove o caso antes das provas. A revogação de estudo individual compartilha agora uma seleção em lote de cinco consultas, com cerca e orçamento fornecidos pelo comando. Provas SQL preparadas para escopo, idempotência e rollback do lote e negativas do ledger; não rodadas localmente. Focais de contratos/serviço9 testes59 asserções aprovados e verificação oficial de migrations aprovada. Repositório, composição pública e telas excepcionais ainda não implementados; esses contratos e DDL não conferem autoridade de equipe nem ativam a entrega.

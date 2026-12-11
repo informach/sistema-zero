@@ -157,7 +157,10 @@ import { UserAggregate } from '../../src/domain/user/user.aggregate'
 import { Email } from '../../src/domain/value-objects/email'
 import { createAdultRemovalPeerHttpGateway } from '../../src/infrastructure/gateways/adult-removal-peer-http.gateway'
 import { DrizzleAccessIdentityRepository } from '../../src/infrastructure/persistence/drizzle/access-identity.repository'
-import { assertAccountNotDeleting } from '../../src/infrastructure/persistence/drizzle/account-deletion-state'
+import {
+  assertAccountNotDeleting,
+  lockAccountIdentities,
+} from '../../src/infrastructure/persistence/drizzle/account-deletion-state'
 import { DrizzleAdultAuthDetachmentRepository } from '../../src/infrastructure/persistence/drizzle/adult-auth-detachment.repository'
 import { DrizzleAdultRemovalCaseRepository } from '../../src/infrastructure/persistence/drizzle/adult-removal-case.repository'
 import { DrizzleAdultRemovalFinalizationRepository } from '../../src/infrastructure/persistence/drizzle/adult-removal-finalization.repository'
@@ -185,6 +188,7 @@ import {
   readGuardianAuthority,
 } from '../../src/infrastructure/persistence/drizzle/family.repository'
 import { DrizzleFamilyIdentityBackfillRepository } from '../../src/infrastructure/persistence/drizzle/family-identity-backfill.repository'
+import { revokeGuardiansStudyAccess } from '../../src/infrastructure/persistence/drizzle/family-study-revocation'
 import { guardianAuthorityDeadline } from '../../src/infrastructure/persistence/drizzle/guardian-authority-state'
 import { DrizzleGuardianAuthorizationRepository } from '../../src/infrastructure/persistence/drizzle/guardian-authorization.repository'
 import { DrizzleGuardianGovernanceRepository } from '../../src/infrastructure/persistence/drizzle/guardian-governance.repository'
@@ -230,6 +234,7 @@ import {
   guardianAuthorities,
   guardianChanges,
   guardianInvitations,
+  guardianReviewCases,
   impersonationTokens,
   institutionLinkSources,
   institutionLinks,
@@ -8706,9 +8711,239 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     }
   })
 
+  test('caso excepcional exige prova da mesma pessoa e separa preparação, revisão e aceite no SQL', async () => {
+    const f = await governanceFixture(),
+      staffId = await newUser(),
+      target = await governanceGuardian(f.profileId, f.recipientId),
+      other = await governanceGuardian(f.profileId, f.principalId)
+    const pending: typeof guardianReviewCases.$inferInsert = {
+      id: randomUUID(),
+      profileId: f.profileId,
+      targetUserId: f.recipientId,
+      reason: 'dispute',
+      operation: 'end_guardianship',
+      origin: 'guardian_dispute',
+      openedByUserId: f.principalId,
+      openedBySessionId: actor(f.principalId).sessionId,
+      requestHash: sha256Hex(randomUUID()),
+      subjectHash: sha256Hex(randomUUID()),
+      targetGuardianVersion: target.authorizationVersion,
+      targetAuthorityRef: target.authorityDecisionRef,
+      proposedPermissions: [],
+      state: 'pending_review',
+      createdAt: now,
+      expiresAt: new Date(now.getTime() + 7 * 86_400_000),
+    }
+    await current().db.insert(guardianReviewCases).values(pending)
+    const review = {
+      reviewedByUserId: staffId,
+      reviewedBySessionId: actor(staffId).sessionId,
+      reviewedAt: now,
+      inspectionHash: sha256Hex(randomUUID()),
+      reviewRequestId: randomUUID(),
+      reviewHash: sha256Hex(randomUUID()),
+      reviewDecision: 'decline' as const,
+    }
+    const invalid: Partial<typeof guardianReviewCases.$inferInsert>[] = [
+      {
+        state: 'approved',
+        completedAt: now,
+        resultGuardianVersion: 2,
+        resultAuthorityRef: target.authorityDecisionRef,
+      },
+      { state: 'declined', ...review, reviewDecision: null, completedAt: now },
+      { state: 'declined', ...review, reviewedBySessionId: null, completedAt: now },
+      { state: 'declined', ...review, reviewedByUserId: f.recipientId, completedAt: now },
+      { state: 'awaiting_acceptance', ...review, reviewDecision: 'approve' },
+      { origin: 'self_recovery' },
+      { proposedPermissions: ['manage_consents'] },
+      { expiresAt: new Date(now.getTime() + 8 * 86_400_000) },
+      {
+        effects: [
+          {
+            userId: f.recipientId,
+            authorityRef: target.authorityDecisionRef,
+            guardianVersion: 2,
+            endedAt: now.toISOString(),
+          },
+        ],
+      },
+      {
+        state: 'approved',
+        ...review,
+        reviewDecision: 'approve',
+        operation: 'recognize_guardianship',
+        origin: 'staff',
+        openedByUserId: staffId,
+        proposedPermissions: ['read_progress'],
+        completedAt: now,
+        resultGuardianVersion: 2,
+        resultAuthorityRef: target.authorityDecisionRef,
+      },
+    ]
+    for (const change of invalid)
+      expect(
+        await databaseError(() =>
+          current()
+            .db.update(guardianReviewCases)
+            .set(change)
+            .where(eq(guardianReviewCases.id, pending.id)),
+        ),
+      ).toBe('23514')
+    expect(
+      await databaseError(() =>
+        current()
+          .db.update(guardianReviewCases)
+          .set({ targetAuthorityRef: other.authorityDecisionRef })
+          .where(eq(guardianReviewCases.id, pending.id)),
+      ),
+    ).toBe('23503')
+    const [unchanged] = await current()
+      .db.select()
+      .from(guardianReviewCases)
+      .where(eq(guardianReviewCases.id, pending.id))
+    expect(unchanged?.state).toBe('pending_review')
+    await current()
+      .db.update(guardianReviewCases)
+      .set({ ...review, state: 'declined', completedAt: now })
+      .where(eq(guardianReviewCases.id, pending.id))
+    expect((await governanceGuardian(f.profileId, f.recipientId)).state).toBe('active')
+    expect((await governanceGuardian(f.profileId, f.principalId)).state).toBe('active')
+  })
+
   function governanceService(db = current().db, clock: () => Date = () => now) {
     return new GuardianGovernanceService(new DrizzleGuardianGovernanceRepository(db, clock))
   }
+
+  test('revogação em lote encerra só os estudos selecionados e usa cinco SQL com sessão própria preservada', async () => {
+    const home = await household(),
+      second = await companion(home.profileId, ['organize_activities']),
+      untouched = await companion(home.profileId, ['organize_activities']),
+      siblingId = await legacyProfile(home.principalId)
+    await repository.preserveLegacyOwner(home.principalId, siblingId, now)
+    const opened = []
+    for (const [userId, profileId] of [
+      [home.principalId, home.profileId],
+      [second.userId, home.profileId],
+      [untouched.userId, home.profileId],
+      [home.principalId, siblingId],
+    ]) {
+      if (!userId || !profileId) throw new Error('Escopo de teste ausente.')
+      const study = await openStudySession(userId, profileId)
+      const codeId = randomUUID()
+      await current()
+        .db.insert(studyCodes)
+        .values({
+          id: codeId,
+          accountUserId: userId,
+          profileId,
+          label: 'Código sintético do lote',
+          durationDays: 7,
+          codeHash: sha256Hex(randomUUID()),
+          expiresAt: new Date(now.getTime() + 86_400_000),
+        })
+      opened.push({ ...study, userId, codeId })
+    }
+    const queries: string[] = [],
+      db = observedDatabase((query) => queries.push(query))
+    let budgets = 0
+    const run = (at: Date) =>
+      db.transaction(async (tx) => {
+        await lockAccountIdentities(tx, [second.userId, home.principalId], async () => {})
+        await tx
+          .select({ id: profiles.id })
+          .from(profiles)
+          .where(eq(profiles.id, home.profileId))
+          .for('update')
+        queries.length = 0
+        await revokeGuardiansStudyAccess(
+          tx,
+          [second.userId, home.principalId, second.userId],
+          home.profileId,
+          at,
+          async () => {
+            budgets += 1
+          },
+        )
+        expect(queries).toHaveLength(5)
+      })
+    await run(now)
+    await run(new Date(now.getTime() + 1000))
+    expect(budgets).toBe(10)
+    for (const [index, item] of opened.entries()) {
+      const revoked = index < 2
+      const [grant] = await current()
+        .db.select()
+        .from(studyGrants)
+        .where(eq(studyGrants.id, item.grant.id))
+      const [session] = await current()
+        .db.select()
+        .from(refreshTokenFamilies)
+        .where(eq(refreshTokenFamilies.id, item.claim.sessionId))
+      const [device] = await current()
+        .db.select()
+        .from(studyDevices)
+        .where(eq(studyDevices.id, item.grant.deviceId))
+      const [code] = await current()
+        .db.select()
+        .from(studyCodes)
+        .where(eq(studyCodes.id, item.codeId))
+      expect(grant?.revokedAt?.toISOString() ?? null).toBe(revoked ? now.toISOString() : null)
+      expect(session?.revokedAt?.toISOString() ?? null).toBe(revoked ? now.toISOString() : null)
+      expect(code?.revokedAt?.toISOString() ?? null).toBe(revoked ? now.toISOString() : null)
+      expect(device?.activeSessionId).toBe(revoked ? null : item.claim.sessionId)
+      expect(device?.activeGrantId).toBe(revoked ? null : item.grant.id)
+      expect((await governanceGuardian(home.profileId, item.userId)).state).toBe('active')
+      const [regular] = await current()
+        .db.select()
+        .from(refreshTokenFamilies)
+        .where(eq(refreshTokenFamilies.id, actor(item.userId).sessionId))
+      expect(regular?.revokedAt).toBeNull()
+    }
+  })
+
+  test('revogação em lote vazio não consulta SQL e falha intermediária desfaz todos os efeitos', async () => {
+    const home = await household(),
+      opened = await openStudySession(home.principalId, home.profileId)
+    let calls = 0
+    await current().db.transaction(async (tx) => {
+      await revokeGuardiansStudyAccess(tx, [], home.profileId, now, async () => {
+        calls += 1
+      })
+    })
+    expect(calls).toBe(0)
+    const failure = new Error('Janela sintética encerrada depois de revogar a sessão.')
+    const result = await rejectionOf(() =>
+      current().db.transaction(async (tx) => {
+        await lockAccountIdentities(tx, [home.principalId], async () => {})
+        await tx
+          .select({ id: profiles.id })
+          .from(profiles)
+          .where(eq(profiles.id, home.profileId))
+          .for('update')
+        await revokeGuardiansStudyAccess(tx, [home.principalId], home.profileId, now, async () => {
+          calls += 1
+          if (calls === 3) throw failure
+        })
+      }),
+    )
+    expect(result).toBe(failure)
+    const [session] = await current()
+      .db.select()
+      .from(refreshTokenFamilies)
+      .where(eq(refreshTokenFamilies.id, opened.claim.sessionId))
+    const [grant] = await current()
+      .db.select()
+      .from(studyGrants)
+      .where(eq(studyGrants.id, opened.grant.id))
+    const [device] = await current()
+      .db.select()
+      .from(studyDevices)
+      .where(eq(studyDevices.id, opened.grant.deviceId))
+    expect(session?.revokedAt).toBeNull()
+    expect(grant?.revokedAt).toBeNull()
+    expect(device?.activeSessionId).toBe(opened.claim.sessionId)
+  })
 
   /** Fixture explícita: cada pessoa de teste concorda na própria sessão regular real. */
   async function removeGuardianWithBothTestSessions(input: {
