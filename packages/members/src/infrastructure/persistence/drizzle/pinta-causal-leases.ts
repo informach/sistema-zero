@@ -66,6 +66,7 @@ export function clearPending() {
     pendingUnit: null,
     pendingBinding: null,
     pendingAttestation: null,
+    pendingPedagogicalContent: null,
     pendingParts: null,
     pendingRevision: null,
     pendingFormatVersion: null,

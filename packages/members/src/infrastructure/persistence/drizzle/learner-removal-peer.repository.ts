@@ -72,7 +72,7 @@ import {
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
 type Budget = () => Promise<void>
 /** A versão da regra do que este par apaga. Mudou a lista, muda a versão. */
-export const MEMBERS_LEARNER_POLICY = 'members-learner-v5'
+export const MEMBERS_LEARNER_POLICY = 'members-learner-v6'
 
 type Step = { key: string; table: PgTable; where: (profileId: string) => SQL | undefined }
 const kids = (user: AnyPgColumn, audience: AnyPgColumn) => (p: string) =>
@@ -186,6 +186,7 @@ const MORE_DELETE_STEPS: { key: string; where: (p: string) => SQL }[] = [
   { key: 'entitlements', where: byUser },
   { key: 'teacher_broadcast_recipients', where: byProfile },
   { key: 'system_team_broadcast_recipients', where: byProfile },
+  { key: 'pedagogical_creation_events', where: bySubject },
   { key: 'learning_conversations', where: bySubject },
   { key: 'zappy_conversations', where: byUser },
   { key: 'kids_journey_earned', where: byUser },

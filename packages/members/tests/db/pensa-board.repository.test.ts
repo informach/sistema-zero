@@ -1,7 +1,14 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { emptyPensaBoard, pensaBoardNode } from '@sistemazero/core/pensa'
+import { and, asc, eq } from 'drizzle-orm'
+import { backfillPensaPedagogicalEvents } from '../../src/infrastructure/persistence/drizzle/backfill-pedagogical-events'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzlePensaBoardRepository } from '../../src/infrastructure/persistence/drizzle/pensa-board.repository'
+import {
+  canonicalLearnerProfiles,
+  learnerBandSnapshots,
+  pedagogicalCreationEvents,
+} from '../../src/infrastructure/persistence/drizzle/schema'
 import { learningCreationContextFixture } from '../support/learning-creation-context-fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
@@ -75,6 +82,147 @@ describe.skipIf(!url)('Pensa livre: SQL privado, revisões e concorrência', () 
     expect(results.filter((r) => r.conflict)).toHaveLength(1)
     expect((await repo.get(context(), id)).revision).toBe(2)
     expect(await repo.history(context(), id)).toHaveLength(2)
+  })
+  test('eventos são idempotentes e preservam as faixas do salvamento', async () => {
+    const profileId = crypto.randomUUID(),
+      creator = crypto.randomUUID(),
+      payer = crypto.randomUUID(),
+      authorizer = crypto.randomUUID(),
+      id = crypto.randomUUID(),
+      generation = '2026-01-01T00:00:00.000000Z'
+    let at = new Date('2026-12-10T15:00:00Z')
+    const eventClock = () => at,
+      reader = new DrizzlePensaBoardRepository(connection.db, eventClock)
+    const child = () =>
+      learningCreationContextFixture({
+        kind: 'learner_profile',
+        profileId,
+        creatorAccountSnapshotId: creator,
+        financialOriginAccountId: payer,
+        authorizerAccountId: authorizer,
+        familyId: crypto.randomUUID(),
+        authCreatedAtUTC6: generation,
+        clock: eventClock,
+      })
+    const klass = crypto.randomUUID(),
+      institution = crypto.randomUUID()
+    await connection.db.insert(learnerBandSnapshots).values({
+      profileId,
+      band: 'explorador',
+      ageBand: 'faisca',
+      source: 'class',
+      activeClassBand: 'explorador',
+      activeClassId: klass,
+      activeInstitutionId: institution,
+      activeClassEndsOn: '2027-12-31',
+      computedOn: '2026-12-10',
+      updatedAt: at,
+    })
+    const first = { requestId: crypto.randomUUID(), baseRevision: 0, document: emptyPensaBoard() }
+    await reader.save(child(), id, first)
+    await reader.save(child(), id, first)
+    at = new Date('2026-12-10T15:10:00Z')
+    await connection.db
+      .update(learnerBandSnapshots)
+      .set({ band: 'construtor', activeClassBand: 'construtor', updatedAt: at })
+      .where(eq(learnerBandSnapshots.profileId, profileId))
+    const document = {
+      ...emptyPensaBoard(),
+      nodes: [{ ...pensaBoardNode('text'), text: 'Minha ideia para o caminho.' }],
+    }
+    await reader.save(child(), id, { requestId: crypto.randomUUID(), baseRevision: 1, document })
+    at = new Date('2026-12-11T15:00:00Z')
+    await reader.save(child(), id, {
+      requestId: crypto.randomUUID(),
+      baseRevision: 2,
+      document: { ...document, title: 'Ideia retomada' },
+    })
+    const rows = await connection.db
+      .select()
+      .from(pedagogicalCreationEvents)
+      .where(
+        and(
+          eq(pedagogicalCreationEvents.subjectKind, 'learner_profile'),
+          eq(pedagogicalCreationEvents.subjectId, profileId),
+        ),
+      )
+      .orderBy(asc(pedagogicalCreationEvents.revision))
+    expect(rows).toHaveLength(3)
+    expect(rows.map((row) => row.effectiveBand)).toEqual(['explorador', 'construtor', null])
+    expect(rows.map((row) => row.chronologicalBand)).toEqual(['faisca', 'faisca', null])
+    expect(rows.map((row) => row.hasContent)).toEqual([false, true, true])
+    expect(rows[0]?.creatorAccountSnapshotId).toBe(creator)
+    expect(rows[0]?.creatorAccountSnapshotId).not.toBe(payer)
+    expect(rows[0]?.presentationVersion).toBe(1)
+    expect(rows[0]?.guideEdition).toBe('2026-12-06')
+    expect(rows[0]?.sessionKey).toHaveLength(64)
+    expect(rows[2]?.bandSnapshotAt).toBeNull()
+  })
+  test('backfill usa versões factuais retidas e não inventa faixa, edição ou sessão', async () => {
+    const id = crypto.randomUUID(),
+      document = {
+        ...emptyPensaBoard(),
+        nodes: [{ ...pensaBoardNode('text'), text: 'Registro anterior da minha ideia.' }],
+      }
+    await repo.save(context(), id, { requestId: crypto.randomUUID(), baseRevision: 0, document })
+    await connection.db
+      .delete(pedagogicalCreationEvents)
+      .where(eq(pedagogicalCreationEvents.itemId, id))
+    const result = await backfillPensaPedagogicalEvents(connection.db, 100)
+    expect(result.written).toBe(1)
+    const [row] = await connection.db
+      .select()
+      .from(pedagogicalCreationEvents)
+      .where(eq(pedagogicalCreationEvents.itemId, id))
+    expect(row).toMatchObject({
+      source: 'pensa_backfill',
+      hasContent: true,
+      documentVersion: 1,
+      firstProjectSave: true,
+      effectiveBand: null,
+      chronologicalBand: null,
+      guideEdition: null,
+      presentationVersion: null,
+      sessionKey: null,
+    })
+    expect(row?.occurredAt.toISOString()).toBe(now.toISOString())
+    expect((await backfillPensaPedagogicalEvents(connection.db, 100)).written).toBe(0)
+  })
+  test('backfill não recria fatos de perfil encerrado', async () => {
+    const profileId = crypto.randomUUID(),
+      creator = crypto.randomUUID(),
+      id = crypto.randomUUID()
+    const child = learningCreationContextFixture({
+      kind: 'learner_profile',
+      profileId,
+      creatorAccountSnapshotId: creator,
+      financialOriginAccountId: creator,
+      authorizerAccountId: creator,
+      familyId: crypto.randomUUID(),
+      authCreatedAtUTC6: '2026-01-01T00:00:00.000000Z',
+      clock,
+    })
+    await repo.save(child, id, {
+      requestId: crypto.randomUUID(),
+      baseRevision: 0,
+      document: emptyPensaBoard(),
+    })
+    await connection.db
+      .delete(pedagogicalCreationEvents)
+      .where(eq(pedagogicalCreationEvents.itemId, id))
+    await connection.db
+      .update(canonicalLearnerProfiles)
+      .set({ deletedAt: now })
+      .where(eq(canonicalLearnerProfiles.profileId, profileId))
+    const result = await backfillPensaPedagogicalEvents(connection.db, 100)
+    expect(result.written).toBe(0)
+    expect(result.unavailable).toBe(1)
+    expect(
+      await connection.db
+        .select()
+        .from(pedagogicalCreationEvents)
+        .where(eq(pedagogicalCreationEvents.itemId, id)),
+    ).toHaveLength(0)
   })
   test('dono e geração fazem parte da leitura; ID conhecido não revela conteúdo', async () => {
     const id = crypto.randomUUID()

@@ -228,6 +228,8 @@ export interface MergeKeptTable {
 export const MEMBERS_MERGE_KEPT_TABLES: readonly MergeKeptTable[] = [
   { table: 'teacher_threads', owner: 'user_audience' },
   { table: 'learning_conversations', owner: 'subject' },
+  // Historical event identity/band never changes during a profile merge.
+  { table: 'pedagogical_creation_events', owner: 'subject', count: 'pedagogical_history' },
   { table: 'zappy_conversations', owner: 'user_only' },
   { table: 'help_requests', owner: 'profile' },
   { table: 'entitlements', owner: 'user_only' },
@@ -293,6 +295,7 @@ export const MEMBERS_MERGE_KEPT_TABLES: readonly MergeKeptTable[] = [
 export const MEMBERS_MERGE_FOLLOWING_TABLES: readonly { table: string; parent: string }[] = [
   { table: 'teacher_messages', parent: 'teacher_threads' },
   { table: 'learning_conversation_messages', parent: 'learning_conversations' },
+  { table: 'pedagogical_observations', parent: 'learning_conversations' },
   { table: 'help_routes', parent: 'help_requests' },
   { table: 'help_route_events', parent: 'help_requests' },
   { table: 'creation_subject_binding_renewals', parent: 'creation_subject_bindings' },

@@ -708,11 +708,15 @@ function CourseLearning({ data }: { data: LearningIndicators }) {
       </IndicatorCard>
       <IndicatorCard
         question="Sobre o que são as dúvidas?"
-        answer={`${data.questionsAsked.toLocaleString('pt-BR')} ${data.questionsAsked === 1 ? 'pergunta' : 'perguntas'} nas aulas no período. Abaixo, os assuntos da triagem com mais perguntas.`}
-        howToRead="O assunto é o que a equipe escreveu ao agrupar as perguntas em Dúvidas das aulas. Pergunta ainda sem grupo não entra."
+        answer={
+          data.questionsAsked === null
+            ? 'O volume de perguntas não é exibido neste recorte para preservar grupos pequenos.'
+            : `${data.questionsAsked.toLocaleString('pt-BR')} ${data.questionsAsked === 1 ? 'pergunta' : 'perguntas'} nas aulas no período. Abaixo, os assuntos da triagem com mais perguntas.`
+        }
+        howToRead="O assunto é o que a equipe escreveu ao agrupar as perguntas em Dúvidas das aulas. Pergunta ainda sem grupo não entra na lista de assuntos. A contagem exige ao menos 10 pessoas; um assunto também fica oculto se o complemento permitir reconstruir um grupo positivo menor que 10."
       >
         {data.questionTopics.length === 0 ? (
-          <EmptyState title="Nenhum assunto agrupado no período." />
+          <EmptyState title="Nenhum assunto com volume suficiente para exibição neste recorte." />
         ) : (
           <Table>
             <TableHeader>

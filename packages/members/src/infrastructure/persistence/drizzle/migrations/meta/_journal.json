@@ -2269,6 +2269,27 @@
       "when": 1797000021803,
       "tag": "0323_pedagogical_observation_history",
       "breakpoints": true
+    },
+    {
+      "idx": 324,
+      "version": "7",
+      "when": 1797004307844,
+      "tag": "0324_pedagogical_creation_events",
+      "breakpoints": true
+    },
+    {
+      "idx": 325,
+      "version": "7",
+      "when": 1797004314479,
+      "tag": "0325_pedagogical_event_immutability",
+      "breakpoints": true
+    },
+    {
+      "idx": 326,
+      "version": "7",
+      "when": 1797005354538,
+      "tag": "0326_pedagogical_pinta_pending",
+      "breakpoints": true
     }
   ]
 }

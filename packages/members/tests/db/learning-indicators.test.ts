@@ -1,15 +1,19 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { eq } from 'drizzle-orm'
 import { contentRoles } from '../../src/infrastructure/persistence/drizzle/editorial.schema'
 import { learnerBandSnapshots } from '../../src/infrastructure/persistence/drizzle/learner-band.schema'
 import { DrizzleLearningIndicatorsRepository } from '../../src/infrastructure/persistence/drizzle/learning-indicators.repository'
 import {
+  canonicalLearnerProfiles,
   courses,
   entitlements,
   learningConversationMessages,
   learningConversations,
   learningCourseRatings,
+  learningLessonSubjects,
   lessonCompletions,
+  lessonEvidence,
   lessonProgress,
   lessonQuestionGroupMessages,
   lessonQuestionGroups,
@@ -47,6 +51,41 @@ describe.skipIf(!accessRightsDatabaseUrl)('Indicadores de aprendizagem no Postgr
     await database?.close()
   }, 30_000)
 
+  async function qualifyLessonFixtures() {
+    const db = database.connection.db
+    const facts = [
+      ...(await db.select().from(lessonProgress)),
+      ...(await db.select().from(lessonCompletions)),
+    ]
+    for (const fact of facts) {
+      let creator = fact.userId
+      if (fact.subjectKind === 'learner_profile') {
+        const [existing] = await db
+          .select()
+          .from(canonicalLearnerProfiles)
+          .where(eq(canonicalLearnerProfiles.profileId, fact.userId))
+        creator = existing?.creatorAccountSnapshotId ?? randomUUID()
+        if (!existing)
+          await db
+            .insert(canonicalLearnerProfiles)
+            .values({ profileId: fact.userId, creatorAccountSnapshotId: creator, createdAt: now })
+      }
+      await db
+        .insert(learningLessonSubjects)
+        .values({
+          subjectKind: fact.subjectKind,
+          subjectId: fact.userId,
+          creatorAccountSnapshotId: creator,
+          lessonId: fact.lessonId,
+          createdAt: now,
+        })
+        .onConflictDoNothing()
+    }
+  }
+  async function qualifiedRead(input: Parameters<DrizzleLearningIndicatorsRepository['read']>[0]) {
+    await qualifyLessonFixtures()
+    return repository.read(input)
+  }
   test('lê os números agregados, esconde grupos pequenos e deixa as contas de teste fora', async () => {
     const db = database.connection.db
     const courseId = randomUUID()
@@ -115,7 +154,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('Indicadores de aprendizagem no Postgr
       parents.slice(0, 10).map((userId) => ({
         id: randomUUID(),
         userId,
-        subjectKind: 'learner_profile' as const,
+        subjectKind: 'adult_account' as const,
         lessonId: first,
         courseId,
         positionSeconds: 30,
@@ -127,7 +166,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('Indicadores de aprendizagem no Postgr
       ...parents.map((userId) => ({
         id: randomUUID(),
         userId,
-        subjectKind: 'learner_profile' as const,
+        subjectKind: 'adult_account' as const,
         lessonId: first,
         courseId,
         completedAt: new Date(now.getTime() - DAY),
@@ -136,7 +175,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('Indicadores de aprendizagem no Postgr
         [second, third].map((lessonId) => ({
           id: randomUUID(),
           userId,
-          subjectKind: 'learner_profile' as const,
+          subjectKind: 'adult_account' as const,
           lessonId,
           courseId,
           completedAt: new Date(now.getTime() - DAY),
@@ -164,6 +203,14 @@ describe.skipIf(!accessRightsDatabaseUrl)('Indicadores de aprendizagem no Postgr
     // Faixas (Trilhas por faixa): as dez no Construtor, a da conta de teste fora (o elo perfil →
     // conta vem do uso), e a sem data de nascimento (sem faixa) não entra.
     const testKid = randomUUID()
+    await db.insert(canonicalLearnerProfiles).values([
+      ...kids.map((kid) => ({
+        profileId: kid.userId,
+        creatorAccountSnapshotId: kid.accountId,
+        createdAt: now,
+      })),
+      { profileId: testKid, creatorAccountSnapshotId: testAccount, createdAt: now },
+    ])
     await db.insert(learnerBandSnapshots).values([
       ...[...kids.map((kid) => kid.userId), testKid].map((profileId) => ({
         profileId,
@@ -258,7 +305,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('Indicadores de aprendizagem no Postgr
       .insert(lessonQuestionGroupMessages)
       .values(messageIds.map((messageId) => ({ groupId, messageId })))
 
-    const indicators = await repository.read({
+    const indicators = await qualifiedRead({
       from: new Date(now.getTime() - 30 * DAY),
       to: now,
       now,
@@ -288,19 +335,11 @@ describe.skipIf(!accessRightsDatabaseUrl)('Indicadores de aprendizagem no Postgr
         atLeast: false,
       },
     ])
-    expect(indicators.questionsAsked).toBe(2)
-    expect(indicators.questionTopics).toEqual([
-      {
-        groupId,
-        subject: 'Por que repete',
-        lessonTitle: 'Segunda',
-        courseTitle: 'Vilão em aliado',
-        questions: 2,
-      },
-    ])
+    expect(indicators.questionsAsked).toBeNull()
+    expect(indicators.questionTopics).toEqual([])
 
     // Com a conta de teste dentro, a semana soma os 50 minutos dela; sem ela, a leitura acima.
-    const withTest = await repository.read({
+    const withTest = await qualifiedRead({
       from: new Date(now.getTime() - 30 * DAY),
       to: now,
       now,
@@ -310,7 +349,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('Indicadores de aprendizagem no Postgr
     expect(withTest.courseRatings[0]?.ratings).toBe(11)
 
     // O professor (Lote 16): só os cursos dele, e os números da plataforma vêm vazios.
-    const mine = await repository.read({
+    const mine = await qualifiedRead({
       from: new Date(now.getTime() - 30 * DAY),
       to: now,
       now,
@@ -320,11 +359,11 @@ describe.skipIf(!accessRightsDatabaseUrl)('Indicadores de aprendizagem no Postgr
     expect(mine.scope).toBe('meus_cursos')
     expect(mine.courseRatings).toHaveLength(1)
     expect(mine.biggestDrops).toHaveLength(1)
-    expect(mine.questionsAsked).toBe(2)
+    expect(mine.questionsAsked).toBeNull()
     expect(mine.parentActivation).toEqual({ newParents: null, activated: null, rate: null })
     expect(mine.weeklyUsage).toEqual([])
     expect(mine.bandCounts).toEqual([])
-    const elsewhere = await repository.read({
+    const elsewhere = await qualifiedRead({
       from: new Date(now.getTime() - 30 * DAY),
       to: now,
       now,
@@ -364,5 +403,148 @@ describe.skipIf(!accessRightsDatabaseUrl)('Indicadores de aprendizagem no Postgr
       },
     ])
     expect(await new DrizzleTeachingCourses(db).coursesOf(randomUUID())).toEqual([])
+  })
+  test('namespace adulto não usa atividade da criança; origem não qualificada não vira zero', async () => {
+    const db = database.connection.db,
+      courseId = randomUUID(),
+      moduleId = randomUUID(),
+      lessonId = randomUUID(),
+      otherLesson = randomUUID(),
+      at = new Date(now.getTime() - 90 * DAY)
+    await db.insert(courses).values({
+      id: courseId,
+      slug: courseId,
+      title: 'Origem e identidade',
+      status: 'published',
+      audience: 'adult',
+      createdAt: at,
+      updatedAt: at,
+    })
+    await db.insert(modules).values({
+      id: moduleId,
+      courseId,
+      title: 'Módulo',
+      sortOrder: 0,
+      createdAt: at,
+      updatedAt: at,
+    })
+    await db.insert(lessons).values(
+      [lessonId, otherLesson].map((id, index) => ({
+        id,
+        courseId,
+        moduleId,
+        slug: id,
+        title: 'Aula',
+        sortOrder: index,
+        isPublished: true,
+        createdAt: at,
+        updatedAt: at,
+      })),
+    )
+    const parents = Array.from({ length: 20 }, () => randomUUID()),
+      creator = randomUUID()
+    await db.insert(entitlements).values(
+      parents.map((userId) => ({
+        id: randomUUID(),
+        version: 0,
+        userId,
+        productId: randomUUID(),
+        productKind: 'course',
+        accessType: 'all_courses',
+        snapshot: {},
+        status: 'active',
+        sourceKind: 'payment',
+        sourceId: `p:${randomUUID()}`,
+        idempotencyKey: randomUUID(),
+        grantedAt: at,
+        createdAt: at,
+        updatedAt: at,
+      })) as never,
+    )
+    await db.insert(canonicalLearnerProfiles).values(
+      parents.map((profileId) => ({
+        profileId,
+        creatorAccountSnapshotId: creator,
+        createdAt: at,
+      })),
+    )
+    await db.insert(learningLessonSubjects).values(
+      parents.map((subjectId) => ({
+        subjectKind: 'learner_profile' as const,
+        subjectId,
+        creatorAccountSnapshotId: creator,
+        lessonId,
+        createdAt: at,
+      })),
+    )
+    await db.insert(lessonProgress).values(
+      parents.map((userId) => ({
+        id: randomUUID(),
+        userId,
+        subjectKind: 'learner_profile' as const,
+        lessonId,
+        courseId,
+        positionSeconds: 10,
+        updatedAt: new Date(at.getTime() + DAY),
+      })),
+    )
+    const input = {
+      from: new Date(now.getTime() - 100 * DAY),
+      to: new Date(now.getTime() - 80 * DAY),
+      now,
+      excludeAccountIds: [],
+    }
+    expect((await repository.read(input)).parentActivation).toEqual({
+      newParents: 20,
+      activated: 0,
+      rate: 0,
+    })
+    await db.insert(lessonProgress).values(
+      parents.map((userId) => ({
+        id: randomUUID(),
+        userId,
+        subjectKind: 'adult_account' as const,
+        lessonId,
+        courseId,
+        positionSeconds: 10,
+        updatedAt: new Date(at.getTime() + DAY),
+      })),
+    )
+    const pending = await repository.read(input)
+    expect(pending.parentActivation).toEqual({ newParents: 20, activated: null, rate: null })
+    expect(pending.coverage).toMatchObject({
+      unqualifiedLessonFacts: 20,
+      unqualifiedLessonPeople: 20,
+    })
+    // An immutable, qualified learner action remains evidence even after the latest bookmark moved.
+    await db.insert(learningLessonSubjects).values(
+      parents.map((subjectId) => ({
+        subjectKind: 'adult_account' as const,
+        subjectId,
+        creatorAccountSnapshotId: subjectId,
+        lessonId: otherLesson,
+        createdAt: at,
+      })),
+    )
+    await db.insert(lessonEvidence).values(
+      parents.map((userId) => ({
+        id: randomUUID(),
+        userId,
+        subjectKind: 'adult_account' as const,
+        accountId: userId,
+        lessonId: otherLesson,
+        kind: 'platform_action' as const,
+        blockId: null,
+        sectionId: null,
+        revision: 'c'.repeat(32),
+        payload: {},
+        createdAt: new Date(at.getTime() + 2 * DAY),
+      })),
+    )
+    expect((await repository.read(input)).parentActivation).toEqual({
+      newParents: 20,
+      activated: 20,
+      rate: 1,
+    })
   })
 })
