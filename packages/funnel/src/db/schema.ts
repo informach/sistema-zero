@@ -1211,7 +1211,62 @@ export const familyRenewalInspections = funil.table(
   ],
 )
 
+/** Avisos de encerramento factual da assinatura; nunca substituem a intenção humana de cancelamento. */
+export const familySubscriptionClosures = funil.table(
+  'family_subscription_closures',
+  {
+    id: uuid('id').primaryKey(),
+    familyId: uuid('family_id').notNull(),
+    orderId: uuid('order_id')
+      .notNull()
+      .references(() => familyOrders.id, { onDelete: 'restrict' }),
+    chargeId: uuid('charge_id')
+      .notNull()
+      .references(() => orderCharges.id, { onDelete: 'restrict' }),
+    subscriptionId: uuid('subscription_id').notNull(),
+    sourceStatus: text('source_status').$type<'canceled' | 'expired'>().notNull(),
+    cancellationOrigin: text('cancellation_origin'),
+    observedAt: timestamp('observed_at', { withTimezone: true }).notNull(),
+    recipientAccountIds: uuid('recipient_account_ids').array(),
+    notifiedAccountIds: uuid('notified_account_ids').array().notNull().default(sql`'{}'::uuid[]`),
+    completedAt: timestamp('completed_at', { withTimezone: true }),
+    attempts: integer('attempts').notNull().default(0),
+    nextAttemptAt: timestamp('next_attempt_at', { withTimezone: true }),
+    leaseToken: uuid('lease_token'),
+    leaseUntil: timestamp('lease_until', { withTimezone: true }),
+    lastError: text('last_error'),
+  },
+  (t) => [
+    uniqueIndex('family_subscription_closures_subscription_uq').on(t.subscriptionId),
+    index('family_subscription_closures_due_idx')
+      .on(t.nextAttemptAt, t.id)
+      .where(sql`${t.nextAttemptAt} is not null`),
+    check(
+      'family_subscription_closures_source_ck',
+      sql`${t.sourceStatus} in ('canceled','expired') and (${t.cancellationOrigin} is null or length(${t.cancellationOrigin}) between 1 and 100)`,
+    ),
+    check(
+      'family_subscription_closures_recipients_ck',
+      sql`(${t.recipientAccountIds} is null or (cardinality(${t.recipientAccountIds}) between 0 and 2 and array_position(${t.recipientAccountIds},null) is null and (cardinality(${t.recipientAccountIds})<>2 or ${t.recipientAccountIds}[1]<>${t.recipientAccountIds}[2]))) and cardinality(${t.notifiedAccountIds}) between 0 and 2 and array_position(${t.notifiedAccountIds},null) is null and (cardinality(${t.notifiedAccountIds})<>2 or ${t.notifiedAccountIds}[1]<>${t.notifiedAccountIds}[2]) and ((${t.recipientAccountIds} is null and cardinality(${t.notifiedAccountIds})=0) or coalesce(${t.notifiedAccountIds}<@${t.recipientAccountIds},false))`,
+    ),
+    check(
+      'family_subscription_closures_queue_ck',
+      sql`(${t.completedAt} is not null)=coalesce(${t.recipientAccountIds}<@${t.notifiedAccountIds},false) and (${t.nextAttemptAt} is null)=(${t.completedAt} is not null)`,
+    ),
+    check(
+      'family_subscription_closures_lease_ck',
+      sql`(${t.leaseToken} is null)=(${t.leaseUntil} is null)`,
+    ),
+    check('family_subscription_closures_attempts_ck', sql`${t.attempts}>=0`),
+    check(
+      'family_subscription_closures_dates_ck',
+      sql`isfinite(${t.observedAt}) and (${t.completedAt} is null or (isfinite(${t.completedAt}) and ${t.completedAt}>=${t.observedAt})) and (${t.nextAttemptAt} is null or (isfinite(${t.nextAttemptAt}) and ${t.nextAttemptAt}>=${t.observedAt})) and (${t.leaseUntil} is null or (isfinite(${t.leaseUntil}) and ${t.leaseUntil}>${t.observedAt}))`,
+    ),
+  ],
+)
+
 export const schema = {
+  familySubscriptionClosures,
   familyRenewalInspections,
   familyRenewalRequests,
   riderReviewAcceptances,

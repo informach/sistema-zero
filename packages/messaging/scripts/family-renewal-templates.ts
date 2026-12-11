@@ -7,6 +7,31 @@ export function familyRenewalTemplates(
 ): Array<Omit<CreateTemplateInput, 'id' | 'now'>> {
   return [
     {
+      key: 'family-renewal-ended',
+      channel: 'email',
+      name: 'Renovação encerrada — Família',
+      subject: 'A renovação do pacote da sua família foi encerrada',
+      variables: ['nome', 'link'],
+      body: blocks.emailLayout({
+        preheader: 'Confira a assinatura e seu período de acesso na plataforma.',
+        title: 'Renovação encerrada',
+        footerNote: 'Você recebeu este aviso porque participa desta família no Sistema Zero.',
+        content: [
+          blocks.p(
+            'Olá, {{nome}}. O serviço de pagamentos confirmou o encerramento da renovação automática do pacote da sua família.',
+          ),
+          blocks.p(
+            'Em <strong>Compras e assinatura</strong>, você consulta o estado da assinatura e seu período de acesso. O histórico de aprendizado fica preservado.',
+          ),
+          blocks.p(
+            'Se precisar de ajuda para entender esse encerramento, entre na sua conta e fale com o Atendimento.',
+          ),
+          blocks.ctaButton('Consultar minha assinatura', '{{link}}'),
+          blocks.fallbackLink('{{link}}'),
+        ].join(''),
+      }),
+    },
+    {
       key: 'family-renewal-cancellation-requested',
       channel: 'email',
       name: 'Pedido de cancelamento da renovação — Família',

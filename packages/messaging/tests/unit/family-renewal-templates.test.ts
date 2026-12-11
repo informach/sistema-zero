@@ -21,3 +21,20 @@ test('aviso familiar único acompanha o pedido sem inventar confirmação ou exp
   expect(result.value.body).not.toContain('<img src=x>')
   expect(result.value.body).not.toContain('{{')
 })
+test('encerramento confirmado não inventa pedido, autor, prazo pago ou reativação', () => {
+  const matches = seeds.filter((item) => item.key === 'family-renewal-ended')
+  expect(matches.length).toBe(1)
+  const seed = matches[0]
+  if (!seed) throw new Error('Modelo ausente')
+  expect(seed.variables).toEqual(['nome', 'link'])
+  const rendered = renderTemplate(
+    { ...seed, subject: seed.subject ?? null, variables: seed.variables ?? [] },
+    { nome: '<img src=x>', link: 'https://example.invalid/conta/compras' },
+  )
+  if (!rendered.ok) throw rendered.error
+  expect(rendered.value.body).toContain('pagamentos confirmou o encerramento')
+  expect(rendered.value.body).toContain('histórico de aprendizado fica preservado')
+  expect(rendered.value.body).not.toContain('você pediu')
+  expect(rendered.value.body).not.toContain('<img src=x>')
+  expect(rendered.value.body).not.toContain('{{')
+})

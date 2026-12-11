@@ -121,6 +121,7 @@ export async function handlePaymentWebhook(request: Request, deps: WebhookDeps):
           ? ({
               kind: 'subscription',
               subscriptionId,
+              closureStatus: eventName === 'subscription.canceled' ? 'canceled' : 'expired',
               cancellationOrigin:
                 eventName === 'subscription.canceled' &&
                 typeof payload.data?.cancellationOrigin === 'string'

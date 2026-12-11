@@ -43,6 +43,16 @@ inferência do retorno genérico do BFF e união heterogênea de headers na fixt
 concretos vêm agora dos schemas de resposta e a fixture declara sua coleção de headers.
 Tipos remotos completos e a candidata conjunta ainda precisam de qualificação.
 
+Avisos factuais de encerramento: o webhook passa o estado confirmado (canceled/expired),
+conserva a origem e persiste uma caixa de saída idempotente antes de reconhecer a entrega.
+Ela é separada de family_renewal_requests: não cria ator/consentimento humano. O ciclo
+reivindica até4 registros com lease120s, lê os0–2 destinatários financeiros atuais pelo
+Auth e os fixa sem inventar comprador quando a lista está vazia. Fonte indisponível
+permanece pendente. Recibos de entrega usam chave por assinatura/conta e CAS do lease;
+falha de contato ou envio não vira entrega concluída. Nenhum HTTP ocorre sob trava SQL.
+Modelo factualfamily-renewal-ended não atribui autoria nem inventa prazo de acesso.
+Migration0049 gerada oficialmente, ainda sem aplicação ou qualificação SQL remota.
+
 Pendentes deste achado: qualificação do fluxo visual e da composição, avisos de
 encerramento operacional e qualificação da composição. Revisão geralF08/F17 e inventários
 da proposta continuam abertos. Nenhuma promoção/deploy foi realizado neste checkpoint.

@@ -15,6 +15,7 @@ import {
   familyOrders,
   familyRenewalInspections,
   familyRenewalRequests,
+  familySubscriptionClosures,
   fulfillmentOperations,
   orderCharges,
   schema,
@@ -29,6 +30,7 @@ import {
 } from '../../src/server/family-order/renewal-authority'
 import { createFamilyRenewalReviewStore } from '../../src/server/family-order/renewal-review-store'
 import { createFamilyRenewalStore } from '../../src/server/family-order/renewal-store'
+import { createFamilySubscriptionClosureStore } from '../../src/server/family-order/subscription-closure-store'
 import { syntheticFamilyAccountAuthority } from '../fixtures/family-account-authority'
 import { acceptancesFor, familyQuote, MONTHLY_PLAN } from '../fixtures/family-order'
 import { syntheticRiderReviewAuthority } from '../fixtures/rider-review-authority'
@@ -65,6 +67,7 @@ describe.skipIf(!baseUrl)('renovação familiar — intenção e retomada no Pos
   }, 60000)
   beforeEach(async () => {
     now = new Date('2026-12-11T12:00:00.000Z')
+    await db.delete(familySubscriptionClosures)
     await db.delete(familyRenewalInspections)
     await db.delete(familyRenewalRequests)
   })
@@ -180,6 +183,112 @@ describe.skipIf(!baseUrl)('renovação familiar — intenção e retomada no Pos
       .where(eq(familyRenewalRequests.id, f.command.operationId))
     return { ...f, reviews: createFamilyRenewalReviewStore(db, () => now) }
   }
+  test('encerramento operacional é factual e idempotente, sem criar intenção humana', async () => {
+    const f = await fixture(),
+      store = createFamilySubscriptionClosureStore(db, () => now)
+    const target = {
+      id: f.command.target.chargeId,
+      orderId: f.command.target.orderId,
+      subscriptionId: f.command.target.subscriptionId,
+    }
+    const id = await store.record(
+      target,
+      { sourceStatus: 'canceled', cancellationOrigin: 'admin' },
+      now,
+    )
+    expect(
+      await store.record(target, { sourceStatus: 'expired', cancellationOrigin: null }, now),
+    ).toBe(id)
+    const rows = await db.select().from(familySubscriptionClosures)
+    expect(rows).toHaveLength(1)
+    expect(rows[0]).toMatchObject({
+      id,
+      familyId: f.command.familyId,
+      sourceStatus: 'canceled',
+      cancellationOrigin: 'admin',
+      recipientAccountIds: null,
+      completedAt: null,
+    })
+    expect(await db.select().from(familyRenewalRequests)).toEqual([])
+    expect(
+      await rejection(
+        store.record(
+          { ...target, subscriptionId: crypto.randomUUID() },
+          { sourceStatus: 'expired', cancellationOrigin: null },
+          now,
+        ),
+      ),
+    ).toMatchObject({ code: 'FAMILY_ORDER_CONFLICT' })
+  })
+  test('avisos operacionais preservam destinatários e CAS entre workers sem concluir falha de contato', async () => {
+    const f = await fixture(),
+      store = createFamilySubscriptionClosureStore(db, () => now)
+    await store.record(
+      {
+        id: f.command.target.chargeId,
+        orderId: f.command.target.orderId,
+        subscriptionId: f.command.target.subscriptionId,
+      },
+      { sourceStatus: 'expired', cancellationOrigin: null },
+      now,
+    )
+    const [claimed] = await store.claim(now)
+    if (!claimed) throw new Error('Claim ausente')
+    expect(await store.claim(now)).toEqual([])
+    const resolved = await store.resolveRecipients(claimed, {
+      familyId: f.command.familyId,
+      adultAccountIds: f.adults,
+      assertCurrent() {},
+      remainingMs: () => 2000,
+    })
+    if (!resolved) throw new Error('Destinatários não resolvidos')
+    expect(await store.finish(resolved, [], 'recipient_missing')).toBe(true)
+    expect(await store.finish(resolved, f.adults, null)).toBe(false)
+    now = new Date(+now + 60000)
+    const [retry] = await store.claim(now)
+    if (!retry) throw new Error('Retomada ausente')
+    expect(retry.recipientAccountIds).toEqual([...f.adults].sort())
+    expect(await store.finish(retry, [...f.adults].sort(), null)).toBe(true)
+    expect((await db.select().from(familySubscriptionClosures))[0]).toMatchObject({
+      completedAt: now,
+      nextAttemptAt: null,
+      lastError: null,
+    })
+    expect(await db.select().from(familyRenewalRequests)).toEqual([])
+  })
+  test('fonte com zero adultos resolve sem criar destinatário; prova vencida não grava destinatários', async () => {
+    const f = await fixture(),
+      store = createFamilySubscriptionClosureStore(db, () => now)
+    await store.record(
+      {
+        id: f.command.target.chargeId,
+        orderId: f.command.target.orderId,
+        subscriptionId: f.command.target.subscriptionId,
+      },
+      { sourceStatus: 'canceled', cancellationOrigin: 'provider' },
+      now,
+    )
+    const [claim] = await store.claim(now)
+    if (!claim) throw new Error('Claim ausente')
+    const invalid = {
+      familyId: f.command.familyId,
+      adultAccountIds: f.adults,
+      assertCurrent() {
+        throw new Error('Prova vencida')
+      },
+      remainingMs: () => 0,
+    }
+    expect(await rejection(store.resolveRecipients(claim, invalid))).toBeInstanceOf(Error)
+    expect((await db.select().from(familySubscriptionClosures))[0]?.recipientAccountIds).toBeNull()
+    const resolved = await store.resolveRecipients(claim, {
+      ...invalid,
+      adultAccountIds: [],
+      assertCurrent() {},
+      remainingMs: () => 1000,
+    })
+    expect(resolved?.recipientAccountIds).toEqual([])
+    expect((await db.select().from(familySubscriptionClosures))[0]?.completedAt).toEqual(now)
+  })
   async function inspectReview(
     f: Awaited<ReturnType<typeof reviewFixture>>,
     role: 'staff' | 'admin' = 'admin',

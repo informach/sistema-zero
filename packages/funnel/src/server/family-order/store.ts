@@ -49,6 +49,7 @@ import {
   riderBaseVersion,
 } from './recurring-rider-store'
 import { readOrderSnapshot } from './snapshot'
+import { createFamilySubscriptionClosureStore } from './subscription-closure-store'
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
 export type OrderRow = typeof familyOrders.$inferSelect
@@ -217,6 +218,7 @@ export { load as readFamilyOrderDetail, loadMany as readFamilyOrderDetails }
  * mudança passa por `change`: trava do pedido, efeito e `settle` na mesma transação.
  */
 export function createFamilyOrderStore(db: Database) {
+  const closureNotices = createFamilySubscriptionClosureStore(db)
   /** Deriva do que está gravado: componentes pagos, operações que faltam e estados. */
   async function settle(tx: Tx, orderId: string, now: Date) {
     const detail = await load(tx, orderId)
@@ -910,6 +912,8 @@ export function createFamilyOrderStore(db: Database) {
         await failFundings(tx, charge.orderId)
       })
     },
+
+    recordSubscriptionClosure: closureNotices.record,
 
     /** Só a recusa durável do Payments prova que esta operação nunca reservou crédito. */
     async creditReservationRefused(orderId: string, now: Date): Promise<boolean> {

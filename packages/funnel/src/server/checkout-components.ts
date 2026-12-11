@@ -1417,6 +1417,7 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
         | Readonly<{
             kind: 'subscription'
             subscriptionId: string
+            closureStatus: 'canceled' | 'expired'
             cancellationOrigin?: string | null
           }>,
     ): Promise<'handled' | 'not_order'> {
@@ -1446,6 +1447,15 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
             orderId: charge.orderId,
             componentId,
           })
+      if (event.kind === 'subscription' && charge.kind === 'subscription')
+        await deps.store.recordSubscriptionClosure(
+          charge,
+          {
+            sourceStatus: event.closureStatus,
+            cancellationOrigin: event.cancellationOrigin ?? null,
+          },
+          deps.clock(),
+        )
       return 'handled'
     },
 

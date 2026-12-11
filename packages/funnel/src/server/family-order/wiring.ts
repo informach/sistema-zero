@@ -43,6 +43,8 @@ import { gatewayFamilyRenewalPayments, gatewayFamilyRenewalSender } from './rene
 import { createFamilyRenewalStore } from './renewal-store'
 import { gatewayRiderReviewReceipts } from './rider-review-receipt.gateway'
 import { createFamilyOrderStore } from './store'
+import { createFamilySubscriptionClosureNotices } from './subscription-closure-notices'
+import { createFamilySubscriptionClosureStore } from './subscription-closure-store'
 import { createWorkshopCancellations, type WorkshopCancellations } from './workshop-cancellation'
 import { createWorkshopCancellationStore } from './workshop-cancellation-store'
 import { createFamilyWorkshopRefunds } from './workshop-refund-overview'
@@ -240,6 +242,15 @@ export function startFamilyOrderCycle(
   const exits = familyEarlyExits(db, gateway, log)
   const riders = familyRecurringRiders(db, gateway, log)
   const renewals = familyRenewals(db, gateway, log, options)
+  const closureNotices = createFamilySubscriptionClosureNotices({
+    store: createFamilySubscriptionClosureStore(db),
+    billingRecipients: gatewayFamilyBillingRecipientSource(gateway),
+    contacts: gatewayAnnualNoticeRecipients(gateway),
+    send: gatewayFamilyRenewalSender(gateway),
+    accountUrl: new URL('/conta/compras', options.accountUrl).href,
+    clock: () => new Date(),
+    log,
+  })
   const annualNotices = createAnnualRenewalNotices({
     store: createAnnualNoticeStore(db),
     recipients: gatewayAnnualNoticeRecipients(gateway),
@@ -254,6 +265,7 @@ export function startFamilyOrderCycle(
       { event: 'family_order.early_exit_cycle', run: () => exits.cycle() },
       { event: 'family_order.recurring_rider_cycle', run: () => riders.cycle() },
       { event: 'family_order.renewal_cycle', run: () => renewals.cycle() },
+      { event: 'family_order.subscription_closure_notice_cycle', run: closureNotices },
       {
         event: 'family_order.workshop_cancellation_cycle',
         run: () => familyWorkshopCancellations(db, gateway, log).cycle(),

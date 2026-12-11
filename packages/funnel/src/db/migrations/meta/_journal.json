@@ -344,6 +344,13 @@
       "when": 1797005303327,
       "tag": "0048_family_renewal_inspections",
       "breakpoints": true
+    },
+    {
+      "idx": 49,
+      "version": "7",
+      "when": 1797007526164,
+      "tag": "0049_family_subscription_closures",
+      "breakpoints": true
     }
   ]
 }

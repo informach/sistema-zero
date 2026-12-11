@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test'
+import type { FamilyOrderService } from '../../src/server/checkout-components'
 import { makeFulfill } from '../../src/server/fulfillment'
 import { makeGrantMembers } from '../../src/server/members-grant'
 import { handlePaymentWebhook } from '../../src/server/webhook'
@@ -42,6 +43,56 @@ function deps(
 }
 
 describe('POST /api/webhooks/payments', () => {
+  test('encerramento familiar conserva o fato da assinatura e só reconhece o webhook depois da persistência', async () => {
+    const { repo } = createFakeRepo(),
+      gw = createFakeGateway()
+    const facts: Parameters<FamilyOrderService['handleClosed']>[0][] = []
+    let reject = true
+    const familyOrders = {
+      async handlePayment(): Promise<never> {
+        throw new Error('Não é evento de pagamento')
+      },
+      async adoptPayment(): Promise<never> {
+        throw new Error('Não é adoção de pagamento')
+      },
+      async handleClosed(fact: Parameters<FamilyOrderService['handleClosed']>[0]) {
+        facts.push(fact)
+        if (reject) {
+          reject = false
+          throw new Error('Registro durável indisponível')
+        }
+        return 'handled' as const
+      },
+    }
+    const payload = {
+      event: 'subscription.canceled',
+      data: { subscriptionId: crypto.randomUUID(), cancellationOrigin: 'admin' },
+    }
+    const invoke = () =>
+      handlePaymentWebhook(req(payload, { token: TOKEN, deliveryId: 'closure-ledger-1' }), {
+        ...deps(repo, gw),
+        familyOrders,
+      })
+    expect((await invoke()).status).toBe(502)
+    expect(await repo.isWebhookProcessed('closure-ledger-1')).toBe(false)
+    expect((await invoke()).status).toBe(200)
+    expect(await repo.isWebhookProcessed('closure-ledger-1')).toBe(true)
+    expect((await invoke()).status).toBe(200)
+    expect(facts).toEqual([
+      {
+        kind: 'subscription',
+        subscriptionId: payload.data.subscriptionId,
+        cancellationOrigin: 'admin',
+        closureStatus: 'canceled',
+      },
+      {
+        kind: 'subscription',
+        subscriptionId: payload.data.subscriptionId,
+        cancellationOrigin: 'admin',
+        closureStatus: 'canceled',
+      },
+    ])
+  })
   test('401 com token interno inválido', async () => {
     const { repo } = createFakeRepo()
     const gw = createFakeGateway()
