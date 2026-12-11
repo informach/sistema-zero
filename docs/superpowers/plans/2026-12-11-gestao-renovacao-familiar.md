@@ -233,3 +233,17 @@ chegou ao diálogo do comprador sem participação, mas buscava como texto exato
 frase de um parágrafo com duas frases. O seletor foi corrigido para conferir o parágrafo inteiro,
 preservando a exigência de não afirmar um período pago desconhecido. Não houve alteração de
 timeout ou do comportamento para acomodar o teste. Nova prova remota necessária.
+
+ea6eb1521b/48779957220 passou nos12jobs, incluindo oito tipos, SQL e navegador ampliado.
+A captura comprador-sem-participacao-320.png foi inspecionada:controles/textos legíveis,
+duas contratações distintas e sem corte horizontal. O transporte continua controlado; não
+é prova de uma sessão de comprador em staging. O lote ainda não foi integrado/publicado.
+
+Alertas operacionais:renewal_needs_review não correspondia à convenção error|failed e podia
+ser emitido antes do CAS de conclusão. O evento agora é alertável e só sai após persistência;
+pedidos ainda incertos com30min ou mais geram renewal_confirmation_failed, sem mudar para
+cancelado ou interromper a retomada segura. Recibo local negativo1/3 antes, positivo4/36
+depois; conjunto de autoridade/gateway/ciclo12/69 aprovado. Dois cenários SQL novos cobrem
+recusa e pendência prolongada com registro/avisos reais descartáveis e ainda precisam rodar.
+Continuam faltando a fila/inspeção nominal da equipe e os avisos factuais de encerramento
+operacional; um alerta sozinho não encerra essa parte da revisão.

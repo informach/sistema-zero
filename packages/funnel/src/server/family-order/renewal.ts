@@ -28,6 +28,7 @@ import {
 } from './renewal-authority'
 
 export const FAMILY_RENEWAL_REQUESTED_TEMPLATE = 'family-renewal-cancellation-requested'
+const CONFIRMATION_ALERT_MS = 30 * 60_000
 export type FamilyRenewalCandidate = Readonly<{
   familyId: string
   target: FamilyRenewalTarget
@@ -311,10 +312,6 @@ export function createFamilyRenewals(deps: FamilyRenewalDeps) {
               } else if (result === 'needs_review') {
                 state = 'needs_review'
                 lastError = 'contract_refused'
-                deps.log('family_order.renewal_needs_review', {
-                  operationId: claim.receipt.operationId,
-                  familyId: claim.receipt.familyId,
-                })
               } else lastError = 'cancellation_pending'
             } catch {
               budget()
@@ -358,11 +355,26 @@ export function createFamilyRenewals(deps: FamilyRenewalDeps) {
                 at.getTime() + Math.min(60_000 * 2 ** Math.min(claim.attempt - 1, 5), 30 * 60_000),
               )
             : null
-          return deps.store.finish(
+          const persisted = await deps.store.finish(
             claim,
             { state, completedAt, notifiedAccountIds: [...notified].sort(), lastError, retryAt },
             at,
           )
+          if (persisted) {
+            const context = {
+              operationId: claim.receipt.operationId,
+              familyId: claim.receipt.familyId,
+              attempt: claim.attempt,
+            }
+            if (state === 'needs_review' && claim.receipt.state !== 'needs_review')
+              deps.log('family_order.renewal_needs_review_error', context)
+            if (
+              state === 'requested' &&
+              at.getTime() - Date.parse(claim.receipt.requestedAt) >= CONFIRMATION_ALERT_MS
+            )
+              deps.log('family_order.renewal_confirmation_failed', context)
+          }
+          return persisted
         }),
       )
       let settled = 0

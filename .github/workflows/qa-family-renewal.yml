@@ -114,7 +114,7 @@ jobs:
       - run: bun install --frozen-lockfile
       - name: Autoridade financeira e regressões
         run: |
-          bun --no-env-file test packages/funnel/tests/unit/family-renewal-authority.test.ts packages/funnel/tests/unit/family-renewal-gateway.test.ts packages/funnel/tests/unit/family-order-authority.test.ts packages/funnel/tests/unit/family-account-authority.test.ts
+          bun --no-env-file test packages/funnel/tests/unit/family-renewal-authority.test.ts packages/funnel/tests/unit/family-renewal-gateway.test.ts packages/funnel/tests/unit/family-renewal-cycle.test.ts packages/funnel/tests/unit/family-order-authority.test.ts packages/funnel/tests/unit/family-account-authority.test.ts
           bun --no-env-file test packages/familia/tests/family-renewal-bff.test.ts packages/familia/tests/family-subscribe.test.ts packages/familia/tests/parent-course-availability.test.ts
       - name: Migration nova e avisos existentes
         working-directory: packages/funnel

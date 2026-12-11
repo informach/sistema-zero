@@ -685,6 +685,60 @@ describe.skipIf(!baseUrl)('renovação familiar — intenção e retomada no Pos
     expect(calls.length).toBe(2)
   })
 
+  test.each([
+    'needs_review',
+    'pending',
+  ] as const)('a operação alerta %s somente após persistir o resultado, sem anunciar confirmação', async (outcome) => {
+    const f = await fixture(),
+      store = createFamilyRenewalStore(db, () => now)
+    await store.request(f.command, await f.authority())
+    now = new Date(+now + 31 * 60_000)
+    const events: { name: string; context?: Record<string, unknown> }[] = []
+    const service = createFamilyRenewals({
+      store,
+      family: f.source,
+      billingRecipients: {
+        capture: async () => {
+          throw new Error('Não é consulta do comprador')
+        },
+      },
+      directory: {
+        read: async () => {
+          throw new Error('Não é consulta do diretório')
+        },
+      },
+      payments: {
+        read: async () => {
+          throw new Error('Não é consulta de contratos')
+        },
+        cancel: async () => outcome,
+      },
+      recipients: async (ids) =>
+        new Map(ids.map((id) => [id, { firstName: 'Pessoa', email: `${id}@example.invalid` }])),
+      send: async () => true,
+      clock: () => now,
+      accountUrl: 'https://familia.test/conta/compras',
+      log: (name, context) => events.push({ name, context }),
+    })
+    expect(await service.cycle()).toBe(1)
+    const [row] = await db.select().from(familyRenewalRequests)
+    expect(row?.state).toBe(outcome === 'pending' ? 'requested' : 'needs_review')
+    expect(row?.completedAt).toBeNull()
+    expect(events).toEqual([
+      {
+        name:
+          outcome === 'pending'
+            ? 'family_order.renewal_confirmation_failed'
+            : 'family_order.renewal_needs_review_error',
+        context: { operationId: f.command.operationId, familyId: f.command.familyId, attempt: 1 },
+      },
+    ])
+    expect(row?.notifiedAccountIds.length).toBe(2)
+    expect(row?.nextAttemptAt === null).toBe(outcome === 'needs_review')
+    expect(await service.cycle()).toBe(0)
+    expect(events.length).toBe(1)
+  })
+
   test('constraint impede apagar o relógio de intenção pendente', async () => {
     const f = await fixture(),
       store = createFamilyRenewalStore(db, () => now)
