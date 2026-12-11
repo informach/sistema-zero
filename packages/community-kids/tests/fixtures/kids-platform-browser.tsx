@@ -77,7 +77,12 @@ function Fixture() {
                   ) : location.pathname === '/perfil' ? (
                     <PlatformPreferences />
                   ) : band === 'faisca' ? (
-                    <FaiscaHome greetName="Lia" pintaAvailable continueSlot={entry} />
+                    <FaiscaHome
+                      greetName="Lia"
+                      pintaAvailable
+                      model={model}
+                      creations={sources.creations.flatMap((read) => read.items)}
+                    />
                   ) : (
                     <>
                       <h1 className="sz-display text-3xl">Olá, Lia!</h1>

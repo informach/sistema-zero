@@ -1,5 +1,6 @@
 import { type ActivityAttemptCard, isOpenAttemptState } from '@sistemazero/core/activity-attempts'
 import type { LearnerTracksView } from '@sistemazero/core/band-tracks'
+import type { CreativeToolId } from '@sistemazero/core/journey'
 import { type HomeEvidence, kidsHomeState } from '@sistemazero/core/kids-platform'
 import { itemHref, mainTrack, nextItem } from './band-tracks'
 import { fromTrack } from './course-return'
@@ -16,10 +17,14 @@ export interface HomeAction {
   href: string
   description: string | null
   coverImageUrl: string | null
+  /** Só nos cursos: as aulas concluídas e o total (as estrelas da Faísca saem daqui). */
+  progress?: { completedLessons: number; totalLessons: number }
 }
 export interface HomeCreation extends HomeAction {
   kind: 'creation'
   updatedAt: string
+  /** A ferramenta onde a criação mora (o selo da miniatura na Faísca). */
+  tool?: CreativeToolId
 }
 export interface HomeCreationRead {
   items: readonly HomeCreation[]
@@ -40,6 +45,7 @@ function courseAction(course: HomeCourse, resume: boolean): HomeAction {
     title: course.title,
     description: course.subtitle,
     coverImageUrl: course.coverImageUrl,
+    progress: course.progress,
     href:
       resume && course.continueLessonId
         ? `${root}/aulas/${encodeURIComponent(course.continueLessonId)}`

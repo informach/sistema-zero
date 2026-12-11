@@ -12,6 +12,8 @@ import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/cn'
 import type { GamificationMeView, SessionUserWithAvatar } from '@/lib/types'
+import { faiscaTabletBar } from './faisca/faisca-nav'
+import { corDa, FAISCA_PARTE_DO_MENU } from './faisca/faisca-parts'
 import { HelpShortcut } from './help-shortcut'
 import { KidsLogo } from './kids-logo'
 import {
@@ -53,8 +55,10 @@ export function MobileTopbar({
   bandLabel?: string | null
   presentationBand?: AgeBand | null
 }) {
+  const pathname = usePathname()
   return (
     <LessonMobileTopbar
+      until={faiscaTabletBar(presentationBand, pathname) ? 'lg' : 'md'}
       brand={
         <Link href="/" aria-label="Início" className="flex shrink-0 items-center" prefetch={false}>
           <KidsLogo fundo="escuro" />
@@ -202,6 +206,8 @@ export function MobileTabbar({
   })
   const aberta = itens.find((item) => item.href === gaveta) ?? null
   const filhosAbertos = aberta ? visibleChildren(aberta, tools, walls) : []
+  const faisca = presentationBand === 'faisca'
+  const tabletBar = faiscaTabletBar(presentationBand, pathname)
 
   return (
     <>
@@ -216,7 +222,10 @@ export function MobileTabbar({
       <nav
         ref={barra}
         aria-label="Navegação principal"
-        className="fixed inset-x-0 bottom-0 z-40 flex items-stretch justify-around border-(--menu-2) border-t bg-(--menu) pb-[env(safe-area-inset-bottom)] md:hidden"
+        className={cn(
+          'fixed inset-x-0 bottom-0 z-40 flex items-stretch justify-around border-(--menu-2) border-t bg-(--menu) pb-[env(safe-area-inset-bottom)]',
+          tabletBar ? 'lg:hidden' : 'md:hidden',
+        )}
       >
         {/* `prefetch={false}`: mesmo motivo da sidebar — rotas `force-dynamic` + gateway numa réplica
           única não aguentam o prefetch de todos os itens a cada página (tempestade de 502/ERR_HTTP2). */}
@@ -224,7 +233,24 @@ export function MobileTabbar({
           const filhos = visibleChildren(item, tools, walls)
           const active = isNavActive(pathname, item.href, navMatch(item))
           const Icon = item.icon
-          const conteudo = (
+          const conteudo = faisca ? (
+            <>
+              {/* Faísca: o ladrilho colorido da parte, como no menu do computador. */}
+              <span
+                aria-hidden="true"
+                className={cn(
+                  'fx-ladrilho size-12 rounded-[0.9rem]',
+                  active && 'outline-3 outline-(--pen-acao-clara) outline-offset-2',
+                )}
+                style={corDa(FAISCA_PARTE_DO_MENU[item.href] ?? 'inicio')}
+              >
+                <Icon className="size-6" strokeWidth={2.25} />
+              </span>
+              <span className="max-w-full truncate font-extrabold text-sm">
+                {item.mobileLabel ?? item.label}
+              </span>
+            </>
+          ) : (
             <>
               <span
                 aria-hidden="true"
@@ -273,6 +299,9 @@ export function MobileTabbar({
           )
         })}
       </nav>
+      {/* Na Faísca, entre 768 e 1023px a barra fixa fica por cima do fim da página: este vão
+          (no fluxo, abaixo do conteúdo) devolve o espaço que o `md:pb-0` da página tira. */}
+      {tabletBar ? <div aria-hidden className="hidden h-24 shrink-0 md:block lg:hidden" /> : null}
     </>
   )
 }

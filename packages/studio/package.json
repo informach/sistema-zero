@@ -44,6 +44,8 @@
     "./local-persistence": "./src/persistence/local.ts",
     "./project-list": "./src/projects/ProjectList.tsx",
     "./arte": "./src/arte/index.ts",
+    "./cena-viva-arte": "./src/official-extensions/cena-viva/art.ts",
+    "./cena-viva-icones": "./src/official-extensions/cena-viva/icons.ts",
     "./moedas-quiz-artes": "./src/arte/moedas-quiz.generated.ts",
     "./cabana-quiz-artes": "./src/arte/cabana-quiz.generated.ts",
     "./ponte-quiz-artes": "./src/arte/ponte-quiz.generated.ts",
