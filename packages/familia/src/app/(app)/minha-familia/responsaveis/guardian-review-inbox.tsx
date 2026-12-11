@@ -246,6 +246,7 @@ export function GuardianReviewInbox({
                   </p>
                   <Button
                     type="button"
+                    className="h-auto min-h-11 max-w-full whitespace-normal py-2"
                     disabled={working || loading}
                     onClick={() => {
                       setError(null)
@@ -263,7 +264,7 @@ export function GuardianReviewInbox({
                 <Button
                   type="button"
                   variant="outline"
-                  className="mt-4"
+                  className="mt-4 h-auto min-h-11 max-w-full whitespace-normal py-2"
                   disabled={working || loading}
                   onClick={() => recover(receipt)}
                 >

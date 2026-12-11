@@ -186,6 +186,16 @@ await runFamiliaComponentBrowser(
       await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
       true,
     )
+    assert.equal(
+      await acceptDialog.getByRole('button').evaluateAll((buttons) =>
+        buttons.every((button) => {
+          const box = button.getBoundingClientRect()
+          return box.left >= 0 && box.right <= innerWidth && box.bottom <= innerHeight
+        }),
+      ),
+      true,
+      'Todas as ações do diálogo precisam caber na tela, sem recorte.',
+    )
     await accept.click()
     await acceptDialog.getByRole('alert').waitFor()
     await accept.click()

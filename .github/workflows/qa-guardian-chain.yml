@@ -9,6 +9,7 @@ on:
       - packages/api-gateway/**
       - packages/member-shell/**
       - packages/familia/**
+      - packages/ui/**
       - .github/workflows/qa-guardian-chain.yml
 permissions:
   contents: read
@@ -59,7 +60,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        package: [core, auth, api-gateway, member-shell, familia, admin]
+        package: [core, auth, api-gateway, member-shell, familia, admin, ui]
     env:
       NODE_OPTIONS: --max-old-space-size=8192
     steps:
