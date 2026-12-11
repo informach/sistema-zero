@@ -606,6 +606,11 @@ const common: Record<string, string[]> = {
     'HOST',
     'INTERNAL_API_TOKEN',
     'MP_DATABASE_URL',
+    // Etapa 5.1 (direitos): a regra de quem abre sala (`construction` ou `members`), o endereço
+    // interno do Members e o token exclusivo da pergunta (`${{members.MEMBERS_MULTIPLAYER_HOSTING_TOKEN}}`).
+    'MP_HOSTING_POLICY',
+    'MP_MEMBERS_HOSTING_TOKEN',
+    'MP_MEMBERS_URL',
     // Etapa 6.4: a base dos endereços assinados das cópias seladas dos projetos salvos (a mesma
     // origem do `STUDIO_GALLERY_STORAGE_BASE_URL` do Members). Sem ela, a sala do projeto salvo
     // não abre.
@@ -698,6 +703,9 @@ const extra: Record<string, Record<string, string[]>> = {
       'STUDIO_EXAMPLES_ORIGIN',
       // Proposta Família (07/12/2026): criadas só no staging; produção quando a direção pedir.
       'KIDS_COMMUNITY_URL',
+      // Multiplayer, Etapa 5.2 (11/12/2026): `on` mostra as chaves de jogar online na aba Limites.
+      // Só quando o Multiplayer abrir para as famílias (depois dos convites da 5.3).
+      'MULTIPLAYER_FAMILY_CONTROLS',
     ],
     funnel: [],
     // Cenários e regiões: controles independentes preservados nos dois ambientes (LG06).
@@ -706,6 +714,9 @@ const extra: Record<string, Record<string, string[]>> = {
       'CENARIOS_REGIOES',
       'COURSE_PUBLICATION_PRODUCTION_ADMIN_URL',
       'MEMBERS_COMMERCE_DELIVERY_TOKEN',
+      // Multiplayer, Etapa 5.1 (11/12/2026): o token exclusivo da pergunta "quem pode hospedar"
+      // (o mesmo valor de `MP_MEMBERS_HOSTING_TOKEN` do multiplayer). Só no staging, como o serviço.
+      'MEMBERS_MULTIPLAYER_HOSTING_TOKEN',
       // Proposta Família, item 10 (06/12/2026): leitura das criações no bucket privado, com a
       // mesma credencial do `community`. Criadas só no staging, sem deploy; produção recebe na
       // promoção do item 10 (aí passam para `common`).

@@ -16,6 +16,7 @@ import {
 } from './application/recovery/checkpoint.service'
 import { RoomRecoveryService } from './application/recovery/recover-room.service'
 import { RoomService } from './application/rooms/room.service'
+import { RoomRightsService } from './application/rooms/room-rights.service'
 import { RoomRuntimeStore } from './application/rooms/room-runtime.store'
 import type { CheckpointBlobStore } from './domain/ports/checkpoint-blob-store.port'
 import type { HostingPolicy } from './domain/ports/hosting-policy.port'
@@ -36,6 +37,10 @@ import { SavedProjectArtifacts } from './infrastructure/origin/saved-project-art
 import { roomOriginKey } from './infrastructure/persistence/drizzle/room-origin'
 import type { MultiplayerDatabase } from './infrastructure/persistence/drizzle/transaction'
 import { ConstructionTeamPolicy } from './infrastructure/policy/construction-team.policy'
+import {
+  HostOrTeamSeats,
+  MembersHostingPolicy,
+} from './infrastructure/policy/members-hosting.policy'
 import { NodeHeartbeat } from './infrastructure/presence/node-heartbeat'
 import {
   advertisedNodeAddress,
@@ -150,6 +155,22 @@ function checkpointStore(env: Env, override?: CheckpointBlobStore): CheckpointBl
   return null
 }
 
+/** A regra de quem abre sala (Etapa 5.1): a da construção, ou a do editor pelo Members. */
+function hostingPolicyOf(
+  env: Env,
+  log: (event: string, details?: Record<string, unknown>) => void,
+): HostingPolicy {
+  const construction = new ConstructionTeamPolicy()
+  if (env.MP_HOSTING_POLICY !== 'members' || !env.MP_MEMBERS_URL || !env.MP_MEMBERS_HOSTING_TOKEN)
+    return construction
+  return new MembersHostingPolicy({
+    membersUrl: new URL(env.MP_MEMBERS_URL),
+    token: env.MP_MEMBERS_HOSTING_TOKEN,
+    seats: new HostOrTeamSeats(construction),
+    onUnavailable: (name) => log('policy.members_unavailable', { name }),
+  })
+}
+
 export function createApplication(
   env: Env,
   overrides: MultiplayerOverrides = {},
@@ -183,9 +204,10 @@ export function createApplication(
         onUnavailable: (name) => log('origin.saved_project_unavailable', { name }),
       })
     : undefined
+  const policy = overrides.policy ?? hostingPolicyOf(env, log)
   const rooms = new RoomService({
     db,
-    policy: overrides.policy ?? new ConstructionTeamPolicy(),
+    policy,
     origins: overrides.origins ?? new RoomOriginRouter({ savedProject }),
     clock: overrides.clock ?? (() => new Date()),
     processId,
@@ -450,6 +472,11 @@ export function createApplication(
         factory,
         http: handle,
         admission,
+        rights: new RoomRightsService({
+          policy,
+          store: runtime,
+          clock: overrides.clock ?? (() => new Date()),
+        }),
         log,
       })
       gateway = roomsServer.gateway

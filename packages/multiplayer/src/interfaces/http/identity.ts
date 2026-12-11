@@ -1,3 +1,7 @@
+import {
+  HOSTING_EDGE_IDENTITY_HEADERS,
+  type HostingEdgeIdentity,
+} from '@sistemazero/core/multiplayer/hosting-decision'
 import { safeEqual } from '@sistemazero/core/security'
 import type { MultiplayerActor } from '../../domain/actor'
 
@@ -34,10 +38,16 @@ export function actorFromGateway(headers: Headers): MultiplayerActor {
   // criança continua sendo quem ocupa o lugar (`subjectId`).
   const account = headers.get('x-auth-account-id')
   if (account && !UUID.test(account)) throw new HttpAuthError(401)
+  const edge: Record<string, string> = {}
+  for (const name of HOSTING_EDGE_IDENTITY_HEADERS) {
+    const value = headers.get(name)
+    if (value) edge[name] = value
+  }
   return {
     subjectId: id.toLowerCase(),
     accountId: (account ?? id).toLowerCase(),
     role,
     delegatedSession: DELEGATED_SESSION_HEADERS.some((name) => Boolean(headers.get(name))),
+    edge: edge as HostingEdgeIdentity,
   }
 }

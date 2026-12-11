@@ -462,6 +462,8 @@ describe('a regra do Zappy da escola, junto das chaves dos pais', () => {
       liveVoice: true,
       liveChat: true,
       recordedVoices: false,
+      multiplayerParticipate: false,
+      multiplayerHost: false,
       updatedBy: PERFIL,
       updatedAt: clock(),
     })

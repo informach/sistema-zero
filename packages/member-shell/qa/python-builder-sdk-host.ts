@@ -140,11 +140,16 @@ export async function runStudioPythonBuilderSdkProof(input: {
     policies = 0
   const access = new FreeStudioAccessService(
       {
-        execute: async () => ({
-          grants: owned ? ['estudio-completo'] : [],
-          communities: [],
-          hasMaster: false,
-          hasMasterKids: false,
+        // A leitura qualificada (Multiplayer 5.1): o editor só lê o `access`.
+        executeQualified: async () => ({
+          access: {
+            grants: owned ? ['estudio-completo'] : [],
+            communities: [],
+            hasMaster: false,
+            hasMasterKids: false,
+          },
+          nextChangeAt: null,
+          coverage: owned ? { 'estudio-completo': null } : {},
         }),
       },
       {

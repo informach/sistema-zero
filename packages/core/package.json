@@ -175,6 +175,7 @@
     "./multiplayer/composition": "./src/multiplayer/composition.ts",
     "./multiplayer/compiler-contract": "./src/multiplayer/compiler-contract.ts",
     "./multiplayer/room-origin": "./src/multiplayer/room-origin.ts",
+    "./multiplayer/hosting-decision": "./src/multiplayer/hosting-decision.ts",
     "./creations/content-fingerprint": "./src/creations/content-fingerprint.ts",
     "./http/await-with-signal": "./src/http/await-with-signal.ts",
     "./security/sha256": "./src/security/sha256.ts"

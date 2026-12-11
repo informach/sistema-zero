@@ -13,10 +13,19 @@ export interface FreeStudioActor {
   readOnly: boolean
 }
 
+/**
+ * O fim da cobertura da ref concedida. Concedida sem fim conhecido não vira "sem fim": a leitura é
+ * tratada como indisponível (erro), nunca como direito eterno.
+ */
+function coverageEndOf(coverage: Readonly<Record<string, Date | null>>, ref: string): Date | null {
+  if (!Object.hasOwn(coverage, ref)) throw new Error('Cobertura do Estúdio Completo sem fim lido.')
+  return coverage[ref] ?? null
+}
+
 /** Product/mode rights and the same durable course union exposed by the unlocks endpoint. */
 export class FreeStudioAccessService {
   constructor(
-    private readonly access: Pick<AccessCheckService, 'execute'>,
+    private readonly access: Pick<AccessCheckService, 'executeQualified'>,
     private readonly unlocks: Pick<GetStudioUnlocksService, 'execute'>,
     /** Trilhas por faixa (T8): as ferramentas vêm da faixa (o adulto é Realizador). */
     private readonly tools: Pick<ToolAccessService, 'capabilitiesOf'>,
@@ -26,6 +35,31 @@ export class FreeStudioAccessService {
     inputActor: FreeStudioActor,
     purpose: 'discovery' | 'creation' | 'existing-pro' = 'creation',
     programmingLanguage: 'javascript' | 'python' = 'javascript',
+  ) {
+    // O editor não lê o fim da cobertura: a resposta e as falhas dele seguem as de antes.
+    return this.decide(inputActor, purpose, programmingLanguage, null)
+  }
+
+  /**
+   * A mesma decisão, com o FIM da cobertura do Estúdio Completo (a união das fontes que o dão,
+   * `coverage` do `executeQualified`). `null` = sem fim (fonte sem vencimento, ou prévia da
+   * equipe, que não depende de fonte). Quem guarda a decisão (a sala do Multiplayer) acaba nele.
+   */
+  async executeWithWindow(
+    inputActor: FreeStudioActor,
+    purpose: 'discovery' | 'creation' | 'existing-pro' = 'creation',
+    programmingLanguage: 'javascript' | 'python' = 'javascript',
+  ) {
+    const window: { coverageEnd: Date | null } = { coverageEnd: null }
+    const access = await this.decide(inputActor, purpose, programmingLanguage, window)
+    return { access, coverageEnd: window.coverageEnd }
+  }
+
+  private async decide(
+    inputActor: FreeStudioActor,
+    purpose: 'discovery' | 'creation' | 'existing-pro',
+    programmingLanguage: 'javascript' | 'python',
+    window: { coverageEnd: Date | null } | null,
   ) {
     const actor = { ...inputActor }
     if (actor.readOnly)
@@ -40,9 +74,11 @@ export class FreeStudioAccessService {
         throw new AccessDeniedError('A faixa Realizador não libera projetos Pro.')
       if (!actor.privileged) {
         const ref = creativeToolAccessRef('estudio-completo', 'adult')
-        const owned = await this.access.execute(actor.accountId, [ref])
+        const qualified = await this.access.executeQualified(actor.accountId, [ref])
+        const owned = qualified.access
         if (!owned.grants.includes(ref) && !owned.communities.includes(ref))
           throw new AccessDeniedError('Você não tem acesso ao Estúdio Completo adulto.')
+        if (window) window.coverageEnd = coverageEndOf(qualified.coverage, ref)
       }
       const modes: ('blocks' | 'bridge')[] = ['blocks']
       if (capabilities.includes('bridge')) modes.push('bridge')
@@ -55,15 +91,18 @@ export class FreeStudioAccessService {
     // A prévia da equipe tem todas as ferramentas.
     if (actor.privileged && actor.userId === actor.accountId)
       return { blocks: null, pro: true, modes: ['blocks' as const, 'bridge' as const] }
-    const owned = actor.privileged
+    const qualified = actor.privileged
       ? null
-      : await this.access.execute(actor.accountId, ['estudio-completo'], actor.userId)
+      : await this.access.executeQualified(actor.accountId, ['estudio-completo'], actor.userId)
+    const owned = qualified?.access ?? null
     if (
       owned &&
       !owned.grants.includes('estudio-completo') &&
       !owned.communities.includes('estudio-completo')
     )
       throw new AccessDeniedError('Você não tem acesso ao Estúdio Completo.')
+    if (qualified && window)
+      window.coverageEnd = coverageEndOf(qualified.coverage, 'estudio-completo')
     const capabilities = await this.tools.capabilitiesOf({ kind: 'kids', profileId: actor.userId })
     const reward = {
       pro: capabilities.includes('pro'),

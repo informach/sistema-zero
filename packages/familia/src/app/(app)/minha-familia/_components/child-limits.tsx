@@ -9,6 +9,7 @@ import {
   BellRing,
   Clock,
   Flame,
+  Gamepad2,
   HeartHandshake,
   MessageCircle,
   MessagesSquare,
@@ -34,10 +35,13 @@ export function ChildLimits({
   profileId,
   name,
   readUsage = true,
+  multiplayerControls = false,
 }: {
   profileId: string
   name: string
   readUsage?: boolean
+  /** Multiplayer aberto para as famílias (Etapa 5.2): mostra as chaves de jogar com outras pessoas. */
+  multiplayerControls?: boolean
 }) {
   return (
     <div className="flex flex-col gap-4">
@@ -46,6 +50,7 @@ export function ChildLimits({
         profileId={profileId}
         name={name}
         readUsage={readUsage}
+        multiplayerControls={multiplayerControls}
       />
       <ChildConsents key={`consents:${profileId}`} profileId={profileId} name={name} />
     </div>
@@ -56,10 +61,12 @@ function ChildControlSettings({
   profileId,
   name,
   readUsage,
+  multiplayerControls,
 }: {
   profileId: string
   name: string
   readUsage: boolean
+  multiplayerControls: boolean
 }) {
   const names = useBandNames()
   const [controls, setControls] = useState<ParentControls | null>(null)
@@ -322,6 +329,30 @@ function ChildControlSettings({
           onChange={(on) => void save({ recordedVoices: on }, 'recordedVoices')}
         />
       </section>
+
+      {multiplayerControls ? (
+        <section aria-labelledby="limites-multiplayer" className="flex flex-col gap-3">
+          <h2 id="limites-multiplayer" className="sz-display font-extrabold text-lg">
+            Jogar com outras pessoas
+          </h2>
+          <LimitSwitch
+            icon={<Gamepad2 className="size-4" aria-hidden="true" />}
+            label={`Deixar ${name} entrar nas salas de jogo de outras pessoas`}
+            hint={`${name} só entra com convite e conversa só com reações prontas, sem chat, voz ou câmera. Desligar tira ${name} da partida em até 5 minutos. Começa desligada.`}
+            on={controls.multiplayerParticipate}
+            busy={saving !== null}
+            onChange={(on) => void save({ multiplayerParticipate: on }, 'multiplayerParticipate')}
+          />
+          <LimitSwitch
+            icon={<Gamepad2 className="size-4" aria-hidden="true" />}
+            label={`Deixar ${name} abrir salas com os jogos que criou`}
+            hint={`Até 4 pessoas jogam juntas o jogo de ${name}. Desligar fecha as salas abertas em até 5 minutos. Começa desligada.`}
+            on={controls.multiplayerHost}
+            busy={saving !== null}
+            onChange={(on) => void save({ multiplayerHost: on }, 'multiplayerHost')}
+          />
+        </section>
+      ) : null}
 
       <div className="sz-card flex items-start gap-3 p-5 text-sm">
         <HeartHandshake className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />

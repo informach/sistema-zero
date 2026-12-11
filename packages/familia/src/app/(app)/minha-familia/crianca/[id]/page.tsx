@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation'
 import { ProfilesUnavailable } from '@/components/familia/parents/profiles-unavailable'
 import { canViewParentArea } from '@/lib/parent-view-session'
 import { listChildAvatarsReadonly } from '@/server/members'
+import { multiplayerControlsOffered } from '@/server/multiplayer-controls'
 import { readParentDashboard } from '@/server/parent-dashboard'
 import { readParentLearner } from '@/server/parent-learner-directory'
 import { listReadonly } from '@/server/profiles'
@@ -51,6 +52,7 @@ export default async function ChildPage({
         school={school?.enrollments.length ? school : null}
         initialTab={childTabOf(query.aba)}
         studentDestination={studentDestination}
+        multiplayerControls={multiplayerControlsOffered()}
       />
     )
   }
@@ -76,6 +78,7 @@ export default async function ChildPage({
       initialTab={childTabOf(query.aba)}
       voiceAvailable={isVoiceInputConfigured()}
       studentDestination={studentDestination}
+      multiplayerControls={multiplayerControlsOffered()}
     />
   )
 }
