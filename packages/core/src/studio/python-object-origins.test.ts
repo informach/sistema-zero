@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test'
 import { StudioPythonBindingsSchema } from './python-bindings'
+import type { StudioPythonObjectOrigins } from './python-object-origins'
 import { STUDIO_PYTHON_STRUCTURE_LIMITS as limits } from './python-structure-limits'
 
 const shape = 'a'.repeat(64)
@@ -149,7 +150,7 @@ test('a path cannot borrow a binding from a sibling function scope', () => {
 
 test('unbound injected globals stay unbound and need separate original SDK proof', () => {
   const raw = graph()
-  const origins = {
+  const origins: StudioPythonObjectOrigins = {
     version: 1,
     items: [
       {
