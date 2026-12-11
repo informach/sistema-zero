@@ -278,6 +278,7 @@ export function ConhecaTour({
       className={`sz-conheca sz-conheca--${estilo}`}
       data-sz-conheca=""
       data-fase={fase}
+      data-alvo={fase === 'fim' ? 'proxima' : (passo?.alvo ?? '')}
       role="region"
       aria-label={roteiro.titulo}
     >

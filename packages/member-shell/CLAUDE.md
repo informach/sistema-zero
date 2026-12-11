@@ -6036,3 +6036,17 @@ adultlesson são distintos; a fachada não fabrica histórico/binding em GET.
   troca de modo; achado da revisão de segurança).
 - Lacunas conhecidas: downloads de material, Pensa, player de atividades e perfil da criança
   recusam o suporte (só aceitam `kids.kind === 'student'`).
+
+## Conheça a aula (11/12/2026)
+
+`components/conheca/`: o cartão do bloco (`ConhecaBlockView`, nos DOIS renderizadores) e a
+experiência guiada (`ConhecaTour`). A experiência aponta para os controles REAIS do player:
+`lib/conheca-alvos.ts` acha cada um pelo nome acessível ou pela classe e percebe o gesto pelo DOM
+(tela cheia, `aria-expanded`, `aria-valuenow` da divisória). ⚠️ Renomear "Tela cheia", "Ampliar
+experiência", "Ampliar jogo", "Voltar à aula", "Expandir"/"Reduzir", "Mudar o tamanho dos dois
+lados", `.sz-lesson-nav-help`/`-next` ou `.sz-lesson-video-float-size` quebra o passo
+correspondente: troque também em `conheca-alvos.ts` (a prova `community-kids/tests/conheca-browser.mjs`
+e o teste `tests/conheca.test.ts` pegam). A experiência desenha DENTRO da tela cheia ou da atividade
+ampliada (`hospedeDoTour`), sem `aria-modal` (o vídeo flutuante se esconderia). Estilos em
+`styles/conheca.css`, importado pelo Kids, Família, Escola e Admin (regere o `globals.generated.css`
+da Família e da Escola).
