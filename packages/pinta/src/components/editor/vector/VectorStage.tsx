@@ -11,6 +11,8 @@
  * canvas do pixel) — sem isso o wrapper shrink-to-fit colapsa o SVG a zero e
  * "a área de desenho não aparece".
  */
+
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import type { JSX, PointerEvent, KeyboardEvent as ReactKeyboardEvent } from 'react'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { colorNameFor } from '../../../core/colorName'
@@ -369,6 +371,9 @@ export function VectorStage(): JSX.Element {
   const zoom = useSession((state) => state.zoom)
   const showGrid = useSession((state) => state.showGrid)
   const showRulers = useSession((state) => state.showRulers)
+  // Na Faísca o palco não mostra réguas (proposta visual de 11/12/2026): números de posição
+  // não são do repertório da faixa. Elas continuam valendo nas outras faixas.
+  const faisca = useCreatorPresentation()?.band === 'faisca'
   const guides = useSession((state) => state.guides)
   const showGuides = useSession((state) => state.showGuides)
   const guidesLocked = useSession((state) => state.guidesLocked)
@@ -981,6 +986,33 @@ export function VectorStage(): JSX.Element {
       if (penPoints.length >= 64) return
       setPenPoints([...penPoints, point])
       setPenCursor(point)
+      return
+    }
+    if (tool === 'eraser' || tool === 'fill') {
+      // Borracha e Balde do vetor agem na forma TOCADA (a de cima, com a folga do toque). A forma
+      // trancada ou escondida não é alcançada (`hitMovableShapeAt`), e o `commitShapes` é o
+      // mesmo das outras mudanças: um passo de desfazer por toque.
+      const hit = hitMovableShapeAt(currentShapes(), at, 6 / zoom)
+      if (!hit) return
+      if (tool === 'eraser') {
+        commitShapes(currentShapes().filter((shape) => shape.id !== hit.id))
+        setSelectedIds(selectedIds.filter((id) => id !== hit.id))
+        return
+      }
+      const color = typeof style.fill === 'string' ? style.fill : null
+      // A figura (imagem importada) não tem tinta para trocar.
+      if (!color || color === 'none' || hit.type === 'image') return
+      commitShapes(
+        currentShapes().map((shape) =>
+          shape.id !== hit.id
+            ? shape
+            : // O traço do pincel e a linha não têm miolo: o Balde pinta o fio.
+              shape.fill === 'none' && shape.stroke
+              ? { ...shape, stroke: { ...shape.stroke, color } }
+              : { ...shape, fill: color },
+        ),
+      )
+      rememberColor(color)
       return
     }
     if (tool === 'select') {
@@ -1853,7 +1885,7 @@ export function VectorStage(): JSX.Element {
           abaixo são absolutas em relação a ela, então nascem abaixo da régua de cima. Na tela
           estreita não há régua: cada px vertical conta e a tira de 24 px é pouco para o dedo. */}
       <StageRulers
-        enabled={wide && showRulers}
+        enabled={wide && showRulers && !faisca}
         stageRef={stageRef}
         contentRef={svgRef}
         docWidth={doc.width}

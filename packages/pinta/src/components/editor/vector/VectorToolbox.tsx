@@ -47,7 +47,14 @@ export function VectorToolbox({
   const presentation = useCreatorPresentation()
   const [expansion, setExpanded] = useState<boolean | null>(null)
   const expanded = expansion ?? presentation?.detail === 'expanded'
-  const primary = presentation ? new Set([...presentation.primaryActions, 'brush']) : null
+  // Na Faísca o Selecionar fica à vista: o Maior, o Menor e o Girar da barra pedem uma forma escolhida.
+  const primary = presentation
+    ? new Set([
+        ...presentation.primaryActions,
+        'brush',
+        ...(presentation.band === 'faisca' ? ['select'] : []),
+      ])
+    : null
   const disclosure = presentation ? (
     <ToolButton
       instrument
