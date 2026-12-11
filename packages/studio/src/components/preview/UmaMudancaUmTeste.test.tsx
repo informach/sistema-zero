@@ -3,7 +3,11 @@ import { act, cleanup, render, screen } from '@testing-library/react'
 import { createEmptyProject } from '#core'
 import { StudioStoresContext } from '../../state/storesContext'
 import { createStudioStores } from '../../state/studioStores'
-import { STANDALONE_CONFIG, type StudioConfig, StudioConfigProvider } from '../../studio/config'
+import {
+  type ResolvedStudioConfig,
+  STANDALONE_CONFIG,
+  StudioConfigProvider,
+} from '../../studio/config'
 import { StudioLayoutProvider } from '../../studio/layoutContext'
 import { ClassicStage } from './ClassicStage'
 import { fraseDoTeste } from './UmaMudancaUmTeste'
@@ -11,7 +15,7 @@ import { fraseDoTeste } from './UmaMudancaUmTeste'
 const ID = '01J0000000000000000000TEST'
 
 /** O palco clássico com um projeto de blocos; `codigo` troca o script.js como os blocos fazem. */
-function palco(config: Partial<StudioConfig>) {
+function palco(config: Partial<ResolvedStudioConfig>) {
   const stores = createStudioStores({ persistence: 'none' })
   const project = createEmptyProject(ID, 'Pega estrela')
   stores.project.setState({ project, isDirty: false, saveError: null })
