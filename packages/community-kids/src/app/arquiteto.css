@@ -117,6 +117,29 @@
       0 4px 0 1.5px var(--pen-degrau-cartao);
   }
 
+  /* ── Galerias e telas iniciais das ferramentas (pranchas G1, G5 a G9) ──
+     Os cartões e as pílulas compartilhados das quatro ferramentas (`tool-chrome.css`) ganham o
+     relevo dos cartões da faixa: contorno fino e o degrau por baixo. */
+  [data-band="arquiteto"] .sz-tool-card,
+  [data-band="arquiteto"] .sz-tool-guide {
+    border-color: transparent;
+    border-radius: 1.375rem;
+    box-shadow:
+      0 0 0 1.5px var(--pen-linha),
+      0 4px 0 1.5px var(--pen-degrau-cartao);
+  }
+  [data-band="arquiteto"] .sz-tool-card-title,
+  [data-band="arquiteto"] .sz-tool-guide__title {
+    font-size: 1rem;
+  }
+  [data-band="arquiteto"] .sz-tool-pill--primary {
+    box-shadow: 0 4px 0 var(--sz-action-step);
+  }
+  [data-band="arquiteto"] .sz-tool-pill--primary:active:not(:disabled) {
+    box-shadow: 0 1px 0 var(--sz-action-step);
+    transform: translateY(3px);
+  }
+
   /* ── Peças das telas do Arquiteto ──────────────────────────── */
   .aq-carta {
     border-radius: 1.375rem;
