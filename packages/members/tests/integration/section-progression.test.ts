@@ -342,6 +342,58 @@ describe('section gates across HTTP and persistence', () => {
     expect((await attempt('yes')).status).toBe(200)
     expect((await json(ctx.read())).sectionProgress.completed).toBe(1)
   })
+  test('"explique em uma frase" fica com a tentativa do quiz, aparada e fora da nota', async () => {
+    const ctx = setup(),
+      quizId = randomUUID()
+    ctx.courses.blocks.push({
+      id: quizId,
+      lessonId: ctx.lessonId,
+      kind: 'quiz',
+      sortOrder: 4,
+      contentRevision: REVISION,
+      content: {
+        kind: 'quiz',
+        passingScore: 100,
+        questions: [
+          {
+            id: 'q',
+            prompt: 'Qual critério decidiu?',
+            choices: [
+              { id: 'casos', label: 'Passa nos três casos' },
+              { id: 'menor', label: 'Código menor' },
+            ],
+            correctChoiceIds: ['casos'],
+          },
+        ],
+      },
+    })
+    ctx.sections[0]?.blockIds.push(quizId)
+    const res = await ctx.request(
+      `/lessons/${ctx.lessonId}/blocks/${quizId}/quiz-attempts`,
+      'POST',
+      {
+        operationId: randomUUID(),
+        revision: await quizRevisionForTest(ctx.app, quizId),
+        answers: { q: ['casos'] },
+        explanation: '  O pulo por tempo passou no teto baixo.  ',
+      },
+    )
+    expect(res.status).toBe(200)
+    expect((await res.json()).passed).toBe(true)
+    const saved = ctx.quizAttempts.attempts.find((attempt) => attempt.blockId === quizId)
+    expect(saved?.explanation).toBe('O pulo por tempo passou no teto baixo.')
+    const longa = await ctx.request(
+      `/lessons/${ctx.lessonId}/blocks/${quizId}/quiz-attempts`,
+      'POST',
+      {
+        operationId: randomUUID(),
+        revision: await quizRevisionForTest(ctx.app, quizId),
+        answers: { q: ['casos'] },
+        explanation: 'x'.repeat(601),
+      },
+    )
+    expect(longa.status).toBe(400)
+  })
   test.each([
     'quiz',
     'interactive',

@@ -23,6 +23,7 @@ import type { QuizAttemptResultView, QuizBlock, QuizStateView } from '../lib/typ
 import { useLessonPlayer } from './lesson-player-context'
 import { useLessonPreview } from './lesson-preview-context'
 import { PredictionQuiz } from './prediction-quiz'
+import { VoiceInputButton } from './voice-input/voice-input-button'
 import { ZappyOuvirButton } from './zappy-ouvir-button'
 
 interface Props {
@@ -73,6 +74,10 @@ function QuizSession({ blockId, blockRevision, content, quizState }: Props) {
   const [error, setError] = useState<string | null>(null)
   // Cooldown vindo do 429 de corrida (a pré-checagem passou, o save atômico perdeu).
   const [cooldownUntil, setCooldownUntil] = useState<string | null>(null)
+  // "Explique em uma frase (por escrito ou falando)" (proposta visual do Arquiteto, 11/12/2026):
+  // vai com a tentativa e fica fora da nota. Só no Arquiteto e só na aula de verdade.
+  const explica = player?.creatorBand === 'arquiteto' && !rehearsal
+  const [explicacao, setExplicacao] = useState('')
 
   const questions = content.questions ?? []
   const draftKey = player ? `sz:quiz-draft:${player.viewerId}:${player.lessonId}:${blockId}` : null
@@ -163,7 +168,11 @@ function QuizSession({ blockId, blockRevision, content, quizState }: Props) {
       }
       const command = operation.current.capture(
         `${player.viewerId}:${player.lessonId}:${blockId}`,
-        { revision: blockRevision, answers: body },
+        {
+          revision: blockRevision,
+          answers: body,
+          ...(explica && explicacao.trim() ? { explanation: explicacao.trim().slice(0, 600) } : {}),
+        },
       )
       const res = await apiSend<QuizAttemptResultView>(
         `/api/members/lessons/${encodeURIComponent(player?.lessonId ?? '')}/blocks/${encodeURIComponent(blockId)}/quiz-attempts`,
@@ -317,6 +326,32 @@ function QuizSession({ blockId, blockRevision, content, quizState }: Props) {
         )
       })}
 
+      {explica && !passed ? (
+        <div className="flex flex-col gap-2">
+          <label htmlFor={`${blockId}-explica`} className="font-semibold text-sm">
+            Explique em uma frase (por escrito ou falando)
+          </label>
+          <textarea
+            id={`${blockId}-explica`}
+            value={explicacao}
+            maxLength={600}
+            rows={2}
+            disabled={formDisabled}
+            onChange={(event) => setExplicacao(event.target.value)}
+            className="rounded-lg border bg-background px-3 py-2 text-sm"
+          />
+          <VoiceInputButton
+            viewerId={player?.viewerId ?? null}
+            context="Explicar a escolha no quiz da aula"
+            value={explicacao}
+            maxLength={600}
+            textareaId={`${blockId}-explica`}
+            disabled={formDisabled}
+            onChange={setExplicacao}
+            onSpoken={() => undefined}
+          />
+        </div>
+      ) : null}
       {error ? <p className="text-sm text-destructive">{error}</p> : null}
       {result && !result.passed && result.questions.some((q) => q.correct) && (
         <p className="text-sm text-muted-foreground">
