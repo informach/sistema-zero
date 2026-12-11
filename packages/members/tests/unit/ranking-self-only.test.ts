@@ -11,7 +11,8 @@ test('"só para mim": os colegas veem a posição e o XP sem nome, foto, divisã
     division: 'ouro',
     profileId: 'p-1',
   }
-  expect(anonymizeSelfOnly(colega, true)).toEqual({
+  const anonimo: Record<string, unknown> = anonymizeSelfOnly(colega, true)
+  expect(anonimo).toEqual({
     position: 3,
     weeklyXp: 545,
     isMe: false,
