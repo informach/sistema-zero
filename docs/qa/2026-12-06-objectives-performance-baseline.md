@@ -2001,3 +2001,31 @@ Resumo em `output/origins-6e3a36/qualification-summary.json`. Depois da imagem,
 somente QA/CI/documentação; nenhum delta executável nesses pacotes. Ainda pendentes
 consumidor SDK/conceitos, ativação/migração, compatibilidade com leitores antigos/
 abas abertas e latência integral. Sem integração de saída ou deploy.
+
+### Candidatos a métodos de objetos — 11/12
+
+Core `476edab513`, QA/perfil `eab5bebc66`. Native 48805711776 APROVADO nos três jobs:
+38 projetos CPython/42 arquivos compilados sem execução, lidos pelo consumidor
+separado. 18 candidatos, 18 inconclusivos, duas recusas técnicas; controle histórico
+do alias de objeto comprovado. Relatório dos projetos: 88349 bytes, SHA256
+`118d2073d7fe3f94c94991b99d9158a5754f00fb08bd8207e377373a0027b007`.
+ZIP nativo: 113661 bytes, digest GitHub
+`3a36de83f79052585c639aebbdd37dd748effddfbced732f81d2b481b11bec4d`.
+
+Focal 48803642490 APROVADO: 218 contratos, sete CPython de classes SDK, dois ciclos
+RPC/SQLite e tipos Core/Members/runtime+runtime.test. A identidade SDK dos 38 casos
+é um fixture explícito; a curadoria original permanece qualificada separadamente.
+Não contar essa compilação como execução de construtores, medição de latência ou
+qualificação de uma nova imagem. Nenhuma nova prova de execução/grade foi ativada.
+
+Perfil `ac9ca08931957463332bd1a554a777be40ff94dc6f54b77c94547658a11d7534`
+gerado/conferido remotamente 48804904334 e importado; os sete bundles gerados não
+mudaram. Preparação usa mapas/cache por binding e índices de eventos, com guardas
+de profundidade/volume; isso não substitui benchmark do fluxo integral. Imports
+locais/deferidos, conceitos, composição nos leitores, compatibilidade e desempenho
+integral continuam pendentes. Sem processo pesado local ou deploy neste lote.
+
+Matriz 48805800057 APROVADA nos nove jobs, fonte `eab5bebc66`: 1257 funcionais/29
+grupos, cinco PostgreSQL, três inventário, dez externos de observador/navegador/
+ciclo e tipos dos cinco pacotes+runtime.test. Inventário: 157 manifestos/1995
+objetivos. Resumo em `output/methods-eab5/qualification-summary.json`.

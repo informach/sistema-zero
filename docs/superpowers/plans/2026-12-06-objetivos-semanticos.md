@@ -15,21 +15,23 @@ com limites explícitos de análise e indisponibilidade distinguível de erro do
 **Tecnologias:** Core TypeScript puro, IR/Blockly e AST JavaScript/Python, Members, Admin,
 studio-runtime e execução isolada; QA e medições no GitHub/serviços remotos.
 
-## Estado atual — 11/12, origens Python e métodos do SDK qualificados; conceitos/destinos pendentes
+## Estado atual — 11/12, candidatos a métodos Python qualificados; conceitos/destinos pendentes
 
 **Ainda não integrar nem promover o motor completo.** A branch de implementação continua
 `feat/objectives-complete-20261206`, no worktree `D:/sz-jornada-hotfix-20261206`. A correção de
 acesso da Jornada já está nas stagings; estes lotes semânticos continuam isolados.
 
-**Incremento em revisão — candidatos a métodos de objetos:** consumidor Core cruza as
+**Incremento qualificado — candidatos a métodos de objetos:** consumidor Core cruza as
 origens nativas com os módulos/imports já projetados e a identidade de classe/método do
 SDK original. Inclui aliases de construtor, receptor e método, homônimos, arquivos próprios
 e invalidação conservadora de escritas/exclusões. Ainda NÃO é prova de tipo vivo, chamada
 executada, inicialização ou aprovação de objetivo. Imports locais/deferidos continuam
 inconclusivos até integração com o resolvedor compartilhado; não inferir pelo nome.
-Preparados38 projetos CPython compilados sem execução e controle histórico para o alias
-`mover = caneta.forward`, que antes interrompia o namespace. Tipos e regressões serão
-executados exclusivamente no GitHub; ainda sem resultado deste incremento.
+Native 48805711776 APROVADO: 38 projetos CPython compilados sem execução, controle histórico
+do alias `mover = caneta.forward`, tipos e regressões nativas/reconciliação. Focal 48803642490
+APROVADO: 218 contratos, sete casos de classes SDK, dois ciclos RPC/SQLite e tipos.
+Matriz 48805800057 APROVADA nos nove jobs: 1257 funcionais, banco, inventário, observador
+e tipos dos cinco pacotes. Todos os processos pesados permaneceram no GitHub.
 
 **Incremento mais recente qualificado:** origens de valores e exclusões léxicas no
 compilador, fonte `6e3a36aae2`, contratos importados em `1a3766100b`. O produtor liga
@@ -3714,3 +3716,58 @@ do SDK/consumidores precisa respeitar a admissão por versão/política e os gat
 loader, conservando projeto/salvamento ao atualizar a sessão. A aceitação de SDKs
 anteriores pelo leitor novo não prova que um leitor antigo aceite o relatório novo.
 Esse gate pertence à ativação e ainda não foi qualificado neste lote.
+
+#### Consumidor de candidatos a métodos de objetos — 11/12
+
+Fonte inicial `0490eadc07`, contexto obrigatório em `e94c1d1079`, imports star já
+identificados pelo namespace em `476edab513`; QA/perfil em `eab5bebc66`.
+`prepareStudioPythonObjectMethods` cruza origens AST, armazenamento/escopos, imports
+retidos e o inventário de métodos do SDK original. A saída é um candidato declarado
+com dono/método canônico e sítio AST da construção. Não é identidade de instância,
+inicialização, tipo de retorno observado, execução ou resultado pedagógico.
+
+O namespace conserva como desconhecido o valor de um alias de membro de objeto,
+permitindo analisar o restante do módulo; consultas diretas a atributos de objetos
+continuam recusadas ali. O novo consumidor segue a origem nativa separadamente.
+Variáveis reatribuídas, exclusões, parâmetros, condicionais globais e mutações
+conhecidas não ganham uma classe pelo nome. Escritas desconhecidas e mutações do
+SDK impõem recusa conservadora. Uma alteração no lookup mágico pode ser recusada
+antes pelo namespace: é indisponibilidade técnica, sem reprovação do aluno.
+
+Native [48805711776](https://github.com/informach/sistema-zero/actions/runs/48805711776)
+APROVADO nos três jobs, fonte `eab5bebc66`: 38 projetos/42 arquivos, sendo 18 candidatos
+esperados, 18 inconclusivos e duas recusas técnicas. Compilação CPython 3.14.2 sem
+executar os projetos; leitor separado usa identidades SDK declaradas e não é uma
+prova adicional de execução no SDK. Cobertura de aliases de construtor/receptor/
+método, homônimos, locais, sombra, arquivos próprios, reatribuição, exclusão e
+mutações. Também passaram cópia dos dados, ausência de origins/classes, duplicações,
+contexto divergente e os testes anteriores de vínculos/namespace/reconciliação.
+O controle histórico comprova a falha específica de `follow()` no alias de objeto
+na fonte `743a0b4837`, restaura a candidata e passa nela. O caso star falhou na fonte
+`e94c1d1079` e passou após o uso do namespace já verificado, sem ignorar os demais
+problemas nativos. Artefatos pequenos em `output/methods-eab5/native/`.
+
+Focal [48803642490](https://github.com/informach/sistema-zero/actions/runs/48803642490)
+APROVADO na fonte de QA `0f38508161`: 218 contratos, sete nativos de classes SDK,
+dois ciclos RPC/SQLite e tipos Core/Members/runtime+runtime.test. Esse focal
+antecede apenas os guardas/QA do consumidor novo; a matriz e o native finais
+cobrem a candidata atual. Perfil `ac9ca08931957463332bd1a554a777be40ff94dc6f54b77c94547658a11d7534`
+gerado/conferido no GitHub 48804904334 e importado em `eab5bebc66`; os sete bundles
+gerados permaneceram idênticos. Não houve geração, build ou testes pesados locais.
+
+Matriz [48805800057](https://github.com/informach/sistema-zero/actions/runs/48805800057)
+APROVADA nos nove jobs, mesma fonte `eab5bebc66`: 1257 funcionais/29 grupos, cinco
+PostgreSQL, três de inventário, dez externos de observador/navegador/ciclo e tipos
+Core, Members, Studio, Admin, runtime e runtime.test. Inventário: 157 manifestos,
+1995 objetivos, sem falhas. Resumo em `output/methods-eab5/qualification-summary.json`.
+Esse aceite cobre candidatos estáticos e regressões; não qualifica uma nova imagem,
+o desempenho integral ou a aprovação pedagógica por esse consumidor isolado.
+
+**Próximo corte:** resolver imports locais/deferidos pelo mesmo carregador de
+módulos, com projeção declarativa separada da inicialização e sem alterar o grafo
+que já sustenta os probes atuais. Não derivar identidade pelo texto do import.
+Depois, ligar a identidade de acessos/candidatos aos contratos de conceitos e às provas no programa
+original, mantendo a recusa privada para estrutura até essa composição estar
+completa. Permanecem pendentes os leitores, a migração, a compatibilidade de abas/
+SDKs, o desempenho integral e o corte único em staging/produção. Nenhum leitor
+público foi ativado; sem integração de saída ou deploy deste motor parcial.
