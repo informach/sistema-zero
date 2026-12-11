@@ -183,7 +183,6 @@ export default async function ComunidadePage() {
   return (
     <>
       <KidsBand tone="creme">
-        {band === 'construtor' ? <ComunidadeAbas atual="/comunidade" /> : null}
         <KidsPageHeader
           eyebrow="Criar fica melhor em companhia"
           eyebrowIcon={Users}
