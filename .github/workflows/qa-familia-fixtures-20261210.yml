@@ -18,9 +18,9 @@ jobs:
       matrix:
         include:
           - package: packages/institutions
-            command: bun --no-env-file test tests/db/isolation.test.ts -t 'semente abortada'
+            command: bun --no-env-file test tests/db
           - package: packages/auth
-            command: bun --no-env-file test tests/proposta/p1-02-course-native.test.ts -t 'equipe estuda no Família'
+            command: bun --no-env-file test tests/proposta/p1-02-course-native.test.ts
     services:
       postgres:
         image: postgres:16
@@ -48,3 +48,7 @@ jobs:
           P102_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:${{ job.services.postgres.ports[5432] }}/marketing_review_tests
           P102_TEST_REQUIRED: '1'
         run: ${{ matrix.command }}
+      - name: Conferir tipos da preparação institucional
+        if: matrix.package == 'packages/institutions'
+        working-directory: packages/institutions
+        run: bun run typecheck
