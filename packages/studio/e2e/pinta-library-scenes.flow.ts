@@ -163,7 +163,7 @@ test('biblioteca: arrastar arte real e conjunto, cancelar, desfazer e reabrir', 
   expect(objects(final)).toHaveLength(3)
   expect(objects(final)[2]!.art?.assetId).toBe(final.find((a) => a.name === 'fantasma-da-vila')!.id)
   await page.getByRole('button', { name: 'Voltar', exact: true }).click()
-  await expect(page.getByRole('button', { name: 'Criar novo', exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Novo projeto', exact: true })).toBeVisible()
   await page.reload()
   await page.getByRole('button', { name: 'Abrir vila-da-biblioteca (Mapa)', exact: true }).click()
   expect(objects(await backup(page))).toEqual(objects(final))

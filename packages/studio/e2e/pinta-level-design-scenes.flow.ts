@@ -147,7 +147,7 @@ test('modelo girado: guardar pela oficina, reutilizar vinculado, desfazer e reab
   await page.getByRole('button', { name: 'Refazer', exact: true }).click()
   expect(mapOf(await backup(page)).layers).toEqual(final.layers)
   await page.getByRole('button', { name: 'Voltar', exact: true }).click()
-  await expect(page.getByRole('button', { name: 'Criar novo', exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Novo projeto', exact: true })).toBeVisible()
   await page.reload()
   await open.click()
   expect(mapOf(await backup(page)).layers).toEqual(final.layers)
