@@ -356,6 +356,10 @@ async function fixture(
     setReport(next: typeof changeReport) {
       changeReport = next
     },
+    transformReport(next: typeof changeReport) {
+      const previous = changeReport
+      changeReport = (report) => next(previous(report))
+    },
     setMetadata(next: unknown) {
       metadata = next
     },
@@ -2234,7 +2238,7 @@ test('a namespace lease returned after grading cancellation is retired instead o
 
 test('the semantic grader reports learner syntax diagnostics without relabeling compiler failure as an unavailable runtime or a verdict', async () => {
   const { f, input } = await renamedFilesFixture({ member: true })
-  f.setReport((report) => ({
+  f.transformReport((report) => ({
     ...report,
     inputs: report.inputs.map((item) =>
       item.id !== 'learner'
