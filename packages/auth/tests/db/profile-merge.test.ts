@@ -691,7 +691,7 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
     const runId = randomUUID(),
       missingStaffId = randomUUID()
     expect(await users.findById(missingStaffId)).toBeNull()
-    const pair = { sourceProfileId: student, targetProfileId: target }
+    const pair = { sourceProfileId: student.provisionalId, targetProfileId: target }
     await merges.startFromProfiles(actor(), runId, pair, { target: later, source: later })
     await running(runId)
     await conn.db
