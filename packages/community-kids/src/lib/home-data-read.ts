@@ -44,6 +44,8 @@ const creationPage = z.object({
         deletedAt: z.string().nullable().optional(),
         /** A miniatura guardada com a criação (data URL pequena), quando há. */
         thumb: z.string().nullable().optional(),
+        /** O tamanho guardado da revisão atual (o Members manda; o Inventor vê no acervo). */
+        bytes: z.number().int().nonnegative().optional(),
       }),
       z.object({ itemId: z.string(), deletedAt: z.string() }),
     ]),
@@ -94,6 +96,7 @@ async function cloudRead(
             updatedAt: item.itemUpdatedAt,
             tool: space.id,
             itemId: item.itemId,
+            ...(item.bytes !== undefined ? { bytes: item.bytes } : {}),
           },
         ]
       : [],
