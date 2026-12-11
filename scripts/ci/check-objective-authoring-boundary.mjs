@@ -25,6 +25,11 @@ if (!build.success)
   throw new AggregateError(build.logs, 'The real authoring component did not build')
 const metadata = build.metafile
 if (!metadata) throw new Error('The pinned compiler must provide dependency metadata')
+await mkdir(path.dirname(path.resolve(outputPath)), { recursive: true })
+await writeFile(
+  outputPath.replace(/\.json$/, '-metafile.json'),
+  `${JSON.stringify(metadata, null, 2)}\n`,
+)
 const absolute = (input) => path.resolve(input)
 const keyByAbsolute = new Map(Object.keys(metadata.inputs).map((input) => [absolute(input), input]))
 const entryKey = keyByAbsolute.get(entrypoint)
@@ -39,7 +44,12 @@ while (pending.length) {
   for (const dependency of metadata.inputs[input].imports) {
     if (dependency.external) continue
     const target = dependency.entryPoint ?? dependency.path
-    const key = keyByAbsolute.get(absolute(target))
+    // Bun 1.3.11 can retain the source specifier (for example "react").
+    // Resolve from the actual importer and require the target to exist in the
+    // compiler graph; a conditions/alias mismatch must fail, never become external.
+    const key =
+      keyByAbsolute.get(absolute(target)) ??
+      keyByAbsolute.get(Bun.resolveSync(target, path.dirname(absolute(input))))
     if (!key) throw new Error(`Incomplete compiler graph for ${JSON.stringify(dependency)}`)
     if (dependency.kind === 'dynamic-import') dynamic.push({ from: input, to: key })
     else pending.push(key)
