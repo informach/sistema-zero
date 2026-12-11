@@ -15,9 +15,10 @@ import {
 import { canonicalCreationSqlStore } from './creation-sql-store'
 import { usageWith } from './creations.repository'
 import type { Database } from './db'
+import { hasLearnerProfileErasureFence } from './learner-profile-erasure-state'
 import { assertCanonicalCreationProvenance } from './learning-creation-context'
 import { learningAudience, learningSubjectCoordinates } from './learning-subject-coordinates'
-import { canonicalLearnerProfiles, learnerProfileErasureFences, learningCreations } from './schema'
+import { canonicalLearnerProfiles, learningCreations } from './schema'
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
 type Part = { hash: string; bytes: number; rev: number }
@@ -128,12 +129,8 @@ export async function assertCanonicalPensaWriter(tx: Tx, identity: LearningStora
     if (profile && profile.creatorAccountSnapshotId !== identity.creatorAccountSnapshotId)
       throw new LearnerProfileConflictError()
     if (!profile) {
-      const [fence] = await tx
-        .select({ profileId: learnerProfileErasureFences.profileId })
-        .from(learnerProfileErasureFences)
-        .where(eq(learnerProfileErasureFences.profileId, identity.profileId))
-        .limit(1)
-      if (fence) throw new LearnerProfileRemovedError()
+      if (await hasLearnerProfileErasureFence(tx, identity.profileId))
+        throw new LearnerProfileRemovedError()
     }
   }
   await assertCanonicalCreationProvenance(tx, identity)

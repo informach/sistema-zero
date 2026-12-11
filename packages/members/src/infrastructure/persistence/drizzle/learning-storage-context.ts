@@ -11,6 +11,7 @@ import { assertAdultNamespaceOpen } from './adult-namespace-lifecycle'
 import { lockCanonicalLearnerProfile } from './canonical-learner-profile'
 import type { Database } from './db'
 import { institutionalProfileProvenance } from './institutional-profile-provenance'
+import { hasLearnerProfileErasureFence } from './learner-profile-erasure-state'
 import { canonicalLearnerProfiles } from './schema'
 import { transientSqlFailure } from './transient-sql-failure'
 
@@ -19,27 +20,22 @@ type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 export type LearningStorageSqlBudget = (validUntil?: string) => Promise<void>
 
 function sqlBudget(tx: Transaction, current: ReturnType<typeof captureLearningStorageWindow>) {
-  let deadline = current.deadline,
-    closed = false
+  let closed = false
   const assertCurrent = () => {
-    const at = current.assertCurrent()
-    if (closed || at >= deadline) {
-      closed = true
-      throw new LearningIdentityUnavailableError()
-    }
-    return at
+    if (closed) throw new LearningIdentityUnavailableError()
+    return current.assertCurrent()
   }
   const beforeSql: LearningStorageSqlBudget = async (validUntil) => {
     if (validUntil !== undefined) {
-      const parsed = InstantSchema.safeParse(validUntil),
-        end = parsed.success ? Date.parse(parsed.data) : NaN
-      if (!Number.isFinite(end)) {
+      const parsed = InstantSchema.safeParse(validUntil)
+      if (!parsed.success) {
         closed = true
         throw new LearningIdentityUnavailableError()
       }
-      deadline = Math.min(deadline, end)
+      current.restrictUntil(parsed.data)
     }
-    const remaining = Math.max(1, Math.ceil(deadline - assertCurrent()))
+    assertCurrent()
+    const remaining = current.remainingMs()
     await tx.execute(sql`select set_config('statement_timeout', ${`${remaining}ms`}, true),
       set_config('lock_timeout', ${`${remaining}ms`}, true)`)
     assertCurrent()
@@ -56,6 +52,9 @@ async function assertLifecycle(
   if (identity.kind === 'adult_account') {
     await assertAdultNamespaceOpen(tx, identity.accountId)
   } else {
+    if (await hasLearnerProfileErasureFence(tx, identity.profileId, beforeSql))
+      throw new LearnerProfileConflictError()
+    await beforeSql()
     const [profile] = await tx
       .select({
         deletedAt: canonicalLearnerProfiles.deletedAt,
@@ -97,7 +96,7 @@ export async function withLearningStorageRead<T>(
 ): Promise<T> {
   const current = captureLearningStorageWindow(input, clock)
   try {
-    return await db.transaction(
+    const result = await db.transaction(
       async (tx) => {
         const guard = sqlBudget(tx, current),
           budget = guard.beforeSql
@@ -110,6 +109,8 @@ export async function withLearningStorageRead<T>(
       },
       { isolationLevel: 'repeatable read', accessMode: 'read only' },
     )
+    current.assertCurrent()
+    return result
   } catch (cause) {
     if (transientSqlFailure(cause)) throw new LearningIdentityUnavailableError()
     throw cause
@@ -131,7 +132,7 @@ export async function withLearningStorageWrite<T>(
   const current = captureLearningStorageWindow(input, clock),
     identity = current.identity
   try {
-    return await db.transaction(async (tx) => {
+    const result = await db.transaction(async (tx) => {
       const guard = sqlBudget(tx, current),
         budget = guard.beforeSql
       await budget()
@@ -158,12 +159,16 @@ export async function withLearningStorageWrite<T>(
         )
       }
       await budget()
-      await assertLifecycle(tx, identity, current.authCreatedAtUTC6, budget)
+      // O perfil já foi conferido sob a trava canônica acima, inclusive sua cerca de exclusão.
+      if (identity.kind === 'adult_account')
+        await assertLifecycle(tx, identity, current.authCreatedAtUTC6, budget)
       guard.assertCurrent()
       const result = await work(tx, identity, current.started, budget)
       guard.assertCurrent()
       return result
     })
+    current.assertCurrent()
+    return result
   } catch (cause) {
     if (transientSqlFailure(cause)) throw new LearningIdentityUnavailableError()
     throw cause

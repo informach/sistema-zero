@@ -10,8 +10,9 @@ import type {
   StudioUnlockRepository,
 } from '../../../domain/ports/studio-unlock-repository.port'
 import type { Database } from './db'
+import { hasLearnerProfileErasureFence } from './learner-profile-erasure-state'
 import { lockLearningOwner } from './learning-owner-lock'
-import { canonicalLearnerProfiles, learnerProfileErasureFences, studioBlockGrants } from './schema'
+import { canonicalLearnerProfiles, studioBlockGrants } from './schema'
 
 export class DrizzleStudioUnlockRepository
   implements StudioUnlockRepository, StudioBandGrantRepository
@@ -51,12 +52,8 @@ export class DrizzleStudioUnlockRepository
         subjectKind: captured.audience === 'adult' ? 'adult_account' : 'learner_profile',
       })
       if (captured.audience === 'kids') {
-        const [erased] = await tx
-          .select({ id: learnerProfileErasureFences.profileId })
-          .from(learnerProfileErasureFences)
-          .where(eq(learnerProfileErasureFences.profileId, captured.owner.userId))
-          .limit(1)
-        if (erased) throw new ForbiddenError('Este perfil foi excluído.')
+        if (await hasLearnerProfileErasureFence(tx, captured.owner.userId))
+          throw new ForbiddenError('Este perfil foi excluído.')
         const [canonical] = await tx
           .select({ deletedAt: canonicalLearnerProfiles.deletedAt })
           .from(canonicalLearnerProfiles)
