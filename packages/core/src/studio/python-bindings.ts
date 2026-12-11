@@ -291,6 +291,11 @@ const bindingFacts = z
       }
     }
     if (facts.origins) {
+      for (const deletion of facts.origins.deletes) {
+        const symbol = symbols.get(deletion.binding)
+        if (!symbol || !scopes.has(deletion.scope) || !accessible(deletion.scope, symbol.scope))
+          fail('A exclusão Python não corresponde ao vínculo léxico do escopo.')
+      }
       const seen = new Set<string>()
       const readAccesses = new Set(
         [...accesses.values()]

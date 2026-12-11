@@ -16,6 +16,14 @@ const name = z
  * inventory on an older compiler means unknown; never infer from spelling. */
 export const StudioPythonObjectOriginsSchema = z.strictObject({
   version: z.literal(1),
+  deletes: z
+    .array(
+      z.strictObject({
+        binding,
+        scope: z.string().regex(/^s(?:0|[1-9]\d{0,4})$/),
+      }),
+    )
+    .max(limits.bindingCalls),
   items: z
     .array(
       z.strictObject({

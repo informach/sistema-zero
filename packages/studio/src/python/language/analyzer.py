@@ -384,6 +384,7 @@ class PythonBindingEvidence:
         self.node_scopes, self.member_nodes, self.access_modes = {}, [], {}
         self.accesses, self.access_ids = [], {}
         self.call_nodes = {}
+        self.deletions = []
         self.import_nodes = {}
         self.issues = set()
         self.visits, self.tokens = 0, 0
@@ -580,6 +581,10 @@ class PythonBindingEvidence:
                     item["reads"] += 1
                     if self.descriptor(scope)["kind"] == "class" and item["scope"] == scope:
                         self.issues.add("class-lookup")  # LOAD_NAME can fall back to globals.
+                elif isinstance(node.ctx, ast.Del):
+                    if len(self.deletions) >= self.call_limit:
+                        raise AnalysisLimitError("Há exclusões de vínculo demais na evidência Python.")
+                    self.deletions.append({"binding": item["id"], "scope": scope})
             return
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
             kind = "class" if isinstance(node, ast.ClassDef) else "function"
@@ -994,7 +999,7 @@ class PythonBindingEvidence:
                 "issues": sorted(self.issues), "scopes": self.scopes,
                 "symbols": self.symbols, "calls": self.calls, "imports": self.imports,
                 "namespace": self.namespace_facts(), "accesses": {"version":1,"items":self.accesses},
-                "origins": {"version":1,"items":origins}}
+                "origins": {"version":1,"items":origins,"deletes":self.deletions}}
 
 
 PythonLanguageService

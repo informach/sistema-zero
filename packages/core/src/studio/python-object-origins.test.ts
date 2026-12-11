@@ -38,6 +38,7 @@ function graph() {
     calls: [{ scope: 's0', binding: 'b0', name: 'library', path: ['Turtle'] }],
     origins: {
       version: 1,
+      deletes: [],
       items: [{ binding: 'b1', definition: 0, value: { kind: 'call', index: 0 } }],
     },
   }
@@ -72,7 +73,8 @@ test('origin links must cover each variable definition exactly once', () => {
     [{ binding: 'b1', definition: 1, value: { kind: 'unknown' } }],
   ])
     expect(
-      StudioPythonBindingsSchema.safeParse({ ...raw, origins: { version: 1, items } }).success,
+      StudioPythonBindingsSchema.safeParse({ ...raw, origins: { version: 1, deletes: [], items } })
+        .success,
     ).toBe(false)
 })
 
@@ -105,7 +107,7 @@ test('lexical aliases preserve native binding, names and access evidence', () =>
       version: 1,
       items: [{ id: 'a0', scope: 's0', binding: 'b0', path: ['Turtle'], mode: 'read' }],
     },
-    origins: { version: 1, items: [{ binding: 'b1', definition: 0, value }] },
+    origins: { version: 1, deletes: [], items: [{ binding: 'b1', definition: 0, value }] },
   }
   expect(StudioPythonBindingsSchema.safeParse(alias).success).toBe(true)
   value.name = 'different'
@@ -119,6 +121,7 @@ test('an alias cannot contradict its native scalar category or declaration kind'
   const raw = graph()
   const origins = {
     version: 1,
+    deletes: [],
     items: [
       {
         binding: 'b1',
@@ -155,6 +158,7 @@ test('a path cannot borrow a binding from a sibling function scope', () => {
       calls: [],
       origins: {
         version: 1,
+        deletes: [],
         items: [
           {
             binding: 'b1',
@@ -171,6 +175,7 @@ test('unbound injected globals stay unbound and need separate original SDK proof
   const raw = graph()
   const origins: StudioPythonObjectOrigins = {
     version: 1,
+    deletes: [],
     items: [
       {
         binding: 'b1',
@@ -187,9 +192,69 @@ test('reassignments preserve each definition rather than choosing a current obje
   raw.symbols[1]!.writes = 2
   raw.symbols[1]!.definitions.push(structuredClone(raw.symbols[1]!.definitions[0]!))
   const items = [...raw.origins.items, { binding: 'b1', definition: 1, value: { kind: 'unknown' } }]
-  const parsed = StudioPythonBindingsSchema.parse({ ...raw, origins: { version: 1, items } })
+  const parsed = StudioPythonBindingsSchema.parse({
+    ...raw,
+    origins: { version: 1, deletes: [], items },
+  })
   expect(parsed.origins?.items).toHaveLength(2)
   expect(parsed.symbols[1]?.writes).toBe(2)
+})
+
+test('deletion preserves native storage without inventing an assignment', () => {
+  const raw = graph()
+  const parsed = StudioPythonBindingsSchema.parse({
+    ...raw,
+    origins: {
+      ...raw.origins,
+      deletes: [{ binding: 'b1', scope: 's0' }],
+    },
+  })
+  expect(parsed.origins?.deletes).toEqual([{ binding: 'b1', scope: 's0' }])
+  expect(parsed.symbols[1]?.definitions).toHaveLength(1)
+  expect(parsed.symbols[1]?.writes).toBe(1)
+})
+
+test('deletion validates scope even for a parameter without constructor facts', () => {
+  const raw = graph()
+  const context = {
+    ...raw,
+    scopes: [
+      ...raw.scopes,
+      { id: 's1', parent: 's0', kind: 'function', name: 'one', line: 1 },
+      { id: 's2', parent: 's0', kind: 'function', name: 'two', line: 2 },
+    ],
+    symbols: [
+      ...raw.symbols,
+      {
+        id: 'b2',
+        scope: 's1',
+        name: 'pen',
+        kinds: ['parameter'],
+        reads: 0,
+        writes: 1,
+        definitions: [
+          { kind: 'parameter', scope: 's1', category: 'parameter', tokens: [['shape', shape]] },
+        ],
+      },
+    ],
+  }
+  expect(
+    StudioPythonBindingsSchema.safeParse({
+      ...context,
+      origins: { ...raw.origins, deletes: [{ binding: 'b2', scope: 's1' }] },
+    }).success,
+  ).toBe(true)
+  for (const deletion of [
+    { binding: 'b2', scope: 's2' },
+    { binding: 'b2', scope: 's9' },
+    { binding: 'b9', scope: 's1' },
+  ])
+    expect(
+      StudioPythonBindingsSchema.safeParse({
+        ...context,
+        origins: { ...raw.origins, deletes: [deletion] },
+      }).success,
+    ).toBe(false)
 })
 
 test('strict provenance rejects verdicts, private answers and unversioned payloads', () => {
@@ -218,7 +283,10 @@ test('provenance indices, paths and counts obey the shared limits', () => {
     value: { kind: 'unknown' },
   }))
   expect(
-    StudioPythonBindingsSchema.safeParse({ ...graph(), origins: { version: 1, items } }).success,
+    StudioPythonBindingsSchema.safeParse({
+      ...graph(),
+      origins: { version: 1, deletes: [], items },
+    }).success,
   ).toBe(false)
   const longPath = Array.from({ length: 8 }, () => 'a'.repeat(limits.nameChars))
   expect(
@@ -226,6 +294,7 @@ test('provenance indices, paths and counts obey the shared limits', () => {
       ...graph(),
       origins: {
         version: 1,
+        deletes: [],
         items: [
           {
             binding: 'b1',

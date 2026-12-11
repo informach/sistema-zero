@@ -3570,7 +3570,11 @@ arquivado que já esteja fora desse catálogo.
 Acrescentar `origins.version=1` ao mesmo relatório de bindings v2: cada definição
 de variável recebe um registro por identidade de binding e índice de definição.
 O valor descreve um caminho léxico, o índice da chamada AST que produziu o valor
-ou desconhecimento explícito. A chamada é ligada pelo nó AST, sem comparar grafia.
+ou desconhecimento explícito. `origins.deletes` conserva separadamente exclusões
+de armazenamento e seu escopo, incluindo parâmetro/local/nonlocal. A chamada é
+ligada pelo nó AST, sem comparar grafia. Identidades de função nos testes nativos
+são obtidas pelos escopos reais, incluindo os escopos implícitos de anotação do
+CPython3.14, sem presumir que a primeira função seja s1.
 Importações, parâmetros e funções não recebem origem de construção inventada.
 
 Preservar separadamente todas as definições e escritas: reassignment, escrita por

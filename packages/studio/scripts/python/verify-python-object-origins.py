@@ -33,6 +33,13 @@ class ObjectOrigins(unittest.TestCase):
     def symbol(self, facts, name, scope='s0'):
         return next(item for item in facts['symbols'] if item['name'] == name and item['scope'] == scope)
 
+    def function_scope(self, facts, name):
+        # CPython 3.14 owns implicit deferred-annotation scopes even when there
+        # are no annotations. IDs are file-local, not fixed function ordinals.
+        scopes = [scope['id'] for scope in facts['scopes'] if scope['kind'] == 'function' and scope['name'] == name]
+        self.assertEqual(len(scopes), 1)
+        return scopes[0]
+
     def values(self, facts, name, scope='s0'):
         binding = self.symbol(facts, name, scope)['id']
         return [item['value'] for item in facts['origins']['items'] if item['binding'] == binding]
@@ -61,31 +68,33 @@ class ObjectOrigins(unittest.TestCase):
 
     def test_parameter_shadow_does_not_inherit_global_constructor(self):
         facts = self.facts('import turtle\npena = turtle.Turtle()\ndef desenhar(pena):\n    pena.dot(10)\n')
-        local = self.symbol(facts, 'pena', 's1')
+        local = self.symbol(facts, 'pena', self.function_scope(facts, 'desenhar'))
         self.assertNotEqual(local['id'], self.symbol(facts, 'pena')['id'])
         self.assertEqual(facts['calls'][1]['binding'], local['id'])
-        self.assertEqual(self.values(facts, 'pena', 's1'), [])
+        self.assertEqual(self.values(facts, 'pena', local['scope']), [])
 
     def test_local_import_and_alias_have_function_scope(self):
         facts = self.facts('def desenhar():\n    from turtle import Turtle as criar\n    pena = criar()\n    mover = pena.forward\n    mover(2)\n')
-        self.assertEqual(facts['imports'][0]['scope'], 's1')
-        value, = self.values(facts, 'pena', 's1')
-        self.assertEqual(facts['calls'][value['index']]['scope'], 's1')
-        self.assertEqual(self.values(facts, 'mover', 's1')[0]['binding'], self.symbol(facts, 'pena', 's1')['id'])
+        scope = self.function_scope(facts, 'desenhar')
+        self.assertEqual(facts['imports'][0]['scope'], scope)
+        value, = self.values(facts, 'pena', scope)
+        self.assertEqual(facts['calls'][value['index']]['scope'], scope)
+        self.assertEqual(self.values(facts, 'mover', scope)[0]['binding'], self.symbol(facts, 'pena', scope)['id'])
 
     def test_nonlocal_assignment_does_not_become_a_module_origin(self):
         facts = self.facts('def fora():\n    pena = factory()\n    def dentro():\n        nonlocal pena\n        pena = other()\n')
-        binding = self.symbol(facts, 'pena', 's1')
+        outer, inner = self.function_scope(facts, 'fora'), self.function_scope(facts, 'dentro')
+        binding = self.symbol(facts, 'pena', outer)
         entries = [item for item in facts['origins']['items'] if item['binding'] == binding['id']]
         self.assertEqual([item['definition'] for item in entries], [0, 1])
-        self.assertEqual([item['scope'] for item in binding['definitions']], ['s1', 's2'])
-        self.assertEqual([facts['calls'][item['value']['index']]['scope'] for item in entries], ['s1', 's2'])
+        self.assertEqual([item['scope'] for item in binding['definitions']], [outer, inner])
+        self.assertEqual([facts['calls'][item['value']['index']]['scope'] for item in entries], [outer, inner])
 
     def test_global_assignment_keeps_storage_and_execution_scope_separate(self):
         facts = self.facts('pena = factory()\ndef mudar():\n    global pena\n    pena = other()\n')
         binding = self.symbol(facts, 'pena')
         self.assertEqual(binding['writes'], 2)
-        self.assertEqual([item['scope'] for item in binding['definitions']], ['s0', 's1'])
+        self.assertEqual([item['scope'] for item in binding['definitions']], ['s0', self.function_scope(facts, 'mudar')])
         self.assertEqual([item['index'] for item in self.values(facts, 'pena')], [0, 1])
 
     def test_reassignment_keeps_both_origins(self):
@@ -107,6 +116,25 @@ class ObjectOrigins(unittest.TestCase):
         facts = self.facts('pena = factory()\nfor pena in objects: pass\npena += 1\ndel pena\n')
         self.assertGreater(self.symbol(facts, 'pena')['writes'], len(self.values(facts, 'pena')))
         self.assertEqual(len(self.values(facts, 'pena')), 1)
+        self.assertEqual(facts['origins']['deletes'], [{'binding': self.symbol(facts, 'pena')['id'], 'scope': 's0'}])
+
+    def test_local_deletion_preserves_storage_without_a_fake_assignment(self):
+        facts = self.facts('def desenhar():\n    pena = factory()\n    del pena\n    pena.dot(10)\n')
+        scope = self.function_scope(facts, 'desenhar')
+        pen = self.symbol(facts, 'pena', scope)
+        self.assertEqual(facts['origins']['deletes'], [{'binding': pen['id'], 'scope': scope}])
+        self.assertEqual(len(pen['definitions']), 1)
+        self.assertEqual(self.values(facts, 'pena', scope), [{'kind': 'call', 'index': 0}])
+
+    def test_nonlocal_deletion_preserves_its_actual_outer_storage(self):
+        facts = self.facts('def fora():\n    pena = factory()\n    def dentro():\n        nonlocal pena\n        del pena\n')
+        self.assertEqual(facts['origins']['deletes'], [{'binding': self.symbol(facts, 'pena', self.function_scope(facts, 'fora'))['id'], 'scope': self.function_scope(facts, 'dentro')}])
+
+    def test_parameter_deletion_does_not_invent_a_constructor_definition(self):
+        facts = self.facts('def desenhar(pena):\n    del pena\n')
+        scope = self.function_scope(facts, 'desenhar')
+        self.assertEqual(facts['origins']['deletes'], [{'binding': self.symbol(facts, 'pena', scope)['id'], 'scope': scope}])
+        self.assertEqual(self.values(facts, 'pena', scope), [])
 
     def test_walrus_keeps_its_call_and_conditional_scope(self):
         facts = self.facts('if (pena := factory()):\n    pena.dot(10)\n')
