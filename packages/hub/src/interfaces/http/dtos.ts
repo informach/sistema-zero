@@ -316,6 +316,15 @@ export const ShowcaseThreadStudioStandaloneUpdateBody = t.Omit(ShowcaseThreadStu
   'adoptPlayId',
 ])
 
+/** O Meu acervo do Construtor: quais destes projetos do Estúdio livre estão no Mural. */
+export const ShowcaseSourcesBody = t.Object(
+  {
+    spaceSlug: SLUG,
+    projectIds: t.Array(STUDIO_PROJECT_ID, { maxItems: 50 }),
+  },
+  { additionalProperties: false },
+)
+
 /** Qual projeto o botão Compartilhar consulta (o post volta só se for do próprio ator). */
 export const ShowcaseSourceBody = t.Union([
   t.Object({ kind: t.Literal('lesson'), lessonId: UUID, blockId: UUID }),

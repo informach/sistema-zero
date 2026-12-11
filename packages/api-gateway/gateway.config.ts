@@ -5476,6 +5476,25 @@ const config: GatewayConfigInput = {
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
     },
+    // O Meu acervo do Construtor (11/12/2026): quais criações do Estúdio livre do próprio autor
+    // estão no Mural, numa leitura só (até 50 projetos). Só o BFF assina; o hub devolve só o que é
+    // do ator do JWT.
+    {
+      id: 'hub-showcase-sources',
+      methods: ['POST'],
+      pathPattern: '/hub/internal/showcase-sources',
+      service: 'hub',
+      auth: {
+        required: true,
+        mode: 'all',
+        strategies: ['jwt', 'hmac'],
+        allowedConsumers: ['member-shell'],
+      },
+      authorize: { statuses: ['active'] },
+      transforms: hubInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+    },
     // Lote 17: trocar o jogo de mural (o MESMO post muda de canal). A régua das rotas de
     // publicação: o BFF assina e a criança vai no JWT; o hub confere o destino pelo vínculo.
     {

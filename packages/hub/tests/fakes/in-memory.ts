@@ -99,6 +99,7 @@ import type {
   ListCommentsOpts,
   ListThreadsOpts,
   MoveShowcaseThreadInput,
+  ShowcaseSourceRow,
   ThreadRepository,
   UpdateShowcaseThreadInput,
 } from '../../src/domain/ports/thread-repository.port'
@@ -548,6 +549,26 @@ export class InMemoryThreadRepository implements ThreadRepository {
         if (t && this.linkable(t)) return t
       }
     return null
+  }
+  async findShowcaseSourcesByKeys(
+    authorId: string,
+    sourceKeys: readonly string[],
+  ): Promise<ShowcaseSourceRow[]> {
+    const wanted = new Set(sourceKeys)
+    const rows: ShowcaseSourceRow[] = []
+    for (const [id, key] of this.sourceKeys) {
+      if (!wanted.has(key)) continue
+      const t = this.threads.find((x) => x.id === id)
+      if (!t || t.authorId !== authorId || !this.linkable(t)) continue
+      rows.push({
+        sourceKey: key,
+        threadId: t.id,
+        channelId: t.channelId,
+        playId: t.playId,
+        status: t.status,
+      })
+    }
+    return rows
   }
   async findShowcaseBySourceKey(sourceKey: string): Promise<Thread | null> {
     const holder = this.sourceHolder(sourceKey)

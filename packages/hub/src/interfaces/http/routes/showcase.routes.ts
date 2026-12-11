@@ -9,6 +9,7 @@ import {
   PlayResolveQuery,
   ShowcaseMoveBody,
   ShowcaseSourceBody,
+  ShowcaseSourcesBody,
   ShowcaseThreadBody,
   ShowcaseThreadStudioBody,
   ShowcaseThreadStudioPrepareBody,
@@ -102,6 +103,15 @@ export function showcaseRoutes(deps: ShowcaseRoutesDeps) {
         return deps.showcase.showcaseSource(resolveActor(headers), body)
       },
       { body: ShowcaseSourceBody },
+    )
+    .post(
+      // O Meu acervo do Construtor: quais projetos do Estúdio livre estão no Mural, em lote.
+      '/hub/internal/showcase-sources',
+      async ({ headers, body, set }) => {
+        set.headers['cache-control'] = 'private, no-store'
+        return deps.showcase.showcaseSources(resolveActor(headers), body)
+      },
+      { body: ShowcaseSourcesBody },
     )
     .post(
       // Lote 17 (seção 4.4): trocar o jogo de mural. O MESMO post muda de canal; o destino passa

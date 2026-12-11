@@ -18,6 +18,8 @@ const ids = [
   'hub-showcase-update-studio-standalone',
   'hub-showcase-touch-studio',
   'hub-showcase-source',
+  // O Meu acervo do Construtor: quais criações estão no Mural, na mesma régua.
+  'hub-showcase-sources',
   // Lote 17: trocar o jogo de mural, na mesma régua.
   'hub-showcase-move',
 ]

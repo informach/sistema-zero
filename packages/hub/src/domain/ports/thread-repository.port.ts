@@ -341,6 +341,15 @@ export interface ThreadRepository {
    * comentários são apagadas. Só post `visible` do próprio autor; senão `null`.
    */
   moveShowcaseThread(input: MoveShowcaseThreadInput): Promise<{ thread: Thread } | null>
+  /**
+   * Os posts de vitrine (não apagados/recusados) do PRÓPRIO autor que hoje representam cada uma
+   * destas chaves de projeto, numa consulta só (o Meu acervo do Construtor: quais criações estão no
+   * Mural). Chave sem post não volta.
+   */
+  findShowcaseSourcesByKeys(
+    authorId: string,
+    sourceKeys: readonly string[],
+  ): Promise<ShowcaseSourceRow[]>
   /** Post de vitrine (não apagado/recusado) que hoje representa o projeto. */
   findShowcaseBySourceKey(
     sourceKey: string,
@@ -431,4 +440,13 @@ export interface ThreadRepository {
     expectedChannelId: string,
     context?: HubActorIdentityContext,
   ): Promise<boolean>
+}
+
+/** O post que representa uma chave de projeto (a leitura em lote do Meu acervo). */
+export interface ShowcaseSourceRow {
+  sourceKey: string
+  threadId: string
+  channelId: string
+  playId: string | null
+  status: Thread['status']
 }

@@ -25,6 +25,7 @@ import type {
   ListCommentsOpts,
   ListThreadsOpts,
   MoveShowcaseThreadInput,
+  ShowcaseSourceRow,
   ThreadRepository,
   UpdateShowcaseThreadInput,
 } from '../../../domain/ports/thread-repository.port'
@@ -1076,6 +1077,35 @@ export class DrizzleThreadRepository implements ThreadRepository {
         .returning()
       return row ? { thread: toThread(row) } : null
     })
+  }
+
+  async findShowcaseSourcesByKeys(
+    authorId: string,
+    sourceKeys: readonly string[],
+  ): Promise<ShowcaseSourceRow[]> {
+    if (sourceKeys.length === 0) return []
+    const rows = await this.db
+      .select({
+        sourceKey: threads.showcaseSourceKey,
+        threadId: threads.id,
+        channelId: threads.channelId,
+        playId: threads.playId,
+        status: threads.status,
+      })
+      .from(threads)
+      .where(
+        and(
+          inArray(threads.showcaseSourceKey, [...sourceKeys]),
+          eq(threads.authorId, authorId),
+          eq(threads.isShowcase, true),
+          inArray(threads.status, LINKABLE_STATUSES),
+        ),
+      )
+    return rows.flatMap((row) =>
+      row.sourceKey
+        ? [{ ...row, sourceKey: row.sourceKey, status: row.status as Thread['status'] }]
+        : [],
+    )
   }
 
   async findShowcaseBySourceKey(
