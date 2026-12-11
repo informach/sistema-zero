@@ -11,6 +11,7 @@ import {
 import { cookies } from 'next/headers'
 import { ACCESS_COOKIE, expireCookieOptions, REFRESH_COOKIE } from '@/lib/cookies'
 import { getEnv, isProd } from '@/lib/env'
+import { sessionUserFromClaims } from '@/lib/session-claims'
 import type { SessionUser } from '@/lib/types'
 
 /** Par de tokens devolvido pelo @sistemazero/auth (via gateway). */
@@ -68,24 +69,6 @@ function verifyOptions(): JWTVerifyOptions {
   return opts
 }
 
-function claimsToUser(payload: Record<string, unknown>): SessionUser | null {
-  // Pina o TIPO do token: só `typ: 'access'` autoriza (espelha o `toClaims` do
-  // auth). Hoje o access JWT é o único assinado pela chave, mas um JWT futuro de
-  // outro tipo (ex.: verificação de e-mail) assinado pela MESMA chave — com mesmo
-  // iss/aud — não pode ser replayado p/ autorizar a sessão LOCAL de `/api/media/*`.
-  if (payload.typ !== 'access') return null
-  const { sub, email, firstName, lastName, role, status } = payload
-  if (typeof sub !== 'string' || typeof role !== 'string' || typeof status !== 'string') return null
-  return {
-    id: sub,
-    email: typeof email === 'string' ? email : '',
-    firstName: typeof firstName === 'string' ? firstName : '',
-    lastName: typeof lastName === 'string' ? lastName : '',
-    role,
-    status,
-  }
-}
-
 /**
  * Sessão do painel: lê o access JWT do cookie e o verifica (HS256 com o segredo
  * compartilhado em dev e/ou RS256 via JWKS do auth em produção — a chave é
@@ -111,11 +94,11 @@ export async function getSession(): Promise<SessionUser | null> {
 export async function sessionUserFromToken(access: string): Promise<SessionUser | null> {
   try {
     const { payload } = await jwtVerify(access, verificationKey(), verifyOptions())
-    return claimsToUser(payload)
+    return sessionUserFromClaims(payload)
   } catch (err) {
     if (err instanceof errors.JWTExpired) {
       try {
-        return claimsToUser(decodeJwt(access))
+        return sessionUserFromClaims(decodeJwt(access))
       } catch {
         return null
       }
@@ -136,7 +119,7 @@ export type AccessVerdict = { ok: true; user: SessionUser } | { ok: false; expir
 export async function verifyAccessToken(token: string): Promise<AccessVerdict> {
   try {
     const { payload } = await jwtVerify(token, verificationKey(), verifyOptions())
-    const user = claimsToUser(payload)
+    const user = sessionUserFromClaims(payload)
     return user ? { ok: true, user } : { ok: false, expired: false }
   } catch (err) {
     return { ok: false, expired: err instanceof errors.JWTExpired }

@@ -1,3 +1,5 @@
+import { GUARDIAN_REVIEW_DOCUMENT_HEADER } from './guardian-review-document'
+
 /**
  * Cliente fetch para os Route Handlers do BFF (mesma origem). Em 401 (sessão
  * expirada e refresh falhou) redireciona para o login, salvo os códigos de recusa
@@ -43,14 +45,22 @@ async function handle<T>(
   return body as T
 }
 
-export async function apiGet<T>(path: string, options?: { signal?: AbortSignal }): Promise<T> {
+export async function apiGet<T>(
+  path: string,
+  options?: { signal?: AbortSignal; documentSessionId?: string },
+): Promise<T> {
   // O admin lê filas e contadores que mudam por ações de outros usuários.
   // Evita que o cache HTTP esconda uma entrega recém-enviada/reenviada.
   options?.signal?.throwIfAborted()
   return handle<T>(
     await fetch(path, {
       cache: 'no-store',
-      headers: { accept: 'application/json' },
+      headers: {
+        accept: 'application/json',
+        ...(options?.documentSessionId
+          ? { [GUARDIAN_REVIEW_DOCUMENT_HEADER]: options.documentSessionId }
+          : {}),
+      },
       ...(options?.signal ? { signal: options.signal } : {}),
     }),
     options?.signal,
@@ -68,13 +78,19 @@ export async function apiSend<T>(
      * confirmação de identidade: `STEP_UP_PROOF_REFUSAL_CODES`). Sem a lista, todo 401 vai ao login.
      */
     refusalCodesOn401?: readonly string[]
+    documentSessionId?: string
   },
 ): Promise<T> {
   options?.signal?.throwIfAborted()
   return handle<T>(
     await fetch(path, {
       method,
-      headers: { 'content-type': 'application/json' },
+      headers: {
+        'content-type': 'application/json',
+        ...(options?.documentSessionId
+          ? { [GUARDIAN_REVIEW_DOCUMENT_HEADER]: options.documentSessionId }
+          : {}),
+      },
       body: body !== undefined ? JSON.stringify(body) : undefined,
       ...(options?.signal ? { signal: options.signal } : {}),
     }),

@@ -54,6 +54,12 @@ jobs:
           packages/core/tests/guardian-review.test.ts
           packages/core/tests/guardian-governance.test.ts
           packages/auth/tests/unit/guardian-governance-service.test.ts
+      - name: Borda privada da revisão no Admin e regressões de sessão
+        run: >-
+          bun --no-env-file test packages/admin/tests/guardian-review-handlers.test.ts
+          packages/admin/tests/session-claims.test.ts
+          packages/admin/tests/session-refresh-race.test.ts
+          packages/admin/tests/session-step-up-no-retry.test.ts
   types:
     runs-on: ubuntu-24.04
     timeout-minutes: 25

@@ -24,6 +24,8 @@ export interface SessionUser {
   lastName: string
   role: string
   status: string
+  /** SID regular verificado, para vincular uma decisão sensível à página que a apresentou. */
+  regularSessionId?: string
 }
 
 /**
