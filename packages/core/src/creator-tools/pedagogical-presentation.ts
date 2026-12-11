@@ -2,12 +2,13 @@ import { z } from 'zod'
 import { type AgeBand, AgeBandSchema } from '../age-bands'
 import type { CreatorPresentationSupports } from './presentation'
 
+export const PEDAGOGICAL_CREATOR_PRESENTATION_VERSION = 1 as const
 export const PEDAGOGICAL_CREATOR_TOOLS = ['pensa', 'molda', 'studio', 'pinta'] as const
 export type PedagogicalCreatorTool = (typeof PEDAGOGICAL_CREATOR_TOOLS)[number]
 
 /** Presentation describes operations, never grants, document formats or visual tokens. */
 export const CreatorPedagogicalPresentationSchema = z.strictObject({
-  version: z.literal(1),
+  version: z.literal(PEDAGOGICAL_CREATOR_PRESENTATION_VERSION),
   tool: z.enum(PEDAGOGICAL_CREATOR_TOOLS),
   band: AgeBandSchema.nullable(),
   detail: z.enum(['initial', 'expanded']),

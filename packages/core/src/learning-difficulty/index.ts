@@ -1,6 +1,7 @@
 /** Dificuldade editorial dentro de uma faixa e de um tema; nunca nível da pessoa ou acesso. */
 import { z } from 'zod'
 import { type AgeBand, AgeBandSchema } from '../age-bands'
+import { GuidePlanningSchema } from '../pedagogical-planning'
 
 export const LEARNING_DIFFICULTIES = ['basic', 'intermediate', 'advanced'] as const
 export const LearningDifficultySchema = z.enum(LEARNING_DIFFICULTIES)
@@ -34,6 +35,7 @@ export const PedagogicalClassificationSchema = z
     prerequisites: supports,
     supports,
     rubricVersion: z.literal(1),
+    guidePlanning: GuidePlanningSchema.optional(),
   })
   .readonly()
 export type PedagogicalClassification = z.infer<typeof PedagogicalClassificationSchema>
@@ -53,7 +55,7 @@ export type PedagogicalClassifications = z.infer<typeof PedagogicalClassificatio
 
 /** A justificativa da curadoria pode conter soluções; nunca vai no DTO de quem aprende. */
 export const LearnerPedagogicalClassificationSchema = PedagogicalClassificationSchema.unwrap()
-  .omit({ rationale: true })
+  .omit({ rationale: true, guidePlanning: true })
   .extend({ status: z.literal('reviewed') })
   .readonly()
 export type LearnerPedagogicalClassification = z.infer<
@@ -83,8 +85,9 @@ export function toLearnerPedagogicalClassifications(
   entries: readonly PedagogicalClassification[] | undefined,
   band: AgeBand | null,
 ): readonly LearnerPedagogicalClassification[] {
-  return reviewedClassificationsForBand(entries, band).map(({ rationale: _rationale, ...entry }) =>
-    LearnerPedagogicalClassificationSchema.parse(entry),
+  return reviewedClassificationsForBand(entries, band).map(
+    ({ rationale: _rationale, guidePlanning: _planning, ...entry }) =>
+      LearnerPedagogicalClassificationSchema.parse(entry),
   )
 }
 

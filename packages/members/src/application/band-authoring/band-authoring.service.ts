@@ -13,6 +13,7 @@ import {
   learningAreaCoversBand,
   learningAreaSpanIssue,
 } from '@sistemazero/core/band-authoring'
+import { validateGuidePlanningReference } from '@sistemazero/core/pedagogical-guide/planning'
 import type { z } from 'zod'
 import {
   BandAuthoringError,
@@ -161,6 +162,14 @@ export class BandAuthoringService {
     const markings = parse(CourseBandMarkingsSchema, input)
     const course = await this.repository.courseBrief(courseId)
     if (!course) throw courseNotFound()
+    for (const classification of markings.pedagogicalClassifications ?? []) {
+      if (!classification.guidePlanning) continue
+      const issue = validateGuidePlanningReference(
+        classification.guidePlanning,
+        classification.ageBand,
+      )
+      if (issue) throw bandAuthoringInvalid(issue)
+    }
     const parents = course.learner === 'parents'
     if (parents && markings.ageBand !== null && markings.ageBand !== 'realizador')
       throw bandAuthoringInvalid('Curso para pais fica na faixa Realizador.')

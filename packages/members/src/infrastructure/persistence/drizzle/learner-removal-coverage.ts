@@ -89,6 +89,8 @@ export const MEMBERS_LEARNER_COVERAGE: Record<string, LearnerRemovalCoverage> = 
   teacher_broadcast_recipients: deleted,
   system_team_broadcast_recipients: deleted,
   learning_conversations: deleted,
+  pedagogical_observations: deleted,
+  pedagogical_creation_events: deleted,
   learning_conversation_messages: deleted,
   zappy_conversations: deleted,
   kids_journey_earned: deleted,

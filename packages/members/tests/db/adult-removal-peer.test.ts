@@ -40,6 +40,7 @@ import {
   lessonSectionProgress,
   lessons,
   modules,
+  pedagogicalCreationEvents,
   teacherMessages,
   teacherThreadStaffReads,
   teacherThreads,
@@ -279,6 +280,23 @@ async function seed(kidsCreatorId?: string) {
         createdAt: now,
       },
     ])
+  await db()
+    .insert(pedagogicalCreationEvents)
+    .values(
+      (['adult_account', 'learner_profile'] as const).map((subjectKind) => ({
+        eventKey: randomUUID().replaceAll('-', '') + randomUUID().replaceAll('-', ''),
+        subjectKind,
+        subjectId: accountId,
+        subjectGeneration: '2026-01-01T00:00:00.000001Z',
+        tool: 'pensa' as const,
+        itemId: randomUUID(),
+        revision: 1,
+        occurredAt: now,
+        source: 'pensa_board' as const,
+        documentVersion: 1,
+        criteriaVersion: 1,
+      })),
+    )
   return { accountId, kidsLesson, adultLesson, kidsCourse, adultCourse }
 }
 async function count(table: PgTable, where: SQL | undefined) {
@@ -310,7 +328,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         },
         receipt = await peer.purge(command)
       expect(receipt.state).toBe('peer_purged')
-      expect(receipt.policy).toBe('members-adult-namespace-v7')
+      expect(receipt.policy).toBe('members-adult-namespace-v8')
       expect(receipt.privateCleanup).toMatchObject({
         state: 'confirmed',
         operationId: receipt.operationId,
@@ -318,6 +336,16 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         objectCount: 0,
       })
       expect(receipt.deleted.adult_profiles).toBe(1)
+      expect(receipt.deleted.pedagogical_creation_events).toBe(1)
+      expect(
+        await count(
+          pedagogicalCreationEvents,
+          and(
+            eq(pedagogicalCreationEvents.subjectId, s.accountId),
+            eq(pedagogicalCreationEvents.subjectKind, 'learner_profile'),
+          ),
+        ),
+      ).toBe(1)
       expect(receipt.deleted.xp_events).toBe(1)
       expect(receipt.deleted.lesson_completions).toBe(1)
       expect(receipt.deleted.learning_preferences).toBe(1)
@@ -1031,7 +1059,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         target: { kind: 'adult_account', accountId },
         expectedPurposeHash: '1'.repeat(64),
       })
-      expect(receipt.policy).toBe('members-adult-namespace-v7')
+      expect(receipt.policy).toBe('members-adult-namespace-v8')
       expect(receipt.deleted).toMatchObject({
         teacher_threads: 1,
         teacher_messages: 2,

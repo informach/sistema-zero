@@ -129,3 +129,27 @@ test('papel Professor: só as rotas de conteúdo liberadas; cobrança, contas e 
   expect(names?.id).toBe('auth-admin-teaching-people')
   expect(names?.authorize?.roles).toEqual(TEAM)
 })
+
+test('indicadores pedagógicos e catálogo: leitura da equipe/professor, sem acesso infantil', () => {
+  for (const path of [
+    '/members/admin/indicators/pedagogical',
+    '/members/admin/indicators/pedagogical/contents',
+  ]) {
+    const route = registry.resolve('GET', path, 'v1')?.route
+    expect(route?.authorize?.roles).toEqual(TEACHING)
+    expect(registry.resolve('POST', path, 'v1')).toBeUndefined()
+    expect(
+      kidsMayAccess(
+        {
+          kind: 'student',
+          sessionId: crypto.randomUUID(),
+          deviceId: crypto.randomUUID(),
+          grantId: crypto.randomUUID(),
+        },
+        path,
+        'GET',
+        ID,
+      ),
+    ).toBe(false)
+  }
+})

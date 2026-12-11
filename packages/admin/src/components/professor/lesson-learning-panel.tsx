@@ -18,6 +18,7 @@ import {
   sceneTargets,
 } from '@sistemazero/core/learning/scene'
 import { Button } from '@sistemazero/ui/button'
+import { PedagogicalObservations } from '@sistemazero/ui/pedagogical-observations'
 import { useEffect, useState } from 'react'
 import { apiGet } from '@/lib/api'
 import { LessonEvidenceHistory } from './lesson-evidence-history'
@@ -375,6 +376,15 @@ export function LessonLearningPanel(source: PanelSource) {
                   </div>
                 )
               })}
+              <PedagogicalObservations
+                key={source.conversationId}
+                endpoint={`/api/members/teacher-threads/${encodeURIComponent(source.conversationId)}/pedagogical-observations`}
+                allowEvidence
+                evidenceOptions={(report.evidence ?? []).map((row) => ({
+                  id: row.id,
+                  label: `${row.kind === 'quiz' ? 'Tentativa de quiz' : row.kind === 'studio' ? 'Envio do Estúdio' : row.kind === 'section_project' ? 'Verificação do projeto' : 'Ação na plataforma'} · ${new Date(row.createdAt).toLocaleString('pt-BR')}`,
+                }))}
+              />
               <LessonEvidenceHistory
                 key={reportPath}
                 conversationId={source.conversationId}

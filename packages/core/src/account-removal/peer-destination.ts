@@ -194,6 +194,7 @@ export function qualifyAdultRemovalPeerDestination(input: AdultRemovalPeerReceip
           // apagadas pelo apagamento do sujeito, e a contagem retida delas fica em zero.
           { policy: 'members-adult-namespace-v6', dispositions: MEMBERS_V6_DISPOSITIONS },
           { policy: 'members-adult-namespace-v7', dispositions: MEMBERS_V7_DISPOSITIONS },
+          { policy: 'members-adult-namespace-v8', dispositions: MEMBERS_V7_DISPOSITIONS },
         ]
       : [{ policy: 'hub-adult-namespace-v4', dispositions: HUB_V4_DISPOSITIONS }]),
   ].find((policy) => policy.policy === receipt.policy)
@@ -201,7 +202,8 @@ export function qualifyAdultRemovalPeerDestination(input: AdultRemovalPeerReceip
   if (
     (receipt.policy === 'members-adult-namespace-v5' ||
       receipt.policy === 'members-adult-namespace-v6' ||
-      receipt.policy === 'members-adult-namespace-v7') &&
+      receipt.policy === 'members-adult-namespace-v7' ||
+      receipt.policy === 'members-adult-namespace-v8') &&
     (!receipt.privateCleanup ||
       receipt.privateCleanup.operationId !== receipt.operationId ||
       receipt.privateCleanup.accountId !== receipt.target.accountId)
