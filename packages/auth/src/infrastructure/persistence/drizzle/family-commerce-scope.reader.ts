@@ -8,12 +8,13 @@ import { and, asc, eq, gt, isNull, lte, or, sql } from 'drizzle-orm'
 import { FamilyCommerceAuthorityUnavailableError } from '../../../domain/family/family-commerce.errors'
 import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
+import { readFamilyBillingDirectory } from './family-billing-directory.reader'
 import { familyAccounts, familyMembers, profiles, users } from './schema'
 import { familyStudyStatePredicate } from './study-custody-state'
 
 type Request = Extract<
   FamilyCommerceAuthorityRequest,
-  { op: 'checkout_scope' | 'selection_scope' | 'course_credit_scope' }
+  { op: 'checkout_scope' | 'selection_scope' | 'course_credit_scope' | 'billing_directory' }
 >
 
 /** Leitura atômica de identidade/permissão; o prazo começa antes de obter a conexão. */
@@ -34,6 +35,20 @@ export async function readFamilyCommerceScope(
   const result = await db.transaction(
     async (tx) => {
       await tx.execute(sql`set local statement_timeout = '2000ms'`)
+      if (request.op === 'billing_directory') {
+        const directory = await readFamilyBillingDirectory(tx, request, now, (end) => {
+          until = Math.min(until, end.getTime())
+          assertCurrent()
+        })
+        assertCurrent()
+        return FamilyCommerceAuthorityResultSchema.parse({
+          op: request.op,
+          accountId: request.accountId,
+          ...directory,
+          checkedAt: now.toISOString(),
+          validUntil: new Date(until).toISOString(),
+        })
+      }
       const permission = request.op === 'selection_scope' ? 'manage_family' : 'manage_billing'
       const memberships = await tx
         .select({

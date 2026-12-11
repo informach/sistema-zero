@@ -10,6 +10,7 @@ import {
 } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleFamilyCommerceAuthorityRepository } from '../../src/infrastructure/persistence/drizzle/family-commerce-authority.repository'
 import {
+  adultPublicIdentities,
   familyAccounts,
   familyMembers,
   profiles,
@@ -92,6 +93,79 @@ describe.skipIf(!baseUrl)('autoridade comercial atual — SQL próprio', () => {
     })
     return { accountId, familyId, profileId }
   }
+  test('diretório financeiro é paginado, inclui o segundo adulto atual e não expõe e-mail ou gestão sem cobrança', async () => {
+    const own = await family(),
+      partner = await family(),
+      unrelated = await family()
+    const repo = new DrizzleFamilyCommerceAuthorityRepository(connection.db, () => now)
+    const soon = new Date(now.getTime() + 800)
+    await connection.db.insert(familyMembers).values({
+      familyId: own.familyId,
+      userId: partner.accountId,
+      permissions: ['manage_billing'],
+      startsAt: now,
+      endsAt: soon,
+    })
+    await connection.db.insert(adultPublicIdentities).values([
+      {
+        userId: own.accountId,
+        nickname: 'Pessoa A',
+        lastRequestId: randomUUID(),
+        createdAt: now,
+        updatedAt: now,
+      },
+      {
+        userId: partner.accountId,
+        nickname: 'Pessoa B',
+        lastRequestId: randomUUID(),
+        createdAt: now,
+        updatedAt: now,
+      },
+    ])
+    const first = await repo.answer(
+      { op: 'billing_directory', accountId: partner.accountId, limit: 1 },
+      now,
+    )
+    if (first.op !== 'billing_directory' || !first.nextCursor)
+      throw new Error('Diretório sem cursor')
+    expect(first.families.length).toBe(1)
+    const next = await repo.answer(
+      { op: 'billing_directory', accountId: partner.accountId, cursor: first.nextCursor, limit: 1 },
+      now,
+    )
+    if (next.op !== 'billing_directory') throw new Error('Diretório divergente')
+    expect([...first.families, ...next.families].map((item) => item.familyId).sort()).toEqual(
+      [own.familyId, partner.familyId].sort(),
+    )
+    expect(next.nextCursor).toBeNull()
+    expect(JSON.stringify(first).includes('@')).toBe(false)
+    const owner = await repo.answer(
+      { op: 'billing_directory', accountId: own.accountId, limit: 25 },
+      now,
+    )
+    if (owner.op !== 'billing_directory') throw new Error('Diretório divergente')
+    expect(owner.validUntil).toBe(soon.toISOString())
+    expect(owner.families[0]?.adults.map((adult) => adult.nickname).sort()).toEqual([
+      'Pessoa A',
+      'Pessoa B',
+    ])
+    expect(owner.families[0]?.adults.filter((adult) => adult.isViewer).length).toBe(1)
+    await connection.db
+      .update(familyMembers)
+      .set({ permissions: ['manage_family'] })
+      .where(eq(familyMembers.userId, unrelated.accountId))
+    expect(
+      await repo.answer(
+        { op: 'billing_directory', accountId: unrelated.accountId, limit: 25 },
+        now,
+      ),
+    ).toMatchObject({ families: [], nextCursor: null })
+    now = soon
+    expect(
+      await repo.answer({ op: 'billing_directory', accountId: partner.accountId, limit: 25 }, now),
+    ).toMatchObject({ families: [{ familyId: partner.familyId }] })
+  })
+
   test('checkout correlaciona família, membros e perfis em uma leitura atual', async () => {
     const f = await family(),
       repo = new DrizzleFamilyCommerceAuthorityRepository(connection.db, () => now)

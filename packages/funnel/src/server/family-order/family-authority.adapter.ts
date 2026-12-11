@@ -15,6 +15,7 @@ import {
   FamilyOrderConflictError,
   OrderDependencyUnavailableError,
 } from './ports'
+import type { FamilyRenewalDirectorySource } from './renewal'
 import type { FamilyRenewalFamilySource } from './renewal-authority'
 
 function familyCommerceScopeReader(gateway: GatewayClient, clock: () => Date) {
@@ -28,7 +29,8 @@ function familyCommerceScopeReader(gateway: GatewayClient, clock: () => Date) {
       !parsed?.success ||
       (parsed.data.op !== 'checkout_scope' &&
         parsed.data.op !== 'selection_scope' &&
-        parsed.data.op !== 'course_credit_scope') ||
+        parsed.data.op !== 'course_credit_scope' &&
+        parsed.data.op !== 'billing_directory') ||
       parsed.data.op !== request.op ||
       !isCurrentFamilyCommerceProof(parsed.data, startedAt, clock()) ||
       parsed.data.accountId !== ('accountId' in request ? request.accountId : undefined)
@@ -146,6 +148,33 @@ export function gatewayFamilyRenewalFamilySource(
         assertCurrent: proof.assertCurrent,
         remainingMs: proof.remainingMs,
       }
+    },
+  }
+}
+
+export function gatewayFamilyRenewalDirectorySource(
+  gateway: GatewayClient,
+  clock: () => Date = () => new Date(),
+): FamilyRenewalDirectorySource {
+  const read = familyCommerceScopeReader(gateway, clock)
+  return {
+    async read(accountId, input, account) {
+      account.assertAccount(accountId)
+      const proof = await read({ op: 'billing_directory', accountId, ...input })
+      account.restrictBy(proof)
+      const result = proof.result
+      if (
+        result.op !== 'billing_directory' ||
+        result.families.length > input.limit ||
+        (input.cursor && result.families.some((family) => family.familyId <= input.cursor)) ||
+        (result.nextCursor !== null && result.nextCursor !== result.families.at(-1)?.familyId)
+      )
+        throw new OrderDependencyUnavailableError(
+          'P1-02',
+          'Diretório financeiro familiar divergente.',
+        )
+      account.assertAccount(accountId)
+      return { families: result.families, nextCursor: result.nextCursor }
     },
   }
 }

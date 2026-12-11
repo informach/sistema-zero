@@ -1,11 +1,43 @@
 import { z } from 'zod'
 import { AuthorityWindowSchema, InstantSchema } from '../contracts'
+import { FAMILY_ADULT_CAPACITY } from '../family-membership'
 import { IdentityUuidSchema } from '../identity'
 
 const id = IdentityUuidSchema
 export const FAMILY_RENEWAL_PAGE_LIMIT = 25
 export const FAMILY_RENEWAL_FACTS_PATH = '/payments/internal/family-renewal-facts'
 export const FAMILY_RENEWAL_CANCEL_PATH = '/payments/internal/family-renewal-cancel'
+
+export const FamilyRenewalFamiliesQuerySchema = z.strictObject({
+  cursor: IdentityUuidSchema.optional(),
+  limit: z.number().int().min(1).max(FAMILY_RENEWAL_PAGE_LIMIT).default(FAMILY_RENEWAL_PAGE_LIMIT),
+})
+export const FamilyRenewalFamiliesPageSchema = z.strictObject({
+  families: z
+    .array(
+      z.strictObject({
+        familyId: IdentityUuidSchema,
+        createdAt: InstantSchema,
+        adults: z
+          .array(
+            z.strictObject({
+              nickname: z.string().min(1).max(64).nullable(),
+              isViewer: z.boolean(),
+            }),
+          )
+          .min(1)
+          .max(FAMILY_ADULT_CAPACITY)
+          .refine((adults) => adults.filter((adult) => adult.isViewer).length === 1),
+      }),
+    )
+    .max(FAMILY_RENEWAL_PAGE_LIMIT)
+    .refine(
+      (families) => new Set(families.map((family) => family.familyId)).size === families.length,
+    ),
+  nextCursor: IdentityUuidSchema.nullable(),
+})
+export type FamilyRenewalFamiliesQuery = z.infer<typeof FamilyRenewalFamiliesQuerySchema>
+export type FamilyRenewalFamiliesPage = z.infer<typeof FamilyRenewalFamiliesPageSchema>
 
 /** Original contract coordinates, never a provider identifier or a buyer's private view. */
 export const FamilyRenewalTargetSchema = z

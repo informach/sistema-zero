@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import {
   FamilyRenewalCancelRequestSchema,
   FamilyRenewalFactsResponseSchema,
+  FamilyRenewalFamiliesPageSchema,
   FamilyRenewalPageSchema,
 } from './family-renewal'
 
@@ -12,6 +13,29 @@ const target = {
 }
 const familyId = '44444444-4444-4444-8444-444444444444'
 describe('renovação do contrato familiar', () => {
+  test('diretório tem uma pessoa atual por sessão e recusa duplicação ou dados privados', () => {
+    const family = {
+      familyId,
+      createdAt: '2026-12-11T12:00:00.000Z',
+      adults: [{ nickname: 'Pessoa', isViewer: true }],
+    }
+    expect(
+      FamilyRenewalFamiliesPageSchema.safeParse({ families: [family], nextCursor: null }).success,
+    ).toBe(true)
+    for (const families of [
+      [family, family],
+      [{ ...family, adults: [{ nickname: null, isViewer: false }] }],
+      [
+        {
+          ...family,
+          adults: [{ nickname: 'Pessoa', isViewer: true, email: 'privado@example.com' }],
+        },
+      ],
+    ])
+      expect(
+        FamilyRenewalFamiliesPageSchema.safeParse({ families, nextCursor: null }).success,
+      ).toBe(false)
+  })
   test('confirmação é explícita e o navegador não escolhe ator ou consumidor', () => {
     const command = { operationId: crypto.randomUUID(), familyId, target, confirmed: true }
     expect(FamilyRenewalCancelRequestSchema.safeParse(command).success).toBe(true)

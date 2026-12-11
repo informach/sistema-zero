@@ -5,6 +5,9 @@ import {
   type FamilyRenewalExecution,
   type FamilyRenewalFactsRequest,
   type FamilyRenewalFactsResponse,
+  type FamilyRenewalFamiliesPage,
+  type FamilyRenewalFamiliesQuery,
+  FamilyRenewalFamiliesQuerySchema,
   type FamilyRenewalPageRequest,
   FamilyRenewalPageRequestSchema,
   FamilyRenewalPageSchema,
@@ -66,9 +69,17 @@ export interface FamilyRenewalPayments {
     timeoutMs: number,
   ): Promise<'completed' | 'pending' | 'needs_review'>
 }
+export interface FamilyRenewalDirectorySource {
+  read(
+    accountId: string,
+    input: FamilyRenewalFamiliesQuery,
+    session: CurrentFamilyAccountAuthority,
+  ): Promise<FamilyRenewalFamiliesPage>
+}
 export type FamilyRenewalDeps = Readonly<{
   store: FamilyRenewalStore
   family: FamilyRenewalFamilySource
+  directory: FamilyRenewalDirectorySource
   payments: FamilyRenewalPayments
   recipients: AnnualNoticeDeps['recipients']
   send: AnnualNoticeDeps['send']
@@ -84,6 +95,18 @@ const unavailable = () =>
 
 export function createFamilyRenewals(deps: FamilyRenewalDeps) {
   return {
+    async familiesForAccount(
+      accountId: string,
+      raw: unknown,
+      session: CurrentFamilyAccountAuthority,
+    ) {
+      session.assertAccount(accountId)
+      session.assertFor('renewal-families', raw)
+      const input = FamilyRenewalFamiliesQuerySchema.parse(raw)
+      const result = await deps.directory.read(accountId, input, session)
+      session.assertCurrent()
+      return result
+    },
     async listForAccount(accountId: string, raw: unknown, session: CurrentFamilyAccountAuthority) {
       session.assertFor('renewal-contracts', raw)
       const input = FamilyRenewalPageRequestSchema.parse(raw)
