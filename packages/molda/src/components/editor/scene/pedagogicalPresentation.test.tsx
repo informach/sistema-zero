@@ -187,3 +187,56 @@ for (const [band, esperado] of [
     }
   })
 }
+
+for (const band of ['construtor', 'inventor'] as const) {
+  test(`${band}: girar ${band === 'construtor' ? 'também em oitavos de volta' : 'só em quartos de volta'}`, async () => {
+    const editor = createDocumentEditorStore({
+      asset: animatedScene(),
+      sizeOf: structuredBytes,
+      persistence: { save: async () => {} },
+      autosaveMs: 60_000,
+    })
+    const probe = sceneViewportProbe()
+    const view = render(
+      <CreatorPresentationProvider value={creatorPedagogicalPresentation('molda', band)}>
+        <SceneWorkshop editor={editor} viewportFactory={probe.factory} />
+      </CreatorPresentationProvider>,
+    )
+    try {
+      await waitFor(() => expect(probe.ports.length).toBeGreaterThan(0))
+      fireEvent.click(screen.getByRole('button', { name: 'Escolher corpo' }))
+      fireEvent.click(screen.getByRole('button', { name: COPY.scene.rotate }))
+      fireEvent.click(screen.getByText('Ajustar por cliques'))
+      const quarto = screen.getByRole('button', { name: 'Girar Lado · X mais' })
+      const oitavo = screen.queryByRole('button', { name: 'Girar Lado · X mais um oitavo' })
+      if (band === 'inventor') {
+        expect(oitavo === null).toBe(true)
+        return
+      }
+      expect(oitavo !== null).toBe(true)
+      expect(quarto.textContent).toBe('+¼')
+      expect(oitavo?.textContent).toBe('+⅛')
+      const corpo = () =>
+        JSON.stringify(editor.getState().content.nodes.find((node) => node.name === 'corpo'))
+      const antes = corpo()
+      // Dois oitavos dão o mesmo giro que um quarto.
+      fireEvent.click(oitavo as HTMLElement)
+      await waitFor(() => expect(corpo() !== antes).toBe(true))
+      const umOitavo = corpo()
+      fireEvent.click(oitavo as HTMLElement)
+      await waitFor(() => expect(corpo() !== umOitavo).toBe(true))
+      const doisOitavos = JSON.parse(corpo()).transform
+      act(() => editor.getState().undo())
+      act(() => editor.getState().undo())
+      await waitFor(() => expect(corpo()).toBe(antes))
+      fireEvent.click(quarto)
+      await waitFor(() => expect(corpo() !== antes).toBe(true))
+      const umQuarto = JSON.parse(corpo()).transform
+      for (const [i, value] of (umQuarto.rotation as number[]).entries())
+        expect(Math.abs(value - doisOitavos.rotation[i])).toBeLessThan(1e-6)
+    } finally {
+      view.unmount()
+      editor.getState().dispose()
+    }
+  })
+}

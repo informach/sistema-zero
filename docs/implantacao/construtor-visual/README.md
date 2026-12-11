@@ -30,6 +30,7 @@ o Explorador entra na staging primeiro.
 | C8 | Estúdio: "Valores do jogo" (a aba Investigar abre sozinha e mostra o valor do começo), lista de conferência embaixo do palco, "Guardar como versão" no Estúdio livre, "Antes de usar, confira" nas respostas do Zappy |
 | C9 | Pinta: a casa do mapa em letra e número ("Linha D, coluna 5") |
 | C10 | Molda: "Onde está" em coluna, linha e altura com − e +, medidas exatas recolhidas |
+| C9b–C10b | Pinta: letras e números na borda do mapa (`MapCasaRulers`). Molda: letras e números nas bordas do chão (`SceneGroundLabels`, sobreposição em HTML), coluna em número e linha em letra no "Onde está" e giro em ¼ e ⅛ |
 | C11 | Pensa: quadro inicial com o projeto em A fazer/Fazendo/Feito, mapa das fases, ficha do herói e "De onde veio" |
 
 ## O que fica neste aparelho (sem backend novo)
@@ -45,9 +46,9 @@ o Explorador entra na staging primeiro.
   projeto de blocos (hoje é uma cópia em Meus projetos); previsão e "o que aprendi" na conta; marca
   "veio do Zappy" no bloco; origem estruturada no post e primeiro comentário no cartão do Mural;
   os valores reais ("aconteceu") na verificação do projeto.
-- Pinta: rótulos A, B, C… e 1, 2, 3… na borda da grade do mapa (o mapa tem zoom e deslocamento).
-- Molda: girar em oitavos de volta (45°).
 - Estúdio: o botão Começo no cabeçalho do palco não entrou, porque o "Rodar de novo" da barra já
   recomeça o jogo (decisão de 09/11/2026 de não duplicar o recomeçar no palco).
 - Conferência logada com um perfil Construtor na staging e medida de desempenho do Início, da aula e
   do Estúdio, depois do merge.
+
+- Pinta: os mapas regionais (`RegionMapWorkspace`, `FocalRegionMapStage`) ainda sem as letras e números na borda.

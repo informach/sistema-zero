@@ -26,6 +26,11 @@ sobre a staging que já tinha o visual da Faísca (`fx-*`, `components/kids/fais
 | L10 | Molda: Tamanho, Mover e Girar por toque, sem números de posição, medidas e espelho por eixo; vistas em botões. |
 | L11 | Pensa: quadro inicial do plano do jogo (Começo, Acontece, Final, Do que preciso, O que eu quero fazer, Meus passos). |
 
+## Feito depois (branch do Construtor)
+
+- Molda: letras e números nas bordas do chão (`SceneGroundLabels`) e o "Onde está" da peça ("Na casa B2").
+- Pinta: as Partes só aparecem quando a criança as abre em Mais ferramentas.
+
 ## Falta (próxima rodada)
 
 - **L4 "Conte o que você mudou"**: guardar a reflexão da aula (voz transcrita, frase, desenho). Pede
@@ -41,8 +46,6 @@ sobre a staging que já tinha o visual da Faísca (`fx-*`, `components/kids/fais
 - **Estúdio**: a dica fixa do Zappy no editor (`presentation.help`).
 - **Previsão da aula**: a cena `cena-viva` no bloco de previsão (hoje as cenas são uma lista fechada
   por curso) e o visual do Explorador no `PredictionQuiz`.
-- **Molda**: letras e números nas bordas do chão e o "Onde está" da peça.
-- **Pinta**: as Partes (camadas) só aparecem quando a criança as abre em Mais ferramentas.
 
 ## Como conferir
 
