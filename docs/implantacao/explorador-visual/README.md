@@ -66,7 +66,6 @@ sobre a staging que já tinha o visual da Faísca (`fx-*`, `components/kids/fais
   tabela nova no members com dado da criança, que entra nas rotinas de exclusão, junção de perfis,
   conversão da Jornada e inventário (`learner-removal-coverage`, `members-merge-plan`,
   `subject-domain-inventory`) e no acompanhamento do Família.
-- **Estúdio**: a dica fixa do Zappy no editor (`presentation.help`).
 - **Previsão da aula**: a cena `cena-viva` no bloco de previsão (hoje as cenas são uma lista fechada
   por curso) e o visual do Explorador no `PredictionQuiz`.
 
