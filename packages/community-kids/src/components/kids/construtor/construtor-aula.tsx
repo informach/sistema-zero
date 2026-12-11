@@ -189,7 +189,7 @@ export function casosQueBatem(resposta: ProjectCheckOutcome) {
  * A lista de conferência da parte depois de cada verificação (prancha P6): cada objetivo como um
  * caso, o que se esperava (o objetivo), o que aconteceu e se bate; com a previsão escrita ao lado.
  * "Aconteceu" mostra o valor que o jogo mostrou no fim quando a verificação o leu (`observado`,
- * objetivos "O jogo faz algo" de JavaScript); nos outros, "Sim" ou "Ainda não".
+ * objetivos "O jogo faz algo" de JavaScript e de Python); nos outros, "Sim" ou "Ainda não".
  */
 export function ConstrutorListaDeCasos({
   resposta,

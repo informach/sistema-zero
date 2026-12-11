@@ -103,9 +103,18 @@ sobre a staging que já tinha o visual da Faísca (`fx-*`, `components/kids/fais
   - **Dado da criança**: sai na exclusão do perfil (`members-learner-v9`) e na purga da conta; o
     arquivo sai com a pasta `creations/<perfil>/`. Na junção, fica no perfil da escola com o arquivo.
 
+- **"Escolher uma frase" no "Conte o que você mudou" (11/12/2026)**: o terceiro jeito de contar da
+  prancha P7. `FRASES_DO_EXPLORADOR` (`explorador-aula.tsx`): "Troquei um bloco", "Mudei o número",
+  "Aconteceu outra coisa" e "Errei e descobri", curtas e para qualquer aula (as da prancha eram de
+  uma aula só, com o gato e o Repetir), com o Ouvir das frases. Tocar numa frase a põe na caixa
+  (botões `fx-botao--ex`, 48 px, marcados com `aria-pressed`); a criança pode completar e toca em
+  Guardar: vai como o texto escrito (mesma rota e mesmo `lesson_learner_notes`, sem migration), e
+  o Família mostra igual em "O que contou nas aulas". O `ContarNoFim` ganhou a prop `frases`; o
+  Construtor não a usa. Teste: `community-kids/tests/explorador-aula.test.tsx`.
+
 ## Falta (próxima rodada)
 
-- Nada do Explorador. Conferir o quadro num tablet de verdade (toque, tamanho dos botões) e o
+- Nada do Explorador. Conferir o quadro e as frases num tablet de verdade (toque, tamanho dos botões) e o
   desenho no cartão do Família logado em staging.
 
 ## Como conferir

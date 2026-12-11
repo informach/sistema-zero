@@ -197,8 +197,9 @@ export interface ProjectObjectiveResult {
   id: string
   passed: boolean
   /**
-   * O que o jogo mostrou no fim (`ExecutionObjectiveResult.observado`), só na RESPOSTA da
-   * verificação de JavaScript para a coluna "Aconteceu" do Construtor. Não é guardado no progresso.
+   * O que o jogo mostrou no fim (`ExecutionObjectiveResult.observado`; no Python, o de
+   * `judgePythonProjectExecution`), só na RESPOSTA da verificação, para a coluna "Aconteceu" do
+   * Construtor. Não é guardado no progresso.
    */
   observado?: string
 }
