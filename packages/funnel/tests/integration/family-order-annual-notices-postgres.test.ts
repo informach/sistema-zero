@@ -205,7 +205,7 @@ describe.skipIf(!url)('avisos do plano de 12 meses no PostgreSQL real', () => {
   test('F48: catálogo digital sem Jornada participa da seleção, lease, rechecagem e recibo anual', async () => {
     await db.delete(fulfillmentOperations)
     const catalog = { kind: 'digital_catalog', audience: 'family' }
-    const library = { kind: 'activity_library', slug: 'pinta' }
+    const library = { kind: 'activity_library', libraryId: randomUUID(), catalogAudience: 'family' }
     const base = await order(
       randomUUID(),
       annualBase({ delivery: { ...baseDelivery, resources: [catalog] } }),
