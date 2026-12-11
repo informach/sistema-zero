@@ -89,6 +89,7 @@ const release = await createStudioRuntimeRelease({
   extensions: [
     { id: 'python-turtle', versions: ['1.0.0'] },
     { id: 'python-pgzero', versions: ['1.0.0'] },
+    { id: 'python-pygame', versions: ['1.0.0'] },
     { id: 'python-raylib-2d', versions: ['1.0.0'] },
     { id: 'python-raylib-3d', versions: ['1.0.0'] },
   ],
@@ -470,6 +471,40 @@ for (const original of cases.filter((item) =>
     resolved: { name: 'meu_personagem' },
   })
 }
+for (const speed of [3, -3])
+  cases.push({
+    name: `resolved-pygame-${speed}`,
+    source: `import pygame\npygame.init()\ntela = pygame.display.set_mode((320,240))\nrelogio = pygame.time.Clock()\nmeu_personagem = pygame.sprite.Sprite()\nmeu_personagem.image = pygame.Surface((8,8))\nmeu_personagem.image.fill("red")\nmeu_personagem.rect = meu_personagem.image.get_rect(center=(100,100))\ngrupo = pygame.sprite.Group(meu_personagem)\nwhile True:\n    for evento in pygame.event.get():\n        pass\n    if pygame.key.get_pressed()[pygame.K_UP]:\n        meu_personagem.rect.y += ${speed}\n    tela.fill("black")\n    grupo.draw(tela)\n    pygame.display.flip()\n    relogio.tick(60)\n`,
+    objective: { id: 'move', rule: motion },
+    expected: speed > 0,
+    extension: 'python-pygame',
+    resolved: { name: 'meu_personagem' },
+  })
+for (const original of cases.filter((item) =>
+  ['function-input', 'async-function'].includes(item.name),
+)) {
+  const oldName = original.name === 'function-input' ? 'ler' : 'dobro'
+  cases.push({
+    ...original,
+    name: `resolved-${original.name}`,
+    source: original.source.replaceAll(oldName, 'meu_calculo'),
+    resolved: { name: 'meu_calculo' },
+  })
+}
+cases.push({
+  name: 'resolved-function-exception',
+  source: 'def meu_calculo(n):\n    raise ValueError("erro da funcao")\n',
+  objective: {
+    id: 'function',
+    rule: {
+      type: 'functionReturns',
+      name: 'funcao_professor',
+      cases: [{ args: [3], expected: 6 }],
+    },
+  },
+  expected: false,
+  resolved: { name: 'meu_calculo' },
+})
 const selected = process.argv.find((arg) => arg.startsWith('--case='))?.slice(7)
 const group = process.argv.find((arg) => arg.startsWith('--group='))?.slice(8)
 assert.ok(!(selected && group), 'Select one case or one group')
