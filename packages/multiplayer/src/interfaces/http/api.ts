@@ -1,3 +1,4 @@
+import type { InvitationService } from '../../application/invitations/invitation.service'
 import type {
   OwnerDecision,
   SocketRouteDecision,
@@ -16,6 +17,11 @@ const BODY_DEADLINE_MS = 5_000
 const PRIVATE = { 'cache-control': 'private, no-store', 'content-type': 'application/json' }
 const ROOM_ROUTE = /^\/v1\/rooms\/([0-9a-f-]{36})\/(seats|close|connect|artifact)$/i
 /** Rotas entre os nós do serviço (6.6) e da borda: só com o token interno, sem pessoa. */
+/** Convites e pedidos de entrada (Etapa 5.3a). Só banco: qualquer réplica responde. */
+const INVITE_ROOM_ROUTE =
+  /^\/v1\/rooms\/([0-9a-f-]{36})\/(invitations|admissions)(?:\/([0-9a-f-]{36})\/(approve|deny))?$/i
+const INVITE_ROUTE = /^\/v1\/invitations\/(resolve|request)$/
+const ADMISSION_ROUTE = /^\/v1\/admissions\/([0-9a-f-]{36})$/i
 const INTERNAL_ROOM_ROUTE = /^\/internal\/v1\/rooms\/([0-9a-f-]{36})\/(recover|shutdown)$/i
 /**
  * O pedido que um nó repassou ao dono da sala. O dono nunca repassa de novo (sem segundo salto):
@@ -87,6 +93,8 @@ async function readBody(
 
 export interface HttpApiDeps {
   rooms: RoomService
+  /** Convites fechados e pedidos de entrada (5.3a). Sem ele, as rotas recusam. */
+  invitations?: InvitationService
   /**
    * Troca a reserva da borda pela reserva de socket da sala (MP-18) e o bilhete curto de upgrade
    * (MP-20), que só vale pela borda. Sem ela, a rota recusa.
@@ -228,6 +236,56 @@ export function createHttpApi(deps: HttpApiDeps) {
     }
   }
 
+  /** Convites e pedidos: o método de cada rota é fixo; a identidade é só a da borda. */
+  async function invitationRoute(request: Request, url: URL): Promise<Response> {
+    try {
+      assertInternalCaller(request.headers, deps.internalToken)
+      const actor = actorFromGateway(request.headers)
+      const service = deps.invitations
+      if (!service) throw new RoomRefusal('SERVICE_UNAVAILABLE')
+      const admission = ADMISSION_ROUTE.exec(url.pathname)
+      if (admission) {
+        if (request.method !== 'GET') return json(405, { error: { code: 'METHOD_NOT_ALLOWED' } })
+        return json(200, await service.status(actor, admission[1] as string))
+      }
+      const room = INVITE_ROOM_ROUTE.exec(url.pathname)
+      if (room) {
+        const [, roomId, kind, requestId, verdict] = room as unknown as [
+          string,
+          string,
+          string,
+          string | undefined,
+          'approve' | 'deny' | undefined,
+        ]
+        if (kind === 'admissions' && !requestId) {
+          if (request.method !== 'GET') return json(405, { error: { code: 'METHOD_NOT_ALLOWED' } })
+          return json(200, await service.pending(actor, roomId))
+        }
+        if (request.method !== 'POST') return json(405, { error: { code: 'METHOD_NOT_ALLOWED' } })
+        if (kind === 'invitations' && !requestId)
+          return json(201, await service.issue(actor, roomId))
+        if (kind === 'admissions' && requestId && verdict)
+          return json(200, await service.decide(actor, roomId, requestId, verdict))
+        return json(404, { error: { code: 'NOT_FOUND' } })
+      }
+      if (request.method !== 'POST') return json(405, { error: { code: 'METHOD_NOT_ALLOWED' } })
+      const body = await readBody(request, MAX_BODY_BYTES, deps.bodyDeadlineMs)
+      if (!body) throw new RoomRefusal('RULES_INVALID')
+      const operation = INVITE_ROUTE.exec(url.pathname)?.[1]
+      if (operation === 'resolve') return json(200, await service.resolve(body.code))
+      return json(201, await service.request(actor, body.code))
+    } catch (error) {
+      if (error instanceof RoomRefusal)
+        return json(error.httpStatus, { error: { code: error.code } })
+      if (error instanceof HttpAuthError)
+        return json(error.status, {
+          error: { code: error.status === 401 ? 'UNAUTHENTICATED' : 'FORBIDDEN' },
+        })
+      deps.onError?.(error)
+      return json(503, UNAVAILABLE)
+    }
+  }
+
   return async function handle(request: Request): Promise<Response> {
     const url = new URL(request.url)
     if (request.method === 'GET' && url.pathname === '/healthz') return json(200, { ok: true })
@@ -236,6 +294,11 @@ export function createHttpApi(deps: HttpApiDeps) {
         ? json(200, { ok: true })
         : json(503, { ok: false })
     if (url.pathname.startsWith('/internal/')) return internalRoute(request, url)
+    const invite =
+      INVITE_ROOM_ROUTE.exec(url.pathname) ??
+      INVITE_ROUTE.exec(url.pathname) ??
+      ADMISSION_ROUTE.exec(url.pathname)
+    if (invite) return invitationRoute(request, url)
     const roomRoute = ROOM_ROUTE.exec(url.pathname)
     const isCreate = url.pathname === '/v1/rooms'
     if (!isCreate && !roomRoute) return json(404, { error: { code: 'NOT_FOUND' } })

@@ -55,6 +55,13 @@ export class ConstructionTeamPolicy implements HostingPolicy {
     }
   }
 
+  async authorizeParticipation(input: { actor: MultiplayerActor; now?: Date }) {
+    const decision = decide(input.actor)
+    return decision.allowed
+      ? decision
+      : { allowed: false as const, reason: 'SPACE_FORBIDDEN' as const }
+  }
+
   async authorizeSeat(input: {
     actor: MultiplayerActor
     room?: SeatPolicyRoom
