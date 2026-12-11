@@ -4,7 +4,11 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import { createEmptyProject, type Project } from '#core'
 import { StudioStoresContext } from '../../state/storesContext'
 import { createStudioStores } from '../../state/studioStores'
-import { STANDALONE_CONFIG, type StudioConfig, StudioConfigProvider } from '../../studio/config'
+import {
+  type ResolvedStudioConfig,
+  STANDALONE_CONFIG,
+  StudioConfigProvider,
+} from '../../studio/config'
 import { StudioOpenProjectProvider } from '../../studio/open-project'
 import { chaveDasVersoesDoExplorador, ExploradorVersoes, lerVersoes } from './ExploradorVersoes'
 
@@ -17,7 +21,7 @@ const blocos = (id: string) => ({
   },
 })
 
-function barra(config: Partial<StudioConfig>, opened: string[] = []) {
+function barra(config: Partial<ResolvedStudioConfig>, opened: string[] = []) {
   const stores = createStudioStores({ persistence: 'none' })
   const project = { ...createEmptyProject(ID, 'Pega estrela'), blocksState: blocos('agora') }
   let copias = 0

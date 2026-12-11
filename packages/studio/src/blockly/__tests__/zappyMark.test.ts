@@ -198,8 +198,9 @@ describe('marca "veio do Zappy"', () => {
       const item = Blockly.ContextMenuRegistry.registry.getItem(ZAPPY_UNMARK_MENU_ID)
       expect(item !== null).toBe(true)
       const block = workspace.newBlock('text_print')
-      const precondition = (item as { preconditionFn: (scope: { block: Blockly.Block }) => string })
-        .preconditionFn
+      const precondition = (
+        item as unknown as { preconditionFn: (scope: { block: Blockly.Block }) => string }
+      ).preconditionFn
       expect(precondition({ block })).toBe('hidden')
       setZappyMark(block, true)
       expect(precondition({ block })).toBe('enabled')
