@@ -31,6 +31,14 @@ test('a conferência estrutural sob demanda mantém os nomes livres e usa o snap
   )
   const initial = objectiveProject()
   const solution = objectiveProject({
+    ir: {
+      js: [
+        {
+          type: 'rawJS',
+          code: 'for (let minhaContagem = 0; minhaContagem < 3; minhaContagem++) {}',
+        },
+      ],
+    },
     files: {
       'index.html': '',
       'style.css': '',

@@ -19,7 +19,8 @@ import { createRoot } from 'react-dom/client'
 import { SectionCompletionEditor } from './components/editor/section-completion-editor'
 import { objectiveProject, objectiveWorkspace, objectiveSectionId, otherObjectiveSectionId } from '../tests/fixtures/section-objective-examples'
 const initial = objectiveProject()
-const solution = objectiveProject({ files: { 'index.html': '', 'style.css': '', 'script.js': 'for (let minhaContagem = 0; minhaContagem < 3; minhaContagem++) {}' } })
+const code = 'for (let minhaContagem = 0; minhaContagem < 3; minhaContagem++) {}'
+const solution = objectiveProject({ ir: { js: [{ type: 'rawJS', code }] }, files: { 'index.html': '', 'style.css': '', 'script.js': code } })
 const original = objectiveWorkspace(initial, solution)
 let workspace = original
 let sectionId = objectiveSectionId
