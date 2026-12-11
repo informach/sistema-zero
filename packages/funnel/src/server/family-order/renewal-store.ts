@@ -156,7 +156,7 @@ export function createFamilyRenewalStore(
             paidUntil,
             requestState: row.request?.state ?? null,
             pauseAvailable:
-              row.base.duration.kind === 'billing_cycle' && row.base.duration.months === 1,
+              row.base.duration.kind === 'billing_cycle' && row.base.duration.intervalMonths === 1,
           }
         })
         const last = page.at(-1)
@@ -223,7 +223,7 @@ export function createFamilyRenewalStore(
         const base = contract(order, charge)
         if (
           input.reminderDays &&
-          (base.duration.kind !== 'billing_cycle' || base.duration.months !== 1)
+          (base.duration.kind !== 'billing_cycle' || base.duration.intervalMonths !== 1)
         )
           throw new FamilyOrderConflictError('O lembrete de pausa vale para o pacote mensal.')
         await beforeSql()

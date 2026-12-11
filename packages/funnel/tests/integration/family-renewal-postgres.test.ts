@@ -222,6 +222,7 @@ describe.skipIf(!baseUrl)('renovação familiar — intenção e retomada no Pos
     )
     expect(page.items.length).toBe(1)
     expect(page.items[0]?.paidUntil).toBe('2027-01-01T12:00:00.000Z')
+    expect(page.items[0]?.pauseAvailable).toBe(true)
     expect(page.nextCursor !== null).toBe(true)
     if (!page.nextCursor) throw new Error('Fixture sem cursor')
     const next = { ...input, cursor: page.nextCursor }
