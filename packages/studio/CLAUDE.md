@@ -1,5 +1,21 @@
 # @sistemazero/studio
 
+## Versões nomeadas dentro do projeto de blocos (Explorador e Construtor, 11/12/2026)
+
+- `blockVersions` no documento (`@sistemazero/core/studio/block-versions`, só no clássico em
+  JavaScript; chave OMITIDA sem versões): `{id, name, createdAt, blocksState}`, até 10 versões e
+  256 KB somados (as mais antigas saem primeiro). Mora no META (é metadado conhecido em
+  `projectMetadata.ts`), porque a abertura rápida lê o meta: numa partição que a abertura não lê, o
+  autosave regravaria o projeto sem as versões. O preço é o meta maior (os tetos existem por isso).
+- `projectStore.saveBlockVersion(name)` e `restoreBlockVersion(id)`: voltar guarda antes os blocos
+  de agora ("Antes de voltar a …") e troca o `blocksState`; o `BlocklyPanel` recarrega e refaz o
+  código. O saneamento (`sanitizeStoredBlockVersions`) passa cada versão pela allowlist dos blocos e
+  deixa de fora a que não reconhece, sem impedir a abertura.
+- A publicação tira as versões (`studioPublicProject` no member-shell). "Guardar como versão" do
+  Construtor e a janela "Versões" (Explorador e Construtor, Estúdio livre) usam isto; as cópias de
+  antes em Meus projetos seguem listadas com "Abrir". Mexer em `core/src/studio` muda o perfil do
+  `studio-runtime` (`gen:validation-profile`).
+
 ## A marca "veio do Zappy" no bloco (Construtor, 11/12/2026)
 
 - `blockly/zappyMark.ts`: no editor do Construtor (`StudioFeatures.construtor`), tocar num bloco do

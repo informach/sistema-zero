@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { StudioBlockVersionsSchema } from './block-versions'
 import {
   StudioCatalogIdSchema,
   StudioExactVersionSchema,
@@ -174,6 +175,8 @@ const javascriptClassicSchema = z.strictObject({
   blocksState: requiredPayload,
   /** "Meus testes" (`student-tests.ts`): só no projeto que tem testes. */
   studentTests: StudioStudentTestsSchema.optional(),
+  /** As versões nomeadas dos blocos (`block-versions.ts`): só no projeto que tem versões. */
+  blockVersions: StudioBlockVersionsSchema.optional(),
 })
 const javascriptProSchema = z.strictObject({
   ...common,

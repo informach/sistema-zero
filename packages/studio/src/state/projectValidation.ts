@@ -4,8 +4,13 @@ import {
   isStorableExtensionWorkspaceData,
 } from '../blockly/extensionDataKeys'
 import { projectMetadataSnapshot } from '../core/projectMetadata'
+
 /** Validação compartilhada de projetos. Sem React, Blockly, disco ou efeitos de gravação. */
 
+import {
+  type StudioBlockVersion,
+  StudioBlockVersionsSchema,
+} from '@sistemazero/core/studio/block-versions'
 import {
   STUDIO_PARTS_FORMAT,
   STUDIO_PARTS_VERSION,
@@ -1035,6 +1040,31 @@ export function sanitizeStoredBlocksState(
   return out
 }
 
+/**
+ * As versões nomeadas dos blocos (`@sistemazero/core/studio/block-versions`): a forma e os tetos do
+ * documento, e o estado dos blocos de cada versão pelo MESMO saneamento dos blocos do projeto. Uma
+ * versão que esta abertura não reconhece (um bloco de extensão que saiu do projeto) é deixada de
+ * fora em vez de impedir a abertura do projeto inteiro; a forma torta inteira vira "sem versões".
+ */
+export function sanitizeStoredBlockVersions(
+  raw: unknown,
+  installedExtensions: InstalledExtension[],
+): StudioBlockVersion[] | undefined {
+  if (raw === undefined) return undefined
+  const parsed = StudioBlockVersionsSchema.safeParse(raw)
+  if (!parsed.success) return undefined
+  return parsed.data.flatMap((version) => {
+    const blocksState = sanitizeBlocksState(
+      version.blocksState,
+      installedExtensions,
+      STORED_BLOCKSTATE_LIMITS,
+    )
+    if (blocksState && typeof blocksState === 'object' && !Array.isArray(blocksState))
+      return [{ ...version, blocksState: blocksState as Record<string, unknown> }]
+    return isEmptyWorkspaceState(version.blocksState) ? [version] : []
+  })
+}
+
 // Teto do id de projeto vindo do corpo do JSON. Os ids que mintamos são ulids
 // (26 chars Crockford base32); o teto generoso tolera ids legados/de host sem
 // abrir espaço para um id patológico (megabytes ou bytes esquisitos) virar chave
@@ -1182,6 +1212,11 @@ export function sanitizeJavaScriptProjectPayload(
   // Os testes da criança (no clássico e no Pro): só os válidos; sem nenhum, a chave nem aparece.
   const studentTests = sanitizeStudioStudentTests(r.studentTests)
   if (studentTests) project.studentTests = studentTests
+  // As versões nomeadas dos blocos: só no clássico; sem a chave, o projeto segue como era.
+  const blockVersions = isPro
+    ? undefined
+    : sanitizeStoredBlockVersions(r.blockVersions, installedExtensions)
+  if (blockVersions) project.blockVersions = blockVersions
   return project
 }
 
