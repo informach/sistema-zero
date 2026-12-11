@@ -207,6 +207,116 @@ describe.skipIf(!baseUrl)('renovação familiar — intenção e retomada no Pos
     expect(persisted?.reminderDays).toBe(30)
   })
 
+  test('comprador que saiu confirma apenas a própria contratação, sem virar membro nem ler a família', async () => {
+    const f = await fixture(),
+      store = createFamilyRenewalStore(db, () => now)
+    const currentAdult = crypto.randomUUID()
+    const buyer = async (actorId: string) =>
+      CurrentFamilyRenewalAuthority.captureOriginalPurchaser(
+        {
+          capture: async () => ({
+            familyId: f.command.familyId,
+            adultAccountIds: [currentAdult],
+            assertCurrent() {},
+            remainingMs: () => 1500,
+          }),
+        },
+        await syntheticFamilyAccountAuthority('renewal-cancel', actorId, f.command, () => now),
+        actorId,
+        f.command.familyId,
+        f.command.target,
+      )
+    const intruder = crypto.randomUUID()
+    expect(await rejection(store.request(f.command, await buyer(intruder)))).toMatchObject({
+      code: 'FAMILY_ORDER_CONFLICT',
+    })
+    expect((await db.select().from(familyRenewalRequests)).length).toBe(0)
+    const accepted = await store.request(f.command, await buyer(f.accountId))
+    expect(accepted.state).toBe('requested')
+    const [row] = await db.select().from(familyRenewalRequests)
+    expect(row?.requestAuthority).toBe('original_purchaser')
+    expect(row?.recipientAccountIds).toEqual([currentAdult])
+    expect(row?.actorId).toBe(f.accountId)
+    // Conhecer a operação do comprador não dá ao terceiro um recibo nem um novo efeito.
+    expect(await rejection(store.request(f.command, await buyer(intruder)))).toMatchObject({
+      code: 'FAMILY_ORDER_CONFLICT',
+    })
+    const own = await buyer(f.accountId)
+    expect(
+      await rejection(
+        store.list(FamilyRenewalPageRequestSchema.parse({ familyId: f.command.familyId }), own),
+      ),
+    ).toMatchObject({ code: 'FAMILY_ORDER_CONFLICT' })
+  })
+
+  test('comprador de família sem participantes preserva a intenção sem destinatário fictício', async () => {
+    const f = await fixture(),
+      store = createFamilyRenewalStore(db, () => now)
+    const own = await CurrentFamilyRenewalAuthority.captureOriginalPurchaser(
+      {
+        capture: async () => ({
+          familyId: f.command.familyId,
+          adultAccountIds: [],
+          assertCurrent() {},
+          remainingMs: () => 1500,
+        }),
+      },
+      await syntheticFamilyAccountAuthority('renewal-cancel', f.accountId, f.command, () => now),
+      f.accountId,
+      f.command.familyId,
+      f.command.target,
+    )
+    await store.request(f.command, own)
+    const [row] = await db.select().from(familyRenewalRequests)
+    expect(row?.recipientAccountIds).toEqual([])
+    expect(row?.requestAuthority).toBe('original_purchaser')
+    const invalid = await rejection(
+      db
+        .update(familyRenewalRequests)
+        .set({ requestAuthority: 'financial_adult' })
+        .where(eq(familyRenewalRequests.id, f.command.operationId)),
+    )
+    expect(invalid instanceof Error).toBe(true)
+    expect((await db.select().from(familyRenewalRequests))[0]?.requestAuthority).toBe(
+      'original_purchaser',
+    )
+    let queriedContacts = false,
+      sentNotice = false
+    const service = createFamilyRenewals({
+      store,
+      family: f.source,
+      directory: {
+        read: async () => {
+          throw new Error('Sem diretório no ciclo')
+        },
+      },
+      payments: {
+        read: async () => {
+          throw new Error('Sem leitura no ciclo')
+        },
+        cancel: async (command) => {
+          expect(command.actorId).toBe(f.accountId)
+          return 'completed'
+        },
+      },
+      recipients: async () => {
+        queriedContacts = true
+        return new Map()
+      },
+      send: async () => {
+        sentNotice = true
+        return true
+      },
+      accountUrl: 'https://familia.test/conta/compras',
+      clock: () => now,
+      log() {},
+    })
+    expect(await service.cycle()).toBe(1)
+    expect(queriedContacts).toBe(false)
+    expect(sentNotice).toBe(false)
+    expect((await db.select().from(familyRenewalRequests))[0]?.state).toBe('canceled')
+  })
+
   test('página é familiar, limitada e encadeada; catálogo sem Jornada mantém o período pago', async () => {
     const first = await fixture(),
       second = await fixture(first.command.familyId)

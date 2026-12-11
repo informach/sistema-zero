@@ -1,5 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import {
+  FamilyOwnedRenewalPageSchema,
+  FamilyOwnedRenewalQuerySchema,
   FamilyRenewalCancelRequestSchema,
   FamilyRenewalFactsResponseSchema,
   FamilyRenewalFamiliesPageSchema,
@@ -13,6 +15,26 @@ const target = {
 }
 const familyId = '44444444-4444-4444-8444-444444444444'
 describe('renovação do contrato familiar', () => {
+  test('consulta de contratos próprios não aceita comprador escolhido no corpo nem detalhes privados', () => {
+    expect(FamilyOwnedRenewalQuerySchema.safeParse({}).success).toBe(true)
+    expect(FamilyOwnedRenewalQuerySchema.safeParse({ accountId: familyId }).success).toBe(false)
+    const item = {
+      familyId,
+      target,
+      label: 'Pacote contratado',
+      status: 'renewing',
+      paidUntil: null,
+    }
+    expect(
+      FamilyOwnedRenewalPageSchema.safeParse({ items: [item], nextCursor: null }).success,
+    ).toBe(true)
+    expect(
+      FamilyOwnedRenewalPageSchema.safeParse({
+        items: [{ ...item, adultNames: ['Nome privado'] }],
+        nextCursor: null,
+      }).success,
+    ).toBe(false)
+  })
   test('diretório tem uma pessoa atual por sessão e recusa duplicação ou dados privados', () => {
     const family = {
       familyId,

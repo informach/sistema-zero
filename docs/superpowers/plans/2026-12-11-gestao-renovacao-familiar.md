@@ -168,3 +168,17 @@ contato. O diretório e os avisos compartilham o leitor dos participantes, sem d
 predicados. Adaptador do Funil confere finalidade, família e prazo; ainda não altera a autoridade
 de cancelamento. Focais20/84 em4 arquivos passaram. SQL e oito tipos seguem para qualificação;
 os contratos próprios do comprador e os avisos operacionais ainda estão por implementar.
+
+Fonte de destinatários e refatoração do diretório qualificadas em eaf72c0d2d/48771990491,
+todos os jobs aprovados. Próximo incremento:a autoridade selada de comprador vincula conta,
+família e alvo e recusa a consulta da família. O store reconfere o dono real antes até de devolver
+replay; participantes financeiros continuam usando a regra atual.0046 gerada oficialmente
+distingue a origem da autoridade e permite0–2 destinatários atuais para comprador, sem inventá-lo
+como participante. SQL novo cobre terceiro antes/depois do pedido e família sem participantes.
+Focais20/96 em4 arquivos passaram. A entrada pública, consulta dos próprios contratos e conexão
+do comprador ainda precisam ser implementadas; nenhuma migration deste lote foi publicada.
+
+Para a lista dos próprios contratos em várias famílias, os fatos do Payments precisam viajar
+num único lote de até25 pares família/alvo; não fazer um RPC por família. Manter o formato antigo
+aceito durante rollout e o consumidor financeiro real derivado da autenticação HMAC. A tela terá
+um modo explícito para contratos próprios, carregado sob demanda e reutilizando o diálogo/lista.

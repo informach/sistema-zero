@@ -142,15 +142,23 @@ export const FamilyRenewalPageRequestSchema = z.strictObject({
 })
 export type FamilyRenewalPageRequest = z.infer<typeof FamilyRenewalPageRequestSchema>
 export type FamilyRenewalCursor = z.infer<typeof FamilyRenewalCursorSchema>
-export const FamilyRenewalContractSchema = z
-  .strictObject({
-    target: FamilyRenewalTargetSchema,
-    label: z.string().trim().min(1).max(500),
-    paidUntil: InstantSchema.nullable(),
-    status: FamilyRenewalStatusSchema,
-    pauseAvailable: z.boolean().optional(),
-  })
-  .readonly()
+const renewalContractFields = {
+  target: FamilyRenewalTargetSchema,
+  label: z.string().trim().min(1).max(500),
+  paidUntil: InstantSchema.nullable(),
+  status: FamilyRenewalStatusSchema,
+  pauseAvailable: z.boolean().optional(),
+}
+export const FamilyRenewalContractSchema = z.strictObject(renewalContractFields).readonly()
+export const FamilyOwnedRenewalQuerySchema = FamilyRenewalPageRequestSchema.omit({ familyId: true })
+export type FamilyOwnedRenewalQuery = z.infer<typeof FamilyOwnedRenewalQuerySchema>
+export const FamilyOwnedRenewalPageSchema = z.strictObject({
+  items: z
+    .array(z.strictObject({ ...renewalContractFields, familyId: id }).readonly())
+    .max(FAMILY_RENEWAL_PAGE_LIMIT),
+  nextCursor: FamilyRenewalCursorSchema.nullable(),
+})
+export type FamilyOwnedRenewalPage = z.infer<typeof FamilyOwnedRenewalPageSchema>
 export const FamilyRenewalPageSchema = z.strictObject({
   familyId: id,
   items: z.array(FamilyRenewalContractSchema).max(FAMILY_RENEWAL_PAGE_LIMIT),

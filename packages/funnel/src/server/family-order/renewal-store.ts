@@ -77,7 +77,7 @@ export function createFamilyRenewalStore(
 ): FamilyRenewalStore {
   return {
     async list(input, authority) {
-      authority.assertFor(input.familyId)
+      authority.assertFamilyListAccess(input.familyId)
       return authority.account.read(db, async (tx, beforeSql) => {
         await beforeSql()
         const rows = await tx
@@ -177,10 +177,28 @@ export function createFamilyRenewalStore(
     async request(input, authority) {
       authority.assertFor(input.familyId)
       return authority.account.write(db, async (tx, beforeSql) => {
+        const lockOrder = async () => {
+          await beforeSql()
+          const [order] = await tx
+            .select()
+            .from(familyOrders)
+            .where(
+              and(
+                eq(familyOrders.id, input.target.orderId),
+                eq(familyOrders.familyId, input.familyId),
+              ),
+            )
+            .for('update')
+          if (!order) throw new FamilyOrderNotFoundError('Contrato familiar não encontrado.')
+          return order
+        }
         await beforeSql()
         await tx.execute(
           sql`select pg_advisory_xact_lock(hashtextextended(${`family-renewal:${input.familyId}`},0))`,
         )
+        // O comprador que saiu da família não herda a autoridade de quem pediu antes.
+        let order = authority.kind === 'original_purchaser' ? await lockOrder() : null
+        if (order) authority.assertContract(order, input.target)
         await beforeSql()
         const [replay] = await tx
           .select()
@@ -195,18 +213,8 @@ export function createFamilyRenewalStore(
             throw new FamilyOrderConflictError('Esta confirmação já corresponde a outro contrato.')
           return receipt(replay)
         }
-        await beforeSql()
-        const [order] = await tx
-          .select()
-          .from(familyOrders)
-          .where(
-            and(
-              eq(familyOrders.id, input.target.orderId),
-              eq(familyOrders.familyId, input.familyId),
-            ),
-          )
-          .for('update')
-        if (!order) throw new FamilyOrderNotFoundError('Contrato familiar não encontrado.')
+        order ??= await lockOrder()
+        authority.assertContract(order, input.target)
         await beforeSql()
         const [charge] = await tx
           .select()
@@ -248,6 +256,7 @@ export function createFamilyRenewalStore(
             id: input.operationId,
             familyId: input.familyId,
             actorId: authority.actorId,
+            requestAuthority: authority.kind,
             orderId: input.target.orderId,
             chargeId: input.target.chargeId,
             subscriptionId: input.target.subscriptionId,

@@ -1,9 +1,57 @@
 import { expect, test } from 'bun:test'
 import {
   CurrentFamilyRenewalAuthority,
+  type FamilyBillingRecipientSource,
   type FamilyRenewalFamilySource,
 } from '../../src/server/family-order/renewal-authority'
 import { syntheticFamilyAccountAuthority } from '../fixtures/family-account-authority'
+
+test('comprador original não vira participante e precisa do próprio contrato e alvo exatos', async () => {
+  const actor = crypto.randomUUID(),
+    familyId = crypto.randomUUID()
+  const target = {
+    orderId: crypto.randomUUID(),
+    chargeId: crypto.randomUUID(),
+    subscriptionId: crypto.randomUUID(),
+  }
+  const account = await syntheticFamilyAccountAuthority('renewal-cancel', actor, {
+    familyId,
+    target,
+  })
+  const source: FamilyBillingRecipientSource = {
+    capture: async () => ({
+      familyId,
+      adultAccountIds: [],
+      assertCurrent() {},
+      remainingMs: () => 1000,
+    }),
+  }
+  const authority = await CurrentFamilyRenewalAuthority.captureOriginalPurchaser(
+    source,
+    account,
+    actor,
+    familyId,
+    target,
+  )
+  expect(authority.kind).toBe('original_purchaser')
+  expect(authority.recipientAccountIds).toEqual([])
+  expect(() =>
+    authority.assertContract({ id: target.orderId, familyId, accountId: actor }, target),
+  ).not.toThrow()
+  expect(() =>
+    authority.assertContract(
+      { id: target.orderId, familyId, accountId: crypto.randomUUID() },
+      target,
+    ),
+  ).toThrow()
+  expect(() =>
+    authority.assertContract(
+      { id: target.orderId, familyId, accountId: actor },
+      { ...target, chargeId: crypto.randomUUID() },
+    ),
+  ).toThrow()
+  expect(() => authority.assertFamilyListAccess(familyId)).toThrow()
+})
 
 test('ambos os adultos financeiros usam a mesma autoridade; os destinatários não dependem do pagador', async () => {
   const adults = [crypto.randomUUID(), crypto.randomUUID()],

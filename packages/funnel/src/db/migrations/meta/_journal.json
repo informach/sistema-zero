@@ -323,6 +323,13 @@
       "when": 1796986204548,
       "tag": "0045_family_renewal_pause_choice",
       "breakpoints": true
+    },
+    {
+      "idx": 46,
+      "version": "7",
+      "when": 1796988411911,
+      "tag": "0046_family_renewal_buyer_authority",
+      "breakpoints": true
     }
   ]
 }
