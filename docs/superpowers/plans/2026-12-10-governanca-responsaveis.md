@@ -169,3 +169,8 @@ completa de autonomia/dependência, os leitores e o encerramento das fontes por 
 experiência mantendo o perfil histórico e a revisão dos fluxos destrutivos. A regra de exclusão
 definitiva/união de perfis com outros responsáveis afetados foi submetida ao usuário e aguarda
 resposta; não confundir com a concordância bilateral já aprovada para retirada de responsável.
+
+Decisão posterior do usuário: exclusão definitiva ou união de perfis exige confirmação explícita
+dos responsáveis afetados; equipe apenas em disputa ou recuperação. O requisito está aprovado.
+Implementar consentimento específico da ação e proteção do histórico/acesso de cada afetado;
+não liberar a ação unilateral apenas removendo a restrição legada ao responsável principal.
