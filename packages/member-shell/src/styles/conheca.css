@@ -19,7 +19,8 @@
       0 5px 0 2px color-mix(in oklab, var(--border) 70%, var(--foreground));
   }
   .sz-conheca-bloco-topo {
-    display: flex;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
     gap: 0.875rem;
   }
@@ -29,8 +30,14 @@
     flex: none;
   }
   .sz-conheca-bloco-texto {
-    flex: 1;
+    grid-column: 1 / -1;
+    grid-row: 2;
     min-width: 0;
+  }
+  .sz-conheca-bloco-topo > button {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
   }
   .sz-conheca-bloco-titulo {
     font-size: 0.8125rem;
@@ -144,10 +151,6 @@
   }
   .sz-conheca-cartao {
     position: fixed;
-    display: flex;
-    flex-direction: column;
-    gap: 0.875rem;
-    padding: 1.125rem 1.25rem;
     border-radius: 1.5rem;
     background: #fff;
     color: #0f1a33;
@@ -156,10 +159,19 @@
       0 6px 0 2px #c3cfe0,
       0 18px 40px rgb(15 26 51 / 0.25);
     pointer-events: auto;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .sz-conheca-cartao-conteudo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    padding: 1.125rem 1.25rem;
   }
   .sz-conheca-cartao-topo {
-    display: flex;
-    align-items: flex-start;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
     gap: 0.75rem;
   }
   .sz-conheca-zappy {
@@ -168,8 +180,14 @@
     flex: none;
   }
   .sz-conheca-cartao-texto {
-    flex: 1;
+    grid-column: 1 / -1;
+    grid-row: 2;
     min-width: 0;
+  }
+  .sz-conheca-cartao-topo > button {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
   }
   .sz-conheca-passo,
   .sz-conheca-adesivo {

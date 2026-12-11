@@ -52,13 +52,31 @@ await runKidsComponentBrowser(
               }),
           )
           const bounds = await card.boundingBox()
+          const viewport = page.viewportSize()
+          assert.ok(viewport)
           assert.ok(
             bounds &&
               bounds.x >= 0 &&
               bounds.y >= 0 &&
-              bounds.x + bounds.width <= width &&
-              bounds.y + bounds.height <= height,
+              bounds.x + bounds.width <= viewport.width &&
+              bounds.y + bounds.height <= viewport.height,
             `${band}/${width}x${height}/${phase}: cartão fora da tela (${JSON.stringify(bounds)})`,
+          )
+          const target = await page
+            .locator(
+              (await tour.getAttribute('data-alvo')) === 'proxima'
+                ? '.sz-lesson-nav-next'
+                : '.sz-lesson-nav-help',
+            )
+            .boundingBox()
+          assert.ok(target)
+          assert.equal(
+            bounds.x < target.x + target.width &&
+              bounds.x + bounds.width > target.x &&
+              bounds.y < target.y + target.height &&
+              bounds.y + bounds.height > target.y,
+            false,
+            `${band}/${viewport.width}x${viewport.height}/${phase}: cartão encobre o controle real`,
           )
           assert.equal(
             await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
@@ -70,6 +88,12 @@ await runKidsComponentBrowser(
           })
         }
         await capture('ajuda')
+        if (band === 'faisca' && width === 1280) {
+          await page.setViewportSize({ width: 390, height })
+          await capture('redimensionado-390')
+          await page.setViewportSize({ width, height })
+          await capture('redimensionado-1280')
+        }
         await help.click()
         assert.equal(await help.getAttribute('aria-expanded'), 'true')
         await page.waitForFunction(

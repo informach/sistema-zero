@@ -45,6 +45,8 @@ const lesson: LessonDetailView = {
 }
 const execution: LearningExecutionAdapter = {
   context: 'recorded',
+  viewerId: '11111111-1111-4111-8111-111111111111',
+  scopeId: lesson.id,
   progress: [],
   saveProgress: async (blockId, input) => {
     const result = {

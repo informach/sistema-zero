@@ -34,7 +34,7 @@ import {
   Volume2,
   X,
 } from 'lucide-react'
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import {
   EXPANDED_ACTIVITY,
@@ -44,6 +44,7 @@ import {
   passoPossivel,
   passoSemAlvo,
 } from '../../lib/conheca-alvos'
+import { type ConhecaBox, conhecaCardLayout } from '../../lib/conheca-layout'
 import { ZappyStill } from '../lesson-ui/mascot'
 import { ZappyOuvirButton } from '../zappy-ouvir-button'
 
@@ -70,7 +71,7 @@ const NOME_DO_ICONE: Record<ConhecaIcone, string> = {
   sparkles: 'Descobrir',
 }
 
-type Caixa = { x: number; y: number; w: number; h: number }
+type Caixa = ConhecaBox
 type Fase = 'passo' | 'isso' | 'fim' | 'vazio'
 
 const caixaDe = (el: Element | null): Caixa | null => {
@@ -124,10 +125,34 @@ export function ConhecaTour({
   const [demo, setDemo] = useState(0)
   const [caixa, setCaixa] = useState<Caixa | null>(null)
   const [host, setHost] = useState<HTMLElement | null>(null)
+  const [viewport, setViewport] = useState(() => ({
+    width: typeof window === 'undefined' ? 1280 : window.innerWidth,
+    height: typeof window === 'undefined' ? 800 : window.innerHeight,
+  }))
   const [resposta, setResposta] = useState<number | null>(null)
   const concluiu = useRef(false)
-  const cartao = useRef<HTMLDivElement>(null)
   const [cartaoAltura, setCartaoAltura] = useState(220)
+  const measureCard = useCallback((element: HTMLDivElement | null) => {
+    if (!element) return
+    const measure = () => {
+      const height = element.scrollHeight
+      setCartaoAltura((current) => (Math.abs(height - current) > 1 ? height : current))
+    }
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [])
+  useEffect(() => {
+    const resize = () =>
+      setViewport((current) =>
+        current.width === window.innerWidth && current.height === window.innerHeight
+          ? current
+          : { width: window.innerWidth, height: window.innerHeight },
+      )
+    window.addEventListener('resize', resize)
+    return () => window.removeEventListener('resize', resize)
+  }, [])
 
   const passo = indice >= 0 ? roteiro.passos[indice] : undefined
   const alvoAtual: ConhecaAlvo | 'proxima' | null =
@@ -233,14 +258,7 @@ export function ConhecaTour({
     return () => document.removeEventListener('keydown', aoTeclar)
   }, [onFechar])
 
-  useLayoutEffect(() => {
-    const altura = cartao.current?.offsetHeight
-    if (altura && Math.abs(altura - cartaoAltura) > 1) setCartaoAltura(altura)
-  })
-
   if (!host) return null
-  const largura = typeof window === 'undefined' ? 1280 : window.innerWidth
-  const altura = typeof window === 'undefined' ? 800 : window.innerHeight
   const folga = 12
   const buraco = caixa
     ? {
@@ -251,24 +269,7 @@ export function ConhecaTour({
       }
     : null
 
-  // O cartão fica embaixo do controle se couber, senão em cima; sem controle, no pé da tela.
-  const larguraCartao = Math.min(460, largura - 32)
-  let cartaoX = 16
-  let cartaoY = altura - cartaoAltura - 24
-  if (buraco) {
-    cartaoX = Math.min(
-      Math.max(16, buraco.x + buraco.w / 2 - larguraCartao / 2),
-      largura - larguraCartao - 16,
-    )
-    const embaixo = buraco.y + buraco.h + 16
-    const emCima = buraco.y - 16 - cartaoAltura
-    cartaoY =
-      embaixo + cartaoAltura <= altura - 16
-        ? embaixo
-        : emCima >= 16
-          ? emCima
-          : Math.max(16, altura - cartaoAltura - 16)
-  }
+  const cardStyle = conhecaCardLayout(viewport, buraco, cartaoAltura)
 
   const fechaOuQuase = () => {
     if (fase === 'fim' || fase === 'vazio') return onFechar()
@@ -346,112 +347,110 @@ export function ConhecaTour({
           </svg>
         </span>
       )}
-      <div
-        ref={cartao}
-        className="sz-conheca-cartao"
-        style={{ left: cartaoX, top: cartaoY, width: larguraCartao }}
-      >
-        <div className="sz-conheca-cartao-topo">
-          <ZappyStill expression={pose} className="sz-conheca-zappy" />
-          <div className="sz-conheca-cartao-texto">
-            {fase === 'fim' ? (
-              <p className="sz-conheca-adesivo">
-                <Sparkles aria-hidden="true" className="size-5" /> {roteiro.adesivo}!
+      <div className="sz-conheca-cartao" style={cardStyle}>
+        <div ref={measureCard} className="sz-conheca-cartao-conteudo">
+          <div className="sz-conheca-cartao-topo">
+            <ZappyStill expression={pose} className="sz-conheca-zappy" />
+            <div className="sz-conheca-cartao-texto">
+              {fase === 'fim' ? (
+                <p className="sz-conheca-adesivo">
+                  <Sparkles aria-hidden="true" className="size-5" /> {roteiro.adesivo}!
+                </p>
+              ) : estilo === 'mostra' || fase === 'vazio' ? null : (
+                <p className="sz-conheca-passo">
+                  {estilo === 'dicas' ? 'Dica' : 'Passo'} {Math.max(1, indice + 1)} de {total}
+                </p>
+              )}
+              <p className="sz-conheca-fala" aria-live="polite">
+                {fala}
               </p>
-            ) : estilo === 'mostra' || fase === 'vazio' ? null : (
-              <p className="sz-conheca-passo">
-                {estilo === 'dicas' ? 'Dica' : 'Passo'} {Math.max(1, indice + 1)} de {total}
-              </p>
-            )}
-            <p className="sz-conheca-fala" aria-live="polite">
-              {fala}
-            </p>
-          </div>
-          <ZappyOuvirButton textos={[fala]} rotulo="Ouvir o Zappy" />
-        </div>
-
-        {fase === 'fim' && estilo === 'tenta' && (
-          <fieldset className="sz-conheca-pergunta">
-            <legend>{roteiro.pergunta.texto}</legend>
-            <div className="sz-conheca-opcoes">
-              {roteiro.pergunta.opcoes.map((opcao, i) => {
-                const Icone = ICONES[opcao.icone]
-                const escolhida = resposta === i
-                return (
-                  <button
-                    // biome-ignore lint/suspicious/noArrayIndexKey: as opções do roteiro são fixas
-                    key={i}
-                    type="button"
-                    className="sz-conheca-opcao"
-                    aria-pressed={escolhida}
-                    data-certa={resposta !== null && opcao.certa ? '' : undefined}
-                    onClick={() => setResposta(i)}
-                  >
-                    <Icone aria-hidden="true" className="size-7" />
-                    <span className="sr-only">{NOME_DO_ICONE[opcao.icone]}</span>
-                  </button>
-                )
-              })}
             </div>
-            {resposta !== null && (
-              <p className="sz-conheca-resposta" role="status">
-                {roteiro.pergunta.opcoes[resposta]?.certa
-                  ? 'Isso!'
-                  : 'Quase! É o botão marcado em verde.'}
-              </p>
-            )}
-          </fieldset>
-        )}
+            <ZappyOuvirButton textos={[fala]} rotulo="Ouvir o Zappy" />
+          </div>
 
-        <div className="sz-conheca-acoes">
-          {estilo === 'mostra' && fase === 'passo' && (
-            <span
-              className="sz-conheca-bolinhas"
-              role="img"
-              aria-label={`Passo ${indice + 1} de ${total}`}
-            >
-              {roteiro.passos.map((p, i) => (
-                <i key={p.alvo} data-on={i <= indice ? '' : undefined} />
-              ))}
-            </span>
+          {fase === 'fim' && estilo === 'tenta' && (
+            <fieldset className="sz-conheca-pergunta">
+              <legend>{roteiro.pergunta.texto}</legend>
+              <div className="sz-conheca-opcoes">
+                {roteiro.pergunta.opcoes.map((opcao, i) => {
+                  const Icone = ICONES[opcao.icone]
+                  const escolhida = resposta === i
+                  return (
+                    <button
+                      // biome-ignore lint/suspicious/noArrayIndexKey: as opções do roteiro são fixas
+                      key={i}
+                      type="button"
+                      className="sz-conheca-opcao"
+                      aria-pressed={escolhida}
+                      data-certa={resposta !== null && opcao.certa ? '' : undefined}
+                      onClick={() => setResposta(i)}
+                    >
+                      <Icone aria-hidden="true" className="size-7" />
+                      <span className="sr-only">{NOME_DO_ICONE[opcao.icone]}</span>
+                    </button>
+                  )
+                })}
+              </div>
+              {resposta !== null && (
+                <p className="sz-conheca-resposta" role="status">
+                  {roteiro.pergunta.opcoes[resposta]?.certa
+                    ? 'Isso!'
+                    : 'Quase! É o botão marcado em verde.'}
+                </p>
+              )}
+            </fieldset>
           )}
-          <span className="sz-conheca-espaco" />
-          {fase === 'passo' && estilo !== 'dicas' && buraco && (
-            <button
-              type="button"
-              className="sz-conheca-botao"
-              onClick={() => {
-                setMostrar(true)
-                setDemo((d) => d + 1)
-              }}
-            >
-              <RotateCcw aria-hidden="true" className="size-4" />
-              {estilo === 'mostra' ? 'Mostrar de novo' : 'Mostrar como'}
-            </button>
-          )}
-          {fase === 'passo' && estilo === 'dicas' && (
-            <button type="button" className="sz-conheca-botao" onClick={avancar}>
-              Próxima dica
-            </button>
-          )}
-          {fase === 'passo' && (
-            <button
-              type="button"
-              className="sz-conheca-link"
-              onClick={estilo === 'dicas' ? onFechar : avancar}
-            >
-              {estilo === 'mostra'
-                ? 'Pular (adulto)'
-                : estilo === 'tenta'
-                  ? 'Já sei, pular'
-                  : 'Pular tudo'}
-            </button>
-          )}
-          {(fase === 'fim' || fase === 'vazio') && (
-            <button type="button" className="sz-conheca-botao" onClick={onFechar}>
-              <X aria-hidden="true" className="size-4" /> Fechar
-            </button>
-          )}
+
+          <div className="sz-conheca-acoes">
+            {estilo === 'mostra' && fase === 'passo' && (
+              <span
+                className="sz-conheca-bolinhas"
+                role="img"
+                aria-label={`Passo ${indice + 1} de ${total}`}
+              >
+                {roteiro.passos.map((p, i) => (
+                  <i key={p.alvo} data-on={i <= indice ? '' : undefined} />
+                ))}
+              </span>
+            )}
+            <span className="sz-conheca-espaco" />
+            {fase === 'passo' && estilo !== 'dicas' && buraco && (
+              <button
+                type="button"
+                className="sz-conheca-botao"
+                onClick={() => {
+                  setMostrar(true)
+                  setDemo((d) => d + 1)
+                }}
+              >
+                <RotateCcw aria-hidden="true" className="size-4" />
+                {estilo === 'mostra' ? 'Mostrar de novo' : 'Mostrar como'}
+              </button>
+            )}
+            {fase === 'passo' && estilo === 'dicas' && (
+              <button type="button" className="sz-conheca-botao" onClick={avancar}>
+                Próxima dica
+              </button>
+            )}
+            {fase === 'passo' && (
+              <button
+                type="button"
+                className="sz-conheca-link"
+                onClick={estilo === 'dicas' ? onFechar : avancar}
+              >
+                {estilo === 'mostra'
+                  ? 'Pular (adulto)'
+                  : estilo === 'tenta'
+                    ? 'Já sei, pular'
+                    : 'Pular tudo'}
+              </button>
+            )}
+            {(fase === 'fim' || fase === 'vazio') && (
+              <button type="button" className="sz-conheca-botao" onClick={onFechar}>
+                <X aria-hidden="true" className="size-4" /> Fechar
+              </button>
+            )}
+          </div>
         </div>
       </div>
     </div>,
