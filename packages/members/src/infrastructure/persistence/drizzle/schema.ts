@@ -1433,6 +1433,11 @@ export const quizAttempts = members.table(
     passed: boolean('passed').notNull(),
     /** questionId → choiceIds marcados (auditoria/correção). */
     answers: jsonb('answers').$type<QuizAnswers>().notNull(),
+    /**
+     * "Explique em uma frase" (proposta visual do Arquiteto, 11/12/2026): a explicação opcional da
+     * escolha, escrita ou falada, até 600 caracteres. Fora da nota.
+     */
+    explanation: text('explanation'),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
   },
   (t) => [

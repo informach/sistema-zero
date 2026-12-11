@@ -1167,6 +1167,22 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     },
   }
 
+  /**
+   * A divisão e a posição na liga da semana (a festa do fim da aula no Arquiteto). Só o que a
+   * tela mostra: sem a lista dos colegas.
+   */
+  const gamificationLeague = {
+    GET: async () => {
+      const { status, body } = await members.getLeague()
+      if (status !== 200 || !body)
+        return NextResponse.json({ league: null }, { status: status === 401 ? 401 : 200 })
+      return NextResponse.json(
+        { league: { tier: body.tier, position: body.myPosition } },
+        { status: 200 },
+      )
+    },
+  }
+
   /** Ranking geral acumulado — paginação validada no BFF, identidade já redigida no members. */
   const gamificationRanking = {
     GET: async (req: Request) => {
@@ -2162,6 +2178,7 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     lessonComplete,
     gamificationMe,
     gamificationRanking,
+    gamificationLeague,
     aiCredits,
     avatarGet,
     avatarBuy,

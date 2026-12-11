@@ -87,6 +87,7 @@ export const learningSchemas = {
     answers: z
       .record(z.string().min(1).max(64), z.array(z.string().min(1).max(64)).max(20))
       .refine((answers) => Object.keys(answers).length <= 100),
+    explanation: z.string().max(600).optional(),
   }),
 }
 export type LearningBodyEndpoint = keyof typeof learningSchemas

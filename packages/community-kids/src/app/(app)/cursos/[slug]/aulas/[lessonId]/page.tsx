@@ -9,6 +9,7 @@ import { KidsBand } from '@/components/kids/kids-band'
 import { KidsLockedLesson } from '@/components/kids/kids-locked-lesson'
 import { bandTheme } from '@/lib/band-visual'
 import { getEnv } from '@/lib/env'
+import { rankingShownFor } from '@/lib/gamification-label'
 import { studioRecordedSpeechAllowed } from '@/lib/recorded-speech'
 import type { LessonOutlineView } from '@/lib/types'
 import { computeAgeFromBirthDate } from '@/lib/user-display'
@@ -107,6 +108,7 @@ export default async function LessonPage({
       lesson={lesson}
       nextLessonHref={nextLessonHref}
       streakHidden={gam?.status === 200 && !parentShowsStreak(gam.body)}
+      rankingShown={rankingShownFor(gam?.status === 200 ? (gam.body ?? null) : null)}
       viewerWatermark={session?.id ? `Perfil ${session.id.slice(0, 8)}` : null}
       viewerId={session?.id ?? null}
       // O rascunho da aula guardado na conta: desligado pelo interruptor de emergência e na

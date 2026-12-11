@@ -828,6 +828,8 @@ export const QuizAttemptBody = t.Object({
     t.Array(t.String({ minLength: 1, maxLength: 64 }), { maxItems: 20 }),
     { maxProperties: 100 },
   ),
+  // "Explique em uma frase" (Arquiteto): guardada com a tentativa, fora da nota.
+  explanation: t.Optional(t.String({ maxLength: 600 })),
 })
 
 // ── Pensa (planejamento guiado — rotas /members/pensa/*) ────────────────────

@@ -28,6 +28,10 @@ import { CheckCircle2, X } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
+import {
+  ArquitetoAulaConcluida,
+  ArquitetoAulaTopo,
+} from '@/components/kids/arquiteto/arquiteto-aula'
 import { KidsBackButton } from '@/components/kids/back-button'
 import type { RatingViewer } from '@/components/kids/course-rating-flow'
 import {
@@ -51,7 +55,7 @@ import { LessonCelebration } from '@/components/kids/lesson-celebration'
 import { useLessonCompletionRefresh } from '@/components/kids/lesson-completion-refresh'
 import { KidsMascotAnimated, prefetchZappyAnimation } from '@/components/kids/mascot-animated'
 import { apiSend } from '@/lib/api'
-import { bandVisual } from '@/lib/band-visual'
+import { bandTheme, bandVisual } from '@/lib/band-visual'
 import { cn } from '@/lib/cn'
 import { kidsLessonCompletionMessage } from '@/lib/lesson-completion-message'
 import { conclusaoRecusada } from '@/lib/lesson-copy'
@@ -78,6 +82,8 @@ interface Props {
   nextLessonHref: string | null
   /** Os pais esconderam a sequência de dias (Famílias e Escolas, lote 3): a comemoração não mostra o fogo. */
   streakHidden?: boolean
+  /** O ranking está à mostra (a chave dos pais): a festa do Arquiteto mostra a posição na liga. */
+  rankingShown?: boolean
   /** Rótulo do watermark do player de vídeo (kids = "Perfil <id8>", sem PII do responsável). */
   viewerWatermark: string | null
   /** Id da sessão (perfil ativo no kids) — isola o rascunho LOCAL do Estúdio por perfil. */
@@ -115,6 +121,7 @@ function ResumedLessonPlayer({
   lesson,
   nextLessonHref,
   streakHidden = false,
+  rankingShown = false,
   viewerWatermark,
   viewerId,
   ratingViewer,
@@ -207,6 +214,7 @@ function ResumedLessonPlayer({
   const visual = bandVisual(creatorBand)
   const faisca = visual === 'faisca'
   const explorador = visual === 'explorador'
+  const arquiteto = bandTheme(creatorBand) === 'arquiteto'
   const [previsoes, setPrevisoes] = useState<Record<string, boolean>>({})
   // Vale a primeira resposta de cada pergunta (a previsão), não a que vem depois de ver o teste.
   const aoPrever = useCallback(
@@ -298,7 +306,8 @@ function ResumedLessonPlayer({
       recordedSpeech,
       cenaViva,
       creatorBand,
-      ...(visual ? { onProjectCheckResult: aoVerificar } : {}),
+      // O Arquiteto também ouve a verificação: o "O que você fez" da festa vem dela.
+      ...(visual || arquiteto ? { onProjectCheckResult: aoVerificar } : {}),
       ...(explorador ? { onPredictionResult: aoPrever } : {}),
       shareWalls: SHARE_WALLS,
       // P1-14: a ajuda da criança passa pelo roteamento.
@@ -351,6 +360,7 @@ function ResumedLessonPlayer({
       creatorBand,
       visual,
       explorador,
+      arquiteto,
       aoVerificar,
       aoPrever,
       refreshLesson,
@@ -405,7 +415,23 @@ function ResumedLessonPlayer({
             {/* "Voltar ao CURSO", não "à trilha": desde que a página do curso ganhou
                 a própria setinha (que vai à trilha do NÍVEL), a mesma palavra levaria
                 a dois lugares em telas seguidas. */}
-            {explorador ? (
+            {arquiteto ? (
+              <ArquitetoAulaTopo
+                cursoHref={courseHref}
+                cursoNome={course.title}
+                aula={lesson.title}
+                parte={
+                  parteAtual && (lesson.sections?.length ?? 0) > 1
+                    ? {
+                        numero: ((secao ?? posicaoInicial)?.index ?? 0) + 1,
+                        total: lesson.sections?.length ?? 1,
+                        titulo: parteAtual.title,
+                      }
+                    : null
+                }
+                percentual={partesFeitas(lesson.sectionProgress, secao ?? posicaoInicial)}
+              />
+            ) : explorador ? (
               <ExploradorAulaTopo
                 cursoHref={courseHref}
                 cursoNome={course.title}
@@ -499,7 +525,25 @@ function ResumedLessonPlayer({
           onFechar={() => setResposta(null)}
         />
       ) : null}
-      {celebration && explorador ? (
+      {celebration && arquiteto ? (
+        <ArquitetoAulaConcluida
+          aula={lesson.title}
+          curso={course.title}
+          ganhos={celebration.gamification}
+          mostrarDias={!streakHidden}
+          mostrarLiga={rankingShown}
+          feitos={(ultimaCumprida?.objectives ?? [])
+            .filter((objetivo) => objetivo.passed)
+            .map((objetivo) => objetivo.label)}
+          publicacaoPendente={celebration.publicationPending}
+          proximaHref={nextLessonHref}
+          cursoHref={courseHref}
+          onFechar={() => {
+            setCelebration(null)
+            celebrationClosed()
+          }}
+        />
+      ) : celebration && explorador ? (
         <ExploradorAulaConcluida
           ganhos={celebration.gamification}
           previsoes={

@@ -902,6 +902,10 @@ export function createMembersClient(
     getLeagueReadonly(): Promise<GatewayResponse<LeagueMeView>> {
       return leagueReadonlyCached()
     },
+    /** Liga semanal — Route Handler (com refresh): a posição na festa do fim da aula. */
+    getLeague(): Promise<GatewayResponse<LeagueMeView>> {
+      return gw.gatewayFetch('/members/gamification/league/me', { query: { audience } })
+    },
     /** Primeira página do ranking geral — segura em Server Components. */
     getRankingReadonly(opts: { limit: number }): Promise<GatewayResponse<RankingLeaderboardView>> {
       return rankingReadonlyCached(opts.limit)
