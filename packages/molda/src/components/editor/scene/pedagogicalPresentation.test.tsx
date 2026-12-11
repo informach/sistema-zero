@@ -84,3 +84,29 @@ test('descobrir opções não amplia famílias negadas', async () => {
     editor.getState().dispose()
   }
 })
+
+test('Explorador: a peça escolhida tem Tamanho, Mover e Girar por toque, sem números, e as vistas em botões', async () => {
+  const editor = createDocumentEditorStore({
+    asset: animatedScene(),
+    sizeOf: structuredBytes,
+    persistence: { save: async () => {} },
+    autosaveMs: 60_000,
+  })
+  const probe = sceneViewportProbe()
+  const view = render(
+    <CreatorPresentationProvider value={creatorPedagogicalPresentation('molda', 'explorador')}>
+      <SceneWorkshop editor={editor} viewportFactory={probe.factory} />
+    </CreatorPresentationProvider>,
+  )
+  try {
+    await waitFor(() => expect(probe.ports.length).toBeGreaterThan(0))
+    fireEvent.click(screen.getByRole('button', { name: 'Escolher corpo' }))
+    for (const nome of ['Tamanho', 'Mover', 'Girar'])
+      expect(screen.queryByRole('heading', { name: nome }) !== null).toBe(true)
+    expect(screen.queryByRole('spinbutton') === null).toBe(true)
+    expect(screen.queryByRole('group', { name: 'Olhar de outro lado' }) !== null).toBe(true)
+  } finally {
+    view.unmount()
+    editor.getState().dispose()
+  }
+})

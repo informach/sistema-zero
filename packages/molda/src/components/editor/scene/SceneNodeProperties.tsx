@@ -1,3 +1,4 @@
+import { creatorBandLayout } from '@sistemazero/core/creator-tools'
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import type { CSSProperties } from 'react'
 import { COPY } from '../../../core/copy'
@@ -53,7 +54,10 @@ export function SceneNodeProperties({
   }
 }) {
   const copy = COPY.scene
-  const faisca = useCreatorPresentation()?.band === 'faisca'
+  // A Faísca e o Explorador (propostas visuais de 11/12/2026, pranchas F4): sem números de posição,
+  // tamanho e giro (o guia do Explorador: sem coordenadas formais nem graus); Tamanho, Mover e
+  // Girar em passos por toque, cada um no seu grupo.
+  const faisca = creatorBandLayout(useCreatorPresentation()?.band) !== null
   const chosenMode = workshop.tool
   // O portão: mover, girar e mudar tamanho são `model.pieces`; o ponto de giro e as medidas,
   // `model.precise`. Trancado não aparece.
@@ -266,25 +270,33 @@ export function SceneNodeProperties({
           />
         )}
       {precise && selected.length > 1 && <SceneArrangeTools workshop={workshop} />}
-      {precise && primary && geometry && geometry.kind !== 'mesh' && geometry.kind !== 'path' && (
-        <details className={DISCLOSURE}>
-          <summary>{copy.dimensions}</summary>
-          <SceneVectorForm
-            key={`${primary.id}-${document.updatedAt}-dimensions`}
-            label={copy.dimensions}
-            hint={copy.dimensionsHint}
-            values={[
-              geometry.to[0] - geometry.from[0],
-              geometry.to[1] - geometry.from[1],
-              geometry.to[2] - geometry.from[2],
-            ]}
-            min={SCENE_COORDINATE_STEP}
-            step={SCENE_COORDINATE_STEP}
-            twoDecimals
-            onApply={(values) => run((source) => resizeScenePrimitive(source, primary.id, values))}
-          />
-        </details>
-      )}
+      {/* As medidas em números também ficam fora na Faísca e no Explorador. */}
+      {precise &&
+        !faisca &&
+        primary &&
+        geometry &&
+        geometry.kind !== 'mesh' &&
+        geometry.kind !== 'path' && (
+          <details className={DISCLOSURE}>
+            <summary>{copy.dimensions}</summary>
+            <SceneVectorForm
+              key={`${primary.id}-${document.updatedAt}-dimensions`}
+              label={copy.dimensions}
+              hint={copy.dimensionsHint}
+              values={[
+                geometry.to[0] - geometry.from[0],
+                geometry.to[1] - geometry.from[1],
+                geometry.to[2] - geometry.from[2],
+              ]}
+              min={SCENE_COORDINATE_STEP}
+              step={SCENE_COORDINATE_STEP}
+              twoDecimals
+              onApply={(values) =>
+                run((source) => resizeScenePrimitive(source, primary.id, values))
+              }
+            />
+          </details>
+        )}
       {primary && geometry?.kind === 'path' && (
         <ScenePathProperties
           key={primary.id}
@@ -295,7 +307,8 @@ export function SceneNodeProperties({
           }
         />
       )}
-      <SceneMirrors workshop={workshop} />
+      {/* O espelho pede escolher X, Y ou Z e um número: fica fora na Faísca e no Explorador. */}
+      {faisca ? null : <SceneMirrors workshop={workshop} />}
     </div>
   )
 }
