@@ -8,6 +8,7 @@ import { reconcileStagingConfigPatch, runStagingConfigPatch } from './staging-co
 const definitions = Object.freeze({
   'api-gateway': 'services',
   auth: 'services',
+  members: 'services',
   catalog: 'services',
   payments: 'services',
   messaging: 'services',
@@ -60,7 +61,7 @@ export function launchCommandsPatch(plan, config, tree, env = process.env) {
       !object(after) ||
       !object(current) ||
       services[id] ||
-      typeof before.startCommand !== 'string' ||
+      before.startCommand !== `bun run --filter @sistemazero/${name} start` ||
       before.startCommand === after.startCommand ||
       after.startCommand !== desired.startCommand ||
       !Array.isArray(change.details) ||

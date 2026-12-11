@@ -102,7 +102,9 @@ export async function reconcileBuildPaths(plan, config, tree, ports) {
       for (const serviceId of ids) {
         const address = Object.keys(serviceIds).find((key) => serviceIds[key] === serviceId)
         const approved = approvedBuild(address)
-        const before = plan.changeSet.changes.find((change) => change.address === address).before
+        const before = plan.changeSet.changes.find(
+          (change) => change.address === address && change.field === 'build',
+        ).before
         if (
           !object(actual.services?.[serviceId]?.build) ||
           !same(withoutPaths(actual.services[serviceId].build), withoutPaths(before)) ||
