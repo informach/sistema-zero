@@ -1969,6 +1969,7 @@ export async function createApplication(env: Env): Promise<Application> {
     multiplayerHosting: {
       service: new MultiplayerHostingService({
         freeStudio: freeStudioAccess,
+        clock: () => new Date(),
         resolveEdgeActor: resolveStudioFreeActor,
       }),
       token: env.MEMBERS_MULTIPLAYER_HOSTING_TOKEN,

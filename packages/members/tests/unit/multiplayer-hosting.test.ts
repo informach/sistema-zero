@@ -5,7 +5,10 @@ import {
 } from '@sistemazero/core/multiplayer/hosting-decision'
 import { Elysia } from 'elysia'
 import type { FreeStudioActor } from '../../src/application/studio/free-studio-access.service'
-import { MultiplayerHostingService } from '../../src/application/studio/multiplayer-hosting.service'
+import {
+  HOSTING_RECHECK_INTERVAL_MS,
+  MultiplayerHostingService,
+} from '../../src/application/studio/multiplayer-hosting.service'
 import { AccessDeniedError } from '../../src/domain/entitlement/entitlement.errors'
 import { resolveStudioFreeActor } from '../../src/interfaces/http/auth'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
@@ -25,7 +28,9 @@ const studentEdge = {
   'x-auth-kids-context': 'student',
 }
 
-function setup(outcome: { nextChangeAt: Date | null } | Error = { nextChangeAt: null }): {
+const NOW = new Date('2027-01-10T00:00:00.000Z')
+
+function setup(outcome: { coverageEnd: Date | null } | Error = { coverageEnd: null }): {
   service: MultiplayerHostingService
   calls: { actor: FreeStudioActor; language: string }[]
 } {
@@ -39,6 +44,7 @@ function setup(outcome: { nextChangeAt: Date | null } | Error = { nextChangeAt: 
         return { access: { pro: false, modes: ['blocks'], blocks: [] }, ...outcome }
       },
     },
+    clock: () => NOW,
     resolveEdgeActor: resolveStudioFreeActor,
   })
   return { service, calls }
@@ -107,12 +113,13 @@ describe('quem pode hospedar, pela regra do editor', () => {
     expect(calls).toEqual([])
   })
 
-  test('com direito, devolve o próximo instante em que o acesso pode mudar', async () => {
+  test('com direito, devolve o fim da cobertura e a reconferência no teto', async () => {
     const end = new Date('2027-03-01T00:00:00.000Z')
-    const { service, calls } = setup({ nextChangeAt: end })
+    const { service, calls } = setup({ coverageEnd: end })
     expect(await service.decide(ask({ language: 'python' }))).toEqual({
       allowed: true,
-      recheckAt: end.toISOString(),
+      accessEnd: end.toISOString(),
+      recheckAt: new Date(NOW.getTime() + HOSTING_RECHECK_INTERVAL_MS).toISOString(),
       policyVersion: 2,
       rightsEpoch: 0,
     })
@@ -131,8 +138,15 @@ describe('quem pode hospedar, pela regra do editor', () => {
   })
 
   test('a reconferência sem sessão pergunta pelo autor e nunca vale como prévia da equipe', async () => {
-    const { service, calls } = setup({ nextChangeAt: null })
-    expect(await service.decide(ask({ edge: null }))).toMatchObject({ allowed: true })
+    const { service, calls } = setup({ coverageEnd: null })
+    // Sem fim de cobertura, a sala ainda reconfere no teto (revogação e reembolso).
+    expect(await service.decide(ask({ edge: null }))).toEqual({
+      allowed: true,
+      accessEnd: null,
+      recheckAt: new Date(NOW.getTime() + HOSTING_RECHECK_INTERVAL_MS).toISOString(),
+      policyVersion: 2,
+      rightsEpoch: 0,
+    })
     expect(calls[0]?.actor).toEqual({
       audience: 'kids',
       userId: PROFILE,
@@ -140,6 +154,20 @@ describe('quem pode hospedar, pela regra do editor', () => {
       privileged: false,
       readOnly: false,
     })
+  })
+
+  test('a prévia da equipe não tem fim nem reconferência (sem sessão ela não seria reconhecida)', async () => {
+    const { service } = setup({ coverageEnd: null })
+    const staff = {
+      'x-auth-user-id': ACCOUNT,
+      'x-auth-user-role': 'admin',
+      'x-auth-user-status': 'active',
+    }
+    expect(
+      await service.decide(
+        ask({ author: { accountId: ACCOUNT, profileId: ACCOUNT, audience: 'kids' }, edge: staff }),
+      ),
+    ).toEqual({ allowed: true, accessEnd: null, recheckAt: null, policyVersion: 2, rightsEpoch: 0 })
   })
 
   test('falha que não é recusa (leitura indisponível) sobe: nunca vira liberado', async () => {

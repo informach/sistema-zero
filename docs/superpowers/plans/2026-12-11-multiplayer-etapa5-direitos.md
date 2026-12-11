@@ -79,6 +79,20 @@ Nada no Core é importado pelo índice `@sistemazero/core/multiplayer` no editor
   - Depois do prazo, ninguém novo entra nem recebe o jogo da sala.
   - Members fora do ar é indisponível, nunca liberado.
   - Lugares na 5.1: o anfitrião autorizado e a equipe. Os outros entram com a 5.2 e a 5.3.
+- **Correção da revisão independente (11/12):** o `nextChangeAt` não é o fim do direito. No perfil
+  do modelo novo é a janela de leitura (~2 s): a criança não conseguiria nem entrar na própria sala.
+  No modelo antigo é o vencimento de QUALQUER matrícula: um presente de curso vencendo fecharia a
+  partida. Agora são duas datas:
+  - **`accessEnd`** é o fim da UNIÃO das fontes que dão o Estúdio Completo. Vem do `coverage` do
+    `executeQualified`, nos dois caminhos. É o que fecha a sala.
+  - **`recheckAt`** é a próxima reconferência, com teto de 1 h (revogação, reembolso). Sem
+    resposta nela, a sala segue até o fim.
+
+  A coluna `rights_recheck_at` (migration 0009) guarda a reconferência para a retomada. A prévia da
+  equipe não reconfere, porque sem sessão não seria reconhecida.
+- **Fica para a 5.5 (achado da revisão):** a reconferência sem sessão não confere a situação da conta.
+  Uma conta suspensa que mantém a matrícula segue hospedando até a sala esvaziar ou a fonte sair.
+  A prova da sessão e da conta no Auth entra com as revogações.
 - **Testes negativos primeiro:**
   - sem licença;
   - licença vencendo no meio da sala;
@@ -90,6 +104,39 @@ Nada no Core é importado pelo índice `@sistemazero/core/multiplayer` no editor
   - projeto de outro perfil.
 
 ### 5.2 · Chaves dos pais (MP-14, aceite familiar)
+
+**Desenho detalhado (11/12, depois do 5.1):**
+- **Core `parent-controls`:** as chaves `multiplayerParticipate` e `multiplayerHost`, desligadas no
+  `DEFAULT_PARENT_CONTROLS` (como as falas gravadas). Sem linha guardada, a criança não joga online.
+- **Members:**
+  - duas colunas `boolean not null default false` em `parent_controls`, com migration gerada pelo
+    `db:generate`, sem `when` à mão;
+  - repositório e DTO.
+- **Core `hosting-decision`:**
+  - a finalidade `participate` (participante tipado, sem licença);
+  - os motivos `guardian` (chave desligada) e `daily_limit`.
+- **Members, na decisão:**
+  - **Criança anfitriã:** `multiplayerHost` e o limite do dia (`usage.today(...).blocked`), além da
+    regra do editor.
+  - **Criança participante:** `multiplayerParticipate` e o limite do dia.
+  - **Adulto:** sem chave.
+  - **Prazo:** na criança, `recheckAt = agora + 5 min` (o `accessEnd` continua o fim da cobertura).
+    Desligar uma chave ou estourar o limite vale em no máximo 5 minutos. A 5.5 torna o efeito
+    imediato, com o aviso do Members ao Multiplayer.
+- **Multiplayer:**
+  - o lugar de quem não é anfitrião pergunta `participate`, além de anfitrião ou equipe até os
+    convites da 5.3;
+  - cada lugar de criança guarda o próprio prazo e é reconferido. Negado tira só aquela pessoa, sem
+    congelar os colegas;
+  - na sala, negado para o anfitrião fecha a sala;
+  - a `RightsWatch` passa a sempre respeitar o intervalo entre tentativas, para que prazos curtos
+    e seguidos não virem pergunta a cada segundo.
+- **Família:** a seção "Jogar com outras pessoas" na aba Limites, com os dois `LimitSwitch`.
+  - Ela só aparece quando o Multiplayer estiver aberto para as famílias, por variável do app
+    (ligada só na staging).
+  - **Textos:**
+    - "Deixar {nome} entrar nas salas de jogo de outras pessoas";
+    - "Deixar {nome} abrir salas com os jogos que criou".
 
 - **As duas chaves e o efeito de cada uma:**
   - desligar "participar" tira só a criança;

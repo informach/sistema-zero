@@ -21,6 +21,7 @@ function decide(actor: MultiplayerActor): HostingDecision {
     policyVersion: CONSTRUCTION_POLICY_VERSION,
     rightsEpoch: 0,
     accessEnd: null,
+    recheckAt: null,
   }
 }
 
@@ -50,6 +51,7 @@ export class ConstructionTeamPolicy implements HostingPolicy {
       policyVersion: CONSTRUCTION_POLICY_VERSION,
       rightsEpoch: 0,
       accessEnd: null,
+      recheckAt: null,
     }
   }
 

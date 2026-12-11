@@ -253,6 +253,7 @@ export class RoomService {
           processId: this.deps.processId,
           leaseUntil: reservedUntil,
           accessEnd: decision.accessEnd,
+          rightsRecheckAt: decision.recheckAt,
           rightsEpoch: decision.rightsEpoch,
           policyVersion: decision.policyVersion,
           rulesHash: manifest.rulesHash,

@@ -71,8 +71,15 @@ export const HostingDecisionResponseSchema = z.discriminatedUnion('allowed', [
   z.strictObject({
     allowed: z.literal(true),
     /**
-     * Próximo instante em que o direito pode mudar (o primeiro vencimento entre as fontes
-     * vigentes). A sala pergunta de novo até ele; `null` = sem vencimento conhecido.
+     * FIM do direito de hospedar: o fim da união das fontes vigentes que dão o Estúdio Completo
+     * a este autor (não o vencimento de outra compra da conta). A sala acaba nele sem renovação
+     * confirmada. `null` = sem fim (fonte sem vencimento ou prévia da equipe).
+     */
+    accessEnd: z.iso.datetime({ offset: true }).nullable(),
+    /**
+     * Próxima reconferência (revogação, reembolso, chaves dos pais). Sem resposta nela, a sala
+     * segue até o `accessEnd` e tenta de novo; negada, acaba. `null` = não reconfere (prévia da
+     * equipe, que a reconferência sem sessão não reconhece).
      */
     recheckAt: z.iso.datetime({ offset: true }).nullable(),
     policyVersion: z.number().int().positive().max(Number.MAX_SAFE_INTEGER),

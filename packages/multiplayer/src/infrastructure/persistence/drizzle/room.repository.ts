@@ -90,6 +90,7 @@ export class RoomRepository {
     processId: string
     now: Date
     accessEnd: Date | null
+    recheckAt: Date | null
     rightsEpoch: number
     policyVersion: number
   }) {
@@ -101,6 +102,7 @@ export class RoomRepository {
       .update(rooms)
       .set({
         accessEnd: input.accessEnd,
+        rightsRecheckAt: input.recheckAt,
         rightsEpoch: input.rightsEpoch,
         policyVersion: input.policyVersion,
         updatedAt: input.now,

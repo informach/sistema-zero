@@ -9,6 +9,8 @@ export type HostingDecision =
       readonly rightsEpoch: number
       /** Fim efetivo do direito de execução; `null` quando a política não tem prazo. */
       readonly accessEnd: Date | null
+      /** Próxima reconferência (revogação, reembolso); `null` = não reconfere. */
+      readonly recheckAt: Date | null
     }
   | { readonly allowed: false; readonly reason: MultiplayerErrorCode }
 

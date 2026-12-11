@@ -10,6 +10,9 @@ import type { FreeStudioAccessService, FreeStudioActor } from './free-studio-acc
 
 type Edge = Record<string, string | undefined>
 
+/** Teto entre reconferências de uma sala aberta (revogação, reembolso). */
+export const HOSTING_RECHECK_INTERVAL_MS = 60 * 60_000
+
 const deny = (reason: 'editor_rights' | 'session' | 'school'): HostingDecisionResponse => ({
   allowed: false,
   reason,
@@ -26,6 +29,7 @@ export class MultiplayerHostingService {
   constructor(
     private readonly deps: {
       freeStudio: Pick<FreeStudioAccessService, 'executeWithWindow'>
+      clock: () => Date
       /**
        * Prova da sessão: `resolveStudioFreeActor` da borda HTTP (a mesma do editor), injetada para
        * a aplicação não importar a interface.
@@ -38,9 +42,9 @@ export class MultiplayerHostingService {
     const request = HostingDecisionRequestSchema.parse(raw)
     const actor = this.actorOf(request)
     if ('allowed' in actor) return actor
-    let nextChangeAt: Date | null
+    let coverageEnd: Date | null
     try {
-      ;({ nextChangeAt } = await this.deps.freeStudio.executeWithWindow(
+      ;({ coverageEnd } = await this.deps.freeStudio.executeWithWindow(
         actor,
         'creation',
         request.language,
@@ -49,9 +53,15 @@ export class MultiplayerHostingService {
       if (error instanceof AccessDeniedError) return deny('editor_rights')
       throw error
     }
+    const now = this.deps.clock()
     return {
       allowed: true,
-      recheckAt: nextChangeAt?.toISOString() ?? null,
+      accessEnd: coverageEnd?.toISOString() ?? null,
+      // A prévia da equipe não é reconhecida sem sessão: não reconfere. As outras salas
+      // reconferem no teto, para revogação e reembolso (que tiram a fonte antes do fim) valerem.
+      recheckAt: actor.privileged
+        ? null
+        : new Date(now.getTime() + HOSTING_RECHECK_INTERVAL_MS).toISOString(),
       policyVersion: EDITOR_RIGHTS_HOSTING_POLICY_VERSION,
       rightsEpoch: 0,
     }

@@ -166,7 +166,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
     #lobbySince: number | null = null
     #stopLost: (() => void) | null = null
     #lease = new LeaseGuard(limits.processLeaseMs, now())
-    #rights = new RightsWatch(null)
+    #rights = new RightsWatch(null, null)
     #timers: ReturnType<typeof setInterval>[] = []
     /** Tick com efeito que não pode sumir, esperando o diário durável para ser entregue. */
     #unconfirmed: TickReport | null = null
@@ -189,7 +189,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       this.#runtime = runtime
       // A posse conta do instante de antes da abertura no banco (o mesmo relógio do processo).
       this.#lease = new LeaseGuard(limits.processLeaseMs, runtime.openedAt)
-      this.#rights = new RightsWatch(runtime.opened.accessEnd)
+      this.#rights = new RightsWatch(runtime.opened.accessEnd, runtime.opened.recheckAt)
       this.#lobbySince = now()
       this.#emptySince = now()
       this.#lastCheckpointSeq = runtime.authority.seq
@@ -832,7 +832,11 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
         return this.#accessEnded()
       }
       if (result.kind === 'unavailable') log('room.rights_unavailable', { roomId: this.roomId })
-      this.#rights.settle(result.kind === 'allowed' ? { accessEnd: result.accessEnd } : null)
+      this.#rights.settle(
+        result.kind === 'allowed'
+          ? { accessEnd: result.accessEnd, recheckAt: result.recheckAt }
+          : null,
+      )
     }
 
     /** O direito de hospedar acabou (prazo sem renovação ou revogação): a sala termina. */

@@ -201,6 +201,7 @@ describe('GetStudioUnlocksService', () => {
               hasMasterKids: false,
             },
             nextChangeAt: null,
+            coverage: { 'estudio-completo': null },
           }
         },
       },

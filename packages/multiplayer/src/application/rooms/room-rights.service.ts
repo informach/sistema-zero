@@ -2,7 +2,7 @@ import type { HostingPolicy } from '../../domain/ports/hosting-policy.port'
 import type { OpenedRoom, RoomRuntimeStore } from './room-runtime.store'
 
 export type RightsRecheck =
-  | { readonly kind: 'allowed'; readonly accessEnd: Date | null }
+  | { readonly kind: 'allowed'; readonly accessEnd: Date | null; readonly recheckAt: Date | null }
   | { readonly kind: 'denied' }
   | { readonly kind: 'unavailable' }
 
@@ -41,7 +41,9 @@ export class RoomRightsService {
       return { kind: 'denied' }
     try {
       const saved = await this.deps.store.extendAccess(opened.roomId, opened.generation, decision)
-      return saved ? { kind: 'allowed', accessEnd: decision.accessEnd } : { kind: 'unavailable' }
+      return saved
+        ? { kind: 'allowed', accessEnd: decision.accessEnd, recheckAt: decision.recheckAt }
+        : { kind: 'unavailable' }
     } catch {
       return { kind: 'unavailable' }
     }

@@ -161,7 +161,28 @@ export class AccessCheckService {
       const end = entry.toSnapshot().expiresAt
       return end !== null ? [end.getTime()] : []
     })
-    return { access, nextChangeAt: boundaries.length ? new Date(Math.min(...boundaries)) : null }
+    // Fim do direito de cada ref pedida e concedida: a união das matrículas ativas dela (todas
+    // valem agora; contínua até o fim mais tardio, sem fim se alguma não vence). Diferente do
+    // `nextChangeAt`, que é o primeiro vencimento de QUALQUER matrícula da conta.
+    const coverage: Record<string, Date | null> = {}
+    for (const ref of wanted) {
+      const covering = active
+        .map((entry) => entry.toSnapshot())
+        .filter(
+          (entry) =>
+            entry.courseRef === ref &&
+            (entry.accessType === 'course' || entry.accessType === 'community'),
+        )
+      if (covering.length === 0) continue
+      coverage[ref] = covering.some((entry) => entry.expiresAt === null)
+        ? null
+        : new Date(Math.max(...covering.map((entry) => (entry.expiresAt as Date).getTime())))
+    }
+    return {
+      access,
+      nextChangeAt: boundaries.length ? new Date(Math.min(...boundaries)) : null,
+      coverage,
+    }
   }
 
   private async clubeOf(profileId: string): Promise<boolean> {

@@ -121,7 +121,8 @@ export class MembersHostingPolicy implements HostingPolicy {
       allowed: true,
       policyVersion: decision.policyVersion,
       rightsEpoch: decision.rightsEpoch,
-      accessEnd: decision.recheckAt === null ? null : new Date(decision.recheckAt),
+      accessEnd: decision.accessEnd === null ? null : new Date(decision.accessEnd),
+      recheckAt: decision.recheckAt === null ? null : new Date(decision.recheckAt),
     }
   }
 }
@@ -148,6 +149,7 @@ export class HostOrTeamSeats implements Pick<HostingPolicy, 'authorizeSeat'> {
         policyVersion: EDITOR_RIGHTS_HOSTING_POLICY_VERSION,
         rightsEpoch: 0,
         accessEnd: null,
+        recheckAt: null,
       }
     return this.team.authorizeSeat(input)
   }

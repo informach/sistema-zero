@@ -110,6 +110,7 @@ async function setup(
             hasMasterKids: true,
           },
           nextChangeAt: null,
+          coverage: { 'estudio-completo': null },
         }
       },
     },

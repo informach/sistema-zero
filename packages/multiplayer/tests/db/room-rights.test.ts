@@ -24,7 +24,14 @@ function policyEndingAt(accessEnd: () => Date): HostingPolicy {
   const team = new ConstructionTeamPolicy()
   const withEnd = async (decision: Promise<HostingDecision>) => {
     const d = await decision
-    return d.allowed ? { ...d, policyVersion: 2, accessEnd: accessEnd() } : d
+    return d.allowed
+      ? {
+          ...d,
+          policyVersion: 2,
+          accessEnd: accessEnd(),
+          recheckAt: new Date(accessEnd().getTime() - 60_000),
+        }
+      : d
   }
   return {
     authorizeRoom: (input) => withEnd(team.authorizeRoom(input)),
@@ -55,8 +62,8 @@ async function setup() {
 
 async function accessEnd(rig: MultiplayerRig, roomId: string) {
   const [row] = await rig.db.sql<
-    { access_end: Date | null; policy_version: string }[]
-  >`select access_end, policy_version from multiplayer.rooms where id=${roomId}`
+    { access_end: Date | null; rights_recheck_at: Date | null; policy_version: string }[]
+  >`select access_end, rights_recheck_at, policy_version from multiplayer.rooms where id=${roomId}`
   return row
 }
 
@@ -65,13 +72,16 @@ dbTest('o prazo dos direitos nasce com a sala e chega à sala aberta', async () 
   expect((await accessEnd(rig, created.roomId))?.access_end?.getTime()).toBe(end.getTime())
   const opened = await store.open(created.roomId)
   expect(opened.accessEnd?.getTime()).toBe(end.getTime())
+  // A reconferência guardada também chega (a sala retomada herda as duas datas).
+  expect(opened.recheckAt?.getTime()).toBe(end.getTime() - 60_000)
 })
 
 dbTest('a renovação grava o prazo novo só pela dona da sala e nunca no passado', async () => {
   const { rig, store, created } = await setup()
   const opened = await store.open(created.roomId)
   const renewed = new Date(rig.clock.now().getTime() + 30 * 86_400_000)
-  const decision = { accessEnd: renewed, rightsEpoch: 1, policyVersion: 2 }
+  const recheck = new Date(rig.clock.now().getTime() + 3_600_000)
+  const decision = { accessEnd: renewed, recheckAt: recheck, rightsEpoch: 1, policyVersion: 2 }
   // Outro processo (a sala não é dele) não grava nada.
   const stranger = new RoomRuntimeStore({
     db: rig.db.orm,
@@ -82,7 +92,9 @@ dbTest('a renovação grava o prazo novo só pela dona da sala e nunca no passad
   // Geração velha também não.
   expect(await store.extendAccess(created.roomId, opened.generation + 1, decision)).toBe(false)
   expect(await store.extendAccess(created.roomId, opened.generation, decision)).toBe(true)
-  expect((await accessEnd(rig, created.roomId))?.access_end?.getTime()).toBe(renewed.getTime())
+  const stored = await accessEnd(rig, created.roomId)
+  expect(stored?.access_end?.getTime()).toBe(renewed.getTime())
+  expect(stored?.rights_recheck_at?.getTime()).toBe(recheck.getTime())
   // Prazo no passado é recusado (a reconferência nunca grava um direito já vencido).
   await expect(
     store.extendAccess(created.roomId, opened.generation, {

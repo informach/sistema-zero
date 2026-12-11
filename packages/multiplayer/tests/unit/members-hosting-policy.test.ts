@@ -65,7 +65,8 @@ describe('abertura pela regra do editor', () => {
     const { policy, seen } = policyWith(() =>
       json({
         allowed: true,
-        recheckAt: '2027-02-01T00:00:00.000Z',
+        accessEnd: '2027-02-01T00:00:00.000Z',
+        recheckAt: '2027-01-10T01:00:00.000Z',
         policyVersion: 2,
         rightsEpoch: 0,
       }),
@@ -81,6 +82,7 @@ describe('abertura pela regra do editor', () => {
       policyVersion: 2,
       rightsEpoch: 0,
       accessEnd: new Date('2027-02-01T00:00:00.000Z'),
+      recheckAt: new Date('2027-01-10T01:00:00.000Z'),
     })
     expect(seen).toHaveLength(1)
     expect(seen[0]?.url).toBe(`http://members.internal:3003${HOSTING_DECISIONS_PATH}`)
@@ -156,7 +158,7 @@ describe('abertura pela regra do editor', () => {
 
   test('a reconferência pergunta pelo autor, sem a sessão de quem abriu', async () => {
     const { policy, seen } = policyWith(() =>
-      json({ allowed: true, recheckAt: null, policyVersion: 2, rightsEpoch: 0 }),
+      json({ allowed: true, accessEnd: null, recheckAt: null, policyVersion: 2, rightsEpoch: 0 }),
     )
     expect(
       await policy.authorizeContinuation({ origin: saved, language: 'javascript', now: NOW }),
@@ -219,22 +221,34 @@ describe('reconferência de sala aberta', () => {
     })
     return { rights, writes }
   }
+  const HOUR_LATER = new Date(NOW.getTime() + 3_600_000)
   const allowed = (accessEnd: Date | null): HostingDecision => ({
     allowed: true,
     policyVersion: 2,
     rightsEpoch: 0,
     accessEnd,
+    recheckAt: HOUR_LATER,
   })
 
   test('renovado: guarda o prazo novo no banco antes de seguir', async () => {
     const next = new Date('2027-02-10T00:00:00.000Z')
     const { rights, writes } = service(allowed(next))
-    expect(await rights.recheck(opened)).toEqual({ kind: 'allowed', accessEnd: next })
+    expect(await rights.recheck(opened)).toEqual({
+      kind: 'allowed',
+      accessEnd: next,
+      recheckAt: HOUR_LATER,
+    })
     expect(writes).toEqual([
       {
         roomId: OTHER,
         generation: 2,
-        value: { allowed: true, policyVersion: 2, rightsEpoch: 0, accessEnd: next },
+        value: {
+          allowed: true,
+          policyVersion: 2,
+          rightsEpoch: 0,
+          accessEnd: next,
+          recheckAt: HOUR_LATER,
+        },
       },
     ])
   })

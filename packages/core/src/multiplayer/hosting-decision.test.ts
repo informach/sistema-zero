@@ -42,14 +42,19 @@ test('a lista de cabeçalhos é só de identidade da borda', () => {
 test('a resposta é permitida com prazo ou negada com motivo conhecido', () => {
   const allowed = {
     allowed: true,
+    accessEnd: '2027-02-01T00:00:00.000Z',
     recheckAt: '2027-01-01T00:00:00.000Z',
     policyVersion: 2,
     rightsEpoch: 0,
   }
   expect(HostingDecisionResponseSchema.safeParse(allowed).success).toBe(true)
-  expect(HostingDecisionResponseSchema.safeParse({ ...allowed, recheckAt: null }).success).toBe(
-    true,
-  )
+  expect(
+    HostingDecisionResponseSchema.safeParse({ ...allowed, accessEnd: null, recheckAt: null })
+      .success,
+  ).toBe(true)
+  // O fim e a reconferência são campos distintos e obrigatórios.
+  const { accessEnd: _end, ...withoutEnd } = allowed
+  expect(HostingDecisionResponseSchema.safeParse(withoutEnd).success).toBe(false)
   expect(HostingDecisionResponseSchema.safeParse({ ...allowed, recheckAt: 'amanhã' }).success).toBe(
     false,
   )

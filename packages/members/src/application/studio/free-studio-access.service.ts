@@ -13,6 +13,15 @@ export interface FreeStudioActor {
   readOnly: boolean
 }
 
+/**
+ * O fim da cobertura da ref concedida. Concedida sem fim conhecido não vira "sem fim": a leitura é
+ * tratada como indisponível (erro), nunca como direito eterno.
+ */
+function coverageEndOf(coverage: Readonly<Record<string, Date | null>>, ref: string): Date | null {
+  if (!Object.hasOwn(coverage, ref)) throw new Error('Cobertura do Estúdio Completo sem fim lido.')
+  return coverage[ref] ?? null
+}
+
 /** Product/mode rights and the same durable course union exposed by the unlocks endpoint. */
 export class FreeStudioAccessService {
   constructor(
@@ -27,29 +36,30 @@ export class FreeStudioAccessService {
     purpose: 'discovery' | 'creation' | 'existing-pro' = 'creation',
     programmingLanguage: 'javascript' | 'python' = 'javascript',
   ) {
-    return (await this.executeWithWindow(inputActor, purpose, programmingLanguage)).access
+    // O editor não lê o fim da cobertura: a resposta e as falhas dele seguem as de antes.
+    return this.decide(inputActor, purpose, programmingLanguage, null)
   }
 
   /**
-   * A mesma decisão, com o próximo instante em que a posse do produto pode mudar (o primeiro
-   * vencimento entre as fontes vigentes, do `executeQualified`). Quem guarda a decisão (a sala
-   * do Multiplayer) pergunta de novo até ele; `null` quando ela não dependeu de fonte com prazo.
+   * A mesma decisão, com o FIM da cobertura do Estúdio Completo (a união das fontes que o dão,
+   * `coverage` do `executeQualified`). `null` = sem fim (fonte sem vencimento, ou prévia da
+   * equipe, que não depende de fonte). Quem guarda a decisão (a sala do Multiplayer) acaba nele.
    */
   async executeWithWindow(
     inputActor: FreeStudioActor,
     purpose: 'discovery' | 'creation' | 'existing-pro' = 'creation',
     programmingLanguage: 'javascript' | 'python' = 'javascript',
   ) {
-    const window: { nextChangeAt: Date | null } = { nextChangeAt: null }
+    const window: { coverageEnd: Date | null } = { coverageEnd: null }
     const access = await this.decide(inputActor, purpose, programmingLanguage, window)
-    return { access, nextChangeAt: window.nextChangeAt }
+    return { access, coverageEnd: window.coverageEnd }
   }
 
   private async decide(
     inputActor: FreeStudioActor,
     purpose: 'discovery' | 'creation' | 'existing-pro',
     programmingLanguage: 'javascript' | 'python',
-    window: { nextChangeAt: Date | null },
+    window: { coverageEnd: Date | null } | null,
   ) {
     const actor = { ...inputActor }
     if (actor.readOnly)
@@ -65,10 +75,10 @@ export class FreeStudioAccessService {
       if (!actor.privileged) {
         const ref = creativeToolAccessRef('estudio-completo', 'adult')
         const qualified = await this.access.executeQualified(actor.accountId, [ref])
-        window.nextChangeAt = qualified.nextChangeAt
         const owned = qualified.access
         if (!owned.grants.includes(ref) && !owned.communities.includes(ref))
           throw new AccessDeniedError('Você não tem acesso ao Estúdio Completo adulto.')
+        if (window) window.coverageEnd = coverageEndOf(qualified.coverage, ref)
       }
       const modes: ('blocks' | 'bridge')[] = ['blocks']
       if (capabilities.includes('bridge')) modes.push('bridge')
@@ -84,7 +94,6 @@ export class FreeStudioAccessService {
     const qualified = actor.privileged
       ? null
       : await this.access.executeQualified(actor.accountId, ['estudio-completo'], actor.userId)
-    if (qualified) window.nextChangeAt = qualified.nextChangeAt
     const owned = qualified?.access ?? null
     if (
       owned &&
@@ -92,6 +101,8 @@ export class FreeStudioAccessService {
       !owned.communities.includes('estudio-completo')
     )
       throw new AccessDeniedError('Você não tem acesso ao Estúdio Completo.')
+    if (qualified && window)
+      window.coverageEnd = coverageEndOf(qualified.coverage, 'estudio-completo')
     const capabilities = await this.tools.capabilitiesOf({ kind: 'kids', profileId: actor.userId })
     const reward = {
       pro: capabilities.includes('pro'),

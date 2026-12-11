@@ -96,6 +96,8 @@ export interface OpenedRoom {
   kernelHash: string
   /** Prazo dos direitos guardado (Etapa 5.1): a sala reconfere até ele; `null` = sem prazo. */
   accessEnd: Date | null
+  /** Próxima reconferência guardada (`null` = não reconfere). */
+  recheckAt: Date | null
 }
 
 export interface ConsumedSeat {
@@ -201,6 +203,7 @@ export class RoomRuntimeStore implements JournalStore {
         rulesHash: room.rulesHash,
         kernelHash: room.kernelHash,
         accessEnd: room.accessEnd,
+        recheckAt: room.rightsRecheckAt,
       }
     })
   }
@@ -552,6 +555,7 @@ export class RoomRuntimeStore implements JournalStore {
           rulesHash: claimed.rulesHash,
           kernelHash: claimed.kernelHash,
           accessEnd: claimed.accessEnd,
+          recheckAt: claimed.rightsRecheckAt,
         },
         durableSeq: claimed.durableTick,
         durableCursor: claimed.durableCursor,
@@ -715,7 +719,12 @@ export class RoomRuntimeStore implements JournalStore {
   extendAccess(
     roomId: string,
     generation: number,
-    decision: { accessEnd: Date | null; rightsEpoch: number; policyVersion: number },
+    decision: {
+      accessEnd: Date | null
+      recheckAt: Date | null
+      rightsEpoch: number
+      policyVersion: number
+    },
   ): Promise<boolean> {
     return this.inRoom(roomId, async (context, room) => {
       if (room.generation !== generation || room.processId !== this.deps.processId) return false
@@ -724,7 +733,10 @@ export class RoomRuntimeStore implements JournalStore {
         generation,
         processId: this.deps.processId,
         now: this.deps.clock(),
-        ...decision,
+        accessEnd: decision.accessEnd,
+        recheckAt: decision.recheckAt,
+        rightsEpoch: decision.rightsEpoch,
+        policyVersion: decision.policyVersion,
       })
       return extended !== null
     })
