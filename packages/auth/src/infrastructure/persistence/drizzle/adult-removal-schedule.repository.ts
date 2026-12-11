@@ -1,4 +1,4 @@
-import { and, asc, eq, isNull, lte, or, sql } from 'drizzle-orm'
+import { and, asc, eq, isNull, lt, lte, notInArray, or, sql } from 'drizzle-orm'
 import { alias } from 'drizzle-orm/pg-core'
 import type {
   AdultRemovalSchedule,
@@ -13,6 +13,7 @@ import {
 } from './schema'
 
 export const ADULT_REMOVAL_LEASE_MS = 120_000
+const MAX_CONTENDED_CANDIDATES = 25
 // FOR UPDATE OF names a FROM relation, without its schema qualification.
 const operations = alias(adultRemovalOperations, 'pending_removal_operation')
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
@@ -35,61 +36,82 @@ export class DrizzleAdultRemovalSchedule implements AdultRemovalSchedule {
     const at = this.now()
     return this.db.transaction(async (tx) => {
       await tx.execute(sql`set local lock_timeout = '2s'`)
-      const [candidate] = await tx
-        .select({
-          operationId: operations.id,
-          accountId: operations.targetAccountId,
-          purposeHash: operations.purposeHash,
-          previousAttempts: execution.attemptCount,
-        })
-        .from(operations)
-        .leftJoin(execution, eq(execution.operationId, operations.id))
-        .leftJoin(finalizations, eq(finalizations.operationId, operations.id))
-        .where(
-          and(
-            isNull(finalizations.operationId),
-            sql`coalesce(${execution.nextAttemptAt},${operations.confirmedAt}) <= ${at.toISOString()}::timestamptz`,
-            or(
-              isNull(execution.operationId),
-              and(
-                eq(execution.state, 'pending'),
-                lte(execution.nextAttemptAt, at),
-                or(isNull(execution.leaseUntil), lte(execution.leaseUntil, at)),
+      const contended: string[] = []
+      // O lock da operação não atualiza sua versão MVCC. O LEFT JOIN pode ter sido
+      // lido antes do commit de outra réplica; só o CAS na linha do lease pode publicá-lo.
+      // Cada nova escolha usa um snapshot fresco e exclui candidatos já disputados.
+      for (let scan = 0; scan < MAX_CONTENDED_CANDIDATES; scan++) {
+        const [candidate] = await tx
+          .select({
+            operationId: operations.id,
+            accountId: operations.targetAccountId,
+            purposeHash: operations.purposeHash,
+          })
+          .from(operations)
+          .leftJoin(execution, eq(execution.operationId, operations.id))
+          .leftJoin(finalizations, eq(finalizations.operationId, operations.id))
+          .where(
+            and(
+              isNull(finalizations.operationId),
+              contended.length ? notInArray(operations.id, contended) : undefined,
+              sql`coalesce(${execution.nextAttemptAt},${operations.confirmedAt}) <= ${at.toISOString()}::timestamptz`,
+              or(
+                isNull(execution.operationId),
+                and(
+                  eq(execution.state, 'pending'),
+                  lte(execution.nextAttemptAt, at),
+                  or(isNull(execution.leaseUntil), lte(execution.leaseUntil, at)),
+                ),
               ),
+              sql`coalesce(${execution.attemptCount},0) < 2147483647`,
             ),
-            sql`coalesce(${execution.attemptCount},0) < 2147483647`,
-          ),
-        )
-        .orderBy(
-          sql`coalesce(${execution.nextAttemptAt},${operations.confirmedAt})`,
-          asc(operations.id),
-        )
-        .limit(1)
-        .for('update', { of: operations, skipLocked: true })
-      if (!candidate) return null
-      const claim = {
-        operationId: candidate.operationId,
-        accountId: candidate.accountId,
-        purposeHash: candidate.purposeHash,
-        leaseToken: this.newId(),
-        attemptCount: (candidate.previousAttempts ?? 0) + 1,
+          )
+          .orderBy(
+            sql`coalesce(${execution.nextAttemptAt},${operations.confirmedAt})`,
+            asc(operations.id),
+          )
+          .limit(1)
+          .for('update', { of: operations, skipLocked: true })
+        if (!candidate) return null
+        const claim = {
+          operationId: candidate.operationId,
+          accountId: candidate.accountId,
+          purposeHash: candidate.purposeHash,
+          leaseToken: this.newId(),
+        }
+        const values = {
+          state: 'pending' as const,
+          nextAttemptAt: at,
+          attemptCount: 1,
+          lastAttemptAt: at,
+          leaseToken: claim.leaseToken,
+          leaseUntil: new Date(at.getTime() + ADULT_REMOVAL_LEASE_MS),
+        }
+        const [stored] = await tx
+          .insert(execution)
+          .values({ operationId: claim.operationId, ...values })
+          .onConflictDoUpdate({
+            target: execution.operationId,
+            set: { ...values, attemptCount: sql`${execution.attemptCount}+1` },
+            setWhere: and(
+              eq(execution.state, 'pending'),
+              lte(execution.nextAttemptAt, at),
+              or(isNull(execution.leaseUntil), lte(execution.leaseUntil, at)),
+              lt(execution.attemptCount, 2147483647),
+              sql`not exists(select 1 from ${finalizations} where ${finalizations.operationId}=auth.adult_removal_execution.operation_id)`,
+            ),
+          })
+          .returning({ attemptCount: execution.attemptCount })
+        if (!stored) {
+          contended.push(candidate.operationId)
+          continue
+        }
+        const finished = this.now()
+        if (finished < at || finished >= values.leaseUntil)
+          throw new Error('Janela do agendamento vencida.')
+        return { ...claim, attemptCount: stored.attemptCount }
       }
-      const values = {
-        state: 'pending' as const,
-        nextAttemptAt: at,
-        attemptCount: claim.attemptCount,
-        lastAttemptAt: at,
-        leaseToken: claim.leaseToken,
-        leaseUntil: new Date(at.getTime() + ADULT_REMOVAL_LEASE_MS),
-      }
-      await tx
-        .insert(execution)
-        .values({ operationId: claim.operationId, ...values })
-        .onConflictDoUpdate({ target: execution.operationId, set: values })
-      const finished = this.now()
-      if (finished < at || finished >= values.leaseUntil)
-        throw new Error('Janela do agendamento vencida.')
-      return claim
+      return null
     })
   }
 
