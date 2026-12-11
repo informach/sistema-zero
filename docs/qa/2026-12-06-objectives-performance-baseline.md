@@ -1808,7 +1808,7 @@ o loader Next final, a composição dos consumidores e a migração protegida co
 abertos. Sem integração/deploy ou mudança de projetos/progresso. Nenhum processo pesado
 foi executado no computador local.
 
-## Composição privada no mesmo grader — 11/12, qualificação em andamento
+## Composição privada no mesmo grader — 11/12, qualificada no contexto de execução
 
 Fonte executável `7fcc8e1c5f`, QA atual `ba19f210cd`. A sessão privada prepara em lote os
 seletores do plano canônico; o mesmo verificador executa e julga as observações reais.
@@ -1836,7 +1836,7 @@ a fixture passou a preservar esses fatos e alterar somente a falha do aluno.
 Matriz completa48757254279 APROVADA nos nove jobs: 1243 funcionais/28 grupos, cinco
 PostgreSQL, três de inventário, dez externos de observador/navegador/ciclo e tipos dos
 cinco pacotes, incluindo runtime.test. Inventário: 157 manifestos/1995 objetivos,
-zero falhas. Imagem48759997304 em execução. O perfil
+zero falhas. Imagem48759997304 APROVADA na fonte de QA `ba19f210cd`. O perfil
 `eef1259c575a812c80f3948abf4041714f09a26a25a64bd018b825abf63b4a05` foi gerado e
 conferido remotamente. A imagem anterior não qualifica este incremento. Os novos casos
 nativos exercitam Members namespace/grader com compilação CPython, curadoria de SDK e
@@ -1860,3 +1860,25 @@ execução; conceitos estruturais são recusados até concluir o vínculo léxic
 abertos os demais objetos/fluxos exigidos pelo inventário, os leitores concretos, a
 migração protegida e a latência integral. Sem deploy, catálogo ou alteração de progresso;
 nenhum processo pesado local.
+
+**Recibos finais conferidos:** imagem48759997304, fonte `ba19f210cd`, ID
+`sha256:759d28999ed6577ae11c555240f34ebcad3f47a511274c09f4a0e7178520c03c`.
+Quatro casos integrados: correto aprovado; função substituída com retorno errado
+reprovada, com console aprovado; revogação após executar sem resultado; sintaxe sem
+SDK/execução e sem resultado. Cada caso retirou uma sessão de fonte. Nos três que
+executaram houve parada/retirada confirmadas e duas capturas de SDK encerradas; no de
+sintaxe foram zero capturas. Os quatro compartilham a revisão protegida, distinta da
+revisão do aluno. Nenhum gabarito foi executado. SDK57d920e5… preservado.
+
+Também conferidos 51 recibos de missão, 18 resolvidos; 12 cenários/252 observações de
+namespace; seis curadorias do SDK candidato. Os resultados esperados/observados e
+encerramentos coincidem. Resumo em
+`output/objectives-integration-20261211/qualified-ba19f210cd/qualification-summary.json`.
+Os quatro recibos ocupam 2677 bytes; digest ZIP GitHub
+`b0047fac6a130e66911a8071d8048cdf3503294173be70ba83173652b96b0a5d`.
+Artefato da imagem512287643 bytes, digest ZIP GitHub
+`d53765da756d3d53900ba775875571f0f5d6e7553bd1ece4904cf5935e65cc14`, mantido no GitHub.
+Esse digest não é o ID da imagem nem o SHA do tar. Não houve nova prova do SDK anterior
+d4db58ba nem medição nova de latência. O delta desde a fonte executável7fcc8e1c5f é
+somente QA/CI/documentação, conferido por Git. Os limites de ativação e desempenho
+descritos acima continuam abertos.

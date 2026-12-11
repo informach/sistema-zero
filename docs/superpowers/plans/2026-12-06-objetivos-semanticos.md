@@ -15,13 +15,13 @@ com limites explícitos de análise e indisponibilidade distinguível de erro do
 **Tecnologias:** Core TypeScript puro, IR/Blockly e AST JavaScript/Python, Members, Admin,
 studio-runtime e execução isolada; QA e medições no GitHub/serviços remotos.
 
-## Estado atual — 11/12, ponte canônica qualificada; motor integrado pendente
+## Estado atual — 11/12, composição privada de execução qualificada; conceitos/destinos pendentes
 
 **Ainda não integrar nem promover o motor completo.** A branch de implementação continua
 `feat/objectives-complete-20261206`, no worktree `D:/sz-jornada-hotfix-20261206`. A correção de
 acesso da Jornada já está nas stagings; estes lotes semânticos continuam isolados.
 
-**Em qualificação:** composição privada da execução na fonte `7fcc8e1c5f`. O namespace
+**Incremento mais recente qualificado:** composição privada da execução na fonte `7fcc8e1c5f`. O namespace
 prepara um lote único de caminhos, incluindo membro de primeiro nível, e o mesmo grader
 executa o pedido canônico, reatesta os recibos e confirma a retirada das sessões antes
 de devolver um resultado. O contexto privado é host-only e ainda não foi ligado aos
@@ -30,13 +30,15 @@ léxico. Diagnóstico de sintaxe não é relabelado como execução no SDK origi
 atual passou 212 contratos, incluindo os controles históricos e a captura tardia de
 sessão; tipos Core/Members/runtime aprovados. A matriz48757254279 também passou nos nove
 jobs, com 1243 funcionais/28 grupos e os gates de banco/inventário/observador/tipos.
-O ensaio novo da imagem48756523412 parou no catálogo da fixture: release com mais modos
-que o perfil aprovado. Corrigidos catálogo e coleta dos diagnósticos; imagem48759997304
-em execução, ainda sem aceite. QA atual `ba19f210cd`; código executável igual a `7fcc8e1c5f`.
+Imagem48759997304 APROVADA na fonte de QA `ba19f210cd`, com código executável igual a
+`7fcc8e1c5f`. Conferidos quatro casos integrados: nomes/arquivos diferentes com retorno
+correto, substituição da função com retorno errado, revogação após executar e sintaxe
+inválida. As sessões foram retiradas; revogação/sintaxe não devolveram um resultado.
+Também passaram 51 missões, 12 cenários/252 observações de namespace e seis curadorias.
 Perfil `eef1259c…` gerado/conferido no GitHub48755007597 e48755901901.
-A imagem anterior não qualifica a composição atual; nenhum deploy deste incremento.
+Os leitores continuam inativos para esse contexto; nenhum deploy deste incremento.
 
-**Incremento mais recente qualificado:** ponte única entre a seleção verificada e o executor canônico
+**Ponte canônica já qualificada:** ponte única entre a seleção verificada e o executor canônico
 Python, fonte `2c11d8c6a7`. O pedido mantém a identidade dos critérios privados e passa
 apenas ações, argumentos e endereços de módulos conferidos contra a revisão. A resposta
 traz prova de seleção, instâncias e pose; servidor refaz a normalização antes de julgar.
@@ -100,11 +102,12 @@ não houve integração do motor na staging, implantação ou alteração de alu
 | Evidência Python | Grafo v2, namespace e acessos vinculados v1; corpus48624964465 e imagem48621650359 aprovados na base conciliada; módulos/instâncias e frame nas três famílias qualificadas | Objetos/SDK implícito e aceites no fluxo integrado |
 | Resolvedor Python | Arquivos/imports, caminhos e atributos em corpos para módulos próprios/SDK curado e acessos locais estruturais;35 casos nativos/17 execuções;199 contratos focais48689809139 e matriz1209 funcionais48689807503 aprovados | Objetos runtime/aliases gerais, APIs implícitas/star, fluxo/conceitos e julgamento integrado |
 | Sondas Python por instância | Ponte/frame qualificados em48621650359:12 cenários/252 observações em Turtle, Actor/pgzero e pygame Group; posição aplicada, cópia/dicionário, nomes renomeados e ciclo gráfico | Blit direto/LayeredDirty/grupos customizados, objetos/locais/injeções tardias e julgamento/destinos; pose não aprova por identidade |
-| Executor canônico Python | Fonte2c11d8c6a7; imagem48744707169 aprovada:51 cenários,18 seleções resolvidas; prova de endereço/instâncias/frame refeita no receptor; focal28 contratos e matriz1230 funcionais aprovados | Compor o namespace privado e as referências com o grader público e todos os destinos; manter autorização/leases até o encerramento |
+| Executor canônico Python | Requalificado em48759997304:51 cenários,18 seleções resolvidas; prova de endereço/instâncias/frame refeita no receptor; matriz1243 funcionais aprovada | Ativar os consumidores concretos e concluir critérios estruturais/objetos antes do corte geral |
+| Composição privada da execução Python | Imagem48759997304 aprovada: quatro casos integrados; seleção em lote, recibos vivos antes/depois e encerramento anterior ao resultado; focal212 e matriz1243 aprovados | Conceitos estruturais, objetos/SDK, mensagens dos elementos do aluno e ativação de todos os leitores; ainda não há corte público |
 | Curadoria inicial do SDK Python |18 casos nativos,7 contratos/projeção; cinco ambientes e topologia, com APIs/aliases, origens opacas e inventário limitado; candidata57d920e5… e SDK anterior d4db58ba… requalificados em48621650359 | Admissão/lease e consumidor qualificados; consolidação dos imports/arranques, injeções tardias/objetos e julgamento |
 | Análise privada Python | Compilação estática dos3 snapshots e consumo conjunto da curadoria qualificados, com atestação de fontes/SDK e limpeza | Matching global, consumidores/destinos, coordenação da execução e julgamento no fluxo público |
 | Serviço privado do SDK Python |38 testes de contratos/cliente/isolamento;7 cenários SQL/RPC reais;5 ambientes com adaptador/driver de produção; imagem48370073732 e matriz48368971134 aprovadas | Consumidor com descoberta por snapshot e lease conjunto qualificado; consolidar capturas, objetos/fluxos/julgamento e aceite integrado |
-| Consumidor privado Python |199 contratos focais48689809139; identidades de acessos/sondas/frame, SDKs selados e dono escolar/família coerente; ponte ao pedido canônico qualificada separadamente em48744707169 | Composição namespace/grader, objetos/injeções tardias, fluxos/conceitos e julgamento/destinos |
+| Consumidor privado Python |212 contratos focais48757255538; dono escolar/família coerente; composição de execução no mesmo grader qualificada em48759997304 | Objetos/injeções tardias, fluxos/conceitos e ativação dos destinos; o contexto privado atual recusa critérios estruturais |
 | Serviço privado Python | Cliente/ingresso S2S, SQL próprio e ciclo de limpeza qualificados; preparação privada Members e admissão do compilador qualificadas em47786668510 | Julgamento e consumidores concretos ainda pendentes; aceite hospedado após integração |
 | Autoria, fonte e observador | Autoria sob demanda na matriz48679589612:1199 funcionais e cinco pacotes tipados; quatro cenários Chromium48680066371; fronteira48680704226 aprovada; avaliador único | Aceite com loader Next final e demais consumidores/julgamento/migração |
 | Desempenho | Reuso SDK:6→2 capturas e26,9→9,4s controlados. Modelos Admin:−14,96% Brotli; gerador/parser fora da abertura de critérios; biblioteca completa ainda+23,83% | Latência pública e primeira verificação3D ainda sem aceite da meta de15s; custo do primeiro teste continua a medir |
@@ -3340,3 +3343,86 @@ alterados, seleção ausente/ambígua, SDK insuficiente, cancelamento, resposta 
 limpeza que falha. Qualificar contratos e o consumidor real no GitHub; reconstituir o
 perfil/imagem quando o contrato do Core mudar. Continuam pendentes conceitos/objetos,
 leitores concretos, migração protegida e latência pública. Sem deploy deste incremento.
+
+**Escopo concreto do próximo corte, conferido nos manifestos:** os sete critérios
+estruturais Python do inventário estão nas duas aulas da Tartaruga: cinco chamadas
+(`t.dot`, `t.circle`, `t.forward`, `t.back`, com repetição de `t.dot`), um `usesLoop`
+e a definição `braco`. O receptor `t` e o nome da função pertencem ao papel privado;
+o método do SDK precisa conservar sua identidade pública. O aceite deve incluir
+receptor/função renomeados, aliases coerentes, sombra/local, mudança do objeto e
+escopo de arquivo. Caminhos de módulos próprios, sozinhos, não cobrem métodos de
+instâncias Turtle. Não ativar o contexto nos cursos enquanto esse limite permanecer.
+Revisar também as mensagens para apontar os elementos do aluno e concluir os casos
+de objetos/SDK exigidos pelos critérios de execução antes da migração geral.
+
+#### Aceite da composição privada de execução — 11/12
+
+Implementação em `acd123ec74`, diagnóstico de sintaxe em `fa03f1f598` e captura estável
+da preparação em `7fcc8e1c5f692ea767e72634997852b2265d003c`. O restante do delta até a
+fonte da imagem `ba19f210cd00058a8c91fe5e334ed2c259840875` é QA/CI. Não houve alteração
+de código executável depois de `7fcc8e1c5f`, conferida por Git nas árvores Core,
+Members, Studio e runtime. Continua um único executor e um único julgamento canônico.
+
+O namespace captura os critérios e prepara todos os caminhos de execução no mesmo
+lote, incluindo membros de primeiro nível. O plano precisa corresponder à análise e
+à revisão executada; um mapa privado incompleto/ambíguo não retorna ao nome literal.
+O grader recebe referências somente do servidor, confere autorização/recibos antes e
+depois, espera o encerramento e revalida a autorização antes de devolver o resultado.
+Sessão recebida após cancelamento também é retirada. Falha de encerramento impede
+aprovação. Sintaxe inválida gera orientação de correção, sem devolver um veredito nem
+rebatizar o compilador privado como se fosse o SDK original de execução.
+
+Focal [48757255538](https://github.com/informach/sistema-zero/actions/runs/48757255538)
+APROVADO na fonte de QA `2614f7e798`: 212 contratos, dois cenários de ciclo RPC/SQLite
+e tipos Core/Members/runtime, incluindo runtime.test. Controle histórico do membro
+de primeiro nível recusado na fonte anterior `f33478b0b2` confirmou exatamente a
+restrição de dois segmentos; arquivos atuais restaurados antes dos testes. A prova do
+dono escolar anterior também foi mantida. Import/timeout não contam como regressão.
+
+Matriz [48757254279](https://github.com/informach/sistema-zero/actions/runs/48757254279)
+APROVADA nos nove jobs: 1243 funcionais/28 grupos, cinco PostgreSQL, três de inventário,
+dez externos de observador/navegador/ciclo e tipos dos cinco pacotes+runtime.test.
+Inventário: 157 manifestos/1995 objetivos, zero falhas. Referências48757255347 também
+aprovadas. Não somar novamente os casos internos do harness de navegador.
+
+Imagem [48759997304](https://github.com/informach/sistema-zero/actions/runs/48759997304)
+APROVADA na fonte `ba19f210cd`, ID
+`sha256:759d28999ed6577ae11c555240f34ebcad3f47a511274c09f4a0e7178520c03c`.
+Perfil `eef1259c575a812c80f3948abf4041714f09a26a25a64bd018b825abf63b4a05`, gerado e
+conferido somente no GitHub. SDK preservado
+`57d920e596dff6376356b2c6f71dc3d7fc4db37bb9f3f0b4dbfb1c3de5fe10c4`.
+
+Conferidos quatro recibos do fluxo interno com compilação CPython, curadoria do SDK,
+namespace/grader Members e executor isolado reais. O projeto usa arquivo/função com
+nomes diferentes dos modelos. O caso correto aprovou; trocar a função no programa
+original por uma que retorna outro valor reprovou, mantendo o objetivo de console
+aprovado. Revogar a autoridade após executar impediu o resultado. Sintaxe inválida
+impediu SDK/execução e não devolveu um resultado. Cada caso retirou uma sessão de fonte;
+os três que executaram confirmaram parada/retirada e duas capturas de SDK encerradas.
+As referências permaneceram distintas do projeto executado. Autoridade, recibos de
+fonte e HTTP de SDK são portas controladas de QA; isso não qualifica ingresso
+hospedado/SQL, autenticação pública ou latência do aluno.
+
+A mesma imagem passou 51 missões (18 resolvidas), 12 cenários/252 observações de
+namespace e seis curadorias do SDK candidato. O SDK anterior d4db58ba não foi
+requalificado neste lote. Recibos pequenos conferidos em
+`output/objectives-integration-20261211/qualified-ba19f210cd/qualification-summary.json`.
+Artefato dos quatro recibos: 2677 bytes, digest ZIP GitHub
+`sha256:b0047fac6a130e66911a8071d8048cdf3503294173be70ba83173652b96b0a5d`.
+Artefato da imagem: 512287643 bytes, digest ZIP GitHub
+`sha256:d53765da756d3d53900ba775875571f0f5d6e7553bd1ece4904cf5935e65cc14`;
+não é o ID da imagem nem o SHA do tar. A imagem ficou somente no GitHub.
+
+A rodada48756523412 não foi aceite: o catálogo da fixture tinha kinds/modes mais amplos
+que o perfil, corrigidos restringindo a release do modo funcional a Pro/código. A
+coleta de fase passou a usar a fronteira de bytes do sandbox e retirada explícita em
+finally, preservando UID1000/mode0600. Novos casos ficaram no início do estágio nativo.
+48759836407 foi cancelada para incluir essa correção de coleta. Outros reruns próprios
+superados foram cancelados em favor da matriz/focal finais; não são novos aceites.
+
+**Próximo corte:** os conceitos estruturais e os objetos/SDK exigidos pelos manifestos,
+começando pelas duas aulas da Tartaruga descritas acima. Só depois ativar os leitores
+de aula, autoria, missão e biblioteca, migrar critérios com backup/CAS, conferir todos
+os status e a latência integral, reconciliar a staging atual e fazer o corte único.
+O contexto privado de agora recusa estrutura, e nenhum leitor público foi ativado.
+Sem integração do motor parcial, deploy, catálogo ou alteração de projetos/progresso.
