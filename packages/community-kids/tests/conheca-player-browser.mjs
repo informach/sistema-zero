@@ -58,10 +58,22 @@ await runKidsComponentBrowser(
                 ? '.sz-lesson-nav-next'
                 : '.sz-lesson-nav-help',
             )
+            const computed = card ? getComputedStyle(card) : null
             return {
               bounds: card?.getBoundingClientRect().toJSON(),
               target: control?.getBoundingClientRect().toJSON(),
-              positioning: card?.getAttribute('style'),
+              positioning: {
+                inline: card?.getAttribute('style'),
+                top: computed?.top,
+                transform: computed?.transform,
+                translate: computed?.translate,
+                position: computed?.position,
+                transition: computed?.transition,
+                animations: card?.getAnimations().map((animation) => ({
+                  state: animation.playState,
+                  effect: animation.effect?.getKeyframes(),
+                })),
+              },
               viewport: { width: innerWidth, height: innerHeight },
             }
           })
