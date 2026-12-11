@@ -1759,3 +1759,51 @@ build de imagem. Os resultados de peso/Chromium anteriores mantêm seus SHAs e a
 não constituem prova de desempenho da integração que ainda falta. Próximo contrato:
 seletores verificados no pedido canônico de execução, antes de ligar o julgamento.
 Sem integração/deploy, migração, mudança de catálogo/progresso ou testes pesados locais.
+
+## Ponte canônica de seleção — 11/12, executor real qualificado
+
+Fonte2c11d8c6a7: pedido canônico admite endereços de módulo verificados sem enviar
+comparações/respostas esperadas ao programa. Normalização única no Node e no receptor
+confere endereço, instâncias, casos de função e pose aplicada; identidade malformada
+continua falha técnica. Exceção/tempo esgotado do programa conserva o encerramento e
+os erros reais. Pedido, relatório e snapshot são capturados antes das esperas de hash.
+
+Focal48744708406 APROVADO:28 contratos e tipos Core/runtime.test, incluindo campos
+extras, mapa incompleto/duplicado, revisão/hash/arquivo/entrypoint, casos faltantes,
+instância trocada, controle ocioso, valor alterado e captura durante espera assíncrona.
+Matriz48744711951 APROVADA nos nove jobs:1230 funcionais/28 grupos, cinco PostgreSQL,
+três de inventário, dez externos de observador/navegador/ciclo e tipos dos cinco
+pacotes+runtime.test. Inventário157 manifestos/1995 objetivos, zero falhas.
+
+Perfil ed4f5bbc6f0838496f996ccd1bf3d8a4be39f41b17a8076decf2c29f875669a9 gerado e
+conferido em48744333626; importação somente dos bytes gerados no GitHub. Nova imagem
+48744707169 APROVADA, fonte executável2c11d8c6a7, imagem
+sha256:3c0361b39610d937559f294c04b0eeb5cfa2f7f23c998c892cfa309d17f94d7f.
+Os51 recibos de missão conferem resultado esperado/observado e parada;18 usam seletores
+resolvidos. Dezesseis conservam a prova; os dois programas que falharam antes de uma
+observação (exceção e laço travado) conservam somente erro/encerramento. Função ausente,
+retorno incorreto, exceção da função e movimento autônomo ficaram reprovados; funções
+renomeadas, async/entrada, módulo carregado uma vez e movimento correto passaram.
+Turtle, pgzero e pygame Group foram exercitados pelo executor canônico.
+Namespace:12 cenários/252 observações; SDK:seis curadorias aprovadas. Distribuição
+57d920e596dff6376356b2c6f71dc3d7fc4db37bb9f3f0b4dbfb1c3de5fe10c4 preservada.
+Imagem de512313193 bytes ficou somente no GitHub; baixados apenas recibos pequenos.
+ZIP GitHub da imagem cf2086094e422c9552b99d67f69ad6d0a1a346e15dcd2ad659e57b830ff777f1;
+esse digest não é o ID da imagem nem o SHA do tar. Recibos de missão25450 bytes,
+ZIP GitHub aa1861ba9c3ee44f7dc6e7a4b09099e6ce9fb2ff1ab0a04d53290c96332a1435,
+conferidos em output/objectives-integration-20261211/mission-selection-2c11d8c6a7.
+Focal inicial48744086301 expôs erro de fixture (identidade com campo extra); corrigido.
+48744333582 passou os28 testes e parou nos tipos por documentos fora do checkout;
+checkout corrigido no focal aprovado. Nenhuma dessas falhas foi tratada como aceite.
+
+Controle histórico48747319999 APROVADO na fonte8c050ae1fb: o teste específico falha
+com o erro exato de revisão na fonte anterior b96d4f0e73. Script GitHub-only aguarda
+o processo e restaura/confere o validador atual em finally; depois passam novamente
+os28 contratos, tipos Core/runtime.test e sintaxe do runner. O delta posterior à
+fonte2c11d8c6a7 é somente QA/CI, sem mudança de código da imagem. Rerun automático
+48747320000 cancelado em favor desse focal; não conta como outro aceite completo.
+
+Não houve medição nova de latência pública ou ganho temporal demonstrado. A meta15s3D,
+o loader Next final, a composição dos consumidores e a migração protegida continuam
+abertos. Sem integração/deploy ou mudança de projetos/progresso. Nenhum processo pesado
+foi executado no computador local.
