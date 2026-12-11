@@ -46,6 +46,7 @@ jobs:
           tests/db/guardianship-policy.test.ts tests/db/family-continuity.test.ts
           tests/db/guardian-session-carriers.test.ts tests/db/family-membership.test.ts
           tests/db/learner-removal-authority.test.ts tests/db/learner-removal-consensus.test.ts
+          tests/db/profile-merge-consensus.test.ts
       - name: BFF e borda da governança
         run: >-
           bun --no-env-file test packages/member-shell/tests/guardian-management-route.test.ts

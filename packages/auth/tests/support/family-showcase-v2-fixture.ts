@@ -88,11 +88,43 @@ export async function familyShowcaseAuthFixture(baseUrl: string) {
       tokens,
     }
   }
+  const guardian = async (
+    profileId: string,
+    userId: string,
+    permissions: (typeof profileGuardians.$inferInsert)['permissions'] = ['read_progress'],
+    role: 'principal' | 'companion' = 'companion',
+    at = new Date(),
+  ) => {
+    const proof = randomUUID(),
+      db = connection.db
+    await db.insert(guardianAuthorities).values({
+      id: proof,
+      profileId,
+      userId,
+      method: 'manual_review',
+      purpose: 'profile_guardianship',
+      state: 'confirmed',
+      policyVersion: 'fixture-fam05',
+      evidenceRef: randomUUID(),
+      verifiedBy: userId,
+      assessedAt: at,
+    })
+    await db.insert(profileGuardians).values({
+      profileId,
+      userId,
+      role,
+      state: 'active',
+      permissions,
+      authorityDecisionRef: proof,
+      activationBasis: 'verified_transfer',
+      startsAt: at,
+    })
+    return proof
+  }
   const guarded = async (viewerId: string) => {
     const creator = await account(),
       familyId = randomUUID(),
       id = randomUUID(),
-      proof = randomUUID(),
       at = new Date(),
       db = connection.db
     await db.insert(familyAccounts).values({
@@ -113,28 +145,7 @@ export async function familyShowcaseAuthFixture(baseUrl: string) {
       createdAt: at,
       updatedAt: at,
     })
-    await db.insert(guardianAuthorities).values({
-      id: proof,
-      profileId: id,
-      userId: viewerId,
-      method: 'manual_review',
-      purpose: 'profile_guardianship',
-      state: 'confirmed',
-      policyVersion: 'fixture-fam05',
-      evidenceRef: randomUUID(),
-      verifiedBy: viewerId,
-      assessedAt: at,
-    })
-    await db.insert(profileGuardians).values({
-      profileId: id,
-      userId: viewerId,
-      role: 'principal',
-      state: 'active',
-      permissions: ['read_progress'],
-      authorityDecisionRef: proof,
-      activationBasis: 'verified_transfer',
-      startsAt: at,
-    })
+    const proof = await guardian(id, viewerId, ['read_progress'], 'principal', at)
     await connection.sql`update auth.profiles set created_at='2026-01-01T00:00:00.654321Z' where id=${id}`
     return {
       creator,
@@ -154,6 +165,7 @@ export async function familyShowcaseAuthFixture(baseUrl: string) {
     account,
     session,
     guarded,
+    guardian,
     async close() {
       await connection.close()
       await admin.unsafe(`drop database "${name}"`)

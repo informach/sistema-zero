@@ -33,30 +33,10 @@ describe.skipIf(!url)('concordância dos responsáveis afetados pela exclusão',
 
   async function guardian(profileId: string) {
     const session = await fixture.session(),
-      proof = randomUUID(),
-      at = new Date()
-    await fixture.connection.db.insert(guardianAuthorities).values({
-      id: proof,
-      profileId,
-      userId: session.userId,
-      method: 'manual_review',
-      purpose: 'profile_guardianship',
-      state: 'confirmed',
-      policyVersion: 'fixture-fam05',
-      evidenceRef: randomUUID(),
-      verifiedBy: session.userId,
-      assessedAt: at,
-    })
-    await fixture.connection.db.insert(profileGuardians).values({
-      profileId,
-      userId: session.userId,
-      role: 'companion',
-      state: 'active',
-      permissions: ['read_progress', 'manage_consents'],
-      authorityDecisionRef: proof,
-      activationBasis: 'verified_transfer',
-      startsAt: at,
-    })
+      proof = await fixture.guardian(profileId, session.userId, [
+        'read_progress',
+        'manage_consents',
+      ])
     return { proof, actor: actor(session) }
   }
 
