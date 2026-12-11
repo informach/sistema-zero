@@ -15,6 +15,7 @@ import {
   getLesson,
   getMyCourse,
 } from '@/server/members'
+import { getPlatformPreferences } from '@/server/platform-preferences'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell-context'
 import { LessonPlayer } from './lesson-player-client'
@@ -45,11 +46,13 @@ export default async function LessonPage({
   if (course.viewMode === 'content_preview')
     return <LessonContentPreview skin="kids" course={course} lesson={lesson} />
   if (course.viewMode !== 'study') throw new Error('Resposta de curso inválida.')
-  const [avatar, profileRes, gam] = await Promise.all([
+  const [avatar, profileRes, gam, preferences] = await Promise.all([
     getAvatarReadonly(),
     shell.auth.getMyProfileReadonly(),
     getGamificationReadonly({ withRanking: true }).catch(() => null),
+    getPlatformPreferences(),
   ])
+  const band = learnerToolsForSession(gam?.status === 200 ? gam.body : null, session)?.band ?? null
 
   // Próxima aula para a comemoração; a navegação durante a aula é por seções.
   const flat: LessonOutlineView[] = course.modules.flatMap((m) => m.lessons)
@@ -96,9 +99,9 @@ export default async function LessonPage({
       moedas={
         gam?.status === 200 && !gam.body.coins?.unlimited ? (gam.body.coins?.balance ?? null) : null
       }
-      creatorBand={
-        learnerToolsForSession(gam?.status === 200 ? gam.body : null, session)?.band ?? null
-      }
+      creatorBand={band}
+      // O Inventor que respondeu "Já escrevi código" abre o Estúdio da aula na Ponte (prancha P2).
+      ponteAberta={band === 'inventor' && preferences?.priorCode === true}
       cenaViva={
         cenaVivaModeForBand(
           learnerToolsForSession(gam?.status === 200 ? gam.body : null, session)?.band,

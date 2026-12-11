@@ -84,6 +84,8 @@ import type {
 
 interface Props {
   creatorBand?: LessonPlayerContextValue['creatorBand']
+  /** O Inventor que já escreveu código: o Estúdio da aula abre na Ponte (prancha P2). */
+  ponteAberta?: boolean
   /** O saldo de moedas Zappy (a barra de cima do Explorador); `null` esconde. */
   moedas?: number | null
   course: CourseDetailView
@@ -141,6 +143,7 @@ function ResumedLessonPlayer({
   recordedSpeech = false,
   cenaViva,
   creatorBand,
+  ponteAberta = false,
   moedas = null,
 }: Props) {
   const router = useRouter()
@@ -331,6 +334,7 @@ function ResumedLessonPlayer({
       recordedSpeech,
       cenaViva,
       creatorBand,
+      ...(ponteAberta ? { ponteAberta } : {}),
       ...(visual ? { onProjectCheckResult: aoVerificar } : {}),
       ...(explorador || construtor ? { onPredictionResult: aoPrever } : {}),
       shareWalls: SHARE_WALLS,
@@ -382,6 +386,7 @@ function ResumedLessonPlayer({
       recordedSpeech,
       cenaViva,
       creatorBand,
+      ponteAberta,
       visual,
       explorador,
       construtor,

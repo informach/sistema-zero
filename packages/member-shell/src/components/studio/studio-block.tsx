@@ -69,6 +69,7 @@ import {
 import type { LessonDraftConflictOutcome, LessonDraftRemote } from '../../lib/lesson-draft-cloud'
 import { PendingLearningOperation } from '../../lib/pending-learning-operation'
 import { requestPersistentStorage } from '../../lib/persistent-storage'
+import { modoInicialDaAula } from '../../lib/studio-initial-mode'
 import {
   confirmStudioLessonContext,
   lessonContextScope,
@@ -1506,6 +1507,13 @@ function LessonStudioBlockView({
             allowBlocks={content.allowBlocks}
             allowCategories={content.allowCategories}
             allowedModes={cena.blocksOnly ? ['blocks'] : content.allowedModes}
+            // O Inventor que já escreveu código abre a parte na Ponte (prancha P2), quando ela deixa.
+            initialMode={modoInicialDaAula({
+              ponteAberta: player?.ponteAberta === true,
+              soBlocos: cena.blocksOnly,
+              pro: isProLesson,
+              allowedModes: content.allowedModes,
+            })}
             allowLevelReveal={content.allowLevelReveal}
             onChange={notifyProjectChange}
             pythonLevel={content.pythonLevel}

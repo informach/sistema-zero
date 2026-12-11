@@ -46,6 +46,11 @@ export interface LessonPlayerContextValue {
   creatorPreferencesReadOnly?: boolean
   creatorBand?: import('@sistemazero/core/age-bands').AgeBand | null
   /**
+   * O Inventor que respondeu "Já escrevi código" (proposta visual de 11/12/2026, prancha P2): o
+   * Estúdio da aula abre na Ponte quando a parte permite. Ausente = abre no modo salvo.
+   */
+  ponteAberta?: boolean
+  /**
    * Virada, lote V6: onde as criações do sujeito moram, pela leitura da aula
    * (`lessonDraftSource`). `canonical`: o seletor da galeria lista do armazenamento canônico.
    * Ausente = o de sempre (V1).
