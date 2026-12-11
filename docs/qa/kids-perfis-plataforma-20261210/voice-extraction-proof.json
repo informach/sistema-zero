@@ -30,11 +30,18 @@
     }
   },
   "legacyExports": "Same ESM bindings reexported; authoring scene functions remain in legacy module.",
-  "status": "Source equivalence, directed tests, Next graph and matched remeasure verified; complete CI and canonical deploy pending.",
+  "status": "Source equivalence, directed tests, Next graph, matched remeasure, full CI and canonical staging deploy verified.",
   "nextVerification": {
     "run": 48707867488,
     "result": "success",
     "graph": "voice-next-profile-proof.json",
     "matchedTiming": "voice-fixed-summary.json"
+  },
+  "finalQualification": {
+    "ciRun": 48707705613,
+    "ciAttempt": 2,
+    "canonicalRun": 48727966780,
+    "stagingSha": "eb1a1ed6a664a8305927136c0293db9033f7f898",
+    "scope": "Staging only; no new authenticated post-fix session claimed."
   }
 }

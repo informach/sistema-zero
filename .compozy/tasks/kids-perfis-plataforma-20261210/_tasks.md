@@ -8,7 +8,7 @@
 6. Realizador na autoria e restrições SQL (implementado; review independente sem novos achados; testes Core/Admin/Members, SQL e tipos aprovados)
 7. Mural/Clube únicos com filtro atual por faixa, participação mediada e portfólio vitalício (implementado, reviews006/007 resolvidos, SQL e testes dirigidos aprovados)
 8. Ranking existente em todas as faixas, controles dos pais e separação adulto/menor (implementado; review0083/3 resolvidos; SQL, UI e tipos aprovados)
-9. Navegador, SQL, desempenho, CI e full review (CI/deploy principal aprovados e aplicação conferida emF/I;26achados resolvidos/17rodadas; remedição de voz48707867488 aprovada. Lote permanece aberto até CI final48707705613, integração/publicaçãoPR346 e consolidação final. Sem impedimento de autenticação para concluir a correção pura.)
+9. Navegador, SQL, desempenho, CI e full review (concluído:27/27achados resolvidos/18rodadas; QA publicada F/I e matriz7faixas; identidade comercial preservada; remedição48707867488 e CI48707705613 aprovados; PR346 publicada emeb1a1ed6a664a8305927136c0293db9033f7f898, CI/deploy48727966780 aprovado. Relatório final com limites explícitos.)
 
 Revisões devem ser estritamente limitadas ao lote informado. Pendências dos lotes futuros são conhecidas e não representam conclusão falsa do lote em revisão. A implantação fica bloqueada até a revisão final e a qualificação integrada do lote9.
 
