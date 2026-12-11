@@ -75,6 +75,7 @@ export function InvestigatePanel(): JSX.Element {
       canPause: s.canPause,
       pauseLater: s.pauseLater,
       values: s.values,
+      topView: s.topView,
       starts: s.starts,
       stopped: s.stopped,
     })),
@@ -202,6 +203,9 @@ export function InvestigatePanel(): JSX.Element {
             {t('inv.step')}
           </button>
           {inventor ? <CameraLenta instance={ui} pausado /> : null}
+          {inventor && reading.topView !== null ? (
+            <VistaDeCima instance={ui} ligada={reading.topView} />
+          ) : null}
           {stopButton}
         </div>
       </article>
@@ -242,6 +246,9 @@ export function InvestigatePanel(): JSX.Element {
             </button>
           ) : null}
           {inventor && reading.canPause ? <CameraLenta instance={ui} pausado={false} /> : null}
+          {inventor && reading.topView !== null ? (
+            <VistaDeCima instance={ui} ligada={reading.topView} />
+          ) : null}
           {stopButton}
         </div>
       </article>
@@ -486,6 +493,23 @@ function CameraLenta({ instance, pausado }: { instance: object; pausado: boolean
       }}
     >
       {ligada ? INVENTOR_COPY.ondeEsta.lentaParar : INVENTOR_COPY.ondeEsta.lenta}
+    </button>
+  )
+}
+
+/**
+ * A vista de cima do Inventor nos motores 3D (prancha F5): a câmera sobe só no desenho, e o
+ * jogo, os controles e o "seguir" continuam iguais. O estado vem do próprio motor.
+ */
+function VistaDeCima({ instance, ligada }: { instance: object; ligada: boolean }): JSX.Element {
+  return (
+    <button
+      type="button"
+      aria-pressed={ligada}
+      className={`sz-pro-btn sz-pro-btn--sm${ligada ? ' sz-pro-btn--primary' : ''}`}
+      onClick={() => sendDevtoolsCommand(instance, ligada ? 'normal-view' : 'top-view')}
+    >
+      {INVENTOR_COPY.ondeEsta.vistaDeCima}
     </button>
   )
 }

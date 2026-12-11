@@ -49,6 +49,7 @@ export const INVENTOR_COPY = {
     mesa: 'A mesa começa no 0, no canto de trás à esquerda. Cada casa vale 1.',
     lenta: 'Câmera lenta',
     lentaParar: 'Parar a câmera lenta',
+    vistaDeCima: 'Vista de cima',
   },
   mural: {
     zappy: (n: number) => `blocos com apoio do Zappy (${n})`,

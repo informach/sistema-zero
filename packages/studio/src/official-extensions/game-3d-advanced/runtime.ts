@@ -3103,6 +3103,7 @@ const gameKit3DRuntimeAfterModelSource = `
     // As barras não têm relógio — só acompanham quem está vivo (a morte e o
     // reset as recolhem sozinhas via geração).
     stepBars();
+    /*__SZ_3D_INVESTIGAR_VISTA__*/
     try {
       renderFrame();
       // O render atualizou a cena: um clique ENTRE quadros mira o que está na tela.
@@ -4092,6 +4093,7 @@ const GAME_KIT_3D_INVESTIGATION: ThreeInvestigationEngine = {
   frameRenderer: 'renderer',
   renderer: 'renderer',
   scene: 'scene',
+  camera: 'camera',
 }
 
 /**

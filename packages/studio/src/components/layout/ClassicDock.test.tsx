@@ -778,6 +778,7 @@ describe('ClassicDock no Inventor', () => {
       paused: true,
       canPause: true,
       pauseLater: false,
+      topView: false,
       error: null,
       values: [
         { name: 'drone', text: 'x 5 · y 1 · z 2' },
@@ -795,6 +796,10 @@ describe('ClassicDock no Inventor', () => {
     expect(within(painel).getByText(/é a altura/)).toBeTruthy()
     expect(within(painel).getByText(/A mesa começa no 0/)).toBeTruthy()
     expect(painel.querySelectorAll('[data-mudou]').length).toBe(1)
+    // A vista de cima: o motor 3D diz que tem (topView não nulo), e o botão manda o comando.
+    fireEvent.click(within(painel).getByRole('button', { name: 'Vista de cima' }))
+    expect(enviados).toEqual(['top-view'])
+    enviados.length = 0
     fireEvent.click(within(painel).getByRole('button', { name: 'Câmera lenta' }))
     await new Promise((resolve) => setTimeout(resolve, 400))
     fireEvent.click(within(painel).getByRole('button', { name: 'Parar a câmera lenta' }))
