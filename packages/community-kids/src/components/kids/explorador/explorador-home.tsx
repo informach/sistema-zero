@@ -5,11 +5,13 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import type { HomeAction, HomeCreation, homeModel } from '@/lib/home-model'
 import type { MetaDoDia } from '@/lib/meta-do-dia'
+import type { TemaDoInventor } from '@/lib/temas-do-inventor'
 import type { LeagueMeView, MissionView } from '@/lib/types'
 import { brilho, casas, cenaComposta } from '../faisca/cena-art'
 import { FAISCA_COR, FaiscaBotao } from '../faisca/faisca-parts'
 import { FAISCA_FERRAMENTA } from '../home/faisca-home'
 import { HomeRetry } from '../home/home-retry'
+import { EscolhaDoTema } from '../inventor/escolha-do-tema'
 import { HipoteseEmAberto } from '../inventor/hipotese-em-aberto'
 import { MetaDoDiaCartao, PartesEmGrade } from '../inventor/inventor-inicio'
 import { OQueJaFez } from '../inventor/o-que-ja-fez'
@@ -64,6 +66,7 @@ export function ExploradorHome({
   viewerId,
   priorBlocks,
   priorCode,
+  projectTheme,
   faixa = 'explorador',
   pensaAvailable = false,
 }: {
@@ -82,6 +85,8 @@ export function ExploradorHome({
   priorBlocks: boolean | undefined
   /** O "Já escrevi código" da primeira vez do Inventor. */
   priorCode?: boolean | undefined
+  /** O tema do primeiro projeto do Inventor (prancha P2). */
+  projectTheme?: TemaDoInventor | undefined
   faixa?: 'explorador' | 'construtor' | 'inventor'
   /** O Pensa liberado para a criança (a terceira proposta da primeira vez do Construtor). */
   pensaAvailable?: boolean
@@ -166,7 +171,10 @@ export function ExploradorHome({
                 <PrimeiraVez primary={primary} pintaAvailable={pintaAvailable} />
               )}
               {viewerId && inventor ? (
-                <OQueJaFez viewerId={viewerId} priorBlocks={priorBlocks} priorCode={priorCode} />
+                <>
+                  <OQueJaFez viewerId={viewerId} priorBlocks={priorBlocks} priorCode={priorCode} />
+                  <EscolhaDoTema viewerId={viewerId} tema={projectTheme} />
+                </>
               ) : viewerId ? (
                 <JaMontouBlocos viewerId={viewerId} resposta={priorBlocks} faixa={faixa} />
               ) : null}

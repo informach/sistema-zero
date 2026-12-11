@@ -28,6 +28,11 @@ export const KidsPlatformPreferencesSchema = z.strictObject({
   helpExampleFirst: z.boolean().optional(),
   helpSpoken: z.boolean().optional(),
   helpPrivate: z.boolean().optional(),
+  /**
+   * O tema do primeiro projeto do Inventor (prancha P2): espaço, floresta, cidade ou fundo do mar.
+   * Só muda o nome e as partes do projeto sugerido; a trilha continua a mesma.
+   */
+  projectTheme: z.enum(['espaco', 'floresta', 'cidade', 'fundo-do-mar']).optional(),
   age25NoticeDismissed: z.boolean().optional(),
 })
 export type KidsPlatformPreferences = Readonly<z.infer<typeof KidsPlatformPreferencesSchema>>

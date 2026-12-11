@@ -174,6 +174,7 @@ export default async function HomePage() {
             viewerId={user?.id ?? null}
             priorBlocks={learning.preference?.priorBlocks}
             priorCode={learning.preference?.priorCode}
+            projectTheme={learning.preference?.projectTheme}
           />
         ) : band === 'faisca' ? (
           <FaiscaHome

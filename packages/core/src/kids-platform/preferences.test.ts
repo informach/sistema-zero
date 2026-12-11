@@ -40,8 +40,13 @@ describe('preferências independentes da plataforma', () => {
       helpExampleFirst: true,
       helpSpoken: false,
       helpPrivate: true,
+      projectTheme: 'fundo-do-mar' as const,
     }
     expect(KidsPlatformPreferencePatchSchema.parse({ platform })).toEqual({ platform })
+    expect(
+      KidsPlatformPreferencePatchSchema.safeParse({ platform: { version: 1, projectTheme: 'lua' } })
+        .success,
+    ).toBe(false)
     expect(
       KidsPlatformPreferencePatchSchema.safeParse({ platform: { version: 1, helpPrivate: 'sim' } })
         .success,
