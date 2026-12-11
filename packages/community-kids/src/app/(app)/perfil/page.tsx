@@ -12,7 +12,7 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { Suspense } from 'react'
 import { BadgeShowcase } from '@/components/kids/badge-showcase'
-import { NumeroGrande } from '@/components/kids/explorador/explorador-parts'
+import { ConstrutorTopo, NumeroGrande } from '@/components/kids/explorador/explorador-parts'
 import { FaiscaApoios } from '@/components/kids/faisca/faisca-apoios'
 import { FaiscaEspacoTopo } from '@/components/kids/faisca/faisca-espaco'
 import { FaiscaCabecalho } from '@/components/kids/faisca/faisca-parts'
@@ -65,8 +65,10 @@ export default async function ProfilePage() {
   const band = platform.presentationBand
   const copy = kidsPageCopy(band)
   const young = band === 'faisca' || band === 'explorador'
-  // O Explorador vê o percurso aberto, em números grandes (proposta visual de 11/12/2026, prancha P11).
-  const explorador = bandVisual(band) === 'explorador'
+  // O Explorador e o Construtor veem o percurso aberto, em números grandes (propostas visuais de
+  // 11/12/2026, pranchas P11).
+  const visual = bandVisual(band)
+  const explorador = visual === 'explorador' || visual === 'construtor'
   // A cor vem do MESMO espelho que o layout raiz leu: é o que pinta a tela no primeiro quadro.
   // O seletor confere com o servidor depois de montar (espelho de seis horas é POR APARELHO).
   const paletteEscolhida = paletteValueOf((await cookies()).get(PALETTE_COOKIE)?.value)
@@ -147,6 +149,8 @@ export default async function ProfilePage() {
             />
             <FaiscaEspacoTopo nome={profile.name} fotoDoAvatar={avatarPhotoUrl} trilhas={tracks} />
           </>
+        ) : visual === 'construtor' ? (
+          <ConstrutorTopo titulo="Meu espaço" frase={copy.space} />
         ) : explorador ? (
           <FaiscaCabecalho titulo="Meu espaço" fala={['Meu espaço', copy.space]} />
         ) : (

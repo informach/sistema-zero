@@ -90,7 +90,8 @@ export default async function RankingPage() {
         }
         canPublish={canPublish}
         bandLabel={bandLabel}
-        divisoes={bandVisual(band) === 'explorador'}
+        divisoes={bandVisual(band) === 'explorador' || bandVisual(band) === 'construtor'}
+        descida={bandVisual(band) === 'construtor'}
       />
     </>
   )

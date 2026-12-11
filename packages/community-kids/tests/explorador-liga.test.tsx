@@ -43,3 +43,37 @@ test('as outras faixas seguem sem a fila nem a linha', () => {
   expect(view.queryByRole('list', { name: 'As divisões da liga' }) === null).toBe(true)
   expect(view.queryByText(/Sobem para a Liga/) === null).toBe(true)
 })
+
+const prata: LeagueMeView = {
+  ...league,
+  tier: 'prata',
+  promotionCount: 2,
+  relegationCount: 2,
+  entries: [entry(1), entry(2), entry(3, true), entry(4), entry(5), entry(6)],
+}
+
+test('Construtor: a linha de quem desce antes do primeiro que desce, e o aviso com a descida', () => {
+  const view = render(<LeagueBoard league={prata} bandLabel="Construtor" divisoes descida />)
+  const linhas = [...(view.container.querySelectorAll('ol')[1]?.querySelectorAll('li') ?? [])]
+  expect(linhas.map((li) => li.textContent?.includes('Descem para a Liga Bronze'))).toEqual([
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+  ])
+  expect(view.getAllByLabelText('Desce')).toHaveLength(2)
+  expect(view.getByText(/Os 2 últimos descem para a Liga Bronze\./)).toBeTruthy()
+})
+
+test('Construtor no Bronze: ninguém desce, sem linha, sem seta e sem aviso de descida', () => {
+  const view = render(
+    <LeagueBoard league={{ ...prata, tier: 'bronze' }} bandLabel="Construtor" divisoes descida />,
+  )
+  expect(view.queryByText(/Descem para a Liga/) === null).toBe(true)
+  expect(view.queryAllByLabelText('Desce')).toHaveLength(0)
+  expect(view.queryByText(/últimos descem/) === null).toBe(true)
+})
