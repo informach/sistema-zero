@@ -53,6 +53,11 @@ import {
   partesFeitas,
 } from '@/components/kids/faisca/faisca-aula'
 import { useFocusMode } from '@/components/kids/focus-mode'
+import {
+  InventorAprendi,
+  InventorInvestigacao,
+  investigacaoDaAula,
+} from '@/components/kids/inventor/inventor-aula'
 import { KidsLessonBlocks } from '@/components/kids/kids-lesson-blocks'
 import { KidsLessonProgress } from '@/components/kids/kids-lesson-progress'
 import { LessonActionEvidence } from '@/components/kids/lesson-action-evidence'
@@ -62,6 +67,7 @@ import { KidsMascotAnimated, prefetchZappyAnimation } from '@/components/kids/ma
 import { apiSend } from '@/lib/api'
 import { bandVisual, jeitoDeProjeto, jeitoPequeno } from '@/lib/band-visual'
 import { cn } from '@/lib/cn'
+import { chaveDoDiario, lerDiario } from '@/lib/diario-de-testes'
 import { kidsLessonCompletionMessage } from '@/lib/lesson-completion-message'
 import { conclusaoRecusada } from '@/lib/lesson-copy'
 import type { PosicaoNaAula } from '@/lib/lesson-progress'
@@ -219,6 +225,9 @@ function ResumedLessonPlayer({
   // O Construtor (prancha P5 a P7 da proposta dele): o plano em A fazer/Fazendo/Feito, a previsão
   // antes de rodar, a lista de casos depois de cada verificação e o "o que aprendi" no fim.
   const construtor = jeitoDeProjeto(visual)
+  // O Inventor (pranchas P5 a P7 da proposta dele): a investigação em quatro passos no lugar do
+  // plano e da previsão, a faixa que fala da hipótese e o fim com os testes do diário.
+  const inventor = visual === 'inventor'
   const [previsoes, setPrevisoes] = useState<Record<string, boolean>>({})
   // Vale a primeira resposta de cada pergunta (a previsão), não a que vem depois de ver o teste.
   const aoPrever = useCallback(
@@ -470,7 +479,17 @@ function ResumedLessonPlayer({
           </div>
 
           {explorador ? <ExploradorPlano passos={planoAtual} /> : null}
-          {construtor ? (
+          {inventor ? (
+            <InventorInvestigacao
+              viewerId={viewerId}
+              lessonId={lesson.id}
+              lessonTitle={lesson.title}
+              lessonHref={`${courseHref}/aulas/${encodeURIComponent(lesson.id)}`}
+              parte={parteAtual ? { id: parteAtual.id, title: parteAtual.title } : null}
+              verificacao={ultimaVerificacao}
+              voz={voiceInput}
+            />
+          ) : construtor ? (
             <>
               <ConstrutorPlano passos={planoAtual} />
               {planoAtual.length ? (
@@ -545,6 +564,7 @@ function ResumedLessonPlayer({
           key={`${resposta.passed}:${resposta.objectives.map((o) => `${o.label}${o.passed}`).join('|')}`}
           resposta={resposta}
           onFechar={() => setResposta(null)}
+          inventor={inventor}
         />
       ) : null}
       {jeitoPequeno(visual) && resposta && !celebration ? (
@@ -559,8 +579,16 @@ function ResumedLessonPlayer({
           ganhos={celebration.gamification}
           casos={construtor && ultimaCumprida ? casosQueBatem(ultimaCumprida) : null}
           sequencia={construtor && !streakHidden}
+          investigacao={inventor ? investigacaoDaAulaNoAparelho(viewerId, lesson.id) : null}
           conte={
-            construtor ? (
+            inventor ? (
+              <InventorAprendi
+                viewerId={viewerId}
+                lessonId={lesson.id}
+                contexto={lesson.title}
+                voz={voiceInput}
+              />
+            ) : construtor ? (
               <ConstrutorAprendi
                 chave={viewerId ? `sz:aprendi:${viewerId}:${lesson.id}` : null}
                 viewerId={viewerId}
@@ -616,4 +644,13 @@ function ResumedLessonPlayer({
       ) : null}
     </LessonPlayerProvider>
   )
+}
+
+/** Os testes da aula no diário deste aparelho (as placas do fim do Inventor). */
+function investigacaoDaAulaNoAparelho(viewerId: string | null, lessonId: string) {
+  try {
+    return investigacaoDaAula(lerDiario(window.localStorage, chaveDoDiario(viewerId)), lessonId)
+  } catch {
+    return null
+  }
 }
