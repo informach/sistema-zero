@@ -469,6 +469,8 @@ export function PreviewIframe(): JSX.Element {
     if (execution.editingAccess === 'observer') return
     // Rodar roda: o próximo documento não abre parado, mesmo logo depois de arrumar o palco.
     cenaHoldRef.current = false
+    // E conta como um teste no "Uma mudança, um teste" do Explorador.
+    ui.setState((state) => ({ cenaRodadas: state.cenaRodadas + 1 }))
     void preparation.run(() => {
       processStorageNow()
       markCurrentProjectStarted()
@@ -1511,6 +1513,7 @@ export function PreviewIframe(): JSX.Element {
         if (stage.request.acao === 'rodar') {
           // O Rodar do palco: daqui em diante as edições voltam a rodar sozinhas.
           cenaHoldRef.current = false
+          ui.setState((state) => ({ cenaRodadas: state.cenaRodadas + 1 }))
           return
         }
         if (stage.request.acao === 'trazer') {
