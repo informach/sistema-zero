@@ -86,6 +86,33 @@ export default async function TrilhaPage({ params }: { params: Promise<{ id: str
               : 'Sua trilha'
           }
         />
+        {track.goals.length > 0 ? (
+          // "Nesta trilha você vai", no jeito da faixa: o que a criança aprende, com o check.
+          <section
+            aria-labelledby="trilha-objetivos"
+            className="fx-carta-plana flex flex-col gap-3 p-5 md:p-6"
+          >
+            <h2
+              id="trilha-objetivos"
+              className={visual === 'faisca' ? 'sz-display text-3xl' : 'sz-display text-2xl'}
+            >
+              Nesta trilha você vai
+            </h2>
+            <ul className="m-0 grid list-none gap-2.5 p-0 md:grid-cols-2">
+              {track.goals.map((goal) => (
+                <li key={goal} className="flex items-start gap-3 font-bold text-lg">
+                  <span
+                    aria-hidden
+                    className="grid size-8 shrink-0 place-items-center rounded-full bg-[#2fbf71] text-white"
+                  >
+                    <Check className="size-5" strokeWidth={3} />
+                  </span>
+                  <span>{goal}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
         {challengeCount > 0 ? (
           <Link
             href={`/trilhas/desafio?trilha=${challenges[0]?.trackId ?? ''}`}
