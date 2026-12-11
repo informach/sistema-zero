@@ -2089,3 +2089,42 @@ Dados/resumo em `output/host-methods-2a80/`. Sem processos pesados locais.
 Ainda não é medição de latência nem aprovação pedagógica. Identidades de acessos/
 métodos, conceitos, leitores/migração, SDKs/abas aceitos e latência integral
 permanecem pendentes. Sem integração de saída ou deploy deste motor parcial.
+
+### Identidades de acesso por escopo — 11/12
+
+Fonte executável `da50315746`, perfil `8dd5147e19`, QA final `d51e93cb3a`. Uma análise
+Core compartilhada atende chamada, acesso, binding e lookup de módulo exato. Os
+leitores de identidades conferem contexto de revisão/SDK; caminhos opacos não
+herdam identidade do prefixo. O host sela seletores de acesso/binding em resposta
+declarativa, separada de probes e resultados de objetivo.
+
+Native 48841402040 APROVADO nos três jobs: 68 projetos/85 arquivos CPython 3.14.2
+compilados sem execução, 38 candidatos esperados, 24 inconclusivos e seis recusas
+técnicas. Pares local/global com nomes diferentes e aliases `fd`/`forward` mapeiam;
+duas funções preservam seus receptores mesmo com objetos reordenados. O controle
+de função única foi corrigido apenas na QA: alvo de probe não significa aprovação.
+Não houve alteração do motor para forçar essa contraprova.
+
+JSON dos projetos: 197036 bytes, SHA256
+`eb41e29bf26a4ad62e4865021a33c87e8c463e7dc25c1cbdc623b3113836b525`.
+ZIP nativo: 119057 bytes, digest GitHub
+`8de5c685a20c600a0499dbec2976b165eabae602199a3a1679353cf7ba425890`.
+Inventário SDK dos fixtures explícito; não é nova execução em SDK/imagem reais.
+
+Focal 48839411234 APROVADO: 234 contratos, sete CPython de classes SDK, dois ciclos
+RPC/SQLite e tipos Core/Members/runtime+runtime.test. Cinco novos contratos
+(dois Core, três host), incluindo contexto, adulteração e espera. Referências
+protegidas 48839411270 APROVADAS nos três jobs.
+
+Matriz 48840700999 APROVADA nos nove jobs: 1273 funcionais/29 grupos, cinco
+PostgreSQL, três inventário, dez externos de observador/navegador/ciclo e tipos
+dos cinco pacotes+runtime.test. Inventário: 157 manifestos/1995 objetivos. A fonte
+da matriz é `8dd5147e19`; somente fixtures/asserts de QA mudaram depois, cobertas
+pelo native final e seus tipos. Perfil
+`139c12d6527fb23b54d62c0a6a08a4e3474ba4414fc8410ce695645a504cc529`
+gerado/conferido no GitHub 48839411262 e importado; sete bundles gerados idênticos.
+Dados/resumo em `output/access-d51e/`. Sem processos pesados locais.
+
+Ainda não há medição da latência integral nem ativação dos novos callbacks no
+grader/leitores. Composição, conceitos, SDKs/abas aceitos, migração e desempenho
+integral continuam pendentes. Sem integração de saída ou deploy neste lote.

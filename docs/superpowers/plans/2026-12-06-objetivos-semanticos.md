@@ -15,13 +15,13 @@ com limites explícitos de análise e indisponibilidade distinguível de erro do
 **Tecnologias:** Core TypeScript puro, IR/Blockly e AST JavaScript/Python, Members, Admin,
 studio-runtime e execução isolada; QA e medições no GitHub/serviços remotos.
 
-## Estado atual — 11/12, candidatos privados vinculados ao SDK; composição/conceitos/destinos pendentes
+## Estado atual — 11/12, identidades de acesso por escopo qualificadas; composição/conceitos/destinos pendentes
 
 **Ainda não integrar nem promover o motor completo.** A branch de implementação continua
 `feat/objectives-complete-20261206`, no worktree `D:/sz-jornada-hotfix-20261206`. A correção de
 acesso da Jornada já está nas stagings; estes lotes semânticos continuam isolados.
 
-**Em revisão — identidades de acessos/métodos por escopo:** a análise Core única
+**Incremento qualificado — identidades de acessos/métodos por escopo:** a análise Core única
 passa a atender chamadas, acessos e bindings. Preserva o último lookup real de
 dicionário de módulo e recusa herdar uma identidade de prefixos opacos do SDK.
 Os leitores de identidades compõem método canônico/import aliases com contexto
@@ -29,10 +29,13 @@ de revisão/SDK; o comparador de papéis pode receber identidade local explícit
 conservando o vínculo léxico do receptor. O host prepara e sela seletores de acesso/
 binding em outra resposta declarativa, sem probes ou resultado de objetivo.
 Preparados 68 projetos nativos, pares local/global com nomes e aliases diferentes,
-contraprova de receptor trocado e testes de contexto, adulteração e espera. Ainda
-sem resultado remoto deste lote; callbacks dos leitores/conceitos não ativados.
+contraprova com funções/receptores reordenados e testes de contexto, adulteração e
+espera. Native 48841402040 APROVADO nos três jobs. Focal 48839411234 APROVADO:
+234 contratos, sete casos nativos de classes SDK, dois ciclos RPC/SQLite e tipos.
+Matriz 48840700999 APROVADA nos nove jobs: 1273 funcionais e tipos dos cinco pacotes.
+Os callbacks ainda não foram ligados ao fluxo de composição dos leitores/conceitos.
 
-**Incremento qualificado — candidatos privados vinculados ao SDK original:** o coordenador do
+**Base anterior — candidatos privados vinculados ao SDK original:** o coordenador do
 host prepara a projeção declarativa, descobre os imports no mesmo fluxo de curadoria
 e sela candidatos com o contexto/captura SDK. A saída tem tag explícita e não pode
 conter lookups, probes ou papéis de execução. Não substitui o cache dos probes.
@@ -3920,3 +3923,65 @@ preparar os conceitos no grader canônico, qualificar execução no programa ori
 e retirar a recusa privada de estrutura apenas quando completa. Continuam
 pendentes leitores/migração, compatibilidade, latência integral, reconciliação do
 staging e corte público único. Sem integração de saída deste motor parcial.
+
+#### Identidades de acessos e métodos por escopo — 11/12
+
+Fonte executável `da50315746`, perfil importado em `8dd5147e19`, ajuste somente de
+QA em `d51e93cb3a`. `prepareStudioPythonObjectAnalysis` compartilha a mesma análise
+entre chamadas, acessos e bindings; o helper anterior de chamadas apenas delega
+ao mesmo motor. Métodos SDK usam dono/canônico e sítio AST declarado, sem afirmar
+instância viva. Leituras de módulo conservam apenas o último lookup real; um valor
+opaco do SDK perde a identidade do prefixo ao descer para outro atributo.
+
+Os leitores Core de identidades de acesso/import podem consumir a análise privada,
+conferindo revisão e SDK contra o namespace. Um acesso inconclusivo explícito não
+consulta um nome global como alternativa. O comparador de papéis recebe identidades
+locais canônicas por callback explícito e mantém o binding léxico do receptor nos
+tokens. Sem esse callback, conserva apenas a identidade estrutural local anterior,
+sem presumir SDK pelo nome. Falhas técnicas do callback não são ignoradas.
+
+O host oferece `resolveObjectIdentities` para IDs nativos de acesso/binding. A
+resposta é selada sob as mesmas fontes/capturas e a tag declarativa; o leitor exige
+um único payload de candidatos e proíbe misturá-lo com probes/papéis executáveis.
+Retorna candidatos de método e, quando existente, lookup de dicionário separado.
+SDK expandido, adulteração ou IDs inexistentes não liberam evidência válida.
+
+Native [48841402040](https://github.com/informach/sistema-zero/actions/runs/48841402040)
+APROVADO nos três jobs: 68 projetos/85 arquivos compilados sem execução, com
+38 candidatos esperados, 24 inconclusivos e seis recusas técnicas. Além dos casos
+anteriores, os pares local/global renomeiam função/receptor e trocam `forward` por
+`fd`; ambos mapeiam o papel correto. Duas funções com objetos reordenados mantêm
+dependências distintas e selecionam `correta`, sem usar o nome ou a posição para
+escolher. O acesso opaco `math.sqrt.extra` não herda identidade de `math.sqrt`.
+
+O primeiro controle de receptor tinha uma única função e esperava exceção. A regra
+existente permite a única função compatível como alvo de probe mesmo com algoritmo
+diferente: isso não é aprovação. A contraprova passou a usar duas funções e objetos
+em ordem invertida, comprovando a relação de dependências. Somente QA foi alterada
+em `d51e93cb3a`; não foi necessário alterar essa regra do motor para fazer o teste
+passar. Permanecem obrigatórias execução/observações antes de um resultado de aula.
+
+Focal [48839411234](https://github.com/informach/sistema-zero/actions/runs/48839411234)
+APROVADO nos cinco jobs: 234 contratos, sete CPython de classes SDK, dois ciclos
+RPC/SQLite e tipos Core/Members/runtime+runtime.test. Os cinco testes novos cobrem
+contextos de revisão/SDK, recusa de alternativa por nome, candidatos de acesso/
+binding selados, seletores inexistentes, adulteração e espera. Transporte do host
+controlado; inventário SDK dos projetos nativos explícito. Não são nova prova em
+imagem/SDK real. Referências protegidas 48839411270 APROVADAS nos três jobs.
+
+Matriz [48840700999](https://github.com/informach/sistema-zero/actions/runs/48840700999)
+APROVADA nos nove jobs, fonte `8dd5147e19`: 1273 funcionais/29 grupos, cinco
+PostgreSQL, três inventário, dez externos de observador/navegador/ciclo e tipos dos
+cinco pacotes+runtime.test. Inventário: 157 manifestos/1995 objetivos. O ajuste de QA
+posterior não alterou código executável; native final cobre esse ajuste e seus tipos.
+Perfil `139c12d6527fb23b54d62c0a6a08a4e3474ba4414fc8410ce695645a504cc529`
+gerado/conferido remotamente 48839411262 e importado; sete bundles gerados idênticos.
+Resumo em `output/access-d51e/qualification-summary.json`. Nenhum processo pesado
+local, ativação pública, integração de saída ou deploy deste motor parcial.
+
+**Próximo corte:** fornecer essas identidades/capturas aos callbacks da composição
+privada de papéis/objetivos, conservar o namespace dos probes e a invalidação por
+recaptura, e compor conceitos no grader canônico. Depois qualificar programa/SDK
+originais e leitores/migração, medir latência integral, conferir compatibilidade e
+reconciliar staging antes do corte público único. A recusa privada de estrutura
+permanece enquanto essa composição estiver incompleta.
