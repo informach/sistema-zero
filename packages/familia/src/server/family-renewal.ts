@@ -63,7 +63,8 @@ export function createFamilyRenewalRoutes(deps: FamilyRenewalRoutesDeps) {
           maxBodyBytes: 2048,
           matches: (input, receipt) =>
             input.familyId === receipt.familyId &&
-            sameFamilyRenewalTarget(input.target, receipt.target),
+            sameFamilyRenewalTarget(input.target, receipt.target) &&
+            (input.reminderDays ?? null) === (receipt.reminderDays ?? null),
         },
       ),
     },

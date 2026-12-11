@@ -135,6 +135,8 @@ function FamilyRenewalContracts({
     command: FamilyRenewalCancelRequest
   } | null>(null)
   const [notice, setNotice] = useState('')
+  const [reminders, setReminders] = useState<Record<string, 30 | 60 | undefined>>({})
+  const reminderSelectId = useId()
   // A resposta pode se perder. Fechar e reabrir o diálogo conserva o mesmo pedido.
   const commands = useRef(new Map<string, FamilyRenewalCancelRequest>())
   function open(contract: RenewalContract) {
@@ -144,8 +146,8 @@ function FamilyRenewalContracts({
       familyId,
       target: contract.target,
       confirmed: true,
+      ...(reminders[key] ? { reminderDays: reminders[key] } : {}),
     }
-    commands.current.set(key, command)
     setConfirming({ contract, command })
   }
   function received(receipt: FamilyRenewalReceipt) {
@@ -195,6 +197,34 @@ function FamilyRenewalContracts({
               {contract.status === 'needs_review' ? (
                 <p>Procure o Atendimento para conferir este pedido.</p>
               ) : null}
+              {contract.pauseAvailable &&
+              (contract.status === 'renewing' || contract.status === 'pending') ? (
+                <div className="flex flex-col gap-2">
+                  <label htmlFor={`${reminderSelectId}-${renewalKey(contract)}`}>
+                    Ao interromper a renovação
+                  </label>
+                  <select
+                    id={`${reminderSelectId}-${renewalKey(contract)}`}
+                    className="w-full min-w-0 rounded-lg border border-border bg-background p-3 text-foreground"
+                    value={reminders[renewalKey(contract)] ?? ''}
+                    disabled={
+                      page.loading || page.error || commands.current.has(renewalKey(contract))
+                    }
+                    onChange={(event) => {
+                      const value = event.target.value
+                      setReminders((previous) => ({
+                        ...previous,
+                        [renewalKey(contract)]:
+                          value === '30' ? 30 : value === '60' ? 60 : undefined,
+                      }))
+                    }}
+                  >
+                    <option value="">Sem lembrete de retorno</option>
+                    <option value="30">Lembrar o titular em 30 dias</option>
+                    <option value="60">Lembrar o titular em 60 dias</option>
+                  </select>
+                </div>
+              ) : null}
             </div>
             {contract.status === 'renewing' || contract.status === 'pending' ? (
               <Button
@@ -231,6 +261,9 @@ function FamilyRenewalContracts({
           onSessionEnd={onSessionEnd}
           onClose={() => setConfirming(null)}
           onReceipt={received}
+          onAttempt={() =>
+            commands.current.set(renewalKey(confirming.contract), confirming.command)
+          }
         />
       ) : null}
     </div>

@@ -6,8 +6,10 @@ import {
 } from '@sistemazero/core/commerce/family-renewal'
 import { Elysia } from 'elysia'
 import type { CancelSubscriptionService } from '../../../application/cancel-subscription/cancel-subscription.service'
+import type { PauseSubscriptionService } from '../../../application/subscription-pause/pause-subscription.service'
 import type { FamilyRenewalFactsReader } from '../../../domain/ports/family-renewal-facts.port'
 import { ValidationError } from '../../../domain/shared/errors'
+import { FamilyRenewalManagementUnavailableError } from '../../../domain/subscription/family-renewal'
 import type { RateLimiter } from '../../../infrastructure/security/rate-limiter'
 import { type AuthDeps, authenticateConsumer } from '../auth'
 import {
@@ -26,6 +28,7 @@ export function familyRenewalRoutes(deps: {
   rateLimiter: RateLimiter
   reader?: FamilyRenewalFactsReader
   cancel: Pick<CancelSubscriptionService, 'executeForFamily'>
+  pause?: Pick<PauseSubscriptionService, 'executeForFamily'>
 }) {
   return new Elysia({ name: 'family-renewal-contract' })
     .onRequest(({ request, set }) => {
@@ -62,6 +65,10 @@ export function familyRenewalRoutes(deps: {
     .post(FAMILY_RENEWAL_CANCEL_PATH, ({ body, renewalConsumerId }) => {
       const command = FamilyRenewalExecutionSchema.safeParse(body)
       if (!command.success) throw new ValidationError('Pedido de cancelamento inválido.')
+      if (command.data.reminderDays) {
+        if (!deps.pause) throw new FamilyRenewalManagementUnavailableError()
+        return deps.pause.executeForFamily(renewalConsumerId, command.data)
+      }
       return deps.cancel.executeForFamily(renewalConsumerId, command.data)
     })
 }

@@ -413,6 +413,7 @@ export function createServer(deps: HttpDeps) {
         rateLimiter: deps.rateLimiter,
         ...(deps.familyRenewalFacts ? { reader: deps.familyRenewalFacts } : {}),
         cancel: deps.cancelSubscription,
+        ...(deps.pauseSubscription ? { pause: deps.pauseSubscription } : {}),
       }),
     )
     .use(

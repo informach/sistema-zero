@@ -14,7 +14,9 @@ import type { FamilyRenewalDeps, FamilyRenewalPayments } from './renewal'
 const unavailable = () =>
   new OrderDependencyUnavailableError('payments', 'Não foi possível conferir a renovação familiar.')
 const Refusal = z.object({
-  error: z.object({ code: z.enum(['SUBSCRIPTION_NOT_FOUND', 'VALIDATION_ERROR']) }),
+  error: z.object({
+    code: z.enum(['SUBSCRIPTION_NOT_FOUND', 'VALIDATION_ERROR', 'SUBSCRIPTION_PAUSE_UNAVAILABLE']),
+  }),
 })
 
 export function gatewayFamilyRenewalPayments(
@@ -74,7 +76,8 @@ export function gatewayFamilyRenewalPayments(
       if (
         refused.success &&
         ((result.status === 404 && refused.data.error.code === 'SUBSCRIPTION_NOT_FOUND') ||
-          (result.status === 400 && refused.data.error.code === 'VALIDATION_ERROR'))
+          (result.status === 400 && refused.data.error.code === 'VALIDATION_ERROR') ||
+          (result.status === 409 && refused.data.error.code === 'SUBSCRIPTION_PAUSE_UNAVAILABLE'))
       )
         return 'needs_review'
       // Route/rolling-deploy errors and unknown outcomes cannot prove a contract refusal.

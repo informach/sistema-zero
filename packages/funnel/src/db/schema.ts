@@ -1106,6 +1106,7 @@ export const familyRenewalRequests = funil.table(
       .references(() => orderCharges.id, { onDelete: 'restrict' }),
     subscriptionId: uuid('subscription_id').notNull(),
     recipientAccountIds: uuid('recipient_account_ids').array().notNull(),
+    reminderDays: integer('reminder_days').$type<30 | 60>(),
     notifiedAccountIds: uuid('notified_account_ids').array().notNull().default(sql`'{}'::uuid[]`),
     state: text('state').$type<'requested' | 'canceled' | 'needs_review'>().notNull(),
     requestedAt: timestamp('requested_at', { withTimezone: true }).notNull(),
@@ -1135,6 +1136,7 @@ export const familyRenewalRequests = funil.table(
       sql`cardinality(${t.recipientAccountIds}) between 1 and 2 and array_position(${t.recipientAccountIds},null) is null and ${t.actorId}=any(${t.recipientAccountIds}) and (cardinality(${t.recipientAccountIds})=1 or ${t.recipientAccountIds}[1]<>${t.recipientAccountIds}[2]) and ${t.notifiedAccountIds}<@${t.recipientAccountIds}`,
     ),
     check('family_renewal_requests_attempts_ck', sql`${t.attempts}>=0`),
+    check('family_renewal_requests_reminder_ck', sql`${t.reminderDays} in (30,60)`),
     check(
       'family_renewal_requests_notified_ck',
       sql`cardinality(${t.notifiedAccountIds})<=2 and array_position(${t.notifiedAccountIds},null) is null and (cardinality(${t.notifiedAccountIds})<>2 or ${t.notifiedAccountIds}[1]<>${t.notifiedAccountIds}[2])`,

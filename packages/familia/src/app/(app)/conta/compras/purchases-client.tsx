@@ -216,7 +216,15 @@ export function SubscriptionsSection() {
                   contratação.
                 </p>
               ) : null}
-              {sub.status === 'ACTIVE' && !sub.cancelRequestedAt && sub.pause?.available ? (
+              {sub.renewalManagement === 'family' ? (
+                <a href="#renovacao-titulo" className="sz-btn-outline sz-btn-sm">
+                  Gerenciar renovação e pausa do pacote
+                </a>
+              ) : null}
+              {sub.renewalManagement !== 'family' &&
+              sub.status === 'ACTIVE' &&
+              !sub.cancelRequestedAt &&
+              sub.pause?.available ? (
                 <button
                   type="button"
                   className="sz-btn-outline sz-btn-sm"
@@ -228,7 +236,9 @@ export function SubscriptionsSection() {
                   Pausar
                 </button>
               ) : null}
-              {sub.status === 'ACTIVE' && !sub.cancelRequestedAt ? (
+              {sub.renewalManagement !== 'family' &&
+              sub.status === 'ACTIVE' &&
+              !sub.cancelRequestedAt ? (
                 <button
                   type="button"
                   className="sz-btn-outline sz-btn-sm"

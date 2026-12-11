@@ -96,3 +96,17 @@ em b5e659f13b sem cast. Tela conectada em implementação: famílias e contratos
 permissão/sessão atuais, confirmação explícita, reautenticação sem reenvio automático e
 operação preservada na resposta perdida. Prova de navegador e tipos completos no runner
 ainda necessários. Incorporados F48 e o isolamento das fontes APT da árvore geral.
+
+Checkpoint c3ed2d7ee3/48767031691:todos os jobs aprovados, inclusive sete tipos completos
+e a prova Chromium com componentes/CSS/fontes reais. A primeira prova c3bb82/48766478396
+parou no seletor: seu nome acessível incluía as opções. O campo passou a usar rótulo explícito
+separado; o teste conservou a busca pelo nome exato. Cinco larguras320–1440px, step-up sem
+autoenvio, repetição da mesma operação, resposta atrasada de outra família e troca de sessão
+passaram. Recibos/figuras no artefato renovacao-familiar-c3ed2d7ee3247c7cdbf18eccef01681acab3ce38.
+
+Em qualificação adicional:pausa30/60 na intenção compartilhada, com0045 gerada oficialmente
+e não aplicada. Lembrete preserva o destinatário titular do mecanismo já existente; o pedido
+e o cancelamento avisam os dois adultos financeiros. As rotas antigas não podem mais cancelar
+o contrato familiar diretamente. Regressão retirada/restaurada:RED1/1; GREEN28/125 em4 arquivos.
+Ainda concluir:remover implementação e telas antigas de pausa que se tornaram inacessíveis,
+ampliar casos HTTP/SQL/worker da pausa e qualificar o conjunto. Não publicar o lote parcial.

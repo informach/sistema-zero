@@ -1,6 +1,17 @@
+import {
+  type FamilyRenewalExecution,
+  type FamilyRenewalExecutionResult,
+  FamilyRenewalExecutionSchema,
+} from '@sistemazero/core/commerce/family-renewal'
 import { familyPauseReminderAt, isFamilyPauseReminderDays } from '@sistemazero/core/family-commerce'
 import type { SubscriptionMyReadRepository } from '../../domain/ports/subscription-my-read.port'
+import type { SubscriptionRepository } from '../../domain/ports/subscription-repository.port'
 import { ValidationError } from '../../domain/shared/errors'
+import {
+  FamilyRenewalManagementUnavailableError,
+  matchesFamilyRenewalContract,
+} from '../../domain/subscription/family-renewal'
+import type { SubscriptionAggregate } from '../../domain/subscription/subscription.aggregate'
 import { SubscriptionNotFoundError } from '../../domain/subscription/subscription.errors'
 import type { SubscriptionBillingRepository } from '../../domain/subscription/subscription-billing'
 import {
@@ -35,7 +46,37 @@ export class PauseSubscriptionService {
     private readonly billing: Pick<SubscriptionBillingRepository, 'readForSubscriptions'>,
     private readonly logger: Logger,
     private readonly clock: () => Date = () => new Date(),
+    private readonly family?: {
+      subscriptions: Pick<SubscriptionRepository, 'findById'>
+      cancellation: Pick<CancelSubscriptionService, 'executeForFamily'>
+    },
   ) {}
+
+  /** A intenção compartilhada já contém a confirmação e os destinatários dos avisos. */
+  async executeForFamily(
+    consumerId: string,
+    raw: FamilyRenewalExecution,
+  ): Promise<FamilyRenewalExecutionResult> {
+    const command = FamilyRenewalExecutionSchema.parse(raw)
+    if (!this.family) throw new FamilyRenewalManagementUnavailableError()
+    if (!command.reminderDays) throw new ValidationError('Escolha o lembrete em 30 ou 60 dias.')
+    const scoped = await this.family.subscriptions.findById(command.target.subscriptionId)
+    if (
+      !scoped ||
+      !matchesFamilyRenewalContract(scoped, consumerId, command.familyId, command.target)
+    )
+      throw new SubscriptionNotFoundError(command.target.subscriptionId)
+    if (!acceptsPauseReminder(scoped)) throw new SubscriptionPauseUnavailableError()
+    let result: FamilyRenewalExecutionResult | null = null
+    try {
+      result = await this.family.cancellation.executeForFamily(consumerId, command)
+    } catch (error) {
+      if (!(error instanceof SubscriptionCancellationPendingError)) throw error
+    }
+    await this.schedule(scoped, command.actorId, command.reminderDays)
+    if (!result) throw new SubscriptionCancellationPendingError()
+    return result
+  }
 
   async executeForEmail(
     email: string,
@@ -58,22 +99,7 @@ export class PauseSubscriptionService {
       pending = true
     }
 
-    const now = this.clock()
-    const paidEndsAt =
-      (await this.billing.readForSubscriptions([scoped.id], now)).get(scoped.id)?.paidPeriod
-        ?.endsAt ?? null
-    const remindAt = new Date(
-      familyPauseReminderAt({ paidEndsAt, requestedAt: now.toISOString(), days }),
-    )
-    const reminder = await this.reminders.request({
-      subscriptionId: scoped.id,
-      consumerId: scoped.consumerId,
-      actorId,
-      days,
-      pausedFrom: new Date(remindAt.getTime() - days * DAY_MS),
-      remindAt,
-      now,
-    })
+    const reminder = await this.schedule(scoped, actorId, days)
     this.logger.info('subscription.pause.requested', {
       subscriptionId: scoped.id,
       consumerId: scoped.consumerId,
@@ -88,5 +114,24 @@ export class PauseSubscriptionService {
       subscription: { ...subscription, pause: { available: false, reminder: view } },
       reminder: view,
     }
+  }
+
+  private async schedule(scoped: SubscriptionAggregate, actorId: string, days: 30 | 60) {
+    const now = this.clock()
+    const paidEndsAt =
+      (await this.billing.readForSubscriptions([scoped.id], now)).get(scoped.id)?.paidPeriod
+        ?.endsAt ?? null
+    const remindAt = new Date(
+      familyPauseReminderAt({ paidEndsAt, requestedAt: now.toISOString(), days }),
+    )
+    return this.reminders.request({
+      subscriptionId: scoped.id,
+      consumerId: scoped.consumerId,
+      actorId,
+      days,
+      pausedFrom: new Date(remindAt.getTime() - days * DAY_MS),
+      remindAt,
+      now,
+    })
   }
 }

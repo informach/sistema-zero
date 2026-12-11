@@ -8,13 +8,17 @@ import type { SubscriptionMyReadRepository } from '../../domain/ports/subscripti
 import type { SubscriptionRepository } from '../../domain/ports/subscription-repository.port'
 import { DomainError, ValidationError } from '../../domain/shared/errors'
 import type { CancellationContext } from '../../domain/subscription/cancellation-record'
-import { matchesFamilyRenewalContract } from '../../domain/subscription/family-renewal'
+import {
+  FamilyRenewalManagementRequiredError,
+  matchesFamilyRenewalContract,
+} from '../../domain/subscription/family-renewal'
 import type { SubscriptionAggregate } from '../../domain/subscription/subscription.aggregate'
 import { SubscriptionNotFoundError } from '../../domain/subscription/subscription.errors'
 import {
   createSubscriptionOperation,
   type SubscriptionOperationRepository,
 } from '../../domain/subscription/subscription-operation'
+import { isFamilyOrderSubscription } from '../../domain/subscription-recovery/billing-audience'
 import type { RecoveryPolicyRepository } from '../../domain/subscription-recovery/recovery-policy-repository.port'
 import type {
   RecoveryLease,
@@ -66,6 +70,8 @@ export class CancelSubscriptionService {
     if (!subscription || subscription.consumerId !== consumerId) {
       throw new SubscriptionNotFoundError(id)
     }
+    if (isFamilyOrderSubscription(subscription.metadata))
+      throw new FamilyRenewalManagementRequiredError()
     return this.cancel(subscription, { origin: 'CONSUMER', actorId: consumerId })
   }
 
@@ -220,6 +226,7 @@ export class CancelSubscriptionService {
     if (!this.myRead) throw new Error('executeForEmail exige o SubscriptionMyReadRepository')
     const scoped = await this.myRead.findByEmailAndId(email, id)
     if (!scoped) throw new SubscriptionNotFoundError(id)
+    if (isFamilyOrderSubscription(scoped.metadata)) throw new FamilyRenewalManagementRequiredError()
     await this.cancel(scoped, { origin: 'CUSTOMER', actorId })
     const fresh = await this.subscriptions.findById(scoped.id)
     if (!fresh) throw new SubscriptionNotFoundError(scoped.id)

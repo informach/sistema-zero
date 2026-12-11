@@ -44,6 +44,7 @@ describe('renovação do contrato familiar', () => {
       { ...command, confirmed: undefined },
       { ...command, actorId: familyId },
       { ...command, consumerId: 'funnel' },
+      { ...command, reminderDays: 31 },
     ])
       expect(FamilyRenewalCancelRequestSchema.safeParse(changed).success).toBe(false)
   })

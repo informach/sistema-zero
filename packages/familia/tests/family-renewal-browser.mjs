@@ -77,6 +77,7 @@ await runFamiliaComponentBrowser(
                       : 'Pacote Família mensal'
                     : 'Pacote da família com Bia',
                 paidUntil: '2027-01-01T12:00:00.000Z',
+                pauseAvailable: !body.cursor,
                 status: body.cursor
                   ? 'needs_review'
                   : requested && body.familyId === familyId
@@ -97,7 +98,14 @@ await runFamiliaComponentBrowser(
         return answer()
       }
       assert.equal(url.pathname, '/api/familia/conta/renovacao/cancelar')
-      assert.deepEqual(Object.keys(body).sort(), ['confirmed', 'familyId', 'operationId', 'target'])
+      assert.deepEqual(Object.keys(body).sort(), [
+        'confirmed',
+        'familyId',
+        'operationId',
+        'reminderDays',
+        'target',
+      ])
+      assert.equal(body.reminderDays, 30)
       assert.equal(body.confirmed, true)
       assert.equal(body.familyId, familyId)
       assert.deepEqual(body.target, target)
@@ -115,6 +123,7 @@ await runFamiliaComponentBrowser(
         state: 'requested',
         requestedAt: '2026-12-11T12:00:00.000Z',
         completedAt: null,
+        reminderDays: body.reminderDays,
       })
     },
   },
@@ -133,6 +142,7 @@ await runFamiliaComponentBrowser(
     await page.getByRole('button', { name: 'Ver mais contratos' }).click()
     await page.getByText('Contrato que precisa de conferência', { exact: true }).waitFor()
     assert.equal(await open.count(), 1)
+    await page.getByLabel('Ao interromper a renovação', { exact: true }).selectOption('30')
     await open.click()
     const dialog = page.getByRole('dialog', { name: 'Interromper a renovação?' })
     const confirm = dialog.getByRole('button', { name: 'Confirmar interrupção', exact: true })

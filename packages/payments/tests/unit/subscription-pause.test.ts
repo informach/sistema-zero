@@ -4,7 +4,10 @@ import { FamilyPauseReturnRequestSchema } from '@sistemazero/core/family-commerc
 import { createLogger } from '@sistemazero/core/logging'
 import { familyBonusBasisMetadata } from '@sistemazero/core/referrals'
 import { type AnyElysia, Elysia } from 'elysia'
-import { SubscriptionCancellationPendingError } from '../../src/application/cancel-subscription/cancel-subscription.service'
+import {
+  CancelSubscriptionService,
+  SubscriptionCancellationPendingError,
+} from '../../src/application/cancel-subscription/cancel-subscription.service'
 import { toMySubscriptionView } from '../../src/application/mappers/subscription-view'
 import { PauseSubscriptionService } from '../../src/application/subscription-pause/pause-subscription.service'
 import {
@@ -34,6 +37,8 @@ import { Money } from '../../src/domain/value-objects/money'
 import { createFamilyPauseReturnSource } from '../../src/infrastructure/gateways/family-return.gateway'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
 import { myRoutes } from '../../src/interfaces/http/routes/my.routes'
+import { FakePixGateway, InMemorySubscriptionRepository, silentLogger } from '../fakes/in-memory'
+import { InMemorySubscriptionOperationRepository } from '../fakes/subscription-operation-repository'
 
 // Proposta Família (03/12/2026), "Pausa mensal": cancelar a próxima renovação e oferecer lembrete
 // em 30 ou 60 dias, sem reativação automática. Preservação do período pago e retorno consciente.
@@ -221,6 +226,90 @@ function fakeReminders() {
   }
   return { rows, calls, repository }
 }
+
+describe('pausa pelo contrato compartilhado', () => {
+  async function setup() {
+    const chargeId = crypto.randomUUID()
+    const sub = subscription({ metadata: { ...familyMetadata, chargeId } })
+    const subscriptions = new InMemorySubscriptionRepository()
+    await subscriptions.save(sub)
+    const myRead = {
+      listByEmail: async () => [],
+      findByEmailAndId: async (email: string, id: string) =>
+        email === EMAIL ? subscriptions.findById(id) : null,
+    }
+    const gateway = new FakePixGateway()
+    const cancellation = new CancelSubscriptionService(
+      subscriptions,
+      gateway,
+      silentLogger,
+      new InMemorySubscriptionOperationRepository(),
+      myRead,
+      () => NOW,
+    )
+    const reminders = fakeReminders()
+    const pause = new PauseSubscriptionService(
+      myRead,
+      cancellation,
+      reminders.repository,
+      {
+        readForSubscriptions: async (ids) =>
+          new Map(
+            ids.map((id) => [
+              id,
+              {
+                nextExecution: null,
+                scheduleObservedAt: null,
+                paidCycle: null,
+                paidPeriod: { startsAt: '2026-12-01T03:00:00.000Z', endsAt: PAID_END },
+              },
+            ]),
+          ),
+      },
+      silentLogger,
+      () => NOW,
+      { subscriptions, cancellation },
+    )
+    const command = {
+      purpose: 'family_renewal_cancel_v1' as const,
+      operationId: crypto.randomUUID(),
+      familyId: familyMetadata.familyId,
+      actorId: crypto.randomUUID(),
+      target: { orderId: familyMetadata.familyOrderId, chargeId, subscriptionId: sub.id },
+      reminderDays: 30 as const,
+    }
+    return { sub, subscriptions, gateway, cancellation, reminders, pause, command }
+  }
+  test('comprador e consumidor não pulam a confirmação compartilhada pelas rotas antigas', async () => {
+    const f = await setup()
+    for (const effect of [
+      () => f.cancellation.executeForEmail(EMAIL, f.sub.id, ACTOR),
+      () => f.cancellation.execute('funnel', f.sub.id),
+      () => f.pause.executeForEmail(EMAIL, f.sub.id, ACTOR, 30),
+    ])
+      await expect(effect()).rejects.toMatchObject({ code: 'FAMILY_RENEWAL_MANAGEMENT_REQUIRED' })
+    expect((await f.subscriptions.findById(f.sub.id))?.cancelRequestedAt).toBeNull()
+    expect(f.gateway.canceledSubscriptionIds).toEqual([])
+    expect(f.reminders.rows.size).toBe(0)
+    expect(toMySubscriptionView(f.sub).renewalManagement).toBe('family')
+  })
+  test('adulto real interrompe pelo executor canônico e o lembrete preserva o período pago na repetição', async () => {
+    const f = await setup()
+    const result = await f.pause.executeForFamily('funnel', f.command)
+    expect(result.status).toBe('canceled')
+    expect((await f.subscriptions.findById(f.sub.id))?.cancellationRecord).toMatchObject({
+      origin: 'CUSTOMER',
+      actorId: f.command.actorId,
+    })
+    const saved = f.reminders.rows.get(f.sub.id)
+    expect(saved?.actorId).toBe(f.command.actorId)
+    expect(saved?.days).toBe(30)
+    expect(saved?.remindAt.toISOString()).toBe('2027-01-19T03:00:00.000Z')
+    expect(await f.pause.executeForFamily('funnel', f.command)).toEqual(result)
+    expect(f.gateway.canceledSubscriptionIds.length).toBe(1)
+    expect(f.reminders.rows.size).toBe(1)
+  })
+})
 
 function pauseService(input: {
   scoped: SubscriptionAggregate | null

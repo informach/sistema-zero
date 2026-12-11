@@ -4,6 +4,7 @@ import { FAMILY_ADULT_CAPACITY } from '../family-membership'
 import { IdentityUuidSchema } from '../identity'
 
 const id = IdentityUuidSchema
+const reminderDays = z.union([z.literal(30), z.literal(60)])
 export const FAMILY_RENEWAL_PAGE_LIMIT = 25
 export const FAMILY_RENEWAL_FACTS_PATH = '/payments/internal/family-renewal-facts'
 export const FAMILY_RENEWAL_CANCEL_PATH = '/payments/internal/family-renewal-cancel'
@@ -117,6 +118,7 @@ export const FamilyRenewalExecutionSchema = z
     familyId: id,
     actorId: id,
     target: FamilyRenewalTargetSchema,
+    reminderDays: reminderDays.optional(),
   })
   .readonly()
 export type FamilyRenewalExecution = z.infer<typeof FamilyRenewalExecutionSchema>
@@ -146,6 +148,7 @@ export const FamilyRenewalContractSchema = z
     label: z.string().trim().min(1).max(500),
     paidUntil: InstantSchema.nullable(),
     status: FamilyRenewalStatusSchema,
+    pauseAvailable: z.boolean().optional(),
   })
   .readonly()
 export const FamilyRenewalPageSchema = z.strictObject({
@@ -161,6 +164,7 @@ export const FamilyRenewalCancelRequestSchema = z
     familyId: id,
     target: FamilyRenewalTargetSchema,
     confirmed: z.literal(true),
+    reminderDays: reminderDays.optional(),
   })
   .readonly()
 export type FamilyRenewalCancelRequest = z.infer<typeof FamilyRenewalCancelRequestSchema>
@@ -173,6 +177,7 @@ export const FamilyRenewalReceiptSchema = z
     state: z.enum(['requested', 'canceled', 'needs_review']),
     requestedAt: InstantSchema,
     completedAt: InstantSchema.nullable(),
+    reminderDays: reminderDays.nullable().optional(),
   })
   .refine((value) => (value.state === 'canceled') === (value.completedAt !== null))
 export type FamilyRenewalReceipt = z.infer<typeof FamilyRenewalReceiptSchema>

@@ -3,7 +3,21 @@ import type {
   FamilyRenewalStatus,
   FamilyRenewalTarget,
 } from '@sistemazero/core/commerce/family-renewal'
+import { DomainError } from '../shared/errors'
 import type { SubscriptionStatus } from './subscription.status'
+
+export class FamilyRenewalManagementRequiredError extends DomainError {
+  readonly code = 'FAMILY_RENEWAL_MANAGEMENT_REQUIRED'
+  constructor() {
+    super('Gerencie a renovação e a pausa na seção do pacote familiar em Compras e assinatura.')
+  }
+}
+export class FamilyRenewalManagementUnavailableError extends DomainError {
+  readonly code = 'FAMILY_RENEWAL_MANAGEMENT_UNAVAILABLE'
+  constructor() {
+    super('A gestão da renovação está temporariamente indisponível.')
+  }
+}
 
 /** Both the read projection and the executor require the original family contract. */
 export function matchesFamilyRenewalContract(

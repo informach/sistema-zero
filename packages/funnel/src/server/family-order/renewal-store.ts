@@ -32,6 +32,7 @@ const receipt = (row: RequestRow) =>
     state: row.state,
     requestedAt: row.requestedAt.toISOString(),
     completedAt: row.completedAt?.toISOString() ?? null,
+    reminderDays: row.reminderDays,
   })
 function sameTarget(row: RequestRow, familyId: string, target: FamilyRenewalTarget) {
   return (
@@ -154,6 +155,8 @@ export function createFamilyRenewalStore(
             label: row.base.description,
             paidUntil,
             requestState: row.request?.state ?? null,
+            pauseAvailable:
+              row.base.duration.kind === 'billing_cycle' && row.base.duration.months === 1,
           }
         })
         const last = page.at(-1)
@@ -185,7 +188,10 @@ export function createFamilyRenewalStore(
           .where(eq(familyRenewalRequests.id, input.operationId))
           .limit(1)
         if (replay) {
-          if (!sameTarget(replay, input.familyId, input.target))
+          if (
+            !sameTarget(replay, input.familyId, input.target) ||
+            replay.reminderDays !== (input.reminderDays ?? null)
+          )
             throw new FamilyOrderConflictError('Esta confirmação já corresponde a outro contrato.')
           return receipt(replay)
         }
@@ -214,7 +220,12 @@ export function createFamilyRenewalStore(
           )
           .for('update')
         if (!charge) throw new FamilyOrderNotFoundError('Contrato familiar não encontrado.')
-        contract(order, charge)
+        const base = contract(order, charge)
+        if (
+          input.reminderDays &&
+          (base.duration.kind !== 'billing_cycle' || base.duration.months !== 1)
+        )
+          throw new FamilyOrderConflictError('O lembrete de pausa vale para o pacote mensal.')
         await beforeSql()
         const [existing] = await tx
           .select()
@@ -223,6 +234,10 @@ export function createFamilyRenewalStore(
           .for('update')
         if (existing) {
           if (!sameTarget(existing, input.familyId, input.target)) throw inventoryError()
+          if (existing.reminderDays !== (input.reminderDays ?? null))
+            throw new FamilyOrderConflictError(
+              'Já existe um pedido com outra escolha de lembrete. Confira os contratos.',
+            )
           return receipt(existing)
         }
         const now = clock()
@@ -237,6 +252,7 @@ export function createFamilyRenewalStore(
             chargeId: input.target.chargeId,
             subscriptionId: input.target.subscriptionId,
             recipientAccountIds: [...authority.recipientAccountIds],
+            reminderDays: input.reminderDays ?? null,
             state: 'requested',
             requestedAt: now,
             nextAttemptAt: now,

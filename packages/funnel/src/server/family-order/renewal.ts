@@ -26,6 +26,7 @@ export type FamilyRenewalCandidate = Readonly<{
   label: string
   paidUntil: string | null
   requestState: FamilyRenewalReceipt['state'] | null
+  pauseAvailable?: boolean
 }>
 export type FamilyRenewalClaim = Readonly<{
   receipt: FamilyRenewalReceipt
@@ -151,7 +152,13 @@ export function createFamilyRenewals(deps: FamilyRenewalDeps) {
               : item.requestState === 'requested'
                 ? 'cancellation_pending'
                 : fact.status
-        return { target: item.target, label: item.label, paidUntil: item.paidUntil, status }
+        return {
+          target: item.target,
+          label: item.label,
+          paidUntil: item.paidUntil,
+          status,
+          pauseAvailable: item.pauseAvailable ?? false,
+        }
       })
       return FamilyRenewalPageSchema.parse({
         familyId: input.familyId,
@@ -226,6 +233,9 @@ export function createFamilyRenewals(deps: FamilyRenewalDeps) {
                   familyId: claim.receipt.familyId,
                   actorId: claim.actorId,
                   target: claim.receipt.target,
+                  ...(claim.receipt.reminderDays
+                    ? { reminderDays: claim.receipt.reminderDays }
+                    : {}),
                 },
                 Math.min(20_000, budget()),
               )

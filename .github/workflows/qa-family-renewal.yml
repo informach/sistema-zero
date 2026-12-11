@@ -63,6 +63,7 @@ jobs:
       - name: Contratos e executor existente
         run: |
           bun --no-env-file test packages/core/src/commerce/family-renewal.test.ts packages/payments/tests/application/family-renewal-cancel.test.ts packages/payments/tests/application/cancel-plan-change.test.ts packages/api-gateway/tests/unit/family-renewal-config.test.ts
+          bun --no-env-file test packages/payments/tests/unit/subscription-pause.test.ts
           bun --no-env-file test packages/payments/tests/integration/http-server.test.ts --test-name-pattern 'renovação familiar: fronteira privada'
           bun --no-env-file test packages/messaging/tests/unit/family-renewal-templates.test.ts packages/messaging/tests/unit/family-annual-renewal-templates.test.ts packages/messaging/tests/unit/family-pause-templates.test.ts packages/messaging/tests/unit/subscription-recovery-templates.test.ts
       - name: Projeção familiar em PostgreSQL real
@@ -76,7 +77,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        package: [core, payments, api-gateway, funnel, messaging, auth, familia]
+        package: [core, payments, api-gateway, funnel, messaging, auth, familia, member-shell]
     steps:
       - uses: actions/checkout@v5
       - uses: oven-sh/setup-bun@v2

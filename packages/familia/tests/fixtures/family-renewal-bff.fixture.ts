@@ -46,7 +46,10 @@ function request(body: unknown, headers: Record<string, string> = {}) {
     body: JSON.stringify(body),
   })
 }
-function fixture(session: SessionUser | null = adult, result = { status: 200, body: receipt }) {
+function fixture(
+  session: SessionUser | null = adult,
+  result: { status: number; body: unknown } = { status: 200, body: receipt },
+) {
   const calls: { action: string; body: unknown }[] = []
   const routes = createFamilyRenewalRoutes({
     getSession: async () => session,
@@ -59,6 +62,13 @@ function fixture(session: SessionUser | null = adult, result = { status: 200, bo
   return { routes, calls }
 }
 describe('fronteira privada da renovação familiar', () => {
+  test('o recibo precisa conservar a escolha do lembrete solicitado', async () => {
+    const commandWithReminder = { ...command, reminderDays: 30 }
+    const missing = fixture()
+    expect((await missing.routes.cancel.POST(request(commandWithReminder))).status).toBe(503)
+    const complete = fixture(adult, { status: 200, body: { ...receipt, reminderDays: 30 } })
+    expect((await complete.routes.cancel.POST(request(commandWithReminder))).status).toBe(200)
+  })
   test('própria conta customer confirma somente o alvo apresentado e recebe recibo privado', async () => {
     const f = fixture()
     const result = await f.routes.cancel.POST(request(command))

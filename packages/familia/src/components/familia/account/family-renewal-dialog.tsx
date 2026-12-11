@@ -26,6 +26,7 @@ export function FamilyRenewalDialog({
   onSessionEnd,
   onClose,
   onReceipt,
+  onAttempt,
 }: {
   viewerId: string
   contract: RenewalContract
@@ -34,6 +35,7 @@ export function FamilyRenewalDialog({
   onSessionEnd: () => void
   onClose: () => void
   onReceipt: (receipt: FamilyRenewalReceipt) => void
+  onAttempt: () => void
 }) {
   const [confirmed, setConfirmed] = useState(false)
   const [sending, setSending] = useState(false)
@@ -50,6 +52,7 @@ export function FamilyRenewalDialog({
     const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(15_000)])
     setSending(true)
     setError('')
+    onAttempt()
     try {
       const receipt = FamilyRenewalReceiptSchema.parse(
         await apiSend<unknown>(
@@ -64,7 +67,8 @@ export function FamilyRenewalDialog({
       if (!current()) return
       if (
         receipt.familyId !== command.familyId ||
-        !sameFamilyRenewalTarget(receipt.target, command.target)
+        !sameFamilyRenewalTarget(receipt.target, command.target) ||
+        (receipt.reminderDays ?? null) !== (command.reminderDays ?? null)
       )
         throw new Error('Recibo de outro contrato')
       onReceipt(receipt)
@@ -122,6 +126,12 @@ export function FamilyRenewalDialog({
           Os adultos que administram a cobrança da família receberão um aviso. Acompanhe a
           confirmação nesta página.
         </p>
+        {command.reminderDays ? (
+          <p>
+            Lembrete de retorno solicitado para o titular da assinatura em {command.reminderDays}{' '}
+            dias após o período pago. Nada volta a cobrar sem uma nova contratação.
+          </p>
+        ) : null}
         {error ? <p role="alert">{error}</p> : null}
         {reauth ? (
           <div className="flex flex-col gap-3">

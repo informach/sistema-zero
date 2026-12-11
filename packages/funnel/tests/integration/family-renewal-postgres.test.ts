@@ -181,6 +181,32 @@ describe.skipIf(!baseUrl)('renovação familiar — intenção e retomada no Pos
     expect(order?.snapshot).toEqual(f.built.snapshot)
   })
 
+  test('a escolha de pausa é durável e a mesma intenção não muda os dias do lembrete', async () => {
+    const f = await fixture(),
+      store = createFamilyRenewalStore(db, () => now)
+    const command = { ...f.command, reminderDays: 30 as const }
+    const saved = await store.request(
+      command,
+      await f.authority(f.accountId, 'renewal-cancel', command),
+    )
+    expect(saved.reminderDays).toBe(30)
+    const [claim] = await store.claim(now, 1, 120000)
+    expect(claim?.receipt.reminderDays).toBe(30)
+    for (const operationId of [command.operationId, crypto.randomUUID()]) {
+      const changed = { ...command, operationId, reminderDays: 60 as const }
+      expect(
+        await rejection(
+          store.request(changed, await f.authority(f.accountId, 'renewal-cancel', changed)),
+        ),
+      ).toMatchObject({ code: 'FAMILY_ORDER_CONFLICT' })
+    }
+    const [persisted] = await db
+      .select()
+      .from(familyRenewalRequests)
+      .where(eq(familyRenewalRequests.id, command.operationId))
+    expect(persisted?.reminderDays).toBe(30)
+  })
+
   test('página é familiar, limitada e encadeada; catálogo sem Jornada mantém o período pago', async () => {
     const first = await fixture(),
       second = await fixture(first.command.familyId)
@@ -306,6 +332,7 @@ describe.skipIf(!baseUrl)('renovação familiar — intenção e retomada no Pos
   test('ciclo retoma resposta perdida com a mesma operação e avisa somente o adulto ainda pendente', async () => {
     const f = await fixture(),
       store = createFamilyRenewalStore(db, () => now)
+    const command = { ...f.command, reminderDays: 60 as const }
     const actor = f.adults[1]
     if (!actor) throw new Error('Fixture sem segundo adulto')
     const calls: unknown[] = [],
@@ -352,8 +379,8 @@ describe.skipIf(!baseUrl)('renovação familiar — intenção e retomada no Pos
     })
     await service.cancelForAccount(
       actor,
-      f.command,
-      await syntheticFamilyAccountAuthority('renewal-cancel', actor, f.command, () => now),
+      command,
+      await syntheticFamilyAccountAuthority('renewal-cancel', actor, command, () => now),
     )
     expect(await service.cycle()).toBe(1)
     const [pending] = await db.select().from(familyRenewalRequests)
@@ -368,6 +395,7 @@ describe.skipIf(!baseUrl)('renovação familiar — intenção e retomada no Pos
     expect(done?.nextAttemptAt).toBeNull()
     expect(calls.length).toBe(2)
     expect(calls[0]).toEqual(calls[1])
+    expect(calls[0]).toMatchObject({ reminderDays: 60 })
     expect(contactBatches.map((batch) => batch.length)).toEqual([2, 1])
     expect(keys.filter((key) => key.endsWith(`:${actor}`)).length).toBe(2)
     expect(new Set(keys).size).toBe(2)

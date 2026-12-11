@@ -6,6 +6,7 @@ import {
 } from '../../domain/subscription/subscription-billing'
 import type { SubscriptionOperation } from '../../domain/subscription/subscription-operation'
 import { canRequestPause, type PauseReminder } from '../../domain/subscription-pause/pause-reminder'
+import { isFamilyOrderSubscription } from '../../domain/subscription-recovery/billing-audience'
 
 /** O lembrete da pausa que ainda vai sair (proposta Família). */
 export interface PauseReminderView {
@@ -90,6 +91,7 @@ export interface SubscriptionView {
  * consumerId/metadata/providerSubscriptionId (internos de operação).
  */
 export interface MySubscriptionView {
+  renewalManagement?: 'family' | 'purchaser'
   offerId: string | null
   id: string
   status: SubscriptionStatus
@@ -111,6 +113,7 @@ export interface MySubscriptionView {
 
 export function toMySubscriptionView(subscription: SubscriptionAggregate): MySubscriptionView {
   return {
+    renewalManagement: isFamilyOrderSubscription(subscription.metadata) ? 'family' : 'purchaser',
     offerId:
       typeof subscription.metadata.offerId === 'string' ? subscription.metadata.offerId : null,
     id: subscription.id,

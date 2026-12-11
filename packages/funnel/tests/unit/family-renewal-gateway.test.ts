@@ -81,6 +81,18 @@ test('404 genérico de implantação não prova recusa; somente o erro canônico
       1000,
     ),
   ).toBe('pending')
+  expect(
+    await gateway({ error: { code: 'FAMILY_RENEWAL_MANAGEMENT_UNAVAILABLE' } }, 503).port.cancel(
+      command,
+      1000,
+    ),
+  ).toBe('pending')
+  expect(
+    await gateway({ error: { code: 'SUBSCRIPTION_PAUSE_UNAVAILABLE' } }, 409).port.cancel(
+      { ...command, reminderDays: 30 },
+      1000,
+    ),
+  ).toBe('needs_review')
 })
 test('confirmação exige operação e alvo exatos, com recibo mínimo e sem dados financeiros extras', async () => {
   const body = { operationId: command.operationId, target, status: 'canceled' }
