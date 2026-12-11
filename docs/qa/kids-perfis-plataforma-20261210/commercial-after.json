@@ -1,0 +1,17 @@
+{
+  "kind": "staging-global-kids-space-identity-after",
+  "capturedAt": "2026-12-11T02:12:57.604Z",
+  "commit": "a61e0cc88e202713382f2b419b3cd511c374cf3a",
+  "hubDeployment": "018b4dc4-d1b4-419b-9fd2-8355f9729296",
+  "source": "Official Railway SSH, Hub, PostgreSQL READ ONLY transaction",
+  "scope": "Global Kids spaces only. Same id/slug/audience/accessConfig fields and recursive canonicalization as the authenticated Admin baseline; no user rows, raw IDs or configuration values exported.",
+  "status": 200,
+  "total": 2,
+  "slugs": [
+    "clube-dos-criadores",
+    "mural-dos-criadores"
+  ],
+  "hasAccessConfig": true,
+  "hashProtocol": "sha256-recursive-sorted-object-keys-v2",
+  "commercialIdentityHash": "7ebdcba5510d99ad42577ed9abd4dce96edbf5959a2607ff9eec7a3ee582612b"
+}

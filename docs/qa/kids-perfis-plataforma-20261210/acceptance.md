@@ -1,6 +1,6 @@
 # Conferência dos requisitos aprovados
 
-Escopo: plataforma Kids. Os editores são consumidos pelos contratos publicados da frente própria. Implementação dos lotes 1–8 e revisão de código concluídas; o lote 9 continua em qualificação. Produção não faz parte desta entrega.
+Escopo: plataforma Kids. Os editores são consumidos pelos contratos publicados da frente própria. Implementação dos lotes 1–8 e revisão de código concluídas; o lote 9 já tem CI, publicação e conferência autenticada concluídos, com comparação equivalente concluída e custo adicional de Criar frio em investigação. Produção não faz parte desta entrega.
 
 ## Apresentação por faixa
 
@@ -22,7 +22,7 @@ Todas as etapas publicadas recebidas podem ser expandidas. A exposição inicial
 
 | Requisito da conversa | Implementação / evidência | Limite de qualificação |
 | --- | --- | --- |
-| Sete apresentações, Faísca reconstruída | Core kids-platform, navegação, HomeEntry/FaiscaHome; matriz remota 84 casos | Matriz usa transporte controlado; candidata publicada ainda pendente |
+| Sete apresentações, Faísca reconstruída | Core kids-platform, navegação, HomeEntry/FaiscaHome; matriz remota 84 casos; Faísca/Inventor conferidos na publicada | Matriz usa transporte controlado; somente dois perfis reais disponíveis |
 | Primeiro acesso sem trabalho anterior | Agregação de cursos, atividades e metadados; ausência confirmada vira start | Falha não comprova estreia; teste cobre fonte incompleta e trabalhos locais |
 | Retomar, concluir e voltar | Estados resume/review/return com destinos reais | Sem progresso ou conclusão inventados |
 | Prévia da equipe separada do estudo | Discriminante da coleção antes de fanout pessoal; review010 | RED→GREEN dirigido e SSR; CI completo033ebb2127 aprovado |
@@ -38,7 +38,7 @@ Todas as etapas publicadas recebidas podem ser expandidas. A exposição inicial
 | Ranking em todas as faixas, pais desligam | CurrentRankingService: mensal XP, liga semanal, true/false/null | XP/histórico preservados; preferência infantil não concede participação |
 | Separação adulto/menor e aniversários | Fatos Auth atuais, prazo original, meia-noite SP, cursores/coortes | Tests HTTP/SQL/reviews; não há inferência pela faixa curricular |
 | Lotes sequenciais, review entre eles, full review | Lotes1–8, reviews001–016,25achados resolvidos | Fechamento final depende dos gates do lote9 |
-| Manter rapidez e trabalhos existentes | Baseline autenticado de sete rotas, SQL real e testes de acervo | Comparação publicada da candidata e conferência final pendentes |
+| Manter rapidez e trabalhos existentes | Baseline e candidata publicadas: sete rotas, SQL real e testes de acervo; XP/moedas preservados por perfil na sessão; hash comercial igual | Referência histórica usa outro perfil. Comparação equivalente concluída, mas custo frio de Criar permanece em investigação; não é p95 nem prova de heap sem vazamento |
 
 ## Condições para fechar o lote 9
 
@@ -48,4 +48,4 @@ Todas as etapas publicadas recebidas podem ser expandidas. A exposição inicial
 - Comparação diagnóstica de desempenho em condições equivalentes, sem tratar amostra única como p95.
 - Relatório final com limites explícitos e atualização do estado dos lotes.
 
-CI completo da candidata033ebb2127: 31 gates aprovados em48662584457. PR342 integrada como a61e0cc88e, árvore completa idêntica. CI/deploy canônico48669828649 concluído SUCCESS com32jobs; versão e retirada de réplicas conferidas em deployment-verification.json, migradores em deployment-migration-proof.json. Conferência autenticada/comparação permanecem abertas: janela isolada preparada após bloqueio dos controles compartilhados. Referência anterior: baseline-v3.json/3adf; identidade comercial e números do perfil em commercial-baseline.json e progress-baseline.json.
+CI completo da candidata033ebb2127: 31 gates aprovados em48662584457. PR342 integrada como a61e0cc88e, árvore completa idêntica. CI/deploy canônico48669828649 concluído SUCCESS com32jobs; versão e retirada de réplicas conferidas em deployment-verification.json, migradores em deployment-migration-proof.json. Conferência autenticada Faísca/Inventor, desktop/celular, concluída; espaços sem licença permanecem fechados e ranking retorna RANKING_NOT_IN_PLAN. Dados em published-*.json. commercial-after.json conserva o hash anterior dos mesmos dois espaços globais. progress-baseline.json pertence a outro perfil e não é antes/depois dos dois atuais. Comparação SSR equivalente48702961457 concluída (48medições); custo frio de Criar+65–66ms em investigação48704114248; resultados e limites em verification-report.md.

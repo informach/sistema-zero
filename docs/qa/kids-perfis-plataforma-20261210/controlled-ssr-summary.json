@@ -1,0 +1,212 @@
+{
+  "kind": "controlled-next-ssr-comparison-summary",
+  "sourceRun": "48702961457",
+  "rawArtifactSha256": "fe62664cda152badfab2c4f915e281a72a22bf3e4f012ec25eb019dbeed29edf",
+  "baseline": "3adf1b9eb6edae1fc435754bf6518530100a6c7c",
+  "candidate": "a61e0cc88e202713382f2b419b3cd511c374cf3a",
+  "rows": 48,
+  "cells": [
+    {
+      "band": "faisca",
+      "route": "/",
+      "temperature": "cold",
+      "beforeMs": [
+        1040,
+        897,
+        900
+      ],
+      "afterMs": [
+        968,
+        839,
+        611
+      ],
+      "beforeMedianMs": 900,
+      "afterMedianMs": 839,
+      "deltaMedianMs": -61,
+      "deltaMedianPercent": -6.8,
+      "beforeMedianBytes": 2895341,
+      "afterMedianBytes": 2400962,
+      "beforeMedianRequests": 30,
+      "afterMedianRequests": 25
+    },
+    {
+      "band": "faisca",
+      "route": "/",
+      "temperature": "warm",
+      "beforeMs": [
+        531,
+        566,
+        515
+      ],
+      "afterMs": [
+        693,
+        246,
+        343
+      ],
+      "beforeMedianMs": 531,
+      "afterMedianMs": 343,
+      "deltaMedianMs": -188,
+      "deltaMedianPercent": -35.4,
+      "beforeMedianBytes": 3503408,
+      "afterMedianBytes": 68888,
+      "beforeMedianRequests": 43,
+      "afterMedianRequests": 29
+    },
+    {
+      "band": "faisca",
+      "route": "/criar",
+      "temperature": "cold",
+      "beforeMs": [
+        709,
+        372,
+        366
+      ],
+      "afterMs": [
+        438,
+        431,
+        463
+      ],
+      "beforeMedianMs": 372,
+      "afterMedianMs": 438,
+      "deltaMedianMs": 66,
+      "deltaMedianPercent": 17.7,
+      "beforeMedianBytes": 1870762,
+      "afterMedianBytes": 2423934,
+      "beforeMedianRequests": 25,
+      "afterMedianRequests": 28
+    },
+    {
+      "band": "faisca",
+      "route": "/criar",
+      "temperature": "warm",
+      "beforeMs": [
+        422,
+        393,
+        273
+      ],
+      "afterMs": [
+        498,
+        321,
+        330
+      ],
+      "beforeMedianMs": 393,
+      "afterMedianMs": 330,
+      "deltaMedianMs": -63,
+      "deltaMedianPercent": -16,
+      "beforeMedianBytes": 87693,
+      "afterMedianBytes": 83862,
+      "beforeMedianRequests": 26,
+      "afterMedianRequests": 32
+    },
+    {
+      "band": "inventor",
+      "route": "/",
+      "temperature": "cold",
+      "beforeMs": [
+        972,
+        780,
+        1016
+      ],
+      "afterMs": [
+        602,
+        426,
+        578
+      ],
+      "beforeMedianMs": 972,
+      "afterMedianMs": 578,
+      "deltaMedianMs": -394,
+      "deltaMedianPercent": -40.5,
+      "beforeMedianBytes": 3541297,
+      "afterMedianBytes": 2426791,
+      "beforeMedianRequests": 39,
+      "afterMedianRequests": 31
+    },
+    {
+      "band": "inventor",
+      "route": "/",
+      "temperature": "warm",
+      "beforeMs": [
+        643,
+        584,
+        451
+      ],
+      "afterMs": [
+        506,
+        533,
+        572
+      ],
+      "beforeMedianMs": 584,
+      "afterMedianMs": 533,
+      "deltaMedianMs": -51,
+      "deltaMedianPercent": -8.7,
+      "beforeMedianBytes": 234690,
+      "afterMedianBytes": 75215,
+      "beforeMedianRequests": 37,
+      "afterMedianRequests": 30
+    },
+    {
+      "band": "inventor",
+      "route": "/criar",
+      "temperature": "cold",
+      "beforeMs": [
+        378,
+        384,
+        345
+      ],
+      "afterMs": [
+        443,
+        502,
+        428
+      ],
+      "beforeMedianMs": 378,
+      "afterMedianMs": 443,
+      "deltaMedianMs": 65,
+      "deltaMedianPercent": 17.2,
+      "beforeMedianBytes": 1874637,
+      "afterMedianBytes": 2440775,
+      "beforeMedianRequests": 26,
+      "afterMedianRequests": 29
+    },
+    {
+      "band": "inventor",
+      "route": "/criar",
+      "temperature": "warm",
+      "beforeMs": [
+        389,
+        575,
+        646
+      ],
+      "afterMs": [
+        269,
+        326,
+        335
+      ],
+      "beforeMedianMs": 575,
+      "afterMedianMs": 326,
+      "deltaMedianMs": -249,
+      "deltaMedianPercent": -43.3,
+      "beforeMedianBytes": 92300,
+      "afterMedianBytes": 100606,
+      "beforeMedianRequests": 29,
+      "afterMedianRequests": 32
+    }
+  ],
+  "pageErrors": 0,
+  "unexpectedFixtureResponses": 0,
+  "externalRequests": 0,
+  "failedRequestsByPhase": {
+    "stationary": 1,
+    "navigation": 62
+  },
+  "heapObservedRangeBytes": {
+    "baseline": [
+      10000000,
+      44700000
+    ],
+    "candidate": [
+      10000000,
+      10000000
+    ]
+  },
+  "scope": "All three samples retained per version/cell. Median is diagnostic, not p95 or statistical significance. Memory has no forced collection and is not a leak proof. Home requires its actual h1, fonts and the common Aprender entry validated by trial click and focus. Criar requires its Pinta entry. Cold means browser cache, with returning-learner guide flags dismissed identically. TLS proxy decodes upstream compression; byte counts describe this controlled transport, not Railway transfer budgets."
+}

@@ -1,0 +1,133 @@
+{
+  "kind": "published-functional-check",
+  "commit": "a61e0cc88e202713382f2b419b3cd511c374cf3a",
+  "capturedAt": "2026-12-11T01:46:18.128Z",
+  "home": {
+    "status": 200,
+    "platformStatus": 200,
+    "platformState": "ready",
+    "band": "inventor",
+    "faiscaChoices": null,
+    "homeTitle": "Qual parte você vai testar agora?",
+    "primaryExists": true,
+    "primaryHasDestination": true,
+    "hasPartialReadWarning": false,
+    "navigationEntries": [
+      "Início",
+      "Aprender",
+      "Criar",
+      "Minhas criações",
+      "Estúdio",
+      "Pinta",
+      "Pensa",
+      "Molda",
+      "Oficinas",
+      "Comunidade",
+      "Nossa turma",
+      "Mural dos Criadores",
+      "Clube dos Criadores",
+      "Meu espaço",
+      "Meu perfil",
+      "Meu avatar",
+      "Meu quarto"
+    ],
+    "primaryMenu": [
+      "Início",
+      "Aprender",
+      "Criar",
+      "Oficinas",
+      "Comunidade",
+      "Meu espaço"
+    ],
+    "navigationEntriesScope": "All links/group summaries in sidebar DOM, including children of closed groups. primaryMenu is the six/four top-level entries verified separately."
+  },
+  "keyboard": {
+    "path": "/trilhas",
+    "activatedBy": "focus+Enter"
+  },
+  "trail": {
+    "available": false
+  },
+  "supports": {
+    "largeControls": true,
+    "reducedMotion": true,
+    "noChangesWritten": true
+  },
+  "ranking": {
+    "monthlyInitiallySelected": true,
+    "weeklySelected": true,
+    "weeklyBoardVisible": false,
+    "monthlySelectedAgain": true,
+    "apiStatus": 403,
+    "apiErrorCode": "RANKING_NOT_IN_PLAN",
+    "offMessageVisible": false,
+    "band": null,
+    "monthKey": null,
+    "total": null,
+    "matchesPersonalBand": false
+  },
+  "mobile": [
+    {
+      "path": "/",
+      "status": 200,
+      "finalPath": "/",
+      "viewportWidth": 390,
+      "documentWidth": 376,
+      "horizontalOverflow": false
+    },
+    {
+      "path": "/trilhas",
+      "status": 200,
+      "finalPath": "/trilhas",
+      "viewportWidth": 390,
+      "documentWidth": 376,
+      "horizontalOverflow": false
+    },
+    {
+      "path": "/criar",
+      "status": 200,
+      "finalPath": "/criar",
+      "viewportWidth": 390,
+      "documentWidth": 376,
+      "horizontalOverflow": false
+    },
+    {
+      "path": "/perfil",
+      "status": 200,
+      "finalPath": "/perfil",
+      "viewportWidth": 390,
+      "documentWidth": 376,
+      "horizontalOverflow": false
+    },
+    {
+      "path": "/ranking",
+      "status": 200,
+      "finalPath": "/ranking",
+      "viewportWidth": 390,
+      "documentWidth": 376,
+      "horizontalOverflow": false
+    },
+    {
+      "path": "/mural-dos-criadores",
+      "status": 200,
+      "finalPath": "/mural-dos-criadores",
+      "viewportWidth": 390,
+      "documentWidth": 376,
+      "horizontalOverflow": false
+    },
+    {
+      "path": "/clube-dos-criadores",
+      "status": 200,
+      "finalPath": "/clube-dos-criadores",
+      "viewportWidth": 390,
+      "documentWidth": 376,
+      "horizontalOverflow": false
+    }
+  ],
+  "pageErrors": 0,
+  "scope": "Authorized existing learner; read-only navigation, local trail expansion and keyboard; no posts, projects, parental settings or preferences changed.",
+  "limits": [
+    "No published trail available for this account/band; live path/list interaction is covered separately by the controlled browser matrix.",
+    "Ranking returned RANKING_NOT_IN_PLAN; no entitlement or parental setting was changed."
+  ]
+}

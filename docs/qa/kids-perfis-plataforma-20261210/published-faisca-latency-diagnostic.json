@@ -1,0 +1,166 @@
+{
+  "kind": "targeted-latency-and-navigation-cancellation-check",
+  "capturedAt": "2026-12-11T02:10:27.733Z",
+  "rows": [
+    {
+      "iteration": 0,
+      "path": "/",
+      "status": 200,
+      "readyMs": 4140,
+      "ttfbMs": 3385,
+      "dnsMs": 2931,
+      "connectMs": 41,
+      "tlsMs": 22,
+      "waitResponseMs": 413,
+      "downloadMs": 666,
+      "usedJSHeapBytes": 9998887,
+      "primaryMenu": [
+        "Início",
+        "Aprender",
+        "Criar",
+        "Meu espaço"
+      ]
+    },
+    {
+      "iteration": 0,
+      "path": "/criar",
+      "status": 200,
+      "readyMs": 1160,
+      "ttfbMs": 372,
+      "dnsMs": 0,
+      "connectMs": 0,
+      "tlsMs": 0,
+      "waitResponseMs": 371,
+      "downloadMs": 766,
+      "usedJSHeapBytes": 14394635
+    },
+    {
+      "iteration": 1,
+      "path": "/",
+      "status": 200,
+      "readyMs": 1215,
+      "ttfbMs": 337,
+      "dnsMs": 0,
+      "connectMs": 0,
+      "tlsMs": 0,
+      "waitResponseMs": 335,
+      "downloadMs": 863,
+      "usedJSHeapBytes": 20519982,
+      "primaryMenu": [
+        "Início",
+        "Aprender",
+        "Criar",
+        "Meu espaço"
+      ]
+    },
+    {
+      "iteration": 1,
+      "path": "/criar",
+      "status": 200,
+      "readyMs": 1316,
+      "ttfbMs": 369,
+      "dnsMs": 0,
+      "connectMs": 0,
+      "tlsMs": 0,
+      "waitResponseMs": 368,
+      "downloadMs": 928,
+      "usedJSHeapBytes": 23007994
+    },
+    {
+      "iteration": 2,
+      "path": "/",
+      "status": 200,
+      "readyMs": 1412,
+      "ttfbMs": 438,
+      "dnsMs": 0,
+      "connectMs": 0,
+      "tlsMs": 0,
+      "waitResponseMs": 436,
+      "downloadMs": 957,
+      "usedJSHeapBytes": 9341309,
+      "primaryMenu": [
+        "Início",
+        "Aprender",
+        "Criar",
+        "Meu espaço"
+      ]
+    },
+    {
+      "iteration": 2,
+      "path": "/criar",
+      "status": 200,
+      "readyMs": 1168,
+      "ttfbMs": 375,
+      "dnsMs": 0,
+      "connectMs": 0,
+      "tlsMs": 0,
+      "waitResponseMs": 373,
+      "downloadMs": 778,
+      "usedJSHeapBytes": 13330202
+    }
+  ],
+  "failures": [
+    {
+      "path": "/api/usage/heartbeat",
+      "error": "net::ERR_ABORTED",
+      "phase": "navigation",
+      "currentPath": "/criar"
+    },
+    {
+      "path": "/api/usage/heartbeat",
+      "error": "net::ERR_ABORTED",
+      "phase": "navigation",
+      "currentPath": "/criar"
+    },
+    {
+      "path": "/api/usage/heartbeat",
+      "error": "net::ERR_ABORTED",
+      "phase": "navigation",
+      "currentPath": "/"
+    },
+    {
+      "path": "/api/usage/heartbeat",
+      "error": "net::ERR_ABORTED",
+      "phase": "navigation",
+      "currentPath": "/"
+    },
+    {
+      "path": "/api/usage/heartbeat",
+      "error": "net::ERR_ABORTED",
+      "phase": "navigation",
+      "currentPath": "/criar"
+    },
+    {
+      "path": "/api/usage/heartbeat",
+      "error": "net::ERR_ABORTED",
+      "phase": "navigation",
+      "currentPath": "/criar"
+    },
+    {
+      "path": "/api/usage/heartbeat",
+      "error": "net::ERR_ABORTED",
+      "phase": "navigation",
+      "currentPath": "/"
+    },
+    {
+      "path": "/api/usage/heartbeat",
+      "error": "net::ERR_ABORTED",
+      "phase": "navigation",
+      "currentPath": "/"
+    },
+    {
+      "path": "/api/usage/heartbeat",
+      "error": "net::ERR_ABORTED",
+      "phase": "navigation",
+      "currentPath": "/criar"
+    },
+    {
+      "path": "/api/usage/heartbeat",
+      "error": "net::ERR_ABORTED",
+      "phase": "navigation",
+      "currentPath": "/criar"
+    }
+  ],
+  "badResponses": [],
+  "scope": "Same authorized Faisca profile, fresh context then warm repetitions; final pair after 25 seconds idle. No CPU/network throttling. Ready excludes screenshots. 3 samples per route, not p95."
+}

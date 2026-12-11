@@ -153,6 +153,7 @@
     "./course/publication": "./src/course/publication.ts",
     "./learning": "./src/learning/index.ts",
     "./learning/scene": "./src/learning/scene/index.ts",
+    "./learning/voice": "./src/learning/scene/voice-playback.ts",
     "./avatar": "./src/avatar/index.ts",
     "./palette": "./src/palette/index.ts",
     "./parent-controls": "./src/parent-controls/index.ts",
