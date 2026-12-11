@@ -302,8 +302,9 @@ const bindingFacts = z
         for (const definition of symbol.definitions) if (definition.kind === 'variable') expected++
       for (const origin of facts.origins.items) {
         const key = JSON.stringify([origin.binding, origin.definition])
-        const definition = symbols.get(origin.binding)?.definitions[origin.definition]
-        if (seen.has(key) || definition?.kind !== 'variable')
+        const owner = symbols.get(origin.binding)
+        const definition = owner?.definitions[origin.definition]
+        if (seen.has(key) || definition?.kind !== 'variable' || !owner?.kinds.includes('variable'))
           fail('A origem Python não corresponde a uma definição de variável única.')
         seen.add(key)
         if (!definition) continue
@@ -315,6 +316,7 @@ const bindingFacts = z
           const value = origin.value
           const root = value.binding === null ? undefined : symbols.get(value.binding)
           if (
+            definition.category !== 'expression' ||
             [value.name, ...value.path].join('.').length > limits.callTargetChars ||
             (value.binding !== null &&
               (!root || root.name !== value.name || !accessible(definition.scope, root.scope))) ||

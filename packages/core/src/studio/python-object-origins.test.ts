@@ -115,6 +115,25 @@ test('lexical aliases preserve native binding, names and access evidence', () =>
   expect(StudioPythonBindingsSchema.safeParse(alias).success).toBe(false)
 })
 
+test('an alias cannot contradict its native scalar category or declaration kind', () => {
+  const raw = graph()
+  const origins = {
+    version: 1,
+    items: [
+      {
+        binding: 'b1',
+        definition: 0,
+        value: { kind: 'path', binding: null, name: 'Actor', path: [] },
+      },
+    ],
+  }
+  raw.symbols[1]!.definitions[0]!.category = 'number'
+  expect(StudioPythonBindingsSchema.safeParse({ ...raw, origins }).success).toBe(false)
+  raw.symbols[1]!.definitions[0]!.category = 'expression'
+  raw.symbols[1]!.kinds = ['function']
+  expect(StudioPythonBindingsSchema.safeParse({ ...raw, origins }).success).toBe(false)
+})
+
 test('a path cannot borrow a binding from a sibling function scope', () => {
   const raw = graph()
   expect(
