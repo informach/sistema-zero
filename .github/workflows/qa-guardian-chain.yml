@@ -14,6 +14,9 @@ on:
       - .github/workflows/qa-guardian-chain.yml
 permissions:
   contents: read
+concurrency:
+  group: qa-family-guardian-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   chain:
     runs-on: ubuntu-24.04
@@ -186,6 +189,8 @@ jobs:
         run: node packages/studio/node_modules/playwright-core/cli.js install --with-deps chromium
       - name: Gestão equivalente e concordâncias normais
         run: node packages/familia/tests/guardian-management-browser.mjs
+      - name: Continuidade própria, convite privado e confirmação explícita
+        run: node packages/familia/tests/family-continuity-browser.mjs
       - name: Exclusão com concordância nominal e regressão de autonomia
         run: |
           cd packages/familia

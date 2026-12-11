@@ -1256,7 +1256,9 @@ jobs:
       - name: Autorizações, revisão e retomada das operações
         run: node packages/admin/tests/consent-policies-browser.mjs
       - name: Autorizações da criança na Minha família (Família)
-        run: node packages/familia/tests/parent-consent-browser.mjs
+        run: |
+          node packages/familia/tests/parent-consent-browser.mjs
+          node packages/familia/tests/family-continuity-browser.mjs
       - name: Ajuda da criança, pedido guardado e relato protegido (Kids)
         run: node packages/community-kids/tests/help-routing-browser.mjs
       - name: Recados do filho na Minha família (Família)

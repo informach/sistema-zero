@@ -35,6 +35,16 @@ SQL/tipos da composição e prova visual. Leitores financeiros atuais, corte por
 ponte do histórico aos25 e recuperação excepcional do titular continuam obrigatórios;
 não publicar só a cerca etária ou tratar a composição de rotas como entrega concluída.
 
+Composição ce858df6b3: Auth SQL/cadeia, Members SQL e interfaces da cadeia passaram.
+A tipagem identificou que HttpDeps declarava só capacidades parentais de exclusão;
+6deaf8dfea exige também as três capacidades próprias do mesmo repositório/worker,
+sem cast, outro serviço ou habilitação parcial. Nova tipagem obrigatória. A bateria
+oficial de interfaces48836989020 passou nos dois jobs, incluindo as três faixas.
+Ela é anterior à prova específica de continuidade agora adicionada: componentes,
+fontes e CSS reais em320–1280px, convite somente no fragmento, código por comando
+explícito, recusa de recibo alheio, repetição exata após resposta perdida e aborto
+da prévia na troca de sessão. Transporte é controlado; execução remota pendente.
+
 - [x] Centralizar os marcos em `core/family-continuity/policy.ts` e seus prazos em `drizzle/guardian-age-state.ts`, reutilizando o calendário e o primeiro instante civil real de São Paulo, inclusive horário de verão.
 - [x] Criar `guardianMinorAgePredicate` e `guardianParentalAgePredicate`: nenhuma guarda automática depois dos 18; delegação adulta atual somente até 25. Data ausente não inventa maioridade, data futura não concede autoridade e titularidade já confirmada não regride à guarda por correção de cadastro.
 - [ ] Aplicar o predicado e limitar os prazos nos leitores de autorização, diretório e cadastro parental, roster do Mural e contexto de consentimentos. Não aplicar a leitores históricos próprios do aprendiz.
