@@ -3303,6 +3303,18 @@ const config: GatewayConfigInput = {
       transforms: membersInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
+    // "O que contou nas aulas" no acompanhamento do Família: só a sessão do responsável (a política
+    // Kids fecha `/members/parents/*` à criança; o Members confere `read_progress` no Auth).
+    {
+      id: 'members-guardian-lesson-notes',
+      methods: ['GET'],
+      pathPattern: '/members/parents/children/:profileId/lesson-notes',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
     {
       id: 'members-usage-heartbeat',
       methods: ['POST'],
@@ -3672,6 +3684,30 @@ const config: GatewayConfigInput = {
       authorize: { statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    // O que a criança conta na aula (11/12/2026): a reflexão do Explorador, a previsão de cada parte
+    // e o "aprendi" do Construtor. A política Kids já deixa a criança em `/members/lessons/*` (o
+    // crachá da escola não alcança: a lista dele é fechada); o Members confere aula e perfil.
+    {
+      id: 'members-lesson-learner-notes-get',
+      methods: ['GET'],
+      pathPattern: '/members/lessons/:lessonId/learner-notes',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-lesson-learner-notes-put',
+      methods: ['PUT'],
+      pathPattern: '/members/lessons/:lessonId/learner-notes',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
     },
     {

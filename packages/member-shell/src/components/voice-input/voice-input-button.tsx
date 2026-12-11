@@ -235,7 +235,8 @@ export function VoiceInputButton({
           </span>
         ) : null}
         {ultimoFalado && voz.state === 'idle' && !voz.problem ? (
-          <ZappyOuvirButton textos={[ultimoFalado]} rotulo="Ouvir o que eu falei" />
+          // `textoLivre`: a fala da criança nunca vai ao ElevenLabs (fica na voz do navegador).
+          <ZappyOuvirButton textos={[ultimoFalado]} rotulo="Ouvir o que eu falei" textoLivre />
         ) : null}
       </div>
       {/* Sempre montada: região viva que nasce junto do texto não é anunciada. */}

@@ -157,6 +157,11 @@ import type {
   LessonSection,
   ProjectObjectiveResult,
 } from '@sistemazero/core/learning'
+import {
+  LESSON_LEARNER_NOTE_KINDS,
+  LESSON_LEARNER_NOTE_MAX,
+  type LessonLearnerNoteKind,
+} from '@sistemazero/core/learning/lesson-learner-notes'
 import type { LearningSubject } from '@sistemazero/core/learning-identity'
 import {
   LESSON_SET_MAX_LESSONS,
@@ -8399,6 +8404,50 @@ export const creatorJourneyAdultSyncs = members.table(
     check(
       'creator_journey_adult_syncs_version_check',
       sql`(${t.outcome} in ('synced', 'unchanged')) = (${t.adultPolicyVersion} is not null)`,
+    ),
+  ],
+)
+
+/**
+ * O que a criança escreve ou fala na aula, guardado na conta (11/12/2026): a reflexão do fim da aula
+ * do Explorador, a previsão de cada parte do Construtor e o "O que você aprendeu a fazer?" do fim da
+ * aula do Construtor. Um registro por perfil, aula, parte e tipo (`nulls not distinct`: a reflexão e
+ * o "aprendi" são da aula toda, sem parte); gravar de novo troca o texto. O responsável lê os
+ * recentes no acompanhamento do Família. É texto da criança: sai na exclusão do perfil e na purga
+ * da conta e vai com a junção do perfil da escola (`learner-removal-coverage.ts`,
+ * `members-merge-plan.ts`).
+ */
+export const lessonLearnerNotes = members.table(
+  'lesson_learner_notes',
+  {
+    id: uuid('id').primaryKey(),
+    profileId: uuid('profile_id').notNull(),
+    lessonId: uuid('lesson_id')
+      .notNull()
+      .references(() => lessons.id, { onDelete: 'cascade' }),
+    sectionId: uuid('section_id'),
+    kind: text('kind').$type<LessonLearnerNoteKind>().notNull(),
+    text: text('text').notNull(),
+    spoken: boolean('spoken').notNull().default(false),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    unique('lesson_learner_notes_key_uq')
+      .on(t.profileId, t.lessonId, t.sectionId, t.kind)
+      .nullsNotDistinct(),
+    index('lesson_learner_notes_recent_idx').on(t.profileId, t.updatedAt),
+    check(
+      'lesson_learner_notes_kind_check',
+      sql`${t.kind} in (${sqlList(LESSON_LEARNER_NOTE_KINDS)})`,
+    ),
+    check(
+      'lesson_learner_notes_section_check',
+      sql`(${t.kind} = 'previsao') = (${t.sectionId} is not null)`,
+    ),
+    check(
+      'lesson_learner_notes_text_check',
+      sql`char_length(${t.text}) between 1 and ${sql.raw(String(LESSON_LEARNER_NOTE_MAX))}`,
     ),
   ],
 )
