@@ -1000,6 +1000,18 @@ test('private host maps reordered renamed scoped SDK methods into a normal origi
   const original = structuredClone(f.project)
   const lease = await f.namespaceService.analyze(input)
   try {
+    // Mission preparation starts with ordinary module paths before root-role
+    // discovery expands the SDK capture for function-local imports.
+    const member = await lease.resolveMemberPaths([
+      {
+        file: 'main.py',
+        path: ['original'],
+        probe: scopedFunctionProbe[0]!.probe,
+      },
+    ])
+    expect(member.memberRoles?.[0]?.target.path).toEqual(['desenhar'])
+    expect(member.probes?.[0]?.probe.address.path).toEqual(['desenhar'])
+    expect(member.declarationImports).toBeUndefined()
     const result = await lease.resolveSymbols(scopedFunctionProbe)
     expect(result.roles?.[0]?.target.name).toBe('desenhar')
     expect(result.probes?.[0]?.probe.address).toMatchObject({
@@ -1025,6 +1037,7 @@ test('private host maps reordered renamed scoped SDK methods into a normal origi
     expect(repeated.roles).toEqual(result.roles)
     expect(f.sdkRequests).toHaveLength(admitted)
     await lease.attest([result, repeated])
+    await lease.attest([result, repeated, member])
     expect(f.peakSdkJobs()).toBeLessThanOrEqual(3)
     expect(f.calls.some((path) => path.includes('/executions'))).toBe(false)
   } finally {
