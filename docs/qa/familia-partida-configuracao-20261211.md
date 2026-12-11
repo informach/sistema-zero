@@ -9,3 +9,10 @@ O transporte das duas fases foi extraído, sem duplicar credenciais, mutação, 
 Reprodução mínima no teste de plano misto: o plano de Auth.startCommand e Members.watchPatterns é recusado pelo conciliador antigo; depois de projetar a partida e recalcular o plano, a fase de caminhos recebe somente Members e a barreira final aceita plano vazio. Negativas existentes foram mantidas. Focais118 testes,948 asserções, seis arquivos, zero falhas,4,77s (`staging-start-phase-barriers-focal.log`). Projeção contra o Railway real, CI completo e implantação continuam necessários. Workflow temporário readonly preparado para qualificar a representação real da CLI sem publicar.
 
 A integração conserva o PR346 de voz recebida em stagingf3b670acff;38 arquivos adicionais, sete de código/testes e demais evidências/documentação. O inventário próprio distingue leitura e qualificação, sem aprovar os arquivos por associação ao merge. F08/F17 permanecem na branch isolada de continuidade e não entram nesta onda operacional.
+
+
+## Conferência readonly real
+
+GREEN7fb22d8484/48721049679/job149767294387. Em05:30:51 UTC, a CLI5.62.1 validou a árvore5cc50428c7bbfbf1946bf0866fad23fe47c13719 com zero alterações; o preview terminou com `serviceCount: 0`. Nenhuma mutação foi enviada por essa conferência. Na leitura MCP seguinte, os onze serviços já tinham exatamente `bun packages/<serviço>/src/index.ts`, todos sem patch pendente. Não atribuir essa mudança remota ao preview. O Auth publicado ainda era4b66/abb5f083-cf5c-4b5d-9771-88855cb8ae26, SUCCESS, com antecessor4ce REMOVED: configuração atual e processo já iniciado são evidências distintas.
+
+O plano real vazio qualifica o caminho readonly/noop. Os onze campos projetados, recusa das outras propriedades e a mutação única sem deploy foram exercitados pelos testes de contrato; não foi criada uma divergência artificial no Railway para fazer o teste escrever. Workflow temporário removido após guardar o recibo. CI final, publicação e observação do processo/encerramento do serviço continuam pendentes.

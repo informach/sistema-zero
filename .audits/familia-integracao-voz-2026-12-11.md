@@ -33,10 +33,10 @@ PR346, stagingf3b670acff, preservado após562719. Este inventário não represen
 - [ ] `docs/qa/kids-perfis-plataforma-20261210/voice-fixed-summary.json` — a conferir/qualificar
 - [ ] `docs/qa/kids-perfis-plataforma-20261210/voice-next-profile-proof.json` — a conferir/qualificar
 - [ ] `docs/superpowers/plans/2026-12-10-kids-perfis-plataforma.md` — a conferir/qualificar
-- [ ] `packages/core/package.json` — a conferir/qualificar
-- [ ] `packages/core/src/learning/scene/voice-playback.ts` — a conferir/qualificar
-- [ ] `packages/core/src/learning/scene/voz.ts` — a conferir/qualificar
-- [ ] `packages/core/tests/fixtures/voice-playback-browser.ts` — a conferir/qualificar
-- [ ] `packages/core/tests/voice-playback-entry.test.ts` — a conferir/qualificar
-- [ ] `packages/member-shell/src/components/use-scene-voice.ts` — a conferir/qualificar
-- [ ] `packages/member-shell/src/components/zappy-ouvir-button.tsx` — a conferir/qualificar
+- [ ] `packages/core/package.json` — delta lido; extração com implementação/reexport compartilhados, sem nova autorização; qualificação final da integração pendente
+- [ ] `packages/core/src/learning/scene/voice-playback.ts` — delta lido; extração com implementação/reexport compartilhados, sem nova autorização; qualificação final da integração pendente
+- [ ] `packages/core/src/learning/scene/voz.ts` — delta lido; extração com implementação/reexport compartilhados, sem nova autorização; qualificação final da integração pendente
+- [ ] `packages/core/tests/fixtures/voice-playback-browser.ts` — delta lido; extração com implementação/reexport compartilhados, sem nova autorização; qualificação final da integração pendente
+- [ ] `packages/core/tests/voice-playback-entry.test.ts` — delta lido; extração com implementação/reexport compartilhados, sem nova autorização; qualificação final da integração pendente
+- [ ] `packages/member-shell/src/components/use-scene-voice.ts` — delta lido; extração com implementação/reexport compartilhados, sem nova autorização; qualificação final da integração pendente
+- [ ] `packages/member-shell/src/components/zappy-ouvir-button.tsx` — delta lido; extração com implementação/reexport compartilhados, sem nova autorização; qualificação final da integração pendente
