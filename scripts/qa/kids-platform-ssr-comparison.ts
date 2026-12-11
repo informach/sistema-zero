@@ -11,7 +11,7 @@ import { AgeBandsCatalogSchema } from '../../packages/core/src/band-authoring'
 import { KidsPlatformContextSchema } from '../../packages/core/src/kids-platform'
 import { learnerToolsView } from '../../packages/core/src/creator-tools'
 import { PensaBoardListSchema, PensaProjectListItemSchema } from '../../packages/core/src/pensa'
-import { ActivityAttemptCardSchema } from '../../packages/core/src/activity-attempts'
+import { ActivityAttemptCardSchema, LearnerLibraryPageSchema } from '../../packages/core/src/activity-attempts'
 import { childGuideWelcomeSeenKey, childGuideAvatarDismissedKey, childGuideStartDismissedKey } from '../../packages/community-kids/src/lib/guide'
 
 // Isolated runner only: no staging URL, real token, user or database is used.
@@ -71,6 +71,7 @@ const gateway = Bun.serve({ hostname: '127.0.0.1', port: 3050, async fetch(req) 
   if (url.pathname === '/members/pensa/projects') return Response.json(PensaProjectListItemSchema.array().parse([]))
   if (url.pathname === '/members/live/workspaces') return Response.json({ workspaces: [] })
   if (url.pathname === '/members/activity-attempts') return Response.json(ActivityAttemptCardSchema.array().parse([]))
+  if (url.pathname === '/members/activity-libraries') return Response.json(LearnerLibraryPageSchema.parse({ items: [], nextCursor: null, hasMore: false }))
   if (url.pathname === '/members/teacher-threads/unread-count') return Response.json({ count: 0 })
   if (['/members/gamification/ranking', '/members/gamification/league/me'].includes(url.pathname))
     return Response.json({ error: { code: 'RANKING_NOT_IN_PLAN' } }, { status: 403 })
@@ -173,9 +174,10 @@ try {
           assert.equal(response?.status(), 200, `${version}/${profile.band}/${route}: ${serverLogs.slice(-5).map(x => x.text).join('').slice(-2000)}`)
           assert.equal(new URL(page.url()).pathname, route)
           await page.locator('main').waitFor()
+          if (route === '/') await page.locator('main h1').first().waitFor()
           await page.evaluate(() => document.fonts.ready)
           // A usable destination exists in both versions; record before any screenshot/assertion traversal.
-          const selector = route === '/' ? 'main a[href="/pinta"], main a[href="/criar"]' : 'main a[href="/pinta"]'
+          const selector = route === '/' ? '#kids-app-sidebar a[href="/trilhas"]' : 'main a[href="/pinta"]'
           const action = page.locator(selector).first()
           await action.waitFor({ timeout: 10000 })
           await action.click({ trial: true, timeout: 10000 })
@@ -186,7 +188,7 @@ try {
           })
           await action.focus()
           assert.equal(await action.evaluate(a => a === document.activeElement), true)
-          rows.push({ version, repetition, band: profile.band, route, temperature, ...metrics })
+          rows.push({ version, repetition, band: profile.band, route, temperature, actionTarget: route === '/' ? 'Aprender (with Home h1 rendered)' : 'Pinta (Criar)', ...metrics })
           phase = 'stationary'; await page.waitForTimeout(1000)
         }
         phase = 'closing'; await context.close()
@@ -197,10 +199,11 @@ try {
   assert.deepEqual(invalid, [], 'Every fixture route must be explicit and valid')
   assert.deepEqual(pageErrors, [])
   assert.equal(externalRequests.size, 0)
-  const receipt = { kind: 'controlled-next-ssr-comparison', baseline: '3adf1b9eb6edae1fc435754bf6518530100a6c7c', candidate: 'a61e0cc88e202713382f2b419b3cd511c374cf3a', capturedAt: new Date().toISOString(), protocol: 'Actual standalone production Next builds, same runner/Chromium/viewport, RS256 synthetic student sessions and current Members in-memory HTTP implementation, same empty learner work/course fixtures and owned creator tools, fixed backend clock and 20ms gateway delay; no staging credentials or data. Returning learner: legacy welcome/avatar/start guide flags previously dismissed identically in both versions; cold refers to browser cache, not first use. Alternating A/B order, fresh browser context per band/route then immediate warm load. 3 samples per cell, not p95. Fonts and a creation entry confirmed by trial click and keyboard focus; editor itself is not entered.', rows, pageErrors, failedRequests, invalid, externalRequests: [...externalRequests], gatewayRoutes: Object.fromEntries(observed) }
+  const receipt = { kind: 'controlled-next-ssr-comparison', baseline: '3adf1b9eb6edae1fc435754bf6518530100a6c7c', candidate: 'a61e0cc88e202713382f2b419b3cd511c374cf3a', capturedAt: new Date().toISOString(), protocol: 'Actual standalone production Next builds, same runner/Chromium/viewport, RS256 synthetic student sessions and current Members in-memory HTTP implementation, same empty learner work/course fixtures and owned creator tools, fixed backend clock and 20ms gateway delay; no staging credentials or data. Returning learner: legacy welcome/avatar/start guide flags previously dismissed identically in both versions; cold refers to browser cache, not first use. Alternating A/B order, fresh browser context per band/route then immediate warm load. 3 samples per cell, not p95. Fonts plus rendered Home heading and trial-clickable Aprender entry; Criar requires the Pinta entry. Keyboard focus confirmed; editor itself is not entered.', rows, pageErrors, failedRequests, invalid, externalRequests: [...externalRequests], gatewayRoutes: Object.fromEntries(observed) }
   writeFileSync(join(artifacts, 'controlled-ssr-comparison.json'), JSON.stringify(receipt, null, 2) + '\n')
   console.log(JSON.stringify({ rows: rows.length, pageErrors: pageErrors.length, invalid: invalid.length }))
 } finally {
   writeFileSync(join(artifacts, 'isolated-diagnostic-state.json'), JSON.stringify({ rows, invalid, observed: Object.fromEntries(observed), serverLogs, pageErrors, failedRequests }, null, 2) + '\n')
   await stop(); await browser.close(); await new Promise<void>(resolve => tls.close(() => resolve())); gateway.stop(true)
 }
+
