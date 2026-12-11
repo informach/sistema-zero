@@ -5,6 +5,7 @@ import {
   learnerRemovalPeerReceiptHash,
   learnerRemovalPurposeHash,
 } from '@sistemazero/core/account-removal/learner'
+import { UnauthorizedError } from '@sistemazero/core/http'
 import { PROFILE_MERGE_PEERS, profileMergeChoicesHash } from '@sistemazero/core/profile-merge'
 import { eq } from 'drizzle-orm'
 import { SchoolAccessService } from '../../src/application/school-access/school-access.service'
@@ -94,12 +95,11 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
         resolveParentSession: async (userId, sessionId) => {
           const now = new Date(),
             session = await readCurrentParentSession(conn.db, userId, sessionId, now)
-          return session
-            ? {
-                actor: session.actor,
-                recentAuthentication: isRecentParentAuth(session.authenticatedAt, now),
-              }
-            : null
+          if (!session) throw new UnauthorizedError('Entre novamente na área dos responsáveis.')
+          return {
+            actor: session.actor,
+            recentAuthentication: isRecentParentAuth(session.authenticatedAt, now),
+          }
         },
       },
       guardianAuthority: new DrizzleGuardianAuthorizationRepository(conn.db),

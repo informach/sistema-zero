@@ -231,3 +231,24 @@ Prova local atual37/125 em quatro arquivos passou. A árvore nova precisa de SQL
 Ainda falta terminar a interface/descoberta das concordâncias da junção, atualizar as fixtures
 legadas com sessões/provas reais, conferir exceções nominais da equipe e concluir F08, além
 dos gates globais, integração e staging. Nada deste bloco declara a revisão integral concluída.
+
+Rodada0ca97913b8/48801353894: os13jobs passaram, incluindo SQL475/3151 e os nove
+checks de tipos. A árvore824262fdc9/48804323366 passou SQL, navegador e oito tipos,
+mas Auth reprovou a assinatura nullable do adaptador de sessão na fixture antiga do loteM.
+O adaptador passou a recusar sessão ausente como o serviço canônico; não foi relaxada a
+autorização. A suíte antiga do trabalhador, agora com login/provas reais, passou no jobSQL.
+
+A interface tinha cinco regressões reproduzidas (22pass/5fail), e a descoberta tinha outras
+três (28pass/3fail): espera afirmava execução, aceites fixos não eram apresentados, respostas
+de outra junção/sessão podiam trocar a tela e falhas de consulta sumiam como ausência de par.
+As correções usam contratos portáteis validados, escopo de instância/sessão, aborto e prazo
+de transporte. Aceites pendentes usam consulta manual; preparo e execução mantêm o polling.
+Reautenticação não submete o aceite: a pessoa deve marcar e confirmar de novo. Uma tentativa
+com resposta perdida mantém o mesmo corpo e escolhas. O responsável de qualquer perfil
+afetado pode descobrir o pedido existente, inclusive o iniciado pelo bilhete, sem criar outro.
+
+Provas locais:43pass/130assert nos três arquivos da tela/BFF/bilhete; Core16pass/57assert
+em contrato/hash e concordância. Adicionada prova Chromium com componentes reais, fontes,
+320–1280px, reautenticação, resposta perdida, escolhas fixas e troca de sessão em voo.
+Essa prova nativa e os tipos/SQL da árvore modificada ainda precisam de execução remota.
+As exceções nominais da equipe, F08, integração e staging continuam em aberto.

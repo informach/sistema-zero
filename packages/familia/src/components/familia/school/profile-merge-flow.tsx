@@ -1,10 +1,16 @@
 'use client'
 
-import type { ProfileMergeChoice, ProfileMergeView } from '@sistemazero/core/profile-merge'
-import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
+import {
+  type ProfileMergeChoice,
+  type ProfileMergeConsentCommand,
+  ProfileMergeConsentCommandSchema,
+  type ProfileMergeView,
+} from '@sistemazero/core/profile-merge/contracts'
+import { apiGet, apiSend } from '@sistemazero/member-shell/lib/api'
+import { useLearningRequestInstance } from '@sistemazero/member-shell/lib/learning-request-instance'
 import { Check, Circle, X } from 'lucide-react'
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { ConfirmIdentityForm } from '@/app/(app)/minha-familia/confirmar/confirm-form'
 import { AuthAlert, LiveMessage } from '@/components/community/auth/auth-fields'
 import { firstName } from '@/lib/child-school'
@@ -23,6 +29,7 @@ import {
   mergeReasonText,
   mergeStepStateText,
 } from '@/lib/profile-merge'
+import { profileMergeFailure, readMergeReply } from '@/lib/profile-merge-response'
 
 /** O tempo entre duas leituras do andamento. */
 export const MERGE_POLL_MS = 2_000
@@ -39,6 +46,8 @@ type PollStop = { text: string; login: boolean }
  * (429), a falha do servidor e a rede caída seguem tentando.
  */
 function pollStopOf(status: number, body: { error?: { code?: string; message?: string } } | null) {
+  if (body?.error?.code === 'INVALID_RESPONSE')
+    return { text: body.error.message || 'A resposta da junção não confere.', login: false }
   if (status === 401)
     return { text: 'A sua sessão acabou. Entre de novo para ver o andamento.', login: true }
   if (status === 404)
@@ -68,130 +77,209 @@ function pollStopOf(status: number, body: { error?: { code?: string; message?: s
  * até o fim. Serve às duas entradas: o bilhete e a página do filho. A prévia que ainda está sendo
  * preparada (`previewing`) e os passos que andam são lidos de tempos em tempos.
  */
-export function ProfileMergeFlow({
+export type ProfileMergeFlowProps = {
+  initial: ProfileMergeView
+  confirmNext: string
+  onRestart?: () => void
+  onUseSchoolProfile?: () => void
+  pause?: (ms: number) => Promise<void>
+}
+
+export function ProfileMergeFlow(props: ProfileMergeFlowProps) {
+  return <ScopedProfileMergeFlow key={props.initial.runId} {...props} />
+}
+
+function ScopedProfileMergeFlow({
   initial,
   confirmNext,
   onRestart,
   onUseSchoolProfile,
   pause = delay,
-}: {
-  initial: ProfileMergeView
-  /** Para onde a confirmação de identidade (e o "entre de novo") volta. */
-  confirmNext: string
-  /** Pedir a prévia de novo (a junção que mudou, venceu ou não pôde ser preparada). */
-  onRestart?: () => void
-  /**
-   * Só no bilhete (coorte c): a junção que não deu ou não anda mais oferece usar o perfil que a
-   * escola criou, como mais um filho (o caminho de antes da junção).
-   */
-  onUseSchoolProfile?: () => void
-  pause?: (ms: number) => Promise<void>
-}) {
+}: ProfileMergeFlowProps) {
   const [view, setView] = useState(initial)
-  const [choices, setChoices] = useState<Record<string, ProfileMergeChoice>>({})
+  const [choices, setChoices] = useState<Record<string, ProfileMergeChoice>>(
+    () => initial.consent?.choices ?? {},
+  )
   const [understood, setUnderstood] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
-  /** O consentimento recusado porque a prévia mudou ou venceu: a tela oferece ver de novo. */
   const [stale, setStale] = useState(false)
   const [reauth, setReauth] = useState(false)
   const [stopped, setStopped] = useState<PollStop | null>(null)
   const [live, setLive] = useState('')
-  const child = firstName(view.target.name)
-  const items = mergeItems(view)
+  const ended = useRef(false),
+    pending = useRef<AbortController | null>(null),
+    polling = useRef<AbortController | null>(null),
+    attempt = useRef<ProfileMergeConsentCommand | null>(null)
+  const endScope = useCallback((stop: PollStop) => {
+    ended.current = true
+    pending.current?.abort()
+    polling.current?.abort()
+    attempt.current = null
+    setBusy(false)
+    setStopped(stop)
+  }, [])
+  const capture = useLearningRequestInstance(`profile-merge:${initial.runId}`, () =>
+    endScope({
+      text: 'A sessão mudou. Reabra esta página na sua própria conta para continuar.',
+      login: false,
+    }),
+  )
+  const child = firstName(view.target.name),
+    items = mergeItems(view)
+  const selectedChoices = view.consent?.choices ?? choices
   const polled = mergeIsPolled(view) && !stopped
+  useEffect(
+    () => () => {
+      pending.current?.abort()
+    },
+    [],
+  )
 
-  // O andamento: lê a junção de tempos em tempos enquanto a prévia é preparada ou os passos andam.
+  const install = useCallback((next: ProfileMergeView) => {
+    attempt.current = null
+    setUnderstood(false)
+    setReauth(false)
+    setView(next)
+    setChoices(next.consent?.choices ?? {})
+    setLive(
+      next.state === 'done'
+        ? 'Pronto: os dois perfis viraram um só.'
+        : next.state === 'preview' && next.consent
+          ? 'Concordância registrada. Aguardando os demais responsáveis.'
+          : next.state === 'preview'
+            ? 'A prévia está pronta. Veja o que vem do perfil da escola.'
+            : next.state === 'consented' || next.state === 'running'
+              ? 'Juntando os perfis.'
+              : 'O estado da junção foi conferido.',
+    )
+  }, [])
+
+  // Só o preparo e a execução têm acompanhamento automático; aceites pendentes usam consulta explícita.
   useEffect(() => {
     if (!polled) return
-    let cancelled = false
+    let cancelled = false,
+      controller: AbortController | null = null
+    const current = capture()
     void (async () => {
-      while (!cancelled) {
+      while (!cancelled && current() && !ended.current) {
         await pause(MERGE_POLL_MS)
-        if (cancelled) return
+        if (cancelled || !current() || ended.current) return
+        controller = new AbortController()
+        polling.current = controller
         try {
-          const res = await fetch(`/api/familia/juncoes/${encodeURIComponent(view.runId)}`)
-          const body = (await res.json().catch(() => null)) as {
-            merge?: ProfileMergeView
-            error?: { code?: string; message?: string }
-          } | null
-          if (cancelled) return
-          if (res.ok && body?.merge) {
-            const next = body.merge
-            setView(next)
-            if (!mergeIsPolled(next)) {
-              setLive(
-                next.state === 'done'
-                  ? 'Pronto: os dois perfis viraram um só.'
-                  : next.state === 'preview'
-                    ? 'A prévia está pronta. Veja o que vem do perfil da escola.'
-                    : 'A junção parou.',
-              )
-              return
-            }
-            continue
-          }
-          const stop = pollStopOf(res.status, body)
+          const raw = await apiGet<unknown>(
+            `/api/familia/juncoes/${encodeURIComponent(view.runId)}`,
+            undefined,
+            { signal: AbortSignal.any([controller.signal, AbortSignal.timeout(15000)]) },
+          )
+          if (cancelled || !current() || ended.current) return
+          const next = readMergeReply(raw, initial)
+          install(next)
+          if (!mergeIsPolled(next)) return
+        } catch (cause) {
+          if (cancelled || !current() || ended.current) return
+          const failure = profileMergeFailure(cause),
+            stop = pollStopOf(failure.status, { error: failure })
           if (stop) {
-            // A frase vai num alerta (`role="alert"`), que já é anunciado.
-            setStopped(stop)
+            endScope(stop)
             return
           }
-        } catch {
-          // A rede caiu: a próxima volta tenta de novo.
+          setLive('A conferência não respondeu. Tentaremos novamente.')
         }
       }
     })()
     return () => {
       cancelled = true
+      controller?.abort()
+      if (polling.current === controller) polling.current = null
     }
-  }, [polled, view.runId, pause])
+  }, [polled, view.runId, pause, capture, initial, endScope, install])
+
+  async function loadCurrent() {
+    if (ended.current || pending.current) return
+    const controller = new AbortController(),
+      current = capture()
+    pending.current = controller
+    setBusy(true)
+    setError('')
+    try {
+      const raw = await apiGet<unknown>(
+        `/api/familia/juncoes/${encodeURIComponent(view.runId)}`,
+        undefined,
+        { signal: AbortSignal.any([controller.signal, AbortSignal.timeout(15000)]) },
+      )
+      if (current() && !ended.current) install(readMergeReply(raw, initial))
+    } catch (cause) {
+      if (current() && !ended.current && !controller.signal.aborted) {
+        const failure = profileMergeFailure(cause),
+          stop = pollStopOf(failure.status, { error: failure })
+        if (stop) endScope(stop)
+        else setError(failure.message)
+      }
+    } finally {
+      if (pending.current === controller) pending.current = null
+      if (current() && !ended.current) setBusy(false)
+    }
+  }
 
   async function confirm() {
-    if (!view.preview || !understood || !mergeChoicesComplete(items, choices)) return
+    if (
+      ended.current ||
+      pending.current ||
+      !view.preview ||
+      !understood ||
+      !mergeChoicesComplete(items, selectedChoices) ||
+      (view.consent && !view.consent.canConfirm)
+    )
+      return
+    const command = ProfileMergeConsentCommandSchema.safeParse({
+      previewHash: view.preview.previewHash,
+      choices: Object.fromEntries(items.map((item) => [item.key, selectedChoices[item.key]])),
+      acknowledged: true,
+    })
+    if (!command.success) {
+      setError('Confira todas as escolhas antes de confirmar.')
+      return
+    }
+    attempt.current ??= command.data
+    const controller = new AbortController(),
+      current = capture()
+    pending.current = controller
     setError('')
     setStale(false)
     setBusy(true)
     try {
-      const res = await fetch(`/api/familia/juncoes/${encodeURIComponent(view.runId)}/confirmar`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({
-          previewHash: view.preview.previewHash,
-          choices: Object.fromEntries(items.map((item) => [item.key, choices[item.key]])),
-          acknowledged: true,
-        }),
-      })
-      const body = (await res.json().catch(() => null)) as {
-        merge?: ProfileMergeView
-        error?: { code?: string; message?: string }
-      } | null
-      if (!res.ok) {
-        const code = body?.error?.code ?? ''
-        if (code === 'PARENT_REAUTH_REQUIRED') {
-          setReauth(true)
-          setLive('Para juntar os perfis, confirme que é você.')
-          return
-        }
-        setReauth(false)
-        if (code === 'PROFILE_MERGE_CONSENT_MISMATCH') {
-          setStale(true)
-          setError(
-            body?.error?.message?.trim() ||
-              'A prévia mudou ou venceu. Veja de novo antes de confirmar.',
-          )
-          return
-        }
-        setError(body?.error?.message ?? 'Não deu para confirmar agora. Tente de novo.')
+      const raw = await apiSend<unknown>(
+        `/api/familia/juncoes/${encodeURIComponent(view.runId)}/confirmar`,
+        'POST',
+        attempt.current,
+        undefined,
+        { signal: AbortSignal.any([controller.signal, AbortSignal.timeout(20000)]) },
+      )
+      if (current() && !ended.current) install(readMergeReply(raw, initial))
+    } catch (cause) {
+      if (!current() || ended.current || controller.signal.aborted) return
+      const failure = profileMergeFailure(cause)
+      if (failure.code === 'PARENT_REAUTH_REQUIRED') {
+        setReauth(true)
+        setLive('Confirme seu acesso antes de confirmar a concordância.')
+        return
+      }
+      if (failure.status === 401 || failure.code === 'SESSION_CHANGED') {
+        endScope(
+          pollStopOf(failure.status, { error: failure }) ?? { text: failure.message, login: false },
+        )
         return
       }
       setReauth(false)
-      if (body?.merge) setView(body.merge)
-      setLive('Juntando os perfis.')
-    } catch {
-      setError('Não foi possível conectar. Confira a internet e tente de novo.')
+      setStale(
+        failure.code === 'PROFILE_MERGE_CONSENT_MISMATCH' || failure.code === 'INVALID_RESPONSE',
+      )
+      setError(failure.message)
     } finally {
-      setBusy(false)
+      if (pending.current === controller) pending.current = null
+      if (current() && !ended.current) setBusy(false)
     }
   }
 
@@ -199,14 +287,31 @@ export function ProfileMergeFlow({
   const peers = view.preview?.peers ?? []
   const moves = mergeMoveLines(peers)
   const kept = mergeKeptLines(peers)
-  const ready = understood && mergeChoicesComplete(items, choices)
+  const ready =
+    understood &&
+    mergeChoicesComplete(items, selectedChoices) &&
+    (!view.consent || view.consent.canConfirm)
   const hasDrafts = items.some((item) => item.kind === 'creation')
   const hasOthers = items.some((item) => item.kind !== 'creation')
-  const ended =
+  const terminal =
     view.state === 'unavailable' || view.state === 'reverted' || view.state === 'expired'
   const offerSchoolProfile =
-    Boolean(onUseSchoolProfile) && ended && (view.state === 'unavailable' || action !== 'retry')
+    Boolean(onUseSchoolProfile) && terminal && (view.state === 'unavailable' || action !== 'retry')
 
+  if (stopped)
+    return (
+      <section className="flex flex-col items-start gap-3">
+        <AuthAlert tone="error">{stopped.text}</AuthAlert>
+        {stopped.login ? (
+          <Link
+            href={loginHref(safeLoginNext(confirmNext))}
+            className="sz-btn-outline min-h-11 px-5"
+          >
+            Entrar de novo
+          </Link>
+        ) : null}
+      </section>
+    )
   return (
     <section className="sz-card flex flex-col gap-5 p-5 sm:p-6" aria-labelledby="juncao-titulo">
       <LiveMessage message={live} />
@@ -224,22 +329,8 @@ export function ProfileMergeFlow({
 
       {view.state === 'failed' ? (
         <AuthAlert tone="info">
-          Não deu para terminar, e a nossa equipe já está conferindo. Nada se perde.
+          A junção precisa de recuperação antes de continuar. Peça ajuda à equipe.
         </AuthAlert>
-      ) : null}
-
-      {stopped ? (
-        <div className="flex flex-col items-start gap-3">
-          <AuthAlert tone="error">{stopped.text}</AuthAlert>
-          {stopped.login ? (
-            <Link
-              href={loginHref(safeLoginNext(confirmNext))}
-              className="sz-btn-outline min-h-11 px-5"
-            >
-              Entrar de novo
-            </Link>
-          ) : null}
-        </div>
       ) : null}
 
       {action === 'prepare' && !stopped ? (
@@ -248,6 +339,29 @@ export function ProfileMergeFlow({
         </p>
       ) : null}
 
+      {view.state === 'preview' && view.consent ? (
+        <div className="flex flex-col gap-3">
+          <p role="status">
+            Aguardando a confirmação dos responsáveis afetados: {view.consent.confirmed} de{' '}
+            {view.consent.required}. A junção só começa após todas as confirmações.
+          </p>
+          {!view.consent.canConfirm ? <p>Você já confirmou esta junção.</p> : null}
+          <button
+            type="button"
+            className="sz-btn-outline min-h-11 px-5"
+            disabled={busy}
+            onClick={() => void loadCurrent()}
+          >
+            Conferir confirmações
+          </button>
+        </div>
+      ) : null}
+      {action === 'choose' && !view.consent ? (
+        <p className="text-sm">
+          Todos os responsáveis afetados precisam confirmar na própria conta antes de juntar os
+          perfis.
+        </p>
+      ) : null}
       {action === 'choose' ? (
         reauth ? (
           <div className="flex flex-col gap-3">
@@ -256,7 +370,14 @@ export function ProfileMergeFlow({
               Juntar os perfis mexe no perfil de uma criança. Por isso pedimos a sua senha ou um
               código no seu e-mail. O que você escolheu continua aqui.
             </p>
-            <ConfirmIdentityForm next={confirmNext} onConfirmed={() => void confirm()} />
+            <ConfirmIdentityForm
+              next={confirmNext}
+              onConfirmed={() => {
+                setReauth(false)
+                setUnderstood(false)
+                setLive('Acesso confirmado. Confira as escolhas e confirme sua concordância.')
+              }}
+            />
           </div>
         ) : (
           <div className="flex flex-col gap-5">
@@ -297,7 +418,11 @@ export function ProfileMergeFlow({
             {items.length ? (
               <fieldset className="m-0 flex flex-col gap-4 border-0 p-0">
                 <legend className="mb-1 font-semibold">
-                  Feito nos dois perfis: escolha o que fica com {child}
+                  {view.consent ? (
+                    'Escolhas conferidas para esta junção'
+                  ) : (
+                    <>Feito nos dois perfis: escolha o que fica com {child}</>
+                  )}
                 </legend>
                 {hasOthers ? (
                   <p className="text-muted-foreground text-sm">
@@ -333,7 +458,8 @@ export function ProfileMergeFlow({
                             id={id}
                             type="radio"
                             name={item.key}
-                            checked={choices[item.key] === side}
+                            disabled={busy || Boolean(view.consent) || attempt.current !== null}
+                            checked={selectedChoices[item.key] === side}
                             onChange={() =>
                               setChoices((current) => ({ ...current, [item.key]: side }))
                             }
@@ -350,29 +476,33 @@ export function ProfileMergeFlow({
                 ))}
               </fieldset>
             ) : null}
-            <label className="flex items-start gap-3 text-sm">
-              <input
-                type="checkbox"
-                className="mt-1"
-                checked={understood}
-                onChange={(event) => setUnderstood(event.target.checked)}
-              />
-              <span>
-                Entendi: os dois perfis viram um só. O perfil da escola fica guardado, sem uso, e a
-                escola passa a ver o perfil {view.target.name}.
-              </span>
-            </label>
-            <div>
-              <button
-                type="button"
-                className="sz-btn min-h-12 px-6"
-                disabled={!ready || busy}
-                aria-busy={busy || undefined}
-                onClick={() => void confirm()}
-              >
-                Juntar os perfis
-              </button>
-            </div>
+            {!view.consent || view.consent.canConfirm ? (
+              <>
+                <label className="flex items-start gap-3 text-sm">
+                  <input
+                    type="checkbox"
+                    className="mt-1"
+                    checked={understood}
+                    onChange={(event) => setUnderstood(event.target.checked)}
+                  />
+                  <span>
+                    Entendi: os dois perfis viram um só. O perfil da escola fica guardado, sem uso,
+                    e a escola passa a ver o perfil {view.target.name}.
+                  </span>
+                </label>
+                <div>
+                  <button
+                    type="button"
+                    className="sz-btn min-h-12 px-6"
+                    disabled={!ready || busy}
+                    aria-busy={busy || undefined}
+                    onClick={() => void confirm()}
+                  >
+                    {view.consent ? 'Confirmar minha concordância' : 'Juntar os perfis'}
+                  </button>
+                </div>
+              </>
+            ) : null}
           </div>
         )
       ) : null}
@@ -414,9 +544,12 @@ export function ProfileMergeFlow({
         </div>
       ) : null}
 
-      {ended ? (
+      {terminal ? (
         <div className="flex flex-col items-start gap-3">
           <AuthAlert tone="info">{mergeReasonText(view.reason, view)}</AuthAlert>
+          {view.origin === 'school_ticket' && !onRestart ? (
+            <p className="text-sm">Para pedir uma nova junção, reabra o bilhete da escola.</p>
+          ) : null}
           {offerSchoolProfile ? (
             <p className="text-muted-foreground text-sm">
               Se preferir, use o perfil que a escola criou: ele passa a fazer parte da sua família,

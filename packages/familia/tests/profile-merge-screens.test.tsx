@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test'
 import type { ProfileMergeView } from '@sistemazero/core/profile-merge'
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { BilheteFlow } from '../src/components/familia/school/bilhete-flow'
 import { ProfileMergeCard } from '../src/components/familia/school/profile-merge-card'
 import { ProfileMergeFlow } from '../src/components/familia/school/profile-merge-flow'
@@ -22,7 +22,7 @@ const originalFetch = globalThis.fetch
 const RUN = '77777777-aaaa-4777-8777-777777777777'
 const S = '44444444-aaaa-4444-8444-444444444444'
 const F = '55555555-aaaa-4555-8555-555555555555'
-type Reply = (body: Record<string, unknown>) => Response
+type Reply = (body: Record<string, unknown>) => Response | Promise<Response>
 let routes: Record<string, Reply[]> = {}
 let sent: { key: string; body: Record<string, unknown> }[] = []
 
@@ -430,7 +430,7 @@ describe('revisão do lote M: o cartão da página do filho', () => {
     expect(screen.queryAllByRole('button')).toHaveLength(0)
   })
 
-  test('a própria junção que espera a equipe (failed) abre a tela', async () => {
+  test('a própria junção que precisa de recuperação (failed) abre a tela sem inventar atendimento', async () => {
     on('GET', `/api/familia/children/${F}/juncao`, () =>
       Response.json({ candidates: [candidate({ state: 'failed', runId: RUN })] }),
     )
@@ -445,7 +445,7 @@ describe('revisão do lote M: o cartão da página do filho', () => {
     )
     fireEvent.click(screen.getByRole('button', { name: 'Ver a junção' }))
     await waitFor(() =>
-      expect(screen.queryByText(/a nossa equipe já está conferindo/) !== null).toBe(true),
+      expect(screen.queryByText(/A junção precisa de recuperação/) !== null).toBe(true),
     )
   })
 
@@ -594,5 +594,218 @@ describe('revisão do lote M: o bilhete', () => {
     expect(ticketErrorText('SCHOOL_TICKET_USED', 'outra frase')).toBe(
       'Este bilhete já foi usado. Fale com a secretaria da escola.',
     )
+  })
+})
+
+function waitingForGuardians(canConfirm: boolean) {
+  return preview({
+    consent: {
+      required: 2,
+      confirmed: 1,
+      canConfirm,
+      choices: { 'members:lesson:aula-1': 'family' },
+    },
+  })
+}
+
+function consentCandidate() {
+  const view = waitingForGuardians(true)
+  return {
+    origin: 'school_ticket',
+    source: view.source,
+    target: view.target,
+    institutionName: view.institutionName,
+    runId: view.runId,
+    state: view.state,
+  }
+}
+
+describe('descoberta e escopo das concordâncias', () => {
+  test('o responsável afetado no perfil de origem também pode encontrar a mesma concordância', async () => {
+    on('GET', `/api/familia/children/${S}/juncao`, () =>
+      Response.json({ candidates: [consentCandidate()] }),
+    )
+    on('GET', `/api/familia/juncoes/${RUN}`, () =>
+      Response.json({ merge: waitingForGuardians(true) }),
+    )
+    render(<ProfileMergeCard profileId={S} confirmNext="/minha-familia" />)
+    await act(async () => {})
+    fireEvent.click(screen.getByRole('button', { name: 'Ver a junção' }))
+    await act(async () => {})
+    expect(screen.queryByRole('button', { name: 'Confirmar minha concordância' }) !== null).toBe(
+      true,
+    )
+    expect(sent.some((row) => row.key.startsWith('POST '))).toBe(false)
+  })
+
+  test('uma falha de leitura fica visível e permite repetir apenas a consulta', async () => {
+    on(
+      'GET',
+      `/api/familia/children/${F}/juncao`,
+      () =>
+        Response.json(
+          { error: { code: 'UNAVAILABLE', message: 'Consulta indisponível.' } },
+          { status: 503 },
+        ),
+      () => Response.json({ candidates: [] }),
+    )
+    render(<ProfileMergeCard profileId={F} confirmNext="/minha-familia" />)
+    await act(async () => {})
+    expect(screen.queryByText('Consulta indisponível.') !== null).toBe(true)
+    fireEvent.click(screen.getByRole('button', { name: 'Tentar consultar de novo' }))
+    await act(async () => {})
+    expect(sent.map((row) => row.key)).toEqual([
+      `GET /api/familia/children/${F}/juncao`,
+      `GET /api/familia/children/${F}/juncao`,
+    ])
+    expect(screen.queryByText('Consulta indisponível.') === null).toBe(true)
+  })
+
+  test('troca de sessão recusa candidatos que chegam depois e oculta os dados privados', async () => {
+    const pending = Promise.withResolvers<Response>()
+    on('GET', `/api/familia/children/${F}/juncao`, () => pending.promise)
+    render(<ProfileMergeCard profileId={F} confirmNext="/minha-familia" />)
+    await act(async () => {
+      window.dispatchEvent(new Event('sz:session-changed'))
+      pending.resolve(Response.json({ candidates: [consentCandidate()] }))
+    })
+    expect(screen.queryByText(/A sessão mudou/) !== null).toBe(true)
+    expect(screen.queryByText(/Escola Ipê Amarelo/) === null).toBe(true)
+    expect(screen.queryByRole('button', { name: 'Ver a junção' }) === null).toBe(true)
+  })
+
+  test('candidato de outro perfil é recusado antes de oferecer a ação', async () => {
+    on('GET', `/api/familia/children/${F}/juncao`, () =>
+      Response.json({
+        candidates: [
+          {
+            ...consentCandidate(),
+            target: { profileId: RUN, name: 'Outro perfil' },
+          },
+        ],
+      }),
+    )
+    render(<ProfileMergeCard profileId={F} confirmNext="/minha-familia" />)
+    await act(async () => {})
+    expect(screen.queryByText(/A resposta da junção não confere/) !== null).toBe(true)
+    expect(screen.queryByRole('button', { name: 'Ver a junção' }) === null).toBe(true)
+  })
+
+  test('o afetado retoma o pedido do bilhete, sem tentar iniciar uma nova junção', async () => {
+    on('GET', `/api/familia/children/${F}/juncao`, () =>
+      Response.json({ candidates: [consentCandidate()] }),
+    )
+    on('GET', `/api/familia/juncoes/${RUN}`, () =>
+      Response.json({ merge: waitingForGuardians(true) }),
+    )
+    render(<ProfileMergeCard profileId={F} confirmNext="/minha-familia" />)
+    await act(async () => {})
+    fireEvent.click(screen.getByRole('button', { name: 'Ver a junção' }))
+    await act(async () => {})
+    expect(screen.queryByRole('button', { name: 'Confirmar minha concordância' }) !== null).toBe(
+      true,
+    )
+    expect(sent.some((row) => row.key.startsWith('POST '))).toBe(false)
+  })
+})
+
+function confirmDisplayedMerge() {
+  fireEvent.click(screen.getByLabelText(/A de casa/))
+  fireEvent.click(screen.getByLabelText(/Entendi/))
+  fireEvent.click(
+    screen.getByRole('button', { name: /Juntar os perfis|Confirmar minha concordância/ }),
+  )
+}
+
+describe('concordância nominal na interface da junção', () => {
+  test('quem já confirmou aguarda os demais sem anunciar movimentação', () => {
+    render(
+      <ProfileMergeFlow
+        initial={waitingForGuardians(false)}
+        confirmNext="/minha-familia"
+        pause={now}
+      />,
+    )
+    expect(screen.queryByText(/Aguardando a confirmação dos responsáveis afetados/) !== null).toBe(
+      true,
+    )
+    expect(
+      screen.queryByRole('button', { name: /Juntar os perfis|Confirmar minha concordância/ }) ===
+        null,
+    ).toBe(true)
+  })
+
+  test('outro afetado confere escolhas fixadas antes de dar seu aceite', async () => {
+    const waiting = waitingForGuardians(true)
+    on('POST', `/api/familia/juncoes/${RUN}/confirmar`, () =>
+      Response.json({
+        merge: preview({
+          state: 'consented',
+          consent: {
+            required: 2,
+            confirmed: 2,
+            canConfirm: false,
+            choices: { 'members:lesson:aula-1': 'family' },
+          },
+        }),
+      }),
+    )
+    render(<ProfileMergeFlow initial={waiting} confirmNext="/minha-familia" pause={now} />)
+    const choice = screen.getByLabelText(/A de casa/)
+    expect(choice instanceof HTMLInputElement && choice.checked && choice.disabled).toBe(true)
+    fireEvent.click(screen.getByLabelText(/Entendi/))
+    fireEvent.click(
+      screen.getByRole('button', { name: /Juntar os perfis|Confirmar minha concordância/ }),
+    )
+    await act(async () => {})
+    expect(
+      sent.find((row) => row.key === `POST /api/familia/juncoes/${RUN}/confirmar`)?.body.choices,
+    ).toEqual({ 'members:lesson:aula-1': 'family' })
+  })
+
+  test('resposta parcial não afirma que já está juntando e não cria polling de espera', async () => {
+    on('POST', `/api/familia/juncoes/${RUN}/confirmar`, () =>
+      Response.json({ merge: waitingForGuardians(false) }),
+    )
+    render(<ProfileMergeFlow initial={preview()} confirmNext="/minha-familia" pause={now} />)
+    confirmDisplayedMerge()
+    await act(async () => {})
+    expect(screen.queryByText('Juntando os perfis.') === null).toBe(true)
+    expect(screen.queryByText(/Aguardando a confirmação dos responsáveis afetados/) !== null).toBe(
+      true,
+    )
+    expect(sent.filter((row) => row.key.startsWith('GET '))).toHaveLength(0)
+  })
+
+  test('troca de sessão encerra a tela e recusa a confirmação que chegou atrasada', async () => {
+    const pending = Promise.withResolvers<Response>()
+    on('POST', `/api/familia/juncoes/${RUN}/confirmar`, () => pending.promise)
+    render(<ProfileMergeFlow initial={preview()} confirmNext="/minha-familia" pause={now} />)
+    confirmDisplayedMerge()
+    await act(async () => {
+      window.dispatchEvent(new Event('sz:session-changed'))
+      pending.resolve(Response.json({ merge: waitingForGuardians(false) }))
+    })
+    expect(screen.queryByText(/A sessão mudou/) !== null).toBe(true)
+    expect(screen.queryByText(/Escola Ipê Amarelo/) === null).toBe(true)
+    expect(
+      screen.queryByRole('button', { name: /Juntar os perfis|Confirmar minha concordância/ }) ===
+        null,
+    ).toBe(true)
+  })
+
+  test('resposta de outra junção não substitui a prévia conferida', async () => {
+    const otherId = '99999999-aaaa-4999-8999-999999999999',
+      other = preview({ runId: otherId })
+    if (other.preview)
+      other.preview = {
+        ...other.preview,
+        peers: other.preview.peers.map((peer) => ({ ...peer, runId: otherId })),
+      }
+    on('POST', `/api/familia/juncoes/${RUN}/confirmar`, () => Response.json({ merge: other }))
+    render(<ProfileMergeFlow initial={preview()} confirmNext="/minha-familia" pause={now} />)
+    confirmDisplayedMerge()
+    await act(async () => {})
+    expect(screen.queryByText(/A resposta da junção não confere/) !== null).toBe(true)
   })
 })

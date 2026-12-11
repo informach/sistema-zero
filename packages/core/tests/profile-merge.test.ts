@@ -9,6 +9,8 @@ import {
   ProfileMergePeerReceiptSchema,
   ProfileMergePeerRequestSchema,
   ProfileMergePurposeSchema,
+  type ProfileMergeView,
+  ProfileMergeViewSchema,
   profileMergeChoicesCover,
   profileMergeChoicesHash,
   profileMergeChoicesOf,
@@ -85,6 +87,52 @@ function preview(over: Partial<ProfileMergePeerPreview> = {}): ProfileMergePeerP
     ...over,
   }
 }
+
+test('a visão pública recusa prévia de outro escopo e concordâncias incompatíveis', () => {
+  const view: ProfileMergeView = {
+    runId: RUN,
+    origin: 'taken_provisional',
+    state: 'preview',
+    source: { profileId: S, name: 'Perfil da escola' },
+    target: { profileId: F, name: 'Perfil da família' },
+    institutionName: null,
+    preview: {
+      peers: [preview()],
+      previewHash: 'b'.repeat(64),
+      expiresAt: new Date(now.getTime() + 1800000).toISOString(),
+    },
+    consent: {
+      required: 2,
+      confirmed: 1,
+      canConfirm: true,
+      choices: { 'members:lesson:aula-1': 'family' },
+    },
+    steps: PROFILE_MERGE_STEPS.map((step) => ({ step, state: 'pending' })),
+    reason: null,
+    createdAt: now.toISOString(),
+    consentedAt: null,
+    finishedAt: null,
+  }
+  expect(ProfileMergeViewSchema.safeParse(view).success).toBe(true)
+  for (const invalid of [
+    { ...view, source: view.target },
+    { ...view, preview: { ...view.preview, peers: [preview({ runId: SESSION })] } },
+    {
+      ...view,
+      preview: {
+        ...view.preview,
+        peers: [preview({ pair: { sourceProfileId: F, targetProfileId: S } })],
+      },
+    },
+    { ...view, preview: { ...view.preview, peers: [preview(), preview()] } },
+    { ...view, consent: { ...view.consent, confirmed: 3 } },
+    { ...view, consent: { ...view.consent, confirmed: 2 } },
+    { ...view, state: 'consented', consent: { ...view.consent, confirmed: 2 } },
+    { ...view, consent: { ...view.consent, choices: {} } },
+    { ...view, consent: { ...view.consent, choices: { 'hub:game:foreign': 'school' } } },
+  ])
+    expect(ProfileMergeViewSchema.safeParse(invalid).success).toBe(false)
+})
 
 describe('profile-merge: o par e os passos', () => {
   test('o perfil da escola e o da família precisam ser diferentes', () => {

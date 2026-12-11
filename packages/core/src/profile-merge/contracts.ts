@@ -418,42 +418,78 @@ export const ProfileMergeProfileRefSchema = z.strictObject({
   name: z.string().trim().min(1).max(120),
 })
 
-export const ProfileMergeViewSchema = z.strictObject({
-  runId: IdentityUuidSchema,
-  origin: ProfileMergeOriginSchema,
-  state: ProfileMergeStateSchema,
-  /** O perfil que a escola criou (S) e o da família, que fica (F). */
-  source: ProfileMergeProfileRefSchema,
-  target: ProfileMergeProfileRefSchema,
-  /** A escola do vínculo, para a tela dizer de onde vem o perfil. */
-  institutionName: z.string().trim().max(160).nullable(),
-  /** Presente após o primeiro aceite; todos conferem as mesmas escolhas. */
-  consent: z
-    .strictObject({
-      required: z.number().int().min(1).max(200),
-      confirmed: z.number().int().nonnegative().max(200),
-      canConfirm: z.boolean(),
-      choices: ProfileMergeChoicesSchema,
-    })
-    .optional(),
-  preview: z
-    .strictObject({
-      peers: z.array(ProfileMergePeerPreviewSchema).max(PROFILE_MERGE_PEERS.length),
-      previewHash: Sha256Schema,
-      expiresAt: InstantSchema,
-    })
-    .nullable(),
-  steps: z
-    .array(
-      z.strictObject({ step: ProfileMergeStepSchema, state: z.enum(PROFILE_MERGE_STEP_STATES) }),
+export const ProfileMergeViewSchema = z
+  .strictObject({
+    runId: IdentityUuidSchema,
+    origin: ProfileMergeOriginSchema,
+    state: ProfileMergeStateSchema,
+    /** O perfil que a escola criou (S) e o da família, que fica (F). */
+    source: ProfileMergeProfileRefSchema,
+    target: ProfileMergeProfileRefSchema,
+    /** A escola do vínculo, para a tela dizer de onde vem o perfil. */
+    institutionName: z.string().trim().max(160).nullable(),
+    /** Presente após o primeiro aceite; todos conferem as mesmas escolhas. */
+    consent: z
+      .strictObject({
+        required: z.number().int().min(1).max(200),
+        confirmed: z.number().int().nonnegative().max(200),
+        canConfirm: z.boolean(),
+        choices: ProfileMergeChoicesSchema,
+      })
+      .optional(),
+    preview: z
+      .strictObject({
+        peers: z.array(ProfileMergePeerPreviewSchema).max(PROFILE_MERGE_PEERS.length),
+        previewHash: Sha256Schema,
+        expiresAt: InstantSchema,
+      })
+      .nullable(),
+    steps: z
+      .array(
+        z.strictObject({ step: ProfileMergeStepSchema, state: z.enum(PROFILE_MERGE_STEP_STATES) }),
+      )
+      .max(PROFILE_MERGE_STEPS.length),
+    reason: ProfileMergeReasonSchema.nullable(),
+    createdAt: InstantSchema,
+    consentedAt: InstantSchema.nullable(),
+    finishedAt: InstantSchema.nullable(),
+  })
+  .superRefine((view, ctx) => {
+    const peers = view.preview?.peers ?? []
+    if (
+      view.source.profileId === view.target.profileId ||
+      new Set(peers.map((peer) => peer.peer)).size !== peers.length ||
+      peers.some(
+        (peer) =>
+          peer.runId !== view.runId ||
+          peer.pair.sourceProfileId !== view.source.profileId ||
+          peer.pair.targetProfileId !== view.target.profileId,
+      )
     )
-    .max(PROFILE_MERGE_STEPS.length),
-  reason: ProfileMergeReasonSchema.nullable(),
-  createdAt: InstantSchema,
-  consentedAt: InstantSchema.nullable(),
-  finishedAt: InstantSchema.nullable(),
-})
+      ctx.addIssue({ code: 'custom', message: 'A prévia não corresponde aos perfis desta junção.' })
+    if (view.consent) {
+      const { required, confirmed, canConfirm, choices } = view.consent
+      if (
+        confirmed > required ||
+        (canConfirm && (view.state !== 'preview' || confirmed >= required)) ||
+        (view.state === 'preview' && confirmed >= required)
+      )
+        ctx.addIssue({
+          code: 'custom',
+          message: 'Concordância incompatível com o estado da junção.',
+        })
+      if (view.preview) {
+        const cover = profileMergeChoicesCover(peers, choices)
+        if (cover.missing.length || cover.extra.length)
+          ctx.addIssue({
+            code: 'custom',
+            message: 'As escolhas não correspondem à prévia conferida.',
+          })
+      }
+    }
+  })
 export type ProfileMergeView = z.infer<typeof ProfileMergeViewSchema>
+export const ProfileMergeReplySchema = z.strictObject({ merge: ProfileMergeViewSchema })
 
 /** O começo pela página do filho (coortes a e b): o perfil da escola e o da família. */
 export const StartProfileMergeCommandSchema = z.strictObject({
@@ -476,3 +512,6 @@ export const ProfileMergeCandidateSchema = z.strictObject({
   state: ProfileMergeStateSchema.nullable(),
 })
 export type ProfileMergeCandidate = z.infer<typeof ProfileMergeCandidateSchema>
+export const ProfileMergeCandidatesReplySchema = z.strictObject({
+  candidates: z.array(ProfileMergeCandidateSchema).max(20),
+})
