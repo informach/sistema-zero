@@ -85,3 +85,124 @@ export const ParentLessonNotesSchema = z.strictObject({
     .readonly(),
 })
 export type ParentLessonNotes = z.infer<typeof ParentLessonNotesSchema>
+
+/**
+ * O DESENHO como resposta (11/12/2026, Explorador, prancha P7 "Conte o que você mudou": gravar a
+ * voz, desenhar ou escolher uma frase). Fica na conta da criança, fora do texto: uma imagem PNG
+ * pequena no bucket privado das criações, na pasta do perfil (`creations/<perfil>/`, a mesma que a
+ * exclusão do perfil e a purga da conta varrem), e uma linha por perfil, aula e tipo em
+ * `members.lesson_learner_drawings`. O navegador nunca vê a chave: o BFF troca por um link curto.
+ */
+export const LESSON_LEARNER_DRAWING_KINDS = ['reflexao'] as const
+export const LessonLearnerDrawingKindSchema = z.enum(LESSON_LEARNER_DRAWING_KINDS)
+export type LessonLearnerDrawingKind = z.infer<typeof LessonLearnerDrawingKindSchema>
+
+/** O tamanho do quadro (e o teto do que o servidor guarda, depois de refazer a imagem). */
+export const LESSON_LEARNER_DRAWING_WIDTH = 640
+export const LESSON_LEARNER_DRAWING_HEIGHT = 400
+/** O teto do arquivo que o navegador manda (PNG do quadro). */
+export const LESSON_LEARNER_DRAWING_MAX_INPUT_BYTES = 512 * 1024
+/** O teto do arquivo guardado (o PNG refeito pelo servidor). */
+export const LESSON_LEARNER_DRAWING_MAX_BYTES = 256 * 1024
+
+const DRAWING_FOLDER = 'aula-desenhos'
+const drawingKeyPattern =
+  /^creations\/([0-9a-f-]{36})\/aula-desenhos\/([0-9a-f-]{36})\/([0-9a-f-]{36})\.png$/
+
+/** A chave do desenho: na pasta do perfil, por aula, com um id novo a cada envio. */
+export function lessonLearnerDrawingKey(profileId: string, lessonId: string, objectId: string) {
+  return `creations/${profileId.toLowerCase()}/${DRAWING_FOLDER}/${lessonId.toLowerCase()}/${objectId.toLowerCase()}.png`
+}
+
+/** A chave é de um desenho deste perfil nesta aula (o Members só aceita a dele). */
+export function isLessonLearnerDrawingKey(key: string, profileId: string, lessonId: string) {
+  const match = drawingKeyPattern.exec(key)
+  return (
+    match !== null &&
+    match[1] === profileId.toLowerCase() &&
+    match[2] === lessonId.toLowerCase() &&
+    IdentityUuidSchema.safeParse(match[3]).success
+  )
+}
+
+const drawingKey = z.string().max(300).regex(drawingKeyPattern)
+const drawingWidth = z.number().int().min(1).max(LESSON_LEARNER_DRAWING_WIDTH)
+const drawingHeight = z.number().int().min(1).max(LESSON_LEARNER_DRAWING_HEIGHT)
+const drawingBytes = z.number().int().min(1).max(LESSON_LEARNER_DRAWING_MAX_BYTES)
+
+/** O que o BFF manda ao Members depois de guardar o arquivo: a chave e as medidas. */
+export const LessonLearnerDrawingCommitSchema = z.strictObject({
+  kind: LessonLearnerDrawingKindSchema,
+  key: drawingKey,
+  width: drawingWidth,
+  height: drawingHeight,
+  bytes: drawingBytes,
+})
+export type LessonLearnerDrawingCommit = z.infer<typeof LessonLearnerDrawingCommitSchema>
+
+/** O desenho como o Members guarda (só entre o Members e o BFF: leva a chave). */
+export const LessonLearnerDrawingStoredSchema = z.strictObject({
+  kind: LessonLearnerDrawingKindSchema,
+  key: drawingKey,
+  width: drawingWidth,
+  height: drawingHeight,
+  bytes: drawingBytes,
+  updatedAt: InstantSchema,
+})
+export type LessonLearnerDrawingStored = z.infer<typeof LessonLearnerDrawingStoredSchema>
+
+/** A leitura do desenho da aula (Members → BFF). */
+export const LessonLearnerDrawingReadSchema = z.strictObject({
+  lessonId: IdentityUuidSchema,
+  drawing: LessonLearnerDrawingStoredSchema.nullable(),
+})
+/** A gravação (Members → BFF): o desenho como ficou e a chave do anterior, para o BFF apagar. */
+export const LessonLearnerDrawingSavedSchema = z.strictObject({
+  drawing: LessonLearnerDrawingStoredSchema,
+  replacedKey: drawingKey.nullable(),
+})
+
+/** O desenho como a tela vê: um link curto no lugar da chave. */
+export const LessonLearnerDrawingViewSchema = z.strictObject({
+  kind: LessonLearnerDrawingKindSchema,
+  url: z.url({ protocol: /^https?$/ }).max(4096),
+  width: drawingWidth,
+  height: drawingHeight,
+  updatedAt: InstantSchema,
+})
+export type LessonLearnerDrawingView = z.infer<typeof LessonLearnerDrawingViewSchema>
+/** A resposta do BFF da aula (ler e gravar). */
+export const LessonLearnerDrawingResponseSchema = z.strictObject({
+  lessonId: IdentityUuidSchema,
+  drawing: LessonLearnerDrawingViewSchema.nullable(),
+})
+export type LessonLearnerDrawingResponse = z.infer<typeof LessonLearnerDrawingResponseSchema>
+
+const parentDrawingFields = {
+  lessonId: IdentityUuidSchema,
+  lessonTitle: z.string().min(1).max(300),
+  courseTitle: z.string().min(1).max(300),
+  kind: LessonLearnerDrawingKindSchema,
+  width: drawingWidth,
+  height: drawingHeight,
+  updatedAt: InstantSchema,
+}
+/** Os desenhos recentes no acompanhamento do responsável (Members → BFF, com a chave). */
+export const ParentLessonDrawingsStoredSchema = z.strictObject({
+  profileId: IdentityUuidSchema,
+  drawings: z
+    .array(z.strictObject({ ...parentDrawingFields, key: drawingKey }))
+    .max(PARENT_LESSON_NOTES_LIMIT)
+    .readonly(),
+})
+/** Os desenhos recentes como o cartão do Família vê (com o link curto). */
+export const ParentLessonDrawingsSchema = z.strictObject({
+  profileId: IdentityUuidSchema,
+  drawings: z
+    .array(
+      z.strictObject({ ...parentDrawingFields, url: z.url({ protocol: /^https?$/ }).max(4096) }),
+    )
+    .max(PARENT_LESSON_NOTES_LIMIT)
+    .readonly(),
+})
+export type ParentLessonDrawings = z.infer<typeof ParentLessonDrawingsSchema>

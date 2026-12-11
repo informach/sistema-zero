@@ -1,5 +1,5 @@
 {
-  "id": "ceb2aa77-d1b9-40b0-a57d-010d1a8888e9",
+  "id": "c707ebe0-968f-43c9-8559-2d6a113d6703",
   "prevId": "0f1c229b-e8a9-4176-a118-e8284a2c79fa",
   "version": "7",
   "dialect": "postgresql",
@@ -23328,6 +23328,139 @@
       },
       "isRLSEnabled": false
     },
+    "members.lesson_learner_drawings": {
+      "name": "lesson_learner_drawings",
+      "schema": "members",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "profile_id": {
+          "name": "profile_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "lesson_id": {
+          "name": "lesson_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kind": {
+          "name": "kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "object_key": {
+          "name": "object_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "width": {
+          "name": "width",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "height": {
+          "name": "height",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "bytes": {
+          "name": "bytes",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "lesson_learner_drawings_recent_idx": {
+          "name": "lesson_learner_drawings_recent_idx",
+          "columns": [
+            {
+              "expression": "profile_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "updated_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "lesson_learner_drawings_lesson_id_lessons_id_fk": {
+          "name": "lesson_learner_drawings_lesson_id_lessons_id_fk",
+          "tableFrom": "lesson_learner_drawings",
+          "tableTo": "lessons",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "lesson_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "lesson_learner_drawings_key_uq": {
+          "name": "lesson_learner_drawings_key_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "profile_id",
+            "lesson_id",
+            "kind"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "lesson_learner_drawings_kind_check": {
+          "name": "lesson_learner_drawings_kind_check",
+          "value": "\"members\".\"lesson_learner_drawings\".\"kind\" in ('reflexao')"
+        },
+        "lesson_learner_drawings_object_check": {
+          "name": "lesson_learner_drawings_object_check",
+          "value": "\"members\".\"lesson_learner_drawings\".\"object_key\" like ('creations/' || \"members\".\"lesson_learner_drawings\".\"profile_id\"::text || '/aula-desenhos/' || \"members\".\"lesson_learner_drawings\".\"lesson_id\"::text || '/%.png') and char_length(\"members\".\"lesson_learner_drawings\".\"object_key\") <= 300"
+        },
+        "lesson_learner_drawings_size_check": {
+          "name": "lesson_learner_drawings_size_check",
+          "value": "\"members\".\"lesson_learner_drawings\".\"width\" between 1 and 640 and \"members\".\"lesson_learner_drawings\".\"height\" between 1 and 400 and \"members\".\"lesson_learner_drawings\".\"bytes\" between 1 and 262144"
+        }
+      },
+      "isRLSEnabled": false
+    },
     "members.lesson_learner_notes": {
       "name": "lesson_learner_notes",
       "schema": "members",
@@ -30516,12 +30649,6 @@
           "primaryKey": false,
           "notNull": true
         },
-        "explanation": {
-          "name": "explanation",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
         "created_at": {
           "name": "created_at",
           "type": "timestamp with time zone",
@@ -33952,109 +34079,6 @@
         "studio_sealed_objects_audience_check": {
           "name": "studio_sealed_objects_audience_check",
           "value": "\"members\".\"studio_sealed_objects\".\"audience\" in ('adult', 'kids')"
-        }
-      },
-      "isRLSEnabled": false
-    },
-    "members.studio_student_test_runs": {
-      "name": "studio_student_test_runs",
-      "schema": "members",
-      "columns": {
-        "subject_kind": {
-          "name": "subject_kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "subject_id": {
-          "name": "subject_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "project_id": {
-          "name": "project_id",
-          "type": "varchar(80)",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "project_name": {
-          "name": "project_name",
-          "type": "varchar(120)",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "total": {
-          "name": "total",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "passed": {
-          "name": "passed",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "first_failed": {
-          "name": "first_failed",
-          "type": "varchar(60)",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "ran_at": {
-          "name": "ran_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {
-        "studio_student_test_runs_recent_idx": {
-          "name": "studio_student_test_runs_recent_idx",
-          "columns": [
-            {
-              "expression": "subject_kind",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "subject_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "ran_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {},
-      "compositePrimaryKeys": {
-        "studio_student_test_runs_subject_kind_subject_id_project_id_pk": {
-          "name": "studio_student_test_runs_subject_kind_subject_id_project_id_pk",
-          "columns": [
-            "subject_kind",
-            "subject_id",
-            "project_id"
-          ]
-        }
-      },
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "studio_student_test_runs_ck": {
-          "name": "studio_student_test_runs_ck",
-          "value": "\"members\".\"studio_student_test_runs\".\"subject_kind\" in ('adult_account','learner_profile') and \"members\".\"studio_student_test_runs\".\"total\" between 1 and 20 and \"members\".\"studio_student_test_runs\".\"passed\" between 0 and \"members\".\"studio_student_test_runs\".\"total\""
         }
       },
       "isRLSEnabled": false

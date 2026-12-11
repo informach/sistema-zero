@@ -1,10 +1,14 @@
 import { describe, expect, test } from 'bun:test'
 import { ForbiddenError } from '@sistemazero/core/http'
+import { lessonLearnerDrawingKey } from '@sistemazero/core/learning/lesson-learner-notes'
 import { GetGuardianLessonNotesService } from '../../src/application/guardians/get-guardian-lesson-notes.service'
 import type { NativeLearningExecutionRequest } from '../../src/application/learning/learning-execution-request'
 import type { AuthorizedLearningLesson } from '../../src/application/learning/learning-lesson-authorization'
 import { LessonLearnerNotesService } from '../../src/application/learning/lesson-learner-notes.service'
-import { InMemoryLessonLearnerNoteRepository } from '../fakes/lesson-learner-notes-in-memory'
+import {
+  InMemoryLessonLearnerDrawingRepository,
+  InMemoryLessonLearnerNoteRepository,
+} from '../fakes/lesson-learner-notes-in-memory'
 
 // O que a criança conta na aula (11/12/2026): a reflexão do Explorador, a previsão de cada parte e
 // o "aprendi" do Construtor, guardados na conta; o responsável lê os recentes.
@@ -52,6 +56,7 @@ function scope(
 
 function service(options: Parameters<typeof scope>[0] = {}) {
   const notes = new InMemoryLessonLearnerNoteRepository()
+  const drawings = new InMemoryLessonLearnerDrawingRepository()
   const actions: string[] = []
   let now = new Date('2026-12-11T12:00:00.000Z')
   const notesService = new LessonLearnerNotesService({
@@ -68,10 +73,12 @@ function service(options: Parameters<typeof scope>[0] = {}) {
       }),
     },
     notes,
+    drawings,
     clock: () => now,
   })
   return {
     notes,
+    drawings,
     actions,
     notesService,
     later() {
@@ -274,5 +281,174 @@ describe('o responsável lê os recentes com a guarda atual (read_progress)', ()
       notes: await filled(),
     })
     await expect(semAuth.execute(actor, PERFIL)).rejects.toBeInstanceOf(Error)
+  })
+})
+
+const ARQUIVO_1 = '6b6c2f8e-3d4a-4e5b-9c7d-1f2a3b4c5d6e'
+const ARQUIVO_2 = '7b6c2f8e-3d4a-4e5b-9c7d-1f2a3b4c5d6e'
+const desenho = (objectId: string, profileId = PERFIL, lessonId = AULA) => ({
+  kind: 'reflexao',
+  key: lessonLearnerDrawingKey(profileId, lessonId, objectId),
+  width: 640,
+  height: 400,
+  bytes: 12_345,
+})
+
+describe('o desenho como resposta na aula (Explorador)', () => {
+  test('guarda a chave da pasta do perfil; desenhar de novo troca e devolve a anterior', async () => {
+    const { notesService, drawings, actions, later } = service()
+    expect(await notesService.drawing(casa, AULA, 'reflexao')).toEqual({
+      lessonId: AULA,
+      drawing: null,
+    })
+    const primeiro = await notesService.saveDrawing(casa, AULA, desenho(ARQUIVO_1))
+    expect(primeiro).toEqual({
+      drawing: {
+        kind: 'reflexao',
+        key: lessonLearnerDrawingKey(PERFIL, AULA, ARQUIVO_1),
+        width: 640,
+        height: 400,
+        bytes: 12_345,
+        updatedAt: '2026-12-11T12:00:00.000Z',
+      },
+      replacedKey: null,
+    })
+    later()
+    const segundo = await notesService.saveDrawing(casa, AULA, desenho(ARQUIVO_2))
+    expect(segundo.replacedKey).toBe(lessonLearnerDrawingKey(PERFIL, AULA, ARQUIVO_1))
+    expect(drawings.rows).toHaveLength(1)
+    expect((await notesService.drawing(casa, AULA, 'reflexao')).drawing?.key).toBe(
+      lessonLearnerDrawingKey(PERFIL, AULA, ARQUIVO_2),
+    )
+    expect(actions).toEqual([
+      `read:${AULA}`,
+      `continue:${AULA}`,
+      `continue:${AULA}`,
+      `read:${AULA}`,
+    ])
+  })
+
+  test('chave de outro perfil, de outra aula ou fora da forma não grava', async () => {
+    const { notesService, drawings } = service()
+    for (const input of [
+      desenho(ARQUIVO_1, OUTRO),
+      desenho(ARQUIVO_1, PERFIL, PARTE),
+      { ...desenho(ARQUIVO_1), key: `creations/${PERFIL}/voice/${ARQUIVO_1}` },
+      { ...desenho(ARQUIVO_1), width: 641 },
+      { ...desenho(ARQUIVO_1), bytes: 256 * 1024 + 1 },
+      { ...desenho(ARQUIVO_1), kind: 'previsao' },
+      { ...desenho(ARQUIVO_1), profileId: PERFIL },
+    ])
+      await expect(notesService.saveDrawing(casa, AULA, input)).rejects.toMatchObject({
+        code: 'VALIDATION_ERROR',
+      })
+    await expect(notesService.drawing(casa, AULA, 'previsao')).rejects.toMatchObject({
+      code: 'VALIDATION_ERROR',
+    })
+    expect(drawings.rows).toEqual([])
+  })
+
+  test('o adulto, a prévia da equipe e o tablet da escola não gravam; a leitura vem vazia', async () => {
+    for (const options of [{ adult: true }, { privileged: true }]) {
+      const { notesService, drawings } = service(options)
+      await expect(notesService.saveDrawing(casa, AULA, desenho(ARQUIVO_1))).rejects.toBeInstanceOf(
+        ForbiddenError,
+      )
+      expect((await notesService.drawing(casa, AULA, 'reflexao')).drawing).toBeNull()
+      expect(drawings.rows).toEqual([])
+    }
+    const { notesService, actions } = service()
+    await expect(notesService.saveDrawing(escola, AULA, desenho(ARQUIVO_1))).rejects.toBeInstanceOf(
+      ForbiddenError,
+    )
+    expect(actions).toEqual([])
+  })
+
+  test('a janela vencida não grava; sem a porta dos desenhos, indisponível', async () => {
+    const { notesService, drawings } = service({ current: false })
+    await expect(notesService.saveDrawing(casa, AULA, desenho(ARQUIVO_1))).rejects.toThrow(
+      'janela vencida',
+    )
+    expect(drawings.rows).toEqual([])
+    const semPorta = new LessonLearnerNotesService({
+      lessons: { authorizeLesson: async () => scope() },
+      content: { getStructure: async () => null },
+      notes: new InMemoryLessonLearnerNoteRepository(),
+      clock: () => new Date(),
+    })
+    await expect(semPorta.saveDrawing(casa, AULA, desenho(ARQUIVO_1))).rejects.toMatchObject({
+      code: 'LESSON_LEARNER_NOTES_UNAVAILABLE',
+    })
+  })
+})
+
+describe('o responsável vê os desenhos recentes com a guarda atual (read_progress)', () => {
+  const actor = {
+    userId: 'a1d2e3f4-5b6c-4d7e-8f90-1a2b3c4d5e6f',
+    sessionId: 'b1d2e3f4-5b6c-4d7e-8f90-1a2b3c4d5e6f',
+  }
+  const now = new Date('2026-12-11T15:00:00.000Z')
+  function reader(allowed: boolean, drawings?: InMemoryLessonLearnerDrawingRepository) {
+    return new GetGuardianLessonNotesService({
+      clock: () => now,
+      authority: {
+        async authorize(request) {
+          return {
+            ...request,
+            allowed,
+            authorizationVersion: allowed ? 1 : null,
+            validUntil: new Date(now.getTime() + 1000).toISOString(),
+          }
+        },
+      },
+      notes: new InMemoryLessonLearnerNoteRepository(),
+      ...(drawings ? { drawings } : {}),
+    })
+  }
+  async function filled() {
+    const drawings = new InMemoryLessonLearnerDrawingRepository(() => ({
+      lessonTitle: 'O gato e a estrela',
+      courseTitle: 'Explorador de Jogos',
+    }))
+    for (const [profileId, objectId, at] of [
+      [PERFIL, ARQUIVO_1, '2026-12-11T10:00:00.000Z'],
+      [OUTRO, ARQUIVO_2, '2026-12-11T11:00:00.000Z'],
+    ] as const)
+      await drawings.upsert({
+        profileId,
+        lessonId: AULA,
+        kind: 'reflexao',
+        objectKey: lessonLearnerDrawingKey(profileId, AULA, objectId),
+        width: 640,
+        height: 400,
+        bytes: 900,
+        now: new Date(at),
+      })
+    return drawings
+  }
+
+  test('com a guarda: a aula, o curso e a chave do desenho (só para o BFF)', async () => {
+    expect(await reader(true, await filled()).drawings(actor, PERFIL)).toEqual({
+      profileId: PERFIL,
+      drawings: [
+        {
+          lessonId: AULA,
+          lessonTitle: 'O gato e a estrela',
+          courseTitle: 'Explorador de Jogos',
+          kind: 'reflexao',
+          key: lessonLearnerDrawingKey(PERFIL, AULA, ARQUIVO_1),
+          width: 640,
+          height: 400,
+          updatedAt: '2026-12-11T10:00:00.000Z',
+        },
+      ],
+    })
+  })
+
+  test('sem a guarda, o perfil não aparece; sem a porta, indisponível', async () => {
+    await expect(reader(false, await filled()).drawings(actor, PERFIL)).rejects.toMatchObject({
+      code: 'CONTENT_NOT_FOUND',
+    })
+    await expect(reader(true).drawings(actor, PERFIL)).rejects.toBeInstanceOf(Error)
   })
 })

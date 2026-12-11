@@ -60,6 +60,7 @@ import {
   lessonBlockProgress,
   lessonCompletions,
   lessonEvidence,
+  lessonLearnerDrawings,
   lessonLearnerNotes,
   lessonMaterialDownloads,
   lessonNavigation,
@@ -448,6 +449,10 @@ export class DrizzleUserDataPurgeRepository
       await tx.delete(muralRequests).where(inArray(muralRequests.profileId, userIds))
       // As imagens que a criança baixou das criações (só o formato e a data).
       await tx.delete(creationExports).where(inArray(creationExports.profileId, userIds))
+      // O desenho como resposta na aula (a linha; o arquivo sai com `creations/<perfil>/`).
+      await tx
+        .delete(lessonLearnerDrawings)
+        .where(inArray(lessonLearnerDrawings.profileId, userIds))
       // Quem baixou cada material (Saúde do curso, Lote 11 da melhoria do admin).
       await tx
         .delete(lessonMaterialDownloads)

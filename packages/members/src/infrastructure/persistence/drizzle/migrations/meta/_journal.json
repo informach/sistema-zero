@@ -2266,8 +2266,15 @@
     {
       "idx": 323,
       "version": "7",
-      "when": 1797010065959,
-      "tag": "0323_quiz_explanation_and_test_runs",
+      "when": 1797010673647,
+      "tag": "0323_lesson_learner_drawings",
+      "breakpoints": true
+    },
+    {
+      "idx": 324,
+      "version": "7",
+      "when": 1797011761781,
+      "tag": "0324_quiz_explanation_and_test_runs",
       "breakpoints": true
     }
   ]

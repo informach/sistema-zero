@@ -107,9 +107,8 @@ export function attachAdultPublicIdentities(
       items: body.items.map((item) => attachAdultPublicIdentities(item, identities)),
     }
   if ('authorId' in body && typeof body.authorId === 'string') {
-    // Uma variável nova (e não `body`): reatribuir perderia o estreitamento do `in` acima.
     const item: Record<string, unknown> & { authorId: string } = comComentarioDentro(
-      { ...(body as Record<string, unknown>), authorId: body.authorId },
+      body as Record<string, unknown> & { authorId: string },
       (comentario) => attachAdultPublicIdentities(comentario, identities),
     )
     if (item.authorKind === 'learner_profile') return item
@@ -180,7 +179,6 @@ export function attachAuthorAvatars<T>(body: T, avatars: Record<string, AuthorAv
     } as unknown as T
   }
   if ('authorId' in body) {
-    // Uma variável nova (e não `body`): reatribuir perderia o estreitamento do `in` acima.
     const comDentro = comComentarioDentro(body, (comentario) =>
       attachAuthorAvatars(comentario, avatars),
     )

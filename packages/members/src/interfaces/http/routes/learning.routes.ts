@@ -39,6 +39,7 @@ import {
   LearningLessonParams,
   LearningNavigationBody,
   LearningProgressBody,
+  LessonLearnerDrawingBody,
   LessonLearnerNoteBody,
   ProjectChecksTestBody,
   SectionProjectBody,
@@ -87,7 +88,7 @@ export interface LearningRoutesDeps {
   internalToken?: string
   requireAdminEnabled: boolean
   /** O que a criança conta na aula (11/12/2026); sem o serviço, as rotas respondem 503. */
-  notes?: Pick<LessonLearnerNotesService, 'list' | 'write'>
+  notes?: Pick<LessonLearnerNotesService, 'list' | 'write' | 'drawing' | 'saveDrawing'>
 }
 const actor = (headers: Record<string, string | undefined>) => ({
   userId: resolveUserId(headers),
@@ -164,6 +165,28 @@ export function learningRoutes(deps: LearningRoutesDeps) {
           return deps.notes.write(executionRequest(headers), params.lessonId, body)
         },
         { params: LearningLessonParams, body: LessonLearnerNoteBody },
+      )
+      // O desenho como resposta (Explorador, 11/12/2026): o BFF guarda o arquivo e grava a chave.
+      .get(
+        '/lessons/:lessonId/learner-drawing',
+        ({ headers, params, query, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          if (!deps.notes) throw new LessonLearnerNotesUnavailableError()
+          return deps.notes.drawing(executionRequest(headers), params.lessonId, query.kind)
+        },
+        {
+          params: LearningLessonParams,
+          query: t.Object({ kind: t.Literal('reflexao') }, { additionalProperties: false }),
+        },
+      )
+      .put(
+        '/lessons/:lessonId/learner-drawing',
+        ({ headers, params, body, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          if (!deps.notes) throw new LessonLearnerNotesUnavailableError()
+          return deps.notes.saveDrawing(executionRequest(headers), params.lessonId, body)
+        },
+        { params: LearningLessonParams, body: LessonLearnerDrawingBody },
       )
       .post(
         '/lessons/:lessonId/section-help',

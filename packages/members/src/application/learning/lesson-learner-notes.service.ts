@@ -1,15 +1,24 @@
 import { ValidationError } from '@sistemazero/core/errors'
 import { ForbiddenError } from '@sistemazero/core/http'
 import {
+  isLessonLearnerDrawingKey,
+  LessonLearnerDrawingCommitSchema,
+  LessonLearnerDrawingKindSchema,
+  LessonLearnerDrawingReadSchema,
+  LessonLearnerDrawingSavedSchema,
+  type LessonLearnerDrawingStored,
   type LessonLearnerNote,
   LessonLearnerNoteInputSchema,
   LessonLearnerNoteSavedSchema,
   LessonLearnerNotesSchema,
 } from '@sistemazero/core/learning/lesson-learner-notes'
 import { LessonNotFoundError } from '../../domain/course/course.errors'
+import { LessonLearnerNotesUnavailableError } from '../../domain/learning/lesson-learner-note.errors'
 import type { LearningRepository } from '../../domain/ports/learning-repository.port'
 import type {
+  LessonLearnerDrawingRepository,
   LessonLearnerNoteRepository,
+  StoredLessonLearnerDrawing,
   StoredLessonLearnerNote,
 } from '../../domain/ports/lesson-learner-note-repository.port'
 import {
@@ -29,6 +38,17 @@ function view(note: StoredLessonLearnerNote): LessonLearnerNote {
   }
 }
 
+function drawingView(drawing: StoredLessonLearnerDrawing): LessonLearnerDrawingStored {
+  return {
+    kind: drawing.kind,
+    key: drawing.objectKey,
+    width: drawing.width,
+    height: drawing.height,
+    bytes: drawing.bytes,
+    updatedAt: drawing.updatedAt.toISOString(),
+  }
+}
+
 /**
  * O que a criança escreve ou fala na aula, guardado na conta (11/12/2026): a reflexão do fim da
  * aula do Explorador, a previsão de cada parte do Construtor e o "aprendi" do fim da aula do
@@ -42,6 +62,8 @@ export class LessonLearnerNotesService {
       lessons: LearningLessonExecutionAuthorization
       content: Pick<LearningRepository, 'getStructure'>
       notes: Pick<LessonLearnerNoteRepository, 'listForLesson' | 'upsert'>
+      /** O desenho como resposta (Explorador); sem a porta, ler e gravar o desenho dão 503. */
+      drawings?: Pick<LessonLearnerDrawingRepository, 'findForLesson' | 'upsert'>
       clock: () => Date
     },
   ) {}
@@ -79,6 +101,57 @@ export class LessonLearnerNotesService {
       now: this.deps.clock(),
     })
     return LessonLearnerNoteSavedSchema.parse({ note: view(note) })
+  }
+
+  /** O desenho da reflexão do perfil na aula; a prévia da equipe e o adulto leem `null`. */
+  async drawing(request: NativeLearningExecutionRequest, lessonId: string, kind: unknown) {
+    const parsedKind = LessonLearnerDrawingKindSchema.safeParse(kind)
+    if (!parsedKind.success) throw new ValidationError('O tipo do desenho é inválido.')
+    const drawings = this.deps.drawings
+    if (!drawings) throw new LessonLearnerNotesUnavailableError()
+    const scope = await this.authorize(request, lessonId, 'read')
+    const profileId = learnerProfileOf(scope)
+    const found = profileId
+      ? await drawings.findForLesson(profileId, scope.lesson.id, parsedKind.data)
+      : null
+    scope.assertCurrent()
+    return LessonLearnerDrawingReadSchema.parse({
+      lessonId: scope.lesson.id,
+      drawing: found ? drawingView(found) : null,
+    })
+  }
+
+  /**
+   * Guarda (ou troca) o desenho que o BFF acabou de pôr no bucket. A chave tem de ser da pasta do
+   * perfil DA SESSÃO, nesta aula: uma chave de outro perfil ou de outra aula é recusada. Devolve a
+   * chave do desenho anterior para o BFF apagar o arquivo.
+   */
+  async saveDrawing(request: NativeLearningExecutionRequest, lessonId: string, input: unknown) {
+    const parsed = LessonLearnerDrawingCommitSchema.safeParse(input)
+    if (!parsed.success) throw new ValidationError('O desenho da aula é inválido.')
+    const drawings = this.deps.drawings
+    if (!drawings) throw new LessonLearnerNotesUnavailableError()
+    const command = parsed.data
+    const scope = await this.authorize(request, lessonId, 'continue')
+    const profileId = learnerProfileOf(scope)
+    if (!profileId) throw new ForbiddenError('Só o perfil da criança guarda o desenho da aula.')
+    if (!isLessonLearnerDrawingKey(command.key, profileId, scope.lesson.id))
+      throw new ValidationError('O desenho não é deste perfil nesta aula.')
+    scope.assertCurrent()
+    const saved = await drawings.upsert({
+      profileId,
+      lessonId: scope.lesson.id,
+      kind: command.kind,
+      objectKey: command.key,
+      width: command.width,
+      height: command.height,
+      bytes: command.bytes,
+      now: this.deps.clock(),
+    })
+    return LessonLearnerDrawingSavedSchema.parse({
+      drawing: drawingView(saved.drawing),
+      replacedKey: saved.replacedKey,
+    })
   }
 
   private authorize(
