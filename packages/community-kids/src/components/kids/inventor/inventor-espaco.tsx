@@ -160,6 +160,7 @@ export function ComoPrefiroAjuda({
             <input
               type="checkbox"
               role="switch"
+              aria-checked={ligado}
               checked={ligado}
               onChange={(event) => void mudar(chave, event.target.checked)}
               className="peer sr-only"
