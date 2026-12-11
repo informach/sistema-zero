@@ -45,8 +45,14 @@ import { criarTransporteDeCenas3D } from '../../core/scene3d/transporte'
 import { resolveCoverAsset } from '../../cover/coverAsset'
 import { rememberProjectSnapshot } from '../../cover/latestSnapshot'
 import { useDebounced } from '../../hooks/useDebounced'
-import { CENA_VIVA_HOLD_HINT } from '../../official-extensions/cena-viva/stageHint'
-import { readCenaStageMessage } from '../../official-extensions/cena-viva/stageRequests'
+import {
+  CENA_VIVA_EXPLORADOR_HINT,
+  CENA_VIVA_HOLD_HINT,
+} from '../../official-extensions/cena-viva/stageHint'
+import {
+  readCenaRunningLines,
+  readCenaStageMessage,
+} from '../../official-extensions/cena-viva/stageRequests'
 import { loadGameUiFont } from '../../official-extensions/gameUiFont'
 import { resolveGameUiFontId } from '../../official-extensions/gameUiFonts/resolve'
 import {
@@ -200,7 +206,7 @@ export function PreviewIframe(): JSX.Element {
     [projectStore, runIdentity, persistence, pendingEdits],
   )
   const pushLog = useLogsStore((s) => s.push)
-  const previewSecurity = useStudioConfig().previewSecurity
+  const { previewSecurity, explorador } = useStudioConfig()
   const previewRunning = useUIStore((s) => s.previewRunning)
   const setPreviewRunning = useUIStore((s) => s.setPreviewRunning)
   const iframeRef = useRef<HTMLIFrameElement>(null)
@@ -446,6 +452,8 @@ export function PreviewIframe(): JSX.Element {
   // Lido pelo ouvinte de mensagens (que não refaz a cada render): o projeto usa a Cena Viva?
   const cenaInstalledRef = useRef(false)
   cenaInstalledRef.current = installedExtensions.some((extension) => extension.id === 'cena-viva')
+  // O bloco aceso do Explorador: a prévia escreve as linhas que rodam (e as apaga a cada documento).
+  const cenaHighlight = useHighlightStoreApi()
 
   const handleTogglePreviewRunning = () => {
     if (execution.editingAccess === 'observer') return
@@ -917,6 +925,8 @@ export function PreviewIframe(): JSX.Element {
           ...(devtoolsRuntime ? [devtoolsRuntime] : []),
           // Lido do ref, como o estado salvo: arrumar o palco não reconstrói o doc sozinho.
           ...(cenaHoldRef.current ? [CENA_VIVA_HOLD_HINT] : []),
+          // O jeito do Explorador no palco da Cena Viva (Começo, número das estrelas, bloco aceso).
+          ...(explorador && cenaInstalledRef.current ? [CENA_VIVA_EXPLORADOR_HINT] : []),
         ],
         extensionImports,
         installedPermissions,
@@ -967,6 +977,7 @@ export function PreviewIframe(): JSX.Element {
     soundsManifest,
     models3dManifest,
     previewSecurity,
+    explorador,
     renderNonce,
     execution.editingAccess,
     shell?.origin,
@@ -1479,6 +1490,18 @@ export function PreviewIframe(): JSX.Element {
         }
         return
       }
+      const running = readCenaRunningLines(ev.data)
+      if (running) {
+        // Só o documento do projeto aberto acende blocos (o mesmo cercado dos pedidos do palco).
+        if (running.projectId !== projectIdRef.current || !cenaInstalledRef.current) return
+        const current = cenaHighlight.getState().cenaRunningLines
+        if (
+          current.length !== running.linhas.length ||
+          current.some((line, index) => line !== running.linhas[index])
+        )
+          cenaHighlight.setState({ cenaRunningLines: running.linhas })
+        return
+      }
       const stage = readCenaStageMessage(ev.data)
       if (stage) {
         // A mesma cerca do armazenamento: o documento ANTIGO não mexe no palco do projeto NOVO. E só
@@ -1530,7 +1553,7 @@ export function PreviewIframe(): JSX.Element {
     }
     window.addEventListener('message', handler)
     return () => window.removeEventListener('message', handler)
-  }, [pushLog, scheduleStorageFlush, shell, ui])
+  }, [pushLog, scheduleStorageFlush, shell, ui, cenaHighlight])
 
   // Descarrega o estado salvo pendente quando a aba/IDE fecha — a última jogada
   // antes de um F5 não pode se perder na janela do throttle. (O unmount/troca de
@@ -1627,7 +1650,11 @@ export function PreviewIframe(): JSX.Element {
   // biome-ignore lint/correctness/useExhaustiveDependencies: `doc` é só o GATILHO
   useEffect(() => {
     setGameError(null)
+    // E o bloco aceso do documento anterior apaga (o novo avisa o que rodar).
+    if (cenaHighlight.getState().cenaRunningLines.length)
+      cenaHighlight.setState({ cenaRunningLines: [] })
   }, [doc])
+  useEffect(() => () => cenaHighlight.setState({ cenaRunningLines: [] }), [cenaHighlight])
   // O sinal vermelho no bloco que parou: o editor de blocos acha o bloco pela linha.
   const t = useT()
   const highlight = useHighlightStoreApi()

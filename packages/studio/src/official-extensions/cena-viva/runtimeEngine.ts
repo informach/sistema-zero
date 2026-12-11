@@ -31,7 +31,7 @@ export const cenaEngineSource = `
     'falar', 'som', 'nota', 'esperar', 'estrela', 'iniciarEstrelas', 'acrescentarEstrelas',
     'retirarEstrelas', 'reiniciarEstrelas', 'enviarSinal', 'mudarCena', 'fim'];
   var STAGE_METHODS = ['mount', 'render', 'move', 'jump', 'face', 'visible', 'size', 'frame', 'light',
-    'scene', 'stars', 'condition', 'notice', 'signal', 'sound', 'note', 'recording', 'celebrate', 'stop', 'pause', 'resume', 'dispose'];
+    'scene', 'stars', 'condition', 'notice', 'signal', 'sound', 'note', 'recording', 'celebrate', 'stop', 'pause', 'resume', 'dispose', 'passos'];
   var MAX_STARS = STATES.maxStars;
   var MIN_SIZE = 0.5, MAX_SIZE = 2, SIZE_STEP = 1.25;
 
@@ -84,6 +84,46 @@ export const cenaEngineSource = `
     S.timers = [];
   }
 
+  // ---------------------------------------------------------------- o bloco que roda (Explorador)
+  /**
+   * No jeito do Explorador (a dica que só o Estúdio põe na prévia, __szCenaVivaJeito), cada passo
+   * gravado guarda a linha do script do aluno de onde veio (a mesma cauda __SZ_USER_JS_TAIL que o
+   * interceptor usa para o erro) e o palco recebe, juntando os avisos de um instante, as linhas que
+   * rodam agora e a volta do Repetir. Sem a dica nada disso é calculado: o player, a conferência e
+   * as outras faixas rodam como antes.
+   */
+  var TRACE = false, traceTimer = null;
+  function userLine() {
+    var tail = window.__SZ_USER_JS_TAIL, stack = '';
+    if (!TRACE || !tail) return 0;
+    try { throw new Error('cv'); } catch (e) { stack = String((e && e.stack) || ''); }
+    var lines = stack.split(String.fromCharCode(10));
+    for (var i = 0; i < lines.length; i++) {
+      var at = lines[i].indexOf(tail + ':');
+      if (at < 0) continue;
+      var line = parseInt(lines[i].slice(at + tail.length + 1), 10);
+      if (line > 0) return line;
+    }
+    return 0;
+  }
+  function traceSoon() {
+    if (!TRACE || traceTimer !== null) return;
+    traceTimer = setTimeout(function () { traceTimer = null; traceNow(); }, 60);
+  }
+  /** As linhas que rodam agora (uma por programa) e a volta do Repetir mais por dentro. */
+  function traceNow() {
+    var lines = [], loop = null;
+    S.threads.forEach(function (t) {
+      if (!t.alive) return;
+      if (t.line && lines.indexOf(t.line) < 0 && lines.length < 8) lines.push(t.line);
+      for (var i = t.frames.length - 1; i >= 0 && !loop; i--) {
+        var f = t.frames[i];
+        if (typeof f.n === 'number') loop = { vez: f.n - f.left + 1, de: f.n };
+      }
+    });
+    call('passos', lines, loop);
+  }
+
   // ---------------------------------------------------------------- gravação dos programas
   var REC = null;
   function record(fn, self) {
@@ -97,25 +137,27 @@ export const cenaEngineSource = `
   METHODS.forEach(function (name) {
     SELF[name] = function () {
       if (!REC) return;
-      var args = Array.prototype.slice.call(arguments);
+      var args = Array.prototype.slice.call(arguments), line = userLine();
       if (name === 'andar') {
         // Cada casa é um passo: entre uma casa e outra o personagem pode encostar em alguém.
         var count = Math.max(1, Math.min(4, Number(args[1]) || 1));
-        for (var i = 0; i < count; i++) REC.push({ m: 'passo', a: [args[0]] });
+        for (var i = 0; i < count; i++) REC.push({ m: 'passo', a: [args[0]], l: line });
         return;
       }
-      REC.push({ m: name, a: args });
+      REC.push({ m: name, a: args, l: line });
     };
   });
   SELF.repetir = function (times, fn) {
     if (!REC || typeof fn !== 'function') return;
-    REC.push({ m: 'repetir', n: times === 'sempre' ? 'sempre' : Math.max(1, Math.min(4, Number(times) || 1)), steps: record(fn, SELF) });
+    var line = userLine();
+    REC.push({ m: 'repetir', n: times === 'sempre' ? 'sempre' : Math.max(1, Math.min(4, Number(times) || 1)), steps: record(fn, SELF), l: line });
   };
   ['se', 'repetirAte'].forEach(function (method) {
     SELF[method] = function (condition, fn) {
       if (!REC || typeof fn !== 'function') return;
       if (STATES.conditions.indexOf(condition) < 0) { warn('essa condição não faz parte da Cena Viva'); return; }
-      REC.push({ m: method, condition: condition, steps: record(fn, SELF) });
+      var line = userLine();
+      REC.push({ m: method, condition: condition, steps: record(fn, SELF), l: line });
     };
   });
 
@@ -180,6 +222,7 @@ export const cenaEngineSource = `
     S.threads = [];
     S.signalGeneration += 1;
     S.pendingSignals = 0;
+    traceSoon();
   }
 
   function startScript(script, signal) {
@@ -240,6 +283,7 @@ export const cenaEngineSource = `
         continue;
       }
       var step = frame.steps[frame.i++];
+      if (TRACE) { thread.line = step.l; traceSoon(); }
       if (step.m === 'se' || step.m === 'repetirAte') {
         if (step.m === 'repetirAte') thread.frames.push({ steps: step.steps, i: 0, left: 1, until: step.condition, iterations: 0, began: activeClock() });
         else if (testCondition(step.condition) && step.steps.length) thread.frames.push({ steps: step.steps, i: 0, left: 1 });
@@ -247,7 +291,7 @@ export const cenaEngineSource = `
         continue;
       }
       if (step.m === 'repetir') {
-        if (step.steps.length) thread.frames.push({ steps: step.steps, i: 0, left: step.n });
+        if (step.steps.length) thread.frames.push({ steps: step.steps, i: 0, left: step.n, n: step.n });
         continue;
       }
       var duration = run(thread, step);
@@ -262,6 +306,7 @@ export const cenaEngineSource = `
   function finish(thread) {
     thread.alive = false;
     S.threads = S.threads.filter(function (t) { return t !== thread; });
+    traceSoon();
   }
 
   function moveTo(name, col, row, thread) {
@@ -390,6 +435,7 @@ export const cenaEngineSource = `
 
   // ---------------------------------------------------------------- partida
   function setup(def) {
+    TRACE = window.__szCenaVivaJeito === 'explorador';
     S.def = def;
     placeCast(def && def.elenco);
     S.scene = def && isName(def.inicio) ? def.inicio : 'pronta:praia';
@@ -521,6 +567,9 @@ export const cenaEngineSource = `
   };
   function api_disposeAll () {
     reset(false);
+    // Descartado, o motor não avisa mais nada (o Estúdio apaga o bloco aceso a cada documento).
+    TRACE = false;
+    if (traceTimer !== null) { clearTimeout(traceTimer); traceTimer = null; }
     S.disposed = true;
     call('dispose');
   };
