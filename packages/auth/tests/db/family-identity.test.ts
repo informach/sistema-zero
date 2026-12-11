@@ -8868,7 +8868,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       .where(eq(users.id, recipientId))
     if (!recipient) throw new Error('Destinatário de teste ausente.')
     const service = invitationService(),
-      command = {
+      command: Parameters<GuardianInvitationService['issue']>[1] = {
         profileId: f.profileId,
         recipientEmail: recipient.email,
         permissions: ['read_progress'],

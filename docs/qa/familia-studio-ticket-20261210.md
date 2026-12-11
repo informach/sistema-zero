@@ -13,3 +13,11 @@ GREEN4e5d7d2bf5/48692635380/job149671690689:8testes passaram,50asserções, zero
 Revisão pedagógica relacionada: o guia inclui representação manual de ideias em Faísca/Explorador. O quadro manual do Pensa pode abrir com licença; sua capacidade de planejador e a conversa com IA permanecem sujeitas à idade. O perfil Explorador real mostrou apenas studio/pinta/molda em `tools.capabilities`, e pensa/ai como futuras no Construtor. A disponibilidade do quadro não foi classificada como falha. Comentários antigos que confundiam quadro e planejador foram esclarecidos.13testes focais do core e Kids passaram.
 
 Medida disponível no segundo conector: navegação documental inicial do Kids em `/`, iniciada2026-12-11T01:05:35.994Z, TTFB647ms, FCP1372ms, DOMContentLoaded/load1582ms. O caminho atual era `/criar` por navegação cliente; estes tempos não são atribuídos ao Criar nem ao editor. Os recursos acumulados incluem navegações posteriores e não medem o bundle inicial. Uma amostra existente, sem medição de LCP/INP/p95 ou uso completo do editor.
+
+## Conferência real em11/12,04:44–04:47 UTC
+
+Kids e Members estavam em4b66a87166f8e11069a8c949c3b3387612d34de0, ambos SUCCESS, respectivamente37bec621-6654-4c7d-a6ce-a5d9092b77f7 e6529779d-5924-4703-a70c-d45453cd3ff0. O antecessor4ce estava REMOVED nos dois serviços. A correção F41 é ancestral desse SHA.
+
+No navegador autenticado foi criado um projeto novo de QA, `QA revisão Família 2026-12-11` (01M9HPRB66FRTS4DBCMAXBBV49). Reserva e confirmação nativa passaram200; a interface mostrou «Salvo · Guardado na sua conta». O nome foi alterado pela interface, a página foi recarregada e o projeto apareceu na galeria e reabriu com o mesmo nome e jogo rodando. Após o recarregamento, `seal/head` e `seal/commit` voltaram a200. Não foram apagados dados locais ou projetos anteriores, nem lidos cookies, credenciais ou URLs assinados.
+
+Esta é prova de gravação pelo BFF/R2 e reabertura pela interface com o cache normal do aparelho. Uma recuperação em outro aparelho sem cache não foi exercitada. A versão562719 com as demais correções operacionais ainda aguarda o CI/deploy oficial; conferir a versão final e medir o fluxo utilizável depois. Não atribuir métricas de uma navegação documental anterior ao editor.
