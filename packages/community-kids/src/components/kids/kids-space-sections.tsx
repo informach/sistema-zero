@@ -31,7 +31,7 @@ import { KidsClosingCard } from './kids-closing-card'
 import { KidsEyebrow } from './kids-eyebrow'
 import { KidsHero } from './kids-hero'
 import { KidsPageHeader } from './kids-page-header'
-import { type MuralSort, muralSortsFor } from './mural-sort'
+import { MURAL_SORTS, type MuralSort, muralSortsFor } from './mural-sort'
 import { backToSection } from './nav'
 
 /**
