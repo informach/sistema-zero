@@ -12,18 +12,8 @@
     "primaryExists": true,
     "primaryHasDestination": true,
     "hasPartialReadWarning": false,
-    "navigationEntries": [
-      "Início",
-      "Aprender",
-      "Criar",
-      "Meu espaço"
-    ],
-    "primaryMenu": [
-      "Início",
-      "Aprender",
-      "Criar",
-      "Meu espaço"
-    ],
+    "navigationEntries": ["Início", "Aprender", "Criar", "Meu espaço"],
+    "primaryMenu": ["Início", "Aprender", "Criar", "Meu espaço"],
     "navigationEntriesScope": "All links/group summaries in sidebar DOM, including children of closed groups. primaryMenu is the six/four top-level entries verified separately."
   },
   "keyboard": {

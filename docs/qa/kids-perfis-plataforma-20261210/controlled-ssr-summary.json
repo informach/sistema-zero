@@ -10,16 +10,8 @@
       "band": "faisca",
       "route": "/",
       "temperature": "cold",
-      "beforeMs": [
-        1040,
-        897,
-        900
-      ],
-      "afterMs": [
-        968,
-        839,
-        611
-      ],
+      "beforeMs": [1040, 897, 900],
+      "afterMs": [968, 839, 611],
       "beforeMedianMs": 900,
       "afterMedianMs": 839,
       "deltaMedianMs": -61,
@@ -33,16 +25,8 @@
       "band": "faisca",
       "route": "/",
       "temperature": "warm",
-      "beforeMs": [
-        531,
-        566,
-        515
-      ],
-      "afterMs": [
-        693,
-        246,
-        343
-      ],
+      "beforeMs": [531, 566, 515],
+      "afterMs": [693, 246, 343],
       "beforeMedianMs": 531,
       "afterMedianMs": 343,
       "deltaMedianMs": -188,
@@ -56,16 +40,8 @@
       "band": "faisca",
       "route": "/criar",
       "temperature": "cold",
-      "beforeMs": [
-        709,
-        372,
-        366
-      ],
-      "afterMs": [
-        438,
-        431,
-        463
-      ],
+      "beforeMs": [709, 372, 366],
+      "afterMs": [438, 431, 463],
       "beforeMedianMs": 372,
       "afterMedianMs": 438,
       "deltaMedianMs": 66,
@@ -79,16 +55,8 @@
       "band": "faisca",
       "route": "/criar",
       "temperature": "warm",
-      "beforeMs": [
-        422,
-        393,
-        273
-      ],
-      "afterMs": [
-        498,
-        321,
-        330
-      ],
+      "beforeMs": [422, 393, 273],
+      "afterMs": [498, 321, 330],
       "beforeMedianMs": 393,
       "afterMedianMs": 330,
       "deltaMedianMs": -63,
@@ -102,16 +70,8 @@
       "band": "inventor",
       "route": "/",
       "temperature": "cold",
-      "beforeMs": [
-        972,
-        780,
-        1016
-      ],
-      "afterMs": [
-        602,
-        426,
-        578
-      ],
+      "beforeMs": [972, 780, 1016],
+      "afterMs": [602, 426, 578],
       "beforeMedianMs": 972,
       "afterMedianMs": 578,
       "deltaMedianMs": -394,
@@ -125,16 +85,8 @@
       "band": "inventor",
       "route": "/",
       "temperature": "warm",
-      "beforeMs": [
-        643,
-        584,
-        451
-      ],
-      "afterMs": [
-        506,
-        533,
-        572
-      ],
+      "beforeMs": [643, 584, 451],
+      "afterMs": [506, 533, 572],
       "beforeMedianMs": 584,
       "afterMedianMs": 533,
       "deltaMedianMs": -51,
@@ -148,16 +100,8 @@
       "band": "inventor",
       "route": "/criar",
       "temperature": "cold",
-      "beforeMs": [
-        378,
-        384,
-        345
-      ],
-      "afterMs": [
-        443,
-        502,
-        428
-      ],
+      "beforeMs": [378, 384, 345],
+      "afterMs": [443, 502, 428],
       "beforeMedianMs": 378,
       "afterMedianMs": 443,
       "deltaMedianMs": 65,
@@ -171,16 +115,8 @@
       "band": "inventor",
       "route": "/criar",
       "temperature": "warm",
-      "beforeMs": [
-        389,
-        575,
-        646
-      ],
-      "afterMs": [
-        269,
-        326,
-        335
-      ],
+      "beforeMs": [389, 575, 646],
+      "afterMs": [269, 326, 335],
       "beforeMedianMs": 575,
       "afterMedianMs": 326,
       "deltaMedianMs": -249,
@@ -199,14 +135,8 @@
     "navigation": 62
   },
   "heapObservedRangeBytes": {
-    "baseline": [
-      10000000,
-      44700000
-    ],
-    "candidate": [
-      10000000,
-      10000000
-    ]
+    "baseline": [10000000, 44700000],
+    "candidate": [10000000, 10000000]
   },
   "scope": "All three samples retained per version/cell. Median is diagnostic, not p95 or statistical significance. Memory has no forced collection and is not a leak proof. Home requires its actual h1, fonts and the common Aprender entry validated by trial click and focus. Criar requires its Pinta entry. Cold means browser cache, with returning-learner guide flags dismissed identically. TLS proxy decodes upstream compression; byte counts describe this controlled transport, not Railway transfer budgets."
 }

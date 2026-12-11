@@ -7,10 +7,7 @@
   "scope": "Global Kids spaces only. Same id/slug/audience/accessConfig fields and recursive canonicalization as the authenticated Admin baseline; no user rows, raw IDs or configuration values exported.",
   "status": 200,
   "total": 2,
-  "slugs": [
-    "clube-dos-criadores",
-    "mural-dos-criadores"
-  ],
+  "slugs": ["clube-dos-criadores", "mural-dos-criadores"],
   "hasAccessConfig": true,
   "hashProtocol": "sha256-recursive-sorted-object-keys-v2",
   "commercialIdentityHash": "7ebdcba5510d99ad42577ed9abd4dce96edbf5959a2607ff9eec7a3ee582612b"

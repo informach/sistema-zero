@@ -15,14 +15,7 @@
       "downloadMs": 494,
       "domReadyMs": 3934,
       "usedJSHeapBytes": 9002494,
-      "primaryMenu": [
-        "Início",
-        "Aprender",
-        "Criar",
-        "Oficinas",
-        "Comunidade",
-        "Meu espaço"
-      ]
+      "primaryMenu": ["Início", "Aprender", "Criar", "Oficinas", "Comunidade", "Meu espaço"]
     },
     {
       "iteration": 0,
@@ -51,14 +44,7 @@
       "downloadMs": 633,
       "domReadyMs": 978,
       "usedJSHeapBytes": 18852673,
-      "primaryMenu": [
-        "Início",
-        "Aprender",
-        "Criar",
-        "Oficinas",
-        "Comunidade",
-        "Meu espaço"
-      ]
+      "primaryMenu": ["Início", "Aprender", "Criar", "Oficinas", "Comunidade", "Meu espaço"]
     },
     {
       "iteration": 1,
@@ -87,14 +73,7 @@
       "downloadMs": 575,
       "domReadyMs": 923,
       "usedJSHeapBytes": 27450578,
-      "primaryMenu": [
-        "Início",
-        "Aprender",
-        "Criar",
-        "Oficinas",
-        "Comunidade",
-        "Meu espaço"
-      ]
+      "primaryMenu": ["Início", "Aprender", "Criar", "Oficinas", "Comunidade", "Meu espaço"]
     },
     {
       "iteration": 2,

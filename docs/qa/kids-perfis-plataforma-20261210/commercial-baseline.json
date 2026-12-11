@@ -6,10 +6,7 @@
   "hashFields": "Sorted id/slug/audience/accessConfig rows, recursively sorted object keys; raw IDs not recorded.",
   "status": 200,
   "total": 2,
-  "slugs": [
-    "clube-dos-criadores",
-    "mural-dos-criadores"
-  ],
+  "slugs": ["clube-dos-criadores", "mural-dos-criadores"],
   "hasAccessConfig": true,
   "hashProtocol": "sha256-recursive-sorted-object-keys-v2",
   "commercialIdentityHash": "7ebdcba5510d99ad42577ed9abd4dce96edbf5959a2607ff9eec7a3ee582612b",

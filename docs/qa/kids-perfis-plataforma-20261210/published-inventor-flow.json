@@ -31,14 +31,7 @@
       "Meu avatar",
       "Meu quarto"
     ],
-    "primaryMenu": [
-      "Início",
-      "Aprender",
-      "Criar",
-      "Oficinas",
-      "Comunidade",
-      "Meu espaço"
-    ],
+    "primaryMenu": ["Início", "Aprender", "Criar", "Oficinas", "Comunidade", "Meu espaço"],
     "navigationEntriesScope": "All links/group summaries in sidebar DOM, including children of closed groups. primaryMenu is the six/four top-level entries verified separately."
   },
   "keyboard": {
