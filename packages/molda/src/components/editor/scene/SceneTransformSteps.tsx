@@ -25,10 +25,17 @@ const PLACE_BUTTON =
 
 export function SceneTransformSteps({
   workshop,
+  toolOverride,
 }: {
   workshop: ReturnType<typeof useSceneWorkshop>
+  /**
+   * Os passos de uma transformação fixa, sem depender da ferramenta ativa: a Faísca mostra
+   * Tamanho, Mover e Girar juntos no painel da peça (proposta visual de 11/12/2026).
+   */
+  toolOverride?: 'move' | 'rotate' | 'scale'
 }) {
-  const { tool, selected, run } = workshop
+  const { selected, run } = workshop
+  const tool = toolOverride ?? workshop.tool
   const [stretch, setStretch] = useState(false)
   const [keepBase, setKeepBase] = useState(false)
   const disabled = !selected.length
