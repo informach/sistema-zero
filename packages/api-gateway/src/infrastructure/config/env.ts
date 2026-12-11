@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import { SECTION_PYTHON_PROJECT_TEST_BODY_BYTES } from '@sistemazero/core/learning'
 import { z } from 'zod'
 
@@ -119,7 +120,10 @@ const EnvSchema = z
     REDIS_URL: z.string().optional(),
 
     // Config declarativa do gateway: por caminho de arquivo OU inline (JSON).
-    GATEWAY_CONFIG_PATH: z.string().default('./gateway.config.ts'),
+    // O padrão pertence ao pacote; overrides relativos continuam seguindo o cwd.
+    GATEWAY_CONFIG_PATH: z
+      .string()
+      .default(fileURLToPath(new URL('../../../gateway.config.ts', import.meta.url))),
     GATEWAY_CONFIG_JSON: z.string().optional(),
 
     // Resolução de IP do cliente atrás de proxy/LB (Railway injeta X-Forwarded-For).

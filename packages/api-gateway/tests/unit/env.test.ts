@@ -40,6 +40,12 @@ describe('loadEnv — defaults de dev', () => {
     expect(env.METRICS_TOKEN).toBeUndefined()
   })
 
+  test('caminho de configuração explícito conserva a resolução escolhida pelo operador', () => {
+    expect(loadEnv({ GATEWAY_CONFIG_PATH: './custom.config.ts' }).GATEWAY_CONFIG_PATH).toBe(
+      './custom.config.ts',
+    )
+  })
+
   test('token interno vazio ("") é tratado como ausente (igual ao gateway.config.ts)', () => {
     const env = loadEnv({ MEMBERS_INTERNAL_TOKEN: '', CATALOG_INTERNAL_TOKEN: '   ' })
     expect(env.MEMBERS_INTERNAL_TOKEN).toBeUndefined()
