@@ -154,12 +154,7 @@ test('com a hipótese guardada, o teste só vai para o diário depois de uma mud
   expect(lerDiario(window.localStorage, chaveDoDiario('v'))[0]?.estado).toBe('aberta')
   // O projeto muda e o próximo teste registra.
   view.rerender(
-    <InventorInvestigacao
-      {...props}
-      verificacao={null}
-      mudou
-      aoMarcarMudanca={aoMarcarMudanca}
-    />,
+    <InventorInvestigacao {...props} verificacao={null} mudou aoMarcarMudanca={aoMarcarMudanca} />,
   )
   expect(view.container.querySelector('[data-fx-teste-liberado]') !== null).toBe(true)
   view.rerender(
