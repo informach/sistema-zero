@@ -51,7 +51,7 @@ import { LessonCelebration } from '@/components/kids/lesson-celebration'
 import { useLessonCompletionRefresh } from '@/components/kids/lesson-completion-refresh'
 import { KidsMascotAnimated, prefetchZappyAnimation } from '@/components/kids/mascot-animated'
 import { apiSend } from '@/lib/api'
-import { bandVisual } from '@/lib/band-visual'
+import { bandVisual, jeitoPequeno } from '@/lib/band-visual'
 import { cn } from '@/lib/cn'
 import { kidsLessonCompletionMessage } from '@/lib/lesson-completion-message'
 import { conclusaoRecusada } from '@/lib/lesson-copy'
@@ -298,7 +298,7 @@ function ResumedLessonPlayer({
       recordedSpeech,
       cenaViva,
       creatorBand,
-      ...(visual ? { onProjectCheckResult: aoVerificar } : {}),
+      ...(jeitoPequeno(visual) ? { onProjectCheckResult: aoVerificar } : {}),
       ...(explorador ? { onPredictionResult: aoPrever } : {}),
       shareWalls: SHARE_WALLS,
       // P1-14: a ajuda da criança passa pelo roteamento.
@@ -492,7 +492,7 @@ function ResumedLessonPlayer({
         </aside>
       </div>
 
-      {visual && resposta && !celebration ? (
+      {jeitoPequeno(visual) && resposta && !celebration ? (
         <FaiscaRespostaFaixa
           key={`${resposta.passed}:${resposta.objectives.map((o) => `${o.label}${o.passed}`).join('|')}`}
           resposta={resposta}

@@ -29,7 +29,7 @@ import {
   trackAction,
   trackProgressLine,
 } from '@/lib/band-tracks'
-import { bandVisual } from '@/lib/band-visual'
+import { bandVisual, jeitoPequeno } from '@/lib/band-visual'
 import { rankingShownFor } from '@/lib/gamification-label'
 import {
   ageBandsReadonly,
@@ -69,7 +69,7 @@ export default async function TrilhasPage() {
   // A Faísca e o Explorador veem a trilha principal direto em caminho (propostas visuais de
   // 11/12/2026, pranchas P3). O Explorador traz ainda a coluna do dia e os números no topo.
   const visual = bandVisual(platform.presentationBand)
-  const faisca = visual !== null
+  const faisca = jeitoPequeno(visual)
   const explorador = visual === 'explorador'
   const [gamification, missions, league] = explorador
     ? await Promise.all([

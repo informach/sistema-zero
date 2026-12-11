@@ -19,27 +19,31 @@ export function HelpShortcut({
   variant = 'icon',
   label = HELP_NAV.label,
 }: {
-  variant?: 'icon' | 'pill' | 'faisca' | 'explorador'
+  variant?: 'icon' | 'pill' | 'faisca' | 'explorador' | 'construtor'
   label?: string
 }) {
   const pathname = usePathname()
   const active = pathname === HELP_NAV.href || pathname.startsWith(`${HELP_NAV.href}/`)
 
-  if (variant === 'faisca' || variant === 'explorador') {
-    // O "Me ajuda" da Faísca e do Explorador: o ladrilho amarelo, do tamanho dos itens do menu.
-    const ex = variant === 'explorador'
+  if (variant === 'faisca' || variant === 'explorador' || variant === 'construtor') {
+    // O atalho da ajuda com o ladrilho amarelo, do tamanho dos itens do menu da faixa.
+    const tam = variant === 'explorador' ? 'ex' : variant === 'construtor' ? 'co' : null
     return (
       <Link
         href={HELP_NAV.href}
         prefetch={false}
         aria-current={active ? 'page' : undefined}
-        className={cn('fx-menu-item', ex && 'fx-menu-item--ex')}
+        className={cn('fx-menu-item', tam && `fx-menu-item--${tam}`)}
       >
         <span
-          className={cn('fx-ladrilho text-(--sz-ink)', ex && 'fx-ladrilho--ex')}
+          className={cn('fx-ladrilho text-(--sz-ink)', tam && `fx-ladrilho--${tam}`)}
           style={corDa('ajuda')}
         >
-          <CircleHelp className={ex ? 'size-6' : 'size-7'} strokeWidth={2.25} aria-hidden />
+          <CircleHelp
+            className={tam === 'co' ? 'size-5' : tam ? 'size-6' : 'size-7'}
+            strokeWidth={2.25}
+            aria-hidden
+          />
         </span>
         <span className="min-w-0 flex-1 truncate">{label}</span>
       </Link>

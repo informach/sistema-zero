@@ -21,7 +21,7 @@ import { KidsBand } from '@/components/kids/kids-band'
 import { LiveTodayCard } from '@/components/kids/live-today-card'
 import { KidsMascot } from '@/components/kids/mascot'
 import { OwnContinuationNotice } from '@/components/kids/platform-frame'
-import { bandVisual } from '@/lib/band-visual'
+import { bandVisual, jeitoPequeno } from '@/lib/band-visual'
 import { COURSE_STATE_RANK, courseState } from '@/lib/course-state'
 import { rankingShownFor } from '@/lib/gamification-label'
 import { homeModel } from '@/lib/home-model'
@@ -217,7 +217,7 @@ export default async function HomePage() {
           </details>
         ) : null}
       </KidsBand>
-      {tracks && !visual && model.state !== 'start' ? (
+      {tracks && !jeitoPequeno(visual) && model.state !== 'start' ? (
         <KidsBand tone="creme" innerClassName="flex flex-col gap-6 pt-0">
           <CurrentTrackCard view={tracks} catalog={null} withReward={false} />
           <ChallengeInviteCard view={tracks} />

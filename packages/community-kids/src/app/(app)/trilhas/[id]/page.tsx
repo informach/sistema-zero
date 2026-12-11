@@ -10,7 +10,7 @@ import { FaiscaTrilha } from '@/components/kids/faisca/faisca-trilha'
 import { KidsBand } from '@/components/kids/kids-band'
 import { LearningOrientation } from '@/components/kids/learning-orientation'
 import { areaName, bandName, challengeGroups } from '@/lib/band-tracks'
-import { bandVisual } from '@/lib/band-visual'
+import { bandVisual, jeitoPequeno } from '@/lib/band-visual'
 import { ageBandsReadonly, bandTrackReadonly, bandTracksReadonly } from '@/server/members'
 import { getKidsPlatformContext } from '@/server/platform-context'
 import { getPlatformPreferences } from '@/server/platform-preferences'
@@ -49,7 +49,7 @@ export default async function TrilhaPage({ params }: { params: Promise<{ id: str
   const challengeCount = challenges.reduce((sum, group) => sum + group.items.length, 0)
   const area = areaName(track.areaSlug, catalog)
   const visual = bandVisual(platform.presentationBand)
-  if (visual)
+  if (jeitoPequeno(visual))
     return (
       <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
         <Link

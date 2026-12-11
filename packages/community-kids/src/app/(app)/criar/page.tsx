@@ -13,7 +13,7 @@ import { KidsBand } from '@/components/kids/kids-band'
 import { KidsPageHeader } from '@/components/kids/kids-page-header'
 import { LearningOrientation } from '@/components/kids/learning-orientation'
 import { bandName } from '@/lib/band-tracks'
-import { bandVisual } from '@/lib/band-visual'
+import { bandVisual, jeitoPequeno } from '@/lib/band-visual'
 import { comunidadeContinuarUrl } from '@/lib/links'
 import { nextBandToolsLine } from '@/lib/next-band-tools'
 import { TOOL_SIGNATURE } from '@/lib/tool-signature'
@@ -61,7 +61,7 @@ export default async function CriarPage() {
     (product) => tools.find((tool) => tool.id === product)?.owned !== false,
   )
   const visual = bandVisual(band)
-  if (visual) {
+  if (jeitoPequeno(visual)) {
     // O Criar da Faísca (blocos de cor por ferramenta) e o do Explorador (cartões com a frase do que
     // cada ferramenta faz, os atalhos por ferramenta e Nova criação): propostas visuais de 11/12/2026.
     const frases: Record<CreativeToolId, string> =

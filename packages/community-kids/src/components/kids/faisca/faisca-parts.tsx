@@ -32,6 +32,7 @@ export const FAISCA_PARTE_DO_MENU: Readonly<Record<string, FaiscaParte>> = {
   '/trilhas': 'aprender',
   '/criar': 'criar',
   '/mural-dos-criadores': 'rosa',
+  '/comunidade': 'rosa',
   '/perfil': 'espaco',
 }
 
