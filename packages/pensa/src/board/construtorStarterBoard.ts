@@ -27,7 +27,7 @@ export function construtorStarterBoard(): PensaBoardDocument {
     return {
       ...pensaBoardNode('text', 80 + coluna * 400, 100 + posicao * 90),
       text,
-      groupId: colunas[coluna]?.id,
+      groupId: colunas[coluna]?.id ?? null,
     }
   })
   const mapa = { ...pensaBoardNode('group', 40, 420), text: 'Mapa das fases' }

@@ -49,11 +49,12 @@ test('curso: as estrelas mostram a parte de 3 das aulas concluídas', () => {
   expect(view.getByRole('img', { name: '1 de 3 estrelas acesas' })).toBeTruthy()
 })
 
-test('o tablet em pé usa a barra de baixo só nas páginas da Faísca', () => {
+test('o tablet em pé usa a barra de baixo nas páginas das faixas da proposta visual', () => {
   expect(bandTabletBar('faisca', '/')).toBe(true)
   expect(bandTabletBar('faisca', '/trilhas')).toBe(true)
   expect(bandTabletBar('explorador', '/')).toBe(true)
-  expect(bandTabletBar('construtor', '/')).toBe(false)
+  expect(bandTabletBar('construtor', '/')).toBe(true)
+  expect(bandTabletBar('inventor', '/')).toBe(false)
   expect(bandTabletBar(null, '/')).toBe(false)
   expect(bandTabletBar('faisca', '/cursos/oi-gato/aulas/a1')).toBe(false)
   expect(bandTabletBar('faisca', '/estudio')).toBe(false)
