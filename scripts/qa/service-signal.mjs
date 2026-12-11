@@ -23,7 +23,7 @@ process.once('SIGTERM', () => {
     process.exit(0)
   }, 75)
 })
-console.log(JSON.stringify({ event: 'started', pid: process.pid }))
+console.log(JSON.stringify({ event: 'started', pid: process.pid, runtime: Bun.version }))
 `
 
 function docker(args, timeout = 120000) {
@@ -77,6 +77,7 @@ async function inspectLaunch(service, image, mode) {
     service,
     mode,
     pid: started.pid,
+    runtime: started.runtime,
     exitCode: Number(docker(['inspect', '--format', '{{.State.ExitCode}}', name])),
     drained: events.some((row) => row.event === 'drained'),
     shutdownMs: Math.round(performance.now() - stopped),
@@ -139,6 +140,7 @@ try {
     }
   }
   for (const record of records.filter((row) => row.actual)) {
+    assert.equal(record.runtime, record.sourceImage.split(':')[1].split('@')[0])
     assert.equal(record.drained, true, `SIGTERM did not reach ${record.service}`)
     assert.equal(record.exitCode, 0, `Unclean shutdown for ${record.service}`)
   }

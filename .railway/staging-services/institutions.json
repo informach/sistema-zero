@@ -13,7 +13,7 @@
   },
   "deploy": {
     "preDeployCommand": ["bun run --filter @sistemazero/institutions db:migrate"],
-    "startCommand": "bun run --filter @sistemazero/institutions start",
+    "startCommand": "bun packages/institutions/src/index.ts",
     "healthcheckPath": "/readyz",
     "restartPolicyMaxRetries": 3
   }

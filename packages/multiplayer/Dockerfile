@@ -1,7 +1,7 @@
 # Imagem do serviço @sistemazero/multiplayer (salas das partidas).
 # IMPORTANTE: o contexto de build é a RAIZ do monorepo (não esta pasta), pois o Bun precisa do
 # workspace inteiro para instalar as dependências (core, multiplayer-client, multiplayer-sim).
-FROM oven/bun:1.3.11
+FROM oven/bun:1.3.11@sha256:0733e50325078969732ebe3b15ce4c4be5082f18c4ac1a0f0ca4839c2e4e42a7
 
 WORKDIR /app
 ENV NODE_ENV=production

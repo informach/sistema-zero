@@ -436,4 +436,10 @@ F41 GREEN4e5d7d2bf5/48692635380/job149671690689:8casos/50asserções, zero falha
 
 O candidato anterior3b5a202ba0 passou CI completo(31 jobs aprovados), SQL, tipos e UI e avançou staging sem reescrever o histórico. CI de publicação48698957752 aguardava a onda anterior. Isso não conclui a auditoria nem qualifica F08/F17 ou o lote F42.
 
+### F43 — processos intermediários impedem o shutdown dos servidores (em qualificação)
+
+O conserto de partida do Multiplayer recebido de staging motivou a inspeção das demais entradas. Onze configurações ainda usavam `bun run --filter ... start`. Reprodução Docker real49a2bf3c89/48703960972/job149710277602: nas imagens Bun1.4.4,1.4.5 e1.3.11, o workspace deixou o servidor no PID8 e perdeu o SIGTERM, terminando137; a entrada direta executou no PID1, registrou o encerramento e saiu0. Os onze comandos e seus Dockerfiles foram alinhados; o Dockerfile do Arquipélago foi conciliado com o launcher já configurado e o Multiplayer recebeu digest para a mesma versão. Regressões permanentes no contrato de lançamento e no `ci-sandbox`; focais22/470 aprovados. GREEN remoto, CI e rollout pendentes. Recibo: docs/qa/familia-servicos-sigterm-20261211.md.
+
+Staging recebeu4b66a87166 (cartões do Pensa e partida do Multiplayer), preservado pela integração293b2dd48d. O CI pendente de3b5a20 foi substituído pelos pushes seguintes da própria fila, sem cancelamento por esta revisão. A onda4cece7 concluiu com sucesso; isso ainda não publica as correções F40/F41 desta revisão.
+
 O usuário confirmou que entrará na conta de teste. Aba Família foi trazida à frente; não navegar nem atualizar durante a digitação. A resposta não significa que a sessão já está autenticada.
