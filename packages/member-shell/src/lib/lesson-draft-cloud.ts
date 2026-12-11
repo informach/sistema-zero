@@ -151,7 +151,7 @@ export interface LessonDraftEditor {
 }
 
 /** As ferramentas com rascunho de aula na conta (uma fila por ferramenta). */
-export type LessonDraftTool = 'studio' | 'pinta' | 'molda'
+export type LessonDraftTool = 'studio' | 'pinta' | 'molda' | 'pensa'
 
 export interface LessonDraftCoordinator {
   registerEditor(
@@ -182,6 +182,7 @@ export interface LessonDraftCloud extends LessonDraftCoordinator {
    * O rascunho do bloco de Molda (`lesson-molda`, 29/11/2026). Opcional: quem implementa o contrato
    * sem ele deixa o bloco de Molda só com o rascunho deste aparelho.
    */
+  pensa?: LessonDraftChannel
   molda?: LessonDraftChannel
   /** Melhor esforço para saída da página; não confirma que é seguro avançar/concluir. */
   flushAll(timeoutMs?: number): Promise<void>
@@ -270,7 +271,7 @@ function comPrazo<T>(promise: Promise<T>, ms: number): Promise<T> {
 
 /** A fila só conhece o disco. Antes de avançar, ela precisa receber também a edição na tela. */
 export function createLessonDraftCoordinator(
-  channels: Pick<LessonDraftCloud, 'studio' | 'pinta' | 'molda'>,
+  channels: Pick<LessonDraftCloud, 'studio' | 'pinta' | 'molda' | 'pensa'>,
 ): LessonDraftCoordinator {
   const editors = new Set<{
     lessonId: string

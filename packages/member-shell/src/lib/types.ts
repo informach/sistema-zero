@@ -749,6 +749,7 @@ export interface PintaBlock {
  * faixa de ferramentas e o teto de triângulos; o documento nasce no navegador da criança
  * (`createLessonSceneDocument`). A entrega bloqueia a conclusão da aula (`moldaState`).
  */
+export type PensaBlock = import('@sistemazero/core/learning').PensaLessonBlock
 export type MoldaBlock = import('@sistemazero/core/learning').MoldaLessonBlock
 /** Conheça a aula (11/12/2026): a experiência guiada do ambiente da aula. Ver `core/learning/conheca.ts`. */
 export type ConhecaBlock = import('@sistemazero/core/learning').ConhecaBlock
@@ -809,6 +810,7 @@ export type LessonBlockContent =
   | StudioBlock
   | PintaBlock
   | MoldaBlock
+  | PensaBlock
   | ConhecaBlock
   | CertificateBlock
   | ComingSoonBlock
@@ -913,6 +915,7 @@ export type CreationToolView =
   | 'lesson-studio'
   | 'lesson-pinta'
   | 'lesson-molda'
+  | 'lesson-pensa'
 
 /** Uma linha do índice `GET /members/creations/:tool` (sem o blob). */
 export interface CreationSummaryView {

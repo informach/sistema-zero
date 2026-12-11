@@ -35,7 +35,7 @@ const subjectErasurePrefixShapes: ReadonlyArray<readonly ['learner' | 'adult' | 
   [
     'learner',
     new RegExp(
-      `^creations/(${uuid})/(?:(?:studio|pinta|molda|lesson-studio|lesson-pinta|lesson-molda)/)?$`,
+      `^creations/(${uuid})/(?:(?:studio|pinta|molda|lesson-studio|lesson-pinta|lesson-molda|lesson-pensa)/)?$`,
     ),
   ],
   ['both', new RegExp(`^creations/(${uuid})/lesson-submissions/${uuid}/${uuid}/${uuid}/$`)],

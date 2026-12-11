@@ -43,6 +43,7 @@ export const LESSON_BLOCK_KINDS = [
   'purchase',
   'molda',
   'conheca',
+  'pensa',
 ] as const
 
 export type LessonBlockKind = (typeof LESSON_BLOCK_KINDS)[number]
@@ -688,6 +689,7 @@ export const MAX_MOLDA_LESSON_CHARS = 1_800_000
  *
  * Sem galeria e sem cadeia nesta versão.
  */
+export type PensaBlock = import('@sistemazero/core/learning').PensaLessonBlock
 export type MoldaBlock = import('@sistemazero/core/learning').MoldaLessonBlock
 
 /**
@@ -711,6 +713,7 @@ export type LessonBlockContent =
   | StudioBlock
   | PintaBlock
   | MoldaBlock
+  | PensaBlock
   | ConhecaBlock
   | CertificateBlock
   | ComingSoonBlock

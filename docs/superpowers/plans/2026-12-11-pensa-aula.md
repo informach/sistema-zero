@@ -13,7 +13,7 @@
 
 Worktree `C:/Users/tocha/projects/sistema-zero-pensa-aula-20261211`, branch `qa/pensa-aula-20261211`, base `417c2611c4`.
 
-**Plano incompleto; nenhum lote fechado. Sem integração ou deploy em staging.**
+**Plano em execução. Lote 1 implementado e revisado; qualificação integrada de tipos/SQL pendente. Lote 2 em andamento. Sem integração ou deploy em staging.**
 
 Fundação implementada: `PensaLessonBlockSchema`, validação do modelo inicial, impressão digital do quadro e entrada `@sistemazero/pensa/lesson`. O componente reutiliza o editor manual com o contexto pedagógico, abre somente o quadro indicado, não lista a conta, não oferece apagar o quadro ou navegar à galeria e não aciona IA. Mantém suporte somente leitura. Testes cobrem sete faixas e faixa desconhecida, mudança de faixa sem reinicialização, troca de aluno e erro ao abrir.
 
@@ -32,3 +32,5 @@ Na revisão, a habilitação em manifestos/menus/progresso foi adiada: não regi
 Executar testes focados do Core (`pensa-block.test.ts`, regressões de Molda, requisitos e seções) e Pensa (`PensaLesson.test.tsx`, galeria e `usePensaBoard.test.tsx` com preload DOM). Tipos de Core e Pensa. Biome nos arquivos alterados e `git diff --check`. Suítes completas e banco real ainda pendentes; testes do componente com transporte de teste não qualificam autorização nem persistência reais.
 
 Resultado local deste checkpoint: Core 27 testes passaram; Pensa 18 testes passaram; tipos Core/Pensa passaram; Biome dos nove arquivos TypeScript/JSON e `git diff --check` sem erros. Total de 45 testes focados, incluindo regressões. Nenhuma migração aplicada, nenhuma chamada de publicação ou deploy.
+
+Revisão do lote 1: `docs/qa/pensa-aula/lote-1.md`. Migração 0327 gerada pelo Drizzle; verificar conflito de numeração com outras frentes antes da integração. Não editar SQL/snapshot gerados à mão.

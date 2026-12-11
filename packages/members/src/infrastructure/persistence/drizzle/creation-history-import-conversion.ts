@@ -111,7 +111,7 @@ export const CREATION_IN_FLIGHT_COLUMNS = [
  * hashes). Elas são copiadas como estão: reescrever todo texto que começa com `creations/` podia
  * mudar um nome escrito pela criança. Só o que está em voo (que tem chaves) é zerado.
  */
-const LESSON_TOOLS = new Set(['lesson-studio', 'lesson-pinta', 'lesson-molda'])
+const LESSON_TOOLS = new Set(['lesson-studio', 'lesson-pinta', 'lesson-molda', 'lesson-pensa'])
 const IN_FLIGHT_UNIT_STATES = new Set(['collecting', 'reserved'])
 
 /** Um texto obrigatório da linha V1; a forma errada bloqueia a chave, nunca vira um padrão. */

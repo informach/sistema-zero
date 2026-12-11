@@ -1,3 +1,5 @@
+import { pensaContentFingerprint } from '@sistemazero/core/creations/pensa-content-fingerprint'
+import { PensaBoardDocumentSchema } from '@sistemazero/core/pensa'
 import 'server-only'
 import { createHash } from 'node:crypto'
 import {
@@ -339,6 +341,33 @@ async function verifyStudio(
   return manifest
 }
 
+async function verifyPensa(
+  intent: CapturedSchoolLessonIntent,
+  storage: Pick<SchoolLessonStorage, 'open'>,
+  signal: AbortSignal,
+) {
+  const { ticket, request } = intent
+  if (ticket.encoding.kind !== 'pensa_board_document' || request.formatVersion !== 1) invalid()
+  const verified = await readBlob(
+    storage,
+    ticket.storageKey,
+    { bytes: ticket.manifestBytes, sha256: ticket.gzipSha256 },
+    2_000_000,
+    signal,
+  )
+  const raw: unknown = JSON.parse(verified.text)
+  const parsed = PensaBoardDocumentSchema.safeParse(raw)
+  if (
+    !parsed.success ||
+    canonicalJson(parsed.data) !== canonicalJson(raw) ||
+    parsed.data.title !== request.name ||
+    request.kind !== 'board' ||
+    (await pensaContentFingerprint(raw)) !== request.contentFingerprint
+  )
+    invalid()
+  return verified
+}
+
 async function verifyMolda(
   intent: CapturedSchoolLessonIntent,
   storage: Pick<SchoolLessonStorage, 'open'>,
@@ -399,6 +428,7 @@ export async function verifySchoolLessonUpload(input: {
       )
     } else if (ticket.tool === 'lesson-studio')
       main = await verifyStudio(intent, input.storage, signal)
+    else if (ticket.tool === 'lesson-pensa') main = await verifyPensa(intent, input.storage, signal)
     else main = await verifyMolda(intent, input.storage, signal)
     if (main.sha256 !== ticket.gzipSha256 || main.gzip.byteLength !== ticket.manifestBytes)
       invalid()
