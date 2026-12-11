@@ -4,9 +4,11 @@ Revisão de 11/12/2026, após os seis lotes. Preservada a identidade visual exis
 
 ## Integração das frentes
 
-Incorporada a staging até `bedd1c1919734878de1d982353b7ea10a7818d36`, incluindo o novo acervo das primeiras faixas, mural, comentários, anotações da aula e registro de exportações. As migrations desta frente ainda não publicadas foram regeneradas após as migrations oficiais 0321/0322/0323: Members `0324_admin_pedagogical_profiles` reúne política, observações, eventos e metadados pendentes do Pinta; `0325_pedagogical_history_immutability` mantém as duas proteções contra UPDATE. Os números anteriores nos relatórios dos lotes descrevem os checkpoints locais, não migrations que devam ser aplicadas. Institutions conserva 0040–0043. A exclusão infantil passa a `members-learner-v11` e a adulta a `members-adult-namespace-v9`, incluindo os novos resultados de testes; recibos históricos continuam reconhecidos. A migration 0326 da outra frente permanece preservada.
+A implantação validada incorporou a staging até `417c2611c4a29b5828fc8ac4a7b3b82361de5d56`, incluindo as melhorias do Arquiteto e do Inventor, incluindo o novo acervo das primeiras faixas, mural, comentários, anotações da aula e registro de exportações. As migrations desta frente ainda não publicadas foram regeneradas após as migrations oficiais 0321/0322/0323: Members `0324_admin_pedagogical_profiles` reúne política, observações, eventos e metadados pendentes do Pinta; `0325_pedagogical_history_immutability` mantém as duas proteções contra UPDATE. Os números anteriores nos relatórios dos lotes descrevem os checkpoints locais, não migrations que devam ser aplicadas. Institutions conserva 0040–0043. A exclusão infantil passa a `members-learner-v11` e a adulta a `members-adult-namespace-v9`, incluindo os novos resultados de testes; recibos históricos continuam reconhecidos. A migration 0326 da outra frente permanece preservada.
 
 ## Achados corrigidos
+
+- Conferência móvel real do Admin: os rótulos `sr-only` absolutos da tabela de permissões tinham o body como referência e escapavam da área de rolagem. A correção posiciona o contêiner da tabela (`relative`), mantendo rótulos, permissões, dimensões e estilos. Falha reproduzida com rolagem horizontal global até 468 px; a correção aplicada no DOM devolveu o documento à largura útil de 376 px num viewport de 390 px e impediu o deslocamento global. As quatro prévias móveis ficaram entre 16 e 374 px, sem erros ou chamadas à API. A publicação permanente deste ajuste segue no pipeline.
 
 - CI PostgreSQL: a limpeza da fixture de faixa por turma estava anterior às novas tabelas com chaves estrangeiras. Falha reproduzida localmente nos três casos; as duas suítes agora usam a mesma lista explícita de limpeza, mantendo a transação da semente e todas as restrições. Suíte completa de Instituições: 78 passaram, 866 asserções; tipos passaram. Não foi alterada a regra do produto.
 
@@ -33,7 +35,7 @@ Incorporada a staging até `bedd1c1919734878de1d982353b7ea10a7818d36`, incluindo
 
 - Revisão das mudanças concorrentes do Arquiteto: 138 testes focados e 25 testes PostgreSQL dos resultados de testes, exclusões e indicadores passaram. Na conferência ampliada, 33 testes PostgreSQL de exclusão adulta e conversas passaram; uma repetição dos três casos de ciclo de vida confirmou também zero linhas após a gravação recusada.
 - Prévias: 4 testes do gravador/adaptador e 6 dos ensaios do Admin passaram. Repetidas as 28 combinações e as interações nativas após a integração do Arquiteto: zero erros e zero chamadas à conta.
-- Outras 27 suítes locais passaram. A suíte studio-runtime exige as ferramentas e o sandbox da imagem Linux; sua aprovação será verificada no CI completo, sem alterar as regras para contornar essa dependência local.
+- Outras 27 suítes locais passaram. A validação final do runtime e dos kits também passou no CI com a imagem Linux e as ferramentas confiáveis, sem contornar a dependência ausente no Windows local.
 - 142 testes após a última conciliação das migrations: protocolos, novos desenhos da aula e cobertura de exclusão/junção; zero falhas.
 - 154 testes de protocolo, progresso da equipe, exclusão e cobertura de junção; zero falhas.
 - 10 testes das fábricas e critérios nativos: os sete formatos vazios do Pinta permanecem sem conteúdo criado; pintura por índice, Molda e código do Estúdio também verificados.
@@ -48,10 +50,24 @@ Os relatórios de cada lote detalham as verificações anteriores. Os probes de 
 
 ## Entrega operacional
 
-Código integrado à staging local e remota em `4352daa67950f0807c467fe005f2d5ad80107114`. CI: https://github.com/informach/sistema-zero/actions/runs/48841811326 (aguardava a execução anterior na integração). O registro final deve considerar os commits posteriores de revisão.
+Os seis lotes foram integrados e publicados em `417c2611c4a29b5828fc8ac4a7b3b82361de5d56`. O [CI completo e a implantação](https://github.com/informach/sistema-zero/actions/runs/48873363672) terminaram com sucesso. Os 24 serviços da onda ficaram saudáveis. O commit e o ambiente `staging` foram conferidos dentro dos containers de Members, Auth, Institutions, Admin, Escola e IA.
 
-Tipos e builds concluídos. CI completo, implantação e backfill factual do Pensa: em execução. A sessão da equipe no Admin foi confirmada pelo usuário; a conferência das novas páginas depende da publicação. A linha visual de base do Admin em staging foi lida no navegador real: Atkinson Hyperlegible Next, tinta `rgb(15, 26, 51)`, fundo `rgb(238, 242, 251)` e overflow visível.
+Na suíte de pacotes desta fotografia passaram, sem falhas: Admin 1.557, Core 5.110, Kids 1.927, Escola 260, Família 647, Institutions 348, Members 4.376 e member-shell 3.875. Também passaram os quatro grupos de tipos, o PostgreSQL completo, as imagens, o sandbox sem rede, o Estúdio e os navegadores Chromium/Firefox/WebKit. Os builds locais de produção de Admin e Escola foram repetidos depois do Inventor e terminaram com saída 0.
 
-O usuário tentou entrar no Escola com a conta de administração da plataforma. A recusa por ausência de vínculo escolar é esperada; não se concedeu vínculo para contornar a regra. A conferência manual autenticada da Escola permanece limitada pela ausência de uma conta escolar. As provas de construção, interface, autorização, isolamento e agregação constam acima.
+O backfill factual foi executado no Members de staging: 13 versões examinadas e registradas, zero fontes ilegíveis ou indisponíveis. Na repetição, zero registros novos. As faixas, sessões e edições históricas sem comprovação permanecem desconhecidas.
 
-Registrar o CI, a implantação, o backfill e o SHA verificado antes de encerrar a entrega.
+Conferência no Admin autenticado:
+
+- Sete faixas do guia: HTTP 200, sete opções de navegação e zero erros de página.
+- Indicadores e catálogo autorizado: HTTP 200; recorte Arquiteto/Estúdio também retornou 200. Campo desconhecido e parâmetro duplicado receberam 400. Grupos pequenos apareceram protegidos, conforme a regra do serviço.
+- Indicadores em desktop e 390 px: sem erros de página ou rolagem horizontal. Fonte Atkinson Hyperlegible Next, tinta `rgb(15, 26, 51)` e fundo `rgb(238, 242, 251)` coincidem com a referência anterior.
+- 28 prévias ferramenta × faixa: zero erros de página, nenhuma gravação na conta e nenhuma chamada de IA. O Pensa confirmou armazenamento temporário. A única consulta registrada durante esse percurso foi o GET periódico `/api/admin/professor-overview`, do layout do Admin.
+- A conferência móvel das quatro prévias identificou e comprovou a correção do contêiner dos rótulos acessíveis descrita acima; a publicação permanente desse ajuste permanece pendente.
+
+Verificações adicionais locais com bancos descartáveis: Hub 159 testes; identidade 687; aceitação com Auth/Members/Hub em processos reais 61; composição e arquivos privados 1. Todos passaram nas execuções finais, com os mesmos prazos e asserções. Duas limpezas do Hub atingiram o limite na primeira execução concorrente do Windows e passaram na suíte completa isolada. A instância PostgreSQL dedicada à identidade foi encerrada após os testes.
+
+Enquanto esta entrega era conferida, a outra frente publicou `0602764bc76a845accbe30b081f4bfaed73d6c55`, com frases do Explorador e valor observado do Python. As mudanças foram preservadas na staging local e remota e incorporadas à base desta frente. Seus 67 testes focados passaram. A fotografia de implantação e a conferência real descritas acima correspondem a `417c2611c4`; o pipeline seguinte inclui as novas correções e o ajuste móvel.
+
+## Limite da conferência autenticada da Escola
+
+A conta de administração da plataforma usada pelo usuário não tem vínculo com uma escola. A recusa de login escolar é esperada; esse vínculo continua obrigatório. A conferência manual autenticada dos indicadores escolares ficou limitada pela ausência de uma conta escolar. A Escola foi publicada no commit validado, e suas provas de build, interface, autorização, isolamento e agregação passaram, incluindo a suíte PostgreSQL completa de Instituições. Esse limite de conferência não foi tratado como implementação pendente nem como acesso liberado.
