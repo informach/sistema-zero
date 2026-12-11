@@ -35,8 +35,13 @@ describe('a casa do mapa', () => {
     expect(screen.getByText('Linha D, coluna 5')).toBeTruthy()
   })
 
-  it('nas outras faixas continua "Coluna 5 · Linha 4"', () => {
+  it('no Inventor também, pelo jeito de projeto', () => {
     barra('inventor')
+    expect(screen.getByText('Linha D, coluna 5')).toBeTruthy()
+  })
+
+  it('nas outras faixas continua "Coluna 5 · Linha 4"', () => {
+    barra('arquiteto')
     expect(screen.getByText('Coluna 5 · Linha 4')).toBeTruthy()
   })
 })

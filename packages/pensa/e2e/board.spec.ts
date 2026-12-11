@@ -9,14 +9,23 @@ for (const band of AGE_BANDS)
     // para o adulto escrever, recolhido no painel da ideia. O Explorador começa pelo plano do jogo
     // (Começo, Acontece, Final, Do que preciso, O que eu quero fazer e Meus passos: 15 lugares).
     // O Construtor começa pelo projeto em A fazer/Fazendo/Feito, o mapa das fases, a ficha do
-    // herói e "De onde veio" (14 lugares).
+    // herói e "De onde veio" (14 lugares). O Inventor começa pelo projeto, as quatro partes e os
+    // cartões Dúvida, Hipótese, Verifiquei e Fonte (9 lugares).
     const inicio =
-      band === 'faisca' ? 6 : band === 'explorador' ? 15 : band === 'construtor' ? 14 : 0
+      band === 'faisca'
+        ? 6
+        : band === 'explorador'
+          ? 15
+          : band === 'construtor'
+            ? 14
+            : band === 'inventor'
+              ? 9
+              : 0
     // A galeria da faixa tem o botão grande da faixa (`CREATOR_GALLERY_BAND_COPY` do ui).
     const novo =
       band === 'faisca'
         ? 'Guardar uma ideia'
-        : band === 'construtor'
+        : band === 'construtor' || band === 'inventor'
           ? 'Novo projeto'
           : 'Nova ideia'
     await page.getByRole('button', { name: novo, exact: true }).click()
