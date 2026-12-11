@@ -1032,6 +1032,19 @@ export function institutionsGateway(opts: {
         pathPattern: `${espacoBase}/school/activities/:activityId/pedagogical-plan`,
         maxBodyBytes: 64 * 1024,
       },
+      {
+        ...espaco,
+        id: 'institutions-space-school-observations-read',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/activities/:activityId/threads/:enrollmentId/observations`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-observations-write',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/activities/:activityId/threads/:enrollmentId/observations`,
+        maxBodyBytes: 64 * 1024,
+      },
       // O resultado lê as evidências ou as tentativas no members (uma leitura por página).
       {
         ...espaco,

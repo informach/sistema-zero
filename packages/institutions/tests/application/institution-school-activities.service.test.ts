@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import { ForbiddenError } from '@sistemazero/core/http'
 import { guideReferenceCatalog } from '@sistemazero/core/pedagogical-guide/planning'
 import { draftGuidePlanning } from '@sistemazero/core/pedagogical-planning'
+import { observationFixture } from '../../../core/tests/fixtures/pedagogical-observation'
 import { InstitutionSchoolActivitiesService } from '../../src/application/institution-school-activities.service'
 import { UpstreamUnavailableError } from '../../src/domain/invitation'
 import {
@@ -108,6 +109,55 @@ function montar() {
 
 const jornada = { kind: 'jornada_aula', lessonId: AULA }
 const biblioteca = { kind: 'biblioteca_atividade', activityId: ATIVIDADE }
+
+test('observações assinadas: repetição, correção e outro aluno não misturam registros', async () => {
+  const { service, quinto, ana, bia } = montar()
+  const created = await service.create(A, { classId: quinto, content: jornada, open: true }, paula)
+  const id = created.activity.id,
+    command = {
+      id: crypto.randomUUID(),
+      expectedRevision: 0,
+      observation: observationFixture(),
+      correctionReason: '',
+    }
+  const first = await service.savePedagogicalObservation(A, id, ana, command, paula)
+  expect(first.history[0]).toMatchObject({ createdBy: PAULA, revision: 1, planningRevision: 0 })
+  expect(
+    (await service.savePedagogicalObservation(A, id, ana, command, paula)).history,
+  ).toHaveLength(1)
+  expect((await service.pedagogicalObservations(A, id, bia, paula)).history).toHaveLength(0)
+  await expect(service.pedagogicalObservations(A, id, ana, marcos)).rejects.toBeInstanceOf(
+    SchoolNotFoundError,
+  )
+  const correction = {
+    ...command,
+    expectedRevision: 1,
+    correctionReason: 'Ajustei o apoio registrado durante a tarefa.',
+    observation: {
+      ...command.observation,
+      supports: 'Leitura compartilhada; o aluno decidiu sozinho.',
+    },
+  }
+  const revised = await service.savePedagogicalObservation(A, id, ana, correction, paula)
+  expect(revised.history.map((r) => r.revision)).toEqual([2, 1])
+  expect(revised.history[1]?.observation.supports).toBe(command.observation.supports)
+  await expect(
+    service.savePedagogicalObservation(
+      A,
+      id,
+      ana,
+      {
+        ...correction,
+        observation: {
+          ...correction.observation,
+          action: 'Outra correção sem reler a versão atual.',
+        },
+      },
+      paula,
+    ),
+  ).rejects.toBeInstanceOf(SchoolConflictError)
+  expect(JSON.stringify(await service.get(A, id, paula))).not.toContain('Próximo passo')
+})
 
 test('planejamento privado: autoria, histórico, conflito e escopo da turma', async () => {
   const { service, quinto } = montar()

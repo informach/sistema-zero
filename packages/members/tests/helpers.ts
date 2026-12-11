@@ -1148,6 +1148,8 @@ export function buildApp(
         inbox: nativeConversations.inbox,
         reads: nativeConversations.reads,
         progress: opts.conversationProgress ?? {
+          observations: async () => ({ history: [], hasMore: false }),
+          saveObservation: async () => ({ history: [], hasMore: false }),
           read: async () => {
             throw new Error('Leitura privada de progresso não configurada na fixture.')
           },

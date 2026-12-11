@@ -79,6 +79,11 @@ interface ActivitiesState {
   contracts: ContractRecord[]
   enrollments: Stored<ClassStudentRef>[]
   activities: StoredActivity[]
+  observations: (import('@sistemazero/core/pedagogical-observations').PedagogicalObservationRevision & {
+    institutionId: string
+    activityId: string
+    enrollmentId: string
+  })[]
   plans: (import('@sistemazero/core/pedagogical-planning').GuidePlanningRevision & {
     institutionId: string
     activityId: string
@@ -99,6 +104,7 @@ function emptyState(): ActivitiesState {
     contracts: [],
     enrollments: [],
     activities: [],
+    observations: [],
     plans: [],
     instructions: [],
     students: [],
@@ -121,6 +127,7 @@ function clone(state: ActivitiesState): ActivitiesState {
       content: { ...a.content },
       draftEnrollmentIds: [...a.draftEnrollmentIds],
     })),
+    observations: structuredClone(state.observations),
     plans: structuredClone(state.plans),
     instructions: state.instructions.map((i) => ({ ...i })),
     students: state.students.map((s) => ({ ...s })),
@@ -632,6 +639,24 @@ class InMemoryActivitiesTx implements SchoolActivitiesTx {
     return found.instructionVersion
   }
 
+  async pedagogicalObservations(activityId: string, enrollmentId: string) {
+    return this.mine(this.s.observations)
+      .filter((r) => r.activityId === activityId && r.enrollmentId === enrollmentId)
+      .sort((a, b) => b.revision - a.revision || b.id.localeCompare(a.id))
+      .map(({ institutionId, activityId, enrollmentId, ...r }) => structuredClone(r))
+  }
+  async addPedagogicalObservation(
+    activityId: string,
+    enrollmentId: string,
+    record: import('@sistemazero/core/pedagogical-observations').PedagogicalObservationRevision,
+  ) {
+    this.s.observations.push({
+      ...structuredClone(record),
+      institutionId: this.institutionId,
+      activityId,
+      enrollmentId,
+    })
+  }
   async pedagogicalPlans(activityId: string) {
     return this.mine(this.s.plans)
       .filter((r) => r.activityId === activityId)

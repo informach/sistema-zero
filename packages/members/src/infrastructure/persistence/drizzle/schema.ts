@@ -2980,6 +2980,25 @@ export const learningConversations = members.table(
   ],
 )
 
+export const pedagogicalObservations = members.table(
+  'pedagogical_observations',
+  {
+    id: uuid().notNull(),
+    revision: integer().notNull(),
+    conversationId: uuid()
+      .notNull()
+      .references(() => learningConversations.id, { onDelete: 'cascade' }),
+    record: jsonb()
+      .$type<import('@sistemazero/core/pedagogical-observations').PedagogicalObservationRevision>()
+      .notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.id, t.revision] }),
+    index('pedagogical_observations_conversation_idx').on(t.conversationId),
+    check('pedagogical_observations_revision_check', sql`${t.revision} >= 1`),
+  ],
+)
+
 export const learningConversationMessages = members.table(
   'learning_conversation_messages',
   {
@@ -7801,6 +7820,7 @@ export const schema = {
   teacherThreads,
   teacherMessages,
   learningConversations,
+  pedagogicalObservations,
   learningConversationMessages,
   learningConversationStaffReads,
   conversationHistoryPlans,

@@ -71,7 +71,12 @@ import {
   parseLessonEvidenceResponse,
 } from '@sistemazero/core/lesson-sets'
 import type { Logger } from '@sistemazero/core/logging'
+import { validatePedagogicalObservation } from '@sistemazero/core/pedagogical-guide/observation'
 import { validateGuidePlanningReference } from '@sistemazero/core/pedagogical-guide/planning'
+import {
+  PedagogicalObservationSaveSchema,
+  PedagogicalObservationSchema,
+} from '@sistemazero/core/pedagogical-observations'
 import {
   type GuidePlanning,
   GuidePlanningSaveSchema,
@@ -545,6 +550,84 @@ export class InstitutionSchoolActivitiesService {
    * O mesmo pedido devolve a mesma atividade (`created: false`). O mesmo pedido de outra pessoa não
    * abre a atividade de uma turma que ela não alcança (404).
    */
+  async pedagogicalObservations(
+    institutionId: string,
+    activityId: string,
+    enrollmentId: string,
+    actor: SchoolActor,
+  ) {
+    return this.access.read(institutionId, actor, EVERYONE, async (tx, _institution, role) => {
+      await this.visibleActivity(tx, activityId, role, actor.userId)
+      if (!(await tx.activityStudent(activityId, enrollmentId)))
+        throw new SchoolNotFoundError('Aluno não encontrado nesta atividade.')
+      const rows = await tx.pedagogicalObservations(activityId, enrollmentId)
+      return { history: rows.slice(0, 100), hasMore: rows.length > 100 }
+    })
+  }
+  async savePedagogicalObservation(
+    institutionId: string,
+    activityId: string,
+    enrollmentId: string,
+    input: unknown,
+    actor: SchoolActor,
+  ) {
+    const parsed = PedagogicalObservationSaveSchema.safeParse(input)
+    if (!parsed.success)
+      throw new SchoolInvalidError(parsed.error.issues[0]?.message ?? MSG.invalid)
+    const command = parsed.data,
+      now = this.now(),
+      problem = validatePedagogicalObservation(command.observation, now)
+    if (problem) throw new SchoolInvalidError(problem)
+    // Evidence belongs to Members; a school observation records the work itself, never an unchecked ID.
+    if (command.observation.evidenceId)
+      throw new SchoolInvalidError(
+        'Descreva a evidência no trabalho desta atividade, sem indicar um identificador externo.',
+      )
+    return this.access.teach(institutionId, actor, async (tx, _institution, role) => {
+      const { activity } = await this.lockActivity(tx, activityId, role, actor.userId)
+      if (!(await tx.activityStudent(activityId, enrollmentId)))
+        throw new SchoolNotFoundError('Aluno não encontrado nesta atividade.')
+      const history = await tx.pedagogicalObservations(activityId, enrollmentId)
+      const same = history.find(
+        (r) => r.id === command.id && r.revision === command.expectedRevision + 1,
+      )
+      if (
+        same &&
+        same.createdBy === actor.userId &&
+        JSON.stringify(PedagogicalObservationSchema.parse(same.observation)) ===
+          JSON.stringify(command.observation) &&
+        same.correctionReason === command.correctionReason
+      )
+        return { history: history.slice(0, 100), hasMore: history.length > 100 }
+      const current = history.find((r) => r.id === command.id)
+      if ((current?.revision ?? 0) !== command.expectedRevision)
+        throw new SchoolConflictError('A observação mudou. Recarregue antes de corrigir.')
+      if (
+        command.observation.transfer &&
+        !history.some(
+          (r) => r.id === command.observation.transfer?.priorObservationId && r.id !== command.id,
+        )
+      )
+        throw new SchoolInvalidError(
+          'A observação anterior precisa pertencer a este aluno nesta atividade.',
+        )
+      const plans = await tx.pedagogicalPlans(activityId)
+      await tx.addPedagogicalObservation(activityId, enrollmentId, {
+        id: command.id,
+        revision: command.expectedRevision + 1,
+        observation: command.observation,
+        correctionReason: command.correctionReason,
+        createdBy: actor.userId,
+        createdByName: actor.name?.slice(0, 200) ?? null,
+        createdAt: now.toISOString(),
+        contentRevision: activity.content.revisionId,
+        planningRevision: plans[0]?.revision ?? 0,
+      })
+      const rows = await tx.pedagogicalObservations(activityId, enrollmentId)
+      return { history: rows.slice(0, 100), hasMore: rows.length > 100 }
+    })
+  }
+
   async pedagogicalPlan(institutionId: string, activityId: string, actor: SchoolActor) {
     return this.access.read(institutionId, actor, EVERYONE, async (tx, _institution, role) => {
       await this.visibleActivity(tx, activityId, role, actor.userId)

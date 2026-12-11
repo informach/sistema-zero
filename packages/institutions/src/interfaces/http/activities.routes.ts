@@ -167,6 +167,33 @@ export function activityRoutes(deps: {
       { params: activityParams },
     )
     .get(
+      '/:institutionId/school/activities/:activityId/threads/:enrollmentId/observations',
+      ({ params, headers }) => {
+        const institutionId = params.institutionId.toLowerCase()
+        return deps.activities.pedagogicalObservations(
+          institutionId,
+          params.activityId.toLowerCase(),
+          params.enrollmentId.toLowerCase(),
+          schoolActor(headers, institutionId),
+        )
+      },
+      { params: threadParams },
+    )
+    .post(
+      '/:institutionId/school/activities/:activityId/threads/:enrollmentId/observations',
+      ({ params, headers, body }) => {
+        const institutionId = params.institutionId.toLowerCase()
+        return deps.activities.savePedagogicalObservation(
+          institutionId,
+          params.activityId.toLowerCase(),
+          params.enrollmentId.toLowerCase(),
+          body,
+          schoolActor(headers, institutionId, { write: true }),
+        )
+      },
+      { params: threadParams, body: t.Unknown() },
+    )
+    .get(
       '/:institutionId/school/activities/:activityId/pedagogical-plan',
       ({ params, headers }) => {
         const institutionId = params.institutionId.toLowerCase()

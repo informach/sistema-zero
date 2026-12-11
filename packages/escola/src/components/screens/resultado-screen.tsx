@@ -79,7 +79,11 @@ export function ResultadoView({ data }: { data: ResultadoData }) {
           )
         }
       />
-      <PedagogicalPlan activityId={activity.id} editable={activity.status !== 'encerrada'} />
+      <PedagogicalPlan
+        key={activity.id}
+        activityId={activity.id}
+        editable={activity.status !== 'encerrada'}
+      />
       {activity.status === 'encerrada' ? (
         <Tip>{`Atividade encerrada em ${formatShortDay(activity.endedAt)}. Você ainda lê o que cada aluno fez e responde os recados.`}</Tip>
       ) : null}

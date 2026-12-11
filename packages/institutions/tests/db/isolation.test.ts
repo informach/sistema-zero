@@ -151,6 +151,7 @@ const TABLES = [
   'assignment_students',
   'assignment_instructions',
   'assignment_pedagogical_plans',
+  'assignment_pedagogical_observations',
   'assignment_threads',
   'assignment_messages',
   'class_sessions',
@@ -282,7 +283,7 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
         tarefaB: string
       let semente: { A: Seed; B: Seed }
       await seedTx.execute(
-        sql`truncate institutions.assignment_pedagogical_plans, institutions.profile_merge_receipts, institutions.workshop_schedules, institutions.workshop_offerings, institutions.educator_delegations, institutions.class_sessions, institutions.assignment_messages, institutions.assignment_threads, institutions.assignment_instructions, institutions.assignment_students, institutions.class_enrollments, institutions.learner_registrations, institutions.import_batches, institutions.implantation_steps, institutions.charges, institutions.contract_modules, institutions.contracts, institutions.class_teachers, institutions.classes, institutions.school_years, institutions.identity_intents, institutions.enrollment_authorization_decisions, institutions.assignment_results, institutions.assignment_recipients, institutions.assignments, institutions.enrollments, institutions.staff_entries, institutions.invitations, institutions.institutions`,
+        sql`truncate institutions.assignment_pedagogical_observations, institutions.assignment_pedagogical_plans, institutions.profile_merge_receipts, institutions.workshop_schedules, institutions.workshop_offerings, institutions.educator_delegations, institutions.class_sessions, institutions.assignment_messages, institutions.assignment_threads, institutions.assignment_instructions, institutions.assignment_students, institutions.class_enrollments, institutions.learner_registrations, institutions.import_batches, institutions.implantation_steps, institutions.charges, institutions.contract_modules, institutions.contracts, institutions.class_teachers, institutions.classes, institutions.school_years, institutions.identity_intents, institutions.enrollment_authorization_decisions, institutions.assignment_results, institutions.assignment_recipients, institutions.assignments, institutions.enrollments, institutions.staff_entries, institutions.invitations, institutions.institutions`,
       )
       // E1: as duas são escolas (a clínica e a parceira saíram); só a grade.
       const a = await seedStaff.createInstitution({
@@ -449,6 +450,9 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
               class_enrollment_id, content_revision_id, instruction_version, added_by)
             values (${atividade?.id}, ${institutionId}, ${matricula?.id}, ${REVISAO}, 1, ${user})
             returning id`)
+          await tx.execute(
+            sql`insert into institutions.assignment_pedagogical_observations (id,revision,institution_id,assignment_id,class_enrollment_id,record) values (gen_random_uuid(),1,${institutionId},${atividade?.id},${matricula?.id},'{}'::jsonb)`,
+          )
           const [conversa] = await tx.execute<{ id: string }>(sql`
             insert into institutions.assignment_threads (institution_id, assignment_id,
               class_enrollment_id)
@@ -735,6 +739,7 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
         class_enrollments: 0,
         assignment_students: 0,
         assignment_pedagogical_plans: 0,
+        assignment_pedagogical_observations: 0,
         assignment_instructions: 0,
         assignment_threads: 0,
         assignment_messages: 0,

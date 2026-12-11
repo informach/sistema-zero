@@ -1537,6 +1537,38 @@ export const assignmentStudents = institutionsSchema.table(
  * espaço lê e grava, nunca muda nem apaga). A versão de agora fica em
  * `assignments.instruction_version`.
  */
+export const assignmentPedagogicalObservations = institutionsSchema.table(
+  'assignment_pedagogical_observations',
+  {
+    id: uuid().notNull(),
+    revision: integer().notNull(),
+    institutionId: uuid().notNull(),
+    assignmentId: uuid().notNull(),
+    classEnrollmentId: uuid().notNull(),
+    record: jsonb()
+      .$type<import('@sistemazero/core/pedagogical-observations').PedagogicalObservationRevision>()
+      .notNull(),
+  },
+  (t) => [
+    primaryKey({ name: 'assignment_pedagogical_observations_pk', columns: [t.id, t.revision] }),
+    foreignKey({
+      name: 'assignment_pedagogical_observations_recipient_fk',
+      columns: [t.assignmentId, t.classEnrollmentId, t.institutionId],
+      foreignColumns: [
+        assignmentStudents.assignmentId,
+        assignmentStudents.classEnrollmentId,
+        assignmentStudents.institutionId,
+      ],
+    }).onDelete('cascade'),
+    index('assignment_pedagogical_observations_recipient_idx').on(
+      t.institutionId,
+      t.assignmentId,
+      t.classEnrollmentId,
+    ),
+    check('assignment_pedagogical_observations_revision_check', sql`${t.revision} >= 1`),
+  ],
+)
+
 export const assignmentPedagogicalPlans = institutionsSchema.table(
   'assignment_pedagogical_plans',
   {
@@ -1780,6 +1812,7 @@ export const schema = {
   assignmentStudents,
   assignmentInstructions,
   assignmentPedagogicalPlans,
+  assignmentPedagogicalObservations,
   assignmentThreads,
   assignmentMessages,
   classSessions,
