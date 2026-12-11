@@ -8,7 +8,7 @@ import type { SubscriptionMyReadRepository } from '../../domain/ports/subscripti
 import type { SubscriptionRepository } from '../../domain/ports/subscription-repository.port'
 import { ValidationError } from '../../domain/shared/errors'
 import {
-  FamilyRenewalManagementUnavailableError,
+  FamilyRenewalManagementRequiredError,
   matchesFamilyRenewalContract,
 } from '../../domain/subscription/family-renewal'
 import type { SubscriptionAggregate } from '../../domain/subscription/subscription.aggregate'
@@ -24,32 +24,22 @@ import {
   type CancelSubscriptionService,
   SubscriptionCancellationPendingError,
 } from '../cancel-subscription/cancel-subscription.service'
-import {
-  type MySubscriptionView,
-  type PauseReminderView,
-  toPauseReminderView,
-} from '../mappers/subscription-view'
 
 const DAY_MS = 86_400_000
 
 /**
- * Pausa mensal pela conta (proposta Família): o MESMO cancelamento pela conta (origem CUSTOMER,
- * escopado pelo e-mail; o acesso segue até o fim pago) e o lembrete em 30 ou 60 dias. O lembrete
- * só é gravado depois que o pedido de cancelamento foi aceito (concluído ou esperando a
- * operadora): sem pedido aceito não há pausa. Nada é reativado sozinho.
+ * Pausa mensal: a intenção confirmada do contrato usa o executor canônico e agenda
+ * o lembrete de30/60 dias após o período pago, sem reativação automática.
  */
 export class PauseSubscriptionService {
   constructor(
-    private readonly myRead: SubscriptionMyReadRepository,
-    private readonly cancellation: Pick<CancelSubscriptionService, 'executeForEmail'>,
+    private readonly subscriptions: Pick<SubscriptionRepository, 'findById'>,
+    private readonly cancellation: Pick<CancelSubscriptionService, 'executeForFamily'>,
     private readonly reminders: Pick<PauseReminderRepository, 'request'>,
     private readonly billing: Pick<SubscriptionBillingRepository, 'readForSubscriptions'>,
     private readonly logger: Logger,
     private readonly clock: () => Date = () => new Date(),
-    private readonly family?: {
-      subscriptions: Pick<SubscriptionRepository, 'findById'>
-      cancellation: Pick<CancelSubscriptionService, 'executeForFamily'>
-    },
+    private readonly myRead?: Pick<SubscriptionMyReadRepository, 'findByEmailAndId'>,
   ) {}
 
   /** A intenção compartilhada já contém a confirmação e os destinatários dos avisos. */
@@ -58,9 +48,8 @@ export class PauseSubscriptionService {
     raw: FamilyRenewalExecution,
   ): Promise<FamilyRenewalExecutionResult> {
     const command = FamilyRenewalExecutionSchema.parse(raw)
-    if (!this.family) throw new FamilyRenewalManagementUnavailableError()
     if (!command.reminderDays) throw new ValidationError('Escolha o lembrete em 30 ou 60 dias.')
-    const scoped = await this.family.subscriptions.findById(command.target.subscriptionId)
+    const scoped = await this.subscriptions.findById(command.target.subscriptionId)
     if (
       !scoped ||
       !matchesFamilyRenewalContract(scoped, consumerId, command.familyId, command.target)
@@ -69,51 +58,29 @@ export class PauseSubscriptionService {
     if (!acceptsPauseReminder(scoped)) throw new SubscriptionPauseUnavailableError()
     let result: FamilyRenewalExecutionResult | null = null
     try {
-      result = await this.family.cancellation.executeForFamily(consumerId, command)
+      result = await this.cancellation.executeForFamily(consumerId, command)
     } catch (error) {
       if (!(error instanceof SubscriptionCancellationPendingError)) throw error
     }
     await this.schedule(scoped, command.actorId, command.reminderDays)
+    this.logger.info('subscription.pause.requested', {
+      subscriptionId: scoped.id,
+      actorId: command.actorId,
+      days: command.reminderDays,
+      pending: !result,
+    })
     if (!result) throw new SubscriptionCancellationPendingError()
     return result
   }
 
-  async executeForEmail(
-    email: string,
-    id: string,
-    actorId: string,
-    days: number,
-  ): Promise<{ subscription: MySubscriptionView; reminder: PauseReminderView }> {
+  /** Compatibilidade para abas antigas: confere a posse, sem iniciar efeito financeiro. */
+  async executeForEmail(email: string, id: string, _actorId: string, days: number): Promise<never> {
     if (!isFamilyPauseReminderDays(days))
       throw new ValidationError('Escolha o lembrete em 30 ou 60 dias.')
-    const scoped = await this.myRead.findByEmailAndId(email, id)
+    const scoped = await this.myRead?.findByEmailAndId(email, id)
     if (!scoped) throw new SubscriptionNotFoundError(id)
     if (!acceptsPauseReminder(scoped)) throw new SubscriptionPauseUnavailableError()
-
-    let subscription: MySubscriptionView | null = null
-    let pending = false
-    try {
-      subscription = await this.cancellation.executeForEmail(email, scoped.id, actorId)
-    } catch (error) {
-      if (!(error instanceof SubscriptionCancellationPendingError)) throw error
-      pending = true
-    }
-
-    const reminder = await this.schedule(scoped, actorId, days)
-    this.logger.info('subscription.pause.requested', {
-      subscriptionId: scoped.id,
-      consumerId: scoped.consumerId,
-      days: reminder.days,
-      pending,
-    })
-    // Esperando a operadora: o lembrete fica gravado e a família vê o aviso do cancelamento.
-    if (pending || !subscription) throw new SubscriptionCancellationPendingError()
-    const view = toPauseReminderView(reminder)
-    if (!view) throw new SubscriptionPauseUnavailableError()
-    return {
-      subscription: { ...subscription, pause: { available: false, reminder: view } },
-      reminder: view,
-    }
+    throw new FamilyRenewalManagementRequiredError()
   }
 
   private async schedule(scoped: SubscriptionAggregate, actorId: string, days: 30 | 60) {

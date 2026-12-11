@@ -505,13 +505,13 @@ export function createApplication(env: Env): Application {
     pauseReminders,
   )
   const pauseSubscription = new PauseSubscriptionService(
-    subscriptionsMyRead,
+    subscriptions,
     cancelSubscription,
     pauseReminders,
     subscriptionBilling,
     logger,
     () => new Date(),
-    { subscriptions, cancellation: cancelSubscription },
+    subscriptionsMyRead,
   )
   // Sem o Messaging ou a página da conta, os lembretes esperam gravados (nada se perde).
   const pauseReminderWorker =

@@ -110,3 +110,16 @@ e o cancelamento avisam os dois adultos financeiros. As rotas antigas não podem
 o contrato familiar diretamente. Regressão retirada/restaurada:RED1/1; GREEN28/125 em4 arquivos.
 Ainda concluir:remover implementação e telas antigas de pausa que se tornaram inacessíveis,
 ampliar casos HTTP/SQL/worker da pausa e qualificar o conjunto. Não publicar o lote parcial.
+
+Limpeza posterior:removidos o envio e o diálogo antigos de pausa do comprador e o executor
+financeiro redundante por e-mail. A entrada antiga conserva somente validação/posse e orienta
+à gestão do contrato, para abas já abertas; nenhum efeito ou lembrete nasce por ela. O construtor
+da pausa exige o executor familiar e a assinatura atual, sem dependência opcional de domínio.
+Os cenários antigos foram migrados para a autoridade do contrato:negação sem efeitos, período
+pago, repetição, resposta pendente, não-base/anual/contrato alheio e ausência do fim pago. Focais
+20/101 em2 arquivos aprovados; tipos globais/SQL/navegador dessa limpeza ainda pendentes.
+
+Antes de promover:conferir também o comprador que deixou de ser participante financeiro,
+preservando o direito de interromper sua própria contratação com confirmação e avisos atuais,
+sem conceder guarda ou acesso à família. A nova recusa da rota antiga não pode deixar essa
+pessoa sem saída. Encerramentos de equipe/operadora e needs_review seguem em implementação.
