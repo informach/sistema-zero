@@ -9,6 +9,7 @@ import {
   configuredServiceIds,
   createGitHubApi,
   deriveActivationSha,
+  readGitAncestry,
 } from './staging-deploy-baseline.mjs'
 
 const response = (body: unknown, link = '', status = 200) =>
@@ -18,6 +19,151 @@ const repositoryUrl = `https://api.github.com/repos/${repository}`
 const prefix = `https://api.github.com/repos/${repository}/actions/`
 const canonicalPrefix = 'https://api.github.com/repositories/123/actions/'
 const metadata = () => response({ id: 123, full_name: repository })
+
+test.each([
+  'timeout',
+  'ECONNRESET',
+  'UND_ERR_SOCKET',
+])('transporte GitHub retoma o mesmo GET após falha transitória: %s', async (kind) => {
+  const requested: string[] = [],
+    waits: number[] = []
+  const api = createGitHubApi(
+    repository,
+    'synthetic-test-token',
+    async (url: string) => {
+      if (url === repositoryUrl) return metadata()
+      requested.push(url)
+      if (requested.length === 1)
+        throw kind === 'timeout'
+          ? new DOMException('private-timeout-marker', 'TimeoutError')
+          : new TypeError('private-transport-marker', {
+              cause: Object.assign(new Error('private-cause'), { code: kind }),
+            })
+      return response({ jobs: [{ id: 10 }], total_count: 1 })
+    },
+    {
+      sleep: async (ms: number) => {
+        waits.push(ms)
+      },
+    },
+  )
+  expect(await api.listJobs(456, 2, 1)).toEqual({
+    jobs: [{ id: 10 }],
+    totalCount: 1,
+    nextPage: null,
+  })
+  expect(requested).toHaveLength(2)
+  expect(new Set(requested).size).toBe(1)
+  expect(waits).toEqual([250])
+})
+
+test('transporte GitHub esgotado recusa com diagnóstico categórico, sem causas ou credenciais', async () => {
+  const waits: number[] = []
+  let requests = 0
+  const api = createGitHubApi(
+    repository,
+    'synthetic-test-token',
+    async (url: string) => {
+      if (url === repositoryUrl) return metadata()
+      requests++
+      throw new TypeError('private-error-marker', {
+        cause: Object.assign(new Error('private-cause-marker'), { code: 'ECONNRESET' }),
+      })
+    },
+    {
+      sleep: async (ms: number) => {
+        waits.push(ms)
+      },
+    },
+  )
+  const error = await api.listJobs(456, 2, 1).catch((cause: unknown) => cause)
+  expect(requests).toBe(3)
+  expect(waits).toEqual([250, 1000])
+  expect(baselineFailureCode(error)).toBe('github-unavailable')
+  expect(baselineFailureDiagnostic(error)).toMatchObject({
+    endpoint: 'attempt-jobs',
+    runId: 456,
+    attempt: 2,
+    page: 1,
+    requestCount: 4,
+    readAttempt: 3,
+    transport: 'connection',
+  })
+  expect(JSON.stringify(error)).not.toContain('private-')
+  expect(JSON.stringify(error)).not.toContain('synthetic-test-token')
+})
+
+test.each([
+  'CERT_HAS_EXPIRED',
+  'ERR_TLS_CERT_ALTNAME_INVALID',
+  'UND_ERR_REDIRECT',
+  'ABORT_ERR',
+  'UNKNOWN',
+])('falha permanente de transporte não repete nem omite prova: %s', async (code) => {
+  let requests = 0
+  const waits: number[] = []
+  const api = createGitHubApi(
+    repository,
+    'synthetic-test-token',
+    async (url: string) => {
+      if (url === repositoryUrl) return metadata()
+      requests++
+      throw new TypeError('private-error-marker', {
+        cause: Object.assign(new Error('private-cause-marker'), { code }),
+      })
+    },
+    {
+      sleep: async (ms: number) => {
+        waits.push(ms)
+      },
+    },
+  )
+  const error = await api.listJobs(456, 2, 1).catch((cause: unknown) => cause)
+  expect(baselineFailureCode(error)).toBe('github-unavailable')
+  expect(requests).toBe(1)
+  expect(waits).toEqual([])
+  expect(JSON.stringify(error)).not.toContain('private-')
+})
+
+test('corpo interrompido por socket repete o GET, JSON malformado continua sendo recusado', async () => {
+  let requests = 0
+  const waits: number[] = []
+  const api = createGitHubApi(
+    repository,
+    'synthetic-test-token',
+    async (url: string) => {
+      if (url === repositoryUrl) return metadata()
+      requests++
+      if (requests === 1)
+        return new Response(
+          new ReadableStream({
+            start(controller) {
+              controller.error(
+                new TypeError('private-body-error', {
+                  cause: Object.assign(new Error('private-cause-marker'), {
+                    code: 'UND_ERR_SOCKET',
+                  }),
+                }),
+              )
+            },
+          }),
+        )
+      return response({ jobs: [{ id: 10 }], total_count: 1 })
+    },
+    {
+      sleep: async (ms: number) => {
+        waits.push(ms)
+      },
+    },
+  )
+  expect(await api.listJobs(456, 2, 1)).toEqual({
+    jobs: [{ id: 10 }],
+    totalCount: 1,
+    nextPage: null,
+  })
+  expect(requests).toBe(2)
+  expect(waits).toEqual([250])
+})
 
 test('GitHub metadata read resumes the exact attempt after a transient 502', async () => {
   const requested: string[] = [],
@@ -49,6 +195,20 @@ test('GitHub metadata read resumes the exact attempt after a transient 502', asy
     `${prefix}runs/456/attempts/2/jobs?per_page=100&page=1`,
   ])
   expect(waits).toEqual([250])
+})
+
+test('GitHub rate limit cancels queued parallel starts without another HTTP request', async () => {
+  const requested: string[] = []
+  const api = createGitHubApi(repository, 'synthetic-test-token', async (url: string) => {
+    requested.push(url)
+    if (url === repositoryUrl) return metadata()
+    return response({ private: 'not-evidence' }, '', 429)
+  })
+  const results = await Promise.allSettled([api.getRun(201), api.getRun(202), api.getRun(203)])
+  expect(results.every((result) => result.status === 'rejected')).toBe(true)
+  expect(requested).toHaveLength(2)
+  expect(requested[0]).toBe(repositoryUrl)
+  expect(requested[1]).toBe(`${prefix}runs/201`)
 })
 
 test('GitHub transient retry exhaustion refuses the baseline with final diagnostics and no response body', async () => {
@@ -487,7 +647,7 @@ test('actual checked-in workflow service map is accepted without provider access
   expect(ids.members).toBe('aa282801-ffba-477c-af6d-394b2f4f9af9')
 })
 
-test('real temporary Git history derives the epoch introduction without embedding its own SHA', () => {
+test('real temporary Git history derives the epoch and ancestry leaves the event loop available', async () => {
   const directory = mkdtempSync(join(tmpdir(), 'staging-epoch-test-'))
   const git = (args: string[]) => {
     const result = spawnSync('git', args, {
@@ -517,6 +677,18 @@ test('real temporary Git history derives the epoch introduction without embeddin
     const head = git(['rev-parse', 'HEAD']).trim()
     expect(head).not.toBe(activation)
     expect(deriveActivationSha(head, git)).toBe(activation)
+    let completed = false
+    const pending = Promise.resolve(readGitAncestry(activation, head, directory)).then((value) => {
+      completed = true
+      return value
+    })
+    await Promise.resolve()
+    expect(completed).toBe(false)
+    expect(await pending).toBe(true)
+    expect(await readGitAncestry(head, activation, directory)).toBe(false)
+    await expect(
+      Promise.resolve().then(() => readGitAncestry('f'.repeat(40), head, directory)),
+    ).rejects.toThrow('Git ancestry read failed')
   } finally {
     rmSync(directory, { recursive: true, force: true })
   }

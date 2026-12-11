@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { expect, type Page, test } from '@playwright/test'
+import { expandPintaMapOptions, setPintaMapPanelsOpen } from './pinta-map-options'
 
 const root = resolve(import.meta.dirname, '../../..'),
   directory = resolve(root, '.tmp/pinta-scatter-e2e')
@@ -45,7 +46,7 @@ test('espalhar pixel, vetor e conjunto: prévia determinística, cancelamento, h
   const cdp = await page.context().newCDPSession(page),
     cpuSlowdown = Number(info.project.metadata.cpuSlowdown ?? 1)
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: cpuSlowdown })
-  await page.goto(`/?namespace=scatter-${info.project.name}-${Date.now()}`)
+  await page.goto(`/?faixa=construtor&namespace=scatter-${info.project.name}-${Date.now()}`)
   await page
     .locator('input[type=file]')
     .first()
@@ -54,9 +55,10 @@ test('espalhar pixel, vetor e conjunto: prévia determinística, cancelamento, h
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
   if (await tip.isVisible()) await tip.click()
   if (isMobile) await page.getByText('Peças, camadas e detalhes', { exact: true }).click()
-  await page.getByLabel('Nível das ferramentas', { exact: true }).selectOption('create')
+  await expandPintaMapOptions(page)
   await page.getByRole('button', { name: 'Objetos', exact: true }).click()
   async function source(name: string) {
+    if (isMobile) await setPintaMapPanelsOpen(page, true)
     const card = page.getByRole('button', { name: `Pôr ${name} no mapa`, exact: true })
     await card.focus()
     await card.press('Enter')
@@ -75,6 +77,7 @@ test('espalhar pixel, vetor e conjunto: prévia determinística, cancelamento, h
     await page.getByLabel('Número da variação', { exact: true }).press('Tab')
   }
   async function begin(row: number) {
+    if (isMobile) await setPintaMapPanelsOpen(page, false)
     const paper = await page.locator('.pin-paper').boundingBox()
     if (!paper) throw new Error('Papel esperado')
     const from = {

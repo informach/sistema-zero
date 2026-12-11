@@ -249,5 +249,28 @@
       }
     ]
   },
-  "note": "Somente o desenho de QA revisao-staging-20261210. O primeiro 503 não foi tratado como sucesso. Retomada pelo mesmo protocolo após recarregar; nova conferência após deploy pendente."
+  "note": "Somente o desenho de QA revisao-staging-20261210. O primeiro 503 não foi tratado como sucesso. Retomada pelo mesmo protocolo após recarregar; nova conferência após deploy pendente.",
+  "afterDeployment": {
+    "sha": "be09bb420aa4fe57ba85e4535a7167381bbf6bee",
+    "fault": "Um 503 reason unavailable injetado exclusivamente na primeira verificação do item QA, no navegador desta revisão. Não foi falha provocada no R2 ou no serviço.",
+    "itemId": "0863e2df-b944-441f-b8f6-4fc1238826c5",
+    "opId": "a4e661a7-852d-46fa-91a2-446aea50bf75",
+    "reservations": 1,
+    "verifyStatuses": [
+      503,
+      200
+    ],
+    "commitStatus": 200,
+    "retryMs": 3731,
+    "reloadRequired": false,
+    "newGestureRequired": false,
+    "sqlUnitState": "committed",
+    "cleanup": {
+      "operation": "e264b9bd-5038-4ac1-879f-056c77a81c7d",
+      "sqlUnitState": "committed",
+      "sqlTombstone": true,
+      "galleryAfterReload": 0
+    },
+    "probeNote": "A primeira tentativa de instrumentação usou o prefixo legado e não injetou falha; refeita no prefixo canônico efetivamente usado. Os GET 404 iniciais são consulta normal de operação ainda inexistente. A leitura manual sem o portador completo recebeu viewer-mismatch; a confirmação de exclusão foi feita por SQL readonly e pela galeria após reabrir."
+  }
 }

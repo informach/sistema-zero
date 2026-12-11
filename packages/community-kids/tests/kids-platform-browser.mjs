@@ -1,0 +1,208 @@
+import assert from 'node:assert/strict'
+import { writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
+
+const bands = [
+  'faisca',
+  'explorador',
+  'construtor',
+  'inventor',
+  'arquiteto',
+  'visionario',
+  'realizador',
+]
+const starts = [
+  'Vamos criar alguma coisa?',
+  'Escolha uma experiência para começar',
+  'Comece um projeto do seu jeito',
+  'Construa sua primeira versão',
+  'Escolha uma ideia para desenvolver',
+  'O que você quer criar ou aprender?',
+  'O que você quer desenvolver agora?',
+]
+const widths = [375, 768, 1280]
+const records = []
+let failPreference = false
+await runKidsComponentBrowser(
+  {
+    entry: 'tests/fixtures/kids-platform-browser.tsx',
+    artifacts: 'kids-platform',
+    sessionId: '33333333-3333-4333-8333-333333333333',
+    async api(req, url, send) {
+      if (url.pathname === '/api/members/teacher-threads/unread-count') return send({ count: 0 })
+      if (url.pathname === '/api/members/preferences') {
+        assert.equal(req.method, 'PUT')
+        assert.equal(req.headers['x-sz-viewer'], '11111111-1111-4111-8111-111111111111')
+        const chunks = []
+        for await (const chunk of req) chunks.push(chunk)
+        const command = JSON.parse(Buffer.concat(chunks).toString())
+        assert.equal(command.platform.version, 1)
+        assert.equal('band' in command, false)
+        return failPreference ? send({ error: { code: 'UNAVAILABLE' } }, 503) : send({})
+      }
+      return send({ error: { code: 'UNSUPPORTED_VISUAL_FIXTURE_ROUTE' } }, 404)
+    },
+  },
+  async ({ page, origin, artifacts, assertFonts }) => {
+    for (const width of widths) {
+      await page.setViewportSize({ width, height: 1000 })
+      for (const [index, band] of bands.entries()) {
+        for (const state of ['start', 'resume', 'review', 'unavailable']) {
+          const before = performance.now()
+          await page.goto(`${origin}/?band=${band}&state=${state}`)
+          await page.locator('main[data-ready]').waitFor()
+          await assertFonts()
+          const main = page.locator('main')
+          if (state === 'start') {
+            await main.getByRole('heading', { name: starts[index], exact: true }).waitFor()
+            assert.equal(
+              await main
+                .getByRole('link', { name: 'Começar a criar', exact: true })
+                .getAttribute('href'),
+              '/pinta',
+            )
+            assert.equal(await main.getByText(/0%|crie seu avatar/i).count(), 0)
+          }
+          if (state === 'resume') {
+            assert.equal(
+              await main.getByRole('link', { name: 'Continuar', exact: true }).getAttribute('href'),
+              '/pinta?desenho=existente',
+            )
+            await main.getByText('Relembrar por onde continuar').click()
+            await main.getByText(/Reabra Meu desenho/).waitFor()
+          }
+          if (state === 'review')
+            await main
+              .getByRole('heading', { name: 'O que você quer experimentar agora?' })
+              .waitFor()
+          if (state === 'unavailable') {
+            await main
+              .getByRole('status')
+              .filter({ hasText: 'Não conseguimos consultar' })
+              .waitFor()
+            await main.getByRole('button', { name: 'Tentar de novo' }).waitFor()
+          }
+          const overflow = await page.evaluate(
+            () => document.documentElement.scrollWidth > innerWidth + 1,
+          )
+          assert.equal(overflow, false, `${band}/${state}/${width}: horizontal overflow`)
+          const navigation = page
+            .getByRole('navigation', { name: 'Navegação principal', exact: true })
+            .filter({ visible: true })
+          assert.equal(await navigation.count(), 1)
+          if (band === 'faisca')
+            assert.equal(await navigation.getByText('Comunidade', { exact: true }).count(), 0)
+          if (band === 'explorador') await navigation.getByText('Mural', { exact: true }).waitFor()
+          if (width === 375) {
+            const targets = await navigation.locator('a,button').evaluateAll((nodes) =>
+              nodes.map((n) => ({
+                name: n.textContent,
+                width: n.getBoundingClientRect().width,
+                height: n.getBoundingClientRect().height,
+              })),
+            )
+            assert(
+              targets.every((t) => t.width >= 44 && t.height >= 44),
+              JSON.stringify(targets),
+            )
+          }
+          const file = `${band}-${state}-${width}.png`
+          await page.screenshot({ path: join(artifacts, file), fullPage: true })
+          records.push({
+            band,
+            state,
+            width,
+            msToUIAndFonts: Math.round(performance.now() - before),
+            screenshot: file,
+            verdict: 'PASS',
+          })
+        }
+        await page.goto(`${origin}/trilhas?band=${band}`)
+        await page.getByRole('region', { name: 'Etapas da trilha' }).waitFor()
+        await page.getByRole('button', { name: 'Lista', exact: true }).click()
+        assert.equal(await page.locator('main ol > li').count(), 7)
+        // Every published stage remains available, including the last, without invented locks.
+        assert.equal(await page.locator('main ol > li').last().getByRole('link').count(), 1)
+        await page.getByRole('button', { name: 'Mapa', exact: true }).click()
+        const more = page.getByRole('button', { name: /Ver mais etapas/ })
+        while (await more.count()) await more.click()
+        assert.equal(await page.locator('main ol > li').count(), 7)
+        await page.screenshot({
+          path: join(artifacts, `${band}-trilha-${width}.png`),
+          fullPage: true,
+        })
+      }
+    }
+    await page.setViewportSize({ width: 375, height: 812 })
+    await page.goto(`${origin}/?band=realizador&game=1`)
+    await page
+      .getByRole('navigation', { name: 'Navegação principal' })
+      .filter({ visible: true })
+      .getByRole('link', { name: 'Arquipélago' })
+      .waitFor()
+    await page.goto(`${origin}/?band=construtor`)
+    await page.getByRole('button', { name: 'Criar', exact: true }).click()
+    await page.getByRole('dialog', { name: 'Criar', exact: true }).waitFor()
+    await page.keyboard.press('Escape')
+    assert.equal(await page.getByRole('dialog').count(), 0)
+    await page.keyboard.press('Tab')
+    assert.equal(await page.evaluate(() => document.activeElement === document.body), false)
+    await page
+      .getByRole('navigation', { name: 'Navegação principal' })
+      .filter({ visible: true })
+      .getByRole('link', { name: 'Aprender', exact: true })
+      .click()
+    await page.waitForURL((url) => url.pathname === '/trilhas')
+    await page.goBack()
+    await page.locator('main[data-ready]').waitFor()
+    await page.goto(`${origin}/perfil?band=realizador`)
+    await page.getByRole('checkbox', { name: 'Controles maiores' }).click()
+    await page.getByRole('status').filter({ hasText: 'Preferência guardada.' }).waitFor()
+    assert.equal(await page.getByRole('checkbox', { name: 'Controles maiores' }).isChecked(), true)
+    assert.equal(await page.locator('html').getAttribute('data-sz-large-controls'), 'true')
+    failPreference = true
+    await page.getByRole('checkbox', { name: 'Menos movimento e animações' }).click()
+    await page
+      .getByRole('status')
+      .filter({ hasText: 'Sua preferência anterior foi mantida' })
+      .waitFor()
+    assert.equal(
+      await page.getByRole('checkbox', { name: 'Menos movimento e animações' }).isChecked(),
+      false,
+    )
+    failPreference = false
+    await page.getByRole('checkbox', { name: 'Menos movimento e animações' }).click()
+    await page.getByRole('status').filter({ hasText: 'Preferência guardada.' }).waitFor()
+    assert.equal(await page.locator('html').getAttribute('data-sz-reduced-motion'), 'true')
+    await page.screenshot({ path: join(artifacts, 'realizador-apoios-mobile.png'), fullPage: true })
+    await page.goto(`${origin}/?band=faisca`)
+    await page.locator('main[data-ready]').waitFor()
+    await assertFonts()
+    await page.waitForFunction(() => document.documentElement.dataset.szLargeControls === 'false')
+    assert.equal(await page.locator('html').getAttribute('data-sz-large-controls'), 'false')
+    // Chromium speech availability depends on host voices; verify actual control when offered.
+    const ouvir = page.getByRole('button', { name: 'Ouvir', exact: true }).first()
+    const speechOffered = (await ouvir.count()) > 0
+    if (speechOffered) {
+      await ouvir.click()
+      await page.screenshot({ path: join(artifacts, 'faisca-ouvir.png'), fullPage: true })
+    }
+    writeFileSync(
+      join(artifacts, 'matrix.json'),
+      JSON.stringify(
+        {
+          boundary:
+            'real components/CSS/fonts; controlled transport; not authenticated deployed E2E',
+          speechOffered,
+          records,
+        },
+        null,
+        2,
+      ),
+    )
+    console.log(
+      `Kids platform: ${records.length} home combinations + 21 track combinations, keyboard, navigation and preference recovery passed`,
+    )
+  },
+)

@@ -14,8 +14,16 @@ const { jobs } = Bun.YAML.parse(workflow) as {
     string,
     {
       'timeout-minutes': number
-      strategy?: { matrix?: { shard?: number[] } }
-      steps: Array<{ name: string; run?: string; 'timeout-minutes'?: number }>
+      name?: string
+      needs?: string[]
+      if?: string
+      strategy?: { 'fail-fast'?: boolean; matrix?: { shard?: number[] } }
+      steps: Array<{
+        name: string
+        run?: string
+        'timeout-minutes'?: number
+        env?: Record<string, string>
+      }>
     }
   >
 }
@@ -177,6 +185,7 @@ test('CI and deployment budgets preserve individual proofs and other job deadlin
     'virada-browser': 15,
     'studio-e2e-chromium': 40,
     'studio-e2e-firefox': 20,
+    'studio-e2e-firefox-required': 5,
     'studio-e2e-firefox-webgl': 20,
     'studio-e2e-webkit': 20,
     'members-image': 25,
@@ -192,6 +201,19 @@ test('CI and deployment budgets preserve individual proofs and other job deadlin
     // biome-ignore lint/suspicious/noTemplateCurlyInString: Exact GitHub Actions expression, not JavaScript interpolation.
   ).toEqual(['bunx playwright test --project=webkit --shard=${{ matrix.shard }}/4'])
   expect(deploy).toContain('studio-e2e-webkit,')
+  // Firefox conserva os 77 casos e os prazos; os dois runners são necessários para o deploy.
+  expect(jobs['studio-e2e-firefox']!.strategy).toEqual({
+    'fail-fast': false,
+    matrix: { shard: [1, 2] },
+  })
+  expect(
+    jobs['studio-e2e-firefox']!.steps.filter((step) =>
+      step.run?.includes('bunx playwright test --project=firefox'),
+    ).map((step) => step.run),
+  ).toEqual([
+    `bunx playwright test --project=firefox --grep-invert @webgl --shard=\${{ matrix.shard }}/2`,
+  ])
+  expect(deploy).toContain('studio-e2e-firefox,')
   expect(
     jobs['ci-sandbox']!.steps.find(
       (step) => step.name === 'Verificar cancelamento Python por RPC no runtime real',
@@ -423,5 +445,41 @@ echo POST-institutions
     expect(events.indexOf('CHECK-2')).toBeLessThan(events.indexOf('POST-api-gateway'))
     expect(events.indexOf('REMOVED-api-gateway')).toBeLessThan(events.indexOf('POST-auth'))
     expect(events).toContain('POST-institutions')
+  }
+})
+
+test('Firefox preserva todos os casos em duas partes e o check obrigatório reprova falha, cancelamento ou skip', () => {
+  const matrix = jobs['studio-e2e-firefox']!
+  expect(matrix.strategy?.matrix?.shard).toEqual([1, 2])
+  expect(matrix['timeout-minutes']).toBe(20)
+  expect(
+    matrix.steps
+      .filter((step) => step.run?.includes('bunx playwright test --project=firefox'))
+      .map((step) => step.run),
+  ).toEqual([
+    // biome-ignore lint/suspicious/noTemplateCurlyInString: Exact GitHub Actions expression.
+    'bunx playwright test --project=firefox --grep-invert @webgl --shard=${{ matrix.shard }}/2',
+  ])
+  const gate = jobs['studio-e2e-firefox-required']!
+  expect(gate.name).toBe('studio-e2e-firefox')
+  expect(gate.needs).toEqual(['studio-e2e-firefox'])
+  // biome-ignore lint/suspicious/noTemplateCurlyInString: Exact GitHub Actions expression.
+  expect(gate.if).toBe('${{ always() }}')
+  const step = gate.steps.find((step) => step.env?.FIREFOX_RESULT)
+  // biome-ignore lint/suspicious/noTemplateCurlyInString: Exact GitHub Actions expression.
+  expect(step?.env?.FIREFOX_RESULT).toBe('${{ needs.studio-e2e-firefox.result }}')
+  expect(jobs['deploy-staging']?.needs).toContain('studio-e2e-firefox')
+  expect(jobs['deploy-staging']?.needs).toContain('studio-e2e-firefox-required')
+  if (!step?.run) throw new Error('Agregador Firefox sem comando')
+  const shell = process.platform === 'win32' ? 'C:/Program Files/Git/bin/bash.exe' : 'bash'
+  for (const result of ['success', 'failure', 'cancelled', 'skipped', '']) {
+    const child = spawnSync(shell, ['-c', step.run], {
+      encoding: 'utf8',
+      windowsHide: true,
+      timeout: 5000,
+      env: { ...process.env, FIREFOX_RESULT: result },
+    })
+    expect(child.error).toBeUndefined()
+    expect(child.status).toBe(result === 'success' ? 0 : 1)
   }
 })

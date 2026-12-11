@@ -158,6 +158,7 @@ function ResumedLessonPlayer({
   const playerContext = useMemo<LessonPlayerContextValue>(
     () => ({
       lessonId: lesson.id,
+      creatorBand: 'realizador',
       dialogueMascot: (pose) => <ZappyAnimated expression={pose} className="size-16 sm:size-24" />,
       showActivityRequirement: false,
       renderActionEvidence: (result) => <LessonActionEvidence result={result} />,

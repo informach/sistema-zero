@@ -348,7 +348,9 @@ describe('diário e checkpoint da retomada (6.5)', () => {
       durableSeq: 0,
       now: () => clock,
     })
-    await expect(writer.checkpoint(captured, true)).rejects.toThrow('armazenamento fora')
+    await expect(writer.checkpoint(async () => captured, true)).rejects.toThrow(
+      'armazenamento fora',
+    )
     for (const frame of frames) writer.record(frame)
     clock = 9_000
     await expect(writer.commit()).rejects.toThrow('armazenamento fora')

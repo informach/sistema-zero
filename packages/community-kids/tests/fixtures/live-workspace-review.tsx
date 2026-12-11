@@ -174,7 +174,9 @@ test('declining assistance preserves an unflushed local edit', async () => {
   localProject = { ...localProject, name: 'Edição ainda no debounce' }
   fireEvent.click(screen.getByRole('button', { name: 'Agora não' }))
   await waitFor(() => expect(requests.some((path) => path.endsWith('/revoke'))).toBe(true))
-  await waitFor(() => expect(screen.queryByRole('button', { name: 'Agora não' })).toBeNull())
+  await waitFor(() =>
+    expect(screen.queryByRole('button', { name: 'Agora não' }) === null).toBe(true),
+  )
   expect(localProject.name).toBe('Edição ainda no debounce')
   expect(requests.some((path) => path.endsWith('/commits'))).toBe(false)
   expect(observed.at(-1)).toBe('Revisão salva')

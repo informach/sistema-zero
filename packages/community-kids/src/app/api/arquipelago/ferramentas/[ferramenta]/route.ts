@@ -53,9 +53,9 @@ export async function GET(_request: Request, context: { params: Promise<{ ferram
     studioConfig = {
       viewerId: session.id,
       tier: gate.tier,
-      showExamples: isPrivilegedRole(session.role),
+      showExamples: learner.catalog === 'all' && isPrivilegedRole(session.role),
       showPythonCreation: canShowPythonCreation(
-        session.role,
+        learner.catalog === 'all' ? session.role : undefined,
         unlocks?.status === 200 && unlocks.body ? unlocks.body.blocks : [],
       ),
       pintaOwned: tools.find((item) => item.id === 'pinta')?.owned === true,
@@ -66,6 +66,7 @@ export async function GET(_request: Request, context: { params: Promise<{ ferram
   return NextResponse.json(
     {
       situacao: disponivel ? 'disponivel' : 'bloqueada',
+      creatorBand: learner?.band ?? null,
       ...(disponivel ? { viewerId: session.id } : {}),
       ...(disponivel && id !== 'estudio-completo'
         ? {

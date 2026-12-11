@@ -33,17 +33,42 @@ describe.skipIf(!testDatabaseUrl)('DrizzleStudioUnlockRepository (SQL real)', ()
   beforeAll(async () => {
     conn = createDbConnection(testDatabaseUrl as string)
     await conn.sql`create schema if not exists members`
+    await conn.sql.unsafe(`create table if not exists members.canonical_learner_profiles (
+      profile_id uuid primary key, creator_account_snapshot_id uuid, origin_institution_id uuid,
+      origin_registration_id uuid, origin_auth_created_at timestamptz(6), institution_origin_sha256 varchar(64),
+      created_at timestamptz not null, deleted_at timestamptz
+    )`)
+    await conn.sql.unsafe(
+      'create table if not exists members.account_deletion_fences (account_id uuid primary key, deleted_at timestamptz not null)',
+    )
+    await conn.sql.unsafe(
+      'create table if not exists members.learner_profile_erasure_fences (profile_id uuid primary key, operation_id uuid not null, fenced_at timestamptz not null)',
+    )
     // `audience` é enum no schema real; texto basta — o que se testa é o UPSERT.
     await conn.sql.unsafe(`create table if not exists members.studio_block_grants (
       id uuid primary key,
       user_id uuid not null,
       audience text not null default 'kids',
-      course_id uuid not null,
+      course_id uuid,
+      source_band text,
+      source_version integer not null default 1,
       blocks jsonb not null,
       granted_at timestamptz not null
     )`)
     await conn.sql.unsafe(`create unique index if not exists studio_block_grants_user_course_uq
       on members.studio_block_grants (user_id, audience, course_id)`)
+    await conn.sql.unsafe(
+      'alter table members.studio_block_grants alter column course_id drop not null',
+    )
+    await conn.sql.unsafe(
+      'alter table members.studio_block_grants add column if not exists source_band text',
+    )
+    await conn.sql.unsafe(
+      'alter table members.studio_block_grants add column if not exists source_version integer not null default 1',
+    )
+    await conn.sql.unsafe(
+      'create unique index if not exists studio_block_grants_user_band_version_uq on members.studio_block_grants (user_id, audience, source_band, source_version)',
+    )
     repo = new DrizzleStudioUnlockRepository(conn.db)
   })
 
@@ -113,5 +138,52 @@ describe.skipIf(!testDatabaseUrl)('DrizzleStudioUnlockRepository (SQL real)', ()
     await repo.saveGrants(userId, 'kids', [{ courseId: courseA, blocks: ['sz_a'] }])
     const [grant] = await repo.listGrants(userId, 'kids')
     expect(Array.isArray(grant?.blocks)).toBe(true)
+  })
+
+  test('faixa e curso compartilham a tabela sem curso fictício ou perda por concorrência', async () => {
+    const owner = { userId, accountId: randomUUID() }
+    await repo.saveGrants(userId, 'kids', [{ courseId: courseA, blocks: ['shared', 'course'] }])
+    await repo.freezeBandGrants(owner, 'kids', [
+      { band: 'faisca', version: 1, blocks: ['shared', 'initial'] },
+    ])
+    const [first] =
+      await conn.sql`select granted_at from members.studio_block_grants where source_band = 'faisca' and user_id = ${userId}`
+    await Promise.all([
+      repo.freezeBandGrants(owner, 'kids', [
+        { band: 'faisca', version: 1, blocks: ['shared', 'a'] },
+      ]),
+      repo.freezeBandGrants(owner, 'kids', [
+        { band: 'faisca', version: 1, blocks: ['shared', 'b'] },
+      ]),
+    ])
+    expect(await repo.listGrants(userId, 'kids')).toEqual([
+      { courseId: courseA, blocks: ['shared', 'course'] },
+    ])
+    const bands = await repo.listBandGrants(userId, 'kids')
+    expect(bands).toHaveLength(1)
+    expect(bands[0]?.blocks.toSorted()).toEqual(['a', 'b', 'initial', 'shared'])
+    const [last] =
+      await conn.sql`select course_id,granted_at from members.studio_block_grants where source_band = 'faisca' and user_id = ${userId}`
+    expect(last?.course_id).toBeNull()
+    expect(last?.granted_at).toEqual(first?.granted_at)
+    await repo.freezeBandGrants(owner, 'kids', [
+      { band: 'construtor', version: 1, blocks: ['later'] },
+    ])
+    expect(await repo.listBandGrants(userId, 'kids')).toHaveLength(2)
+    expect(await repo.listBandGrants(randomUUID(), 'kids')).toEqual([])
+    expect(await repo.listBandGrants(userId, 'adult')).toEqual([])
+  })
+
+  test('cerca do perfil recusa uma concessão atrasada depois da exclusão', async () => {
+    const profileId = randomUUID(),
+      accountId = randomUUID()
+    await conn.sql`insert into members.canonical_learner_profiles(profile_id,creator_account_snapshot_id,created_at,deleted_at) values (${profileId},${accountId},now(),now())`
+    await expect(
+      repo.freezeBandGrants({ userId: profileId, accountId }, 'kids', [
+        { band: 'faisca', version: 1, blocks: ['a'] },
+      ]),
+    ).rejects.toThrow('excluído')
+    expect(await repo.listBandGrants(profileId, 'kids')).toEqual([])
+    await conn.sql`delete from members.canonical_learner_profiles where profile_id=${profileId}`
   })
 })

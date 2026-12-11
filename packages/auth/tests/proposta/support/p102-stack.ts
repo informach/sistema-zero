@@ -22,6 +22,7 @@ import {
   REGULAR_SESSION_HEADER,
   sha256Hex,
 } from '@sistemazero/core/security'
+import { saoPauloDayKey } from '@sistemazero/core/time'
 import { and, eq } from 'drizzle-orm'
 import { drizzle } from 'drizzle-orm/postgres-js'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
@@ -46,6 +47,7 @@ import { ReadLearningEventDeliveryLifecycleService } from '../../../src/applicat
 import { ReadOwnParentSessionService } from '../../../src/application/internal/read-own-parent-session.service'
 import { ReadOwnRegularSessionService } from '../../../src/application/internal/read-own-regular-session.service'
 import { ReadProfileAffiliationsService } from '../../../src/application/internal/read-profile-affiliations.service'
+import { ReadProfileAgeBandsService } from '../../../src/application/internal/read-profile-age-bands.service'
 import { ReadRankingCohortFactsService } from '../../../src/application/internal/read-ranking-cohort-facts.service'
 import { ReadStaffAccessRightsAuthorityService } from '../../../src/application/internal/read-staff-access-rights-authority.service'
 import { ReadStaffConversationAuthorityService } from '../../../src/application/internal/read-staff-conversation-authority.service'
@@ -115,6 +117,7 @@ import {
 } from '../../../src/interfaces/http/routes/family-authority.routes'
 import { familyMembershipRoutes } from '../../../src/interfaces/http/routes/family-membership.routes'
 import { guardianAuthorizationRoutes } from '../../../src/interfaces/http/routes/guardian-authorization.routes'
+import { internalProfileAgeBandsRoutes } from '../../../src/interfaces/http/routes/internal-profile-age-bands.routes'
 import { internalProfileIdentitiesRoutes } from '../../../src/interfaces/http/routes/internal-profile-identities.routes'
 import { learnerCertificateIdentityRoutes } from '../../../src/interfaces/http/routes/learner-certificate-identity.routes'
 import { learnerLegacyAccessOriginRoutes } from '../../../src/interfaces/http/routes/learner-legacy-access-origin.routes'
@@ -137,8 +140,14 @@ import { reserveServicePort } from './service-port-reservation'
 /** Servidor local e caminho nomeado: a prova nunca aponta para um banco que não seja descartável. */
 /** Criança de 9 anos hoje: data fixa venceria quando ela fizesse 18. */
 function childBirthDate() {
-  const date = new Date()
-  date.setUTCFullYear(date.getUTCFullYear() - 9)
+  const [year, month, day] = saoPauloDayKey(new Date()).split('-').map(Number) as [
+    number,
+    number,
+    number,
+  ]
+  const date = new Date(Date.UTC(year - 9, month - 1, day))
+  // No ano sem 29/02, o último dia de fevereiro mantém nove anos no dia civil atual.
+  if (date.getUTCMonth() !== month - 1) date.setUTCDate(0)
   return date.toISOString().slice(0, 10)
 }
 
@@ -437,12 +446,19 @@ export async function startP102Stack(configuredUrl: string) {
         }),
       )
       .use(
-        new Elysia({ prefix: '/auth/internal' }).use(
-          internalProfileIdentitiesRoutes({
-            profiles: new DrizzleProfileRepository(db),
-            internalToken: tokens.authInternal,
-          }),
-        ),
+        new Elysia({ prefix: '/auth/internal' })
+          .use(
+            internalProfileIdentitiesRoutes({
+              profiles: new DrizzleProfileRepository(db),
+              internalToken: tokens.authInternal,
+            }),
+          )
+          .use(
+            internalProfileAgeBandsRoutes({
+              read: new ReadProfileAgeBandsService(new DrizzleProfileRepository(db), clock),
+              internalToken: tokens.authInternal,
+            }),
+          ),
       )
       .use(
         parentConsentsRoutes({

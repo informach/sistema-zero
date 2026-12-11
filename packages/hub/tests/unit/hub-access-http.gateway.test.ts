@@ -42,6 +42,7 @@ function fixture() {
         fullPlan: true,
         familyTier: null,
         liveMural: 'unavailable',
+        personalBand: 'construtor',
       },
       checkedAt: new Date(f.started).toISOString(),
       validUntil: new Date(f.started + 250).toISOString(),
@@ -90,6 +91,7 @@ test('o Hub não transfere a concessão entre espaços ou da leitura para public
             familyTier: null,
             clube: true,
             liveMural: 'unavailable',
+            personalBand: 'construtor',
             profileSpaces: (request.communityTargets ?? []).map((target) => ({
               spaceId: target.spaceId,
               readRefs: target.spaceId === allowedId ? target.readRefs : [],

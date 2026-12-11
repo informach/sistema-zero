@@ -162,6 +162,8 @@ const DOMAIN_STATUS: Record<string, number> = {
   ACCESS_DENIED: 403,
   RANKING_NOT_IN_PLAN: 403,
   RANKING_HIDDEN_BY_PARENT: 403,
+  CURRENT_COHORT_UNAVAILABLE: 503,
+  RANKING_COHORT_CHANGED: 409,
   COURSE_NOT_FOUND: 404,
   LESSON_NOT_FOUND: 404,
   // Conjuntos de aulas e evidências (Famílias e Escolas, lote 18).

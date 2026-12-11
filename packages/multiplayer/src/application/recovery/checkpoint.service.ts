@@ -4,6 +4,7 @@ import { parseKernelFrameShape, parsePublicStateShape } from '@sistemazero/core/
 import { z } from 'zod'
 import type {
   AuthoritySnapshot,
+  CheckpointCapture,
   JournalFrame,
   RoomDurability,
 } from '../../domain/ports/checkpoint.port'
@@ -304,7 +305,8 @@ export class RoomJournalWriter implements RoomDurability {
   #pendingSince: number | null = null
   /** Checkpoints obrigatórios que falharam, na ordem: cada um antes dos quadros depois dele. */
   #required: {
-    captured: { snapshot: AuthoritySnapshot; kernel: Uint8Array | null }
+    capture: CheckpointCapture
+    captured: Awaited<ReturnType<CheckpointCapture>> | null
     since: number
   }[] = []
   #chain: Promise<unknown> = Promise.resolve()
@@ -350,6 +352,7 @@ export class RoomJournalWriter implements RoomDurability {
   async #drainRequired() {
     while (this.#required.length) {
       const next = this.#required[0]!
+      next.captured ??= await next.capture()
       await this.#flush(next.captured.snapshot.seq)
       await this.#writeCheckpoint(next.captured)
       this.#required.shift()
@@ -363,21 +366,18 @@ export class RoomJournalWriter implements RoomDurability {
     })
   }
 
-  checkpoint(
-    captured: { snapshot: AuthoritySnapshot; kernel: Uint8Array | null },
-    required = false,
-  ): Promise<void> {
+  checkpoint(capture: CheckpointCapture, required = false): Promise<void> {
+    // A barreira nasce antes do primeiro await: commit nenhum pode ultrapassar uma captura
+    // obrigatória ainda em voo. Se capturar falhar, a própria captura continua pendente.
+    if (required) {
+      this.#required.push({ capture, captured: null, since: this.deps.now() })
+      return this.#serialized(() => this.#drainRequired())
+    }
     return this.#serialized(async () => {
-      try {
-        await this.#drainRequired()
-        await this.#flush(captured.snapshot.seq)
-        await this.#writeCheckpoint(captured)
-      } catch (error) {
-        // O de troca de rodada (ou de estado da sala) não pode se perder; o periódico, sim (o
-        // último checkpoint bom continua valendo).
-        if (required) this.#required.push({ captured, since: this.deps.now() })
-        throw error
-      }
+      await this.#drainRequired()
+      const captured = await capture()
+      await this.#flush(captured.snapshot.seq)
+      await this.#writeCheckpoint(captured)
     })
   }
 
@@ -396,7 +396,7 @@ export class RoomJournalWriter implements RoomDurability {
 
   async #flush(limit: number) {
     // Nenhum quadro passa na frente de um checkpoint obrigatório pendente.
-    const barrier = this.#required[0]?.captured.snapshot.seq ?? Number.POSITIVE_INFINITY
+    const barrier = this.#required[0]?.captured?.snapshot.seq ?? Number.POSITIVE_INFINITY
     const ready = this.#frames.filter((frame) => frame.seq <= Math.min(limit, barrier))
     if (!ready.length) return
     const { roomId, generation } = this.deps
@@ -453,7 +453,8 @@ export class VolatileDurability implements RoomDurability {
     this.#seq = frame.seq
   }
   async commit(): Promise<void> {}
-  async checkpoint(captured: { snapshot: AuthoritySnapshot }): Promise<void> {
+  async checkpoint(capture: CheckpointCapture): Promise<void> {
+    const captured = await capture()
     this.#seq = Math.max(this.#seq, captured.snapshot.seq)
   }
 }

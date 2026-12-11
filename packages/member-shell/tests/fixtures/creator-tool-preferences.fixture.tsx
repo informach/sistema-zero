@@ -17,8 +17,14 @@ const { createRoot } = await import('react-dom/client')
 const { useCreatorToolPreference } = await import(
   '../../src/components/creator/use-creator-tool-preference'
 )
-const { CreatorToolPreferencePicker } = await import(
-  '../../src/components/creator/creator-tool-preference-picker'
+const { useCreatorPresentationState } = await import(
+  '../../src/components/creator/use-creator-presentation-state'
+)
+const { CreatorPresentationProvider, CreatorPresentationActionsProvider } = await import(
+  '@sistemazero/ui/creator-presentation'
+)
+const { CreatorPresentationControls } = await import(
+  '@sistemazero/ui/creator-presentation-controls'
 )
 const { resetPageSessionIdForTests } = await import('../../src/lib/session-fetch')
 const { readCreatorToolPreferencesForViewer } = await import(
@@ -99,11 +105,34 @@ function Harness({
   band?: AgeBand | null
   endpoint?: CreatorToolPreferencesEndpoint
 }) {
-  current = useCreatorToolPreference({ viewerId, tool, readOnly, endpoint })
-  renders.push({ viewerId, preference: current.preference })
   return picker ? (
-    <CreatorToolPreferencePicker controller={current} tool={tool} band={band} />
-  ) : null
+    <SupportsHarness
+      viewerId={viewerId}
+      tool={tool === 'molda-cenarios' ? 'molda' : tool}
+      readOnly={readOnly}
+      band={band}
+      endpoint={endpoint}
+    />
+  ) : (
+    <PreferenceHarness viewerId={viewerId} tool={tool} readOnly={readOnly} endpoint={endpoint} />
+  )
+}
+function PreferenceHarness(props: Parameters<typeof useCreatorToolPreference>[0]) {
+  current = useCreatorToolPreference(props)
+  renders.push({ viewerId: props.viewerId, preference: current.preference })
+  return null
+}
+function SupportsHarness(props: Parameters<typeof useCreatorPresentationState>[0]) {
+  const state = useCreatorPresentationState(props)
+  current = state.preference
+  renders.push({ viewerId: props.viewerId, preference: current.preference })
+  return (
+    <CreatorPresentationProvider value={state.presentation}>
+      <CreatorPresentationActionsProvider value={state.controls ?? null}>
+        <CreatorPresentationControls />
+      </CreatorPresentationActionsProvider>
+    </CreatorPresentationProvider>
+  )
 }
 
 async function render(props: Parameters<typeof Harness>[0] = {}) {
@@ -137,21 +166,14 @@ function button(label: string): HTMLButtonElement {
   return found
 }
 
-function select(label: string): HTMLSelectElement {
-  const element = [...host!.querySelectorAll('label')].find(
-    (item) => item.querySelector('span')?.textContent === label,
-  )
-  if (!element) throw new Error(`Rótulo não encontrado: ${label}`)
-  const field = host!.querySelector<HTMLSelectElement>(`[id="${element.htmlFor}"]`)
+function checkbox(label: string): HTMLInputElement {
+  const element = [...host!.querySelectorAll('label')].find((item) => item.textContent === label)
+  const field = element?.querySelector<HTMLInputElement>('input[type="checkbox"]')
   if (!field) throw new Error(`Controle não encontrado: ${label}`)
   return field
 }
-
-async function choose(field: HTMLSelectElement, value: string) {
-  await act(async () => {
-    field.value = value
-    field.dispatchEvent(new Event('change', { bubbles: true }))
-  })
+async function toggle(label: string) {
+  await act(async () => checkbox(label).click())
 }
 
 test('lê o endpoint existente com perfil e sessão; defaults nunca disparam PUT', async () => {
@@ -311,81 +333,46 @@ test('falha de leitura exige nova leitura, sem salvar um fallback por acidente',
   expect(current.canSave).toBe(true)
 })
 
-test('seletor preserva preset e apoios ao ampliar opções; guarda apenas após o clique', async () => {
+test('apoios preservam a referência e só mudam a apresentação após confirmação', async () => {
   await render({ picker: true })
   await respond(0, snapshot({ studio: ADVANCED }))
-  const detail = select('Opções à vista')
-  expect(detail.id.length > 0).toBe(true)
-  await choose(detail, 'expanded')
+  expect(host!.querySelector('select')).toBeNull()
+  expect(host!.textContent).not.toContain('Abrir o estúdio')
+  await toggle('Controles maiores')
   expect(calls).toHaveLength(1)
   expect(current.preference).toEqual(ADVANCED)
-  expect(host!.textContent).toContain('Há mudanças para guardar.')
-  await act(async () => button('Guardar escolha').click())
-  expect(host!.textContent).toContain('Guardando sua escolha…')
-  expect(host!.textContent).not.toContain('Escolha guardada.')
-  const requested = { ...ADVANCED, detail: 'expanded' }
+  await act(async () => button('Guardar apoios').click())
+  const requested = {
+    ...ADVANCED,
+    supports: { words: true, largeControls: true, reducedMotion: true, narration: false },
+  }
   expect(JSON.parse(String(calls[1]!.init.body))).toEqual({ tool: 'studio', preference: requested })
-  await respond(1, snapshot({ studio: requested as CreatorToolPreference }))
-  expect(host!.textContent).toContain('Escolha guardada.')
-  expect(button('Guardar escolha').disabled).toBe(true)
+  await respond(1, snapshot({ studio: requested }))
+  expect(button('Guardar apoios').disabled).toBe(true)
 })
 
-test('seletor retenta reset, preserva outras ferramentas e limpa rascunho após confirmar', async () => {
+test('restaurar padrão limpa só os apoios da ferramenta após resposta do servidor', async () => {
   await render({ picker: true })
   await respond(0, snapshot({ studio: ADVANCED, pinta: PINTA }))
-  await act(async () => button('Usar sugestão da ferramenta').click())
-  await respond(1, { error: { code: 'UNAVAILABLE' } }, 503)
-  expect(current.preference).toEqual(ADVANCED)
-  expect(host!.querySelector('[role="alert"]') !== null).toBe(true)
-  await act(async () => button('Tentar de novo').click())
-  expect(JSON.parse(String(calls[2]!.init.body))).toEqual({ tool: 'studio', preference: null })
-  await respond(2, snapshot({ pinta: PINTA }))
-  expect(host!.textContent).toContain('Sugestão da ferramenta restaurada.')
-  expect(select('Opções à vista').value).toBe('initial')
-  // Voltar à sugestão também descarta mudanças locais quando ainda não havia preferência.
-  await choose(select('Opções à vista'), 'expanded')
-  await act(async () => button('Usar sugestão da ferramenta').click())
-  await respond(3, snapshot({ pinta: PINTA }))
-  expect(select('Opções à vista').value).toBe('initial')
-  expect(button('Guardar escolha').disabled).toBe(true)
+  await act(async () => button('Usar padrão').click())
+  expect(JSON.parse(String(calls[1]!.init.body))).toEqual({ tool: 'studio', preference: null })
+  await respond(1, snapshot({ pinta: PINTA }))
+  expect(current.preference).toBeNull()
+  expect(checkbox('Reduzir movimentos').checked).toBe(false)
 })
 
-test('seletor mostra só presets da faixa e conserva referência anterior sem reescrita', async () => {
-  const old: CreatorToolPreference = {
-    presetRef: { id: 'studio-construtor-advanced', version: 1 },
-    detail: 'expanded',
-    supports: { largeControls: true },
-  }
-  await render({ picker: true, band: 'explorador' })
-  await respond(0, snapshot({ studio: old }))
-  const preset = select('Ponto de partida')
-  expect([...preset.options].map((option) => option.textContent)).toEqual([
-    'Escolha anterior',
-    'Começar com o essencial',
-  ])
-  expect(preset.value).toBe('studio-construtor-advanced:1')
-  expect(calls).toHaveLength(1)
-  await choose(select('Opções à vista'), 'initial')
-  await act(async () => button('Guardar escolha').click())
-  expect(JSON.parse(String(calls[1]!.init.body))).toEqual({
-    tool: 'studio',
-    preference: { ...old, detail: 'initial' },
-  })
-  await respond(1, snapshot({ studio: { ...old, detail: 'initial' } }))
-})
-
-test('rascunho do seletor não atravessa a troca de perfil', async () => {
+test('rascunho dos apoios não atravessa a troca de perfil', async () => {
   await render({ picker: true, viewerId: 'ana' })
   await respond(0, snapshot({ studio: ENTRY }))
-  await choose(select('Opções à vista'), 'expanded')
+  await toggle('Reduzir movimentos')
   await render({ picker: true, viewerId: 'bia' })
-  expect(select('Opções à vista').value).toBe('initial')
+  expect(checkbox('Reduzir movimentos').checked).toBe(false)
   await respond(1, snapshot({ studio: ENTRY }))
-  expect(button('Guardar escolha').disabled).toBe(true)
+  expect(button('Guardar apoios').disabled).toBe(true)
   expect(calls).toHaveLength(2)
 })
 
-test('referência desconhecida permanece guardada, com aviso do fallback e sem PUT', async () => {
+test('referência futura permanece guardada sem seletor nem gravação automática', async () => {
   const future: CreatorToolPreference = {
     presetRef: { id: 'studio-inventor-entry', version: 99 },
     detail: 'expanded',
@@ -393,25 +380,30 @@ test('referência desconhecida permanece guardada, com aviso do fallback e sem P
   await render({ picker: true })
   await respond(0, snapshot({ studio: future }))
   expect(current.preference).toEqual(future)
-  expect(select('Ponto de partida').value).toBe('studio-inventor-entry:99')
-  expect(host!.textContent).toContain('a ferramenta usa a sugestão disponível')
+  expect(host!.querySelector('select')).toBeNull()
   expect(calls).toHaveLength(1)
 })
 
-test('formato futuro recusado pede atualizar a página e impede repetir a gravação', async () => {
+test('recusa de formato futuro mantém escolha e bloqueia outra gravação', async () => {
   await render({ picker: true })
   await respond(0, snapshot({ studio: ENTRY }))
-  await choose(select('Opções à vista'), 'expanded')
-  await act(async () => button('Guardar escolha').click())
+  await toggle('Reduzir movimentos')
+  await act(async () => button('Guardar apoios').click())
   await respond(1, { error: { code: 'INVALID_STATE_TRANSITION' } }, 409)
   expect(current.preference).toEqual(ENTRY)
   expect(current.canSave).toBe(false)
-  expect(current.saved).toBe(false)
   expect(host!.textContent).toContain('formato mais novo')
-  expect(button('Atualizar página').disabled).toBe(false)
-  expect(host!.textContent).not.toContain('Tentar de novo')
   expect(await current.save(EXPANDED)).toBe(false)
   expect(calls).toHaveLength(2)
+})
+
+test('apoios em suporte não podem alterar a preferência', async () => {
+  await render({ picker: true, readOnly: true })
+  await respond(0, snapshot({ studio: ENTRY }))
+  expect(checkbox('Reduzir movimentos').disabled).toBe(true)
+  expect(button('Guardar apoios').disabled).toBe(true)
+  expect(await current.save(EXPANDED)).toBe(false)
+  expect(calls).toHaveLength(1)
 })
 
 test('endpoint escolar é explícito, com sessão e viewer do crachá, sem fallback familiar', async () => {
@@ -447,7 +439,7 @@ test('trocar endpoint aposenta respostas antigas; recusa escolar não tenta outr
   await respond(1, { error: { code: 'SCHOOL_SESSION_REQUIRED' } }, 401)
   expect(current.errorCode).toBe('SCHOOL_SESSION_REQUIRED')
   expect(current.canSave).toBe(false)
-  expect(button('Atualizar página').disabled).toBe(false)
+  expect(button('Tentar novamente').disabled).toBe(false)
   expect(calls.map((call) => call.url)).toEqual([
     '/api/members/preferences',
     '/api/escola/membros/preferences',
@@ -459,7 +451,7 @@ test('indisponibilidade escolar mantém tentativa no mesmo endpoint, sem pedir n
   await respond(0, { error: { code: 'SCHOOL_SESSION_UNAVAILABLE' } }, 503)
   expect(current.errorCode).toBe('SCHOOL_SESSION_UNAVAILABLE')
   expect(host!.textContent).not.toContain('Atualizar página')
-  await act(async () => button('Tentar de novo').click())
+  await act(async () => button('Tentar novamente').click())
   expect(calls[1]!.url).toBe('/api/escola/membros/preferences')
   await respond(1, snapshot())
   expect(current.status).toBe('ready')

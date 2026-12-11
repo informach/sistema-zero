@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import { CREATOR_CLUB_SLUGS } from '@sistemazero/core/creations'
 import {
   KIDS_IDENTITY_HEADERS,
@@ -76,6 +77,8 @@ const TEST_ATTACHMENT_LIMITS: AttachmentLimits = {
 
 export function buildApp(
   opts: {
+    /** Fato etário sintético explícito; ausente mantém idade desconhecida. */
+    fixturePersonalBand?: AgeBand | null
     internalToken?: string
     requireAdmin?: boolean
     accessCacheTtlMs?: number
@@ -144,6 +147,7 @@ export function buildApp(
   const processedWebhookRepo = new InMemoryProcessedWebhookRepository()
   const clock = opts.clock ?? (() => new Date())
   const members = new FakeMembersGateway(clock)
+  members.fixturePersonalBand = opts.fixturePersonalBand ?? null
   const internalToken = opts.internalToken ?? TEST_INTERNAL_API_TOKEN
   const access = new AccessResolutionService(
     members,
@@ -364,6 +368,86 @@ export function studentHeaders(
     'x-internal-token': TEST_INTERNAL_API_TOKEN,
     ...extra,
   }
+}
+
+/** Perfil de estudo sintético; a faixa continua vindo do fake Members, nunca do header. */
+export function learnerHeaders(userId: string, extra: Record<string, string> = {}) {
+  return studentHeaders(userId, {
+    'x-auth-account-id': userId,
+    'x-auth-kids-context': 'student',
+    ...extra,
+  })
+}
+
+/** Passo explícito de moderação para cenários cujo ponto de partida é um jogo já aprovado. */
+export async function approvePublishedThread(
+  app: { handle(request: Request): Promise<Response> },
+  threadId: string,
+  internalToken = TEST_INTERNAL_API_TOKEN,
+) {
+  const response = await app.handle(
+    jsonRequest('POST', `/hub/admin/threads/${threadId}/approve`, {
+      headers: adminHeaders({ 'x-internal-token': internalToken }),
+    }),
+  )
+  if (response.status !== 200)
+    throw new Error(`A aprovação de preparação do cenário falhou: ${response.status}`)
+}
+
+/** Usa as rotas reais; conserva a resposta original (pending) e aprova como passo separado. */
+async function approvePublicationResponse(
+  app: { handle(request: Request): Promise<Response> },
+  response: Response,
+  internalToken: string | null,
+) {
+  if (response.status !== 200) return response
+  const { thread } = z
+    .object({ thread: z.object({ id: z.string(), status: z.string() }) })
+    .parse(await response.clone().json())
+  if (thread.status === 'pending')
+    await approvePublishedThread(app, thread.id, internalToken ?? undefined)
+  return response
+}
+
+/** Cenários legados de leitura/jogadas começam com publicação já aprovada, não pulam a fila. */
+export async function publishApprovedStudioRequest(
+  app: { handle(request: Request): Promise<Response> },
+  request: Request,
+) {
+  return approvePublicationResponse(
+    app,
+    await publishStudioRequest(app, request),
+    request.headers.get('x-internal-token'),
+  )
+}
+
+export async function publishApprovedLessonRequest(
+  app: { handle(request: Request): Promise<Response> },
+  request: Request,
+) {
+  return approvePublicationResponse(
+    app,
+    await app.handle(request),
+    request.headers.get('x-internal-token'),
+  )
+}
+
+export async function postApprovedThreadRequest(
+  app: { handle(request: Request): Promise<Response> },
+  request: Request,
+) {
+  const response = await app.handle(request)
+  if (response.status !== 201) return response
+  const thread = z
+    .object({ id: z.string(), status: z.string() })
+    .parse(await response.clone().json())
+  if (thread.status === 'pending')
+    await approvePublishedThread(
+      app,
+      thread.id,
+      request.headers.get('x-internal-token') ?? undefined,
+    )
+  return response
 }
 
 /** Faz uma request JSON contra a app Elysia (via app.handle). */

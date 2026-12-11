@@ -47,9 +47,9 @@ describe('a faixa vem da política das faixas, nunca digitada', () => {
     const faisca = kidsToolsInBand('faisca')
     expect(toolOpensAtBand('estudio-completo', faisca)).toBeNull()
     expect(toolInBand('estudio-completo', faisca)).toBe(true)
-    // O Pensa precisa também do Zappy: os dois chegam no Construtor.
-    expect(toolOpensAtBand('pensa', faisca)).toBe('construtor')
-    expect(toolOpensAtBand('pensa', kidsToolsInBand('explorador'))).toBe('construtor')
+    // O quadro manual do Pensa está disponível desde a entrada; IA tem autorização própria.
+    expect(toolOpensAtBand('pensa', faisca)).toBeNull()
+    expect(toolOpensAtBand('pensa', kidsToolsInBand('explorador'))).toBeNull()
   })
 
   test('sem as ferramentas, sem faixa conhecida ou na equipe, nenhuma faixa é citada', () => {
@@ -63,8 +63,8 @@ describe('a faixa vem da política das faixas, nunca digitada', () => {
 describe('quem já tem a ferramenta e a assinatura acabou', () => {
   test('a ferramenta já faz parte das ferramentas dela', () => {
     expect(toolInBand('pinta', kidsTools(['studio', 'pinta']))).toBe(true)
-    // O Pensa sem o Zappy não abre.
-    expect(toolInBand('pensa', kidsTools(['pensa']))).toBe(false)
+    // A ausência do Zappy não fecha o quadro manual.
+    expect(toolInBand('pensa', kidsTools(['pensa']))).toBe(true)
   })
 
   test('a frase diz que a ferramenta volta a abrir com a assinatura', () => {
@@ -166,15 +166,15 @@ describe('o Pensa bloqueado mostra o que o Pensa faz de verdade', () => {
     const { container } = render(<KidsLockedPensa opensAt="construtor" />)
     const itens = [...container.querySelectorAll('li')].map((item) => item.textContent)
     expect(itens).toEqual([
-      '1Conte a ideia do jogo, escrevendo ou falando',
-      '2Confira o plano que o Zappy monta com você',
-      '3Construa uma missão de cada vez no Estúdio, no Pinta e no Molda',
+      '1Registre ideias com palavras, desenhos e imagens',
+      '2Ligue e organize as ideias no seu quadro',
+      '3Retome o quadro e experimente outras possibilidades',
     ])
     expect(container.textContent).not.toMatch(/telas e o fluxo/)
   })
   test('quem já tem o Pensa nas ferramentas lê que nada se perde, sem prometer jogos que talvez não existam', () => {
     render(<KidsLockedPensa earned />)
-    expect(screen.getByText(/Nada do que você planejou aqui se perde/)).toBeTruthy()
+    expect(screen.getByText(/Suas ideias guardadas continuam aqui/)).toBeTruthy()
     expect(document.body.textContent).not.toMatch(/Os seus jogos e os planos estão guardados/)
   })
 })

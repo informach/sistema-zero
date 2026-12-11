@@ -562,6 +562,7 @@ jobs:
           TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/hub_review_ci
           HUB_MODERATION_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/hub_review_ci
           HUB_GENERAL_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/hub_review_ci
+          HUB_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/hub_review_ci
           FAMILY_IDENTITY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/hub_review_ci
 
       - name: Pedido familiar da P1-05 no PostgreSQL (Funnel e Members reais)
@@ -1175,6 +1176,25 @@ jobs:
         working-directory: packages/community-kids
         run: bunx playwright install --with-deps chromium
 
+      - name: Instalar Chromium do consumidor dos cartões de divulgação
+        run: node packages/studio/node_modules/playwright-core/cli.js install --with-deps chromium
+
+      - name: Cartões de divulgação com QR legível no PNG
+        run: node packages/ui/tests/share-card-browser.mjs
+
+      - name: Plataforma Kids por faixa, estados e larguras
+        run: node packages/community-kids/tests/kids-platform-browser.mjs
+
+      - name: Preservar matriz visual da plataforma Kids
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kids-platform-browser-${{ github.sha }}
+          path: .cache/fase1-familias/kids-platform/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 7
+
       - name: Smoke E2E do Community Kids
         working-directory: packages/community-kids
         run: bun run e2e:smoke
@@ -1191,12 +1211,6 @@ jobs:
       - name: Experiências ampliadas e responsivas
         working-directory: packages/community-kids
         run: bun run e2e:scenes
-
-      - name: Instalar Chromium do consumidor dos cartões de divulgação
-        run: node packages/studio/node_modules/playwright-core/cli.js install --with-deps chromium
-
-      - name: Cartões de divulgação com QR legível no PNG
-        run: node packages/ui/tests/share-card-browser.mjs
 
       - name: Calendário, cupom e cartões no Admin Kids e Adultos
         run: node packages/admin/tests/campaign-browser.mjs
@@ -1381,11 +1395,17 @@ jobs:
           include-hidden-files: true
 
   studio-e2e-firefox:
-    name: studio-e2e-firefox
+    name: studio-e2e-firefox-${{ matrix.shard }}
     needs: [multiplayer-kernel]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    # The complete suite plus 100 native room restarts exceeded one runner's 20m.
+    # Preserve every case and its deadline; distribute them across isolated runners.
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
     steps:
       - uses: actions/checkout@v5
 
@@ -1410,17 +1430,31 @@ jobs:
         working-directory: packages/studio
         run: bunx playwright install --with-deps firefox
 
-      - name: E2E de segurança no Firefox
+      - name: E2E de segurança no Firefox (shard ${{ matrix.shard }}/2)
         working-directory: packages/studio
-        run: bunx playwright test --project=firefox --grep-invert @webgl
+        run: bunx playwright test --project=firefox --grep-invert @webgl --shard=${{ matrix.shard }}/2
 
       - name: Publicar diagnóstico Playwright
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: studio-playwright-firefox
+          name: studio-playwright-firefox-${{ matrix.shard }}
           path: packages/studio/.cache/playwright-results
           retention-days: 7
+
+  # O check obrigatório conserva o nome existente e exige sucesso das duas partes.
+  # Falha, cancelamento ou skip da matriz nunca se tornam aprovação.
+  studio-e2e-firefox-required:
+    name: studio-e2e-firefox
+    needs: [studio-e2e-firefox]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Exigir sucesso de todas as partes Firefox
+        env:
+          FIREFOX_RESULT: ${{ needs.studio-e2e-firefox.result }}
+        run: test "$FIREFOX_RESULT" = success
 
   # As provas com WebGL de verdade (`@webgl`, os motores 3D do laboratório Multiplayer) precisam
   # de GL: o runner não tem placa, e o Firefox sem tela não acha driver nem com o Mesa
@@ -1591,7 +1625,7 @@ jobs:
 
   deploy-staging:
     name: deploy-staging
-    needs: [ci, arquipelago, studio-python-extensions, desktop-windows, studio-storage-macos, community-kids-e2e, virada-browser, studio-e2e-chromium, studio-e2e-firefox, studio-e2e-firefox-webgl, studio-e2e-webkit, multiplayer-kernel, members-image, molda-cenarios-e2e]
+    needs: [ci, arquipelago, studio-python-extensions, desktop-windows, studio-storage-macos, community-kids-e2e, virada-browser, studio-e2e-chromium, studio-e2e-firefox, studio-e2e-firefox-required, studio-e2e-firefox-webgl, studio-e2e-webkit, multiplayer-kernel, members-image, molda-cenarios-e2e]
     # Só push na staging (ou dispatch manual) — PR para a main NUNCA deploya.
     if: github.ref == 'refs/heads/staging' && (github.event_name == 'workflow_dispatch' || github.event_name == 'push')
     runs-on: ubuntu-24.04

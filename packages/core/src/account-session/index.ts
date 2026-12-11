@@ -2,6 +2,13 @@ import { z } from 'zod'
 import { InstantSchema, VersionSchema } from '../contracts'
 import { IdentityUuidSchema, USER_ROLES } from '../identity'
 
+/** Enviar não confirma: cooldown conserva sent:false, sem inventar uma emissão. */
+export const SessionStepUpCodeReceiptSchema = z.strictObject({
+  ok: z.literal(true),
+  sent: z.boolean(),
+})
+export const SessionStepUpReceiptSchema = z.strictObject({ ok: z.literal(true) })
+
 /** Identidade da sessão regular própria; não concede licença, guarda nem acesso a dados de aluno. */
 export const OwnRegularSessionRequestSchema = z
   .strictObject({

@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { COPY } from '../../pinta/src/core/copy'
 import { openPintaAuthorityProof } from './helpers/pintaAuthorityRealm'
+import { expandPintaMapOptions } from './pinta-map-options'
 
 test('minimapa existente navega por teclado e ponteiro sem alterar as células', async ({
   page,
@@ -39,13 +40,13 @@ test('minimapa existente navega por teclado e ponteiro sem alterar as células',
     if (saved?.kind !== 'tilemap') throw new Error('Mapa não foi guardado')
     return { id: map.id, layers: JSON.stringify(saved.layers) }
   }, namespace)
-  await page.goto(`/?namespace=${namespace}`)
+  await page.goto(`/?faixa=construtor&namespace=${namespace}`)
   await page.getByRole('button', { name: 'Abrir navegar-mapa (Mapa)', exact: true }).click()
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
   if (await tip.isVisible()) await tip.click()
   const panels = page.getByText(COPY.scene.mapPanels, { exact: true })
   if (await panels.isVisible()) await panels.click()
-  await page.getByLabel(COPY.scene.nivelDasFerramentas, { exact: true }).selectOption('create')
+  await expandPintaMapOptions(page)
   const minimap = page.getByRole('button', { name: COPY.scene.navegarPeloMinimapa, exact: true })
   await expect(minimap).toBeVisible()
   await expect(minimap.locator('canvas')).toHaveAttribute('width', '192')

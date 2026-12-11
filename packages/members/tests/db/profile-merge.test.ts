@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { emptyPensaBoard } from '@sistemazero/core/pensa'
 import { SchoolLearningAdmissionService } from '../../src/application/school-access/school-learning-admission.service'
 import {
   ProfileMergeChangedError,
@@ -123,6 +124,45 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         )
         .catch((caught) => caught)
       expect(error).toBeInstanceOf(ProfileMergeCreationSourceRequiredError)
+    }, 60_000)
+
+    test('quadros manuais Pensa são contados como retidos e conservam geração e versões na junção e volta', async () => {
+      await enterCanonicalCreationSource(database.connection)
+      const school = await schoolProfile()
+      const family = await familyProfile()
+      const pair = { sourceProfileId: school.profileId, targetProfileId: family.profileId }
+      const boardId = randomUUID(),
+        requestId = randomUUID(),
+        runId = randomUUID()
+      const generation = '2026-11-01T10:00:00.123456Z'
+      const document = { ...emptyPensaBoard(), title: 'Ideias de jogo' }
+      await sql()`insert into members.pensa_boards
+        (id, subject_kind, subject_id, subject_generation, title, revision, request_id, document, updated_at)
+        values (${boardId}, 'learner_profile', ${school.profileId}, ${generation}, 'Ideias de jogo', 2,
+          ${requestId}, ${JSON.stringify(document)}::jsonb, now())`
+      for (const revision of [1, 2])
+        await sql()`insert into members.pensa_board_versions
+        (board_id, revision, base_revision, request_id, document, created_at)
+        values (${boardId}, ${revision}, ${revision - 1}, ${randomUUID()}, ${JSON.stringify({ ...document, title: `Ideias ${revision}` })}::jsonb, now())`
+      const snapshot = async () => ({
+        board: await sql()`select * from members.pensa_boards where id = ${boardId}`,
+        versions:
+          await sql()`select * from members.pensa_board_versions where board_id = ${boardId} order by revision`,
+      })
+      const before = await snapshot()
+      const preview = await repository().preview(runId, pair, family.target)
+      expect(preview.kept.pensa).toBe(1)
+      const receipt = await repository().apply(
+        applyRequest(runId, pair, preview.inventoryHash),
+        family.target,
+        new Set(),
+        () => {},
+      )
+      expect(receipt.kept.pensa).toBe(1)
+      expect(await snapshot()).toEqual(before)
+      const back = await repository().revert(revertRequest(runId, pair), family.target, () => {})
+      expect(back.moved.pensa_boards).toBeUndefined()
+      expect(await snapshot()).toEqual(before)
     }, 60_000)
 
     test('em canonical: move sem recompensa dupla, repete, recusa o que mudou e volta', async () => {

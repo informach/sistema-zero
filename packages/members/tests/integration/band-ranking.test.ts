@@ -124,10 +124,9 @@ describe('ranking e liga por faixa (trilhas por faixa, G1)', () => {
         people.bia!,
       ),
     )
-    expect([
-      avatars.avatars[people.ana!.profile].division,
-      avatars.avatars[people.bia!.profile].division,
-    ]).toEqual([null, DEFAULT_LEAGUE_TIER])
+    // Explorador consulta o próprio avatar; a regra de pares não abre o perfil alheio.
+    expect(avatars.avatars[people.ana!.profile]).toBeUndefined()
+    expect(avatars.avatars[people.bia!.profile].division).toBe(DEFAULT_LEAGUE_TIER)
   })
 
   test('o ranking é do mês: o XP do mês passado não conta', async () => {
@@ -160,11 +159,12 @@ describe('ranking e liga por faixa (trilhas por faixa, G1)', () => {
 
   test('perfil público: a posição é a do mês na faixa, e quem está fora do ranking não a vê', async () => {
     const { ctx, people } = familias({
-      ana: 'explorador',
-      bia: 'explorador',
+      ana: 'construtor',
+      bia: 'construtor',
       caio: 'inventor',
       lia: 'faisca',
     })
+    ctx.authProfiles.set(people.ana!.profile, { firstName: 'Ana', public: true })
     // A Bia tem mais XP na vida (o mês passado) e o Caio, de outra faixa, mais XP no mês: nenhum
     // dos dois passa a Ana, que lidera o mês na faixa dela (no ranking antigo, ela seria a 3ª).
     await award(ctx, people.bia!, 500, LAST_MONTH)
@@ -181,7 +181,7 @@ describe('ranking e liga por faixa (trilhas por faixa, G1)', () => {
       )
     expect((await perfil(people.bia!)).ranking).toMatchObject({ position: 1, totalStudents: 2 })
     // A Lia é da Faísca (fora do ranking por padrão): não vê a posição de ninguém.
-    expect((await perfil(people.lia!)).ranking).toBeNull()
+    expect((await perfil(people.lia!)).error.code).toBe('ACCESS_DENIED')
   })
 
   test('a Faísca de 5 anos numa turma Explorador: disputa na Explorador, mas fora sem os pais', async () => {

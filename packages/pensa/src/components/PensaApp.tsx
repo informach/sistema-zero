@@ -56,6 +56,7 @@ export function PensaApp(props: {
   initialProjectId?: string | null
   initialHelpMissionId?: string | null
   onWorkspaceChange?(open: boolean): void
+  onOpenBoards?(): void
 }) {
   return <PensaWorkspace key={props.adapter.viewerId ?? 'session'} {...props} />
 }
@@ -89,11 +90,13 @@ function PensaWorkspace({
   initialProjectId = null,
   initialHelpMissionId = null,
   onWorkspaceChange,
+  onOpenBoards,
 }: {
   adapter: PensaHostAdapter
   initialProjectId?: string | null
   initialHelpMissionId?: string | null
   onWorkspaceChange?(open: boolean): void
+  onOpenBoards?(): void
 }) {
   const [readOnly, setReadOnly] = useState(Boolean(adapter.readOnly))
   // A sessão de suporte só leitura também se descobre pela recusa do BFF.
@@ -240,7 +243,14 @@ function PensaWorkspace({
   const exhausted = credits.state === 'exhausted'
   const locked = Boolean(view?.project.paused || view?.project.status === 'archived')
   const blocked =
-    busy || loading || voiceBusy || operationRunning || exhausted || locked || readOnly
+    busy ||
+    loading ||
+    voiceBusy ||
+    operationRunning ||
+    exhausted ||
+    locked ||
+    readOnly ||
+    adapter.aiAllowed === false
   const owner = Boolean(view && view.team.ownerProfileId === view.team.viewerProfileId)
   const accepted = view?.revision ?? null
   const next = view?.nextAction
@@ -510,7 +520,7 @@ function PensaWorkspace({
           />
         </div>
       )
-    else if (creating)
+    else if (creating && adapter.aiAllowed !== false)
       screen = (
         <NewIdea
           title={null}
@@ -524,6 +534,7 @@ function PensaWorkspace({
     else
       screen = (
         <GameList
+          onOpenBoards={onOpenBoards}
           projects={projects}
           counts={state.counts}
           archived={state.archived}

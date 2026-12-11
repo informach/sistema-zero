@@ -10,7 +10,7 @@ import { KidsBand } from '@/components/kids/kids-band'
 import { KidsEmptyState } from '@/components/kids/kids-empty-state'
 import { KidsTabs } from '@/components/kids/kids-tabs'
 import { LeagueBoard } from '@/components/kids/league-board'
-import { apiGet } from '@/lib/api'
+import { type ApiError, apiGet } from '@/lib/api'
 import { cn } from '@/lib/cn'
 import type { LeagueMeView, RankingEntryView, RankingLeaderboardView } from '@/lib/types'
 import { xpSources } from '@/lib/xp-sources'
@@ -82,24 +82,56 @@ export function RankingHub({
   const [nextCursor, setNextCursor] = useState(initialRanking?.nextCursor ?? null)
   const [total, setTotal] = useState(initialRanking?.total ?? 0)
   const [loadingMore, setLoadingMore] = useState(false)
+  const [restarting, setRestarting] = useState(false)
 
   async function loadMore() {
-    if (!nextCursor) return
+    if (!nextCursor || loadingMore || restarting) return
     setLoadingMore(true)
     try {
       const page = await apiGet<RankingLeaderboardView>(
         `/api/members/gamification/ranking?limit=${PAGE_SIZE}&cursor=${encodeURIComponent(nextCursor)}`,
       )
+      if (page.band !== initialRanking?.band || page.monthKey !== initialRanking?.monthKey) {
+        setRestarting(true)
+        recarregarNaAba('general')
+        return
+      }
       setItems((current) => [...current, ...page.items])
       setNextCursor(page.nextCursor)
       setTotal(page.total)
-    } catch {
+    } catch (error) {
+      if (
+        (error as ApiError).code === 'RANKING_COHORT_CHANGED' ||
+        [401, 403].includes((error as ApiError).status)
+      ) {
+        setRestarting(true)
+        setItems([])
+        setNextCursor(null)
+        setTotal(0)
+        recarregarNaAba('general')
+        return
+      }
       toast.error('Não foi possível carregar mais posições. Tente de novo.')
     } finally {
       setLoadingMore(false)
     }
   }
 
+  if (restarting)
+    return (
+      <KidsBand tone="creme">
+        <section role="status" className="kids-carta space-y-4 p-6">
+          <p className="sz-display text-xl">Atualizando seu placar…</p>
+          <button
+            type="button"
+            className="sz-btn-gradient min-h-11"
+            onClick={() => recarregarNaAba('general')}
+          >
+            Reabrir ranking
+          </button>
+        </section>
+      </KidsBand>
+    )
   return (
     <KidsBand tone="creme" innerClassName="flex flex-col gap-6">
       <div>

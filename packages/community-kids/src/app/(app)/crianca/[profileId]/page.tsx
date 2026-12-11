@@ -1,6 +1,8 @@
 import { notFound } from 'next/navigation'
 import { PublicProfileView } from '@/components/kids/public-profile-view'
+import { readPublicPortfolio } from '@/server/public-portfolio'
 import { getPublicProfile } from '@/server/public-profile'
+import { getSession } from '@/server/session'
 
 export const dynamic = 'force-dynamic'
 
@@ -21,5 +23,11 @@ export default async function PublicChildProfilePage({
   const profile = await getPublicProfile(profileId)
   if (!profile) notFound()
   // As faixas (o herói no creme, o quarto, os jogos e as conquistas no lilás) moram na view.
-  return <PublicProfileView profile={profile} />
+  const [portfolio, session] = await Promise.all([
+    readPublicPortfolio(profileId).catch(() => ({ status: 503, body: null })),
+    getSession(),
+  ])
+  return (
+    <PublicProfileView profile={profile} portfolio={portfolio.body} viewerId={session?.id ?? ''} />
+  )
 }

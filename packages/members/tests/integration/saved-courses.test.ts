@@ -124,7 +124,7 @@ describe('Minha lista (proposta Família 1.8)', () => {
     grantLifetime(entitlements, { userId: USER, courseRef: course.slug })
     const support = { ...adult, 'x-auth-impersonator-id': randomUUID() }
     const readonlySupport = { ...adult, 'x-auth-impersonation-mode': 'readonly' }
-    const staff = { ...adult, 'x-auth-user-role': 'admin' }
+    const staff = { ...adult, 'x-auth-user-role': 'admin', 'x-consumer-id': 'admin-bff' }
     for (const headers of [support, readonlySupport, staff]) {
       expect((await save(app, course.slug, headers)).status).toBe(403)
       expect((await unsave(app, course.slug, headers)).status).toBe(403)

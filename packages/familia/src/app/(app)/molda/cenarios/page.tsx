@@ -1,7 +1,6 @@
 import { CenariosClient } from '@sistemazero/member-shell/components/creator/cenarios-client'
 import { cenariosBasicToolAccess } from '@sistemazero/member-shell/lib/cenarios-tool-access'
 import { cenariosToolAccessFromTools } from '@sistemazero/member-shell/lib/learner-tools'
-import { isPrivilegedRole } from '@sistemazero/member-shell/lib/studio-tier'
 import { notFound } from 'next/navigation'
 import { getCreativeToolsState } from '@/server/creative-tools'
 import { getSession } from '@/server/session'
@@ -24,11 +23,8 @@ export default async function CenariosPage() {
   if (!session || acesso?.status !== 200 || acesso.body?.aberto !== true) notFound()
   // As faixas de ferramentas seguem as ferramentas da faixa Realizador, como no Molda; a equipe tem
   // todas (numa sessão de suporte o papel é o da pessoa, então valem as ferramentas dela).
-  const ferramentas = isPrivilegedRole(session.role)
-    ? undefined
-    : state.kind === 'ready'
-      ? cenariosToolAccessFromTools(state.tools)
-      : cenariosBasicToolAccess()
+  const ferramentas =
+    state.kind === 'ready' ? cenariosToolAccessFromTools(state.tools) : cenariosBasicToolAccess()
   return (
     <CenariosClient
       key={session.id}

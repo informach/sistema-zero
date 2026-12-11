@@ -23,7 +23,8 @@ const base = {
 
 describe('contratos das trilhas por faixa', () => {
   test('o público combina com a faixa; desafio só com faixa anterior', () => {
-    expect(bandTrackAudienceIssue('kids', 'realizador')).not.toBeNull()
+    expect(bandTrackAudienceIssue('kids', 'realizador')).toBeNull()
+    expect(BandTrackCreateSchema.safeParse({ ...base, ageBand: 'realizador' }).success).toBe(true)
     expect(bandTrackAudienceIssue('adult', 'construtor')).not.toBeNull()
     expect(bandTrackAudienceIssue('adult', 'realizador')).toBeNull()
     expect(bandTrackAudienceIssue('kids', null)).toBeNull()
@@ -44,7 +45,7 @@ describe('contratos das trilhas por faixa', () => {
     for (const torto of [
       { ...base, items: [item, item] },
       { ...base, items: Array.from({ length: BAND_TRACK_MAX_ITEMS + 1 }, () => item) },
-      { ...base, ageBand: 'realizador' },
+      { ...base, audience: 'adult', ageBand: 'inventor' },
       { ...base, ageBand: 'faisca', items: [{ ...item, challenge: true }] },
       { ...base, goals: ['ab'] },
       { ...base, extra: true },

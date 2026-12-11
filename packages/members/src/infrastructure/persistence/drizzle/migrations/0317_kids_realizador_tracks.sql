@@ -1,0 +1,2 @@
+ALTER TABLE "members"."editorial_tracks" DROP CONSTRAINT "editorial_tracks_age_band_check";--> statement-breakpoint
+ALTER TABLE "members"."editorial_tracks" ADD CONSTRAINT "editorial_tracks_age_band_check" CHECK ("members"."editorial_tracks"."age_band" is null or ("members"."editorial_tracks"."age_band" in ('faisca', 'explorador', 'construtor', 'inventor', 'arquiteto', 'visionario', 'realizador') and ("members"."editorial_tracks"."audience" <> 'adult' or "members"."editorial_tracks"."age_band" = 'realizador')));

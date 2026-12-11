@@ -30,6 +30,9 @@ export type LessonVideoControls = {
  * blocos exibem a prévia sem watermark ou persistência de posição.
  */
 export interface LessonPlayerContextValue {
+  creatorPreferencesEndpoint?: import('../lib/creator-tool-preferences-client').CreatorToolPreferencesEndpoint
+  creatorPreferencesReadOnly?: boolean
+  creatorBand?: import('@sistemazero/core/age-bands').AgeBand | null
   /**
    * Virada, lote V6: onde as criações do sujeito moram, pela leitura da aula
    * (`lessonDraftSource`). `canonical`: o seletor da galeria lista do armazenamento canônico.

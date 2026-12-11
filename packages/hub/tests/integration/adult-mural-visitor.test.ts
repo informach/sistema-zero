@@ -3,7 +3,13 @@ import { randomUUID } from 'node:crypto'
 import { CREATOR_SHOWCASE_SLUGS } from '@sistemazero/core/creations'
 import { canonicalHmacMessage, signHmac } from '@sistemazero/core/security'
 import type { AccessConfig } from '../../src/domain/access/access-config'
-import { buildApp, jsonRequest, publishStudioRequest, studentHeaders } from '../helpers'
+import {
+  buildApp,
+  jsonRequest,
+  learnerHeaders,
+  publishStudioRequest,
+  studentHeaders,
+} from '../helpers'
 
 /**
  * Presente adulto (20/10/2026): depois dos 7 dias, a regra adulta é a do Kids. A conta fica com a
@@ -47,9 +53,16 @@ async function setup() {
   return ctx
 }
 
-const detail = async (ctx: Awaited<ReturnType<typeof setup>>, slug: string, userId: string) => {
+const detail = async (
+  ctx: Awaited<ReturnType<typeof setup>>,
+  slug: string,
+  userId: string,
+  learner = false,
+) => {
   const res = await ctx.app.handle(
-    jsonRequest('GET', `/hub/spaces/${slug}`, { headers: studentHeaders(userId) }),
+    jsonRequest('GET', `/hub/spaces/${slug}`, {
+      headers: learner ? learnerHeaders(userId) : studentHeaders(userId),
+    }),
   )
   return { status: res.status, body: (await res.json()) as Record<string, unknown> }
 }
@@ -78,14 +91,10 @@ test('visitante adulto lê a Mostra adulta sem interagir; a visita nunca cruza d
   expect(channels.status).toBe(200)
 
   // A visita adulta não abre o Mural Kids, e a visita Kids não abre a Mostra adulta.
-  expect((await detail(ctx, CREATOR_SHOWCASE_SLUGS.kids, visitor)).body).toMatchObject({
-    locked: true,
-  })
+  expect((await detail(ctx, CREATOR_SHOWCASE_SLUGS.kids, visitor)).status).toBe(404)
   const kidsVisitor = randomUUID()
   ctx.members.communitiesByUser.set(kidsVisitor, new Set(['mural-dos-criadores-visitante']))
-  expect((await detail(ctx, CREATOR_SHOWCASE_SLUGS.adult, kidsVisitor)).body).toMatchObject({
-    locked: true,
-  })
+  expect((await detail(ctx, CREATOR_SHOWCASE_SLUGS.adult, kidsVisitor, true)).status).toBe(404)
 
   // O pleno adulto interage; o mesmo cadastro volta à leitura quando o pleno vence.
   ctx.members.communitiesByUser.set(visitor, new Set([ADULT_VISITOR, ADULT_FULL]))

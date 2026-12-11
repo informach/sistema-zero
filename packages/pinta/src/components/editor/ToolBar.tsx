@@ -1,3 +1,4 @@
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 /**
  * Caixa de ferramentas do motor pixel (layout de programa de desenho): em cima
  * os TAMANHOS do traço, no meio as ferramentas em DUAS colunas (com os toggles
@@ -12,7 +13,7 @@
  * meio) e um fio entre os grupos. A caixa mora na coluna branca (`.pin-col`), sem moldura.
  */
 import { clsx } from 'clsx'
-import { Fragment, type JSX, useEffect, useRef } from 'react'
+import { Fragment, type JSX, useEffect, useRef, useState } from 'react'
 import { activeBitmapOf, withActiveBitmap, withActiveCels } from '../../core/assetEdit'
 import { COPY } from '../../core/copy'
 import { isAnimatedSpriteKind, isPixelLayeredKind, resolveAssetPalette } from '../../core/project'
@@ -25,6 +26,8 @@ import { IconButton, ToolButton } from '../ui/Button'
 import {
   Ban,
   BrushCleaning,
+  ChevronDown,
+  ChevronUp,
   Circle,
   Eraser,
   FlipHorizontal,
@@ -90,6 +93,20 @@ export function ToolBar({
   orientation?: 'vertical' | 'horizontal'
 }): JSX.Element {
   const vertical = orientation === 'vertical'
+  const presentation = useCreatorPresentation()
+  const [expansion, setExpanded] = useState<boolean | null>(null)
+  const expanded = expansion ?? presentation?.detail === 'expanded'
+  const primary = presentation ? new Set([...presentation.primaryActions, 'brush']) : null
+  const disclosure = presentation ? (
+    <ToolButton
+      instrument
+      tone="quiet"
+      icon={expanded ? ChevronUp : ChevronDown}
+      label={expanded ? 'Recolher ferramentas' : 'Mais ferramentas'}
+      aria-expanded={expanded}
+      onClick={() => setExpanded(!expanded)}
+    />
+  ) : null
   const { editor, session } = useEditorStores()
   const { showToast } = useToast()
   const tool = useSession((state) => state.tool)
@@ -238,17 +255,20 @@ export function ToolBar({
    * as ferramentas de propósito: quem pede "a tela não pode vir cheia" está olhando a caixa
    * INTEIRA, não só o que é selecionável.
    */
-  const drawNodes = filterTools(TOOLS, allowTools).map((entry) => (
-    <ToolButton
-      key={entry.id}
-      tone="quiet"
-      icon={entry.icon}
-      label={entry.label}
-      shortcut={entry.shortcut}
-      active={tool === entry.id}
-      onClick={() => session.getState().setTool(entry.id)}
-    />
-  ))
+  const drawNodes = filterTools(TOOLS, allowTools)
+    .filter((entry) => !primary || expanded || primary.has(entry.id) || entry.id === tool)
+    .map((entry) => (
+      <ToolButton
+        instrument
+        key={entry.id}
+        tone="quiet"
+        icon={entry.icon}
+        label={entry.label}
+        shortcut={entry.shortcut}
+        active={tool === entry.id}
+        onClick={() => session.getState().setTool(entry.id)}
+      />
+    ))
 
   const toggleNodes = filterTools(
     [
@@ -256,6 +276,7 @@ export function ToolBar({
         id: 'mirror',
         node: (
           <ToolButton
+            instrument
             tone="quiet"
             icon={FlipHorizontal}
             label={COPY.tools.mirror}
@@ -268,6 +289,7 @@ export function ToolBar({
         id: 'mirrorV',
         node: (
           <ToolButton
+            instrument
             tone="quiet"
             icon={FlipVertical}
             label={COPY.tools.mirrorV}
@@ -280,6 +302,7 @@ export function ToolBar({
         id: 'grid',
         node: (
           <ToolButton
+            instrument
             tone="quiet"
             icon={Grid3x3}
             label={COPY.tools.grid}
@@ -295,6 +318,7 @@ export function ToolBar({
               id: 'filled',
               node: (
                 <ToolButton
+                  instrument
                   tone="quiet"
                   icon={PaintRoller}
                   label={COPY.tools.filled}
@@ -315,6 +339,7 @@ export function ToolBar({
         id: 'flipH',
         node: (
           <ToolButton
+            instrument
             tone="quiet"
             icon={FlipHorizontal2}
             label={COPY.tools.flipH}
@@ -326,6 +351,7 @@ export function ToolBar({
         id: 'flipV',
         node: (
           <ToolButton
+            instrument
             tone="quiet"
             icon={FlipVertical2}
             label={COPY.tools.flipV}
@@ -337,6 +363,7 @@ export function ToolBar({
         id: 'rotate',
         node: (
           <ToolButton
+            instrument
             tone="quiet"
             icon={RotateCw}
             label={COPY.tools.rotate}
@@ -349,6 +376,7 @@ export function ToolBar({
         id: 'clear',
         node: (
           <ToolButton
+            instrument
             tone="quiet"
             icon={BrushCleaning}
             label={COPY.tools.clear}
@@ -367,8 +395,8 @@ export function ToolBar({
   const groups: Array<{ name: string; nodes: JSX.Element[] }> = [
     { name: 'draw', nodes: drawNodes },
     ...(vertical ? [] : [{ name: 'brush', nodes: brushSizes }]),
-    { name: 'toggle', nodes: toggleNodes },
-    { name: 'action', nodes: actionNodes },
+    ...(!presentation || expanded ? [{ name: 'toggle', nodes: toggleNodes }] : []),
+    ...(!presentation || expanded ? [{ name: 'action', nodes: actionNodes }] : []),
   ].filter((group) => group.nodes.length > 0)
 
   // Tela estreita: uma linha só, rolando na horizontal.
@@ -386,6 +414,7 @@ export function ToolBar({
             {group.nodes}
           </Fragment>
         ))}
+        {disclosure}
       </div>
     )
   }
@@ -410,6 +439,7 @@ export function ToolBar({
     >
       <div className={`shrink-0 ${TOOL_GRID}`}>{brushSizes}</div>
       {divider}
+      {disclosure}
       <div className="relative flex min-h-0 flex-1 flex-col">
         <div
           ref={middleRef}

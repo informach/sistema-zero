@@ -1688,7 +1688,7 @@ export const seeds = [
       title: '{{nome_perfil}} fez 18 anos',
       content: [
         p(
-          'Olá, {{nome}}. {{nome_perfil}} fez 18 anos, e o perfil Kids continua funcionando enquanto a sua assinatura estiver ativa.',
+          'Olá, {{nome}}. {{nome_perfil}} fez 18 anos e pode continuar no Kids até os 24 anos completos. Aos 25, o acesso existente e os trabalhos continuam disponíveis; a plataforma apresenta a opção de conhecer a experiência adulta.',
         ),
         p(
           'Agora {{nome_perfil}} também pode ter uma conta própria na área adulta. Ela começa nova, usa o mesmo Estúdio, e os projetos continuam no perfil Kids.',

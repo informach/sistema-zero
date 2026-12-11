@@ -153,6 +153,8 @@ describe('approved promoted source, before provider access', () => {
   test.each([
     { differentTree: true },
     { failedJob: 'ci' },
+    { failedJob: 'studio-e2e-firefox-1' },
+    { failedJob: 'studio-e2e-firefox-2' },
     { failedLatest: true },
     { wrongPlan: true },
   ])('closed-list discovery keeps all tree/CI/plan gates %j', async (options) => {

@@ -1,6 +1,7 @@
 import { KidsBand } from '@/components/kids/kids-band'
 import { RoomBuilder } from '@/components/kids/room/room-builder'
 import { getAvatarReadonly } from '@/server/members'
+import { getKidsPlatformContext } from '@/server/platform-context'
 import { QUARTO_FAIXA, QuartoHeader } from './quarto-header'
 
 export const dynamic = 'force-dynamic'
@@ -10,7 +11,7 @@ export const dynamic = 'force-dynamic'
  * peças e salva. O avatar dela aparece dentro do quarto. Sempre em sessão de perfil.
  */
 export default async function QuartoPage() {
-  const avatarRes = await getAvatarReadonly()
+  const [avatarRes, platform] = await Promise.all([getAvatarReadonly(), getKidsPlatformContext()])
   const avatarPhotoUrl =
     avatarRes.status === 200 && avatarRes.body ? (avatarRes.body.photoUrl ?? null) : null
 
@@ -19,7 +20,19 @@ export default async function QuartoPage() {
     // editor, e a faixa não tem o teto de largura das outras páginas (`QUARTO_FAIXA`): o quarto
     // ocupa a área toda e só encolhe quando o menu da esquerda abre.
     <KidsBand tone="lilas" innerClassName={QUARTO_FAIXA}>
-      <RoomBuilder avatarPhotoUrl={avatarPhotoUrl} header={<QuartoHeader />} />
+      <RoomBuilder
+        avatarPhotoUrl={avatarPhotoUrl}
+        header={
+          <QuartoHeader
+            title={
+              platform.presentationBand === 'realizador' ||
+              platform.presentationBand === 'visionario'
+                ? 'Meu ambiente 3D'
+                : 'Meu quarto'
+            }
+          />
+        }
+      />
     </KidsBand>
   )
 }

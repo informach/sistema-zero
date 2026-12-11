@@ -2,6 +2,7 @@
 
 import type { GuardedProfileSummary } from '@sistemazero/core/family-identity'
 import type { SchoolFamilyChildView } from '@sistemazero/core/institutions'
+import { PERMISSION_LABELS } from '@sistemazero/member-shell/components/family/guardian-ui'
 import { UserAvatar } from '@sistemazero/member-shell/components/user-avatar'
 import type { ParentDashboardRead } from '@sistemazero/member-shell/server/parent-dashboard'
 import {
@@ -32,13 +33,6 @@ import { ParentShell } from '../../_components/parent-shell'
 import { ProfileEditor } from '../../_components/profile-editor'
 import { type ChildTab, childHref, familyHref } from '../../parent-routes'
 
-const PERMISSION_LABELS = {
-  read_progress: 'Acompanhar a aprendizagem',
-  communicate: 'Conversar sobre as atividades',
-  organize_activities: 'Organizar atividades e aparelhos',
-  manage_consents: 'Gerenciar limites e autorizações',
-} as const
-
 /** Guardian summary stays separate from private registration and the purchasing account. */
 export function GuardedChildClient({
   accountId,
@@ -62,7 +56,7 @@ export function GuardedChildClient({
   const readsProgress = permissions.includes('read_progress')
   const organizes = permissions.includes('organize_activities')
   const managesConsents = permissions.includes('manage_consents')
-  const editsDetails = organizes && profile.guardian.role === 'principal'
+  const editsDetails = organizes
   const tabs: { id: ChildTab; label: string; icon: typeof Monitor }[] = [
     ...(readsProgress ? [{ id: 'progresso' as const, label: 'Progresso', icon: Sparkles }] : []),
     ...(school ? [{ id: 'escola' as const, label: 'Escola', icon: School }] : []),
@@ -230,8 +224,9 @@ export function GuardedChildClient({
               <section className="sz-card flex flex-col gap-3 p-6">
                 <h2 className="sz-display text-xl">Seu acompanhamento</h2>
                 <p className="text-muted-foreground text-sm">
-                  Você pode usar as ações que foram autorizadas para este perfil. A edição dos dados
-                  de cadastro é feita pelo responsável principal autorizado.
+                  Você pode usar as ações que foram autorizadas para este perfil. A edição do
+                  cadastro exige autorização para organizar as atividades e o cadastro desta
+                  criança.
                 </p>
                 <ul className="list-disc pl-5 text-sm">
                   {permissions.map((permission) => (

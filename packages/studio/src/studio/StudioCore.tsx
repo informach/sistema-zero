@@ -1,3 +1,7 @@
+import {
+  CreatorPresentationActionsProvider,
+  CreatorPresentationProvider,
+} from '@sistemazero/ui/creator-presentation'
 import { PensaMissionLayout } from '@sistemazero/ui/pensa-mission-panel'
 import type { JSX } from 'react'
 import { useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from 'react'
@@ -120,15 +124,19 @@ export function StudioCore(props: StudioCoreProps): JSX.Element {
     }),
   )
   return (
-    <StudioI18nProvider locale={props.locale}>
-      <StudioStoresContext.Provider value={stores}>
-        <StudioRuntimeEnvironmentProvider value={props.runtimeEnvironment ?? null}>
-          <StudioCodeObservationProvider value={codeObservation}>
-            <StudioCoreBody {...props} />
-          </StudioCodeObservationProvider>
-        </StudioRuntimeEnvironmentProvider>
-      </StudioStoresContext.Provider>
-    </StudioI18nProvider>
+    <CreatorPresentationProvider value={props.pedagogicalPresentation ?? null}>
+      <CreatorPresentationActionsProvider value={props.presentationControls ?? null}>
+        <StudioI18nProvider locale={props.locale}>
+          <StudioStoresContext.Provider value={stores}>
+            <StudioRuntimeEnvironmentProvider value={props.runtimeEnvironment ?? null}>
+              <StudioCodeObservationProvider value={codeObservation}>
+                <StudioCoreBody {...props} />
+              </StudioCodeObservationProvider>
+            </StudioRuntimeEnvironmentProvider>
+          </StudioStoresContext.Provider>
+        </StudioI18nProvider>
+      </CreatorPresentationActionsProvider>
+    </CreatorPresentationProvider>
   )
 }
 

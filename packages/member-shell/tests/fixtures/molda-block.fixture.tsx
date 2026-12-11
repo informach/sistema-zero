@@ -177,6 +177,8 @@ beforeEach(() => {
   globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = String(input)
     const method = init?.method ?? 'GET'
+    if (url === '/api/members/preferences')
+      return Response.json({ error: { code: 'NOT_FOUND' } }, { status: 404 })
     pedidos.push({ url, method, body: init?.body ? JSON.parse(String(init.body)) : undefined })
     const resposta = respostas[`${method} ${url}`]
     return resposta ? resposta() : Response.json({ error: { code: 'NOT_FOUND' } }, { status: 404 })
@@ -283,7 +285,7 @@ test('banco vazio e nada enviado: abre o começo do professor, com a identidade 
   expect(oficina(container)?.dataset.id).toBe(ID)
   expect(props?.namespace).toBe(NS)
   expect(props?.toolAccess === undefined).toBe(true)
-  expect(pedidos.length).toBe(0)
+  expect(pedidos.filter((pedido) => pedido.url !== '/api/members/preferences')).toHaveLength(0)
 })
 
 test('a faixa e o teto do professor chegam à oficina', async () => {
@@ -302,7 +304,7 @@ test('o rascunho deste navegador vence a entrega e o começo (sem nem buscar a e
   })
   await esperar(() => oficina(container) !== null)
   expect(oficina(container)?.dataset.name).toBe('rascunho-local')
-  expect(pedidos.filter((p) => p.method === 'GET').length).toBe(0)
+  expect(pedidos.filter((p) => p.method === 'GET' && p.url === ROTA)).toHaveLength(0)
 })
 
 test('banco vazio com entrega: abre o modelo enviado, com a identidade do bloco', async () => {

@@ -100,5 +100,36 @@
       "installedDependencies": [],
       "rootServiceId": "6c5d1cb9-3756-443a-a352-06068d34ca30"
     }
+  },
+  "afterDeployment": {
+    "sha": "be09bb420aa4fe57ba85e4535a7167381bbf6bee",
+    "path": "/minha-familia",
+    "noThrottling": true,
+    "firstNavigation": {
+      "ttfbMs": 2707,
+      "fcpMs": 3040,
+      "lcpMs": 3388,
+      "cls": 0.0004317962377058793
+    },
+    "followingNavigations": [
+      {
+        "ttfbMs": 362.1,
+        "fcpMs": 496,
+        "childrenStatsMs": 354.031
+      },
+      {
+        "ttfbMs": 344.1,
+        "fcpMs": 400,
+        "childrenStatsMs": 373.636
+      }
+    ],
+    "apiStatuses": {
+      "children-stats": 200,
+      "sessao": 200,
+      "teacher-threads-unread": 200,
+      "gamification-me": 200
+    },
+    "pageErrors": 0,
+    "note": "Primeira navegação após rollout lenta; duas seguintes rápidas. Amostras de diagnóstico, sem percentis ou ensaio de carga."
   }
 }

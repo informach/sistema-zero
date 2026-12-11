@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import {
+  approvePublishedThread,
   buildApp,
   jsonRequest,
   readStudioPreparation,
@@ -11,7 +12,7 @@ import {
 } from '../helpers'
 
 async function fixture(kind: 'lesson' | 'free' | 'live' = 'free') {
-  const ctx = buildApp()
+  const ctx = buildApp({ fixturePersonalBand: 'construtor' })
   const authorId = randomUUID(),
     accountId = randomUUID()
   const space = await ctx.repo.createSpace({
@@ -158,6 +159,8 @@ for (const status of ['hidden', 'deleted', 'rejected'] as const)
       playId: reservation.playId,
     }
     const published = await readStudioPublication(await f.request('', final))
+    expect(published.thread.status).toBe('pending')
+    await approvePublishedThread(f.app, published.thread.id)
     await f.threadRepo.setThreadStatus(published.thread.id, status, ['visible'], new Date())
     const notifyBefore = f.members.showcaseNotifications.length
     const replay = await readStudioPreparation(await f.request('/prepare'))

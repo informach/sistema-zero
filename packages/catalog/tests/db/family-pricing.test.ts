@@ -1397,8 +1397,13 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
     const acquired = new Promise<void>((resolve) => {
       ready = resolve
     })
+    let blockerPid: number | null = null
     const blocker = current().sql.begin(async (tx) => {
       await tx`select id from catalog.offers where id = ${item.offerId} for update`
+      const rows = await tx`select pg_backend_pid() as pid`
+      blockerPid = Number(rows[0]?.pid)
+      if (!Number.isSafeInteger(blockerPid))
+        throw new Error('Conexão da barreira não identificada.')
       ready()
       await release
     })
@@ -1422,16 +1427,15 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
       ),
     )
     try {
-      // Esperar o estado real de contenção no servidor, sem atraso fixo. O teto é de TEMPO, não de
-      // tentativas: 100 consultas seguidas acabavam antes de o claim chegar à trava num runner lento
-      // (staging 48572654640) e o teste caía sem ter observado a espera.
-      // 3 s cabem no limite de 5 s do teste; na prática a espera aparece em milissegundos.
-      const deadline = Date.now() + 3_000
-      while (!waiting && Date.now() < deadline) {
-        const rows = await current()
-          .sql`select exists(select 1 from pg_stat_activity where datname = current_database() and wait_event_type = 'Lock') as waiting`
+      // Uma contagem de consultas pode acabar antes de claim abrir sua transação.
+      // Esperar a dependência real desta barreira, com limite e sem busy polling.
+      const deadline = performance.now() + 2000
+      while (!waiting && performance.now() < deadline) {
+        const rows = await current().sql`select exists(select 1 from pg_stat_activity
+            where datname = current_database() and wait_event_type = 'Lock'
+              and ${blockerPid} = any(pg_blocking_pids(pid))) as waiting`
         waiting = rows[0]?.waiting === true
-        if (!waiting) await Bun.sleep(5)
+        if (!waiting) await Bun.sleep(10)
       }
       at = new Date(quote.snapshot.expiresAt)
     } finally {

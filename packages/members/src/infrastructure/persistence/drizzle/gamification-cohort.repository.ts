@@ -1,3 +1,4 @@
+import { DomainError } from '@sistemazero/core/errors'
 import { sql } from 'drizzle-orm'
 import {
   type CohortScope,
@@ -18,12 +19,13 @@ import {
 /** Preparado: o construtor exige o leitor real de proveniência; nunca liga por default ou222. */
 export class DrizzleGamificationCohortRepository implements GamificationCohortRepository {
   constructor(
-    private readonly db: Database,
-    private readonly origins: CohortDomainOriginsReader,
+    protected readonly db: Database,
+    protected readonly origins: CohortDomainOriginsReader,
   ) {}
-  private async run<T>(
+  protected async run<T>(
     window: CurrentCohortWindow,
     work: (tx: CohortReadTransaction, beforeSql: () => Promise<void>) => Promise<T>,
+    write = false,
   ) {
     window.assertCurrent()
     try {
@@ -40,12 +42,16 @@ export class DrizzleGamificationCohortRepository implements GamificationCohortRe
           window.assertCurrent()
           return value
         },
-        { isolationLevel: 'repeatable read', accessMode: 'read only' },
+        { isolationLevel: 'repeatable read', accessMode: write ? 'read write' : 'read only' },
       )
       window.assertCurrent()
       return result
     } catch (error) {
-      if (error instanceof LearningSubjectClassificationRequiredError) throw error
+      if (
+        error instanceof DomainError ||
+        error instanceof LearningSubjectClassificationRequiredError
+      )
+        throw error
       return window.fail()
     }
   }

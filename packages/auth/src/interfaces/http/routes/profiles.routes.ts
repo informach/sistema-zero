@@ -288,7 +288,14 @@ export function profilesRoutes(deps: ProfilesRoutesDeps) {
         '/internal/profiles/:id/public',
         ({ headers, params }) => {
           requireInternalToken(headers, deps.internalToken)
-          return deps.getPublicProfile.execute(params.id)
+          const actor = ensureOrigin(headers)
+          const context = resolveGatewayKidsContext(headers)
+          return deps.getPublicProfile.execute(
+            params.id,
+            context
+              ? { profileId: actor.id }
+              : { accountId: actor.id, privileged: isPrivilegedRole(actor.role) },
+          )
         },
         { params: ProfileIdParams },
       )

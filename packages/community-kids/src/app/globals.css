@@ -49,3 +49,20 @@
    FICA: sem ela o Tailwind v4 volta ao padrão dele (`prefers-color-scheme`) e esses `dark:`
    passariam a seguir o modo escuro do sistema operacional. Com ela, e sem `.dark` em lugar
    nenhum, eles não fazem nada. */
+
+/* Apoios escolhidos no Meu espaço; preservam a identidade e a preferência do sistema. */
+[data-sz-large-controls="true"]
+  :is(button, a.sz-btn-gradient, input:not([type="checkbox"]), select, summary) {
+  min-height: 3.25rem;
+}
+[data-sz-large-controls="true"] :is(button, a.sz-btn-gradient, select) {
+  font-size: max(1rem, 1em);
+}
+[data-sz-reduced-motion="true"] *,
+[data-sz-reduced-motion="true"] *::before,
+[data-sz-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}

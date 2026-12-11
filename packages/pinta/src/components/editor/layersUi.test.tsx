@@ -57,6 +57,18 @@ function listedLayers(): string[] {
 }
 
 describe('painel de camadas', () => {
+  it('reordena com botões sem arrastar e respeita as extremidades', async () => {
+    await openBackground()
+    addLayer()
+    await waitFor(() => expect(listedLayers()).toHaveLength(2))
+    fireEvent.click(screen.getByRole('button', { name: 'Trazer para frente: Camada 1' }))
+    expect(listedLayers()).toEqual(['Camada 1', 'Camada 2'])
+    expect(
+      screen.getByRole('button', { name: 'Trazer para frente: Camada 1' }).hasAttribute('disabled'),
+    ).toBe(true)
+    fireEvent.click(screen.getByRole('button', { name: 'Levar para trás: Camada 1' }))
+    expect(listedLayers()).toEqual(['Camada 2', 'Camada 1'])
+  })
   it('cenário abre com UMA camada e o desenho já é dela', async () => {
     await openBackground()
     expect(listedLayers()).toEqual(['Camada 1'])

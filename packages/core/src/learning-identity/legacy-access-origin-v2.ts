@@ -9,7 +9,7 @@ export const LearnerLegacyAccessOriginV2RequestSchema = z
   .strictObject({
     purpose: z.literal('learner_legacy_access_origin_v2'),
     actor: LearnerProfileActorSchema,
-    /** Only the course authority requests current team permission. Other consumers keep provenance only. */
+    /** Course and own-tool authorities request the current commercial waiver; learning identity and pedagogical permissions never come from it. */
     includeTeamAccess: z.literal(true).optional(),
   })
   .readonly()

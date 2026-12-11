@@ -257,6 +257,78 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       ).rejects.toBeInstanceOf(ValidationError)
     })
 
+    test('plataforma, cor e editor atualizam de forma concorrente sem perder namespaces', async () => {
+      const context = adult(),
+        repo = repository()
+      await repo.setPalette(context, 'pink')
+      await Promise.all([
+        repo.setPlatformPreference(context, {
+          platform: { version: 1, trackView: 'list', ranking: true },
+        }),
+        repo.setCreatorToolPreference(context, { tool: 'studio', preference: studio }),
+        repo.setPalette(context, 'teal'),
+      ])
+      expect(await repo.getPreferences(context)).toMatchObject({
+        palette: 'teal',
+        creatorTools: { tools: { studio } },
+        platform: { version: 1, trackView: 'list', ranking: true },
+      })
+      await repo.setPlatformPreference(context, { platform: null })
+      expect((await repo.getPreferences(context)).platform).toBeUndefined()
+      expect((await repo.getPreferences(context)).creatorTools.tools.studio).toEqual(studio)
+    })
+    test('duas preferências da plataforma não apagam uma à outra ao salvar em paralelo', async () => {
+      const context = adult(),
+        repo = repository()
+      await repo.setPlatformPreference(context, {
+        platform: { version: 1, largeControls: true, goal: 'explore' },
+      })
+      await Promise.all([
+        repo.setPlatformPreference(context, { platform: { version: 1, trackView: 'list' } }),
+        repo.setPlatformPreference(context, { platform: { version: 1, reducedMotion: true } }),
+        repo.setPlatformPreference(context, {
+          platform: { version: 1, age25NoticeDismissed: true },
+        }),
+      ])
+      expect((await repo.getPreferences(context)).platform).toEqual({
+        version: 1,
+        largeControls: true,
+        goal: 'explore',
+        trackView: 'list',
+        reducedMotion: true,
+        age25NoticeDismissed: true,
+      })
+      await repo.setPlatformPreference(context, { platform: { version: 1, largeControls: false } })
+      expect((await repo.getPreferences(context)).platform?.largeControls).toBe(false)
+      expect((await repo.getPreferences(context)).platform?.reducedMotion).toBe(true)
+    })
+    test('patch da plataforma conserva campos futuros e recusa downgrade', async () => {
+      const context = adult(),
+        repo = repository()
+      await seedJson(context, {
+        version: 1,
+        tools: {},
+        keep: 'root',
+        platform: { version: 1, trackView: 'path', future: 'keep' },
+      })
+      await repo.setPlatformPreference(context, { platform: { version: 1, reducedMotion: true } })
+      expect((await row(context))?.creatorToolPreferences).toEqual({
+        version: 1,
+        tools: {},
+        keep: 'root',
+        platform: { version: 1, trackView: 'path', reducedMotion: true, future: 'keep' },
+      })
+      await seedJson(context, { version: 1, tools: {}, platform: { version: 2, future: 'keep' } })
+      await expect(
+        repo.setPlatformPreference(context, { platform: { version: 1 } }),
+      ).rejects.toBeInstanceOf(InvalidStateTransitionError)
+      expect((await row(context))?.creatorToolPreferences).toEqual({
+        version: 1,
+        tools: {},
+        platform: { version: 2, future: 'keep' },
+      })
+    })
+
     test('sessão escolar usa o perfil comprovado e não invade adulto de mesmo UUID nem outro aluno', async () => {
       const fixture = schoolExecutionRequestFixture(),
         request = createSchoolLearningExecutionRequest(fixture.options),

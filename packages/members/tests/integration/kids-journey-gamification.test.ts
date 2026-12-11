@@ -80,7 +80,7 @@ test('equipe regular na Kids conserva adulto factual; sessão parental e suporte
   expect(body).not.toHaveProperty('kidsPreview')
   expect(body).not.toHaveProperty('kidsJourney')
   expect(body).not.toHaveProperty('ranking')
-  expect(body.coins.unlimited).toBe(true)
+  expect(body.coins.unlimited).not.toBe(true)
   const forbiddenHeaders: Record<string, string>[] = [
     { 'x-auth-kids-context': 'parent' },
     { 'x-auth-impersonation-mode': 'write' },

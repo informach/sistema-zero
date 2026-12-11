@@ -81,6 +81,7 @@ export class DrizzleProtectedReportTargetReader implements ProtectedReportTarget
             evidence,
             space: mappedSpace,
             channel: mappedChannel,
+            parentPublication: { publishedKidsBand: thread.publishedKidsBand },
             visibleAuthors: comment ? [thread.authorId, comment.authorId] : [thread.authorId],
           }
         },

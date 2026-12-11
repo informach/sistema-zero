@@ -33,7 +33,8 @@ export async function readFreeToolAccessFactsOn(
     now: Date,
   ) => ReturnType<typeof readActiveEntitlements>,
 ): Promise<FreeToolAccessFacts> {
-  const payer = context.financialOrigin.accountId,
+  const commercialExempt = context.commercialExempt
+  const payer = commercialExempt ? null : context.financialOrigin.accountId,
     tool = selection.resource.tool,
     ref = creativeToolAccessRef(
       tool === 'studio' ? 'estudio-completo' : tool,
@@ -58,11 +59,12 @@ export async function readFreeToolAccessFactsOn(
         ).executeQualified(payer, [ref])
   window.assertCurrent()
   let licenseOwned =
-    access !== null &&
-    (access.access.grants.includes(ref) || access.access.communities.includes(ref))
+    commercialExempt ||
+    (access !== null &&
+      (access.access.grants.includes(ref) || access.access.communities.includes(ref)))
   let nextChangeAt = access?.nextChangeAt?.toISOString() ?? null
   let grantIds: readonly string[] = []
-  const byProfile = context.requiresProfileAllocation
+  const byProfile = context.requiresProfileAllocation && !commercialExempt
   if (byProfile && context.identity.kind === 'learner_profile') {
     const coverage = await readProfileLicenseEvidenceOn(
       tx,
@@ -96,7 +98,7 @@ export async function readFreeToolAccessFactsOn(
   // o que a Jornada adulta já tinha dado), lida na própria transação. O nome do campo fica (é o do
   // contrato e o da observação); o valor não depende mais da Jornada.
   const journeyAllowed =
-    context.identity.kind !== 'adult_account' || !licenseOwned
+    context.identity.kind !== 'adult_account' || !licenseOwned || tool === 'pensa'
       ? true
       : (
           await learnerToolCapabilitiesOn(

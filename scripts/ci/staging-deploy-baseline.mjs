@@ -1,8 +1,9 @@
-import { spawnSync } from 'node:child_process'
+import { execFile, spawnSync } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
 import { appendFileSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { promisify } from 'node:util'
 
 const SHA = /^[a-f0-9]{40}$/
 const HASH = /^[a-f0-9]{64}$/
@@ -40,7 +41,7 @@ function safeDiagnostic(value) {
   )
     return null
   const result = { endpoint: value.endpoint }
-  for (const key of ['requestCount', 'runId', 'attempt', 'page'])
+  for (const key of ['requestCount', 'runId', 'attempt', 'page', 'readAttempt'])
     if (Number.isSafeInteger(value[key]) && value[key] > 0) result[key] = value[key]
   if (Number.isInteger(value.status) && value.status >= 100 && value.status <= 599)
     result.status = value.status
@@ -69,6 +70,8 @@ function safeDiagnostic(value) {
     /^[a-f\d]{1,16}(?::[a-f\d]{1,16}){2,7}$/i.test(value.requestId)
   )
     result.requestId = value.requestId
+  if (['timeout', 'connection', 'dns', 'other'].includes(value.transport))
+    result.transport = value.transport
   return Object.freeze(result)
 }
 export function baselineFailureDiagnostic(error) {
@@ -84,6 +87,38 @@ const fail = (message, code = 'validation', diagnostic) => {
 }
 const object = (value) => value !== null && typeof value === 'object' && !Array.isArray(value)
 const positive = (value) => Number.isSafeInteger(value) && value > 0
+
+// Node fetch wraps Undici/socket faults in TypeError.cause. These GETs read immutable
+// evidence; bounded recovery never covers TLS, redirects, cancellation or unknown errors.
+// https://github.com/nodejs/undici/blob/main/docs/docs/api/RetryHandler.md
+const retryableTransport = new Map([
+  ...[
+    'ETIMEDOUT',
+    'UND_ERR_CONNECT_TIMEOUT',
+    'UND_ERR_HEADERS_TIMEOUT',
+    'UND_ERR_BODY_TIMEOUT',
+  ].map((code) => [code, 'timeout']),
+  ...[
+    'ECONNRESET',
+    'ECONNREFUSED',
+    'EPIPE',
+    'UND_ERR_SOCKET',
+    'ENETDOWN',
+    'ENETUNREACH',
+    'EHOSTDOWN',
+    'EHOSTUNREACH',
+  ].map((code) => [code, 'connection']),
+  ...['EAI_AGAIN', 'ENOTFOUND'].map((code) => [code, 'dns']),
+])
+function transportKind(error) {
+  for (let depth = 0; depth < 3 && error !== null && typeof error === 'object'; depth++) {
+    if (error.name === 'TimeoutError') return 'timeout'
+    const kind = retryableTransport.get(error.code)
+    if (kind) return kind
+    error = error.cause
+  }
+  return null
+}
 
 export function configuredServiceIds(workflowText, env = {}) {
   const map = /declare -A SVC_ID=\(([\s\S]*?)\n\s*\)/.exec(workflowText)?.[1]
@@ -297,6 +332,27 @@ async function successfulJobs(run, deps) {
   return deploy[0]
 }
 
+/** Read-only history reads overlap; the caller reduces results and failures in the original order. */
+async function readHistory(items, read) {
+  const results = new Array(items.length)
+  let next = 0
+  let stopped = false
+  await Promise.all(
+    Array.from({ length: Math.min(4, items.length) }, async () => {
+      while (!stopped && next < items.length) {
+        const index = next++
+        try {
+          results[index] = { ok: true, value: await read(items[index]) }
+        } catch (error) {
+          results[index] = { ok: false, error }
+          stopped = true
+        }
+      }
+    }),
+  )
+  return results.slice(0, next)
+}
+
 export async function resolveBefore(context, deps) {
   if (context.eventName === 'workflow_dispatch') {
     if (context.beforeInput !== undefined && typeof context.beforeInput !== 'string')
@@ -341,7 +397,7 @@ export async function resolveBefore(context, deps) {
   }
   let completed = Date.parse(originalDeploy.completed_at)
   const runs = await pages('runs', deps.listRuns, 'runs')
-  for (const value of runs) {
+  const candidates = await readHistory(runs, async (value) => {
     const run = runRecord(value)
     if (
       run.id === context.currentRunId ||
@@ -351,15 +407,21 @@ export async function resolveBefore(context, deps) {
       run.status !== 'completed' ||
       run.conclusion !== 'success'
     )
-      continue
+      return null
     if (
       !(await ancestry(deps, run.head_sha, context.currentSha)) ||
       !(await ancestry(deps, context.activationSha, run.head_sha)) ||
       !(await ancestry(deps, bootstrap.headSha, run.head_sha))
     )
-      continue
+      return null
     const deploy = await successfulJobs(run, deps)
-    if (!deploy) continue
+    return deploy ? { run, deploy } : null
+  })
+  for (const outcome of candidates) {
+    if (!outcome.ok) throw outcome.error
+    const candidate = outcome.value
+    if (!candidate) continue
+    const { run, deploy } = candidate
     const time = Date.parse(deploy.completed_at)
     if (time === completed && run.head_sha !== best.before)
       fail('ambiguous successful wave ordering')
@@ -389,6 +451,25 @@ export function createGitHubApi(
   const repositoryUrl = `https://api.github.com/repos/${repository}`
   const base = `${repositoryUrl}/actions/`
   let requestCount = 0
+  let readStarts = Promise.resolve()
+  let lastReadStart = -Infinity
+  let rateLimitFailure
+  // At most ten GET starts/second, shared by pages, workers and retries. A rate-limit
+  // refusal cancels queued starts; immutable evidence never justifies hammering GitHub.
+  function readSlot() {
+    const granted = readStarts.then(async () => {
+      if (rateLimitFailure) throw rateLimitFailure
+      let wait = lastReadStart + 100 - performance.now()
+      while (wait > 0) {
+        await new Promise((done) => setTimeout(done, Math.ceil(wait)))
+        wait = lastReadStart + 100 - performance.now()
+      }
+      if (rateLimitFailure) throw rateLimitFailure
+      lastReadStart = performance.now()
+    })
+    readStarts = granted.catch(() => {})
+    return granted
+  }
   function diagnostic(response, context) {
     const number = (name) => {
       const value = response.headers.get(name)
@@ -411,6 +492,7 @@ export function createGitHubApi(
     // URL on transient provider errors; evidence, pagination and auth still fail closed.
     const delays = [250, 1000]
     for (let attempt = 0; attempt < 3; attempt++) {
+      await readSlot()
       requestCount++
       let response
       try {
@@ -423,8 +505,18 @@ export function createGitHubApi(
           redirect: 'error',
           signal: AbortSignal.timeout(15_000),
         })
-      } catch {
-        fail('GitHub request unavailable', 'github-unavailable', { ...context, requestCount })
+      } catch (cause) {
+        const transport = transportKind(cause)
+        if (transport && attempt < 2) {
+          await sleep(delays[attempt])
+          continue
+        }
+        fail('GitHub request unavailable', 'github-unavailable', {
+          ...context,
+          requestCount,
+          readAttempt: attempt + 1,
+          transport: transport ?? 'other',
+        })
       }
       if ([500, 502, 503, 504].includes(response.status) && attempt < 2) {
         try {
@@ -439,12 +531,30 @@ export function createGitHubApi(
         await sleep(delays[attempt])
         continue
       }
-      if (!response.ok)
-        fail(`GitHub request HTTP ${response.status}`, 'github-http', diagnostic(response, context))
+      if (!response.ok) {
+        const error = new StagingBaselineError(
+          `GitHub request HTTP ${response.status}`,
+          'github-http',
+          diagnostic(response, context),
+        )
+        if ([401, 403, 429].includes(response.status)) rateLimitFailure = error
+        throw error
+      }
       let data
       try {
         data = await response.json()
-      } catch {
+      } catch (cause) {
+        const transport = cause instanceof SyntaxError ? null : transportKind(cause)
+        if (transport && attempt < 2) {
+          await sleep(delays[attempt])
+          continue
+        }
+        if (transport)
+          fail('GitHub response interrupted', 'github-unavailable', {
+            ...diagnostic(response, context),
+            readAttempt: attempt + 1,
+            transport,
+          })
         fail('GitHub response is not JSON', 'github-json', diagnostic(response, context))
       }
       return { data, response }
@@ -554,6 +664,23 @@ function gitRead(args) {
   return child.stdout
 }
 
+const executeFile = promisify(execFile)
+export async function readGitAncestry(older, newer, cwd = process.cwd()) {
+  if (!SHA.test(older) || !SHA.test(newer)) fail('Git ancestry read failed')
+  try {
+    // These reads overlap HTTP; a synchronous child would prevent socket/timer progress.
+    await executeFile('git', ['merge-base', '--is-ancestor', older, newer], {
+      cwd,
+      timeout: 15_000,
+      windowsHide: true,
+    })
+    return true
+  } catch (cause) {
+    if (cause?.code === 1 && cause.signal === null && !cause.killed) return false
+    fail('Git ancestry read failed')
+  }
+}
+
 export async function runCli(env = process.env) {
   const event = JSON.parse(readFileSync(env.GITHUB_EVENT_PATH, 'utf8'))
   const context = {
@@ -592,14 +719,7 @@ export async function runCli(env = process.env) {
     const api = createGitHubApi(env.GITHUB_REPOSITORY, env.GH_TOKEN ?? env.GITHUB_TOKEN)
     dependencies = {
       ...api,
-      isAncestor: (older, newer) => {
-        const child = spawnSync('git', ['merge-base', '--is-ancestor', older, newer], {
-          timeout: 15_000,
-          windowsHide: true,
-        })
-        if (child.error || ![0, 1].includes(child.status)) fail('Git ancestry read failed')
-        return child.status === 0
-      },
+      isAncestor: readGitAncestry,
     }
   }
   const result = await resolveBefore(context, dependencies)

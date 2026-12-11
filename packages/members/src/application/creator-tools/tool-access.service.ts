@@ -114,13 +114,12 @@ export class ToolAccessService {
     return STAFF_TOOLS
   }
 
-  /** Quem está na sessão: a equipe (tudo), o adulto (Realizador) ou a criança na faixa já lida. */
+  /** A sessão de estudo respeita Realizador ou a faixa do perfil, inclusive na equipe. */
   forSession(
     identity: LearningStorageIdentity,
     reading: LearnerBandReading,
-    staff: boolean,
+    _staff: boolean,
   ): Promise<LearnerToolsView> {
-    if (staff) return Promise.resolve(this.ofStaff())
     return identity.kind === 'adult_account'
       ? this.ofAdult(identity.accountId)
       : this.ofProfileInBand(identity.profileId, reading)

@@ -51,17 +51,25 @@ test('respeita produto, ferramentas da faixa, paleta e indisponibilidade da comu
   expect(await (await requisitar('pinta')).json()).toEqual({
     situacao: 'disponivel',
     viewerId: 'adulto',
+    creatorBand: 'realizador',
     studioAvailable: false,
   })
-  expect(await (await requisitar('molda')).json()).toEqual({ situacao: 'bloqueada' })
+  expect(await (await requisitar('molda')).json()).toEqual({
+    situacao: 'bloqueada',
+    creatorBand: 'realizador',
+  })
   state.tools.capabilities.push('molda', 'molda-intermediate', 'molda-professional')
   expect(await (await requisitar('molda')).json()).toEqual({
     situacao: 'disponivel',
     viewerId: 'adulto',
     toolAccess: null,
+    creatorBand: 'realizador',
     studioAvailable: false,
   })
-  expect(await (await requisitar('estudio')).json()).toEqual({ situacao: 'bloqueada' })
+  expect(await (await requisitar('estudio')).json()).toEqual({
+    situacao: 'bloqueada',
+    creatorBand: 'realizador',
+  })
   state.studioAvailable = true
   expect(await (await requisitar('estudio')).json()).toMatchObject({
     situacao: 'disponivel',

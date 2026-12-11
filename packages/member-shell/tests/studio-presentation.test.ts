@@ -58,18 +58,19 @@ describe('Estúdio L0: oferta, direitos e projetos são camadas separadas', () =
     )
   })
 
-  test('ampliar as opções não escolhe o motor avançado; a escolha explícita muda só os destaques', () => {
+  test('a faixa adapta a entrada automaticamente, ignorando escolhas antigas de apresentação', () => {
     const tier = tierFor('inventor', ['game-2d', 'game-3d', 'game-2d-advanced', 'game-3d-advanced'])
     const expanded = studioPresentationForTier(tier, {
       presetRef: { id: 'studio-inventor-entry', version: 1 },
       detail: 'expanded',
     })!
-    expect(expanded.initialIds).toEqual(['game-2d', 'game-3d'])
-    expect(expanded.visibleIds).toHaveLength(4)
+    expect(expanded.initialIds).toEqual(['game-2d'])
+    expect(expanded.visibleIds).toEqual(['game-2d'])
     const promoted = studioPresentationForTier(tier, advanced)!
-    expect(promoted.initialIds).toEqual(['game-2d-advanced', 'game-3d-advanced'])
-    expect(promoted.moreIds).toEqual(['game-2d', 'game-3d'])
+    expect(promoted.initialIds).toEqual(['game-2d'])
     expect(promoted.authorizedIds).toEqual(expanded.authorizedIds)
+    expect(promoted.moreIds).toContain('game-2d-advanced')
+    expect(advanced.presetRef.version).toBe(1)
   })
 
   test('sugestão de aprofundar sem conquista mantém a entrada disponível', () => {
@@ -77,21 +78,19 @@ describe('Estúdio L0: oferta, direitos e projetos são camadas separadas', () =
     expect(studioPresentationForTier(tier, advanced)?.initialIds).toEqual(['game-2d'])
   })
 
-  test('referência antiga fica fixada e versão desconhecida cai na sugestão sem ser regravada', () => {
+  test('trocar a faixa troca a apresentação sem regravar uma preferência antiga', () => {
     const tier = tierFor('inventor', ['cena-viva', 'game-2d', 'game-3d'])
     const previous: CreatorToolPreference = {
       presetRef: { id: 'studio-faisca-entry', version: 1 },
-      detail: 'initial',
+      detail: 'expanded',
+      supports: { largeControls: true },
     }
-    expect(studioPresentationForTier(tier, previous)?.initialIds).toEqual(['cena-viva'])
-    const future: CreatorToolPreference = {
-      ...previous,
-      presetRef: { ...previous.presetRef, version: 99 },
-    }
-    const fallback = studioPresentationForTier(tier, future)!
-    expect(fallback.usedFallback).toBe(true)
-    expect(fallback.initialIds).toEqual(['game-2d', 'game-3d'])
-    expect(future.presetRef.version).toBe(99)
+    const before = JSON.stringify(previous)
+    const result = studioPresentationForTier(tier, previous)!
+    expect(result.initialIds).toEqual(['game-2d'])
+    expect(result.supports.largeControls).toBe(true)
+    expect(result.detail).toBe('initial')
+    expect(JSON.stringify(previous)).toBe(before)
   })
 
   test('equipe e hosts legados conservam a apresentação anterior sem bypass de capacidades', () => {

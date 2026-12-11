@@ -22,9 +22,15 @@ export class PrepareCurrentCohortService {
     private readonly authority: RankingCohortFactsAuthority,
     private readonly clock: () => Date,
   ) {}
-  async prepare(viewer: CurrentLearningActorContext, input: CohortScope) {
+  async prepare(
+    viewer: CurrentLearningActorContext,
+    input: CohortScope,
+    budget?: { validUntil?: string; signal?: AbortSignal },
+  ) {
     const window = CurrentCohortWindow.begin(viewer, this.clock, randomUUID()),
       scope = CohortScopeSchema.parse(input)
+    if (budget?.validUntil) window.narrow(budget.validUntil)
+    if (budget?.signal) window.restrictSignal(budget.signal)
     if (scope.audience !== (viewer.identity.kind === 'learner_profile' ? 'kids' : 'adult'))
       return window.fail()
     const capture = await this.store.capture(scope, window)

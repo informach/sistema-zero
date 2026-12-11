@@ -268,7 +268,12 @@ function Cell({
         className={cn(CHIP, cell.track.status === 'published' ? CHIP_LIVE : CHIP_DRAFT)}
       >
         <span>{first}</span>
-        <span>{second}</span>
+        <span>
+          {cell.band === 'realizador'
+            ? `${cell.track.audience === 'kids' ? 'Kids' : 'Família'} · `
+            : ''}
+          {second}
+        </span>
       </Link>
       {cell.others.map((other) => (
         <Link
@@ -278,6 +283,7 @@ function Cell({
           title={other.name}
         >
           mais: {other.name}
+          {cell.band === 'realizador' ? ` · ${other.audience === 'kids' ? 'Kids' : 'Família'}` : ''}
         </Link>
       ))}
     </div>
@@ -339,7 +345,7 @@ function PlaceDialog({
         <div className="space-y-3 text-sm">
           <p>
             {item.kind === 'activity' && item.ageBand === 'realizador'
-              ? 'As atividades da biblioteca são jogadas no Kids: não entram nas trilhas dos adultos.'
+              ? 'Crie uma trilha Kids na faixa Realizador para receber esta atividade.'
               : `Ainda não há trilha na faixa ${bandLabel}.`}
           </p>
           {item.ageBand && !(item.kind === 'activity' && item.ageBand === 'realizador') ? (

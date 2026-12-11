@@ -23,11 +23,14 @@ import type { AccessDecisionService } from '../access-rights/access-decision.ser
 import type { LearnerLegacyRecordedAccessService } from './learner-legacy-recorded-access.service'
 import type { LearningOwnIdentityService } from './learning-own-identity.service'
 import type { LearningStorageProvider } from './learning-storage-provider'
+import { isStaffLearningPreviewActor } from './staff-learning-preview'
 
 export interface LearningExecutionActor {
   userId: string
   accountId: string
   privileged: boolean
+  /** Explicit management BFF intent, never inferred from a family account role. */
+  contentPreview?: true
   regularSessionId?: string
   sessionExpiresAt?: string
   /** Jornada única (J4c): a sessão atestada; sem ela, a régua de antes (público do curso). */
@@ -87,7 +90,9 @@ export class LearningLessonAuthorization {
     const own = await this.deps.own.resolve({ actor, storage: provider }),
       context = own.context,
       window = captureLearningStorageWindow(context, this.deps.clock)
-    actor.privileged = own.role !== null && isTeamRole(own.role)
+    const commercialExempt = own.role !== null && isTeamRole(own.role)
+    actor.privileged =
+      commercialExempt && isStaffLearningPreviewActor({ ...actor, privileged: true })
     own.assertCurrent()
     const subjectId =
       context.kind === 'adult_account' ? context.accountId : context.scope.identity.profileId
@@ -112,23 +117,25 @@ export class LearningLessonAuthorization {
           course.origin !== 'shared_journey'
         )
           throw new AccessDeniedError()
-        const { entitlement, course: currentCourse } = await this.deps.legacy.requireById(
-          context.accountId,
-          course.id,
-          actor.privileged,
-          subjectId,
-          { lessonId },
-          actor.session,
-        )
-        if (currentCourse.id !== course.id || currentCourse.version !== course.version)
-          throw new LearningIdentityUnavailableError()
-        const source = entitlement.toSnapshot()
-        grantDeadline = source.expiresAt?.getTime() ?? Infinity
-        commerceAccessSource = {
-          entitlementId: source.id,
-          sourceKind: source.sourceKind,
-          sourceId: source.sourceId,
-          subscriptionId: source.subscriptionId,
+        if (!commercialExempt) {
+          const { entitlement, course: currentCourse } = await this.deps.legacy.requireById(
+            context.accountId,
+            course.id,
+            actor.privileged,
+            subjectId,
+            { lessonId },
+            actor.session,
+          )
+          if (currentCourse.id !== course.id || currentCourse.version !== course.version)
+            throw new LearningIdentityUnavailableError()
+          const source = entitlement.toSnapshot()
+          grantDeadline = source.expiresAt?.getTime() ?? Infinity
+          commerceAccessSource = {
+            entitlementId: source.id,
+            sourceKind: source.sourceKind,
+            sourceId: source.sourceId,
+            subscriptionId: source.subscriptionId,
+          }
         }
       } else {
         const sid = IdentityUuidSchema.safeParse(actor.regularSessionId)

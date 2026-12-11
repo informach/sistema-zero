@@ -16,6 +16,7 @@ import { DrizzleKidsJourneyRepository } from '../../../members/src/infrastructur
 import {
   certificatesIssued,
   courses,
+  entitlements,
   learningLessonSubjects,
   lessonBlocks,
   lessonCompletions,
@@ -606,7 +607,7 @@ describe.skipIf(!configured)('P1-02 E6/E7: curso e conquista pela identidade atu
         .status,
     ).toBe(410)
   }, 60_000)
-  test('coleção da equipe usa papel factual e entrega só metadados, sem fatos de aluno ou matrícula virtual', async () => {
+  test('equipe estuda no Família com fatos reais; só o Admin pede prévia editorial, sem matrícula virtual', async () => {
     if (!stack) throw Error('Stack real ausente.')
     const s = stack,
       staff = await s.superadmin('staff'),
@@ -614,22 +615,56 @@ describe.skipIf(!configured)('P1-02 E6/E7: curso e conquista pela identidade atu
         'x-auth-user-id': staff.userId,
         'x-auth-user-role': 'staff',
         'x-auth-user-status': 'active',
+        'x-consumer-id': 'admin-bff',
         'x-auth-regular-session-id': staff.sessionId,
         [SESSION_EXPIRATION_HEADER]: new Date(Date.now() + 3600000).toISOString(),
       },
       db = drizzle(s.membersSql, { schema: membersSchema }),
       at = new Date(),
-      courseId = randomUUID()
-    await db.insert(courses).values({
-      id: courseId,
-      slug: `preview-${courseId}`,
-      title: 'Metadados publicados',
-      audience: 'kids',
-      status: 'published',
-      createdAt: at,
-      updatedAt: at,
+      courseId = randomUUID(),
+      adultCourseId = randomUUID()
+    await db.insert(courses).values([
+      {
+        id: courseId,
+        slug: `preview-${courseId}`,
+        title: 'Metadados publicados',
+        audience: 'kids',
+        status: 'published',
+        createdAt: at,
+        updatedAt: at,
+      },
+      {
+        id: adultCourseId,
+        slug: `estudo-${adultCourseId}`,
+        title: 'Estudo real do adulto',
+        audience: 'adult',
+        status: 'published',
+        createdAt: at,
+        updatedAt: at,
+      },
+    ])
+    const study = await s.membersRequest('/members/courses?audience=adult', { headers }),
+      studyBody = z
+        .object({
+          viewMode: z.literal('study'),
+          courses: z.array(z.record(z.string(), z.unknown())),
+        })
+        .parse(await study.json())
+    expect(study.status).toBe(200)
+    expect(studyBody.courses.find((item) => item.courseId === adultCourseId)).toMatchObject({
+      courseId: adultCourseId,
+      milestones: { completed: false, showcased: false },
+      progress: { completedLessons: 0 },
     })
-    const response = await s.membersRequest('/members/courses?audience=kids', { headers }),
+    expect(studyBody.courses.some((item) => item.courseId === courseId)).toBe(false)
+    expect((await s.membersRequest('/members/courses?audience=kids', { headers })).status).toBe(403)
+    expect(
+      await db.select().from(entitlements).where(eq(entitlements.userId, staff.userId)),
+    ).toHaveLength(0)
+    const previewHeaders = { ...headers, 'x-consumer-id': 'admin-bff' },
+      response = await s.membersRequest('/members/courses?audience=kids', {
+        headers: previewHeaders,
+      }),
       raw: unknown = await response.json(),
       view = z
         .object({
@@ -646,7 +681,10 @@ describe.skipIf(!configured)('P1-02 E6/E7: curso e conquista pela identidade atu
       .update(users)
       .set({ role: 'customer', version: sql`${users.version}+1` })
       .where(eq(users.id, staff.userId))
-    expect((await s.membersRequest('/members/courses?audience=kids', { headers })).status).toBe(403)
+    expect(
+      (await s.membersRequest('/members/courses?audience=kids', { headers: previewHeaders }))
+        .status,
+    ).toBe(403)
   }, 30000)
   test('responsável sem família ou criança lista o curso parental comprado por sua sessão OwnParent atual', async () => {
     if (!stack) throw Error('Stack real ausente.')
