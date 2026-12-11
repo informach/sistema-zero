@@ -1,5 +1,6 @@
 import { kidsPlatformPresentation } from '@sistemazero/core/kids-platform'
 import { parentShowsStreak } from '@sistemazero/core/parent-controls'
+import { isLessonStudioProjectId } from '@sistemazero/core/studio/lesson-project-id'
 import { CourseCollectionPreview } from '@sistemazero/member-shell/components/course-collection-preview'
 import { loadLiveTodayReadonly } from '@sistemazero/member-shell/server/live-today'
 import { Suspense } from 'react'
@@ -358,7 +359,7 @@ async function ArquitetoInicio(
     'bandName' | 'gamification' | 'semana' | 'liga' | 'rankingShown' | 'retomada' | 'paraRetomar'
   >,
 ) {
-  const [gamification, league, catalog, retomada, duvidas] = await Promise.all([
+  const [gamification, league, catalog, retomada, duvidas, testes] = await Promise.all([
     getGamificationReadonly({ withRanking: true }).catch(() => null),
     getLeagueReadonly().catch(() => null),
     ageBandsReadonly().catch(() => null),
@@ -366,20 +367,36 @@ async function ArquitetoInicio(
       ? retomadaDaAula(props.model.primary.href)
       : Promise.resolve<ArqRetomada>({ aula: null, partes: [], proxima: null }),
     getPensaOpenQuestions(),
+    shell.members
+      .getFailingStudentTestRunsReadonly()
+      .then((r) => (r.status === 200 && Array.isArray(r.body) ? r.body : []))
+      .catch(() => []),
   ])
-  const paraRetomar = duvidas.length ? (
-    <ParaRetomar>
-      {duvidas.slice(0, 3).map((duvida) => (
-        <ParaRetomarItem
-          key={`${duvida.boardId}:${duvida.nodeId}`}
-          href={`/pensa?quadro=${encodeURIComponent(duvida.boardId)}`}
-          tipo="duvida"
-          titulo={duvida.text.length > 90 ? `${duvida.text.slice(0, 89)}…` : duvida.text}
-          detalhe={`Dúvida aberta · ${duvida.boardTitle} · Pensa`}
-        />
-      ))}
-    </ParaRetomar>
-  ) : null
+  // Os testes que falharam no Estúdio livre (os da aula abrem pela própria aula).
+  const falharam = testes.filter((run) => !isLessonStudioProjectId(run.projectId)).slice(0, 2)
+  const paraRetomar =
+    duvidas.length || falharam.length ? (
+      <ParaRetomar>
+        {falharam.map((run) => (
+          <ParaRetomarItem
+            key={`teste:${run.projectId}`}
+            href={`/estudio?projeto=${encodeURIComponent(run.projectId)}`}
+            tipo="teste"
+            titulo={`Caso "${run.firstFailed ?? 'um teste'}" falhou`}
+            detalhe={`${run.projectName} · Estúdio · ${run.passed} de ${run.total} passaram`}
+          />
+        ))}
+        {duvidas.slice(0, 3 - falharam.length).map((duvida) => (
+          <ParaRetomarItem
+            key={`${duvida.boardId}:${duvida.nodeId}`}
+            href={`/pensa?quadro=${encodeURIComponent(duvida.boardId)}`}
+            tipo="duvida"
+            titulo={duvida.text.length > 90 ? `${duvida.text.slice(0, 89)}…` : duvida.text}
+            detalhe={`Dúvida aberta · ${duvida.boardTitle} · Pensa`}
+          />
+        ))}
+      </ParaRetomar>
+    ) : null
   const g = gamification?.status === 200 ? (gamification.body ?? null) : null
   const liga = league?.status === 200 ? (league.body ?? null) : null
   const semana: ArqSemana | null = g

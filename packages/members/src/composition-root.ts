@@ -323,6 +323,7 @@ import { DrizzleSchoolWallSourceReader } from './infrastructure/persistence/driz
 import { withSessionAdvisoryLock } from './infrastructure/persistence/drizzle/session-advisory-lock'
 import { DrizzleShowcasePublicationRepository } from './infrastructure/persistence/drizzle/showcase-publication-delivery.repository'
 import { DrizzleSkillsCoverageRepository } from './infrastructure/persistence/drizzle/skills-coverage.repository'
+import { DrizzleStudentTestRunsRepository } from './infrastructure/persistence/drizzle/student-test-runs.repository'
 import { DrizzleStudioAiAccountRepository } from './infrastructure/persistence/drizzle/studio-ai-account.repository'
 import { DrizzleStudioAiUsageRepository } from './infrastructure/persistence/drizzle/studio-ai-usage.repository'
 import { DrizzleStudioBuilderRepository } from './infrastructure/persistence/drizzle/studio-builder.repository'
@@ -2590,6 +2591,11 @@ export async function createApplication(env: Env): Promise<Application> {
       help,
       internalToken: env.INTERNAL_API_TOKEN,
       requireAdminEnabled: env.REQUIRE_ADMIN,
+    },
+    studentTestRuns: {
+      runs: new DrizzleStudentTestRunsRepository(db),
+      clock,
+      internalToken: env.INTERNAL_API_TOKEN,
     },
     live: {
       live: liveService,

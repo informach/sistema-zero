@@ -25,6 +25,7 @@ import {
   assertPensaJavaScriptProject,
   PensaProjectLanguageRefused,
 } from '../../lib/pensa-studio-link'
+import { reportStudentTestRun } from '../../lib/student-test-run-report'
 import { reportStudioError } from '../../lib/studio-error'
 import { StudioRuntimeNotice } from '../studio/studio-runtime-notice'
 import { useFocusMode } from './focus-mode'
@@ -294,6 +295,10 @@ export function StudioFullEditor({
           <mod.StudioEditor
             pedagogicalPresentation={pedagogicalPresentation}
             presentationControls={presentationControls}
+            // O resumo dos casos de teste (Arquiteto: "Para retomar" no Início).
+            {...(pedagogicalPresentation?.band === 'arquiteto'
+              ? { onStudentTestsRun: reportStudentTestRun }
+              : {})}
             ref={editorRef}
             initialProject={state.project}
             persistence={adapter}

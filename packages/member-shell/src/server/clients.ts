@@ -903,6 +903,30 @@ export function createMembersClient(
     getLeagueReadonly(): Promise<GatewayResponse<LeagueMeView>> {
       return leagueReadonlyCached()
     },
+    /** O resumo da última rodada dos casos de teste de um projeto (Arquiteto). */
+    saveStudentTestRun(
+      body: import('@sistemazero/core/studio/student-test-runs').StudentTestRunInput,
+    ): Promise<GatewayResponse<{ saved: boolean }>> {
+      return gw.gatewayFetch('/members/studio/student-test-runs', { method: 'PUT', body })
+    },
+    /** O último resultado dos testes de um projeto (o resumo no envio). */
+    getStudentTestRun(projectId: string): Promise<
+      GatewayResponse<{
+        run: import('@sistemazero/core/studio/student-test-runs').StudentTestRunView | null
+      }>
+    > {
+      return gw.gatewayFetch(
+        `/members/studio/student-test-runs/projects/${encodeURIComponent(projectId)}`,
+      )
+    },
+    /** Os projetos com teste falhando nos últimos dias ("Para retomar"), sem refresh. */
+    getFailingStudentTestRunsReadonly(): Promise<
+      GatewayResponse<import('@sistemazero/core/studio/student-test-runs').StudentTestRunView[]>
+    > {
+      return gw.gatewayFetchReadonly('/members/studio/student-test-runs/failing', {
+        timeoutMs: 1500,
+      })
+    },
     /** "Nossa turma": a turma da oficina ao vivo e os colegas (Route Handler, com refresh). */
     getMyClass(): Promise<GatewayResponse<MyClassView>> {
       return gw.gatewayFetch('/members/live/my-class')

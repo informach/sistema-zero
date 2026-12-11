@@ -94,6 +94,33 @@ describe('a aba Meus testes', () => {
     }
   })
 
+  it('uma rodada sem resultado (prévia carregando) não manda resumo ao host', async () => {
+    const resumos: unknown[] = []
+    const stores = createStudioStores({
+      persistence: 'none',
+      studentTestsRun: (summary) => resumos.push(summary),
+    })
+    stores.project.setState({
+      project: { ...createEmptyProject('resumo', 'Pulo duplo'), studentTests: [comecar] },
+    })
+    const release = stores.previewDocument.register(async () => ({ unavailable: 'loading' }))
+    try {
+      render(
+        <StudioStoresContext.Provider value={stores}>
+          <StudentTestsPanel />
+        </StudioStoresContext.Provider>,
+      )
+      fireEvent.click(screen.getByRole('button', { name: /Rodar os testes/ }))
+      // A prévia ainda carregando: a rodada não chega a resultado e não vira "falhou".
+      await waitFor(() =>
+        expect(studentTestResultsFor(stores.ui).getState().running === null).toBe(true),
+      )
+      expect(resumos).toHaveLength(0)
+    } finally {
+      release()
+    }
+  })
+
   it('fechar e reabrir a aba não deixa a rodada antiga encerrar a nova', async () => {
     const stores = createStudioStores({ persistence: 'none' })
     stores.project.setState({

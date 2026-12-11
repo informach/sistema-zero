@@ -170,6 +170,10 @@ export interface StudioCommonProps {
    * a aba não aparece no Pro. Estático por instância.
    */
   studentTestsServer?: import('./student-tests-server').StudioStudentTestsServer
+  /** Ao fim de cada rodada dos casos de teste, o resumo (o host guarda). Estático por instância. */
+  onStudentTestsRun?: (
+    summary: import('./student-tests-server').StudioStudentTestsRunSummary,
+  ) => void
   /** Canonical lock preparation for authenticated local WebContainer hosts. */
   prepareProDependencies?: PrepareProDependencies
   /** Approved language catalog and providers, shared by editor and public player. */

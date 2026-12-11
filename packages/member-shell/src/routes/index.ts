@@ -4,6 +4,7 @@ import { ConversationReceiptSchema } from '@sistemazero/core/conversations'
 import { RequestBodyTooLargeError, readJsonBodyWithLimit } from '@sistemazero/core/http'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { parseParentControlsPatch } from '@sistemazero/core/parent-controls'
+import { StudentTestRunInputSchema } from '@sistemazero/core/studio/student-test-runs'
 import { isUsageTabId } from '@sistemazero/core/usage-time'
 import { captureCourseDownloadRead } from '../server/course-download-read'
 import { createFamilyLearnerList } from '../server/family-learner-list'
@@ -1234,6 +1235,29 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     },
   }
 
+  /**
+   * O resumo da rodada dos casos de teste (Arquiteto): o Estúdio grava ao fim de cada rodada; o
+   * envio da aula lê o do projeto. O members confere o formato e o dono vem da sessão.
+   */
+  const studioStudentTestRuns = {
+    PUT: async (req: Request) => {
+      const readonly = await requireWritableSession()
+      if (readonly) return readonly
+      const parsed = StudentTestRunInputSchema.safeParse(await req.json().catch(() => null))
+      if (!parsed.success)
+        return NextResponse.json({ error: { code: 'VALIDATION_ERROR' } }, { status: 400 })
+      const { status, body } = await members.saveStudentTestRun(parsed.data)
+      return NextResponse.json(body ?? { ok: status === 200 }, { status })
+    },
+    GET: async (req: Request) => {
+      const projectId = new URL(req.url).searchParams.get('projeto') ?? ''
+      if (!projectId || projectId.length > 80)
+        return NextResponse.json({ error: { code: 'VALIDATION_ERROR' } }, { status: 400 })
+      const { status, body } = await members.getStudentTestRun(projectId)
+      return NextResponse.json(body ?? { run: null }, { status })
+    },
+  }
+
   /** Salva o avatar (o members confere peças, combinações e posse — estrito). */
   const avatarEquip = {
     PUT: async (req: Request) => {
@@ -2179,6 +2203,7 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     gamificationMe,
     gamificationRanking,
     gamificationLeague,
+    studioStudentTestRuns,
     aiCredits,
     avatarGet,
     avatarBuy,
