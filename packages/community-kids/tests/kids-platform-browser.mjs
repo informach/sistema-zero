@@ -273,6 +273,20 @@ await runKidsComponentBrowser(
     await page.getByRole('link', { name: '4 recados novos da equipe', exact: true }).waitFor()
     assert.equal(await page.locator('a[href="/recados"]').filter({ hasText: '4 novos' }).count(), 1)
     assert.equal(sharedUnreadReads, 2)
+    await page.getByRole('button', { name: 'Apoios', exact: true }).click()
+    const supports = page.getByRole('dialog', { name: 'Apoios', exact: true })
+    await supports.waitFor()
+    const supportsWidth = await supports.evaluate((element) => ({
+      scroll: element.scrollWidth,
+      client: element.clientWidth,
+    }))
+    assert.ok(
+      supportsWidth.scroll <= supportsWidth.client,
+      `Apoios320: ${JSON.stringify(supportsWidth)}`,
+    )
+    await page.screenshot({ path: join(artifacts, 'faisca-apoios-320.png'), fullPage: true })
+    await page.keyboard.press('Escape')
+    await supports.waitFor({ state: 'hidden' })
     await page.goto(`${origin}/aula-player?band=faisca`)
     // O título imersivo é sr-only; a ação visível e o HTTP abaixo provam a interação.
     await page

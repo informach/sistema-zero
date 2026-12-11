@@ -32,18 +32,24 @@ await runKidsComponentBrowser(
     },
   },
   async ({ page, origin, artifacts, assertFonts }) => {
-    for (const width of [1440, 1180, 820]) {
+    for (const width of [1440, 1180, 820, 375, 320]) {
       await page.setViewportSize({ width, height: 1000 })
       for (const [nome, rota] of telas) {
         await page.goto(`${origin}${rota}`)
         await page.locator('main[data-ready]').waitFor()
         await assertFonts()
-        await page.waitForTimeout(300)
+        await page
+          .locator('main img')
+          .evaluateAll((images) => Promise.all(images.map((image) => image.decode())))
         const overflow = await page.evaluate(
           () => document.documentElement.scrollWidth > innerWidth + 1,
         )
         assert.equal(overflow, false, `${nome}/${width}: horizontal overflow`)
-        await page.screenshot({ path: join(artifacts, `${nome}-${width}.png`), fullPage: true })
+        await page.screenshot({
+          path: join(artifacts, `${nome}-${width}.png`),
+          fullPage: true,
+          animations: 'disabled',
+        })
         if (nome === 'criar' && width === 1440) {
           await page.goto(`${origin}/ajuda?band=faisca`)
           await page.getByRole('button', { name: 'Chamar um adulto' }).click()
