@@ -115,6 +115,7 @@ import {
   familyContinuityRoutes,
 } from './routes/family-continuity.routes'
 import { familyDependencyFactsRoutes } from './routes/family-dependency-facts.routes'
+import { familyDependencyChangesRoutes } from './routes/family-dependency-changes.routes'
 import { familyMembershipRoutes } from './routes/family-membership.routes'
 import { familyProfilesRoutes } from './routes/family-profiles.routes'
 import { familyShowcaseRosterRoutes } from './routes/family-showcase-roster.routes'
@@ -206,6 +207,7 @@ export interface HttpDeps {
   parentReportGames?: ParentReportGamesService
   rankingCohortFacts?: ReadRankingCohortFactsService
   familyDependencyFacts?: { read(input: unknown): Promise<FamilyDependencyFacts> }
+  familyDependencyChanges?: Parameters<typeof familyDependencyChangesRoutes>[0]['changes']
   familyContinuity?: Parameters<typeof familyContinuityRoutes>[0]['service']
   adultRemovalPreflight?: ReadAdultRemovalPreflightService
   adultRemovalRecovery?: Parameters<typeof adultRemovalAdminRoutes>[0]['recovery']
@@ -620,6 +622,13 @@ export function createServer(deps: HttpDeps) {
     app.use(
       familyDependencyFactsRoutes({
         reader: deps.familyDependencyFacts,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  if (deps.familyDependencyChanges)
+    app.use(
+      familyDependencyChangesRoutes({
+        changes: deps.familyDependencyChanges,
         internalToken: deps.env.AUTH_INTERNAL_TOKEN,
       }),
     )

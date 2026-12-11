@@ -46,6 +46,7 @@ jobs:
         run: >-
           bun --no-env-file test tests/db/family-identity.test.ts
           tests/db/guardian-subject-context.test.ts tests/db/parent-report-delivery.test.ts
+          tests/db/family-dependency-changes.test.ts
           tests/db/guardianship-policy.test.ts tests/db/family-continuity.test.ts
           tests/db/guardian-session-carriers.test.ts tests/db/family-membership.test.ts
           tests/db/learner-removal-authority.test.ts tests/db/learner-removal-consensus.test.ts
@@ -68,6 +69,7 @@ jobs:
           packages/core/tests/guardian-review.test.ts
           packages/core/tests/guardian-governance.test.ts
           packages/core/tests/guardian-action-consent.test.ts
+          packages/core/tests/family-dependency-changes.test.ts
           packages/core/tests/account-session-authentication.test.ts
           packages/core/tests/profile-merge.test.ts packages/core/tests/profile-merge-staff-revert.test.ts
           packages/auth/tests/unit/profile-merge.service.test.ts

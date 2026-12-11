@@ -3243,7 +3243,29 @@ export const profileAdultDelegations = auth.table(
   ],
 )
 
+/** Coalescing outbox for DOB scheduling; hints survive profile deletion and confer no access. */
+export const familyDependencyChanges = auth.table(
+  'family_dependency_changes',
+  {
+    profileId: uuid('profile_id').primaryKey(),
+    profileAgeVersion: integer('profile_age_version').notNull(),
+    changedAt: timestamp('changed_at', { withTimezone: true }).notNull(),
+    claimId: uuid('claim_id'),
+    leaseUntil: timestamp('lease_until', { withTimezone: true }),
+  },
+  (t) => [
+    check('family_dependency_changes_age_version_ck', sql`${t.profileAgeVersion} > 0`),
+    check('family_dependency_changes_changed_at_ck', sql`isfinite(${t.changedAt})`),
+    check(
+      'family_dependency_changes_lease_ck',
+      sql`(${t.claimId} is null and ${t.leaseUntil} is null) or (${t.claimId} is not null and ${t.leaseUntil} is not null and isfinite(${t.leaseUntil}))`,
+    ),
+    index('family_dependency_changes_pending_idx').on(t.leaseUntil, t.changedAt, t.profileId),
+  ],
+)
+
 export const schema = {
+  familyDependencyChanges,
   profileContinuityInvitations,
   profileAdultOwners,
   profileAdultDelegations,

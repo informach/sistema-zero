@@ -505,6 +505,13 @@
       "when": 1797023218254,
       "tag": "0071_profile_merge_staff_cases",
       "breakpoints": true
+    },
+    {
+      "idx": 72,
+      "version": "7",
+      "when": 1797031931602,
+      "tag": "0072_family_dependency_changes",
+      "breakpoints": true
     }
   ]
 }

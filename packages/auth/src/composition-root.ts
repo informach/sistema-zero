@@ -153,6 +153,7 @@ import { DrizzleFamilyAuthorityRepository } from './infrastructure/persistence/d
 import { DrizzleFamilyCommerceAuthorityRepository } from './infrastructure/persistence/drizzle/family-commerce-authority.repository'
 import { DrizzleFamilyContinuityRepository } from './infrastructure/persistence/drizzle/family-continuity.repository'
 import { DrizzleFamilyDependencyFactsRepository } from './infrastructure/persistence/drizzle/family-dependency-facts.repository'
+import { DrizzleFamilyDependencyChangesRepository } from './infrastructure/persistence/drizzle/family-dependency-changes.repository'
 import { DrizzleFamilyDirectoryReader } from './infrastructure/persistence/drizzle/family-directory.repository'
 import { DrizzleFamilyMembershipRepository } from './infrastructure/persistence/drizzle/family-membership.repository'
 import { DrizzleFamilyProfileCreationRepository } from './infrastructure/persistence/drizzle/family-profile-creation.repository'
@@ -908,6 +909,7 @@ export async function createApplication(env: Env): Promise<Application> {
       new DrizzleRankingCohortFactsRepository(db, () => new Date()),
     ),
     familyDependencyFacts: new DrizzleFamilyDependencyFactsRepository(db, () => new Date()),
+    familyDependencyChanges: new DrizzleFamilyDependencyChangesRepository(db, () => new Date()),
     familyContinuity: new FamilyContinuityService(
       new DrizzleFamilyContinuityRepository(db, () => new Date(), {
         maxAttempts: env.OTP_MAX_ATTEMPTS,

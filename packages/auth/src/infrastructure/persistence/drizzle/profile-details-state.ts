@@ -8,6 +8,7 @@ import { ProfileDetailsVersionConflictError } from '../../../domain/profile/prof
 import type { ProfileDetailsDecision } from '../../../domain/profile/profile-details'
 import { applyProfileDetails } from '../../../domain/profile/profile-details'
 import type { Database } from './db'
+import { queueFamilyDependencyChange } from './family-dependency-changes'
 import { profiles, profileVoiceInputEvents } from './schema'
 
 type Row = typeof profiles.$inferSelect
@@ -91,6 +92,8 @@ export async function persistProfileDetails(
     patch.voiceInputEnabledAt = state.voiceInputEnabledAt
   }
   const [saved] = await tx.update(profiles).set(patch).where(eq(profiles.id, row.id)).returning()
+  if (saved && saved.ageVersion !== row.ageVersion)
+    await queueFamilyDependencyChange(tx, saved, state.updatedAt)
   if (consent) await tx.insert(profileVoiceInputEvents).values(voiceInputEventRow(state, consent))
 
   return saved ?? null
