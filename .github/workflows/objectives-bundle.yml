@@ -59,7 +59,7 @@ jobs:
             echo 'A fonte anterior deveria expor o verificador no carregamento inicial.'
             exit 1
           fi
-          if ! rg -q 'Objective evaluator is reachable before testing:' "$RUNNER_TEMP/objectives-boundary-negative.log"; then
+          if ! grep -Fq 'Objective evaluator is reachable before testing:' "$RUNNER_TEMP/objectives-boundary-negative.log"; then
             cat "$RUNNER_TEMP/objectives-boundary-negative.log"
             exit 1
           fi
