@@ -19,6 +19,8 @@ import {
 import { sha256Hex } from '@sistemazero/core/security'
 import { and, eq, gt, inArray, isNull, lt, lte, ne, sql } from 'drizzle-orm'
 import type { z } from 'zod'
+import { FamilyDependencyUnavailableError } from '../../../domain/access-rights/family-dependency.errors'
+import type { PreparedFamilyDependency } from '../../../domain/access-rights/prepared-family-dependency'
 import { stableAccessId } from '../../../domain/access-rights/stable-id'
 import {
   type AcceptedEarlyExit,
@@ -46,9 +48,11 @@ import {
   replay,
   sourceKey,
 } from './access-source-ledger'
+import { accessSqlBudget } from './access-sql-budget'
 import { lockPublishableActivityLibraries } from './activity-library.repository'
 import type { Database } from './db'
-import { allocateProfileInSource } from './profile-allocation-state'
+import { requiresFamilyDependencyOn } from './family-dependency-source.reader'
+import { activeProfileAllocationAt, allocateProfileInSource } from './profile-allocation-state'
 import {
   accessGrantSources,
   accessGrants,
@@ -112,18 +116,21 @@ async function recordPurchaseSourcePeriod(
 async function readRenewedFamilyBase(
   tx: AccessSourceTransaction,
   command: ComponentFulfillmentCommand,
+  beforeSql: () => Promise<void> = async () => {},
 ): Promise<RenewedFamilyBase | undefined> {
   const acquisition = command.component.acquisition
   if (acquisition.kind !== 'renew_license' || command.beneficiary.kind !== 'family')
     return undefined
   const baseId = acquisition.targetLicenseId
-  await lockSource(tx, { kind: 'purchase', id: baseId })
+  await lockSource(tx, { kind: 'purchase', id: baseId }, beforeSql)
+  await beforeSql()
   const [source] = await tx
     .select()
     .from(accessGrantSources)
     .where(and(eq(accessGrantSources.kind, 'purchase'), eq(accessGrantSources.id, baseId)))
   if (!source) return { source: null, endsWhereRenewalStarts: false, otherSuccessors: 0 }
   const startsAt = new Date(acquisition.acquiredStartsAt)
+  await beforeSql()
   const [ending] = await tx
     .select({ sourceId: purchaseSourcePeriods.sourceId })
     .from(purchaseSourcePeriods)
@@ -136,6 +143,7 @@ async function readRenewedFamilyBase(
       ),
     )
     .limit(1)
+  await beforeSql()
   const [successors] = await tx
     .select({ total: sql<number>`count(*)::int` })
     .from(purchaseSourcePeriods)
@@ -178,6 +186,7 @@ async function readRenewedFamilyBase(
 async function readExistingFamilyBase(
   tx: AccessSourceTransaction,
   command: ComponentFulfillmentCommand,
+  beforeSql: () => Promise<void> = async () => {},
 ): Promise<ExistingFamilyBase | undefined> {
   const delivery = command.component.delivery
   if (
@@ -186,7 +195,8 @@ async function readExistingFamilyBase(
   )
     return undefined
   const baseId = delivery.parent.licenseId
-  await lockSource(tx, { kind: 'purchase', id: baseId })
+  await lockSource(tx, { kind: 'purchase', id: baseId }, beforeSql)
+  await beforeSql()
   const [source] = await tx
     .select()
     .from(accessGrantSources)
@@ -198,6 +208,7 @@ async function readExistingFamilyBase(
     lte(purchaseSourcePeriods.periodStartsAt, startsAt),
     gt(purchaseSourcePeriods.periodEndsAt, startsAt),
   )
+  await beforeSql()
   const periods = await tx
     .select()
     .from(purchaseSourcePeriods)
@@ -210,6 +221,7 @@ async function readExistingFamilyBase(
     )
     .limit(2)
   const [period] = periods
+  await beforeSql()
   const grants = await tx
     .select()
     .from(accessGrants)
@@ -224,6 +236,7 @@ async function readExistingFamilyBase(
     .limit(1_001)
   if (grants.length > 1_000)
     throw new EntitlementConflictError('Cobertura da base excede o limite; revisão necessária.')
+  await beforeSql()
   const [extras] = await tx
     .select({
       total: sql<number>`coalesce(sum(${purchaseSourcePeriods.additionalProfiles}), 0)::int`,
@@ -467,30 +480,41 @@ async function recordReceipt(
 export class DrizzlePurchaseFulfillmentRepository implements PurchaseFulfillment {
   constructor(private readonly db: Database) {}
 
-  async fulfill(input: ComponentFulfillmentCommand, now: Date) {
+  async fulfill(
+    input: ComponentFulfillmentCommand,
+    now: Date,
+    dependency?: PreparedFamilyDependency,
+  ) {
     const command = ComponentFulfillmentCommandSchema.parse(input)
     validClock(now)
     const hash = sha256Hex(JSON.stringify({ kind: 'purchase-fulfillment-v2', command }))
     const sourceOperationId = stableAccessId('purchase-source-operation', command.operationId)
     return this.db.transaction(async (tx) => {
-      await lockAccessOperations(tx, [command.operationId, sourceOperationId])
+      const budget = accessSqlBudget(tx, dependency)
+      await lockAccessOperations(tx, [command.operationId, sourceOperationId], budget)
+      await budget()
       const prior = await commercialReplay(
         tx,
         command.operationId,
         hash,
         ComponentFulfillmentReceiptSchema,
       )
-      if (prior) return prior
-      const renewal = renewalReview(command, await readRenewedFamilyBase(tx, command))
+      if (prior) {
+        dependency?.assertCurrent()
+        return prior
+      }
+      const renewal = renewalReview(command, await readRenewedFamilyBase(tx, command, budget))
       if (renewal) return renewal
-      const plan = purchaseDeliveryPlan(command, await readExistingFamilyBase(tx, command))
+      const plan = purchaseDeliveryPlan(command, await readExistingFamilyBase(tx, command, budget))
       if (plan.status !== 'ready') return plan
-      await lockSource(tx, plan.source)
+      await lockSource(tx, plan.source, budget)
+      await budget()
       const [current] = await tx.select().from(accessGrantSources).where(sourceKey(plan.source))
       if ((current?.version ?? 0) !== command.generation - 1)
         throw new EntitlementConflictError(
           'A fonte foi alterada; atualize a revisão antes de tentar novamente.',
         )
+      await budget()
       const acquired = current
         ? await tx
             .select()
@@ -530,6 +554,7 @@ export class DrizzlePurchaseFulfillmentRepository implements PurchaseFulfillment
       const libraryIds = grants.flatMap((grant) =>
         grant.resource.kind === 'activity_library' ? [grant.resource.libraryId] : [],
       )
+      await budget()
       const publishable = await lockPublishableActivityLibraries(tx, libraryIds)
       if (libraryIds.some((id) => !publishable.has(id.toLowerCase())))
         throw new EntitlementConflictError(
@@ -547,9 +572,13 @@ export class DrizzlePurchaseFulfillmentRepository implements PurchaseFulfillment
           grants,
         },
         now,
+        budget,
       )
       const term = purchaseSourceTerm(command, plan.source.id)
-      if (term) await recordPurchaseSourcePeriod(tx, term, command.operationId, now)
+      if (term) {
+        await budget()
+        await recordPurchaseSourcePeriod(tx, term, command.operationId, now)
+      }
       const allocationIds: string[] = []
       if (command.generation === 1)
         for (const profileId of [...plan.preselected].sort()) {
@@ -559,6 +588,7 @@ export class DrizzlePurchaseFulfillmentRepository implements PurchaseFulfillment
             command.operationId,
             profileId,
           )
+          await budget()
           await allocateProfileInSource(
             tx,
             {
@@ -567,7 +597,9 @@ export class DrizzlePurchaseFulfillmentRepository implements PurchaseFulfillment
               source: plan.source,
               profileId,
             },
-            now,
+            dependency?.assertCurrent() ?? now,
+            undefined,
+            dependency,
           )
           allocationIds.push(allocationId)
         }
@@ -578,7 +610,16 @@ export class DrizzlePurchaseFulfillmentRepository implements PurchaseFulfillment
         grantIds: grants.map((grant) => grant.id),
         allocationIds,
       })
-      await recordReceipt(tx, command.operationId, hash, plan.source.version, receipt, now)
+      await recordReceipt(
+        tx,
+        command.operationId,
+        hash,
+        plan.source.version,
+        receipt,
+        dependency?.assertCurrent() ?? now,
+        budget,
+      )
+      dependency?.assertCurrent()
       return receipt
     })
   }
@@ -802,7 +843,8 @@ export class DrizzlePurchaseFulfillmentRepository implements PurchaseFulfillment
   async selectProfiles(
     input: ProfileSelectionCommand,
     now: Date,
-    authorization?: { assertCurrent(): void; currentTime(): Date },
+    authorization?: { assertCurrent(): void; currentTime(): Date; remainingMs?(): number },
+    dependency?: PreparedFamilyDependency,
   ) {
     const command = ProfileSelectionCommandSchema.parse(input)
     validClock(now)
@@ -812,7 +854,18 @@ export class DrizzlePurchaseFulfillmentRepository implements PurchaseFulfillment
       id: purchaseSourceId(command.orderId, command.componentId),
     }
     return this.db.transaction(async (tx) => {
-      await lockAccessOperations(tx, [command.operationId])
+      const remaining = authorization?.remainingMs
+      const authority =
+        dependency ??
+        (authorization && remaining
+          ? {
+              remainingMs: () => remaining.call(authorization),
+              assertCurrent: () => authorization.assertCurrent(),
+            }
+          : undefined)
+      const budget = accessSqlBudget(tx, authority)
+      await lockAccessOperations(tx, [command.operationId], budget)
+      await budget()
       authorization?.assertCurrent()
       const prior = await commercialReplay(
         tx,
@@ -822,9 +875,11 @@ export class DrizzlePurchaseFulfillmentRepository implements PurchaseFulfillment
       )
       if (prior) {
         authorization?.assertCurrent()
+        dependency?.assertCurrent()
         return prior
       }
-      await lockSource(tx, source)
+      await lockSource(tx, source, budget)
+      await budget()
       authorization?.assertCurrent()
       const [current] = await tx.select().from(accessGrantSources).where(sourceKey(source))
       const ownerId =
@@ -838,7 +893,12 @@ export class DrizzlePurchaseFulfillmentRepository implements PurchaseFulfillment
         current.beneficiaryId !== ownerId
       )
         throw new EntitlementConflictError('A compra ainda não está entregue para esta família.')
+      const at = () => dependency?.assertCurrent() ?? authorization?.currentTime() ?? now
+      await budget()
+      const familyDependent = await requiresFamilyDependencyOn(tx, source, at())
+      if (familyDependent && !dependency) throw new FamilyDependencyUnavailableError()
       const allocationIds: string[] = []
+      await budget()
       const assigned = await tx
         .select()
         .from(profileAllocations)
@@ -846,16 +906,24 @@ export class DrizzlePurchaseFulfillmentRepository implements PurchaseFulfillment
           and(
             eq(profileAllocations.sourceKind, source.kind),
             eq(profileAllocations.sourceId, source.id),
-            eq(profileAllocations.state, 'active'),
+            activeProfileAllocationAt(at()),
             inArray(profileAllocations.profileId, command.profileIds),
           ),
         )
-      const activeByProfile = new Map(assigned.map((row) => [row.profileId, row.id]))
+      const activeByProfile = new Map(assigned.map((row) => [row.profileId, row]))
       for (const profileId of [...command.profileIds].sort()) {
         authorization?.assertCurrent()
-        const existingId = activeByProfile.get(profileId)
-        if (existingId) {
-          allocationIds.push(existingId)
+        const existing = activeByProfile.get(profileId)
+        if (existing) {
+          if (familyDependent && dependency) {
+            const metadata = dependency.allocation(source, profileId, ownerId)
+            if (
+              existing.familyDependencyAgeVersion !== metadata.familyDependencyAgeVersion ||
+              existing.familyDependentUntil?.getTime() !== metadata.familyDependentUntil.getTime()
+            )
+              throw new FamilyDependencyUnavailableError()
+          }
+          allocationIds.push(existing.id)
           continue
         }
         const allocationId = stableAccessId(
@@ -864,6 +932,7 @@ export class DrizzlePurchaseFulfillmentRepository implements PurchaseFulfillment
           command.operationId,
           profileId,
         )
+        await budget()
         await allocateProfileInSource(
           tx,
           {
@@ -872,10 +941,13 @@ export class DrizzlePurchaseFulfillmentRepository implements PurchaseFulfillment
             source: { ...source, version: current.version },
             profileId,
           },
-          authorization?.currentTime() ?? now,
+          at(),
+          undefined,
+          dependency,
         )
         allocationIds.push(allocationId)
       }
+      await budget()
       const [allocated] = await tx
         .select({ count: sql<number>`count(*)::int` })
         .from(profileAllocations)
@@ -883,7 +955,7 @@ export class DrizzlePurchaseFulfillmentRepository implements PurchaseFulfillment
           and(
             eq(profileAllocations.sourceKind, source.kind),
             eq(profileAllocations.sourceId, source.id),
-            eq(profileAllocations.state, 'active'),
+            activeProfileAllocationAt(at()),
           ),
         )
       const receipt = ProfileSelectionReceiptSchema.parse({
@@ -892,15 +964,9 @@ export class DrizzlePurchaseFulfillmentRepository implements PurchaseFulfillment
         capacity: current.profileCapacity,
         allocated: allocated?.count ?? 0,
       })
-      await recordReceipt(
-        tx,
-        command.operationId,
-        hash,
-        current.version,
-        receipt,
-        authorization?.currentTime() ?? now,
-      )
+      await recordReceipt(tx, command.operationId, hash, current.version, receipt, at(), budget)
       authorization?.assertCurrent()
+      dependency?.assertCurrent()
       return receipt
     })
   }

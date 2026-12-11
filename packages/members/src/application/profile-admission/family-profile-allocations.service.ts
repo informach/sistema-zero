@@ -21,6 +21,7 @@ import type {
   FamilyAllocationWindow,
   FamilyProfileAllocationsRepository,
 } from '../../domain/ports/family-profile-allocations.port'
+import type { FamilyDependencyAdmission } from './family-dependency-admission'
 
 /** Escolher uma licença não muda custódia, não cria perfil e não cobra ou remove outra vaga. */
 export class FamilyProfileAllocationsService {
@@ -30,12 +31,16 @@ export class FamilyProfileAllocationsService {
       commerce: Pick<FamilyCommerceAuthorityReader, 'selectionScope'> | undefined
       repository: FamilyProfileAllocationsRepository
       clock: () => Date
+      dependency?: Pick<FamilyDependencyAdmission, 'prepare'>
     },
   ) {}
   private async authorize(
     actorInput: ParentProfileActor,
     familyInput: string,
-  ): Promise<FamilyAllocationWindow & Pick<AuthorityWindowClock, 'narrow'>> {
+  ): Promise<
+    FamilyAllocationWindow &
+      Pick<AuthorityWindowClock, 'narrow'> & { authority: AuthorityWindowClock }
+  > {
     const actor = ParentProfileActorSchema.parse(actorInput),
       familyId = IdentityUuidSchema.parse(familyInput)
     if (!this.deps.family) throw new ParentAuthorityUnavailableError()
@@ -69,7 +74,9 @@ export class FamilyProfileAllocationsService {
         return window.validUntil
       },
       assertCurrent: window.current,
+      remainingMs: window.remainingMs,
       narrow: window.narrow,
+      authority: window,
     }
   }
   /** Financiar usa a seleção comercial atual, sem conceder acompanhamento pedagógico. */
@@ -101,7 +108,12 @@ export class FamilyProfileAllocationsService {
   async allocate(actor: ParentProfileActor, familyId: string, input: unknown) {
     const command = FamilyProfileAllocationChoiceSchema.parse(input)
     const window = await this.authorizeProfile(actor, familyId, command.profileId)
-    const result = await this.deps.repository.allocate(command, window)
+    const dependency = await this.deps.dependency?.prepare(
+      command.source,
+      [command.profileId],
+      window.authority,
+    )
+    const result = await this.deps.repository.allocate(command, window, dependency)
     window.assertCurrent()
     return result
   }

@@ -1,5 +1,6 @@
 import type { AccessDecision } from '@sistemazero/core/access-rights'
 import type { AccessSelection, GrantEvidence } from '../access-rights/access-facts'
+import type { PreparedFamilyDependency } from '../access-rights/prepared-family-dependency'
 import type {
   AccessSourceCommand,
   AllocateAccessProfile,
@@ -10,7 +11,11 @@ export type AccessWriteReceipt = Readonly<{ operationId: string; version: number
 
 export interface AccessRightsRepository {
   applySource(command: AccessSourceCommand, now: Date): Promise<AccessWriteReceipt>
-  allocate(command: AllocateAccessProfile, now: Date): Promise<AccessWriteReceipt>
+  allocate(
+    command: AllocateAccessProfile,
+    now: Date,
+    dependency?: PreparedFamilyDependency,
+  ): Promise<AccessWriteReceipt>
   release(command: ReleaseAccessProfile, now: Date): Promise<AccessWriteReceipt>
   evidence(selection: AccessSelection): Promise<readonly GrantEvidence[]>
   recordDecision(input: {

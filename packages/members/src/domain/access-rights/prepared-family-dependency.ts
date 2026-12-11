@@ -22,6 +22,18 @@ export class PreparedFamilyDependency {
     return this.window.current()
   }
 
+  get checkedAt() {
+    return this.window.checkedAt
+  }
+
+  get required() {
+    return this.records.size > 0
+  }
+
+  get validUntil() {
+    return this.window.validUntil
+  }
+
   remainingMs() {
     return this.window.remainingMs()
   }
@@ -40,6 +52,7 @@ export class PreparedFamilyDependency {
       Date.parse(record.dependentUntil) <= now.getTime()
     )
       throw new FamilyDependentIneligibleError()
+    this.window.narrow(record.dependentUntil)
     return {
       familyDependentUntil: new Date(record.dependentUntil),
       familyDependencyAgeVersion: record.profileAgeVersion,

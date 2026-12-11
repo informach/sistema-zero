@@ -182,6 +182,7 @@ import { NativeOwnGamificationUnavailableError } from './domain/gamification/nat
 import type { LiveRewardsPort } from './domain/ports/live-rewards.port'
 import { createStudioRuntimeHosts } from './domain/studio/runtime-hosts'
 import { createStudioRuntimePolicy } from './domain/studio/runtime-policy'
+import { createFamilyDependencyAdmission } from './family-dependency.composition'
 import type { Env } from './infrastructure/config/env'
 import { loadStudioAuthoringPolicy } from './infrastructure/config/studio-authoring-policy'
 import { createAdminPublicationMediaClient } from './infrastructure/course-publication/admin-media.client'
@@ -623,8 +624,10 @@ export async function createApplication(env: Env): Promise<Application> {
     // C3: o perfil que a família assumiu da escola (origem institucional, conta criadora nula).
     new DrizzleInstitutionalFamilyAdmissionRepository(db, clock),
   )
+  const familyDependency = createFamilyDependencyAdmission({ db, env, clock })
   const profileCapacity = new ProfileCapacityService(
     new DrizzleProfileCapacityRepository(db, clock),
+    familyDependency,
   )
   const studioUnlockRepo = new DrizzleStudioUnlockRepository(db)
   const getStudioUnlocks = new GetStudioUnlocksService(gamificationRepo, studioUnlockRepo, logger, {
@@ -1890,6 +1893,7 @@ export async function createApplication(env: Env): Promise<Application> {
     clock,
   )
   const familyProfileAllocations = new FamilyProfileAllocationsService({
+    dependency: familyDependency,
     family: familyAccessAuthority,
     commerce: familyCommerceAuthority({ env, clock }),
     repository: new DrizzleFamilyProfileAllocationsRepository(db),

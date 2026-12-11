@@ -11,6 +11,7 @@ import {
   AccessSelectionSchema,
   GrantEvidenceSchema,
 } from '../../../domain/access-rights/access-facts'
+import type { PreparedFamilyDependency } from '../../../domain/access-rights/prepared-family-dependency'
 import {
   type AccessSourceCommand,
   AccessSourceCommandSchema,
@@ -29,9 +30,14 @@ import {
   replay,
   sourceKey,
 } from './access-source-ledger'
+import { accessSqlBudget } from './access-sql-budget'
 import type { Database } from './db'
 import { legacySourceCurrentPredicate } from './legacy-access-source-state'
-import { allocateProfileInSource, endProfileAllocation } from './profile-allocation-state'
+import {
+  activeProfileAllocationAt,
+  allocateProfileInSource,
+  endProfileAllocation,
+} from './profile-allocation-state'
 import {
   accessDecisionAudit,
   accessGrantSources,
@@ -54,16 +60,38 @@ export class DrizzleAccessRightsRepository implements AccessRightsRepository {
     return this.db.transaction((tx) => applyAccessSourceInTransaction(tx, input, now))
   }
 
-  async allocate(input: AllocateAccessProfile, now: Date) {
+  async allocate(input: AllocateAccessProfile, now: Date, dependency?: PreparedFamilyDependency) {
     const command = AllocateAccessProfileSchema.parse(input)
     clock(now)
     const hash = sha256Hex(JSON.stringify({ kind: 'allocate', command }))
     return this.db.transaction(async (tx) => {
+      const budget = accessSqlBudget(tx, dependency)
+      await budget()
       const prior = await replay(tx, command.operationId, hash)
-      if (prior) return prior
+      if (prior) {
+        dependency?.assertCurrent()
+        return prior
+      }
+      await budget()
       await lockSource(tx, command.source)
-      await allocateProfileInSource(tx, command, now)
-      return finish(tx, command.operationId, hash, 1, now)
+      await budget()
+      await allocateProfileInSource(
+        tx,
+        command,
+        dependency?.assertCurrent() ?? now,
+        undefined,
+        dependency,
+      )
+      await budget()
+      const result = await finish(
+        tx,
+        command.operationId,
+        hash,
+        1,
+        dependency?.assertCurrent() ?? now,
+      )
+      dependency?.assertCurrent()
+      return result
     })
   }
 
@@ -174,7 +202,7 @@ export async function applyAccessSourceInTransaction(
       and(
         eq(profileAllocations.sourceKind, command.source.kind),
         eq(profileAllocations.sourceId, command.source.id),
-        eq(profileAllocations.state, 'active'),
+        activeProfileAllocationAt(now),
       ),
     )
   if (

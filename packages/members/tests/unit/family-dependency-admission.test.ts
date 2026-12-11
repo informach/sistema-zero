@@ -18,6 +18,7 @@ function setup(required = true) {
   const source = { kind: 'purchase' as const, id: randomUUID(), version: 1 }
   const deadline = '2027-03-05T03:00:00.000Z'
   let change = (frame: FamilyDependencyFacts) => frame
+  const classified: string[] = []
   const window = createAuthorityWindow({
     clock: () => new Date(now),
     monotonic: () => elapsed,
@@ -25,7 +26,12 @@ function setup(required = true) {
   })
   const admission = new FamilyDependencyAdmission({
     clock: () => new Date(now),
-    sources: { requiresDependency: async () => required },
+    sources: {
+      requiresDependency: async (source) => {
+        classified.push(source.id)
+        return required
+      },
+    },
     facts: {
       read: async (request) => {
         reads++
@@ -53,6 +59,7 @@ function setup(required = true) {
     deadline,
     window,
     reads: () => reads,
+    classified,
     advance: (ms: number, civil = true) => {
       elapsed += ms
       if (civil) now += ms
@@ -176,4 +183,47 @@ test('prazo factual menor continua valendo na escrita', async () => {
   expect(() => prepared.allocation(h.source, h.profileId, h.familyId)).toThrow(
     FamilyDependencyUnavailableError,
   )
+})
+
+test('a primeira entrega usa o plano confiável sem procurar uma fonte ainda inexistente', async () => {
+  const h = setup(false)
+  const prepared = await h.admission.prepareRequired(h.source, [h.profileId], h.window)
+  expect(prepared.required).toBe(true)
+  expect(prepared.allocation(h.source, h.profileId, h.familyId).familyDependentUntil).toEqual(
+    new Date(h.deadline),
+  )
+  expect(h.reads()).toBe(1)
+  expect(h.classified).toEqual([])
+})
+
+test('a extra consulta a base, mas sua prova não pode ser usada para alterar a própria base', async () => {
+  const h = setup()
+  const base = { kind: 'purchase' as const, id: randomUUID() }
+  const prepared = await h.admission.prepareInherited(h.source, base, [h.profileId], h.window)
+  expect(h.classified).toEqual([base.id])
+  expect(prepared.allocation(h.source, h.profileId, h.familyId).familyDependencyAgeVersion).toBe(7)
+  expect(() => prepared.allocation(base, h.profileId, h.familyId)).toThrow(
+    FamilyDependencyUnavailableError,
+  )
+})
+
+test('o corte do aniversário reduz o orçamento da escrita, inclusive com relógio civil parado', async () => {
+  const h = setup()
+  h.change((frame) => ({
+    ...frame,
+    records: [
+      {
+        state: 'known',
+        profileId: h.profileId,
+        familyId: h.familyId,
+        profileAgeVersion: 7,
+        dependentUntil: new Date(Date.parse(frame.checkedAt) + 700).toISOString(),
+      },
+    ],
+  }))
+  const prepared = await h.admission.prepare(h.source, [h.profileId], h.window)
+  prepared.allocation(h.source, h.profileId, h.familyId)
+  expect(prepared.remainingMs()).toBe(700)
+  h.advance(700, false)
+  expect(() => prepared.assertCurrent()).toThrow(FamilyDependencyUnavailableError)
 })

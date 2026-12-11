@@ -221,6 +221,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('licença V1 no aceite transacional da
       familyId,
       validUntil: new Date(base + 2000).toISOString(),
       assertCurrent: clock,
+      remainingMs: () => 2000,
     }
     const choices = [0, 1].map(() => ({
       operationId: randomUUID(),

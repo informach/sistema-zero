@@ -8,6 +8,7 @@ import {
 } from '@sistemazero/core/profile-admission'
 import { sha256Hex } from '@sistemazero/core/security'
 import { eq, or, sql } from 'drizzle-orm'
+import type { PreparedFamilyDependency } from '../../../domain/access-rights/prepared-family-dependency'
 import {
   ProfileCapacityConflictError,
   ProfileCapacityUnavailableError,
@@ -20,6 +21,7 @@ import {
   readAccessOperation,
   replay,
 } from './access-source-ledger'
+import { accessSqlBudget } from './access-sql-budget'
 import type { Database } from './db'
 import {
   allocateProfileInSource,
@@ -56,17 +58,19 @@ export class DrizzleProfileCapacityRepository implements ProfileCapacityReposito
     private readonly clock: () => Date = () => new Date(),
   ) {}
 
-  async reserve(input: FamilyProfileReservationCommand) {
+  async reserve(input: FamilyProfileReservationCommand, dependency?: PreparedFamilyDependency) {
     const command = FamilyProfileReservationCommandSchema.parse(input),
       custody = command.learner.custody
     // Refine also runs at runtime; this guard keeps the supported custody explicit for TypeScript.
     if (custody.kind !== 'family_account') throw new ProfileCapacityUnavailableError()
-    const startedAt = this.clock(),
+    const startedAt = dependency ? new Date(dependency.checkedAt) : this.clock(),
       hash = reservationHash(command)
     currentWindow(startedAt, this.clock())
     try {
       return await this.db.transaction(async (tx) => {
-        await tx.execute(sql`select set_config('lock_timeout', '2000ms', true)`)
+        const budget = accessSqlBudget(tx, dependency)
+        if (!dependency) await tx.execute(sql`select set_config('lock_timeout', '2000ms', true)`)
+        await budget()
         const prior = await replay(
           tx,
           command.operationId,
@@ -77,8 +81,10 @@ export class DrizzleProfileCapacityRepository implements ProfileCapacityReposito
               'Esta operação já foi usada com outro comando.',
             ),
         )
+        await budget()
         await lockSource(tx, command.source)
-        const now = this.clock()
+        await budget()
+        const now = dependency?.assertCurrent() ?? this.clock()
         currentWindow(startedAt, now)
         const allocation = await allocateProfileInSource(
           tx,
@@ -90,8 +96,11 @@ export class DrizzleProfileCapacityRepository implements ProfileCapacityReposito
           },
           now,
           { familyId: custody.familyId, replayVersion: prior?.version ?? null },
+          dependency,
         )
+        await budget()
         if (!prior) await finish(tx, command.operationId, hash, 1, now)
+        dependency?.assertCurrent()
         currentWindow(startedAt, this.clock(), allocation.validUntil)
         return ProfileCapacityReservationSchema.parse({
           operationId: command.operationId,
@@ -102,7 +111,11 @@ export class DrizzleProfileCapacityRepository implements ProfileCapacityReposito
           status: 'reserved',
           checkedAt: startedAt.toISOString(),
           validUntil: new Date(
-            Math.min(startedAt.getTime() + 2000, allocation.validUntil?.getTime() ?? Infinity),
+            Math.min(
+              startedAt.getTime() + 2000,
+              allocation.validUntil?.getTime() ?? Infinity,
+              dependency ? Date.parse(dependency.validUntil) : Infinity,
+            ),
           ).toISOString(),
         })
       })

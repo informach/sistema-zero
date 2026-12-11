@@ -1,4 +1,7 @@
 import { and, eq, gt, isNull, lte, or, sql } from 'drizzle-orm'
+import { FamilyDependencyUnavailableError } from '../../../domain/access-rights/family-dependency.errors'
+import { isFamilyDependentPurchase } from '../../../domain/access-rights/family-dependency-policy'
+import type { PreparedFamilyDependency } from '../../../domain/access-rights/prepared-family-dependency'
 import {
   type ProfileCapacityConflictCode,
   ProfileCapacityConflictError,
@@ -52,6 +55,7 @@ export async function allocateProfileInSource(
   command: AllocateAccessProfile,
   now: Date,
   scope?: { familyId: string; replayVersion: number | null },
+  dependency?: PreparedFamilyDependency,
 ) {
   function conflict(code: ProfileCapacityConflictCode, message: string): never {
     throw scope
@@ -82,7 +86,11 @@ export async function allocateProfileInSource(
   )
     conflict('PROFILE_SOURCE_UNAVAILABLE', 'A fonte não está disponível para esta alocação.')
   const available = await tx
-    .select({ endsAt: accessGrants.endsAt })
+    .select({
+      endsAt: accessGrants.endsAt,
+      resource: accessGrants.resource,
+      policyVersion: accessGrants.policyVersion,
+    })
     .from(accessGrants)
     .where(
       and(
@@ -96,9 +104,20 @@ export async function allocateProfileInSource(
     .limit(1_001)
   if (!available.length || available.length > 1_000)
     conflict('PROFILE_SOURCE_UNAVAILABLE', 'Não há concessão vigente ou futura nesta fonte.')
-  const validUntil = available.some((grant) => grant.endsAt === null)
+  let validUntil = available.some((grant) => grant.endsAt === null)
     ? null
     : new Date(Math.max(...available.map((grant) => grant.endsAt?.getTime() ?? -Infinity)))
+  let familyDependency: ReturnType<PreparedFamilyDependency['allocation']> | null = null
+  if (isFamilyDependentPurchase(source, available)) {
+    if (!dependency) throw new FamilyDependencyUnavailableError()
+    familyDependency = dependency.allocation(
+      command.source,
+      command.profileId,
+      source.beneficiaryId,
+    )
+    if (validUntil === null || familyDependency.familyDependentUntil < validUntil)
+      validUntil = familyDependency.familyDependentUntil
+  }
   if (scope?.replayVersion !== null && scope?.replayVersion !== undefined) {
     const [existing] = await tx
       .select()
@@ -111,7 +130,11 @@ export async function allocateProfileInSource(
       existing.sourceId !== source.id ||
       existing.profileId !== command.profileId ||
       existing.beneficiaryKind !== 'family' ||
-      existing.beneficiaryId !== scope.familyId
+      existing.beneficiaryId !== scope.familyId ||
+      (familyDependency !== null &&
+        (existing.familyDependencyAgeVersion !== familyDependency.familyDependencyAgeVersion ||
+          existing.familyDependentUntil?.getTime() !==
+            familyDependency.familyDependentUntil.getTime()))
     )
       conflict(
         'PROFILE_RESERVATION_CONFLICT',
@@ -131,7 +154,7 @@ export async function allocateProfileInSource(
       and(
         eq(profileAllocations.sourceKind, source.kind),
         eq(profileAllocations.sourceId, source.id),
-        eq(profileAllocations.state, 'active'),
+        activeProfileAllocationAt(now),
       ),
     )
   if (allocations?.alreadyAssigned)
@@ -153,6 +176,18 @@ export async function allocateProfileInSource(
     version: 1,
     state: 'active',
     startsAt: now,
+    ...(familyDependency ?? {}),
   })
   return { validUntil }
+}
+
+/** Uma vaga que terminou civilmente não ocupa capacidade enquanto aguarda o worker. */
+export function activeProfileAllocationAt(now: Date) {
+  return and(
+    eq(profileAllocations.state, 'active'),
+    or(
+      isNull(profileAllocations.familyDependentUntil),
+      gt(profileAllocations.familyDependentUntil, now),
+    ),
+  )
 }

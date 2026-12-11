@@ -5,14 +5,17 @@ import { AccessDecisionService } from './application/access-rights/access-decisi
 import { AccessOperationsService } from './application/access-rights/access-operations.service'
 import { MembersAccessPolicyAuthority } from './application/access-rights/access-policy.authority'
 import { AccessShadowService } from './application/access-rights/access-shadow.service'
+import { AllocateAccessProfileService } from './application/access-rights/allocate-access-profile.service'
 import { GuardianCoverageService } from './application/access-rights/guardian-coverage.service'
 import { LearnerAccessService } from './application/access-rights/learner-access.service'
 import { WorkAccessResolver } from './application/access-rights/work-access.resolver'
 import { WorkContinuityService } from './application/access-rights/work-continuity.service'
 import { ResolveLearnerExecutionService } from './application/learning/resolve-learner-execution.service'
 import { LearningIdentityUnavailableError } from './domain/learning/learning-identity.errors'
+import type { AccessRightsRepository } from './domain/ports/access-rights-repository.port'
 import type { AccessIdentityAuthority } from './domain/ports/access-scope.port'
 import type { LearnerStorageAuthority } from './domain/ports/learner-storage-authority.port'
+import { createFamilyDependencyAdmission } from './family-dependency.composition'
 import { createAccessIdentityHttpGateway } from './infrastructure/gateways/access-identity-http.gateway'
 import { createGuardianAuthorizationHttpGateway } from './infrastructure/gateways/guardian-authorization-http.gateway'
 import { createLearnerStorageHttpGateway } from './infrastructure/gateways/learner-storage-http.gateway'
@@ -78,6 +81,15 @@ export function createAccessRights(input: {
       }
   const guardian = auth ? createGuardianAuthorizationHttpGateway(auth) : undefined
   const rights = new DrizzleAccessRightsRepository(db)
+  const allocations = new AllocateAccessProfileService({
+    rights,
+    dependency: createFamilyDependencyAdmission(input),
+  })
+  const internalRights: Pick<AccessRightsRepository, 'applySource' | 'allocate' | 'release'> = {
+    applySource: rights.applySource.bind(rights),
+    allocate: allocations.allocate.bind(allocations),
+    release: rights.release.bind(rights),
+  }
   const operations = new DrizzleAccessRightsOperationsRepository(db)
   const ownership = new DrizzleWorkOwnership(db)
   const id = () => randomUUID()
@@ -193,7 +205,7 @@ export function createAccessRights(input: {
       learner,
       guardianCoverage,
       continuity,
-      rights,
+      rights: internalRights,
       clock,
       token: env.MEMBERS_ACCESS_RIGHTS_TOKEN,
     },

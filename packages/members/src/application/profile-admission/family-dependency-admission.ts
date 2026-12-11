@@ -25,10 +25,43 @@ export class FamilyDependencyAdmission {
     },
   ) {}
 
-  async prepare(
+  prepare(
     sourceInput: FamilyDependencySource,
     profileIds: readonly string[],
     inheritedWindow?: AuthorityWindowClock,
+  ) {
+    return this.capture(sourceInput, profileIds, inheritedWindow, (source, window) =>
+      this.deps.sources.requiresDependency(source, window),
+    )
+  }
+
+  /** Nova fonte do mesmo pedido: o plano comercial confiável ainda será revalidado sob trava. */
+  prepareRequired(
+    source: FamilyDependencySource,
+    profileIds: readonly string[],
+    window?: AuthorityWindowClock,
+  ) {
+    return this.capture(source, profileIds, window, async () => true)
+  }
+
+  /** A extra herda o catálogo da base existente, mas a prova pertence à nova fonte da extra. */
+  prepareInherited(
+    source: FamilyDependencySource,
+    base: FamilyDependencySource,
+    profileIds: readonly string[],
+    window?: AuthorityWindowClock,
+  ) {
+    const origin = SourceSchema.parse({ kind: base.kind, id: base.id })
+    return this.capture(source, profileIds, window, (_source, inherited) =>
+      this.deps.sources.requiresDependency(origin, inherited),
+    )
+  }
+
+  private async capture(
+    sourceInput: FamilyDependencySource,
+    profileIds: readonly string[],
+    inheritedWindow: AuthorityWindowClock | undefined,
+    requiredFor: (source: FamilyDependencySource, window: AuthorityWindowClock) => Promise<boolean>,
   ) {
     const source = SourceSchema.parse({ kind: sourceInput.kind, id: sourceInput.id })
     const window =
@@ -43,7 +76,7 @@ export class FamilyDependencyAdmission {
       window: window.snapshot(),
     })
     window.current()
-    const required = await this.deps.sources.requiresDependency(source, window)
+    const required = await requiredFor(source, window)
     window.current()
     if (!required) return new PreparedFamilyDependency(source, window, null)
     try {

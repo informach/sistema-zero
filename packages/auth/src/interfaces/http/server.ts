@@ -1,4 +1,5 @@
 import { swagger } from '@elysiajs/swagger'
+import type { FamilyDependencyFacts } from '@sistemazero/core/family-continuity'
 import type { Logger } from '@sistemazero/core/logging'
 import type { ProfileCreationTerms } from '@sistemazero/core/profile-admission'
 import { Elysia } from 'elysia'
@@ -107,6 +108,7 @@ import {
   familyCommerceAuthorityRoutes,
   legacyFamilyBridgeRoutes,
 } from './routes/family-authority.routes'
+import { familyDependencyFactsRoutes } from './routes/family-dependency-facts.routes'
 import { familyMembershipRoutes } from './routes/family-membership.routes'
 import { familyProfilesRoutes } from './routes/family-profiles.routes'
 import { familyShowcaseRosterRoutes } from './routes/family-showcase-roster.routes'
@@ -193,6 +195,7 @@ export interface HttpDeps {
   parentReportDelivery?: ParentReportDeliveryService
   parentReportGames?: ParentReportGamesService
   rankingCohortFacts?: ReadRankingCohortFactsService
+  familyDependencyFacts?: { read(input: unknown): Promise<FamilyDependencyFacts> }
   adultRemovalPreflight?: ReadAdultRemovalPreflightService
   adultRemovalRecovery?: Parameters<typeof adultRemovalAdminRoutes>[0]['recovery']
   adultRemovalCases?: AdultRemovalCaseService
@@ -580,6 +583,13 @@ export function createServer(deps: HttpDeps) {
     app.use(
       rankingCohortFactsRoutes({
         service: deps.rankingCohortFacts,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  if (deps.familyDependencyFacts)
+    app.use(
+      familyDependencyFactsRoutes({
+        reader: deps.familyDependencyFacts,
         internalToken: deps.env.AUTH_INTERNAL_TOKEN,
       }),
     )

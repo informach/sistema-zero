@@ -1,5 +1,5 @@
 import type { AuthorityWindowClock } from '@sistemazero/core/contracts'
-import { and, eq, gt, isNull, or, sql } from 'drizzle-orm'
+import { and, eq, gt, isNull, or } from 'drizzle-orm'
 import { FamilyDependencyUnavailableError } from '../../../domain/access-rights/family-dependency.errors'
 import { PURCHASE_FULFILLMENT_POLICY } from '../../../domain/commerce/purchase-delivery'
 import type {
@@ -7,9 +7,45 @@ import type {
   FamilyDependencySourceReader,
 } from '../../../domain/ports/family-dependency-facts.port'
 import { sourceKey } from './access-source-ledger'
+import { setAccessSqlBudget } from './access-sql-budget'
 import type { Database } from './db'
 import { accessGrantSources, accessGrants } from './schema'
 import { transientSqlFailure } from './transient-sql-failure'
+
+/** Mesma classificação na pré-leitura e, sob a trava da fonte, na seleção comercial. */
+export async function requiresFamilyDependencyOn(
+  tx: Pick<Database, 'select'>,
+  source: FamilyDependencySource,
+  now: Date,
+) {
+  if (source.kind !== 'purchase') return false
+  const rows = await tx
+    .select({ id: accessGrantSources.id })
+    .from(accessGrantSources)
+    .innerJoin(
+      accessGrants,
+      and(
+        eq(accessGrants.sourceKind, accessGrantSources.kind),
+        eq(accessGrants.sourceId, accessGrantSources.id),
+        eq(accessGrants.sourceVersion, accessGrantSources.version),
+        eq(accessGrants.beneficiaryKind, accessGrantSources.beneficiaryKind),
+        eq(accessGrants.beneficiaryId, accessGrantSources.beneficiaryId),
+      ),
+    )
+    .where(
+      and(
+        sourceKey(source),
+        eq(accessGrantSources.state, 'confirmed'),
+        eq(accessGrantSources.beneficiaryKind, 'family'),
+        eq(accessGrants.status, 'active'),
+        eq(accessGrants.policyVersion, PURCHASE_FULFILLMENT_POLICY),
+        eq(accessGrants.resource, { kind: 'digital_catalog', audience: 'family' }),
+        or(isNull(accessGrants.endsAt), gt(accessGrants.endsAt, now)),
+      ),
+    )
+    .limit(1)
+  return rows.length === 1
+}
 
 /** Compra atual do catálogo familiar; uma concessão manual ou histórica não vira dependência. */
 export class DrizzleFamilyDependencySourceReader implements FamilyDependencySourceReader {
@@ -22,37 +58,11 @@ export class DrizzleFamilyDependencySourceReader implements FamilyDependencySour
       const required = await this.db.transaction(
         async (tx) => {
           const left = window.remainingMs()
-          await tx.execute(
-            sql`select set_config('statement_timeout',${`${left}ms`},true),set_config('lock_timeout',${`${left}ms`},true)`,
-          )
+          await setAccessSqlBudget(tx, left)
           const now = window.current()
-          const rows = await tx
-            .select({ id: accessGrantSources.id })
-            .from(accessGrantSources)
-            .innerJoin(
-              accessGrants,
-              and(
-                eq(accessGrants.sourceKind, accessGrantSources.kind),
-                eq(accessGrants.sourceId, accessGrantSources.id),
-                eq(accessGrants.sourceVersion, accessGrantSources.version),
-                eq(accessGrants.beneficiaryKind, accessGrantSources.beneficiaryKind),
-                eq(accessGrants.beneficiaryId, accessGrantSources.beneficiaryId),
-              ),
-            )
-            .where(
-              and(
-                sourceKey(source),
-                eq(accessGrantSources.state, 'confirmed'),
-                eq(accessGrantSources.beneficiaryKind, 'family'),
-                eq(accessGrants.status, 'active'),
-                eq(accessGrants.policyVersion, PURCHASE_FULFILLMENT_POLICY),
-                eq(accessGrants.resource, { kind: 'digital_catalog', audience: 'family' }),
-                or(isNull(accessGrants.endsAt), gt(accessGrants.endsAt, now)),
-              ),
-            )
-            .limit(1)
+          const required = await requiresFamilyDependencyOn(tx, source, now)
           window.current()
-          return rows.length === 1
+          return required
         },
         { accessMode: 'read only' },
       )

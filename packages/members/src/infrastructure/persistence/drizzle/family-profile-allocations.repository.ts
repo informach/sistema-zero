@@ -6,7 +6,8 @@ import {
   FamilyProfileAllocationReleaseSchema,
 } from '@sistemazero/core/profile-admission'
 import { sha256Hex } from '@sistemazero/core/security'
-import { and, asc, eq, gt, sql } from 'drizzle-orm'
+import { and, asc, eq, gt } from 'drizzle-orm'
+import type { PreparedFamilyDependency } from '../../../domain/access-rights/prepared-family-dependency'
 import { ContentNotFoundError } from '../../../domain/course/course.errors'
 import { EntitlementConflictError } from '../../../domain/entitlement/entitlement.errors'
 import { ParentAuthorityUnavailableError } from '../../../domain/parent-controls/errors'
@@ -15,6 +16,7 @@ import type {
   FamilyProfileAllocationsRepository,
 } from '../../../domain/ports/family-profile-allocations.port'
 import { lockSource, replay, sourceKey } from './access-source-ledger'
+import { setAccessSqlBudget } from './access-sql-budget'
 import type { Database } from './db'
 import { allocateProfileInSource, endProfileAllocation } from './profile-allocation-state'
 import { accessGrantSources, accessRightsOperations, profileAllocations } from './schema'
@@ -51,12 +53,10 @@ async function recordReceipt(
   return input
 }
 async function budget(tx: Tx, window: FamilyAllocationWindow) {
-  const left = Math.ceil(Date.parse(window.validUntil) - window.assertCurrent().getTime())
+  const left = window.remainingMs()
   if (!Number.isFinite(left) || left <= 0 || left > 2000)
     throw new ParentAuthorityUnavailableError()
-  await tx.execute(
-    sql`select set_config('statement_timeout',${`${left}ms`},true),set_config('lock_timeout',${`${left}ms`},true)`,
-  )
+  await setAccessSqlBudget(tx, left)
   window.assertCurrent()
 }
 
@@ -68,6 +68,7 @@ export class DrizzleFamilyProfileAllocationsRepository
   async allocate(
     input: Parameters<FamilyProfileAllocationsRepository['allocate']>[0],
     window: FamilyAllocationWindow,
+    dependency?: PreparedFamilyDependency,
   ) {
     const command = FamilyProfileAllocationChoiceSchema.parse(input)
     const hash = sha256Hex(
@@ -95,6 +96,7 @@ export class DrizzleFamilyProfileAllocationsRepository
         },
         window.assertCurrent(),
         { familyId: window.familyId, replayVersion: null },
+        dependency,
       )
       await budget(tx, window)
       return recordReceipt(

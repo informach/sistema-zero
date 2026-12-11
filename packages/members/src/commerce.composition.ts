@@ -6,6 +6,7 @@ import {
   familyCommerceAuthority,
   familyCommerceCoverageHttpDeps,
 } from './family-commerce-coverage.composition'
+import { createFamilyDependencyAdmission } from './family-dependency.composition'
 import { createEarlyExitIntentHttpGateway } from './infrastructure/gateways/early-exit-intent-http.gateway'
 import type { Database } from './infrastructure/persistence/drizzle/db'
 import { DrizzlePurchaseFulfillmentRepository } from './infrastructure/persistence/drizzle/purchase-fulfillment.repository'
@@ -44,6 +45,7 @@ export function commerceFulfillmentHttpDeps(input: {
   return {
     commerceFulfillment: {
       service: new FulfillPurchasedComponentsService({
+        dependency: createFamilyDependencyAdmission(input),
         purchases: new DrizzlePurchaseFulfillmentRepository(input.db),
         clock: input.clock,
         earlyExitIntents: createEarlyExitIntentHttpGateway({
