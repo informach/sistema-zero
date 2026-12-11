@@ -1,0 +1,160 @@
+# Multiplayer, Etapa 5: direitos (quem abre sala e quem entra)
+
+> Aplicar `executing-plans` e `no-workarounds`. Segue a ordem decidida em 07/12: servidor online
+> primeiro (Etapa 6, no ar na staging desde 11/12), depois os direitos, depois um motor por vez.
+
+**Objetivo:** trocar a trava da construção (`ConstructionTeamPolicy`, só a equipe) pela regra de
+verdade, pela mesma porta `HostingPolicy`, sem mudar o acesso de nenhuma matrícula antiga.
+
+## O que o levantamento de 11/12 encontrou na origin/staging
+
+- **A autoridade que vale hoje** para criar no Estúdio Completo é a do editor:
+  `FreeStudioAccessService`, com o guard antigo (`AccessCheckService`, refs `estudio-completo`) e a
+  faixa (`ToolAccessService.capabilitiesOf`). O `executeQualified` já devolve `nextChangeAt`, o
+  próximo instante em que o acesso muda.
+- **O modelo novo de direitos** da Família (`core/access-rights`, `AccessDecisionService`,
+  `/members/internal/access/decisions`) existe e roda em **sombra** nas telas das ferramentas do
+  Kids. Ninguém de fora o consome como autoridade ainda.
+- **Os controles dos pais** (`core/parent-controls`) não têm chave de Multiplayer.
+- **O financeiro V2 das MP-09 a MP-13** continua só na branch antiga, porque mudaria matrículas
+  antigas (`unregistered` → `review`). Os produtores novos de fontes (compra, bolsa, ingresso) já
+  existem na Família.
+- **A borda** repassa ao Multiplayer o usuário, o papel e a conta do responsável. Não repassa o id
+  da sessão (`x-auth-kids-session-id`, `x-auth-regular-session-id`).
+
+## Decisões de desenho
+
+1. **Uma fonte de direito, a do editor.** Quem pode abrir uma sala do próprio projeto salvo é quem
+   pode criar no Estúdio Completo agora, pela mesma regra do editor. Assim nenhuma matrícula antiga
+   muda e o Multiplayer não vira compra à parte. A sombra compara com o modelo novo. Quando a
+   Família trocar a autoridade, a troca acontece num lugar só, dentro do Members.
+2. **O financeiro da branch antiga não entra.** As MP-09 a MP-13 são requalificadas como
+   "consome a autoridade vigente". A branch fica como histórico, e o código dela não é apagado.
+3. **O prazo T é o `nextChangeAt`.** A sala guarda esse instante. Ao chegar nele, o servidor
+   pergunta de novo:
+   - continua aberta se houve renovação;
+   - fecha se não houve.
+
+   Também há uma reconferência periódica para as revogações (controles dos pais, conta desativada).
+   O prazo nunca é ampliado no consumidor.
+4. **Participar não é comprar.** Quem entra na sala de outra pessoa precisa de três coisas:
+   - identidade pronta;
+   - a chave dos pais ligada;
+   - convite válido.
+
+   Licença não é exigida. O convidado sem assinatura ocupa vaga da sala, não vaga de aprendizagem.
+5. **A Escola fica desligada.** Sessão de escola é recusada até o aceite escolar próprio. Vínculo
+   escolar não cria direito nem guarda.
+
+## Mudanças no Core (precisam do aprovo dela antes do commit)
+
+| Arquivo | Mudança | Lote |
+| --- | --- | --- |
+| `core/src/multiplayer/hosting-decision.ts` (novo subpath) | Contrato S2S Members↔Multiplayer. **Pedido:** ator, sessão, finalidade (`host` ou `participate`) e origem. **Resposta:** permitido ou motivo, `recheckAt`, `policyVersion` e `rightsEpoch`. | 5.1 |
+| `core/src/parent-controls/index.ts` | Duas chaves: `multiplayerParticipar` e `multiplayerHospedar`, desligadas por padrão no Kids. Leitores aceitam a ausência como desligada. | 5.2 |
+| `core/src/multiplayer/invitation.ts` (novo subpath) | Convite fechado, aprovação do anfitrião e do responsável, reações prontas. Não há chat. | 5.3 |
+| `core/src/family-identity` (purpose `sponsored-play`) | Perfil gratuito de convidado, até três por responsável. | 5.4 |
+
+Nada no Core é importado pelo índice `@sistemazero/core/multiplayer` no editor.
+
+## Lotes
+
+### 5.1 · Autor abre sala pelo direito do editor (MP-17 política, MP-11 requalificada)
+
+- **Members:** `POST /members/internal/multiplayer/hosting-decisions`, com token próprio, sem rota
+  no gateway.
+  - Para `host`, refaz a prova da sessão no Auth e usa o `FreeStudioAccessService` (`creation`) do
+    autor do projeto salvo. Devolve `recheckAt = nextChangeAt`.
+  - Recusa sessão de suporte, sessão delegada que não é a do próprio perfil e sessão de escola.
+- **Gateway:** repassa ao Multiplayer o id da sessão (Kids ou regular) só nas rotas
+  `/multiplayer/*`.
+- **Multiplayer:** `MembersHostingPolicy` substitui a `ConstructionTeamPolicy` atrás de uma
+  variável (`MP_HOSTING_POLICY=members`).
+  - A sala guarda `recheckAt`, reconfere nele e fecha se for negado.
+  - Members fora do ar é indisponível, nunca liberado.
+- **Testes negativos primeiro:**
+  - sem licença;
+  - licença vencendo no meio da sala;
+  - renovação mantém a sala;
+  - suporte;
+  - Escola;
+  - Members fora;
+  - sessão trocada;
+  - projeto de outro perfil.
+
+### 5.2 · Chaves dos pais (MP-14, aceite familiar)
+
+- **As duas chaves e o efeito de cada uma:**
+  - desligar "participar" tira só a criança;
+  - desligar "hospedar" fecha as salas das criações dela.
+- **Onde ficam:** na tela de controles da Família, no mesmo padrão da chave do Clube.
+  - Os dois responsáveis confirmados podem mudar.
+  - O limite diário vale no servidor, sem congelar os colegas.
+- **Revogação:** evento consumido pelo Multiplayer.
+- **Testes:**
+  - dois adultos;
+  - terceiro responsável sem vaga;
+  - adulto sem vínculo;
+  - saída de responsável;
+  - limite diário durante a partida.
+
+### 5.3 · Convites e moderação (MP-19)
+
+- **Convite:**
+  - é fechado, de uso limitado e com prazo;
+  - o anfitrião aprova;
+  - para criança, o responsável aprova.
+- **Moderação:**
+  - reações prontas, sem chat, voz ou câmera;
+  - denunciar e bloquear.
+- **Privacidade do projeto:** quem tem lugar recebe só o que a sala precisa para rodar. Isso revê a
+  decisão provisória da 6.4 de entregar o `/artifact` inteiro.
+- **Proteção:** o convite não enumera crianças nem leva escola, localização ou nome completo.
+
+### 5.4 · Convidados gratuitos (MP-15)
+
+- **Identidade:** o purpose `sponsored-play` no Auth cria até três perfis por responsável, com
+  apelido controlado.
+- **O que o token do convidado alcança:**
+  - o próprio perfil;
+  - o convite;
+  - a sala.
+- **O que ele não alcança:**
+  - curso;
+  - editor;
+  - publicação;
+  - recompensas;
+  - compras.
+- **Testes:**
+  - replay de consentimento;
+  - retirada do vínculo;
+  - reenvio de convite;
+  - exclusão de dados.
+
+### 5.5 · Corte e revogações (MP-25) e fim da trava da equipe
+
+- **O que derruba uma sala ou uma participação:**
+  - conta desativada;
+  - guarda retirada;
+  - chave dos pais;
+  - fim do direito em T, inclusive com a sala aberta.
+- **Sala encerrada não volta.**
+- **A trava sai:** a `TEAM_ROLES` deixa as rotas `/multiplayer/*` do gateway, e a `HostingPolicy`
+  vira a única regra.
+- **A extensão no editor continua só para admin** até as telas (MP-45 a MP-48).
+
+### MP-16 · Aparelho `studio-play`
+
+- **Para onde vai:** para a Etapa 8, junto com o desktop (MP-49), que é o único consumidor.
+  - No navegador, o Kids já usa a sessão do aparelho autorizado.
+  - Fazer agora criaria um fluxo de aprovação sem nenhum app que o use.
+
+## Fechamento de cada lote
+
+O fechamento segue a regra da frente:
+1. testes negativos primeiro;
+2. CI na ref `qa/...` do SHA exato;
+3. revisão independente;
+4. recibo em `docs/qa/multiplayer/ETAPA-5-x-*.md`;
+5. integração na staging;
+6. conferência na staging com a conta da equipe e com uma conta Kids de teste.
