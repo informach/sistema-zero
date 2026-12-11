@@ -5,19 +5,27 @@ import { assertDisposableEnvironment, type VerifiedTestEnvironment } from './tes
 // The locally inspected postgres:16 distribution. Tests never share a running database.
 const POSTGRES_IMAGE =
   'postgres@sha256:4b7183ac05f8ef417db21fd72d71047a4238340c261d3cc3ddb6d579ab5071ae'
-async function docker(args: string[]): Promise<string> {
-  const child = Bun.spawn(['docker', ...args], { stdout: 'pipe', stderr: 'pipe', timeout: 15_000 })
+async function docker(args: string[], timeoutMs = 15_000): Promise<string> {
+  const child = Bun.spawn(['docker', ...args], {
+    stdout: 'pipe',
+    stderr: 'pipe',
+    timeout: timeoutMs,
+  })
   const [code, out, err] = await Promise.all([
     child.exited,
     new Response(child.stdout).text(),
     new Response(child.stderr).text(),
   ])
-  if (code !== 0) throw new Error(`Falha no container descartável: ${err.trim()}`)
+  if (code !== 0)
+    throw new Error(`Falha no container descartável (${args[0]}, saída ${code}): ${err.trim()}`)
   return out.trim()
 }
 export async function createDisposableServices(): Promise<
   VerifiedTestEnvironment & { dispose(): Promise<void> }
 > {
+  // Provisionar a imagem é I/O de rede; os15s de run/inspect/exec só medem o comando local.
+  // Fazer isso antes do Redis também evita alocar serviços enquanto o download está pendente.
+  await docker(['pull', POSTGRES_IMAGE], 120_000)
   const redis = await createQualificationRedis()
   let id: string | undefined
   let disposed = false
