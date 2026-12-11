@@ -130,10 +130,11 @@ describe.skipIf(!url)('concordância dos responsáveis afetados pela exclusão',
       .update(guardianAuthorities)
       .set({ state: 'revoked' })
       .where(eq(guardianAuthorities.id, s.second.proof))
-    if (!confirmed.eraseAfter) throw new Error('Último aceite precisa iniciar o prazo real.')
+    const eraseAfter = confirmed.eraseAfter
+    if (!eraseAfter) throw new Error('Último aceite precisa iniciar o prazo real.')
     const worker = new DrizzleLearnerRemovalRepository(
       s.db,
-      () => new Date(Date.parse(confirmed.eraseAfter) + 1000),
+      () => new Date(Date.parse(eraseAfter) + 1000),
     )
     expect(
       (

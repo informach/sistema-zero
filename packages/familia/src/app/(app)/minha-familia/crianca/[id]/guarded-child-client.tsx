@@ -214,11 +214,13 @@ export function GuardedChildClient({
               confirmNext={childHref(profile.profileId, 'perfil')}
             />
           ) : null}
-          {item.id === 'perfil' &&
-          profile.guardian.role === 'principal' &&
-          profile.guardian.permissions.includes('manage_consents') ? (
+          {item.id === 'perfil' && tab === 'perfil' ? (
             <div className="mb-5">
-              <LearnerRemovalCard profileId={profile.profileId} name={profile.label} />
+              <LearnerRemovalCard
+                profileId={profile.profileId}
+                name={profile.label}
+                canRequest={managesConsents}
+              />
             </div>
           ) : null}
           {item.id === 'perfil' ? (

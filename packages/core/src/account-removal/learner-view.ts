@@ -20,6 +20,8 @@ export const RequestLearnerRemovalSchema = z.strictObject({
 export type RequestLearnerRemoval = z.infer<typeof RequestLearnerRemovalSchema>
 
 export const LEARNER_REMOVAL_STATES = [
+  /** Aguarda os afetados; estudo e histórico continuam disponíveis. */
+  'awaiting_consents',
   /** Pedida: o perfil está bloqueado e os dados esperam o prazo (a família ainda pode cancelar). */
   'scheduled',
   /** A família desistiu dentro do prazo: o perfil volta a funcionar. */
@@ -34,16 +36,39 @@ export const LEARNER_REMOVAL_STATES = [
 export type LearnerRemovalState = (typeof LEARNER_REMOVAL_STATES)[number]
 
 /** O que o Família mostra. Sem dados da criança além do id. */
-export const LearnerRemovalViewSchema = z.strictObject({
+const removalViewFields = {
   operationId: IdentityUuidSchema,
   target: LearnerRemovalTargetSchema,
-  state: z.enum(LEARNER_REMOVAL_STATES),
   requestedAt: InstantSchema,
-  /** A partir de quando os dados são apagados (pedido + 7 dias). */
-  eraseAfter: InstantSchema,
   cancelledAt: InstantSchema.nullable(),
   finalizedAt: InstantSchema.nullable(),
-})
+}
+export const LearnerRemovalViewSchema = z
+  .discriminatedUnion('state', [
+    z.strictObject({
+      ...removalViewFields,
+      state: z.literal('awaiting_consents'),
+      eraseAfter: z.null(),
+      consent: z.strictObject({
+        required: z.number().int().min(1).max(100),
+        confirmed: z.number().int().nonnegative().max(100),
+        canConfirm: z.boolean(),
+      }),
+    }),
+    z.strictObject({
+      ...removalViewFields,
+      state: z.enum(['scheduled', 'cancelled', 'erasing', 'review', 'finalized']),
+      /** Prazo real: sete dias depois do último aceite, ou da confirmação própria. */
+      eraseAfter: InstantSchema,
+    }),
+  ])
+  .superRefine((view, ctx) => {
+    if (view.state === 'awaiting_consents' && view.consent.confirmed >= view.consent.required)
+      ctx.addIssue({
+        code: 'custom',
+        message: 'Uma concordância pendente ainda precisa de confirmação.',
+      })
+  })
 export type LearnerRemovalView = z.infer<typeof LearnerRemovalViewSchema>
 
 export const LearnerRemovalReplySchema = z.strictObject({
@@ -60,13 +85,19 @@ export const LearnerRemovalListSchema = z
       new Set(page.removals.map((row) => row.removal.operationId)).size !== page.removals.length ||
       new Set(page.removals.map((row) => row.removal.target.profileId)).size !==
         page.removals.length ||
-      page.removals.some((row) => !['scheduled', 'erasing', 'review'].includes(row.removal.state))
+      page.removals.some(
+        (row) =>
+          !['awaiting_consents', 'scheduled', 'erasing', 'review'].includes(row.removal.state),
+      )
     )
       ctx.addIssue({ code: 'custom', message: 'Lista de exclusões em andamento inconsistente.' })
   })
 export type LearnerRemovalList = z.infer<typeof LearnerRemovalListSchema>
 
-/** Cancelar só dentro do prazo e só no estado agendado. */
+/** Desistir enquanto coleta aceites ou dentro dos sete dias após a confirmação final. */
 export function learnerRemovalCancelable(view: LearnerRemovalView, now: Date): boolean {
-  return view.state === 'scheduled' && now.getTime() < Date.parse(view.eraseAfter)
+  return (
+    view.state === 'awaiting_consents' ||
+    (view.state === 'scheduled' && now.getTime() < Date.parse(view.eraseAfter))
+  )
 }

@@ -55,6 +55,7 @@ jobs:
           packages/api-gateway/tests/unit/guardian-review-config.test.ts
           packages/core/tests/guardian-review.test.ts
           packages/core/tests/guardian-governance.test.ts
+          packages/core/tests/guardian-action-consent.test.ts
           packages/auth/tests/unit/guardian-governance-service.test.ts
       - name: Borda privada da revisão no Admin e regressões de sessão
         run: >-
@@ -169,6 +170,11 @@ jobs:
         run: node packages/studio/node_modules/playwright-core/cli.js install --with-deps chromium
       - name: Gestão equivalente e concordâncias normais
         run: node packages/familia/tests/guardian-management-browser.mjs
+      - name: Exclusão com concordância nominal e regressão de autonomia
+        run: |
+          cd packages/familia
+          bun --no-env-file test tests/learner-removal-card.test.tsx tests/family-continuity-removal.test.tsx
+          node tests/learner-removal-browser.mjs
       - name: Casos de análise, aceite e recuperação
         run: node packages/familia/tests/guardian-review-browser.mjs
       - name: Inspeção e decisão da equipe

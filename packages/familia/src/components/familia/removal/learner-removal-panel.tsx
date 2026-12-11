@@ -14,19 +14,22 @@ export function LearnerRemovalPanel({
   title,
   description,
   warning,
+  canRequest = true,
 }: {
   scope: string
   client: LearnerRemovalClient
   title: string
   description: string
   warning: string
+  canRequest?: boolean
 }) {
   const flow = useLearnerRemoval(scope, client)
   const [open, setOpen] = useState(false),
     [understood, setUnderstood] = useState(false)
   const id = useId()
   const removal = flow.view.phase === 'ready' ? flow.view.removal : null
-  const live = removal && ['scheduled', 'erasing', 'review'].includes(removal.state)
+  const live =
+    removal && ['awaiting_consents', 'scheduled', 'erasing', 'review'].includes(removal.state)
   const confirmationHref = `/minha-familia/confirmar?next=${encodeURIComponent(typeof window === 'undefined' ? '/minha-familia' : `${window.location.pathname}${window.location.search}`)}`
   const error = flow.error ? (
     <AuthAlert tone="error">
@@ -57,6 +60,30 @@ export function LearnerRemovalPanel({
       <LiveMessage message={flow.notice} />
       {!open ? error : null}
       {flow.view.phase === 'loading' ? <p role="status">Conferindo a exclusão…</p> : null}
+      {removal?.state === 'awaiting_consents' ? (
+        <>
+          <p role="status">
+            Aguardando a confirmação dos responsáveis afetados: {removal.consent.confirmed} de{' '}
+            {removal.consent.required}. O perfil e o histórico continuam disponíveis. Os sete dias
+            começam após a última confirmação.
+          </p>
+          {removal.consent.canConfirm ? (
+            <Button
+              variant="destructive"
+              className="min-h-11 rounded-full px-4"
+              disabled={flow.busy}
+              onClick={() => {
+                setUnderstood(false)
+                setOpen(true)
+              }}
+            >
+              Conferir e confirmar a exclusão
+            </Button>
+          ) : (
+            <p>Você já confirmou este pedido.</p>
+          )}
+        </>
+      ) : null}
       {removal?.state === 'scheduled' ? (
         <p role="status">
           Exclusão marcada para{' '}
@@ -84,7 +111,7 @@ export function LearnerRemovalPanel({
           Desistir da exclusão
         </Button>
       ) : null}
-      {!live && removal?.state !== 'finalized' ? (
+      {!live && removal?.state !== 'finalized' && canRequest ? (
         <>
           <p className="text-muted-foreground text-sm">{description}</p>
           <Button
@@ -133,7 +160,11 @@ export function LearnerRemovalPanel({
                 }
               }}
             >
-              {flow.busy ? 'Pedindo…' : 'Pedir a exclusão'}
+              {flow.busy
+                ? 'Confirmando…'
+                : removal?.state === 'awaiting_consents'
+                  ? 'Confirmar minha concordância'
+                  : 'Pedir a exclusão'}
             </Button>
           </div>
         }

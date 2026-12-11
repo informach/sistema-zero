@@ -46,6 +46,10 @@ await runFamiliaComponentBrowser(
         assert.equal(command.acknowledged, true)
         commands.push(command)
         const now = Date.now()
+        if (current?.state === 'awaiting_consents') {
+          assert.equal(command.operationId, current.operationId)
+          current = null
+        }
         current ??= {
           operationId: command.operationId,
           target: { kind: 'learner_profile', profileId },
@@ -132,6 +136,32 @@ await runFamiliaComponentBrowser(
     await page.getByRole('alert').waitFor()
     assert.equal(await page.getByText(/Lua: apagamento a partir de/).count(), 1)
     await capture('fila-indisponivel-320.png')
+
+    // A concordância do outro responsável usa o pedido existente, após conferir as consequências.
+    queueUnavailable = false
+    const pendingId = '99999999-aaaa-4999-8999-999999999999'
+    current = {
+      operationId: pendingId,
+      target: { kind: 'learner_profile', profileId },
+      state: 'awaiting_consents',
+      requestedAt: new Date().toISOString(),
+      eraseAfter: null,
+      cancelledAt: null,
+      finalizedAt: null,
+      consent: { required: 2, confirmed: 1, canConfirm: true },
+    }
+    await page.goto(origin)
+    await page.getByText(/Os sete dias começam após a última confirmação/).waitFor()
+    assert.equal(await page.getByText(/Exclusão marcada para/).count(), 0)
+    await page.getByRole('button', { name: 'Conferir e confirmar a exclusão' }).click()
+    const agree = dialog.getByRole('button', { name: 'Confirmar minha concordância' })
+    assert.equal(await agree.isDisabled(), true)
+    await dialog.getByRole('checkbox').check()
+    await capture('concordancia-outro-responsavel-320.png')
+    await agree.click()
+    await dialog.waitFor({ state: 'hidden' })
+    await page.getByText(/Exclusão marcada para/).waitFor()
+    assert.equal(commands.at(-1).operationId, pendingId)
 
     // O leitor atrasado não volta a mostrar o pedido depois de trocar a sessão.
     holdRead = true

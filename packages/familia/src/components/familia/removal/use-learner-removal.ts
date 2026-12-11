@@ -86,7 +86,13 @@ export function useLearnerRemoval(scope: string, client: LearnerRemovalClient) {
     try {
       const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(20_000)])
       if (kind === 'request' && !command.current)
-        command.current = { operationId: crypto.randomUUID(), acknowledged: true }
+        command.current = {
+          operationId:
+            view.removal?.state === 'awaiting_consents'
+              ? view.removal.operationId
+              : crypto.randomUUID(),
+          acknowledged: true,
+        }
       const removal =
         kind === 'request' && command.current
           ? await client.request(command.current, signal)

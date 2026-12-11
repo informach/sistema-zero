@@ -13,7 +13,7 @@ type Removal = Pick<DrizzleLearnerRemovalRepository, 'request' | 'cancel' | 'rea
 
 /**
  * Exclusão definitiva do perfil da criança, pela área dos responsáveis (Família). Pedir e cancelar
- * exigem o responsável principal com login recente; ler vale para quem tem a guarda.
+ * exigem responsabilidade nominal com login recente; o pedido só bloqueia após todos os aceites.
  */
 export function learnerRemovalRoutes(deps: {
   service: GuardianService

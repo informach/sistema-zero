@@ -1,0 +1,4 @@
+ALTER TABLE "auth"."learner_removal_operations" DROP CONSTRAINT "learner_removal_operations_state_ck";--> statement-breakpoint
+DROP INDEX "auth"."learner_removal_operations_live_uq";--> statement-breakpoint
+CREATE UNIQUE INDEX "learner_removal_operations_live_uq" ON "auth"."learner_removal_operations" USING btree ("profile_id") WHERE "auth"."learner_removal_operations"."state" in ('awaiting_consents','scheduled','erasing','review');--> statement-breakpoint
+ALTER TABLE "auth"."learner_removal_operations" ADD CONSTRAINT "learner_removal_operations_state_ck" CHECK ("auth"."learner_removal_operations"."state" in ('awaiting_consents','scheduled','cancelled','erasing','review','finalized'));

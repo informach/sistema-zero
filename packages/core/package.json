@@ -59,6 +59,7 @@
     "./family-membership/nickname": "./src/family-membership/nickname.ts",
     "./family-identity/guardian-management": "./src/family-identity/guardian-management.ts",
     "./family-identity/guardian-governance": "./src/family-identity/guardian-governance.ts",
+    "./family-identity/guardian-action-consent": "./src/family-identity/guardian-action-consent.ts",
     "./family-identity/guardian-review": "./src/family-identity/guardian-review.ts",
     "./family-identity/parent-directory": "./src/family-identity/parent-directory.ts",
     "./family-identity/parent-progress": "./src/family-identity/parent-progress.ts",

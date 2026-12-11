@@ -1,10 +1,10 @@
 import { DomainError } from '@sistemazero/core/errors'
 
-/** Só o responsável principal da criança pede ou cancela a exclusão. → 403 */
+/** Código legado preservado; exige responsabilidade nominal para esta finalidade. → 403 */
 export class LearnerRemovalPrincipalRequiredError extends DomainError {
   readonly code = 'LEARNER_REMOVAL_PRINCIPAL_REQUIRED'
   constructor() {
-    super('Só o responsável principal da criança pode pedir ou cancelar a exclusão.')
+    super('Confirme sua responsabilidade por este perfil na sua própria conta para continuar.')
   }
 }
 /** Já há exclusão em andamento, o prazo de desistir passou ou a operação não confere. → 409 */

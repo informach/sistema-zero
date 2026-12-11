@@ -113,6 +113,54 @@ async function confirm() {
   fireEvent.click(screen.getByRole('button', { name: 'Pedir a exclusão' }))
 }
 
+test('outro responsável confirma o mesmo pedido pendente após conferir as consequências', async () => {
+  const scheduled = removal()
+  const pending = {
+    ...scheduled,
+    state: 'awaiting_consents',
+    eraseAfter: null,
+    consent: { required: 2, confirmed: 1, canConfirm: true },
+  }
+  const calls = serve((call) =>
+    Response.json({ removal: call.init?.method === 'POST' ? scheduled : pending }),
+  )
+  open()
+  fireEvent.click(await screen.findByRole('button', { name: 'Conferir e confirmar a exclusão' }))
+  const button = screen.getByRole('button', { name: 'Confirmar minha concordância' })
+  expect(button instanceof HTMLButtonElement && button.disabled).toBe(true)
+  expect(screen.queryByText(/só então ele é bloqueado e começam os sete dias/) !== null).toBe(true)
+  fireEvent.click(screen.getByRole('checkbox'))
+  fireEvent.click(button)
+  await screen.findByRole('button', { name: 'Desistir da exclusão' })
+  const command = RequestLearnerRemovalSchema.parse(
+    calls.find((call) => call.init?.method === 'POST')?.body,
+  )
+  expect(command.operationId).toBe(scheduled.operationId)
+  expect(calls.filter((call) => call.init?.method === 'POST')).toHaveLength(1)
+})
+
+test('quem já confirmou aguarda os outros e não recebe um botão para criar outro pedido', async () => {
+  serve(() =>
+    Response.json({
+      removal: {
+        ...removal(),
+        state: 'awaiting_consents',
+        eraseAfter: null,
+        consent: { required: 2, confirmed: 1, canConfirm: false },
+      },
+    }),
+  )
+  open()
+  await screen.findByText('Você já confirmou este pedido.')
+  expect(screen.queryByRole('button', { name: 'Excluir o perfil', exact: true }) === null).toBe(
+    true,
+  )
+  expect(screen.queryByRole('button', { name: 'Conferir e confirmar a exclusão' }) === null).toBe(
+    true,
+  )
+  expect(screen.queryByText(/Os sete dias começam após a última confirmação/) !== null).toBe(true)
+})
+
 test('falha de consulta não libera uma nova exclusão nem vira ausência de pedido', async () => {
   const calls = serve(() =>
     Response.json({ error: { code: 'SERVICE_UNAVAILABLE' } }, { status: 503 }),

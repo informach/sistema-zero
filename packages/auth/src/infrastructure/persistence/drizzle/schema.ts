@@ -292,13 +292,13 @@ export const learnerRemovalOperations = auth.table(
   (t) => [
     uniqueIndex('learner_removal_operations_live_uq')
       .on(t.profileId)
-      .where(sql`${t.state} in ('scheduled','erasing','review')`),
+      .where(sql`${t.state} in ('awaiting_consents','scheduled','erasing','review')`),
     index('learner_removal_operations_due_idx')
       .on(t.eraseAfter, t.id)
       .where(sql`${t.state} in ('scheduled','erasing')`),
     check(
       'learner_removal_operations_state_ck',
-      sql`${t.state} in ('scheduled','cancelled','erasing','review','finalized')`,
+      sql`${t.state} in ('awaiting_consents','scheduled','cancelled','erasing','review','finalized')`,
     ),
     check(
       'learner_removal_operations_dates_ck',

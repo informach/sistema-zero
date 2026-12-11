@@ -48,8 +48,19 @@ export async function readGovernanceGuardiansOn(
   profileId: string,
   now: Date,
   budget: () => Promise<void>,
+  profileStates: readonly ('active' | 'archived')[] = ['active'],
 ) {
   await budget()
+  return readCurrentGuardiansOn(tx, profileId, now, profileStates)
+}
+
+/** Leitor factual compartilhado; a transação chamadora conserva sua janela física original. */
+export async function readCurrentGuardiansOn(
+  tx: Pick<Database, 'select'>,
+  profileId: string,
+  now: Date,
+  profileStates: readonly ('active' | 'archived')[] = ['active'],
+) {
   const rows = await tx
     .select({
       guardian: profileGuardians,
@@ -67,7 +78,7 @@ export async function readGovernanceGuardiansOn(
       and(
         currentGuardianAuthorityPredicate(profileGuardians.userId, profileId, now),
         guardianMinorAgePredicate(now),
-        eq(profiles.status, 'active'),
+        inArray(profiles.status, [...profileStates]),
         inArray(profiles.custodyKind, ['family_account', 'recovery_pending']),
       ),
     )
@@ -150,6 +161,7 @@ export async function writeGuardianChange<T>(
     budget: () => Promise<void>,
   ) => Promise<{ profileId: string; parties: readonly string[] }>,
   execute: (tx: GuardianTransaction, context: GuardianCommandContext) => Promise<T>,
+  profileStates: readonly ('active' | 'archived')[] = ['active'],
 ) {
   const window = createAuthorityWindow({
     clock,
@@ -173,7 +185,9 @@ export async function writeGuardianChange<T>(
       const [profile] = await tx
         .select({ id: profiles.id })
         .from(profiles)
-        .where(and(eq(profiles.id, selected.profileId), eq(profiles.status, 'active')))
+        .where(
+          and(eq(profiles.id, selected.profileId), inArray(profiles.status, [...profileStates])),
+        )
         .for('update')
       if (!profile) throw new ProfileNotFoundError()
       const currentIds = await activeGuardianIds(tx, profile.id, budget)
@@ -205,7 +219,13 @@ export async function writeGuardianChange<T>(
       if (recentUntil <= now) throw new ParentReauthenticationRequiredError()
       window.narrow(session.expiresAt)
       window.narrow(recentUntil)
-      const guardians = await readGovernanceGuardiansOn(tx, profile.id, window.current(), budget)
+      const guardians = await readGovernanceGuardiansOn(
+        tx,
+        profile.id,
+        window.current(),
+        budget,
+        profileStates,
+      )
       const value = await execute(tx, {
         profileId: profile.id,
         guardians,

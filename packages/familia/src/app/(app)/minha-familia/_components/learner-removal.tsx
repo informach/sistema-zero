@@ -7,6 +7,7 @@ import {
 } from '@sistemazero/core/account-removal/learner-view'
 import { useLearningRequestInstance } from '@sistemazero/member-shell/lib/learning-request-instance'
 import { Button } from '@sistemazero/ui/button'
+import Link from 'next/link'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AuthAlert, LiveMessage } from '@/components/community/auth/auth-fields'
 import { LearnerRemovalPanel } from '@/components/familia/removal/learner-removal-panel'
@@ -16,9 +17,18 @@ import {
 } from '@/components/familia/removal/removal-client'
 import { removalDate, removalWarning } from '@/components/familia/removal/removal-copy'
 import { apiGet } from '@/lib/api'
+import { childHref } from '../parent-routes'
 
 export { removalDate, removalWarning } from '@/components/familia/removal/removal-copy'
-export function LearnerRemovalCard({ profileId, name }: { profileId: string; name: string }) {
+export function LearnerRemovalCard({
+  profileId,
+  name,
+  canRequest = true,
+}: {
+  profileId: string
+  name: string
+  canRequest?: boolean
+}) {
   const client = useMemo(() => parentLearnerRemovalClient(profileId), [profileId])
   return (
     <LearnerRemovalPanel
@@ -26,8 +36,9 @@ export function LearnerRemovalCard({ profileId, name }: { profileId: string; nam
       scope={`parent-removal:${profileId}`}
       client={client}
       title={`Excluir o perfil de ${name}`}
-      description={`Apaga os dados de ${name} na plataforma. Só o responsável principal pode pedir.`}
-      warning={removalWarning(name)}
+      description={`Apaga os dados de ${name} na plataforma após a confirmação dos responsáveis afetados.`}
+      warning={removalWarning(name, true)}
+      canRequest={canRequest}
     />
   )
 }
@@ -157,12 +168,22 @@ export function PendingRemovals() {
             >
               <span>
                 {row.name}:{' '}
-                {row.removal.state === 'scheduled'
-                  ? `apagamento a partir de ${removalDate(row.removal.eraseAfter)}.`
-                  : row.removal.state === 'review'
-                    ? 'exclusão em conferência.'
-                    : 'exclusão em andamento.'}
+                {row.removal.state === 'awaiting_consents'
+                  ? 'aguardando a confirmação dos responsáveis afetados; o perfil continua disponível.'
+                  : row.removal.state === 'scheduled'
+                    ? `apagamento a partir de ${removalDate(row.removal.eraseAfter)}.`
+                    : row.removal.state === 'review'
+                      ? 'exclusão em conferência.'
+                      : 'exclusão em andamento.'}
               </span>
+              {row.removal.state === 'awaiting_consents' ? (
+                <Link
+                  href={childHref(row.removal.target.profileId, 'perfil')}
+                  className="underline"
+                >
+                  Conferir pedido
+                </Link>
+              ) : null}
               {learnerRemovalCancelable(row.removal, new Date()) ? (
                 <Button
                   className="min-h-11 rounded-full px-4"
