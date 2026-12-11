@@ -1,3 +1,4 @@
+import { isReadonlyImpersonation } from '@sistemazero/member-shell/lib/act'
 import type { NativeCourseCollectionView } from '@sistemazero/member-shell/lib/types'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
@@ -12,6 +13,9 @@ import {
   TrackProgressBar,
 } from '@/components/kids/band-tracks/track-parts'
 import { CourseCard } from '@/components/kids/course-card'
+import { FaiscaApoios } from '@/components/kids/faisca/faisca-apoios'
+import { FaiscaCabecalho } from '@/components/kids/faisca/faisca-parts'
+import { FaiscaTrilha } from '@/components/kids/faisca/faisca-trilha'
 import { KidsBand } from '@/components/kids/kids-band'
 import { LearningOrientation } from '@/components/kids/learning-orientation'
 import {
@@ -24,6 +28,7 @@ import {
 } from '@/lib/band-tracks'
 import { ageBandsReadonly, bandTracksReadonly } from '@/server/members'
 import { getKidsPlatformContext } from '@/server/platform-context'
+import { getPlatformPreferences } from '@/server/platform-preferences'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell-context'
 
@@ -37,7 +42,7 @@ export const dynamic = 'force-dynamic'
 export default async function TrilhasPage() {
   const session = await getSession()
   if (!session) redirect('/login')
-  const [view, catalog, platform, collection] = await Promise.all([
+  const [view, catalog, platform, collection, preferences] = await Promise.all([
     bandTracksReadonly(),
     ageBandsReadonly(),
     getKidsPlatformContext(),
@@ -47,8 +52,11 @@ export default async function TrilhasPage() {
         query: { audience: 'kids' },
       })
       .catch(() => null),
+    getPlatformPreferences(),
   ])
   if (!view) throw new Error('Não foi possível abrir as trilhas agora. Tente de novo.')
+  // A Faísca vê a trilha principal direto em caminho (proposta visual de 11/12/2026, prancha P3).
+  const faisca = platform.presentationBand === 'faisca'
   const band = view.band.band
   const main = mainTrack(view)
   const others = [...view.official.filter((track) => track.id !== main?.id), ...view.free]
@@ -66,7 +74,23 @@ export default async function TrilhasPage() {
       : []
   return (
     <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
-      <header className="flex flex-wrap items-start justify-between gap-4">
+      {faisca ? (
+        <FaiscaCabecalho
+          titulo="Aprender"
+          fala={['Aprender', main ? `Sua trilha: ${main.name}.` : 'Escolha uma trilha.']}
+          extra={<FaiscaApoios />}
+        />
+      ) : null}
+      {faisca && main ? (
+        <FaiscaTrilha
+          key={`${session.id}:${main.id}`}
+          track={main}
+          viewerId={session.id}
+          initialView={preferences?.trackView}
+          readOnly={isReadonlyImpersonation(session)}
+        />
+      ) : null}
+      <header className={faisca ? 'hidden' : 'flex flex-wrap items-start justify-between gap-4'}>
         <div className="flex min-w-0 flex-col gap-2">
           <h1 className="sz-display text-[2.75rem] leading-none">Aprender</h1>
           <p className="m-0 text-[1.1875rem] text-muted-foreground">
@@ -85,8 +109,8 @@ export default async function TrilhasPage() {
         </p>
       ) : null}
 
-      <LearningOrientation band={platform.presentationBand} />
-      {main ? (
+      {faisca ? null : <LearningOrientation band={platform.presentationBand} />}
+      {main && !faisca ? (
         <Link
           href={`/trilhas/${main.id}`}
           className="kids-carta flex flex-wrap items-center gap-6 p-6"

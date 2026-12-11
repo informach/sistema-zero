@@ -1,0 +1,56 @@
+import assert from 'node:assert/strict'
+import { join } from 'node:path'
+import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
+
+/**
+ * Fotos da apresentação da Faísca (proposta visual de 11/12/2026) para conferir ao lado das
+ * pranchas do canvas: as telas da plataforma no computador (1440), no tablet deitado (1180) e no
+ * tablet em pé (820). Componentes, CSS e fontes reais; o transporte é o fixture de sempre.
+ * Uso: `node packages/community-kids/tests/faisca-visual-browser.mjs [rota...]`.
+ */
+const only = process.argv.slice(2)
+const telas = [
+  ['inicio-retomar', '/?band=faisca&state=resume'],
+  ['inicio-primeira-vez', '/?band=faisca&state=start'],
+  ['inicio-rever', '/?band=faisca&state=review'],
+  ['aprender', '/trilhas?band=faisca'],
+  ['curso', '/curso?band=faisca'],
+  ['criar', '/criar?band=faisca'],
+  ['espaco', '/espaco?band=faisca'],
+  ['aula-isso', '/aula?band=faisca&state=isso'],
+  ['aula-quase', '/aula?band=faisca&state=quase'],
+  ['aula-fim', '/aula?band=faisca&state=fim'],
+].filter(([nome]) => !only.length || only.some((o) => nome.includes(o)))
+await runKidsComponentBrowser(
+  {
+    entry: 'tests/fixtures/kids-platform-browser.tsx',
+    artifacts: 'faisca-visual',
+    sessionId: '33333333-3333-4333-8333-333333333333',
+    async api(_req, url, send) {
+      if (url.pathname === '/api/members/teacher-threads/unread-count') return send({ count: 0 })
+      return send({ error: { code: 'UNSUPPORTED_VISUAL_FIXTURE_ROUTE' } }, 404)
+    },
+  },
+  async ({ page, origin, artifacts, assertFonts }) => {
+    for (const width of [1440, 1180, 820]) {
+      await page.setViewportSize({ width, height: 1000 })
+      for (const [nome, rota] of telas) {
+        await page.goto(`${origin}${rota}`)
+        await page.locator('main[data-ready]').waitFor()
+        await assertFonts()
+        await page.waitForTimeout(300)
+        const overflow = await page.evaluate(
+          () => document.documentElement.scrollWidth > innerWidth + 1,
+        )
+        assert.equal(overflow, false, `${nome}/${width}: horizontal overflow`)
+        await page.screenshot({ path: join(artifacts, `${nome}-${width}.png`), fullPage: true })
+        if (nome === 'criar' && width === 1440) {
+          await page.goto(`${origin}/ajuda?band=faisca`)
+          await page.getByRole('button', { name: 'Chamar um adulto' }).click()
+          await page.getByRole('dialog').waitFor()
+          await page.screenshot({ path: join(artifacts, 'chame-um-adulto-1440.png') })
+        }
+      }
+    }
+  },
+)

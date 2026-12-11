@@ -54,7 +54,39 @@ await runKidsComponentBrowser(
           await page.locator('main[data-ready]').waitFor()
           await assertFonts()
           const main = page.locator('main')
-          if (state === 'start') {
+          if (band === 'faisca') {
+            // A Faísca tem o Início próprio (proposta visual de 11/12/2026): herói, blocos de cor.
+            await main.getByRole('heading', { name: 'Oi, Lia!', exact: true }).waitFor()
+            if (state === 'start') {
+              assert.equal(
+                await main.getByRole('link', { name: 'Começar', exact: true }).getAttribute('href'),
+                '/pinta',
+              )
+              await main.getByRole('link', { name: 'Quero desenhar', exact: true }).waitFor()
+            }
+            if (state === 'resume')
+              assert.equal(
+                await main
+                  .getByRole('link', { name: 'Continuar', exact: true })
+                  .getAttribute('href'),
+                '/pinta?desenho=existente',
+              )
+            // Rever: o curso concluído não é a proposta principal; o herói oferece a próxima (a ferramenta).
+            if (state === 'review')
+              assert.equal(
+                await main.getByRole('link', { name: 'Abrir', exact: true }).getAttribute('href'),
+                '/pinta',
+              )
+            if (state === 'unavailable') {
+              await main.getByRole('status').filter({ hasText: 'não carregaram' }).waitFor()
+              await main.getByRole('button', { name: 'Tentar de novo' }).waitFor()
+            }
+            for (const parte of ['Aprender', 'Criar', 'Meu espaço'])
+              await main
+                .getByRole('navigation', { name: 'Escolha o que fazer' })
+                .getByRole('link', { name: new RegExp(parte) })
+                .waitFor()
+          } else if (state === 'start') {
             await main.getByRole('heading', { name: starts[index], exact: true }).waitFor()
             assert.equal(
               await main
@@ -64,7 +96,7 @@ await runKidsComponentBrowser(
             )
             assert.equal(await main.getByText(/0%|crie seu avatar/i).count(), 0)
           }
-          if (state === 'resume') {
+          if (band !== 'faisca' && state === 'resume') {
             assert.equal(
               await main.getByRole('link', { name: 'Continuar', exact: true }).getAttribute('href'),
               '/pinta?desenho=existente',
@@ -72,11 +104,11 @@ await runKidsComponentBrowser(
             await main.getByText('Relembrar por onde continuar').click()
             await main.getByText(/Reabra Meu desenho/).waitFor()
           }
-          if (state === 'review')
+          if (band !== 'faisca' && state === 'review')
             await main
               .getByRole('heading', { name: 'O que você quer experimentar agora?' })
               .waitFor()
-          if (state === 'unavailable') {
+          if (band !== 'faisca' && state === 'unavailable') {
             await main
               .getByRole('status')
               .filter({ hasText: 'Não conseguimos consultar' })
@@ -119,6 +151,20 @@ await runKidsComponentBrowser(
           })
         }
         await page.goto(`${origin}/trilhas?band=${band}`)
+        if (band === 'faisca') {
+          // A trilha da Faísca é o caminho em curva, com todas as etapas abertas e sem cadeado.
+          const etapas = page.getByRole('list', { name: 'Etapas da trilha' })
+          assert.equal(await etapas.getByRole('listitem').count(), 7)
+          assert.equal(await etapas.getByRole('link').count(), 7)
+          await page.getByRole('button', { name: 'Lista', exact: true }).click()
+          assert.equal(await etapas.getByRole('listitem').count(), 7)
+          await page.getByRole('button', { name: 'Caminho', exact: true }).click()
+          await page.screenshot({
+            path: join(artifacts, `${band}-trilha-${width}.png`),
+            fullPage: true,
+          })
+          continue
+        }
         await page.getByRole('region', { name: 'Etapas da trilha' }).waitFor()
         await page.getByRole('button', { name: 'Lista', exact: true }).click()
         assert.equal(await page.locator('main ol > li').count(), 7)

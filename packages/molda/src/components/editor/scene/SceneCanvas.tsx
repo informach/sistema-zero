@@ -725,56 +725,82 @@ function SceneCanvasAttempt({
     shell
       ? `mld-drop top-full mt-2 ${DROP_ALIGN[align]}`
       : 'absolute right-0 bottom-full z-30 mb-1 flex w-56 flex-col gap-1 rounded-xl border border-mld-border bg-mld-surface p-2 shadow-lg'
-  const cameraMenu = (
-    // As seis vistas atrás de UM botão: deitadas elas pediam 432px. O rótulo leva a vista ATUAL.
-    <details className="relative">
-      <summary className={summaryClass}>
-        {shell && <Camera aria-hidden="true" className="size-4" />}
-        <span className={shell ? 'mld-float-label' : undefined}>
-          {SCENE_SHELL_COPY.camera(COPY.editor.model.views[camera])}
-        </span>
-        {shell && <ChevronDown aria-hidden="true" className="size-4" />}
-      </summary>
-      {/* Flutuando no palco (o Animar) o grupo fica à ESQUERDA: o menu abre para a direita. */}
-      <SceneStageDropdown
-        className={dropClass(shell && slots.view === undefined ? 'stage' : 'right')}
-      >
-        {mode === 'paint' && (
-          <Button
-            variant="ghost"
-            className="justify-start px-3 text-sm"
-            aria-pressed={look}
-            onClick={() => {
-              cancelPaint()
-              setLook(true)
-            }}
-          >
-            Girar modelo
-          </Button>
-        )}
-        <Button variant="ghost" className="text-sm" onClick={() => view.viewport?.frame(true)}>
-          Enquadrar só a escolhida
+  // Faísca (proposta visual de 11/12/2026, prancha F4): quatro vistas à vista, com nome, em vez do
+  // menu. Mudar a vista não muda a peça, e o botão diz isso pelo nome do lugar de onde se olha.
+  const faiscaViews = (
+    <fieldset className="m-0 flex flex-wrap items-center gap-2 border-0 p-0">
+      <legend className="sr-only">Olhar de outro lado</legend>
+      {(['front', 'right', 'top', 'free'] as const).map((name) => (
+        <Button
+          key={name}
+          variant={camera === name ? 'primary' : 'ghost'}
+          className="min-h-12 px-4 text-base"
+          aria-pressed={camera === name}
+          disabled={!view.viewport}
+          onClick={() => {
+            skinPaint?.cancel()
+            view.viewport?.setView(name)
+            setCamera(name)
+          }}
+        >
+          {COPY.editor.model.views[name]}
         </Button>
-        {CAMERA_VIEWS.map((name) => (
-          <Button
-            key={name}
-            variant="ghost"
-            className="justify-start px-3 text-sm"
-            aria-pressed={camera === name}
-            disabled={!view.viewport}
-            onClick={() => {
-              skinPaint?.cancel()
-              view.viewport?.setView(name)
-              setCamera(name)
-            }}
-          >
-            {COPY.editor.model.views[name]}
-          </Button>
-        ))}
-        {viewExtras}
-      </SceneStageDropdown>
-    </details>
+      ))}
+    </fieldset>
   )
+  const cameraMenu =
+    presentation?.band === 'faisca' ? (
+      faiscaViews
+    ) : (
+      // As seis vistas atrás de UM botão: deitadas elas pediam 432px. O rótulo leva a vista ATUAL.
+      <details className="relative">
+        <summary className={summaryClass}>
+          {shell && <Camera aria-hidden="true" className="size-4" />}
+          <span className={shell ? 'mld-float-label' : undefined}>
+            {SCENE_SHELL_COPY.camera(COPY.editor.model.views[camera])}
+          </span>
+          {shell && <ChevronDown aria-hidden="true" className="size-4" />}
+        </summary>
+        {/* Flutuando no palco (o Animar) o grupo fica à ESQUERDA: o menu abre para a direita. */}
+        <SceneStageDropdown
+          className={dropClass(shell && slots.view === undefined ? 'stage' : 'right')}
+        >
+          {mode === 'paint' && (
+            <Button
+              variant="ghost"
+              className="justify-start px-3 text-sm"
+              aria-pressed={look}
+              onClick={() => {
+                cancelPaint()
+                setLook(true)
+              }}
+            >
+              Girar modelo
+            </Button>
+          )}
+          <Button variant="ghost" className="text-sm" onClick={() => view.viewport?.frame(true)}>
+            Enquadrar só a escolhida
+          </Button>
+          {CAMERA_VIEWS.map((name) => (
+            <Button
+              key={name}
+              variant="ghost"
+              className="justify-start px-3 text-sm"
+              aria-pressed={camera === name}
+              disabled={!view.viewport}
+              onClick={() => {
+                skinPaint?.cancel()
+                view.viewport?.setView(name)
+                setCamera(name)
+              }}
+            >
+              {COPY.editor.model.views[name]}
+            </Button>
+          ))}
+          {viewExtras}
+        </SceneStageDropdown>
+      </details>
+    )
   const hints = useCanvasHints(mode)
   const settingsMenu = (
     // Apoios e passo do movimento: pouco usados, e o passo é o mais abstrato daqui.

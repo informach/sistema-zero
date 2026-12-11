@@ -310,6 +310,16 @@
   .sz-bar :is(.sz-bar-back, .sz-bar-name, .sz-bar-mode, .sz-bar-icon-btn, .sz-bar-pill) {
     touch-action: manipulation;
   }
+  /* A barra da Faísca (proposta visual de 11/12/2026, prancha F1): alvos de 64px, para o dedo, e
+     barra mais alta. O resto do desenho é o mesmo da barra de todas as faixas. */
+  [data-sz-faisca] .sz-bar {
+    --sz-bar-hit: 4rem;
+    min-height: 5.75rem;
+  }
+  [data-sz-faisca] .sz-bar :is(.sz-bar-icon-btn, .sz-bar-pill) svg {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
   .sz-bar
     :is(.sz-bar-back, .sz-bar-name, .sz-bar-mode, .sz-bar-icon-btn, .sz-bar-pill):focus-visible {
     outline: 2px solid var(--color-sz-focus);

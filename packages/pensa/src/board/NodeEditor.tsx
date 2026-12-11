@@ -19,7 +19,13 @@ export function NodeEditor({
   onDraftChange,
   readOnly = false,
   focusOnMount = false,
+  faisca = false,
 }: {
+  /**
+   * Faísca (proposta visual de 11/12/2026, prancha F5): o painel não pede texto à criança. A caixa
+   * de texto fica recolhida em "Escrever (para um adulto)", para registrar o que ela contou.
+   */
+  faisca?: boolean
   onDraftChange(dirty: boolean): void
   node: PensaBoardNode
   document: PensaBoardDocument
@@ -74,9 +80,11 @@ export function NodeEditor({
   ])
   const inputId = useId()
   const textField = useRef<HTMLTextAreaElement>(null)
+  const adultSummary = useRef<HTMLElement>(null)
   useEffect(() => {
-    if (focusOnMount) textField.current?.focus()
-  }, [focusOnMount])
+    // Na Faísca a caixa de texto está recolhida: o foco vai para o "Escrever (para um adulto)".
+    if (focusOnMount) (faisca ? adultSummary.current : textField.current)?.focus()
+  }, [focusOnMount, faisca])
   function apply() {
     try {
       if (reference && new URL(reference).protocol !== 'https:') throw Error()
@@ -100,62 +108,140 @@ export function NodeEditor({
   return (
     <div className="pz-stack">
       <h2 className="pz-title">{node.kind === 'group' ? 'Seu grupo' : 'Sua ideia'}</h2>
-      <label htmlFor={inputId}>
-        {node.kind === 'image' ? 'Descrição da imagem' : 'O que você está pensando?'}
-      </label>
-      <textarea
-        ref={textField}
-        id={inputId}
-        className="pz-input pz-textarea"
-        rows={4}
-        value={text}
-        maxLength={4000}
-        disabled={readOnly}
-        onChange={(e) => setText(e.target.value)}
-      />
-      {expanded ? (
-        <>
-          <label>
-            Tipo de registro
-            <select
-              className="pz-input"
-              value={role}
+      {faisca ? (
+        <details className="pz-board__adult">
+          <summary ref={adultSummary} className="pz-muted">
+            Escrever (para um adulto)
+          </summary>
+          <div className="pz-stack">
+            <label htmlFor={inputId}>
+              {node.kind === 'image' ? 'Descrição da imagem' : 'O que você está pensando?'}
+            </label>
+            <textarea
+              ref={textField}
+              id={inputId}
+              className="pz-input pz-textarea"
+              rows={4}
+              value={text}
+              maxLength={4000}
+              disabled={readOnly}
+              onChange={(e) => setText(e.target.value)}
+            />
+            {expanded ? (
+              <>
+                <label>
+                  Tipo de registro
+                  <select
+                    className="pz-input"
+                    value={role}
+                    disabled={blocked}
+                    onChange={(e) => setRole(e.target.value as PensaBoardNode['role'])}
+                  >
+                    <option value="idea">Ideia</option>
+                    <option value="question">Dúvida</option>
+                    <option value="alternative">Possibilidade</option>
+                    <option value="decision">Decisão</option>
+                  </select>
+                </label>
+                <label>
+                  Etiquetas, separadas por vírgula
+                  <input
+                    className="pz-input"
+                    value={labels}
+                    maxLength={480}
+                    disabled={blocked}
+                    onChange={(e) => setLabels(e.target.value)}
+                  />
+                </label>
+                <label>
+                  Referência (https://)
+                  <input
+                    className="pz-input"
+                    type="url"
+                    value={reference}
+                    maxLength={2000}
+                    disabled={blocked}
+                    onChange={(e) => setReference(e.target.value)}
+                  />
+                </label>
+              </>
+            ) : null}
+            <button
+              type="button"
+              className="pz-btn pz-btn--action"
               disabled={blocked}
-              onChange={(e) => setRole(e.target.value as PensaBoardNode['role'])}
+              onClick={apply}
             >
-              <option value="idea">Ideia</option>
-              <option value="question">Dúvida</option>
-              <option value="alternative">Possibilidade</option>
-              <option value="decision">Decisão</option>
-            </select>
+              Aplicar
+            </button>
+            {message ? <p role="status">{message}</p> : null}
+          </div>
+        </details>
+      ) : (
+        <>
+          <label htmlFor={inputId}>
+            {node.kind === 'image' ? 'Descrição da imagem' : 'O que você está pensando?'}
           </label>
-          <label>
-            Etiquetas, separadas por vírgula
-            <input
-              className="pz-input"
-              value={labels}
-              maxLength={480}
-              disabled={blocked}
-              onChange={(e) => setLabels(e.target.value)}
-            />
-          </label>
-          <label>
-            Referência (https://)
-            <input
-              className="pz-input"
-              type="url"
-              value={reference}
-              maxLength={2000}
-              disabled={blocked}
-              onChange={(e) => setReference(e.target.value)}
-            />
-          </label>
+          <textarea
+            ref={textField}
+            id={inputId}
+            className="pz-input pz-textarea"
+            rows={4}
+            value={text}
+            maxLength={4000}
+            disabled={readOnly}
+            onChange={(e) => setText(e.target.value)}
+          />
+          {expanded ? (
+            <>
+              <label>
+                Tipo de registro
+                <select
+                  className="pz-input"
+                  value={role}
+                  disabled={blocked}
+                  onChange={(e) => setRole(e.target.value as PensaBoardNode['role'])}
+                >
+                  <option value="idea">Ideia</option>
+                  <option value="question">Dúvida</option>
+                  <option value="alternative">Possibilidade</option>
+                  <option value="decision">Decisão</option>
+                </select>
+              </label>
+              <label>
+                Etiquetas, separadas por vírgula
+                <input
+                  className="pz-input"
+                  value={labels}
+                  maxLength={480}
+                  disabled={blocked}
+                  onChange={(e) => setLabels(e.target.value)}
+                />
+              </label>
+              <label>
+                Referência (https://)
+                <input
+                  className="pz-input"
+                  type="url"
+                  value={reference}
+                  maxLength={2000}
+                  disabled={blocked}
+                  onChange={(e) => setReference(e.target.value)}
+                />
+              </label>
+            </>
+          ) : null}
+          <button
+            type="button"
+            className="pz-btn pz-btn--action"
+            disabled={blocked}
+            onClick={apply}
+          >
+            Aplicar
+          </button>
+          {message ? <p role="status">{message}</p> : null}
         </>
-      ) : null}
-      <button type="button" className="pz-btn pz-btn--action" disabled={blocked} onClick={apply}>
-        Aplicar
-      </button>
-      {message ? <p role="status">{message}</p> : null}
+      )}
       {node.reference ? (
         <a href={node.reference} target="_blank" rel="noopener noreferrer">
           Abrir referência

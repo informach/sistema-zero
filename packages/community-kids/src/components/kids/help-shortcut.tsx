@@ -4,6 +4,7 @@ import { CircleHelp } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/cn'
+import { corDa } from './faisca/faisca-parts'
 import { HELP_NAV } from './nav'
 
 /**
@@ -18,11 +19,28 @@ export function HelpShortcut({
   variant = 'icon',
   label = HELP_NAV.label,
 }: {
-  variant?: 'icon' | 'pill'
+  variant?: 'icon' | 'pill' | 'faisca'
   label?: string
 }) {
   const pathname = usePathname()
   const active = pathname === HELP_NAV.href || pathname.startsWith(`${HELP_NAV.href}/`)
+
+  if (variant === 'faisca') {
+    // O "Me ajuda" da Faísca: o ladrilho amarelo, do tamanho dos itens do menu.
+    return (
+      <Link
+        href={HELP_NAV.href}
+        prefetch={false}
+        aria-current={active ? 'page' : undefined}
+        className="fx-menu-item"
+      >
+        <span className="fx-ladrilho text-(--sz-ink)" style={corDa('ajuda')}>
+          <CircleHelp className="size-7" strokeWidth={2.25} aria-hidden />
+        </span>
+        <span className="min-w-0 flex-1 truncate">{label}</span>
+      </Link>
+    )
+  }
 
   if (variant === 'pill') {
     return (

@@ -12,7 +12,7 @@ import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
  */
 import { clsx } from 'clsx'
 import type { JSX } from 'react'
-import { Fragment, useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { COPY } from '../../../core/copy'
 import { filterTools, toolFallback } from '../../../core/toolCuration'
 import { isVectorGradient } from '../../../vector/model'
@@ -36,7 +36,7 @@ import { TOOL_GRID } from '../toolGrid'
 import { useScrollMore } from '../useScrollMore'
 import { useVectorEditor, type VectorColorChannel } from './VectorEditorScope'
 import { VectorInsertAssetDialog } from './VectorInsertAssetDialog'
-import { gradientCss, TOOLS } from './vectorTools'
+import { gradientCss, vectorToolsForBand } from './vectorTools'
 
 export function VectorToolbox({
   orientation = 'vertical',
@@ -45,9 +45,18 @@ export function VectorToolbox({
 }): JSX.Element {
   const vertical = orientation === 'vertical'
   const presentation = useCreatorPresentation()
+  const faisca = presentation?.band === 'faisca'
+  const tools = useMemo(() => vectorToolsForBand(faisca), [faisca])
   const [expansion, setExpanded] = useState<boolean | null>(null)
   const expanded = expansion ?? presentation?.detail === 'expanded'
-  const primary = presentation ? new Set([...presentation.primaryActions, 'brush']) : null
+  // Na Faísca o Selecionar fica à vista: o Maior, o Menor e o Girar da barra pedem uma forma escolhida.
+  const primary = presentation
+    ? new Set([
+        ...presentation.primaryActions,
+        'brush',
+        ...(presentation.band === 'faisca' ? ['select'] : []),
+      ])
+    : null
   const disclosure = presentation ? (
     <ToolButton
       instrument
@@ -74,9 +83,9 @@ export function VectorToolbox({
 
   // A ativa cortada viraria estado impossível: selecionada e fora da tela. Mesma régua do pixel.
   useEffect(() => {
-    const next = toolFallback(tool, TOOLS, allowTools)
+    const next = toolFallback(tool, tools, allowTools)
     if (next) setTool(next as typeof tool)
-  }, [tool, allowTools, setTool])
+  }, [tool, tools, allowTools, setTool])
 
   const divider = vertical ? (
     <hr className="pin-tool-divider" />
@@ -84,7 +93,7 @@ export function VectorToolbox({
     <span aria-hidden="true" className="mx-1 h-8 w-0.5 shrink-0 rounded bg-pin-border" />
   )
 
-  const drawNodes = filterTools(TOOLS, allowTools)
+  const drawNodes = filterTools(tools, allowTools)
     .filter((entry) => !primary || expanded || primary.has(entry.id) || entry.id === tool)
     .map((entry) => (
       <ToolButton

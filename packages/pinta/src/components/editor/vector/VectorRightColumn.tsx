@@ -34,6 +34,7 @@
  * miniatura do cabeçalho). Só tirar a Prévia da coluna mudaria essa conta
  * (adiado por decisão dela).
  */
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import type { JSX } from 'react'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { COPY } from '../../../core/copy'
@@ -73,6 +74,7 @@ function joinNames(names: string[]): string {
 
 export function VectorRightColumn(): JSX.Element {
   const { colorPick } = useVectorEditor()
+  const faisca = useCreatorPresentation()?.band === 'faisca'
   const columnRef = useRef<HTMLDivElement>(null)
   const more = useScrollMore(columnRef)
   const [open, setOpen] = useState<Record<PanelKey, boolean>>({
@@ -165,10 +167,27 @@ export function VectorRightColumn(): JSX.Element {
         className="pin-scroll-y flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto"
       >
         <PanelLook value="flat">
-          <PreviewPlayer disclosure={disclosure('preview')} />
-          <VectorLayerPanel disclosure={disclosure('layers')} />
-          <VectorColorsPanel disclosure={disclosure('colors')} />
-          <VectorPropertiesPanel disclosure={disclosure('appearance')} />
+          {faisca ? (
+            // Faísca (proposta visual de 11/12/2026): a coluna é a paleta. Camadas e Aparência
+            // continuam no editor, recolhidas em "Mais opções", para quando um adulto precisar.
+            <>
+              <VectorColorsPanel disclosure={disclosure('colors')} />
+              <details className="border-t border-pin-border px-3 py-2">
+                <summary className="flex min-h-11 cursor-pointer items-center font-bold text-pin-muted text-sm">
+                  Mais opções
+                </summary>
+                <VectorLayerPanel />
+                <VectorPropertiesPanel />
+              </details>
+            </>
+          ) : (
+            <>
+              <PreviewPlayer disclosure={disclosure('preview')} />
+              <VectorLayerPanel disclosure={disclosure('layers')} />
+              <VectorColorsPanel disclosure={disclosure('colors')} />
+              <VectorPropertiesPanel disclosure={disclosure('appearance')} />
+            </>
+          )}
         </PanelLook>
       </div>
       {more ? <ScrollMoreHint /> : null}
