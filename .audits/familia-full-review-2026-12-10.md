@@ -436,4 +436,10 @@ Navegador autenticado: reservas200 e quatro confirmações409/STUDIO_SEALED_TICK
 
 F41 GREEN4e5d7d2bf5/48692635380/job149671690689:8casos/50asserções, zero falhas,13,39s; cenário Estúdio265ms. A rodada intermediária274eba falhou por uso incorreto do helper do teste novo; chamada corrigida sem relaxar a negativa. Workflow temporário retirado após coleta. A conferência de salvamento pelo BFF/R2 publicado continua necessária.
 
+### F42 — catálogo integral não reconhecido como plano base (em qualificação)
+
+`isFamilyBaseDelivery` ainda exigia Jornada Kids. Uma base só com o catálogo integral não gravava período e o extra posterior retornava `needs_review`. Reprodução real em PostgreSQL:8b10a321ea/48699243396/job149694340113,86 aprovados e1 falha; Core independente14 aprovados e1 falha. Identificação corrigida na origem compartilhada, preservando compras históricas e a distinção de biblioteca avulsa. Focais31/93 aprovados; acrescentada regressão SQL da base e do extra coterminal. SQL, tipos, CI e publicação do novo lote pendentes. Recibo: docs/qa/familia-base-catalogo-20261211.md.
+
+O candidato anterior3b5a202ba0 passou CI completo(31 jobs aprovados), SQL, tipos e UI e avançou staging sem reescrever o histórico. CI de publicação48698957752 aguardava a onda anterior. Isso não conclui a auditoria nem qualifica F08/F17 ou o lote F42.
+
 O usuário confirmou que entrará na conta de teste. Aba Família foi trazida à frente; não navegar nem atualizar durante a digitação. A resposta não significa que a sessão já está autenticada.
