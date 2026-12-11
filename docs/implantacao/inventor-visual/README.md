@@ -49,37 +49,43 @@ staging primeiro.
 | I16 | Tablet: tocar no bloco da gaveta e depois no lugar do encaixe (aparelho de toque) |
 | — | Galerias das ferramentas: a do Construtor; Molda e Pinta com as casas da mesa, o giro de 45° e a casa do mapa do Construtor; o tablet em pé com a barra de baixo |
 
-## O que fica neste aparelho (sem backend novo)
+## Na conta e no aparelho
 
-- O diário de testes: `sz:diario:<perfil>` (até 60 entradas, formato validado).
-- O "Conte o que você aprendeu": `sz:aprendi:<perfil>:<aula>:sei|suponho|verificar`.
-- O jeito de participar das Oficinas: `sz:oficina:jeito:<perfil>`.
-- As partes do projeto no Estúdio: `sz:estudio:partes:<projeto>`.
-- As notas do planejador do Pensa: `sz:pensa:plano:<projeto>`.
+**Na conta (11/12/2026, a pedido dela):**
+- O diário de testes vai para `members.lesson_learner_investigations` (members 0327), um registro
+  por teste, várias por parte.
+  - A investigação escreve primeiro no aparelho (`sz:diario:<perfil>`) e sobe cada entrada nova ou
+    mudada (`lib/diario-na-conta.ts`).
+  - O id na conta deriva do perfil e do id do aparelho, então a subida não duplica.
+  - `sz:diario:<perfil>:na-conta` guarda o que a conta confirmou.
+  - O Início, o Meu espaço e o Família ("Testes do diário") leem da conta.
+- O "Conte o que você aprendeu" grava em `lesson_learner_notes` com os tipos `aprendi_sei`,
+  `aprendi_suponho` e `aprendi_verificar`.
+  - A chave antiga `sz:aprendi:<perfil>:<aula>:sei|suponho|verificar` sobe na primeira abertura e
+    vira a reserva do campo.
+- A tabela nova é coberta pela exclusão, pela junção de perfis e pela purga.
 
-A frente do Construtor criou a tabela do que a criança conta na aula (`lesson_learner_notes`,
-members 0320, com exclusão, junção de perfis e a leitura do responsável no Família), com os tipos
-`reflexao`, `previsao` e `aprendi`. Levar o Inventor para a conta é acrescentar tipos a ela: a
-hipótese de cada parte (com o rótulo Sei, Suponho ou Vou verificar e o resultado do teste) e o
-"aprendi" em três partes. Isso pede uma migration nova (a CHECK dos tipos) e o acerto com a frente
-do Construtor; até lá, o diário e o "aprendi" do Inventor ficam no aparelho.
+**Ainda só no aparelho:**
+- o jeito de participar das Oficinas: `sz:oficina:jeito:<perfil>`;
+- as partes do projeto no Estúdio, com as pilhas de cada uma: `sz:estudio:partes:<projeto>`;
+- as notas do planejador do Pensa: `sz:pensa:plano:<projeto>`.
+
+## Feito depois da staging (11/12/2026)
+
+- **"Testar só esta parte" no Estúdio:**
+  - cada parte guarda as suas pilhas, postas pelo + com o bloco escolhido;
+  - a prévia roda só elas (`preview/trialRun.ts`, filtro sobre a IR);
+  - roda sem os dados salvos do jogo, e o projeto não muda.
+- **Vista de cima no Jogo 3D:**
+  - um marcador na variante investigar dos três motores põe a câmera no alto só no desenho;
+  - o motor de sempre fica byte a byte igual, e os tetos não mudam.
+- **Tamanho no acervo:** o Members já mandava o tamanho guardado; o acervo do Inventor mostra
+  "· 123 KB". O Pensa não tem tamanho.
 
 ## Pendente
 
-Ficaram de fora três itens que pedem mudança maior do que esta frente:
-- **"Testar só esta parte" (Estúdio):** o código do jogo sai do IR de todas as pilhas, e o IR não
-  conhece bloco desligado. Rodar só as pilhas de uma parte pede uma variante do IR (ou do
-  gerador) e uma prévia de sessão que não grave no projeto.
-- **Vista de cima no Jogo 3D:** a câmera é do motor 3D, e os tetos de tamanho dos três motores não
-  têm folga (`three3dInvestigation.ts`). Pede subir um teto ou uma variante do motor, como a do
-  Investigar.
-- **Tamanho das criações no acervo:** o índice das criações na nuvem não traz o tamanho; pede o
-  campo no índice (o selo "Imagem" do Construtor já mostra as imagens baixadas).
-
-Também fica para depois:
-- levar o diário e o "aprendi" do Inventor para a conta (`lesson_learner_notes`, ver acima);
-- a conferência logada com um perfil Inventor na staging e a medida de desempenho do Início, da
-  aula e do Estúdio.
+- A conferência logada com um perfil Inventor de teste na staging e a medida de desempenho do
+  Início, da aula e do Estúdio.
 
 ## Como conferir
 
