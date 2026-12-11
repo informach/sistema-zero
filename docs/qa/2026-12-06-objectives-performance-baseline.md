@@ -2029,3 +2029,35 @@ Matriz 48805800057 APROVADA nos nove jobs, fonte `eab5bebc66`: 1257 funcionais/2
 grupos, cinco PostgreSQL, três inventário, dez externos de observador/navegador/
 ciclo e tipos dos cinco pacotes+runtime.test. Inventário: 157 manifestos/1995
 objetivos. Resumo em `output/methods-eab5/qualification-summary.json`.
+
+### Imports dentro de funções — 11/12
+
+Core `f5e33a82f1`, perfil importado em `8d5fd0b1e6`. Native 48824236637 APROVADO nos
+três jobs: 60 projetos/77 arquivos CPython 3.14.2 compilados sem execução, incluindo
+22 novos cenários na projeção declarativa separada. 31 candidatos, 23 inconclusivos
+e seis recusas técnicas. Passaram os cinco testes do guard de importação, controle
+histórico, tipos e regressões/reconciliação. Namespace normal conferido antes e
+depois da outra projeção, sem alteração de módulos/imports/globais.
+
+JSON dos projetos: 173053 bytes, SHA256
+`782c315a861588a57931865616aaa7c944873aad34ace858701e4773b941acad`.
+ZIP nativo: 118062 bytes, digest GitHub
+`eb6e310ddafcb61eef178a497b589d37e594244ca1b50d6aca9b359c240f6ee3`.
+Dados pequenos em `output/deferred-f5e33/native/`; identidade SDK dos fixtures
+explícita, sem nova prova de execução em SDK original/imagem.
+
+Focal 48824236697 APROVADO na mesma fonte Core: 218 contratos, sete CPython de
+classes SDK, dois ciclos RPC/SQLite e tipos Core/Members/runtime+runtime.test.
+Perfil `d40423d2877c888368e207a87b334be9a48e232904431bab9ecda299ffa9da8f`
+gerado/conferido no GitHub 48824236640 e importado; os sete bundles gerados ficaram
+idênticos. Não houve geração/build/testes pesados locais, integração ou deploy.
+
+A passagem desses casos confirma contratos estáticos e preservação de regressões;
+não mede a latência do fluxo de objetivos. A curadoria/leases do host ainda precisa
+consumir a projeção declarativa para compor identidades/conceitos. A medição integral
+e os gates de compatibilidade/ativação permanecem pendentes.
+
+Matriz 48824975060 APROVADA nos nove jobs, fonte `8d5fd0b1e6`: 1257 funcionais/29
+grupos, cinco PostgreSQL, três de inventário, dez externos de observador/navegador/
+ciclo e tipos dos cinco pacotes+runtime.test. Inventário: 157 manifestos/1995
+objetivos. Resumo em `output/deferred-f5e33/qualification-summary.json`.

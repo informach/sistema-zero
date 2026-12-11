@@ -15,22 +15,27 @@ com limites explícitos de análise e indisponibilidade distinguível de erro do
 **Tecnologias:** Core TypeScript puro, IR/Blockly e AST JavaScript/Python, Members, Admin,
 studio-runtime e execução isolada; QA e medições no GitHub/serviços remotos.
 
-## Estado atual — 11/12, candidatos a métodos Python qualificados; conceitos/destinos pendentes
+## Estado atual — 11/12, imports em funções qualificados no Core; composição/conceitos/destinos pendentes
 
 **Ainda não integrar nem promover o motor completo.** A branch de implementação continua
 `feat/objectives-complete-20261206`, no worktree `D:/sz-jornada-hotfix-20261206`. A correção de
 acesso da Jornada já está nas stagings; estes lotes semânticos continuam isolados.
 
-**Em revisão — imports dentro de funções:** projeção declarativa separada, reutilizando
+**Incremento qualificado — imports dentro de funções:** projeção declarativa separada, reutilizando
 o mesmo carregador/member lookup/import dotted-as. Não cria globais com nomes locais
 nem altera uma projeção já preparada para probes. O consumidor passa a conservar a
 origem léxica de aliases opacos importados e a aplicar a mesma recusa de alterações
-no mecanismo de importação, inclusive após reexports/aliases locais. Preparados 60
-projetos nativos (os 38 anteriores mais 22) e cinco testes do guard compartilhado;
-ainda sem resultado remoto deste lote. Não representa execução/inicialização nem
-aprovação de objetivo. Sem alteração dos leitores ou integração de saída.
+no mecanismo de importação, inclusive após reexports/aliases locais. Native 48824236637
+APROVADO nos três jobs: 60 projetos nativos (os 38 anteriores mais 22), cinco testes
+do guard compartilhado e regressões/reconciliação. Focal 48824236697 APROVADO: 218
+contratos, sete casos nativos de classes SDK, dois ciclos RPC/SQLite e tipos.
+Matriz 48824975060 APROVADA nos nove jobs: 1257 funcionais, banco, inventário,
+observador e tipos dos cinco pacotes.
+Não representa execução/inicialização nem aprovação de objetivo. Ainda falta ligar
+essa projeção à curadoria privada do host e às identidades de imports/acessos que
+compõem os papéis/conceitos. Sem alteração dos leitores ou integração de saída.
 
-**Incremento qualificado — candidatos a métodos de objetos:** consumidor Core cruza as
+**Baseline anterior — candidatos a métodos de objetos:** consumidor Core cruza as
 origens nativas com os módulos/imports já projetados e a identidade de classe/método do
 SDK original. Inclui aliases de construtor, receptor e método, homônimos, arquivos próprios
 e invalidação conservadora de escritas/exclusões. Ainda NÃO é prova de tipo vivo, chamada
@@ -42,7 +47,7 @@ APROVADO: 218 contratos, sete casos de classes SDK, dois ciclos RPC/SQLite e tip
 Matriz 48805800057 APROVADA nos nove jobs: 1257 funcionais, banco, inventário, observador
 e tipos dos cinco pacotes. Todos os processos pesados permaneceram no GitHub.
 
-**Incremento mais recente qualificado:** origens de valores e exclusões léxicas no
+**Base anterior — origens do compilador:** origens de valores e exclusões léxicas no
 compilador, fonte `6e3a36aae2`, contratos importados em `1a3766100b`. O produtor liga
 caminhos/chamadas às definições reais e conserva reatribuições, parâmetros, sombra,
 nonlocal e exclusões sem afirmar tipo/execução. Native48789778812 APROVADO:22 casos
@@ -51,9 +56,10 @@ novos CPython e13 contratos Core; matriz48789785434 APROVADA nos nove jobs, com
 51 missões,12 cenários/252 observações e seis curadorias. SDK candidato `e79c0df2…`,
 perfil `0e6d839d…`. Prova direta48795727178 APROVADA no mesmo SDK/imagem preservados:
 tipos runtime.test, análise privada, inspeção e caso de construtor/alias de método/
-exclusão sem executar os programas. Onze recibos conferidos. Alterações posteriores
-à imagem são somente QA/CI/documentação. O consumidor que cruza esses fatos com o
-SDK e os conceitos ainda está pendente; nenhum leitor público foi ativado.
+exclusão sem executar os programas. Onze recibos conferidos. Naquele lote, alterações
+posteriores à imagem eram somente QA/CI/documentação. O consumidor que cruza esses
+fatos com o SDK foi qualificado depois; conceitos e leitores continuam pendentes.
+Nenhum leitor público foi ativado.
 
 **Métodos do SDK já qualificados:** identidade de métodos do SDK original na fonte canônica
 `415f91eaa8`, contratos gerados importados em `5d2a736643`, QA final `2f06faff92`.
@@ -3780,3 +3786,55 @@ original, mantendo a recusa privada para estrutura até essa composição estar
 completa. Permanecem pendentes os leitores, a migração, a compatibilidade de abas/
 SDKs, o desempenho integral e o corte único em staging/produção. Nenhum leitor
 público foi ativado; sem integração de saída ou deploy deste motor parcial.
+
+#### Imports dentro de funções pelo carregador compartilhado — 11/12
+
+Core `f5e33a82f1`; perfil importado em `8d5fd0b1e6`. A API privada
+`prepareStudioPythonImportCandidates` prepara outra projeção declarativa com os
+imports de escopos de função. Reutiliza a mesma resolução de módulo, import
+relativo, membro de pacote e travessia dotted-as; não há outro importador Python.
+O namespace normal continua sem carregar esses imports e sem receber globais com
+nomes locais. Os 22 cenários novos conferem a independência das duas projeções.
+
+Os registros extras conservam arquivo/índice/binding nativos e indicam `deferred`.
+Na projeção declarativa, um membro importado cujo valor é opaco também pode
+conservar seu armazenamento léxico (`retained`), para seguir a origem nativa de
+um alias de método. Esse campo não contém tipo vivo, instância ou inicialização.
+Reatribuição, exclusão, múltiplas origens e dados insuficientes não são promovidos
+a uma identidade de SDK pela grafia. Os consumidores públicos não foram ligados.
+
+A recusa de alterações no mecanismo de importação foi extraída para uma política
+compartilhada. O consumidor cruza a origem canônica do SDK, inclusive reexports
+e aliases locais de `sys.path`, antes de devolver candidatos. Um módulo próprio
+chamado `sys` não recebe identidade SDK pelo nome. Raízes opacas de valores SDK
+são conservadas apenas para essa recusa, sem inferir atributos, construção ou tipo.
+
+Native [48824236637](https://github.com/informach/sistema-zero/actions/runs/48824236637)
+APROVADO nos três jobs: 60 projetos/77 arquivos CPython 3.14.2 compilados sem
+executar os programas; 31 candidatos esperados, 23 inconclusivos e seis recusas
+técnicas. Inclui aliases, imports relativos/dotted-as, sombra por arquivo próprio,
+prioridade de SDK preloaded, import reatribuído/apagado, parâmetros, funções com
+aliases iguais e lookup de filho de pacote sobrescrito. Passaram também os cinco
+testes do guard, tipos, controle histórico e regressões de namespace/reconciliação.
+Relatórios pequenos em `output/deferred-f5e33/native/`; identidade SDK nos casos
+é um fixture explícito, não uma nova prova de execução no SDK original.
+
+Perfil `d40423d2877c888368e207a87b334be9a48e232904431bab9ecda299ffa9da8f`
+gerado/conferido no GitHub 48824236640 e importado em `8d5fd0b1e6`; os sete bundles
+de runtime gerados ficaram idênticos. Nenhuma geração/build/teste pesado local.
+Focal [48824236697](https://github.com/informach/sistema-zero/actions/runs/48824236697)
+APROVADO na mesma fonte Core: 218 contratos, sete casos nativos de classes SDK,
+dois ciclos RPC/SQLite e tipos Core/Members/runtime+runtime.test.
+Matriz [48824975060](https://github.com/informach/sistema-zero/actions/runs/48824975060)
+APROVADA nos nove jobs, fonte `8d5fd0b1e6`: 1257 funcionais/29 grupos, cinco
+PostgreSQL, três de inventário, dez externos de observador/navegador/ciclo e tipos
+dos cinco pacotes+runtime.test. Inventário: 157 manifestos/1995 objetivos.
+Resumo em `output/deferred-f5e33/qualification-summary.json`.
+
+**Próximo corte:** integrar essa projeção à curadoria/leases privados e aos
+consumidores de identidades de imports/acessos por escopo, conservando a projeção
+atual dos probes e as invalidações por troca de captura. Depois compor conceitos
+no grader canônico e qualificar o programa original antes de retirar a recusa
+privada para estrutura. Não basta trocar o namespace usado pelos probes nem
+atribuir identidade de API por nome. Permanecem leitores/migração, compatibilidade,
+desempenho integral e corte único. Sem integração de saída ou deploy neste lote.
