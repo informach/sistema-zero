@@ -2807,6 +2807,81 @@ test('private concepts cannot release a grade after their reference context is w
   expect(f.liveSdkJobs()).toBe(0)
 })
 
+test.each([
+  true,
+  false,
+])('one canonical grade composes private concepts and observed function results (%s)', async (correct) => {
+  const { f, input } = await globalConceptFixture()
+  const checks: SectionPythonProjectCheck[] = [
+    ...input.checks,
+    {
+      id: 'observed-return',
+      label: 'Resultado',
+      programmingLanguage: 'python',
+      profileId: f.project.runtime.profileId,
+      rule: {
+        type: 'functionReturns',
+        name: 'braco',
+        cases: [
+          { args: [], expected: true },
+          { args: [], expected: true },
+        ],
+      },
+    },
+  ]
+  const checker = new PythonProjectCheckerService({
+    ...f.serviceOptions,
+    namespace: f.namespaceService,
+    execute: async (options) => {
+      const request = await verifyPythonMissionRequest(options.mission, options.snapshot)
+      expect(request.probes[0]).toMatchObject({
+        type: 'projectFunctionReturns',
+        address: { path: ['desenhar'] },
+      })
+      expect(options.structure).toBe(false)
+      return semanticFunctionReport(options, [correct, correct])
+    },
+  })
+  const result = await checker.grade({ ...input, checks })
+  expect(result.results.map((item) => item.passed)).toEqual([true, true, true, true, correct])
+  expect(result.passed).toBe(correct)
+  expect(f.liveSdkJobs()).toBe(0)
+})
+
+test('private concepts capture their criteria and refuse unknown checks and recaptured SDK dependencies', async () => {
+  const { f, input } = await globalConceptFixture()
+  const lease = await f.namespaceService.analyze(input)
+  try {
+    const prepared = await lease.prepareConcepts()
+    input.checks[0]!.rule = { type: 'callsFunction', name: 'replacement' }
+    expect(prepared.present('concept-0')).toBe(true)
+    expect(() => prepared.present('not-admitted')).toThrow()
+    await prepared.assertCurrent()
+    await lease.resolve('initial', [{ module: 'math', path: ['sqrt'] }])
+    await expect(prepared.assertCurrent()).rejects.toThrow()
+  } finally {
+    await lease.retire()
+  }
+  expect(f.liveSdkJobs()).toBe(0)
+})
+
+test('an unmapped private concept is technical failure before executing the original program', async () => {
+  const { f, input } = await globalConceptFixture()
+  input.checks[0]!.rule = { type: 'callsFunction', name: 'not_in_the_models' }
+  let executions = 0
+  const checker = new PythonProjectCheckerService({
+    ...f.serviceOptions,
+    namespace: f.namespaceService,
+    validate: async (options) => {
+      executions++
+      return conceptHealthReport(options, true)
+    },
+  })
+  await expect(checker.grade(input)).rejects.toThrow()
+  expect(executions).toBe(0)
+  expect(f.liveSdkJobs()).toBe(0)
+})
+
 function semanticFunctionChecks(profileId: string): SectionPythonProjectCheck[] {
   return ['own-module', 'imported-copy'].map((id, index) => ({
     id,
@@ -2828,7 +2903,7 @@ function semanticFunctionChecks(profileId: string): SectionPythonProjectCheck[] 
 // lives in the immutable-image scenarios; this tests the production host composition.
 async function semanticFunctionReport(
   options: Parameters<typeof checkStudioPythonRevision>[0],
-  values: [number, number] = [3, 0],
+  values: [number | boolean, number | boolean] = [3, 0],
 ) {
   const snapshot = await verifyStudioPythonExecutionMetadata(options.snapshot)
   const request = await verifyPythonMissionRequest(options.mission, snapshot)
@@ -3013,7 +3088,7 @@ test.each([
   expect(cleanupWarnings).toBe(1)
 })
 
-test('private context never falls back when the namespace is unavailable, mismatched or the criteria include unmapped concepts', async () => {
+test('private context never falls back when the namespace is unavailable or mismatched', async () => {
   for (const mode of ['no-namespace', 'wrong-owner'] as const) {
     const f = await fixture(true, 'supported')
     const checker = new PythonProjectCheckerService({
