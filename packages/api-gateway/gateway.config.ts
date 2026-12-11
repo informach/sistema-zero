@@ -41,6 +41,7 @@ import {
   familyPauseGatewayRoutes,
 } from './src/infrastructure/config/family-pause-routes'
 import { familyPricingGatewayRoutes } from './src/infrastructure/config/family-pricing-routes'
+import { familyRenewalGatewayRoutes } from './src/infrastructure/config/family-renewal-routes'
 import { familyRiderReviewGatewayRoutes } from './src/infrastructure/config/family-rider-review-routes'
 import type { GatewayConfigInput } from './src/infrastructure/config/gateway-config.schema'
 import { guardianshipPolicyGatewayRoutes } from './src/infrastructure/config/guardianship-policy-routes'
@@ -1926,6 +1927,7 @@ const config: GatewayConfigInput = {
       funnelInternalToken: FUNNEL_INTERNAL_TOKEN,
       payments: paymentsInternalTransforms,
     }),
+    ...familyRenewalGatewayRoutes(paymentsInternalTransforms),
     ...accessRightsGatewayRoutes(membersInternalTransforms),
     ...scholarshipGatewayRoutes(membersInternalTransforms),
     // E6 (Sistema Zero Escola): gravar as referências da BNCC da aula (editor de curso do Admin).

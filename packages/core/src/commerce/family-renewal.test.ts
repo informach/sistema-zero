@@ -1,0 +1,72 @@
+import { describe, expect, test } from 'bun:test'
+import {
+  FamilyRenewalCancelRequestSchema,
+  FamilyRenewalFactsResponseSchema,
+  FamilyRenewalPageSchema,
+} from './family-renewal'
+
+const target = {
+  orderId: '11111111-1111-4111-8111-111111111111',
+  chargeId: '22222222-2222-4222-8222-222222222222',
+  subscriptionId: '33333333-3333-4333-8333-333333333333',
+}
+const familyId = '44444444-4444-4444-8444-444444444444'
+describe('renovação do contrato familiar', () => {
+  test('confirmação é explícita e o navegador não escolhe ator ou consumidor', () => {
+    const command = { operationId: crypto.randomUUID(), familyId, target, confirmed: true }
+    expect(FamilyRenewalCancelRequestSchema.safeParse(command).success).toBe(true)
+    for (const changed of [
+      { ...command, confirmed: false },
+      { ...command, confirmed: undefined },
+      { ...command, actorId: familyId },
+      { ...command, consumerId: 'funnel' },
+    ])
+      expect(FamilyRenewalCancelRequestSchema.safeParse(changed).success).toBe(false)
+  })
+  test('fatos em lote são completos, ordenados, únicos e limitados à janela original', () => {
+    const answer = {
+      request: {
+        purpose: 'family_renewal_facts_v1',
+        consumerId: 'funnel',
+        familyId,
+        targets: [target],
+      },
+      facts: [{ target, resolution: 'found', status: 'renewing' }],
+      window: { checkedAt: '2026-12-11T12:00:00.000Z', validUntil: '2026-12-11T12:00:02.000Z' },
+    }
+    expect(FamilyRenewalFactsResponseSchema.safeParse(answer).success).toBe(true)
+    expect(FamilyRenewalFactsResponseSchema.safeParse({ ...answer, facts: [] }).success).toBe(false)
+    expect(
+      FamilyRenewalFactsResponseSchema.safeParse({
+        ...answer,
+        facts: [{ ...answer.facts[0], target: { ...target, chargeId: familyId } }],
+      }).success,
+    ).toBe(false)
+    expect(
+      FamilyRenewalFactsResponseSchema.safeParse({
+        ...answer,
+        request: { ...answer.request, targets: [target, target] },
+      }).success,
+    ).toBe(false)
+    expect(
+      FamilyRenewalFactsResponseSchema.safeParse({
+        ...answer,
+        window: { ...answer.window, validUntil: '2026-12-11T12:00:02.001Z' },
+      }).success,
+    ).toBe(false)
+  })
+  test('visão do outro adulto recusa cartão, dados fiscais e metadata', () => {
+    const item = { target, label: 'Plano da família', paidUntil: null, status: 'renewing' }
+    const page = { familyId, items: [item], nextCursor: null }
+    expect(FamilyRenewalPageSchema.safeParse(page).success).toBe(true)
+    for (const sensitive of [
+      { card: { brand: 'visa', last4: '1234' } },
+      { metadata: {} },
+      { customer: { email: 'teste@example.com' } },
+      { providerSubscriptionId: 'privado' },
+    ])
+      expect(
+        FamilyRenewalPageSchema.safeParse({ ...page, items: [{ ...item, ...sensitive }] }).success,
+      ).toBe(false)
+  })
+})

@@ -1,0 +1,137 @@
+import { z } from 'zod'
+import { AuthorityWindowSchema, InstantSchema } from '../contracts'
+import { IdentityUuidSchema } from '../identity'
+
+const id = IdentityUuidSchema
+export const FAMILY_RENEWAL_PAGE_LIMIT = 25
+export const FAMILY_RENEWAL_FACTS_PATH = '/payments/internal/family-renewal-facts'
+export const FAMILY_RENEWAL_CANCEL_PATH = '/payments/internal/family-renewal-cancel'
+
+/** Original contract coordinates, never a provider identifier or a buyer's private view. */
+export const FamilyRenewalTargetSchema = z
+  .strictObject({
+    orderId: id,
+    chargeId: id,
+    subscriptionId: id,
+  })
+  .readonly()
+export type FamilyRenewalTarget = z.infer<typeof FamilyRenewalTargetSchema>
+
+export const FamilyRenewalStatusSchema = z.enum([
+  'pending',
+  'renewing',
+  'cancellation_pending',
+  'canceled',
+  'expired',
+])
+export type FamilyRenewalStatus = z.infer<typeof FamilyRenewalStatusSchema>
+
+export const FamilyRenewalFactsRequestSchema = z
+  .strictObject({
+    purpose: z.literal('family_renewal_facts_v1'),
+    familyId: id,
+    consumerId: z.string().min(1).max(200).regex(/^\S+$/u),
+    targets: z.array(FamilyRenewalTargetSchema).min(1).max(FAMILY_RENEWAL_PAGE_LIMIT),
+  })
+  .refine(
+    (value) =>
+      new Set(value.targets.map((target) => target.subscriptionId)).size === value.targets.length,
+  )
+export type FamilyRenewalFactsRequest = z.infer<typeof FamilyRenewalFactsRequestSchema>
+
+export const FamilyRenewalFactSchema = z.discriminatedUnion('resolution', [
+  z.strictObject({
+    target: FamilyRenewalTargetSchema,
+    resolution: z.literal('found'),
+    status: FamilyRenewalStatusSchema,
+  }),
+  z.strictObject({
+    target: FamilyRenewalTargetSchema,
+    resolution: z.literal('unqualified'),
+    status: z.null(),
+  }),
+])
+export const FamilyRenewalFactsResponseSchema = z
+  .strictObject({
+    request: FamilyRenewalFactsRequestSchema,
+    facts: z.array(FamilyRenewalFactSchema).min(1).max(FAMILY_RENEWAL_PAGE_LIMIT),
+    window: AuthorityWindowSchema,
+  })
+  .refine(
+    (value) =>
+      value.facts.length === value.request.targets.length &&
+      value.facts.every((fact, index) => {
+        const target = value.request.targets[index]
+        return (
+          target !== undefined &&
+          fact.target.orderId === target.orderId &&
+          fact.target.chargeId === target.chargeId &&
+          fact.target.subscriptionId === target.subscriptionId
+        )
+      }),
+  )
+export type FamilyRenewalFactsResponse = z.infer<typeof FamilyRenewalFactsResponseSchema>
+
+/** Sent only by the authenticated contract owner service after durable human confirmation. */
+export const FamilyRenewalExecutionSchema = z
+  .strictObject({
+    purpose: z.literal('family_renewal_cancel_v1'),
+    operationId: id,
+    familyId: id,
+    actorId: id,
+    target: FamilyRenewalTargetSchema,
+  })
+  .readonly()
+export type FamilyRenewalExecution = z.infer<typeof FamilyRenewalExecutionSchema>
+
+export const FamilyRenewalExecutionResultSchema = z
+  .strictObject({
+    operationId: id,
+    target: FamilyRenewalTargetSchema,
+    status: z.enum(['canceled', 'expired']),
+  })
+  .readonly()
+export type FamilyRenewalExecutionResult = z.infer<typeof FamilyRenewalExecutionResultSchema>
+
+export const FamilyRenewalCursorSchema = z
+  .strictObject({ createdAt: InstantSchema, orderId: id })
+  .readonly()
+export const FamilyRenewalPageRequestSchema = z.strictObject({
+  familyId: id,
+  cursor: FamilyRenewalCursorSchema.optional(),
+  limit: z.number().int().min(1).max(FAMILY_RENEWAL_PAGE_LIMIT).default(FAMILY_RENEWAL_PAGE_LIMIT),
+})
+export const FamilyRenewalContractSchema = z
+  .strictObject({
+    target: FamilyRenewalTargetSchema,
+    label: z.string().trim().min(1).max(200),
+    paidUntil: InstantSchema.nullable(),
+    status: FamilyRenewalStatusSchema,
+  })
+  .readonly()
+export const FamilyRenewalPageSchema = z.strictObject({
+  familyId: id,
+  items: z.array(FamilyRenewalContractSchema).max(FAMILY_RENEWAL_PAGE_LIMIT),
+  nextCursor: FamilyRenewalCursorSchema.nullable(),
+})
+export const FamilyRenewalCancelRequestSchema = z
+  .strictObject({
+    operationId: id,
+    familyId: id,
+    target: FamilyRenewalTargetSchema,
+    confirmed: z.literal(true),
+  })
+  .readonly()
+export type FamilyRenewalCancelRequest = z.infer<typeof FamilyRenewalCancelRequestSchema>
+
+export const FamilyRenewalReceiptSchema = z
+  .strictObject({
+    operationId: id,
+    familyId: id,
+    target: FamilyRenewalTargetSchema,
+    state: z.enum(['requested', 'canceled', 'needs_review']),
+    requestedAt: InstantSchema,
+    completedAt: InstantSchema.nullable(),
+  })
+  .refine((value) => (value.state === 'canceled') === (value.completedAt !== null))
+export type FamilyRenewalReceipt = z.infer<typeof FamilyRenewalReceiptSchema>

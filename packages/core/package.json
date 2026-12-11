@@ -19,6 +19,7 @@
     "./activity-demo-notice": "./src/activity-demo-notice/index.ts",
     "./community-agreements": "./src/community-agreements/index.ts",
     "./family-commerce/pause-return": "./src/family-commerce/pause-return.ts",
+    "./commerce/family-renewal": "./src/commerce/family-renewal.ts",
     "./socioemotional": "./src/socioemotional/index.ts",
     "./team-operations/authority": "./src/team-operations/authority.ts",
     "./guardian-subject-context": "./src/guardian-subject-context/index.ts",
