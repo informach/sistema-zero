@@ -20,32 +20,19 @@ export class DrizzleRankingCohortFactsRepository implements RankingCohortFactsRe
     private readonly clock: () => Date,
   ) {}
   async read(input: RankingCohortFactsRequest): Promise<RankingCohortFacts> {
-    const started = this.clock().getTime(),
-      request = RankingCohortFactsRequestSchema.parse(input),
-      deadline = Math.min(started + 2000, Date.parse(request.window.validUntil))
-    let last = started,
-      closed = false
-    const assertCurrent = () => {
-      const at = this.clock().getTime()
-      if (
-        closed ||
-        ![started, at, deadline].every(Number.isFinite) ||
-        Date.parse(request.window.checkedAt) > started ||
-        at < last ||
-        at >= deadline
-      ) {
-        closed = true
-        throw new RankingCohortFactsUnavailableError()
-      }
-      last = at
-      return at
-    }
+    const request = RankingCohortFactsRequestSchema.parse(input),
+      window = createAuthorityWindow({
+        clock: this.clock,
+        parent: request.window,
+        unavailable: () => new RankingCohortFactsUnavailableError(),
+      }),
+      assertCurrent = window.current
     assertCurrent()
     try {
       const frame = await this.db.transaction(
         async (tx) => {
           const beforeSql = async () => {
-            const remaining = Math.max(1, Math.floor(deadline - assertCurrent()))
+            const remaining = window.remainingMs()
             await tx.execute(
               sql`select set_config('statement_timeout',${`${remaining}ms`},true),set_config('lock_timeout',${`${remaining}ms`},true)`,
             )
@@ -87,7 +74,7 @@ export class DrizzleRankingCohortFactsRepository implements RankingCohortFactsRe
             request,
             records,
             checkedAt: request.window.checkedAt,
-            validUntil: new Date(deadline).toISOString(),
+            validUntil: window.validUntil,
             snapshotHash: sha256Hex(canonicalRankingCohortFacts({ request, records })),
           })
         },
@@ -96,8 +83,9 @@ export class DrizzleRankingCohortFactsRepository implements RankingCohortFactsRe
       assertCurrent()
       return frame
     } catch {
-      closed = true
       throw new RankingCohortFactsUnavailableError()
     }
   }
 }
+
+import { createAuthorityWindow } from '@sistemazero/core/contracts'

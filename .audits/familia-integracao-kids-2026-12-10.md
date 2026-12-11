@@ -62,7 +62,7 @@ Base3ad; recebidaa61e0cc88e.544 arquivos. A lista registra o escopo, não aprova
 - [ ] `packages/admin/tests/band-tracks-admin.test.ts` — a conferir
 - [ ] `packages/admin/tests/faixas-ui.test.tsx` — a conferir
 - [ ] `packages/api-gateway/gateway.config.ts` — a conferir
-- [ ] `packages/auth/src/application/profiles/get-public-profile.service.ts` — a conferir
+- [x] `packages/auth/src/application/profiles/get-public-profile.service.ts` — revisado: só apelido e opt-in; viewer explícito e separação social por idade pessoal
 - [ ] `packages/auth/src/composition-root.ts` — a conferir
 - [ ] `packages/auth/src/domain/profile/profile.aggregate.ts` — a conferir
 - [ ] `packages/auth/src/domain/profile/profile.errors.ts` — a conferir
@@ -142,14 +142,14 @@ Base3ad; recebidaa61e0cc88e.544 arquivos. A lista registra o escopo, não aprova
 - [ ] `packages/community-kids/src/lib/gamification-label.ts` — a conferir
 - [ ] `packages/community-kids/src/lib/home-data-read.ts` — a conferir
 - [ ] `packages/community-kids/src/lib/home-model.ts` — a conferir
-- [ ] `packages/community-kids/src/lib/own-creation-index.ts` — a conferir
+- [x] `packages/community-kids/src/lib/own-creation-index.ts` — revisado: época/fonte no cursor, reinício explícito, sem misturar gerações; sem alegação de teste publicado
 - [ ] `packages/community-kids/src/lib/platform-context-read.ts` — a conferir
 - [ ] `packages/community-kids/src/lib/save-platform-preference.ts` — a conferir
-- [ ] `packages/community-kids/src/server/home-data.ts` — a conferir
-- [ ] `packages/community-kids/src/server/own-creation-index.ts` — a conferir
-- [ ] `packages/community-kids/src/server/platform-context.ts` — a conferir
-- [ ] `packages/community-kids/src/server/platform-preferences.ts` — a conferir
-- [ ] `packages/community-kids/src/server/public-portfolio.ts` — a conferir
+- [x] `packages/community-kids/src/server/home-data.ts` — revisado: agregação e cache só nesta requisição; desempenho autenticado permanece em qualificação
+- [x] `packages/community-kids/src/server/own-creation-index.ts` — revisado: preserva protocolo/fontes do Pinta e sessão própria; custo do caminho autenticado ainda a medir
+- [x] `packages/community-kids/src/server/platform-context.ts` — revisado: cache por requisição, identidade resolvida no upstream; usa shell-context
+- [x] `packages/community-kids/src/server/platform-preferences.ts` — revisado: ausência/falha retorna apresentação indefinida, sem conceder capacidades; usa shell-context
+- [x] `packages/community-kids/src/server/public-portfolio.ts` — revisado: schema estrito e correlação ao perfil solicitado, prazo de1500ms; navegação autenticada pendente
 - [ ] `packages/community-kids/src/server/public-profile.ts` — a conferir
 - [ ] `packages/community-kids/src/server/ranking-frame.ts` — a conferir
 - [ ] `packages/community-kids/tests/archive-items.test.tsx` — a conferir
@@ -193,9 +193,9 @@ Base3ad; recebidaa61e0cc88e.544 arquivos. A lista registra o escopo, não aprova
 - [ ] `packages/core/src/creator-tools/presentation-presets.ts` — a conferir
 - [ ] `packages/core/src/creator-tools/presentation.test.ts` — a conferir
 - [ ] `packages/core/src/hub-access/index.ts` — a conferir
-- [ ] `packages/core/src/hub-access/kids-cohort.ts` — a conferir
-- [ ] `packages/core/src/hub-access/public-portfolio.ts` — a conferir
-- [ ] `packages/core/src/kids-platform/index.ts` — a conferir
+- [x] `packages/core/src/hub-access/kids-cohort.ts` — revisado: limite social por idade pessoal; Faísca/Explorador separados de menor/adulto
+- [x] `packages/core/src/hub-access/public-portfolio.ts` — revisado:24itens por página, cursor por data/ID/perfil, nenhum dado civil no contrato
+- [x] `packages/core/src/kids-platform/index.ts` — revisado: apresentação não concede acesso; falha sem faixa mantém estado desconhecido
 - [ ] `packages/core/src/kids-platform/kids-platform.test.ts` — a conferir
 - [ ] `packages/core/src/kids-platform/learning.test.ts` — a conferir
 - [ ] `packages/core/src/kids-platform/learning.ts` — a conferir
