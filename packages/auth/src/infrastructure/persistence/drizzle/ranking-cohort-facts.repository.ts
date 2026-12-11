@@ -1,3 +1,4 @@
+import { createAuthorityWindow } from '@sistemazero/core/contracts'
 import {
   canonicalRankingCohortFacts,
   type RankingCohortFacts,
@@ -87,5 +88,3 @@ export class DrizzleRankingCohortFactsRepository implements RankingCohortFactsRe
     }
   }
 }
-
-import { createAuthorityWindow } from '@sistemazero/core/contracts'
