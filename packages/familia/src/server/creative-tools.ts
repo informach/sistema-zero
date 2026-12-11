@@ -8,7 +8,7 @@ import {
 } from '@sistemazero/member-shell/server/studio-unlocks'
 import { cache } from 'react'
 import { getSession } from './session'
-import { shell } from './shell'
+import { shell } from './shell-context'
 
 export const getCreativeToolsState = cache(async () => {
   const [session, access, progress, unlocks] = await Promise.all([

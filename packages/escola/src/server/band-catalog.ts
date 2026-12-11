@@ -1,7 +1,7 @@
 import 'server-only'
 import { type AgeBandsCatalog, AgeBandsCatalogSchema } from '@sistemazero/core/band-authoring'
 import { cache } from 'react'
-import { shell } from './shell'
+import { shell } from './shell-context'
 
 /**
  * Trilhas por faixa (U3): as faixas como a autoria editou (o nome, a cor e as idades), a mesma

@@ -19,7 +19,7 @@ import { getMyCourse } from '@/server/members'
 import { getKidsPlatformContext } from '@/server/platform-context'
 import { getPlatformPreferences } from '@/server/platform-preferences'
 import { getSession } from '@/server/session'
-import { shell } from '@/server/shell'
+import { shell } from '@/server/shell-context'
 
 export const dynamic = 'force-dynamic'
 

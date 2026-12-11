@@ -8,7 +8,7 @@ import {
 } from '@/lib/home-data-read'
 import { getCreativeTools } from './creative-tools'
 import { bandTracksReadonly } from './members'
-import { shell } from './shell'
+import { shell } from './shell-context'
 
 export const getHomeCourseCollection = cache(() =>
   readHomeCourseCollection(shell.gateway.gatewayFetchReadonly),

@@ -8,7 +8,6 @@ export default async function LibraryDocumentLayout({ children }: { children: Re
   if (!parent) return children
   return (
     <>
-      <meta name="sz-session" content={parent.sessionId} />
       <FamilySessionBoundary />
       {children}
     </>

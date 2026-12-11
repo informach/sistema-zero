@@ -7,7 +7,7 @@ import {
 import { publicAuthPost } from '@sistemazero/member-shell/server/gateway'
 import type { AuthTokens } from '@sistemazero/member-shell/server/session'
 import { gatewayRaw, readJsonOf } from './raw-gateway'
-import { shell } from './shell'
+import { shell } from './shell-context'
 
 /**
  * G1 Aceitar o convite (A2). O link do e-mail do convite da equipe de uma escola chega aqui

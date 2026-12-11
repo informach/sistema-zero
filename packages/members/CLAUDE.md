@@ -1,5 +1,14 @@
 # CLAUDE.md — @sistemazero/members
 
+## Releitura do tíquete nativo do Estúdio (10/12/2026, sem migration)
+
+`learningSubjectCoordinates` carrega `subjectKind` para SQL; não é o viewer do tíquete.
+`getStudioSealTicket` compara o scope com `storageViewer` do contexto autorizado, como reserva e
+confirmação. Comparar o objeto inteiro das coordenadas recusava todos os tíquetes nativos na
+releitura do BFF. Conservar proveniência/geração de perfis institucionais sem conta criadora.
+O teste `learning-canonical-creations.test.ts` consulta antes de provar bytes e depois do commit;
+confirmar diretamente uma prova sintética não cobria a passagem que falhou em staging.
+
 ## Dificuldade dentro de cada faixa (09/12/2026, sem migration)
 
 - `BandAuthoringRepository` grava a marcação opcional `pedagogicalClassifications` em

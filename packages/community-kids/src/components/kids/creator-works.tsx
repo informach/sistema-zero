@@ -7,7 +7,7 @@ import { KidsSectionHeader } from '@/components/kids/kids-section-header'
 import { TOOL_SIGNATURE } from '@/lib/tool-signature'
 import { listOwnCreationIndex } from '@/server/own-creation-index'
 import { getSession } from '@/server/session'
-import { shell } from '@/server/shell'
+import { shell } from '@/server/shell-context'
 import { ArchiveItems } from './archive-items'
 import { CreatorGalleryCard as GaleriaCard } from './creator-gallery-card'
 

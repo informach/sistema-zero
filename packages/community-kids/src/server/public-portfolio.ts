@@ -1,7 +1,7 @@
 import 'server-only'
 import { PublicPortfolioPageSchema } from '@sistemazero/core/hub-access'
 import { cache } from 'react'
-import { shell } from './shell'
+import { shell } from './shell-context'
 
 export const readPublicPortfolio = cache(async (profileId: string, cursor?: string) => {
   const result = await shell.gateway.gatewayFetchReadonly(

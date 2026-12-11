@@ -21,7 +21,7 @@ import {
   listMyCourses,
   listParentCatalog,
 } from '@/server/members'
-import { shell } from '@/server/shell'
+import { shell } from '@/server/shell-context'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = { title: 'Pacote da família' }

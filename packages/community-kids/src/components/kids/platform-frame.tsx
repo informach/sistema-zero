@@ -7,7 +7,7 @@ import { areaAdultaContinuarUrl } from '@/lib/links'
 import { getKidsPlatformContext } from '@/server/platform-context'
 import { getPlatformPreferences } from '@/server/platform-preferences'
 import { getSession } from '@/server/session'
-import { shell } from '@/server/shell'
+import { shell } from '@/server/shell-context'
 import { AgeContinuationNotice } from './age-continuation-notice'
 import { PlatformSupports } from './platform-supports'
 

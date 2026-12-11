@@ -109,7 +109,10 @@ describe('A4: as rotas da aula no Escola', () => {
         expect({
           path,
           source,
-          ok: source === '@/server/shell' || source?.startsWith('@sistemazero/member-shell/'),
+          ok:
+            source === '@/server/shell' ||
+            source === '@/server/shell-context' ||
+            source?.startsWith('@sistemazero/member-shell/'),
         }).toEqual({
           path,
           source,

@@ -11,8 +11,8 @@ const shellMock = {
   shell: { gateway: { gatewayFetchReadonly: async () => reply } },
 }
 mock.module('server-only', () => ({}))
-mock.module('@/server/shell', () => shellMock)
-mock.module('../src/server/shell', () => shellMock)
+mock.module('@/server/shell-context', () => shellMock)
+mock.module('../src/server/shell-context', () => shellMock)
 const reads = await import('../src/server/school-reads')
 const { loadUnitData } = await import('../src/server/unit-data')
 

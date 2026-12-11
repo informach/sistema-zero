@@ -1,52 +1,22 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { DrizzleContentAdminRepository } from '../../src/infrastructure/persistence/drizzle/content-admin.repository'
-import {
-  createDbConnection,
-  type DbConnection,
-} from '../../src/infrastructure/persistence/drizzle/db'
-import { prepareContentReadinessTables } from './content-readiness-fixture'
-import { prepareTestDatabase } from './test-database'
+import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
+import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
-const url = await prepareTestDatabase()
+const url = accessRightsDatabaseUrl ?? process.env.TEST_DATABASE_URL
 describe.skipIf(!url)('journey authoring readiness (Postgres)', () => {
   let conn: DbConnection
   let repo: DrizzleContentAdminRepository
-  const ownedCourses: string[] = []
+  let fixture: Awaited<ReturnType<typeof openAccessRightsDatabase>> | undefined
   beforeAll(async () => {
     if (!url) throw new Error('Missing test database')
-    conn = createDbConnection(url)
-    await prepareContentReadinessTables(conn)
-    // O publisher qualifica a Publicação na mesma TX: o harness precisa do schema real dela.
-    await conn.sql.begin(async (transaction) => {
-      await transaction`select pg_advisory_xact_lock(20261204, 235)`
-      const [existing] = await transaction`select
-        to_regclass('members.content_roles') as roles,
-        to_regclass('members.editorial_items') as items,
-        to_regclass('members.editorial_checks') as checks`
-      if (existing?.roles && existing.items && existing.checks) return
-      if (existing?.roles || existing?.items || existing?.checks)
-        throw new Error('Schema editorial parcial no banco de teste.')
-      const migration = await Bun.file(
-        new URL(
-          '../../src/infrastructure/persistence/drizzle/migrations/0235_editorial_pipeline.sql',
-          import.meta.url,
-        ),
-      ).text()
-      for (const statement of migration.split('--> statement-breakpoint'))
-        if (statement.trim()) await transaction.unsafe(statement)
-    })
+    fixture = await openAccessRightsDatabase(url)
+    conn = fixture.connection
     repo = new DrizzleContentAdminRepository(conn.db)
-  })
+  }, 60_000)
   afterAll(async () => {
-    if (!conn) return
-    for (const id of ownedCourses) {
-      await conn.sql`delete from members.lesson_blocks where lesson_id in (select id from members.lessons where course_id = ${id})`
-      await conn.sql`delete from members.lessons where course_id = ${id}`
-      await conn.sql`delete from members.modules where course_id = ${id}`
-      await conn.sql`delete from members.courses where id = ${id}`
-    }
-    await conn.close()
+    await fixture?.close()
   })
   async function seed() {
     const course = await repo.createCourse({
@@ -66,7 +36,6 @@ describe.skipIf(!url)('journey authoring readiness (Postgres)', () => {
       modality: null,
       learner: null,
     })
-    ownedCourses.push(course.id)
     const mod = await repo.createModule(course.id, { title: 'Mundo', summary: null })
     const lesson = await repo.createLesson(mod.id, course.id, {
       slug: 'publicar',
@@ -106,7 +75,6 @@ describe.skipIf(!url)('journey authoring readiness (Postgres)', () => {
       modality: null,
       learner: null,
     })
-    ownedCourses.push(course.id)
     expect(course.videoBeforeActivity).toBe(true)
     expect(await guardada(course.id)).toBe(true)
     expect(await repo.updateCourse({ ...course, videoBeforeActivity: false })).toBe(true)
@@ -129,7 +97,6 @@ describe.skipIf(!url)('journey authoring readiness (Postgres)', () => {
       learner: 'child',
     })
     if (!clone) throw new Error('O clone não nasceu')
-    ownedCourses.push(clone.id)
     expect(clone.videoBeforeActivity).toBe(true)
     expect(await guardada(clone.id)).toBe(true)
   })
@@ -156,7 +123,6 @@ describe.skipIf(!url)('journey authoring readiness (Postgres)', () => {
       modality: null,
       learner: null,
     })
-    ownedCourses.push(course.id)
     expect(course.workloadHours).toBe(1)
     expect(await guardada(course.id)).toBe(1)
     expect(await repo.updateCourse({ ...course, workloadHours: 12 })).toBe(true)
@@ -171,7 +137,6 @@ describe.skipIf(!url)('journey authoring readiness (Postgres)', () => {
       learner: 'child',
     })
     if (!clone) throw new Error('O clone não nasceu')
-    ownedCourses.push(clone.id)
     expect(clone.workloadHours).toBe(12)
     expect(await guardada(clone.id)).toBe(12)
   })

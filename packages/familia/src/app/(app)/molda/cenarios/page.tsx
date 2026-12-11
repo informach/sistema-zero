@@ -4,7 +4,7 @@ import { cenariosToolAccessFromTools } from '@sistemazero/member-shell/lib/learn
 import { notFound } from 'next/navigation'
 import { getCreativeToolsState } from '@/server/creative-tools'
 import { getSession } from '@/server/session'
-import { shell } from '@/server/shell'
+import { shell } from '@/server/shell-context'
 
 export const dynamic = 'force-dynamic'
 

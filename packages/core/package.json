@@ -51,6 +51,7 @@
     "./account-removal/peer": "./src/account-removal/peer.ts",
     "./account-removal/admin": "./src/account-removal/admin.ts",
     "./account-removal/learner": "./src/account-removal/learner.ts",
+    "./account-removal/learner-view": "./src/account-removal/learner-view.ts",
     "./family-identity": "./src/family-identity/index.ts",
     "./family-identity/guarded-profile-discovery": "./src/family-identity/guarded-profile-discovery.ts",
     "./family-membership": "./src/family-membership/index.ts",

@@ -3,9 +3,9 @@
 # O runtime é NODE (não Bun): `next build`/`next start` sob o runtime do Bun não é
 # suportado oficialmente — o bun entra SÓ p/ instalar o workspace (bun.lock).
 
-FROM node:22-bookworm-slim AS build
+FROM node:22.24.0-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070 AS build
 # Binário do bun emprestado da imagem oficial (instalação do workspace).
-COPY --from=oven/bun:1 /usr/local/bin/bun /usr/local/bin/bun
+COPY --from=oven/bun:1.4.5@sha256:3aa040e5445efa09d75bb428a64ba50db13e2b3ac9b6b0c7f145615f62b2ee18 /usr/local/bin/bun /usr/local/bin/bun
 WORKDIR /app
 COPY . .
 RUN bun install --frozen-lockfile
@@ -14,7 +14,7 @@ ENV NODE_ENV=production
 # quebra a resolução do React nos workers de static-export — ver CLAUDE.md do admin).
 RUN cd packages/helpdesk-app && npm run build
 
-FROM node:22-bookworm-slim AS runner
+FROM node:22.24.0-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070 AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 # Railway injeta $PORT em runtime; fallback p/ a porta canônica do helpdesk-app.

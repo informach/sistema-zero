@@ -2,8 +2,8 @@ import { describe, expect, mock, test } from 'bun:test'
 
 /** A2, G12: a leitura do relatório pelo espaço da escola e pelo Members (dublê da borda). */
 mock.module('server-only', () => ({}))
-mock.module('@/server/shell', () => ({ shell: {} }))
-mock.module('../src/server/shell', () => ({ shell: {} }))
+mock.module('@/server/shell-context', () => ({ shell: {} }))
+mock.module('../src/server/shell-context', () => ({ shell: {} }))
 const { loadSchoolReport, readPeriod, REPORT_ACTIVITY_PAGES } = await import('../src/server/report')
 const { reportCsv, reportNotice } = await import('../src/lib/school-report')
 const { buildReportPdf } = await import('../src/server/report-pdf')

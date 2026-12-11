@@ -1,6 +1,6 @@
 import 'server-only'
 import { createParentLearnerDirectoryReader } from '@sistemazero/member-shell/server/parent-learner-directory'
-import { shell } from './shell'
+import { shell } from './shell-context'
 
 const directory = createParentLearnerDirectoryReader({
   session: shell.session,

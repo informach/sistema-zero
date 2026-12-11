@@ -2,6 +2,7 @@ import { PintaAccountSession } from '@sistemazero/member-shell/components/creato
 import { ImpersonationBanner } from '@sistemazero/member-shell/components/impersonation-banner'
 import { AcessoSchema } from '@sistemazero/member-shell/lib/arquipelago-contracts'
 import { learnerIdentity } from '@sistemazero/member-shell/lib/learner-identity'
+import { parentSessionOf } from '@sistemazero/member-shell/lib/parent-session'
 import { redirect } from 'next/navigation'
 import { CommunityFrame } from '@/components/community/community-frame'
 import { AdultGamificationProvider } from '@/components/community/gamification-provider'
@@ -12,7 +13,7 @@ import { getAvatarReadonly } from '@/server/members'
 import { isOwnAdultAccountSession } from '@/server/own-account'
 import { readPublicIdentityReadonly } from '@/server/public-identity'
 import { getSession } from '@/server/session'
-import { shell } from '@/server/shell'
+import { shell } from '@/server/shell-context'
 
 export const dynamic = 'force-dynamic'
 
@@ -25,6 +26,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   // foto enviada saiu. Best-effort e SOMENTE-LEITURA (layout é Server Component: refresh/escrita
   // de cookie aqui LANÇA). Sem avatar, gateway fora ou access expirado → as iniciais.
   const ownAccount = isOwnAdultAccountSession(session)
+  const parent = parentSessionOf(session)
   const [avatar, gamification, acessoJogo, identity, bandCatalog] = await Promise.all([
     getAvatarReadonly().catch(() => null),
     shell.members.getGamificationReadonly({ withRanking: true }).catch(() => null),
@@ -61,6 +63,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           ) : null
         }
       >
+        {/* Toda página autenticada, inclusive o Início, usa a mesma sessão documental.
+            A guarda e as permissões de cada filho continuam sendo conferidas pelo Auth. */}
+        {parent ? <meta name="sz-session" content={parent.sessionId} /> : null}
         {/* Outra aba entregou este aparelho à criança: esta sai da área adulta na hora. */}
         <FamilyLockListener />
         <PintaAccountSession audience="adult" session={session}>

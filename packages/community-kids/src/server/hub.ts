@@ -3,7 +3,7 @@ import type { MyWallsView } from '@sistemazero/core/institutions'
 import { readMyWallsView } from '@sistemazero/member-shell/lib/kids-walls'
 import { cache } from 'react'
 import { getSession } from './session'
-import { shell } from './shell'
+import { shell } from './shell-context'
 
 /**
  * Os murais da criança (Famílias e Escolas, lote 17; contrato em

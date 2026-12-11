@@ -1,6 +1,6 @@
 import { isSupportSession } from '@sistemazero/member-shell/lib/act'
 import { handleLivePreview } from '@sistemazero/member-shell/routes/live-preview'
-import { shell } from '@/server/shell'
+import { shell } from '@/server/shell-context'
 
 // O jogo do Estúdio da sala roda num documento temporário FORA desta origem (R2 privado, URL
 // assinada): o mesmo do Kids. Sessão de suporte fica fora da sala, como em /api/live.

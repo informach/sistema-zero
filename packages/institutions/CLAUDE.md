@@ -757,9 +757,11 @@ o atraso (`assignmentLateWindowOpen`, `assignmentLateResult`), as frases e as vi
   resultado; os únicos e os CHECKs; o fluxo inteiro com o SQL de verdade, as duas voltas do ciclo ao
   mesmo tempo com o lock de verdade, o atraso e o fechamento; a prova por mutação dentro de uma
   transação que volta atrás): rodada num Postgres 16 descartável em 29/11/2026, 38 de 38, duas vezes.
-  ⚠️ No Docker do Windows o `TRUNCATE` do `beforeEach` espera disco (`DataFileImmediateSync`) e passa
-  dos 5 s do bun: suba o banco descartável com `-c fsync=off -c synchronous_commit=off -c
-  full_page_writes=off`.
+  A preparação das duas escolas roda em uma única transação, incluindo o `TRUNCATE`, com os
+  mesmos repositórios e papéis por savepoints. As referências só são publicadas após commit;
+  falha no preparo conserva integralmente a semente anterior. O `beforeEach` tem orçamento
+  próprio de30s, separado dos prazos dos casos. A regressão de rollback e as políticas RLS são
+  conferidas com PostgreSQL real em `tests/db/isolation.test.ts`.
 
 ## O mural de cada instituição (29/11/2026, Famílias e Escolas, lote 17)
 

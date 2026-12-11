@@ -1,7 +1,7 @@
 import 'server-only'
 import { readKidsPlatformPreferences } from '@sistemazero/core/kids-platform'
 import { cache } from 'react'
-import { shell } from './shell'
+import { shell } from './shell-context'
 
 export const getPlatformPreferences = cache(async () => {
   try {

@@ -9,7 +9,7 @@ import { getEnv } from '../lib/env'
 import { studioRecordedSpeechAllowed } from '../lib/recorded-speech'
 import { checkChallengeAccessReadonly, getAiCreditsReadonly, getChallengeReadonly } from './members'
 import type { getSession } from './session'
-import { shell } from './shell'
+import { shell } from './shell-context'
 
 /** Start optional reads alongside the access gate; consume only after access is confirmed. */
 export function prepareStudioServices() {

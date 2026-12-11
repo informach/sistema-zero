@@ -1,0 +1,15 @@
+# Releitura da intenção nativa do Estúdio
+
+F41. No navegador autenticado, quatro confirmações do mesmo projeto receberam409/STUDIO_SEALED_TICKET_INVALID depois de reservas200. As respostas foram lidas sem extrair cookies, credenciais, URLs de upload ou conteúdo do projeto. Kids e Members estavam no SHAa61e0cc88e (deployments03e0b0d5 e8e66fe2b, ambos SUCCESS), confirmado pelo Railway. Essa saúde não comprovava o salvamento.
+
+O repositório nativo passa as coordenadas SQL do sujeito ao leitor do tíquete. Elas incluem `subjectKind`; o scope do tíquete contém o viewer de armazenamento. A comparação JSON do objeto inteiro recusava o campo extra, mesmo com nonce, prazo e revisão corretos. A confirmação direta nos testes antigos pulava essa releitura feita pelo BFF.
+
+RED e64a9890a9/48691878460/job149669087517: o caso SQL real passou a consultar a intenção depois da reserva, antes de confirmar os bytes. Reproduziu `ticket-invalid` em50ms;7casos passaram e1falhou, sem erro de preparação. A correção compara a intenção com `storageViewer` derivado do próprio contexto autorizado, como a reserva e a confirmação já fazem. Conserva a proveniência institucional de perfis sem conta criadora e todas as verificações de identidade/audiência, nonce, prazo, base e revisão.
+
+A regressão também consulta o recibo confirmado e recusa nonce diferente. A prova de bytes desta suíte é sintética e declarada; R2/BFF e salvamento real ainda precisam de conferência depois da publicação. A rodada274eba84b2/48692310500 passou a primeira releitura, mas encontrou um erro no teste novo de nonce: o helper da suíte recebe uma função e recebeu uma Promise. A rejeição não aguardada interferiu no caso seguinte. Corrigida a chamada para o helper existente em4e5d7d2bf5, sem mudar o produto. Nova rodada GREEN em andamento. Não há alteração de schema ou migração de dados nesta correção.
+
+GREEN4e5d7d2bf5/48692635380/job149671690689:8testes passaram,50asserções, zero falhas,13,39s. O caso completo de Estúdio, com as consultas e negativas acrescentadas, passou265ms. Log `studio-ticket-green-4e5d7d.log`. Workflow temporário retirado após guardar os recibos. CI final, implantação e salvamento real ainda necessários.
+
+Revisão pedagógica relacionada: o guia inclui representação manual de ideias em Faísca/Explorador. O quadro manual do Pensa pode abrir com licença; sua capacidade de planejador e a conversa com IA permanecem sujeitas à idade. O perfil Explorador real mostrou apenas studio/pinta/molda em `tools.capabilities`, e pensa/ai como futuras no Construtor. A disponibilidade do quadro não foi classificada como falha. Comentários antigos que confundiam quadro e planejador foram esclarecidos.13testes focais do core e Kids passaram.
+
+Medida disponível no segundo conector: navegação documental inicial do Kids em `/`, iniciada2026-12-11T01:05:35.994Z, TTFB647ms, FCP1372ms, DOMContentLoaded/load1582ms. O caminho atual era `/criar` por navegação cliente; estes tempos não são atribuídos ao Criar nem ao editor. Os recursos acumulados incluem navegações posteriores e não medem o bundle inicial. Uma amostra existente, sem medição de LCP/INP/p95 ou uso completo do editor.

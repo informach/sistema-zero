@@ -2,7 +2,7 @@ import { loadLiveRoomInitial } from '@sistemazero/member-shell/server/live-room-
 import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/voice-transcribe'
 import { getEnv } from '@/lib/env'
 import { getSession } from '@/server/session'
-import { shell } from '@/server/shell'
+import { shell } from '@/server/shell-context'
 import { LiveRoomClient } from './live-room-client'
 
 export const dynamic = 'force-dynamic'

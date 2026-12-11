@@ -1,10 +1,10 @@
 import {
-  LearnerRemovalViewSchema,
+  LearnerRemovalListSchema,
+  LearnerRemovalReplySchema,
   RequestLearnerRemovalSchema,
 } from '@sistemazero/core/account-removal/learner'
 import { RequestBodyTooLargeError, readJsonBodyWithLimit } from '@sistemazero/core/http'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
-import { z } from 'zod'
 import { isSameOriginRequest } from '../lib/csrf'
 import type { GatewayResponse } from '../server/gateway'
 import type { SessionModule } from '../server/session'
@@ -18,13 +18,6 @@ type RemovalGateway = (
   path: string,
   options: { method?: 'GET' | 'POST'; body?: unknown; signal: AbortSignal },
 ) => Promise<GatewayResponse>
-
-const ReplySchema = z.object({ removal: LearnerRemovalViewSchema.nullable() })
-const ListSchema = z.object({
-  removals: z
-    .array(z.object({ removal: LearnerRemovalViewSchema, name: z.string().max(200) }))
-    .max(20),
-})
 
 function unavailable() {
   return error('SERVICE_UNAVAILABLE', 'Não conseguimos abrir a exclusão agora.', 503)
@@ -86,13 +79,21 @@ export function createParentLearnerRemovalRoutes(
   session: Pick<SessionModule, 'getSession'>,
   gateway: RemovalGateway,
 ) {
-  const reply = async (request: Request, result: GatewayResponse, profileId: string) => {
+  const reply = async (
+    request: Request,
+    result: GatewayResponse,
+    profileId: string,
+    operationId?: string,
+    expectedState?: 'cancelled',
+  ) => {
     request.signal.throwIfAborted()
     if (result.status !== 200) return upstreamError(result)
-    const parsed = ReplySchema.safeParse(result.body)
+    const parsed = LearnerRemovalReplySchema.safeParse(result.body)
     if (!parsed.success) return unavailable()
     if (parsed.data.removal && parsed.data.removal.target.profileId !== profileId)
       return unavailable()
+    if (operationId && parsed.data.removal?.operationId !== operationId) return unavailable()
+    if (expectedState && parsed.data.removal?.state !== expectedState) return unavailable()
     return response(parsed.data)
   }
   return {
@@ -104,7 +105,7 @@ export function createParentLearnerRemovalRoutes(
         const result = await gateway('/auth/parents/removals', { signal: request.signal })
         request.signal.throwIfAborted()
         if (result.status !== 200) return upstreamError(result)
-        const parsed = ListSchema.safeParse(result.body)
+        const parsed = LearnerRemovalListSchema.safeParse(result.body)
         return parsed.success ? response(parsed.data) : unavailable()
       },
     },
@@ -142,7 +143,7 @@ export function createParentLearnerRemovalRoutes(
           signal: request.signal,
           body: command.data,
         })
-        return reply(request, result, profileId.data)
+        return reply(request, result, profileId.data, command.data.operationId)
       },
     },
     cancel: {
@@ -163,7 +164,7 @@ export function createParentLearnerRemovalRoutes(
           `/auth/parents/profiles/${profileId.data}/removal/${operationId.data}/cancel`,
           { method: 'POST', signal: request.signal },
         )
-        return reply(request, result, profileId.data)
+        return reply(request, result, profileId.data, operationId.data, 'cancelled')
       },
     },
   }

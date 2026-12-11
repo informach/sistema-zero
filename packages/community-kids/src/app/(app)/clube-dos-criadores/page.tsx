@@ -2,7 +2,7 @@ import { KidsClubeOffByParent } from '@/components/kids/kids-clube-off'
 import { KidsLockedClube } from '@/components/kids/kids-locked-clube'
 import { KidsSpaceViewClient } from '@/components/kids/kids-space-view-client'
 import { getSession } from '@/server/session'
-import { shell } from '@/server/shell'
+import { shell } from '@/server/shell-context'
 
 export const dynamic = 'force-dynamic'
 

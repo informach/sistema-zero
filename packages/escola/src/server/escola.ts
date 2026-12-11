@@ -5,7 +5,7 @@ import { cache } from 'react'
 import type { EscolaSection } from '@/lib/escola-menu'
 import { type EscolaAccess, readEscolaAccessFrom, sectionGate } from '@/lib/escola-session'
 import { readUnit } from './school-reads'
-import { shell } from './shell'
+import { shell } from './shell-context'
 
 /**
  * Quem está no app neste pedido (deduplicado entre o layout e a página pelo React), pela

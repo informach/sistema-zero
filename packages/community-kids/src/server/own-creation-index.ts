@@ -16,7 +16,7 @@ import {
 import { cache } from 'react'
 import { causalIndexCursor, ownCreationIndex } from '@/lib/own-creation-index'
 import { getSession } from './session'
-import { shell } from './shell'
+import { shell } from './shell-context'
 
 export const listOwnCreationIndex = cache(
   async (tool: 'studio' | 'pinta' | 'molda', limit: number, cursor?: string) => {

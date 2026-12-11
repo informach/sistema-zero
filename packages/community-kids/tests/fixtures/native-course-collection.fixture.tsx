@@ -51,7 +51,7 @@ const members = new Proxy(
     },
   },
 )
-mock.module('@/server/shell', () => ({
+mock.module('@/server/shell-context', () => ({
   shell: {
     members,
     auth: new Proxy({}, { get: () => noPrivate }),

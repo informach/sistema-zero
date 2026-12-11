@@ -20,8 +20,8 @@ const membersMock = { checkPensaAccessReadonly, getGamificationReadonly }
 mock.module('@/server/members', () => membersMock)
 mock.module('../../src/server/members', () => membersMock)
 const shellMock = { shell: { auth: { getMyProfileReadonly: async () => null } } }
-mock.module('@/server/shell', () => shellMock)
-mock.module('../../src/server/shell', () => shellMock)
+mock.module('@/server/shell-context', () => shellMock)
+mock.module('../../src/server/shell-context', () => shellMock)
 
 const { kidsTools, kidsToolsInBand } = await import('../learner-tools-fixtures')
 const { default: PensaPage } = await import('../../src/app/(app)/pensa/page')

@@ -22,7 +22,7 @@ import { muralVisitor } from '@/lib/mural-visitor'
 import { getCreativeToolsState } from '@/server/creative-tools'
 import { kidsBaseUrl } from '@/server/kids-url'
 import { getSession } from '@/server/session'
-import { shell } from '@/server/shell'
+import { shell } from '@/server/shell-context'
 
 export const dynamic = 'force-dynamic'
 
@@ -163,12 +163,7 @@ async function FamilyMuralPage() {
   const state = readFamilyShowcase(response)
   return (
     <>
-      {regular ? (
-        <>
-          <meta name="sz-session" content={regular.sessionId} />
-          <FamilyMuralSessionBoundary />
-        </>
-      ) : null}
+      {regular ? <FamilyMuralSessionBoundary /> : null}
       <PageBand
         kicker="Mural dos Criadores"
         title="Comunidade"
