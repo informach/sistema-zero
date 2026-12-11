@@ -4,6 +4,7 @@ import { PathnameContext } from 'next/dist/shared/lib/hooks-client-context.share
 import { createRoot } from 'react-dom/client'
 import { AppSidebar } from '../../src/components/kids/app-sidebar'
 import { ArquitetoAprender } from '../../src/components/kids/arquiteto/arquiteto-aprender'
+import { ArquitetoCriacoes } from '../../src/components/kids/arquiteto/arquiteto-criacoes'
 import {
   ArquitetoAulaTrancada,
   ArquitetoCurso,
@@ -106,7 +107,13 @@ function Fixture() {
                   className={`mx-auto space-y-6 px-4 pt-6 pb-28 md:px-8 ${band === 'arquiteto' ? 'max-w-[73.25rem] lg:px-10' : 'max-w-5xl'}`}
                   data-ready="true"
                 >
-                  {location.pathname === '/criar' ? (
+                  {location.pathname === '/criar' && band === 'arquiteto' ? (
+                    <ArquitetoCriacoes
+                      criacoes={arqCriacoes}
+                      incompleta={false}
+                      etiquetas={{ '/criacao-3': '3 dúvidas abertas' }}
+                    />
+                  ) : location.pathname === '/criar' ? (
                     <FaiscaFerramentas
                       ferramentas={[
                         { id: 'pinta', nome: 'Pinta', frase: 'Desenhar e pintar', href: '/pinta' },

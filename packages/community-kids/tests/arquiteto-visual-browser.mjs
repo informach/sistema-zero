@@ -18,6 +18,7 @@ const telas = [
   ['trilha-mapa', '/trilha?band=arquiteto&state=mapa'],
   ['curso', '/curso?band=arquiteto'],
   ['aula-trancada', '/aula-trancada?band=arquiteto'],
+  ['criacoes', '/criar?band=arquiteto'],
 ].filter(([nome]) => !only.length || only.some((o) => nome.includes(o)))
 await runKidsComponentBrowser(
   {
