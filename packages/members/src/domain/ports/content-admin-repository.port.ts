@@ -41,6 +41,11 @@ export interface CourseFields {
    */
   salesOfferRef?: string | null
   /**
+   * "Você vai entregar" (proposta visual do Arquiteto, 11/12/2026): o que a criança entrega no fim
+   * do curso, em uma ou duas frases, em `metadata.deliverable`. AUSENTE preserva; `null` limpa.
+   */
+  deliverable?: string | null
+  /**
    * Blocos que este curso LIBERA no Estúdio livre após conclusão, sem exigir Mural. Persiste em
    * `metadata.studioUnlockBlocks` (jsonb, sem migração).
    * ⚠️ AUSENTE (`undefined`) **PRESERVA** a lista atual (régua do `audience`/`level`,

@@ -59,6 +59,7 @@ interface FormState {
   title: string
   subtitle: string
   description: string
+  deliverable: string
   coverImageUrl: string
   salesPageUrl: string
   /** A oferta de venda do curso para pais (slug no catálogo); vazio = sem venda na plataforma. */
@@ -92,6 +93,7 @@ const EMPTY: FormState = {
   title: '',
   subtitle: '',
   description: '',
+  deliverable: '',
   coverImageUrl: '',
   salesPageUrl: '',
   salesOfferRef: '',
@@ -124,6 +126,7 @@ function formFromCourse(c: CourseView): FormState {
     title: c.title,
     subtitle: c.subtitle ?? '',
     description: c.description ?? '',
+    deliverable: c.deliverable ?? '',
     coverImageUrl: c.coverImageUrl ?? '',
     salesPageUrl: c.salesPageUrl ?? '',
     salesOfferRef: c.salesOfferRef ?? '',
@@ -322,6 +325,8 @@ export function CourseFormDialog({
         title: form.title.trim(),
         subtitle: form.subtitle.trim() ? form.subtitle.trim() : null,
         description: form.description.trim() ? form.description.trim() : null,
+        // "Você vai entregar" (o curso do Arquiteto mostra ao lado das aulas). Vazio limpa.
+        deliverable: form.deliverable.trim() ? form.deliverable.trim() : null,
         coverImageUrl: form.coverImageUrl.trim() ? form.coverImageUrl.trim() : null,
         salesPageUrl: form.salesPageUrl.trim() ? form.salesPageUrl.trim() : null,
         // SEMPRE enviado: a venda do curso para pais pelo mini checkout. Fora do curso para pais
@@ -727,6 +732,18 @@ export function CourseFormDialog({
             id="desc"
             value={form.description}
             onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
+          />
+        </Field>
+        <Field
+          label="Você vai entregar"
+          htmlFor="deliverable"
+          hint="Opcional. O que a criança entrega no fim do curso, em uma ou duas frases. Aparece ao lado das aulas."
+        >
+          <Textarea
+            id="deliverable"
+            maxLength={400}
+            value={form.deliverable}
+            onChange={(e) => setForm((f) => ({ ...f, deliverable: e.target.value }))}
           />
         </Field>
         <Field

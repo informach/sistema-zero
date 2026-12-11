@@ -239,6 +239,7 @@ export class CourseAdminService {
     const {
       salesPageUrl,
       salesOfferRef,
+      deliverable,
       studioUnlockBlocks,
       liveCohortEligible,
       audience,
@@ -326,6 +327,7 @@ export class CourseAdminService {
       metadata: withCourseMetadata(existing.metadata, {
         salesPageUrl,
         salesOfferRef,
+        deliverable,
         studioUnlockBlocks,
         liveCohortEligible,
         modality: nextModality,
@@ -426,6 +428,7 @@ function withCourseMetadata(
   patch: {
     salesPageUrl: string | null
     salesOfferRef?: string | null
+    deliverable?: string | null
     studioUnlockBlocks?: string[] | null
     liveCohortEligible?: boolean
     modality: CourseModality
@@ -438,6 +441,11 @@ function withCourseMetadata(
   if (patch.salesOfferRef !== undefined) {
     if (patch.salesOfferRef) next.salesOfferRef = patch.salesOfferRef
     else delete next.salesOfferRef
+  }
+  // "Você vai entregar": a mesma régua (ausente preserva, vazio ou `null` limpa).
+  if (patch.deliverable !== undefined) {
+    if (patch.deliverable?.trim()) next.deliverable = patch.deliverable.trim()
+    else delete next.deliverable
   }
   if (patch.studioUnlockBlocks !== undefined) {
     const blocks = normalizeUnlockBlocks(patch.studioUnlockBlocks)

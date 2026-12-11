@@ -358,6 +358,25 @@ describe('Curso para pais — a oferta de venda (Lote 6, 25/11/2026)', () => {
     expect(cleared.salesOfferRef).toBeNull()
     expect((await patch({ salesOfferRef: 'Oferta inválida!' }, cleared.version)).status).toBe(400)
   })
+  test('"Você vai entregar" fica no curso: PATCH sem o campo preserva e vazio limpa', async () => {
+    const env = buildApp({ now: NOW })
+    const created = await readJson(
+      await request(env, '/members/admin/courses', {
+        method: 'POST',
+        body: { ...COURSE, learner: 'child', deliverable: '  Um jogo com uma fase completa.  ' },
+      }),
+    )
+    expect(created.deliverable).toBe('Um jogo com uma fase completa.')
+    const patch = (body: Record<string, unknown>, version: number) =>
+      request(env, `/members/admin/courses/${created.id}`, {
+        method: 'PATCH',
+        body: { ...COURSE, learner: 'child', ...body, version },
+      })
+    const kept = await readJson(await patch({ title: 'Outro título' }, created.version))
+    expect(kept.deliverable).toBe('Um jogo com uma fase completa.')
+    const cleared = await readJson(await patch({ deliverable: '' }, kept.version))
+    expect(cleared.deliverable).toBeNull()
+  })
   test('o catálogo dos pais leva a oferta, a descrição e as aulas publicadas', async () => {
     const env = buildApp({ now: NOW })
     const { course, lessonIds } = seedParentsCourse(env)

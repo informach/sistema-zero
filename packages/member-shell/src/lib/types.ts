@@ -468,6 +468,8 @@ export interface CourseDetailView {
   materialLessonIds?: string[]
   /** O curso tem certificado (o members manda desde o Explorador visual; opcional). */
   hasCertificate?: boolean
+  /** "Você vai entregar" (o texto da autora; opcional para tolerar o members anterior). */
+  deliverable?: string | null
   slug: string
   title: string
   subtitle: string | null

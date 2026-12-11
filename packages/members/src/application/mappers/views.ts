@@ -645,6 +645,12 @@ export function resolveSalesOfferRef(course: Course): string | null {
   return typeof raw === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9-]{0,139}$/.test(raw) ? raw : null
 }
 
+/** "Você vai entregar" do curso (`metadata.deliverable`), ou `null` sem o texto. */
+export function resolveDeliverable(course: Course): string | null {
+  const raw = course.metadata?.deliverable
+  return typeof raw === 'string' && raw.trim() ? raw.trim().slice(0, 400) : null
+}
+
 /** URL da página de vendas (funil) — `metadata.salesPageUrl` string não-vazia, senão `null`. */
 export function resolveSalesPageUrl(course: Course): string | null {
   const raw = course.metadata?.salesPageUrl
@@ -739,6 +745,8 @@ export interface CourseDetailView {
   materialLessonIds?: string[]
   /** O curso tem certificado (um bloco de certificado publicado). Kids, para o Explorador. */
   hasCertificate?: boolean
+  /** "Você vai entregar" (o texto da autora), ou `null`. */
+  deliverable?: string | null
   slug: string
   title: string
   subtitle: string | null
@@ -811,6 +819,7 @@ export function toCourseDetailViewWithAccess(
 ): CourseDetailView {
   return {
     id: course.id,
+    deliverable: resolveDeliverable(course),
     slug: course.slug,
     title: course.title,
     subtitle: course.subtitle,

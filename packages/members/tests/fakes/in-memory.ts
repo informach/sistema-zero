@@ -854,6 +854,7 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
       version: _version,
       salesPageUrl,
       salesOfferRef,
+      deliverable,
       studioUnlockBlocks,
       audience,
       sequentialLock,
@@ -875,6 +876,7 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
     const metadata: Record<string, unknown> = {}
     if (salesPageUrl) metadata.salesPageUrl = salesPageUrl
     if (salesOfferRef) metadata.salesOfferRef = salesOfferRef
+    if (deliverable?.trim()) metadata.deliverable = deliverable.trim()
     const blocks = (studioUnlockBlocks ?? [])
       .map((type) => type.trim())
       .filter((type) => type.length > 0)

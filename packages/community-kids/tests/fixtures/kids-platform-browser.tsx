@@ -5,6 +5,10 @@ import { createRoot } from 'react-dom/client'
 import { AppSidebar } from '../../src/components/kids/app-sidebar'
 import { ArquitetoAprender } from '../../src/components/kids/arquiteto/arquiteto-aprender'
 import {
+  ArquitetoAulaTrancada,
+  ArquitetoCurso,
+} from '../../src/components/kids/arquiteto/arquiteto-curso'
+import {
   ArquitetoHome,
   ParaRetomar,
   ParaRetomarItem,
@@ -30,7 +34,14 @@ import { PlatformPreferences } from '../../src/components/kids/platform-preferen
 import { PlatformSupports } from '../../src/components/kids/platform-supports'
 import { homeModel } from '../../src/lib/home-model'
 import type { SessionUserWithAvatar } from '../../src/lib/types'
-import { arqCriacoes, arqGamification, arqLiga, arqTracksView, arqTrilha } from './arquiteto-data'
+import {
+  arqCriacoes,
+  arqCurso,
+  arqGamification,
+  arqLiga,
+  arqTracksView,
+  arqTrilha,
+} from './arquiteto-data'
 import { emptyHome, homeCourse, homeCreation } from './home-data'
 import { learningTrack } from './learning-track'
 
@@ -159,6 +170,22 @@ function Fixture() {
                         />
                       )}
                     </>
+                  ) : location.pathname === '/curso' && band === 'arquiteto' ? (
+                    <ArquitetoCurso
+                      course={arqCurso()}
+                      voltar={{ href: '/trilha', label: 'Criação de Jogos · Arquiteto' }}
+                      posicao="Curso 4 de 9"
+                      caminho={<p>Caminho</p>}
+                      viewerId={viewerId}
+                      initialView="list"
+                      readOnly
+                    />
+                  ) : location.pathname === '/aula-trancada' && band === 'arquiteto' ? (
+                    <ArquitetoAulaTrancada
+                      courseHref="/curso"
+                      courseTitle="Jogo de plataforma"
+                      anterior={{ titulo: 'Duas soluções para o pulo', href: '/curso' }}
+                    />
                   ) : location.pathname === '/curso' ? (
                     <FaiscaCursoHeroi
                       titulo="O caminho da estrela"

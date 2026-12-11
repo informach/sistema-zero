@@ -964,6 +964,9 @@ const CourseBodyProperties = {
       t.Null(),
     ]),
   ),
+  // "Você vai entregar" (proposta visual do Arquiteto): vira `metadata.deliverable`. AUSENTE
+  // PRESERVA, `null`/vazio limpa.
+  deliverable: t.Optional(t.Union([t.String({ maxLength: 400 }), t.Null()])),
   status: COURSE_STATUS,
   // Plataforma do curso. AUSENTE: create → `adult`; update → PRESERVA a atual
   // (build antigo do admin sem o campo não rebaixa curso kids em silêncio).

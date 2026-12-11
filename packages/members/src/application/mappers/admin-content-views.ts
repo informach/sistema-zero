@@ -14,7 +14,12 @@ import type {
   ModuleWithLessons,
 } from '../../domain/course/course'
 import type { CourseDestination, CourseOrigin } from '../../domain/course/course-distribution'
-import { resolveSalesOfferRef, resolveSalesPageUrl, resolveStudioUnlockBlocks } from './views'
+import {
+  resolveDeliverable,
+  resolveSalesOfferRef,
+  resolveSalesPageUrl,
+  resolveStudioUnlockBlocks,
+} from './views'
 
 /** Views ADMIN de AUTORIA (CRUD de conteúdo). Datas → ISO. */
 
@@ -31,6 +36,8 @@ export interface CourseView {
   salesPageUrl: string | null
   /** A oferta de venda do curso no catálogo (`metadata.salesOfferRef`); `null` sem ela. */
   salesOfferRef: string | null
+  /** "Você vai entregar" (`metadata.deliverable`); `null` sem o texto. */
+  deliverable: string | null
   status: string
   /** Slug do curso de ORIGEM quando este é um clone (`metadata.clonedFrom`); senão null. */
   clonedFrom: string | null
@@ -81,6 +88,7 @@ export function toCourseView(c: Course): CourseView {
     coverImageUrl: c.coverImageUrl,
     salesPageUrl: resolveSalesPageUrl(c),
     salesOfferRef: resolveSalesOfferRef(c),
+    deliverable: resolveDeliverable(c),
     status: c.status,
     audience: c.audience,
     level: c.level,

@@ -1,6 +1,6 @@
 import type { LearnerTracksView, LearnerTrackView } from '@sistemazero/core/band-tracks'
 import type { HomeCreation } from '../../src/lib/home-model'
-import type { GamificationMeView, LeagueMeView } from '../../src/lib/types'
+import type { GamificationMeView, LeagueMeView, StudyCourseDetailView } from '../../src/lib/types'
 
 /** Os números do Arquiteto nas pranchas (P1): 12 dias, 2.480 XP e 380 moedas. */
 export const arqGamification = {
@@ -147,3 +147,51 @@ export const arqTracksView = (): LearnerTracksView =>
     review: [],
     allAges: [],
   }) as unknown as LearnerTracksView
+
+const AULAS = [
+  'Medidas do mundo',
+  'Gravidade em números',
+  'Pulo com limite',
+  'Duas soluções para o pulo',
+  'Fase com teto baixo',
+  'Plataformas que se movem',
+  'Teste com colegas',
+]
+export const arqCurso = (): StudyCourseDetailView =>
+  ({
+    viewMode: 'study',
+    ratingState: 'known',
+    accessPeriod: null,
+    id: 'c-arq',
+    slug: 'jogo-de-plataforma',
+    title: 'Jogo de plataforma',
+    subtitle:
+      'Movimento com medidas, um pulo que funciona em todos os casos e testes para provar isso.',
+    description: null,
+    coverImageUrl: null,
+    deliverable: 'Um jogo de plataforma com uma fase completa e a lista de casos que você testou.',
+    materialLessonIds: ['a-1'],
+    access: { kind: 'granted' },
+    progress: { completedLessons: 3, totalLessons: 7, percent: 43 },
+    continueLessonId: 'a-3',
+    myRating: null,
+    salesPageUrl: null,
+    modules: [
+      {
+        id: 'm1',
+        title: 'Unidade 1',
+        summary: null,
+        sortOrder: 0,
+        chest: null,
+        lessons: AULAS.map((title, index) => ({
+          id: `a-${index}`,
+          slug: `a-${index}`,
+          title,
+          sortOrder: index,
+          estimatedMinutes: 12 + index,
+          completed: index < 3,
+          locked: index > 4,
+        })),
+      },
+    ],
+  }) as unknown as StudyCourseDetailView
