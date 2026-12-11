@@ -19,7 +19,11 @@ for (const band of AGE_BANDS)
         : band === 'construtor'
           ? 'Novo projeto'
           : 'Nova ideia'
-    await page.getByRole('button', { name: novo, exact: true }).click()
+    // A galeria comum junta a frase ao nome do cartão: só o botão grande da faixa é exato.
+    await page
+      .getByRole('button', { name: novo, exact: novo !== 'Nova ideia' })
+      .first()
+      .click()
     const saved = page.getByRole('status').filter({ hasText: 'Guardado na conta' })
     await expect(saved).toBeVisible()
     await page.getByRole('button', { name: 'Ideia', exact: true }).click()
@@ -59,7 +63,11 @@ for (const band of AGE_BANDS)
     await page.screenshot({ path: info.outputPath(`${band}-tablet.png`) })
     expect(await page.locator('body').evaluate((el) => el.scrollWidth <= innerWidth)).toBe(true)
     await page.reload()
-    await page.getByRole('button', { name: 'Abrir quadro', exact: true }).click()
+    // No bloco da Faísca o botão de abrir leva o nome do quadro ("Abrir quadro <nome>").
+    await page
+      .getByRole('button', { name: /^Abrir quadro/ })
+      .first()
+      .click()
     await expect(page.locator('[data-node-id]')).toHaveCount(inicio + 2)
     await page.getByRole('button', { name: 'Mais opções', exact: true }).click()
     await page.getByRole('button', { name: 'Versões', exact: true }).click()
