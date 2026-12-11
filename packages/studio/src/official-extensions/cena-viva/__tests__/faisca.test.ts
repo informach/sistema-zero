@@ -108,7 +108,9 @@ describe('gavetas com nome (faixa Explorador)', () => {
     // Sem a autorização dos responsáveis, o "falar" continua fora nas duas.
     const tipos = (c: typeof com) =>
       c.contents.flatMap((item) =>
-        item.kind === 'category' ? item.contents.map((e) => ('type' in e ? e.type : '')) : [],
+        item.kind === 'category' && 'contents' in item
+          ? item.contents.map((e: { kind: string; type?: string }) => e.type ?? '')
+          : [],
       )
     expect(tipos(com)).not.toContain('sz_cv_falar')
     expect(tipos(cenaRegularCategory({ recordedSpeech: true }))).toContain('sz_cv_falar')
