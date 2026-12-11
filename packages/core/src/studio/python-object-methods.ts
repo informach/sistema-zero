@@ -216,11 +216,13 @@ export function prepareStudioPythonObjectMethods(input: {
         !source ||
         !symbol ||
         !source.facts.origins ||
-        source.facts.status !== 'complete' ||
         source.deletes.has(id) ||
         symbol.writes !== 1 ||
         symbol.definitions.length !== 1 ||
         symbol.definitions[0]?.scope !== symbol.scope ||
+        // A star import is opaque to bare lexical bindings, but may be fully
+        // identified by the shared namespace projection. All other native
+        // unsupported issues remain inconclusive; never guess from spelling.
         source.facts.issues.some((issue) => issue !== 'star-import') ||
         source.facts.namespace?.issues.some((issue) => issue !== 'dynamic-exports')
       )

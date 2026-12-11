@@ -50,7 +50,7 @@ const fixtures = z
   .min(38)
   .parse(await Bun.file(process.argv[2] ?? '').json())
 let checked = 0
-for (const fixture of fixtures) {
+function verifyFixture(fixture: (typeof fixtures)[number]) {
   const source = fixture.files.find((file) => file.path === fixture.query.file)
   assert.ok(source, fixture.name)
   const matching = source.bindings.calls.flatMap((call, index) =>
@@ -84,7 +84,7 @@ for (const fixture of fixtures) {
       fixture.name,
     )
     checked++
-    continue
+    return
   }
   const { namespace, resolve } = prepare()
   const result = resolve(fixture.query.file, index ?? -1)
@@ -119,6 +119,16 @@ for (const fixture of fixtures) {
   }
   checked++
 }
+const failures: unknown[] = []
+for (const fixture of fixtures) {
+  try {
+    verifyFixture(fixture)
+    console.log(`Object method candidate passed: ${fixture.name}`)
+  } catch (error) {
+    failures.push(new Error(`Object method candidate failed: ${fixture.name}`, { cause: error }))
+  }
+}
+if (failures.length) throw new AggregateError(failures, 'Native object-method candidate failures.')
 const first = fixtures[0]
 assert.ok(first)
 const namespace = prepareStudioPythonNamespace({
