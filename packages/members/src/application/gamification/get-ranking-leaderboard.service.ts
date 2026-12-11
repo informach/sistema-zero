@@ -7,6 +7,10 @@ import type { AdultProfileRepository } from '../../domain/ports/adult-profile-re
 import type { AuthGateway, ProfileIdentity } from '../../domain/ports/auth-gateway.port'
 import type { GamificationRepository } from '../../domain/ports/gamification-repository.port'
 import type { RankingCursorCodec } from '../../domain/ports/ranking-cursor.port'
+import {
+  anonymizeSelfOnly,
+  type RankingSelfOnlyReader,
+} from '../../domain/ports/ranking-self-only.port'
 import { ValidationError } from '../../domain/shared/errors'
 import type { RankingEntryView, RankingLeaderboardView } from '../mappers/views'
 import { readPublicAdultNames } from '../profiles/public-adult-names'
@@ -44,6 +48,8 @@ export class GetRankingLeaderboardService {
     private readonly parentControls?: RankingVisibilityReader,
     /** Trilhas por faixa (G1): a faixa de quem vê; o ranking do mês é dentro dela. */
     private readonly bands?: RankingBandReader,
+    /** "Só para mim" (Arquiteto): quem aparece sem nome nem foto para os colegas. */
+    private readonly selfOnly?: RankingSelfOnlyReader,
   ) {}
 
   async execute(
@@ -96,11 +102,18 @@ export class GetRankingLeaderboardService {
     const visibleItems = page.items.slice(0, input.limit)
     const all = [...visibleItems, ...(page.me ? [page.me] : [])]
     const unique = [...new Map(all.map((entry) => [entry.userId, entry])).values()]
-    const identities = await this.identities(unique, input.audience)
+    const [identities, hidden] = await Promise.all([
+      this.identities(unique, input.audience),
+      input.audience === 'kids' && this.selfOnly
+        ? this.selfOnly
+            .selfOnly(unique.filter((entry) => entry.userId !== userId).map((e) => e.userId))
+            .catch((): ReadonlySet<string> => new Set())
+        : Promise.resolve<ReadonlySet<string>>(new Set()),
+    ])
 
     const toPublic = (entry: (typeof page.items)[number]): RankingEntryView => {
       const identity = identities.get(entry.userId)
-      return {
+      const view: RankingEntryView = {
         position: entry.position,
         xp: entry.xp,
         isMe: entry.userId === userId,
@@ -113,6 +126,7 @@ export class GetRankingLeaderboardService {
         division: entry.division,
         ...(identity?.public ? { profileId: entry.userId } : {}),
       }
+      return anonymizeSelfOnly(view, hidden.has(entry.userId))
     }
 
     return {

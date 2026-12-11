@@ -15,6 +15,10 @@ import { weekBoundsUtc, weeklyPeriodKey } from '../../domain/gamification/missio
 import type { AdultProfileRepository } from '../../domain/ports/adult-profile-repository.port'
 import type { AuthGateway, ProfileIdentity } from '../../domain/ports/auth-gateway.port'
 import type { GamificationRepository } from '../../domain/ports/gamification-repository.port'
+import {
+  anonymizeSelfOnly,
+  type RankingSelfOnlyReader,
+} from '../../domain/ports/ranking-self-only.port'
 import type {
   GetAvatarsByProfilesService,
   ProfileAvatarView,
@@ -51,6 +55,8 @@ export class GetLeagueService {
     private readonly parentControls?: RankingVisibilityReader,
     /** Trilhas por faixa (G1): a faixa de quem joga; a liga da semana é dentro dela. */
     private readonly bands?: RankingBandReader,
+    /** "Só para mim" (Arquiteto): quem aparece sem nome nem foto para os colegas. */
+    private readonly selfOnly?: RankingSelfOnlyReader,
   ) {}
 
   /** Colocação 1-based de `userId` na coorte por XP da semana (empate → competition rank). */
@@ -216,18 +222,23 @@ export class GetLeagueService {
     audience: CourseAudience,
   ): Promise<LeagueEntryView[]> {
     const ids = rows.map((r) => r.id)
-    const [avatars, identities] = await Promise.all([
+    const [avatars, identities, hidden] = await Promise.all([
       this.avatars.execute(ids, audience).catch((): Record<string, ProfileAvatarView> => ({})),
       audience === 'adult'
         ? this.adultIdentities(ids)
         : this.auth
           ? this.auth.getProfileIdentities(ids).catch(() => new Map<string, ProfileIdentity>())
           : Promise.resolve(new Map<string, ProfileIdentity>()),
+      audience === 'kids' && this.selfOnly
+        ? this.selfOnly
+            .selfOnly(rows.filter((r) => !r.isMe).map((r) => r.id))
+            .catch((): ReadonlySet<string> => new Set())
+        : Promise.resolve<ReadonlySet<string>>(new Set()),
     ])
     return rows.map((r) => {
       const avatar = avatars[r.id]
       const identity = identities.get(r.id)
-      return {
+      const entry: LeagueEntryView = {
         position: r.position,
         weeklyXp: r.weeklyXp,
         isMe: r.isMe,
@@ -238,6 +249,7 @@ export class GetLeagueService {
         firstName: identity?.firstName ?? null,
         profileId: identity?.public ? r.id : undefined,
       }
+      return anonymizeSelfOnly(entry, hidden.has(r.id))
     })
   }
 }

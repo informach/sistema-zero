@@ -277,6 +277,37 @@ describe('choice, numeric and justification activities', () => {
     ).toBe(false)
   })
 
+  test('"como você conferiu" vai junto da resposta sem mudar a correção e tem teto', () => {
+    const conferiu = 'Substituí x = 5 nas duas equações.'
+    expect(
+      parseActivityInteractionState(questionNumeric, {
+        kind: 'numeric',
+        answer: '1/',
+        checked: conferiu,
+      }),
+    ).toEqual({ kind: 'numeric', answer: '1/', checked: conferiu })
+    expect(
+      parseActivityInteractionState(questionChoice, {
+        kind: 'choice',
+        choiceId: null,
+        checked: conferiu,
+      }),
+    ).toEqual({ kind: 'choice', choiceId: null, checked: conferiu })
+    expect(() =>
+      parseActivityInteractionState(questionNumeric, {
+        kind: 'numeric',
+        answer: '1',
+        checked: 'x'.repeat(601),
+      }),
+    ).toThrow()
+    expect(() =>
+      parseActivityInteractionState(questionJustification, {
+        kind: 'justification',
+        answer: 'Ideia.',
+        checked: conferiu,
+      }),
+    ).toThrow()
+  })
   test('answer limits reject oversized and forged state while preserving unfinished text', () => {
     expect(
       parseActivityInteractionState(questionNumeric, { kind: 'numeric', answer: '1/' }),

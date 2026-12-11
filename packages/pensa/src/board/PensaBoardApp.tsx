@@ -35,6 +35,7 @@ import { ScreenHeader } from '../components/screens/ScreenHeader'
 import type { PensaHostAdapter } from '../core/types'
 import { BoardCanvas } from './BoardCanvas'
 import { construtorStarterBoard } from './construtorStarterBoard'
+import { DuvidasAbertas } from './DuvidasAbertas'
 import { exploradorStarterBoard } from './exploradorStarterBoard'
 import { faiscaStarterBoard } from './faiscaStarterBoard'
 import { inventorStarterBoard } from './inventorStarterBoard'
@@ -591,6 +592,9 @@ function BoardWorkspace({
                 </button>
               </article>
             ))}
+            {presentation.band === 'arquiteto' ? (
+              <DuvidasAbertas transport={adapter.transport} onOpen={(id) => void state.open(id)} />
+            ) : null}
           </div>
         ) : (
           <>

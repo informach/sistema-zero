@@ -4,8 +4,12 @@ import { cenaVivaModeForBand } from '@sistemazero/member-shell/lib/cena-viva-ban
 import { learnerToolsForSession } from '@sistemazero/member-shell/lib/learner-tools'
 import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/voice-transcribe'
 import { notFound } from 'next/navigation'
+import { ArquitetoAulaTrancada } from '@/components/kids/arquiteto/arquiteto-curso'
+import { KidsBand } from '@/components/kids/kids-band'
 import { KidsLockedLesson } from '@/components/kids/kids-locked-lesson'
+import { bandTheme } from '@/lib/band-visual'
 import { getEnv } from '@/lib/env'
+import { rankingShownFor } from '@/lib/gamification-label'
 import { studioRecordedSpeechAllowed } from '@/lib/recorded-speech'
 import type { LessonOutlineView } from '@/lib/types'
 import { computeAgeFromBirthDate } from '@/lib/user-display'
@@ -15,6 +19,7 @@ import {
   getLesson,
   getMyCourse,
 } from '@/server/members'
+import { getKidsPlatformContext } from '@/server/platform-context'
 import { getPlatformPreferences } from '@/server/platform-preferences'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell-context'
@@ -38,7 +43,37 @@ export default async function LessonPage({
   const course = courseRes.body
 
   // Aula travada pela trava sequencial (members → 423): recado kids, não erro.
-  if (lessonRes.status === 423) return <KidsLockedLesson courseSlug={course.slug} />
+  if (lessonRes.status === 423) {
+    const platform = await getKidsPlatformContext()
+    if (bandTheme(platform.presentationBand) === 'arquiteto' && course.viewMode === 'study') {
+      // A aula que abre esta: a mais próxima antes dela que ainda falta e já está aberta.
+      const aulas = course.modules.flatMap((module) => module.lessons)
+      const posicao = aulas.findIndex((aula) => aula.id === lessonId)
+      const anterior =
+        aulas
+          .slice(0, Math.max(0, posicao))
+          .reverse()
+          .find((aula) => !aula.completed && !aula.locked) ?? null
+      const courseHref = `/cursos/${encodeURIComponent(course.slug)}`
+      return (
+        <KidsBand tone="creme" innerClassName="pt-6 md:pt-8">
+          <ArquitetoAulaTrancada
+            courseHref={courseHref}
+            courseTitle={course.title}
+            anterior={
+              anterior
+                ? {
+                    titulo: anterior.title,
+                    href: `${courseHref}/aulas/${encodeURIComponent(anterior.id)}`,
+                  }
+                : null
+            }
+          />
+        </KidsBand>
+      )
+    }
+    return <KidsLockedLesson courseSlug={course.slug} />
+  }
   if (lessonRes.status === 404) notFound()
   if (lessonRes.status !== 200 || !lessonRes.body) throw new Error('Falha ao carregar a aula')
 
@@ -76,6 +111,7 @@ export default async function LessonPage({
       lesson={lesson}
       nextLessonHref={nextLessonHref}
       streakHidden={gam?.status === 200 && !parentShowsStreak(gam.body)}
+      rankingShown={rankingShownFor(gam?.status === 200 ? (gam.body ?? null) : null)}
       viewerWatermark={session?.id ? `Perfil ${session.id.slice(0, 8)}` : null}
       viewerId={session?.id ?? null}
       // O rascunho da aula guardado na conta: desligado pelo interruptor de emergência e na

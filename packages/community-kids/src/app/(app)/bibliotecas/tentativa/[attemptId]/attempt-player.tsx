@@ -13,11 +13,24 @@ import {
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
+import { usePlatformBand } from '@/components/kids/platform-supports'
 import { activityAttemptHref } from '@/lib/activity-return'
+import { bandTheme } from '@/lib/band-visual'
 
 /** Player da tentativa no Kids, sobre o BFF `/api/bibliotecas`. */
-export function AttemptPlayer({ attemptId, from }: { attemptId: string; from?: string }) {
+export function AttemptPlayer({
+  attemptId,
+  from,
+  viewerId = null,
+}: {
+  attemptId: string
+  from?: string
+  viewerId?: string | null
+}) {
   const router = useRouter()
+  // O "Como você conferiu?" junto da resposta é da faixa Arquiteto (proposta visual de 11/12/2026).
+  const band = usePlatformBand()
+  const comoConferiu = bandTheme(band) === 'arquiteto' ? { viewerId } : undefined
   const api = useMemo(() => createActivityPlayerApi('/api/bibliotecas'), [])
   const [view, setView] = useState<ActivityPlayerView | null>(null)
   const [failure, setFailure] = useState<string | null>(null)
@@ -51,6 +64,7 @@ export function AttemptPlayer({ attemptId, from }: { attemptId: string; from?: s
       workspace={ActivityStudioWorkspace}
       playStage={ActivityStudioPlayStage}
       onRestarted={(next) => router.push(activityAttemptHref(next, from))}
+      comoConferiu={comoConferiu}
     />
   )
 }

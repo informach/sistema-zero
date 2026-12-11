@@ -42,7 +42,7 @@ export default async function CertificatesPage() {
         <h1 className="sz-display text-3xl">Meus certificados</h1>
         <p className="mt-3 text-lg text-muted-foreground">{frase}</p>
       </header>
-      <OwnCertificates skin="kids" />
+      <OwnCertificates skin="kids" copyLink={band === 'arquiteto'} />
     </KidsBand>
   )
 }

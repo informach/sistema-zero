@@ -87,5 +87,7 @@ export function useThreadPages(
     }
   }, [channelId, cursor, loadingMore, sort, primeiroComentario, restart, onAudienceChange])
 
-  return { threads, hasMore, loadingMore, restart, isTurn, showFirstPage, loadMore }
+  // A busca da primeira página (ordem e primeiro comentário): quem carrega a lista usa esta.
+  const firstPageQuery = listaQuery(sort, primeiroComentario, '?')
+  return { threads, hasMore, loadingMore, restart, isTurn, showFirstPage, loadMore, firstPageQuery }
 }

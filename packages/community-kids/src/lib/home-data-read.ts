@@ -323,3 +323,30 @@ export async function readHomeLearningData({
     preference,
   }
 }
+
+/**
+ * Todas as criações da criança para a grade do Criar (proposta visual do Arquiteto, prancha P9):
+ * as do Estúdio, do Pinta e do Molda guardadas na conta (até 24 de cada), os quadros e os planos do
+ * Pensa, da mais recente para a mais antiga. Só metadados, como no Início.
+ */
+export async function readCreationsGrid({
+  read,
+  cloudIndex,
+  editable,
+}: {
+  read: Read
+  cloudIndex?: HomeReaders['cloudIndex']
+  editable: (tool: (typeof CLOUD)[number]['id'] | 'pensa') => boolean
+}): Promise<{ items: HomeCreation[]; complete: boolean }> {
+  const reads = await Promise.all([
+    ...CLOUD.map((space) => cloudRead(read, space, editable(space.id), cloudIndex, 24)),
+    boardRead(read, editable('pensa')),
+    pensaRead(read),
+  ])
+  return {
+    items: reads
+      .flatMap((item) => item.items)
+      .sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt)),
+    complete: reads.every((item) => item.complete),
+  }
+}

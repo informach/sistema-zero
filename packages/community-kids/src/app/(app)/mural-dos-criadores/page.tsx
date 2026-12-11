@@ -1,12 +1,13 @@
 import { MuralMostrarExplorador } from '@/components/kids/explorador/mural-mostrar'
 import { KidsLockedMural } from '@/components/kids/kids-locked-mural'
 import { KidsSpaceViewClient } from '@/components/kids/kids-space-view-client'
-import { bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
+import { bandTheme, bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
 import { getChallengeReadonly } from '@/server/members'
 import { criacoesParaMostrar, pedidosDoMural } from '@/server/mural-pedidos'
 import { getKidsPlatformContext } from '@/server/platform-context'
 import { loadRemixTier } from '@/server/remix-tier'
 import { getSession } from '@/server/session'
+import { shell } from '@/server/shell-context'
 
 export const dynamic = 'force-dynamic'
 
@@ -26,6 +27,14 @@ export default async function MuralPage() {
     loadRemixTier(),
     getKidsPlatformContext(),
   ])
+  // "Minha turma / Toda a faixa" (Arquiteto): só com uma turma da oficina ao vivo.
+  const turma =
+    bandTheme(platform.presentationBand) === 'arquiteto'
+      ? await shell.members
+          .getMyClassReadonly()
+          .then((r) => r.status === 200 && Boolean(r.body?.classroom))
+          .catch(() => false)
+      : false
   // Mural do Explorador (proposta visual de 11/12/2026): mostrar uma criação passa por um adulto. Os
   // jogos do Estúdio e os pedidos só são lidos nesta faixa; as outras publicam como sempre.
   const faixa = bandVisual(platform.presentationBand)
@@ -53,6 +62,7 @@ export default async function MuralPage() {
       unavailableTitle="Mural dos Criadores"
       remixTier={remixTier}
       challenge={challenge}
+      turma={turma}
       construtor={jeitoDeProjeto(faixa)}
       faixa={faixa}
       mostrarNoMural={

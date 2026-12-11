@@ -246,6 +246,9 @@ export const MEMBERS_MERGE_KEPT_TABLES: readonly MergeKeptTable[] = [
   { table: 'creation_exports', owner: 'profile' },
   // O desenho da aula fica com o arquivo, que está na pasta de S (`creations/<S>/aula-desenhos/`).
   { table: 'lesson_learner_drawings', owner: 'profile' },
+  // O último resultado dos casos de teste fica com os projetos de que fala (em S); a próxima
+  // rodada em F grava o dela.
+  { table: 'studio_student_test_runs', owner: 'subject' },
   { table: 'entitlements', owner: 'user_only' },
   { table: 'journey_executions', owner: 'profile' },
   { table: 'learner_band_snapshots', owner: 'profile' },

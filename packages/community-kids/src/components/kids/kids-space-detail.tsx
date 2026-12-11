@@ -650,6 +650,7 @@ export function ThreadDetail({
           ) : null}
         </p>
         <div className="lesson-prose">{threadBody}</div>
+        {isWall && thread.authorship ? <Autoria autoria={thread.authorship} /> : null}
         {/* O "De onde veio" do Construtor (11/12/2026): dado do post, embaixo da descrição. Post
             antigo não tem o campo (a frase está dentro da descrição) e fica como sempre foi. */}
         {isWall && thread.origem ? (
@@ -758,5 +759,35 @@ export function ThreadDetail({
         </div>
       )}
     </div>
+  )
+}
+
+const AJUDA_DO_ZAPPY = {
+  nenhuma: 'Sem ajuda do Zappy',
+  ideias: 'Teve ajuda do Zappy com ideias e perguntas',
+  codigo: 'Teve ajuda do Zappy com um trecho de código, adaptado pelo autor',
+} as const
+
+/** O que o autor contou na publicação (texto da criança, sem marcação; o React escapa). */
+function Autoria({ autoria }: { autoria: NonNullable<HubThreadView['authorship']> }) {
+  const linhas = [
+    ['O que decidiu e por quê', autoria.decision],
+    ['O que ainda quer testar', autoria.nextTest],
+    ['Créditos e referências', autoria.credits],
+  ] as const
+  return (
+    <section
+      aria-label="Sobre o projeto"
+      className="flex flex-col gap-2 rounded-2xl bg-(--chao-alt) p-4 text-sm"
+    >
+      {linhas.map(([rotulo, texto]) =>
+        texto ? (
+          <p key={rotulo} className="break-words">
+            <b className="font-extrabold">{rotulo}:</b> {texto}
+          </p>
+        ) : null,
+      )}
+      {autoria.zappy ? <p className="font-bold">{AJUDA_DO_ZAPPY[autoria.zappy]}</p> : null}
+    </section>
   )
 }

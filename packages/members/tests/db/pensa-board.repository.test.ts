@@ -63,6 +63,34 @@ describe.skipIf(!url)('Pensa livre: SQL privado, revisões e concorrência', () 
     expect(refusal instanceof Error ? refusal.message : '').toContain('outra alteração')
     expect(await repo.history(context(), id)).toHaveLength(1)
   })
+  test('dúvidas em aberto: o jsonpath traz só as Dúvidas do dono, sem as resolvidas', async () => {
+    const id = crypto.randomUUID(),
+      outro = crypto.randomUUID()
+    const doc = {
+      ...emptyPensaBoard(),
+      title: 'Mapa do jogo',
+      nodes: [
+        { ...pensaBoardNode('text'), role: 'question' as const, text: 'Sobe em parede?' },
+        { ...pensaBoardNode('text'), role: 'question' as const, text: 'Feita', resolved: true },
+        { ...pensaBoardNode('text'), role: 'idea' as const, text: 'Ideia' },
+      ],
+    }
+    await repo.save(context(), id, {
+      requestId: crypto.randomUUID(),
+      baseRevision: 0,
+      document: doc,
+    })
+    await repo.save(context(otherId), outro, {
+      requestId: crypto.randomUUID(),
+      baseRevision: 0,
+      document: doc,
+    })
+    const abertas = await repo.openQuestions(context())
+    expect(abertas.filter((item) => item.boardId === id).map((item) => item.text)).toEqual([
+      'Sobe em parede?',
+    ])
+    expect(abertas.some((item) => item.boardId === outro)).toBe(false)
+  })
   test('duas janelas: só uma escrita vence, a outra recebe o documento atual sem perder a edição local', async () => {
     const id = crypto.randomUUID()
     await repo.save(context(), id, {

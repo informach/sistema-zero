@@ -54,9 +54,9 @@ test('o tablet em pé usa a barra de baixo nas páginas das faixas da proposta v
   expect(bandTabletBar('faisca', '/trilhas')).toBe(true)
   expect(bandTabletBar('explorador', '/')).toBe(true)
   expect(bandTabletBar('construtor', '/')).toBe(true)
-  // O Inventor também usa a barra de baixo no tablet em pé (prancha T1 da proposta dele).
+  // O Inventor e o Arquiteto também usam a barra de baixo no tablet em pé (as pranchas T1).
   expect(bandTabletBar('inventor', '/')).toBe(true)
-  expect(bandTabletBar('arquiteto', '/')).toBe(false)
+  expect(bandTabletBar('arquiteto', '/')).toBe(true)
   expect(bandTabletBar(null, '/')).toBe(false)
   expect(bandTabletBar('faisca', '/cursos/oi-gato/aulas/a1')).toBe(false)
   expect(bandTabletBar('faisca', '/estudio')).toBe(false)

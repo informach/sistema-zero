@@ -211,6 +211,8 @@ const MORE_DELETE_STEPS: { key: string; where: (p: string) => SQL }[] = [
   // O desenho como resposta na aula (11/12/2026; a regra passou a `members-learner-v9`). O arquivo
   // fica em `creations/<perfil>/aula-desenhos/`, retirado com a pasta como o áudio abaixo.
   { key: 'lesson_learner_drawings', where: byProfile },
+  // O último resultado dos casos de teste de cada projeto (11/12/2026; a regra passou a `members-learner-v10`).
+  { key: 'studio_student_test_runs', where: bySubject },
   // O áudio fica em `creations/<perfil>/voice/`, que o apagamento das criações agenda (pasta
   // inteira); na pasta estreita, a operação vai à revisão (`shared_creation_folder`).
   { key: 'private_narrations', where: byProfile },

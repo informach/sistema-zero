@@ -184,6 +184,7 @@ export type {
   StudioShareWalls,
 } from './studio/share'
 export type {
+  StudioStudentTestsRunSummary,
   StudioStudentTestsServer,
   StudioStudentTestsServerResult,
 } from './studio/student-tests-server'

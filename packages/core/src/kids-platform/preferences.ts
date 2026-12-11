@@ -15,9 +15,10 @@ export const KidsPlatformPreferencesSchema = z.strictObject({
    */
   priorBlocks: z.boolean().optional(),
   /**
-   * A resposta "Já escrevi código" da primeira vez do Inventor (proposta visual de 11/12/2026,
-   * prancha P2: "O que você já fez?"). Com ela o Estúdio sugere a Ponte desde a primeira aula; nada
-   * fica trancado nem liberado. Ausente = ainda não respondeu ou respondeu outra coisa.
+   * A resposta "Já escrevi código" (propostas visuais de 11/12/2026: o "O que você já fez?" do
+   * Inventor e o "O que você já criou até aqui?" do Arquiteto). Vem junto de `priorBlocks: true`.
+   * No Inventor o Estúdio da aula abre na Ponte; nada fica trancado nem liberado. Ausente = ainda
+   * não respondeu ou respondeu outra coisa.
    */
   priorCode: z.boolean().optional(),
   /**
@@ -33,6 +34,12 @@ export const KidsPlatformPreferencesSchema = z.strictObject({
    * Só muda o nome e as partes do projeto sugerido; a trilha continua a mesma.
    */
   projectTheme: z.enum(['espaco', 'floresta', 'cidade', 'fundo-do-mar']).optional(),
+  /**
+   * "Mostrar minha posição na liga para a turma" (proposta visual do Arquiteto, Editar perfil):
+   * `true` = Só para mim. A posição continua calculada e a criança se vê; para os colegas ela
+   * aparece sem nome nem foto. A chave dos pais (aparecer ou não no ranking) continua mandando.
+   */
+  leagueSelfOnly: z.boolean().optional(),
   age25NoticeDismissed: z.boolean().optional(),
 })
 export type KidsPlatformPreferences = Readonly<z.infer<typeof KidsPlatformPreferencesSchema>>

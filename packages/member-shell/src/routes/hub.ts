@@ -216,10 +216,29 @@ export function createHubRoutes(deps: {
       // meus" (`mine=1`). Outro valor é pedido torto da própria tela: 400, nunca a lista inteira.
       const rawGrade = url.searchParams.get('grade')
       const rawMine = url.searchParams.get('mine')
+      // "Minha turma" (Arquiteto, prancha C1): só os autores da turma da oficina ao vivo.
+      const rawTurma = url.searchParams.get('turma')
       if (rawGrade !== null && !isInstitutionGrade(rawGrade)) return invalid()
       if (rawMine !== null && rawMine !== '1') return invalid()
+      if (rawTurma !== null && (rawTurma !== '1' || audience !== 'kids')) return invalid()
+      // "Minha turma": os autores da turma da oficina ao vivo vão ao hub, que filtra ANTES de
+      // paginar. Sem turma (ou sem resposta), lista vazia: a tela oferece "Toda a faixa".
+      const turma =
+        rawTurma === '1'
+          ? await Promise.all([members.getMyClass().catch(() => null), viewerId()]).then(
+              ([read, me]) => {
+                const classroom = read?.status === 200 ? read.body?.classroom : null
+                return classroom && me
+                  ? [me, ...classroom.classmates.map((mate) => mate.profileId)].slice(0, 60)
+                  : // Sem turma: um id que não existe, para o hub devolver a página vazia (um
+                    // parâmetro vazio poderia sumir no caminho e trazer a faixa inteira).
+                    ['00000000-0000-0000-0000-000000000000']
+              },
+            )
+          : null
       const [r, vid] = await Promise.all([
         hub.listThreads(id, {
+          ...(turma ? { authors: turma } : {}),
           cursor: url.searchParams.get('cursor') ?? undefined,
           limit: num(url.searchParams.get('limit')),
           challenge: /^m:\d{4}-\d{2}$/.test(rawChallenge) ? rawChallenge : undefined,

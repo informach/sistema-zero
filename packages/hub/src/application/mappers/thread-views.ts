@@ -73,6 +73,8 @@ export interface ThreadView {
   challengeKey: string | null
   /** Metadado do projeto ({pro, extensions[]}) — selo de nível do remix; `null` = post antigo. */
   studioMeta: ThreadStudioMeta | null
+  /** A autoria do projeto (decisão, próximo teste, créditos, ajuda do Zappy); `null` sem ela. */
+  authorship: import('../../domain/thread/thread').ThreadAuthorship | null
   /**
    * "De onde veio" dos recursos do projeto (Construtor). Ausente = o post não guarda a origem
    * (antigo ou de outra faixa); `[]` = tudo feito no Estúdio.
@@ -150,6 +152,7 @@ export function toThreadView(
     playsCount: t.playsCount,
     challengeKey: t.challengeKey,
     studioMeta: t.studioMeta,
+    authorship: t.authorship ?? null,
     ...(t.origem ? { origem: t.origem } : {}),
     gameUpdatedAt: t.gameUpdatedAt ? t.gameUpdatedAt.toISOString() : null,
     authorGrade: t.authorGrade ?? null,

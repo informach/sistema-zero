@@ -118,6 +118,7 @@ import { LiveHomeCopyRetirementService } from './application/live/live-home-copy
 import { LiveMaterialsService } from './application/live/live-materials.service'
 import { LivePublicationService } from './application/live/live-publication.service'
 import { LiveWorkspaceService } from './application/live/live-workspace.service'
+import { MyClassService } from './application/live/my-class.service'
 import { LiveTeacherNotesService } from './application/live-course/teacher-notes.service'
 import { ManageEntitlementService } from './application/manage-entitlement/manage-entitlement.service'
 import { PedidosMuralService } from './application/mural/pedidos-mural.service'
@@ -293,6 +294,7 @@ import { DrizzleLessonLearnerNoteRepository } from './infrastructure/persistence
 import { DrizzleLessonSetRepository } from './infrastructure/persistence/drizzle/lesson-set.repository'
 import { DrizzleLiveRepository } from './infrastructure/persistence/drizzle/live.repository'
 import { DrizzleLiveBenefitsRepository } from './infrastructure/persistence/drizzle/live-benefits.repository'
+import { DrizzleLiveClassmatesReader } from './infrastructure/persistence/drizzle/live-classmates.reader'
 import { DrizzleLiveCourseRepository } from './infrastructure/persistence/drizzle/live-course.repository'
 import { DrizzleLiveHomeCopyRetirementRepository } from './infrastructure/persistence/drizzle/live-home-copy-retirement.repository'
 import { DrizzleLiveLessonAccessRepository } from './infrastructure/persistence/drizzle/live-lesson-access.repository'
@@ -318,6 +320,7 @@ import { DrizzleProfileCapacityRepository } from './infrastructure/persistence/d
 import { DrizzleProfileMergeRepository } from './infrastructure/persistence/drizzle/profile-merge.repository'
 import { DrizzleProgressRepository } from './infrastructure/persistence/drizzle/progress.repository'
 import { DrizzleQuizAttemptRepository } from './infrastructure/persistence/drizzle/quiz-attempt.repository'
+import { DrizzleRankingSelfOnlyReader } from './infrastructure/persistence/drizzle/ranking-self-only.reader'
 import { DrizzleRenewalReminderRepository } from './infrastructure/persistence/drizzle/renewal-reminder.repository'
 import { DrizzleRoomRepository } from './infrastructure/persistence/drizzle/room.repository'
 import { DrizzleSchoolAccessRepository } from './infrastructure/persistence/drizzle/school-access.repository'
@@ -329,6 +332,7 @@ import { DrizzleSchoolWallSourceReader } from './infrastructure/persistence/driz
 import { withSessionAdvisoryLock } from './infrastructure/persistence/drizzle/session-advisory-lock'
 import { DrizzleShowcasePublicationRepository } from './infrastructure/persistence/drizzle/showcase-publication-delivery.repository'
 import { DrizzleSkillsCoverageRepository } from './infrastructure/persistence/drizzle/skills-coverage.repository'
+import { DrizzleStudentTestRunsRepository } from './infrastructure/persistence/drizzle/student-test-runs.repository'
 import { DrizzleStudioAiAccountRepository } from './infrastructure/persistence/drizzle/studio-ai-account.repository'
 import { DrizzleStudioAiUsageRepository } from './infrastructure/persistence/drizzle/studio-ai-usage.repository'
 import { DrizzleStudioBuilderRepository } from './infrastructure/persistence/drizzle/studio-builder.repository'
@@ -1333,6 +1337,7 @@ export async function createApplication(env: Env): Promise<Application> {
     },
   }
   const ranking = new ListRankingService(gamificationRepo, getAvatarsByProfiles, clock)
+  const rankingSelfOnly = new DrizzleRankingSelfOnlyReader(db)
   const getRankingLeaderboard = new GetRankingLeaderboardService(
     gamificationRepo,
     ranking,
@@ -1343,6 +1348,7 @@ export async function createApplication(env: Env): Promise<Application> {
     accessCheck,
     parentControls,
     rankingBands,
+    rankingSelfOnly,
   )
   const buyAvatarPart = new BuyAvatarPartService(
     avatarRepo,
@@ -1437,6 +1443,7 @@ export async function createApplication(env: Env): Promise<Application> {
     accessCheck,
     parentControls,
     rankingBands,
+    rankingSelfOnly,
   )
 
   const getProgress = new GetCourseProgressService(checkAccess, courses, progress)
@@ -2633,9 +2640,18 @@ export async function createApplication(env: Env): Promise<Application> {
       internalToken: env.INTERNAL_API_TOKEN,
       requireAdminEnabled: env.REQUIRE_ADMIN,
     },
+    studentTestRuns: {
+      runs: new DrizzleStudentTestRunsRepository(db),
+      clock,
+      internalToken: env.INTERNAL_API_TOKEN,
+    },
     live: {
       live: liveService,
       homeCopies: liveHomeCopies,
+      myClass: new MyClassService({
+        reader: new DrizzleLiveClassmatesReader(db),
+        auth: authGateway,
+      }),
       internalToken: env.INTERNAL_API_TOKEN,
       requireAdminEnabled: env.REQUIRE_ADMIN,
     },

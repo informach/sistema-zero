@@ -18,6 +18,9 @@ test('entrada manual usa a identidade confiável e recusa ator enviado no docume
           async list() {
             return []
           },
+          async openQuestions() {
+            return []
+          },
           async get() {
             throw Error('unused')
           },
@@ -94,4 +97,59 @@ test('entrada manual usa a identidade confiável e recusa ator enviado no docume
     ).status,
   ).toBeGreaterThanOrEqual(400)
   expect(writes).toBe(1)
+})
+
+test('as dúvidas em aberto vão para a leitura própria, não para um quadro chamado "open-questions"', async () => {
+  const profileId = crypto.randomUUID(),
+    accountId = crypto.randomUUID()
+  let chamadas = 0,
+    quadro = 0
+  const app = new Elysia().use(
+    pensaBoardRoutes(
+      {
+        internalToken: 'test-internal',
+        boards: {
+          async list() {
+            return []
+          },
+          async openQuestions() {
+            chamadas++
+            return []
+          },
+          async get() {
+            quadro++
+            throw Error('unused')
+          },
+          async history() {
+            return []
+          },
+          async version() {
+            throw Error('unused')
+          },
+          async delete() {
+            return { deleted: true }
+          },
+          async save() {
+            throw Error('unused')
+          },
+        },
+      },
+      'kids',
+    ),
+  )
+  const res = await app.handle(
+    new Request('http://localhost/members/pensa/boards/open-questions', {
+      headers: {
+        'x-internal-token': 'test-internal',
+        'x-auth-kids-context': 'student',
+        'x-auth-user-id': profileId,
+        'x-auth-account-id': accountId,
+        'x-auth-kids-session-id': crypto.randomUUID(),
+        [SESSION_EXPIRATION_HEADER]: new Date(Date.now() + 60_000).toISOString(),
+      },
+    }),
+  )
+  expect(res.status).toBe(200)
+  expect(await res.json()).toEqual([])
+  expect([chamadas, quadro]).toEqual([1, 0])
 })

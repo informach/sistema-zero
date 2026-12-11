@@ -3695,3 +3695,87 @@
   gap: 12px;
   font-size: 14px;
 }
+
+/* Arquiteto (proposta visual de 11/12/2026, prancha F5): o tipo de cada registro com cor e rótulo,
+   e a legenda. Só aparece quando o quadro marca `data-role` (o BoardCanvas faz isso no Arquiteto). */
+.pz-board__node[data-role] > rect {
+  stroke-width: 2px;
+}
+.pz-board__node[data-role="idea"] {
+  --pz-papel: #1b5cf3;
+}
+.pz-board__node[data-role="question"] {
+  --pz-papel: #b55a00;
+}
+.pz-board__node[data-role="alternative"] {
+  --pz-papel: #6d3bf5;
+}
+.pz-board__node[data-role="decision"] {
+  --pz-papel: #0b7a54;
+}
+.pz-board__node[data-role] > rect {
+  stroke: color-mix(in oklab, var(--pz-papel) 45%, white);
+}
+.pz-board__node[data-resolved="true"] {
+  opacity: 0.7;
+}
+.pz-board__papel {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--pz-papel);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.pz-board__legenda {
+  position: sticky;
+  bottom: 12px;
+  left: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0 12px 12px;
+  list-style: none;
+}
+.pz-board__legenda li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: inset 0 0 0 2px #dbe3ef;
+  font-weight: 800;
+  font-size: 13px;
+}
+.pz-board__legenda-cor {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--pz-papel);
+}
+.pz-board__legenda li[data-role="idea"] {
+  --pz-papel: #1b5cf3;
+}
+.pz-board__legenda li[data-role="question"] {
+  --pz-papel: #b55a00;
+}
+.pz-board__legenda li[data-role="alternative"] {
+  --pz-papel: #6d3bf5;
+}
+.pz-board__legenda li[data-role="decision"] {
+  --pz-papel: #0b7a54;
+}
+.pz-check {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+}
+.pz-check input {
+  width: 20px;
+  height: 20px;
+}

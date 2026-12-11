@@ -24,6 +24,7 @@ import {
   type LessonWithContent,
   type Module,
   type ModuleWithLessons,
+  normalizeSituations,
 } from '../../src/domain/course/course'
 import {
   CloneSameAudienceError,
@@ -854,6 +855,8 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
       version: _version,
       salesPageUrl,
       salesOfferRef,
+      deliverable,
+      situations,
       studioUnlockBlocks,
       audience,
       sequentialLock,
@@ -875,6 +878,9 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
     const metadata: Record<string, unknown> = {}
     if (salesPageUrl) metadata.salesPageUrl = salesPageUrl
     if (salesOfferRef) metadata.salesOfferRef = salesOfferRef
+    if (deliverable?.trim()) metadata.deliverable = deliverable.trim()
+    if (normalizeSituations(situations).length > 0)
+      metadata.situations = normalizeSituations(situations)
     const blocks = (studioUnlockBlocks ?? [])
       .map((type) => type.trim())
       .filter((type) => type.length > 0)

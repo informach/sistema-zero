@@ -27,6 +27,8 @@ Cada lote fecha com testes focados, revisão do diff, tipos relevantes e commit.
 
 ## Checkpoint técnico
 
-Worktree: `C:/Users/tocha/projects/sistema-zero-perfis-20261210`; branch `feat/admin-perfis-pedagogicos-20261211`; base `b4998a4700db85897146f7fa19e18898639dcd0a`, também staging remota na última consulta. Não tocar os arquivos da outra frente na worktree original. Lote 1 `991bc1e7d8`, lote 2 `91e6d7b7d3`, lote 3 `0552ca8057`. Staging incorporada até `81a85e558e`; migration de política regenerada como 0321, depois da 0320 Conheça a aula. Sem push ou deploy desta frente até este checkpoint.
+Worktree: `C:/Users/tocha/projects/sistema-zero-perfis-20261210`; branch `feat/admin-perfis-pedagogicos-20261211`. Os seis lotes estão integrados à staging local e remota, preservando as correções concorrentes. Commits dos lotes: `991bc1e7d8`, `91e6d7b7d3`, `0552ca8057`, `3199a49494`, `4b72eeb318`, `a2a907c4c4`. Revisão geral em `docs/qa/admin-perfis-pedagogicos/revisao-geral.md`.
+
+Members: migrations inéditas consolidadas em `0324_admin_pedagogical_profiles` e `0325_pedagogical_history_immutability`, após as migrations oficiais 0321–0323 da outra frente. Institutions conserva 0040–0043. Exclusão infantil `members-learner-v10`, reunindo as duas frentes. Tipos, builds dos dois aplicativos e suítes locais aprovados; CI completo, implantação e conferência autenticada em andamento.
 
 O catálogo completo fica em subpath editorial separado, sem barrel infantil, consultado por componente de servidor. IDs identificam edição e parágrafo; não são classificações automáticas de habilidades nem avaliações do aluno. Importador recusa trocar a fonte de uma edição já existente.

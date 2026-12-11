@@ -3,6 +3,7 @@
 import { CircleHelp } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import type { CSSProperties } from 'react'
 import { tamanhoFx } from '@/lib/band-visual'
 import { cn } from '@/lib/cn'
 import { corDa } from './faisca/faisca-parts'
@@ -20,7 +21,7 @@ export function HelpShortcut({
   variant = 'icon',
   label = HELP_NAV.label,
 }: {
-  variant?: 'icon' | 'pill' | 'faisca' | 'explorador' | 'construtor' | 'inventor'
+  variant?: 'icon' | 'pill' | 'faisca' | 'explorador' | 'construtor' | 'inventor' | 'arquiteto'
   label?: string
 }) {
   const pathname = usePathname()
@@ -50,6 +51,26 @@ export function HelpShortcut({
             strokeWidth={2.25}
             aria-hidden
           />
+        </span>
+        <span className="min-w-0 flex-1 truncate">{label}</span>
+      </Link>
+    )
+  }
+
+  if (variant === 'arquiteto') {
+    // O Arquiteto: o ladrilho pequeno amarelo, do tamanho dos itens do menu.
+    return (
+      <Link
+        href={HELP_NAV.href}
+        prefetch={false}
+        aria-current={active ? 'page' : undefined}
+        className="aq-menu-item"
+      >
+        <span
+          className="aq-tile text-(--sz-ink)"
+          style={{ '--aq-cor': '#ffc02e' } as CSSProperties}
+        >
+          <CircleHelp className="size-[1.125rem] text-(--sz-ink)" strokeWidth={2} aria-hidden />
         </span>
         <span className="min-w-0 flex-1 truncate">{label}</span>
       </Link>

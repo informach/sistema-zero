@@ -854,9 +854,19 @@ function SceneCanvasAttempt({
           </>
         )}
         {(can('model.precise') || pivotAvailable) && mode !== 'paint' && (
-          <label className="flex min-h-11 items-center gap-2 px-1 text-sm">
-            <span>Eixos de Mover e Girar</span>
+          <label
+            className={
+              // O selo do referencial do Arquiteto (proposta visual de 11/12/2026, prancha F4).
+              presentation?.band === 'arquiteto'
+                ? 'flex min-h-11 items-center gap-2 rounded-full border border-mld-border bg-mld-bg px-3 font-bold text-sm'
+                : 'flex min-h-11 items-center gap-2 px-1 text-sm'
+            }
+          >
+            <span>
+              {presentation?.band === 'arquiteto' ? 'Referencial' : 'Eixos de Mover e Girar'}
+            </span>
             <select
+              aria-label="Eixos de Mover e Girar"
               name="molda-transform-space"
               value={preciseSpace}
               disabled={!view.viewport?.setTransformSpace}

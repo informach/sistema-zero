@@ -4,6 +4,7 @@ import { isReadonlyImpersonation } from '@sistemazero/member-shell/lib/act'
 import type { NativeCourseCollectionView } from '@sistemazero/member-shell/lib/types'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
+import { ArquitetoAprender } from '@/components/kids/arquiteto/arquiteto-aprender'
 import {
   areaColor,
   BandChip,
@@ -31,7 +32,7 @@ import {
   trackAction,
   trackProgressLine,
 } from '@/lib/band-tracks'
-import { bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
+import { bandTheme, bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
 import { rankingShownFor } from '@/lib/gamification-label'
 import {
   ageBandsReadonly,
@@ -76,13 +77,15 @@ export default async function TrilhasPage() {
   const construtor = jeitoDeProjeto(visual)
   // `explorador` aqui é "tem a coluna do dia": o Explorador e o Construtor.
   const explorador = visual === 'explorador' || construtor
-  const [gamification, missions, league] = explorador
-    ? await Promise.all([
-        getGamificationReadonly({ withRanking: true }).catch(() => null),
-        getMissionsReadonly().catch(() => null),
-        getLeagueReadonly().catch(() => null),
-      ])
-    : [null, null, null]
+  const arquiteto = bandTheme(platform.presentationBand) === 'arquiteto'
+  const [gamification, missions, league] =
+    explorador || arquiteto
+      ? await Promise.all([
+          getGamificationReadonly({ withRanking: true }).catch(() => null),
+          explorador ? getMissionsReadonly().catch(() => null) : null,
+          explorador ? getLeagueReadonly().catch(() => null) : null,
+        ])
+      : [null, null, null]
   const g = gamification?.status === 200 ? gamification.body : null
   const band = view.band.band
   const main = mainTrack(view)
@@ -108,6 +111,73 @@ export default async function TrilhasPage() {
     />
   ) : null
   const guia = kidsLearningGuidance(platform.presentationBand)
+  const restante = (
+    <>
+      {view.allAges.length > 0 || (view.review.length > 0 && !(explorador && main)) ? (
+        <div className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,21.25rem),1fr))]">
+          {view.allAges.length > 0 ? (
+            <section aria-labelledby="todas-as-idades" className="kids-carta flex flex-col p-7">
+              <h2 id="todas-as-idades" className="sz-display mb-2 text-[1.375rem]">
+                Para todas as idades
+              </h2>
+              {view.allAges.map((item) => (
+                <LooseItemRow key={`${item.kind}:${item.id}`} item={item} />
+              ))}
+            </section>
+          ) : null}
+          {view.review.length > 0 && !(explorador && main) ? (
+            <section aria-labelledby="relembrar" className="kids-carta flex flex-col p-7">
+              <h2 id="relembrar" className="sz-display text-[1.375rem]">
+                Para relembrar
+              </h2>
+              <p className="m-0 mb-2 text-muted-foreground text-sm">
+                Trilhas{' '}
+                {reviewBands.length === 1 && reviewBands[0]
+                  ? `da faixa ${bandName(reviewBands[0], catalog)}`
+                  : 'das faixas anteriores'}
+                . Abertas para rever quando quiser.
+              </p>
+              {view.review.map((track) => (
+                <ReviewTrackRow key={track.id} track={track} catalog={catalog} />
+              ))}
+            </section>
+          ) : null}
+        </div>
+      ) : null}
+
+      {collection === null || collection.status !== 200 ? (
+        <p role="status">
+          Não conseguimos consultar os cursos fora das trilhas. Tente abrir Aprender novamente.
+        </p>
+      ) : null}
+      {extraCourses.length ? (
+        <section aria-labelledby="cursos-disponiveis" className="flex flex-col gap-4">
+          <h2 id="cursos-disponiveis" className="sz-display text-2xl">
+            Outros cursos disponíveis
+          </h2>
+          <p>Seus cursos continuam acessíveis mesmo quando não fazem parte de uma trilha.</p>
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            {extraCourses.map((course) => (
+              <CourseCard key={course.courseSlug} course={course} />
+            ))}
+          </div>
+        </section>
+      ) : null}
+    </>
+  )
+  if (arquiteto)
+    return (
+      <KidsBand tone="creme" innerClassName="flex flex-col gap-6">
+        <ArquitetoAprender
+          view={view}
+          catalog={catalog}
+          bandName={bandName('arquiteto', catalog)}
+          gamification={g ?? null}
+        >
+          {restante}
+        </ArquitetoAprender>
+      </KidsBand>
+    )
   return (
     <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
       {construtor ? (

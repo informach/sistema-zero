@@ -344,6 +344,33 @@ export const pensaBoardVersions = members.table(
   ],
 )
 
+/**
+ * O último resultado dos casos de teste de cada projeto do Estúdio (proposta visual do Arquiteto,
+ * 11/12/2026): o "Para retomar" do Início e o resumo no envio. Uma linha por dono e projeto, trocada
+ * a cada rodada. Fora do documento do projeto: rodar testes não muda o projeto.
+ */
+export const studioStudentTestRuns = members.table(
+  'studio_student_test_runs',
+  {
+    subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
+    subjectId: uuid('subject_id').notNull(),
+    projectId: varchar('project_id', { length: 80 }).notNull(),
+    projectName: varchar('project_name', { length: 120 }).notNull(),
+    total: integer('total').notNull(),
+    passed: integer('passed').notNull(),
+    firstFailed: varchar('first_failed', { length: 60 }),
+    ranAt: timestamp('ran_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.subjectKind, t.subjectId, t.projectId] }),
+    index('studio_student_test_runs_recent_idx').on(t.subjectKind, t.subjectId, t.ranAt),
+    check(
+      'studio_student_test_runs_ck',
+      sql`${t.subjectKind} in ('adult_account','learner_profile') and ${t.total} between 1 and 20 and ${t.passed} between 0 and ${t.total}`,
+    ),
+  ],
+)
+
 export const learningPreferences = members.table(
   'learning_preferences',
   {
@@ -1474,6 +1501,11 @@ export const quizAttempts = members.table(
     passed: boolean('passed').notNull(),
     /** questionId → choiceIds marcados (auditoria/correção). */
     answers: jsonb('answers').$type<QuizAnswers>().notNull(),
+    /**
+     * "Explique em uma frase" (proposta visual do Arquiteto, 11/12/2026): a explicação opcional da
+     * escolha, escrita ou falada, até 600 caracteres. Fora da nota.
+     */
+    explanation: text('explanation'),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
   },
   (t) => [

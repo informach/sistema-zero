@@ -423,3 +423,47 @@ it('o primeiro quadro da janela já está na linguagem única, antes de qualquer
   expect(seen).toEqual([{ code: true, javascript: false }])
   view.unmount()
 })
+
+it('no Arquiteto os passos numerados acompanham as escolhas; nas outras faixas não aparecem', async () => {
+  const { CreatorPresentationProvider } = await import('@sistemazero/ui/creator-presentation')
+  const fixture = await pythonEnvironmentFixture('classic')
+  const environments: PythonProjectCreationEnvironment[] = [
+    {
+      kind: 'classic',
+      key: fixture.project.runtime.manifestSha256,
+      label: 'Python',
+      context: {
+        catalog: fixture.environment.catalog,
+        runtime: fixture.project.runtime,
+        releaseStatus: 'active',
+      },
+    },
+  ]
+  const modal = (
+    <NewProjectModal
+      open
+      defaultName="Meu jogo"
+      onClose={noop}
+      onCreate={noop}
+      pythonEnvironments={environments}
+    />
+  )
+  const view = render(
+    <CreatorPresentationProvider value={{ band: 'arquiteto' } as never}>
+      {modal}
+    </CreatorPresentationProvider>,
+  )
+  const passos = () => screen.getByRole('list', { name: 'Passos para criar' })
+  const atual = () => passos().querySelector('[aria-current="step"]')?.textContent
+  expect(atual()).toBe('1 Em que linguagem?')
+  fireEvent.click(screen.getByRole('radio', { name: /^JavaScript/ }))
+  expect(atual()).toBe('2 Ponto de partida')
+  view.unmount()
+  const outra = render(
+    <CreatorPresentationProvider value={{ band: 'inventor' } as never}>
+      {modal}
+    </CreatorPresentationProvider>,
+  )
+  expect(screen.queryByRole('list', { name: 'Passos para criar' }) === null).toBe(true)
+  outra.unmount()
+})

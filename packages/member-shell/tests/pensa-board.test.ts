@@ -131,3 +131,21 @@ test('limite de uso impede provedor e a resposta aceita é somente sugestão', a
   expect(ok.paths).toEqual([`/${id}/help-context`])
   expect(ok.counts()).toEqual({ spent: 1, generated: 1 })
 })
+
+test('as dúvidas em aberto passam pelo BFF só no GET e no caminho exato', async () => {
+  const f = fixture()
+  const get = await pensaBoardRoute(
+    new Request('http://x/api/pensa/boards/open-questions'),
+    ['boards', 'open-questions'],
+    f.members,
+  )
+  expect(get.status).toBe(200)
+  expect(f.paths).toEqual(['/open-questions'])
+  const put = await pensaBoardRoute(
+    new Request('http://x/api/pensa/boards/open-questions', { method: 'PUT', body: '{}' }),
+    ['boards', 'open-questions'],
+    f.members,
+  )
+  expect(put.status).toBe(404)
+  expect(f.paths).toEqual(['/open-questions'])
+})

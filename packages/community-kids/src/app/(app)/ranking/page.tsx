@@ -9,7 +9,7 @@ import { FocusRefresh } from '@/components/kids/focus-refresh'
 import { KidsPageHeader } from '@/components/kids/kids-page-header'
 import { backToSection } from '@/components/kids/nav'
 import { bandName } from '@/lib/band-tracks'
-import { bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
+import { bandTheme, bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
 import { canOpenFreeStudio } from '@/lib/studio-cta'
 import type { LeagueMeView, RankingLeaderboardView } from '@/lib/types'
 import {
@@ -100,7 +100,12 @@ export default async function RankingPage() {
         }
         canPublish={canPublish}
         bandLabel={bandLabel}
-        divisoes={bandVisual(band) === 'explorador' || jeitoDeProjeto(bandVisual(band))}
+        // As divisões e a zona de subida marcada: Explorador, Construtor, Inventor e Arquiteto.
+        divisoes={
+          bandVisual(band) === 'explorador' ||
+          jeitoDeProjeto(bandVisual(band)) ||
+          bandTheme(band) === 'arquiteto'
+        }
         descida={jeitoDeProjeto(bandVisual(band))}
       />
     </>

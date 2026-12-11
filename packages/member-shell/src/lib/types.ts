@@ -470,6 +470,10 @@ export interface CourseDetailView {
   materialLessonIds?: string[]
   /** O curso tem certificado (o members manda desde o Explorador visual; opcional). */
   hasCertificate?: boolean
+  /** "Você vai entregar" (o texto da autora; opcional para tolerar o members anterior). */
+  deliverable?: string | null
+  /** "Situações e mudanças" do curso usado como desafio (opcional para tolerar o anterior). */
+  situations?: string[]
   slug: string
   title: string
   subtitle: string | null
@@ -1792,6 +1796,8 @@ export interface LessonDetailView {
     LessonSection,
     'id' | 'title' | 'blockIds' | 'workspaceBlockId' | 'externalTool'
   > & {
+    /** O objetivo da parte em uma frase (vem só quando a autora escreveu). */
+    objective?: string
     completion?: SectionCompletionView | SectionCompletion
   })[]
   /** Presentation of an unconfigured lesson; completion still uses its original gates. */
@@ -1997,6 +2003,11 @@ export type HubPrimeiroComentario =
   }
 
 export interface HubThreadView {
+  /**
+   * A autoria do projeto publicado (proposta visual do Arquiteto): o que a criança decidiu, o que
+   * quer testar, os créditos e a ajuda do Zappy. Opcional: posts antigos e hub anterior.
+   */
+  authorship?: import('./showcase-authorship').ShowcaseAuthorship | null
   id: string
   version: number
   channelId: string
@@ -2196,4 +2207,13 @@ export interface CreationDownloadUrlView {
   parts: Array<{ hash: string; bytes: number; url: string }>
   serverNow: string
   studioSealReceipt?: StudioSealedReceipt
+}
+
+/** `GET /members/live/my-class` — a turma da oficina ao vivo e os colegas (Arquiteto, C5/C1). */
+export interface MyClassView {
+  classroom: {
+    cohortId: string
+    title: string
+    classmates: Array<{ profileId: string; firstName: string | null }>
+  } | null
 }
