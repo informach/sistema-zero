@@ -18,6 +18,7 @@ import { FaiscaEspacoTopo } from '@/components/kids/faisca/faisca-espaco'
 import { FaiscaCabecalho } from '@/components/kids/faisca/faisca-parts'
 import { FaixaCartao } from '@/components/kids/faixa/aprender-faixa'
 import { FocusRefresh } from '@/components/kids/focus-refresh'
+import { ComoPrefiroAjuda, MeuDiario } from '@/components/kids/inventor/inventor-espaco'
 import { KidsBand } from '@/components/kids/kids-band'
 import { KidsPageHeader } from '@/components/kids/kids-page-header'
 import { MyBands } from '@/components/kids/my-bands'
@@ -42,6 +43,7 @@ import {
   getStudioUnlocksReadonly,
 } from '@/server/members'
 import { getKidsPlatformContext } from '@/server/platform-context'
+import { getPlatformPreferences } from '@/server/platform-preferences'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell-context'
 import { ProfileClient, type RankingOff } from './profile-client'
@@ -76,6 +78,9 @@ export default async function ProfilePage() {
   // Sessão de suporte somente-leitura: o BFF já recusa o PUT, então o seletor abre desabilitado
   // com o motivo, em vez de deixar a pessoa clicar num 403.
   const readOnly = isReadonlyImpersonation(session)
+  // As preferências da plataforma (o "Como prefiro receber ajuda" do Inventor).
+  const preferencias =
+    visual === 'inventor' ? await getPlatformPreferences().catch(() => undefined) : undefined
 
   const [profileRes, gam, avatarRes, unlocksRes, studioRes, tracks, catalog, leagueRes] =
     await Promise.all([
@@ -209,6 +214,21 @@ export default async function ProfilePage() {
               ) : null}
             </ul>
           </section>
+        ) : null}
+        {visual === 'inventor' ? (
+          // O Inventor (prancha P13): o diário de testes deste aparelho e como prefere ajuda.
+          <div className="grid items-start gap-5 xl:grid-cols-2">
+            <MeuDiario viewerId={session.id} />
+            <ComoPrefiroAjuda
+              viewerId={session.id}
+              somenteLeitura={readOnly}
+              inicial={{
+                helpExampleFirst: preferencias?.helpExampleFirst,
+                helpSpoken: preferencias?.helpSpoken,
+                helpPrivate: preferencias?.helpPrivate,
+              }}
+            />
+          </div>
         ) : null}
         {visual ? (
           // As conquistas abertas, no jeito da faixa (redesenho por faixa, 11/12/2026).
