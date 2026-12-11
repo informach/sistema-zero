@@ -201,6 +201,9 @@ export const AdultLearnerOwnershipSchema = z.strictObject({
   version: VersionSchema,
 })
 export type AdultLearnerOwnership = z.infer<typeof AdultLearnerOwnershipSchema>
+export const AdultLearnerOwnershipReplySchema = z.strictObject({
+  ownership: AdultLearnerOwnershipSchema.nullable(),
+})
 
 export const AdultLearnerPreferencesQuerySchema = FamilyContinuityDirectoryQuerySchema.extend({
   profileId: IdentityUuidSchema,

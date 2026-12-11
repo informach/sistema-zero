@@ -17,9 +17,9 @@ export function ContinuityDirectory({
   return (
     <section className="space-y-6" aria-labelledby="continuity-heading" aria-busy={busy}>
       <div className="space-y-3">
-        <h1 id="continuity-heading" className="font-bold text-2xl">
-          Continuidade com acesso próprio
-        </h1>
+        <h2 id="continuity-heading" className="font-bold text-2xl">
+          Perfis para confirmar a continuidade
+        </h2>
         <p>
           A partir dos 18 anos, o titular confirma seu próprio contato e assume o acesso ao mesmo
           perfil. Histórico, projetos e autoria ficam preservados.

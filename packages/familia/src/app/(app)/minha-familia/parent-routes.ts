@@ -8,6 +8,7 @@ import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 export type ParentSectionId =
   | 'inicio'
   | 'familia'
+  | 'continuidade'
   | 'recados'
   | 'cursos'
   | 'oficinas'
@@ -25,6 +26,7 @@ export function isParentHelpContext(context: string): boolean {
 export const PARENT_SECTIONS: readonly { id: ParentSectionId; label: string; href: string }[] = [
   { id: 'inicio', label: 'Resumo', href: BASE },
   { id: 'familia', label: 'Crianças', href: `${BASE}/criancas` },
+  { id: 'continuidade', label: 'Continuidade', href: `${BASE}/continuidade` },
   { id: 'recados', label: 'Recados', href: `${BASE}/recados` },
   { id: 'oficinas', label: 'Oficinas', href: `${BASE}/oficinas` },
 ]

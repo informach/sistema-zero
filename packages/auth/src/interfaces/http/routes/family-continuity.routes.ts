@@ -2,6 +2,7 @@ import { RequestLearnerRemovalSchema } from '@sistemazero/core/account-removal/l
 import { ConsentSelectionSchema, RecordConsentCommandSchema } from '@sistemazero/core/consents'
 import {
   AdultLearnerDelegationCommandSchema,
+  AdultLearnerOwnershipReplySchema,
   AdultLearnerStudyGrantsQuerySchema,
   FamilyContinuityClaimCommandSchema,
   FamilyContinuityDirectoryQuerySchema,
@@ -24,21 +25,23 @@ import { readInternalBearerClaims } from '../internal-bearer-session'
 export function familyContinuityRoutes(deps: {
   service: FamilyContinuityService
   consents: ConsentService
-  removal: Pick<DrizzleLearnerRemovalRepository, 'requestOwn' | 'cancelOwn' | 'readOwn'>
   tokenIssuer: TokenIssuer
   internalToken: string | undefined
 }) {
   const claims = (headers: Record<string, string | undefined>) =>
     readInternalBearerClaims(headers, deps.tokenIssuer, deps.internalToken)
   const profileParams = z.strictObject({ profileId: IdentityUuidSchema })
-  const cancelParams = profileParams.extend({ operationId: IdentityUuidSchema })
   return new Elysia({ prefix: '/auth/family-continuity' })
     .onRequest(({ set }) => {
       set.headers['cache-control'] = 'private, no-store'
     })
-    .get('/own', async ({ headers }) => ({
-      ownership: await deps.service.readOwn(await claims(headers)),
-    }))
+    .get(
+      '/own',
+      async ({ headers }) => ({
+        ownership: await deps.service.readOwn(await claims(headers)),
+      }),
+      { response: AdultLearnerOwnershipReplySchema },
+    )
     .get(
       '/profiles/:profileId/study-grants',
       async ({ headers, params, query }) =>
@@ -76,38 +79,6 @@ export function familyContinuityRoutes(deps: {
         }),
       { params: profileParams, query: FamilyContinuityDirectoryQuerySchema },
     )
-    .get(
-      '/profiles/:profileId/removal',
-      async ({ headers, params }) => ({
-        removal: await deps.removal.readOwn(
-          requireOwnRegularSession(await claims(headers)),
-          params.profileId,
-        ),
-      }),
-      { params: profileParams },
-    )
-    .post(
-      '/profiles/:profileId/removal',
-      async ({ headers, params, body }) => ({
-        removal: await deps.removal.requestOwn(
-          requireOwnRegularSession(await claims(headers)),
-          params.profileId,
-          body.operationId,
-        ),
-      }),
-      { params: profileParams, body: RequestLearnerRemovalSchema },
-    )
-    .post(
-      '/profiles/:profileId/removal/:operationId/cancel',
-      async ({ headers, params }) => ({
-        removal: await deps.removal.cancelOwn(
-          requireOwnRegularSession(await claims(headers)),
-          params.profileId,
-          params.operationId,
-        ),
-      }),
-      { params: cancelParams },
-    )
     .post(
       '/consents/review',
       async ({ headers, body }) =>
@@ -142,5 +113,53 @@ export function familyContinuityRoutes(deps: {
       '/study-codes',
       async ({ headers, body }) => deps.service.createOwnStudyCode(await claims(headers), body),
       { body: FamilyContinuityStudyCodeCommandSchema },
+    )
+}
+
+/** A exclusão própria conserva a mesma disponibilidade do worker de exclusão; não condiciona a autonomia. */
+export function familyContinuityRemovalRoutes(deps: {
+  removal: Pick<DrizzleLearnerRemovalRepository, 'requestOwn' | 'cancelOwn' | 'readOwn'>
+  tokenIssuer: TokenIssuer
+  internalToken: string | undefined
+}) {
+  const claims = (headers: Record<string, string | undefined>) =>
+    readInternalBearerClaims(headers, deps.tokenIssuer, deps.internalToken)
+  const profileParams = z.strictObject({ profileId: IdentityUuidSchema })
+  const cancelParams = profileParams.extend({ operationId: IdentityUuidSchema })
+  return new Elysia({ prefix: '/auth/family-continuity' })
+    .onRequest(({ set }) => {
+      set.headers['cache-control'] = 'private, no-store'
+    })
+    .get(
+      '/profiles/:profileId/removal',
+      async ({ headers, params }) => ({
+        removal: await deps.removal.readOwn(
+          requireOwnRegularSession(await claims(headers)),
+          params.profileId,
+        ),
+      }),
+      { params: profileParams },
+    )
+    .post(
+      '/profiles/:profileId/removal',
+      async ({ headers, params, body }) => ({
+        removal: await deps.removal.requestOwn(
+          requireOwnRegularSession(await claims(headers)),
+          params.profileId,
+          body.operationId,
+        ),
+      }),
+      { params: profileParams, body: RequestLearnerRemovalSchema },
+    )
+    .post(
+      '/profiles/:profileId/removal/:operationId/cancel',
+      async ({ headers, params }) => ({
+        removal: await deps.removal.cancelOwn(
+          requireOwnRegularSession(await claims(headers)),
+          params.profileId,
+          params.operationId,
+        ),
+      }),
+      { params: cancelParams },
     )
 }

@@ -23,6 +23,18 @@ Integração dos gravadores em qualificação: o alocador compartilhado exige os
 
 ## Entrega 1: limite factual de autoridade
 
+Composição privada em andamento em11/12: serviço de continuidade no Auth com o comparador
+OTP real, rotas nominais no Gateway e BFF/páginas no Família. A exclusão própria mantém a
+disponibilidade de seu worker, sem condicionar o restante da continuidade. O contrato de
+resposta da titularidade é único; a leitura da página correlaciona usuário/perfil e distingue
+ausência de indisponibilidade. Focais de BFF/borda/página:17pass/255assert; entrada,
+confirmação, preferências, convites, consentimentos e acessos próprios:44pass/227assert;
+retorno do login:2pass/18assert, com preload DOM do pacote. Biome dos33 arquivos e
+diff check passaram. Ainda exigem
+SQL/tipos da composição e prova visual. Leitores financeiros atuais, corte por fonte,
+ponte do histórico aos25 e recuperação excepcional do titular continuam obrigatórios;
+não publicar só a cerca etária ou tratar a composição de rotas como entrega concluída.
+
 - [x] Centralizar os marcos em `core/family-continuity/policy.ts` e seus prazos em `drizzle/guardian-age-state.ts`, reutilizando o calendário e o primeiro instante civil real de São Paulo, inclusive horário de verão.
 - [x] Criar `guardianMinorAgePredicate` e `guardianParentalAgePredicate`: nenhuma guarda automática depois dos 18; delegação adulta atual somente até 25. Data ausente não inventa maioridade, data futura não concede autoridade e titularidade já confirmada não regride à guarda por correção de cadastro.
 - [ ] Aplicar o predicado e limitar os prazos nos leitores de autorização, diretório e cadastro parental, roster do Mural e contexto de consentimentos. Não aplicar a leitores históricos próprios do aprendiz.

@@ -70,7 +70,10 @@ import {
 import { DrizzleStudyAccessRepository } from '../../src/infrastructure/persistence/drizzle/study-access.repository'
 import { DrizzleUserRepository } from '../../src/infrastructure/persistence/drizzle/user.repository'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
-import { familyContinuityRoutes } from '../../src/interfaces/http/routes/family-continuity.routes'
+import {
+  familyContinuityRemovalRoutes,
+  familyContinuityRoutes,
+} from '../../src/interfaces/http/routes/family-continuity.routes'
 import { familyDependencyFactsRoutes } from '../../src/interfaces/http/routes/family-dependency-facts.routes'
 import { silentLogger } from '../fakes/in-memory'
 import { familyShowcaseAuthFixture } from '../support/family-showcase-v2-fixture'
@@ -1187,6 +1190,12 @@ describe.skipIf(!url)(
             consents: new ConsentService(
               new DrizzleConsentRepository(fixture.connection.db, () => new Date(), randomUUID),
             ),
+            tokenIssuer: fixture.tokenIssuer,
+            internalToken,
+          }),
+        )
+        .use(
+          familyContinuityRemovalRoutes({
             removal: new DrizzleLearnerRemovalRepository(fixture.connection.db),
             tokenIssuer: fixture.tokenIssuer,
             internalToken,

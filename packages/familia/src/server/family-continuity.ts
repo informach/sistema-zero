@@ -13,6 +13,7 @@ import {
 import {
   AdultLearnerDelegationCommandSchema,
   AdultLearnerDelegationReceiptSchema,
+  AdultLearnerOwnershipReplySchema,
   AdultLearnerOwnershipSchema,
   AdultLearnerPreferencesQuerySchema,
   AdultLearnerPreferencesSchema,
@@ -344,9 +345,7 @@ export function createFamilyContinuityRoutes(deps: Deps) {
         run(req, async (user) => {
           const result = await forward(req, `${PREFIX}/own`)
           if (result.status !== 200) return upstreamRefusal(result)
-          const parsed = z
-            .strictObject({ ownership: AdultLearnerOwnershipSchema.nullable() })
-            .safeParse(result.body)
+          const parsed = AdultLearnerOwnershipReplySchema.safeParse(result.body)
           if (
             !parsed.success ||
             (parsed.data.ownership && parsed.data.ownership.userId !== user.id)

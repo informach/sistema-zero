@@ -16,6 +16,7 @@ export const GUARDIAN_INVITATION_ACCEPT = '/minha-familia/responsaveis/convite'
  */
 const FAMILY_RETURNS: readonly string[] = [
   '/minha-familia',
+  '/minha-familia/continuidade',
   '/minha-familia/criancas',
   '/minha-familia/recados',
   '/aprender',

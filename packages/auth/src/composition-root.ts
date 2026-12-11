@@ -82,6 +82,7 @@ import { ProfileAdmissionWorker } from './application/maintenance/profile-admiss
 import { purgeExpiredRecords } from './application/maintenance/purge-expired'
 import { ChangeMyPasswordService } from './application/me/change-password.service'
 import { UpdateProfileService } from './application/me/update-profile.service'
+import { codeMatchesHash } from './application/otp/otp-code'
 import { RequestOtpService } from './application/otp/request-otp.service'
 import { ResetPasswordWithOtpService } from './application/otp/reset-password-otp.service'
 import { VerifyOtpService } from './application/otp/verify-otp.service'
@@ -93,6 +94,7 @@ import { ArchiveProfileService } from './application/profiles/archive-profile.se
 import { CreateProfileService } from './application/profiles/create-profile.service'
 import { ExitProfileSessionService } from './application/profiles/exit-profile-session.service'
 import { FamilyAdmissionService } from './application/profiles/family-admission.service'
+import { FamilyContinuityService } from './application/profiles/family-continuity.service'
 import { FamilyProfileCreationService } from './application/profiles/family-profile-creation.service'
 import { FamilyProfileRequestService } from './application/profiles/family-profile-request.service'
 import { GetPublicProfileService } from './application/profiles/get-public-profile.service'
@@ -149,6 +151,7 @@ import { DrizzleFamilyRepository } from './infrastructure/persistence/drizzle/fa
 import { DrizzleFamilyAdmissionRepository } from './infrastructure/persistence/drizzle/family-admission.repository'
 import { DrizzleFamilyAuthorityRepository } from './infrastructure/persistence/drizzle/family-authority.repository'
 import { DrizzleFamilyCommerceAuthorityRepository } from './infrastructure/persistence/drizzle/family-commerce-authority.repository'
+import { DrizzleFamilyContinuityRepository } from './infrastructure/persistence/drizzle/family-continuity.repository'
 import { DrizzleFamilyDependencyFactsRepository } from './infrastructure/persistence/drizzle/family-dependency-facts.repository'
 import { DrizzleFamilyDirectoryReader } from './infrastructure/persistence/drizzle/family-directory.repository'
 import { DrizzleFamilyMembershipRepository } from './infrastructure/persistence/drizzle/family-membership.repository'
@@ -905,6 +908,13 @@ export async function createApplication(env: Env): Promise<Application> {
       new DrizzleRankingCohortFactsRepository(db, () => new Date()),
     ),
     familyDependencyFacts: new DrizzleFamilyDependencyFactsRepository(db, () => new Date()),
+    familyContinuity: new FamilyContinuityService(
+      new DrizzleFamilyContinuityRepository(db, () => new Date(), {
+        maxAttempts: env.OTP_MAX_ATTEMPTS,
+        matches: codeMatchesHash,
+      }),
+      studyAccessRepository,
+    ),
     parentReportGames: new ParentReportGamesService(
       new DrizzleParentReportDeliveryRepository(db, () => new Date()),
       () => new Date(),

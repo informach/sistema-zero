@@ -28,6 +28,7 @@ import { creationSourceCutAdminGatewayRoutes } from './src/infrastructure/config
 import { earlyExitAuthorityGatewayRoutes } from './src/infrastructure/config/early-exit-authority-routes'
 import { editorialGatewayRoutes } from './src/infrastructure/config/editorial-routes'
 import { familyAccountGatewayRoutes } from './src/infrastructure/config/family-account-routes'
+import { familyContinuityGatewayRoutes } from './src/infrastructure/config/family-continuity-routes'
 import { familyDirectoryGatewayRoutes } from './src/infrastructure/config/family-directory-routes'
 import { familyEarlyExitGatewayRoutes } from './src/infrastructure/config/family-early-exit-routes'
 import {
@@ -1685,6 +1686,7 @@ const config: GatewayConfigInput = {
     ...adultRemovalAdminGatewayRoutes(authInternalTransforms),
     // Lote M do Sistema Zero Escola: a junção do perfil da escola no da família.
     ...profileMergeGatewayRoutes(authInternalTransforms),
+    ...familyContinuityGatewayRoutes(authInternalTransforms),
     {
       id: 'auth-profiles-list',
       methods: ['GET'],

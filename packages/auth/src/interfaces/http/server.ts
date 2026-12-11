@@ -110,6 +110,10 @@ import {
   familyCommerceAuthorityRoutes,
   legacyFamilyBridgeRoutes,
 } from './routes/family-authority.routes'
+import {
+  familyContinuityRemovalRoutes,
+  familyContinuityRoutes,
+} from './routes/family-continuity.routes'
 import { familyDependencyFactsRoutes } from './routes/family-dependency-facts.routes'
 import { familyMembershipRoutes } from './routes/family-membership.routes'
 import { familyProfilesRoutes } from './routes/family-profiles.routes'
@@ -202,6 +206,7 @@ export interface HttpDeps {
   parentReportGames?: ParentReportGamesService
   rankingCohortFacts?: ReadRankingCohortFactsService
   familyDependencyFacts?: { read(input: unknown): Promise<FamilyDependencyFacts> }
+  familyContinuity?: Parameters<typeof familyContinuityRoutes>[0]['service']
   adultRemovalPreflight?: ReadAdultRemovalPreflightService
   adultRemovalRecovery?: Parameters<typeof adultRemovalAdminRoutes>[0]['recovery']
   adultRemovalCases?: AdultRemovalCaseService
@@ -615,6 +620,25 @@ export function createServer(deps: HttpDeps) {
         internalToken: deps.env.AUTH_INTERNAL_TOKEN,
       }),
     )
+  if (deps.familyContinuity) {
+    if (!deps.consents) throw new Error('Continuidade própria exige o serviço de consentimentos.')
+    app.use(
+      familyContinuityRoutes({
+        service: deps.familyContinuity,
+        consents: deps.consents,
+        tokenIssuer: deps.tokenIssuer,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+    if (deps.learnerRemoval)
+      app.use(
+        familyContinuityRemovalRoutes({
+          removal: deps.learnerRemoval,
+          tokenIssuer: deps.tokenIssuer,
+          internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+        }),
+      )
+  }
   if (deps.parentReportGames)
     app.use(
       parentReportGamesRoutes({
