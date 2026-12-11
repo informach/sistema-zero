@@ -54,6 +54,10 @@ const stepStates = {
 function MergeReview({ view }: { view: ProfileMergeStaffCaseView }) {
   return (
     <div className="space-y-4 text-sm">
+      <p className="space-y-1">
+        <span className="block text-muted-foreground">Referência conferida</span>
+        <code className="block break-all text-xs">{view.reviewed.runId}</code>
+      </p>
       <div className="grid gap-3 md:grid-cols-2">
         {[
           { label: 'Perfil de origem', profile: view.reviewed.source },
@@ -101,7 +105,10 @@ function MergeReview({ view }: { view: ProfileMergeStaffCaseView }) {
       <p>
         Conferência aberta em {date(view.preparedAt)}. Válida até {date(view.expiresAt)}.
       </p>
-      <p className="break-all text-xs text-muted-foreground">Caso {view.caseId}</p>
+      <p className="space-y-1 text-xs text-muted-foreground">
+        <span className="block">Caso</span>
+        <code className="block break-all">{view.caseId}</code>
+      </p>
     </div>
   )
 }

@@ -114,6 +114,7 @@ await runConsoleBrowser({
     assert.equal(prepareCalls.length, 1, 'Step-up não repete o comando.')
     await prepare.click()
     await page.getByText('Perfil escolar conferido', { exact: true }).waitFor()
+    await page.getByText(runId, { exact: true }).waitFor()
     assert.deepEqual(prepareCalls[0], prepareCalls[1], 'Conservar pedido após step-up.')
     const confirm = page.getByRole('button', { name: 'Confirmar reversão', exact: true })
     assert.equal(await confirm.isDisabled(), true)

@@ -50,7 +50,15 @@ Gateway, Core, trabalhador, BFF, SID no transporte e regressões de renovação,
 responsáveis, step-up e menu. A primeira execução após acrescentar o destino no
 menu apontou sua lista esperada desatualizada; lista e acesso por papel ajustados.
 
-Pendentes: SQL com espera física dividida entre leitura/preparo, consulta com
-COMMIT tardio, tipos no SHA integrado e navegador nativo320/390/768/1280 com fontes
-e CSS reais, resposta perdida e troca de sessão. A fixture visual controla HTTP;
-não substitui a prova SQL. A revisão integral/F08/F47 e o deploy geral continuam.
+24eb783975/QA48878571495: SUCCESS nos13 jobs, incluindo todos os tipos. SQL
+chain150313743925:19 testes120 asserções da junção, inclusive espera física
+dividida entre leitura/preparo e consulta recusada depois de COMMIT físico tardio
+com relógio civil parado. Interface150313743867 SUCCESS nas larguras320/390/768/1280,
+fontes/CSS reais, step-up sem repetição automática, consulta após confirmação
+incerta e resposta tardia após troca da sessão. Capturas320 inspecionadas; dados
+somem na troca de sessão. A fixture visual controla HTTP e não substitui o SQL.
+
+A conferência visual motivou exibir a referência integral da junção também no
+resumo, pois o campo de entrada fica truncado no celular. O refinamento precisa
+ser incluído na próxima qualificação integrada. Revisão integral/F08/F47, demais
+efeitos dos pares e deploy geral continuam abertos.

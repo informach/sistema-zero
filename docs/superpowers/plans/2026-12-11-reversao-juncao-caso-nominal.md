@@ -23,7 +23,7 @@ orquestra e acorda seu worker. Gateway/BFF/Admin preservam a identidade original
 
 ## Etapas
 
-- [ ] Mapear/reutilizar sessão nominal e step-up, ordem das travas e disparo do worker.
+- [x] Mapear/reutilizar sessão nominal e step-up, ordem das travas e disparo do worker.
 - [x] Adicionar RED SQL: staffId inexistente não autoriza. Prova5677835791,
   execução48867601120/job150275060365: a chamada aceitou o identificador e devolveu
   sucesso. A tentativa74fa131743 parou numa fixture mal formada e não conta como RED.
@@ -31,16 +31,16 @@ orquestra e acorda seu worker. Gateway/BFF/Admin preservam a identidade original
   validade, campos privados/inesperados e finalidade.
 - [x] Acrescentar tabela de casos ao schema Auth, FK com remoção do run, índices
   por operador/requestId e run; gerar migration0071 se ainda for o próximo número.
-- [ ] Implementar profile-merge-staff.repository.ts: preparo repetível, snapshot
+- [x] Implementar profile-merge-staff.repository.ts: preparo repetível, snapshot
   conferido, sessão/papel atuais, impedimento pessoal e confirmação atômica.
-- [ ] Substituir requestRevert(staffId,runId) no serviço/repositório pela operação
+- [x] Substituir requestRevert(staffId,runId) no serviço/repositório pela operação
   nominal; retirar o caminho inseguro e conservar o kick/lease automático.
-- [ ] Atualizar rotas Auth e testes reais; incluir preparo e confirmação com
+- [x] Atualizar rotas Auth e testes reais; incluir preparo e confirmação com
   contratos declarados, corpo limitado e cache privado.
-- [ ] Expor rotas JWT explícitas no Gateway com limites e sem gestão no Kids.
-- [ ] Implementar BFF e tela Admin com step-up, conferência visível, comando
+- [x] Expor rotas JWT explícitas no Gateway com limites e sem gestão no Kids.
+- [x] Implementar BFF e tela Admin com step-up, conferência visível, comando
   idempotente e consulta após resposta perdida; usar componentes existentes.
-- [ ] Qualificar PostgreSQL: revogação/papel, contexto pessoal, nonce/par errado,
+- [x] Qualificar PostgreSQL: revogação/papel, contexto pessoal, nonce/par errado,
   expiração, alteração concorrente, replay, lock e commit fora da janela.
 - [ ] Qualificar interface nativa320–1280 e todas as baterias oficiais no SHA
   integrado. Registrar a migração, rollback aditivo, evidências e limites.
@@ -60,7 +60,7 @@ já corrigida. BFF/Admin implementados; provas de janela física e qualificaçã
 nativa/ampla no novo SHA ainda obrigatórias. Ver audit familia-reversao-nominal.
 Nada desta implementação privada foi implantado em staging.
 
-## Preparo local em andamento
+## Preparo inicial (substituído pela candidata qualificada24eb783975)
 
 Contratos staff-revert.ts implementados, cinco testes/18 asserções aprovados;
 exportação Core, tabela Auth e migração0071 gerados, ainda sem commit de implementação
