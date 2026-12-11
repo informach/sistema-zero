@@ -25,6 +25,8 @@ export interface HomeCreation extends HomeAction {
   updatedAt: string
   /** A ferramenta onde a criação mora (o selo da miniatura na Faísca). */
   tool?: CreativeToolId
+  /** O id da criação na conta (Estúdio, Pinta, Molda): a chave dos selos do Meu acervo. */
+  itemId?: string
 }
 export interface HomeCreationRead {
   items: readonly HomeCreation[]
@@ -64,8 +66,17 @@ const attemptAction = (attempt: ActivityAttemptCard): HomeAction => ({
 })
 const time = (value: string) => (Number.isFinite(Date.parse(value)) ? Date.parse(value) : 0)
 
-/** Fatos de início são distintos da simples oferta de cursos; falhas nunca viram coleção vazia. */
-export function homeModel(sources: HomeSources, goal: 'guided' | 'explore' = 'guided') {
+/**
+ * Fatos de início são distintos da simples oferta de cursos; falhas nunca viram coleção vazia.
+ * `priorBlocks` é a resposta da primeira vez do Explorador ("já montou blocos antes?"): com "sim",
+ * a etapa sugerida pula a primeira da trilha principal quando ela ainda não foi feita (a primeira
+ * continua aberta na trilha; nada fica trancado).
+ */
+export function homeModel(
+  sources: HomeSources,
+  goal: 'guided' | 'explore' = 'guided',
+  priorBlocks = false,
+) {
   const courses = sources.courses ?? []
   const chosen = pickContinueCourse(courses, sources.tracks)
   const continuingCourse =
@@ -108,7 +119,10 @@ export function homeModel(sources: HomeSources, goal: 'guided' | 'explore' = 'gu
   ]
   const state = kidsHomeState(evidence)
   const main = sources.tracks ? mainTrack(sources.tracks) : null
-  const next = main ? nextItem(main) : null
+  const first = main ? nextItem(main) : null
+  const skipFirst =
+    priorBlocks && main && first && first === main.items[0] && main.items[1] && !main.items[1].done
+  const next = skipFirst && main ? main.items[1] : first
   const nextHref = next && main ? itemHref(next, fromTrack(main.id)) : null
   const nextAction: HomeAction | null =
     next && nextHref

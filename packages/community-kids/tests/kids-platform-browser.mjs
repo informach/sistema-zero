@@ -42,7 +42,7 @@ await runKidsComponentBrowser(
         if (command.opening) return send({ ok: true })
         assert.deepEqual(command, { sectionId: 'second' })
         navigations.push(command)
-        return navigations.length === 1
+        return navigations.length % 2 === 1
           ? send({ error: { code: 'UNAVAILABLE' } }, 503)
           : send({ ok: true })
       }
@@ -111,6 +111,53 @@ await runKidsComponentBrowser(
                 .getByRole('navigation', { name: 'Escolha o que fazer' })
                 .getByRole('link', { name: new RegExp(parte) })
                 .waitFor()
+          } else if (band === 'explorador') {
+            // O Explorador tem o Início próprio (proposta visual de 11/12/2026): retomada, coluna do dia.
+            await main.getByRole('heading', { name: 'Oi, Lia!', exact: true }).waitFor()
+            if (state === 'start') {
+              await main.getByRole('heading', { name: starts[index], exact: true }).waitFor()
+              await main.getByRole('navigation', { name: 'Escolha como começar' }).waitFor()
+              await main.getByRole('button', { name: 'Já montei', exact: true }).waitFor()
+            }
+            if (state === 'resume') {
+              assert.equal(
+                await main
+                  .getByRole('link', { name: 'Continuar', exact: true })
+                  .getAttribute('href'),
+                '/pinta?desenho=existente',
+              )
+              await main.getByRole('complementary', { name: 'Seu dia' }).waitFor()
+              await main.getByText('Você está em 5º').waitFor()
+            }
+            if (state === 'unavailable') {
+              await main.getByRole('status').filter({ hasText: 'não carregaram' }).waitFor()
+              await main.getByRole('button', { name: 'Tentar de novo' }).waitFor()
+            }
+          } else if (band === 'construtor') {
+            // O Construtor usa o Início do Explorador um passo menor: o plano da aula, três propostas.
+            await main.getByRole('heading', { name: 'Olá, Lia!', exact: true }).waitFor()
+            if (state === 'start') {
+              await main.getByText(`${starts[index]}.`, { exact: true }).waitFor()
+              const escolhas = main.getByRole('navigation', { name: 'Escolha como começar' })
+              assert.equal(await escolhas.getByRole('link').count(), 3)
+              await main.getByRole('button', { name: 'Já fiz', exact: true }).waitFor()
+            }
+            if (state === 'resume') {
+              assert.equal(
+                await main
+                  .getByRole('link', { name: 'Continuar', exact: true })
+                  .getAttribute('href'),
+                '/pinta?desenho=existente',
+              )
+              await main.getByRole('complementary', { name: 'Seu dia' }).waitFor()
+              await main.getByText(/Os 2 últimos descem/).waitFor()
+            }
+            if (state === 'review')
+              await main.getByRole('list', { name: 'Seu plano nesta aula' }).waitFor()
+            if (state === 'unavailable') {
+              await main.getByRole('status').filter({ hasText: 'não carregaram' }).waitFor()
+              await main.getByRole('button', { name: 'Tentar de novo' }).waitFor()
+            }
           } else if (state === 'start') {
             await main.getByRole('heading', { name: starts[index], exact: true }).waitFor()
             assert.equal(
@@ -121,7 +168,7 @@ await runKidsComponentBrowser(
             )
             assert.equal(await main.getByText(/0%|crie seu avatar/i).count(), 0)
           }
-          if (band !== 'faisca' && state === 'resume') {
+          if (!['faisca', 'explorador', 'construtor'].includes(band) && state === 'resume') {
             assert.equal(
               await main.getByRole('link', { name: 'Continuar', exact: true }).getAttribute('href'),
               '/pinta?desenho=existente',
@@ -129,11 +176,11 @@ await runKidsComponentBrowser(
             await main.getByText('Relembrar por onde continuar').click()
             await main.getByText(/Reabra Meu desenho/).waitFor()
           }
-          if (band !== 'faisca' && state === 'review')
+          if (!['faisca', 'explorador', 'construtor'].includes(band) && state === 'review')
             await main
               .getByRole('heading', { name: 'O que você quer experimentar agora?' })
               .waitFor()
-          if (band !== 'faisca' && state === 'unavailable') {
+          if (!['faisca', 'explorador', 'construtor'].includes(band) && state === 'unavailable') {
             await main
               .getByRole('status')
               .filter({ hasText: 'Não conseguimos consultar' })
@@ -175,9 +222,33 @@ await runKidsComponentBrowser(
             verdict: 'PASS',
           })
         }
+        if (band === 'faisca' || band === 'explorador' || band === 'construtor') {
+          // O Aprender abaixo da trilha principal, no jeito da faixa (redesenho por faixa).
+          await page.goto(`${origin}/aprender-mais?band=${band}`)
+          for (const secao of [
+            'Mais trilhas da sua faixa',
+            'Para todas as idades',
+            'Para relembrar',
+            'Seus outros cursos',
+            'Atividades',
+          ])
+            await page.getByRole('heading', { name: secao, exact: true }).waitFor()
+          assert.equal(
+            await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1),
+            false,
+            `${band}/aprender-mais/${width}: horizontal overflow`,
+          )
+          await page.screenshot({
+            path: join(artifacts, `${band}-aprender-mais-${width}.png`),
+            fullPage: true,
+          })
+        }
         await page.goto(`${origin}/trilhas?band=${band}`)
-        if (band === 'faisca') {
-          // A trilha da Faísca é o caminho em curva, com todas as etapas abertas e sem cadeado.
+        if (band === 'faisca' || band === 'explorador' || band === 'construtor') {
+          // A trilha da Faísca, a do Explorador e a do Construtor são o caminho em curva, com todas
+          // as etapas abertas e sem cadeado (nas duas últimas, compacto e com o nome ao lado).
+          if (band === 'construtor')
+            await page.getByRole('list', { name: 'Como aprender nesta trilha' }).waitFor()
           const etapas = page.getByRole('list', { name: 'Etapas da trilha' })
           assert.equal(await etapas.getByRole('listitem').count(), 7)
           assert.equal(await etapas.getByRole('link').count(), 7)
@@ -287,43 +358,46 @@ await runKidsComponentBrowser(
     await page.screenshot({ path: join(artifacts, 'faisca-apoios-320.png'), fullPage: true })
     await page.keyboard.press('Escape')
     await supports.waitFor({ state: 'hidden' })
-    await page.goto(`${origin}/aula-player?band=faisca`)
-    // O título imersivo é sr-only; a ação visível e o HTTP abaixo provam a interação.
-    await page
-      .getByRole('heading', { name: 'Preparar', exact: true })
-      .waitFor({ state: 'attached' })
-    await page.getByRole('button', { name: 'Mostrar resultado', exact: true }).click()
-    const feedback = page.getByTestId('resposta-faixa')
-    const next = feedback.getByRole('button', { name: 'Próxima parte', exact: true })
-    await next.click()
-    await page.getByRole('alert').waitFor()
-    await page
-      .getByRole('heading', { name: 'Preparar', exact: true })
-      .waitFor({ state: 'attached' })
-    assert.equal(navigations.length, 1)
-    await next.focus()
-    await page.keyboard.press('Enter')
-    await page
-      .getByRole('heading', { name: 'Melhorar', exact: true })
-      .waitFor({ state: 'attached' })
-    await feedback.waitFor({ state: 'hidden' })
-    assert.equal(navigations.length, 2)
-    await page.getByRole('button', { name: 'Mostrar resultado', exact: true }).click()
-    const complete = feedback.getByRole('button', { name: 'Concluir aula', exact: true })
-    assert.equal(await complete.isDisabled(), true)
-    await page.getByRole('checkbox', { name: 'Permitir concluir na prova' }).check()
-    await complete.click()
-    await feedback.waitFor({ state: 'hidden' })
-    await page.getByText('Aula concluída pela ação real', { exact: true }).waitFor()
-    await assertFonts()
-    assert.equal(
-      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
-      true,
-    )
-    await page.screenshot({
-      path: join(artifacts, 'faisca-aula-navegacao-320.png'),
-      fullPage: true,
-    })
+    for (const band of ['faisca', 'explorador', 'construtor']) {
+      const beforeNavigation = navigations.length
+      await page.goto(`${origin}/aula-player?band=${band}`)
+      // O título imersivo é sr-only; a ação visível e o HTTP abaixo provam a interação.
+      await page
+        .getByRole('heading', { name: 'Preparar', exact: true })
+        .waitFor({ state: 'attached' })
+      await page.getByRole('button', { name: 'Mostrar resultado', exact: true }).click()
+      const feedback = page.getByTestId('resposta-faixa')
+      const next = feedback.getByRole('button', { name: 'Próxima parte', exact: true })
+      await next.click()
+      await page.getByRole('alert').waitFor()
+      await page
+        .getByRole('heading', { name: 'Preparar', exact: true })
+        .waitFor({ state: 'attached' })
+      assert.equal(navigations.length, beforeNavigation + 1)
+      await next.focus()
+      await page.keyboard.press('Enter')
+      await page
+        .getByRole('heading', { name: 'Melhorar', exact: true })
+        .waitFor({ state: 'attached' })
+      await feedback.waitFor({ state: 'hidden' })
+      assert.equal(navigations.length, beforeNavigation + 2)
+      await page.getByRole('button', { name: 'Mostrar resultado', exact: true }).click()
+      const complete = feedback.getByRole('button', { name: 'Concluir aula', exact: true })
+      assert.equal(await complete.isDisabled(), true)
+      await page.getByRole('checkbox', { name: 'Permitir concluir na prova' }).check()
+      await complete.click()
+      await feedback.waitFor({ state: 'hidden' })
+      await page.getByText('Aula concluída pela ação real', { exact: true }).waitFor()
+      await assertFonts()
+      assert.equal(
+        await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+        true,
+      )
+      await page.screenshot({
+        path: join(artifacts, `${band}-aula-navegacao-320.png`),
+        fullPage: true,
+      })
+    }
     await page.goto(`${origin}/aula-fim?band=faisca`)
     const celebrate = page.getByRole('button', { name: 'Comemorar conclusão', exact: true })
     await celebrate.click()
@@ -368,7 +442,8 @@ await runKidsComponentBrowser(
           boundary:
             'real components/CSS/fonts; controlled transport; not authenticated deployed E2E',
           speechOffered,
-          faiscaNavigation: {
+          bandNavigation: {
+            bands: ['faisca', 'explorador', 'construtor'],
             requests: navigations.length,
             failurePreservedSection: true,
             keyboardRecovery: true,

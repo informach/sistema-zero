@@ -196,6 +196,11 @@ export function requiredProjectChecks<T extends { optional?: true }>(
 export interface ProjectObjectiveResult {
   id: string
   passed: boolean
+  /**
+   * O que o jogo mostrou no fim (`ExecutionObjectiveResult.observado`), só na RESPOSTA da
+   * verificação de JavaScript para a coluna "Aconteceu" do Construtor. Não é guardado no progresso.
+   */
+  observado?: string
 }
 export type SectionProjectCheck = SectionJavaScriptProjectCheck | SectionPythonProjectCheck
 

@@ -829,6 +829,18 @@ rolam juntas dentro de `[data-pin-scroll-root]` (`.sz-tool-bands`, receitas de
   e `hostChromeUi.test.tsx` (seta com Ctrl-clique, seta sem menu, conta em repouso x aparelho, o
   selo vence a conta, o editor ignora a seta).
 
+### A galeria por faixa (11/12/2026)
+
+`GalleryScreen` pergunta `useCreatorGalleryBand()` (`@sistemazero/ui/creator-gallery-band`, que lê
+`creatorBandVisual` do core). Sem faixa e do Inventor em diante: tudo acima, sem mudança. Faísca: a
+abertura com o Zappy e o "Desenhar" ENORME (o do cabeçalho sai; o "Criar novo" fica), os filtros e
+a busca dentro do "Procurar" (`<details>`), o `AssetCard layout="block"` na `.sz-tool-grid--blocks`
+com as três ações à vista embaixo do bloco (sem menu: o "⋮" no cartão foi rejeitado por ela).
+Explorador: a frase e o "Novo desenho" (= o "Criar novo", que sai do cabeçalho), cartões de sempre.
+Construtor: "Na sua faixa: Completo", o "Novo projeto" (= "Criar novo"), a tabela
+(`layout="row"`, `<li>` dentro de `CreatorGalleryTable`) com "Mudou …" e o "Ordenar" na linha 2. O
+cartão "Criar novo" da grade só existe sem faixa. Testes: `galleryHeaderUi.test.tsx` (um por faixa).
+
 ## A barra do editor das telas-modelo (11/09/2026)
 
 A barra de cima do editor virou o desenho da tela-modelo dela (plano

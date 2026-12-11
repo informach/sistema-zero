@@ -2,6 +2,7 @@ import { LessonPlayerProvider } from '@sistemazero/member-shell/components/lesso
 import { LessonSections } from '@sistemazero/member-shell/components/lesson-sections'
 import type { LessonDetailView } from '@sistemazero/member-shell/lib/types'
 import { useState } from 'react'
+import { ConstrutorRespostaFaixa } from '../../src/components/kids/construtor/construtor-aula'
 import {
   FaiscaAulaConcluida,
   FaiscaRespostaFaixa,
@@ -26,7 +27,14 @@ const lesson: LessonDetailView = {
 }
 
 /** Player real com resultado/transportes controlados; não qualifica avaliação nem autorização. */
-export function FaiscaLessonNavigationFixture({ viewerId }: { viewerId: string }) {
+export function LessonNavigationFixture({
+  viewerId,
+  feedbackVariant,
+}: {
+  viewerId: string
+  feedbackVariant: 'faisca' | 'construtor'
+}) {
+  const Feedback = feedbackVariant === 'construtor' ? ConstrutorRespostaFaixa : FaiscaRespostaFaixa
   const [feedback, setFeedback] = useState(false)
   const [ready, setReady] = useState(false)
   const [completed, setCompleted] = useState(false)
@@ -74,7 +82,7 @@ export function FaiscaLessonNavigationFixture({ viewerId }: { viewerId: string }
           renderFeedback={(forwardAction) =>
             feedback ? (
               <div data-testid="resposta-faixa">
-                <FaiscaRespostaFaixa
+                <Feedback
                   resposta={{ passed: true, objectives: [] }}
                   onFechar={() => setFeedback(false)}
                   continuationAction={forwardAction}

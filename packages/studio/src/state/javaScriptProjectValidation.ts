@@ -60,6 +60,9 @@ export function refineJavaScriptProjectDocument(
     ...(document.kind === 'classic' && payload.studentTests
       ? { studentTests: payload.studentTests }
       : {}),
+    ...(document.kind === 'classic' && payload.blockVersions
+      ? { blockVersions: payload.blockVersions }
+      : {}),
   }
   let project: JavaScriptProjectDocument
   if (document.kind === 'pro') {

@@ -46,6 +46,7 @@ export const ptBR: Record<string, string> = {
   'pro.dock.messages.program': 'Mensagens do programa',
   'pro.dock.problems': 'Problemas',
   'pro.dock.investigate': 'Investigar',
+  'pro.dock.values': 'Valores do jogo',
   'pro.dock.performance': 'Desempenho',
   'pro.dock.tests': 'Meus testes',
   'pro.dock.multiplayer': 'Quatro jogadores',

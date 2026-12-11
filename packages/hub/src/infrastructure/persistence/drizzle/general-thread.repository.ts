@@ -16,6 +16,7 @@ import {
 import type {
   CreateCommentInput,
   CreateThreadInput,
+  FirstVisibleCommentsOpts,
   ListCommentsOpts,
   ListThreadsOpts,
 } from '../../../domain/ports/thread-repository.port'
@@ -35,7 +36,7 @@ import {
 } from './general-subject-context'
 import { ownMuralBandFilter } from './mural-band-filter.sql'
 import { type CommentRow, channels, comments, spaces, type ThreadRow, threads } from './schema'
-import { DrizzleThreadRepository } from './thread.repository'
+import { DrizzleThreadRepository, firstVisibleCommentFilters } from './thread.repository'
 
 const toThread = (r: ThreadRow): Thread => ({
   ...r,
@@ -534,6 +535,23 @@ export class DrizzleGeneralThreadRepository extends DrizzleThreadRepository {
         ),
         hasMore,
       }
+    })
+  }
+
+  /** O primeiro comentário visível de cada tópico, numa leitura só (cartão do Mural do Construtor). */
+  override async firstVisibleComments(
+    threadIds: string[],
+    opts: FirstVisibleCommentsOpts,
+  ): Promise<Comment[]> {
+    if (threadIds.length === 0) return []
+    return withGeneralHubOperation(this.generalDb, opts.context, opts.viewerId, async (scope) => {
+      await scope.budget()
+      const rows = await scope.tx
+        .selectDistinctOn([comments.threadId])
+        .from(comments)
+        .where(and(...firstVisibleCommentFilters(threadIds, opts)))
+        .orderBy(comments.threadId, asc(comments.createdAt), asc(comments.id))
+      return projectGeneralSubjects(scope.tx, 'comment', rows.map(toComment))
     })
   }
 }

@@ -2,6 +2,9 @@ import { describe, expect, test } from 'bun:test'
 import { AGE_BANDS } from '../age-bands'
 import {
   CreatorPedagogicalPresentationSchema,
+  creatorBandIsConstrutor,
+  creatorBandLayout,
+  creatorBandVisual,
   creatorPedagogicalPresentation,
   PEDAGOGICAL_CREATOR_TOOLS,
   partitionCreatorActions,
@@ -51,4 +54,35 @@ describe('apresentação pedagógica das quatro ferramentas', () => {
       })
     }
   }
+})
+
+test('o jeito de tela próprio vale só para a Faísca e o Explorador', () => {
+  expect(creatorBandLayout('faisca')).toBe('faisca')
+  expect(creatorBandLayout('explorador')).toBe('explorador')
+  expect(creatorBandLayout('construtor')).toBeNull()
+  expect(creatorBandLayout('realizador')).toBeNull()
+  expect(creatorBandLayout(null)).toBeNull()
+  expect(creatorBandLayout(undefined)).toBeNull()
+})
+
+test('o Construtor tem a pergunta própria e não o jeito das faixas pequenas', () => {
+  expect(creatorBandIsConstrutor('construtor')).toBe(true)
+  expect(creatorBandIsConstrutor('explorador')).toBe(false)
+  expect(creatorBandIsConstrutor(null)).toBe(false)
+  expect(creatorBandLayout('construtor')).toBeNull()
+})
+
+test('a tela inicial das ferramentas tem apresentação própria até o Construtor', () => {
+  expect(creatorBandVisual('faisca')).toBe('faisca')
+  expect(creatorBandVisual('explorador')).toBe('explorador')
+  expect(creatorBandVisual('construtor')).toBe('construtor')
+  for (const band of AGE_BANDS.filter(
+    (b) => b !== 'faisca' && b !== 'explorador' && b !== 'construtor',
+  )) {
+    expect(creatorBandVisual(band)).toBeNull()
+  }
+  expect(creatorBandVisual(null)).toBeNull()
+  expect(creatorBandVisual(undefined)).toBeNull()
+  // O trilho do Pinta/Molda não muda por causa da galeria.
+  expect(creatorBandLayout('construtor')).toBeNull()
 })

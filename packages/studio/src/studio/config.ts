@@ -79,6 +79,19 @@ export interface StudioFeatures {
    * escolha ("feliz", "sumir"). Default: false.
    */
   blockWords?: boolean
+  /**
+   * O editor no jeito da faixa Explorador (proposta visual de 11/12/2026, prancha F1): as gavetas
+   * da Cena Viva viram quadrados coloridos com o ícone e o NOME embaixo, e o palco ganha o Começo e
+   * o número das estrelas. Só num projeto da Cena Viva. Default: false.
+   */
+  explorador?: boolean
+  /**
+   * O editor da faixa Construtor (proposta visual de 11/12/2026, pranchas F1 a F4 e P10): os
+   * valores do jogo à vista junto do palco, o Começo, a lista de conferência, o Guardar como versão,
+   * o Zappy que pede para testar e o "De onde veio" ao mostrar no Mural. Vale em projetos de
+   * blocos; a Faísca e o Explorador vencem. Default: false.
+   */
+  construtor?: boolean
 }
 
 /** Timeout default de processos não-interativos do terminal/dev-server (ms). */
@@ -184,6 +197,10 @@ export interface ResolvedStudioConfig {
   faisca: boolean
   /** Palavras ao lado das figuras (ver `StudioFeatures.blockWords`). */
   blockWords: boolean
+  /** O editor no jeito da faixa Explorador (ver `StudioFeatures.explorador`). */
+  explorador: boolean
+  /** O editor da faixa Construtor (ver `StudioFeatures.construtor`). */
+  construtor: boolean
   aiConfig: { provider?: AIProvider; model?: string; allowUserKey: boolean }
   allowedModes: readonly IDEMode[]
   previewSecurity: PreviewSecurityPolicy
@@ -229,6 +246,11 @@ export function resolveStudioConfig(
     projectHistory: features?.projectHistory ?? true,
     faisca: features?.faisca ?? false,
     blockWords: features?.blockWords ?? false,
+    explorador: (features?.explorador ?? false) && !(features?.faisca ?? false),
+    construtor:
+      (features?.construtor ?? false) &&
+      !(features?.faisca ?? false) &&
+      !(features?.explorador ?? false),
     aiConfig: {
       provider: aiObject.provider,
       model: aiObject.model,
@@ -253,6 +275,8 @@ export const STANDALONE_CONFIG: ResolvedStudioConfig = {
   projectHistory: false,
   faisca: false,
   blockWords: false,
+  explorador: false,
+  construtor: false,
   aiConfig: { allowUserKey: true },
   allowedModes: IDE_MODES,
   previewSecurity: DEFAULT_PREVIEW_SECURITY,

@@ -3155,6 +3155,21 @@ export class InMemoryGamificationRepository implements GamificationRepository {
     return out
   }
 
+  async listActivityDates(
+    userId: string,
+    audience: CourseAudience,
+    fromDate: string,
+    toDate: string,
+  ): Promise<string[]> {
+    const days = new Set(
+      this.events
+        .filter((e) => e.userId === userId && e.audience === audience && e.amount > 0)
+        .map((e) => localDateSaoPaulo(e.createdAt))
+        .filter((d) => d >= fromDate && d <= toDate),
+    )
+    return [...days].sort()
+  }
+
   async getStudioUnlockRevision(userId: string, audience: CourseAudience): Promise<string> {
     const mine = this.events.filter(
       (event) => event.userId === userId && event.audience === audience,

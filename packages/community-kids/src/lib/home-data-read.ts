@@ -1,5 +1,6 @@
 import { ActivityAttemptCardSchema } from '@sistemazero/core/activity-attempts'
 import type { LearnerTracksView } from '@sistemazero/core/band-tracks'
+import type { ExportacaoFormato } from '@sistemazero/core/creations/exportacoes'
 import type { CreativeTool } from '@sistemazero/core/creator-tools'
 import { readKidsPlatformPreferences } from '@sistemazero/core/kids-platform'
 import { PensaBoardListSchema, PensaProjectListItemSchema } from '@sistemazero/core/pensa'
@@ -41,12 +42,21 @@ const creationPage = z.object({
         name: z.string(),
         itemUpdatedAt: z.string(),
         deletedAt: z.string().nullable().optional(),
+        /** A miniatura guardada com a criação (data URL pequena), quando há. */
+        thumb: z.string().nullable().optional(),
       }),
       z.object({ itemId: z.string(), deletedAt: z.string() }),
     ]),
   ),
   nextCursor: z.string().nullable().optional(),
 })
+/** Só a miniatura que o members guardaria: imagem em data URL, até 20 mil caracteres. */
+export function creationThumb(thumb: string | null | undefined): string | null {
+  return typeof thumb === 'string' && thumb.startsWith('data:image/') && thumb.length <= 20_000
+    ? thumb
+    : null
+}
+
 const CLOUD = [
   { id: 'estudio-completo', tool: 'studio', parameter: 'projeto' },
   { id: 'pinta', tool: 'pinta', parameter: 'desenho' },
@@ -58,13 +68,14 @@ async function cloudRead(
   space: (typeof CLOUD)[number],
   editable: boolean,
   cloudIndex?: HomeReaders['cloudIndex'],
+  limit = 4,
 ): Promise<HomeCreationRead> {
   const result = await safe(() =>
     cloudIndex
-      ? cloudIndex(space.tool, 4)
+      ? cloudIndex(space.tool, limit)
       : read(`/members/creations/${space.tool}`, {
           ...options,
-          query: { limit: 4 },
+          query: { limit },
         }),
   )
   const page = creationPage.safeParse(result?.status === 200 ? result.body : null)
@@ -79,9 +90,10 @@ async function cloudRead(
               ? `${TOOL_SIGNATURE[space.id].href}?${space.parameter}=${encodeURIComponent(item.itemId)}`
               : '/criar#acervo',
             description: `Guardado em ${TOOL_SIGNATURE[space.id].nome}.`,
-            coverImageUrl: null,
+            coverImageUrl: creationThumb(item.thumb),
             updatedAt: item.itemUpdatedAt,
             tool: space.id,
+            itemId: item.itemId,
           },
         ]
       : [],
@@ -129,6 +141,77 @@ async function boardRead(read: Read, editable: boolean): Promise<HomeCreationRea
       coverImageUrl: null,
       tool: 'pensa' as const,
     })),
+  }
+}
+
+/** Uma criação do Meu acervo com os selos que a conta sabe: no Mural e imagem baixada. */
+export interface AcervoItem extends HomeCreation {
+  /** O post no Mural (só o que está no ar): o "Ver" abre o post. */
+  publicado?: { href: string }
+  /** A imagem que a criança baixou (o arquivo fica no aparelho; a conta sabe o formato e quando). */
+  imagem?: { formato: ExportacaoFormato; exportadoEm: string }
+}
+
+/** Os selos do acervo, lidos em lote (uma chamada por tipo de selo, nunca uma por criação). */
+export interface AcervoMarcas {
+  /** Projeto do Estúdio → endereço do post no ar no Mural. */
+  publicados(projectIds: readonly string[]): Promise<ReadonlyMap<string, string>>
+  /** Desenho do Pinta → a última imagem baixada. */
+  imagens(): Promise<ReadonlyMap<string, { formato: ExportacaoFormato; exportadoEm: string }>>
+}
+
+/**
+ * O Meu acervo do Construtor (proposta visual de 11/12/2026, prancha P8): as criações de todas as
+ * ferramentas numa lista só, da mais nova para a mais antiga, com os mesmos leitores do Início
+ * (só metadados: nome, data, miniatura e o endereço para abrir). Com `marcas`, os selos "Publicado"
+ * (jogos do Estúdio no Mural) e "Imagem" (desenhos do Pinta baixados) vêm em duas leituras em lote;
+ * selo que não carregou não aparece (a criação continua na lista).
+ */
+export async function readCreationArchive({
+  read,
+  cloudIndex,
+  available,
+  plannerAvailable,
+  limit = 12,
+  marcas,
+}: {
+  read: Read
+  cloudIndex?: HomeReaders['cloudIndex']
+  /** As ferramentas que abrem para a criança (as outras listam, mas levam ao Criar). */
+  available: readonly CreativeTool[]
+  plannerAvailable: boolean
+  limit?: number
+  marcas?: AcervoMarcas
+}): Promise<{ items: AcervoItem[]; complete: boolean }> {
+  const abre = new Set(available)
+  const reads = await Promise.all([
+    ...CLOUD.map((space) => cloudRead(read, space, abre.has(space.id), cloudIndex, limit)),
+    boardRead(read, abre.has('pensa')),
+    ...(plannerAvailable ? [pensaRead(read)] : []),
+  ])
+  const items = reads
+    .flatMap((pagina) => pagina.items)
+    .sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt))
+  const ids = (tool: CreativeTool) =>
+    items.flatMap((item) => (item.tool === tool && item.itemId ? [item.itemId] : []))
+  const jogos = ids('estudio-completo')
+  const desenhos = ids('pinta')
+  const [publicados, imagens] = await Promise.all([
+    marcas && jogos.length ? safe(() => marcas.publicados(jogos)) : null,
+    marcas && desenhos.length ? safe(() => marcas.imagens()) : null,
+  ])
+  return {
+    items: items.map((item): AcervoItem => {
+      const post =
+        item.tool === 'estudio-completo' && item.itemId ? publicados?.get(item.itemId) : undefined
+      const imagem = item.tool === 'pinta' && item.itemId ? imagens?.get(item.itemId) : undefined
+      return {
+        ...item,
+        ...(post ? { publicado: { href: post } } : {}),
+        ...(imagem ? { imagem } : {}),
+      }
+    }),
+    complete: reads.every((pagina) => pagina.complete),
   }
 }
 

@@ -197,7 +197,7 @@ test('terreno pronto por teclado: materiais, borracha, ret√¢ngulo, balde e hist√
   await page.goto(
     `/?faixa=construtor&namespace=keyboard-terrain-${info.project.name}-${Date.now()}`,
   )
-  await page.getByRole('button', { name: 'Criar novo', exact: true }).click()
+  await page.getByRole('button', { name: 'Novo projeto', exact: true }).click()
   await page.getByRole('button', { name: /Modelos prontos/ }).click()
   await page.getByRole('button', { name: /Bosque com terrenos/ }).click()
   await page.getByRole('textbox', { name: 'Qual o nome?', exact: true }).fill('bosque-pelo-teclado')

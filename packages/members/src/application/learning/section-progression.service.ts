@@ -737,6 +737,8 @@ export class SectionProgressionService {
       results: { checkId: string; passed: boolean; optional: boolean }[]
       passed: boolean
     }
+    // O que o jogo mostrou em cada objetivo de execução (só JavaScript; o Python não devolve).
+    const observados = new Map<string, string>()
     if (pythonChecks.length) {
       const result = await owned(() =>
         this.python!.checker.grade({
@@ -769,6 +771,7 @@ export class SectionProgressionService {
         initialProject,
         executed ? new Map(executed.results.map((r) => [r.id, r.passed])) : undefined,
       )
+      for (const r of executed?.results ?? []) if (r.observado) observados.set(r.id, r.observado)
     }
     if (reauthorizePython) await owned(reauthorizePython)
     else if (context.authorizeLesson) {
@@ -787,10 +790,21 @@ export class SectionProgressionService {
         await owned(() => this.assertSection(owner, fresh, sectionId, false, { signal }))
     }
     const results = evaluation.results.map((r) => ({ id: r.checkId, passed: r.passed }))
+    // A resposta leva também o que o jogo mostrou (coluna "Aconteceu" do Construtor); o progresso
+    // guardado continua só com o veredito.
+    const resposta = results.map((r) => {
+      const observado = observados.get(r.id)
+      return observado ? { ...r, observado } : r
+    })
     // Ensaio da equipe: usa a regra publicada e a mesma avaliação, mas não cria
     // evidência, conclusão ou XP de aluno. A autorização vem do ator do servidor.
     if (context.privileged)
-      return { results, passed: evaluation.passed, sectionProgress: undefined, gamification: null }
+      return {
+        results: resposta,
+        passed: evaluation.passed,
+        sectionProgress: undefined,
+        gamification: null,
+      }
     await owned(() =>
       this.repository.saveSectionProgress(
         owner,
@@ -847,7 +861,7 @@ export class SectionProgressionService {
           )
         : null
     return {
-      results,
+      results: resposta,
       passed: evaluation.passed,
       sectionProgress: await owned(() => this.read(owner, lesson, { signal })),
       gamification,

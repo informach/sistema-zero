@@ -38,6 +38,12 @@ export interface ProjectCheckOutcome {
     hint: string | null
     optional: boolean
     passed: boolean
+    /**
+     * O que o jogo mostrou no fim (o valor da variável, a posição, o texto), quando a verificação
+     * leu um valor. Ausente nos objetivos de estrutura, na regra em JavaScript, no Python e com
+     * o executor antigo.
+     */
+    observado?: string
   }[]
 }
 
@@ -78,6 +84,11 @@ export interface LessonPlayerContextValue {
    * confere continua sendo o servidor, e o cartão de objetivos segue igual.
    */
   onProjectCheckResult?: (result: ProjectCheckOutcome) => void
+  /**
+   * Cada previsão conferida (o bloco de previsão: "O que vai acontecer?"). O fim da aula do
+   * Explorador conta as previsões certas a partir daqui; quem corrige continua sendo o servidor.
+   */
+  onPredictionResult?: (result: { questionId: string; correct: boolean }) => void
   /**
    * Os objetivos da parte cujo projeto é o deste bloco Estúdio: a VISTA (rótulo, dica, extra), o
    * resultado guardado da última verificação (`savedResults`, da mesma revisão) e o que é preciso

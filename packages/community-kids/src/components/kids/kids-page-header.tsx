@@ -38,7 +38,9 @@ export function KidsPageHeader({
 }) {
   const centro = align === 'center'
   return (
-    <div className={cn('flex flex-col', centro && 'items-center', className)}>
+    // `kids-page-header`: nas faixas da proposta visual o título e a frase ganham o tamanho da faixa
+    // (`app/faixa-aula.css`).
+    <div className={cn('kids-page-header flex flex-col', centro && 'items-center', className)}>
       {back ? (
         <KidsBackButton href={back.href} label={back.label} showLabel className="mb-5" />
       ) : null}

@@ -67,3 +67,30 @@ export function attachFaiscaEditor(workspace: Blockly.WorkspaceSvg): () => void 
     releaseSnap()
   }
 }
+
+/** A classe do bloco que a Cena Viva roda agora (jeito do Explorador; o CSS é o das gavetas). */
+export const CENA_LIT_CLASS = 'sz-cv-aceso'
+
+/**
+ * Acende os blocos de `next` e apaga os de `previous` que saíram (o bloco aceso do Explorador,
+ * L8). Bloco que não existe mais (apagado no meio da partida) é ignorado. Devolve os acesos.
+ */
+export function setCenaLitBlocks(
+  workspace: Blockly.WorkspaceSvg,
+  previous: readonly string[],
+  next: readonly string[],
+): string[] {
+  for (const id of previous) {
+    if (next.includes(id)) continue
+    const block = workspace.getBlockById(id) as Blockly.BlockSvg | null
+    block?.removeClass(CENA_LIT_CLASS)
+  }
+  const lit: string[] = []
+  for (const id of next) {
+    const block = workspace.getBlockById(id) as Blockly.BlockSvg | null
+    if (!block || typeof block.addClass !== 'function') continue
+    block.addClass(CENA_LIT_CLASS)
+    lit.push(id)
+  }
+  return lit
+}

@@ -11,7 +11,14 @@
  * ⚠️ As três ações ficam NO card, cada uma com o alvo de 44px da regra de toque infantil. Um
  * menu "⋮" chegou a ser tentado e foi REJEITADO pela dona: não reintroduzir sem ela pedir. Os
  * diálogos de renomear/apagar seguem no GalleryScreen.
+ *
+ * ⭐ 11/12/2026, a tela inicial por faixa (`layout`): o pedido dela foi a galeria mudar por faixa.
+ * Na Faísca (`block`) o desenho vira um bloco grande com o nome embaixo e as três ações à vista
+ * (sem menu, pela regra acima); no Construtor (`row`) uma linha da tabela de projetos, com as três
+ * ações à vista e quando mudou. Sem faixa, no Explorador e do Inventor em diante, o cartão de
+ * sempre (`card`). As ações e os nomes acessíveis são os mesmos nos três.
  */
+import { creatorGalleryWhen } from '@sistemazero/ui/creator-gallery-band'
 import type { JSX } from 'react'
 import { memo, useEffect, useMemo, useRef, useState } from 'react'
 import {
@@ -380,6 +387,7 @@ export const AssetCard = memo(function AssetCard({
   selectable = false,
   selected = false,
   onToggleSelect,
+  layout = 'card',
 }: {
   asset: PintaGalleryEntry
   justCreated?: boolean
@@ -398,6 +406,8 @@ export const AssetCard = memo(function AssetCard({
   selectable?: boolean
   selected?: boolean
   onToggleSelect?: (id: string) => void
+  /** A apresentação da faixa (ver o cabeçalho do arquivo): cartão, bloco grande ou linha. */
+  layout?: 'card' | 'block' | 'row'
 }): JSX.Element {
   const kind = COPY.kinds[asset.kind]
   const style = assetStyle(asset.kind)
@@ -408,6 +418,31 @@ export const AssetCard = memo(function AssetCard({
   // O canvas da miniatura só é pintado perto da janela (uma vez).
   const rootRef = useRef<HTMLDivElement>(null)
   const near = useNearViewport(rootRef, true)
+  const thumbOnly = isRegionalGalleryCard(asset) ? (
+    <RegionalCardThumb asset={asset} paint={near} />
+  ) : (
+    <AssetThumb asset={asset} findAsset={findAsset} paint={near} surface="cover" />
+  )
+  const openLabel = selectable
+    ? selected
+      ? COPY.gallery.selectionUnmark(asset.name)
+      : COPY.gallery.selectionMark(asset.name)
+    : COPY.a11y.openAsset(
+        `${asset.name} (${kind.title}${style ? `, ${COPY.styleBadge[style]}` : ''})`,
+      )
+  const onThumb = () => {
+    if (selectable) onToggleSelect?.(asset.id)
+    else onOpen(asset.id)
+  }
+  const selectedMark =
+    selectable && selected ? (
+      <span
+        aria-hidden="true"
+        className="absolute top-2 right-2 inline-flex size-7 items-center justify-center rounded-full bg-pin-accent text-pin-accent-fg shadow"
+      >
+        <Check className="size-4" />
+      </span>
+    ) : null
 
   async function handleDuplicate(): Promise<void> {
     if (duplicatingRef.current) return
@@ -424,6 +459,110 @@ export const AssetCard = memo(function AssetCard({
   /** Alvo de toque de 44px — a regra de mão de criança vale para as 3 ações. */
   const actionClass =
     'flex min-h-11 min-w-11 items-center justify-center rounded-xl transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pin-accent'
+
+  const actionButtons = (
+    <>
+      <button
+        type="button"
+        onClick={() => onRename(asset.id)}
+        disabled={selectable}
+        aria-label={`${COPY.gallery.rename} ${asset.name}`}
+        title={COPY.gallery.rename}
+        className={`${actionClass} hover:bg-pin-border/40 disabled:opacity-40`}
+      >
+        <Pencil aria-hidden="true" className="size-4" />
+      </button>
+      <button
+        type="button"
+        onClick={() => void handleDuplicate()}
+        disabled={selectable || duplicating}
+        aria-busy={duplicating}
+        aria-label={`${COPY.gallery.duplicate} ${asset.name}`}
+        title={COPY.gallery.duplicate}
+        className={`${actionClass} hover:bg-pin-border/40 disabled:opacity-40 ${duplicating ? 'disabled:cursor-wait disabled:opacity-50' : ''}`}
+      >
+        <Copy aria-hidden="true" className="size-4" />
+      </button>
+      <button
+        type="button"
+        onClick={() => onRemove(asset.id)}
+        disabled={selectable}
+        aria-label={`${COPY.gallery.remove} ${asset.name}`}
+        title={COPY.gallery.remove}
+        className={`${actionClass} text-pin-danger hover:bg-pin-danger/20 disabled:opacity-40`}
+      >
+        <Trash2 aria-hidden="true" className="size-4" />
+      </button>
+    </>
+  )
+
+  if (layout === 'block') {
+    // Faísca: o bloco grande (miniatura e nome num botão só) e as três ações à vista embaixo.
+    return (
+      <div ref={rootRef} className={`sz-tool-block ${justCreated ? 'pin-card-pop' : ''}`}>
+        <button
+          type="button"
+          onClick={onThumb}
+          aria-pressed={selectable ? selected : undefined}
+          aria-label={openLabel}
+          className="sz-tool-block__open focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pin-accent"
+        >
+          <span className={`relative block rounded-xl ${selected ? 'ring-4 ring-pin-accent' : ''}`}>
+            {thumbOnly}
+            {selectedMark}
+          </span>
+          <span className="sz-tool-block__name" title={asset.name}>
+            {asset.name}
+          </span>
+        </button>
+        {/* As três ações à vista, como no cartão de sempre: um menu "⋮"/"⋯" no cartão foi
+            rejeitado pela dona (ver o topo do arquivo). */}
+        <div className="sz-tool-block__actions flex flex-wrap justify-center gap-2">
+          {actionButtons}
+        </div>
+      </div>
+    )
+  }
+
+  if (layout === 'row') {
+    // Construtor: uma linha da tabela de projetos (miniatura que abre, nome e tipo, quando mudou
+    // e as três ações à vista). O `ref` do "perto da janela" fica no miolo, que é caixa de verdade.
+    const when = creatorGalleryWhen(asset.updatedAt)
+    return (
+      <li className={`sz-tool-row ${justCreated ? 'pin-card-pop' : ''}`}>
+        <button
+          type="button"
+          onClick={onThumb}
+          aria-pressed={selectable ? selected : undefined}
+          aria-label={openLabel}
+          className={`sz-tool-row__thumb relative focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pin-accent ${
+            selected ? 'ring-4 ring-pin-accent' : ''
+          }`}
+        >
+          {thumbOnly}
+          {selectable && selected ? (
+            <span
+              aria-hidden="true"
+              className="absolute top-1 right-1 inline-flex size-5 items-center justify-center rounded-full bg-pin-accent text-pin-accent-fg shadow"
+            >
+              <Check className="size-3" />
+            </span>
+          ) : null}
+        </button>
+        <div ref={rootRef} className="sz-tool-row__main">
+          <span className="sz-tool-row__name" title={asset.name}>
+            {asset.name}
+          </span>
+          <span className="sz-tool-row__detail">
+            {kind.title}
+            {style ? ` · ${COPY.styleBadge[style]}` : ''}
+          </span>
+        </div>
+        <span className="sz-tool-row__when">{when ? `Mudou ${when}` : ''}</span>
+        <div className="sz-tool-row__actions">{actionButtons}</div>
+      </li>
+    )
+  }
 
   return (
     <div ref={rootRef} className={`sz-tool-card gap-2.5 p-3 ${justCreated ? 'pin-card-pop' : ''}`}>
@@ -452,71 +591,17 @@ export const AssetCard = memo(function AssetCard({
       </div>
       <button
         type="button"
-        onClick={() => {
-          if (selectable) onToggleSelect?.(asset.id)
-          else onOpen(asset.id)
-        }}
+        onClick={onThumb}
         aria-pressed={selectable ? selected : undefined}
-        aria-label={
-          selectable
-            ? selected
-              ? COPY.gallery.selectionUnmark(asset.name)
-              : COPY.gallery.selectionMark(asset.name)
-            : COPY.a11y.openAsset(
-                `${asset.name} (${kind.title}${style ? `, ${COPY.styleBadge[style]}` : ''})`,
-              )
-        }
+        aria-label={openLabel}
         className={`relative rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pin-accent ${
           selected ? 'ring-4 ring-pin-accent' : ''
         }`}
       >
-        {isRegionalGalleryCard(asset) ? (
-          <RegionalCardThumb asset={asset} paint={near} />
-        ) : (
-          <AssetThumb asset={asset} findAsset={findAsset} paint={near} surface="cover" />
-        )}
-        {selectable && selected ? (
-          <span
-            aria-hidden="true"
-            className="absolute top-2 right-2 inline-flex size-7 items-center justify-center rounded-full bg-pin-accent text-pin-accent-fg shadow"
-          >
-            <Check className="size-4" />
-          </span>
-        ) : null}
+        {thumbOnly}
+        {selectedMark}
       </button>
-      <div className="flex items-center justify-between gap-1">
-        <button
-          type="button"
-          onClick={() => onRename(asset.id)}
-          disabled={selectable}
-          aria-label={`${COPY.gallery.rename} ${asset.name}`}
-          title={COPY.gallery.rename}
-          className={`${actionClass} hover:bg-pin-border/40 disabled:opacity-40`}
-        >
-          <Pencil aria-hidden="true" className="size-4" />
-        </button>
-        <button
-          type="button"
-          onClick={() => void handleDuplicate()}
-          disabled={selectable || duplicating}
-          aria-busy={duplicating}
-          aria-label={`${COPY.gallery.duplicate} ${asset.name}`}
-          title={COPY.gallery.duplicate}
-          className={`${actionClass} hover:bg-pin-border/40 disabled:opacity-40 ${duplicating ? 'disabled:cursor-wait disabled:opacity-50' : ''}`}
-        >
-          <Copy aria-hidden="true" className="size-4" />
-        </button>
-        <button
-          type="button"
-          onClick={() => onRemove(asset.id)}
-          disabled={selectable}
-          aria-label={`${COPY.gallery.remove} ${asset.name}`}
-          title={COPY.gallery.remove}
-          className={`${actionClass} text-pin-danger hover:bg-pin-danger/20 disabled:opacity-40`}
-        >
-          <Trash2 aria-hidden="true" className="size-4" />
-        </button>
-      </div>
+      <div className="flex items-center justify-between gap-1">{actionButtons}</div>
     </div>
   )
 })

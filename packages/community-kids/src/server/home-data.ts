@@ -1,11 +1,14 @@
 import { listOwnCreationIndex } from './own-creation-index'
 import 'server-only'
+import type { CreativeTool } from '@sistemazero/core/creator-tools'
 import { cache } from 'react'
 import {
   type HomeCourseRead,
+  readCreationArchive,
   readHomeCourseCollection,
   readHomeLearningData,
 } from '@/lib/home-data-read'
+import { acervoMarcas } from './acervo-marcas'
 import { getCreativeTools } from './creative-tools'
 import { bandTracksReadonly } from './members'
 import { shell } from './shell-context'
@@ -23,3 +26,14 @@ export const getHomeLearningData = cache((initialCollection: HomeCourseRead) =>
     creative: getCreativeTools,
   }),
 )
+
+/** O Meu acervo do Construtor: as criações de todas as ferramentas numa lista só. */
+export function getCreationArchive(available: readonly CreativeTool[], plannerAvailable: boolean) {
+  return readCreationArchive({
+    read: shell.gateway.gatewayFetchReadonly,
+    cloudIndex: listOwnCreationIndex,
+    available,
+    plannerAvailable,
+    marcas: acervoMarcas,
+  })
+}

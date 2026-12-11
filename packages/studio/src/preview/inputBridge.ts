@@ -196,6 +196,17 @@ function buildPreviewControlsRuntime(parentOrigin?: string, projectId?: string):
     } else if (acao !== 'trazer' && acao !== 'trazer-molda' && acao !== 'rodar') return;
     window.parent.postMessage(out, _szReportOrigin);
   };
+  // Cena Viva no jeito do Explorador: as linhas do script.js que rodam agora (o Estúdio acende o
+  // bloco de cada uma). Só números inteiros atravessam; o Estúdio confere de novo.
+  window.__szCenaVivaPassos = function (lines) {
+    if (!_szReportOrigin || !Array.isArray(lines)) return;
+    var out = [];
+    for (var i = 0; i < lines.length && out.length < 8; i++) {
+      var n = lines[i];
+      if (typeof n === 'number' && n % 1 === 0 && n > 0 && n <= 10000000) out.push(n);
+    }
+    window.parent.postMessage({ type: 'sz:cena-viva-passos', projectId: _szReportProject, linhas: out }, _szReportOrigin);
+  };
   var _szGameReadyReported = false;
   window.__szReportGameReady = function () {
     if (!_szReportOrigin || _szGameReadyReported) return;

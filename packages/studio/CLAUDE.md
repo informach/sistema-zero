@@ -1,5 +1,33 @@
 # @sistemazero/studio
 
+## Versões nomeadas dentro do projeto de blocos (Explorador e Construtor, 11/12/2026)
+
+- `blockVersions` no documento (`@sistemazero/core/studio/block-versions`, só no clássico em
+  JavaScript; chave OMITIDA sem versões): `{id, name, createdAt, blocksState}`, até 10 versões e
+  256 KB somados (as mais antigas saem primeiro). Mora no META (é metadado conhecido em
+  `projectMetadata.ts`), porque a abertura rápida lê o meta: numa partição que a abertura não lê, o
+  autosave regravaria o projeto sem as versões. O preço é o meta maior (os tetos existem por isso).
+- `projectStore.saveBlockVersion(name)` e `restoreBlockVersion(id)`: voltar guarda antes os blocos
+  de agora ("Antes de voltar a …") e troca o `blocksState`; o `BlocklyPanel` recarrega e refaz o
+  código. O saneamento (`sanitizeStoredBlockVersions`) passa cada versão pela allowlist dos blocos e
+  deixa de fora a que não reconhece, sem impedir a abertura.
+- A publicação tira as versões (`studioPublicProject` no member-shell). "Guardar como versão" do
+  Construtor e a janela "Versões" (Explorador e Construtor, Estúdio livre) usam isto; as cópias de
+  antes em Meus projetos seguem listadas com "Abrir". Mexer em `core/src/studio` muda o perfil do
+  `studio-runtime` (`gen:validation-profile`).
+
+## A marca "veio do Zappy" no bloco (Construtor, 11/12/2026)
+
+- `blockly/zappyMark.ts`: no editor do Construtor (`StudioFeatures.construtor`), tocar num bloco do
+  CATÁLOGO na resposta do Zappy arma a sugestão (`highlightStore.armZappySuggestion`, 10 minutos,
+  um bloco só); o próximo bloco desse tipo que a criança puser na bancada ganha `{"szZappy": true}`
+  no `data` (junto do que já houver, como o `szAssembler`), com desfazer (`updateBlockMetadata`).
+- A marca é dado do projeto (viaja no `blocksState`: autosave, conta, publicação; o saneamento já
+  aceita `data`). O selo roxo "Zappy" (`ZappyIcon`, sem `saveState`) e o contorno tracejado
+  (`.sz-zappy-marca>.blocklyPath`, CSS posto uma vez na página) são derivados, como o cadeado.
+- "Tirar a marca do Zappy" no menu do bloco marcado, só no editor ligado. Nas outras faixas a marca
+  fica guardada sem aparecer. Carga e desfazer não marcam (`recordUndo` falso na carga).
+
 ## Sala online do laboratório do Multiplayer (Etapa 6.4, 08/12/2026)
 
 - Prop `multiplayerOnline` (`studio/multiplayer-online.ts`), latchada e só com `multiplayerLab`. Sem
@@ -67,6 +95,33 @@
   regressões em `codec.test.ts` / `runtime.test.ts`,
   `blockly/__tests__/cenaVivaExpansion.integration.test.ts` e
   `e2e/cena-viva-expansion.spec.ts` (Chromium, Firefox e WebKit).
+
+## Cena Viva no jeito do Explorador (L8, 11/12/2026)
+
+- **A dica**: com `features.explorador` num projeto da Cena Viva, a prévia põe
+  `CENA_VIVA_EXPLORADOR_HINT` (`window.__szCenaVivaJeito = "explorador"`, `cena-viva/stageHint.ts`)
+  junto dos scripts confiáveis. Só o Estúdio a tem: player, site exportado e conferência rodam o
+  palco de sempre. O motor a lê no `setup` e o palco no `build`.
+- **Bloco aceso**: com a dica, cada passo gravado guarda `l`, a linha do script do aluno (stack com a
+  cauda `__SZ_USER_JS_TAIL`, como o `userFrame` do interceptor). O motor chama `stage.passos(linhas,
+  volta)` (60 ms de junção; vazio quando nada roda) e o palco repassa as linhas à ponte
+  `__szCenaVivaPassos` (`inputBridge.ts`, sem exigir toque: só inteiros). A prévia confere
+  (`readCenaRunningLines`), grava `highlightStore.cenaRunningLines` (vazio a cada documento) e o
+  `BlocklyPanel` acende os blocos pelo mapa de origem (`setCenaLitBlocks`, classe `sz-cv-aceso`, CSS
+  em `cenaDrawerCss` no escopo `[data-sz-explorador]`).
+- ⚠️ **Mapa de origem da cena**: `CenaCodeTools.body(statements, extra, line)` recebe a linha do corpo
+  de cada "Quando"; antes todos os roteiros eram mapeados logo abaixo do `cena({` (o bloco aceso e o
+  "Mostrar o bloco" apontavam errado). O código gerado não mudou.
+- **Palco**: nome embaixo dos botões, Começo (volta casas e estrelas), Parar que deixa tudo onde está,
+  "Estrelas" com o número (`data-sz-cena-estrelas`) e o selo "Repetindo: vez N de M"
+  (`data-sz-cena-repetindo`). Catraca do motor: 59.500 (medido 58.681).
+- **"Uma mudança, um teste"** (`components/preview/UmaMudancaUmTeste.tsx`, no `ClassicStage`) e
+  **Versões** (`components/layout/ExploradorVersoes.tsx`, na `Topbar`, só com `config.extensions`):
+  `uiStore.cenaRodadas` (a prévia soma a cada Rodar) e `uiStore.versoesAbertas`. A versão é cópia
+  por `duplicateProject` com a lista em `localStorage` (`sz:estudio:versoes-explorador:<id>`).
+- Testes: `cena-viva/__tests__/explorador.test.ts`, `components/blocks/faiscaEditor.test.ts`,
+  `UmaMudancaUmTeste.test.tsx`, `ExploradorVersoes.test.tsx` e o "jeito do Explorador" de
+  `PreviewIframe.test.tsx`.
 
 ## Virada, lote V6 (07/12/2026)
 
@@ -5905,6 +5960,23 @@ Pinta: h1 display `t('projects.heroTitle')` ("Meus Jogos") + subtítulo `t('proj
 - **Nomes acessíveis dos e2e INTOCÁVEIS** (lista na seção de regras): `+ Novo projeto`, `Importar`,
   `Ordenar projetos`, `Buscar projeto…`, `Abrir`, `Mais ações`, etc. — `ProjectList.test.tsx`
   trava o copy do cabeçalho E esses nomes.
+
+
+### A lista por faixa (11/12/2026)
+
+`ProjectList` pergunta `useCreatorGalleryBand()` (`@sistemazero/ui/creator-gallery-band`, que lê
+`creatorBandVisual` do core; a faixa chega pelo `CreatorPresentationProvider` que o
+`studio-full-client` já põe em volta da lista). Sem faixa e do Inventor em diante, nada muda. Nas
+três faixas o "+ Novo projeto" do cabeçalho e o cartão novo da grade saem: o botão grande da
+abertura chama o MESMO `openCreation` (a Cena Viva na Faísca/Explorador). Faísca: "Criar um jogo"
+enorme com o Zappy, a linha 2 no "Procurar" (`<details>`), `ProjectCard layout="block"` (`h-80`,
+nome `text-xl`, "⋯" de 56px, "Abrir" grande, sem a data) na `.sz-tool-grid--blocks`. Explorador:
+a frase e o "Novo jogo", cartões de sempre. Construtor: "Na sua faixa: Jogo 2D", a cabeça
+`.sz-tool-table__head` e `ProjectCard layout="row"` dentro de `.sz-tool-table` (grade no
+`studio.css`, fora de camada: capa de 72px, nome com "JavaScript · Blocos", "Mudou hoje", "Abrir";
+o rodapé vira `display: contents`), com o "Ordenar" que já existia. O menu "⋯" (renomear,
+duplicar, exportar, apagar) é o mesmo nos três. Testes: `ProjectList.hostChrome.cases.tsx`
+("ProjectList × faixa").
 
 ## Vitrine de kits + micro-celebração (07/2026)
 

@@ -93,6 +93,9 @@ export default async function LessonPage({
       recordedSpeech={studioRecordedSpeechAllowed(session, gam?.status === 200 ? gam.body : null)}
       // A Cena Viva da faixa efetiva (C7b-a): Faísca e Explorador. Sem as ferramentas, o editor de
       // sempre.
+      moedas={
+        gam?.status === 200 && !gam.body.coins?.unlimited ? (gam.body.coins?.balance ?? null) : null
+      }
       creatorBand={
         learnerToolsForSession(gam?.status === 200 ? gam.body : null, session)?.band ?? null
       }

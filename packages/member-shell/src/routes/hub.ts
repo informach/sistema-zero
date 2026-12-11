@@ -226,6 +226,10 @@ export function createHubRoutes(deps: {
           sort: rawSort === 'recent' || rawSort === 'plays' ? rawSort : undefined,
           ...(rawGrade !== null && isInstitutionGrade(rawGrade) ? { grade: rawGrade } : {}),
           ...(rawMine === '1' ? { mine: true } : {}),
+          // O cartão do Mural do Construtor (só o pedido exato liga; outro valor é ignorado).
+          ...(url.searchParams.get('primeiroComentario') === '1'
+            ? { primeiroComentario: true }
+            : {}),
         }),
         viewerId(),
       ])

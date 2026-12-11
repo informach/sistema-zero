@@ -1440,6 +1440,11 @@ descobertas que ESTA atividade cobra (sem marcar nenhuma, valem as do modelo).
   quê; escrever a sua continua valendo.
 - ⚠️ `revealOn` e `shows` não têm campo no editor: chegam pelo manifesto ou pelo modelo copiado ao
   incluir explicitamente o palpite.
+- ⭐ **A Cena Viva no quiz de previsão** (11/12/2026): no construtor de quiz, "Cena Viva: o palco
+  parado antes de rodar" nasce com a praia e o gato na casa do começo e abre o
+  `components/editor/cena-viva-previsao-editor.tsx` (cenário, personagens com coluna e linha, placar
+  de estrelas e a prévia que a criança vê). Trocar de cena tira o palco. A importação JSON aceita
+  `predictionStage`. Testes: `tests/quiz-builder-cena-viva.test.tsx` e `tests/lesson-block-import.test.ts`.
 - ⚠️⚠️ **Aviso editorial** (`lesson-editorial-warnings.ts`): experimentação cuja missão cobra parte
   das descobertas da cena e usa a pergunta de FÁBRICA, escrita contra a história inteira. Avisa e não
   bloqueia: só quem escreveu o caso sabe se a ideia central sobreviveu ao recorte.

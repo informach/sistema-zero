@@ -22,6 +22,19 @@
  * Estrutural e tolerante: trata página (`{ items: [...] }`), item único (com
  * `authorId`) e deixa intacto qualquer outra coisa (envelopes de erro, `null` etc.).
  */
+const COMENTARIO_DENTRO = 'primeiroComentario'
+
+/**
+ * O comentário que vem DENTRO do post (o primeiro comentário do cartão do Mural do Construtor,
+ * 11/12/2026) passa pela mesma régua de qualquer comentário: nome, link e foto do autor dele.
+ */
+function comComentarioDentro<T>(item: T, aplicar: (comentario: unknown) => unknown): T {
+  if (!item || typeof item !== 'object' || !(COMENTARIO_DENTRO in item)) return item
+  const comentario = (item as Record<string, unknown>)[COMENTARIO_DENTRO]
+  if (!comentario || typeof comentario !== 'object') return item
+  return { ...item, [COMENTARIO_DENTRO]: aplicar(comentario) } as T
+}
+
 export function redactAuthors<T>(
   body: T,
   viewerId: string | null,
@@ -41,6 +54,10 @@ export function redactAuthors<T>(
 
   // Thread/comentário: mantém só se for do próprio viewer.
   if ('authorId' in body) {
+    // O comentário de dentro é redigido ANTES de o post do próprio viewer voltar inteiro.
+    body = comComentarioDentro(body, (comentario) =>
+      redactAuthors(comentario, viewerId, revealNames, publicLinkKind),
+    )
     const item = body as unknown as {
       authorId: string | null
       authorKind?: 'adult_account' | 'learner_profile' | 'unknown'
@@ -90,6 +107,9 @@ export function attachAdultPublicIdentities(
       items: body.items.map((item) => attachAdultPublicIdentities(item, identities)),
     }
   if ('authorId' in body && typeof body.authorId === 'string') {
+    body = comComentarioDentro(body, (comentario) =>
+      attachAdultPublicIdentities(comentario, identities),
+    )
     if ('authorKind' in body && body.authorKind === 'learner_profile') return body
     const identity =
       'authorKind' in body && body.authorKind === 'adult_account'
@@ -132,6 +152,8 @@ export function collectAuthorIds(
     return into
   }
   if ('authorId' in body) {
+    const comentario = (body as Record<string, unknown>)[COMENTARIO_DENTRO]
+    if (comentario && typeof comentario === 'object') collectAuthorIds(comentario, into, kind)
     const id = (body as { authorId: unknown }).authorId
     if (
       typeof id === 'string' &&
@@ -159,6 +181,7 @@ export function attachAuthorAvatars<T>(body: T, avatars: Record<string, AuthorAv
     } as unknown as T
   }
   if ('authorId' in body) {
+    body = comComentarioDentro(body, (comentario) => attachAuthorAvatars(comentario, avatars))
     const item = body as unknown as { authorId: string | null }
     const info =
       'authorKind' in body && body.authorKind === 'learner_profile' && item.authorId

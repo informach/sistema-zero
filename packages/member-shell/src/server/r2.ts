@@ -237,6 +237,30 @@ export async function r2CreateObject(
   return { key, url: `${cfg.publicBaseUrl}/${key}` }
 }
 
+/**
+ * O objeto existe no bucket PÚBLICO? (HEAD, sem abrir o corpo). Espelha o `r2ObjectExists` do
+ * admin: é o que deixa a voz do Zappy da plataforma reaproveitar o MP3 que a autoria já gerou.
+ * ⚠️ Erro de rede NÃO vira "não existe" (pagaria o ElevenLabs à toa e mascararia um R2 fora do
+ * ar): só o 404 responde falso; o resto lança.
+ */
+export async function r2PublicObjectExists(key: string): Promise<boolean> {
+  const cfg = requireR2Config()
+  try {
+    await getClient(cfg).send(new HeadObjectCommand({ Bucket: cfg.bucket, Key: normalizeKey(key) }))
+    return true
+  } catch (error) {
+    const status = (error as { $metadata?: { httpStatusCode?: number } })?.$metadata?.httpStatusCode
+    const name = storageErrorName(error)
+    if (status === 404 || name === 'NotFound' || name === 'NoSuchKey') return false
+    throw new Error('Falha ao consultar o armazenamento.', { cause: error })
+  }
+}
+
+/** A URL pública de uma key do bucket público (a mesma base do `r2PutObject`). */
+export function r2PublicUrl(key: string): string {
+  return `${requireR2Config().publicBaseUrl}/${normalizeKey(key)}`
+}
+
 /** Retain the exact key without source bytes so a delayed conditional PUT cannot recreate it. */
 export async function r2FenceObject(key: string): Promise<void> {
   await r2PutObject({
