@@ -63,3 +63,33 @@ Passaram 11 provas dirigidas: três apresentações (Faísca, Construtor e Inven
 repetida do helper) e quatro percursos em desktop/toque (mapa rolado, autoria profissional,
 espalhamento de objetos e recursos privados). Biome e diff-check dos quatro arquivos passaram.
 A publicação continua condicionada a uma nova execução completa de CI da composição corrigida.
+
+## Conferência autenticada e correção do tíquete pendente do Estúdio
+
+O PR #343 integrou a correção dos mapas em `d1093518ea`. A composição seguinte,
+`4cece7cad0`, preserva as correções concorrentes e corrige a fixture de estudo normal
+do Auth sem o consumidor editorial. Seus 31 grupos do CI `48692552295` passaram;
+o rollout dessa composição estava em andamento ao encontrar a falha abaixo.
+
+A conferência autenticada usou um aparelho de teste autorizado pelo fluxo normal da
+Família, com perfil Faísca e trabalhos privados novos. Pensa conservou duas ideias,
+desenho e exportação nativa idêntica após reabrir; Molda conservou duas peças, posição,
+cor e desfazer/refazer; Pinta conservou o desenho, histórico e exportação nativa idêntica.
+Os três confirmaram gravação na conta. O projeto novo do Estúdio foi exportado como
+cópia de segurança: seu envio terminava, mas a confirmação retornava 409
+`STUDIO_SEALED_TICKET_INVALID`. Nenhum trabalho anterior foi alterado ou excluído.
+
+A reprodução com PostgreSQL real falhou na consulta do tíquete pendente antes do commit.
+`learningSubjectCoordinates` inclui `subjectKind` para qualificar fatos de aula; esse
+campo adicional vazava para a comparação integral do escopo do tíquete. O repositório
+de criações agora projeta apenas `userId` e `accountId` nessa fronteira. O store continua
+selecionado pela identidade completa, mantendo os namespaces distintos. Não se altera
+o helper de fatos, o formato do tíquete, a comparação de escopo, prazos ou permissões.
+
+As provas cobrem consulta pendente, nonce incorreto e adulto/criança com o mesmo UUID,
+além das paletas pendentes independentes. A bateria inicial passou com 24 testes,
+128 asserções e nenhuma falha. A prova específica do gravador selado passou em seu banco
+descartável próprio (26 asserções); a comparação com predecessor não foi executada
+localmente, pois depende da raiz anterior fornecida pelo CI. Sem migration, reparo
+de dados, repetição manual de POST ou mudança visual. A conclusão continua dependendo
+do CI canônico e de salvar/reabrir o mesmo projeto em staging com a correção publicada.

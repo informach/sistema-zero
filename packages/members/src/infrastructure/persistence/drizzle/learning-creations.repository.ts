@@ -52,9 +52,11 @@ class QualifiedLearningCreationsRepository<Context>
       return at
     }
     const window = captureLearningStorageWindow(context, clock)
+    const { userId, accountId } = learningSubjectCoordinates(window.identity)
     return {
       store: this.factory(this.db, input, clock),
-      owner: learningSubjectCoordinates(window.identity),
+      // O namespace do sujeito pertence ao store qualificado; o tíquete usa só estas coordenadas.
+      owner: { userId, accountId },
       audience: learningAudience(window.identity.kind),
       at: window.started,
       namespace: context.kind,

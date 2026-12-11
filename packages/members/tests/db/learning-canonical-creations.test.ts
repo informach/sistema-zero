@@ -234,6 +234,27 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-02 U1b: stores canônicos de cria�
           !adultReservation.paletteTicket
         )
           throw new Error('As duas identidades reais precisam de intenções distintas.')
+        const childTicket = childReservation.paletteTicket,
+          adultTicket = adultReservation.paletteTicket
+        for (const [context, ownTicket, otherTicket] of [
+          [f.child, childTicket, adultTicket],
+          [f.adult, adultTicket, childTicket],
+        ] as const) {
+          expect(
+            await native().paletteTicket(context, {
+              nonce: ownTicket.nonce,
+              revision: ownTicket.revision,
+            }),
+          ).toMatchObject({ committed: false, ticket: ownTicket })
+          expect(
+            await failure(() =>
+              native().paletteTicket(context, {
+                nonce: otherTicket.nonce,
+                revision: otherTicket.revision,
+              }),
+            ),
+          ).not.toBeNull()
+        }
         expect(
           await native().commit(f.child, {
             tool: 'pinta',
@@ -403,7 +424,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-02 U1b: stores canônicos de cria�
     })
   })
   test('Estúdio selado conserva endereços, partes reutilizadas e ACK no namespace do perfil', async () => {
-    const f = await fixture(false),
+    const f = await fixture(),
       repository = native(),
       hash = 'a'.repeat(64),
       requirements: StudioSealedRequirements = {
@@ -425,6 +446,19 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-02 U1b: stores canônicos de cria�
       }
     const first = await repository.reserve(f.child, input)
     if (!first.ok || !first.studioSealTicket) throw new Error('Ticket do Estúdio ausente.')
+    const lookup = {
+      itemId: input.itemId,
+      nonce: first.studioSealTicket.nonce,
+      revision: first.revision,
+    }
+    expect(await repository.studioTicket(f.child, lookup)).toEqual({
+      committed: false,
+      ticket: first.studioSealTicket,
+    })
+    expect(await failure(() => repository.studioTicket(f.adult, lookup))).not.toBeNull()
+    expect(
+      await failure(() => repository.studioTicket(f.child, { ...lookup, nonce: randomUUID() })),
+    ).not.toBeNull()
     const proof = studioProof(first.studioSealTicket),
       commit = {
         tool: 'studio' as const,
