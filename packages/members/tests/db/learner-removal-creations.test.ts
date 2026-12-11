@@ -1,5 +1,11 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import {
+  type LearningStorageContext,
+  ResolvedLearnerStorageScopeSchema,
+} from '@sistemazero/core/learning-identity'
+import { LearnerProfileConflictError } from '../../src/domain/learning/learner-profile.errors'
+import { DrizzleCreationExportRepository } from '../../src/infrastructure/persistence/drizzle/creation-export.repository'
 import { DrizzleLearnerRemovalPeerRepository } from '../../src/infrastructure/persistence/drizzle/learner-removal-peer.repository'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
@@ -84,6 +90,66 @@ describe.skipIf(!accessRightsDatabaseUrl)('exclusão da criança: as criações 
 
     // Repetir a mesma operação devolve o mesmo recibo.
     expect(await purge(account, profile, operationId)).toEqual(receipt)
+  }, 120_000)
+
+  test('recibo da exclusão apaga os marcadores de exportação e bloqueia uma gravação atrasada', async () => {
+    for (const hadExport of [true, false]) {
+      const account = randomUUID(),
+        profile = randomUUID(),
+        actor = { userId: account, profileId: profile, sessionId: randomUUID() },
+        context: LearningStorageContext = {
+          kind: 'learner_profile',
+          scope: ResolvedLearnerStorageScopeSchema.parse({
+            state: 'resolved',
+            actor,
+            identity: {
+              kind: 'learner_profile',
+              profileId: profile,
+              creatorAccountSnapshotId: account,
+            },
+            verifiedActor: {
+              kind: 'learner',
+              actorId: account,
+              sessionId: actor.sessionId,
+              effectiveProfileId: profile,
+              familyId: null,
+              supportCaseId: null,
+              authorizationVersion: 1,
+            },
+            authorizationVersion: 1,
+            checkedAt: iso,
+            validUntil: new Date(at.getTime() + 2000).toISOString(),
+          }),
+        },
+        exports = new DrizzleCreationExportRepository(database.connection.db, () => at),
+        input = {
+          context,
+          ferramenta: 'pinta' as const,
+          itemId: 'desenho-exportado',
+          formato: 'png' as const,
+        }
+      if (hadExport) await exports.registrar(input)
+      const receipt = await purge(account, profile)
+      // O recibo esparso omite tabelas sem linhas; uma exportação anterior exige a contagem real.
+      expect(receipt.deleted.creation_exports).toBe(hadExport ? 1 : undefined)
+      expect(await rows('creation_exports', 'profile_id', profile)).toBe(0)
+      // Aguarda o efeito SQL antes de inspecionar a rejeição; exige a recusa de ciclo de vida.
+      for (const work of [
+        () => exports.registrar(input),
+        () => exports.recentes(context, 'pinta', 100),
+      ]) {
+        let failure: unknown
+        try {
+          await work()
+        } catch (error) {
+          failure = error
+        }
+        expect(failure instanceof LearnerProfileConflictError).toBe(true)
+      }
+      expect(await rows('creation_exports', 'profile_id', profile)).toBe(0)
+      if (!hadExport)
+        expect(await rows('canonical_learner_profiles', 'profile_id', profile)).toBe(0)
+    }
   }, 120_000)
 
   test('fonte das criações pausada (lote V2): o par termina e apaga o V1 também', async () => {

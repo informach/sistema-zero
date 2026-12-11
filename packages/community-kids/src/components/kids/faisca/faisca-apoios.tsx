@@ -114,15 +114,15 @@ function Linha({
   onMudar: (ligado: boolean) => void
 }) {
   return (
-    <label className="flex min-h-24 cursor-pointer items-center gap-5 rounded-[1.5rem] bg-(--sz-surface-2) px-5 py-4">
+    <label className="grid min-h-24 cursor-pointer grid-cols-[auto_minmax(0,1fr)] items-center gap-3 rounded-[1.5rem] bg-(--sz-surface-2) px-4 py-4 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:gap-5 sm:px-5">
       <span
         aria-hidden
-        className="grid size-18 shrink-0 place-items-center rounded-[1.25rem] text-white"
+        className="grid size-14 place-items-center rounded-[1.25rem] text-white sm:size-18"
         style={{ background: cor }}
       >
         {icone}
       </span>
-      <span className="sz-display flex-1 text-2xl md:text-3xl">{nome}</span>
+      <span className="sz-display min-w-0 break-words text-2xl md:text-3xl">{nome}</span>
       <input
         type="checkbox"
         role="switch"
@@ -134,7 +134,7 @@ function Linha({
       />
       <span
         aria-hidden
-        className="relative h-14 w-24 shrink-0 rounded-full bg-[#c9d3e3] transition-colors after:absolute after:top-[5px] after:left-[5px] after:size-[2.875rem] after:rounded-full after:bg-white after:shadow-[0_2px_0_rgb(0_0_0/0.15)] after:transition-[left] peer-checked:bg-(--sz-green) peer-checked:after:left-[2.625rem] peer-focus-visible:outline-4 peer-focus-visible:outline-(--sz-ink) peer-focus-visible:outline-offset-2"
+        className="relative col-span-2 h-14 w-24 justify-self-end rounded-full bg-[#c9d3e3] transition-colors after:absolute after:top-[5px] after:left-[5px] after:size-[2.875rem] after:rounded-full after:bg-white after:shadow-[0_2px_0_rgb(0_0_0/0.15)] after:transition-[left] peer-checked:bg-(--sz-green) peer-checked:after:left-[2.625rem] peer-focus-visible:outline-4 peer-focus-visible:outline-(--sz-ink) peer-focus-visible:outline-offset-2 sm:col-span-1"
       />
     </label>
   )

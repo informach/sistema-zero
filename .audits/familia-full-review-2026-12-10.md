@@ -481,3 +481,158 @@ as tentativas efetivamente gravadas. Seleção seguinte é fresca, limitada e ex
 candidatos disputados. GREEN isolado e cadeia em48747391305/622391; transplante
 independente para a árvore geral em qualificação, sem publicar F08/F17 ou migrations.
 Detalhes: docs/qa/familia-agendamento-concorrente-20261211.md.
+
+### F47 — renovação familiar restrita ao comprador (em implementação isolada)
+
+A proposta, capítulo7, permite que ambos os adultos financeiros administrem a renovação,
+sem expor cartão/dados fiscais do titular. A rota existente só atende o comprador por e-mail.
+Correção na branch qa/familia-renovacao-20261211: contratos separados, fatos em lote e executor
+reutilizando o Payments; três tipos completos, SQL e HTTP passaram em48754005444/c0231057d9.
+Intenção durável e autoridade financeira em implementação; não publicadas, sem migration
+aplicada. Plano: docs/superpowers/plans/2026-12-11-gestao-renovacao-familiar.md nessa branch.
+
+### F48 — filtro de avisos anuais exigia Jornada (qualificado focalmente)
+
+SQL exigia journey/kids e omitia a base digital_catalog/family reconhecida pelo Core.
+RED48754648312/a207b8; GREEN48755258398/f57f4e com20 casos e98 asserções no PostgreSQL real.
+Predicado compartilhado aplicado antes do limite, preservando as bases históricas e recusando
+biblioteca avulsa/sem capacidade. Seleção, lease, rechecagem e recibo conferidos; snapshot
+intacto, sem reintroduzir Jornada. Sem migrations. Recibo: docs/qa/familia-avisos-anuais-catalogo-20261211.md.
+
+### Conferência operacional após72f13
+
+CI oficial48734254266 e deploy concluídos. Consulta atual do Railway:27 serviços SUCCESS,
+nenhuma alteração pendente. Auth, Members, Família, Kids, Admin e Escola em72f13; Gateway
+conservoueb1a porque os fontes Gateway/Core não mudaram nesse intervalo. PID1 conferido e
+desligamento natural do Members anterior observado comSIGTERM/app.stopped, sem código de
+saída inventado. Salvamento e reabertura real do QA no Kids foram reconferidos após a publicação;
+protocolo e limites em docs/qa/familia-studio-ticket-20261210.md.
+
+Nova sondagem pública sem login:Gateway/health e páginas de login Família/Kids/Escola tiveram
+200 nas três amostras de cada destino; interfaces retornam private/no-store. Primeiras amostras
+levaram3,3–5,6s e posteriores264–539ms; conservar os dados frios, sem atribuir causalidade ou p95.
+Recibo local:public-health-after-72f13.json. Usuário autorizou continuar sem login: fluxos próprios
+da Família e nova inspeção DNS/TLS no painel Cloudflare permanecem sem essa prova atual.
+
+### F49 — benefícios do pacote ainda exigiam Jornada (em qualificação)
+
+A prova nova de F47 revelou rejeição anterior ao SQL: FamilyOfferBenefitsSchema recusava
+capacidade familiar com digitalCatalog=true e journey=false. Regressão dirigida confirmou a
+falha; corrigida a exigência central para cobertura atual ou histórica, sem acrescentar Jornada
+fictícia nem aceitar capacidade sem cobertura. Os demais benefícios obrigatórios permanecem.
+Recibo e cuidados de implantação: docs/qa/familia-beneficios-sem-jornada-20261211.md.
+
+### Qualificação global de F48/F49 — correções de teste e instalação
+
+CI48759377023/a4e07db: typecheck-3 recusou a comparação do fixture anual com literais
+ampliados para string. A prova de preservação agora compara o hash canônico da entrega
+persistida com o original, sem coerção de tipos nem igualdade dependente da ordem do JSONB.
+Multiplayer parou antes das suítes: o feed Microsoft herdado do runner respondeu403;
+APT reportou também InRelease sem assinatura. A configuração seleciona a fonte Ubuntu
+deb822 já assinada pelo keyring original e um diretório de partes vazio, preservando os
+arquivos dos fornecedores. Nenhuma validação de assinatura foi relaxada. Contratos locais:
+RED2 falhas; GREEN21 testes/476 asserções. A instalação real e os tipos globais aguardam
+a próxima execução completa; estes contratos locais não qualificam as suítes remotas.
+
+### Qualificação posterior e publicação recebida
+
+a3b5385ce6 passou no CI completo48772134761, tipos48772145780 e interfaces48772151735.
+O SQL adicional48772140288 falhou durante a preparação de25 revisões do teste histórico de
+Catalog. O caso agora mede a leitura separadamente do preparo real, sem aumentar seus5s:
+c8dffaa9cc/48779872497 aprovou todos os grupos SQL; Catalog67/340, duas leituras25,29ms.
+O CI completo desse checkpoint foi substituído/cancelado após indexar os quatro gates da
+correção seguinte. Não confundir esses recibos com qualificação global da HEAD atual.
+
+O CI oficial48767178001 publicou b4998a4700. Na leitura posterior,27 serviços SUCCESS e
+nenhuma operação pendente. Kids66b8fcf8 está nessa fonte. Reabertura do projeto próprio de QA
+confirmou13 itens, execução e indicador de salvamento após autosave normal; nenhum conteúdo
+editado. Medição em documento novo com cache normal:primeira513/568ms, reaberturas96/139,
+95/135,192/234ms (controles/execução), mediana96/139 versus91/133 do recibo3e9f. Conservadas
+a primeira abertura anterior2731/2224, as demais amostras e uma medida incompleta; não são
+p95, LCP/INP nem prova de causalidade. Recibo local staging-editor-after-b499.json.
+
+### F50 — resposta da Faísca simulava clique por classe CSS (corrigido, qualificação isolada)
+
+Composição com a ação real de LessonSections substitui a procura global de botões. Preserva
+salvamento, bloqueios e conclusão; mudança efetiva de seção fecha a resposta. Regressão
+local falhou antes e passou depois. Navegador cobre503, recuperação por Enter e trava final.
+Detalhes:docs/qa/familia-faisca-navegacao-20261211.md. Não publicado por esta revisão.
+
+### F51 — celebração sem foco modal/Escape (corrigido, qualificação isolada)
+
+Reutiliza useModalA11y e rolagem do conteúdo sem perder o topo. Elimina o link duplicado.
+e3f0b47871/48783293407 aprovou os três jobs, incluindo67/241 e84 estados+21 trilhas.
+O harness não copiava os posters reais do build; agora usa sync-assets.ts e exige decode
+da imagem.5a3636fc4e/48784803189 aprovou novamente navegador e dois tipos. Arte de celebração
+em staging respondeu200/image-webp,17258bytes e hash igual ao manifesto. Nada foi alterado
+no acervo remoto. Detalhes:docs/qa/familia-faisca-celebracao-20261211.md.
+
+### F52 — duas consultas periódicas de recados no Kids (corrigido, qualificação isolada)
+
+Menus desktop/móvel mantinham dois pollings mesmo com um escondido. KidsTeacherUnreadProvider
+centraliza a fonte por perfil/documento, oculta e encerra após mudança da sessão e não usa
+cache global entre pessoas. Regressão local esperava1 e recebeu2; conjunto69/253 passou
+após a correção. ba021765bd/48785418235 aprovou navegador e dois tipos; prova nativa conta
+um GET na montagem e um no refresh para ambos os selos. Detalhes:docs/qa/familia-recados-polling-20261211.md.
+
+F47:b2252414a4/48782323307 passou nos12jobs, oito tipos e SQL35/203. Comprador que saiu,
+dois adultos atuais, pausa e alertas após persistência estão conectados na branch isolada.
+Fila/inspeção nominal e avisos factuais de encerramento operacional continuam em implementação.
+F08/F17 e a concordância para exclusão/união de perfis continuam abertos e não publicados.
+A inspeção atual de Cloudflare e fluxos próprios da Família continuam sem login, conforme a
+orientação do usuário de prosseguir nas demais verificações. A revisão integral segue aberta.
+
+### F53/F54 — Apoios excedia a janela; heróis recortavam ações (corrigidos, isolados)
+
+Reprodução negativa48786547226: Apoios381/282px. A grade responsiva resolveu o excedente.
+A inspeção revelou recorte de Meu personagem e sobreposição de adesivos não detectados pelo
+scrollWidth global. O teste ampliado48790341194 reprovou também Ouvir no herói em375px.
+Quebra natural dos balões/botões e colunas calculadas dos adesivos corrigem a origem.
+52ca844f5f/48791413995 aprovou navegador e dois tipos, incluindo50 capturas adicionais,
+conferidas visualmente nas telas afetadas. Detalhes:docs/qa/familia-faisca-responsividade-20261211.md.
+A candidata ainda exige quatro gates globais e conferência após publicação.
+
+### F55 — concordância ultrapassava o cartão em320px (corrigido na candidata privada)
+
+A prova nativaeccddd3df4/48809462315/job150068643060 mostrou o botão de concordância
+ultrapassando o cartão. A base dos quatro estilos de botão Família permite quebra de linha,
+largura máxima do recipiente e padding vertical. c7716563d8/48810212099 passou os13jobs,
+incluindo navegador com320–1280px, reautenticação explícita, resposta perdida, mesmas escolhas
+e encerramento na troca de sessão. As capturas320px antes/depois foram inspecionadas.
+O tema foi regenerado pelo script oficial; ainda não foi publicado em staging.
+
+### F56 — fatos de sessão própria sem contexto/autenticação suficientes (em qualificação)
+
+REDf2798d1500/48813915751/job150084350700:475pass/2fail/3154assert. A fonteOwnRegular
+aceitava portadorEscola; o pedido não comportava fatos de autenticação persistida. A correção
+recusa Escola/autenticação futura, compartilha o snapshot/prazo monotônico original e permite
+pedido opt-in de autenticação sem mudar a resposta antiga. b18e1c06be passou o jobSQL;
+a rodada inteira reprovou os tipos de uma fixtureKids nova, corrigida depois.
+O Funil passa a exigir autenticação factual nas ações já sensíveis e também no serviço/store
+da renovação, antes de replay. Focais87/402 e8/31 passaram. Continua na candidata privada,
+com SQL/tipos da composição e a revisãoF08/F17/F47 ainda pendentes.
+
+### F57 — cartão Conheça bloqueia o avanço real em tela estreita (correção em qualificação)
+
+Prova87277639ae/48816104968/job150092120805, com MainContainer/LessonSections reais:
+o cartãofinal intercepta o clique em Próxima parte. A captura mostra uma coluna de texto
+espremida entre mascote/áudio; o fallback de posição sobrepunha o alvo quando a altura não
+cabia acima ou abaixo. A correção distribui cabeçalhos em grade, mede conteúdo por
+ResizeObserver e escolhe uma região livre acima/abaixo/lados. Conteúdo alto rola nessa região;
+o alvo permanece fora do cartão. A janela acompanha redimensionamento.
+Dois casos locais de geometria/experiência,13assert, passaram. A prova nativa reforçada
+confere interseção, clique real,320×568 e redimensionamento. GREEN remoto ainda pendente.
+
+A captura atômica863d5c2140 e o diagnósticoeccb82f14f/48823684704 revelaram outra causa:
+o reset global de movimento reduzido cria transições CSS de top/max-height com duração
+positiva em elementos cujo transition-property inicial é all. O cartão calculado em491px
+ainda aparecia em601px, sobre o botão, com duas transições ativas. A geometria do passeio
+passa a declarar transition-property:none; as animações próprias do dedo/anel permanecem.
+Não foi adicionado atraso à prova nem removida a verificação de interseção.
+
+GREENf90cdef795/48824680577/job150122566901: a prova do player real passou nas três
+faixas, quatro tamanhos (incluindo320×568), redimensionamento, gravação única, clique real
+na ajuda/avanço e trava de conclusão. CapturasFaísca/Explorador320×568 foram inspecionadas:
+cartão dentro da janela, próximo controle livre e conteúdo alto com rolagem.
+O workflow temporário foi retirado; a prova permanece no CI e na suíteUI oficiais.
+Isso ainda não qualifica a composição inteira nem confirma publicação em staging.

@@ -96,12 +96,22 @@ test('sem hipótese escrita a verificação não inventa entrada no diário', ()
 
 test('a faixa do Inventor fala da hipótese', () => {
   const certa = render(
-    <ConstrutorRespostaFaixa resposta={verificacao(true)} onFechar={() => {}} inventor />,
+    <ConstrutorRespostaFaixa
+      resposta={verificacao(true)}
+      onFechar={() => {}}
+      inventor
+      continuationAction={<button type="button">Continuar</button>}
+    />,
   )
   expect(certa.getByText('Sua hipótese se confirmou')).toBeTruthy()
   cleanup()
   const errada = render(
-    <ConstrutorRespostaFaixa resposta={verificacao(false)} onFechar={() => {}} inventor />,
+    <ConstrutorRespostaFaixa
+      resposta={verificacao(false)}
+      onFechar={() => {}}
+      inventor
+      continuationAction={null}
+    />,
   )
   expect(errada.getByText('Ainda não: 1 de 2 casos batem')).toBeTruthy()
   expect(errada.getByRole('button', { name: /Voltar à hipótese/ })).toBeTruthy()

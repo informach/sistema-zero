@@ -203,11 +203,13 @@ function ResumedLessonPlayer({
   // Onde a criança está no percurso. Quem sabe é o `LessonSections` (o índice muda no
   // CLIENTE ao avançar de seção); a barra do topo mora aqui, acima dele.
   const [secao, setSecao] = useState<PosicaoNaAula | null>(null)
+  const [resposta, setResposta] = useState<ProjectCheckOutcome | null>(null)
   // Bail-out por VALOR: o player avisa com um objeto NOVO a cada vez, e devolver o
   // anterior quando os números não mudaram faz o React abortar o re-render. É a 2ª
   // rede contra o laço (a 1ª é o callback viver num ref lá dentro).
   const aoTrocarSecao = useCallback((p: PosicaoNaAula) => {
     setSecao((antes) => (antes && antes.index === p.index && antes.total === p.total ? antes : p))
+    setResposta(null)
   }, [])
   // Primeiro quadro: o servidor já resolveu em que seção a criança entra, então a
   // barra nasce certa em vez de piscar em "Seção 1". O aviso do player chega no efeito
@@ -252,7 +254,6 @@ function ResumedLessonPlayer({
     },
     [],
   )
-  const [resposta, setResposta] = useState<ProjectCheckOutcome | null>(null)
   const [ultimaCumprida, setUltimaCumprida] = useState<ProjectCheckOutcome | null>(null)
   // A última verificação fica na lista de casos do Construtor mesmo depois de a faixa fechar.
   const [ultimaVerificacao, setUltimaVerificacao] = useState<ProjectCheckOutcome | null>(null)
@@ -574,6 +575,24 @@ function ResumedLessonPlayer({
             completionAction={completionAction}
             completionMessage={completionMessage}
             onSectionChange={aoTrocarSecao}
+            renderFeedback={(forwardAction) =>
+              resposta && !celebration && construtor ? (
+                <ConstrutorRespostaFaixa
+                  key={`${resposta.passed}:${resposta.objectives.map((o) => `${o.label}${o.passed}`).join('|')}`}
+                  resposta={resposta}
+                  onFechar={() => setResposta(null)}
+                  continuationAction={forwardAction}
+                  inventor={inventor}
+                />
+              ) : jeitoPequeno(visual) && resposta && !celebration ? (
+                <FaiscaRespostaFaixa
+                  key={`${resposta.passed}:${resposta.objectives.map((o) => `${o.label}${o.passed}`).join('|')}`}
+                  resposta={resposta}
+                  onFechar={() => setResposta(null)}
+                  continuationAction={forwardAction}
+                />
+              ) : null
+            }
             renderBlocks={(blocks) => <KidsLessonBlocks blocks={blocks} />}
           />
         </div>
@@ -618,21 +637,6 @@ function ResumedLessonPlayer({
         </aside>
       </div>
 
-      {construtor && resposta && !celebration ? (
-        <ConstrutorRespostaFaixa
-          key={`${resposta.passed}:${resposta.objectives.map((o) => `${o.label}${o.passed}`).join('|')}`}
-          resposta={resposta}
-          onFechar={() => setResposta(null)}
-          inventor={inventor}
-        />
-      ) : null}
-      {jeitoPequeno(visual) && resposta && !celebration ? (
-        <FaiscaRespostaFaixa
-          key={`${resposta.passed}:${resposta.objectives.map((o) => `${o.label}${o.passed}`).join('|')}`}
-          resposta={resposta}
-          onFechar={() => setResposta(null)}
-        />
-      ) : null}
       {celebration && arquiteto ? (
         <ArquitetoAulaConcluida
           aula={lesson.title}

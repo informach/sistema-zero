@@ -189,74 +189,92 @@ describe.skipIf(!configured)('gestão de bibliotecas e preços sem truncamento S
     expect(other.offers).toHaveLength(0)
     expect(other.approvals).toHaveLength(0)
   })
-  test('histórico navega além20 com empate de tempo sem perder head ou última revisão', async () => {
-    const f = await baseOffer()
-    let previous: string | null = null,
-      revision = f.revision
-    for (let index = 1; index <= 25; index++) {
-      if (index > 1)
-        revision = await repository.createDraft(
-          { ...f.command, revisionId: randomUUID(), expectedPreviousRevision: index - 1 },
+  describe('histórico com25revisões publicadas', () => {
+    let historyOfferId: string
+    beforeEach(async () => {
+      const started = performance.now()
+      const f = await baseOffer()
+      historyOfferId = f.offer.id
+      let previous: string | null = null,
+        revision = f.revision
+      for (let index = 1; index <= 25; index++) {
+        if (index > 1)
+          revision = await repository.createDraft(
+            { ...f.command, revisionId: randomUUID(), expectedPreviousRevision: index - 1 },
+            now,
+          )
+        const pricing = await f.approval(revision.id),
+          delivery = await f.approval(revision.id, 'delivery_qualification')
+        await repository.publish(
+          {
+            operationId: randomUUID(),
+            actorUserId: f.actorUserId,
+            revisionId: revision.id,
+            expectedHeadId: previous,
+            pricingApprovalRecordRef: pricing.id,
+            deliveryQualificationRecordRef: delivery.id,
+          },
           now,
         )
-      const pricing = await f.approval(revision.id),
-        delivery = await f.approval(revision.id, 'delivery_qualification')
-      await repository.publish(
+        previous = revision.id
+      }
+      await repository.withdraw(
         {
           operationId: randomUUID(),
           actorUserId: f.actorUserId,
-          revisionId: revision.id,
-          expectedHeadId: previous,
-          pricingApprovalRecordRef: pricing.id,
-          deliveryQualificationRecordRef: delivery.id,
+          revisionId: f.revision.id,
+          reason: 'Registro sintético de retirada antiga.',
         },
         now,
       )
-      previous = revision.id
-    }
-    await repository.withdraw(
-      {
-        operationId: randomUUID(),
-        actorUserId: f.actorUserId,
-        revisionId: f.revision.id,
-        reason: 'Registro sintético de retirada antiga.',
-      },
-      now,
-    )
-    // Precisão histórica legal do PostgreSQL; cursor não pode derivar do Date truncado a ms.
-    await current().db.execute(
-      sql`update catalog.family_price_publications set happened_at='2027-01-10T14:59:59.123456Z'::timestamptz where revision_id in(select id from catalog.family_price_revisions where offer_id=${f.offer.id}::uuid)`,
-    )
-    const first = await repository.state(now, { limit: 20, historyOfferId: f.offer.id }),
-      entry = first.offers[0]
-    if (!entry?.history?.nextRevisionBefore || !entry.history.nextPublicationBefore)
-      throw new Error('Cursores históricos ausentes.')
-    expect(entry.latestRevision).toBe(25)
-    expect(entry.head?.revision).toBe(25)
-    expect(entry.history).toMatchObject({ revisionsTotal: 25, publicationsTotal: 26 })
-    expect(entry.revisions).toHaveLength(20)
-    expect(entry.publications).toHaveLength(20)
-    expect(entry.publications[0]?.kind).toBe('withdraw')
-    const cursor = entry.history.nextPublicationBefore
-    expect(cursor.happenedAt).toBe('2027-01-10T14:59:59.123456Z')
-    const second = await repository.state(now, {
-      limit: 20,
-      historyOfferId: f.offer.id,
-      revisionBefore: entry.history.nextRevisionBefore,
-      publicationBeforeAt: cursor.happenedAt,
-      publicationBeforeKind: cursor.kind,
-      publicationBeforeId: cursor.operationId,
+      // Precisão histórica legal do PostgreSQL; cursor não pode derivar do Date truncado a ms.
+      await current().db.execute(
+        sql`update catalog.family_price_publications set happened_at='2027-01-10T14:59:59.123456Z'::timestamptz where revision_id in(select id from catalog.family_price_revisions where offer_id=${f.offer.id}::uuid)`,
+      )
+      console.info('fixture.family_price_history', {
+        revisions: 25,
+        elapsedMs: performance.now() - started,
+      })
+      // As25publicações são preparação do cenário. O teste mantém os5s para a leitura real.
+    }, 60_000)
+    test('histórico navega além20 com empate de tempo sem perder head ou última revisão', async () => {
+      const started = performance.now()
+      const first = await repository.state(now, { limit: 20, historyOfferId }),
+        entry = first.offers[0]
+      if (!entry?.history?.nextRevisionBefore || !entry.history.nextPublicationBefore)
+        throw new Error('Cursores históricos ausentes.')
+      expect(entry.latestRevision).toBe(25)
+      expect(entry.head?.revision).toBe(25)
+      expect(entry.history).toMatchObject({ revisionsTotal: 25, publicationsTotal: 26 })
+      expect(entry.revisions).toHaveLength(20)
+      expect(entry.publications).toHaveLength(20)
+      expect(entry.publications[0]?.kind).toBe('withdraw')
+      const cursor = entry.history.nextPublicationBefore
+      expect(cursor.happenedAt).toBe('2027-01-10T14:59:59.123456Z')
+      const second = await repository.state(now, {
+        limit: 20,
+        historyOfferId,
+        revisionBefore: entry.history.nextRevisionBefore,
+        publicationBeforeAt: cursor.happenedAt,
+        publicationBeforeKind: cursor.kind,
+        publicationBeforeId: cursor.operationId,
+      })
+      const older = second.offers[0]
+      expect(older?.latestRevision).toBe(25)
+      expect(older?.head?.revision).toBe(25)
+      expect(older?.revisions).toHaveLength(5)
+      expect(older?.publications).toHaveLength(6)
+      expect(
+        new Set(
+          [...entry.publications, ...(older?.publications ?? [])].map((row) => row.operationId),
+        ).size,
+      ).toBe(26)
+      expect(older?.history?.nextRevisionBefore).toBeNull()
+      expect(older?.history?.nextPublicationBefore).toBeNull()
+      console.info('read.family_price_history', {
+        pages: 2,
+        elapsedMs: performance.now() - started,
+      })
     })
-    const older = second.offers[0]
-    expect(older?.latestRevision).toBe(25)
-    expect(older?.head?.revision).toBe(25)
-    expect(older?.revisions).toHaveLength(5)
-    expect(older?.publications).toHaveLength(6)
-    expect(
-      new Set([...entry.publications, ...(older?.publications ?? [])].map((row) => row.operationId))
-        .size,
-    ).toBe(26)
-    expect(older?.history?.nextRevisionBefore).toBeNull()
-    expect(older?.history?.nextPublicationBefore).toBeNull()
   })
 })

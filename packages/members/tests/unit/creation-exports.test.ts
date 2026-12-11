@@ -3,9 +3,15 @@ import {
   EXPORTACOES_LISTA_MAX,
   ExportacoesListaSchema,
 } from '@sistemazero/core/creations/exportacoes'
+import { ForbiddenError } from '@sistemazero/core/http'
+import {
+  type LearningStorageContext,
+  ResolvedLearnerStorageScopeSchema,
+} from '@sistemazero/core/learning-identity'
 import { createLogger } from '@sistemazero/core/logging'
 import { Elysia } from 'elysia'
 import { CreationExportsService } from '../../src/application/creations/creation-exports.service'
+import { LearningIdentityUnavailableError } from '../../src/domain/learning/learning-identity.errors'
 import type {
   CreationExportRepository,
   ExportacaoGuardada,
@@ -22,24 +28,29 @@ const TOKEN = 'members-internal-token-0001'
 const PERFIL = '3c1d2e3f-4a5b-4c6d-8e7f-901a2b3c4d5e'
 const IRMAO = '4c1d2e3f-4a5b-4c6d-8e7f-901a2b3c4d5e'
 const CONTA = '5c1d2e3f-4a5b-4c6d-8e7f-901a2b3c4d5e'
+const SESSION = '6c1d2e3f-4a5b-4c6d-8e7f-901a2b3c4d5e'
 const now = new Date('2026-12-11T15:00:00.000Z')
 
 class InMemoryCreationExports implements CreationExportRepository {
   readonly rows = new Map<string, ExportacaoGuardada & { profileId: string }>()
   consultas = 0
   async registrar(input: Parameters<CreationExportRepository['registrar']>[0]) {
+    if (input.context.kind !== 'learner_profile') throw new ForbiddenError()
+    const profileId = input.context.scope.identity.profileId
     const linha = {
-      profileId: input.profileId,
+      profileId,
       ferramenta: input.ferramenta,
       itemId: input.itemId,
       formato: input.formato,
-      exportadoEm: input.agora,
+      exportadoEm: new Date(input.context.scope.checkedAt),
     }
-    this.rows.set(`${input.profileId}|${input.ferramenta}|${input.itemId}`, linha)
+    this.rows.set(`${profileId}|${input.ferramenta}|${input.itemId}`, linha)
     const { profileId: _perfil, ...guardada } = linha
     return guardada
   }
-  async recentes(profileId: string, ferramenta: 'pinta', limite: number) {
+  async recentes(context: LearningStorageContext, ferramenta: 'pinta', limite: number) {
+    if (context.kind !== 'learner_profile') throw new ForbiddenError()
+    const profileId = context.scope.identity.profileId
     this.consultas += 1
     return [...this.rows.values()]
       .filter((row) => row.profileId === profileId && row.ferramenta === ferramenta)
@@ -49,28 +60,72 @@ class InMemoryCreationExports implements CreationExportRepository {
   }
 }
 
-function app() {
+function app(options: { source?: 'unavailable' | 'denied' | 'wrong_profile' } = {}) {
   const repo = new InMemoryCreationExports()
   let tick = 0
-  const service = new CreationExportsService({
-    exportacoes: repo,
-    clock: () => new Date(now.getTime() + 1000 * tick++),
-  })
+  const clock = () => new Date(now.getTime() + 1000 * tick)
+  const service = new CreationExportsService({ exportacoes: repo })
   const server = new Elysia()
     .onError({ as: 'global' }, ({ code, error, set }) => {
       const result = buildErrorResponse({ code, error, logger: createLogger({ level: 'error' }) })
       set.status = result.status
       return result.body
     })
-    .use(creationExportsRoutes({ service, internalToken: TOKEN }))
-  const call = (method: string, path: string, headers: Record<string, string>, body?: unknown) =>
-    server.handle(
+    .use(
+      creationExportsRoutes({
+        service,
+        internalToken: TOKEN,
+        clock,
+        learner: {
+          async resolve(request) {
+            if (options.source === 'unavailable') throw new LearningIdentityUnavailableError()
+            if (options.source === 'denied') throw new ForbiddenError()
+            const actor = {
+              ...request,
+              profileId: options.source === 'wrong_profile' ? IRMAO : request.profileId,
+            }
+            // Frame de contrato sintético: a prova SQL do Auth é separada desta fronteira HTTP.
+            return ResolvedLearnerStorageScopeSchema.parse({
+              state: 'resolved',
+              actor,
+              identity: {
+                kind: 'learner_profile',
+                profileId: actor.profileId,
+                creatorAccountSnapshotId: CONTA,
+              },
+              verifiedActor: {
+                kind: 'learner',
+                actorId: actor.userId,
+                sessionId: actor.sessionId,
+                effectiveProfileId: actor.profileId,
+                familyId: CONTA,
+                supportCaseId: null,
+                authorizationVersion: 1,
+              },
+              authorizationVersion: 1,
+              checkedAt: clock().toISOString(),
+              validUntil: new Date(clock().getTime() + 2000).toISOString(),
+            })
+          },
+        },
+      }),
+    )
+  const call = async (
+    method: string,
+    path: string,
+    headers: Record<string, string>,
+    body?: unknown,
+  ) => {
+    const response = await server.handle(
       new Request(`http://members.test${path}`, {
         method,
         headers: { 'content-type': 'application/json', ...headers },
         ...(body === undefined ? {} : { body: JSON.stringify(body) }),
       }),
     )
+    tick++
+    return response
+  }
   return { call, repo }
 }
 
@@ -79,9 +134,31 @@ const crianca = (perfil = PERFIL) => ({
   'x-auth-user-id': perfil,
   'x-auth-account-id': CONTA,
   'x-auth-kids-context': 'student',
+  'x-auth-user-status': 'active',
+  'x-auth-kids-session-id': SESSION,
 })
 
 describe('a imagem que a criança baixou do Pinta', () => {
+  for (const source of ['unavailable', 'denied', 'wrong_profile'] as const) {
+    test(`fonte atual ${source} não lê nem grava marcadores`, async () => {
+      const { call, repo } = app({ source })
+      const expected = source === 'denied' ? 403 : 503
+      expect(
+        (
+          await call('POST', '/members/creation-exports', crianca(), {
+            ferramenta: 'pinta',
+            itemId: 'gato-1',
+            formato: 'png',
+          })
+        ).status,
+      ).toBe(expected)
+      expect(
+        (await call('GET', '/members/creation-exports?ferramenta=pinta', crianca())).status,
+      ).toBe(expected)
+      expect(repo.rows.size).toBe(0)
+      expect(repo.consultas).toBe(0)
+    })
+  }
   test('baixar guarda o formato e a data; baixar de novo troca, sem duplicar', async () => {
     const { call, repo } = app()
     const primeiro = await call('POST', '/members/creation-exports', crianca(), {
