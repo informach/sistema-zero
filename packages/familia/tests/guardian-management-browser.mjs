@@ -284,7 +284,7 @@ await runFamiliaComponentBrowser(
       authorizationVersion: 1,
     })
     await page.goto(`${origin}/minha-familia/responsaveis`)
-    await page.getByText('Carlos', { exact: true }).waitFor()
+    await page.getByRole('heading', { name: 'Carlos', exact: true }).waitFor()
     await page.getByRole('button', { name: 'Pedir retirada', exact: true }).click()
     const dialog = page.getByRole('dialog'),
       confirm = dialog.getByRole('button', { name: 'Enviar pedido', exact: true })
