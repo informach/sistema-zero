@@ -46,8 +46,8 @@ export function comparacaoDeTamanho(
   medida: keyof typeof MEDIDA,
 ): string | null {
   const indice = { largura: 0, altura: 1, fundo: 2 }[medida]
-  const a = peca.bounds.max[indice] - peca.bounds.min[indice]
-  const b = referencia.bounds.max[indice] - referencia.bounds.min[indice]
+  const a = (peca.bounds.max[indice] ?? 0) - (peca.bounds.min[indice] ?? 0)
+  const b = (referencia.bounds.max[indice] ?? 0) - (referencia.bounds.min[indice] ?? 0)
   if (!(a > 1e-6) || !(b > 1e-6)) return null
   const maior = a >= b
   const razao = maior ? a / b : b / a
