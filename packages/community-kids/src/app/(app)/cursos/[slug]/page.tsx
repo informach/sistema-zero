@@ -9,6 +9,7 @@ import { CourseList } from '@/components/kids/course-list'
 import { CourseTrail } from '@/components/kids/course-trail'
 import { ExploradorCurso } from '@/components/kids/explorador/explorador-curso'
 import { FaiscaCursoHeroi } from '@/components/kids/faisca/faisca-curso-heroi'
+import { FaiscaAulasDoCurso } from '@/components/kids/faixa/curso-faixa'
 import { KidsBand } from '@/components/kids/kids-band'
 import { LearningOrientation } from '@/components/kids/learning-orientation'
 import { LearningView } from '@/components/kids/learning-view'
@@ -114,7 +115,13 @@ export default async function CoursePage({
       )}
       {accessPeriod ? (
         <KidsBand tone="creme">
-          <p className="mb-5 text-sm text-muted-foreground">{accessPeriod}</p>
+          <p
+            className={
+              visual ? 'fx-carta-plana px-5 py-3 font-bold' : 'mb-5 text-sm text-muted-foreground'
+            }
+          >
+            {accessPeriod}
+          </p>
         </KidsBand>
       ) : null}
 
@@ -124,8 +131,15 @@ export default async function CoursePage({
           <PublicationStatus state={deliveryState} muralHref={muralHref} />
         </KidsBand>
       ) : pendingPublication ? (
-        <KidsBand tone="amarelo">
-          <section id="publicar" className="kids-carta scroll-mt-20 p-6 md:p-7">
+        <KidsBand tone={visual ? 'creme' : 'amarelo'}>
+          <section
+            id="publicar"
+            className={
+              visual
+                ? 'fx-carta scroll-mt-20 p-6 shadow-[0_0_0_3px_#ffc02e,0_5px_0_3px_#b98100] md:p-7'
+                : 'kids-carta scroll-mt-20 p-6 md:p-7'
+            }
+          >
             <p className="font-extrabold text-primary text-xs uppercase tracking-[0.12em]">
               Aulas concluídas · publicação pendente
             </p>
@@ -157,7 +171,11 @@ export default async function CoursePage({
 
       {/* O cabeçalho e a trilha dividem a mesma régua estreita. No Explorador as aulas já estão
           nos cartões do curso. */}
-      {explorador ? null : (
+      {faisca ? (
+        <KidsBand tone="creme" innerClassName="pt-2">
+          <FaiscaAulasDoCurso course={course} />
+        </KidsBand>
+      ) : explorador ? null : (
         <KidsBand tone="ceu" innerClassName="pt-8 md:pt-10">
           <LearningView
             key={`${session.id}:${course.id}`}
