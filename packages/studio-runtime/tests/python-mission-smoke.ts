@@ -641,7 +641,7 @@ for (const item of cases.filter(
   const command = [
     'docker',
     'run',
-    '--rm',
+    // The host owns retirement in finally, after collecting UID1000 diagnostics.
     '--name',
     container,
     '--network',
