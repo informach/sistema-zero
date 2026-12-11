@@ -1537,6 +1537,31 @@ export const assignmentStudents = institutionsSchema.table(
  * espaço lê e grava, nunca muda nem apaga). A versão de agora fica em
  * `assignments.instruction_version`.
  */
+export const assignmentPedagogicalPlans = institutionsSchema.table(
+  'assignment_pedagogical_plans',
+  {
+    assignmentId: uuid().notNull(),
+    institutionId: uuid().notNull(),
+    revision: integer().notNull(),
+    plan: jsonb().$type<import('@sistemazero/core/pedagogical-planning').GuidePlanning>().notNull(),
+    instructionVersion: integer().notNull(),
+    createdBy: uuid().notNull(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    primaryKey({ name: 'assignment_pedagogical_plans_pk', columns: [t.assignmentId, t.revision] }),
+    foreignKey({
+      name: 'assignment_pedagogical_plans_assignment_fk',
+      columns: [t.assignmentId, t.institutionId],
+      foreignColumns: [assignments.id, assignments.institutionId],
+    }).onDelete('cascade'),
+    check(
+      'assignment_pedagogical_plans_revision_check',
+      sql`${t.revision} >= 1 and ${t.instructionVersion} >= 0`,
+    ),
+  ],
+)
+
 export const assignmentInstructions = institutionsSchema.table(
   'assignment_instructions',
   {
@@ -1754,6 +1779,7 @@ export const schema = {
   classEnrollments,
   assignmentStudents,
   assignmentInstructions,
+  assignmentPedagogicalPlans,
   assignmentThreads,
   assignmentMessages,
   classSessions,

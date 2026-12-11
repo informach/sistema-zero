@@ -7,6 +7,8 @@
   "module": "src/index.ts",
   "exports": {
     "./kids-platform": "./src/kids-platform/index.ts",
+    "./pedagogical-planning": "./src/pedagogical-planning/index.ts",
+    "./pedagogical-guide/planning": "./src/pedagogical-guide/planning.ts",
     "./pedagogical-guide": "./src/pedagogical-guide/index.ts",
     "./age-bands": "./src/age-bands/index.ts",
     "./age-bands/vocabulary": "./src/age-bands/vocabulary.ts",

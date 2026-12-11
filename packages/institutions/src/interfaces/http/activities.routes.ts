@@ -29,6 +29,7 @@ const content = t.Object({
 const text = t.String({ maxLength: 6000 })
 const enrollmentIds = t.Array(id, { maxItems: 60 })
 const activityBody = t.Object({
+  pedagogicalPlan: t.Optional(t.Unknown()),
   requestId: t.Optional(t.Nullable(id)),
   classId: id,
   content,
@@ -164,6 +165,31 @@ export function activityRoutes(deps: {
         }
       },
       { params: activityParams },
+    )
+    .get(
+      '/:institutionId/school/activities/:activityId/pedagogical-plan',
+      ({ params, headers }) => {
+        const institutionId = params.institutionId.toLowerCase()
+        return deps.activities.pedagogicalPlan(
+          institutionId,
+          params.activityId.toLowerCase(),
+          schoolActor(headers, institutionId),
+        )
+      },
+      { params: activityParams },
+    )
+    .put(
+      '/:institutionId/school/activities/:activityId/pedagogical-plan',
+      ({ params, headers, body }) => {
+        const institutionId = params.institutionId.toLowerCase()
+        return deps.activities.savePedagogicalPlan(
+          institutionId,
+          params.activityId.toLowerCase(),
+          body,
+          schoolActor(headers, institutionId, { write: true }),
+        )
+      },
+      { params: activityParams, body: t.Unknown() },
     )
     .patch(
       '/:institutionId/school/activities/:activityId',

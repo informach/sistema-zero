@@ -57,6 +57,7 @@ import type { Database } from './db'
 import {
   assignmentInstructions,
   assignmentMessages,
+  assignmentPedagogicalPlans,
   assignmentStudents,
   assignments,
   assignmentThreads,
@@ -550,6 +551,34 @@ export class DrizzleSchoolActivitiesTx implements SchoolActivitiesTx {
       createdAt: at,
     })
     return row.version
+  }
+
+  async pedagogicalPlans(activityId: string) {
+    const rows = await this.tx
+      .select()
+      .from(assignmentPedagogicalPlans)
+      .where(eq(assignmentPedagogicalPlans.assignmentId, activityId))
+      .orderBy(desc(assignmentPedagogicalPlans.revision))
+      .limit(20)
+    return rows.map(({ revision, plan, instructionVersion, createdBy, createdAt }) => ({
+      revision,
+      plan,
+      instructionVersion,
+      createdBy,
+      createdAt: createdAt.toISOString(),
+    }))
+  }
+
+  async addPedagogicalPlan(
+    activityId: string,
+    row: import('@sistemazero/core/pedagogical-planning').GuidePlanningRevision,
+  ) {
+    await this.tx.insert(assignmentPedagogicalPlans).values({
+      ...row,
+      assignmentId: activityId,
+      institutionId: this.institutionId,
+      createdAt: new Date(row.createdAt),
+    })
   }
 
   async instructions(activityId: string): Promise<ActivityInstructionRecord[]> {

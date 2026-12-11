@@ -79,6 +79,10 @@ interface ActivitiesState {
   contracts: ContractRecord[]
   enrollments: Stored<ClassStudentRef>[]
   activities: StoredActivity[]
+  plans: (import('@sistemazero/core/pedagogical-planning').GuidePlanningRevision & {
+    institutionId: string
+    activityId: string
+  })[]
   instructions: StoredInstruction[]
   students: StoredStudent[]
   threads: StoredThread[]
@@ -95,6 +99,7 @@ function emptyState(): ActivitiesState {
     contracts: [],
     enrollments: [],
     activities: [],
+    plans: [],
     instructions: [],
     students: [],
     threads: [],
@@ -116,6 +121,7 @@ function clone(state: ActivitiesState): ActivitiesState {
       content: { ...a.content },
       draftEnrollmentIds: [...a.draftEnrollmentIds],
     })),
+    plans: structuredClone(state.plans),
     instructions: state.instructions.map((i) => ({ ...i })),
     students: state.students.map((s) => ({ ...s })),
     threads: state.threads.map((t) => ({ ...t })),
@@ -626,6 +632,19 @@ class InMemoryActivitiesTx implements SchoolActivitiesTx {
     return found.instructionVersion
   }
 
+  async pedagogicalPlans(activityId: string) {
+    return this.mine(this.s.plans)
+      .filter((r) => r.activityId === activityId)
+      .sort((a, b) => b.revision - a.revision)
+      .slice(0, 20)
+      .map(({ institutionId, activityId, ...r }) => structuredClone(r))
+  }
+  async addPedagogicalPlan(
+    activityId: string,
+    row: import('@sistemazero/core/pedagogical-planning').GuidePlanningRevision,
+  ) {
+    this.s.plans.push({ ...structuredClone(row), institutionId: this.institutionId, activityId })
+  }
   async instructions(activityId: string): Promise<ActivityInstructionRecord[]> {
     return this.mine(this.s.instructions)
       .filter((i) => i.activityId === activityId)

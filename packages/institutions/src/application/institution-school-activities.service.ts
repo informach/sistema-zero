@@ -71,6 +71,12 @@ import {
   parseLessonEvidenceResponse,
 } from '@sistemazero/core/lesson-sets'
 import type { Logger } from '@sistemazero/core/logging'
+import { validateGuidePlanningReference } from '@sistemazero/core/pedagogical-guide/planning'
+import {
+  type GuidePlanning,
+  GuidePlanningSaveSchema,
+  GuidePlanningSchema,
+} from '@sistemazero/core/pedagogical-planning'
 import { saoPauloDayKey } from '@sistemazero/core/time'
 import { type InstitutionsGateway, isSuccess, UpstreamUnavailableError } from '../domain/invitation'
 import {
@@ -539,6 +545,42 @@ export class InstitutionSchoolActivitiesService {
    * O mesmo pedido devolve a mesma atividade (`created: false`). O mesmo pedido de outra pessoa não
    * abre a atividade de uma turma que ela não alcança (404).
    */
+  async pedagogicalPlan(institutionId: string, activityId: string, actor: SchoolActor) {
+    return this.access.read(institutionId, actor, EVERYONE, async (tx, _institution, role) => {
+      await this.visibleActivity(tx, activityId, role, actor.userId)
+      return { history: await tx.pedagogicalPlans(activityId) }
+    })
+  }
+
+  async savePedagogicalPlan(
+    institutionId: string,
+    activityId: string,
+    input: unknown,
+    actor: SchoolActor,
+  ) {
+    const parsed = GuidePlanningSaveSchema.safeParse(input)
+    if (!parsed.success)
+      throw new SchoolInvalidError(parsed.error.issues[0]?.message ?? MSG.invalid)
+    const problem = validateGuidePlanningReference(parsed.data.plan)
+    if (problem) throw new SchoolInvalidError(problem)
+    return this.access.teach(institutionId, actor, async (tx, _institution, role) => {
+      const { activity, klass } = await this.lockActivity(tx, activityId, role, actor.userId)
+      if (activity.status === 'encerrada' || klass.status !== 'ativa')
+        throw new SchoolConflictError('O planejamento desta atividade está encerrado.')
+      const history = await tx.pedagogicalPlans(activityId)
+      if ((history[0]?.revision ?? 0) !== parsed.data.expectedRevision)
+        throw new SchoolConflictError('O planejamento mudou. Recarregue antes de salvar.')
+      await tx.addPedagogicalPlan(activityId, {
+        revision: parsed.data.expectedRevision + 1,
+        plan: parsed.data.plan,
+        instructionVersion: activity.instructionVersion,
+        createdBy: actor.userId,
+        createdAt: this.now().toISOString(),
+      })
+      return { history: await tx.pedagogicalPlans(activityId) }
+    })
+  }
+
   private async sameRequest(
     tx: SchoolActivitiesTx,
     existing: SchoolActivityRecord,
@@ -573,13 +615,32 @@ export class InstitutionSchoolActivitiesService {
       body.instruction === undefined || body.instruction === null
         ? null
         : readInstruction(body.instruction)
+    const planning =
+      body.pedagogicalPlan === undefined
+        ? undefined
+        : GuidePlanningSchema.safeParse(body.pedagogicalPlan)
+    if (planning && !planning.success)
+      throw new SchoolInvalidError(planning.error.issues[0]?.message ?? MSG.invalid)
+    const pedagogicalPlan = planning?.data
+    const planningProblem = pedagogicalPlan ? validateGuidePlanningReference(pedagogicalPlan) : null
+    if (planningProblem) throw new SchoolInvalidError(planningProblem)
     const dueAt = body.dueOn === undefined ? null : readDue(body.dueOn, now)
     const mayContinueAtHome = readFlag(body.mayContinueAtHome, false)
     const audience = this.readAudience(body.audience, 'turma')
     const picked = this.readPicked(audience, body.enrollmentIds)
     const open = readFlag(body.open, false)
     const content = await this.resolveContent(ref)
-    const work = { classId, content, instruction, dueAt, mayContinueAtHome, audience, picked, open }
+    const work = {
+      classId,
+      content,
+      instruction,
+      dueAt,
+      mayContinueAtHome,
+      audience,
+      picked,
+      open,
+      pedagogicalPlan,
+    }
     try {
       return await this.createNow(institutionId, actor, requestId, work, now)
     } catch (error) {
@@ -608,6 +669,7 @@ export class InstitutionSchoolActivitiesService {
       audience: SchoolActivityAudience
       picked: string[]
       open: boolean
+      pedagogicalPlan?: GuidePlanning
     },
     now: Date,
   ): Promise<{ activity: SchoolActivityDetailView; created: boolean }> {
@@ -638,6 +700,14 @@ export class InstitutionSchoolActivitiesService {
         await tx.addInstruction(activity.id, instruction, actor.userId, now)
         activity = (await tx.findActivity(activity.id, 'update')) ?? activity
       }
+      if (input.pedagogicalPlan)
+        await tx.addPedagogicalPlan(activity.id, {
+          revision: 1,
+          plan: input.pedagogicalPlan,
+          instructionVersion: activity.instructionVersion,
+          createdBy: actor.userId,
+          createdAt: now.toISOString(),
+        })
       if (open) activity = await this.openNow(tx, activity, content, actor.userId, now)
       this.deps.logger.info('institutions.school_activity.created', {
         institutionId,

@@ -1,5 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { ForbiddenError } from '@sistemazero/core/http'
+import { guideReferenceCatalog } from '@sistemazero/core/pedagogical-guide/planning'
+import { draftGuidePlanning } from '@sistemazero/core/pedagogical-planning'
 import { InstitutionSchoolActivitiesService } from '../../src/application/institution-school-activities.service'
 import { UpstreamUnavailableError } from '../../src/domain/invitation'
 import {
@@ -106,6 +108,46 @@ function montar() {
 
 const jornada = { kind: 'jornada_aula', lessonId: AULA }
 const biblioteca = { kind: 'biblioteca_atividade', activityId: ATIVIDADE }
+
+test('planejamento privado: autoria, histórico, conflito e escopo da turma', async () => {
+  const { service, quinto } = montar()
+  const plan = draftGuidePlanning(guideReferenceCatalog('construtor'))
+  const created = await service.create(
+    A,
+    { classId: quinto, content: jornada, pedagogicalPlan: plan },
+    paula,
+  )
+  expect(JSON.stringify(created)).not.toContain('sourceSha256')
+  const id = created.activity.id
+  const first = await service.pedagogicalPlan(A, id, paula)
+  expect(first.history[0]).toMatchObject({ revision: 1, createdBy: PAULA, instructionVersion: 0 })
+  await expect(service.pedagogicalPlan(A, id, marcos)).rejects.toBeInstanceOf(SchoolNotFoundError)
+  await expect(
+    service.savePedagogicalPlan(A, id, { plan, expectedRevision: 0 }, paula),
+  ).rejects.toBeInstanceOf(SchoolConflictError)
+  const second = await service.savePedagogicalPlan(
+    A,
+    id,
+    {
+      plan: { ...plan, observableAction: 'Decide e explica seu próximo passo.' },
+      expectedRevision: 1,
+    },
+    paula,
+  )
+  expect(second.history.map((r) => r.revision)).toEqual([2, 1])
+  expect(second.history[1]?.plan.observableAction).toBe('')
+  await expect(
+    service.savePedagogicalPlan(
+      A,
+      id,
+      { plan: { ...plan, objectiveRefs: ['2026-12-06:p1'] }, expectedRevision: 2 },
+      paula,
+    ),
+  ).rejects.toBeInstanceOf(SchoolInvalidError)
+  const publicView = await service.get(A, id, paula)
+  expect(publicView.instructions).toHaveLength(0)
+  expect(JSON.stringify(publicView)).not.toContain('sourceSha256')
+})
 
 describe('a atividade da escola (E4)', () => {
   test('a professora cria o rascunho e atribui: cada aluno ativo recebe a revisão de agora e a versão da instrução', async () => {

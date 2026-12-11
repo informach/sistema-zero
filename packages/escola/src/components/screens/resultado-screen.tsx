@@ -7,6 +7,7 @@ import {
 import { formatShortDay, plural } from '@/lib/escola-format'
 import { dueText, progressTone, resultKpis, teacherActivityTitle } from '@/lib/teaching'
 import { Chip, ErrorCard, Line, PageHead, Tip } from '../escola-ui'
+import { PedagogicalPlan } from './pedagogical-plan'
 import {
   CloseActivity,
   DraftActions,
@@ -78,6 +79,7 @@ export function ResultadoView({ data }: { data: ResultadoData }) {
           )
         }
       />
+      <PedagogicalPlan activityId={activity.id} editable={activity.status !== 'encerrada'} />
       {activity.status === 'encerrada' ? (
         <Tip>{`Atividade encerrada em ${formatShortDay(activity.endedAt)}. Você ainda lê o que cada aluno fez e responde os recados.`}</Tip>
       ) : null}

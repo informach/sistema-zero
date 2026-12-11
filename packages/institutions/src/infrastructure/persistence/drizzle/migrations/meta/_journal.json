@@ -281,6 +281,20 @@
       "when": 1796726530475,
       "tag": "0039_m_juncao_recibos_rls",
       "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1796998675992,
+      "tag": "0040_pedagogical_planning",
+      "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1796998677679,
+      "tag": "0041_pedagogical_planning_rls",
+      "breakpoints": true
     }
   ]
 }

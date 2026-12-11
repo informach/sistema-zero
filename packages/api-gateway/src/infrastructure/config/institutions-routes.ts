@@ -981,7 +981,7 @@ export function institutionsGateway(opts: {
         id: 'institutions-space-school-activity-create',
         methods: ['POST'],
         pathPattern: `${espacoBase}/school/activities`,
-        maxBodyBytes: 16 * 1024,
+        maxBodyBytes: 64 * 1024,
         timeoutMs: 20_000,
       },
       {
@@ -1018,6 +1018,19 @@ export function institutionsGateway(opts: {
         methods: ['POST'],
         pathPattern: `${espacoBase}/school/activities/:activityId/students`,
         maxBodyBytes: 8 * 1024,
+      },
+      {
+        ...espaco,
+        id: 'institutions-space-school-activity-planning-read',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/activities/:activityId/pedagogical-plan`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-activity-planning-save',
+        methods: ['PUT'],
+        pathPattern: `${espacoBase}/school/activities/:activityId/pedagogical-plan`,
+        maxBodyBytes: 64 * 1024,
       },
       // O resultado lê as evidências ou as tentativas no members (uma leitura por página).
       {

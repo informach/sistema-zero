@@ -381,6 +381,13 @@ export interface SchoolActivitiesTx {
   /** Grava uma versão nova da instrução e devolve o número dela. */
   addInstruction(activityId: string, body: string, createdBy: string, at: Date): Promise<number>
   /** As versões da instrução, da mais nova para a mais velha. */
+  pedagogicalPlans(
+    activityId: string,
+  ): Promise<import('@sistemazero/core/pedagogical-planning').GuidePlanningRevision[]>
+  addPedagogicalPlan(
+    activityId: string,
+    revision: import('@sistemazero/core/pedagogical-planning').GuidePlanningRevision,
+  ): Promise<void>
   instructions(activityId: string): Promise<ActivityInstructionRecord[]>
   /** Quem recebeu, em ordem de nome (todos, ou uma página). */
   activityStudents(activityId: string, page?: StudentPage): Promise<ActivityStudentRecord[]>
