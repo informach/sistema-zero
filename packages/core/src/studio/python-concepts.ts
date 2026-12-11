@@ -123,7 +123,7 @@ export function prepareStudioPythonConcepts(input: {
           : symbol.kinds.includes('variable')
             ? 'variable'
             : unavailable()
-    const request = { owner, file, binding, name: symbol.name, kind }
+    const request: StudioPythonConceptRole = { owner, file, binding, name: symbol.name, kind }
     const id = key([owner, file, binding])
     roles.set(id, request)
     return id
