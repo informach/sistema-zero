@@ -420,4 +420,8 @@ O painel Cloudflare foi reaberto, mas voltou ao login; solicitada autenticação
 
 F39 GREENb5e405/48685871885/job149648345486:60cenários passaram2,6min em desktop/toque, zero retries; pixels, histórico, importação, cancelamento, reabertura e pacote Phaser foram preservados. Verificador oficial confirmou kernel/ABI/fontes atuais antes dos casos. Workflow temporário retirado após prova. O CI completo1af5ef/48681034778 terminou reprovado exclusivamente por ci-banco/F37 e chromium1/F39, com o agregadorci acompanhando a negativa; não é qualificação da árvore final. Nova rodada consolidada necessária antes da promoção.
 
+### F40 — Início sem a sessão documental exigida pelos resumos dos filhos (em qualificação)
+
+Navegação autenticada real: quatro leituras de uso/limites retornaram409. A meta da sessão existia apenas em layouts internos. Publicação centralizada no layout autenticado, com a régua parental existente e sem leitura remota extra; quatro publicações repetidas retiradas. Reprodução pelo layout/cartão/transporte reais falhou antes e passou depois. A troca de sessão continua recusada409; suporte e sessão sem sid não recebem prova. Sete testes focais externos aprovados, incluindo três casos no subprocesso. CI acumulado, deploy e reconferência autenticada ainda necessários. Recibo: docs/qa/familia-documento-inicio-20261210.md.
+
 O usuário confirmou que entrará na conta de teste. Aba Família foi trazida à frente; não navegar nem atualizar durante a digitação. A resposta não significa que a sessão já está autenticada.
