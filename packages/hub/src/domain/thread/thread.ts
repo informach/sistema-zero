@@ -1,4 +1,5 @@
 import { type InstitutionGrade, WALL_MODERATION_SOURCES } from '@sistemazero/core/institutions'
+import type { OrigemDoPost } from '@sistemazero/core/mural/origem'
 import type { HubSubjectSnapshot } from '../identity/hub-general-context'
 
 /**
@@ -60,6 +61,12 @@ export interface Thread {
   challengeKey: string | null
   /** Metadado do projeto (vitrine do Estúdio) — selo de nível do remix. `null` = post antigo/sem projeto. */
   studioMeta: ThreadStudioMeta | null
+  /**
+   * "De onde veio" dos recursos do projeto (Construtor): `[]` = tudo feito no Estúdio; `null` =
+   * post antigo ou de outra faixa (o antigo guarda a frase no fim do `body`). Opcional no tipo
+   * para os fakes e as leituras que não a trazem.
+   */
+  origem?: OrigemDoPost | null
   /**
    * Última vez que a criança ATUALIZOU o jogo publicado (selo "Atualizado" no card).
    * `null` = nunca atualizado. Não muda `createdAt`, `lastActivityAt` nem a ordem do Mural.

@@ -1,5 +1,6 @@
 'use client'
 
+import { ORIGEM_PREFIXO, textoDaOrigem } from '@sistemazero/core/mural/origem'
 import { AttachmentList } from '@sistemazero/member-shell/components/attachment-list'
 import {
   AttachmentUploader,
@@ -615,6 +616,14 @@ export function ThreadDetail({
           ) : null}
         </p>
         <div className="lesson-prose">{threadBody}</div>
+        {/* O "De onde veio" do Construtor (11/12/2026): dado do post, embaixo da descrição. Post
+            antigo não tem o campo (a frase está dentro da descrição) e fica como sempre foi. */}
+        {isWall && thread.origem ? (
+          <p className="text-muted-foreground text-sm">
+            <span className="font-bold text-foreground">{ORIGEM_PREFIXO}</span>{' '}
+            {textoDaOrigem(thread.origem)}
+          </p>
+        ) : null}
         {/* Card "Jogar": no Mural (vitrine) OU numa conversa do Clube que referencia um
             jogo ("Mostrar meu jogo no Clube") — o hub garante que o playId é visível. */}
         {thread.playId ? (

@@ -1252,9 +1252,12 @@ function LessonStudioBlockView({
         description,
         requestId,
         wall,
+        origem,
       }) {
         const form = new FormData()
         form.set('lessonId', lessonId)
+        // O "De onde veio" do Construtor: dado do post (a lista vazia também vai).
+        if (origem) form.set('origem', JSON.stringify(origem))
         form.set('blockId', blockId)
         // O mural escolhido (lote 17): ausente = o Mural dos Criadores, o pedido de sempre.
         if (wall) form.set('wall', wall)

@@ -20,6 +20,7 @@ import {
   type LearningDeliveryActor,
   LearningDeliveryActorSchema,
 } from '@sistemazero/core/learning-identity'
+import { normalizarOrigem, type OrigemDoPost } from '@sistemazero/core/mural/origem'
 import { StudioPublicProjectMetadataSchema } from '@sistemazero/core/studio/public-metadata'
 import {
   STUDIO_UNRELEASED_EXTENSION_IDS,
@@ -170,6 +171,11 @@ export interface CreateShowcaseFromStudioCommand {
   clientIdempotencyKey: string
   /** Metadado do projeto ({pro, extensions[]}) — selo de nível do remix (cosmético). */
   studioMeta?: ThreadStudioMeta | null
+  /**
+   * "De onde veio" dos recursos do projeto (Construtor). Cosmético, como o `studioMeta`: o
+   * service normaliza e o que não for uma origem válida vira `null` (o post sai sem a linha).
+   */
+  origem?: OrigemDoPost | null
 }
 
 export interface CreateStandaloneShowcaseCommand {
@@ -196,6 +202,11 @@ export interface CreateStandaloneShowcaseCommand {
   challengeKey?: string | null
   /** Metadado do projeto ({pro, extensions[]}) — selo de nível do remix (cosmético). */
   studioMeta?: ThreadStudioMeta | null
+  /**
+   * "De onde veio" dos recursos do projeto (Construtor). Cosmético, como o `studioMeta`: o
+   * service normaliza e o que não for uma origem válida vira `null` (o post sai sem a linha).
+   */
+  origem?: OrigemDoPost | null
   /**
    * Id do projeto no Estúdio livre: com ele, republicar o mesmo projeto ATUALIZA o post.
    * Ausente (cliente antigo) = cada publicação cria um post, como antes.
@@ -372,6 +383,8 @@ export class ShowcaseService {
             description: input.body,
             studioMeta: input.studioMeta ?? null,
             challengeKey: 'challengeKey' in cmd ? (cmd.challengeKey ?? null) : null,
+            // Só quando há origem: a reserva preparada antes desta coluna mantém o mesmo hash.
+            ...(input.origem != null ? { origem: input.origem } : {}),
           }),
         )
         .digest('hex'),
@@ -726,6 +739,7 @@ export class ShowcaseService {
       body: string
       coverImageUrl: string | null
       studioMeta: ThreadStudioMeta | null
+      origem: OrigemDoPost | null
       learningAuthority?: LearningPublicationAuthority
     },
   ) {
@@ -749,6 +763,7 @@ export class ShowcaseService {
       body: input.body,
       coverImageUrl: input.coverImageUrl,
       studioMeta: input.studioMeta,
+      origem: input.origem,
       now: mutationAt,
     })
     if (!result) throw new PostingNotAllowedError('Esta publicação não pode mais ser atualizada')
@@ -1310,6 +1325,7 @@ export class ShowcaseService {
       coverImageUrl,
       playId: cmd.playId,
       studioMeta: sanitizeStudioMeta(cmd.studioMeta),
+      origem: normalizarOrigem(cmd.origem),
       coursePublication: {
         userId: actor.userId,
         accountId: publicationAccountId,
@@ -1337,6 +1353,7 @@ export class ShowcaseService {
         body,
         coverImageUrl: cmd.coverImageUrl,
         studioMeta: candidate.studioMeta ?? null,
+        origem: candidate.origem ?? null,
       })
     const prepare = mode === 'prepare'
     if (prepare) {
@@ -1585,6 +1602,7 @@ export class ShowcaseService {
           : []),
       ],
       studioMeta: sanitizeStudioMeta(cmd.studioMeta),
+      origem: normalizarOrigem(cmd.origem),
       idempotencyKey,
       showcaseSourceKey: cmd.liveWorkspace
         ? this.liveSourceKey(actor, cmd.liveWorkspace.id)
@@ -1607,6 +1625,7 @@ export class ShowcaseService {
         body,
         coverImageUrl,
         studioMeta: candidate.studioMeta ?? null,
+        origem: candidate.origem ?? null,
       })
     }
     const prepare = mode === 'prepare'

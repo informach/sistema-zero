@@ -655,7 +655,7 @@ export const ptBR: Record<string, string> = {
   'share.origin.licensed': 'de outra pessoa, com a licença contada ({count})',
   'share.origin.upload': 'arquivos que enviei ({count})',
   'share.origin.recorded': 'sons que gravei ({count})',
-  'share.origin.note': 'Vai junto com a descrição do post.',
+  'share.origin.note': 'Aparece no post, embaixo da descrição.',
   'share.retry': 'Tentar de novo',
   'share.updateAction': 'Atualizar no Mural',
   'share.update.title': 'Atualizar no Mural dos Criadores',

@@ -2039,6 +2039,11 @@ export interface HubThreadView {
    * sobre o snapshot jogável. Ausente/`null` = post antigo ou sem projeto.
    */
   studioMeta?: import('@sistemazero/core/studio/public-metadata').StudioPublicProjectMetadata | null
+  /**
+   * "De onde veio" dos recursos do projeto (Construtor, 11/12/2026). Ausente = o post não guarda a
+   * origem (antigo, com a frase no fim do `body`, ou de outra faixa); `[]` = tudo feito no Estúdio.
+   */
+  origem?: import('@sistemazero/core/mural/origem').OrigemDoPost
   reactions: HubReaction[]
   attachments: HubAttachmentView[]
   lastActivityAt: string

@@ -120,6 +120,7 @@ const toThread = (r: ThreadRow): Thread => ({
   playsCount: r.playsCount,
   challengeKey: r.challengeKey,
   studioMeta: r.studioMeta ?? null,
+  origem: r.origem ?? null,
   gameUpdatedAt: r.gameUpdatedAt ?? null,
   authorGrade: isInstitutionGrade(r.authorGrade) ? r.authorGrade : null,
   lastActivityAt: r.lastActivityAt,
@@ -345,6 +346,7 @@ export class DrizzleThreadRepository implements ThreadRepository {
         playId: input.playId,
         challengeKey: input.challengeKey ?? null,
         studioMeta: input.studioMeta ?? null,
+        origem: input.origem ?? null,
         showcaseIdempotencyKey: input.idempotencyKey,
         showcaseSourceKey: input.showcaseSourceKey ?? null,
         authorGrade: input.authorGrade ?? null,
@@ -1248,6 +1250,8 @@ export class DrizzleThreadRepository implements ThreadRepository {
           status:
             input.status === 'pending' && current.status === 'visible' ? 'pending' : current.status,
           studioMeta: input.studioMeta,
+          // A publicação de agora traz a origem inteira (a descrição nova não leva mais a frase).
+          origem: input.origem ?? null,
           gameUpdatedAt: input.now,
           version: current.version + 1,
         }
