@@ -203,7 +203,6 @@ export function CreatorGalleryItemMenu({
         <Ellipsis aria-hidden="true" />
       </button>
       {open ? (
-        // biome-ignore lint/a11y/useSemanticElements: grupo de botões, não um <fieldset> de formulário.
         <div
           id={menuId}
           role="group"
