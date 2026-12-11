@@ -242,6 +242,8 @@ export const MEMBERS_MERGE_KEPT_TABLES: readonly MergeKeptTable[] = [
   { table: 'mural_requests', owner: 'profile' },
   // As imagens baixadas ficam com as criações de que falam (em S).
   { table: 'creation_exports', owner: 'profile' },
+  // O desenho da aula fica com o arquivo, que está na pasta de S (`creations/<S>/aula-desenhos/`).
+  { table: 'lesson_learner_drawings', owner: 'profile' },
   { table: 'entitlements', owner: 'user_only' },
   { table: 'journey_executions', owner: 'profile' },
   { table: 'learner_band_snapshots', owner: 'profile' },

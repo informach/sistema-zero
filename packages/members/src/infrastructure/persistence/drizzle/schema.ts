@@ -164,8 +164,13 @@ import type {
   ProjectObjectiveResult,
 } from '@sistemazero/core/learning'
 import {
+  LESSON_LEARNER_DRAWING_HEIGHT,
+  LESSON_LEARNER_DRAWING_KINDS,
+  LESSON_LEARNER_DRAWING_MAX_BYTES,
+  LESSON_LEARNER_DRAWING_WIDTH,
   LESSON_LEARNER_NOTE_KINDS,
   LESSON_LEARNER_NOTE_MAX,
+  type LessonLearnerDrawingKind,
   type LessonLearnerNoteKind,
 } from '@sistemazero/core/learning/lesson-learner-notes'
 import type { LearningSubject } from '@sistemazero/core/learning-identity'
@@ -8465,6 +8470,49 @@ export const lessonLearnerNotes = members.table(
     check(
       'lesson_learner_notes_text_check',
       sql`char_length(${t.text}) between 1 and ${sql.raw(String(LESSON_LEARNER_NOTE_MAX))}`,
+    ),
+  ],
+)
+
+/**
+ * O DESENHO como resposta na aula (11/12/2026, Explorador, prancha P7 "Conte o que você mudou"):
+ * um por perfil, aula e tipo (só `reflexao` por enquanto); desenhar de novo troca a linha, e o BFF
+ * apaga o arquivo anterior. O arquivo é um PNG pequeno refeito pelo BFF no bucket privado das
+ * criações, na pasta do perfil (`creations/<perfil>/aula-desenhos/<aula>/<id>.png`): a exclusão do
+ * perfil e a purga da conta varrem essa pasta com as criações. A linha sai na exclusão e na purga
+ * e fica no perfil da escola na junção (o arquivo está na pasta dele) — `learner-removal-coverage.ts`
+ * e `members-merge-plan.ts`. O responsável vê os recentes no acompanhamento do Família.
+ */
+export const lessonLearnerDrawings = members.table(
+  'lesson_learner_drawings',
+  {
+    id: uuid('id').primaryKey(),
+    profileId: uuid('profile_id').notNull(),
+    lessonId: uuid('lesson_id')
+      .notNull()
+      .references(() => lessons.id, { onDelete: 'cascade' }),
+    kind: text('kind').$type<LessonLearnerDrawingKind>().notNull(),
+    objectKey: text('object_key').notNull(),
+    width: integer('width').notNull(),
+    height: integer('height').notNull(),
+    bytes: integer('bytes').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    unique('lesson_learner_drawings_key_uq').on(t.profileId, t.lessonId, t.kind),
+    index('lesson_learner_drawings_recent_idx').on(t.profileId, t.updatedAt),
+    check(
+      'lesson_learner_drawings_kind_check',
+      sql`${t.kind} in (${sqlList(LESSON_LEARNER_DRAWING_KINDS)})`,
+    ),
+    check(
+      'lesson_learner_drawings_object_check',
+      sql`${t.objectKey} like ('creations/' || ${t.profileId}::text || '/aula-desenhos/' || ${t.lessonId}::text || '/%.png') and char_length(${t.objectKey}) <= 300`,
+    ),
+    check(
+      'lesson_learner_drawings_size_check',
+      sql`${t.width} between 1 and ${sql.raw(String(LESSON_LEARNER_DRAWING_WIDTH))} and ${t.height} between 1 and ${sql.raw(String(LESSON_LEARNER_DRAWING_HEIGHT))} and ${t.bytes} between 1 and ${sql.raw(String(LESSON_LEARNER_DRAWING_MAX_BYTES))}`,
     ),
   ],
 )
