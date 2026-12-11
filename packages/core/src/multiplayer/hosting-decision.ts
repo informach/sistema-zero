@@ -40,16 +40,27 @@ export const HostingAuthorSchema = z.strictObject({
 })
 export type HostingAuthor = z.infer<typeof HostingAuthorSchema>
 
-export const HostingDecisionRequestSchema = z.strictObject({
-  purpose: z.literal('host'),
-  author: HostingAuthorSchema,
-  language: z.enum(['javascript', 'python']),
+export const HostingDecisionRequestSchema = z.discriminatedUnion('purpose', [
+  z.strictObject({
+    purpose: z.literal('host'),
+    author: HostingAuthorSchema,
+    language: z.enum(['javascript', 'python']),
+    /**
+     * Quem abre a sala, como a borda o identificou. `null` na reconferência do prazo (a sala já
+     * aberta pergunta de novo pelo autor, sem sessão viva): nunca vale como prévia da equipe.
+     */
+    edge: HostingEdgeIdentitySchema.nullable(),
+  }),
   /**
-   * Quem abre a sala, como a borda o identificou. `null` na reconferência do prazo (a sala já
-   * aberta pergunta de novo pelo autor, sem sessão viva): nunca vale como prévia da equipe.
+   * Etapa 5.2: ocupar lugar na sala de OUTRA pessoa. Não pede licença (participar não é comprar):
+   * só identidade pronta e, na criança, a chave dos pais e o limite do dia. O convite é da sala.
    */
-  edge: HostingEdgeIdentitySchema.nullable(),
-})
+  z.strictObject({
+    purpose: z.literal('participate'),
+    participant: HostingAuthorSchema,
+    edge: HostingEdgeIdentitySchema.nullable(),
+  }),
+])
 export type HostingDecisionRequest = z.infer<typeof HostingDecisionRequestSchema>
 
 /** Versão da regra "o direito do editor" gravada em cada sala (a da construção é 1). */
@@ -63,6 +74,10 @@ export const HOSTING_DENIAL_REASONS = [
   'editor_rights',
   /** Sessão que não pode abrir sala: suporte, computador, perfil de outra pessoa. */
   'session',
+  /** A chave dos pais (participar ou hospedar) está desligada para esta criança. */
+  'guardian',
+  /** A criança chegou ao limite de tempo do dia definido pelos pais. */
+  'daily_limit',
   /** Contexto da Escola: desligado até o aceite escolar próprio. */
   'school',
 ] as const

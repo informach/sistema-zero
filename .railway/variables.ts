@@ -703,6 +703,9 @@ const extra: Record<string, Record<string, string[]>> = {
       'STUDIO_EXAMPLES_ORIGIN',
       // Proposta Família (07/12/2026): criadas só no staging; produção quando a direção pedir.
       'KIDS_COMMUNITY_URL',
+      // Multiplayer, Etapa 5.2 (11/12/2026): `on` mostra as chaves de jogar online na aba Limites.
+      // Só quando o Multiplayer abrir para as famílias (depois dos convites da 5.3).
+      'MULTIPLAYER_FAMILY_CONTROLS',
     ],
     funnel: [],
     // Cenários e regiões: controles independentes preservados nos dois ambientes (LG06).

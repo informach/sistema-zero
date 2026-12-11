@@ -3,9 +3,11 @@ import {
   HOSTING_DECISIONS_PATH,
   HOSTING_DECISIONS_TOKEN_HEADER,
 } from '@sistemazero/core/multiplayer/hosting-decision'
+import { DEFAULT_PARENT_CONTROLS } from '@sistemazero/core/parent-controls'
 import { Elysia } from 'elysia'
 import type { FreeStudioActor } from '../../src/application/studio/free-studio-access.service'
 import {
+  CHILD_RECHECK_INTERVAL_MS,
   HOSTING_RECHECK_INTERVAL_MS,
   MultiplayerHostingService,
 } from '../../src/application/studio/multiplayer-hosting.service'
@@ -30,12 +32,39 @@ const studentEdge = {
 
 const NOW = new Date('2027-01-10T00:00:00.000Z')
 
+/** As chaves dos pais e o limite do dia da criança (por padrão: as duas chaves ligadas). */
+const family = {
+  controls: { ...DEFAULT_PARENT_CONTROLS, multiplayerHost: true, multiplayerParticipate: true },
+  blocked: false,
+  reads: 0,
+}
+
 function setup(outcome: { coverageEnd: Date | null } | Error = { coverageEnd: null }): {
   service: MultiplayerHostingService
   calls: { actor: FreeStudioActor; language: string }[]
 } {
+  family.controls = {
+    ...DEFAULT_PARENT_CONTROLS,
+    multiplayerHost: true,
+    multiplayerParticipate: true,
+  }
+  family.blocked = false
+  family.reads = 0
   const calls: { actor: FreeStudioActor; language: string }[] = []
   const service = new MultiplayerHostingService({
+    parentControls: {
+      async forChild(profileId) {
+        expect(profileId).toBe(PROFILE)
+        family.reads++
+        return family.controls
+      },
+    },
+    usage: {
+      async today(actor) {
+        expect(actor).toEqual({ userId: PROFILE, accountId: ACCOUNT, counted: true })
+        return { blocked: family.blocked }
+      },
+    },
     freeStudio: {
       async executeWithWindow(actor, purpose, language) {
         expect(purpose).toBe('creation')
@@ -119,7 +148,7 @@ describe('quem pode hospedar, pela regra do editor', () => {
     expect(await service.decide(ask({ language: 'python' }))).toEqual({
       allowed: true,
       accessEnd: end.toISOString(),
-      recheckAt: new Date(NOW.getTime() + HOSTING_RECHECK_INTERVAL_MS).toISOString(),
+      recheckAt: new Date(NOW.getTime() + CHILD_RECHECK_INTERVAL_MS).toISOString(),
       policyVersion: 2,
       rightsEpoch: 0,
     })
@@ -143,7 +172,7 @@ describe('quem pode hospedar, pela regra do editor', () => {
     expect(await service.decide(ask({ edge: null }))).toEqual({
       allowed: true,
       accessEnd: null,
-      recheckAt: new Date(NOW.getTime() + HOSTING_RECHECK_INTERVAL_MS).toISOString(),
+      recheckAt: new Date(NOW.getTime() + CHILD_RECHECK_INTERVAL_MS).toISOString(),
       policyVersion: 2,
       rightsEpoch: 0,
     })
@@ -173,6 +202,87 @@ describe('quem pode hospedar, pela regra do editor', () => {
   test('falha que não é recusa (leitura indisponível) sobe: nunca vira liberado', async () => {
     const { service } = setup(new Error('banco fora'))
     await expect(service.decide(ask())).rejects.toThrow('banco fora')
+  })
+})
+
+describe('chaves dos pais e limite do dia (5.2)', () => {
+  test('a criança só hospeda com a chave "hospedar" ligada e antes do limite do dia', async () => {
+    const { service } = setup()
+    family.controls = { ...family.controls, multiplayerHost: false }
+    expect(await service.decide(ask())).toEqual({ allowed: false, reason: 'guardian' })
+    // Sem linha guardada vale o padrão: o Multiplayer começa desligado.
+    family.controls = DEFAULT_PARENT_CONTROLS
+    expect(await service.decide(ask())).toEqual({ allowed: false, reason: 'guardian' })
+    family.controls = { ...DEFAULT_PARENT_CONTROLS, multiplayerHost: true }
+    family.blocked = true
+    expect(await service.decide(ask())).toEqual({ allowed: false, reason: 'daily_limit' })
+    // A chave "participar" não abre sala.
+    family.controls = { ...DEFAULT_PARENT_CONTROLS, multiplayerParticipate: true }
+    family.blocked = false
+    expect(await service.decide(ask())).toEqual({ allowed: false, reason: 'guardian' })
+  })
+
+  test('participar não pede licença: só identidade, a chave "participar" e o limite', async () => {
+    const { service, calls } = setup(new AccessDeniedError('Sem Estúdio.'))
+    const participate = (edge: unknown = studentEdge) => ({
+      purpose: 'participate',
+      participant: kidsAuthor,
+      edge,
+    })
+    expect(await service.decide(participate())).toEqual({
+      allowed: true,
+      accessEnd: null,
+      recheckAt: new Date(NOW.getTime() + CHILD_RECHECK_INTERVAL_MS).toISOString(),
+      policyVersion: 2,
+      rightsEpoch: 0,
+    })
+    expect(calls).toEqual([])
+    family.controls = { ...family.controls, multiplayerParticipate: false }
+    expect(await service.decide(participate())).toEqual({ allowed: false, reason: 'guardian' })
+    family.controls = { ...family.controls, multiplayerParticipate: true }
+    family.blocked = true
+    expect(await service.decide(participate(null))).toEqual({
+      allowed: false,
+      reason: 'daily_limit',
+    })
+    // Perfil de outra pessoa não participa por ela.
+    expect(await service.decide(participate({ ...studentEdge, 'x-auth-user-id': OTHER }))).toEqual({
+      allowed: false,
+      reason: 'session',
+    })
+  })
+
+  test('o adulto participa sem chave dos pais e sem reconferência', async () => {
+    const { service } = setup()
+    const adultEdge = {
+      'x-auth-user-id': ACCOUNT,
+      'x-auth-user-role': 'customer',
+      'x-auth-user-status': 'active',
+    }
+    expect(
+      await service.decide({
+        purpose: 'participate',
+        participant: { accountId: ACCOUNT, profileId: ACCOUNT, audience: 'adult' },
+        edge: adultEdge,
+      }),
+    ).toEqual({ allowed: true, accessEnd: null, recheckAt: null, policyVersion: 2, rightsEpoch: 0 })
+    expect(family.reads).toBe(0)
+  })
+
+  test('o adulto anfitrião reconfere no teto de 1 h, sem chave dos pais', async () => {
+    const { service } = setup({ coverageEnd: null })
+    expect(
+      await service.decide(
+        ask({
+          author: { accountId: ACCOUNT, profileId: ACCOUNT, audience: 'adult' },
+          edge: null,
+        }),
+      ),
+    ).toMatchObject({
+      allowed: true,
+      recheckAt: new Date(NOW.getTime() + HOSTING_RECHECK_INTERVAL_MS).toISOString(),
+    })
+    expect(family.reads).toBe(0)
   })
 })
 

@@ -25,13 +25,23 @@ test('o pedido leva o autor, a linguagem e só os x-auth-* conhecidos', () => {
     HostingDecisionRequestSchema.safeParse({ ...ok, edge: { 'x-auth-user-role': 'admin' } })
       .success,
   ).toBe(false)
-  expect(HostingDecisionRequestSchema.safeParse({ ...ok, purpose: 'participate' }).success).toBe(
-    false,
-  )
+  expect(HostingDecisionRequestSchema.safeParse({ ...ok, purpose: 'spectate' }).success).toBe(false)
   expect(HostingDecisionRequestSchema.safeParse({ ...ok, extra: true }).success).toBe(false)
   expect(
     HostingDecisionRequestSchema.safeParse({ ...ok, author: { ...author, audience: 'school' } })
       .success,
+  ).toBe(false)
+})
+
+test('participar leva o participante, sem linguagem nem autor', () => {
+  const ok = { purpose: 'participate', participant: author, edge }
+  expect(HostingDecisionRequestSchema.safeParse(ok).success).toBe(true)
+  expect(HostingDecisionRequestSchema.safeParse({ ...ok, edge: null }).success).toBe(true)
+  expect(HostingDecisionRequestSchema.safeParse({ ...ok, language: 'javascript' }).success).toBe(
+    false,
+  )
+  expect(
+    HostingDecisionRequestSchema.safeParse({ purpose: 'participate', author, edge }).success,
   ).toBe(false)
 })
 

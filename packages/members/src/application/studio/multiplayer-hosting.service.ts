@@ -1,34 +1,47 @@
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
 import {
   EDITOR_RIGHTS_HOSTING_POLICY_VERSION,
-  type HostingDecisionRequest,
+  type HostingAuthor,
   HostingDecisionRequestSchema,
   type HostingDecisionResponse,
+  type HostingEdgeIdentity,
 } from '@sistemazero/core/multiplayer/hosting-decision'
+import type { ParentControls } from '@sistemazero/core/parent-controls'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import type { FreeStudioAccessService, FreeStudioActor } from './free-studio-access.service'
 
 type Edge = Record<string, string | undefined>
+type Denial = Extract<HostingDecisionResponse, { allowed: false }>['reason']
 
 /** Teto entre reconferências de uma sala aberta (revogação, reembolso). */
 export const HOSTING_RECHECK_INTERVAL_MS = 60 * 60_000
+/**
+ * Teto na criança (Etapa 5.2): desligar uma chave dos pais ou chegar ao limite do dia vale em no
+ * máximo este tempo. A 5.5 torna o efeito imediato, com o aviso do Members ao Multiplayer.
+ */
+export const CHILD_RECHECK_INTERVAL_MS = 5 * 60_000
 
-const deny = (reason: 'editor_rights' | 'session' | 'school'): HostingDecisionResponse => ({
-  allowed: false,
-  reason,
-})
+const deny = (reason: Denial): HostingDecisionResponse => ({ allowed: false, reason })
 
 /**
- * Etapa 5.1 do Multiplayer: o autor hospeda o próprio jogo enquanto a regra do EDITOR o deixa
- * criar no Estúdio Completo (produto, faixa e curso da linguagem). É a mesma decisão do
- * `FreeStudioAccessService`, para que nenhuma matrícula antiga mude e o Multiplayer não vire compra
- * à parte. O prazo devolvido é o próximo instante em que a posse pode mudar; a sala reconfere nele.
+ * Multiplayer (Etapas 5.1 e 5.2). Hospedar: o autor abre a sala do próprio jogo enquanto a regra do
+ * EDITOR o deixa criar no Estúdio Completo (produto, faixa e curso da linguagem), sem mudar
+ * matrícula antiga nem virar compra à parte. Participar: ocupar lugar na sala de outra pessoa não
+ * pede licença. Na criança, as duas pedem a chave dos pais correspondente e o limite do dia.
  * Escola, computador e suporte ficam de fora até as etapas próprias.
  */
 export class MultiplayerHostingService {
   constructor(
     private readonly deps: {
       freeStudio: Pick<FreeStudioAccessService, 'executeWithWindow'>
+      /** As chaves dos pais da criança (sem linha guardada: o padrão, com o Multiplayer desligado). */
+      parentControls: { forChild(profileId: string): Promise<ParentControls> }
+      /** O limite do dia já chegou (o mesmo tempo contado na área da criança). */
+      usage: {
+        today(actor: { userId: string; accountId: string; counted: boolean }): Promise<{
+          blocked: boolean
+        }>
+      }
       clock: () => Date
       /**
        * Prova da sessão: `resolveStudioFreeActor` da borda HTTP (a mesma do editor), injetada para
@@ -40,44 +53,72 @@ export class MultiplayerHostingService {
 
   async decide(raw: unknown): Promise<HostingDecisionResponse> {
     const request = HostingDecisionRequestSchema.parse(raw)
-    const actor = this.actorOf(request)
+    const subject = request.purpose === 'host' ? request.author : request.participant
+    const actor = this.actorOf(subject, request.edge)
     if ('allowed' in actor) return actor
-    let coverageEnd: Date | null
-    try {
-      ;({ coverageEnd } = await this.deps.freeStudio.executeWithWindow(
-        actor,
-        'creation',
-        request.language,
-      ))
-    } catch (error) {
-      if (error instanceof AccessDeniedError) return deny('editor_rights')
-      throw error
+    let accessEnd: Date | null = null
+    if (request.purpose === 'host') {
+      try {
+        ;({ coverageEnd: accessEnd } = await this.deps.freeStudio.executeWithWindow(
+          actor,
+          'creation',
+          request.language,
+        ))
+      } catch (error) {
+        if (error instanceof AccessDeniedError) return deny('editor_rights')
+        throw error
+      }
     }
-    const now = this.deps.clock()
+    const now = this.deps.clock().getTime()
+    // A criança fala pela própria sessão de estudante; a prévia da equipe não tem chave dos pais.
+    const child = subject.audience === 'kids' && !actor.privileged
+    if (child) {
+      const [controls, usage] = await Promise.all([
+        this.deps.parentControls.forChild(subject.profileId),
+        this.deps.usage.today({
+          userId: subject.profileId,
+          accountId: subject.accountId,
+          counted: true,
+        }),
+      ])
+      const key =
+        request.purpose === 'host' ? controls.multiplayerHost : controls.multiplayerParticipate
+      if (key !== true) return deny('guardian')
+      if (usage.blocked) return deny('daily_limit')
+    }
+    const recheckAt = actor.privileged
+      ? // A prévia da equipe não é reconhecida sem sessão: não reconfere.
+        null
+      : child
+        ? now + CHILD_RECHECK_INTERVAL_MS
+        : request.purpose === 'host'
+          ? // Revogação e reembolso tiram a fonte antes do fim: a sala reconfere no teto.
+            now + HOSTING_RECHECK_INTERVAL_MS
+          : // O adulto participante não tem chave nem fonte a perder até a 5.5.
+            null
     return {
       allowed: true,
-      accessEnd: coverageEnd?.toISOString() ?? null,
-      // A prévia da equipe não é reconhecida sem sessão: não reconfere. As outras salas
-      // reconferem no teto, para revogação e reembolso (que tiram a fonte antes do fim) valerem.
-      recheckAt: actor.privileged
-        ? null
-        : new Date(now.getTime() + HOSTING_RECHECK_INTERVAL_MS).toISOString(),
+      accessEnd: accessEnd?.toISOString() ?? null,
+      recheckAt: recheckAt === null ? null : new Date(recheckAt).toISOString(),
       policyVersion: EDITOR_RIGHTS_HOSTING_POLICY_VERSION,
       rightsEpoch: 0,
     }
   }
 
-  /** O ator do editor; só o próprio autor, na própria sessão, abre a sala do projeto salvo. */
-  private actorOf(request: HostingDecisionRequest): FreeStudioActor | HostingDecisionResponse {
-    const { author, edge } = request
-    // No adulto, o perfil autor é a própria conta (a origem guarda os dois iguais).
-    if (author.audience === 'adult' && author.profileId !== author.accountId) return deny('session')
+  /** O ator do editor; só a própria pessoa, na própria sessão, pede por si. */
+  private actorOf(
+    subject: HostingAuthor,
+    edge: HostingEdgeIdentity | null,
+  ): FreeStudioActor | HostingDecisionResponse {
+    // No adulto, o perfil é a própria conta (a origem guarda os dois iguais).
+    if (subject.audience === 'adult' && subject.profileId !== subject.accountId)
+      return deny('session')
     if (!edge)
-      // Reconferência do prazo de uma sala aberta: pelo autor, sem prévia da equipe.
+      // Reconferência de uma sala aberta: pela pessoa, sem prévia da equipe.
       return {
-        audience: author.audience,
-        userId: author.profileId,
-        accountId: author.accountId,
+        audience: subject.audience,
+        userId: subject.profileId,
+        accountId: subject.accountId,
         privileged: false,
         readOnly: false,
       }
@@ -92,15 +133,15 @@ export class MultiplayerHostingService {
       return deny('session')
     let actor: FreeStudioActor
     try {
-      actor = this.deps.resolveEdgeActor(edge, author.audience)
+      actor = this.deps.resolveEdgeActor(edge, subject.audience)
     } catch (error) {
       if (error instanceof ForbiddenError || error instanceof UnauthorizedError)
         return deny('session')
       throw error
     }
     if (
-      actor.userId.toLowerCase() !== author.profileId.toLowerCase() ||
-      actor.accountId.toLowerCase() !== author.accountId.toLowerCase()
+      actor.userId.toLowerCase() !== subject.profileId.toLowerCase() ||
+      actor.accountId.toLowerCase() !== subject.accountId.toLowerCase()
     )
       return deny('session')
     return actor

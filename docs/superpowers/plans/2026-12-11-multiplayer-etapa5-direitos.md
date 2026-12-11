@@ -152,6 +152,8 @@ Nada no Core é importado pelo índice `@sistemazero/core/multiplayer` no editor
   - saída de responsável;
   - limite diário durante a partida.
 
+**Feito no 5.2 (11/12):** as chaves no Core e no Members (migration 0319), a decisão `participate` e as chaves na decisão `host` (criança: chave e limite do dia, reconferência em 5 min), a seção na Família atrás de `MULTIPLAYER_FAMILY_CONTROLS` (desligada até a 5.3, porque o texto promete convite). **Vai para a 5.3:** a conferência `participate` em cada lugar e a reconferência por lugar no Multiplayer. Hoje só a equipe e o anfitrião ocupam lugar; criança de fora só entra pelo convite.
+
 ### 5.3 · Convites e moderação (MP-19)
 
 - **Convite:**
