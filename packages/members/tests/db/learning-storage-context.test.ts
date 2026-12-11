@@ -4351,6 +4351,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
           }),
         )
         expect(samples.every((sample) => sample.ownershipQueries <= 1)).toBe(true)
+        expect(samples.every((sample) => (sample.groups.read_upsert ?? 0) <= 1)).toBe(true)
       }
     },
     60_000,
