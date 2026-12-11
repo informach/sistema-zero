@@ -33,6 +33,18 @@ function docker(args, timeout = 120000) {
   return result.stdout.trim()
 }
 
+function fixtureEvents(logs) {
+  return logs.split('\n').flatMap((line) => {
+    const start = line.indexOf('{"event":')
+    if (start < 0) return []
+    try {
+      return [JSON.parse(line.slice(start))]
+    } catch {
+      return []
+    }
+  })
+}
+
 async function inspectLaunch(service, image, mode) {
   const name = `sz-signal-${nonce}-${service}-${mode}`
   containers.push(name)
@@ -54,30 +66,13 @@ async function inspectLaunch(service, image, mode) {
   const deadline = performance.now() + 5000
   while (!started && performance.now() < deadline) {
     const logs = docker(['logs', name])
-    started = logs
-      .split('\n')
-      .flatMap((line) => {
-        try {
-          return [JSON.parse(line)]
-        } catch {
-          return []
-        }
-      })
-      .find((row) => row.event === 'started')
+    started = fixtureEvents(logs).find((row) => row.event === 'started')
     if (!started) await delay(100)
   }
-  assert.ok(started, `Fixture ${service}/${mode} did not start`)
+  assert.ok(started, `Fixture ${service}/${mode} did not start: ${docker(['logs', name])}`)
   const stopped = performance.now()
   docker(['stop', '--time', '3', name], 10000)
-  const events = docker(['logs', name])
-    .split('\n')
-    .flatMap((line) => {
-      try {
-        return [JSON.parse(line)]
-      } catch {
-        return []
-      }
-    })
+  const events = fixtureEvents(docker(['logs', name]))
   return {
     service,
     mode,
