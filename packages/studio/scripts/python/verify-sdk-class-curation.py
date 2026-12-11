@@ -15,7 +15,7 @@ SOURCE = text.split('= `', 1)[1].rsplit('`', 1)[0]
 
 
 class SdkClassIdentity(unittest.TestCase):
-    def capture(self, source, mutation=None):
+    def capture(self, source, mutation=None, full=False):
         module = 'sdk_class_' + uuid.uuid4().hex
         mutator = module + '_mutator'
         previous_finders = list(sys.meta_path)
@@ -32,7 +32,7 @@ class SdkClassIdentity(unittest.TestCase):
                 header = namespace['_sz_sdk_begin'](roots)
                 data = json.loads(''.join(namespace['_sz_sdk_page'](header['token'], index) for index in range(header['pages'])))
                 self.assertEqual(sys.meta_path, previous_finders)
-                return {row['member']: row for row in data['classes']['items'] if row['module'] == module}
+                return data['classes']['items'] if full else {row['member']: row for row in data['classes']['items'] if row['module'] == module}
             finally:
                 sys.meta_path[:] = previous_finders
                 sys.path.remove(directory)
@@ -62,6 +62,10 @@ class Turtle:
     fd.__name__ = 'forward'
 ''')
         self.assertEqual(classes['Turtle']['methods'], [{'name': 'fd', 'canonical': 'fd'}, {'name': 'forward', 'canonical': 'forward'}])
+
+    def test_requested_reexports_keep_the_owner_without_unrelated_dependency_classes(self):
+        classes = self.capture('from collections import UserList\n', full=True)
+        self.assertEqual([(row['module'], row['member']) for row in classes], [('collections', 'UserList')])
 
     def test_descriptors_shadow_inherited_methods_without_execution(self):
         classes = self.capture('''

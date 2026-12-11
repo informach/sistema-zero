@@ -3442,6 +3442,9 @@ alterados não concedem evidência. Propriedades e descritores opacos bloqueiam 
 método herdado correspondente. Não instanciar Turtle nem outro objeto para curar
 o SDK. Contratos anteriores sem esse inventário continuam com métodos desconhecidos.
 O inventário não é comportamento, execução, autorização ou aprovação do aluno.
+Enviar somente classes expostas pelos módulos solicitados ou globals injetados;
+reexports conservam o dono canônico. As classes de dependências sem demanda não
+devem aumentar o transporte/paginação de cada verificação.
 
 Provas deste incremento: aliases reais/herança, homônimos distintos, descritores
 com erro caso executados, metaclass/lookup próprios, mutação de classe/base/MRO,

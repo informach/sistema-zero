@@ -378,6 +378,15 @@ def _sz_sdk_collect(roots):
                 origin = value_origin(value)
                 if origin is not None and origin != (module['name'], row['name']):
                     row['origin'] = {'module': origin[0], 'member': origin[1]}
+    # Curate classes exposed by the requested API or injected entry globals.
+    # Alias providers may be transitive, but unrelated dependency classes do
+    # not need hundreds of extra report pages on every objective check.
+    class_wanted = {id(value) for value in initial_entries.values() if type(value) is type}
+    for name in requested:
+        captured = tables[by_name[name]]
+        if captured is not None:
+            class_wanted.update(id(value) for key, value in captured[0].items()
+                                if _sz_sdk_name(key) and not key.startswith('__') and type(value) is type)
     classes = []
     for module in modules:
         captured = tables[by_name[module['name']]]
@@ -385,7 +394,7 @@ def _sz_sdk_collect(roots):
             if row['module'] is not None or 'origin' in row or row['name'].startswith('__'):
                 continue
             value = captured[0][row['name']]
-            if type(value) is not type:
+            if type(value) is not type or id(value) not in class_wanted:
                 continue
             methods = _sz_sdk_methods(value)
             if methods is not None:
