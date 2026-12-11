@@ -1,5 +1,5 @@
 {
-  "id": "72341fb9-db1d-4a78-bbb5-ecfd1af8c439",
+  "id": "c707ebe0-968f-43c9-8559-2d6a113d6703",
   "prevId": "0f1c229b-e8a9-4176-a118-e8284a2c79fa",
   "version": "7",
   "dialect": "postgresql",
@@ -4674,72 +4674,6 @@
           "value": "jsonb_typeof(\"members\".\"age_band_tool_policy\".\"capabilities\") = 'array' and \"members\".\"age_band_tool_policy\".\"capabilities\" <@ to_jsonb(array['studio', 'pinta', 'pinta-complete', 'molda', 'molda-intermediate', 'molda-professional', 'pensa', 'ai', 'bridge', 'pro']::text[])"
         }
       },
-      "isRLSEnabled": false
-    },
-    "members.age_band_tool_policy_history": {
-      "name": "age_band_tool_policy_history",
-      "schema": "members",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true,
-          "default": "gen_random_uuid()"
-        },
-        "band": {
-          "name": "band",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "capabilities": {
-          "name": "capabilities",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "updated_by": {
-          "name": "updated_by",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "updated_at": {
-          "name": "updated_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {
-        "age_band_tool_policy_history_band_at_idx": {
-          "name": "age_band_tool_policy_history_band_at_idx",
-          "columns": [
-            {
-              "expression": "band",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "updated_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {},
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
       "isRLSEnabled": false
     },
     "members.ai_usage_daily": {
@@ -14321,12 +14255,6 @@
           "primaryKey": false,
           "notNull": false
         },
-        "pending_pedagogical_content": {
-          "name": "pending_pedagogical_content",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
-        },
         "backfill_ticket": {
           "name": "backfill_ticket",
           "type": "jsonb",
@@ -20043,12 +19971,6 @@
           "primaryKey": false,
           "notNull": false
         },
-        "pending_pedagogical_content": {
-          "name": "pending_pedagogical_content",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
-        },
         "backfill_ticket": {
           "name": "backfill_ticket",
           "type": "jsonb",
@@ -23402,6 +23324,139 @@
         "lesson_evidence_subject_kind_check": {
           "name": "lesson_evidence_subject_kind_check",
           "value": "\"members\".\"lesson_evidence\".\"subject_kind\" in ('learner_profile', 'adult_account')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "members.lesson_learner_drawings": {
+      "name": "lesson_learner_drawings",
+      "schema": "members",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "profile_id": {
+          "name": "profile_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "lesson_id": {
+          "name": "lesson_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kind": {
+          "name": "kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "object_key": {
+          "name": "object_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "width": {
+          "name": "width",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "height": {
+          "name": "height",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "bytes": {
+          "name": "bytes",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "lesson_learner_drawings_recent_idx": {
+          "name": "lesson_learner_drawings_recent_idx",
+          "columns": [
+            {
+              "expression": "profile_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "updated_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "lesson_learner_drawings_lesson_id_lessons_id_fk": {
+          "name": "lesson_learner_drawings_lesson_id_lessons_id_fk",
+          "tableFrom": "lesson_learner_drawings",
+          "tableTo": "lessons",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "lesson_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "lesson_learner_drawings_key_uq": {
+          "name": "lesson_learner_drawings_key_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "profile_id",
+            "lesson_id",
+            "kind"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "lesson_learner_drawings_kind_check": {
+          "name": "lesson_learner_drawings_kind_check",
+          "value": "\"members\".\"lesson_learner_drawings\".\"kind\" in ('reflexao')"
+        },
+        "lesson_learner_drawings_object_check": {
+          "name": "lesson_learner_drawings_object_check",
+          "value": "\"members\".\"lesson_learner_drawings\".\"object_key\" like ('creations/' || \"members\".\"lesson_learner_drawings\".\"profile_id\"::text || '/aula-desenhos/' || \"members\".\"lesson_learner_drawings\".\"lesson_id\"::text || '/%.png') and char_length(\"members\".\"lesson_learner_drawings\".\"object_key\") <= 300"
+        },
+        "lesson_learner_drawings_size_check": {
+          "name": "lesson_learner_drawings_size_check",
+          "value": "\"members\".\"lesson_learner_drawings\".\"width\" between 1 and 640 and \"members\".\"lesson_learner_drawings\".\"height\" between 1 and 400 and \"members\".\"lesson_learner_drawings\".\"bytes\" between 1 and 262144"
         }
       },
       "isRLSEnabled": false
@@ -28021,347 +28076,6 @@
         "participation_evidence_statement_check": {
           "name": "participation_evidence_statement_check",
           "value": "\"members\".\"participation_evidence\".\"statement\" is null or char_length(\"members\".\"participation_evidence\".\"statement\") <= 2000"
-        }
-      },
-      "isRLSEnabled": false
-    },
-    "members.pedagogical_creation_events": {
-      "name": "pedagogical_creation_events",
-      "schema": "members",
-      "columns": {
-        "event_key": {
-          "name": "event_key",
-          "type": "varchar(64)",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "subject_kind": {
-          "name": "subject_kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "subject_id": {
-          "name": "subject_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "subject_generation": {
-          "name": "subject_generation",
-          "type": "timestamp(6) with time zone",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "creator_account_snapshot_id": {
-          "name": "creator_account_snapshot_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "tool": {
-          "name": "tool",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "item_id": {
-          "name": "item_id",
-          "type": "varchar(64)",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "revision": {
-          "name": "revision",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "occurred_at": {
-          "name": "occurred_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "recorded_at": {
-          "name": "recorded_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        },
-        "source": {
-          "name": "source",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "session_key": {
-          "name": "session_key",
-          "type": "varchar(64)",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "effective_band": {
-          "name": "effective_band",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "chronological_band": {
-          "name": "chronological_band",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "band_snapshot_at": {
-          "name": "band_snapshot_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "guide_edition": {
-          "name": "guide_edition",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "presentation_version": {
-          "name": "presentation_version",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "document_version": {
-          "name": "document_version",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "policy_revision": {
-          "name": "policy_revision",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "document_sha256": {
-          "name": "document_sha256",
-          "type": "varchar(64)",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "extension_versions": {
-          "name": "extension_versions",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "semantic_sha256": {
-          "name": "semantic_sha256",
-          "type": "varchar(64)",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "has_content": {
-          "name": "has_content",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "content_changed": {
-          "name": "content_changed",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "first_project_save": {
-          "name": "first_project_save",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "server_revision": {
-          "name": "server_revision",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "criteria_version": {
-          "name": "criteria_version",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {
-        "pedagogical_creation_events_subject_idx": {
-          "name": "pedagogical_creation_events_subject_idx",
-          "columns": [
-            {
-              "expression": "subject_kind",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "subject_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "subject_generation",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "tool",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "item_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "pedagogical_creation_events_period_idx": {
-          "name": "pedagogical_creation_events_period_idx",
-          "columns": [
-            {
-              "expression": "occurred_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "tool",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "effective_band",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {},
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "pedagogical_creation_events_revision_check": {
-          "name": "pedagogical_creation_events_revision_check",
-          "value": "\"members\".\"pedagogical_creation_events\".\"revision\" >= 1 and \"members\".\"pedagogical_creation_events\".\"document_version\" >= 1 and \"members\".\"pedagogical_creation_events\".\"criteria_version\" >= 1"
-        },
-        "pedagogical_creation_events_subject_check": {
-          "name": "pedagogical_creation_events_subject_check",
-          "value": "\"members\".\"pedagogical_creation_events\".\"subject_kind\" in ('adult_account','learner_profile')"
-        },
-        "pedagogical_creation_events_bands_check": {
-          "name": "pedagogical_creation_events_bands_check",
-          "value": "(\"members\".\"pedagogical_creation_events\".\"effective_band\" is null or \"members\".\"pedagogical_creation_events\".\"effective_band\" in ('faisca', 'explorador', 'construtor', 'inventor', 'arquiteto', 'visionario', 'realizador')) and (\"members\".\"pedagogical_creation_events\".\"chronological_band\" is null or \"members\".\"pedagogical_creation_events\".\"chronological_band\" in ('faisca', 'explorador', 'construtor', 'inventor', 'arquiteto', 'visionario', 'realizador'))"
-        },
-        "pedagogical_creation_events_tool_check": {
-          "name": "pedagogical_creation_events_tool_check",
-          "value": "\"members\".\"pedagogical_creation_events\".\"tool\" in ('pensa','molda','studio','pinta')"
-        }
-      },
-      "isRLSEnabled": false
-    },
-    "members.pedagogical_observations": {
-      "name": "pedagogical_observations",
-      "schema": "members",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "revision": {
-          "name": "revision",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "conversation_id": {
-          "name": "conversation_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "record": {
-          "name": "record",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {
-        "pedagogical_observations_conversation_idx": {
-          "name": "pedagogical_observations_conversation_idx",
-          "columns": [
-            {
-              "expression": "conversation_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {
-        "pedagogical_observations_conversation_id_learning_conversations_id_fk": {
-          "name": "pedagogical_observations_conversation_id_learning_conversations_id_fk",
-          "tableFrom": "pedagogical_observations",
-          "tableTo": "learning_conversations",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "conversation_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {
-        "pedagogical_observations_id_revision_pk": {
-          "name": "pedagogical_observations_id_revision_pk",
-          "columns": [
-            "id",
-            "revision"
-          ]
-        }
-      },
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "pedagogical_observations_revision_check": {
-          "name": "pedagogical_observations_revision_check",
-          "value": "\"members\".\"pedagogical_observations\".\"revision\" >= 1"
         }
       },
       "isRLSEnabled": false

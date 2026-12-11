@@ -288,6 +288,7 @@ import { DrizzleLearningRepository } from './infrastructure/persistence/drizzle/
 import { DrizzleLessonCurriculumRefsRepository } from './infrastructure/persistence/drizzle/lesson-curriculum-refs.repository'
 import { DrizzleLessonDraftRepository } from './infrastructure/persistence/drizzle/lesson-draft.repository'
 import { DrizzleLessonEvidenceRepository } from './infrastructure/persistence/drizzle/lesson-evidence.repository'
+import { DrizzleLessonLearnerDrawingRepository } from './infrastructure/persistence/drizzle/lesson-learner-drawing.repository'
 import { DrizzleLessonLearnerNoteRepository } from './infrastructure/persistence/drizzle/lesson-learner-note.repository'
 import { DrizzleLessonSetRepository } from './infrastructure/persistence/drizzle/lesson-set.repository'
 import { DrizzleLiveRepository } from './infrastructure/persistence/drizzle/live.repository'
@@ -1158,9 +1159,12 @@ export async function createApplication(env: Env): Promise<Application> {
   })
   // O que a criança conta na aula (11/12/2026): a aula grava e lê; o responsável lê os recentes.
   const lessonLearnerNotes = new DrizzleLessonLearnerNoteRepository(db)
+  // E o desenho como resposta (Explorador): o arquivo no bucket, a chave na linha.
+  const lessonLearnerDrawings = new DrizzleLessonLearnerDrawingRepository(db)
   const guardianLessonNotes = new GetGuardianLessonNotesService({
     authority: guardianAuthority,
     notes: lessonLearnerNotes,
+    drawings: lessonLearnerDrawings,
     clock,
   })
   // Mural do Explorador (11/12/2026): a criança pede para mostrar um jogo; o responsável decide.
@@ -2193,6 +2197,7 @@ export async function createApplication(env: Env): Promise<Application> {
         lessons: learningExecution,
         content: learningRepository,
         notes: lessonLearnerNotes,
+        drawings: lessonLearnerDrawings,
         clock,
       }),
     },

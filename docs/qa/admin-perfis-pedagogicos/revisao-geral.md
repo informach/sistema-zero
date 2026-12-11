@@ -4,7 +4,7 @@ Revisão de 11/12/2026, após os seis lotes. Preservada a identidade visual exis
 
 ## Integração das frentes
 
-Incorporada a staging até `0466ce2f87c636ecebd24b47b98e51d20071c161`, incluindo o novo acervo das primeiras faixas, mural, comentários, anotações da aula e registro de exportações. As migrations desta frente ainda não publicadas foram regeneradas após as migrations oficiais 0321/0322: Members `0323_admin_pedagogical_profiles` reúne política, observações, eventos e metadados pendentes do Pinta; `0324_pedagogical_history_immutability` mantém as duas proteções contra UPDATE. Os números anteriores nos relatórios dos lotes descrevem os checkpoints locais, não migrations que devam ser aplicadas. Institutions conserva 0040–0043. A exclusão infantil passa a `members-learner-v9`, reunindo as duas frentes; recibos históricos continuam reconhecidos.
+Incorporada a staging até `1ffdd2a3a9045bcfdaf48b1188849e4a8608a69f`, incluindo o novo acervo das primeiras faixas, mural, comentários, anotações da aula e registro de exportações. As migrations desta frente ainda não publicadas foram regeneradas após as migrations oficiais 0321/0322/0323: Members `0324_admin_pedagogical_profiles` reúne política, observações, eventos e metadados pendentes do Pinta; `0325_pedagogical_history_immutability` mantém as duas proteções contra UPDATE. Os números anteriores nos relatórios dos lotes descrevem os checkpoints locais, não migrations que devam ser aplicadas. Institutions conserva 0040–0043. A exclusão infantil passa a `members-learner-v10`, reunindo as duas frentes; recibos históricos continuam reconhecidos.
 
 ## Achados corrigidos
 

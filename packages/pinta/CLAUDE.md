@@ -708,9 +708,16 @@ planeja → **Pinta desenha** → Estúdio constrói. Biblioteca INTERNA do mono
 >   `pintaCausalPinSourceIds` e `MAX_PINTA_CAUSAL_DOCUMENT_BYTES`. Quem usa:
 >   `member-shell/src/server/pinta-causal-{proof,content}.ts` e `lib/pinta-causal-authoring.ts`.
 >
-> O campo `exports` do `package.json` tem os sete caminhos: `.`, `./assets`, `./assets/causal`,
-> `./lesson`, `./workshop-reader`, `./studio-library` e `./styles.css`. Um subpath novo entra
-> nos dois lugares.
+> Sexta exceção (11/12/2026), com React mas sem o editor: **`@sistemazero/pinta/quadro`**
+> (`src/quadro/`) é o quadro PEQUENO de desenho (pincel com seis cores da paleta Arcade, apagar,
+> desfazer e limpar; botões de 44 px; ponteiro na escala do quadro) que vira um PNG pelo handle
+> (`png()`). Não abre armazenamento nem store. Quem usa: o "Conte o que você mudou" do fim da aula
+> do Explorador (`community-kids/src/components/kids/desenho-da-crianca.tsx`), que guarda o PNG na
+> conta da criança. Teste: `src/quadro/quadro.test.tsx`.
+>
+> O campo `exports` do `package.json` tem os caminhos: `.`, `./assets`, `./assets/causal`,
+> `./assets/lesson`, `./lesson`, `./workshop-reader`, `./studio-library`, `./quadro` e
+> `./styles.css`. Um subpath novo entra nos dois lugares.
 
 - **`<PintaApp adapter={PintaHostAdapter} persistence?={PintaPersistence} />`** — uncontrolled,
   navegação por ESTADO (galeria ⇄ editor, sem router). `persistence` ausente = IndexedDB do perfil.

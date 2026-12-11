@@ -16,7 +16,7 @@ export function guardianProgressRoutes(deps: {
   dashboard?: Pick<GetGuardianDashboardService, 'execute'>
   games?: Pick<GetGuardianGamesService, 'execute'>
   /** "O que contou nas aulas": os registros recentes do que a criança escreveu ou falou na aula. */
-  lessonNotes?: Pick<GetGuardianLessonNotesService, 'execute'>
+  lessonNotes?: Pick<GetGuardianLessonNotesService, 'execute' | 'drawings'>
   internalToken: string | undefined
 }) {
   return new Elysia()
@@ -61,6 +61,20 @@ export function guardianProgressRoutes(deps: {
           throw new ValidationError('A consulta dos registros não aceita filtros.')
         if (!deps.lessonNotes) throw new ParentAuthorityUnavailableError()
         return deps.lessonNotes.execute(actor, params.profileId)
+      },
+      {
+        params: t.Object({ profileId: t.String({ format: 'uuid' }) }),
+        query: t.Object({}, { additionalProperties: false }),
+      },
+    )
+    .get(
+      '/members/parents/children/:profileId/lesson-drawings',
+      ({ headers, params, request }) => {
+        const actor = resolveParentActor(headers)
+        if (new URL(request.url).searchParams.size > 0)
+          throw new ValidationError('A consulta dos desenhos não aceita filtros.')
+        if (!deps.lessonNotes) throw new ParentAuthorityUnavailableError()
+        return deps.lessonNotes.drawings(actor, params.profileId)
       },
       {
         params: t.Object({ profileId: t.String({ format: 'uuid' }) }),

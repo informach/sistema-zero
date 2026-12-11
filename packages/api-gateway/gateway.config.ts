@@ -3315,6 +3315,18 @@ const config: GatewayConfigInput = {
       transforms: membersInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
+    // Os desenhos que a criança fez como resposta na aula (Explorador, 11/12/2026), no mesmo
+    // cartão: só a sessão do responsável (`read_progress` conferido no Members).
+    {
+      id: 'members-guardian-lesson-drawings',
+      methods: ['GET'],
+      pathPattern: '/members/parents/children/:profileId/lesson-drawings',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
     // Os pedidos do Mural do Explorador no Família (11/12/2026): só a sessão do responsável (a
     // política Kids fecha `/members/parents/*` à criança; o Members confere `manage_consents`).
     {
@@ -3731,6 +3743,29 @@ const config: GatewayConfigInput = {
       authorize: { statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    // O desenho como resposta na aula (Explorador, 11/12/2026): o BFF refaz o PNG, guarda no
+    // bucket e manda só a chave e as medidas (corpo pequeno). Mesma política Kids dos registros.
+    {
+      id: 'members-lesson-learner-drawing-get',
+      methods: ['GET'],
+      pathPattern: '/members/lessons/:lessonId/learner-drawing',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-lesson-learner-drawing-put',
+      methods: ['PUT'],
+      pathPattern: '/members/lessons/:lessonId/learner-drawing',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 20, windowMs: 60_000, by: 'principal' },
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
     },
     // "Mostrar uma criação" no Mural do Explorador (11/12/2026): a criança pede para um adulto, e a
