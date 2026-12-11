@@ -20,7 +20,7 @@ type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 /** No network under locks. Leases schedule existing confirmations; they never authorize a purge. */
 export class DrizzleAdultRemovalSchedule implements AdultRemovalSchedule {
   constructor(
-    private readonly db: Database,
+    private readonly db: Pick<Database, 'transaction'>,
     private readonly clock: () => Date,
     private readonly newId: () => string,
   ) {}

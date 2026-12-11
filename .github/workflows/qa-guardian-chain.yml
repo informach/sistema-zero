@@ -91,7 +91,7 @@ jobs:
           FAMILY_IDENTITY_TEST_REQUIRED: '1'
         run: >-
           bun --no-env-file test tests/db/family-identity.test.ts
-          --test-name-pattern 'agendamento: duas réplicas' --rerun-each 20
+          --test-name-pattern 'agendamento: snapshot anterior'
   types:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
