@@ -80,6 +80,44 @@ export class RoomRepository {
       .returning()
     return room ?? null
   }
+  /**
+   * O prazo dos direitos renovado pela reconferência (Etapa 5.1), só pela dona atual da sala e
+   * nunca para trás de agora. Devolve a sala ou `null` se ela já não é deste processo.
+   */
+  async extendAccess(input: {
+    roomId: string
+    generation: number
+    processId: string
+    now: Date
+    accessEnd: Date | null
+    recheckAt: Date | null
+    rightsEpoch: number
+    policyVersion: number
+  }) {
+    const c = this.context
+    c.assertRoom(input.roomId)
+    if (input.accessEnd !== null && input.accessEnd.getTime() <= input.now.getTime())
+      throw new Error('Prazo dos direitos no passado.')
+    const [room] = await c.db
+      .update(rooms)
+      .set({
+        accessEnd: input.accessEnd,
+        rightsRecheckAt: input.recheckAt,
+        rightsEpoch: input.rightsEpoch,
+        policyVersion: input.policyVersion,
+        updatedAt: input.now,
+      })
+      .where(
+        and(
+          eq(rooms.id, input.roomId),
+          eq(rooms.generation, input.generation),
+          eq(rooms.processId, input.processId),
+          inArray(rooms.status, ['lobby', 'running']),
+        ),
+      )
+      .returning()
+    return room ?? null
+  }
   async recover(input: {
     roomId: string
     generation: number

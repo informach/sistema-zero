@@ -103,6 +103,15 @@ describe.skipIf(!serverUrl)('parent_controls: migração real e estado por perfi
     ).text()
     for (const statement of voices.split('--> statement-breakpoint'))
       if (statement.trim()) await connection.sql.unsafe(statement)
+    // Multiplayer, Etapa 5.2: as chaves de jogar online (0319), desligadas por padrão.
+    const multiplayer = await Bun.file(
+      new URL(
+        '../../src/infrastructure/persistence/drizzle/migrations/0319_multiplayer_parent_controls.sql',
+        import.meta.url,
+      ),
+    ).text()
+    for (const statement of multiplayer.split('--> statement-breakpoint'))
+      if (statement.trim()) await connection.sql.unsafe(statement)
   })
   afterAll(async () => {
     if (connection) await connection.close()

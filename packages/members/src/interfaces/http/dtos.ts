@@ -574,6 +574,9 @@ export const ParentControlsBody = t.Object(
     liveChat: t.Optional(t.Boolean()),
     /** Trilhas por faixa (U2): falas gravadas (Cena Viva), desligada por padrão. */
     recordedVoices: t.Optional(t.Boolean()),
+    /** Multiplayer (Etapa 5.2): entrar em salas de outras pessoas e abrir salas dos próprios jogos. */
+    multiplayerParticipate: t.Optional(t.Boolean()),
+    multiplayerHost: t.Optional(t.Boolean()),
   },
   { additionalProperties: false, minProperties: 1 },
 )

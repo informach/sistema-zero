@@ -61,6 +61,8 @@ export const rooms = multiplayer.table(
     processId: uuid('process_id').notNull(),
     leaseUntil: instant('lease_until').notNull(),
     accessEnd: instant('access_end'),
+    /** Próxima reconferência dos direitos (Etapa 5.1); a sala retomada herda. */
+    rightsRecheckAt: instant('rights_recheck_at'),
     rightsEpoch: bigint('rights_epoch', { mode: 'number' }).notNull(),
     policyVersion: bigint('policy_version', { mode: 'number' }).notNull(),
     rulesHash: text('rules_hash').notNull(),

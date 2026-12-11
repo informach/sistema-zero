@@ -25,6 +25,8 @@ function toControls(row: Row): ParentControls {
     liveVoice: row.liveVoice,
     liveChat: row.liveChat,
     recordedVoices: row.recordedVoices,
+    multiplayerParticipate: row.multiplayerParticipate,
+    multiplayerHost: row.multiplayerHost,
   }
 }
 

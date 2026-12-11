@@ -61,12 +61,17 @@ export async function createFreeRuntimeProbe(release: StudioRuntimeRelease, orig
   const service = new AuthorizeFreeRuntimeService(
     new FreeStudioAccessService(
       {
-        async execute() {
+        // A leitura qualificada (Multiplayer 5.1): o editor só lê o `access`.
+        async executeQualified() {
           return {
-            grants: [],
-            communities: permitted ? ['estudio-completo'] : [],
-            hasMaster: false,
-            hasMasterKids: false,
+            access: {
+              grants: [],
+              communities: permitted ? ['estudio-completo'] : [],
+              hasMaster: false,
+              hasMasterKids: false,
+            },
+            nextChangeAt: null,
+            coverage: permitted ? { 'estudio-completo': null } : {},
           }
         },
       },

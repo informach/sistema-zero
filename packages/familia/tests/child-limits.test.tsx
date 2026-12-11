@@ -42,6 +42,37 @@ describe('aba Limites', () => {
     const put = calls.find((call) => call.init?.method === 'PUT')
     expect(JSON.parse(String(put?.init?.body))).toEqual({ recordedVoices: true })
   })
+  test('Multiplayer (5.2): sem o Multiplayer aberto para as famílias, as chaves não aparecem', async () => {
+    serve(() => Response.json({ controls: DEFAULT_PARENT_CONTROLS }))
+    render(<ChildLimits profileId={PERFIL} name="Gabriel" readUsage={false} />)
+    await screen.findByRole('switch', { name: /Deixar Gabriel gravar a própria voz nos projetos/ })
+    expect(screen.queryByText('Jogar com outras pessoas') === null).toBe(true)
+  })
+  test('Multiplayer (5.2): as duas chaves nascem desligadas e cada uma grava só a sua', async () => {
+    const calls = serve((_url, init) =>
+      init?.method === 'PUT'
+        ? Response.json({
+            controls: {
+              ...DEFAULT_PARENT_CONTROLS,
+              ...(JSON.parse(String(init.body)) as Record<string, boolean>),
+            },
+          })
+        : Response.json({ controls: DEFAULT_PARENT_CONTROLS }),
+    )
+    render(<ChildLimits profileId={PERFIL} name="Gabriel" readUsage={false} multiplayerControls />)
+    const entrar = await screen.findByRole('switch', {
+      name: /Deixar Gabriel entrar nas salas de jogo de outras pessoas/,
+    })
+    const abrir = screen.getByRole('switch', {
+      name: /Deixar Gabriel abrir salas com os jogos que criou/,
+    })
+    expect((entrar as HTMLInputElement).checked === false).toBe(true)
+    expect((abrir as HTMLInputElement).checked === false).toBe(true)
+    fireEvent.click(abrir)
+    await waitFor(() => expect(calls.some((call) => call.init?.method === 'PUT')).toBe(true))
+    const put = calls.find((call) => call.init?.method === 'PUT')
+    expect(JSON.parse(String(put?.init?.body))).toEqual({ multiplayerHost: true })
+  })
   test('o recado do Zappy pelo que o members diz das ferramentas (proteção do menor, 07/12)', async () => {
     // A criança de 5 anos numa turma Construtor: a idade segura o Zappy.
     serve(() => Response.json({ controls: DEFAULT_PARENT_CONTROLS, zappyInTools: false }))
