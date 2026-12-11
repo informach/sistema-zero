@@ -2262,6 +2262,13 @@
       "when": 1797008142936,
       "tag": "0322_creation_exports",
       "breakpoints": true
+    },
+    {
+      "idx": 323,
+      "version": "7",
+      "when": 1797010673647,
+      "tag": "0323_lesson_learner_drawings",
+      "breakpoints": true
     }
   ]
 }

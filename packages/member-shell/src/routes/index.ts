@@ -10,6 +10,7 @@ import { createFamilyLearnerList } from '../server/family-learner-list'
 import { createAvatarFileRoutes } from './avatar-files'
 import { createGalleryDeliveryRoutes } from './gallery-delivery'
 import { createLearningRoutes } from './learning'
+import { createLessonDrawingRoutes } from './lesson-drawing'
 import { createMoradaFileRoutes } from './morada-files'
 import { createMoradaBuyRoutes, createMoradaHouseRoutes } from './morada-house'
 import { createMultiplayerRoutes } from './multiplayer'
@@ -1643,6 +1644,8 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     pintaSubmit,
     moldaSubmit,
   } = createLearningRoutes({ session, gateway })
+  // O desenho como resposta no fim da aula do Explorador (o PNG refeito no bucket privado).
+  const { learningDrawing } = createLessonDrawingRoutes({ session, gateway })
 
   /** Carrega o projeto da aula contínua anterior (cadeia) p/ semear o editor (lazy). */
   const studioCarryover = {
@@ -2196,6 +2199,7 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     learningProjectCheckWarm,
     learningActionCheck,
     learningNotes,
+    learningDrawing,
     learningProgress,
     profilePreferences: createProfilePreferencesRoutes(session, gateway, paletteCookie),
     schoolProfilePreferences: createSchoolProfilePreferencesRoutes(deps.schoolTablet),
