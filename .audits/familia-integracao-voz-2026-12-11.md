@@ -1,0 +1,42 @@
+# Integração da entrada de reprodução de voz
+
+PR346, stagingf3b670acff, preservado após562719. Este inventário não representa aprovação integral. A frente separou a reprodução da voz do catálogo de cenas; conferir as sete mudanças de código/testes e as evidências de desempenho na integração.
+
+- [ ] `.compozy/tasks/kids-perfis-plataforma-20261210/_tasks.md` — a conferir/qualificar
+- [ ] `.compozy/tasks/kids-perfis-plataforma-20261210/reviews-009/_meta.md` — a conferir/qualificar
+- [ ] `.compozy/tasks/kids-perfis-plataforma-20261210/reviews-015/_meta.md` — a conferir/qualificar
+- [ ] `.compozy/tasks/kids-perfis-plataforma-20261210/reviews-015/issue_001.md` — a conferir/qualificar
+- [ ] `.compozy/tasks/kids-perfis-plataforma-20261210/reviews-017/_meta.md` — a conferir/qualificar
+- [ ] `.compozy/tasks/kids-perfis-plataforma-20261210/reviews-017/issue_001.md` — a conferir/qualificar
+- [ ] `docs/qa/kids-perfis-plataforma-20261210/acceptance.md` — a conferir/qualificar
+- [ ] `docs/qa/kids-perfis-plataforma-20261210/baseline-v3.json` — a conferir/qualificar
+- [ ] `docs/qa/kids-perfis-plataforma-20261210/commercial-after.json` — a conferir/qualificar
+- [ ] `docs/qa/kids-perfis-plataforma-20261210/commercial-baseline.json` — a conferir/qualificar
+- [ ] `docs/qa/kids-perfis-plataforma-20261210/controlled-ssr-comparison.json` — a conferir/qualificar
+- [ ] `docs/qa/kids-perfis-plataforma-20261210/controlled-ssr-summary.json` — a conferir/qualificar
+- [ ] `docs/qa/kids-perfis-plataforma-20261210/controlled-ssr-voice-fixed.json` — a conferir/qualificar
+- [ ] `docs/qa/kids-perfis-plataforma-20261210/deployment-migration-proof.json` — a conferir/qualificar
+- [ ] `docs/qa/kids-perfis-plataforma-20261210/deployment-verification.json` — a conferir/qualificar
+- [ ] `docs/qa/kids-perfis-plataforma-20261210/execution.md` — a conferir/qualificar
+- [ ] `docs/qa/kids-perfis-plataforma-20261210/progress-baseline.json` — a conferir/qualificar
+- [ ] `docs/qa/kids-perfis-plataforma-20261210/published-faisca-access-progress.json` — a conferir/qualificar
+- [ ] `docs/qa/kids-perfis-plataforma-20261210/published-faisca-flow.json` — a conferir/qualificar
+- [ ] `docs/qa/kids-perfis-plataforma-20261210/published-faisca-latency-diagnostic.json` — a conferir/qualificar
+- [ ] `docs/qa/kids-perfis-plataforma-20261210/published-faisca-performance.json` — a conferir/qualificar
+- [ ] `docs/qa/kids-perfis-plataforma-20261210/published-inventor-access-progress.json` — a conferir/qualificar
+- [ ] `docs/qa/kids-perfis-plataforma-20261210/published-inventor-flow.json` — a conferir/qualificar
+- [ ] `docs/qa/kids-perfis-plataforma-20261210/published-inventor-latency-diagnostic.json` — a conferir/qualificar
+- [ ] `docs/qa/kids-perfis-plataforma-20261210/published-inventor-performance.json` — a conferir/qualificar
+- [ ] `docs/qa/kids-perfis-plataforma-20261210/published-versions-after.json` — a conferir/qualificar
+- [ ] `docs/qa/kids-perfis-plataforma-20261210/verification-report.md` — a conferir/qualificar
+- [ ] `docs/qa/kids-perfis-plataforma-20261210/voice-extraction-proof.json` — a conferir/qualificar
+- [ ] `docs/qa/kids-perfis-plataforma-20261210/voice-fixed-summary.json` — a conferir/qualificar
+- [ ] `docs/qa/kids-perfis-plataforma-20261210/voice-next-profile-proof.json` — a conferir/qualificar
+- [ ] `docs/superpowers/plans/2026-12-10-kids-perfis-plataforma.md` — a conferir/qualificar
+- [ ] `packages/core/package.json` — delta lido; extração com implementação/reexport compartilhados, sem nova autorização; qualificação final da integração pendente
+- [ ] `packages/core/src/learning/scene/voice-playback.ts` — delta lido; extração com implementação/reexport compartilhados, sem nova autorização; qualificação final da integração pendente
+- [ ] `packages/core/src/learning/scene/voz.ts` — delta lido; extração com implementação/reexport compartilhados, sem nova autorização; qualificação final da integração pendente
+- [ ] `packages/core/tests/fixtures/voice-playback-browser.ts` — delta lido; extração com implementação/reexport compartilhados, sem nova autorização; qualificação final da integração pendente
+- [ ] `packages/core/tests/voice-playback-entry.test.ts` — delta lido; extração com implementação/reexport compartilhados, sem nova autorização; qualificação final da integração pendente
+- [ ] `packages/member-shell/src/components/use-scene-voice.ts` — delta lido; extração com implementação/reexport compartilhados, sem nova autorização; qualificação final da integração pendente
+- [ ] `packages/member-shell/src/components/zappy-ouvir-button.tsx` — delta lido; extração com implementação/reexport compartilhados, sem nova autorização; qualificação final da integração pendente

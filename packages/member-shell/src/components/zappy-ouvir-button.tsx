@@ -1,6 +1,6 @@
 'use client'
 
-import { filaDeVoz, roteiroDoZappy, type SceneVozes } from '@sistemazero/core/learning/scene'
+import { filaDeVoz, roteiroDoZappy, type SceneVozes } from '@sistemazero/core/learning/voice'
 import { Button } from '@sistemazero/ui/button'
 import { Square, Volume2 } from 'lucide-react'
 import { useEffect, useRef } from 'react'

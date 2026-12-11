@@ -449,3 +449,10 @@ O conserto de partida do Multiplayer recebido de staging motivou a inspeção da
 Staging recebeu4b66a87166 (cartões do Pensa e partida do Multiplayer), preservado pela integração293b2dd48d. O CI pendente de3b5a20 foi substituído pelos pushes seguintes da própria fila, sem cancelamento por esta revisão. A onda4cece7 concluiu com sucesso; isso ainda não publica as correções F40/F41 desta revisão.
 
 O usuário confirmou que entrará na conta de teste. Aba Família foi trazida à frente; não navegar nem atualizar durante a digitação. A resposta não significa que a sessão já está autenticada.
+
+
+### F44 — comandos de partida sem fase própria antes da onda (em qualificação)
+
+O CI562719/48711186135 passou nas verificações, mas o job de publicação149759845056 recusou as11 alterações de `deploy.startCommand` do F43 no conciliador restrito a build. O apply comum também não pode antecipar o Auth; não afrouxar esses portões. Acrescentada projeção própria de partida com destino exato do manifesto, leitura estável, patch parcial único `skipDeploys`, confirmação sem reenvio e reconferência; planos frescos entre fases. Transporte e IDs comuns centralizados. Focais118/948 aprovados; conferência readonly do plano real, gates completos e rollout pendentes. Recibo: docs/qa/familia-partida-configuracao-20261211.md.
+
+Conferência real F41 em4b66, Kids/Members SUCCESS com antecessores REMOVED: projeto novo de QA salvo/renomeado/reaberto pela interface; `seal/commit`200, status «Guardado na sua conta». Cache normal do aparelho conservado; recuperação sem cache ainda não exercitada. Três amostras de abertura do mesmo projeto mostraram os13 itens da paleta em571/468/496ms, mediana496ms, antes da nova onda. Protocolo e limites em docs/qa/familia-studio-ticket-20261210.md na branch de continuidade; recolher na integração final.
