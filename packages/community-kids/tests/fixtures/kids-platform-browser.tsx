@@ -4,12 +4,15 @@ import { PathnameContext } from 'next/dist/shared/lib/hooks-client-context.share
 import { createRoot } from 'react-dom/client'
 import { AppSidebar } from '../../src/components/kids/app-sidebar'
 import { TrackExplorer } from '../../src/components/kids/band-tracks/track-explorer'
+import { ChameUmAdulto } from '../../src/components/kids/faisca/chame-um-adulto'
 import {
   FaiscaAulaConcluida,
   FaiscaAulaTopo,
   FaiscaRespostaFaixa,
 } from '../../src/components/kids/faisca/faisca-aula'
+import { FaiscaFerramentas } from '../../src/components/kids/faisca/faisca-criar'
 import { FaiscaCursoHeroi } from '../../src/components/kids/faisca/faisca-curso-heroi'
+import { FaiscaEspacoTopo } from '../../src/components/kids/faisca/faisca-espaco'
 import { FaiscaTrilha } from '../../src/components/kids/faisca/faisca-trilha'
 import { FocusModeProvider } from '../../src/components/kids/focus-mode'
 import { FaiscaHome } from '../../src/components/kids/home/faisca-home'
@@ -79,7 +82,38 @@ function Fixture() {
                   className="mx-auto max-w-5xl space-y-6 px-4 pt-6 pb-28 md:px-8"
                   data-ready="true"
                 >
-                  {location.pathname === '/aula' ? (
+                  {location.pathname === '/criar' ? (
+                    <FaiscaFerramentas
+                      ferramentas={[
+                        { id: 'pinta', nome: 'Pinta', frase: 'Desenhar e pintar', href: '/pinta' },
+                        { id: 'molda', nome: 'Molda', frase: 'Montar com formas', href: '/molda' },
+                        {
+                          id: 'estudio-completo',
+                          nome: 'Estúdio',
+                          frase: 'Fazer o gato andar',
+                          href: '/estudio',
+                        },
+                        { id: 'pensa', nome: 'Pensa', frase: 'Guardar uma ideia', href: '/pensa' },
+                      ]}
+                    />
+                  ) : location.pathname === '/espaco' ? (
+                    <FaiscaEspacoTopo
+                      nome="Lia"
+                      fotoDoAvatar={null}
+                      trilhas={
+                        {
+                          official: [learningTrack()],
+                          free: [],
+                          review: [],
+                          allAges: [],
+                          challenges: null,
+                          band: { band: 'faisca' },
+                        } as never
+                      }
+                    />
+                  ) : location.pathname === '/ajuda' ? (
+                    <ChameUmAdulto />
+                  ) : location.pathname === '/aula' ? (
                     <>
                       <FaiscaAulaTopo
                         cursoHref="/curso"

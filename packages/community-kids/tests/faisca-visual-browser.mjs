@@ -15,6 +15,8 @@ const telas = [
   ['inicio-rever', '/?band=faisca&state=review'],
   ['aprender', '/trilhas?band=faisca'],
   ['curso', '/curso?band=faisca'],
+  ['criar', '/criar?band=faisca'],
+  ['espaco', '/espaco?band=faisca'],
   ['aula-isso', '/aula?band=faisca&state=isso'],
   ['aula-quase', '/aula?band=faisca&state=quase'],
   ['aula-fim', '/aula?band=faisca&state=fim'],
@@ -42,6 +44,12 @@ await runKidsComponentBrowser(
         )
         assert.equal(overflow, false, `${nome}/${width}: horizontal overflow`)
         await page.screenshot({ path: join(artifacts, `${nome}-${width}.png`), fullPage: true })
+        if (nome === 'criar' && width === 1440) {
+          await page.goto(`${origin}/ajuda?band=faisca`)
+          await page.getByRole('button', { name: 'Chamar um adulto' }).click()
+          await page.getByRole('dialog').waitFor()
+          await page.screenshot({ path: join(artifacts, 'chame-um-adulto-1440.png') })
+        }
       }
     }
   },

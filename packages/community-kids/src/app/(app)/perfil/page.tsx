@@ -12,6 +12,9 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { Suspense } from 'react'
 import { BadgeShowcase } from '@/components/kids/badge-showcase'
+import { FaiscaApoios } from '@/components/kids/faisca/faisca-apoios'
+import { FaiscaEspacoTopo } from '@/components/kids/faisca/faisca-espaco'
+import { FaiscaCabecalho } from '@/components/kids/faisca/faisca-parts'
 import { FocusRefresh } from '@/components/kids/focus-refresh'
 import { KidsBand } from '@/components/kids/kids-band'
 import { KidsPageHeader } from '@/components/kids/kids-page-header'
@@ -131,12 +134,23 @@ export default async function ProfilePage() {
       {/* Re-sincroniza ranking/XP/foguinho ao voltar pra tela (sem deslogar). */}
       <FocusRefresh />
       <KidsBand tone="creme" innerClassName="flex flex-col gap-6">
-        <KidsPageHeader
-          eyebrow="Meu espaço"
-          eyebrowIcon={UserRound}
-          title="Meu espaço"
-          subtitle={copy.space}
-        />
+        {band === 'faisca' ? (
+          <>
+            <FaiscaCabecalho
+              titulo="Meu espaço"
+              fala={['Meu espaço', copy.space]}
+              extra={<FaiscaApoios />}
+            />
+            <FaiscaEspacoTopo nome={profile.name} fotoDoAvatar={avatarPhotoUrl} trilhas={tracks} />
+          </>
+        ) : (
+          <KidsPageHeader
+            eyebrow="Meu espaço"
+            eyebrowIcon={UserRound}
+            title="Meu espaço"
+            subtitle={copy.space}
+          />
+        )}
         <Suspense fallback={null}>
           <OwnContinuationNotice />
         </Suspense>

@@ -6,6 +6,9 @@ import Link from 'next/link'
 import { Suspense } from 'react'
 import { Thumb } from '@/components/kids/band-tracks/track-parts'
 import { CreatorWorks } from '@/components/kids/creator-works'
+import { FaiscaApoios } from '@/components/kids/faisca/faisca-apoios'
+import { FaiscaFerramentas } from '@/components/kids/faisca/faisca-criar'
+import { FaiscaCabecalho } from '@/components/kids/faisca/faisca-parts'
 import { KidsBand } from '@/components/kids/kids-band'
 import { KidsPageHeader } from '@/components/kids/kids-page-header'
 import { LearningOrientation } from '@/components/kids/learning-orientation'
@@ -56,6 +59,58 @@ export default async function CriarPage() {
     (band) => bandName(band, catalog),
     (product) => tools.find((tool) => tool.id === product)?.owned !== false,
   )
+  if (band === 'faisca') {
+    // O Criar da Faísca (proposta visual de 11/12/2026, prancha P7): blocos de cor por ferramenta.
+    const frases: Record<CreativeToolId, string> = {
+      pinta: 'Desenhar e pintar',
+      molda: 'Montar com formas',
+      'estudio-completo': 'Fazer o gato andar',
+      pensa: 'Guardar uma ideia',
+    }
+    const visiveis = ordered.filter(
+      (tool) => tool.state === 'available' || tool.state === 'unavailable',
+    )
+    return (
+      <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
+        <FaiscaCabecalho
+          titulo="Criar"
+          fala={[
+            'Criar',
+            ...visiveis.map((tool) => `${TOOL_SIGNATURE[tool.id].nome}: ${frases[tool.id]}.`),
+          ]}
+          extra={<FaiscaApoios />}
+        />
+        <FaiscaFerramentas
+          ferramentas={visiveis.map((tool) => ({
+            id: tool.id,
+            nome: TOOL_SIGNATURE[tool.id].nome,
+            frase: frases[tool.id],
+            href: opens(tool)
+              ? TOOL_SIGNATURE[tool.id].href
+              : tool.studioCurriculum === 'empty'
+                ? '/trilhas'
+                : null,
+          }))}
+        />
+        {ordered.length ? (
+          <div id="acervo" className="kids-carta p-5 md:p-7">
+            <Suspense
+              fallback={
+                <p role="status" className="font-semibold text-lg text-muted-foreground">
+                  Buscando suas criações…
+                </p>
+              }
+            >
+              <CreatorWorks
+                available={ordered.filter(opens).map((tool) => tool.id)}
+                plannerAvailable={learner?.capabilities.includes('pensa') ?? false}
+              />
+            </Suspense>
+          </div>
+        ) : null}
+      </KidsBand>
+    )
+  }
   return (
     <KidsBand tone="creme" innerClassName="flex flex-col gap-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
