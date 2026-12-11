@@ -169,3 +169,17 @@ html[data-sz-faixa-plataforma] :is(.sz-topo-ajuda, .sz-topo-recados) > svg {
   width: 1.375rem;
   height: 1.375rem;
 }
+
+/* O topo comum das páginas (`KidsPageHeader`) nas faixas: o título no tamanho das telas da faixa e
+   a frase em negrito, como nos topos `FaiscaCabecalho`/`ConstrutorTopo`. */
+html[data-sz-faixa-plataforma] [data-sz-pagina] .kids-page-header h1 {
+  font-size: clamp(2.25rem, 4vw, 3rem);
+}
+html[data-sz-faixa-plataforma="faisca"] [data-sz-pagina] .kids-page-header h1 {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+}
+html[data-sz-faixa-plataforma] [data-sz-pagina] .kids-page-header h1 + p {
+  color: var(--sz-ink-muted);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
