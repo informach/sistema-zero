@@ -1308,6 +1308,95 @@ export const guardianInvitations = auth.table(
   ],
 )
 
+/** Concordâncias nominais; não contém cadastro civil, contato ou prova fornecida pelo navegador. */
+export const guardianChanges = auth.table(
+  'guardian_changes',
+  {
+    id: uuid('id').primaryKey(),
+    profileId: uuid('profile_id')
+      .notNull()
+      .references(() => profiles.id, { onDelete: 'restrict' }),
+    kind: text('kind', { enum: ['removal', 'self_leave'] }).notNull(),
+    requestedByUserId: uuid('requested_by_user_id').notNull(),
+    targetUserId: uuid('target_user_id').notNull(),
+    requesterAuthorityRef: uuid('requester_authority_ref').notNull(),
+    targetAuthorityRef: uuid('target_authority_ref').notNull(),
+    requesterGuardianVersion: integer('requester_guardian_version').notNull(),
+    targetGuardianVersion: integer('target_guardian_version').notNull(),
+    requestedBySessionId: uuid('requested_by_session_id').notNull(),
+    requestHash: text('request_hash').notNull(),
+    state: text('state', { enum: ['pending', 'approved', 'declined', 'withdrawn'] }).notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    expiresAt: timestamp('expires_at', { withTimezone: true }),
+    completedAt: timestamp('completed_at', { withTimezone: true }),
+    respondedByUserId: uuid('responded_by_user_id'),
+    respondedBySessionId: uuid('responded_by_session_id'),
+    responseRequestId: uuid('response_request_id'),
+    responseHash: text('response_hash'),
+    resultGuardianVersion: integer('result_guardian_version'),
+    version: integer('version').notNull().default(1),
+  },
+  (t): PgTableExtraConfigValue[] => [
+    foreignKey({
+      name: 'guardian_changes_requester_proof_fk',
+      columns: [t.requesterAuthorityRef, t.profileId, t.requestedByUserId],
+      foreignColumns: [
+        guardianAuthorities.id,
+        guardianAuthorities.profileId,
+        guardianAuthorities.userId,
+      ],
+    }).onDelete('restrict'),
+    foreignKey({
+      name: 'guardian_changes_target_proof_fk',
+      columns: [t.targetAuthorityRef, t.profileId, t.targetUserId],
+      foreignColumns: [
+        guardianAuthorities.id,
+        guardianAuthorities.profileId,
+        guardianAuthorities.userId,
+      ],
+    }).onDelete('restrict'),
+    index('guardian_changes_profile_idx').on(t.profileId, t.id),
+    index('guardian_changes_pending_idx')
+      .on(t.profileId, t.targetUserId, t.expiresAt)
+      .where(sql`${t.state}='pending'`),
+    uniqueIndex('guardian_changes_response_uq')
+      .on(t.respondedByUserId, t.responseRequestId)
+      .where(sql`${t.responseRequestId} is not null`),
+    check('guardian_changes_kind_ck', sql`${t.kind} in ('removal','self_leave')`),
+    check(
+      'guardian_changes_state_ck',
+      sql`${t.state} in ('pending','approved','declined','withdrawn')`,
+    ),
+    check(
+      'guardian_changes_versions_ck',
+      sql`${t.version}>0 and ${t.requesterGuardianVersion}>0 and ${t.targetGuardianVersion}>0 and (${t.resultGuardianVersion} is null or ${t.resultGuardianVersion}=${t.targetGuardianVersion}+1)`,
+    ),
+    check(
+      'guardian_changes_hashes_ck',
+      sql`${t.requestHash} ~ '^[0-9a-f]{64}$' and (${t.responseHash} is null or ${t.responseHash} ~ '^[0-9a-f]{64}$')`,
+    ),
+    check(
+      'guardian_changes_kind_parties_ck',
+      sql`(
+      (${t.kind}='removal' and ${t.requestedByUserId}<>${t.targetUserId} and ${t.expiresAt} is not null and ${t.expiresAt}>${t.createdAt})
+      or (${t.kind}='self_leave' and ${t.requestedByUserId}=${t.targetUserId} and ${t.state}='approved' and ${t.expiresAt} is null
+        and ${t.requesterAuthorityRef}=${t.targetAuthorityRef} and ${t.requesterGuardianVersion}=${t.targetGuardianVersion})
+    )`,
+    ),
+    check(
+      'guardian_changes_response_ck',
+      sql`(
+      (${t.state}='pending' and ${t.completedAt} is null and ${t.respondedByUserId} is null and ${t.respondedBySessionId} is null and ${t.responseRequestId} is null and ${t.responseHash} is null and ${t.resultGuardianVersion} is null)
+      or (${t.state}<>'pending' and ${t.completedAt} is not null and ${t.completedAt}>=${t.createdAt}
+        and ${t.respondedByUserId} is not null and ${t.respondedBySessionId} is not null and ${t.responseRequestId} is not null and ${t.responseHash} is not null
+        and ((${t.state}='approved' and ${t.resultGuardianVersion} is not null and ${t.respondedByUserId}=${t.targetUserId})
+          or (${t.state}='declined' and ${t.resultGuardianVersion} is null and ${t.respondedByUserId}=${t.targetUserId})
+          or (${t.state}='withdrawn' and ${t.resultGuardianVersion} is null and ${t.respondedByUserId}=${t.requestedByUserId})))
+    )`,
+    ),
+  ],
+)
+
 /**
  * Identidade PÚBLICA do adulto (proposta Família): o apelido que a comunidade vê e a resposta das
  * boas-vindas. Fonte única: o Hub lê daqui; nome, sobrenome e e-mail nunca viram apelido.

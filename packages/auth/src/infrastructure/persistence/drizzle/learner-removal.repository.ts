@@ -60,6 +60,7 @@ import {
 import { readCurrentRegularSession } from './regular-session-state'
 import {
   guardianAuthorities,
+  guardianChanges,
   guardianCreationDeclarations,
   guardianInvitations,
   institutionAccessTickets,
@@ -954,6 +955,7 @@ export class DrizzleLearnerRemovalRepository {
       )
       await plain(sql`delete from auth.profile_admissions where profile_id=${profileId}::uuid`)
       await chain('auth.profile_admission_attempts', 'predecessor_id')
+      await plain(sql`delete from ${guardianChanges} where profile_id=${profileId}::uuid`)
       await plain(sql`delete from ${profileGuardians} where profile_id=${profileId}::uuid`)
       await plain(sql`delete from ${guardianInvitations} where profile_id=${profileId}::uuid`)
       await chain('auth.profile_consent_decisions', 'replaces_decision_id')
