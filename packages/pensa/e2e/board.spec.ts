@@ -86,7 +86,7 @@ for (const band of AGE_BANDS)
 test('quadro completo: grupos, referências, imagem privada, versões e cópia recuperável', async ({
   page,
 }) => {
-  await page.goto('/?faixa=arquiteto&shell=0')
+  await page.goto('/?faixa=visionario&shell=0')
   const saved = page.getByRole('status').filter({ hasText: 'Guardado na conta' })
   await page.getByRole('button', { name: 'Nova ideia' }).click()
   await expect(saved).toBeVisible()
@@ -163,7 +163,7 @@ test('quadro completo: grupos, referências, imagem privada, versões e cópia r
 })
 
 test('o limite de registros cabe no quadro e retoma sem perder ideias', async ({ page }) => {
-  await page.goto('/?faixa=arquiteto&shell=0')
+  await page.goto('/?faixa=visionario&shell=0')
   await page.getByRole('button', { name: 'Nova ideia' }).click()
   await expect(page.getByRole('status').filter({ hasText: 'Guardado na conta' })).toBeVisible()
   for (let i = 0; i < 100; i++)
