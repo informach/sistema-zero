@@ -94,6 +94,8 @@ export interface OpenedRoom {
   manifest: MultiplayerManifest
   rulesHash: string
   kernelHash: string
+  /** Prazo dos direitos guardado (Etapa 5.1): a sala reconfere até ele; `null` = sem prazo. */
+  accessEnd: Date | null
 }
 
 export interface ConsumedSeat {
@@ -198,6 +200,7 @@ export class RoomRuntimeStore implements JournalStore {
         manifest: room.manifest,
         rulesHash: room.rulesHash,
         kernelHash: room.kernelHash,
+        accessEnd: room.accessEnd,
       }
     })
   }
@@ -548,6 +551,7 @@ export class RoomRuntimeStore implements JournalStore {
           manifest: claimed.manifest,
           rulesHash: claimed.rulesHash,
           kernelHash: claimed.kernelHash,
+          accessEnd: claimed.accessEnd,
         },
         durableSeq: claimed.durableTick,
         durableCursor: claimed.durableCursor,
@@ -701,6 +705,28 @@ export class RoomRuntimeStore implements JournalStore {
         return false
       await closeLockedRoom(context, room, 'recovery-expired', now)
       return true
+    })
+  }
+
+  /**
+   * Guarda o prazo renovado pela reconferência dos direitos. `false`: a sala não é mais deste
+   * processo nesta geração (quem a tiver reconfere de novo).
+   */
+  extendAccess(
+    roomId: string,
+    generation: number,
+    decision: { accessEnd: Date | null; rightsEpoch: number; policyVersion: number },
+  ): Promise<boolean> {
+    return this.inRoom(roomId, async (context, room) => {
+      if (room.generation !== generation || room.processId !== this.deps.processId) return false
+      const extended = await new RoomRepository(context).extendAccess({
+        roomId: room.id,
+        generation,
+        processId: this.deps.processId,
+        now: this.deps.clock(),
+        ...decision,
+      })
+      return extended !== null
     })
   }
 

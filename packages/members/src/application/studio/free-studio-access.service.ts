@@ -16,7 +16,7 @@ export interface FreeStudioActor {
 /** Product/mode rights and the same durable course union exposed by the unlocks endpoint. */
 export class FreeStudioAccessService {
   constructor(
-    private readonly access: Pick<AccessCheckService, 'execute'>,
+    private readonly access: Pick<AccessCheckService, 'executeQualified'>,
     private readonly unlocks: Pick<GetStudioUnlocksService, 'execute'>,
     /** Trilhas por faixa (T8): as ferramentas vêm da faixa (o adulto é Realizador). */
     private readonly tools: Pick<ToolAccessService, 'capabilitiesOf'>,
@@ -26,6 +26,30 @@ export class FreeStudioAccessService {
     inputActor: FreeStudioActor,
     purpose: 'discovery' | 'creation' | 'existing-pro' = 'creation',
     programmingLanguage: 'javascript' | 'python' = 'javascript',
+  ) {
+    return (await this.executeWithWindow(inputActor, purpose, programmingLanguage)).access
+  }
+
+  /**
+   * A mesma decisão, com o próximo instante em que a posse do produto pode mudar (o primeiro
+   * vencimento entre as fontes vigentes, do `executeQualified`). Quem guarda a decisão (a sala
+   * do Multiplayer) pergunta de novo até ele; `null` quando ela não dependeu de fonte com prazo.
+   */
+  async executeWithWindow(
+    inputActor: FreeStudioActor,
+    purpose: 'discovery' | 'creation' | 'existing-pro' = 'creation',
+    programmingLanguage: 'javascript' | 'python' = 'javascript',
+  ) {
+    const window: { nextChangeAt: Date | null } = { nextChangeAt: null }
+    const access = await this.decide(inputActor, purpose, programmingLanguage, window)
+    return { access, nextChangeAt: window.nextChangeAt }
+  }
+
+  private async decide(
+    inputActor: FreeStudioActor,
+    purpose: 'discovery' | 'creation' | 'existing-pro',
+    programmingLanguage: 'javascript' | 'python',
+    window: { nextChangeAt: Date | null },
   ) {
     const actor = { ...inputActor }
     if (actor.readOnly)
@@ -40,7 +64,9 @@ export class FreeStudioAccessService {
         throw new AccessDeniedError('A faixa Realizador não libera projetos Pro.')
       if (!actor.privileged) {
         const ref = creativeToolAccessRef('estudio-completo', 'adult')
-        const owned = await this.access.execute(actor.accountId, [ref])
+        const qualified = await this.access.executeQualified(actor.accountId, [ref])
+        window.nextChangeAt = qualified.nextChangeAt
+        const owned = qualified.access
         if (!owned.grants.includes(ref) && !owned.communities.includes(ref))
           throw new AccessDeniedError('Você não tem acesso ao Estúdio Completo adulto.')
       }
@@ -55,9 +81,11 @@ export class FreeStudioAccessService {
     // A prévia da equipe tem todas as ferramentas.
     if (actor.privileged && actor.userId === actor.accountId)
       return { blocks: null, pro: true, modes: ['blocks' as const, 'bridge' as const] }
-    const owned = actor.privileged
+    const qualified = actor.privileged
       ? null
-      : await this.access.execute(actor.accountId, ['estudio-completo'], actor.userId)
+      : await this.access.executeQualified(actor.accountId, ['estudio-completo'], actor.userId)
+    if (qualified) window.nextChangeAt = qualified.nextChangeAt
+    const owned = qualified?.access ?? null
     if (
       owned &&
       !owned.grants.includes('estudio-completo') &&

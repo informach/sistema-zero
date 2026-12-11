@@ -98,6 +98,11 @@ function seatStillHeld(
   return false
 }
 
+/** O prazo guardado da sala passou (a reconferência não o renovou a tempo). */
+function rightsLapsed(accessEnd: Date | null, now: Date): boolean {
+  return accessEnd !== null && accessEnd.getTime() <= now.getTime()
+}
+
 /** O que identifica o pedido para a idempotência: a origem pedida, sem os endereços assinados. */
 function originRequestKey(origin: z.infer<typeof RoomOriginRequestSchema>): unknown[] {
   return origin.kind === 'saved-project'
@@ -181,7 +186,12 @@ export class RoomService {
         origin.revision !== input.origin.revision)
     )
       return refuse('PROTOCOL_MISMATCH')
-    const decision = await this.deps.policy.authorizeRoom({ actor, origin, now })
+    const decision = await this.deps.policy.authorizeRoom({
+      actor,
+      origin,
+      language: manifest.engine.language,
+      now,
+    })
     if (!decision.allowed) return refuse(decision.reason)
     const author = roomOriginAuthor(origin)
 
@@ -316,6 +326,8 @@ export class RoomService {
           (room.status === 'reserved' && room.leaseUntil <= now)
         )
           return refuse('STALE_GENERATION')
+        // O direito de hospedar acabou no prazo guardado: ninguém novo entra até a sala fechar.
+        if (rightsLapsed(room.accessEnd, now)) return refuse('HOSTING_UNAVAILABLE')
         const decision = await this.deps.policy.authorizeSeat({
           actor,
           room: { roomId: room.id, origin: roomOriginOf(room), hostProfileId: room.hostProfileId },
@@ -373,6 +385,7 @@ export class RoomService {
       (room.status === 'reserved' && room.leaseUntil <= now)
     )
       return refuse('STALE_GENERATION')
+    if (rightsLapsed(room.accessEnd, now)) return refuse('HOSTING_UNAVAILABLE')
     const [seat] = await this.deps.db
       .select({
         status: roomParticipants.status,

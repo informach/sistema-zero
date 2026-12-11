@@ -56,6 +56,13 @@ describe('identidade da borda', () => {
       accountId: guardian,
       role: 'admin',
       delegatedSession: true,
+      // Só os x-auth-* de identidade, como a borda os deu, para a regra de direitos (5.1).
+      edge: {
+        'x-auth-user-id': USER,
+        'x-auth-user-role': 'admin',
+        'x-auth-user-status': 'active',
+        'x-auth-account-id': guardian,
+      },
     })
     expect(() => actorFromGateway(gateway({ 'x-auth-account-id': 'nao-e-uuid' }))).toThrow(
       'Autenticação necessária',
@@ -141,7 +148,18 @@ describe('HTTP das salas', () => {
     expect(response.status).toBe(201)
     expect(response.headers.get('cache-control')).toBe('private, no-store')
     expect(seen).toEqual({
-      actor: { subjectId: USER, accountId: USER, role: 'admin', delegatedSession: false },
+      actor: {
+        subjectId: USER,
+        accountId: USER,
+        role: 'admin',
+        delegatedSession: false,
+        // O corpo não entra na identidade da borda: só os cabeçalhos injetados pelo gateway.
+        edge: {
+          'x-auth-user-id': USER,
+          'x-auth-user-role': 'admin',
+          'x-auth-user-status': 'active',
+        },
+      },
       input: {
         origin: { kind: 'publication', publicationId: 'p' },
         idempotencyKey: 'chave-de-teste-00001',

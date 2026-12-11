@@ -28,6 +28,17 @@ export interface HostingPolicy {
   authorizeRoom(input: {
     readonly actor: MultiplayerActor
     readonly origin: RoomOrigin
+    /** A linguagem do jogo, do manifesto que o servidor compilou (nunca do pedido). */
+    readonly language: 'javascript' | 'python'
+    readonly now: Date
+  }): Promise<HostingDecision>
+  /**
+   * A sala já aberta pergunta de novo, pelo AUTOR e sem sessão viva, quando o prazo guardado se
+   * aproxima. Permitido devolve o prazo novo; negado ou indisponível no prazo fecha a sala.
+   */
+  authorizeContinuation(input: {
+    readonly origin: RoomOrigin
+    readonly language: 'javascript' | 'python'
     readonly now: Date
   }): Promise<HostingDecision>
   authorizeSeat(input: {

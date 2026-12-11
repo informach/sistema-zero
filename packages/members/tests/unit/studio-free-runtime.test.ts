@@ -99,14 +99,17 @@ async function setup(
   }
   const access = new FreeStudioAccessService(
     {
-      async execute(id, refs) {
+      async executeQualified(id, refs) {
         state.reads.push({ port: 'product', id })
         expect(refs).toEqual(['estudio-completo'])
         return {
-          grants: [],
-          communities: state.owned ? ['estudio-completo'] : [],
-          hasMaster: true,
-          hasMasterKids: true,
+          access: {
+            grants: [],
+            communities: state.owned ? ['estudio-completo'] : [],
+            hasMaster: true,
+            hasMasterKids: true,
+          },
+          nextChangeAt: null,
         }
       },
     },

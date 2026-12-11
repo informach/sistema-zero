@@ -1,0 +1,263 @@
+import { describe, expect, test } from 'bun:test'
+import {
+  HOSTING_DECISIONS_PATH,
+  HOSTING_DECISIONS_TOKEN_HEADER,
+} from '@sistemazero/core/multiplayer/hosting-decision'
+import type { RoomOrigin } from '@sistemazero/core/multiplayer/room-origin'
+import { RoomRightsService } from '../../src/application/rooms/room-rights.service'
+import type { OpenedRoom } from '../../src/application/rooms/room-runtime.store'
+import type { MultiplayerActor } from '../../src/domain/actor'
+import type { HostingDecision } from '../../src/domain/ports/hosting-policy.port'
+import { ConstructionTeamPolicy } from '../../src/infrastructure/policy/construction-team.policy'
+import {
+  HostOrTeamSeats,
+  MembersHostingPolicy,
+} from '../../src/infrastructure/policy/members-hosting.policy'
+import { actorFromGateway } from '../../src/interfaces/http/identity'
+
+const ACCOUNT = '22222222-2222-4222-a222-222222222222'
+const PROFILE = '33333333-3333-4333-a333-333333333333'
+const OTHER = '44444444-4444-4444-a444-444444444444'
+const TOKEN = 'k'.repeat(40)
+const NOW = new Date('2027-01-10T00:00:00.000Z')
+const saved: RoomOrigin = {
+  kind: 'saved-project',
+  projectId: 'projeto-1',
+  revision: 3,
+  sourceHash: 'a'.repeat(64),
+  accountId: ACCOUNT,
+  profileId: PROFILE,
+  audience: 'kids',
+}
+const child: MultiplayerActor = actorFromGateway(
+  new Headers({
+    'x-auth-user-id': PROFILE,
+    'x-auth-account-id': ACCOUNT,
+    'x-auth-user-role': 'customer',
+    'x-auth-user-status': 'active',
+    'x-auth-kids-context': 'student',
+    // Cabeçalho que não é de identidade não viaja.
+    'x-request-id': 'r-1',
+  }),
+)
+
+function policyWith(answer: (body: unknown) => Response | Promise<Response>) {
+  const seen: { url: string; init: RequestInit; body: unknown }[] = []
+  const unavailable: string[] = []
+  const policy = new MembersHostingPolicy({
+    membersUrl: new URL('http://members.internal:3003'),
+    token: TOKEN,
+    seats: new HostOrTeamSeats(new ConstructionTeamPolicy()),
+    fetch: (async (url: URL, init: RequestInit) => {
+      const body = JSON.parse(String(init.body))
+      seen.push({ url: String(url), init, body })
+      return answer(body)
+    }) as typeof fetch,
+    onUnavailable: (name) => unavailable.push(name),
+  })
+  return { policy, seen, unavailable }
+}
+const json = (value: unknown, status = 200) =>
+  new Response(JSON.stringify(value), { status, headers: { 'content-type': 'application/json' } })
+
+describe('abertura pela regra do editor', () => {
+  test('pergunta ao Members com o token próprio e a identidade da borda, e guarda o prazo', async () => {
+    const { policy, seen } = policyWith(() =>
+      json({
+        allowed: true,
+        recheckAt: '2027-02-01T00:00:00.000Z',
+        policyVersion: 2,
+        rightsEpoch: 0,
+      }),
+    )
+    const decision = await policy.authorizeRoom({
+      actor: child,
+      origin: saved,
+      language: 'javascript',
+      now: NOW,
+    })
+    expect(decision).toEqual({
+      allowed: true,
+      policyVersion: 2,
+      rightsEpoch: 0,
+      accessEnd: new Date('2027-02-01T00:00:00.000Z'),
+    })
+    expect(seen).toHaveLength(1)
+    expect(seen[0]?.url).toBe(`http://members.internal:3003${HOSTING_DECISIONS_PATH}`)
+    expect((seen[0]?.init.headers as Record<string, string>)[HOSTING_DECISIONS_TOKEN_HEADER]).toBe(
+      TOKEN,
+    )
+    expect(seen[0]?.init.redirect).toBe('error')
+    expect(seen[0]?.body).toEqual({
+      purpose: 'host',
+      author: { accountId: ACCOUNT, profileId: PROFILE, audience: 'kids' },
+      language: 'javascript',
+      edge: {
+        'x-auth-user-id': PROFILE,
+        'x-auth-account-id': ACCOUNT,
+        'x-auth-user-role': 'customer',
+        'x-auth-user-status': 'active',
+        'x-auth-kids-context': 'student',
+      },
+    })
+  })
+
+  test('recusa sem perguntar: projeto de outro perfil, publicação e ator sem borda', async () => {
+    const { policy, seen } = policyWith(() => json({ allowed: true }))
+    const ask = (actor: MultiplayerActor, origin: RoomOrigin) =>
+      policy.authorizeRoom({ actor, origin, language: 'javascript', now: NOW })
+    expect(await ask({ ...child, subjectId: OTHER }, saved)).toEqual({
+      allowed: false,
+      reason: 'HOSTING_UNAVAILABLE',
+    })
+    const { edge: _edge, ...withoutEdge } = child
+    expect(await ask(withoutEdge, saved)).toMatchObject({ allowed: false })
+    expect(
+      await ask(child, {
+        kind: 'publication',
+        binding: {
+          publicationId: OTHER,
+          revision: 'b'.repeat(64),
+          accountId: ACCOUNT,
+          profileId: PROFILE,
+          audience: 'kids',
+          ownershipVersion: 1,
+          space: { kind: 'public', id: null },
+        },
+      } as RoomOrigin),
+    ).toMatchObject({ allowed: false, reason: 'HOSTING_UNAVAILABLE' })
+    expect(seen).toEqual([])
+  })
+
+  test('negado pelo Members não abre; Members fora ou resposta estranha é indisponível', async () => {
+    const cases: [() => Response | Promise<Response>, HostingDecision][] = [
+      [
+        () => json({ allowed: false, reason: 'editor_rights' }),
+        { allowed: false, reason: 'HOSTING_UNAVAILABLE' },
+      ],
+      [() => json({ erro: 'x' }, 500), { allowed: false, reason: 'SERVICE_UNAVAILABLE' }],
+      [() => json({ allowed: true }), { allowed: false, reason: 'SERVICE_UNAVAILABLE' }],
+      [
+        () => new Response('não é json', { status: 200 }),
+        { allowed: false, reason: 'SERVICE_UNAVAILABLE' },
+      ],
+      [
+        () => Promise.reject(new TypeError('rede')),
+        { allowed: false, reason: 'SERVICE_UNAVAILABLE' },
+      ],
+    ]
+    for (const [answer, expected] of cases) {
+      const { policy } = policyWith(answer)
+      expect(
+        await policy.authorizeRoom({ actor: child, origin: saved, language: 'python', now: NOW }),
+      ).toEqual(expected)
+    }
+  })
+
+  test('a reconferência pergunta pelo autor, sem a sessão de quem abriu', async () => {
+    const { policy, seen } = policyWith(() =>
+      json({ allowed: true, recheckAt: null, policyVersion: 2, rightsEpoch: 0 }),
+    )
+    expect(
+      await policy.authorizeContinuation({ origin: saved, language: 'javascript', now: NOW }),
+    ).toMatchObject({ allowed: true, accessEnd: null })
+    expect(seen[0]?.body).toMatchObject({ edge: null, author: { profileId: PROFILE } })
+  })
+})
+
+describe('lugares na 5.1', () => {
+  test('o anfitrião autorizado e a equipe entram; outra pessoa não', async () => {
+    const seats = new HostOrTeamSeats(new ConstructionTeamPolicy())
+    const room = { roomId: OTHER, origin: saved, hostProfileId: PROFILE }
+    expect(await seats.authorizeSeat({ actor: child, room, now: NOW })).toMatchObject({
+      allowed: true,
+    })
+    expect(
+      await seats.authorizeSeat({
+        actor: { subjectId: OTHER, accountId: OTHER, role: 'customer', delegatedSession: false },
+        room,
+        now: NOW,
+      }),
+    ).toEqual({ allowed: false, reason: 'SPACE_FORBIDDEN' })
+    expect(
+      await seats.authorizeSeat({
+        actor: { subjectId: OTHER, accountId: OTHER, role: 'admin', delegatedSession: false },
+        room,
+        now: NOW,
+      }),
+    ).toMatchObject({ allowed: true })
+  })
+})
+
+describe('reconferência de sala aberta', () => {
+  const opened = {
+    roomId: OTHER,
+    generation: 2,
+    origin: saved,
+    manifest: { engine: { language: 'javascript' } },
+    accessEnd: new Date('2027-01-10T00:00:30.000Z'),
+  } as unknown as OpenedRoom
+
+  function service(decision: HostingDecision | Error, stored: boolean | Error = true) {
+    const writes: unknown[] = []
+    const rights = new RoomRightsService({
+      policy: {
+        async authorizeContinuation(input) {
+          expect(input.language).toBe('javascript')
+          if (decision instanceof Error) throw decision
+          return decision
+        },
+      },
+      store: {
+        async extendAccess(roomId, generation, value) {
+          writes.push({ roomId, generation, value })
+          if (stored instanceof Error) throw stored
+          return stored
+        },
+      },
+      clock: () => NOW,
+    })
+    return { rights, writes }
+  }
+  const allowed = (accessEnd: Date | null): HostingDecision => ({
+    allowed: true,
+    policyVersion: 2,
+    rightsEpoch: 0,
+    accessEnd,
+  })
+
+  test('renovado: guarda o prazo novo no banco antes de seguir', async () => {
+    const next = new Date('2027-02-10T00:00:00.000Z')
+    const { rights, writes } = service(allowed(next))
+    expect(await rights.recheck(opened)).toEqual({ kind: 'allowed', accessEnd: next })
+    expect(writes).toEqual([
+      {
+        roomId: OTHER,
+        generation: 2,
+        value: { allowed: true, policyVersion: 2, rightsEpoch: 0, accessEnd: next },
+      },
+    ])
+  })
+
+  test('negado ou "permitido" já vencido encerram; nada é gravado', async () => {
+    for (const decision of [
+      { allowed: false, reason: 'HOSTING_UNAVAILABLE' } as const,
+      allowed(NOW),
+    ]) {
+      const { rights, writes } = service(decision)
+      expect(await rights.recheck(opened)).toEqual({ kind: 'denied' })
+      expect(writes).toEqual([])
+    }
+  })
+
+  test('Members fora, exceção ou banco sem a sala: indisponível, nunca permitido', async () => {
+    const cases = [
+      service({ allowed: false, reason: 'SERVICE_UNAVAILABLE' }),
+      service(new Error('rede')),
+      service(allowed(null), false),
+      service(allowed(null), new Error('banco')),
+    ]
+    for (const { rights } of cases)
+      expect(await rights.recheck(opened)).toEqual({ kind: 'unavailable' })
+  })
+})

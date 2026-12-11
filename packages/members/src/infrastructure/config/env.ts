@@ -149,6 +149,9 @@ const EnvSchema = z
     MEMBERS_PROFILE_ADMISSION_TOKEN: z.string().min(16).optional(),
     // P1-03: produtores de fonte e donos de conteúdo (S2S, sem Gateway). Ausente = rotas recusam.
     MEMBERS_ACCESS_RIGHTS_TOKEN: z.string().min(32).optional(),
+    // Etapa 5.1 do Multiplayer: só a pergunta "quem pode hospedar" (S2S, sem Gateway). Ausente =
+    // a rota recusa e o Multiplayer não abre sala pela regra do editor.
+    MEMBERS_MULTIPLAYER_HOSTING_TOKEN: z.string().min(32).optional(),
     // Exclusiva Gateway→Members, só entrega/seleção de compras; ausência sempre recusa essas rotas.
     MEMBERS_COMMERCE_DELIVERY_TOKEN: z
       .string()
@@ -496,6 +499,20 @@ const EnvSchema = z
     {
       message: 'A credencial de entrega comercial deve ser exclusiva.',
       path: ['MEMBERS_COMMERCE_DELIVERY_TOKEN'],
+    },
+  )
+  .refine(
+    (env) =>
+      !env.MEMBERS_MULTIPLAYER_HOSTING_TOKEN ||
+      ![
+        env.INTERNAL_API_TOKEN,
+        env.MEMBERS_PROFILE_ADMISSION_TOKEN,
+        env.MEMBERS_ACCESS_RIGHTS_TOKEN,
+        env.MEMBERS_COMMERCE_DELIVERY_TOKEN,
+      ].includes(env.MEMBERS_MULTIPLAYER_HOSTING_TOKEN),
+    {
+      message: 'A credencial do Multiplayer deve ser exclusiva.',
+      path: ['MEMBERS_MULTIPLAYER_HOSTING_TOKEN'],
     },
   )
   .refine((env) => env.NODE_ENV !== 'production' || Boolean(env.MEMBERS_PROFILE_ADMISSION_TOKEN), {

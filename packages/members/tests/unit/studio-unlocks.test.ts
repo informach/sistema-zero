@@ -192,12 +192,15 @@ describe('GetStudioUnlocksService', () => {
     let journeyAllowsStudio = false
     const access = new FreeStudioAccessService(
       {
-        async execute() {
+        async executeQualified() {
           return {
-            grants: [],
-            communities: ownsProduct ? ['estudio-completo'] : [],
-            hasMaster: false,
-            hasMasterKids: false,
+            access: {
+              grants: [],
+              communities: ownsProduct ? ['estudio-completo'] : [],
+              hasMaster: false,
+              hasMasterKids: false,
+            },
+            nextChangeAt: null,
           }
         },
       },

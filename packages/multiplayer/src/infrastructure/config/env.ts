@@ -35,6 +35,14 @@ const EnvSchema = z
      */
     MP_SAVED_PROJECT_STORAGE_BASE_URL: z.string().url().max(2048).optional(),
     /**
+     * Etapa 5.1: a regra de quem abre sala. `construction` (padrão) = só a equipe, como na
+     * construção; `members` = a regra do editor, perguntada ao Members pela rota privada com o
+     * token próprio (`MEMBERS_MULTIPLAYER_HOSTING_TOKEN` do Members).
+     */
+    MP_HOSTING_POLICY: z.enum(['construction', 'members']).default('construction'),
+    MP_MEMBERS_URL: z.string().url().max(2048).optional(),
+    MP_MEMBERS_HOSTING_TOKEN: z.string().trim().min(32).optional(),
+    /**
      * Retomada (6.5, MP-23): o bucket PRIVADO do R2 dos checkpoints e do diário (separado dos
      * artefatos públicos), com a conta e a credencial do serviço. Os quatro juntos, ou nenhum: sem
      * eles, nada é durável e a sala sem dono fecha. Fora da produção, `MP_CHECKPOINT_DIR` usa um
@@ -106,6 +114,15 @@ const EnvSchema = z
     message: 'Em produção os checkpoints ficam no R2, nunca em diretório local',
     path: ['MP_CHECKPOINT_DIR'],
   })
+  .refine(
+    (env) =>
+      env.MP_HOSTING_POLICY !== 'members' ||
+      Boolean(env.MP_MEMBERS_URL && env.MP_MEMBERS_HOSTING_TOKEN),
+    {
+      message: 'A regra do editor exige MP_MEMBERS_URL e MP_MEMBERS_HOSTING_TOKEN',
+      path: ['MP_HOSTING_POLICY'],
+    },
+  )
   .refine((env) => env.NODE_ENV !== 'production' || Boolean(env.INTERNAL_API_TOKEN), {
     message: 'Em produção é obrigatório: INTERNAL_API_TOKEN',
     path: ['INTERNAL_API_TOKEN'],

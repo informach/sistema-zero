@@ -43,6 +43,16 @@ export class ConstructionTeamPolicy implements HostingPolicy {
       return { allowed: false, reason: 'HOSTING_UNAVAILABLE' }
     return decide(input.actor)
   }
+  /** A regra da construção não tem prazo (`accessEnd` nulo): a sala nunca pergunta de novo. */
+  async authorizeContinuation(): Promise<HostingDecision> {
+    return {
+      allowed: true,
+      policyVersion: CONSTRUCTION_POLICY_VERSION,
+      rightsEpoch: 0,
+      accessEnd: null,
+    }
+  }
+
   async authorizeSeat(input: {
     actor: MultiplayerActor
     room?: SeatPolicyRoom

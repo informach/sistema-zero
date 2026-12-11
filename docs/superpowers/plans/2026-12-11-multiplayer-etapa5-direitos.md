@@ -63,15 +63,22 @@ Nada no Core é importado pelo índice `@sistemazero/core/multiplayer` no editor
 
 - **Members:** `POST /members/internal/multiplayer/hosting-decisions`, com token próprio, sem rota
   no gateway.
-  - Para `host`, refaz a prova da sessão no Auth e usa o `FreeStudioAccessService` (`creation`) do
-    autor do projeto salvo. Devolve `recheckAt = nextChangeAt`.
-  - Recusa sessão de suporte, sessão delegada que não é a do próprio perfil e sessão de escola.
-- **Gateway:** repassa ao Multiplayer o id da sessão (Kids ou regular) só nas rotas
-  `/multiplayer/*`.
+  - Para `host`, usa o `FreeStudioAccessService` (`creation`, na linguagem do manifesto) do
+    autor do projeto salvo e devolve `recheckAt = nextChangeAt`.
+  - **Ajuste da implementação:** a identidade é a que a borda injetou (os `x-auth-*` de
+    identidade, repassados pelo Multiplayer no corpo), com o mesmo `resolveStudioFreeActor` do
+    editor. A prova da sessão no Auth a cada pergunta fica para a 5.5 (revogações), junto com o
+    repasse do id da sessão pelo gateway.
+  - Recusa conta inativa, suporte, computador, perfil que não é o autor e Escola.
+  - Os três motivos do editor (produto, faixa, curso) viram um só, `editor_rights`: o erro do
+    editor não tem código, e o texto não é contrato. O editor continua mostrando o motivo exato.
 - **Multiplayer:** `MembersHostingPolicy` substitui a `ConstructionTeamPolicy` atrás de uma
-  variável (`MP_HOSTING_POLICY=members`).
-  - A sala guarda `recheckAt`, reconfere nele e fecha se for negado.
+  variável (`MP_HOSTING_POLICY=members`; padrão `construction`).
+  - A sala guarda `recheckAt` (`access_end`). Reconfere um minuto antes, de 15 em 15 s, grava o
+    prazo novo e fecha no prazo sem renovação confirmada.
+  - Depois do prazo, ninguém novo entra nem recebe o jogo da sala.
   - Members fora do ar é indisponível, nunca liberado.
+  - Lugares na 5.1: o anfitrião autorizado e a equipe. Os outros entram com a 5.2 e a 5.3.
 - **Testes negativos primeiro:**
   - sem licença;
   - licença vencendo no meio da sala;

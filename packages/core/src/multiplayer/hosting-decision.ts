@@ -1,0 +1,87 @@
+import { z } from 'zod'
+import { IdentityUuidSchema } from '../identity'
+
+/**
+ * Pergunta S2S do Multiplayer ao Members (Etapa 5.1): o autor pode hospedar o próprio jogo agora?
+ * A resposta vem da MESMA regra do editor (Estúdio Completo, faixa e curso da linguagem), para
+ * que nenhuma matrícula antiga mude por causa do Multiplayer e o Multiplayer não vire compra à
+ * parte. O Members é a autoridade; este contrato não é licença nem token reutilizável.
+ */
+
+/**
+ * Os `x-auth-*` que a borda injetou na abertura da sala, repassados sem mudança pelo Multiplayer
+ * (que os recebeu do gateway). Só estes nomes viajam; nenhum outro cabeçalho vira identidade.
+ */
+export const HOSTING_EDGE_IDENTITY_HEADERS = [
+  'x-auth-user-id',
+  'x-auth-user-role',
+  'x-auth-user-status',
+  'x-auth-account-id',
+  'x-auth-kids-context',
+  'x-auth-kids-institution-id',
+  'x-auth-impersonator-id',
+  'x-auth-impersonation-mode',
+  'x-auth-profile-name',
+  'x-auth-profile-public',
+  'x-auth-desktop-device-id',
+  'x-auth-app',
+] as const
+export type HostingEdgeIdentityHeader = (typeof HOSTING_EDGE_IDENTITY_HEADERS)[number]
+
+export const HostingEdgeIdentitySchema = z
+  .partialRecord(z.enum(HOSTING_EDGE_IDENTITY_HEADERS), z.string().min(1).max(512))
+  .refine((headers) => typeof headers['x-auth-user-id'] === 'string', 'Sem usuário da borda.')
+export type HostingEdgeIdentity = z.infer<typeof HostingEdgeIdentitySchema>
+
+export const HostingAuthorSchema = z.strictObject({
+  accountId: IdentityUuidSchema,
+  profileId: IdentityUuidSchema,
+  audience: z.enum(['kids', 'adult']),
+})
+export type HostingAuthor = z.infer<typeof HostingAuthorSchema>
+
+export const HostingDecisionRequestSchema = z.strictObject({
+  purpose: z.literal('host'),
+  author: HostingAuthorSchema,
+  language: z.enum(['javascript', 'python']),
+  /**
+   * Quem abre a sala, como a borda o identificou. `null` na reconferência do prazo (a sala já
+   * aberta pergunta de novo pelo autor, sem sessão viva): nunca vale como prévia da equipe.
+   */
+  edge: HostingEdgeIdentitySchema.nullable(),
+})
+export type HostingDecisionRequest = z.infer<typeof HostingDecisionRequestSchema>
+
+/** Versão da regra "o direito do editor" gravada em cada sala (a da construção é 1). */
+export const EDITOR_RIGHTS_HOSTING_POLICY_VERSION = 2
+
+export const HOSTING_DENIAL_REASONS = [
+  /**
+   * A regra do editor não deixa o autor criar no Estúdio Completo agora (produto, faixa ou curso
+   * da linguagem). O editor mostra o motivo exato; a sala só não abre.
+   */
+  'editor_rights',
+  /** Sessão que não pode abrir sala: suporte, computador, perfil de outra pessoa. */
+  'session',
+  /** Contexto da Escola: desligado até o aceite escolar próprio. */
+  'school',
+] as const
+
+export const HostingDecisionResponseSchema = z.discriminatedUnion('allowed', [
+  z.strictObject({
+    allowed: z.literal(true),
+    /**
+     * Próximo instante em que o direito pode mudar (o primeiro vencimento entre as fontes
+     * vigentes). A sala pergunta de novo até ele; `null` = sem vencimento conhecido.
+     */
+    recheckAt: z.iso.datetime({ offset: true }).nullable(),
+    policyVersion: z.number().int().positive().max(Number.MAX_SAFE_INTEGER),
+    rightsEpoch: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER),
+  }),
+  z.strictObject({ allowed: z.literal(false), reason: z.enum(HOSTING_DENIAL_REASONS) }),
+])
+export type HostingDecisionResponse = z.infer<typeof HostingDecisionResponseSchema>
+
+/** Rota privada do Members (sem rota no gateway) e o cabeçalho do token próprio. */
+export const HOSTING_DECISIONS_PATH = '/members/internal/multiplayer/hosting-decisions'
+export const HOSTING_DECISIONS_TOKEN_HEADER = 'x-multiplayer-hosting-token'
