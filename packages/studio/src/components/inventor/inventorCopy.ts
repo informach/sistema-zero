@@ -1,0 +1,36 @@
+/**
+ * Os textos das peças do Inventor no Estúdio (proposta visual de 11/12/2026). ⚠️ Ficam FORA dos
+ * dicionários comuns (`core/i18n/shared`) de propósito: os dicionários entram na primeira tela do
+ * Estúdio, e o teto do pacote inicial (`initialBundleBudget.test.ts`, 380 kB) não comporta textos
+ * que só a faixa Inventor do Kids lê. Só português, como o resto da faixa.
+ */
+export const INVENTOR_COPY = {
+  partes: {
+    titulo: 'Partes do projeto:',
+    estado: { todo: 'A fazer', testing: 'Testando', done: 'Feito' },
+    nova: 'Nova parte do projeto',
+    exemplo: 'Ex.: Drones',
+    por: 'Pôr parte',
+    avancar: (nome: string, estado: string) => `${nome}, ${estado}. Tocar muda o estado`,
+    tirar: (nome: string) => `Tirar a parte ${nome}`,
+    conta: (feitas: number, total: number) => `${feitas} de ${total} feitas`,
+  },
+  ponte: {
+    titulo: 'O que o texto quer dizer',
+    dica: 'Clique num bloco e a linha dele acende. Antes de mudar um número no texto, diga o que você acha que vai acontecer.',
+    palavras: {
+      let: 'cria um valor com nome e o valor do começo.',
+      if: 'é o bloco “se”: o que está entre parênteses é a condição.',
+      compare: 'maior que, menor que, igual a.',
+      property: 'uma informação de um personagem: aqui, a posição x do drone.',
+      function: 'uma ação com nome que recebe um valor (a ação com valor dos blocos).',
+      braces: 'o que fica dentro do bloco, como o encaixe do “se”.',
+    },
+  },
+  mural: {
+    comoJogar: 'Como jogar',
+    comoJogarNota: 'Quem nunca viu o jogo precisa conseguir jogar só com isto.',
+    testei: 'O que você fez e testou',
+    testeiExemplo: 'Ex.: fiz a patrulha dos drones e testei com velocidade 2 e 6',
+  },
+} as const

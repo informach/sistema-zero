@@ -1,7 +1,9 @@
 import { type JSX, useEffect, useId, useState } from 'react'
 import { useProjectStore } from '../../state/projectStore'
 import { useStudioConfig } from '../../studio/config'
-import { useT } from '../../studio/i18n'
+import { INVENTOR_COPY } from '../inventor/inventorCopy'
+
+const C = INVENTOR_COPY.partes
 
 /** O estado de uma parte do projeto, na ordem em que a criança avança. */
 export const ESTADOS_DA_PARTE = ['todo', 'testing', 'done'] as const
@@ -58,7 +60,6 @@ export function InventorPartes(): JSX.Element | null {
 }
 
 function PartesDoInventor(): JSX.Element | null {
-  const t = useT()
   const campo = useId()
   const projectId = useProjectStore((s) => s.project?.id ?? null)
   const [partes, setPartes] = useState<ParteDoProjeto[]>([])
@@ -95,7 +96,7 @@ function PartesDoInventor(): JSX.Element | null {
       className="flex flex-wrap items-center gap-x-3 gap-y-1.5 border-b border-sz-border bg-sz-panel px-3 py-2"
       data-sz-inventor-partes=""
     >
-      <span className="text-xs font-bold text-sz-fg-soft">{t('inventor.parts.title')}</span>
+      <span className="text-xs font-bold text-sz-fg-soft">{C.titulo}</span>
       <ul className="m-0 flex list-none flex-wrap items-center gap-1.5 p-0">
         {partes.map((parte, index) => (
           <li key={parte.nome} className="flex items-center gap-0.5">
@@ -103,10 +104,7 @@ function PartesDoInventor(): JSX.Element | null {
               type="button"
               className="sz-pro-btn sz-pro-btn--sm"
               data-estado={parte.estado}
-              aria-label={t('inventor.parts.cycle', {
-                name: parte.nome,
-                state: t(`inventor.parts.state.${parte.estado}`),
-              })}
+              aria-label={C.avancar(parte.nome, C.estado[parte.estado])}
               onClick={() =>
                 guardar(
                   partes.map((item, i) =>
@@ -116,14 +114,12 @@ function PartesDoInventor(): JSX.Element | null {
               }
             >
               <span>{parte.nome}</span>
-              <span className="text-xs text-sz-fg-soft">
-                · {t(`inventor.parts.state.${parte.estado}`)}
-              </span>
+              <span className="text-xs text-sz-fg-soft">· {C.estado[parte.estado]}</span>
             </button>
             <button
               type="button"
               className="sz-pro-btn sz-pro-btn--sm"
-              aria-label={t('inventor.parts.remove', { name: parte.nome })}
+              aria-label={C.tirar(parte.nome)}
               onClick={() => guardar(partes.filter((_, i) => i !== index))}
             >
               ×
@@ -140,25 +136,23 @@ function PartesDoInventor(): JSX.Element | null {
           }}
         >
           <label htmlFor={campo} className="sr-only">
-            {t('inventor.parts.new')}
+            {C.nova}
           </label>
           <input
             id={campo}
             value={nova}
             maxLength={NOME_DA_PARTE_MAX}
-            placeholder={t('inventor.parts.placeholder')}
+            placeholder={C.exemplo}
             onChange={(event) => setNova(event.target.value)}
             className="h-8 w-40 rounded-md border border-sz-border bg-sz-bg px-2 text-sm text-sz-fg"
           />
           <button type="submit" className="sz-pro-btn sz-pro-btn--sm" disabled={!nova.trim()}>
-            {t('inventor.parts.add')}
+            {C.por}
           </button>
         </form>
       ) : null}
       {partes.length ? (
-        <span className="ml-auto text-xs text-sz-fg-soft">
-          {t('inventor.parts.count', { done: feitas, total: partes.length })}
-        </span>
+        <span className="ml-auto text-xs text-sz-fg-soft">{C.conta(feitas, partes.length)}</span>
       ) : null}
     </div>
   )

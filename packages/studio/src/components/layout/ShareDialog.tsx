@@ -29,6 +29,7 @@ import {
   type StudioShareWall,
   type StudioShareWalls,
 } from '../../studio/share'
+import { INVENTOR_COPY } from '../inventor/inventorCopy'
 import { Spinner } from './LoadingViews'
 import { ProPublicationHistory } from './ProPublicationHistory'
 
@@ -779,17 +780,17 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
           {/* Resumo */}
           <label className="block">
             <span className="mb-1 block font-medium text-sz-fg-soft text-xs">
-              {t(inventor ? 'share.field.howToPlay' : 'share.field.summary')}
+              {inventor ? INVENTOR_COPY.mural.comoJogar : t('share.field.summary')}
             </span>
             {inventor ? (
               <span className="mb-1 block text-sz-fg-mute text-xs">
-                {t('share.field.howToPlay.note')}
+                {INVENTOR_COPY.mural.comoJogarNota}
               </span>
             ) : null}
             <textarea
               name="share-description"
               autoComplete="off"
-              aria-label={t(inventor ? 'share.field.howToPlay' : 'share.field.summary')}
+              aria-label={inventor ? INVENTOR_COPY.mural.comoJogar : t('share.field.summary')}
               value={description}
               maxLength={limiteDaDescricao}
               rows={3}
@@ -847,16 +848,16 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
           {inventor ? (
             <label className="block" data-sz-share-inventor="">
               <span className="mb-1 block font-medium text-sz-fg-soft text-xs">
-                {t('share.field.tested')}
+                {INVENTOR_COPY.mural.testei}
               </span>
               <textarea
                 name="share-tested"
                 autoComplete="off"
-                aria-label={t('share.field.tested')}
+                aria-label={INVENTOR_COPY.mural.testei}
                 value={testei}
                 maxLength={LIMITE_DO_TESTEI}
                 rows={2}
-                placeholder={t('share.field.tested.placeholder')}
+                placeholder={INVENTOR_COPY.mural.testeiExemplo}
                 onChange={(e) => setTestei(e.target.value.slice(0, LIMITE_DO_TESTEI))}
                 disabled={publishing}
                 className="w-full resize-none rounded-md border border-sz-border bg-sz-bg px-3 py-2 text-sm text-sz-fg disabled:opacity-60"
