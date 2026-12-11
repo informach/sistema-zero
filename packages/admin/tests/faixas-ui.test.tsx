@@ -214,7 +214,11 @@ function route(call: Call): Reply {
   if (path === '/api/members/faixas/trilhas' && call.method === 'GET') return ok(matrix)
   if (path === '/api/members/faixas/ferramentas')
     return ok({
-      bands: AGE_BANDS.map((band) => ({ band, capabilities: AGE_BAND_DEFAULT_CAPABILITIES[band] })),
+      bands: AGE_BANDS.map((band) => ({
+        band,
+        capabilities: AGE_BAND_DEFAULT_CAPABILITIES[band],
+        revision: null,
+      })),
     })
   if (path.startsWith('/api/members/faixas/cobertura/'))
     return ok(coverage(path.split('/').pop() ?? ''))
@@ -433,7 +437,7 @@ describe('Recursos das ferramentas', () => {
     ).toEqual([
       [
         '/api/members/faixas/faisca/ferramentas',
-        { capabilities: ['studio', 'pinta', 'molda', 'pensa', 'ai'] },
+        { capabilities: ['studio', 'pinta', 'molda', 'pensa', 'ai'], expectedRevision: null },
       ],
     ])
     expect(button('Salvar')?.disabled).toBe(true)

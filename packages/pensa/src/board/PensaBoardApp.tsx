@@ -333,7 +333,9 @@ function BoardWorkspace({
                       ? 'Guardando…'
                       : state.dirty
                         ? 'Edição nesta janela'
-                        : 'Guardado na conta'
+                        : adapter.boardStorage === 'temporary'
+                          ? 'Guardado nesta prévia'
+                          : 'Guardado na conta'
                   : 'Um lugar para suas ideias'}
               </span>
               {onOpenPlanner ? (
@@ -399,7 +401,11 @@ function BoardWorkspace({
                 <pre>{doc.nodes.map((node) => node.text || node.kind).join('\n')}</pre>
               </div>
               <div>
-                <h3>Guardado na conta</h3>
+                <h3>
+                  {adapter.boardStorage === 'temporary'
+                    ? 'Guardado nesta prévia'
+                    : 'Guardado na conta'}
+                </h3>
                 <pre>
                   {state.conflict.document.nodes.map((node) => node.text || node.kind).join('\n')}
                 </pre>

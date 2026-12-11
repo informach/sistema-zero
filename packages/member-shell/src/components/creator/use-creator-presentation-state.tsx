@@ -9,6 +9,7 @@ import {
 import type { CreatorPresentationController } from '@sistemazero/ui/creator-presentation'
 import { useMemo } from 'react'
 import type { CreatorToolPreferencesEndpoint } from '../../lib/creator-tool-preferences-client'
+import { useLessonPreview } from '../lesson-preview-context'
 import { useCreatorToolPreference } from './use-creator-tool-preference'
 
 export function useCreatorPresentationState({
@@ -24,6 +25,13 @@ export function useCreatorPresentationState({
   readOnly?: boolean
   endpoint?: CreatorToolPreferencesEndpoint
 }) {
+  const preview = useLessonPreview()
+  if (preview) {
+    band = preview.band ?? null
+    viewerId = null
+    endpoint = undefined
+    readOnly = true
+  }
   const preference = useCreatorToolPreference({ viewerId, tool, readOnly, endpoint })
   const presentation = useMemo(
     () => creatorPedagogicalPresentation(tool, band, preference.preference?.supports),

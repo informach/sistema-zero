@@ -738,6 +738,19 @@ export const ageBandToolPolicy = members.table(
   ],
 )
 
+/** Immutable snapshots of accepted editorial tool-policy changes. */
+export const ageBandToolPolicyHistory = members.table(
+  'age_band_tool_policy_history',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    band: text('band').$type<AgeBand>().notNull(),
+    capabilities: jsonb('capabilities').$type<ToolCapability[]>().notNull(),
+    updatedBy: uuid('updated_by').notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [index('age_band_tool_policy_history_band_at_idx').on(t.band, t.updatedAt)],
+)
+
 /**
  * Trilhas por faixa (T8): o que alguma faixa já liberou para a criança. Nada liberado é retirado: se
  * ela entra numa turma de faixa menor, continua com o que tinha. Apagado com a criança.

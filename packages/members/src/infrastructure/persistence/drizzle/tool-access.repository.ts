@@ -7,6 +7,7 @@ import {
 } from '@sistemazero/core/creator-tools'
 import type { LearningStorageIdentity } from '@sistemazero/core/learning-identity'
 import { and, eq, inArray, sql } from 'drizzle-orm'
+import { BandAuthoringError } from '../../../domain/band-authoring/band-authoring'
 import type {
   LearnerToolsRepository,
   ToolPolicyRepository,
@@ -16,6 +17,7 @@ import { learnerBandSnapshots } from './learner-band.schema'
 import {
   adultJourneyGrants,
   ageBandToolPolicy,
+  ageBandToolPolicyHistory,
   learnerLegacyJourneyCapabilities,
   learnerRetainedCapabilities,
 } from './schema'
@@ -36,12 +38,54 @@ export class DrizzleToolAccessRepository implements ToolPolicyRepository, Learne
     return new Map(rows.map((row) => [row.band, row.capabilities.filter(isCreatorCapability)]))
   }
 
-  async save(band: AgeBand, capabilities: readonly CreatorCapability[], actorId: string) {
-    const values = { capabilities: [...capabilities], updatedBy: actorId, updatedAt: new Date() }
-    await this.db
-      .insert(ageBandToolPolicy)
-      .values({ band, ...values })
-      .onConflictDoUpdate({ target: ageBandToolPolicy.band, set: values })
+  async entries() {
+    return this.db
+      .select({
+        band: ageBandToolPolicy.band,
+        capabilities: ageBandToolPolicy.capabilities,
+        revision: sql<string>`to_char(${ageBandToolPolicy.updatedAt} at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`,
+      })
+      .from(ageBandToolPolicy)
+  }
+
+  async history(band: AgeBand) {
+    const rows = await this.db.execute<{
+      capabilities: CreatorCapability[]
+      actorId: string
+      revision: string
+    }>(sql`
+      select capabilities, updated_by as "actorId", to_char(updated_at at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as revision
+      from ${ageBandToolPolicyHistory} where band = ${band} order by updated_at desc limit 20`)
+    return [...rows]
+  }
+
+  async save(
+    band: AgeBand,
+    capabilities: readonly CreatorCapability[],
+    actorId: string,
+    expectedRevision: string | null,
+  ) {
+    const rows = await this.db.execute<{ capabilities: CreatorCapability[]; revision: string }>(sql`
+      with accepted as (
+        insert into members.age_band_tool_policy as current (band, capabilities, updated_by, updated_at)
+        select ${band}, ${JSON.stringify(capabilities)}::jsonb, ${actorId}::uuid, clock_timestamp()
+        where ${expectedRevision}::timestamptz is null or exists (
+          select 1 from members.age_band_tool_policy where band = ${band} and updated_at = ${expectedRevision}::timestamptz)
+        on conflict (band) do update set capabilities = excluded.capabilities, updated_by = excluded.updated_by,
+          updated_at = greatest(clock_timestamp(), current.updated_at + interval '1 microsecond')
+        where current.updated_at = ${expectedRevision}::timestamptz
+        returning band, capabilities, updated_by, updated_at
+      ), recorded as (
+        insert into members.age_band_tool_policy_history (band, capabilities, updated_by, updated_at)
+        select band, capabilities, updated_by, updated_at from accepted returning id
+      ) select capabilities, to_char(updated_at at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as revision
+        from accepted where exists (select 1 from recorded)`)
+    if (rows.length !== 1)
+      throw new BandAuthoringError(
+        'BAND_AUTHORING_CONFLICT',
+        'Outra pessoa alterou esta faixa. Abra os recursos novamente antes de salvar.',
+      )
+    return rows[0]!
   }
 
   async retained(profileId: string, ageBand: AgeBand | null): Promise<CreatorCapability[]> {

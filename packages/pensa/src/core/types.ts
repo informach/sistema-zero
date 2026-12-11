@@ -27,6 +27,8 @@ export type PensaMascotPose = 'happy' | 'thinking' | 'celebrating' | 'sleeping' 
 
 /** Browser integration only. Project availability is supplied by the server. */
 export interface PensaHostAdapter {
+  /** Editorial previews use an ephemeral board transport rather than the learner's account. */
+  boardStorage?: 'account' | 'temporary'
   viewerId?: string
   transport: PensaTransport
   mode: 'kids' | 'adult'
