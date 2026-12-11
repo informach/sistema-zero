@@ -50,7 +50,11 @@ export function prepareStudioPythonImportIdentities(input: {
   const fileIndex = new Map(
     files.map((file) => [
       file.path,
-      { file, symbols: new Map(file.bindings.symbols.map((symbol) => [symbol.id, symbol])) },
+      {
+        file,
+        symbols: new Map(file.bindings.symbols.map((symbol) => [symbol.id, symbol])),
+        scopes: new Map(file.bindings.scopes.map((scope) => [scope.id, scope])),
+      },
     ]),
   )
   if (fileIndex.size !== files.length) unavailable()
@@ -134,7 +138,9 @@ export function prepareStudioPythonImportIdentities(input: {
         if (
           !record ||
           record.kind === 'star' ||
-          record.scope !== 's0' ||
+          (record.scope === 's0'
+            ? edge.deferred === true
+            : edge.deferred !== true || source?.scopes.get(record.scope)?.kind !== 'function') ||
           record.kind !== edge.kind ||
           record.binding !== edge.binding ||
           owner?.source !== 'project' ||

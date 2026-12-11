@@ -15,7 +15,10 @@ import {
 } from '@sistemazero/core/studio/python-file-roles'
 import { prepareStudioPythonImportIdentities } from '@sistemazero/core/studio/python-import-roles'
 import { prepareStudioPythonMemberRoles } from '@sistemazero/core/studio/python-member-roles'
-import { prepareStudioPythonNamespace } from '@sistemazero/core/studio/python-namespace'
+import {
+  prepareStudioPythonImportCandidates,
+  prepareStudioPythonNamespace,
+} from '@sistemazero/core/studio/python-namespace'
 import { StudioPythonSdkNamespaceRequiredError } from '@sistemazero/core/studio/python-namespace-demand'
 import {
   prepareStudioPythonNamespaceProbes,
@@ -23,6 +26,10 @@ import {
   StudioPythonNamespaceProbeRecipeSchema,
 } from '@sistemazero/core/studio/python-namespace-probe'
 import { StudioPythonPublicNameSchema } from '@sistemazero/core/studio/python-namespace-sdk'
+import {
+  prepareStudioPythonObjectMethods,
+  type StudioPythonObjectMethodCandidate,
+} from '@sistemazero/core/studio/python-object-methods'
 import {
   studioPythonDeploymentRoute,
   verifyStudioPythonDeployment,
@@ -42,6 +49,7 @@ import {
   type StudioPythonSourceInputId,
   verifyStudioPythonSourceBatchReport,
 } from '@sistemazero/core/studio/python-source-analysis'
+import { STUDIO_PYTHON_STRUCTURE_LIMITS } from '@sistemazero/core/studio/python-structure-limits'
 import {
   prepareStudioPythonRoleResolution,
   StudioPythonAccessIdentityRequiredError,
@@ -63,25 +71,39 @@ const sdkDependency = z.strictObject({
   sdkReceiptSha256: z.string().regex(/^[a-f0-9]{64}$/),
 })
 type SdkDependency = z.infer<typeof sdkDependency>
-const resultReceipt = z.strictObject({
-  version: z.literal(1),
-  inputId: z.enum(['learner', 'initial', 'solution']),
-  contextSha256: z.string().regex(/^[a-f0-9]{64}$/),
-  sdkReceiptSha256: z.string().regex(/^[a-f0-9]{64}$/),
-  resultSha256: z.string().regex(/^[a-f0-9]{64}$/),
-  // Full mappings are bounded JSON, then compared to their host-issued digest.
-  // This reader never uses unverified mappings as namespace/compiler evidence.
-  modules: z.array(z.unknown()),
-  lookups: z.array(z.unknown()),
-  probes: z.array(z.unknown()).optional(),
-  roles: z.array(z.unknown()).optional(),
-  memberRoles: z.array(z.unknown()).optional(),
-  sdkDependencies: z.array(sdkDependency).max(2).optional(),
-})
+const resultReceipt = z
+  .strictObject({
+    version: z.literal(1),
+    inputId: z.enum(['learner', 'initial', 'solution']),
+    contextSha256: z.string().regex(/^[a-f0-9]{64}$/),
+    sdkReceiptSha256: z.string().regex(/^[a-f0-9]{64}$/),
+    resultSha256: z.string().regex(/^[a-f0-9]{64}$/),
+    // Full mappings are bounded JSON, then compared to their host-issued digest.
+    // This reader never uses unverified mappings as namespace/compiler evidence.
+    modules: z.array(z.unknown()),
+    lookups: z.array(z.unknown()),
+    probes: z.array(z.unknown()).optional(),
+    roles: z.array(z.unknown()).optional(),
+    memberRoles: z.array(z.unknown()).optional(),
+    sdkDependencies: z.array(sdkDependency).max(2).optional(),
+    declarationImports: z.literal(true).optional(),
+    objectMethods: z.array(z.unknown()).max(1024).optional(),
+  })
+  .refine((result) =>
+    result.declarationImports
+      ? result.lookups.length === 0 &&
+        result.probes === undefined &&
+        result.roles === undefined &&
+        result.memberRoles === undefined &&
+        result.sdkDependencies === undefined &&
+        result.objectMethods !== undefined
+      : result.objectMethods === undefined,
+  )
 
 type SourceService = Pick<PythonObjectiveSourceAnalysisService, 'analyze'>
 type SdkLease = Awaited<ReturnType<typeof curateStudioPythonSdk>>
 type Lookup = { module: string; path: readonly string[]; probe?: StudioPythonNamespaceProbeRecipe }
+type ObjectMethodRequest = { file: string; callIndex: number }
 type RoleBinding = {
   lookupIndex: number
   reference: StudioPythonRoleRequest
@@ -109,6 +131,9 @@ type NamespaceResult = {
   roles?: RoleBinding[]
   memberRoles?: MemberRoleBinding[]
   sdkDependencies?: SdkDependency[]
+  /** Private static candidates only; never module initialization or probe proof. */
+  declarationImports?: true
+  objectMethods?: (ObjectMethodRequest & { candidate: StudioPythonObjectMethodCandidate })[]
 }
 
 export type { NamespaceResult as PythonObjectiveNamespaceResult }
@@ -370,8 +395,38 @@ export class PythonObjectiveNamespaceService {
         roles?: RoleBinding[],
         dependencies: readonly SdkDependency[] = [],
         memberRoles: readonly MemberRoleBinding[] = [],
+        requestedObjects?: readonly ObjectMethodRequest[],
       ) => {
         if (pending || closed) throw new StudioPythonProjectCheckUnavailableError()
+        // This mode can issue only static candidates, never selections/probes.
+        if (
+          requestedObjects !== undefined &&
+          (requested.length || roles?.length || dependencies.length || memberRoles.length)
+        )
+          throw new StudioPythonProjectCheckUnavailableError()
+        const objectRequests =
+          requestedObjects === undefined
+            ? undefined
+            : z
+                .array(
+                  z.strictObject({
+                    file: StudioPortablePathSchema,
+                    callIndex: z
+                      .number()
+                      .int()
+                      .min(0)
+                      .max(STUDIO_PYTHON_STRUCTURE_LIMITS.bindingCalls - 1),
+                  }),
+                )
+                .min(1)
+                .max(1024)
+                .parse(
+                  copyStudioProjectJson(requestedObjects, {
+                    nodes: 10_000,
+                    textChars: 256 * 1024,
+                    depth: 8,
+                  }),
+                )
         // Detach all requested paths before the first await. Fixed upper bounds
         // prevent an unbounded host request even before namespace validation.
         if (requested.length > 1024 || requested.some((item) => item.path.length > 64))
@@ -416,7 +471,10 @@ export class PythonObjectiveNamespaceService {
             await check()
             await lease.attest()
             try {
-              const namespace = prepareStudioPythonNamespace({
+              const prepareNamespace = objectRequests
+                ? prepareStudioPythonImportCandidates
+                : prepareStudioPythonNamespace
+              const namespace = prepareNamespace({
                 revision: target.revision,
                 runtimeManifestSha256: target.configuration.runtime.manifestSha256,
                 compilerFeatures: features,
@@ -429,6 +487,24 @@ export class PythonObjectiveNamespaceService {
                 sdk: lease.sdk,
                 discoverSdk: true,
               })
+              const resolveObject = objectRequests
+                ? prepareStudioPythonObjectMethods({
+                    files: analysis.files.map((file) => {
+                      const bindings = file.structure?.bindings
+                      if (!bindings) throw new StudioPythonProjectCheckUnavailableError()
+                      return { path: file.path, bindings }
+                    }),
+                    namespace,
+                    sdk: lease.sdk,
+                  })
+                : undefined
+              const objectMethods =
+                resolveObject && objectRequests
+                  ? objectRequests.map((request) => ({
+                      ...request,
+                      candidate: resolveObject(request.file, request.callIndex),
+                    }))
+                  : undefined
               const prepared = deployment
                 ? await prepareStudioPythonNamespaceProbes({
                     snapshot: target,
@@ -461,6 +537,7 @@ export class PythonObjectiveNamespaceService {
                 sdkReceiptSha256: lease.receipt.receiptSha256,
                 modules: namespace.modules(),
                 lookups: lookups.map((item) => namespace.lookup(item)),
+                ...(objectMethods ? { declarationImports: true as const, objectMethods } : {}),
                 ...(probes.length ? { probes } : {}),
                 ...(roles?.length ? { roles: structuredClone(roles) } : {}),
                 ...(memberMappings.length ? { memberRoles: memberMappings } : {}),
@@ -475,10 +552,11 @@ export class PythonObjectiveNamespaceService {
               await check()
               if (!issuedResults.has(resultSha256) && issuedResults.size >= 1024)
                 throw new StudioPythonProjectCheckUnavailableError()
-              namespaceProjections.set(id, {
-                namespace,
-                receiptSha256: lease.receipt.receiptSha256,
-              })
+              if (!objectRequests)
+                namespaceProjections.set(id, {
+                  namespace,
+                  receiptSha256: lease.receipt.receiptSha256,
+                })
               issuedResults.set(resultSha256, {
                 inputId: id,
                 sdkReceiptSha256: lease.receipt.receiptSha256,
@@ -550,6 +628,12 @@ export class PythonObjectiveNamespaceService {
         },
         resolve: (id: StudioPythonSourceInputId, requested: readonly Lookup[]) =>
           resolveNamespace(id, requested),
+        // Host-only native IDs from this source lease. No source rewrite, model
+        // execution, probe preparation or learner verdict is performed here.
+        resolveObjectMethods: (
+          id: StudioPythonSourceInputId,
+          requested: readonly ObjectMethodRequest[],
+        ) => resolveNamespace(id, [], undefined, [], [], requested),
         async resolveSymbols(
           requests: readonly {
             symbol: StudioPythonRoleRequest

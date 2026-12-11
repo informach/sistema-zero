@@ -2,7 +2,10 @@ import { expect, test } from 'bun:test'
 import { ProjectSymbolResolutionError } from '../learning/project-symbol-resolution'
 import { StudioPythonBindingsSchema } from './python-bindings'
 import { prepareStudioPythonImportIdentities } from './python-import-roles'
-import { prepareStudioPythonNamespace } from './python-namespace'
+import {
+  prepareStudioPythonImportCandidates,
+  prepareStudioPythonNamespace,
+} from './python-namespace'
 import { PYTHON_PUBLIC_NAMESPACE_FEATURE } from './python-runtime-features'
 import {
   prepareStudioPythonRoleResolution,
@@ -49,9 +52,10 @@ function main(modules: string[], member?: string) {
     },
   })
 }
-function build(graph = main(['math'], 'sqrt'), wrapper = false) {
+function build(graph = main(['math'], 'sqrt'), wrapper = false, deferred = false) {
   const files = [{ path: 'main.py', bindings: graph }]
-  const namespace = prepareStudioPythonNamespace({
+  const prepare = deferred ? prepareStudioPythonImportCandidates : prepareStudioPythonNamespace
+  const namespace = prepare({
     revision: 'b'.repeat(64),
     runtimeManifestSha256: 'a'.repeat(64),
     entrypoint: 'main.py',
@@ -102,6 +106,51 @@ const identities = (input: ReturnType<typeof build>) =>
     fileRole: (path) => path,
     declarationRole: (request) => request,
   })
+
+function localImport() {
+  const graph = main(['math'], 'sqrt')
+  graph.scopes.push({ id: 's1', parent: 's0', kind: 'function', name: 'draw', line: 1 })
+  graph.symbols[0]!.scope = 's1'
+  graph.symbols[0]!.definitions[0]!.scope = 's1'
+  graph.imports[0]!.scope = 's1'
+  graph.namespace!.events = []
+  return graph
+}
+
+test('deferred function imports use their captured canonical identity without creating a global binding', () => {
+  const graph = localImport()
+  expect(() => identities(build(graph))('main.py', 'b0')).toThrow(ProjectSymbolResolutionError)
+  const input = build(graph, false, true)
+  expect(identities(input)('main.py', 'b0')).toEqual([
+    JSON.stringify(['sdk-value', 'math', 'sqrt']),
+  ])
+  expect(input.namespace.lookup({ module: '__main__', path: ['alias'] }).status).toBe(
+    'missing-declaration',
+  )
+})
+
+test('a local import edge requires an explicit deferred origin and its native function scope', () => {
+  const input = build(localImport(), false, true)
+  const edges = input.namespace.importGraph()
+  for (const edge of edges) delete edge.deferred
+  expect(() =>
+    identities({ ...input, namespace: { ...input.namespace, importGraph: () => edges } })(
+      'main.py',
+      'b0',
+    ),
+  ).toThrow(ProjectSymbolResolutionError)
+})
+
+test('a deferred tag cannot relabel a native module initializer import as a function import', () => {
+  const input = build()
+  const edges = input.namespace.importGraph().map((edge) => ({ ...edge, deferred: true as const }))
+  expect(() =>
+    identities({ ...input, namespace: { ...input.namespace, importGraph: () => edges } })(
+      'main.py',
+      'b0',
+    ),
+  ).toThrow(ProjectSymbolResolutionError)
+})
 
 test('curated SDK export aliases have the same canonical identity without comparing scalar values', () => {
   const left = identities(build())

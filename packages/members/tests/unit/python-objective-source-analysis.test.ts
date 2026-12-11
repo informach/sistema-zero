@@ -662,6 +662,327 @@ function namespaceReport(report: StudioPythonSourceBatchReport, module?: string,
   return detached
 }
 
+// Controlled compiler/transport facts; actual CPython semantics are exercised by
+// the 60 compiled projects in objectives-python.yml, not by this fixture.
+async function objectMethodFixture(knownConstructor = true) {
+  const f = await fixture(true)
+  f.setReport((report) => {
+    const result = namespaceReport(report)
+    for (const input of result.inputs)
+      for (const file of input.files) {
+        if (!file.structure) throw new Error('Structure required')
+        file.structure.bindings = StudioPythonBindingsSchema.parse({
+          version: 2,
+          status: 'complete',
+          issues: [],
+          scopes: [
+            { id: 's0', parent: null, kind: 'module', name: 'top', line: 0 },
+            { id: 's1', parent: 's0', kind: 'function', name: 'paint', line: 1 },
+          ],
+          symbols: [
+            {
+              id: 'b0',
+              scope: 's0',
+              name: 'paint',
+              kinds: ['function'],
+              reads: 0,
+              writes: 1,
+              definitions: [
+                {
+                  kind: 'function',
+                  scope: 's0',
+                  category: 'function',
+                  tokens: [['shape', 'a'.repeat(64)]],
+                },
+              ],
+            },
+            {
+              id: 'b1',
+              scope: 's1',
+              name: 'tools',
+              kinds: ['import'],
+              reads: 1,
+              writes: 1,
+              definitions: [
+                {
+                  kind: 'import',
+                  scope: 's1',
+                  category: 'import',
+                  tokens: [['shape', 'b'.repeat(64)]],
+                },
+              ],
+            },
+            {
+              id: 'b2',
+              scope: 's1',
+              name: 'pen',
+              kinds: ['variable'],
+              reads: 1,
+              writes: 1,
+              definitions: [
+                {
+                  kind: 'variable',
+                  scope: 's1',
+                  category: 'expression',
+                  tokens: [['shape', 'c'.repeat(64)]],
+                },
+              ],
+            },
+          ],
+          imports: [
+            { kind: 'module', scope: 's1', binding: 'b1', module: 'turtle', bound: 'module' },
+          ],
+          calls: [
+            {
+              scope: 's1',
+              binding: 'b1',
+              name: 'tools',
+              path: [knownConstructor ? 'Turtle' : 'unavailable'],
+            },
+            { scope: 's1', binding: 'b2', name: 'pen', path: ['fd'] },
+          ],
+          accesses: {
+            version: 1,
+            items: [
+              {
+                id: 'a0',
+                scope: 's1',
+                binding: 'b1',
+                path: [knownConstructor ? 'Turtle' : 'unavailable'],
+                mode: 'read',
+              },
+              { id: 'a1', scope: 's1', binding: 'b2', path: ['fd'], mode: 'read' },
+            ],
+          },
+          origins: {
+            version: 1,
+            deletes: [],
+            items: [{ binding: 'b2', definition: 0, value: { kind: 'call', index: 0 } }],
+          },
+          namespace: {
+            version: 1,
+            all: null,
+            issues: [],
+            events: [{ kind: 'binding', binding: 'b0' }],
+            reservedImports: [0],
+            mutations: [],
+            unstable: [],
+          },
+        })
+      }
+    return result
+  })
+  f.setSdkCapture((open) => ({
+    runtimeManifestSha256: open.request.target.configuration.runtime.manifestSha256,
+    projectRevision: open.request.target.revision,
+    modules: [
+      {
+        name: 'math',
+        kind: 'module',
+        preloaded: true,
+        members: open.request.imports.includes('math') ? [{ name: 'sqrt', module: null }] : null,
+        starExports: open.request.imports.includes('math') ? 'public' : null,
+      },
+      ...open.request.imports
+        .filter((name) => name !== 'math')
+        .map((name) => ({
+          name,
+          kind: 'module' as const,
+          preloaded: false,
+          members: [{ name: 'Turtle', module: null }],
+          starExports: 'public' as const,
+        })),
+    ],
+    mainGlobals: [],
+    builtins: [],
+    classes: {
+      version: 1,
+      items: open.request.imports.includes('turtle')
+        ? [
+            {
+              module: 'turtle',
+              member: 'Turtle',
+              methods: [
+                { name: 'fd', canonical: 'forward' },
+                { name: 'forward', canonical: 'forward' },
+              ],
+            },
+          ]
+        : [],
+    },
+  }))
+  return f
+}
+
+test('host seals deferred object-method candidates against original SDK leases without probes or global locals', async () => {
+  const f = await objectMethodFixture()
+  const original = structuredClone(f.project)
+  const lease = await f.namespaceService.analyze(f.input)
+  try {
+    const result = await lease.resolveObjectMethods('learner', [{ file: 'main.py', callIndex: 1 }])
+    expect(result.declarationImports).toBe(true)
+    expect(result.lookups).toEqual([])
+    expect(result.probes).toBeUndefined()
+    expect(result.objectMethods).toEqual([
+      {
+        file: 'main.py',
+        callIndex: 1,
+        candidate: {
+          status: 'candidate',
+          owner: { module: 'turtle', name: 'Turtle' },
+          method: 'forward',
+          receiver: { file: 'main.py', call: 0 },
+        },
+      },
+    ])
+    expect(f.sdkRequests.map((request) => request.request.imports)).toEqual([[], ['turtle']])
+    expect(
+      f.sdkRequests.every(
+        (request) =>
+          request.request.target.configuration.runtime.manifestSha256 ===
+          f.project.runtime.manifestSha256,
+      ),
+    ).toBe(true)
+    expect(f.project.runtime.manifestSha256).not.toBe(f.selection.manifestSha256)
+    const regular = await lease.resolve('learner', [{ module: '__main__', path: ['pen'] }])
+    expect(regular.lookups[0]?.status).toBe('missing-declaration')
+    expect(regular.declarationImports).toBeUndefined()
+    expect(regular.objectMethods).toBeUndefined()
+    await lease.attest([result, regular])
+    expect(f.project).toEqual(original)
+    expect(JSON.stringify(f.sdkRequests)).not.toContain('"expected"')
+  } finally {
+    await lease.retire()
+  }
+  expect(f.liveSdkJobs()).toBe(0)
+})
+
+test('unknown object origins stay inconclusive under a sealed SDK context', async () => {
+  const f = await objectMethodFixture(false)
+  const lease = await f.namespaceService.analyze(f.input)
+  try {
+    const result = await lease.resolveObjectMethods('learner', [{ file: 'main.py', callIndex: 1 }])
+    expect(result.objectMethods?.[0]?.candidate).toEqual({ status: 'unresolved' })
+    await lease.attest([result])
+  } finally {
+    await lease.retire()
+  }
+  expect(f.liveSdkJobs()).toBe(0)
+})
+
+test('missing original-SDK method inventory cannot produce candidates through a module-name fallback', async () => {
+  const f = await objectMethodFixture()
+  f.setSdkCapture((open) => ({
+    runtimeManifestSha256: open.request.target.configuration.runtime.manifestSha256,
+    projectRevision: open.request.target.revision,
+    modules: open.request.imports.map((name) => ({
+      name,
+      kind: 'module',
+      preloaded: false,
+      members: [{ name: 'Turtle', module: null }],
+      starExports: 'public',
+    })),
+    mainGlobals: [],
+    builtins: [],
+  }))
+  const lease = await f.namespaceService.analyze(f.input)
+  await expect(
+    lease.resolveObjectMethods('learner', [{ file: 'main.py', callIndex: 1 }]),
+  ).rejects.toThrow()
+  await lease.retire()
+  expect(f.liveSdkJobs()).toBe(0)
+})
+
+test('object candidates cannot be edited, relabeled as probes or reused after SDK expansion', async () => {
+  const f = await objectMethodFixture()
+  const lease = await f.namespaceService.analyze(f.input)
+  try {
+    const result = await lease.resolveObjectMethods('learner', [{ file: 'main.py', callIndex: 1 }])
+    const changed = structuredClone(result)
+    const candidate = changed.objectMethods?.[0]?.candidate
+    if (candidate?.status !== 'candidate') throw new Error('Candidate required')
+    candidate.method = 'back'
+    await expect(lease.attest([changed])).rejects.toThrow()
+    await expect(
+      lease.attest([
+        {
+          ...result,
+          lookups: [
+            {
+              status: 'missing-declaration',
+              context: { revision: 'a'.repeat(64), runtimeManifestSha256: 'b'.repeat(64) },
+              access: { module: '__main__', path: ['paint'] },
+            },
+          ],
+        },
+      ]),
+    ).rejects.toThrow()
+    const relabeled = structuredClone(result)
+    delete relabeled.declarationImports
+    await expect(lease.attest([relabeled])).rejects.toThrow()
+    await lease.attest([result])
+    const expanded = await lease.resolve('learner', [{ module: 'math', path: ['sqrt'] }])
+    await expect(lease.attest([result])).rejects.toThrow()
+    await lease.attest([expanded])
+  } finally {
+    await lease.retire()
+  }
+  expect(f.liveSdkJobs()).toBe(0)
+})
+
+test.each([
+  'authorization',
+  'references',
+  'abort',
+] as const)('deferred SDK capture cannot issue candidates after %s withdrawal', async (mode) => {
+  const f = await objectMethodFixture()
+  const controller = new AbortController()
+  f.setBeforeSdkCurate(async () => {
+    if (mode === 'authorization') f.withdraw()
+    if (mode === 'references') f.withdrawReferences()
+    if (mode === 'abort') controller.abort()
+  })
+  const lease = await f.namespaceService.analyze({ ...f.input, signal: controller.signal })
+  await expect(
+    lease.resolveObjectMethods('learner', [{ file: 'main.py', callIndex: 1 }]),
+  ).rejects.toThrow()
+  await lease.retire()
+  expect(f.liveSdkJobs()).toBe(0)
+})
+
+test('object-method requests detach native IDs before SDK admission awaits', async () => {
+  const f = await objectMethodFixture()
+  let entered: (() => void) | undefined, unblock: (() => void) | undefined
+  const started = new Promise<void>((resolve) => {
+    entered = resolve
+  })
+  const pause = new Promise<void>((resolve) => {
+    unblock = resolve
+  })
+  f.setBeforeSdkCurate(async () => {
+    entered?.()
+    await pause
+  })
+  const lease = await f.namespaceService.analyze(f.input)
+  const requests = [{ file: 'main.py', callIndex: 1 }]
+  const pending = lease.resolveObjectMethods('learner', requests)
+  try {
+    await started
+    requests[0]!.callIndex = 0
+    unblock?.()
+    const result = await pending
+    expect(result.objectMethods?.[0]).toMatchObject({
+      callIndex: 1,
+      candidate: { status: 'candidate', method: 'forward' },
+    })
+    await lease.attest([result])
+  } finally {
+    unblock?.()
+    await lease.retire()
+  }
+  expect(f.liveSdkJobs()).toBe(0)
+})
+
 test('private namespace coordinator obtains original SDK only on demand, reuses same snapshot and retires the joint lease', async () => {
   const f = await fixture(true)
   f.setReport((report) => namespaceReport(report, 'math', 'sqrt'))

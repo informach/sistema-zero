@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { z } from 'zod'
 import { ProjectSymbolResolutionError } from '../../core/src/learning/project-symbol-resolution'
 import { StudioPythonBindingsSchema } from '../../core/src/studio/python-bindings'
+import { prepareStudioPythonImportIdentities } from '../../core/src/studio/python-import-roles'
 import {
   prepareStudioPythonImportCandidates,
   prepareStudioPythonNamespace,
@@ -127,6 +128,25 @@ function verifyFixture(fixture: (typeof fixtures)[number]) {
       regular.importGraph().some((edge) => edge.deferred),
       false,
     )
+    const expectedImports: Record<string, string[]> = {
+      'deferred-module-import': ['sdk-module', 'turtle'],
+      'deferred-member-import': ['sdk-value', 'turtle', 'Turtle'],
+      'deferred-dotted-root': ['sdk-module', 'toolkit'],
+      'deferred-dotted-as': ['sdk-module', 'toolkit.pen'],
+    }
+    const expected = expectedImports[fixture.name]
+    if (expected) {
+      const file = fixture.files.find((file) => file.path === 'main.py')
+      const native = file?.bindings.imports[0]
+      assert.ok(native && native.kind !== 'star')
+      const identify = prepareStudioPythonImportIdentities({
+        files: fixture.files,
+        namespace,
+        fileRole: (path) => path,
+        declarationRole: (request) => request,
+      })
+      assert.deepEqual(identify('main.py', native.binding), [JSON.stringify(expected)])
+    }
     for (const edge of namespace.importGraph())
       if (edge.deferred) {
         const file = fixture.files.find((file) => file.path === edge.from.file)

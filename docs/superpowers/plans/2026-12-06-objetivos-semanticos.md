@@ -21,6 +21,16 @@ studio-runtime e execução isolada; QA e medições no GitHub/serviços remotos
 `feat/objectives-complete-20261206`, no worktree `D:/sz-jornada-hotfix-20261206`. A correção de
 acesso da Jornada já está nas stagings; estes lotes semânticos continuam isolados.
 
+**Em revisão — candidatos privados vinculados ao SDK original:** o coordenador do
+host prepara a projeção declarativa, descobre os imports no mesmo fluxo de curadoria
+e sela candidatos com o contexto/captura SDK. A saída tem tag explícita e não pode
+conter lookups, probes ou papéis de execução. Não substitui o cache dos probes.
+O leitor de identidades de imports aceita escopos de função apenas com a origem
+deferred e o índice nativo coerentes. Ainda pendentes a composição de identidades
+de acesso/métodos/conceitos e os leitores públicos. Testes novos preparados para
+mutação, recaptura SDK, revogação/cancelamento, origem desconhecida e pedidos
+alterados durante espera; sem resultados remotos deste incremento por enquanto.
+
 **Incremento qualificado — imports dentro de funções:** projeção declarativa separada, reutilizando
 o mesmo carregador/member lookup/import dotted-as. Não cria globais com nomes locais
 nem altera uma projeção já preparada para probes. O consumidor passa a conservar a
