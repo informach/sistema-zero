@@ -4,7 +4,7 @@ import {
   FamilyOwnedRenewalQuerySchema,
   FamilyRenewalPageRequestSchema,
 } from '@sistemazero/core/commerce/family-renewal'
-import { eq } from 'drizzle-orm'
+import { eq, sql } from 'drizzle-orm'
 import { drizzle } from 'drizzle-orm/postgres-js'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import postgres from 'postgres'
@@ -387,6 +387,28 @@ describe.skipIf(!baseUrl)('renovação familiar — intenção e retomada no Pos
     expect(await store.ownsContract(first.command.familyId, first.command.target, stranger)).toBe(
       false,
     )
+  })
+
+  test('cursor do comprador conserva microssegundos e não pula contratos no mesmo milissegundo', async () => {
+    const first = await fixture(),
+      second = await fixture(crypto.randomUUID(), first.accountId)
+    await db.execute(
+      sql`update ${familyOrders} set created_at='2026-12-11T12:00:00.123456Z'::timestamptz where id=${first.command.target.orderId}::uuid`,
+    )
+    await db.execute(
+      sql`update ${familyOrders} set created_at='2026-12-11T12:00:00.123123Z'::timestamptz where id=${second.command.target.orderId}::uuid`,
+    )
+    const store = createFamilyRenewalStore(db, () => now)
+    const account = () =>
+      syntheticFamilyAccountAuthority('renewal-contracts', first.accountId, {}, () => now)
+    const query = FamilyOwnedRenewalQuerySchema.parse({ limit: 1 })
+    const page = await store.listOwned(query, await account())
+    expect(page.items[0]?.target.orderId).toBe(first.command.target.orderId)
+    expect(page.nextCursor?.createdAt).toBe('2026-12-11T12:00:00.123456Z')
+    if (!page.nextCursor) throw new Error('Cursor ausente')
+    const tail = await store.listOwned({ ...query, cursor: page.nextCursor }, await account())
+    expect(tail.items[0]?.target.orderId).toBe(second.command.target.orderId)
+    expect(tail.nextCursor).toBeNull()
   })
 
   test('outra família, alteração do snapshot e reutilização da operação para outro alvo não criam intenção', async () => {
