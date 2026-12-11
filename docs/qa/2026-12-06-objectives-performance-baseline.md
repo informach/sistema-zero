@@ -2128,3 +2128,37 @@ Dados/resumo em `output/access-d51e/`. Sem processos pesados locais.
 Ainda não há medição da latência integral nem ativação dos novos callbacks no
 grader/leitores. Composição, conceitos, SDKs/abas aceitos, migração e desempenho
 integral continuam pendentes. Sem integração de saída ou deploy neste lote.
+
+### Host: composição de papéis por escopo — 11/12
+
+Fonte executável `960af0cc0e`, QA `9b0b40466e`/`01a22e9467`. A análise declarativa
+e seus callbacks passam a participar da escolha privada dos alvos de probes,
+com cache por revisão/recibo e invalidação por recaptura. O namespace dos probes
+permanece separado e sua resposta não contém evidência declarativa de objetos.
+
+Quatro contratos adicionais: duas funções renomeadas/reordenadas com aliases SDK
+canônicos, percurso por caminhos de missão, ausência de origens, recaptura de
+dependência e autorização revogada. Repetir a resolução na mesma sessão não abre
+novas capturas SDK; a sessão mantém no máximo três produtores e confirma retirada.
+Isso verifica reutilização/limites; não mede latência percebida pela criança.
+Compilador/transporte controlados neste fixture; não é nova prova em SDK real.
+
+Contraprova histórica fixada no host `33e0388193`, exclusiva do GitHub, confirma
+falha no caso positivo atual e restaura a candidata antes dos testes seguintes.
+
+Focal 48848423702 APROVADO nos cinco jobs: 238 contratos (5/27/64/103/21/18),
+sete CPython de curadoria de classes, dois ciclos RPC/SQLite e tipos
+Core/Members/runtime+runtime.test. Contraprova e percurso de missão finais passaram.
+
+Matriz 48847813322 APROVADA nos nove jobs: 1277 funcionais/29 grupos, cinco
+PostgreSQL, três inventário, dez externos de observador/navegador/ciclo e tipos
+dos cinco pacotes+runtime.test. Inventário: 157 manifestos/1995 objetivos.
+Fonte da matriz `960af0cc0e`; commits posteriores alteram somente QA, coberta
+pelo focal final. Referências finais 48848423904 APROVADAS nos três jobs:
+84 contratos, cinco PostgreSQL, fence do SDK original e tipos Members.
+Nenhum processo pesado foi executado localmente.
+
+Perfil `139c12d6527fb23b54d62c0a6a08a4e3474ba4414fc8410ce695645a504cc529`
+inalterado. Resumo em `output/scoped-host-960/qualification-summary.json`.
+Conceitos, leitores/migração, SDK/abas aceitos e latência integral
+permanecem pendentes. Sem ativação, integração de saída ou deploy deste lote.

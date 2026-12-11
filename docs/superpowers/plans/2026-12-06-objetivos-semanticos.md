@@ -3985,3 +3985,57 @@ recaptura, e compor conceitos no grader canônico. Depois qualificar programa/SD
 originais e leitores/migração, medir latência integral, conferir compatibilidade e
 reconciliar staging antes do corte público único. A recusa privada de estrutura
 permanece enquanto essa composição estiver incompleta.
+
+#### Composição privada de papéis por escopo — 11/12
+
+Fonte executável `960af0cc0e`; contraprova histórica e percurso de missão em
+`9b0b40466e`/`01a22e9467` (somente QA). O host prepara o namespace declarativo e
+uma análise de objetos por revisão/captura antes de comparar papéis que tenham
+imports/acessos nativos. Os callbacks de acesso e import recebem essa análise;
+a identidade local conserva a relação com seu binding léxico. Sem origens nativas
+explícitas, o host não infere tipos ou aliases de método pela grafia.
+
+O preparo declarativo compartilha análise entre lotes de até 1024 seletores. O
+cache é privado à sessão autorizada e vinculado ao recibo SDK atual; expansão da
+curadoria e encerramento removem suas entradas. Cada uso continua conferindo as
+fontes, autorização e captura vivas. Os namespaces normais dos probes continuam
+separados; a resposta final de execução não recebe a tag/payload declarativos.
+
+Quatro contratos novos usam duas funções de mesma forma, com nomes diferentes,
+ordem invertida e métodos `forward`/`fd`, `back`/`backward`. Conferem tanto a entrada
+por caminhos usada pelas missões quanto a composição direta, selos finais,
+SDK original, reutilização sem novas admissões SDK, ausência de reescrita/execução,
+limite de três capturas, retirada, falta de origens e invalidação após recaptura de
+uma referência. Fatos de compilação e transporte deste fixture são controlados;
+não representam nova prova em imagem/SDK reais nem medição de latência.
+
+A contraprova executa apenas o caso selecionado contra o host fixo `33e0388193`,
+exige a falha de identificação e restaura/verifica a fonte candidata antes dos
+contratos positivos. Executa exclusivamente no GitHub.
+
+Focal final [48848423702](https://github.com/informach/sistema-zero/actions/runs/48848423702)
+APROVADO nos cinco jobs: 238 contratos (5/27/64/103/21/18), sete CPython de
+curadoria de classes, dois ciclos RPC/SQLite e tipos Core/Members/runtime+
+runtime.test. A contraprova histórica foi confirmada e a candidata restaurada;
+o teste positivo final também passou pela entrada de caminhos das missões.
+
+Matriz [48847813322](https://github.com/informach/sistema-zero/actions/runs/48847813322)
+APROVADA nos nove jobs: 1277 funcionais/29 grupos, cinco PostgreSQL, três
+inventário, dez externos de observador/navegador/ciclo e tipos dos cinco pacotes+
+runtime.test. Inventário: 157 manifestos/1995 objetivos. Matriz executada em
+`960af0cc0e`; o código executável não mudou nos dois commits posteriores de QA.
+O percurso e a contraprova adicionados depois estão cobertos pelo focal final.
+
+Referências finais [48848423904](https://github.com/informach/sistema-zero/actions/runs/48848423904)
+APROVADAS nos três jobs: 84 contratos, cinco PostgreSQL, fence do SDK original e
+tipos Members. Nenhum processo pesado foi executado localmente.
+Perfil de runtime permanece o qualificado `139c12d6527fb23b54d62c0a6a08a4e3474ba4414fc8410ce695645a504cc529`;
+este incremento altera o host, sem geração local de bundles.
+Resumo verificável em `output/scoped-host-960/qualification-summary.json`.
+
+**Próximo corte:** conceitos pedagógicos no grader canônico, incluindo chamadas
+SDK, laços e função com papel resolvido. Identificar um alvo não aprova a lógica:
+execução/observações e saúde do programa original continuam necessárias. Manter a
+recusa privada de estrutura até a composição completa; depois qualificar imagem/
+SDK, leitores/migração, compatibilidade e latência integral, reconciliar staging
+atual e fazer o corte público único. Sem integração de saída ou deploy deste lote.
