@@ -1,6 +1,7 @@
 import { createAdultProfileRoutes } from './routes/adult-profile'
 import { createCommerceRoutes } from './routes/commerce'
 import { createPintaLessonDraftCommit } from './routes/pinta-lesson-draft'
+import { createMuralPedidoGate } from './server/mural-pedido-gate'
 import { createShellContext, type ShellConfig, type ShellContext } from './server/shell-context'
 import 'server-only'
 import { createShellRoutes } from './routes'
@@ -164,7 +165,17 @@ export function composeShell(context: ShellContext) {
       learners: createFamilyLearnerList({ session, gateway }),
     }),
     ...createArquipelagoClubeRoutes({ gateway, hub, media, session, audience: cfg.audience }),
-    ...createStudioRoutes({ hub, members, media, audience: cfg.audience }),
+    ...createStudioRoutes({
+      hub,
+      members,
+      media,
+      audience: cfg.audience,
+      // Mural do Explorador (11/12/2026): a publicação livre da criança de 7 e 8 anos pelo pedido
+      // aprovado por um adulto. Só o Kids publica perfis de criança.
+      ...(cfg.audience === 'kids'
+        ? { muralPedidos: createMuralPedidoGate(gateway.gatewayFetch) }
+        : {}),
+    }),
     ...createStudioPythonLanguageRoutes(media, { members, audience: cfg.audience }),
     ...createStudioZappyRoutes({ members, session, audience: cfg.audience }),
     ...createStudioBuilderRoutes({ members, session, audience: cfg.audience }),
