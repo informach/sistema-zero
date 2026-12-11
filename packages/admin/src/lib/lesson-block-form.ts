@@ -4,6 +4,8 @@ import {
   signatureCredentialsIssue,
 } from '@sistemazero/core/course/certificate'
 import {
+  type ConhecaTema,
+  conhecaBlockIssue,
   type InteractiveBlock,
   MOLDA_LESSON_MAX_TRIANGLES,
   type MoldaLessonTemplateId,
@@ -94,6 +96,8 @@ export interface BlockForm {
   commerceBenefitCode: string
   commerceDescription: string
   commerceButtonLabel: string
+  /** Conheça a aula: o tema (o jeito vem da faixa de quem joga). */
+  conhecaTema: ConhecaTema
   /** Diálogo: pose do mascote e a fala (texto simples, sem markdown). */
   dialoguePose: DialoguePose
   dialogueText: string
@@ -205,6 +209,7 @@ export const EMPTY_BLOCK: BlockForm = {
   commerceBenefitCode: '',
   commerceDescription: '',
   commerceButtonLabel: '',
+  conhecaTema: 'video',
   dialoguePose: 'speaking',
   dialogueText: '',
   markdown: '',
@@ -529,6 +534,8 @@ export function buildContent(
       }
     case 'molda':
       return buildMoldaContent(f)
+    case 'conheca':
+      return { kind: 'conheca', tema: f.conhecaTema }
     default: {
       // O dicionário só guarda o que ainda casa com o texto (e a pronúncia) de AGORA: uma pergunta
       // reescrita não pode publicar o MP3 da versão anterior.
@@ -660,6 +667,8 @@ export function validateBlock(f: LessonFormSnapshot<BlockForm>): string | null {
       // A última rede: a mesma régua que o members aplica ao salvar.
       return moldaLessonBlockIssue(buildMoldaContent(f))
     }
+    case 'conheca':
+      return conhecaBlockIssue({ kind: 'conheca', tema: f.conhecaTema })
     case 'certificate': {
       // A mensagem abaixo do nome (frase e/ou parágrafo) é OBRIGATÓRIA — é o que descreve a
       // conquista no certificado (decisão da usuária 26/06).

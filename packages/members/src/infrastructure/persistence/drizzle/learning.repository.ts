@@ -23,6 +23,7 @@ import type { StudioAuthoringPolicy } from '../../../domain/studio/authoring-pol
 import type { Database } from './db'
 import {
   attemptView,
+  readConhecaTemasFeitos,
   readLearningAttempts,
   readLearningProgress,
   writeLearningAttempt,
@@ -141,6 +142,9 @@ export class DrizzleLearningRepository implements LearningRepository {
   }
   async getProgress(owner: LearningOwner, lessonId: string) {
     return readLearningProgress(this.db, owner, lessonId)
+  }
+  async listConhecaTemasFeitos(owner: LearningOwner) {
+    return readConhecaTemasFeitos(this.db, owner)
   }
   async saveNavigation(
     owner: LearningOwner,

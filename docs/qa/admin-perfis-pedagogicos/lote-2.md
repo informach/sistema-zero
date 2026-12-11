@@ -20,6 +20,6 @@ Revisado em 11/12/2026, antes da integração em staging.
 
 ## Implantação
 
-Aplicar a migration gerada `0320_band_tool_policy_history` antes de iniciar os novos leitores/escritores do Members. Ela só acrescenta tabela e índice, sem transformar conquistas ou políticas existentes. O histórico começa nas alterações aceitas depois desta versão; não se reconstrói autoria de alterações antigas.
+Aplicar a migration gerada `0321_band_tool_policy_history` antes de iniciar os novos leitores/escritores do Members. Regenerada sobre a staging de 11/12 para preservar a 0320 da frente “Conheça a aula”. Ela só acrescenta tabela e índice, sem transformar conquistas ou políticas existentes. O histórico começa nas alterações aceitas depois desta versão; não se reconstrói autoria de alterações antigas.
 
 Validar novamente na revisão geral e no CI, junto dos lotes seguintes. Nenhuma implantação ou mudança de dados de staging foi feita neste lote.

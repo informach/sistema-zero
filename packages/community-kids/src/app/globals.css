@@ -11,6 +11,7 @@
    sem este @import o @source não acha as cores e as utilitárias fill-scene-* somem. */
 @import "../../../member-shell/src/styles/scene.css";
 @import "../../../member-shell/src/styles/help.css";
+@import "../../../member-shell/src/styles/conheca.css";
 /* Tokens + @theme do Estúdio DENTRO do pipeline Tailwind do kids: registra as cores
    sz (--color-sz-…) para o @source conseguir GERAR as utilitárias (bg-sz, text-sz,
    border-sz, etc.). Sem este @import (só o @source) as classes do Studio ficam NO-OP

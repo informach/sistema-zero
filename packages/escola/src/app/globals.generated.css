@@ -1,5 +1,5 @@
 /* Gerado por packages/ui/scripts/lesson-theme.mjs. Não editar.
- * Fontes SHA-256: 7c5e4dda80997e6261a6047dcadf577a6db02a03a367e1b6dc1ec4989c76cb3a
+ * Fontes SHA-256: 4835709d03df86e109c5b8d16a1034bd40d407439ddeb3e7df7dec8df5646b54
  */
 @import "tailwindcss";
 /* A4: a aula da professora (Jornada do professor e trilhas da formação) usa as peças de aula do
@@ -13,6 +13,7 @@
 @import "../../../molda-cenarios/src/oficina/oficina-regras.css";
 @import "@sistemazero/ui/tool-chrome.css";
 @import "../../../member-shell/src/styles/help.css";
+@import "../../../member-shell/src/styles/conheca.css";
 @import "../../../pensa/src/styles/pensa.css";
 @import "../../../member-shell/src/styles/scene.css";
 /* Paleta canônica (`@sistemazero/ui`): os `--sz-community-*` e, desde a A4, os apelidos de marca

@@ -1,5 +1,5 @@
 {
-  "id": "7f40352f-6d2d-4fe1-a925-1a9d89b98228",
+  "id": "a12baf03-daed-488f-802c-dbeaa7a1697c",
   "prevId": "12308133-de77-4aea-ae6e-7775c870d04b",
   "version": "7",
   "dialect": "postgresql",
@@ -4674,72 +4674,6 @@
           "value": "jsonb_typeof(\"members\".\"age_band_tool_policy\".\"capabilities\") = 'array' and \"members\".\"age_band_tool_policy\".\"capabilities\" <@ to_jsonb(array['studio', 'pinta', 'pinta-complete', 'molda', 'molda-intermediate', 'molda-professional', 'pensa', 'ai', 'bridge', 'pro']::text[])"
         }
       },
-      "isRLSEnabled": false
-    },
-    "members.age_band_tool_policy_history": {
-      "name": "age_band_tool_policy_history",
-      "schema": "members",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true,
-          "default": "gen_random_uuid()"
-        },
-        "band": {
-          "name": "band",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "capabilities": {
-          "name": "capabilities",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "updated_by": {
-          "name": "updated_by",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "updated_at": {
-          "name": "updated_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {
-        "age_band_tool_policy_history_band_at_idx": {
-          "name": "age_band_tool_policy_history_band_at_idx",
-          "columns": [
-            {
-              "expression": "band",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "updated_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {},
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
       "isRLSEnabled": false
     },
     "members.ai_usage_daily": {
@@ -38698,7 +38632,8 @@
         "materials",
         "gift",
         "purchase",
-        "molda"
+        "molda",
+        "conheca"
       ]
     },
     "members.pensa_project_kind": {
