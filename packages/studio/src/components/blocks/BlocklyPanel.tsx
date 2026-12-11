@@ -109,6 +109,7 @@ import { AssemblerPanel } from './AssemblerPanel'
 import { createBlocklyHistory, forgetBlocklyHistory } from './blocklyHistory'
 import { attachFaiscaEditor } from './faiscaEditor'
 import { openTutorCategory } from './tutorCategory'
+import { ZappyDicaDaFaixa } from './ZappyDicaDaFaixa'
 
 ensureBlocklyInitialized()
 
@@ -1787,6 +1788,7 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
       ) : (
         <div ref={blocklyRef} className="h-full w-full" />
       )}
+      <ZappyDicaDaFaixa />
       {searchAvailable && !restoreFailed && workspace && (
         <div
           className={[
