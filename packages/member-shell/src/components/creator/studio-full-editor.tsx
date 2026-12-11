@@ -26,7 +26,7 @@ import {
   assertPensaJavaScriptProject,
   PensaProjectLanguageRefused,
 } from '../../lib/pensa-studio-link'
-import { reportStudentTestRun } from '../../lib/student-test-run-report'
+import { studentTestRunReporter } from '../../lib/student-test-run-report'
 import { reportStudioError } from '../../lib/studio-error'
 import { StudioRuntimeNotice } from '../studio/studio-runtime-notice'
 import { useFocusMode } from './focus-mode'
@@ -105,6 +105,11 @@ export function StudioFullEditor({
   /** Abre outro projeto da lista (a versão em blocos de um Pro convertido, proposta de 21/11). */
   onOpenProject?: (projectId: string) => void
 }) {
+  const reportTests = studentTestRunReporter({
+    kind: 'free',
+    viewerId,
+    band: pedagogicalPresentation?.band ?? null,
+  })
   const adapter = useMemo(() => mod.createLocalPersistenceAdapter(), [mod])
   const [state, setState] = useState<EditorState>({ status: 'loading' })
   const editorRef = useRef<StudioHandle>(null)
@@ -297,9 +302,7 @@ export function StudioFullEditor({
             pedagogicalPresentation={pedagogicalPresentation}
             presentationControls={presentationControls}
             // O resumo dos casos de teste (Arquiteto: "Para retomar" no Início).
-            {...(pedagogicalPresentation?.band === 'arquiteto'
-              ? { onStudentTestsRun: reportStudentTestRun }
-              : {})}
+            {...(reportTests ? { onStudentTestsRun: reportTests } : {})}
             ref={editorRef}
             initialProject={state.project}
             persistence={adapter}

@@ -57,6 +57,9 @@ export async function eraseAdultConversationsInTransaction(
   const accountId = command.target.accountId,
     assertCurrent = purpose.assertCurrent
   assertCurrent()
+  // Historical document hashes were captured in UTC; connection defaults cannot change their proof.
+  await tx.execute(sql`set local time zone 'UTC'`)
+  assertCurrent()
   // Fonte `legacy` (08/12/2026, política members v7): os recados V1 ainda são a fonte viva e nada
   // foi importado. As conversas do próprio adulto (`audience='adult'`, dono = a conta) saem direto
   // (o gatilho da 0213 deixa o DELETE no `legacy`); as de público Kids com o mesmo UUID podem ser do
