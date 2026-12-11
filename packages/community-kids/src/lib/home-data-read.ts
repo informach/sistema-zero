@@ -67,13 +67,14 @@ async function cloudRead(
   space: (typeof CLOUD)[number],
   editable: boolean,
   cloudIndex?: HomeReaders['cloudIndex'],
+  limit = 4,
 ): Promise<HomeCreationRead> {
   const result = await safe(() =>
     cloudIndex
-      ? cloudIndex(space.tool, 4)
+      ? cloudIndex(space.tool, limit)
       : read(`/members/creations/${space.tool}`, {
           ...options,
-          query: { limit: 4 },
+          query: { limit },
         }),
   )
   const page = creationPage.safeParse(result?.status === 200 ? result.body : null)
@@ -138,6 +139,39 @@ async function boardRead(read: Read, editable: boolean): Promise<HomeCreationRea
       coverImageUrl: null,
       tool: 'pensa' as const,
     })),
+  }
+}
+
+/**
+ * O Meu acervo do Construtor (proposta visual de 11/12/2026, prancha P8): as criações de todas as
+ * ferramentas numa lista só, da mais nova para a mais antiga, com os mesmos leitores do Início
+ * (só metadados: nome, data, miniatura e o endereço para abrir).
+ */
+export async function readCreationArchive({
+  read,
+  cloudIndex,
+  available,
+  plannerAvailable,
+  limit = 12,
+}: {
+  read: Read
+  cloudIndex?: HomeReaders['cloudIndex']
+  /** As ferramentas que abrem para a criança (as outras listam, mas levam ao Criar). */
+  available: readonly CreativeTool[]
+  plannerAvailable: boolean
+  limit?: number
+}): Promise<{ items: HomeCreation[]; complete: boolean }> {
+  const abre = new Set(available)
+  const reads = await Promise.all([
+    ...CLOUD.map((space) => cloudRead(read, space, abre.has(space.id), cloudIndex, limit)),
+    boardRead(read, abre.has('pensa')),
+    ...(plannerAvailable ? [pensaRead(read)] : []),
+  ])
+  return {
+    items: reads
+      .flatMap((pagina) => pagina.items)
+      .sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt)),
+    complete: reads.every((pagina) => pagina.complete),
   }
 }
 
