@@ -11,6 +11,7 @@ import { assertAdultNamespaceOpen } from './adult-namespace-lifecycle'
 import { lockCanonicalLearnerProfile } from './canonical-learner-profile'
 import type { Database } from './db'
 import { institutionalProfileProvenance } from './institutional-profile-provenance'
+import { hasLearnerProfileErasureFence } from './learner-profile-erasure-state'
 import { canonicalLearnerProfiles } from './schema'
 import { transientSqlFailure } from './transient-sql-failure'
 
@@ -56,6 +57,9 @@ async function assertLifecycle(
   if (identity.kind === 'adult_account') {
     await assertAdultNamespaceOpen(tx, identity.accountId)
   } else {
+    if (await hasLearnerProfileErasureFence(tx, identity.profileId, beforeSql))
+      throw new LearnerProfileConflictError()
+    await beforeSql()
     const [profile] = await tx
       .select({
         deletedAt: canonicalLearnerProfiles.deletedAt,
@@ -158,7 +162,9 @@ export async function withLearningStorageWrite<T>(
         )
       }
       await budget()
-      await assertLifecycle(tx, identity, current.authCreatedAtUTC6, budget)
+      // O perfil já foi conferido sob a trava canônica acima, inclusive sua cerca de exclusão.
+      if (identity.kind === 'adult_account')
+        await assertLifecycle(tx, identity, current.authCreatedAtUTC6, budget)
       guard.assertCurrent()
       const result = await work(tx, identity, current.started, budget)
       guard.assertCurrent()

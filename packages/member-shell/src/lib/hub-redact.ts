@@ -115,7 +115,9 @@ export function attachAdultPublicIdentities(
     )
     if ('authorKind' in item && item.authorKind === 'learner_profile') return item
     const identity =
-      'authorKind' in item && item.authorKind === 'adult_account'
+      'authorKind' in item &&
+      item.authorKind === 'adult_account' &&
+      typeof item.authorId === 'string'
         ? identities.get(item.authorId)
         : undefined
     if (!identity)
