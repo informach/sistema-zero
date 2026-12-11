@@ -1,11 +1,14 @@
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import { Mail } from 'lucide-react'
 import { redirect } from 'next/navigation'
+import { ConstrutorTopo } from '@/components/kids/explorador/explorador-parts'
+import { FaiscaCabecalho } from '@/components/kids/faisca/faisca-parts'
 import { KidsBand } from '@/components/kids/kids-band'
 import { KidsPageHeader } from '@/components/kids/kids-page-header'
 import { KidsSectionHeader } from '@/components/kids/kids-section-header'
 import { KidsStepCard } from '@/components/kids/kids-step-card'
 import { backToSection } from '@/components/kids/nav'
+import { bandVisual } from '@/lib/band-visual'
 import { listTeacherThreadsReadonly } from '@/server/members'
 import { getKidsPlatformContext } from '@/server/platform-context'
 import { getSession } from '@/server/session'
@@ -44,6 +47,67 @@ export default async function RecadosPage() {
   ])
   const young = platform.presentationBand === 'faisca' || platform.presentationBand === 'explorador'
   const threads = res.status === 200 ? (res.body?.threads ?? []) : []
+  const visual = bandVisual(platform.presentationBand)
+  if (visual) {
+    // Os Recados no jeito da faixa (redesenho por faixa, 11/12/2026): o topo da faixa, o pedido de
+    // ajuda em botões grandes, as conversas em cartões e o "como funciona" em três passos.
+    const frase =
+      visual === 'faisca'
+        ? 'A equipe fala com você aqui.'
+        : visual === 'explorador'
+          ? 'Veja a resposta da equipe. Você pode responder e pedir ajuda de novo.'
+          : 'Suas dúvidas, devolutivas e conversas com a equipe ficam guardadas aqui.'
+    return (
+      <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
+        {visual === 'construtor' ? (
+          <ConstrutorTopo titulo="Recados" frase={frase} />
+        ) : (
+          <FaiscaCabecalho
+            titulo="Recados"
+            fala={['Recados da equipe', frase, 'Abra uma conversa para ver a resposta.']}
+          />
+        )}
+        <HelpCenter visual={visual} />
+        {res.status === 200 ? (
+          <RecadosClient
+            initialThreads={threads}
+            initialNextCursor={res.body?.nextCursor ?? null}
+            visual={visual}
+          />
+        ) : (
+          <p role="status" className="fx-carta-plana p-5 font-bold">
+            Não conseguimos abrir seus recados agora. Abra esta página de novo para tentar.
+          </p>
+        )}
+        {visual === 'faisca' ? null : (
+          <section
+            aria-labelledby="como-funciona-heading"
+            className="fx-carta-plana flex flex-col gap-4 p-5 md:p-6"
+          >
+            <h2 id="como-funciona-heading" className="sz-display text-2xl">
+              Como funciona um recado
+            </h2>
+            <ol className="m-0 grid list-none gap-4 p-0 md:grid-cols-3">
+              {PASSOS.map((passo, i) => (
+                <li key={passo.title} className="flex gap-3">
+                  <span
+                    aria-hidden
+                    className="grid size-10 shrink-0 place-items-center rounded-full bg-(--sz-action) font-black text-lg text-white"
+                  >
+                    {i + 1}
+                  </span>
+                  <span className="flex flex-col gap-1">
+                    <b className="text-lg">{passo.title}</b>
+                    <span className="font-bold text-(--sz-ink-muted)">{passo.text}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+      </KidsBand>
+    )
+  }
   return (
     <>
       <KidsBand tone="creme">

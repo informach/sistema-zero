@@ -2,9 +2,13 @@
 
 import { ChevronRight, Mail, Sparkles } from 'lucide-react'
 import Link from 'next/link'
-import { useState } from 'react'
+import { type CSSProperties, useState } from 'react'
+import { corDa } from '@/components/kids/faisca/faisca-parts'
 import { KidsEmptyState } from '@/components/kids/kids-empty-state'
+import { KidsMascot } from '@/components/kids/mascot'
 import { apiGet } from '@/lib/api'
+import type { BandVisual } from '@/lib/band-visual'
+import { cn } from '@/lib/cn'
 import type { TeacherThreadContext, TeacherThreadSummaryView } from '@/lib/types'
 
 const CONTEXT_LABEL: Record<TeacherThreadContext, string> = {
@@ -24,10 +28,15 @@ const CONTEXT_LABEL: Record<TeacherThreadContext, string> = {
 export function RecadosClient({
   initialThreads,
   initialNextCursor,
+  visual = null,
 }: {
   initialThreads: TeacherThreadSummaryView[]
   initialNextCursor: string | null
+  /** A faixa da proposta visual: a lista em cartões `fx-*` (redesenho por faixa, 11/12/2026). */
+  visual?: BandVisual | null
 }) {
+  const tam =
+    visual === 'explorador' ? 'fx-botao--ex' : visual === 'construtor' ? 'fx-botao--co' : ''
   const [threads, setThreads] = useState(initialThreads)
   const [nextCursor, setNextCursor] = useState(initialNextCursor)
   const [loadingMore, setLoadingMore] = useState(false)
@@ -55,7 +64,28 @@ export function RecadosClient({
 
   return (
     <div className="w-full">
-      {threads.length === 0 ? (
+      {threads.length === 0 && visual ? (
+        <section className="fx-carta-plana flex flex-wrap items-center gap-5 p-6">
+          <KidsMascot expression="happy" className="size-24 shrink-0" />
+          <div className="flex min-w-0 flex-[1_1_16rem] flex-col gap-1">
+            <p className="sz-display text-3xl">Tudo tranquilo por aqui</p>
+            <p className="font-bold text-(--sz-ink-muted) text-lg">
+              {visual === 'faisca'
+                ? 'Quando a equipe falar com você, aparece aqui.'
+                : 'Continue criando. Quando a equipe quiser te falar alguma coisa, o recado aparece aqui.'}
+            </p>
+          </div>
+          <Link
+            href="/criar"
+            prefetch={false}
+            className={cn('fx-botao', tam)}
+            style={corDa('criar')}
+          >
+            <Sparkles className="size-5" aria-hidden />
+            Continuar criando
+          </Link>
+        </section>
+      ) : threads.length === 0 ? (
         <KidsEmptyState
           icon={Mail}
           title="Tudo tranquilo por aqui"
@@ -71,6 +101,60 @@ export function RecadosClient({
             </Link>
           }
         />
+      ) : visual ? (
+        <ul className="m-0 flex list-none flex-col gap-4 p-0">
+          {threads.map((t) => (
+            <li key={t.id}>
+              <Link
+                href={`/recados/${t.id}`}
+                className={cn(
+                  'fx-carta flex items-center gap-4 p-4 md:p-5',
+                  t.unread &&
+                    'shadow-[0_0_0_3px_var(--sz-action),0_5px_0_3px_var(--sz-action-step)]',
+                )}
+              >
+                <span
+                  aria-hidden
+                  className={cn(
+                    'fx-ladrilho shrink-0',
+                    visual === 'explorador' && 'fx-ladrilho--ex',
+                    visual === 'construtor' && 'fx-ladrilho--co',
+                  )}
+                  style={{ '--fx-cor': '#2a3656' } as CSSProperties}
+                >
+                  <Mail className={visual === 'faisca' ? 'size-7' : 'size-6'} />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="flex flex-wrap items-center gap-2">
+                    <span className="rounded-full bg-(--sz-ground-alt) px-3 py-1 font-black text-(--sz-ink-muted) text-xs uppercase tracking-[0.06em]">
+                      {CONTEXT_LABEL[t.contextType]}
+                    </span>
+                    {t.unread ? (
+                      <span className="rounded-full bg-(--sz-hot) px-3 py-1 font-black text-(--sz-hot-fg) text-xs uppercase tracking-[0.06em]">
+                        Novo
+                      </span>
+                    ) : null}
+                  </span>
+                  <span
+                    className={cn(
+                      'mt-1.5 block truncate font-black',
+                      visual === 'faisca' ? 'text-2xl' : 'text-xl',
+                    )}
+                  >
+                    {t.title ?? 'Conversa com a equipe'}
+                  </span>
+                  {t.lastMessagePreview ? (
+                    <span className="mt-0.5 block truncate font-bold text-(--sz-ink-muted)">
+                      {t.lastMessageRole === 'student' ? 'Você: ' : 'A equipe: '}
+                      {t.lastMessagePreview}
+                    </span>
+                  ) : null}
+                </span>
+                <ChevronRight className="size-6 shrink-0" strokeWidth={3} aria-hidden />
+              </Link>
+            </li>
+          ))}
+        </ul>
       ) : (
         <ul className="flex flex-col gap-3">
           {threads.map((t) => (
@@ -122,7 +206,11 @@ export function RecadosClient({
           type="button"
           onClick={loadMore}
           disabled={loadingMore}
-          className="sz-btn-gradient sz-btn-contorno mt-5 disabled:opacity-50"
+          className={
+            visual
+              ? cn('fx-botao fx-botao--branco mt-5 disabled:opacity-50', tam)
+              : 'sz-btn-gradient sz-btn-contorno mt-5 disabled:opacity-50'
+          }
         >
           {loadingMore ? 'Carregando…' : 'Ver mais recados'}
         </button>
