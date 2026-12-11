@@ -118,6 +118,7 @@ const rows: any[] = []
 const pageErrors: string[] = []
 const failedRequests: any[] = []
 const externalRequests = new Set<string>()
+const serverLogs: { version: string; text: string }[] = []
 let next: ReturnType<typeof spawn> | undefined
 async function start(root: string, version: string) {
   reset()
@@ -125,11 +126,11 @@ async function start(root: string, version: string) {
     ...process.env, NODE_ENV: 'production', PORT: '3048', HOSTNAME: '127.0.0.1', APP_PUBLIC_URL: origin,
     GATEWAY_URL: issuer, JWT_ISSUER: issuer, JWT_AUDIENCE: 'kids-ssr-qa', JWT_JWKS_URL: `${issuer}/auth/.well-known/jwks.json`,
     MEMBER_SHELL_HMAC_SECRET: 'isolated-qa-member-shell-secret-32', CREATION_CLEANUP_CRON_SECRET: 'isolated-qa-cleanup-secret-32',
-    PARENT_GATE_HMAC_SECRET: 'isolated-qa-parent-secret-32', COMMUNITY_URL: 'https://family.example.test',
+    PARENT_GATE_HMAC_SECRET: 'isolated-qa-parent-gate-secret-at-least-32-characters', COMMUNITY_URL: 'https://family.example.test',
   }, stdio: ['ignore', 'pipe', 'pipe'] })
   const logs: string[] = []
-  next.stdout!.on('data', d => logs.push(String(d)))
-  next.stderr!.on('data', d => logs.push(String(d)))
+  next.stdout!.on('data', d => { logs.push(String(d)); serverLogs.push({ version, text: String(d) }) })
+  next.stderr!.on('data', d => { logs.push(String(d)); serverLogs.push({ version, text: String(d) }) })
   for (let attempt = 0; attempt < 120; attempt++) {
     if (next.exitCode !== null) throw Error(`NEXT_EXIT_${version}: ${logs.join('').slice(-3000)}`)
     try { const r = await fetch('http://127.0.0.1:3048/login'); if (r.status === 200) return } catch {}
@@ -162,7 +163,7 @@ try {
         for (const temperature of ['cold', 'warm']) {
           phase = 'navigation'
           const response = await page.goto(origin + route, { waitUntil: 'domcontentloaded', timeout: 20000 })
-          assert.equal(response?.status(), 200)
+          assert.equal(response?.status(), 200, `${version}/${profile.band}/${route}: ${serverLogs.slice(-5).map(x => x.text).join('').slice(-2000)}`)
           assert.equal(new URL(page.url()).pathname, route)
           await page.locator('main').waitFor()
           await page.evaluate(() => document.fonts.ready)
@@ -192,4 +193,7 @@ try {
   const receipt = { kind: 'controlled-next-ssr-comparison', baseline: '3adf1b9eb6edae1fc435754bf6518530100a6c7c', candidate: 'a61e0cc88e202713382f2b419b3cd511c374cf3a', capturedAt: new Date().toISOString(), protocol: 'Actual standalone production Next builds, same runner/Chromium/viewport, RS256 synthetic student sessions and current Members in-memory HTTP implementation, same empty learner work/course fixtures and owned creator tools, fixed backend clock and 20ms gateway delay; no staging credentials or data. Alternating A/B order, fresh browser context per band/route then immediate warm load. 3 samples per cell, not p95. Fonts and first visible keyboard-focusable Pinta destination ready; editor itself is not entered.', rows, pageErrors, failedRequests, invalid, externalRequests: [...externalRequests], gatewayRoutes: Object.fromEntries(observed) }
   writeFileSync(join(artifacts, 'controlled-ssr-comparison.json'), JSON.stringify(receipt, null, 2) + '\n')
   console.log(JSON.stringify({ rows: rows.length, pageErrors: pageErrors.length, invalid: invalid.length }))
-} finally { await stop(); await browser.close(); await new Promise<void>(resolve => tls.close(() => resolve())); gateway.stop(true) }
+} finally {
+  writeFileSync(join(artifacts, 'isolated-diagnostic-state.json'), JSON.stringify({ rows, invalid, observed: Object.fromEntries(observed), serverLogs, pageErrors, failedRequests }, null, 2) + '\n')
+  await stop(); await browser.close(); await new Promise<void>(resolve => tls.close(() => resolve())); gateway.stop(true)
+}

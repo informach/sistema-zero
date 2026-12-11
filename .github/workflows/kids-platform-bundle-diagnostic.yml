@@ -39,6 +39,19 @@ jobs:
         run: bun run build
       - working-directory: candidate/packages/community-kids
         run: bun run build
+      - name: Preservar builds exatos para investigação sem recompilação
+        run: |
+          mkdir -p "$RUNNER_TEMP/kids-next-builds"
+          for source in baseline candidate; do
+            tar -czf "$RUNNER_TEMP/kids-next-builds/$source.tgz" -C "$source" packages/community-kids/.next/standalone packages/community-kids/.next/static packages/community-kids/public
+          done
+          sha256sum "$RUNNER_TEMP/kids-next-builds/"*.tgz > "$RUNNER_TEMP/kids-next-builds/SHA256SUMS"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kids-controlled-next-builds
+          path: ${{ runner.temp }}/kids-next-builds
+          retention-days: 1
+          if-no-files-found: error
       - name: Medir sem sessões reais
         env:
           QA_BASELINE_ROOT: ${{ github.workspace }}/baseline
