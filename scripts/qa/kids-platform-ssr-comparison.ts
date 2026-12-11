@@ -11,6 +11,7 @@ import { AgeBandsCatalogSchema } from '../../packages/core/src/band-authoring'
 import { KidsPlatformContextSchema } from '../../packages/core/src/kids-platform'
 import { learnerToolsView } from '../../packages/core/src/creator-tools'
 import { PensaBoardListSchema, PensaProjectListItemSchema } from '../../packages/core/src/pensa'
+import { ActivityAttemptCardSchema } from '../../packages/core/src/activity-attempts'
 
 // Isolated runner only: no staging URL, real token, user or database is used.
 const baseline = resolve(process.env.QA_BASELINE_ROOT!)
@@ -68,6 +69,10 @@ const gateway = Bun.serve({ hostname: '127.0.0.1', port: 3050, async fetch(req) 
   if (url.pathname === '/members/pensa/boards') return Response.json(PensaBoardListSchema.parse([]))
   if (url.pathname === '/members/pensa/projects') return Response.json(PensaProjectListItemSchema.array().parse([]))
   if (url.pathname === '/members/live/workspaces') return Response.json({ workspaces: [] })
+  if (url.pathname === '/members/activity-attempts') return Response.json(ActivityAttemptCardSchema.array().parse([]))
+  if (url.pathname === '/members/teacher-threads/unread-count') return Response.json({ count: 0 })
+  if (['/members/gamification/ranking', '/members/gamification/league/me'].includes(url.pathname))
+    return Response.json({ error: { code: 'RANKING_NOT_IN_PLAN' } }, { status: 403 })
   if (url.pathname.startsWith('/members/')) {
     const headers = new Headers(req.headers)
     headers.set('x-auth-user-id', claims.sub)
@@ -83,7 +88,7 @@ const gateway = Bun.serve({ hostname: '127.0.0.1', port: 3050, async fetch(req) 
     if (!response.ok) {
       const body = await response.clone().json().catch(() => null)
       const expectedRankingDenial = response.status === 403
-        && ['/members/gamification/ranking', '/members/gamification/league'].includes(url.pathname)
+        && ['/members/gamification/ranking', '/members/gamification/league/me'].includes(url.pathname)
         && body?.error?.code === 'RANKING_NOT_IN_PLAN'
       if (!expectedRankingDenial) invalid.push({ key, status: response.status, code: body?.error?.code ?? null })
     }
