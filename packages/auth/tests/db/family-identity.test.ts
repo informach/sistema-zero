@@ -8856,6 +8856,68 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     expect((await governanceGuardian(f.profileId, f.recipientId)).role).toBe('companion')
   })
 
+  test.each([
+    'withdraw',
+    'replace',
+  ] as const)('gestão equivalente: %s de convite pendente não depende de quem o emitiu', async (action) => {
+    const f = await governanceFixture(),
+      recipientId = await newUser()
+    const [recipient] = await current()
+      .db.select({ email: users.email })
+      .from(users)
+      .where(eq(users.id, recipientId))
+    if (!recipient) throw new Error('Destinatário de teste ausente.')
+    const service = invitationService(),
+      command = {
+        profileId: f.profileId,
+        recipientEmail: recipient.email,
+        permissions: ['read_progress'],
+        requestId: randomUUID(),
+        replaces: null,
+      }
+    const initial = await service.issue(actor(f.principalId), command, true)
+    if (!initial.delivery) throw new Error('Convite inicial sem segredo.')
+    const previousToken = initial.delivery.token
+    if (action === 'withdraw') {
+      expect(
+        await service.withdraw(
+          actor(f.recipientId),
+          {
+            invitationId: initial.invitationId,
+            expectedVersion: initial.version,
+            requestId: randomUUID(),
+          },
+          true,
+        ),
+      ).toEqual({ version: 2 })
+    } else {
+      const replacement = await service.issue(
+        actor(f.recipientId),
+        {
+          ...command,
+          requestId: randomUUID(),
+          replaces: { invitationId: initial.invitationId, expectedVersion: initial.version },
+        },
+        true,
+      )
+      if (!replacement.delivery) throw new Error('Reemissão sem segredo.')
+      expect(
+        await service.accept(actor(recipientId), replacement.delivery.token, randomUUID(), true),
+      ).toMatchObject({ profileId: f.profileId, authorizationVersion: 1 })
+    }
+    expect(
+      await rejectionOf(() =>
+        service.accept(actor(recipientId), previousToken, randomUUID(), true),
+      ),
+    ).toBeInstanceOf(ForbiddenError)
+    const [old] = await current()
+      .db.select()
+      .from(guardianInvitations)
+      .where(eq(guardianInvitations.id, initial.invitationId))
+    expect(old).toMatchObject({ state: 'withdrawn', version: 2 })
+    expect((await governanceGuardian(f.profileId, f.recipientId)).state).toBe('active')
+  })
+
   async function governanceGuardian(profileId: string, userId: string) {
     const [row] = await current()
       .db.select()
