@@ -1,0 +1,22 @@
+name: QA temporário — SIGTERM dos serviços
+on:
+  push:
+    branches: [qa/familia-staging-integracao-20261210]
+    paths:
+      - scripts/qa/service-signal.mjs
+      - .railway/**
+      - packages/**/Dockerfile
+      - .github/workflows/qa-service-signal.yml
+permissions:
+  contents: read
+jobs:
+  signal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Encerramento dos runtimes reais em contêineres descartáveis
+        run: node scripts/qa/service-signal.mjs
