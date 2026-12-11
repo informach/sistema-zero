@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { StudioPythonNamespaceFactsSchema } from './python-namespace-facts'
+import { StudioPythonObjectOriginsSchema } from './python-object-origins'
 import { STUDIO_PYTHON_STRUCTURE_LIMITS as limits } from './python-structure-limits'
 
 const scopeId = z.string().regex(/^s(?:0|[1-9]\d{0,4})$/)
@@ -53,6 +54,7 @@ const bindingFacts = z
   .strictObject({
     version: z.literal(2),
     namespace: StudioPythonNamespaceFactsSchema.optional(),
+    origins: StudioPythonObjectOriginsSchema.optional(),
     accesses: z
       .strictObject({
         version: z.literal(1),
@@ -287,6 +289,44 @@ const bindingFacts = z
         }
         if (!accessible) fail('A chamada Python aponta para outro escopo.')
       }
+    }
+    if (facts.origins) {
+      const seen = new Set<string>()
+      const readAccesses = new Set(
+        [...accesses.values()]
+          .filter((access) => access.mode === 'read')
+          .map((access) => JSON.stringify([access.scope, access.binding, access.path])),
+      )
+      let expected = 0
+      for (const symbol of facts.symbols)
+        for (const definition of symbol.definitions) if (definition.kind === 'variable') expected++
+      for (const origin of facts.origins.items) {
+        const key = JSON.stringify([origin.binding, origin.definition])
+        const definition = symbols.get(origin.binding)?.definitions[origin.definition]
+        if (seen.has(key) || definition?.kind !== 'variable')
+          fail('A origem Python não corresponde a uma definição de variável única.')
+        seen.add(key)
+        if (!definition) continue
+        if (origin.value.kind === 'call') {
+          const call = facts.calls[origin.value.index]
+          if (!call || call.scope !== definition.scope || definition.category !== 'expression')
+            fail('A origem Python não corresponde à chamada no escopo da definição.')
+        } else if (origin.value.kind === 'path') {
+          const value = origin.value
+          const root = value.binding === null ? undefined : symbols.get(value.binding)
+          if (
+            [value.name, ...value.path].join('.').length > limits.callTargetChars ||
+            (value.binding !== null &&
+              (!root || root.name !== value.name || !accessible(definition.scope, root.scope))) ||
+            (value.binding !== null &&
+              value.path.length > 0 &&
+              !readAccesses.has(JSON.stringify([definition.scope, value.binding, value.path])))
+          )
+            fail('A origem Python não corresponde ao caminho léxico lido na definição.')
+        }
+      }
+      if (seen.size !== expected)
+        fail('A origem Python precisa cobrir todas as definições de variável.')
     }
     if (new TextEncoder().encode(JSON.stringify(facts)).byteLength > limits.evidenceBytes)
       fail('A evidência de vínculos Python excede o limite.')

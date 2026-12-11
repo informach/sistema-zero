@@ -3564,3 +3564,26 @@ baixado localmente nem recurado neste lote. Para o corte público, levantar as
 distribuições realmente aceitas pelo catálogo/política vigente e qualificá-las
 explicitamente; não inferir compatibilidade nem ampliar a matriz a todo candidato
 arquivado que já esteja fora desse catálogo.
+
+#### Construção e aliases no compilador — desenho do incremento seguinte
+
+Acrescentar `origins.version=1` ao mesmo relatório de bindings v2: cada definição
+de variável recebe um registro por identidade de binding e índice de definição.
+O valor descreve um caminho léxico, o índice da chamada AST que produziu o valor
+ou desconhecimento explícito. A chamada é ligada pelo nó AST, sem comparar grafia.
+Importações, parâmetros e funções não recebem origem de construção inventada.
+
+Preservar separadamente todas as definições e escritas: reassignment, escrita por
+laço, deleção, parâmetro e sombra não viram um objeto estável pelo nome. Atribuições
+encadeadas a nomes conservam a chamada comum; desempacotamento e expressões sem uma
+origem direta ficam desconhecidos. O relatório não afirma execução, inicialização,
+identidade de instância viva, classe SDK ou aprovação. SDK anterior sem o campo
+continua desconhecido para esse consumidor, sem outra interpretação nominal.
+
+Validar completude/duplicações, índices, nomes, escopos, ligação de chamadas e acessos,
+orçamentos e ausência de campos de julgamento no Core. Provar o produtor CPython e
+a leitura separada do mesmo relatório no GitHub, com renomeações, imports alternativos,
+globais/nonlocal, sombra, aliases de método, reassignment e fonte que falharia se
+fosse executada. Regerar contratos/perfil remotamente após o schema. O vínculo com
+o inventário do SDK e a avaliação dos sete conceitos continuam sendo o corte seguinte;
+não remover a recusa de estrutura nem ativar os leitores neste incremento.

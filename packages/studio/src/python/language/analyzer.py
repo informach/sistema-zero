@@ -383,6 +383,7 @@ class PythonBindingEvidence:
         self.name_references = {}
         self.node_scopes, self.member_nodes, self.access_modes = {}, [], {}
         self.accesses, self.access_ids = [], {}
+        self.call_nodes = {}
         self.import_nodes = {}
         self.issues = set()
         self.visits, self.tokens = 0, 0
@@ -669,6 +670,7 @@ class PythonBindingEvidence:
                 item = self.resolve(scope, target.id)
                 if len(self.calls) >= self.call_limit:
                     raise AnalysisLimitError("Há chamadas demais na evidência Python.")
+                self.call_nodes[id(node)] = len(self.calls)
                 self.calls.append({"scope": scope, "binding": item["id"] if item else None,
                                    "name": target.id, "path": list(reversed(parts))})
         if isinstance(node, (ast.Assign, ast.AnnAssign)):
@@ -950,18 +952,49 @@ class PythonBindingEvidence:
         return {"version": 1, "all": all_value, "issues": sorted(issues), "events": events,
                 "reservedImports": reserved_imports, "mutations": [list(path) for path in sorted(mutations)], "unstable": sorted(unstable)}
 
+    def value_origin(self, binding, node):
+        # Bind to the exact AST RHS/call node. No annotation, import, descriptor
+        # or learner code runs; a call is not a claim about its returned type.
+        unknown = {"kind": "unknown"}
+        targets = node.targets if isinstance(node, ast.Assign) else [node.target] if isinstance(node, (ast.AnnAssign, ast.NamedExpr)) else []
+        if (not targets or any(not isinstance(target, ast.Name) for target in targets) or
+                not any(self.node_bindings.get(id(target)) == binding for target in targets)):
+            return unknown
+        value = node.value
+        if isinstance(value, ast.Call):
+            index = self.call_nodes.get(id(value))
+            return {"kind": "call", "index": index} if index is not None else unknown
+        parts = []
+        while isinstance(value, ast.Attribute):
+            self.spend(len(parts))
+            parts.append(value.attr)
+            value = value.value
+        if not isinstance(value, ast.Name): return unknown
+        path = list(reversed(parts))
+        names = [value.id, *path]
+        if (len(path) > self.depth_limit or
+                any(len(part.encode("utf-16-le")) // 2 > self.limits["nameChars"] for part in names) or
+                len(".".join(names).encode("utf-16-le")) // 2 > self.limits["callTargetChars"]):
+            raise AnalysisLimitError("O caminho de origem Python excede o limite.")
+        return {"kind": "path", "binding": self.node_bindings.get(id(value)), "name": value.id, "path": path}
+
     def extract(self):
         self.visit(self.tree, self.root)
         # Inventory all bound accesses, including attribute writes/deletes that
         # do not themselves declare a new lexical binding. No code executes.
         for node in self.member_nodes: self.member_access(node)
+        origins = []
         for item, kind, node, category, scope in self.definitions:
+            if kind == "variable":
+                origins.append({"binding": item["id"], "definition": len(item["definitions"]),
+                                "value": self.value_origin(item["id"], node)})
             item["definitions"].append({"kind": kind, "category": category, "scope": scope, "tokens": self.signature(node)})
         for item in self.symbols: item["kinds"].sort()
         return {"version": 2, "status": "unsupported" if self.issues else "complete",
                 "issues": sorted(self.issues), "scopes": self.scopes,
                 "symbols": self.symbols, "calls": self.calls, "imports": self.imports,
-                "namespace": self.namespace_facts(), "accesses": {"version":1,"items":self.accesses}}
+                "namespace": self.namespace_facts(), "accesses": {"version":1,"items":self.accesses},
+                "origins": {"version":1,"items":origins}}
 
 
 PythonLanguageService

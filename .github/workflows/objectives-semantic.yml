@@ -60,6 +60,7 @@ jobs:
       - run: bun --no-env-file test --cwd packages/core src/studio/python-module-probe.test.ts
       - run: bun --no-env-file test --cwd packages/core tests/python-project-execution.test.ts tests/python-mission-observation.test.ts tests/python-mission-selection.test.ts
       - run: bun --no-env-file test --cwd packages/core src/studio/python-bindings.test.ts src/studio/python-namespace-facts.test.ts src/studio/python-namespace.test.ts src/studio/python-namespace-probe.test.ts src/studio/python-file-roles.test.ts src/studio/python-import-roles.test.ts src/studio/python-member-roles.test.ts src/studio/python-access-roles.test.ts src/studio/python-structure.test.ts src/studio/python-inspection.test.ts
+      - run: bun --no-env-file test --cwd packages/core src/studio/python-object-origins.test.ts
       - run: bun --no-env-file test --cwd packages/studio src/python/language/readResult.test.ts src/python/language/session.test.ts src/runtime/python/inspection.test.ts src/runtime/python/sourceAnalysis.test.ts
       - run: bun --no-env-file test --cwd packages/studio src/runtime/python/session.test.ts src/runtime/python/missionPose.test.ts src/runtime/python/turtle/renderer.test.ts
       - run: bun --no-env-file test --cwd packages/studio-runtime tests/python-inspection.test.ts
