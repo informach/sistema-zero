@@ -325,11 +325,19 @@ describe('HTTP das salas', () => {
       ['/v1/rooms/:roomId/close', 'POST'],
       ['/v1/rooms/:roomId/connect', 'POST'],
       ['/v1/rooms/:roomId/artifact', 'GET'],
+      ['/v1/rooms/:roomId/invitations', 'POST'],
+      ['/v1/rooms/:roomId/admissions', 'GET'],
+      ['/v1/rooms/:roomId/admissions/:requestId/:verdict', 'POST'],
+      ['/v1/rooms/:roomId/participants/:profileId/kick', 'POST'],
+      ['/v1/invitations/resolve', 'POST'],
+      ['/v1/invitations/request', 'POST'],
+      ['/v1/admissions/:requestId', 'GET'],
       ['/internal/v1/socket-route', 'POST'],
       ['/internal/v1/node', 'GET'],
       ['/internal/v1/drain', 'POST'],
       ['/internal/v1/rooms/:roomId/recover', 'POST'],
       ['/internal/v1/rooms/:roomId/shutdown', 'POST'],
+      ['/internal/v1/rooms/:roomId/remove', 'POST'],
     ]
     expect([...ROOMS_HTTP_ROUTES].sort()).toEqual(expected.sort())
   })
