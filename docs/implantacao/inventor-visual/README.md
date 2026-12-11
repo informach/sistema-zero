@@ -44,9 +44,12 @@ staging primeiro.
 - O jeito de participar das Oficinas: `sz:oficina:jeito:<perfil>`.
 - As partes do projeto no Estúdio: `sz:estudio:partes:<projeto>`.
 
-Guardar isso na conta pede tabela nova no members com dado da criança, coberta pela exclusão,
-pela junção de perfis e pelo inventário (`learner-removal-coverage`, `members-merge-plan`,
-`subject-domain-inventory`) e lida pelo acompanhamento do Família: é decisão à parte.
+A frente do Construtor criou a tabela do que a criança conta na aula (`lesson_learner_notes`,
+members 0320, com exclusão, junção de perfis e a leitura do responsável no Família), com os tipos
+`reflexao`, `previsao` e `aprendi`. Levar o Inventor para a conta é acrescentar tipos a ela: a
+hipótese de cada parte (com o rótulo Sei, Suponho ou Vou verificar e o resultado do teste) e o
+"aprendi" em três partes. Isso pede uma migration nova (a CHECK dos tipos) e o acerto com a frente
+do Construtor; até lá, o diário e o "aprendi" do Inventor ficam no aparelho.
 
 ## Pendente
 
