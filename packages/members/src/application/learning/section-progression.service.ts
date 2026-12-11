@@ -233,7 +233,7 @@ export class SectionProgressionService {
     const authorize = input.authorize
     const captured = project,
       subject = studioRuntimeSubject(project)
-    return this.python.checker.grade({
+    const graded = await this.python.checker.grade({
       userId: input.userId,
       accountId: input.accountId,
       project: captured,
@@ -241,6 +241,12 @@ export class SectionProgressionService {
       signal: input.signal,
       authorize: (signal) => authorize(signal, subject),
     })
+    // O contrato do "Testar agora" (`SectionPythonProjectTestResponseSchema`, estrito) não tem o
+    // `observado`, que é só da coluna "Aconteceu" da aula: um Admin antigo recusaria a resposta.
+    return {
+      passed: graded.passed,
+      results: graded.results.map(({ observado: _observado, ...item }) => item),
+    }
   }
 
   /**
@@ -737,7 +743,7 @@ export class SectionProgressionService {
       results: { checkId: string; passed: boolean; optional: boolean }[]
       passed: boolean
     }
-    // O que o jogo mostrou em cada objetivo de execução (só JavaScript; o Python não devolve).
+    // O que o jogo mostrou em cada objetivo de execução (JavaScript e Python).
     const observados = new Map<string, string>()
     if (pythonChecks.length) {
       const result = await owned(() =>
@@ -753,6 +759,8 @@ export class SectionProgressionService {
       const byId = new Map(result.results.map((item) => [item.checkId, item.passed]))
       if (checks.some((check) => !byId.has(check.id)))
         throw new StudioPythonProjectCheckUnavailableError()
+      for (const item of result.results)
+        if (item.observado) observados.set(item.checkId, item.observado)
       evaluation = summarizeSectionObjectives(
         checks.map((check) => ({
           checkId: check.id,

@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { SectionPythonProjectTestResponseSchema } from '@sistemazero/core/learning'
 import { verifyStudioPythonExecutionMetadata } from '@sistemazero/core/studio/python-execution-content'
 import { StudioPythonInspectionReportSchema } from '@sistemazero/core/studio/python-inspection'
 import { studioRuntimeSubject } from '@sistemazero/core/studio/runtime-subject'
@@ -122,4 +123,72 @@ test('Admin objective rehearsal checks the exact current draft, active staff and
   expect((await request()).status).toBe(409)
   expect(called).toBe(2)
   expect(studioRuntimeSubject(f.project).programmingLanguage).toBe('python')
+})
+
+test('o "Testar agora" da autoria fica no contrato estrito do Admin, sem o valor observado da aula', async () => {
+  const f = await authoringFixture('python', 'pro')
+  const policy = await createStudioRuntimePolicy(
+    f.configuration,
+    createStudioRuntimeHosts(f.configuration.catalog, [
+      { runtime: f.project.runtime, origin: 'https://runtime.example.test' },
+    ]),
+  )
+  // O checador devolve o `observado` (coluna "Aconteceu" da aula); a autoria não o repassa.
+  const checker = {
+    grade: async () => ({
+      passed: true,
+      results: [
+        {
+          checkId: 'saida',
+          passed: true,
+          kind: 'execution' as const,
+          verifiedBy: 'server' as const,
+          observado: 'Olá',
+        },
+      ],
+    }),
+  }
+  const env = buildApp({ studioRuntimePolicy: policy, pythonProjectChecker: checker })
+  const course = seedSampleCourse(env.courses)
+  const lessonId = course.lessonIds[0]
+  const draft = await env.drafts.read(lessonId)
+  const response = await env.app.handle(
+    new Request('http://localhost/members/admin/python-project-checks/test', {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'x-auth-user-id': '11111111-1111-4111-8111-111111111111',
+        'x-auth-user-role': 'staff',
+        'x-auth-user-status': 'active',
+        'x-consumer-id': 'admin-bff',
+      },
+      body: JSON.stringify({
+        project: f.project,
+        checks: [
+          {
+            id: 'saida',
+            label: 'Mostre Olá',
+            programmingLanguage: 'python',
+            profileId: f.project.runtime.profileId,
+            rule: {
+              type: 'behavior',
+              steps: [],
+              expect: { target: { kind: 'console' }, compare: 'contains', value: 'Olá' },
+            },
+          },
+        ],
+        context: {
+          kind: 'authoring',
+          lessonId,
+          draftRevision: draft.revision,
+          blockId: null,
+          purpose: 'authoring',
+        },
+      }),
+    }),
+  )
+  expect(response.status).toBe(200)
+  const body = await response.json()
+  expect(SectionPythonProjectTestResponseSchema.safeParse(body).success).toBe(true)
+  expect(JSON.stringify(body).includes('observado')).toBe(false)
 })
