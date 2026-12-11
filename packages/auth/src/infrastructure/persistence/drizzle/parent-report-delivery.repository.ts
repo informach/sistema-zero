@@ -61,7 +61,7 @@ function eligible(now: Date) {
       eq(guardianAuthorities.state, 'confirmed'),
       lte(guardianAuthorities.assessedAt, now),
       or(isNull(guardianAuthorities.expiresAt), gt(guardianAuthorities.expiresAt, now)),
-      guardianAuthorityMatchesActivation(),
+      guardianAuthorityMatchesActivation(now),
     )}
     union all
     select ${projection},(${users.version}+1)::integer as authorization_version,

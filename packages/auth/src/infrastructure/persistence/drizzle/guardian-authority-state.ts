@@ -2,11 +2,14 @@ import { and, eq, gt, isNull, lte, or, type SQLWrapper, sql } from 'drizzle-orm'
 import { activeAccountPredicate } from './account-deletion-state'
 import { guardianAuthorities, profileGuardians, profiles } from './schema'
 
+export const GUARDIAN_INVITATION_MAX_DEPTH = 8
+
 /** Relação nominal corrente. O leitor acrescenta ciclo do perfil e limite etário por finalidade. */
 export function currentGuardianAuthorityPredicate(
   userId: string | SQLWrapper,
   profileId: string | SQLWrapper,
   now: Date,
+  invitationDepth = GUARDIAN_INVITATION_MAX_DEPTH,
 ) {
   return and(
     eq(profileGuardians.profileId, profileId),
@@ -15,7 +18,7 @@ export function currentGuardianAuthorityPredicate(
     activeAccountPredicate(),
     lte(profileGuardians.startsAt, now),
     or(isNull(profileGuardians.endsAt), gt(profileGuardians.endsAt, now)),
-    guardianAuthorityMatchesActivation(),
+    guardianAuthorityMatchesActivation(now, invitationDepth),
     eq(guardianAuthorities.state, 'confirmed'),
     lte(guardianAuthorities.assessedAt, now),
     or(isNull(guardianAuthorities.expiresAt), gt(guardianAuthorities.expiresAt, now)),
@@ -59,7 +62,16 @@ function initialDeclarationValid(authorityId: SQLWrapper, permissions: SQLWrappe
 }
 
 /** Uma prova só vale para a base pela qual a guarda foi ativada, conservando a finalidade original. */
-export function guardianAuthorityMatchesActivation() {
+export function guardianAuthorityMatchesActivation(
+  now: Date,
+  invitationDepth = GUARDIAN_INVITATION_MAX_DEPTH,
+) {
+  if (
+    !Number.isInteger(invitationDepth) ||
+    invitationDepth < 0 ||
+    invitationDepth > GUARDIAN_INVITATION_MAX_DEPTH
+  )
+    throw new Error('Limite da cadeia nominal inválido.')
   return or(
     and(
       eq(profileGuardians.activationBasis, 'preserved_legacy_owner'),
@@ -71,12 +83,43 @@ export function guardianAuthorityMatchesActivation() {
       eq(profileGuardians.activationBasis, 'accepted_invitation'),
       eq(guardianAuthorities.method, 'invitation_chain'),
       eq(guardianAuthorities.purpose, 'profile_guardianship'),
-      // An invitation cannot outlive explicit withdrawal of its initial declaration policy.
-      sql`not exists (
-        select 1 from auth.guardian_authorities invitation_origin
-        where invitation_origin.id = ${guardianAuthorities.parentAuthorityId}
-          and invitation_origin.method = 'parental_declaration'
-          and not ${initialDeclarationValid(sql`invitation_origin.id`, profileGuardians.permissions)}
+      // A saída do vínculo não revoga a prova. Fraude, prazo, política e escopo são
+      // reconferidos em toda a linhagem, numa consulta limitada por PK e sem ciclos.
+      sql`exists (
+        with recursive lineage as (
+          select leaf.*, 0 as depth, array[leaf.id] as visited
+          from auth.guardian_authorities leaf where leaf.id=${guardianAuthorities.id}
+          union all
+          select parent.*, child.depth+1, child.visited || parent.id
+          from lineage child
+          join auth.guardian_authorities parent
+            on parent.id=child.parent_authority_id and parent.profile_id=child.profile_id
+          where child.method='invitation_chain' and child.depth < ${invitationDepth}
+            and not parent.id=any(child.visited)
+        )
+        select 1 where
+          exists(select 1 from lineage root where root.method <> 'invitation_chain')
+          and not exists (
+            select 1 from lineage node where
+              node.profile_id <> ${profileGuardians.profileId}
+              or node.state <> 'confirmed' or node.assessed_at > ${now.toISOString()}::timestamptz
+              or (node.expires_at is not null and node.expires_at <= ${now.toISOString()}::timestamptz)
+              or not (case node.method
+                when 'invitation_chain' then node.purpose='profile_guardianship'
+                  and exists (
+                    select 1 from auth.guardian_invitations accepted
+                    where accepted.id=node.id and accepted.id=node.evidence_ref
+                      and accepted.profile_id=node.profile_id and accepted.accepted_by=node.user_id
+                      and accepted.state='accepted' and accepted.issuer_authority_ref=node.parent_authority_id
+                      and to_jsonb(${profileGuardians.permissions}) <@ to_jsonb(accepted.permissions)
+                  )
+                when 'parental_declaration' then ${initialDeclarationValid(sql`node.id`, profileGuardians.permissions)}
+                when 'legacy_owner_record' then node.purpose='preserve_existing_profile_administration'
+                  and node.parent_authority_id is null
+                when 'manual_review' then node.purpose='profile_guardianship'
+                  and node.verified_by is not null and node.parent_authority_id is null
+                else false end)
+          )
       )`,
     ),
     and(

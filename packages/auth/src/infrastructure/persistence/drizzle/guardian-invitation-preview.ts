@@ -6,6 +6,7 @@ import {
 import { and, eq } from 'drizzle-orm'
 import type { Database } from './db'
 import { readGuardianAuthority } from './family.repository'
+import { GUARDIAN_INVITATION_MAX_DEPTH } from './guardian-authority-state'
 import { readForCurrentParent } from './parent-session-state'
 import { guardianInvitations, profileGuardians, profiles, users } from './schema'
 
@@ -84,6 +85,7 @@ export function readGuardianInvitationPreview(
             'manage_consents',
             now,
             false,
+            GUARDIAN_INVITATION_MAX_DEPTH - 1,
           )
           if (
             authority?.guardian.role !== 'principal' ||

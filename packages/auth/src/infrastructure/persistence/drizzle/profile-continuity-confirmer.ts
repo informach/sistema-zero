@@ -17,7 +17,7 @@ export function currentContinuityGuardianPredicate(now: Date) {
     eq(guardianAuthorities.id, profileGuardians.authorityDecisionRef),
     eq(guardianAuthorities.profileId, profiles.id),
     eq(guardianAuthorities.userId, profileGuardians.userId),
-    guardianAuthorityMatchesActivation(),
+    guardianAuthorityMatchesActivation(now),
     eq(guardianAuthorities.state, 'confirmed'),
     lte(guardianAuthorities.assessedAt, now),
     or(isNull(guardianAuthorities.expiresAt), gt(guardianAuthorities.expiresAt, now)),

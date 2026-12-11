@@ -498,7 +498,7 @@ export class DrizzleConsentRepository implements ConsentRepository {
                 activeAccountPredicate(),
                 lte(profileGuardians.startsAt, now),
                 or(isNull(profileGuardians.endsAt), gt(profileGuardians.endsAt, now)),
-                guardianAuthorityMatchesActivation(),
+                guardianAuthorityMatchesActivation(now),
                 eq(guardianAuthorities.state, 'confirmed'),
                 lte(guardianAuthorities.assessedAt, now),
                 or(isNull(guardianAuthorities.expiresAt), gt(guardianAuthorities.expiresAt, now)),

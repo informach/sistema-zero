@@ -78,7 +78,7 @@ export class DrizzleGuardianAuthorizationRepository implements GuardianAuthoriza
           eq(guardianAuthorities.id, profileGuardians.authorityDecisionRef),
           eq(guardianAuthorities.profileId, profiles.id),
           eq(guardianAuthorities.userId, users.id),
-          guardianAuthorityMatchesActivation(),
+          guardianAuthorityMatchesActivation(now),
           eq(guardianAuthorities.state, 'confirmed'),
           lte(guardianAuthorities.assessedAt, now),
           or(isNull(guardianAuthorities.expiresAt), gt(guardianAuthorities.expiresAt, now)),

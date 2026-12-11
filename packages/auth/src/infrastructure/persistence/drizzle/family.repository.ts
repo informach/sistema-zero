@@ -133,6 +133,7 @@ export async function readGuardianAuthority(
   permission: ProfileGuardianPermission,
   now: Date,
   requireReady: boolean,
+  invitationDepth?: number,
 ): Promise<{ guardian: ProfileGuardian; validUntil: Date | null } | null> {
   const [row] = await db
     .select({
@@ -157,7 +158,7 @@ export async function readGuardianAuthority(
     )
     .where(
       and(
-        currentGuardianAuthorityPredicate(userId, profileId, now),
+        currentGuardianAuthorityPredicate(userId, profileId, now, invitationDepth),
         eq(profiles.status, 'active'),
         requireReady ? eq(profiles.admissionState, 'ready') : undefined,
         sql`${permission} = any(${profileGuardians.permissions})`,
@@ -277,7 +278,7 @@ export class DrizzleFamilyRepository implements FamilyRepository {
                   activeAccountPredicate(),
                   lte(profileGuardians.startsAt, now),
                   or(isNull(profileGuardians.endsAt), gt(profileGuardians.endsAt, now)),
-                  guardianAuthorityMatchesActivation(),
+                  guardianAuthorityMatchesActivation(now),
                   eq(guardianAuthorities.state, 'confirmed'),
                   lte(guardianAuthorities.assessedAt, now),
                   or(isNull(guardianAuthorities.expiresAt), gt(guardianAuthorities.expiresAt, now)),

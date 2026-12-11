@@ -10,6 +10,7 @@ import type {
 import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
 import { readGuardianAuthority } from './family.repository'
+import { GUARDIAN_INVITATION_MAX_DEPTH } from './guardian-authority-state'
 import { readGuardianInvitationPreview } from './guardian-invitation-preview'
 import { withCurrentParentCommand } from './parent-session-state'
 import {
@@ -63,6 +64,7 @@ export class DrizzleGuardianInvitationRepository implements GuardianInvitationRe
             'manage_consents',
             now,
             false,
+            GUARDIAN_INVITATION_MAX_DEPTH - 1,
           )
           if (authority?.guardian.role !== 'principal') return { outcome: 'not_found' }
           const actor = authority.guardian
@@ -347,6 +349,7 @@ export class DrizzleGuardianInvitationRepository implements GuardianInvitationRe
             'manage_consents',
             now,
             false,
+            GUARDIAN_INVITATION_MAX_DEPTH - 1,
           )
           const issuer = issuerAuthority?.guardian
           if (
