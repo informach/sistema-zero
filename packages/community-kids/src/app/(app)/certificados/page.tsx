@@ -16,7 +16,7 @@ export default async function CertificatesPage() {
             : 'Consulte os certificados disponíveis. Cada um registra a conclusão indicada; seus projetos e testes continuam no acervo.'}
         </p>
       </header>
-      <OwnCertificates skin="kids" />
+      <OwnCertificates skin="kids" copyLink={band === 'arquiteto'} />
     </KidsBand>
   )
 }

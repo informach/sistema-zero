@@ -309,6 +309,7 @@ import { DrizzleProfileCapacityRepository } from './infrastructure/persistence/d
 import { DrizzleProfileMergeRepository } from './infrastructure/persistence/drizzle/profile-merge.repository'
 import { DrizzleProgressRepository } from './infrastructure/persistence/drizzle/progress.repository'
 import { DrizzleQuizAttemptRepository } from './infrastructure/persistence/drizzle/quiz-attempt.repository'
+import { DrizzleRankingSelfOnlyReader } from './infrastructure/persistence/drizzle/ranking-self-only.reader'
 import { DrizzleRenewalReminderRepository } from './infrastructure/persistence/drizzle/renewal-reminder.repository'
 import { DrizzleRoomRepository } from './infrastructure/persistence/drizzle/room.repository'
 import { DrizzleSchoolAccessRepository } from './infrastructure/persistence/drizzle/school-access.repository'
@@ -1310,6 +1311,7 @@ export async function createApplication(env: Env): Promise<Application> {
     },
   }
   const ranking = new ListRankingService(gamificationRepo, getAvatarsByProfiles, clock)
+  const rankingSelfOnly = new DrizzleRankingSelfOnlyReader(db)
   const getRankingLeaderboard = new GetRankingLeaderboardService(
     gamificationRepo,
     ranking,
@@ -1320,6 +1322,7 @@ export async function createApplication(env: Env): Promise<Application> {
     accessCheck,
     parentControls,
     rankingBands,
+    rankingSelfOnly,
   )
   const buyAvatarPart = new BuyAvatarPartService(
     avatarRepo,
@@ -1414,6 +1417,7 @@ export async function createApplication(env: Env): Promise<Application> {
     accessCheck,
     parentControls,
     rankingBands,
+    rankingSelfOnly,
   )
 
   const getProgress = new GetCourseProgressService(checkAccess, courses, progress)

@@ -302,3 +302,16 @@
 [data-band="arquiteto"] main h1.sz-display {
   font-size: clamp(1.875rem, 2.7vw, 2.375rem);
 }
+
+/* "Abrir a aula" no recado (prancha H3): o caminho de volta à parte vira botão em relevo. */
+[data-band="arquiteto"] a.sz-recado-aula {
+  min-height: 2.75rem;
+  align-items: center;
+  border: 0;
+  border-radius: 0.875rem;
+  background: var(--sz-action);
+  color: #fff;
+  font-weight: 900;
+  text-decoration: none;
+  box-shadow: 0 4px 0 var(--sz-action-step);
+}

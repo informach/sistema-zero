@@ -20,6 +20,12 @@ export const KidsPlatformPreferencesSchema = z.strictObject({
    * passa pelo começo dos blocos do mesmo jeito). Só muda o ponto de entrada sugerido.
    */
   priorCode: z.boolean().optional(),
+  /**
+   * "Mostrar minha posição na liga para a turma" (proposta visual do Arquiteto, Editar perfil):
+   * `true` = Só para mim. A posição continua calculada e a criança se vê; para os colegas ela
+   * aparece sem nome nem foto. A chave dos pais (aparecer ou não no ranking) continua mandando.
+   */
+  leagueSelfOnly: z.boolean().optional(),
   age25NoticeDismissed: z.boolean().optional(),
 })
 export type KidsPlatformPreferences = Readonly<z.infer<typeof KidsPlatformPreferencesSchema>>

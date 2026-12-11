@@ -1,11 +1,15 @@
 'use client'
 
 import { useState } from 'react'
+import { bandTheme } from '@/lib/band-visual'
+import { jaProgramouDe } from './arquiteto/ja-programou'
 import { usePlatformSupports } from './platform-supports'
 
 /** Apoios permanecem disponíveis independentemente da faixa, inclusive para adultos iniciantes. */
 export function PlatformPreferences() {
-  const { preferences, readOnly, save } = usePlatformSupports()
+  const { band, preferences, readOnly, save } = usePlatformSupports()
+  const arquiteto = bandTheme(band) === 'arquiteto'
+  const jaCriou = jaProgramouDe(preferences)
   const [pending, setPending] = useState(false)
   const [message, setMessage] = useState('')
   async function change(patch: Parameters<typeof save>[0]) {
@@ -66,6 +70,40 @@ export function PlatformPreferences() {
             <option value="explore">Retomar minhas criações livres</option>
           </select>
         </label>
+        {arquiteto ? (
+          <>
+            {/* Proposta visual do Arquiteto (11/12/2026, prancha M1): a posição na liga só para
+                si continua calculada; os colegas veem a linha sem nome nem foto. */}
+            <label className="flex flex-wrap items-center gap-3">
+              Mostrar minha posição na liga para a turma
+              <select
+                className="min-h-12 rounded-xl border px-3"
+                value={preferences?.leagueSelfOnly ? 'eu' : 'turma'}
+                onChange={(event) => void change({ leagueSelfOnly: event.target.value === 'eu' })}
+              >
+                <option value="turma">Mostrar</option>
+                <option value="eu">Só para mim</option>
+              </select>
+            </label>
+            <label className="flex flex-wrap items-center gap-3">
+              O que você já criou até aqui?
+              <select
+                className="min-h-12 rounded-xl border px-3"
+                value={jaCriou ?? ''}
+                onChange={(event) => {
+                  const valor = event.target.value
+                  if (valor)
+                    void change({ priorBlocks: valor !== 'nunca', priorCode: valor === 'codigo' })
+                }}
+              >
+                {jaCriou ? null : <option value="">Escolha uma resposta</option>}
+                <option value="nunca">Nunca programei</option>
+                <option value="blocos">Já montei jogos com blocos</option>
+                <option value="codigo">Já escrevi código</option>
+              </select>
+            </label>
+          </>
+        ) : null}
       </fieldset>
       <p className="text-sm text-muted-foreground">
         O ranking mensal e a liga semanal ficam no Meu espaço. A participação segue as permissões do

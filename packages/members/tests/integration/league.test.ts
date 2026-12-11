@@ -234,6 +234,34 @@ describe('Liga — board e resolução de tier', () => {
     expect(priv.profileId).toBeUndefined()
   })
 
+  test('"só para mim": o colega aparece sem nome nem foto na mesma posição; ele mesmo se vê', async () => {
+    const ctx = buildApp()
+    const { app, gamification, avatar, authProfiles, rankingSelfOnlyIds } = ctx
+    const PUB = '22222222-2222-2222-2222-222222222222'
+    seedKidsAccess(ctx, [USER, PUB])
+    for (const u of [USER, PUB])
+      gamification.leagueMemberships.push({
+        userId: u,
+        accountId: u,
+        audience: 'kids',
+        weekKey: 'w:2026-06-01',
+        tier: 'bronze',
+        band: null,
+      })
+    seedXp(gamification, USER, 10, '2026-06-02T12:00:00.000Z')
+    seedXp(gamification, PUB, 20, '2026-06-02T12:00:00.000Z')
+    await avatar.setPhotoUrl(PUB, PUB, 'kids', 'https://cdn.example/pub.png', new Date())
+    authProfiles.set(PUB, { firstName: 'Bia', public: true })
+    rankingSelfOnlyIds.add(PUB)
+    rankingSelfOnlyIds.add(USER)
+    const body = await readJson(await getLeague(app))
+    const [colega, eu] = body.entries
+    expect(colega).toMatchObject({ position: 1, isMe: false, firstName: null, photoUrl: null })
+    expect(colega.profileId).toBeUndefined()
+    expect(eu).toMatchObject({ position: 2, isMe: true })
+    expect(body.myPosition).toBe(2)
+  })
+
   test('sem auth configurado (dev): board degrada p/ base + avatar, sem nome/link', async () => {
     // buildApp injeta um fake de auth; aqui simulamos o gateway ausente esvaziando os
     // nomes → firstName null e profileId ausente (o front cai em "Colega").
