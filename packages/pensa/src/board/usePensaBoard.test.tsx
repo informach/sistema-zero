@@ -51,6 +51,27 @@ function fixture() {
   }
 }
 describe('gravação serializada do quadro', () => {
+  test('cada edição rearma a gravação e a pausa confirma o documento mais recente', async () => {
+    const f = fixture(),
+      { result } = renderHook(() => usePensaBoard(f.transport, false))
+    await waitFor(() => expect(result.current.loading).toBe(false))
+    act(() => result.current.create())
+    await act(() => result.current.save())
+    f.calls.length = 0
+    for (let i = 0; i < 3; i++) {
+      act(() =>
+        result.current.change({
+          ...result.current.board!.document,
+          title: `Ideia ${i}`,
+        }),
+      )
+      await act(() => new Promise<void>((resolve) => setTimeout(resolve, 300)))
+    }
+    expect(f.calls).toHaveLength(0)
+    await waitFor(() => expect(result.current.dirty).toBe(false), { timeout: 2000 })
+    expect(f.calls).toHaveLength(1)
+    expect(f.calls[0]?.document.title).toBe('Ideia 2')
+  })
   test('retém a mesma intenção em falha de rede e confirma só a resposta do servidor', async () => {
     const f = fixture(),
       { result } = renderHook(() => usePensaBoard(f.transport, false))

@@ -538,10 +538,10 @@ export function createMembersClient(
   // conclusão + Mural). Rota à parte do `/gamification/me` de propósito: a lista pode ter
   // centenas de ids e o `me` é buscado em TODA página — aqui só o /estudio paga.
   const studioUnlocksReadonlyCached = cache(
-    (): Promise<GatewayResponse<StudioUnlocksView>> =>
+    (source?: 'course'): Promise<GatewayResponse<StudioUnlocksView>> =>
       gw.gatewayFetchReadonly('/members/studio/unlocks', {
         ...homeReadOptions,
-        query: { audience },
+        query: { audience, ...(source ? { source } : {}) },
       }),
   )
   const studioAccessReadonlyCached = cache(
@@ -866,12 +866,14 @@ export function createMembersClient(
     },
 
     /**
-     * Blocos que a criança conquistou nos cursos (paleta do Estúdio livre) —
-     * Server Component. Vazio = nenhum curso liberou nada ainda, e o Estúdio
-     * livre fica trancado (`StudioTier.hasPalette`).
+     * União de blocos de curso/faixa para o Estúdio livre — Server Component.
+     * A leitura `source: 'course'` é exclusiva da celebração dos ganhos de curso;
+     * a paleta e a lista de instalação continuam usando a união completa.
      */
-    getStudioUnlocksReadonly(): Promise<GatewayResponse<StudioUnlocksView>> {
-      return studioUnlocksReadonlyCached()
+    getStudioUnlocksReadonly(options?: {
+      source: 'course'
+    }): Promise<GatewayResponse<StudioUnlocksView>> {
+      return studioUnlocksReadonlyCached(options?.source)
     },
 
     /**

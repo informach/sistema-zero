@@ -14,7 +14,6 @@ const staff = {
   ...student,
   'x-auth-user-role': 'staff',
   'x-auth-user-status': 'active',
-  'x-consumer-id': 'admin-bff',
 }
 
 const get = (app: App, path: string, headers: Record<string, string> = {}) =>
@@ -108,13 +107,27 @@ describe('Vídeo antes da atividade — o que chega à aula', () => {
     expect((await readJson(res)).videoBeforeActivity).toBe(true)
   })
 
-  test('a equipe nunca vê a trava', async () => {
+  test('a equipe em estudo respeita a mesma trava do vídeo', async () => {
     const {
       app,
       slug,
       lessonIds: [lesson1],
     } = lessonWithFlag(true)
     const res = await get(app, `/members/courses/${slug}/lessons/${lesson1}`, staff)
+    expect(res.status).toBe(200)
+    expect((await readJson(res)).videoBeforeActivity).toBe(true)
+  })
+
+  test('a prévia editorial explícita do Admin permite inspecionar a atividade', async () => {
+    const {
+      app,
+      slug,
+      lessonIds: [lesson1],
+    } = lessonWithFlag(true)
+    const res = await get(app, `/members/courses/${slug}/lessons/${lesson1}`, {
+      ...staff,
+      'x-consumer-id': 'admin-bff',
+    })
     expect(res.status).toBe(200)
     expect((await readJson(res)).videoBeforeActivity).toBe(false)
   })

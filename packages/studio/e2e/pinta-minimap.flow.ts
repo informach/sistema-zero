@@ -40,7 +40,7 @@ test('minimapa existente navega por teclado e ponteiro sem alterar as células',
     if (saved?.kind !== 'tilemap') throw new Error('Mapa não foi guardado')
     return { id: map.id, layers: JSON.stringify(saved.layers) }
   }, namespace)
-  await page.goto(`/?namespace=${namespace}`)
+  await page.goto(`/?faixa=construtor&namespace=${namespace}`)
   await page.getByRole('button', { name: 'Abrir navegar-mapa (Mapa)', exact: true }).click()
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
   if (await tip.isVisible()) await tip.click()

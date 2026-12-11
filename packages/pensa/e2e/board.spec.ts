@@ -129,3 +129,16 @@ test('quadro completo: grupos, referências, imagem privada, versões e cópia r
   await expect(page.locator('svg image')).toHaveCount(1)
   await expect(page.locator('.pz-board__link')).toHaveCount(1)
 })
+
+test('o limite de registros cabe no quadro e retoma sem perder ideias', async ({ page }) => {
+  await page.goto('/?faixa=inventor&shell=0')
+  await page.getByRole('button', { name: 'Nova ideia' }).click()
+  await expect(page.getByRole('status').filter({ hasText: 'Guardado na conta' })).toBeVisible()
+  for (let i = 0; i < 100; i++)
+    await page.getByRole('button', { name: 'Ideia', exact: true }).click()
+  await expect(page.locator('[data-node-id]')).toHaveCount(100)
+  await expect(page.getByRole('status').filter({ hasText: 'Guardado na conta' })).toBeVisible()
+  await page.reload()
+  await page.getByRole('button', { name: 'Abrir quadro', exact: true }).click()
+  await expect(page.locator('[data-node-id]')).toHaveCount(100)
+})

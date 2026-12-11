@@ -12,6 +12,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 const actualNavigation = await import('next/navigation')
 const actualPensa = await import('@sistemazero/pensa')
 let pathname = '/pensa'
+let lastEntry: 'board' | 'planner' = 'planner'
 let lastAdapter: PensaHostAdapter
 let lastChrome: PensaHostChrome | null | undefined
 
@@ -27,12 +28,15 @@ const router = {
 function ObservedPensaApp({
   adapter,
   onWorkspaceChange,
+  entry = 'planner',
   surface = 'planner',
 }: {
   surface?: 'boards' | 'planner'
   adapter: PensaHostAdapter
+  entry?: 'board' | 'planner'
   onWorkspaceChange?: (active: boolean) => void
 }) {
+  lastEntry = entry
   lastAdapter = adapter
   const chrome = actualPensa.usePensaHostChrome()
   lastChrome = chrome
@@ -60,8 +64,8 @@ mock.module('next/navigation', () => ({
 mock.module('@sistemazero/pensa', () => ({
   ...actualPensa,
   PensaApp: ObservedPensaApp,
-  PensaBoardApp: (props: Parameters<typeof ObservedPensaApp>[0]) => (
-    <ObservedPensaApp {...props} surface="boards" />
+  PensaBoardApp: (props: Parameters<typeof actualPensa.PensaBoardApp>[0]) => (
+    <ObservedPensaApp {...props} entry="board" surface="boards" />
   ),
 }))
 
@@ -104,6 +108,7 @@ describe('pensa-client: o chrome do host chega ao Pensa', () => {
     await waitFor(() => {
       expect(screen.getByTestId('pensa-app').textContent).toBe('sem menu')
     })
+    expect(lastEntry).toBe('board')
     expect(lastChrome?.menu).toBeNull()
     expect(screen.getAllByRole('button', { name: 'Mostrar menu' })).toHaveLength(1)
     // O Pensa persiste no servidor: o host manda `status: null` (o contrato do Pensa nem o lê).
@@ -216,6 +221,7 @@ it('abre quadros manuais por padrão e conserva acesso explícito ao planejador 
     </FocusModeProvider>,
   )
   expect((await screen.findByTestId('pensa-app')).getAttribute('data-surface')).toBe('boards')
+  expect(lastEntry).toBe('board')
   view.unmount()
   render(
     <FocusModeProvider viewerId="perfil-1">
@@ -223,4 +229,5 @@ it('abre quadros manuais por padrão e conserva acesso explícito ao planejador 
     </FocusModeProvider>,
   )
   expect((await screen.findByTestId('pensa-app')).getAttribute('data-surface')).toBe('planner')
+  expect(lastEntry).toBe('planner')
 })

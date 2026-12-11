@@ -118,7 +118,7 @@ function BoardWorkspace({
     if (!doc || editing) return
     const index = doc.nodes.length,
       node = {
-        ...pensaBoardNode(kind, 60 + (index % 4) * 260, 60 + Math.floor(index / 4) * 200),
+        ...pensaBoardNode(kind, 60 + (index % 5) * 260, 60 + Math.floor(index / 5) * 180),
         image,
         text: kind === 'group' ? 'Meu grupo' : '',
       }

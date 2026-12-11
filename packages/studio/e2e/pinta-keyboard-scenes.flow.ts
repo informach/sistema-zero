@@ -63,7 +63,7 @@ test('pintar por teclado: pixel real, linha, cancelamento, seleção, cópia e r
   await cdp.send('Emulation.setCPUThrottlingRate', {
     rate: Number(info.project.metadata.cpuSlowdown ?? 1),
   })
-  await page.goto(`/?namespace=keyboard-paint-${info.project.name}-${Date.now()}`)
+  await page.goto(`/?faixa=construtor&namespace=keyboard-paint-${info.project.name}-${Date.now()}`)
   await page
     .locator('input[type=file]')
     .first()
@@ -138,7 +138,7 @@ test('mapa rolado: cursor visível e deslocamento herdado aplicado uma vez', asy
   await cdp.send('Emulation.setCPUThrottlingRate', {
     rate: Number(info.project.metadata.cpuSlowdown ?? 1),
   })
-  await page.goto(`/?namespace=keyboard-scroll-${info.project.name}-${Date.now()}`)
+  await page.goto(`/?faixa=inventor&namespace=keyboard-scroll-${info.project.name}-${Date.now()}`)
   await page
     .locator('input[type=file]')
     .first()
@@ -194,7 +194,9 @@ test('terreno pronto por teclado: materiais, borracha, retângulo, balde e hist�
   await cdp.send('Emulation.setCPUThrottlingRate', {
     rate: Number(info.project.metadata.cpuSlowdown ?? 1),
   })
-  await page.goto(`/?namespace=keyboard-terrain-${info.project.name}-${Date.now()}`)
+  await page.goto(
+    `/?faixa=construtor&namespace=keyboard-terrain-${info.project.name}-${Date.now()}`,
+  )
   await page.getByRole('button', { name: 'Criar novo', exact: true }).click()
   await page.getByRole('button', { name: /Modelos prontos/ }).click()
   await page.getByRole('button', { name: /Bosque com terrenos/ }).click()
@@ -288,7 +290,7 @@ test('marcador sem ponteiro: Tab, Enter, campos, Esc, histórico e reabertura', 
   await cdp.send('Emulation.setCPUThrottlingRate', {
     rate: Number(info.project.metadata.cpuSlowdown ?? 1),
   })
-  await page.goto(`/?namespace=keyboard-${info.project.name}-${Date.now()}`)
+  await page.goto(`/?faixa=faisca&namespace=keyboard-${info.project.name}-${Date.now()}`)
   await page
     .locator('input[type=file]')
     .first()
