@@ -1,0 +1,37 @@
+name: QA temporário — releitura da intenção nativa do Estúdio
+on:
+  push:
+    branches: [qa/familia-staging-integracao-20261210]
+    paths:
+      - packages/members/tests/db/learning-canonical-creations.test.ts
+      - packages/members/src/infrastructure/persistence/drizzle/creations.repository.ts
+      - .github/workflows/qa-studio-native-ticket.yml
+permissions:
+  contents: read
+jobs:
+  studio-ticket:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: fase1_auth
+        ports: [15452:5432]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
+      - name: Store e protocolo nativos em PostgreSQL
+        working-directory: packages/members
+        env:
+          ACCESS_RIGHTS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15452/fase1_auth
+          ACCESS_RIGHTS_TEST_REQUIRED: '1'
+        run: bun --no-env-file test tests/db/learning-canonical-creations.test.ts

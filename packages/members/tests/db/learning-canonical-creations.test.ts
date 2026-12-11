@@ -425,6 +425,19 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-02 U1b: stores canônicos de cria�
       }
     const first = await repository.reserve(f.child, input)
     if (!first.ok || !first.studioSealTicket) throw new Error('Ticket do Estúdio ausente.')
+    // O BFF relê a intenção antes de provar os bytes; confirmar direto pulava esta etapa.
+    const lookup = {
+      itemId: input.itemId,
+      nonce: first.studioSealTicket.nonce,
+      revision: first.revision,
+    }
+    expect(await repository.studioTicket(f.child, lookup)).toEqual({
+      committed: false,
+      ticket: first.studioSealTicket,
+    })
+    expect(
+      await failure(repository.studioTicket(f.child, { ...lookup, nonce: randomUUID() })),
+    ).toBeInstanceOf(Error)
     const proof = studioProof(first.studioSealTicket),
       commit = {
         tool: 'studio' as const,
@@ -436,6 +449,10 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-02 U1b: stores canônicos de cria�
       saved = await repository.commit(f.child, commit)
     if (!saved.ok || !saved.studioSeal) throw new Error('Recibo do Estúdio ausente.')
     expect(saved.studioSeal.studioHead.revision).toBe(1)
+    expect(await repository.studioTicket(f.child, lookup)).toMatchObject({
+      committed: true,
+      studioHead: saved.studioSeal.studioHead,
+    })
     expect(await repository.commit(f.child, commit)).toMatchObject({
       ok: true,
       alreadyCommitted: true,
