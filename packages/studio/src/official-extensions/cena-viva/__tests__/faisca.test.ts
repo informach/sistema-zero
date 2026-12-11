@@ -109,7 +109,7 @@ describe('gavetas com nome (faixa Explorador)', () => {
     const tipos = (c: typeof com) =>
       c.contents.flatMap((item) =>
         item.kind === 'category' && 'contents' in item
-          ? item.contents.map((e: { kind: string; type?: string }) => e.type ?? '')
+          ? item.contents.map((e) => ('type' in e ? String(e.type) : ''))
           : [],
       )
     expect(tipos(com)).not.toContain('sz_cv_falar')
