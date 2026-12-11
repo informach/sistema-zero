@@ -63,6 +63,7 @@ import {
   masterySubmissions,
   missionClaims,
   moradaHouses,
+  pedagogicalCreationEvents,
   pensaBoards,
   pensaProjects,
   pintaCausalObjects,
@@ -81,7 +82,7 @@ import {
   xpEvents,
 } from './schema'
 
-export const MEMBERS_ADULT_NAMESPACE_POLICY = 'members-adult-namespace-v7'
+export const MEMBERS_ADULT_NAMESPACE_POLICY = 'members-adult-namespace-v8'
 
 type Step = { key: string; table: PgTable; where: (accountId: string) => SQL | undefined }
 
@@ -215,6 +216,15 @@ const DELETE_STEPS: Step[] = [
     key: 'adult_studio_builder_project_deletions',
     table: adultStudioBuilderProjectDeletions,
     where: (a) => eq(adultStudioBuilderProjectDeletions.userId, a),
+  },
+  {
+    key: 'pedagogical_creation_events',
+    table: pedagogicalCreationEvents,
+    where: (a) =>
+      and(
+        eq(pedagogicalCreationEvents.subjectKind, 'adult_account'),
+        eq(pedagogicalCreationEvents.subjectId, a),
+      ),
   },
   {
     key: 'pensa_boards',

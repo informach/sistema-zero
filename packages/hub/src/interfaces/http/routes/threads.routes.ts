@@ -50,6 +50,9 @@ export function threadsRoutes(deps: ThreadsRoutesDeps) {
             {
               grade: query.grade ?? null,
               mine: query.mine === '1',
+              ...(query.authors !== undefined
+                ? { authors: query.authors ? query.authors.split(',') : [] }
+                : {}),
               primeiroComentario: query.primeiroComentario === '1',
             },
           ),

@@ -22,6 +22,8 @@ export interface CheckLearnerQuiz {
   revision: string
   answers: QuizAnswers
   questionId?: string
+  /** "Explique em uma frase" (até 600 caracteres; vazia não vai). */
+  explanation?: string
 }
 
 /** Correção do servidor e uma janela concreta; tentativa e prêmio compartilham a transação. */
@@ -71,6 +73,9 @@ export class LearnerQuizService {
         score: grade.score,
         passed: grade.passed,
         answers: command.answers,
+        ...(command.explanation?.trim()
+          ? { explanation: command.explanation.trim().slice(0, 600) }
+          : {}),
         cooldownMs: formative ? 0 : QUIZ_RETRY_COOLDOWN_MS,
       },
       facts.publication,

@@ -7,8 +7,11 @@ import {
 } from '@sistemazero/core/learning'
 import type { ResolvedStaffConversationAuthorization } from '@sistemazero/core/staff'
 import { eq } from 'drizzle-orm'
+import { observationFixture } from '../../../core/tests/fixtures/pedagogical-observation'
 import { StaffConversationAuthorityUnavailableError } from '../../src/domain/conversations/staff-conversation-authorization'
 import { ContentNotFoundError } from '../../src/domain/course/course.errors'
+import { LearnerProfileConflictError } from '../../src/domain/learning/learner-profile.errors'
+import { LearningConflictError } from '../../src/domain/learning/learning.errors'
 import { DrizzleCourseRepository } from '../../src/infrastructure/persistence/drizzle/course.repository'
 import { DrizzleLearningSectionFactsReader } from '../../src/infrastructure/persistence/drizzle/learning-section-facts.reader'
 import {
@@ -23,6 +26,7 @@ import {
   lessonStructures,
   lessons,
   modules,
+  pedagogicalObservations,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleStaffLearnerLessonProgressReader } from '../../src/infrastructure/persistence/drizzle/staff-learner-lesson-progress.reader'
 import { activateEmptyConversationSourceFixture } from '../support/conversation-cutover-fixture'
@@ -129,6 +133,94 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-02: progresso privado pela convers
       lessonId,
       progress: { sectionId, blocks: [] },
     })
+  })
+  test('observações: CAS concorrente, reenvio e bloqueio do outro aluno', async () => {
+    const reader = new DrizzleStaffLearnerLessonProgressReader(database.connection.db, clock)
+    const write = { ...proof(), request: { ...proof().request, action: 'reply' as const } }
+    const command = {
+      id: randomUUID(),
+      expectedRevision: 0,
+      observation: observationFixture(),
+      correctionReason: '',
+    }
+    const first = await reader.saveObservation(write, target, conversationId, command)
+    expect(first.history[0]).toMatchObject({ revision: 1, createdBy: actor.userId })
+    expect(
+      (await reader.saveObservation(write, target, conversationId, command)).history,
+    ).toHaveLength(1)
+    const revised = {
+      ...command,
+      expectedRevision: 1,
+      correctionReason: 'Ajustei o contexto observado na tarefa.',
+    }
+    const results = await Promise.allSettled([
+      reader.saveObservation(write, target, conversationId, {
+        ...revised,
+        observation: {
+          ...command.observation,
+          action: 'Escolheu e explicou a nova sequência com clareza.',
+        },
+      }),
+      reader.saveObservation(write, target, conversationId, {
+        ...revised,
+        observation: {
+          ...command.observation,
+          action: 'Explicou outra sequência enquanto outra pessoa operou.',
+        },
+      }),
+    ])
+    expect(results.filter((r) => r.status === 'fulfilled')).toHaveLength(1)
+    const rejected = results.find((r) => r.status === 'rejected')
+    expect(rejected?.status === 'rejected' ? rejected.reason : null).toBeInstanceOf(
+      LearningConflictError,
+    )
+    expect((await reader.observations(proof(), target, conversationId)).history).toHaveLength(2)
+    expect(
+      await failure(
+        database.connection.db
+          .update(pedagogicalObservations)
+          .set({ record: first.history[0]! })
+          .where(eq(pedagogicalObservations.id, command.id)),
+      ),
+    ).not.toBeNull()
+    const deletedProfileId = randomUUID(),
+      deletedConversationId = randomUUID(),
+      deletedTarget = {
+        ...target,
+        subject: { kind: 'learner_profile' as const, profileId: deletedProfileId },
+      }
+    await database.connection.db.insert(canonicalLearnerProfiles).values({
+      profileId: deletedProfileId,
+      creatorAccountSnapshotId: creator,
+      createdAt: clock(),
+      deletedAt: clock(),
+    })
+    const [source] = await database.connection.db
+      .select()
+      .from(learningConversations)
+      .where(eq(learningConversations.id, conversationId))
+    await database.connection.db
+      .insert(learningConversations)
+      .values({ ...source!, id: deletedConversationId, subjectId: deletedProfileId })
+    expect(
+      await failure(reader.observations(proof(), deletedTarget, deletedConversationId)),
+    ).toBeInstanceOf(LearnerProfileConflictError)
+    expect(
+      await failure(
+        reader.saveObservation(write, deletedTarget, deletedConversationId, {
+          ...command,
+          id: randomUUID(),
+        }),
+      ),
+    ).toBeInstanceOf(LearnerProfileConflictError)
+    await expect(
+      reader.observations(
+        proof(),
+        { ...target, subject: { kind: 'learner_profile', profileId: randomUUID() } },
+        conversationId,
+      ),
+    ).rejects.toThrow()
+    await expect(reader.saveObservation(proof(), target, conversationId, revised)).rejects.toThrow()
   })
   test('não aceita outro sujeito ou conversa geral como alvo privado de aula', async () => {
     const db = database.connection.db,

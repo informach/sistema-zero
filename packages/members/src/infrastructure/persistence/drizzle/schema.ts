@@ -1,3 +1,4 @@
+import type { PedagogicalVerifiedContent } from '@sistemazero/core/pedagogical-events'
 import { activityAttemptObjects } from './activity-attempt-objects.schema'
 import {
   activityDemoPrivateObjects,
@@ -164,8 +165,13 @@ import type {
   ProjectObjectiveResult,
 } from '@sistemazero/core/learning'
 import {
+  LESSON_LEARNER_DRAWING_HEIGHT,
+  LESSON_LEARNER_DRAWING_KINDS,
+  LESSON_LEARNER_DRAWING_MAX_BYTES,
+  LESSON_LEARNER_DRAWING_WIDTH,
   LESSON_LEARNER_NOTE_KINDS,
   LESSON_LEARNER_NOTE_MAX,
+  type LessonLearnerDrawingKind,
   type LessonLearnerNoteKind,
 } from '@sistemazero/core/learning/lesson-learner-notes'
 import type { LearningSubject } from '@sistemazero/core/learning-identity'
@@ -335,6 +341,33 @@ export const pensaBoardVersions = members.table(
     primaryKey({ columns: [t.boardId, t.revision] }),
     unique('pensa_board_versions_request_uq').on(t.boardId, t.requestId),
     check('pensa_board_versions_revision_ck', sql`${t.revision} > 0 and ${t.baseRevision} >= 0`),
+  ],
+)
+
+/**
+ * O último resultado dos casos de teste de cada projeto do Estúdio (proposta visual do Arquiteto,
+ * 11/12/2026): o "Para retomar" do Início e o resumo no envio. Uma linha por dono e projeto, trocada
+ * a cada rodada. Fora do documento do projeto: rodar testes não muda o projeto.
+ */
+export const studioStudentTestRuns = members.table(
+  'studio_student_test_runs',
+  {
+    subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
+    subjectId: uuid('subject_id').notNull(),
+    projectId: varchar('project_id', { length: 80 }).notNull(),
+    projectName: varchar('project_name', { length: 120 }).notNull(),
+    total: integer('total').notNull(),
+    passed: integer('passed').notNull(),
+    firstFailed: varchar('first_failed', { length: 60 }),
+    ranAt: timestamp('ran_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.subjectKind, t.subjectId, t.projectId] }),
+    index('studio_student_test_runs_recent_idx').on(t.subjectKind, t.subjectId, t.ranAt),
+    check(
+      'studio_student_test_runs_ck',
+      sql`${t.subjectKind} in ('adult_account','learner_profile') and ${t.total} between 1 and 20 and ${t.passed} between 0 and ${t.total}`,
+    ),
   ],
 )
 
@@ -758,6 +791,19 @@ export const ageBandToolPolicy = members.table(
       sql`jsonb_typeof(${t.capabilities}) = 'array' and ${t.capabilities} <@ to_jsonb(array[${sqlList(TOOL_CAPABILITIES)}]::text[])`,
     ),
   ],
+)
+
+/** Immutable snapshots of accepted editorial tool-policy changes. */
+export const ageBandToolPolicyHistory = members.table(
+  'age_band_tool_policy_history',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    band: text('band').$type<AgeBand>().notNull(),
+    capabilities: jsonb('capabilities').$type<ToolCapability[]>().notNull(),
+    updatedBy: uuid('updated_by').notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [index('age_band_tool_policy_history_band_at_idx').on(t.band, t.updatedAt)],
 )
 
 /**
@@ -1455,6 +1501,11 @@ export const quizAttempts = members.table(
     passed: boolean('passed').notNull(),
     /** questionId → choiceIds marcados (auditoria/correção). */
     answers: jsonb('answers').$type<QuizAnswers>().notNull(),
+    /**
+     * "Explique em uma frase" (proposta visual do Arquiteto, 11/12/2026): a explicação opcional da
+     * escolha, escrita ou falada, até 600 caracteres. Fora da nota.
+     */
+    explanation: text('explanation'),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
   },
   (t) => [
@@ -2987,6 +3038,90 @@ export const learningConversations = members.table(
   ],
 )
 
+export const pedagogicalCreationEvents = members.table(
+  'pedagogical_creation_events',
+  {
+    eventKey: varchar('event_key', { length: 64 }).primaryKey(),
+    subjectKind: text('subject_kind').$type<'adult_account' | 'learner_profile'>().notNull(),
+    subjectId: uuid('subject_id').notNull(),
+    subjectGeneration: timestamp('subject_generation', {
+      withTimezone: true,
+      precision: 6,
+      mode: 'string',
+    }).notNull(),
+    creatorAccountSnapshotId: uuid('creator_account_snapshot_id'),
+    tool: text('tool').$type<'pensa' | 'molda' | 'studio' | 'pinta'>().notNull(),
+    itemId: varchar('item_id', { length: 64 }).notNull(),
+    revision: integer('revision').notNull(),
+    occurredAt: timestamp('occurred_at', { withTimezone: true }).notNull(),
+    recordedAt: timestamp('recorded_at', { withTimezone: true }).notNull().defaultNow(),
+    source: text('source').$type<'native_commit' | 'pensa_board' | 'pensa_backfill'>().notNull(),
+    sessionKey: varchar('session_key', { length: 64 }),
+    effectiveBand: text('effective_band').$type<import('@sistemazero/core/age-bands').AgeBand>(),
+    chronologicalBand:
+      text('chronological_band').$type<import('@sistemazero/core/age-bands').AgeBand>(),
+    bandSnapshotAt: timestamp('band_snapshot_at', { withTimezone: true }),
+    guideEdition: text('guide_edition'),
+    presentationVersion: integer('presentation_version'),
+    documentVersion: integer('document_version').notNull(),
+    policyRevision: text('policy_revision'),
+    documentSha256: varchar('document_sha256', { length: 64 }),
+    extensionVersions:
+      jsonb('extension_versions').$type<readonly { id: string; version: string }[]>(),
+    semanticSha256: varchar('semantic_sha256', { length: 64 }),
+    hasContent: boolean('has_content'),
+    contentChanged: boolean('content_changed'),
+    firstProjectSave: boolean('first_project_save'),
+    serverRevision: text('server_revision'),
+    criteriaVersion: integer('criteria_version').notNull(),
+  },
+  (t) => [
+    index('pedagogical_creation_events_subject_idx').on(
+      t.subjectKind,
+      t.subjectId,
+      t.subjectGeneration,
+      t.tool,
+      t.itemId,
+    ),
+    index('pedagogical_creation_events_period_idx').on(t.occurredAt, t.tool, t.effectiveBand),
+    check(
+      'pedagogical_creation_events_revision_check',
+      sql`${t.revision} >= 1 and ${t.documentVersion} >= 1 and ${t.criteriaVersion} >= 1`,
+    ),
+    check(
+      'pedagogical_creation_events_subject_check',
+      sql`${t.subjectKind} in ('adult_account','learner_profile')`,
+    ),
+    check(
+      'pedagogical_creation_events_bands_check',
+      sql`(${t.effectiveBand} is null or ${t.effectiveBand} in (${sqlList(AGE_BANDS)})) and (${t.chronologicalBand} is null or ${t.chronologicalBand} in (${sqlList(AGE_BANDS)}))`,
+    ),
+    check(
+      'pedagogical_creation_events_tool_check',
+      sql`${t.tool} in ('pensa','molda','studio','pinta')`,
+    ),
+  ],
+)
+
+export const pedagogicalObservations = members.table(
+  'pedagogical_observations',
+  {
+    id: uuid().notNull(),
+    revision: integer().notNull(),
+    conversationId: uuid()
+      .notNull()
+      .references(() => learningConversations.id, { onDelete: 'cascade' }),
+    record: jsonb()
+      .$type<import('@sistemazero/core/pedagogical-observations').PedagogicalObservationRevision>()
+      .notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.id, t.revision] }),
+    index('pedagogical_observations_conversation_idx').on(t.conversationId),
+    check('pedagogical_observations_revision_check', sql`${t.revision} >= 1`),
+  ],
+)
+
 export const learningConversationMessages = members.table(
   'learning_conversation_messages',
   {
@@ -4058,6 +4193,9 @@ function creationFields() {
     pendingUnit: uuid('pending_unit'),
     pendingBinding: jsonb('pending_binding').$type<PintaCausalBinding>(),
     pendingAttestation: jsonb('pending_attestation').$type<PintaCausalAttestation>(),
+    pendingPedagogicalContent: jsonb(
+      'pending_pedagogical_content',
+    ).$type<PedagogicalVerifiedContent>(),
     backfillTicket: jsonb('backfill_ticket').$type<{
       binding: PintaCausalBackfillBinding
       storageRef: string
@@ -7822,6 +7960,8 @@ export const schema = {
   teacherThreads,
   teacherMessages,
   learningConversations,
+  pedagogicalObservations,
+  pedagogicalCreationEvents,
   learningConversationMessages,
   learningConversationStaffReads,
   conversationHistoryPlans,
@@ -8479,6 +8619,49 @@ export const lessonLearnerNotes = members.table(
     check(
       'lesson_learner_notes_text_check',
       sql`char_length(${t.text}) between 1 and ${sql.raw(String(LESSON_LEARNER_NOTE_MAX))}`,
+    ),
+  ],
+)
+
+/**
+ * O DESENHO como resposta na aula (11/12/2026, Explorador, prancha P7 "Conte o que você mudou"):
+ * um por perfil, aula e tipo (só `reflexao` por enquanto); desenhar de novo troca a linha, e o BFF
+ * apaga o arquivo anterior. O arquivo é um PNG pequeno refeito pelo BFF no bucket privado das
+ * criações, na pasta do perfil (`creations/<perfil>/aula-desenhos/<aula>/<id>.png`): a exclusão do
+ * perfil e a purga da conta varrem essa pasta com as criações. A linha sai na exclusão e na purga
+ * e fica no perfil da escola na junção (o arquivo está na pasta dele) — `learner-removal-coverage.ts`
+ * e `members-merge-plan.ts`. O responsável vê os recentes no acompanhamento do Família.
+ */
+export const lessonLearnerDrawings = members.table(
+  'lesson_learner_drawings',
+  {
+    id: uuid('id').primaryKey(),
+    profileId: uuid('profile_id').notNull(),
+    lessonId: uuid('lesson_id')
+      .notNull()
+      .references(() => lessons.id, { onDelete: 'cascade' }),
+    kind: text('kind').$type<LessonLearnerDrawingKind>().notNull(),
+    objectKey: text('object_key').notNull(),
+    width: integer('width').notNull(),
+    height: integer('height').notNull(),
+    bytes: integer('bytes').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    unique('lesson_learner_drawings_key_uq').on(t.profileId, t.lessonId, t.kind),
+    index('lesson_learner_drawings_recent_idx').on(t.profileId, t.updatedAt),
+    check(
+      'lesson_learner_drawings_kind_check',
+      sql`${t.kind} in (${sqlList(LESSON_LEARNER_DRAWING_KINDS)})`,
+    ),
+    check(
+      'lesson_learner_drawings_object_check',
+      sql`${t.objectKey} like ('creations/' || ${t.profileId}::text || '/aula-desenhos/' || ${t.lessonId}::text || '/%.png') and char_length(${t.objectKey}) <= 300`,
+    ),
+    check(
+      'lesson_learner_drawings_size_check',
+      sql`${t.width} between 1 and ${sql.raw(String(LESSON_LEARNER_DRAWING_WIDTH))} and ${t.height} between 1 and ${sql.raw(String(LESSON_LEARNER_DRAWING_HEIGHT))} and ${t.bytes} between 1 and ${sql.raw(String(LESSON_LEARNER_DRAWING_MAX_BYTES))}`,
     ),
   ],
 )

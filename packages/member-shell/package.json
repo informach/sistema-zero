@@ -31,6 +31,7 @@
     "./routes/parent-dashboard": "./src/routes/parent-dashboard.ts",
     "./routes/parent-games": "./src/routes/parent-games.ts",
     "./routes/parent-lesson-notes": "./src/routes/parent-lesson-notes.ts",
+    "./routes/lesson-drawing": "./src/routes/lesson-drawing.ts",
     "./routes/parent-mural-pedidos": "./src/routes/parent-mural-pedidos.ts",
     "./routes/mural-pedidos": "./src/routes/mural-pedidos.ts",
     "./routes/creation-exports": "./src/routes/creation-exports.ts",

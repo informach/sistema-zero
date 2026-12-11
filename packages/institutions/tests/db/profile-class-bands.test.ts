@@ -11,6 +11,7 @@ import {
 import { DrizzleStaffInstitutionRepository } from '../../src/infrastructure/persistence/drizzle/institution.repository'
 import { DrizzleProfileClassBandsRepository } from '../../src/infrastructure/persistence/drizzle/profile-class-bands.repository'
 import { withStaff } from '../../src/infrastructure/persistence/drizzle/tenant'
+import { RESET_INSTITUTIONS_SEED_SQL } from './reset-seed'
 
 /**
  * Trilhas por faixa (T3): a leitura da turma vigente e do piso de cada perfil, em todas as escolas,
@@ -53,7 +54,7 @@ describe.skipIf(!url)('a faixa da turma de cada perfil no Postgres', () => {
 
   beforeEach(async () => {
     // A mesma lista da bateria de isolamento (sem `cascade`, que avisa tabela por tabela).
-    await connection.sql`truncate institutions.workshop_schedules, institutions.workshop_offerings, institutions.educator_delegations, institutions.class_sessions, institutions.assignment_messages, institutions.assignment_threads, institutions.assignment_instructions, institutions.assignment_students, institutions.class_enrollments, institutions.learner_registrations, institutions.import_batches, institutions.implantation_steps, institutions.charges, institutions.contract_modules, institutions.contracts, institutions.class_teachers, institutions.classes, institutions.school_years, institutions.identity_intents, institutions.enrollment_authorization_decisions, institutions.assignment_results, institutions.assignment_recipients, institutions.assignments, institutions.enrollments, institutions.staff_entries, institutions.invitations, institutions.institutions`
+    await connection.db.execute(RESET_INSTITUTIONS_SEED_SQL)
   })
 
   async function school(slug: string): Promise<string> {

@@ -129,6 +129,8 @@ type KidsSpaceFeed = {
   /** Filtro do Mural (ordem da lista); o Clube não usa. */
   sort: MuralSort
   onSortChange: (sort: MuralSort) => void
+  /** O Arquiteto com turma da oficina ao vivo (prancha C1). */
+  turma?: boolean
   onOpenThread: (thread: HubThreadView) => void
   threadsHasMore: boolean
   loadingMoreThreads: boolean
@@ -216,7 +218,12 @@ export function KidsSpaceContent(props: KidsSpaceContentProps) {
             }
           />
         ) : isWall ? (
-          <MuralHeader space={space} sort={feed.sort} onSortChange={feed.onSortChange} />
+          <MuralHeader
+            space={space}
+            sort={feed.sort}
+            onSortChange={feed.onSortChange}
+            turma={feed.turma === true}
+          />
         ) : (
           <ClubeHeader
             space={space}

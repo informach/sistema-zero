@@ -3,6 +3,18 @@ import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared
 import { PathnameContext } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
 import { createRoot } from 'react-dom/client'
 import { AppSidebar } from '../../src/components/kids/app-sidebar'
+import { ArquitetoAprender } from '../../src/components/kids/arquiteto/arquiteto-aprender'
+import { ArquitetoCriacoes } from '../../src/components/kids/arquiteto/arquiteto-criacoes'
+import {
+  ArquitetoAulaTrancada,
+  ArquitetoCurso,
+} from '../../src/components/kids/arquiteto/arquiteto-curso'
+import {
+  ArquitetoHome,
+  ParaRetomar,
+  ParaRetomarItem,
+} from '../../src/components/kids/arquiteto/arquiteto-home'
+import { ArquitetoTrilha } from '../../src/components/kids/arquiteto/arquiteto-trilha'
 import { TrackExplorer } from '../../src/components/kids/band-tracks/track-explorer'
 import { ExploradorHome } from '../../src/components/kids/explorador/explorador-home'
 import { ChameUmAdulto } from '../../src/components/kids/faisca/chame-um-adulto'
@@ -25,7 +37,21 @@ import { PlatformSupports } from '../../src/components/kids/platform-supports'
 import { KidsTeacherUnreadProvider } from '../../src/components/kids/teacher-unread-provider'
 import { homeModel } from '../../src/lib/home-model'
 import type { SessionUserWithAvatar } from '../../src/lib/types'
-import { FaiscaCompletionFixture, LessonNavigationFixture } from './faisca-lesson-navigation'
+import {
+  arqClassification,
+  arqCriacoes,
+  arqCurso,
+  arqGamification,
+  arqLiga,
+  arqTrackItem,
+  arqTracksView,
+  arqTrilha,
+} from './arquiteto-data'
+import {
+  ArquitetoCompletionFixture,
+  FaiscaCompletionFixture,
+  LessonNavigationFixture,
+} from './faisca-lesson-navigation'
 import { emptyHome, homeCourse, homeCreation } from './home-data'
 import { learningTrack, learningTrackItem, learningTracks } from './learning-track'
 
@@ -80,19 +106,31 @@ function Fixture() {
           <KidsTeacherUnreadProvider viewerId={viewerId}>
             <FocusModeProvider viewerId={viewerId}>
               <div className="flex min-h-screen">
-                <AppSidebar user={user} gamification={null} presentationBand={band} />
+                <AppSidebar
+                  user={band === 'arquiteto' ? { ...user, firstName: 'Bia' } : user}
+                  gamification={band === 'arquiteto' ? arqGamification : null}
+                  presentationBand={band}
+                />
                 <div className="min-w-0 flex-1">
                   <MobileTopbar user={user} gamification={null} presentationBand={band} />
                   <main
-                    className="mx-auto max-w-5xl space-y-6 px-4 pt-6 pb-28 md:px-8"
+                    className={`mx-auto space-y-6 px-4 pt-6 pb-28 md:px-8 ${band === 'arquiteto' ? 'max-w-[73.25rem] lg:px-10' : 'max-w-5xl'}`}
                     data-ready="true"
                   >
-                    {location.pathname === '/aula-fim' ? (
+                    {location.pathname === '/aula-arquiteto-concluida' ? (
+                      <ArquitetoCompletionFixture />
+                    ) : location.pathname === '/aula-fim' ? (
                       <FaiscaCompletionFixture />
                     ) : location.pathname === '/aula-player' ? (
                       <LessonNavigationFixture
                         viewerId={viewerId}
                         feedbackVariant={band === 'construtor' ? 'construtor' : 'faisca'}
+                      />
+                    ) : location.pathname === '/criar' && band === 'arquiteto' ? (
+                      <ArquitetoCriacoes
+                        criacoes={arqCriacoes}
+                        incompleta={false}
+                        etiquetas={{ '/criacao-3': '3 dúvidas abertas' }}
                       />
                     ) : location.pathname === '/criar' ? (
                       <FaiscaFerramentas
@@ -149,11 +187,6 @@ function Fixture() {
                           />
                         ) : (
                           <FaiscaRespostaFaixa
-                            continuationAction={
-                              <button type="button" className="fx-botao fx-botao--g">
-                                Continuar
-                              </button>
-                            }
                             resposta={{
                               passed: state !== 'quase',
                               objectives: [
@@ -166,9 +199,26 @@ function Fixture() {
                               ],
                             }}
                             onFechar={() => {}}
+                            continuationAction={<a href="/aula-player">Continuar aula</a>}
                           />
                         )}
                       </>
+                    ) : location.pathname === '/curso' && band === 'arquiteto' ? (
+                      <ArquitetoCurso
+                        course={arqCurso()}
+                        voltar={{ href: '/trilha', label: 'Criação de Jogos · Arquiteto' }}
+                        posicao="Curso 4 de 9"
+                        caminho={<p>Caminho</p>}
+                        viewerId={viewerId}
+                        initialView="list"
+                        readOnly
+                      />
+                    ) : location.pathname === '/aula-trancada' && band === 'arquiteto' ? (
+                      <ArquitetoAulaTrancada
+                        courseHref="/curso"
+                        courseTitle="Jogo de plataforma"
+                        anterior={{ titulo: 'Duas soluções para o pulo', href: '/curso' }}
+                      />
                     ) : location.pathname === '/curso' ? (
                       <FaiscaCursoHeroi
                         titulo="O caminho da estrela"
@@ -177,6 +227,25 @@ function Fixture() {
                         concluidas={1}
                         total={3}
                       />
+                    ) : location.pathname === '/trilhas' && band === 'arquiteto' ? (
+                      <ArquitetoAprender
+                        view={arqTracksView()}
+                        catalog={null}
+                        bandName="Arquiteto"
+                        gamification={arqGamification}
+                      />
+                    ) : location.pathname === '/trilha' && band === 'arquiteto' ? (
+                      <ArquitetoTrilha
+                        track={arqTrilha()}
+                        viewerId={viewerId}
+                        initialView={state === 'mapa' ? 'path' : 'list'}
+                        readOnly
+                        cabecalho={
+                          <h1 className="sz-display text-[2.375rem]">{arqTrilha().name}</h1>
+                        }
+                        progresso={<div className="aq-carta p-5">3 de 9 cursos</div>}
+                        lado={<div className="aq-carta p-5">Nesta trilha você vai</div>}
+                      />
                     ) : location.pathname === '/aprender-mais' &&
                       (band === 'faisca' || band === 'explorador' || band === 'construtor') ? (
                       <AprenderDaFaixa
@@ -184,6 +253,8 @@ function Fixture() {
                         catalog={null}
                         view={{
                           ...learningTracks(band),
+                          official: [learningTrack()],
+                          free: [],
                           review: [
                             {
                               ...learningTrack(),
@@ -255,6 +326,87 @@ function Fixture() {
                       <TrackExplorer track={learningTrack()} viewerId={viewerId} band={band} />
                     ) : location.pathname === '/perfil' ? (
                       <PlatformPreferences />
+                    ) : band === 'arquiteto' ? (
+                      <ArquitetoHome
+                        greetName="Bia"
+                        bandName="Arquiteto"
+                        model={homeModel({
+                          ...sources,
+                          courses:
+                            state === 'start'
+                              ? []
+                              : [
+                                  {
+                                    ...homeCourse(3, 'aula-4'),
+                                    title: 'Curso 3 · Jogo de plataforma',
+                                    progress: { completedLessons: 3, totalLessons: 7 },
+                                  },
+                                ],
+                          tracks: {
+                            ...arqTracksView(),
+                            official: [arqTrilha()],
+                            challenges: {
+                              band: 'visionario',
+                              items: [],
+                            },
+                            free: [],
+                            review: [],
+                            allAges: [],
+                          },
+                        })}
+                        creations={state === 'start' ? [] : arqCriacoes}
+                        gamification={state === 'start' ? null : arqGamification}
+                        semana={{
+                          xpSemana: 340,
+                          dias: [true, true, false, true, true, false, false],
+                          hoje: 4,
+                          mostrarDias: true,
+                        }}
+                        liga={arqLiga}
+                        rankingShown
+                        retomada={{
+                          aula: 'Duas soluções para o pulo',
+                          partes: [
+                            { titulo: 'Veja', estado: 'feito' },
+                            { titulo: 'Mude', estado: 'feito' },
+                            { titulo: 'Teste', estado: 'feito' },
+                            { titulo: 'Compare', estado: 'agora' },
+                            { titulo: 'Integre', estado: 'depois' },
+                            { titulo: 'Explique', estado: 'depois' },
+                            { titulo: 'Envie', estado: 'depois' },
+                          ],
+                          proxima: {
+                            titulo: 'Compare',
+                            objetivo:
+                              'Escolha o pulo que funciona nos três casos de teste e explique o critério.',
+                          },
+                        }}
+                        trilha={arqTrilha()}
+                        desafio={{
+                          ...arqTrackItem(6),
+                          title: 'Inimigo que muda de comportamento',
+                          subtitle: 'Quando perder metade da vida, ele muda de estado',
+                          pedagogicalClassifications: [arqClassification('Máquina de estados')],
+                        }}
+                        paraRetomar={
+                          <ParaRetomar>
+                            <ParaRetomarItem
+                              href="/estudio"
+                              tipo="teste"
+                              titulo='Caso "Teto baixo" falhou'
+                              detalhe="Pulo duplo · Estúdio · ontem"
+                            />
+                            <ParaRetomarItem
+                              href="/pensa"
+                              tipo="duvida"
+                              titulo="O pulo por tempo deixa subir em parede?"
+                              detalhe="Dúvida aberta · Mapa do jogo · Pensa"
+                            />
+                          </ParaRetomar>
+                        }
+                        viewerId={viewerId}
+                        jaProgramou={state === 'start' ? 'blocos' : undefined}
+                      />
                     ) : band === 'explorador' || band === 'construtor' ? (
                       <ExploradorHome
                         faixa={band}

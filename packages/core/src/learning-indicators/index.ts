@@ -25,6 +25,18 @@ export const learningIndicatorsSchema = z
      * dos cursos dele, e os números da plataforma inteira vêm vazios.
      */
     // Com padrão: resposta de um Members anterior ao Lote 16 (sem o campo) segue no contrato.
+    coverage: z
+      .object({
+        version: z.literal(2),
+        lessonFacts: z.literal('canonical_namespace'),
+        commercialCohort: z.literal('legacy_entitlements'),
+        bandHistory: z.literal('new_events_only'),
+        toolSaves: z.literal('confirmed_cloud_versions'),
+        unqualifiedLessonFacts: count,
+        unqualifiedLessonPeople: count,
+      })
+      .strict()
+      .optional(),
     scope: z.enum(['tudo', 'meus_cursos']).default('tudo'),
     /**
      * Adultos cujo primeiro acesso a um curso da Família começou no período (e já teve os 7 dias
@@ -89,7 +101,7 @@ export const learningIndicatorsSchema = z
         .strict(),
     ),
     /** Quantas perguntas as pessoas fizeram nas aulas no período (agrupadas ou não). */
-    questionsAsked: z.number().int().min(0),
+    questionsAsked: count,
     /** Os assuntos das dúvidas, pelos grupos da triagem com perguntas no período. */
     questionTopics: z.array(
       z

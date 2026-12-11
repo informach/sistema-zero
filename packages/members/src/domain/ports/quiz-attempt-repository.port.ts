@@ -12,6 +12,8 @@ export interface QuizAttemptRecord {
   score: number
   passed: boolean
   answers: QuizAnswers
+  /** A explicação opcional da escolha (fora da nota). */
+  explanation?: string | null
   createdAt: Date
 }
 

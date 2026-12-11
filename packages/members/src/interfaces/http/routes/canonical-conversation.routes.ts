@@ -11,6 +11,7 @@ import { PintaRecoveryHelpReportSchema } from '@sistemazero/core/creations/pinta
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
 import { IdentityUuidSchema, TEAM_ROLES } from '@sistemazero/core/identity'
 import { LearningSubjectSchema } from '@sistemazero/core/learning-identity'
+import { PedagogicalObservationSaveSchema } from '@sistemazero/core/pedagogical-observations'
 import { REGULAR_SESSION_HEADER } from '@sistemazero/core/security'
 import { Elysia } from 'elysia'
 import { z } from 'zod'
@@ -279,6 +280,22 @@ export function canonicalConversationRoutes(deps: {
       '/admin/teacher-threads/:id/learning-progress',
       ({ headers, params }) => deps.team.review(teamActor(headers), params.id),
       { params: idParams },
+    )
+    .get(
+      '/admin/teacher-threads/:id/pedagogical-observations',
+      ({ headers, params }) => deps.team.observations(teamActor(headers), params.id),
+      { params: idParams },
+    )
+    .post(
+      '/admin/teacher-threads/:id/pedagogical-observations',
+      ({ headers, params, body }) =>
+        deps.team.observations(
+          teamActor(headers),
+          params.id,
+          body,
+          resolveStudentName(headers) || null,
+        ),
+      { params: idParams, body: PedagogicalObservationSaveSchema },
     )
     .get(
       '/admin/teacher-threads/:id/learning-report',

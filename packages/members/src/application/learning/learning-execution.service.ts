@@ -912,6 +912,7 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
     operationId: string,
     revision: string,
     questionId?: string,
+    explanation?: string,
   ) {
     const captured = structuredClone(answers),
       id = IdentityUuidSchema.parse(operationId),
@@ -928,6 +929,7 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
         revision,
         answers: captured,
         ...(questionId === undefined ? {} : { questionId }),
+        ...(explanation === undefined ? {} : { explanation }),
       }),
       gamification =
         result.state !== 'observation' && result.award

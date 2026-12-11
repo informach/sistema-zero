@@ -93,6 +93,7 @@ export interface CreateShowcaseThreadInput {
   challengeKey?: string | null
   /** Metadado do projeto ({pro, extensions[]}, já saneado pelo service) — selo de nível do remix. */
   studioMeta?: ThreadStudioMeta | null
+  authorship?: import('../thread/thread').ThreadAuthorship | null
   /** "De onde veio" (já normalizado pelo service); ausente/`null` = sem origem. */
   origem?: OrigemDoPost | null
   /** Chave de idempotência (hash perfil:curso:cadeia[:clientKey]) — UNIQUE; conflito devolve o existente. */
@@ -136,6 +137,8 @@ export interface UpdateShowcaseThreadInput {
   /** `null`/ausente = mantém a capa atual. */
   coverImageUrl?: string | null
   studioMeta: ThreadStudioMeta | null
+  /** Ausente preserva a autoria do post (republicar sem os campos não apaga). */
+  authorship?: import('../thread/thread').ThreadAuthorship | null
   /** A origem da publicação de agora: substitui a do post (`null` = o post fica sem origem). */
   origem?: OrigemDoPost | null
   now: Date
@@ -188,6 +191,8 @@ export interface ListThreadsOpts {
   grade?: InstitutionGrade | null
   /** Só os posts deste autor ("Os meus", lote 17). */
   authorId?: string | null
+  /** Só os posts destes autores ("Minha turma" do Arquiteto: a turma da oficina ao vivo). */
+  authorIds?: readonly string[] | null
   /**
    * Clínica (lote 17): só os posts de quem é participante AGORA deste servidor. Tirar a
    * autorização tira da vista os jogos daquela criança.

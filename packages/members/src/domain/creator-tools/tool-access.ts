@@ -4,7 +4,20 @@ import type { CreatorCapability } from '@sistemazero/core/creator-tools'
 /** Trilhas por faixa (T8): a política de ferramentas de cada faixa (sem linha = padrão do core). */
 export interface ToolPolicyRepository {
   policy(): Promise<Map<AgeBand, CreatorCapability[]>>
-  save(band: AgeBand, capabilities: readonly CreatorCapability[], actorId: string): Promise<void>
+  entries(): Promise<
+    readonly { band: AgeBand; capabilities: readonly CreatorCapability[]; revision: string }[]
+  >
+  history(
+    band: AgeBand,
+  ): Promise<
+    readonly { capabilities: readonly CreatorCapability[]; actorId: string; revision: string }[]
+  >
+  save(
+    band: AgeBand,
+    capabilities: readonly CreatorCapability[],
+    actorId: string,
+    expectedRevision: string | null,
+  ): Promise<{ capabilities: readonly CreatorCapability[]; revision: string }>
 }
 
 /** O que a criança já tem fora da faixa de agora. */

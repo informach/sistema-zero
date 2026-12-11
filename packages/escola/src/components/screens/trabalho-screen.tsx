@@ -4,6 +4,7 @@ import type {
   SchoolActivityStudentView,
   SchoolThreadView,
 } from '@sistemazero/core/institutions'
+import { PedagogicalObservations } from '@sistemazero/ui/pedagogical-observations'
 import { firstName, formatShortDay, formatWhen } from '@/lib/escola-format'
 import { conversationOrder, isHelpCall, progressTone, teacherActivityTitle } from '@/lib/teaching'
 import { Chip, Line, PageHead, ProgressBar, Tip } from '../escola-ui'
@@ -54,6 +55,12 @@ export function TrabalhoView({ data }: { data: TrabalhoData }) {
       />
       <div className="escola-cols">
         <div className="escola-wide">
+          <PedagogicalObservations
+            key={`${activity.id}:${recipient.enrollmentId}`}
+            appearance="school"
+            endpoint={`/api/escola/atividades/${activity.id}/alunos/${recipient.enrollmentId}/observacoes`}
+          />
+
           <section className="escola-card" aria-labelledby="p8-pede">
             <h2 id="p8-pede">
               {activity.content.kind === 'jornada_aula'

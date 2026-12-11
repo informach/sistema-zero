@@ -20,6 +20,11 @@ export async function pensaBoardRoute(
   complete: typeof completePensaJson = completePensaJson,
 ) {
   const [, id, action, revision] = path
+  // As dúvidas em aberto dos quadros (Arquiteto: "Dúvidas em aberto" na galeria do Pensa).
+  if (request.method === 'GET' && id === 'open-questions' && path.length === 2) {
+    const r = await members.pensaBoardRequest('/open-questions')
+    return respond(r.body, r.status)
+  }
   if (
     path.length > 4 ||
     (id && !z.uuid().safeParse(id).success) ||

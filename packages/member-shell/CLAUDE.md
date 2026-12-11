@@ -1,5 +1,18 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## O desenho como resposta na aula (Explorador, 11/12/2026)
+
+`routes/lesson-drawing.ts` (subpath `./routes/lesson-drawing`): `learningDrawing.GET|PUT`
+(`/api/members/lessons/:id/learner-drawing` no Kids) e `createParentLessonDrawingsRoutes`
+(`/api/familia/children/:id/lesson-drawings` no Família, pelo `createParentReportRoute`, que passou a
+aceitar `parse` assíncrono). O PUT recebe o PNG do quadro (`image/png`, até 512 KB; 415/413/400
+antes de qualquer rede), refaz com o sharp (`server/lesson-drawing.ts`: só PNG, até o dobro do
+quadro na entrada, fundo branco, no máximo 640 × 400 e 256 KB na saída), guarda no bucket UGC
+privado em `creations/<perfil da sessão>/aula-desenhos/<aula>/<id novo>.png` e manda ao Members só
+a chave e as medidas. Recusa ou resposta fora do contrato apaga o arquivo novo; aceito, apaga o
+anterior (`replacedKey`). As respostas levam um link curto (`r2PresignGetUgc`, 10 min), nunca a
+chave. Teste: `tests/lesson-drawing-route.test.ts` (com um PNG de verdade do sharp).
+
 ## A voz do Zappy no "Ouvir" da plataforma (11/12/2026)
 
 Desenho completo: `docs/voz-do-zappy.md`, "A voz do Zappy na plataforma".

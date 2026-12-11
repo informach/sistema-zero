@@ -93,7 +93,7 @@ describe('versões dos blocos no projeto', () => {
     store.getState().saveBlockVersion('Versão 1', 1000)
     const project = store.getState().project as Project
     const meta = projectToMetaRecord(project)
-    expect(meta.blockVersions).toEqual(project.blockVersions)
+    expect((meta as { blockVersions?: unknown }).blockVersions).toEqual(project.blockVersions)
     const lido = assembleProjectRecord(
       ID,
       meta,

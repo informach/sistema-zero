@@ -406,6 +406,10 @@ export class DrizzleGeneralThreadRepository extends DrizzleThreadRepository {
       if (opts.grade) filters.push(eq(threads.authorGrade, opts.grade))
       if (opts.authorId)
         filters.push(generalSubjectPredicate('thread', sql`${threads.id}`, scope.subject))
+      if (opts.authorIds)
+        filters.push(
+          opts.authorIds.length ? inArray(threads.authorId, [...opts.authorIds]) : sql`false`,
+        )
       if (opts.participantsOfSpace)
         filters.push(
           sql`${threads.authorId} in(select wp.profile_id from hub.wall_participants wp where wp.space_id=${opts.participantsOfSpace}::uuid)`,

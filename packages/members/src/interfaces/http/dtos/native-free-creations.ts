@@ -18,6 +18,7 @@ import {
   StudioSealedCommitProofSchema,
 } from '@sistemazero/core/creations/studio-sealed-writer'
 import { LearningDeliveryActorSchema } from '@sistemazero/core/learning-identity'
+import { PedagogicalVerifiedContentSchema } from '@sistemazero/core/pedagogical-events'
 import { z } from 'zod'
 import type { CreationSummary } from '../../../domain/creations/creation'
 
@@ -80,6 +81,7 @@ export const NativeFreeConfirmBodySchema = envelope(
     uploadedParts: z.array(hash).max(128).optional(),
     verifiedPartHashes: z.array(hash).max(128).optional(),
     verifiedFormatVersion: format.optional(),
+    pedagogicalContent: PedagogicalVerifiedContentSchema.optional(),
     numberedProof: NumberedCreationProofSchema.optional(),
     paletteProof: PintaPaletteCommitProofSchema.optional(),
     studioProof: StudioSealedCommitProofSchema.optional(),

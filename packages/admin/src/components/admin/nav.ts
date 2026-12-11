@@ -162,7 +162,12 @@ export const NAV_GROUPS: NavGroup[] = [
       // Trilhas por faixa (U4): as sete faixas, as áreas, a matriz de trilhas, os recursos das
       // ferramentas e a cobertura da BNCC. Uma organização só para o Kids, o Família e o Escola:
       // não segue o filtro de público. A equipe lê; a administração muda (o Members confere).
-      { label: 'Faixas e trilhas', href: '/admin/faixas', icon: ChartColumnBig },
+      {
+        label: 'Faixas e trilhas',
+        href: '/admin/faixas',
+        icon: ChartColumnBig,
+        teaching: { href: '/admin/faixas/guia' },
+      },
       {
         label: 'Cursos',
         teaching: { href: '/admin/meus-cursos' },
@@ -317,6 +322,7 @@ export const CURSOS_TABS: readonly SectionTab[] = [
 /** Faixas e trilhas (trilhas por faixa, U4). A edição de uma trilha abre fora das abas. */
 export const FAIXAS_TABS: readonly SectionTab[] = [
   { label: 'Faixas', href: '/admin/faixas' },
+  { label: 'Referencial pedagógico', href: '/admin/faixas/guia' },
   { label: 'Matriz de trilhas', href: '/admin/faixas/matriz' },
   { label: 'Recursos das ferramentas', href: '/admin/faixas/recursos' },
   { label: 'Cobertura da BNCC', href: '/admin/faixas/cobertura' },
@@ -386,6 +392,7 @@ export function visibleTabs(
  * é por lista de permitidos, não por lista de proibidos.
  */
 export const TEACHING_PATHS = [
+  '/admin/faixas/guia',
   '/admin/hoje',
   '/admin/duvidas',
   '/admin/indicadores',

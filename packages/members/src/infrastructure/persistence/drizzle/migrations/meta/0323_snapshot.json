@@ -1,5 +1,5 @@
 {
-  "id": "9bd30349-01c7-4764-9ae9-c7e4704e0a5d",
+  "id": "c707ebe0-968f-43c9-8559-2d6a113d6703",
   "prevId": "0f1c229b-e8a9-4176-a118-e8284a2c79fa",
   "version": "7",
   "dialect": "postgresql",
@@ -23328,6 +23328,139 @@
       },
       "isRLSEnabled": false
     },
+    "members.lesson_learner_drawings": {
+      "name": "lesson_learner_drawings",
+      "schema": "members",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "profile_id": {
+          "name": "profile_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "lesson_id": {
+          "name": "lesson_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kind": {
+          "name": "kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "object_key": {
+          "name": "object_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "width": {
+          "name": "width",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "height": {
+          "name": "height",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "bytes": {
+          "name": "bytes",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "lesson_learner_drawings_recent_idx": {
+          "name": "lesson_learner_drawings_recent_idx",
+          "columns": [
+            {
+              "expression": "profile_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "updated_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "lesson_learner_drawings_lesson_id_lessons_id_fk": {
+          "name": "lesson_learner_drawings_lesson_id_lessons_id_fk",
+          "tableFrom": "lesson_learner_drawings",
+          "tableTo": "lessons",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "lesson_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "lesson_learner_drawings_key_uq": {
+          "name": "lesson_learner_drawings_key_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "profile_id",
+            "lesson_id",
+            "kind"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "lesson_learner_drawings_kind_check": {
+          "name": "lesson_learner_drawings_kind_check",
+          "value": "\"members\".\"lesson_learner_drawings\".\"kind\" in ('reflexao')"
+        },
+        "lesson_learner_drawings_object_check": {
+          "name": "lesson_learner_drawings_object_check",
+          "value": "\"members\".\"lesson_learner_drawings\".\"object_key\" like ('creations/' || \"members\".\"lesson_learner_drawings\".\"profile_id\"::text || '/aula-desenhos/' || \"members\".\"lesson_learner_drawings\".\"lesson_id\"::text || '/%.png') and char_length(\"members\".\"lesson_learner_drawings\".\"object_key\") <= 300"
+        },
+        "lesson_learner_drawings_size_check": {
+          "name": "lesson_learner_drawings_size_check",
+          "value": "\"members\".\"lesson_learner_drawings\".\"width\" between 1 and 640 and \"members\".\"lesson_learner_drawings\".\"height\" between 1 and 400 and \"members\".\"lesson_learner_drawings\".\"bytes\" between 1 and 262144"
+        }
+      },
+      "isRLSEnabled": false
+    },
     "members.lesson_learner_notes": {
       "name": "lesson_learner_notes",
       "schema": "members",
@@ -29896,18 +30029,6 @@
           "type": "timestamp with time zone",
           "primaryKey": false,
           "notNull": false
-        },
-        "family_dependent_until": {
-          "name": "family_dependent_until",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "family_dependency_age_version": {
-          "name": "family_dependency_age_version",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
         }
       },
       "indexes": {
@@ -29959,28 +30080,6 @@
           "concurrently": false,
           "method": "btree",
           "with": {}
-        },
-        "profile_allocations_family_dependency_due_idx": {
-          "name": "profile_allocations_family_dependency_due_idx",
-          "columns": [
-            {
-              "expression": "family_dependent_until",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "where": "\"members\".\"profile_allocations\".\"state\" = 'active' and \"members\".\"profile_allocations\".\"family_dependent_until\" is not null",
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
         }
       },
       "foreignKeys": {
@@ -30024,10 +30123,6 @@
         "profile_allocations_interval_check": {
           "name": "profile_allocations_interval_check",
           "value": "\"members\".\"profile_allocations\".\"ends_at\" is null or \"members\".\"profile_allocations\".\"ends_at\" >= \"members\".\"profile_allocations\".\"starts_at\""
-        },
-        "profile_allocations_family_dependency_ck": {
-          "name": "profile_allocations_family_dependency_ck",
-          "value": "(\"members\".\"profile_allocations\".\"family_dependent_until\" is null and \"members\".\"profile_allocations\".\"family_dependency_age_version\" is null)\n        or (\"members\".\"profile_allocations\".\"family_dependent_until\" is not null and \"members\".\"profile_allocations\".\"family_dependency_age_version\" is not null\n          and \"members\".\"profile_allocations\".\"family_dependency_age_version\" > 0 and isfinite(\"members\".\"profile_allocations\".\"family_dependent_until\")\n          and \"members\".\"profile_allocations\".\"source_kind\" = 'purchase' and \"members\".\"profile_allocations\".\"beneficiary_kind\" = 'family')"
         }
       },
       "isRLSEnabled": false

@@ -836,6 +836,8 @@ export const QuizAttemptBody = t.Object({
     t.Array(t.String({ minLength: 1, maxLength: 64 }), { maxItems: 20 }),
     { maxProperties: 100 },
   ),
+  // "Explique em uma frase" (Arquiteto): guardada com a tentativa, fora da nota.
+  explanation: t.Optional(t.String({ maxLength: 600 })),
 })
 
 // ── Pensa (planejamento guiado — rotas /members/pensa/*) ────────────────────
@@ -971,6 +973,13 @@ const CourseBodyProperties = {
       t.String({ maxLength: 140, pattern: '^$|^[a-zA-Z0-9][a-zA-Z0-9-]{0,139}$' }),
       t.Null(),
     ]),
+  ),
+  // "Você vai entregar" (proposta visual do Arquiteto): vira `metadata.deliverable`. AUSENTE
+  // PRESERVA, `null`/vazio limpa.
+  deliverable: t.Optional(t.Union([t.String({ maxLength: 400 }), t.Null()])),
+  // "Situações e mudanças" (o curso usado como desafio): vira `metadata.situations`.
+  situations: t.Optional(
+    t.Union([t.Array(t.String({ maxLength: 200 }), { maxItems: 12 }), t.Null()]),
   ),
   status: COURSE_STATUS,
   // Plataforma do curso. AUSENTE: create → `adult`; update → PRESERVA a atual

@@ -4,6 +4,7 @@ import {
   SCHOOL_WALL_REASON_MAX,
   type SchoolStaffRole,
 } from '@sistemazero/core/institutions'
+import { GuidePlanningSchema } from '@sistemazero/core/pedagogical-planning'
 import {
   errorResponse,
   escolaCaller,
@@ -355,11 +356,17 @@ export const SPACE_ROUTES: readonly SpaceRoute[] = [
   {
     method: 'POST',
     pattern: ['atividades'],
+    maxBytes: 64 * 1024,
     upstream: () => '/activities',
     roles: EQUIPE,
     timeoutMs: 25_000,
     body: (raw) =>
       pick(raw, {
+        pedagogicalPlan: (b) => {
+          if (b.pedagogicalPlan === undefined) return undefined
+          const result = GuidePlanningSchema.safeParse(b.pedagogicalPlan)
+          return result.success ? result.data : null
+        },
         requestId: optionalUuid('requestId'),
         classId: requiredUuid('classId'),
         content: activityContent,

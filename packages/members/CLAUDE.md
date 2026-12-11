@@ -1,13 +1,27 @@
 # CLAUDE.md — @sistemazero/members
 
-## Imagem exportada das criações (11/12/2026, migration PENDENTE)
+## O desenho como resposta na aula (11/12/2026, migration 0323)
 
-`creation_exports` (schema pronto; a migration fica para depois do merge da staging, que tem outra
-0320): a criança baixou a imagem de um desenho do Pinta e a conta guarda o formato
+`lesson_learner_drawings` (Explorador, prancha P7 "Conte o que você mudou"): um desenho por perfil,
+aula e tipo (`reflexao`). O arquivo é um PNG refeito pelo BFF no bucket privado das criações, em
+`creations/<perfil>/aula-desenhos/<aula>/<id>.png` (`lessonLearnerDrawingKey` no core); a linha
+guarda a chave, as medidas e o tamanho. Rotas: `GET|PUT /members/lessons/:id/learner-drawing`
+(`?kind=reflexao` na leitura; a gravação confere que a chave é da pasta do perfil DA SESSÃO nesta
+aula e devolve `replacedKey`, o arquivo anterior que o BFF apaga) e
+`GET /members/parents/children/:id/lesson-drawings` (`read_progress`, os 12 recentes, com a chave só
+para o BFF do Família trocar por link). Mesmo serviço dos registros (`LessonLearnerNotesService`,
+`GetGuardianLessonNotesService`). Dado da criança: sai na exclusão do perfil (regra
+`members-learner-v9`) e na purga da conta; o arquivo sai com a pasta `creations/<perfil>/` nas duas.
+Na junção fica no perfil da escola (o arquivo está na pasta dele). Testes:
+`tests/unit/lesson-learner-notes.test.ts` e `tests/db/lesson-learner-notes.test.ts` (banco opt-in).
+
+## Imagem exportada das criações (11/12/2026, migration 0322)
+
+`creation_exports` (migration 0322, preservada na integração das frentes): a criança baixou a imagem de um desenho do Pinta e a conta guarda o formato
 (`png|gif|folha|svg`) e a data, um registro por perfil, ferramenta e criação (upsert). Não guarda o
 arquivo. `GET|POST /members/creation-exports` só para o perfil da criança na própria sessão
 (`criancaDaExportacao`, o mesmo critério dos pedidos do Mural). Sai na exclusão do perfil
-(`members-learner-v8`) e na purga, e fica no perfil da escola na junção.
+(introduzida em `members-learner-v8`; política atual `members-learner-v10`, incluindo o histórico pedagógico) e na purga, e fica no perfil da escola na junção.
 
 ## Releitura do tíquete nativo do Estúdio (10/12/2026, sem migration)
 

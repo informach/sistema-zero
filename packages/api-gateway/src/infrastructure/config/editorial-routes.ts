@@ -44,6 +44,8 @@ export function editorialGatewayRoutes(transforms: Route['transforms']): Route[]
     ['course-health', 'GET', 'course-health/:id', teaching, 120, 0],
     // Indicadores de aprendizagem (Lote 13): números agregados, com o piso de 10 pessoas.
     ['learning-indicators', 'GET', 'indicators/learning', teaching, 60, 0],
+    ['pedagogical-indicators', 'GET', 'indicators/pedagogical', teaching, 60, 0],
+    ['pedagogical-indicator-contents', 'GET', 'indicators/pedagogical/contents', teaching, 120, 0],
     // "Meus cursos" (Lote 16): os cursos em que a pessoa é autora ou revisora.
     ['teaching-courses', 'GET', 'teaching/courses', teaching, 120, 0],
   ]

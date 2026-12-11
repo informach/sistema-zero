@@ -38,6 +38,7 @@ import {
   type UpdateActivityLibraryCommand,
   type WithdrawActivityRevisionCommand,
 } from '@sistemazero/core/activity-library'
+import { validateGuidePlanningReference } from '@sistemazero/core/pedagogical-guide/planning'
 import { sha256Hex } from '@sistemazero/core/security'
 import { and, asc, desc, eq, inArray, isNotNull, isNull, sql } from 'drizzle-orm'
 import {
@@ -833,6 +834,12 @@ export class DrizzleActivityLibraryRepository {
           .where(eq(activityLibraries.id, activity?.libraryId as string))
         if (!library) throw new ActivityLibraryNotFoundError('Não encontramos esta biblioteca.')
         const draftContent = ActivityDraftContentSchema.parse(draft.content)
+        for (const classification of draftContent.record?.pedagogicalClassifications ?? []) {
+          const problem = classification.guidePlanning
+            ? validateGuidePlanningReference(classification.guidePlanning, classification.ageBand)
+            : null
+          if (problem) throw new ActivityPublicationRefusedError('SCHEMA_INVALID', problem)
+        }
         const diagnosis = diagnoseActivityDraft(draftContent, {
           curriculumFramework: library.curriculumFramework,
         })

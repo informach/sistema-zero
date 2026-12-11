@@ -332,7 +332,7 @@ describe('nav — conteúdo', () => {
     expect(faixas.icon).toBe(ChartColumnBig)
     expect(faixas.href).toBe('/admin/faixas')
     expect(faixas.roles).toBeUndefined()
-    expect(faixas.teaching).toBeUndefined()
+    expect(faixas.teaching).toEqual({ href: '/admin/faixas/guia' })
     expect(sectionForPath('/admin/faixas/matriz')).toBe('conteudo')
     expect(pathIsRoleRestricted('/admin/faixas/trilhas/t-1')).toBe(false)
     expect(canAccessSection('staff', '/admin/faixas/recursos')).toBe(true)
@@ -343,11 +343,12 @@ describe('nav — conteúdo', () => {
     expect(pathIsPlatformScoped('/admin/faixas/trilhas/t-1')).toBe(false)
     expect(FAIXAS_TABS.map((tab) => [tab.label, tab.href])).toEqual([
       ['Faixas', '/admin/faixas'],
+      ['Referencial pedagógico', '/admin/faixas/guia'],
       ['Matriz de trilhas', '/admin/faixas/matriz'],
       ['Recursos das ferramentas', '/admin/faixas/recursos'],
       ['Cobertura da BNCC', '/admin/faixas/cobertura'],
     ])
-    expect(visibleTabs(FAIXAS_TABS, 'staff', 'kids')).toHaveLength(4)
+    expect(visibleTabs(FAIXAS_TABS, 'staff', 'kids')).toHaveLength(5)
   })
 
   test('Bibliotecas e Como fazer moram em Conteúdo e a equipe inteira vê', () => {
@@ -400,6 +401,7 @@ describe('nav — papel Professor (Lote 16)', () => {
       ['Caixa', '/admin/duvidas'],
       ['Indicadores', '/admin/indicadores'],
       ['Publicação', '/admin/publicacao'],
+      ['Faixas e trilhas', '/admin/faixas/guia'],
       ['Cursos', '/admin/meus-cursos'],
     ])
   })
@@ -409,10 +411,19 @@ describe('nav — papel Professor (Lote 16)', () => {
       '../src/components/admin/nav'
     )
     expect(homeForRole('professor')).toBe('/admin/hoje')
-    for (const path of ['/admin/hoje', '/admin/duvidas', '/admin/publicacao', '/admin/meus-cursos'])
+    for (const path of [
+      '/admin/hoje',
+      '/admin/duvidas',
+      '/admin/publicacao',
+      '/admin/meus-cursos',
+      '/admin/faixas/guia',
+    ])
       expect([path, canAccessSection('professor', path)]).toEqual([path, true])
     for (const path of [
       '/admin/caixa',
+      '/admin/faixas',
+      '/admin/faixas/recursos',
+      '/admin/faixas/guia-outra',
       '/admin/familias',
       '/admin/pagamentos/transacoes',
       '/admin/membros/cursos',

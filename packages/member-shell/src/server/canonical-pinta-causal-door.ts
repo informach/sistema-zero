@@ -1,3 +1,4 @@
+import type { PedagogicalVerifiedContent } from '@sistemazero/core/pedagogical-events'
 import 'server-only'
 import { canonicalCreationObjectKey } from '@sistemazero/core/creations/canonical-object-retirement'
 import {
@@ -151,7 +152,11 @@ export function createCanonicalPintaCausalDoor(deps: {
         presignGet: (key, options) => deps.storage.presignGet(project(key), options),
       }
       const namespace = learner ? 'learner' : 'adult'
-      async function call(path: string, payload: unknown): Promise<GatewayResponse> {
+      async function call(
+        path: string,
+        payload: unknown,
+        pedagogicalContent?: PedagogicalVerifiedContent,
+      ): Promise<GatewayResponse> {
         const started = clock()
         const response = await deps.gateway.gatewayFetchHmac(
           `/members/internal/free-creations/${namespace}/pinta/${path}`,
@@ -165,6 +170,7 @@ export function createCanonicalPintaCausalDoor(deps: {
                   actor: delivery,
                   catalogAudience,
                   input: payload,
+                  ...(path === 'units/attest' && pedagogicalContent ? { pedagogicalContent } : {}),
                   ...(support ? { support: true } : {}),
                 }
               : {

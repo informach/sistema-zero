@@ -120,6 +120,7 @@ export class DrizzleLearningQuizAttemptRepository implements LearningQuizAttempt
                 score: command.score,
                 passed: command.passed,
                 answers: command.answers,
+                explanation: command.explanation ?? null,
                 createdAt: at,
               },
               { cooldownMs: command.cooldownMs, revision: command.revision },

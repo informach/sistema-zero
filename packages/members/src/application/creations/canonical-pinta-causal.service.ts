@@ -5,6 +5,7 @@ import type {
   PintaCausalReservePage,
 } from '@sistemazero/core/creations/pinta-causal'
 import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
+import type { PedagogicalVerifiedContent } from '@sistemazero/core/pedagogical-events'
 import { nativeFreeToolCreationContext } from '../../domain/creations/authorized-free-tool-context'
 import type { LearningCreationContext } from '../../domain/creations/learning-creation-context'
 import type { LearningPintaCausalRepository } from '../../domain/ports/learning-pinta-causal-repository.port'
@@ -135,10 +136,12 @@ export class CanonicalPintaCausalService {
     actor: LearningDeliveryActor,
     catalogAudience: CatalogAudience,
     input: PintaCausalAttestation,
+    pedagogicalContent?: PedagogicalVerifiedContent,
   ) {
-    const command = structuredClone(input)
+    const command = structuredClone(input),
+      facts = pedagogicalContent ? structuredClone(pedagogicalContent) : undefined
     return this.run(actor, catalogAudience, 'confirm_accepted', (c) =>
-      this.deps.causal.attest(c, command),
+      this.deps.causal.attest(c, command, facts),
     )
   }
   abort(actor: LearningDeliveryActor, input: { catalogAudience: CatalogAudience; opId: string }) {
