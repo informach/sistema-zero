@@ -234,8 +234,8 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       const base = familyPurchase(),
         baseFixture = purchaseFixture(base),
         profileId = randomUUID()
-        const endsAt = base.period.endsAt
-        if (!endsAt) throw new Error('Base mensal sem fim na fixture.')
+      const endsAt = base.period.endsAt
+      if (!endsAt) throw new Error('Base mensal sem fim na fixture.')
       if (parentKind === 'existing_family_license')
         expect(await purchases().fulfill(base)).toMatchObject({ status: 'completed' })
       const extra = purchasedComponentFixture({
@@ -257,7 +257,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
                 kind: 'co_termed' as const,
                 parentComponentId: baseFixture.source.id,
                 parentContractVersion: 1,
-                  endsAt,
+                endsAt,
               },
               billingAgreementRef: null,
               autoRenew: false,
