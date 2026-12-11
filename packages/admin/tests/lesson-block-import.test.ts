@@ -136,6 +136,65 @@ describe('parseQuizImport', () => {
   })
 })
 
+describe('parseQuizImport: a Cena Viva na previsão (Explorador, 11/12/2026)', () => {
+  const pergunta = (extra: Record<string, unknown>) =>
+    JSON.stringify({
+      questions: [
+        {
+          prompt: 'Antes de rodar: o que o gato vai fazer?',
+          choices: [
+            { label: 'Anda 1 casa', correct: false },
+            { label: 'Anda 3 casas', correct: true },
+          ],
+          ...extra,
+        },
+      ],
+    })
+  const palco = { cenario: 'praia', elenco: [{ quem: 'gato', coluna: 1, linha: 2 }], estrelas: 0 }
+
+  test('importa a cena com o palco', () => {
+    const result = parseQuizImport(
+      pergunta({ predictionScene: 'cena-viva', predictionStage: palco }),
+    )
+    expect(result.success).toBe(true)
+    if (!result.success) return
+    expect(result.data.questions[0]?.predictionScene).toBe('cena-viva')
+    expect(result.data.questions[0]?.predictionStage).toEqual(palco as never)
+  })
+
+  test('recusa a cena sem palco, o palco em outra cena e o palco fora da régua', () => {
+    expect(parseQuizImport(pergunta({ predictionScene: 'cena-viva' }))).toEqual({
+      success: false,
+      errors: [
+        'Monte o palco da Cena Viva da previsão (cenário e ao menos um personagem, cada um numa casa)',
+      ],
+    })
+    expect(
+      parseQuizImport(pergunta({ predictionScene: 'garden-touch', predictionStage: palco })),
+    ).toEqual({ success: false, errors: ['O palco da previsão só vale com a cena da Cena Viva'] })
+    const fora = parseQuizImport(
+      pergunta({
+        predictionScene: 'cena-viva',
+        predictionStage: { ...palco, elenco: [{ quem: 'gato', coluna: 6, linha: 0 }] },
+      }),
+    )
+    expect(fora.success).toBe(false)
+    const duasNaCasa = parseQuizImport(
+      pergunta({
+        predictionScene: 'cena-viva',
+        predictionStage: {
+          cenario: 'noite',
+          elenco: [
+            { quem: 'gato', coluna: 1, linha: 1 },
+            { quem: 'peixe', coluna: 1, linha: 1 },
+          ],
+        },
+      }),
+    )
+    expect(duasNaCasa.success).toBe(false)
+  })
+})
+
 describe('parseStudioBlocksImport', () => {
   test('aceita IDs conhecidos e preserva a ordem', () => {
     const result = parseStudioBlocksImport(

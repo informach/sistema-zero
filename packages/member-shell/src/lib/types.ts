@@ -1,6 +1,8 @@
 import type { ModuleAnimation } from '@sistemazero/core/course/module-animation'
 import type { StudioSealedReceipt } from '@sistemazero/core/creations/studio-sealed-storage'
 import type {
+  CenaVivaPredictionScene,
+  CenaVivaPredictionStage,
   JeitoPredictionScene,
   LessonLearningProgress,
   LessonRequirement,
@@ -629,6 +631,10 @@ export interface QuizQuestion {
     | 'arma-placar'
     // ⭐ O Jogo do Meu Jeito reescrito (29/11/2026): a lista única do core (`jeito/previsoes.ts`).
     | JeitoPredictionScene
+    // ⭐ A Cena Viva (Explorador, 11/12/2026): o palco parado vem do `predictionStage`.
+    | CenaVivaPredictionScene
+  /** O palco da Cena Viva antes da previsão (só com a cena `cena-viva`). */
+  predictionStage?: CenaVivaPredictionStage
   prompt: string
   choices: { id: string; label: string }[]
   /** Pronúncia da pergunta na voz do Zappy (a da explicação não vem no GET). */

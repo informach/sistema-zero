@@ -1,6 +1,32 @@
 import { isSkillList } from '../skills'
+import {
+  CENA_VIVA_PREDICTION_SCENE,
+  type CenaVivaPredictionScene,
+  type CenaVivaPredictionStage,
+  isCenaVivaPredictionStage,
+} from './scene/cena-viva-previsao'
 import { JEITO_PREDICTION_SCENE_IDS, type JeitoPredictionScene } from './scene/jeito/previsoes'
 
+// ⭐ A Cena Viva no bloco de previsão (Explorador, 11/12/2026): o id `cena-viva` e o palco parado
+// (`predictionStage`). O porquê de a lista continuar fechada está em `scene/cena-viva-previsao.ts`.
+export {
+  CENA_VIVA_PREDICTION_SCENE,
+  CENA_VIVA_PREDICTION_SCENE_NAME,
+  CENA_VIVA_PREVISAO_CENARIOS,
+  CENA_VIVA_PREVISAO_COLUNAS,
+  CENA_VIVA_PREVISAO_LINHAS,
+  CENA_VIVA_PREVISAO_MAX_ELENCO,
+  CENA_VIVA_PREVISAO_MAX_ESTRELAS,
+  CENA_VIVA_PREVISAO_PERSONAGENS,
+  type CenaVivaPredictionScene,
+  type CenaVivaPredictionStage,
+  type CenaVivaPrevisaoAtor,
+  type CenaVivaPrevisaoCenario,
+  type CenaVivaPrevisaoPersonagem,
+  cenaVivaPredictionStageInicial,
+  copiaDoPalcoDaPrevisao,
+  isCenaVivaPredictionStage,
+} from './scene/cena-viva-previsao'
 // ⭐ As cenas de previsão de O Jogo do Meu Jeito (29/11/2026): a lista ÚNICA, lida pelo members, pelo
 // member-shell e pelo admin pelo `@sistemazero/core/learning`.
 export {
@@ -62,6 +88,10 @@ export interface ManifestQuiz {
       | 'arma-placar'
       // ⭐ O Jogo do Meu Jeito reescrito (29/11/2026): a lista mora em `scene/jeito/previsoes.ts`.
       | JeitoPredictionScene
+      // ⭐ A Cena Viva (11/12/2026): o palco parado vem do `predictionStage`.
+      | CenaVivaPredictionScene
+    /** O palco da Cena Viva antes da previsão: só com `predictionScene: 'cena-viva'`, e obrigatório nela. */
+    predictionStage?: CenaVivaPredictionStage
     prompt: string
     choices: { id: string; label: string }[]
     correctChoiceIds: string[]
@@ -77,8 +107,26 @@ const text = (v: unknown, max: number): v is string =>
 
 /** Quiz formativo com escolha única; cada pergunta pode ter sua própria demonstração. */
 export function validatePredictionQuiz(
-  questions: readonly { predictionScene?: string; correctChoiceIds?: readonly string[] }[],
+  questions: readonly {
+    predictionScene?: string
+    predictionStage?: unknown
+    correctChoiceIds?: readonly string[]
+  }[],
 ): string | null {
+  if (
+    questions.some(
+      (q) => q.predictionStage !== undefined && q.predictionScene !== CENA_VIVA_PREDICTION_SCENE,
+    )
+  )
+    return 'O palco da previsão só vale com a cena da Cena Viva'
+  if (
+    questions.some(
+      (q) =>
+        q.predictionScene === CENA_VIVA_PREDICTION_SCENE &&
+        !isCenaVivaPredictionStage(q.predictionStage),
+    )
+  )
+    return 'Monte o palco da Cena Viva da previsão (cenário e ao menos um personagem, cada um numa casa)'
   if (!questions.some((q) => q.predictionScene !== undefined)) return null
   if (
     questions.some(
@@ -129,6 +177,7 @@ export function validatePredictionQuiz(
           'arma-reinicio',
           'arma-placar',
           ...JEITO_PREDICTION_SCENE_IDS,
+          CENA_VIVA_PREDICTION_SCENE,
         ].includes(q.predictionScene ?? ''),
     )
   )
@@ -203,6 +252,7 @@ export function isManifestQuiz(v: unknown): v is ManifestQuiz {
           'arma-reinicio',
           'arma-placar',
           ...JEITO_PREDICTION_SCENE_IDS,
+          CENA_VIVA_PREDICTION_SCENE,
         ].includes(q.predictionScene as string)) ||
       !Array.isArray(q.choices) ||
       q.choices.length < 2 ||

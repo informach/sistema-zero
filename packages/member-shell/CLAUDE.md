@@ -183,6 +183,23 @@ Desenho completo: `docs/voz-do-zappy.md`, "A voz do Zappy na plataforma".
 - **Teste:** `tests/creation-history-import-files.test.ts` (R2 e transporte falsos). Detalhes:
   `docs/implantacao/escola/README.md`, "Virada, lote V4: motor de importação (escuro)".
 
+## A previsão da aula no jeito do Explorador e a Cena Viva no quiz (11/12/2026)
+
+- **Cena `cena-viva`** no `PredictionQuiz`: `quiz-cena-viva-scene.tsx` (`CenaVivaQuizScene`) desenha o
+  palco PARADO que o autor montou (`question.predictionStage`, régua no core
+  `learning/scene/cena-viva-previsao.ts`) com as artes de `@sistemazero/studio/cena-viva-arte` e as
+  medidas do palco 2D (`palcoDaPrevisaoDataUrl`, `descricaoDoPalco` para o `alt`). Não anima: o
+  palco é o mesmo antes e depois da correção ("Antes de rodar"). Palco torto cai num texto, sem
+  derrubar a aula. O admin usa as mesmas funções na prévia do editor.
+- **Jeito do Explorador** (`creatorBandVisual(player.creatorBand) === 'explorador'`, só aqui): a
+  pergunta com o `ZappyOuvirButton` (MP3 do dicionário → rota da plataforma → voz do aparelho) no
+  lugar do balão, as alternativas em grade de cartões (`lib/figura-da-alternativa.ts`: a primeira
+  imagem `![alt](url)` da alternativa vira a figura do cartão) e o retorno "Você achou… /
+  Aconteceu…" em faixa verde/amarela (`data-sz-previsao-retorno`). A correção, o rascunho e o que
+  vai ao servidor são os mesmos; as outras faixas não mudam. CSS do tamanho em
+  `community-kids/src/app/faixa-aula.css` (`[data-sz-previsao]`).
+- Teste: `tests/prediction-quiz-explorador.test.tsx`.
+
 ## A Cena Viva na faixa: Faísca e Explorador (C7b-a, 07/12/2026)
 
 - **Regra** (`lib/cena-viva-band.ts`, leve, serve a servidor e cliente): `cenaVivaModeForBand(band)`
