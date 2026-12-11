@@ -1987,6 +1987,13 @@ export interface HubResolvedAttachment {
   validUntil: string
 }
 
+/** O comentário do cartão, depois da redação do BFF (`authorId` só o do próprio viewer). */
+export type HubPrimeiroComentario =
+  import('@sistemazero/core/mural/primeiro-comentario').PrimeiroComentarioDoPost & {
+    authorProfileId?: string | null
+    authorAvatarUrl?: string | null
+  }
+
 export interface HubThreadView {
   id: string
   version: number
@@ -2039,6 +2046,16 @@ export interface HubThreadView {
    * sobre o snapshot jogável. Ausente/`null` = post antigo ou sem projeto.
    */
   studioMeta?: import('@sistemazero/core/studio/public-metadata').StudioPublicProjectMetadata | null
+  /**
+   * "De onde veio" dos recursos do projeto (Construtor, 11/12/2026). Ausente = o post não guarda a
+   * origem (antigo, com a frase no fim do `body`, ou de outra faixa); `[]` = tudo feito no Estúdio.
+   */
+  origem?: import('@sistemazero/core/mural/origem').OrigemDoPost
+  /**
+   * O primeiro comentário visível do post (cartão do Mural do Construtor, pedido com
+   * `primeiroComentario=1`). Redigido pelo BFF como qualquer comentário (`redactAuthors`).
+   */
+  primeiroComentario?: HubPrimeiroComentario
   reactions: HubReaction[]
   attachments: HubAttachmentView[]
   lastActivityAt: string

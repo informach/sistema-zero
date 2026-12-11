@@ -108,6 +108,7 @@ describe('áreas separadas no servidor', () => {
       '/hub/internal/showcase-thread-studio-standalone/update',
       '/hub/internal/showcase-thread-studio/touch',
       '/hub/internal/showcase-source',
+      '/hub/internal/showcase-sources',
     ]) {
       expect(kidsMayAccess(student, path, 'POST', 'andre')).toBe(true)
       expect(kidsMayAccess(student, path, 'DELETE', 'andre')).toBe(false)
@@ -119,6 +120,7 @@ describe('áreas separadas no servidor', () => {
       '/hub/internal/showcase-thread-studio-standalone/retire',
       '/hub/internal/showcase-thread-studio/update/extra',
       '/hub/internal/showcase-source/other',
+      '/hub/internal/showcase-sources/other',
     ])
       expect(kidsMayAccess(student, path, 'POST', 'andre')).toBe(false)
   })

@@ -1,5 +1,5 @@
 {
-  "id": "b37d45b1-66b5-4a8f-9a6f-58bf19e6ef9b",
+  "id": "0f1c229b-e8a9-4176-a118-e8284a2c79fa",
   "prevId": "2481600c-a1ee-448f-97e0-305343023377",
   "version": "7",
   "dialect": "postgresql",
@@ -10747,6 +10747,95 @@
       "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "members.creation_exports": {
+      "name": "creation_exports",
+      "schema": "members",
+      "columns": {
+        "profile_id": {
+          "name": "profile_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tool": {
+          "name": "tool",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "item_id": {
+          "name": "item_id",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "format": {
+          "name": "format",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "exported_at": {
+          "name": "exported_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "creation_exports_recent_idx": {
+          "name": "creation_exports_recent_idx",
+          "columns": [
+            {
+              "expression": "profile_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "tool",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "exported_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {
+        "creation_exports_profile_id_tool_item_id_pk": {
+          "name": "creation_exports_profile_id_tool_item_id_pk",
+          "columns": [
+            "profile_id",
+            "tool",
+            "item_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "creation_exports_tool_check": {
+          "name": "creation_exports_tool_check",
+          "value": "\"members\".\"creation_exports\".\"tool\" in ('pinta')"
+        },
+        "creation_exports_format_check": {
+          "name": "creation_exports_format_check",
+          "value": "\"members\".\"creation_exports\".\"format\" in ('png', 'gif', 'folha', 'svg')"
+        }
+      },
       "isRLSEnabled": false
     },
     "members.creation_history_decisions": {
@@ -29807,18 +29896,6 @@
           "type": "timestamp with time zone",
           "primaryKey": false,
           "notNull": false
-        },
-        "family_dependent_until": {
-          "name": "family_dependent_until",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "family_dependency_age_version": {
-          "name": "family_dependency_age_version",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
         }
       },
       "indexes": {
@@ -29870,28 +29947,6 @@
           "concurrently": false,
           "method": "btree",
           "with": {}
-        },
-        "profile_allocations_family_dependency_due_idx": {
-          "name": "profile_allocations_family_dependency_due_idx",
-          "columns": [
-            {
-              "expression": "family_dependent_until",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "where": "\"members\".\"profile_allocations\".\"state\" = 'active' and \"members\".\"profile_allocations\".\"family_dependent_until\" is not null",
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
         }
       },
       "foreignKeys": {
@@ -29935,10 +29990,6 @@
         "profile_allocations_interval_check": {
           "name": "profile_allocations_interval_check",
           "value": "\"members\".\"profile_allocations\".\"ends_at\" is null or \"members\".\"profile_allocations\".\"ends_at\" >= \"members\".\"profile_allocations\".\"starts_at\""
-        },
-        "profile_allocations_family_dependency_ck": {
-          "name": "profile_allocations_family_dependency_ck",
-          "value": "(\"members\".\"profile_allocations\".\"family_dependent_until\" is null and \"members\".\"profile_allocations\".\"family_dependency_age_version\" is null)\n        or (\"members\".\"profile_allocations\".\"family_dependent_until\" is not null and \"members\".\"profile_allocations\".\"family_dependency_age_version\" is not null\n          and \"members\".\"profile_allocations\".\"family_dependency_age_version\" > 0 and isfinite(\"members\".\"profile_allocations\".\"family_dependent_until\")\n          and \"members\".\"profile_allocations\".\"source_kind\" = 'purchase' and \"members\".\"profile_allocations\".\"beneficiary_kind\" = 'family')"
         }
       },
       "isRLSEnabled": false

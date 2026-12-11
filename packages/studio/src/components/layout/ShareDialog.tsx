@@ -3,7 +3,7 @@ import type { ChangeEvent, JSX } from 'react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Button, IconCheckCircle, IconLink, Modal } from '#ui'
 import { isPythonProject } from '../../core/editableProject'
-import { ORIGEM_SEPARADOR, origensDoProjeto, semOrigem } from '../../core/projectOrigin'
+import { origemParaOPost, origensDoProjeto, semOrigem } from '../../core/projectOrigin'
 import { projectPublicationId } from '../../core/projectPublication'
 import { withoutProjectSession } from '../../core/projectSession'
 import { captureCoverFromProject } from '../../cover/coverCapture'
@@ -111,7 +111,7 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')
   // A faixa Construtor (prancha P10 da proposta de 11/12/2026): a conferência antes de mostrar e o
-  // "De onde veio" dos recursos, que vai junto com a descrição do post.
+  // "De onde veio" dos recursos, que vai ao host como dado do post (`origem`), fora da descrição.
   const construtor = useStudioConfig().construtor
   const [conferido, setConferido] = useState({ own: false, origin: false, privacy: false })
   const [generating, setGenerating] = useState(false)
@@ -148,21 +148,12 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
   const statusPendingRef = useRef(false)
   const editedFields = useRef({ title: false, description: 0 })
   const origens = useMemo(() => origensDoProjeto(project?.assets), [project?.assets])
+  // Os posts publicados até 11/12/2026 levavam o "De onde veio" no fim da descrição: ao atualizar
+  // um deles, a frase sai da descrição (a origem agora vai como dado do post).
   const prefixoDaOrigem = t('share.origin.prefix')
-  const textoDaOrigem = construtor
-    ? `${prefixoDaOrigem} ${
-        origens.length
-          ? origens.map((origem) => t(origem.chave, { count: origem.count })).join('; ')
-          : t('share.origin.none')
-      }`
-    : ''
-  // O espaço da descrição da criança: o "De onde veio" ocupa o fim dos 280 caracteres do post.
-  const limiteDaDescricao = construtor
-    ? Math.max(80, MAX_DESCRIPTION - textoDaOrigem.length - ORIGEM_SEPARADOR.length)
-    : MAX_DESCRIPTION
-  // Lido pelos efeitos da abertura sem refazê-los quando os recursos do projeto mudam.
-  const descricaoDaFaixa = useRef({ construtor, prefixoDaOrigem, limiteDaDescricao })
-  descricaoDaFaixa.current = { construtor, prefixoDaOrigem, limiteDaDescricao }
+  // Lido pelos efeitos da abertura sem refazê-los quando a faixa muda.
+  const descricaoDaFaixa = useRef({ construtor, prefixoDaOrigem })
+  descricaoDaFaixa.current = { construtor, prefixoDaOrigem }
 
   // Reseta tudo a cada abertura (o componente fica montado entre aberturas).
   useEffect(() => {
@@ -225,7 +216,7 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
                 : value.description
               )
                 .trim()
-                .slice(0, descricaoDaFaixa.current.limiteDaDescricao),
+                .slice(0, MAX_DESCRIPTION),
             )
           if (!editedFields.current.title && editableTitle && value.title?.trim())
             setTitle(value.title.trim().slice(0, MAX_TITLE))
@@ -303,7 +294,7 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
     generate({ project, title: title.trim() || project.name })
       .then((draft) => {
         if (!current()) return
-        const clean = (draft ?? '').trim().slice(0, descricaoDaFaixa.current.limiteDaDescricao)
+        const clean = (draft ?? '').trim().slice(0, MAX_DESCRIPTION)
         if (clean && editedFields.current.description === descriptionRevision) setDescription(clean)
       })
       .catch((error: unknown) => {
@@ -356,7 +347,7 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
     generate({ project, title: title.trim() || project.name })
       .then((draft) => {
         if (!current()) return
-        const clean = (draft ?? '').trim().slice(0, descricaoDaFaixa.current.limiteDaDescricao)
+        const clean = (draft ?? '').trim().slice(0, MAX_DESCRIPTION)
         if (clean && editedFields.current.description === descriptionRevision) setDescription(clean)
       })
       .catch((error: unknown) => {
@@ -442,12 +433,8 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
       const input = {
         project: structuredClone(withoutProjectSession(latest)),
         title: title.trim() || latest.name,
-        description: construtor
-          ? `${description.trim().slice(0, limiteDaDescricao)}${ORIGEM_SEPARADOR}${textoDaOrigem}`.slice(
-              0,
-              MAX_DESCRIPTION,
-            )
-          : description.trim().slice(0, MAX_DESCRIPTION),
+        description: description.trim().slice(0, MAX_DESCRIPTION),
+        ...(construtor ? { origem: origemParaOPost(origens) } : {}),
         coverDataUrl: cover?.kind === 'image' ? cover.dataUrl : null,
         useAdminCover: cover?.kind === 'preset',
         ...(updating && cover?.kind === 'current' ? { keepCover: true } : {}),
@@ -765,19 +752,19 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
               autoComplete="off"
               aria-label={t('share.field.summary')}
               value={description}
-              maxLength={limiteDaDescricao}
+              maxLength={MAX_DESCRIPTION}
               rows={3}
               placeholder={t('share.step.describe.placeholder')}
               onChange={(e) => {
                 editedFields.current.description++
-                setDescription(e.target.value.slice(0, limiteDaDescricao))
+                setDescription(e.target.value.slice(0, MAX_DESCRIPTION))
               }}
               disabled={generating}
               className="w-full resize-none rounded-md border border-sz-border bg-sz-bg px-3 py-2 text-sm text-sz-fg disabled:opacity-60"
             />
             <div className="mt-1 flex items-center justify-between gap-2">
               <span className="text-sz-fg-mute text-xs">
-                {description.length}/{limiteDaDescricao}
+                {description.length}/{MAX_DESCRIPTION}
               </span>
               {/* Botão de IA SÓ quando o host fornece `generateDescription` (Estúdio
                   Completo) E a quota de IA da conta não esgotou. Na AULA não aparece —

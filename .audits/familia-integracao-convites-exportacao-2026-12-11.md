@@ -3,13 +3,28 @@
 Fonte recebida: 0466ce2f87c636ecebd24b47b98e51d20071c161, posterior a c04dcc7b7f9b1e877e09d90bf8a99af04cb7f927.
 Inventário: 158 arquivos, 51910 inserções e297 remoções na leitura inicial.
 Inclui Multiplayer, convites, exportação Pinta, Mural e ajustes do Construtor.
-Este lote ainda não foi incorporado à candidata de revisão; todos os arquivos abaixo
+Este lote foi incorporado à candidata privada; todos os arquivos abaixo
 continuam abertos à revisão de requisitos, qualidade e desempenho. A qualificação
 ce858df6b3 das interfaces não cobre este lote. Antes da integração, conferir novamente
 as migrations privadas inéditas e as aplicadas em staging para preservar o histórico.
 
-A candidata privada recebeu depois F59 e a correção de contrato completo da exclusão
-própria no Auth. F60 está em reprodução SQL e ainda não foi qualificado nem publicado.
+Integração:tag local qa-familia-pre-convites-20261211 preserva e64578e1a1.
+Sonda readonly2026-12-11T18:01:30.174Z:Members em e10bea1fb1,
+deployda81b8d8-a87e-41d8-892c-d2c7e3e99524,322 migrations;0321 Mural,
+0322 exports e0322 privada ausentes, sem colunas F08. Preservados o SQL/meta/journal
+0322_creation_exports recebido. A mudança privada inédita foi regenerada pelo comando
+db:generate oficial como0323_family_dependency_allocations. SHA256 idêntico:
+8ec3ea45a87da928476abcc4dee92de1b3f03d41ee11535a3e190846865701ea.
+prevId conferido e when1797012199403 maior que1797008142936, sem edição manual.
+Nenhuma migration foi aplicada ao ambiente por esta operação.
+
+A integração automática preservou a ação real de continuar e incorporou o valor
+observado na conferência do Construtor. Focal DOM:71 testes/264 asserções,
+zero falhas em Construtor e LessonSections. Não qualifica os demais arquivos do lote.
+
+A candidata privada recebeu F59 e a correção de contrato completo da exclusão
+própria no Auth. F60 passou SQL em330f006f8d. F61 e a limpeza de fixtures estão
+em qualificação e ainda não foram publicados.
 Nenhum deploy da candidata privada foi realizado nesta rodada.
 
 ## Inventário ainda não revisado

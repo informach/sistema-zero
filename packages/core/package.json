@@ -179,6 +179,9 @@
     "./learning/curriculum-refs": "./src/learning/curriculum-refs.ts",
     "./learning/lesson-learner-notes": "./src/learning/lesson-learner-notes.ts",
     "./mural/pedidos": "./src/mural/pedidos.ts",
+    "./mural/origem": "./src/mural/origem.ts",
+    "./mural/primeiro-comentario": "./src/mural/primeiro-comentario.ts",
+    "./creations/exportacoes": "./src/creations/exportacoes.ts",
     "./http/gzip-file": "./src/http/gzip-file.ts",
     "./creations/canonical-object-retirement": "./src/creations/canonical-object-retirement.ts",
     "./multiplayer": "./src/multiplayer/index.ts",
@@ -187,6 +190,7 @@
     "./multiplayer/compiler-contract": "./src/multiplayer/compiler-contract.ts",
     "./multiplayer/room-origin": "./src/multiplayer/room-origin.ts",
     "./multiplayer/hosting-decision": "./src/multiplayer/hosting-decision.ts",
+    "./multiplayer/invitation": "./src/multiplayer/invitation.ts",
     "./creations/content-fingerprint": "./src/creations/content-fingerprint.ts",
     "./http/await-with-signal": "./src/http/await-with-signal.ts",
     "./security/sha256": "./src/security/sha256.ts"

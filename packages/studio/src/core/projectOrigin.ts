@@ -1,3 +1,4 @@
+import type { OrigemDoPost, TipoDeOrigem } from '@sistemazero/core/mural/origem'
 import type { ProjectAsset } from './projectAssets'
 
 /** Uma linha do "De onde veio": a chave do texto e quantos recursos ela conta. */
@@ -46,10 +47,31 @@ export function origensDoProjeto(assets: readonly ProjectAsset[] | undefined): O
   })
 }
 
-/** O separador entre a descrição da criança e o "De onde veio" no texto do post. */
+/**
+ * A origem como dado do post (o que a publicação manda ao host): o tipo é o sufixo da chave
+ * `share.origin.*`. Desde 11/12/2026 ela não vai mais colada na descrição.
+ */
+export function origemParaOPost(origens: readonly OrigemDoProjeto[]): OrigemDoPost {
+  return origens.map((origem) => ({ tipo: TIPO_DA_CHAVE[origem.chave], quantidade: origem.count }))
+}
+
+const TIPO_DA_CHAVE: Record<OrigemDoProjeto['chave'], TipoDeOrigem> = {
+  'share.origin.pinta': 'pinta',
+  'share.origin.molda': 'molda',
+  'share.origin.lesson': 'lesson',
+  'share.origin.library': 'library',
+  'share.origin.upload': 'upload',
+  'share.origin.licensed': 'licensed',
+  'share.origin.recorded': 'recorded',
+}
+
+/** O separador que os posts antigos usavam entre a descrição da criança e o "De onde veio". */
 export const ORIGEM_SEPARADOR = '\n\n'
 
-/** Tira de uma descrição já publicada o "De onde veio" que o diálogo juntou da outra vez. */
+/**
+ * Tira de uma descrição já publicada o "De onde veio" que o diálogo juntava até 11/12/2026: o post
+ * antigo atualizado sai com a descrição limpa e a origem como dado.
+ */
 export function semOrigem(descricao: string, prefixo: string): string {
   const marca = `${ORIGEM_SEPARADOR}${prefixo}`
   const i = descricao.lastIndexOf(marca)

@@ -40,9 +40,10 @@ efeitos/recibos reais dos pares. Exclusão e junção normais exigem confirmaç�
 responsáveis afetados; equipe somente em disputa/recuperação.
 
 Revisar os inventários restantes, incluindo309+158 arquivos, os avisos CSS e casts
-das fixtures recebidas. A nova migration Members0322_creation_exports colide com
-a0322 privada inédita:antes de integrar, inventário SQL readonly atualizado e
-regeneração oficial da mudança privada, preservando o histórico recebido.
+das fixtures recebidas. A nova migration Members0322_creation_exports foi preservada;
+após inventário SQL readonly atualizado, a0322 privada inédita foi regenerada
+oficialmente como0323. Hash SQL idêntico e cadeia de snapshots/journal conferida;
+ver o inventário convites/exportação. Nenhuma aplicação em banco nesta operação.
 
 Depois:qualificar os quatro gates no SHA final, integrar staging atual sem perder
 trabalho paralelo, publicar pelo CI oficial, conferir versões/migrations/serviços,

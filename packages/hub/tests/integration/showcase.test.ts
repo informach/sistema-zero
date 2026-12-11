@@ -905,6 +905,65 @@ describe('vitrine (Mural dos Criadores)', () => {
     expect(thread.studioMeta).toEqual({ pro: true, extensions: [] })
   })
 
+  test('standalone: o "De onde veio" vira dado do post (normalizado), sem ele o post fica como antes', async () => {
+    const accountId = randomUUID()
+    ownsStudio(accountId)
+    const publicar = (over: Record<string, unknown>) =>
+      publishApprovedStudioRequest(
+        ctx.app,
+        jsonRequest('POST', '/hub/internal/showcase-thread-studio-standalone', {
+          headers: child(accountId),
+          body: standaloneBody(over),
+        }),
+      )
+    const com = await publicar({
+      sourceProjectId: 'projeto-origem',
+      origem: [
+        { tipo: 'recorded', quantidade: 1 },
+        { tipo: 'pinta', quantidade: 2 },
+        { tipo: 'pinta', quantidade: 1 },
+      ],
+    })
+    expect(com.status).toBe(200)
+    const criado = (await com.json()) as {
+      thread: { body: string; playId: string; origem?: unknown }
+    }
+    expect(criado.thread.origem).toEqual([
+      { tipo: 'pinta', quantidade: 3 },
+      { tipo: 'recorded', quantidade: 1 },
+    ])
+    // A descrição é só a da criança: a origem não é mais colada no texto.
+    expect(criado.thread.body).toBe('Fiz no Estúdio Completo!')
+
+    // Republicar o mesmo projeto troca a origem inteira (aqui: tudo feito no Estúdio).
+    const atualizado = await ctx.app.handle(
+      jsonRequest('POST', '/hub/internal/showcase-thread-studio-standalone/update', {
+        headers: child(accountId),
+        body: {
+          spaceSlug: 'mural-dos-criadores',
+          title: 'Meu jogo livre',
+          description: 'Agora com fase nova',
+          coverImageUrl: null,
+          playId: criado.thread.playId,
+          clientIdempotencyKey: randomUUID(),
+          sourceProjectId: 'projeto-origem',
+          origem: [],
+        },
+      }),
+    )
+    expect(atualizado.status).toBe(200)
+    const depois = (await atualizado.json()) as { thread: { origem?: unknown } }
+    expect(depois.thread.origem).toEqual([])
+
+    // Sem origem (cliente antigo, outra faixa): o post não ganha o campo.
+    const sem = await publicar({})
+    expect(sem.status).toBe(200)
+    expect('origem' in ((await sem.json()) as { thread: object }).thread).toBe(false)
+
+    // Tipo desconhecido é recusado na borda.
+    expect((await publicar({ origem: [{ tipo: 'internet', quantidade: 1 }] })).status).toBe(400)
+  })
+
   test('standalone Python retains language/runtime metadata, deduplicates extensions and rejects missing runtime', async () => {
     const accountId = randomUUID()
     ownsStudio(accountId)

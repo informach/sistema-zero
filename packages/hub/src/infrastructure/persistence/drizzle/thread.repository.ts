@@ -22,9 +22,11 @@ import type {
   CreateCommentInput,
   CreateShowcaseThreadInput,
   CreateThreadInput,
+  FirstVisibleCommentsOpts,
   ListCommentsOpts,
   ListThreadsOpts,
   MoveShowcaseThreadInput,
+  ShowcaseSourceRow,
   ThreadRepository,
   UpdateShowcaseThreadInput,
 } from '../../../domain/ports/thread-repository.port'
@@ -119,6 +121,7 @@ const toThread = (r: ThreadRow): Thread => ({
   playsCount: r.playsCount,
   challengeKey: r.challengeKey,
   studioMeta: r.studioMeta ?? null,
+  origem: r.origem ?? null,
   gameUpdatedAt: r.gameUpdatedAt ?? null,
   authorGrade: isInstitutionGrade(r.authorGrade) ? r.authorGrade : null,
   lastActivityAt: r.lastActivityAt,
@@ -167,6 +170,21 @@ function commentVisibility(opts: { viewerId: string; includeAllPending: boolean 
     ? eq(comments.status, 'pending')
     : and(eq(comments.status, 'pending'), eq(comments.authorId, opts.viewerId))
   return or(eq(comments.status, 'visible'), pendingArm) as SQL
+}
+
+/** O filtro do primeiro comentário do cartão: só o visível, fora da troca, dos participantes. */
+export function firstVisibleCommentFilters(
+  threadIds: string[],
+  opts: FirstVisibleCommentsOpts,
+): SQL[] {
+  const where: SQL[] = [
+    inArray(comments.threadId, threadIds),
+    eq(comments.status, 'visible'),
+    sql`${comments.movedAt} is null`,
+  ]
+  if (opts.participantsOfSpace)
+    where.push(participantAuthor(comments.authorId, opts.participantsOfSpace))
+  return where
 }
 
 export class DrizzleThreadRepository implements ThreadRepository {
@@ -344,6 +362,7 @@ export class DrizzleThreadRepository implements ThreadRepository {
         playId: input.playId,
         challengeKey: input.challengeKey ?? null,
         studioMeta: input.studioMeta ?? null,
+        origem: input.origem ?? null,
         showcaseIdempotencyKey: input.idempotencyKey,
         showcaseSourceKey: input.showcaseSourceKey ?? null,
         authorGrade: input.authorGrade ?? null,
@@ -1078,6 +1097,35 @@ export class DrizzleThreadRepository implements ThreadRepository {
     })
   }
 
+  async findShowcaseSourcesByKeys(
+    authorId: string,
+    sourceKeys: readonly string[],
+  ): Promise<ShowcaseSourceRow[]> {
+    if (sourceKeys.length === 0) return []
+    const rows = await this.db
+      .select({
+        sourceKey: threads.showcaseSourceKey,
+        threadId: threads.id,
+        channelId: threads.channelId,
+        playId: threads.playId,
+        status: threads.status,
+      })
+      .from(threads)
+      .where(
+        and(
+          inArray(threads.showcaseSourceKey, [...sourceKeys]),
+          eq(threads.authorId, authorId),
+          eq(threads.isShowcase, true),
+          inArray(threads.status, LINKABLE_STATUSES),
+        ),
+      )
+    return rows.flatMap((row) =>
+      row.sourceKey
+        ? [{ ...row, sourceKey: row.sourceKey, status: row.status as Thread['status'] }]
+        : [],
+    )
+  }
+
   async findShowcaseBySourceKey(
     sourceKey: string,
     learningAuthority?: LearningPublicationAuthority,
@@ -1218,6 +1266,8 @@ export class DrizzleThreadRepository implements ThreadRepository {
           status:
             input.status === 'pending' && current.status === 'visible' ? 'pending' : current.status,
           studioMeta: input.studioMeta,
+          // A publicação de agora traz a origem inteira (a descrição nova não leva mais a frase).
+          origem: input.origem ?? null,
           gameUpdatedAt: input.now,
           version: current.version + 1,
         }
@@ -1540,6 +1590,19 @@ export class DrizzleThreadRepository implements ThreadRepository {
       .limit(opts.limit + 1)
     const hasMore = rows.length > opts.limit
     return { items: rows.slice(0, opts.limit).map(toComment), hasMore }
+  }
+
+  async firstVisibleComments(
+    threadIds: string[],
+    opts: FirstVisibleCommentsOpts,
+  ): Promise<Comment[]> {
+    if (threadIds.length === 0) return []
+    const rows = await this.db
+      .selectDistinctOn([comments.threadId])
+      .from(comments)
+      .where(and(...firstVisibleCommentFilters(threadIds, opts)))
+      .orderBy(comments.threadId, asc(comments.createdAt), asc(comments.id))
+    return rows.map(toComment)
   }
 
   async updateComment(comment: Comment, expectedChannelId: string): Promise<boolean> {

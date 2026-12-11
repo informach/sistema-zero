@@ -598,7 +598,18 @@ export interface ExecutionObjectiveResult {
   passed: boolean
   /** Para a equipe: o que o teste viu (nunca vai à criança). */
   detail?: string
+  /**
+   * O que o jogo mostrou no fim, em texto curto (o valor da variável, a posição, o texto da
+   * página), para a coluna "Aconteceu" da lista de conferência do Construtor. Só o valor
+   * OBSERVADO, nunca o esperado (o `detail` leva o esperado e por isso não vai à criança). Ausente
+   * nos objetivos que não leem um valor (regra em JavaScript, retorno de função) e quando a
+   * leitura falhou. Não decide nada: o veredito é só o `passed`.
+   */
+  observado?: string
 }
+
+/** O teto do {@link ExecutionObjectiveResult.observado}. */
+export const EXECUTION_OBSERVED_MAX = 80
 
 /** Igualdade de valores do teste: JSON com número tolerante a arredondamento de ponto flutuante. */
 export function executionValuesEqual(a: unknown, b: unknown): boolean {
@@ -1069,6 +1080,41 @@ export function judgeExecutionObservation(
       }
 }
 
+/**
+ * O {@link ExecutionObjectiveResult.observado} de um objetivo "O jogo faz algo": a leitura FINAL
+ * do alvo, em texto para a criança (texto sem aspas, número e booleano como estão, o resto em
+ * JSON), cortada no teto. `undefined` quando o objetivo não lê um valor ou a leitura não serve.
+ */
+export function observedExecutionValue(
+  rule: SectionExecutionRule,
+  observation: ExecutionObservation | undefined,
+): string | undefined {
+  if (rule.type === 'functionReturns' || rule.type === 'script') return undefined
+  if (!observation || observation.error) return undefined
+  const final = observation.final
+  if (!final?.found || final.error || isInconclusiveObservedValue(final.value)) return undefined
+  let value: unknown
+  try {
+    value = fromObserved(final.value)
+  } catch {
+    return undefined
+  }
+  let text: string
+  if (typeof value === 'string') text = value.replace(/\s+/g, ' ').trim()
+  else if (value === undefined) text = 'nada'
+  else if (typeof value === 'function') return undefined
+  else if (typeof value === 'number' || typeof value === 'boolean') text = String(value)
+  else
+    try {
+      text = JSON.stringify(value) ?? 'nada'
+    } catch {
+      return undefined
+    }
+  return text.length > EXECUTION_OBSERVED_MAX
+    ? `${text.slice(0, EXECUTION_OBSERVED_MAX - 1).trimEnd()}…`
+    : text
+}
+
 /** A resposta do `POST /v1/check` do `studio-runtime`. */
 export type ProjectCheckResponse =
   | {
@@ -1091,7 +1137,8 @@ function isExecutionObjectiveResult(value: unknown): value is ExecutionObjective
     value.id.length > 0 &&
     value.id.length <= 100 &&
     typeof value.passed === 'boolean' &&
-    (value.detail === undefined || typeof value.detail === 'string')
+    (value.detail === undefined || typeof value.detail === 'string') &&
+    (value.observado === undefined || typeof value.observado === 'string')
   )
 }
 

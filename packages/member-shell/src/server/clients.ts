@@ -25,6 +25,7 @@ import type {
 import type { AdultProfilePreferences } from '@sistemazero/core/profiles'
 import 'server-only'
 import type { StudioAiAccountView, StudioAiPolicyInput } from '@sistemazero/core/ai-credits'
+import type { OrigemDoPost } from '@sistemazero/core/mural/origem'
 import type { StudioPublicProjectMetadata } from '@sistemazero/core/studio/public-metadata'
 import type { StudioPythonAnalysisAuthorization } from '@sistemazero/core/studio/python-language-authorization'
 import type {
@@ -183,6 +184,8 @@ type StudioLessonPublicationPreparation = {
   clientIdempotencyKey: string
   snapshotHash: string
   studioMeta?: StudioPublicProjectMetadata | null
+  /** "De onde veio" (Construtor): `[]` = tudo feito no Estúdio; ausente = sem origem. */
+  origem?: OrigemDoPost | null
 }
 
 type StudioStandalonePublicationPreparation = {
@@ -193,6 +196,8 @@ type StudioStandalonePublicationPreparation = {
   clientIdempotencyKey: string
   snapshotHash: string
   studioMeta?: StudioPublicProjectMetadata | null
+  /** "De onde veio" (Construtor): `[]` = tudo feito no Estúdio; ausente = sem origem. */
+  origem?: OrigemDoPost | null
   challengeKey?: string | null
   liveWorkspace?: { id: string; revision: number; playId: string; publicationToken: string }
   /** Id do projeto no Estúdio livre: republicar o mesmo projeto atualiza o post. */
@@ -2068,6 +2073,8 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
         grade?: InstitutionGrade
         /** Só os jogos do próprio autor ("Os meus", lote 17). */
         mine?: boolean
+        /** O cartão do Mural do Construtor: o primeiro comentário visível de cada post (em lote). */
+        primeiroComentario?: boolean
       } = {},
     ): Promise<GatewayResponse<HubPage<HubThreadView>>> {
       return gw.gatewayFetch(`/hub/channels/${enc(channelId)}/threads`, {
@@ -2079,6 +2086,7 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
           sort: params.sort,
           grade: params.grade,
           mine: params.mine ? '1' : undefined,
+          primeiroComentario: params.primeiroComentario ? '1' : undefined,
         },
       })
     },
@@ -2246,6 +2254,7 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
       clientIdempotencyKey: string
       /** Metadado do projeto ({pro, extensions[]}) — selo de nível do remix no card (cosmético). */
       studioMeta?: StudioPublicProjectMetadata | null
+      origem?: OrigemDoPost | null
     }): Promise<GatewayResponse<{ thread: HubThreadView; deduped: boolean }>> {
       return gw.gatewayFetchDual('/hub/internal/showcase-thread-studio', { method: 'POST', body })
     },
@@ -2272,6 +2281,7 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
       sourceProjectId?: string | null
       asNewPost?: boolean
       studioMeta?: StudioPublicProjectMetadata | null
+      origem?: OrigemDoPost | null
     }): Promise<GatewayResponse<{ thread: HubThreadView; deduped: boolean }>> {
       return gw.gatewayFetchDual('/hub/internal/showcase-thread-studio-standalone', {
         method: 'POST',
@@ -2289,6 +2299,7 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
       playId: string
       clientIdempotencyKey: string
       studioMeta?: StudioPublicProjectMetadata | null
+      origem?: OrigemDoPost | null
     }): Promise<GatewayResponse<StudioPublicationUpdate>> {
       return gw.gatewayFetchDual('/hub/internal/showcase-thread-studio/update', {
         method: 'POST',
@@ -2307,6 +2318,7 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
       clientIdempotencyKey: string
       sourceProjectId?: string | null
       studioMeta?: StudioPublicProjectMetadata | null
+      origem?: OrigemDoPost | null
     }): Promise<GatewayResponse<StudioPublicationUpdate>> {
       return gw.gatewayFetchDual('/hub/internal/showcase-thread-studio-standalone/update', {
         method: 'POST',

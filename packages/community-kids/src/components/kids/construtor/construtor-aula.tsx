@@ -187,8 +187,9 @@ export function casosQueBatem(resposta: ProjectCheckOutcome) {
 
 /**
  * A lista de conferência da parte depois de cada verificação (prancha P6): cada objetivo como um
- * caso, o que se esperava (o objetivo), se aconteceu e se bate; com a previsão escrita ao lado.
- * Fiel aos dados: a verificação diz se cada objetivo aconteceu, não o valor que o jogo mostrou.
+ * caso, o que se esperava (o objetivo), o que aconteceu e se bate; com a previsão escrita ao lado.
+ * "Aconteceu" mostra o valor que o jogo mostrou no fim quando a verificação o leu (`observado`,
+ * objetivos "O jogo faz algo" de JavaScript); nos outros, "Sim" ou "Ainda não".
  */
 export function ConstrutorListaDeCasos({
   resposta,
@@ -235,7 +236,7 @@ export function ConstrutorListaDeCasos({
                     caso.passed ? 'text-[#0b7a54]' : 'text-[#b98100]',
                   )}
                 >
-                  {caso.passed ? 'Sim' : 'Ainda não'}
+                  {caso.observado ?? (caso.passed ? 'Sim' : 'Ainda não')}
                 </td>
                 <td className="px-3 py-2.5">
                   <span

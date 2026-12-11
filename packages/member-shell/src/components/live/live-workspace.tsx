@@ -652,6 +652,7 @@ function WorkspaceEditor({
               input.title,
               input.description,
               input.coverDataUrl,
+              input.origem ?? null,
             ])
             if (publication.current?.key !== key)
               publication.current = { key, id: crypto.randomUUID() }
@@ -660,6 +661,7 @@ function WorkspaceEditor({
             form.set('liveRevision', String(current.revision))
             form.set('title', input.title)
             form.set('description', input.description)
+            if (input.origem) form.set('origem', JSON.stringify(input.origem))
             form.set('clientIdempotencyKey', publication.current.id)
             if (input.coverDataUrl)
               form.set('cover', dataUrlBase64ToBlob(input.coverDataUrl), 'capa.png')

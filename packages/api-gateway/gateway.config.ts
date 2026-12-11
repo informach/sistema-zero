@@ -3788,6 +3788,30 @@ const config: GatewayConfigInput = {
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
     },
+    // A imagem que a criança baixou do Pinta (o Meu acervo do Construtor, 11/12/2026): o Pinta
+    // registra o formato e a data, e o acervo lê numa consulta só. A política Kids já deixa a criança
+    // em `/members/*` (o crachá da escola não alcança); o Members aceita só o perfil da criança.
+    {
+      id: 'members-creation-exports-get',
+      methods: ['GET'],
+      pathPattern: '/members/creation-exports',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-creation-exports-post',
+      methods: ['POST'],
+      pathPattern: '/members/creation-exports',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
     {
       id: 'members-section-help',
       methods: ['POST'],
@@ -5472,6 +5496,25 @@ const config: GatewayConfigInput = {
       id: 'hub-showcase-source',
       methods: ['POST'],
       pathPattern: '/hub/internal/showcase-source',
+      service: 'hub',
+      auth: {
+        required: true,
+        mode: 'all',
+        strategies: ['jwt', 'hmac'],
+        allowedConsumers: ['member-shell'],
+      },
+      authorize: { statuses: ['active'] },
+      transforms: hubInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+    },
+    // O Meu acervo do Construtor (11/12/2026): quais criações do Estúdio livre do próprio autor
+    // estão no Mural, numa leitura só (até 50 projetos). Só o BFF assina; o hub devolve só o que é
+    // do ator do JWT.
+    {
+      id: 'hub-showcase-sources',
+      methods: ['POST'],
+      pathPattern: '/hub/internal/showcase-sources',
       service: 'hub',
       auth: {
         required: true,

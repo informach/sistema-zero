@@ -22,6 +22,7 @@ import {
   resolveAssetPalette,
   tilemapNeedsV3,
 } from '../../core/project'
+import type { PintaImageExportFormat } from '../../core/types'
 import { gifBlob, pixelAnimationGif, vectorAnimationGif } from '../../export/animationGif'
 import { triggerDownload } from '../../export/download'
 import { bitmapToPngDataUrl, dataUrlToBlob, PNG_SCALES } from '../../export/png'
@@ -120,13 +121,22 @@ export function ExportDialog({
   onClose: () => void
 }): JSX.Element | null {
   const { showToast } = useToast()
-  const { gallery } = usePintaApp()
+  const { gallery, adapter } = usePintaApp()
   // Upscale dos PNGs (o ×1 é o tamanho REAL, o que o Estúdio espera).
   const [scale, setScale] = useState<1 | 2 | 4>(1)
   const [busy, setBusy] = useState(false)
   if (!open) return null
 
   const isVector = assetStyle(asset.kind) === 'vector'
+
+  /** Avisa o host que uma IMAGEM saiu (o selo "Imagem" do acervo); nunca atrapalha o download. */
+  function imageExported(format: PintaImageExportFormat): void {
+    try {
+      adapter.onImageExported?.({ id: asset.id, name: asset.name }, format)
+    } catch {
+      // O registro na conta é um extra: o arquivo já foi baixado.
+    }
+  }
 
   function downloadDataUrl(dataUrl: string | null, filename: string): void {
     const blob = dataUrl ? dataUrlToBlob(dataUrl) : null
@@ -136,11 +146,14 @@ export function ExportDialog({
     }
     triggerDownload(blob, filename)
     showToast(COPY.toast.downloadReady)
+    // Os PNGs daqui: a folha de sprites e as peças viram "folha"; o resto, "png".
+    imageExported(/\.(spritesheet|tileset)\.png$/i.test(filename) ? 'folha' : 'png')
   }
 
   function downloadText(text: string, filename: string, mime = 'application/json'): void {
     triggerDownload(new Blob([text], { type: mime }), filename)
     showToast(COPY.toast.downloadReady)
+    if (mime.startsWith('image/svg')) imageExported('svg')
   }
 
   /** Rasterização async com trava de duplo clique + toast gentil em falha. */
@@ -206,6 +219,7 @@ export function ExportDialog({
         }
         triggerDownload(gifBlob(bytes), `${asset.name}-${animationName}.gif`)
         showToast(COPY.toast.downloadReady)
+        imageExported('gif')
       })
       .catch(() => showToast(COPY.toast.downloadError))
       .finally(() => setBusy(false))

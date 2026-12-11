@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { MURAL_SORTS, sortQuery } from '../src/components/kids/mural-sort'
+import { listaQuery, MURAL_SORTS, sortQuery } from '../src/components/kids/mural-sort'
 
 describe('filtros do Mural', () => {
   test('a ordem padrão é a AUSÊNCIA do parâmetro (o Clube e o cursor antigo seguem iguais)', () => {
@@ -14,5 +14,12 @@ describe('filtros do Mural', () => {
 
   test('são exatamente os três filtros de verdade, na ordem da tela-modelo', () => {
     expect(MURAL_SORTS.map((s) => s.label)).toEqual(['Todos os jogos', 'Mais jogados', 'Novidades'])
+  })
+
+  test('no Construtor a lista pede junto o primeiro comentário de cada post', () => {
+    expect(listaQuery('activity', false, '?')).toBe('')
+    expect(listaQuery('plays', false, '&')).toBe('&sort=plays')
+    expect(listaQuery('activity', true, '?')).toBe('?primeiroComentario=1')
+    expect(listaQuery('recent', true, '&')).toBe('&sort=recent&primeiroComentario=1')
   })
 })
