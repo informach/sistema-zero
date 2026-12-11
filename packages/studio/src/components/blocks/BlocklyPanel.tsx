@@ -110,6 +110,7 @@ import { STUDIO_COMPACT_MAX_PX } from '../layout/layoutBreakpoints'
 import { AssemblerPanel } from './AssemblerPanel'
 import { createBlocklyHistory, forgetBlocklyHistory } from './blocklyHistory'
 import { attachFaiscaEditor } from './faiscaEditor'
+import { InventorQuemMaisUsa } from './InventorQuemMaisUsa'
 import { openTutorCategory } from './tutorCategory'
 import { ZappyDicaDaFaixa } from './ZappyDicaDaFaixa'
 
@@ -1794,6 +1795,10 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
         <div ref={blocklyRef} className="h-full w-full" />
       )}
       <ZappyDicaDaFaixa />
+      {/* O Inventor vê as outras pilhas que usam o nome do bloco escolhido (prancha P5). */}
+      {inventor && workspace && !restoreFailed ? (
+        <InventorQuemMaisUsa workspace={workspace} />
+      ) : null}
       {searchAvailable && !restoreFailed && workspace && (
         <div
           className={[

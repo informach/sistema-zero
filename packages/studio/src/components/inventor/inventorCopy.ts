@@ -33,6 +33,12 @@ export const INVENTOR_COPY = {
     mudou: 'O que acendeu mudou; o resto ficou igual.',
     igual: 'Nada mudou desde a leitura anterior.',
   },
+  quemMaisUsa: {
+    titulo: 'Quem mais usa o que você mudou',
+    sozinho: (nome: string) => `Só esta pilha usa ${nome}: mudar aqui não mexe no resto.`,
+    outras: (nome: string, n: number) =>
+      `${n === 1 ? 'Outra pilha usa' : `Outras ${n} pilhas usam`} ${nome}. Teste ${n === 1 ? 'ela' : 'elas'} também:`,
+  },
   mural: {
     comoJogar: 'Como jogar',
     comoJogarNota: 'Quem nunca viu o jogo precisa conseguir jogar só com isto.',
