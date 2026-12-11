@@ -74,6 +74,8 @@ jobs:
           node-version: '24'
       - name: Instalar dependências
         run: bun install --frozen-lockfile
+      - name: Conferir tipos dos contratos e provas do executor antes de construir
+        run: node --max-old-space-size=8192 packages/studio/node_modules/typescript/bin/tsc --noEmit -p packages/studio-runtime/tsconfig.test.json
       - name: Conferir SDKs gerados sem alterar seus bytes
         run: bun run --cwd packages/studio check:scene3d-runtime
       - name: Conferir perfil e construir imagem sem credenciais de implantação
