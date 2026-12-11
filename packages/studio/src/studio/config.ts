@@ -289,6 +289,7 @@ export const STANDALONE_CONFIG: ResolvedStudioConfig = {
   blockWords: false,
   explorador: false,
   construtor: false,
+  inventor: false,
   aiConfig: { allowUserKey: true },
   allowedModes: IDE_MODES,
   previewSecurity: DEFAULT_PREVIEW_SECURITY,
