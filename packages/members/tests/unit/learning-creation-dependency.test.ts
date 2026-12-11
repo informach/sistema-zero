@@ -14,13 +14,14 @@ test('native financial evidence keeps the actor original elapsed budget even whi
     dependency: { profileAgeVersion: 7, dependentUntil: '2027-05-01T00:00:00.000Z' },
   })
   if (source.identity.kind !== 'learner_profile') throw new Error('Expected learner fixture')
+  const profileId = source.identity.profileId
   const context = LearningCreationContext.capture(source, clock)
   elapsed = 1950
   wall += 10
   const dependency = context.familyDependency
   expect(source.remainingMs).toBe(50)
   expect(dependency?.remainingMs()).toBe(50)
-  expect(dependency?.license(source.identity.profileId)).toMatchObject({
+  expect(dependency?.license(profileId)).toMatchObject({
     state: 'known',
     profileAgeVersion: 7,
     dependentUntil: '2027-05-01T00:00:00.000Z',
@@ -30,7 +31,7 @@ test('native financial evidence keeps the actor original elapsed budget even whi
     },
   })
   elapsed = 2000
-  expect(() => dependency?.license(source.identity.profileId)).toThrow()
+  expect(() => dependency?.license(profileId)).toThrow()
   expect(() => context.familyDependency).toThrow()
 })
 
