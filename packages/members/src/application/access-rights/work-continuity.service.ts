@@ -1,4 +1,5 @@
 import { AccessGrantSchema } from '@sistemazero/core/access-rights'
+import { type AuthorityWindowClock, createAuthorityWindow } from '@sistemazero/core/contracts'
 import type { Logger } from '@sistemazero/core/logging'
 import { stableAccessId } from '../../domain/access-rights/stable-id'
 import {
@@ -46,7 +47,15 @@ export class WorkContinuityService {
     at?: Date,
     admittedGrantIds?: readonly string[],
     facts: Pick<AccessRightsRepository, 'evidence'> = this.deps.rights,
+    originalWindow?: AuthorityWindowClock,
   ) {
+    const window =
+      originalWindow ??
+      createAuthorityWindow({
+        clock: this.deps.clock,
+        unavailable: () =>
+          new AccessDeniedError('O prazo de início terminou. Confira o acesso novamente.'),
+      })
     const readEvidence = facts.evidence.bind(facts)
     const originalAt = at === undefined ? undefined : new Date(at.getTime())
     const grantIds = admittedGrantIds === undefined ? undefined : [...admittedGrantIds]
@@ -63,7 +72,9 @@ export class WorkContinuityService {
       resource: command.licensedResource,
       action: 'start' as const,
     }
-    return OriginalWorkStart.prepare(command, await readEvidence(selection), now, grantIds)
+    const evidence = await readEvidence(selection, { window })
+    window.current()
+    return OriginalWorkStart.prepare(command, evidence, now, grantIds, window)
   }
   async recordStart(input: RecordWorkStart) {
     // This generic/internal entry has no adult demo ownership authority. Only its native writer
@@ -71,7 +82,9 @@ export class WorkContinuityService {
     if (input.work.kind === 'activity_demo' || input.owner !== undefined)
       throw new AccessDeniedError('Demonstrações exigem o início nativo do dono adulto.')
     const prepared = await this.prepareStart(input)
-    return this.deps.operations.insertWorkStarts(prepared.rows, prepared.startedAt)
+    const result = await this.deps.operations.insertWorkStarts(prepared.rows, prepared.startedAt)
+    prepared.assertCurrent()
+    return result
   }
   /**
    * Um ciclo do worker: repete lotes enquanto vierem cheios (com teto), para um fim em massa não

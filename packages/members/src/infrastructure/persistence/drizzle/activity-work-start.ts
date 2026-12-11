@@ -58,6 +58,7 @@ export async function insertActivityWorkStart(
     tx,
     { profileId, resource: command.licensedResource, action: 'start' },
     beforeSql,
+    original.dependency,
   )
   original.revalidate(facts)
   await insertWorkStartsInTransaction(tx, original.rows, original.startedAt, beforeSql)

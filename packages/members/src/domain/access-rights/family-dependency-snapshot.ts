@@ -1,19 +1,65 @@
-import type { AuthorityWindowClock } from '@sistemazero/core/contracts'
-import type { FamilyDependencyFacts } from '@sistemazero/core/family-continuity'
+import { type AuthorityWindowClock, AuthorityWindowSchema } from '@sistemazero/core/contracts'
+import {
+  type FamilyDependencyFacts,
+  FamilyDependencyFactSchema,
+} from '@sistemazero/core/family-continuity'
+import type { LearnerStorageScope } from '@sistemazero/core/learning-identity'
 import type { FamilyDependencyLicense } from './access-facts'
+import { FamilyDependencyUnavailableError } from './family-dependency.errors'
+
+type FinancialRecords = Pick<FamilyDependencyFacts, 'records' | 'checkedAt' | 'validUntil'>
 
 /** Fatos efêmeros de uma única operação; nunca é cache ou comando aceito do navegador. */
 export class FamilyDependencySnapshot {
   private readonly records: ReadonlyMap<string, Readonly<FamilyDependencyFacts['records'][number]>>
 
+  /** Aggregate already observed licenses without replacing their physical operation clock. */
+  static fromLicenses(
+    window: AuthorityWindowClock,
+    licenses: readonly (FamilyDependencyLicense | null)[],
+  ) {
+    const known = licenses.filter((license) => license?.state === 'known')
+    if (!known.length) return undefined
+    return new FamilyDependencySnapshot(window, {
+      checkedAt: new Date(
+        Math.max(...known.map((license) => Date.parse(license.window.checkedAt))),
+      ).toISOString(),
+      validUntil: new Date(
+        Math.min(...known.map((license) => Date.parse(license.window.validUntil))),
+      ).toISOString(),
+      records: known.map(({ window: _window, ...record }) => record),
+    })
+  }
+
   constructor(
     private readonly window: AuthorityWindowClock,
-    facts: FamilyDependencyFacts | null,
+    facts: FinancialRecords | LearnerStorageScope | null,
   ) {
-    if (facts) window.narrow(facts.validUntil)
-    this.records = new Map(
-      facts?.records.map((record) => [record.profileId, Object.freeze({ ...record })]),
-    )
+    if (facts) {
+      const valid = AuthorityWindowSchema.safeParse({
+        checkedAt: facts.checkedAt,
+        validUntil: facts.validUntil,
+      })
+      if (!valid.success || Date.parse(facts.checkedAt) > window.current().getTime())
+        throw new FamilyDependencyUnavailableError()
+      window.narrow(facts.validUntil)
+    }
+    const records = facts
+      ? 'records' in facts
+        ? facts.records
+        : facts.familyDependency
+          ? [facts.familyDependency]
+          : []
+      : []
+    const captured = new Map<string, Readonly<FamilyDependencyFacts['records'][number]>>()
+    for (const value of records) {
+      const record = FamilyDependencyFactSchema.parse(value),
+        previous = captured.get(record.profileId)
+      if (previous && JSON.stringify(previous) !== JSON.stringify(record))
+        throw new FamilyDependencyUnavailableError()
+      captured.set(record.profileId, Object.freeze({ ...record }))
+    }
+    this.records = captured
   }
 
   get size() {

@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { AccountSessionLearningStorageContextSchema } from '@sistemazero/core/learning-identity'
 import { CurrentActivityLearner } from '../../src/domain/activity-attempts/activity-operation-context'
+import { LearningIdentityUnavailableError } from '../../src/domain/learning/learning-identity.errors'
 
 /** Synthetic Auth frames, exercising the real capture and monotonic/session guards. */
 function fixture() {
@@ -63,6 +64,28 @@ function fixture() {
 }
 
 describe('current activity operation authority', () => {
+  test('a identidade observada durante a consulta preserva o início físico anterior ao RPC', async () => {
+    const f = fixture(),
+      started = f.clock().toISOString(),
+      resolve = f.provider.resolve.bind(f.provider)
+    f.provider.resolve = async () => {
+      f.advance(10)
+      return resolve()
+    }
+    const current = await f.capture()
+    expect(current.authorityWindow.openedAt).toBe(started)
+    expect(current.storage.scope.checkedAt).toBe(f.clock().toISOString())
+    expect(current.storage.executionWindow?.checkedAt).toBe(started)
+  })
+  test('janela física inclui a espera original pela identidade mesmo com relógio civil parado', async () => {
+    const f = fixture(),
+      resolve = f.provider.resolve.bind(f.provider)
+    f.provider.resolve = async () => {
+      await new Promise((done) => setTimeout(done, 2100))
+      return resolve()
+    }
+    await expect(f.capture()).rejects.toThrow(LearningIdentityUnavailableError)
+  })
   test('keeps creator A and Study authorizer B distinct and captures resolver before await', async () => {
     const f = fixture(),
       current = await f.capture()

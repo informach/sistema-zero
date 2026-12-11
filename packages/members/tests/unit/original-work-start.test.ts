@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { createAuthorityWindow } from '@sistemazero/core/contracts'
 import { GrantEvidenceSchema } from '../../src/domain/access-rights/access-facts'
 import { OriginalWorkStart, RecordWorkStartSchema } from '../../src/domain/access-rights/work-start'
 
@@ -48,6 +49,42 @@ function fixture() {
 }
 
 describe('original work start proof', () => {
+  test('financial evidence requires the actual original clock, which survives SQL revalidation', () => {
+    const f = fixture()
+    let now = f.at.getTime()
+    const window = createAuthorityWindow({
+      clock: () => new Date(now),
+      unavailable: () => new Error('expired operation'),
+    })
+    const evidence = GrantEvidenceSchema.parse({
+      ...f.evidence,
+      familyDependency: {
+        state: 'known',
+        profileId: f.command.profileId,
+        familyId:
+          f.evidence.grant.beneficiary.kind === 'family'
+            ? f.evidence.grant.beneficiary.familyId
+            : randomUUID(),
+        profileAgeVersion: 1,
+        dependentUntil: new Date(now + 1000).toISOString(),
+        window: window.snapshot(),
+      },
+    })
+    expect(() => OriginalWorkStart.prepare(f.command, [evidence], f.at)).toThrow(
+      'janela financeira original',
+    )
+    const proof = OriginalWorkStart.prepare(f.command, [evidence], f.at, [f.grantId], window)
+    const license = proof.dependency?.license(f.command.profileId)
+    expect(license?.state).toBe('known')
+    // The native SQL projection may report the narrower same physical operation window.
+    expect(() =>
+      proof.revalidate([{ ...evidence, familyDependency: license ?? null }]),
+    ).not.toThrow()
+    now += 1000
+    expect(() => proof.rows).toThrow('expired operation')
+    expect(() => proof.revalidate([evidence])).toThrow('expired operation')
+  })
+
   test('preserves original start and facts despite mutation of inputs or row projections', () => {
     const f = fixture(),
       expected = f.at.getTime()

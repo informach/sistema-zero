@@ -67,6 +67,7 @@ function access(
       grants: grants.map((grant) => ({
         grant,
         allocation: null,
+        familyDependency: null,
         source: { ...grant.source, state: 'confirmed' },
       })),
     },
@@ -169,6 +170,7 @@ describe('continuidade restrita do trabalho próprio por 30/90 dias', () => {
       grants: grants.map((grant) => ({
         grant,
         allocation: null,
+        familyDependency: null,
         source: { ...grant.source, state: 'confirmed' as const },
       })),
     }

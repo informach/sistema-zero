@@ -146,6 +146,7 @@ export async function insertDemoWorkStart(
       action: command.admission ? 'read' : 'start',
     },
     beforeSql,
+    original.dependency,
   )
   original.revalidate(facts)
   await insertWorkStartsInTransaction(tx, original.rows, original.startedAt, beforeSql)

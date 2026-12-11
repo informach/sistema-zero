@@ -42,6 +42,7 @@ function setup(delays: number[], ends: (number | null)[] = []) {
             {
               grant: grant(selection.profileId),
               allocation: null,
+              familyDependency: null,
               source: { ...source, state: 'confirmed' },
             },
           ]

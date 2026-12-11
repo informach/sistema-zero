@@ -28,6 +28,7 @@ import { activityCompletionEvents } from '../../../domain/gamification/track-rew
 import { LearningIdentityUnavailableError } from '../../../domain/learning/learning-identity.errors'
 import { ParentAuthorityUnavailableError } from '../../../domain/parent-controls/errors'
 import { readAccessGrantEvidence } from './access-rights.repository'
+import { FamilyDependencySnapshot } from '../../../domain/access-rights/family-dependency-snapshot'
 import type { DrizzleActivityLibraryRepository } from './activity-library.repository'
 import { lockActivityExecution } from './activity-revision-execution-lock'
 import { insertActivityWorkStart } from './activity-work-start'
@@ -382,6 +383,7 @@ export class DrizzleActivityAttemptRepository {
 
   async workStartEvidence(learner: CurrentActivityLearner, selection: AccessSelection) {
     learner.assertCurrent()
+    const dependency = new FamilyDependencySnapshot(learner.authorityWindow, learner.context.scope)
     if (
       selection.profileId !== learner.profileId ||
       selection.resource.kind !== 'activity_library' ||
@@ -399,7 +401,7 @@ export class DrizzleActivityAttemptRepository {
             await budget(learner.validUntil)
             learner.assertCurrent()
           }
-          const facts = await readAccessGrantEvidence(tx, selection, beforeSql)
+          const facts = await readAccessGrantEvidence(tx, selection, beforeSql, dependency)
           learner.assertCurrent()
           return facts
         },

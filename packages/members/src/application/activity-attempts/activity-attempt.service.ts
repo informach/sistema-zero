@@ -651,6 +651,7 @@ export class ActivityAttemptService {
       this.deps.clock(),
       decision.sourceGrantIds,
       { evidence: (selection) => this.deps.repository.workStartEvidence(learner, selection) },
+      learner.authorityWindow,
     )
     learner.assertCurrent()
     return prepared

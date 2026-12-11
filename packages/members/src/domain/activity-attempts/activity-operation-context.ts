@@ -1,4 +1,5 @@
 import { type AccessDecision, AccessDecisionSchema } from '@sistemazero/core/access-rights'
+import { type AuthorityWindowClock, createAuthorityWindow } from '@sistemazero/core/contracts'
 import { ForbiddenError } from '@sistemazero/core/http'
 import type { AccountSessionLearningStorageContext } from '@sistemazero/core/learning-identity'
 import { LearningIdentityUnavailableError } from '../learning/learning-identity.errors'
@@ -28,8 +29,9 @@ export class CurrentActivityLearner {
     session: () => number,
     sessionDeadline: number,
     started: number,
+    originalWindow: AuthorityWindowClock,
   ) {
-    const current = captureLearningStorageWindow(context, clock)
+    const current = captureLearningStorageWindow(context, clock, originalWindow)
     this.#current = current
     this.#resolve = resolve
     this.#clock = clock
@@ -47,6 +49,10 @@ export class CurrentActivityLearner {
     sessionExpiresAt: string | undefined,
     clock: () => Date,
   ): Promise<CurrentActivityLearner> {
+    const originalWindow = createAuthorityWindow({
+      clock,
+      unavailable: () => new LearningIdentityUnavailableError(),
+    })
     const resolve = provider.resolve.bind(provider)
     let last = clock().getTime(),
       closed = false
@@ -72,7 +78,15 @@ export class CurrentActivityLearner {
     if (context.kind !== 'learner_profile')
       throw new ForbiddenError('A atividade é feita pela criança, na sessão de estudo.')
     if (context.scope.identity.profileId !== userId) throw new LearningIdentityUnavailableError()
-    return new CurrentActivityLearner(context, resolve, clock, session, expires, started)
+    return new CurrentActivityLearner(
+      context,
+      resolve,
+      clock,
+      session,
+      expires,
+      started,
+      originalWindow,
+    )
   }
 
   get context(): ChildContext {
@@ -81,6 +95,12 @@ export class CurrentActivityLearner {
   get validUntil() {
     this.assertCurrent()
     return new Date(this.#deadline).toISOString()
+  }
+
+  get authorityWindow() {
+    this.assertCurrent()
+    this.#current.authorityWindow.narrow(new Date(this.#deadline))
+    return this.#current.authorityWindow
   }
 
   get profileId() {
@@ -130,6 +150,10 @@ export class CurrentActivityLearner {
 
   /** Explicit second admission after external work; the original JWT and identity remain fixed. */
   async requalifyAfterEvaluation(): Promise<CurrentActivityLearner> {
+    const originalWindow = createAuthorityWindow({
+      clock: this.#clock,
+      unavailable: () => new LearningIdentityUnavailableError(),
+    })
     const started = this.#session()
     const context = await this.#resolve()
     this.#session()
@@ -156,6 +180,7 @@ export class CurrentActivityLearner {
       this.#session,
       this.#sessionDeadline,
       started,
+      originalWindow,
     )
   }
 }

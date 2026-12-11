@@ -1,5 +1,26 @@
 # F08 — fatos financeiros correntes nos leitores (em andamento)
 
+## Atualização da qualificação e do início nativo
+
+4c8aef15/QA48887728894: Members SQL passou118 testes584 asserções; os outros
+11 jobs funcionais também passaram. Só types(members) falhou por quatro objetos
+em dois testes antigos sem familyDependency:null. Os objetos foram corrigidos;
+a nova árvore ainda precisa passar novamente no gate de tipos.
+
+O início nativo da atividade reutiliza familyDependency já emitido no escopo
+privado do Auth, sem nova consulta. A janela física começa antes do RPC de
+identidade; um teste com espera real2100ms e relógio civil parado reproduziu a
+aceitação indevida e passou a rejeitá-la. Identidade observada legitimamente
+durante a consulta é aceita, preservando o instante físico original.
+
+OriginalWorkStart retém essa mesma instância, copia a evidência financeira e a
+reutiliza na releitura sob lock; não renova2s a partir de metadados. Fonte,
+alocação, idade e corte precisam continuar iguais; um prazo estreitado não
+finge mudança comercial. As projeções recusam uso após o prazo.31 testes78
+asserções em cinco arquivos passaram localmente antes da publicação; são
+focais, não substituem o PostgreSQL ou a integração Auth real. Demos, leitores
+de licença, Hub e recompensas ainda precisam de preparação financeira atual.
+
 Não implantado. Não encerra F08, capacidade, corte físico ou ponte adulta histórica.
 
 ## Prova inicial
