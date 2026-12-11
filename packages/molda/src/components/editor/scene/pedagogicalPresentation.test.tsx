@@ -105,6 +105,16 @@ test('Explorador: a peça escolhida tem Tamanho, Mover e Girar por toque, sem n�
       expect(screen.queryByRole('heading', { name: nome }) !== null).toBe(true)
     expect(screen.queryByRole('spinbutton') === null).toBe(true)
     expect(screen.queryByRole('group', { name: 'Olhar de outro lado' }) !== null).toBe(true)
+    // "Onde está" na frase da prancha, com a casa do chão (letra e número) e sem coordenadas,
+    // nomes de eixo nem botões.
+    const onde = screen.getByRole('region', { name: 'Onde está' })
+    expect(
+      /^(Na casa [A-Z]+\d+|Da casa [A-Z]+\d+ à [A-Z]+\d+)$/.test(
+        onde.querySelector('p')?.textContent ?? '',
+      ),
+    ).toBe(true)
+    expect(onde.querySelectorAll('button, output, input').length).toBe(0)
+    expect(/Coluna|Linha|Altura/.test(onde.textContent ?? '')).toBe(false)
   } finally {
     view.unmount()
     editor.getState().dispose()
@@ -129,6 +139,8 @@ test('Construtor: "Onde está" em casas da mesa, com − e +, e as medidas exata
     fireEvent.click(screen.getByRole('button', { name: 'Escolher corpo' }))
     const onde = screen.getByRole('region', { name: 'Onde está' })
     const coluna = () => Number(onde.querySelectorAll('output')[0]?.textContent)
+    // A linha em letra, como nas bordas do chão; a coluna em número.
+    expect(/^[A-Z]+$/.test(onde.querySelectorAll('output')[1]?.textContent ?? '')).toBe(true)
     const antes = coluna()
     fireEvent.click(screen.getByRole('button', { name: 'Coluna mais um' }))
     await waitFor(() => expect(coluna()).toBe(antes + 1))

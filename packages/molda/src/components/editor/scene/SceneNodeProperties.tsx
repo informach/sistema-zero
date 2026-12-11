@@ -60,6 +60,7 @@ export function SceneNodeProperties({
   // Girar em passos por toque, cada um no seu grupo.
   const band = useCreatorPresentation()?.band
   const faisca = creatorBandLayout(band) !== null
+  const explorador = creatorBandLayout(band) === 'explorador'
   // O Construtor (prancha F3): a casa da peça na mesa à vista e os números exatos recolhidos.
   const construtor = creatorBandIsConstrutor(band)
   const chosenMode = workshop.tool
@@ -213,6 +214,10 @@ export function SceneNodeProperties({
             </section>
           ))}
         </div>
+      )}
+      {primary && explorador && mode !== 'pivot' && (
+        // Explorador (prancha F4): a casa do chão em frase, sem coordenadas nem números de eixo.
+        <SceneOndeEsta workshop={workshop} variante="explorador" />
       )}
       {primary && mode === 'pivot' && <ScenePivotChoices workshop={workshop} />}
       {primary && mode !== 'pivot' && !faisca && can('model.pieces') && (

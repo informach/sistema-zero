@@ -1,6 +1,9 @@
 import { useMemo } from 'react'
 import type { Vec3 } from '../../../core/model'
+import { sceneBounds } from '../../../scene/bounds'
+import { colunaDaMesa, linhaDaMesa, ondeEstaNaMesa } from '../../../scene/casasDaMesa'
 import { evaluateSceneNodeFlags } from '../../../scene/evaluate'
+import { selectSceneSubtrees } from '../../../scene/graph'
 import { scenePieceCoordinates, setScenePieceCoordinates } from '../../../scene/pieceCoordinates'
 import type { useSceneWorkshop } from './useSceneWorkshop'
 
@@ -11,18 +14,33 @@ const EIXOS = [
   { nome: 'Altura', eixo: 1 },
 ] as const
 
-/** A casa da mesa onde a peça está: cada unidade da grade é uma casa. */
-export function casaDaPeca(position: Vec3): [number, number, number] {
-  return [Math.round(position[0]), Math.round(position[2]), Math.round(position[1])]
+/**
+ * A casa da mesa onde a peça está, como as bordas do chão a escrevem (`casasDaMesa`): a coluna em
+ * número, a linha em letra e a altura em blocos inteiros.
+ */
+export function casaDaPeca(position: Vec3): [number, string, number] {
+  return [colunaDaMesa(position[0]), linhaDaMesa(position[2]), Math.round(position[1])]
 }
 
 /**
- * "Onde está" do Construtor (proposta visual de 11/12/2026, prancha F3): a posição da peça em casas
- * inteiras da mesa (coluna, linha e altura), com − e + que andam uma casa. O guia: linhas e colunas
- * para dizer onde as coisas estão. As medidas exatas continuam em "Medidas exatas". A posição é a
- * da peça dentro do grupo dela, como nos campos de posição.
+ * "Onde está" da peça nas casas da mesa (propostas visuais de 11/12/2026), com as mesmas letras e
+ * números das bordas do chão (`SceneGroundLabels`).
+ *
+ * - Construtor (prancha F3): coluna, linha e altura, com − e + que andam uma casa. O guia: linhas
+ *   e colunas para dizer onde as coisas estão. As medidas exatas continuam em "Medidas exatas". A
+ *   posição é a da peça dentro do grupo dela, como nos campos de posição (solta na mesa, é a casa
+ *   do chão).
+ * - Explorador (prancha F4): só a frase, "Na casa B2" ou "Da casa B2 à D4", pelo contorno da peça
+ *   visto de cima. O guia do Explorador pede sem coordenadas formais nem números de eixo: nada de
+ *   coluna, linha, altura nem botões; a peça anda pelos passos de Mover.
  */
-export function SceneOndeEsta({ workshop }: { workshop: ReturnType<typeof useSceneWorkshop> }) {
+export function SceneOndeEsta({
+  workshop,
+  variante = 'construtor',
+}: {
+  workshop: ReturnType<typeof useSceneWorkshop>
+  variante?: 'construtor' | 'explorador'
+}) {
   const { document, primary, run, index } = workshop
   const posicao = useMemo(() => {
     if (!primary) return null
@@ -32,6 +50,27 @@ export function SceneOndeEsta({ workshop }: { workshop: ReturnType<typeof useSce
       return null
     }
   }, [document, primary])
+  const frase = useMemo(() => {
+    if (variante !== 'explorador' || !primary) return null
+    try {
+      const pecas = selectSceneSubtrees(index.scene, [primary.id]).covered
+      return ondeEstaNaMesa(
+        sceneBounds(index, { nodeIds: pecas, includeMirrors: false }),
+        posicao ?? undefined,
+      )
+    } catch {
+      return null
+    }
+  }, [variante, index, primary, posicao])
+  if (variante === 'explorador') {
+    if (!frase) return null
+    return (
+      <section aria-label="Onde está" className="space-y-1">
+        <h3 className="mld-kicker">Onde está</h3>
+        <p className="mld-display text-xl text-mld-text">{frase}</p>
+      </section>
+    )
+  }
   if (!primary || !posicao) return null
   const travada = evaluateSceneNodeFlags(index.scene).get(primary.id)?.locked === true
   const casa = casaDaPeca(posicao)
