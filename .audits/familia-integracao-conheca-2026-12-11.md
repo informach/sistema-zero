@@ -17,6 +17,13 @@ journal, snapshot ou when à mão. Nenhuma ativação de F08 é autorizada por e
 
 ## Inventário ainda em revisão
 
+Qualificação do merge d7da555ca4: tipos48802118231 e interfaces48802125978 passaram.
+SQL48802111034 reprovou em dois casos: a fixture do Conheça incluía as321 migrations
+no prazo de5s do caso; a de crédito avulso sintetizava uma tabela parcial e dependia de
+defaults que não existem no schema oficial (`product_id` nulo). O ajuste separa a
+preparação60s da leitura5s e usa banco descartável com migrations oficiais no crédito,
+sem alterar a DDL do produto nem aumentar prazo de comandos. Nova qualificação pendente.
+
 - [ ] .github/workflows/ci.yml
 - [ ] packages/admin/CLAUDE.md
 - [ ] packages/admin/src/app/admin/membros/cursos/[courseId]/aulas/[lessonId]/lesson-editor-client.tsx
