@@ -29,6 +29,16 @@ export function familyIdentityGatewayRoutes(transforms: Route['transforms']): Ro
     route('auth-parent-learner-directory', 'GET', '/auth/parents/learners', 120),
     route('auth-parent-learner-directory-read', 'GET', '/auth/parents/learners/:id', 120),
     route('auth-guardian-management', 'GET', '/auth/profiles/:id/guardian-management', 120),
+    route('auth-guardian-governance', 'GET', '/auth/profiles/:id/guardian-governance', 120),
+    route('auth-guardian-removal-request', 'POST', '/auth/profiles/:id/guardian-removals', 10),
+    route('auth-guardian-removal-respond', 'POST', '/auth/guardian-removals/:changeId/respond', 30),
+    route(
+      'auth-guardian-removal-withdraw',
+      'POST',
+      '/auth/guardian-removals/:changeId/withdraw',
+      30,
+    ),
+    route('auth-guardian-self-leave', 'POST', '/auth/profiles/:id/guardianship/leave', 10),
     route(
       'auth-guardian-revoke',
       'DELETE',

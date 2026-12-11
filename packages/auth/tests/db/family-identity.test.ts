@@ -65,6 +65,10 @@ import {
   type VerifiedActor,
 } from '@sistemazero/core/family-identity'
 import {
+  GuardianGovernanceReceiptSchema,
+  GuardianGovernanceViewSchema,
+} from '@sistemazero/core/family-identity/guardian-governance'
+import {
   GuardianInvitationIssuedSchema,
   GuardianInvitationPreviewSchema,
   GuardianManagementViewSchema,
@@ -265,6 +269,7 @@ import { consentPoliciesRoutes } from '../../src/interfaces/http/routes/consent-
 import { consentStateRoutes } from '../../src/interfaces/http/routes/consent-state.routes'
 import { conversationDeliveryLifecycleRoutes } from '../../src/interfaces/http/routes/conversation-delivery-lifecycle.routes'
 import { guardianAuthorizationRoutes } from '../../src/interfaces/http/routes/guardian-authorization.routes'
+import { guardianGovernanceRoutes } from '../../src/interfaces/http/routes/guardian-governance.routes'
 import { guardianManagementRoutes } from '../../src/interfaces/http/routes/guardian-management.routes'
 import { guardiansRoutes } from '../../src/interfaces/http/routes/guardians.routes'
 import { historyIdentityInspectionRoutes } from '../../src/interfaces/http/routes/history-identity-inspection.routes'
@@ -9456,6 +9461,108 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
         }),
       )
   }
+
+  function guardianGovernanceHttpApp() {
+    return guardianManagementHttpApp().use(
+      guardianGovernanceRoutes({
+        guardians: new GuardianService(repository, () => now),
+        governance: governanceService(),
+        internalToken: 'family-http-test-internal-token',
+      }),
+    )
+  }
+
+  test('API de governança: pedido e confirmação usam as duas sessões reais sem retirar ao pedir', async () => {
+    const f = await governanceFixture(),
+      a = await parentSession(f.principalId),
+      b = await parentSession(f.recipientId)
+    const app = guardianGovernanceHttpApp()
+    const post = (path: string, headers: Record<string, string>, body: unknown) =>
+      app.handle(
+        new Request(`http://auth.test${path}`, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify(body),
+        }),
+      )
+    const requested = await post(`/auth/profiles/${f.profileId}/guardian-removals`, a.headers, {
+      targetUserId: f.recipientId,
+      expectedGuardianVersion: 1,
+      requestId: randomUUID(),
+    })
+    expect(requested.status).toBe(201)
+    expect(requested.headers.get('cache-control')).toBe('private, no-store')
+    const pending = GuardianGovernanceReceiptSchema.parse(await requested.json())
+    expect(pending.state).toBe('pending')
+    expect((await governanceGuardian(f.profileId, f.recipientId)).state).toBe('active')
+    const response = { expectedVersion: 1, decision: 'approve', requestId: randomUUID() }
+    expect(
+      (await post(`/auth/guardian-removals/${pending.changeId}/respond`, a.headers, response))
+        .status,
+    ).toBe(404)
+    const listed = await app.handle(
+      new Request(`http://auth.test/auth/profiles/${f.profileId}/guardian-governance`, {
+        headers: b.headers,
+      }),
+    )
+    expect(listed.status).toBe(200)
+    expect(GuardianGovernanceViewSchema.parse(await listed.json()).changes[0]?.actions).toEqual([
+      'approve',
+      'decline',
+    ])
+    const completed = await post(
+      `/auth/guardian-removals/${pending.changeId}/respond`,
+      b.headers,
+      response,
+    )
+    expect(completed.status).toBe(200)
+    expect(GuardianGovernanceReceiptSchema.parse(await completed.json())).toMatchObject({
+      state: 'approved',
+      guardianAuthorizationVersion: 2,
+    })
+    const [saved] = await current()
+      .db.select()
+      .from(guardianChanges)
+      .where(eq(guardianChanges.id, pending.changeId))
+    expect(saved).toMatchObject({
+      requestedBySessionId: a.sessionId,
+      respondedBySessionId: b.sessionId,
+    })
+  })
+
+  test('API de governança: corpo não declara assinaturas e a saída só encerra o próprio vínculo', async () => {
+    const f = await governanceFixture(),
+      a = await parentSession(f.principalId),
+      app = guardianGovernanceHttpApp()
+    const path = `http://auth.test/auth/profiles/${f.profileId}/guardianship/leave`
+    const command = { expectedGuardianVersion: 1, requestId: randomUUID() }
+    const post = (headers: Record<string, string>, body: unknown = command) =>
+      app.handle(new Request(path, { method: 'POST', headers, body: JSON.stringify(body) }))
+    for (const headers of [
+      { ...a.headers, 'x-internal-token': '' },
+      { ...a.headers, [KIDS_IDENTITY_HEADERS.context]: 'student' },
+      { ...a.headers, 'x-auth-impersonator-id': randomUUID() },
+    ])
+      expect([401, 403]).toContain((await post(headers)).status)
+    for (const extra of [
+      { targetUserId: f.recipientId },
+      { approvedBy: f.recipientId },
+      { actor: actor(f.recipientId) },
+      { recentAuthentication: true },
+    ])
+      expect((await post(a.headers, { ...command, ...extra })).status).toBe(400)
+    expect((await governanceGuardian(f.profileId, f.principalId)).state).toBe('active')
+    const left = await post(a.headers)
+    expect(left.status).toBe(200)
+    expect(GuardianGovernanceReceiptSchema.parse(await left.json())).toMatchObject({
+      targetUserId: f.principalId,
+      state: 'approved',
+      kind: 'self_leave',
+    })
+    expect((await governanceGuardian(f.profileId, f.recipientId)).state).toBe('active')
+    await closeParentSession({ ...actor(f.principalId), sessionId: a.sessionId })
+    expect((await post(a.headers)).status).toBe(401)
+  })
 
   test('API de responsáveis emite mostra aceita e retira usando sessões próprias e SQL reais', async () => {
     const home = await household(),

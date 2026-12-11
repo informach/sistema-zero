@@ -24,6 +24,7 @@ import type { FamilyMembershipService } from '../../application/family/family-me
 import type { GetMeService } from '../../application/get-me/get-me.service'
 import type { GetOwnProfileService } from '../../application/get-me/get-own-profile.service'
 import type { GuardianService } from '../../application/guardians/guardian.service'
+import type { GuardianGovernanceService } from '../../application/guardians/guardian-governance.service'
 import type { GuardianInvitationService } from '../../application/guardians/guardian-invitation.service'
 import type { GuardianshipPolicyService } from '../../application/guardians/guardianship-policy.service'
 import type { ChangeImpersonationModeService } from '../../application/impersonation/change-impersonation-mode.service'
@@ -115,6 +116,7 @@ import { familyShowcaseRosterRoutes } from './routes/family-showcase-roster.rout
 import { familyShowcaseRosterV2Routes } from './routes/family-showcase-roster-v2.routes'
 import { guardedProfileDiscoveryRoutes } from './routes/guarded-profile-discovery.routes'
 import { guardianAuthorizationRoutes } from './routes/guardian-authorization.routes'
+import { guardianGovernanceRoutes } from './routes/guardian-governance.routes'
 import { guardianManagementRoutes } from './routes/guardian-management.routes'
 import { guardianSubjectContextRoutes } from './routes/guardian-subject-context.routes'
 import { guardiansRoutes } from './routes/guardians.routes'
@@ -164,6 +166,7 @@ export interface HttpDeps {
   familyManagement?: {
     guardians: GuardianService
     invitations: GuardianInvitationService
+    governance?: GuardianGovernanceService
     /** Pertença adulta, apelido e saídas (proposta Família, 1.5). */
     membership?: FamilyMembershipService
   }
@@ -362,6 +365,14 @@ export function createServer(deps: HttpDeps) {
         internalToken: deps.env.AUTH_INTERNAL_TOKEN,
       }),
     )
+    if (deps.familyManagement.governance)
+      app.use(
+        guardianGovernanceRoutes({
+          guardians: deps.familyManagement.guardians,
+          governance: deps.familyManagement.governance,
+          internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+        }),
+      )
     if (deps.familyManagement.membership)
       app.use(
         familyMembershipRoutes({

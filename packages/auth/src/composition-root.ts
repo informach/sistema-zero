@@ -27,6 +27,7 @@ import { ReadFamilyShowcaseRosterV2Service } from './application/family/read-fam
 import { GetMeService } from './application/get-me/get-me.service'
 import { GetOwnProfileService } from './application/get-me/get-own-profile.service'
 import { GuardianService } from './application/guardians/guardian.service'
+import { GuardianGovernanceService } from './application/guardians/guardian-governance.service'
 import { GuardianInvitationService } from './application/guardians/guardian-invitation.service'
 import { GuardianshipPolicyService } from './application/guardians/guardianship-policy.service'
 import { ParentAgeDeclarationService } from './application/guardians/parent-age-declaration.service'
@@ -155,6 +156,7 @@ import { DrizzleFamilyProfileDirectory } from './infrastructure/persistence/driz
 import { DrizzleFamilyProfileRequestRepository } from './infrastructure/persistence/drizzle/family-profile-request.repository'
 import { DrizzleFamilyShowcaseRosterV2Repository } from './infrastructure/persistence/drizzle/family-showcase-roster-v2.repository'
 import { DrizzleGuardianAuthorizationRepository } from './infrastructure/persistence/drizzle/guardian-authorization.repository'
+import { DrizzleGuardianGovernanceRepository } from './infrastructure/persistence/drizzle/guardian-governance.repository'
 import { DrizzleGuardianInvitationRepository } from './infrastructure/persistence/drizzle/guardian-invitation.repository'
 import { DrizzleGuardianSubjectContextRepository } from './infrastructure/persistence/drizzle/guardian-subject-context.repository'
 import { DrizzleGuardianshipPolicyRepository } from './infrastructure/persistence/drizzle/guardianship-policy.repository'
@@ -748,6 +750,7 @@ export async function createApplication(env: Env): Promise<Application> {
   const familyCommerceAuthority = new DrizzleFamilyCommerceAuthorityRepository(db, () => new Date())
   const server = createServer({
     familyManagement: {
+      governance: new GuardianGovernanceService(new DrizzleGuardianGovernanceRepository(db)),
       guardians: familyGuardians,
       invitations: new GuardianInvitationService(
         new DrizzleGuardianInvitationRepository(db, () => crypto.randomUUID()),

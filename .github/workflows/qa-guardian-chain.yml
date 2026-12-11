@@ -5,6 +5,7 @@ on:
     paths:
       - packages/auth/**
       - packages/core/**
+      - packages/api-gateway/**
       - .github/workflows/qa-guardian-chain.yml
 permissions:
   contents: read
@@ -45,7 +46,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        package: [core, auth]
+        package: [core, auth, api-gateway]
     env:
       NODE_OPTIONS: --max-old-space-size=8192
     steps:
