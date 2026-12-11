@@ -71,6 +71,29 @@
   font-size: 1.25rem;
 }
 
+/*
+ * A previsão no jeito do Explorador (prancha P5 "Aula · prever"): o `PredictionQuiz` marca
+ * `data-sz-previsao="explorador"` e põe as alternativas numa grade de cartões. Aqui os cartões ficam
+ * grandes (a figura em cima, a letra e o texto embaixo), com o degrau das peças da faixa.
+ */
+[data-sz-faixa="explorador"] [data-sz-previsao] .kids-3d[role="radio"] {
+  min-height: 5rem;
+  border-radius: 1.5rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+[data-sz-faixa="explorador"] [data-sz-previsao] .sz-previsao-figura {
+  border-radius: 1rem;
+}
+[data-sz-faixa="explorador"] [data-sz-previsao] .sz-garden-quiz-world {
+  border: 0;
+  border-radius: 1.5rem;
+  background: var(--sz-ground-alt, var(--color-card));
+}
+[data-sz-faixa="explorador"] [data-sz-previsao] .sz-previsao-retorno {
+  box-shadow: 0 -2px 0 rgb(0 0 0 / 0.08) inset;
+}
+
 /* Os cartões da aula: objetivos do projeto, o quiz, o aviso do vídeo. */
 [data-sz-faixa] .sz-lesson-objectives,
 [data-sz-faixa] .sz-garden-quiz,

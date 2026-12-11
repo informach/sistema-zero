@@ -25,6 +25,7 @@ export type LearningImportMode = 'preserve' | 'replace'
 
 const BLOCK_KIND_LABELS: Readonly<Record<string, string>> = {
   certificate: 'Certificado',
+  conheca: 'Conheça a aula',
   dialogue: 'Fala do Zappy',
   gallery: 'Galeria',
   interactive: 'Experiência',

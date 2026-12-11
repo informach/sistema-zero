@@ -1,6 +1,6 @@
 {
-  "id": "11e6ae1f-7685-4f39-9f92-f6d391ed5415",
-  "prevId": "63bfc598-3e5b-428a-8440-4975dae018dc",
+  "id": "2481600c-a1ee-448f-97e0-305343023377",
+  "prevId": "a12baf03-daed-488f-802c-dbeaa7a1697c",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -38919,7 +38919,8 @@
         "materials",
         "gift",
         "purchase",
-        "molda"
+        "molda",
+        "conheca"
       ]
     },
     "members.pensa_project_kind": {

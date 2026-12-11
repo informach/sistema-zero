@@ -43,6 +43,8 @@ export function kidsMayAccess(
         '/hub/internal/showcase-thread-studio-standalone/update',
         '/hub/internal/showcase-thread-studio/touch',
         '/hub/internal/showcase-source',
+        // O Meu acervo do Construtor: quais criações estão no Mural (só leitura, em lote).
+        '/hub/internal/showcase-sources',
         // Lote 17: trocar o jogo de mural (o hub confere o destino pelo vínculo do token).
         '/hub/internal/showcase-move',
       ].includes(pathname)

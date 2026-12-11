@@ -95,6 +95,14 @@ interface UIStore {
   /** O editor de blocos está aberto para receber os pedidos do palco (sem ele, nada é guardado). */
   cenaStageEditorOpen: boolean
   /**
+   * Quantas vezes a criança apertou Rodar (a barra, o palco da Cena Viva, Rodar de novo) nesta
+   * instância: o "Uma mudança, um teste" do Explorador zera a contagem de mudanças a cada uma.
+   * Escrito com `setState` pela prévia.
+   */
+  cenaRodadas: number
+  /** As Versões do Explorador abertas (a barra de cima abre; o lembrete do palco também). */
+  versoesAbertas: boolean
+  /**
    * Alguém de fora pediu para trazer arte de uma biblioteca (o + do palco da Cena Viva: o Pinta
    * no palco 2D, o Molda no 3D): a janela dos materiais abre o diálogo dela e limpa o pedido.
    * Escrito com `setState`.
@@ -148,6 +156,8 @@ export function createUIStore(): StoreApi<UIStore> {
     investigating: false,
     cenaStageRequests: [],
     cenaStageEditorOpen: false,
+    cenaRodadas: 0,
+    versoesAbertas: false,
     libraryImportPending: null,
     speechRecorder: null,
     consoleVisibilityOverride: null,

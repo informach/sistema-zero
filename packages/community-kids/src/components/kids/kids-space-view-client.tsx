@@ -60,6 +60,7 @@ export function KidsSpaceViewClient({
   parentOffView,
   construtor = false,
   faixa = null,
+  mostrarNoMural = null,
 }: {
   slug: string
   viewerId: string
@@ -104,6 +105,11 @@ export function KidsSpaceViewClient({
   construtor?: boolean
   /** A faixa da proposta visual: o espaço no desenho `fx-*` (redesenho por faixa). */
   faixa?: BandVisual | null
+  /**
+   * O "Mostrar uma criação" do Mural do Explorador (pedido ao adulto, 11/12/2026), montado pela
+   * página. `null` = o publicar de sempre.
+   */
+  mostrarNoMural?: ReactNode
 }) {
   const isWall = mode === 'wall'
   const [space, setSpace] = useState<HubSpaceView | null>(null)
@@ -541,6 +547,7 @@ export function KidsSpaceViewClient({
       viewerId,
       spaceChannelIds,
       onOpenThreadById: openThreadById,
+      mostrarNoMural,
     },
     navigation: { channels, channel, onSelectChannel: selectChannel },
     discussion: {

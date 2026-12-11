@@ -1,6 +1,11 @@
 import type { GiftBlock, PurchaseBlock } from '@sistemazero/core/commerce'
 import type { CertificateSignatureRole } from '@sistemazero/core/course/certificate'
-import type { InteractiveBlock, JeitoPredictionScene } from '@sistemazero/core/learning'
+import type {
+  CenaVivaPredictionScene,
+  CenaVivaPredictionStage,
+  InteractiveBlock,
+  JeitoPredictionScene,
+} from '@sistemazero/core/learning'
 import { PintaLessonModelSchema } from '@sistemazero/core/learning/pinta-lesson-model'
 
 export type { GiftBlock, PurchaseBlock } from '@sistemazero/core/commerce'
@@ -37,6 +42,7 @@ export const LESSON_BLOCK_KINDS = [
   'gift',
   'purchase',
   'molda',
+  'conheca',
 ] as const
 
 export type LessonBlockKind = (typeof LESSON_BLOCK_KINDS)[number]
@@ -184,6 +190,10 @@ export interface QuizQuestion {
     | 'arma-placar'
     // ⭐ O Jogo do Meu Jeito reescrito (29/11/2026): a lista única do core.
     | JeitoPredictionScene
+    // ⭐ A Cena Viva (Explorador, 11/12/2026).
+    | CenaVivaPredictionScene
+  /** O palco parado da Cena Viva antes da previsão (só com a cena `cena-viva`). */
+  predictionStage?: CenaVivaPredictionStage
   prompt: string
   choices: QuizChoice[]
   correctChoiceIds: string[]
@@ -680,6 +690,13 @@ export const MAX_MOLDA_LESSON_CHARS = 1_800_000
  */
 export type MoldaBlock = import('@sistemazero/core/learning').MoldaLessonBlock
 
+/**
+ * CONHEÇA A AULA (11/12/2026): a experiência guiada que ensina o ambiente da aula, apontando para os
+ * controles reais da parte. Guarda só o tema; o jeito vem da faixa de quem joga. NUNCA trava a
+ * conclusão. Forma e régua em `@sistemazero/core/learning` (`conheca.ts`).
+ */
+export type ConhecaBlock = import('@sistemazero/core/learning').ConhecaBlock
+
 /** União discriminada por `kind` — o conteúdo guardado na coluna `lesson_blocks.content`. */
 export type LessonBlockContent =
   | InteractiveBlock
@@ -694,6 +711,7 @@ export type LessonBlockContent =
   | StudioBlock
   | PintaBlock
   | MoldaBlock
+  | ConhecaBlock
   | CertificateBlock
   | ComingSoonBlock
   | MaterialsBlock

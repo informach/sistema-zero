@@ -16,6 +16,7 @@ import { ConstrutorConferencia } from './ConstrutorConferencia'
 import { InventorPartes } from './InventorPartes'
 import { ProStageState, type ProStageSubject } from './ProStageState'
 import { STAGE_PILL } from './stagePill'
+import { UmaMudancaUmTeste } from './UmaMudancaUmTeste'
 
 /** Abaixo desta largura do PRÓPRIO palco, os botões do cabeçalho ficam só no ícone. */
 const STAGE_HEAD_COMPACT_MAX_PX = 520
@@ -120,7 +121,12 @@ export function ClassicStage({
         </button>
       </header>
       {subject === 'game' ? <ConstrutorConferencia /> : null}
-      {subject === 'game' ? <InventorPartes /> : null}
+      {subject === 'game' ? (
+        <>
+          <UmaMudancaUmTeste />
+          <InventorPartes />
+        </>
+      ) : null}
       <div className="relative min-h-0 flex-1">
         {children}
         {state &&

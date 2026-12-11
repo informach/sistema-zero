@@ -14,6 +14,7 @@ import {
   Flag,
   Gamepad2,
   Hammer,
+  Heart,
   Lock,
   MessageCircle,
   Play,
@@ -296,9 +297,13 @@ export function ShowcaseCard({
   const updated = showcaseUpdatedLabel(thread)
   const construtor = useContext(ComunidadeConstrutorContext)
   const faixa = useContext(ComunidadeFaixaContext)
-  const reacoes = construtor
-    ? thread.reactions.reduce((total, reacao) => total + reacao.count, 0)
-    : 0
+  // O Mural do Explorador (proposta visual de 11/12/2026, prancha P9): cartões grandes com a capa, o
+  // nome, quem fez e o coração com as reações, sem o texto longo da descrição.
+  const explorador = faixa === 'explorador'
+  const reacoes =
+    construtor || explorador
+      ? thread.reactions.reduce((total, reacao) => total + reacao.count, 0)
+      : 0
   // O cartão do Mural das telas-modelo (11/09/2026): branco liso, capa em cima (2:1),
   // título em Baloo, autor com a bolinha, a descrição em até 4 linhas, os contadores e
   // as pílulas de jogar embaixo.
@@ -329,7 +334,9 @@ export function ShowcaseCard({
           )}
         </div>
         <div className="flex flex-1 flex-col p-5">
-          <p className="sz-display line-clamp-2 text-xl">{thread.title}</p>
+          <p className={cn('sz-display line-clamp-2', explorador ? 'text-2xl' : 'text-xl')}>
+            {thread.title}
+          </p>
           {/* Card é um <button> (abre o post) → não aninhar âncora aqui; o nome vira
               link clicável DENTRO do post aberto (ThreadDetail) e nos comentários. */}
           {thread.authorDisplayName ? (
@@ -337,7 +344,13 @@ export function ShowcaseCard({
               <AuthorBadge
                 item={thread}
                 viewerId={viewerId}
-                nameNode={`por ${thread.authorDisplayName}`}
+                nameNode={
+                  explorador ? (
+                    <span className="font-bold text-base">{thread.authorDisplayName}</span>
+                  ) : (
+                    `por ${thread.authorDisplayName}`
+                  )
+                }
               />
             </p>
           ) : null}
@@ -346,13 +359,20 @@ export function ShowcaseCard({
               link) — seguro por construção. NÃO é "members-authoritative": se um dia
               fluir markdown aqui, use `renderUgcMarkdown` (restrito), como em
               ThreadDetail/CommentRow — nunca `renderMarkdown` cru. */}
-          <p className="mt-3 line-clamp-4 text-muted-foreground text-sm">{thread.body}</p>
+          {explorador ? null : (
+            <p className="mt-3 line-clamp-4 text-muted-foreground text-sm">{thread.body}</p>
+          )}
           <p className="mt-auto flex items-center gap-4 pt-3 text-[0.8125rem] text-muted-foreground">
             <span className="inline-flex items-center gap-1.5">
               <MessageCircle className="size-4" aria-hidden />
               <span className="sr-only">Comentários:</span> {thread.commentCount}
             </span>
-            {reacoes > 0 ? (
+            {explorador ? (
+              <span className="inline-flex items-center gap-1.5 rounded-[0.875rem] bg-[#fde7f0] px-3 py-1.5 font-black text-[#c8246f] text-base">
+                <Heart className="size-5" strokeWidth={1.8} aria-hidden />
+                <span className="sr-only">Reações:</span> {reacoes}
+              </span>
+            ) : reacoes > 0 ? (
               <span className="inline-flex items-center gap-1.5">
                 <span aria-hidden>
                   {[...thread.reactions]

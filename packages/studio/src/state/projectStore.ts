@@ -1,5 +1,9 @@
 import { canonicalJson, sha256Hex } from '@sistemazero/core/creations'
 import { inspectExtensionRoles } from '@sistemazero/core/multiplayer/composition'
+import {
+  appendStudioBlockVersion,
+  STUDIO_BLOCK_VERSION_NAME_MAX,
+} from '@sistemazero/core/studio/block-versions'
 import { isStudioPublicationId } from '@sistemazero/core/studio/project-format'
 import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
 import { encodeProjectJsonGraph } from '@sistemazero/core/studio/project-json-graph'
@@ -49,6 +53,7 @@ import { createProProject as createProProjectFromTemplate } from '../components/
 import { pythonAssetFileExtension } from '../core/assetBinary'
 import {
   isPythonProject,
+  javaScriptProject,
   type EditableStudioProject as Project,
   type PythonProjectDocument,
   type PythonProProjectDocument,
@@ -350,6 +355,18 @@ interface ProjectStore {
    */
   setStudentTests: (tests: StudioStudentTest[]) => string | null
   /**
+   * "Guardar esta versão" (Construtor e Explorador): guarda os blocos de AGORA no próprio projeto
+   * (`blockVersions`), com o nome e a data, tirando as mais antigas quando passa dos tetos. Só no
+   * clássico em JavaScript, com os blocos já carregados. Devolve erro legível ou `null`.
+   */
+  saveBlockVersion: (name: string, now?: number) => string | null
+  /**
+   * "Voltar a esta versão": guarda os blocos de agora como uma versão nova ("Antes de voltar…") e
+   * troca os blocos pelos da versão escolhida, numa edição só (o editor recarrega os blocos e
+   * refaz o código). Devolve erro legível ou `null`.
+   */
+  restoreBlockVersion: (versionId: string, now?: number) => string | null
+  /**
    * Guarda ou apaga (`null`) o registro Multiplayer do projeto (formato 3), depois da conferência
    * completa. Bumpa `updatedAt`: a conta sincroniza pela data. Remover a extensão NÃO apaga o
    * registro, para o desfazer continuar funcionando. Devolve erro legível ou `null`.
@@ -461,6 +478,29 @@ export interface UpdateAssetImageInput {
   /** Revisão dos bytes na biblioteca pessoal. */
   libRevision?: number
   pintaImage?: unknown
+}
+
+/** As versões dos blocos valem no clássico em JavaScript, com os blocos carregados, para o autor. */
+function blockVersionsUnavailable(p: Project | null, access: 'author' | 'observer'): string | null {
+  if (!p) return 'Nenhum projeto carregado.'
+  if (access !== 'author') return 'Este projeto está em observação.'
+  if (p.kind === 'pro' || isPythonProject(p)) return 'As versões valem nos projetos de blocos.'
+  if (javaScriptProject(p)?.bridgeCodeAhead)
+    return 'Volte para os blocos antes de guardar uma versão.'
+  if (p.blocksState == null) return 'Espere os blocos carregarem e tente de novo.'
+  return null
+}
+
+function newBlockVersion(name: string, blocksState: unknown, now: number) {
+  const trimmed = name.trim().slice(0, STUDIO_BLOCK_VERSION_NAME_MAX)
+  const copy = copyStudioProjectJson(blocksState)
+  if (!trimmed || !copy || typeof copy !== 'object' || Array.isArray(copy)) return null
+  return {
+    id: ulid(),
+    name: trimmed,
+    createdAt: now,
+    blocksState: copy as Record<string, unknown>,
+  }
 }
 
 function bump<T extends Project>(p: T): T {
@@ -2069,6 +2109,42 @@ export function createProjectStore(
         } catch (error) {
           return error instanceof Error ? error.message : 'Não foi possível guardar o Multiplayer.'
         }
+      },
+      saveBlockVersion: (name, now = Date.now()) => {
+        const error = blockVersionsUnavailable(get().project, get().editingAccess)
+        const p = javaScriptProject(get().project)
+        if (error || !p) return error ?? 'Nenhum projeto carregado.'
+        const version = newBlockVersion(name, p.blocksState, now)
+        if (!version) return 'Dê um nome curto para a versão.'
+        const versions = appendStudioBlockVersion(p.blockVersions ?? [], version)
+        if (!versions) return 'Este projeto está grande demais para guardar uma versão.'
+        set({ project: bump({ ...p, blockVersions: versions }), isDirty: true, saveError: null })
+        return null
+      },
+      restoreBlockVersion: (versionId, now = Date.now()) => {
+        const error = blockVersionsUnavailable(get().project, get().editingAccess)
+        const p = javaScriptProject(get().project)
+        if (error || !p) return error ?? 'Nenhum projeto carregado.'
+        const chosen = p.blockVersions?.find((version) => version.id === versionId)
+        if (!chosen) return 'Esta versão não está mais no projeto.'
+        // O de agora vira uma versão antes da troca: voltar nunca perde o que estava na bancada.
+        const before = newBlockVersion(`Antes de voltar a ${chosen.name}`, p.blocksState, now)
+        const versions = before
+          ? appendStudioBlockVersion(p.blockVersions ?? [], before)
+          : (p.blockVersions ?? [])
+        if (!versions) return 'Este projeto está grande demais para guardar a versão de agora.'
+        const blocksState = copyStudioProjectJson(chosen.blocksState) ?? null
+        set({
+          project: bump({
+            ...p,
+            blockVersions: versions,
+            blocksState,
+            projectTools: retainProjectTools(p.projectTools, blocksState),
+          }),
+          isDirty: true,
+          saveError: null,
+        })
+        return null
       },
       setStudentTests: (tests) => {
         const p = get().project

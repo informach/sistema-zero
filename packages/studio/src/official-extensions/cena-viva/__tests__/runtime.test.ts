@@ -131,9 +131,12 @@ describe('motor da Cena Viva', () => {
     // - 54.574: condições pictóricas, contagem inicial/restauração, repetir até com guardas e
     //   sinais cooperativos; inclui o HUD comum e suas figuras de estado. Teto de 55.500:
     //   926 caracteres de folga (1,7%), sem retirar a composição com o Jogo 2D inteiro.
+    // - 58.681: o jeito do Explorador (L8, 11/12/2026): a linha de cada passo e o aviso das linhas
+    //   que rodam (o bloco aceso), o Começo, o número das estrelas, o nome embaixo dos botões e o
+    //   selo "Repetindo: vez N de M". Tudo dorme sem a dica do Estúdio. Teto de 59.500 (1,4%).
     expect(cenaVivaRuntime.startsWith(gameTwoDRuntime)).toBe(true)
     const layer = cenaVivaRuntime.length - gameTwoDRuntime.length
-    expect(layer).toBeLessThanOrEqual(55_500)
+    expect(layer).toBeLessThanOrEqual(59_500)
     expect(layer).toBeGreaterThanOrEqual(19_000)
   })
 

@@ -4,7 +4,6 @@ import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { cn, IconSparkles } from '#ui'
 import { isPythonProject } from '../../core/editableProject'
 import { ProAssistanceSummaryTooLarge } from '../../core/proAssistance'
-import { marcarSugestaoDoZappy } from '../../core/zappyApoio'
 import { useDiagnosticsStore } from '../../state/diagnosticsStore'
 import { glossErrorMessage } from '../../state/errorGloss'
 import { useHighlightStore } from '../../state/highlightStore'
@@ -131,6 +130,7 @@ export function ZappyPanel({ embedded = false }: { embedded?: boolean }): JSX.El
   const setMode = useProjectStore((s) => s.setMode)
   const selectedBlockId = useHighlightStore((s) => s.selectedBlockId)
   const focusTutorReference = useHighlightStore((s) => s.focusTutorReference)
+  const armZappySuggestion = useHighlightStore((s) => s.armZappySuggestion)
   // ⚠️ Antes filtrava só `kind === 'error'` (console.error explícito, raríssimo no
   // código gerado) e deixava passar `runtimeError`/`unhandledRejection` — os que
   // carregam o erro que a criança realmente vê, com stack. A régua canônica é a
@@ -669,10 +669,11 @@ export function ZappyPanel({ embedded = false }: { embedded?: boolean }): JSX.El
   // conhece antes de entrar, e o apoio do Zappy é contado ao mostrar no Mural.
   const inventor = useStudioConfig().inventor
   const goToBlock = (reference: StudioTutorBlockReference) => {
-    // O Inventor: o bloco deste tipo que a criança tirar logo depois fica marcado como apoio do
-    // Zappy (os créditos do Mural contam).
-    if (inventor) marcarSugestaoDoZappy(reference.blockType)
     if (project?.kind !== 'pro') setMode('blocks')
+    // A marca "veio do Zappy": o bloco do catálogo que a criança puser na bancada depois deste
+    // toque ganha o contorno roxo e o selo (um bloco que já está no projeto não é uma sugestão nova).
+    if (construtor && project?.kind !== 'pro' && !reference.blockId)
+      armZappySuggestion(reference.blockType)
     focusTutorReference({
       ...(reference.blockId ? { blockId: reference.blockId } : {}),
       blockType: reference.blockType,
@@ -1010,6 +1011,11 @@ export function ZappyPanel({ embedded = false }: { embedded?: boolean }): JSX.El
                       {inventor
                         ? 'Pergunte o porquê de qualquer parte. O Zappy pode errar: teste sempre.'
                         : 'O Zappy pode errar: teste sempre.'}
+                    </p>
+                    <p className="m-0 mt-1 text-sz-fg-soft">
+                      O bloco que você pegar daqui fica com a marca roxa do Zappy. Testou e
+                      funcionou? Clique com o botão direito no bloco e escolha "Tirar a marca do
+                      Zappy".
                     </p>
                   </div>
                 ) : null}

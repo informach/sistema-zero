@@ -1,23 +1,9 @@
 import { expect, test } from 'bun:test'
-import {
-  APOIO_JANELA_MS,
-  blocosDoZappy,
-  idsDosBlocos,
-  lerApoio,
-  marcarSugestaoDoZappy,
-  usarSugestaoDoZappy,
-} from './zappyApoio'
+import { ZAPPY_MARK_KEY } from '../blockly/zappyMark'
+import { contarMarcasDoZappy, ZAPPY_MARK_DATA_KEY } from './zappyApoio'
 
-test('o bloco do tipo apontado, logo depois, é apoio do Zappy uma vez só', () => {
-  marcarSugestaoDoZappy('sz_js_if', 1000)
-  expect(usarSugestaoDoZappy('sz_val_number', 1001)).toBe(false)
-  expect(usarSugestaoDoZappy('sz_js_if', 1002)).toBe(true)
-  expect(usarSugestaoDoZappy('sz_js_if', 1003)).toBe(false)
-  marcarSugestaoDoZappy('sz_js_if', 0)
-  expect(usarSugestaoDoZappy('sz_js_if', APOIO_JANELA_MS + 1)).toBe(false)
-})
-
-test('os créditos contam só os marcados que continuam no projeto', () => {
+test('conta os blocos com a marca do Zappy em qualquer lugar do estado salvo', () => {
+  const marca = JSON.stringify({ szZappy: true, szAssembler: 'x' })
   const estado = {
     blocks: {
       blocks: [
@@ -25,13 +11,23 @@ test('os créditos contam só os marcados que continuam no projeto', () => {
           type: 'sz_on_start',
           id: 'a',
           next: {
-            block: { type: 'sz_js_if', id: 'b', inputs: { C: { block: { type: 'x', id: 'c' } } } },
+            block: {
+              type: 'sz_js_if',
+              id: 'b',
+              data: marca,
+              inputs: { C: { block: { type: 'x', id: 'c', data: marca } } },
+            },
           },
         },
+        { type: 'y', id: 'd', data: 'texto livre' },
+        { type: 'z', id: 'e', data: JSON.stringify({ szZappy: false }) },
       ],
     },
   }
-  expect([...idsDosBlocos(estado)].sort()).toEqual(['a', 'b', 'c'])
-  expect(blocosDoZappy(lerApoio('["b","sumiu","c"]'), estado)).toBe(2)
-  expect(lerApoio('não é json')).toEqual([])
+  expect(contarMarcasDoZappy(estado)).toBe(2)
+  expect(contarMarcasDoZappy(null)).toBe(0)
+})
+
+test('a chave é a mesma da marca do Construtor', () => {
+  expect(ZAPPY_MARK_DATA_KEY).toBe(ZAPPY_MARK_KEY)
 })

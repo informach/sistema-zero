@@ -13,7 +13,7 @@ import {
 } from '../../core/projectOrigin'
 import { projectPublicationId } from '../../core/projectPublication'
 import { withoutProjectSession } from '../../core/projectSession'
-import { blocosDoZappy, chaveDoApoio, lerApoio } from '../../core/zappyApoio'
+import { contarMarcasDoZappy } from '../../core/zappyApoio'
 import { captureCoverFromProject } from '../../cover/coverCapture'
 import { flushProjectOperations } from '../../state/projectOperations'
 import { captureProjectStorageScope } from '../../state/projectStorageRuntime'
@@ -164,17 +164,10 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
   const editedFields = useRef({ title: false, description: 0 })
   const origens = useMemo(() => origensDoProjeto(project?.assets), [project?.assets])
   // O Inventor: os blocos que vieram do Zappy e ainda estão no projeto (pranchas F4 e P11).
-  const doZappy = useMemo(() => {
-    if (!inventor || !project?.id) return 0
-    try {
-      return blocosDoZappy(
-        lerApoio(window.localStorage.getItem(chaveDoApoio(project.id))),
-        project.blocksState,
-      )
-    } catch {
-      return 0
-    }
-  }, [inventor, project?.id, project?.blocksState])
+  const doZappy = useMemo(
+    () => (inventor ? contarMarcasDoZappy(project?.blocksState) : 0),
+    [inventor, project?.blocksState],
+  )
   const linhasDaOrigem = [
     ...origens.map((origem) => t(origem.chave, { count: origem.count })),
     ...(doZappy > 0 ? [INVENTOR_COPY.mural.zappy(doZappy)] : []),

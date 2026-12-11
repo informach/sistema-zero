@@ -1440,6 +1440,11 @@ descobertas que ESTA atividade cobra (sem marcar nenhuma, valem as do modelo).
   quê; escrever a sua continua valendo.
 - ⚠️ `revealOn` e `shows` não têm campo no editor: chegam pelo manifesto ou pelo modelo copiado ao
   incluir explicitamente o palpite.
+- ⭐ **A Cena Viva no quiz de previsão** (11/12/2026): no construtor de quiz, "Cena Viva: o palco
+  parado antes de rodar" nasce com a praia e o gato na casa do começo e abre o
+  `components/editor/cena-viva-previsao-editor.tsx` (cenário, personagens com coluna e linha, placar
+  de estrelas e a prévia que a criança vê). Trocar de cena tira o palco. A importação JSON aceita
+  `predictionStage`. Testes: `tests/quiz-builder-cena-viva.test.tsx` e `tests/lesson-block-import.test.ts`.
 - ⚠️⚠️ **Aviso editorial** (`lesson-editorial-warnings.ts`): experimentação cuja missão cobra parte
   das descobertas da cena e usa a pergunta de FÁBRICA, escrita contra a história inteira. Avisa e não
   bloqueia: só quem escreveu o caso sabe se a ideia central sobreviveu ao recorte.
@@ -2917,3 +2922,11 @@ Quem indicou vê "Aprovar" apagado; o Members confere de novo. A tela reaproveit
 na nova tentativa (`operationKeeper`). Testes: `tests/scholarship-model.test.ts`,
 `tests/scholarships-bff.test.ts` e a prova `tests/scholarships-browser.mjs` (CI e
 `familias-escolas-ui.yml`). Guia: `docs/implantacao/fase-1/bolsas.md`.
+
+## Bloco Conheça a aula (11/12/2026)
+
+"Conheça a aula" no catálogo (entre os primeiros do Kids). O formulário escolhe SÓ o tema
+(`ConhecaTemaPicker`), sem faixa: o jeito vem da faixa de quem joga. Nunca é candidato a critério de
+conclusão; viaja no manifesto; a lista da parte mostra um aviso amarelo (`conhecaParteIssue`) quando a
+parte não tem o que o tema ensina. ⚠️ A descrição do catálogo não cita outro bloco: a busca lê a
+descrição e "estúdio" passaria a achar dois cartões.

@@ -1,6 +1,8 @@
 import type { ModuleAnimation } from '@sistemazero/core/course/module-animation'
 import type { StudioSealedReceipt } from '@sistemazero/core/creations/studio-sealed-storage'
 import type {
+  CenaVivaPredictionScene,
+  CenaVivaPredictionStage,
   JeitoPredictionScene,
   LessonLearningProgress,
   LessonRequirement,
@@ -629,6 +631,10 @@ export interface QuizQuestion {
     | 'arma-placar'
     // ⭐ O Jogo do Meu Jeito reescrito (29/11/2026): a lista única do core (`jeito/previsoes.ts`).
     | JeitoPredictionScene
+    // ⭐ A Cena Viva (Explorador, 11/12/2026): o palco parado vem do `predictionStage`.
+    | CenaVivaPredictionScene
+  /** O palco da Cena Viva antes da previsão (só com a cena `cena-viva`). */
+  predictionStage?: CenaVivaPredictionStage
   prompt: string
   choices: { id: string; label: string }[]
   /** Pronúncia da pergunta na voz do Zappy (a da explicação não vem no GET). */
@@ -740,6 +746,8 @@ export interface PintaBlock {
  * (`createLessonSceneDocument`). A entrega bloqueia a conclusão da aula (`moldaState`).
  */
 export type MoldaBlock = import('@sistemazero/core/learning').MoldaLessonBlock
+/** Conheça a aula (11/12/2026): a experiência guiada do ambiente da aula. Ver `core/learning/conheca.ts`. */
+export type ConhecaBlock = import('@sistemazero/core/learning').ConhecaBlock
 /**
  * "Em breve": a aula está EM PRODUÇÃO. Quando este bloco existe, o members devolve
  * SÓ ele (os demais blocos e os anexos nem saem do servidor) e recusa a conclusão
@@ -797,6 +805,7 @@ export type LessonBlockContent =
   | StudioBlock
   | PintaBlock
   | MoldaBlock
+  | ConhecaBlock
   | CertificateBlock
   | ComingSoonBlock
   | MaterialsBlock
@@ -1728,6 +1737,8 @@ export interface LessonBlockView {
    * os requisitos são recalculados aqui bloco a bloco e o certificado pego libera a conclusão.
    */
   certificateState?: { issued: boolean } | null
+  /** Só no Conheça a aula: a criança já fez este tema em alguma aula (vem do members). */
+  conhecaJaFeito?: boolean
 }
 
 /**

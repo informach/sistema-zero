@@ -1,5 +1,5 @@
 {
-  "id": "63bfc598-3e5b-428a-8440-4975dae018dc",
+  "id": "a12baf03-daed-488f-802c-dbeaa7a1697c",
   "prevId": "12308133-de77-4aea-ae6e-7775c870d04b",
   "version": "7",
   "dialect": "postgresql",
@@ -23239,135 +23239,6 @@
       },
       "isRLSEnabled": false
     },
-    "members.lesson_learner_notes": {
-      "name": "lesson_learner_notes",
-      "schema": "members",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "profile_id": {
-          "name": "profile_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "lesson_id": {
-          "name": "lesson_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "section_id": {
-          "name": "section_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "kind": {
-          "name": "kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "text": {
-          "name": "text",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "spoken": {
-          "name": "spoken",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true,
-          "default": false
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "updated_at": {
-          "name": "updated_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {
-        "lesson_learner_notes_recent_idx": {
-          "name": "lesson_learner_notes_recent_idx",
-          "columns": [
-            {
-              "expression": "profile_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "updated_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {
-        "lesson_learner_notes_lesson_id_lessons_id_fk": {
-          "name": "lesson_learner_notes_lesson_id_lessons_id_fk",
-          "tableFrom": "lesson_learner_notes",
-          "tableTo": "lessons",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "lesson_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {
-        "lesson_learner_notes_key_uq": {
-          "name": "lesson_learner_notes_key_uq",
-          "nullsNotDistinct": true,
-          "columns": [
-            "profile_id",
-            "lesson_id",
-            "section_id",
-            "kind"
-          ]
-        }
-      },
-      "policies": {},
-      "checkConstraints": {
-        "lesson_learner_notes_kind_check": {
-          "name": "lesson_learner_notes_kind_check",
-          "value": "\"members\".\"lesson_learner_notes\".\"kind\" in ('reflexao', 'previsao', 'aprendi')"
-        },
-        "lesson_learner_notes_section_check": {
-          "name": "lesson_learner_notes_section_check",
-          "value": "(\"members\".\"lesson_learner_notes\".\"kind\" = 'previsao') = (\"members\".\"lesson_learner_notes\".\"section_id\" is not null)"
-        },
-        "lesson_learner_notes_text_check": {
-          "name": "lesson_learner_notes_text_check",
-          "value": "char_length(\"members\".\"lesson_learner_notes\".\"text\") between 1 and 280"
-        }
-      },
-      "isRLSEnabled": false
-    },
     "members.lesson_material_downloads": {
       "name": "lesson_material_downloads",
       "schema": "members",
@@ -38761,7 +38632,8 @@
         "materials",
         "gift",
         "purchase",
-        "molda"
+        "molda",
+        "conheca"
       ]
     },
     "members.pensa_project_kind": {

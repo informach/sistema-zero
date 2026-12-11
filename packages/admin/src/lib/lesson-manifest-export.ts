@@ -138,6 +138,7 @@ export function buildLessonManifest(
       case 'studio':
       case 'pinta':
       case 'molda':
+      case 'conheca':
       case 'certificate':
       case 'gift':
       case 'purchase':

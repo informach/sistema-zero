@@ -1,5 +1,14 @@
 # CLAUDE.md — @sistemazero/members
 
+## Imagem exportada das criações (11/12/2026, migration PENDENTE)
+
+`creation_exports` (schema pronto; a migration fica para depois do merge da staging, que tem outra
+0320): a criança baixou a imagem de um desenho do Pinta e a conta guarda o formato
+(`png|gif|folha|svg`) e a data, um registro por perfil, ferramenta e criação (upsert). Não guarda o
+arquivo. `GET|POST /members/creation-exports` só para o perfil da criança na própria sessão
+(`criancaDaExportacao`, o mesmo critério dos pedidos do Mural). Sai na exclusão do perfil
+(`members-learner-v8`) e na purga, e fica no perfil da escola na junção.
+
 ## Releitura do tíquete nativo do Estúdio (10/12/2026, sem migration)
 
 `learningSubjectCoordinates` carrega `subjectKind` para SQL; não é o viewer do tíquete.
@@ -8041,3 +8050,13 @@ leitura) como a do aluno e exige que o Auth devolva o escopo com `verifiedActor.
 igual à própria sessão; qualquer outra sessão de suporte segue recusada. Ela só chega por GET (o
 Gateway barra o resto) e o Auth só a autoriza a `read`. Desenho:
 `docs/propostas/sistema-zero-familia-2026-12-03/suporte-na-crianca-2026-12-08.md`.
+
+## Bloco Conheça a aula (11/12/2026)
+
+Tipo `conheca` no fim do enum (migration `0320_conheca_block`, só `ADD VALUE IF NOT EXISTS`; o
+members sobe com ela antes de qualquer gravação do tipo). DTO estrito (só `tema`) e
+`assertBlockCoherent` pela régua do core; `isCompletionGatingBlock` devolve `false`. O progresso do
+bloco (`learning-progress`) aceita SÓ `answers: { conheca: <tema do bloco> }`: guardar o tema (e não
+"feito") é o que deixa `readConhecaTemasFeitos` ler "já fez este tema" em qualquer aula sem cruzar
+com `lesson_blocks`. A leitura só roda quando a aula tem o bloco e marca `conhecaJaFeito` no bloco
+nos DOIS caminhos da aula (`LearningService.read` e os fatos do `LearnerLessonViewService`).

@@ -43,6 +43,7 @@ import type {
   VideoBlock,
 } from '../../lib/types'
 import { CommerceLessonBlock } from '../commerce/commerce-card'
+import { ConhecaBlockView } from '../conheca/conheca-block'
 import { ZappyStill } from './mascot'
 import { ZappyAnimated } from './mascot-animated'
 import { MuralCelebration } from './mural-celebration'
@@ -201,6 +202,8 @@ function BlockRenderer({
       )
     case 'coming_soon':
       return <ComingSoon content={content} />
+    case 'conheca':
+      return <ConhecaBlockView block={block} content={content} />
     case 'materials':
       return <Materials blockId={block.id} blockRevision={block.blockRevision} content={content} />
     default:

@@ -516,6 +516,48 @@ export class ShowcaseService {
   }
 
   /**
+   * Quais destes projetos do Estúdio livre do PRÓPRIO ator estão no Mural (o Meu acervo do
+   * Construtor, proposta visual de 11/12/2026): uma consulta só pelas chaves dos projetos, sem
+   * adoção de post antigo (a leitura não grava nada). Volta só o que tem post, com o mural, o estado
+   * e o link de jogar; o BFF monta o endereço do post.
+   */
+  async showcaseSources(actor: Actor, query: { spaceSlug: string; projectIds: readonly string[] }) {
+    actor = await this.accessActor(actor)
+    requireHubGeneralActor(actor).assertCurrent()
+    const audience: 'adult' | 'kids' = this.adultWalls.has(query.spaceSlug) ? 'adult' : 'kids'
+    const byKey = new Map(
+      [...new Set(query.projectIds)].map((projectId) => [
+        this.freeSourceKey(actor, audience, projectId),
+        projectId,
+      ]),
+    )
+    const rows = await this.threads.findShowcaseSourcesByKeys(actor.userId, [...byKey.keys()])
+    // Os murais dos posts (quase sempre um ou dois): uma leitura por mural, não por post.
+    const walls = new Map<string, string | null>()
+    for (const channelId of new Set(rows.map((row) => row.channelId))) {
+      const space = await this.read.findSpaceByChannelId(channelId)
+      walls.set(channelId, space?.slug ?? null)
+    }
+    return {
+      items: rows.flatMap((row) => {
+        const projectId = byKey.get(row.sourceKey)
+        const wall = walls.get(row.channelId)
+        return projectId && wall
+          ? [
+              {
+                projectId,
+                threadId: row.threadId,
+                playId: row.playId,
+                status: row.status,
+                wall: { slug: wall },
+              },
+            ]
+          : []
+      }),
+    }
+  }
+
+  /**
    * Trocar o jogo de mural (lote 17, seção 4.4; regra adotada 64). O destino passa pela MESMA
    * régua da publicação (`resolveShowcaseDestination`), sem exigir acesso ao mural de origem: a
    * criança tira o jogo de um mural que deixou de ver. O MESMO post muda de canal (o link de
