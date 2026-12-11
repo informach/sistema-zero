@@ -30,6 +30,17 @@ sobre a staging que já tinha o visual da Faísca (`fx-*`, `components/kids/fais
 
 - Molda: letras e números nas bordas do chão (`SceneGroundLabels`) e o "Onde está" da peça ("Na casa B2").
 - Pinta: as Partes só aparecem quando a criança as abre em Mais ferramentas.
+- **L6 Mural (11/12/2026)**: no Explorador, o cartão do Mural é grande (capa, nome, quem fez e o
+  coração) e o topo tem "Mostrar uma criação": a criança escolhe um jogo do Estúdio guardado na conta,
+  marca os três combinados (`COMBINADOS_DO_MURAL` em `@sistemazero/core/mural/pedidos`) e pede para um
+  adulto. O pedido fica em `members.mural_requests` (members 0321; exclusão, purga e junção cobertas);
+  o responsável com `manage_consents` aprova ou recusa (recado curto opcional) no acompanhamento do
+  Família. Aprovado, a criança coloca no Mural pelo Compartilhar do Estúdio: o
+  `studioPublishStandalone` do Kids, no Mural dos Criadores, só publica o projeto da criança do
+  Explorador com o pedido aprovado (403 `MURAL_PEDIDO_NECESSARIO` sem ele) e o marca `publicado`. As
+  outras faixas publicam como antes. Rotas: `/members/mural/pedidos*` e
+  `/members/parents/children/:profileId/mural-pedidos*`; BFFs `/api/mural/pedidos` (Kids) e
+  `/api/familia/children/:id/mural-pedidos*` (Família).
 
 ## Falta (próxima rodada)
 
@@ -37,9 +48,6 @@ sobre a staging que já tinha o visual da Faísca (`fx-*`, `components/kids/fais
   tabela nova no members com dado da criança, que entra nas rotinas de exclusão, junção de perfis,
   conversão da Jornada e inventário (`learner-removal-coverage`, `members-merge-plan`,
   `subject-domain-inventory`) e no acompanhamento do Família.
-- **L6 Mural**: grade nova do Mural e "Mostrar uma criação" com os três combinados e o pedido ao
-  adulto (pedido guardado no members, aprovação no Família, publicação pelo caminho do
-  `studioPublish`). Mesmo cuidado de dados do L4.
 - **L8 Estúdio, motor da Cena Viva**: bloco aceso enquanto roda, "vez N de M" do Repetir, número ao
   lado das estrelas e o Começo no palco (o palco roda na prévia e não sabe a faixa: pede uma variante
   do motor, como a 2D/3D), Versões do projeto e o painel "Uma mudança, um teste".
