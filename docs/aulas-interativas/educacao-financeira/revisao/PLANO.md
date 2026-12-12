@@ -18,7 +18,7 @@ O trabalho parte de `origin/staging` em `0c71fe7ff64049d02a7958e8dfd61db7965ac56
 - [x] Completar os contratos de integração, mantendo soluções privadas e separando mídia planejada de mídia disponível.
 - [x] Executar conferências leves locais; testes, renderizações e builds pesados no GitHub ou serviço remoto conforme `docs/ambientes-e-fluxo.md`.
 - [x] Integrar o lote revisado na staging local e remota, sem force push, sem incluir alterações alheias e sem promover a produção.
-- [ ] Registrar SHA, comandos, resultados, limitações e conferência final da candidata publicada.
+- [x] Registrar SHA, comandos, resultados, limitações e conferência final da candidata implantada. O impedimento SSH da onda automática fica discriminado em [INTEGRACAO.md](INTEGRACAO.md).
 
 ## Escopo da plataforma
 

@@ -52,6 +52,8 @@ O workflow de materiais em `c48d6d41c6b3040c252998a4b6e4402cbb7b1d4e` passou: [e
 
 Os resultados e seus detalhes ficam em `../_producao/verificacao-final.json`, `verificacao-nativa.json`, `qa-documentos.json` e `qa-html-direto.json`. A evidência de revisão dos arquivos não substitui a validação do código integrado nem o teste autenticado na plataforma.
 
+O [registro da integração](INTEGRACAO.md) identifica o código implantado e testado, o CI completo de aplicação e a falha de autenticação SSH que bloqueou a onda automática de deploy. Essa falha não foi convertida em sucesso nem contornada pela remoção da barreira.
+
 ## Plataforma e produção
 
 Os nove cursos foram cadastrados em rascunho no Admin de staging com 127 aulas. As nove capas e apostilas finais foram enviadas pelo adaptador oficial de mídia e anexadas aos cursos; as apostilas usam armazenamento privado com conferência dos bytes e SHA-256. Também foram cadastradas 34 bibliotecas, 961 atividades e nove trilhas. A geração de prévias e os testes autenticados têm resultados próprios no [recibo de staging](RECIBO-STAGING.md).
