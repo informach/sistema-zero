@@ -514,6 +514,82 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       })
     }
 
+    for (const correctionDays of [-5, 60]) {
+      test(`recibo emitido não fixa o corte antigo após correção de ${correctionDays} dias`, async () => {
+        const DAY = 86_400_000
+        const fixture = await seed('purchase', PURCHASE_FULFILLMENT_POLICY, [
+          'read',
+          'start',
+          'edit',
+          'export',
+        ])
+        const originalCut = base + 10 * DAY
+        let cut = originalCut,
+          ageVersion = 7
+        const current = admission(fixture, {
+          until: () => new Date(cut).toISOString(),
+          ageVersion: () => ageVersion,
+        })
+        const profileId = randomUUID(),
+          allocationId = randomUUID()
+        await current.service.allocate({
+          operationId: randomUUID(),
+          allocationId,
+          source: fixture.source,
+          profileId,
+        })
+        const work = { kind: 'activity_attempt' as const, attemptId: randomUUID() }
+        const operations = new DrizzleAccessRightsOperationsRepository(db(), clock, current.reader)
+        const continuity = new WorkContinuityService({
+          clock,
+          rights: current.currentRights,
+          operations,
+          ownership: new DrizzleWorkOwnership(db()),
+          logger: createLogger({ level: 'error' }),
+        })
+        await continuity.recordStart({
+          profileId,
+          work,
+          licensedResource: { kind: 'course', courseId: randomUUID() },
+        })
+        now = originalCut + DAY
+        await continuity.runCycle()
+        const original = (await operations.profileState(profileId)).works.flatMap(
+          (entry) => entry.continuity,
+        )
+        expect(original).toHaveLength(1)
+        cut = originalCut + correctionDays * DAY
+        ageVersion++
+        const query = { profileId, resource: work, action: 'export' as const }
+        expect(
+          licenseCoverage(query, await current.currentRights.evidence(query), clock()).state,
+        ).not.toBe('covered')
+        now = Math.max(now, cut + DAY)
+        await new DrizzleFamilyDependencyReconciliationRepository(db()).reconcile(
+          fixture.source,
+          await current.dependency.prepareExisting(fixture.source, [profileId]),
+        )
+        await continuity.runCycle()
+        const receipts = (await operations.profileState(profileId)).works.flatMap(
+          (entry) => entry.continuity,
+        )
+        expect(receipts).toHaveLength(2)
+        expect(receipts).toContainEqual(original[0])
+        expect(receipts.map((receipt) => receipt.coveredUntil)).toContain(
+          new Date(cut).toISOString(),
+        )
+        for (const [instant, expected] of [
+          [cut + 90 * DAY - 1, true],
+          [cut + 90 * DAY, false],
+        ] as const) {
+          expect(
+            licenseCoverage(query, await current.currentRights.evidence(query), new Date(instant))
+              .state === 'covered',
+          ).toBe(expected)
+        }
+      })
+    }
+
     test('leitura não libera a nova base por alocação legada sem metadados nem fatos Auth atuais', async () => {
       const fixture = await seed(),
         current = admission(fixture),
