@@ -1,5 +1,9 @@
 import { ActivityDemoNoticeRequestSchema } from '@sistemazero/core/activity-demo-notice'
-import { InstantSchema } from '@sistemazero/core/contracts'
+import {
+  type AuthorityWindowClock,
+  createAuthorityWindow,
+  InstantSchema,
+} from '@sistemazero/core/contracts'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { z } from 'zod'
 import { ParentAuthorityUnavailableError } from '../parent-controls/errors'
@@ -27,41 +31,23 @@ export const normalizeDemoNoticeRecipient = (recipient: { name: string; email: s
 
 /** Original local execution budget, not a new data authority and never serialized as permission. */
 export class DemoNoticeWindow {
-  private last: number
-  private deadline: number
-  private closed = false
-  constructor(private readonly clock: () => Date) {
-    this.last = clock().getTime()
-    this.deadline = this.last + 2000
+  readonly #window: AuthorityWindowClock
+  constructor(clock: () => Date) {
+    this.#window = createAuthorityWindow({
+      clock,
+      unavailable: () => new ParentAuthorityUnavailableError(),
+    })
     this.assertCurrent()
   }
-  assertCurrent = () => {
-    const now = this.clock().getTime()
-    if (this.closed || !Number.isFinite(now) || now < this.last || now >= this.deadline) {
-      this.closed = true
-      throw new ParentAuthorityUnavailableError()
-    }
-    this.last = now
-    return now
+  get authorityWindow() {
+    this.assertCurrent()
+    return this.#window
   }
+  assertCurrent = () => this.#window.current().getTime()
   narrow(checkedAt: string, validUntil: string) {
-    const now = this.assertCurrent(),
-      checked = Date.parse(checkedAt),
-      until = Date.parse(validUntil)
-    if (
-      !Number.isFinite(checked) ||
-      !Number.isFinite(until) ||
-      checked > now ||
-      until <= checked ||
-      until > checked + 2000
-    ) {
-      this.closed = true
-      throw new ParentAuthorityUnavailableError()
-    }
-    this.deadline = Math.min(this.deadline, until)
-    this.assertCurrent()
+    this.#window.narrowFrame({ checkedAt, validUntil })
   }
   remainingMs() {
-    return Math.max(1, Math.floor(this.deadline - this.assertCurrent()))
+    return this.#window.remainingMs()
   }
 }

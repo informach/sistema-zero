@@ -12,6 +12,14 @@ import {
 } from '../../src/domain/activity-demos/notice'
 import { createActivityDemoNoticeHttpGateway } from '../../src/infrastructure/gateways/activity-demo-notice-http.gateway'
 
+test('demo notice honors elapsed source lease with a frozen civil clock', async () => {
+  const at = Date.parse('2026-12-01T12:00:00Z')
+  const window = new DemoNoticeWindow(() => new Date(at))
+  window.narrow(new Date(at).toISOString(), new Date(at + 60).toISOString())
+  await Bun.sleep(80)
+  expect(() => window.assertCurrent()).toThrow()
+})
+
 function record() {
   return DemoNoticeRecordSchema.parse({
     version: 1,
