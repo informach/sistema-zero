@@ -46,6 +46,14 @@ for (const library of catalog.libraries) {
       const learner = toLearnerActivityContent(content, variant.id)
       assert(learner)
       assert(!JSON.stringify(learner).includes('sampleResponse'))
+      assert(
+        !/olitef-[a-z0-9-]+/.test(JSON.stringify(learner)),
+        'Identidade interna no texto do aluno',
+      )
+      assert(
+        content.variants.every((v) => v.prerequisites.every((p) => !p.startsWith('olitef-'))),
+        'Requisito precisa de título legível',
+      )
       for (const step of variant.steps) {
         if (step.workspace.kind !== 'interactive') continue
         steps++

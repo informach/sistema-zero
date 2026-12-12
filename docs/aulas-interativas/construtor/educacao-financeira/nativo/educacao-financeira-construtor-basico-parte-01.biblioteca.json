@@ -117,7 +117,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a01-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Para que existe dinheiro?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -317,7 +319,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a01-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Para que existe dinheiro?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -611,7 +615,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a01-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Dinheiro, conta, Pix e instituições” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -811,7 +817,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a01-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Dinheiro, conta, Pix e instituições” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -1105,7 +1113,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a02-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “O que importa nesta escolha?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -1319,7 +1329,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a02-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “O que importa nesta escolha?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -1627,7 +1639,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a02-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Entradas, saídas e saldo” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -1827,7 +1841,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a02-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Entradas, saídas e saldo” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -2119,7 +2135,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a03-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Comparar o que realmente se compra” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -2305,7 +2323,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a03-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Comparar o que realmente se compra” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -2585,7 +2605,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a03-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Quanto falta e em quanto tempo?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -2785,7 +2807,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a03-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Quanto falta e em quanto tempo?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -3079,7 +3103,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a04-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Uma parte de qual total?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -3279,7 +3305,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a04-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Uma parte de qual total?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -3573,7 +3601,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a04-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Desconto, aumento e nova base” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -3743,7 +3773,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a04-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Desconto, aumento e nova base” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -4007,7 +4039,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a05-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “O valor inicial como referência” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -4177,7 +4211,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a05-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “O valor inicial como referência” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -4441,7 +4477,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a05-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Quando os juros entram na base” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -4611,7 +4649,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a05-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Quando os juros entram na base” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -4875,7 +4915,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a06-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Uma parcela faz parte de um compromisso” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -5089,7 +5131,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a06-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Uma parcela faz parte de um compromisso” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -5397,7 +5441,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a06-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “O mesmo dinheiro compra a mesma coisa?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -5583,7 +5629,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a06-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “O mesmo dinheiro compra a mesma coisa?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -5863,7 +5911,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a07-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “A taxa de referência e o Copom” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -6033,7 +6083,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a07-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “A taxa de referência e o Copom” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -6297,7 +6349,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a07-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Produção não conta toda a história” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -6467,7 +6521,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a07-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Produção não conta toda a história” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -6731,7 +6787,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a08-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Guardar, investir e ter um objetivo” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -6931,7 +6989,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a08-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Guardar, investir e ter um objetivo” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -7225,7 +7285,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a08-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Risco, retorno, prazo e liquidez” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -7439,7 +7501,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a08-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Risco, retorno, prazo e liquidez” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -7747,7 +7811,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a09-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “O que fica combinado na renda fixa?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -8007,7 +8073,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a09-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “O que fica combinado na renda fixa?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -8361,7 +8429,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a09-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “CDI, IPCA e comparações de rendimento” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -8531,7 +8601,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a09-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “CDI, IPCA e comparações de rendimento” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -8795,7 +8867,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a10-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Poupar é uma ação; poupança é um produto” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -8965,7 +9039,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a10-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Poupar é uma ação; poupança é um produto” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -9229,7 +9305,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a10-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -9489,7 +9567,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a10-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -9843,7 +9923,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a11-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Quem recebe o empréstimo?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -10013,7 +10095,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a11-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Quem recebe o empréstimo?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -10275,7 +10359,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a11-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Proteção tem cobertura e limite” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -10445,7 +10531,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a11-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Proteção tem cobertura e limite” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -10709,7 +10797,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a12-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Emprestar e ser sócio são papéis diferentes” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -10921,7 +11011,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a12-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Emprestar e ser sócio são papéis diferentes” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -11227,7 +11319,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a12-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Bolsa, índices e diferentes fundos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -11441,7 +11535,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a12-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Bolsa, índices e diferentes fundos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -11749,7 +11845,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a13-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Ofertas, pressão e proteção dos dados” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -11919,7 +12017,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a13-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Ofertas, pressão e proteção dos dados” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -12183,7 +12283,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a13-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Como pensar e conferir suas respostas” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -12353,7 +12455,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a13-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Como pensar e conferir suas respostas” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -12615,7 +12719,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a01-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Dinheiro, conta, Pix e instituições” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -12815,7 +12921,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a01-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Dinheiro, conta, Pix e instituições” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -13107,7 +13215,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a09-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “CDI, IPCA e comparações de rendimento” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -13277,7 +13387,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a09-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “CDI, IPCA e comparações de rendimento” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -13539,7 +13651,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a10-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Poupar é uma ação; poupança é um produto” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -13709,7 +13823,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a10-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Poupar é uma ação; poupança é um produto” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -13971,7 +14087,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a10-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -14231,7 +14349,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a10-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -14583,7 +14703,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a10-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -14843,7 +14965,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a10-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -15195,7 +15319,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a10-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -15455,7 +15581,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a10-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -15807,7 +15935,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a11-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Quem recebe o empréstimo?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -15977,7 +16107,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a11-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Quem recebe o empréstimo?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -16239,7 +16371,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a11-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Quem recebe o empréstimo?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -16409,7 +16543,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a11-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Quem recebe o empréstimo?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -16671,7 +16807,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a11-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Proteção tem cobertura e limite” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -16841,7 +16979,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a11-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Proteção tem cobertura e limite” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -17103,7 +17243,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a12-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Bolsa, índices e diferentes fundos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -17317,7 +17459,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a12-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Bolsa, índices e diferentes fundos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -17623,7 +17767,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a12-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Bolsa, índices e diferentes fundos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -17837,7 +17983,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a12-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Bolsa, índices e diferentes fundos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -18143,7 +18291,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a12-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Emprestar e ser sócio são papéis diferentes” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -18355,7 +18505,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a12-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Emprestar e ser sócio são papéis diferentes” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -18661,7 +18813,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a02-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Entradas, saídas e saldo” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -18975,7 +19129,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a02-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Entradas, saídas e saldo” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -19381,7 +19537,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a05-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Quando os juros entram na base” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -19641,7 +19799,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a05-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Quando os juros entram na base” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."

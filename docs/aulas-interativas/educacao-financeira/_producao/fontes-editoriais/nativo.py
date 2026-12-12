@@ -10,6 +10,15 @@ AGES={'faisca':(5,6,0,1),'explorador':(7,8,2,3),'construtor':(9,10,4,5),'invento
 def read(path):return json.loads(path.read_text(encoding='utf-8'))
 def save(path,value):path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(value,ensure_ascii=False,indent=2),encoding='utf-8')
 
+def prerequisite_text(key):
+    if not key:return []
+    for folder in TARGETS.values():
+        course=read(folder/'roteiros/curso.json')
+        for lesson in course['lessons']:
+            for part in lesson['parts']:
+                if part['key']==key:return ['Assista à parte de vídeo “'+part['title']+'” do curso de educação financeira.']
+    raise ValueError('Parte de vídeo não encontrada: '+key)
+
 def figure(topic,prompt,case=None,family=''):
     """Somente dados do enunciado: nenhuma quantidade derivada nem resposta marcada."""
     elements=[]
@@ -153,7 +162,7 @@ def entry(key,title,objective,band,tier,steps,prerequisite='',assessment=False,s
     content=dict(title=title,description=objective,objectives=[dict(key='objetivo',observableResult=objective,criterionKeys=[c['key'] for c in criteria])],criteria=criteria,skillsPracticed=['planejar','testar'],curricularReferences=[],startingInstructions=('Veja a situação. Você pode ouvir e mostrar sua escolha.' if band=='faisca' else 'Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.'),playtestProcedure=[],homeGuide=None,professionalGuide=None,homeGuidance=supports,professionalGuidance=['Observe a relação que foi compreendida e os apoios utilizados. Uma explicação aberta requer revisão; não recebe nota automática.','BNCC não foi atribuída por analogia de tema. A classificação é editorial e não valida aprendizagem com estudantes.'],record=dict(levels={'from':age[2],'to':age[3]},suggestedAges={'from':age[0],'to':age[1]} if actual_band!='realizador' else None,ageBand=actual_band,primaryArea='ma-tempo-dinheiro',secondaryAreas=[],learningArea='matematica',pedagogicalClassifications=[dict(ageBand=actual_band,topic='Educação financeira',difficulty=dict(from_=TIERS.get(tier,'advanced')),status='reviewed')]),learning=dict(sourceNamespace=NS,sourceKey=key,sourceKind='assessment-bank' if assessment else source_kind,skillKeys=[objective[:200]],prerequisiteKeys=[prerequisite] if prerequisite else [],trackKeys=['educacao-financeira-'+band],stage='assessment' if assessment else 'practice'),variants=[])
     content['record']['pedagogicalClassifications']=[dict(ageBand=actual_band,topic='Educação financeira',difficulty={'from':TIERS.get(tier,'advanced'),'to':TIERS.get(tier,'advanced')},status='reviewed',rationale='Revisão editorial por faixa: '+objective,objective=objective,prerequisites=['Explicação da parte de vídeo indicada na fonte.'],supports=supports,rubricVersion=1)]
     for audience in ['home','professional']:
-        content['variants'].append(dict(key='familia' if audience=='home' else 'educador',title='Praticar' if audience=='home' else 'Praticar com mediação',modality='interactive',interactionPolicy=dict(mode='assessment' if assessment else 'practice'),audience=audience,devices=['desktop','tablet','phone'],format='solve',authorialContribution='Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.',requiredChanges=[],baseline=None,solution=None,estimatedMinutes=min(240,max(5,len(steps)*4)),prerequisites=[prerequisite] if prerequisite else [],supports=supports,alternatives=['Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio.'],steps=copy.deepcopy(native_steps)))
+        content['variants'].append(dict(key='familia' if audience=='home' else 'educador',title='Praticar' if audience=='home' else 'Praticar com mediação',modality='interactive',interactionPolicy=dict(mode='assessment' if assessment else 'practice'),audience=audience,devices=['desktop','tablet','phone'],format='solve',authorialContribution='Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.',requiredChanges=[],baseline=None,solution=None,estimatedMinutes=min(240,max(5,len(steps)*4)),prerequisites=prerequisite_text(prerequisite),supports=supports,alternatives=['Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio.'],steps=copy.deepcopy(native_steps)))
     return dict(sourceNamespace=NS,key=key,contentVersion=2,content=content)
 
 def library(folder,slug,title,entries):
@@ -174,7 +183,7 @@ def courses(catalog):
             for pi,p in enumerate(l['parts'],1):
                 video='video-'+str(pi);bridge='ponte-'+str(pi)
                 blocks.extend([dict(key=video,plannedVideo='Título: '+p['title']+'\n\n'+p['objective']+'\n\nVídeo ainda não gravado. Fala integral: '+p['key']),dict(key=bridge,content=dict(kind='dialogue',pose='speaking',text='Você pode rever a explicação. A prática continua nas atividades deste percurso.'))])
-                video_parts.append(dict(lessonSlug=slug+'-aula-'+str(li),videoKey=video,partKey=p['key'],title=p['title'],topic=p['topic'],poster=f'capas-das-aulas/aula-{li:02d}-parte-{pi:02d}.png'))
+                video_parts.append(dict(lessonSlug=slug+'-aula-'+str(li),videoKey=video,partKey=p['key'],title=p['title'],topic=p['topic'],plannedPoster=f'capas-das-aulas/aula-{li:02d}-parte-{pi:02d}.png'))
                 sections.append(dict(key='parte-'+str(pi),title=p['title'],objective=p['objective'],intent='explanation',blockKeys=[video,bridge],workspaceKey=None,externalTool=None,pendingMedia=[],completion=dict(version=1,blockIds=[video])))
             if li==1:
                 blocks.append(dict(key='consulta',content=dict(kind='materials',title='Apostila do curso',items=[],bookPreview=True)))
@@ -192,7 +201,7 @@ def courses(catalog):
         catalog['courses'].append(dict(profile=band,slug=slug,title=c['name'],folder=(folder/'nativo').relative_to(REPO).as_posix(),audience='adult' if band=='realizador-educadores' else 'kids',learner='parents' if band=='realizador-responsaveis' else 'child',ageBand=band if band in AGES else None,lessons=native,videoParts=video_parts,videoState='planned-not-recorded'))
 
 def generate():
-    catalog=dict(schemaVersion=1,namespace=NS,state='native-files-not-imported',courses=[],libraries=[],tracks=[])
+    catalog=dict(schemaVersion=1,namespace=NS,state='portable-source-registration-separate',courses=[],libraries=[],tracks=[])
     labs_path=COMMON/'_producao/laboratorios-nativos.json';labs=read(labs_path) if labs_path.exists() else {}
     experiments=read(COMMON/'experiencias/atividades-experimentais.json')
     for band,folder in TARGETS.items():
