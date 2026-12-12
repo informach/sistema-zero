@@ -96,7 +96,7 @@ function fixture(kind: 'owned_learner_profile' | 'adult_account' = 'owned_learne
             hasMaster: false,
             hasMasterKids: false,
             fullPlan: false,
-            familyTier: null,
+            familyTier: 'nenhum',
           },
           nextChangeAt: null,
           coverage: {},
