@@ -3,6 +3,7 @@ import { ResolvedOwnRegularSessionSchema } from '../account-session'
 import { AuthorityWindowSchema, InstantSchema, VersionSchema } from '../contracts'
 import { FamilyDependencyFactSchema } from '../family-continuity/dependency-facts'
 import { IdentityUuidSchema } from '../identity'
+import { CertificateIdentityFactSchema } from './certificate-identity-fact'
 import { LearnerStorageIdentitySchema } from './storage-identity'
 
 export const OWNED_LEARNING_PROFILE_PATH = '/auth/internal/owned-learning-profile'
@@ -13,6 +14,7 @@ export const OwnedLearningProfileRequestSchema = z
   .strictObject({
     purpose: z.literal('own_learning_profile'),
     includeFamilyMembership: z.literal(true).optional(),
+    includeCertificateIdentity: z.literal(true).optional(),
     actor: z
       .strictObject({
         userId: IdentityUuidSchema,
@@ -34,6 +36,7 @@ export const ResolvedOwnedLearningProfileSchema = z
     ownershipVersion: VersionSchema,
     profileAgeVersion: VersionSchema,
     familyDependency: FamilyDependencyFactSchema,
+    certificateIdentity: CertificateIdentityFactSchema.optional(),
     adultSince: InstantSchema,
     authCreatedAtUTC6: z.iso.datetime({ precision: 6 }),
     checkedAt: InstantSchema,
@@ -45,6 +48,8 @@ export const ResolvedOwnedLearningProfileSchema = z
       !AuthorityWindowSchema.safeParse({ checkedAt: scope.checkedAt, validUntil: scope.validUntil })
         .success ||
       scope.request.actor.userId !== scope.session.accountId ||
+      (scope.request.includeCertificateIdentity === true) !==
+        (scope.certificateIdentity !== undefined) ||
       scope.request.includeFamilyMembership !== scope.session.request.includeFamilyMembership ||
       scope.request.actor.sessionId !== scope.session.request.actor.sessionId ||
       scope.identity.profileId !== scope.request.actor.profileId ||

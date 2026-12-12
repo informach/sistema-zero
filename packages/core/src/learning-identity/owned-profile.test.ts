@@ -43,6 +43,26 @@ const fixture = () => ({
   validUntil: '2026-12-12T12:00:01.000Z',
 })
 describe('own regular authority over the original learner profile', () => {
+  test('certificate identity is a private opt-in fact and does not change the physical author', () => {
+    const value = fixture(),
+      request = { ...value.request, includeCertificateIdentity: true },
+      certificateIdentity = { fullName: 'Nome confirmado do titular original', confirmed: true }
+    const parsed = OwnedLearningProfileScopeSchema.safeParse({
+      ...value,
+      request,
+      certificateIdentity,
+    })
+    expect(parsed.success).toBe(true)
+    if (!parsed.success || parsed.data.state !== 'resolved')
+      throw Error('Owned certificate proof missing')
+    expect(parsed.data.identity).toEqual(value.identity)
+    for (const changed of [
+      { ...value, request },
+      { ...value, certificateIdentity },
+      { ...value, request, certificateIdentity: { ...certificateIdentity, fullName: '' } },
+    ])
+      expect(OwnedLearningProfileScopeSchema.safeParse(changed).success).toBe(false)
+  })
   test('retains the physical profile and historical creator independently from the owner', () => {
     const proof = OwnedLearningProfileScopeSchema.parse(fixture())
     expect(proof.state).toBe('resolved')

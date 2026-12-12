@@ -1,5 +1,14 @@
 # CLAUDE.md — @sistemazero/members
 
+## Certificados no histórico próprio (revisão Família, 12/12/2026)
+
+Nova emissão sobre P usa `LearnerCertificateNameService` também na sessão regular própria.
+`readOwned` pede o nome privado ao Auth e correlaciona D/SID/P/A, nascimento técnico e versões
+de titularidade, usuário e idade à captura original. Só estreita a janela; não inventa Study.
+O nome de D não substitui o nome confirmado de P. Consulta, exportação e replay conservam
+o registro imutável e não reabrem compra, nome ou conclusão. O transporte privado compartilhado
+recusa redirects e respostas sem o opt-in, divergentes ou tardias.
+
 ## Leitor nativo das licenças da comunidade (revisão Família, 12/12/2026)
 
 `HubAccessCheckService` pede a composição familiar atual do Auth para sessões adultas/próprias.

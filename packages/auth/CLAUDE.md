@@ -1,5 +1,13 @@
 # CLAUDE.md — @sistemazero/auth
 
+## Nome privado do certificado do titular (revisão Família, 12/12/2026)
+
+`owned-learning-profile` só inclui `certificateIdentity` quando o pedido privado declara
+`includeCertificateIdentity: true`. A mesma leitura RR de titularidade/sessão fornece o nome
+confirmado do perfil P, sem outra consulta e sem identidade infantil fabricada. A resposta
+comum não expõe esse nome; conta sem titularidade recebe recusa sem o campo. A confirmação
+continua usando `identityConfirmedAt` e apelido cadastrado, como na fonte de certificados Kids.
+
 ## Leitura de trabalho escolar em lote (revisão Família, 12/12/2026)
 
 A busca de candidatos de junção pede de uma vez o trabalho dos perfis arquivados elegíveis:

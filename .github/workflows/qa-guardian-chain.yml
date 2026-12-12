@@ -218,6 +218,9 @@ jobs:
           packages/members/tests/unit/owned-profile-course-license.test.ts
           packages/members/tests/unit/lesson-creation-access.test.ts
           packages/members/tests/unit/learning-course-authorization.test.ts
+          packages/members/tests/unit/learner-certificate.test.ts
+          packages/members/tests/unit/learner-certificate-name.test.ts
+          packages/members/tests/unit/learner-certificate-identity-http.test.ts
           packages/members/tests/unit/learning-delivery-actor.test.ts
           packages/members/tests/unit/studio-unlocks.test.ts
           packages/members/tests/integration/studio-unlocks-route.test.ts
@@ -283,6 +286,8 @@ jobs:
           tests/db/free-tool-access.test.ts tests/db/native-free-creations-application.test.ts
           tests/db/family-adult-license.test.ts
           tests/db/current-owned-lesson.test.ts
+          tests/db/learning-certificate-namespace.test.ts
+          tests/db/learning-certificate-issuance.test.ts
       - name: Seleção do titular, provas privadas e arquivos na BFF
         working-directory: packages/member-shell
         run: >-

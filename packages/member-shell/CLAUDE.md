@@ -1,5 +1,12 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Certificados do sujeito selecionado (revisão Família, 12/12/2026)
+
+Lista, exportação, estado e emissão de certificados declaram `learningScope: current_subject`.
+O gateway conserva P com a sessão regular D; a emissão exige o SID original do documento.
+Não promover silenciosamente o pedido para os certificados da conta D. As provas, o replay
+e o cache privado do PDF continuam vinculados à mesma identidade e janela do Members.
+
 ## Descrições de curso independentes do estudo (revisão Família, 12/12/2026)
 
 `listPublishedCatalogMetadataReadonly` é cacheada por render e usa `learningScope: account`:

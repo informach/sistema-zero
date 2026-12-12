@@ -1681,7 +1681,7 @@ export function membersRoutes(deps: MembersRoutesDeps) {
         { params: CertificateParams },
       )
       // Emite o certificado (idempotente por aluno+curso). O nome do aluno vem dos
-      // Auth atual do perfil Kids ou dos headers confiáveis da conta adulta, nunca do corpo. Devolve o
+      // Auth atual do perfil (Study ou titularidade regular) ou dos headers da conta adulta, nunca do corpo. Devolve o
       // registro + a config do bloco (o BFF monta o PDF). 409 se não elegível.
       .post(
         '/lessons/:lessonId/blocks/:blockId/certificate',

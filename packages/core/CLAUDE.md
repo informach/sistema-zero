@@ -1,5 +1,12 @@
 # CLAUDE.md — @sistemazero/core
 
+## Identidade privada de certificado (revisão Família, 12/12/2026)
+
+`CertificateIdentityFactSchema` é compartilhado pelos contratos Study e titularidade regular.
+O pedido próprio precisa optar por `includeCertificateIdentity`; a resposta resolvida exige
+o fato se, e somente se, foi pedido. É o nome confirmado do sujeito físico, não apelido público,
+licença ou nome da conta pagadora. O formato padrão da autoridade própria permanece mínimo.
+
 ## Acesso da comunidade pelo perfil próprio (revisão Família, 12/12/2026)
 
 `hub-access` distingue a sessão `owned_learner_profile` da identidade física `learner_profile`.

@@ -222,6 +222,50 @@ describe.skipIf(!url)(
       return { parent, owner, profile, repository, command, invitation, claim, otpId, birthDate }
     }
 
+    test('nome privado do certificado exige titularidade regular e pedido explícito sem trocar a autoria original', async () => {
+      const s = await setup(),
+        db = fixture.connection.db,
+        reader = new DrizzleOwnedLearningProfileRepository(db, () => new Date()),
+        request = OwnedLearningProfileRequestSchema.parse({
+          purpose: 'own_learning_profile',
+          actor: { userId: s.owner.userId, sessionId: s.owner.sessionId, profileId: s.profile.id },
+        })
+      expect(await s.repository.claim(s.owner, s.claim)).toMatchObject({ kind: 'claimed' })
+      await db
+        .update(profiles)
+        .set({
+          name: 'Nome confirmado do perfil original',
+          publicNickname: 'Apelido público',
+          identityConfirmedAt: new Date(),
+        })
+        .where(eq(profiles.id, s.profile.id))
+      const ordinary = await reader.read(request)
+      expect(ordinary.state).toBe('resolved')
+      expect(ordinary).not.toHaveProperty('certificateIdentity')
+      const proof = await reader.read({ ...request, includeCertificateIdentity: true })
+      expect(proof).toMatchObject({
+        state: 'resolved',
+        identity: { profileId: s.profile.id, creatorAccountSnapshotId: s.profile.creator.id },
+        session: { accountId: s.owner.userId },
+        certificateIdentity: { fullName: 'Nome confirmado do perfil original', confirmed: true },
+      })
+      const denied = await reader.read({
+        ...request,
+        includeCertificateIdentity: true,
+        actor: { ...request.actor, userId: s.parent.userId, sessionId: s.parent.sessionId },
+      })
+      expect(denied.state).toBe('denied')
+      expect(denied).not.toHaveProperty('certificateIdentity')
+      await db
+        .update(profiles)
+        .set({ identityConfirmedAt: null })
+        .where(eq(profiles.id, s.profile.id))
+      expect(await reader.read({ ...request, includeCertificateIdentity: true })).toMatchObject({
+        state: 'resolved',
+        certificateIdentity: { fullName: 'Nome confirmado do perfil original', confirmed: false },
+      })
+    })
+
     test('a sessão regular do titular resolve o perfil original após os25 sem guarda infantil ou troca de autoria', async () => {
       const s = await setup(),
         db = fixture.connection.db

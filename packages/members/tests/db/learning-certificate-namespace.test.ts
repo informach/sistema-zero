@@ -1,10 +1,13 @@
+/** Real certificate rows and namespace guards; Auth ownership facts are explicitly synthetic. */
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
+import { currentLearningStorageContext } from '@sistemazero/core/learning-identity/current-actor'
 import { eq, inArray, sql } from 'drizzle-orm'
 import { LearningSubjectClassificationRequiredError } from '../../src/domain/learning/learning-subject.errors'
 import { DrizzleLearningCertificateRepository } from '../../src/infrastructure/persistence/drizzle/learning-certificate.repository'
 import { certificatesIssued, courses } from '../../src/infrastructure/persistence/drizzle/schema'
+import { freeToolActorFixture } from '../fakes/free-tool-actor-fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
 describe.skipIf(!accessRightsDatabaseUrl)('P1-02: certificado conserva namespace', () => {
@@ -36,6 +39,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-02: certificado conserva namespace
           authorizationVersion: 1,
         },
         authorizationVersion: 1,
+        authCreatedAtUTC6: '2020-01-01T00:00:00.123456Z',
         checkedAt: at.toISOString(),
         validUntil: new Date(at.getTime() + 2000).toISOString(),
       },
@@ -77,6 +81,31 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-02: certificado conserva namespace
     expect((await repo.issue(child, command())).id).toBe(childRecord.id)
     expect(await database.connection.db.select().from(certificatesIssued)).toHaveLength(2)
   })
+  test('titular regular lê a mesma conquista de P e não mistura o certificado adulto com UUID igual', async () => {
+    const current = freeToolActorFixture({
+        clock,
+        kind: 'owned_learner_profile',
+        subjectId: sharedId,
+        creator,
+        authorizer: sharedId,
+      }),
+      own = currentLearningStorageContext(current),
+      repo = new DrizzleLearningCertificateRepository(database.connection.db, clock),
+      original = await repo.find(child, courseId),
+      account = await repo.find(adult, courseId)
+    if (!original || !account) throw Error('Conquistas de teste ausentes.')
+    expect(own.kind).toBe('owned_learner_profile')
+    expect((await repo.find(own, courseId))?.id).toBe(original.id)
+    expect((await repo.byId(own, original.id))?.studentName).toBe(original.studentName)
+    expect(await repo.byId(own, account.id)).toBeNull()
+    expect((await repo.list(own)).certificates.map((item) => item.id)).toEqual([original.id])
+    expect((await repo.issue(own, { ...command(), studentName: 'Outro nome atual' })).id).toBe(
+      original.id,
+    )
+    expect((await repo.find(own, courseId))?.studentName).toBe(original.studentName)
+    expect(await database.connection.db.select().from(certificatesIssued)).toHaveLength(2)
+  })
+
   test('certificado anterior sem classificação continua retido para revisão, sem atribuição por UUID', async () => {
     const unknownCourse = randomUUID(),
       repo = new DrizzleLearningCertificateRepository(database.connection.db, clock)

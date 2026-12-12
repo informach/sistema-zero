@@ -2096,11 +2096,14 @@ export function createMembersClient(
       id: string
     }): Promise<GatewayResponse<OwnCertificateListView>> {
       return gw.gatewayFetch('/members/certificates', {
+        learningScope: 'current_subject',
         query: after ? { afterIssuedAt: after.issuedAt, afterId: after.id } : undefined,
       })
     },
     exportOwnCertificate(id: string): Promise<GatewayResponse<CertificateExportView>> {
-      return gw.gatewayFetch(`/members/certificates/${enc(id)}/export`)
+      return gw.gatewayFetch(`/members/certificates/${enc(id)}/export`, {
+        learningScope: 'current_subject',
+      })
     },
     /** Estado do bloco certificado (elegível p/ emitir? já emitido?). */
     getCertificateState(
@@ -2109,7 +2112,7 @@ export function createMembersClient(
     ): Promise<GatewayResponse<CertificateStateView>> {
       return gw.gatewayFetch(
         `/members/lessons/${enc(lessonId)}/blocks/${enc(blockId)}/certificate`,
-        { method: 'GET' },
+        { method: 'GET', learningScope: 'current_subject' },
       )
     },
 
@@ -2123,7 +2126,7 @@ export function createMembersClient(
     ): Promise<GatewayResponse<CertificateIssueView>> {
       return gw.gatewayFetch(
         `/members/lessons/${enc(lessonId)}/blocks/${enc(blockId)}/certificate`,
-        { method: 'POST' },
+        { method: 'POST', learningScope: 'current_subject' },
       )
     },
 

@@ -177,7 +177,7 @@ export class LearnerCertificateService {
       throw new ForbiddenError()
     let context = scope.context,
       studentName = adultStudentName
-    if (context.kind === 'learner_profile') {
+    if (context.kind !== 'adult_account') {
       const name = await this.deps.names.resolve(context)
       context = name.context
       studentName = name.fullName

@@ -1,13 +1,16 @@
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
+import { currentLearningStorageContext } from '@sistemazero/core/learning-identity/current-actor'
 import { LearnerCertificateService } from '../../src/application/learning/learner-certificate.service'
+import { LearnerCertificateNameService } from '../../src/application/learning/learner-certificate-name.service'
 import type { LearningCourseRequest } from '../../src/application/learning/learning-course-authorization'
 import { LearningOwnIdentityService } from '../../src/application/learning/learning-own-identity.service'
-import type { LessonWithContent } from '../../src/domain/course/course'
+import type { Course, LessonWithContent } from '../../src/domain/course/course'
 import { CertificateRevokedError } from '../../src/domain/course/course.errors'
 import { LearningIdentityUnavailableError } from '../../src/domain/learning/learning-identity.errors'
 import type { LearningCertificate } from '../../src/domain/ports/learning-certificate-repository.port'
+import { freeToolActorFixture } from '../fakes/free-tool-actor-fixture'
 
 function fixture() {
   const base = Date.parse('2027-01-10T15:00:00Z'),
@@ -129,6 +132,130 @@ function fixture() {
     },
   }
 }
+
+function ownedRequest(f: ReturnType<typeof fixture>) {
+  const sessionId = f.request.actor.regularSessionId
+  if (!sessionId) throw Error('SID regular de teste ausente.')
+  const current = freeToolActorFixture({
+      clock: f.deps.clock,
+      kind: 'owned_learner_profile',
+      authorizer: f.request.actor.accountId,
+      sessionId,
+    }),
+    context = currentLearningStorageContext(current)
+  if (context.kind !== 'owned_learner_profile') throw Error('Perfil próprio de teste ausente.')
+  const request: LearningCourseRequest = {
+    ...f.request,
+    actor: { ...f.request.actor, userId: context.scope.identity.profileId },
+    storage: { resolve: async () => context },
+  }
+  return { current, context, request }
+}
+
+test('nova emissão própria entrega o nome confirmado de P à persistência, preservando A/D e a janela', async () => {
+  const f = fixture(),
+    owned = ownedRequest(f),
+    clock = f.deps.clock,
+    at = clock().getTime(),
+    scopeWindow = owned.context.executionWindow
+  if (!scopeWindow) throw Error('Janela própria ausente.')
+  const course: Course = {
+    id: f.certificate.courseId,
+    version: 1,
+    slug: 'curso',
+    title: 'Curso',
+    subtitle: null,
+    description: null,
+    coverImageUrl: null,
+    status: 'published',
+    audience: 'adult',
+    level: 'iniciante',
+    track: '2d',
+    sequentialLock: true,
+    videoBeforeActivity: false,
+    workloadHours: 1,
+    modality: 'recorded',
+    learner: 'child',
+    origin: 'app_specific',
+    destination: 'familia',
+    metadata: null,
+    createdAt: clock(),
+    updatedAt: clock(),
+  }
+  let namesRead = 0,
+    issued = 0
+  f.deps.certificates.find = async () => null
+  f.deps.authorization.course = async () => ({
+    mode: 'study',
+    context: owned.context,
+    commerceAccessSource: null,
+    liveLessonIds: null,
+    course,
+    access: { accessType: 'family-license', expiresAt: null },
+    period: null,
+    window: scopeWindow,
+    readReceipt: null,
+    assertCurrent: owned.current.assertCurrent,
+  })
+  f.deps.names = new LearnerCertificateNameService(
+    {
+      read: async () => {
+        throw Error('Não usar Study para o titular regular.')
+      },
+      readOwned: async (request) => {
+        namesRead++
+        return {
+          ...owned.context.scope,
+          request,
+          session: {
+            ...owned.context.scope.session,
+            validUntil: new Date(at + 1000).toISOString(),
+          },
+          validUntil: new Date(at + 1000).toISOString(),
+          certificateIdentity: { fullName: 'Nome confirmado de P', confirmed: true },
+        }
+      },
+    },
+    clock,
+  )
+  f.deps.issuance.issue = async (context, command) => {
+    issued++
+    expect(context.kind === 'owned_learner_profile' && context.scope.identity).toEqual(
+      owned.context.scope.identity,
+    )
+    expect(context.executionWindow?.validUntil).toBe(new Date(at + 1000).toISOString())
+    expect(command.studentName).toBe('Nome confirmado de P')
+    return {
+      certificate: { ...f.certificate, studentName: command.studentName },
+      config: { kind: 'certificate' },
+    }
+  }
+  const result = await f.service().issue(owned.request, f.lessonId, f.blockId, 'Nome da conta D')
+  expect(result.certificate.studentName).toBe('Nome confirmado de P')
+  expect(result.readReceipt.authority).toMatchObject({
+    subject: { kind: 'learner_profile', profileId: owned.context.scope.identity.profileId },
+    actor: { userId: f.request.actor.accountId },
+    sessionKind: 'regular_profile',
+  })
+  expect(namesRead).toBe(1)
+  expect(issued).toBe(1)
+})
+
+test('o titular lê e repete o certificado histórico de P sem substituir nome ou exigir compra atual', async () => {
+  const f = fixture(),
+    owned = ownedRequest(f)
+  expect((await f.service().list(owned.request)).certificates[0]?.studentName).toBe(
+    'Nome congelado',
+  )
+  expect(
+    (await f.service().exported(owned.request, f.certificate.id)).certificate.studentName,
+  ).toBe('Nome congelado')
+  expect(
+    (await f.service().issue(owned.request, f.lessonId, f.blockId, 'Nome da conta D')).certificate
+      .studentName,
+  ).toBe('Nome congelado')
+  expect(f.counts()).toEqual({ financialCalls: 0, effectCalls: 0, nameCalls: 0 })
+})
 test('certificado emitido conserva leitura, export e replay após fim do plano sem reabrir licença, nome, conclusão ou prêmio', async () => {
   const f = fixture(),
     service = f.service()

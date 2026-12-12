@@ -109,6 +109,14 @@ export class DrizzleOwnedLearningProfileRepository implements OwnedLearningProfi
           ownershipVersion: row.owner.version,
           profileAgeVersion: row.profile.ageVersion,
           familyDependency: familyDependencyFact(row.profile.id, row.profile, window.now),
+          ...(request.includeCertificateIdentity
+            ? {
+                certificateIdentity: {
+                  fullName: row.profile.name,
+                  confirmed: Boolean(row.profile.identityConfirmedAt && row.profile.publicNickname),
+                },
+              }
+            : {}),
           adultSince: milestones.autonomyAt,
           authCreatedAtUTC6: provenance.authCreatedAtUTC6,
           checkedAt,

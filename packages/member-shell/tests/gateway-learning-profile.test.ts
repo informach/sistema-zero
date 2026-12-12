@@ -6,6 +6,7 @@ import type { SessionUser } from '../src/lib/types'
 mock.module('server-only', () => ({}))
 const { createGatewayModule } = await import('../src/server/gateway')
 const { createSessionModule } = await import('../src/server/session')
+const { createMembersClient } = await import('../src/server/clients')
 const realFetch = globalThis.fetch
 afterEach(() => {
   globalThis.fetch = realFetch
@@ -49,6 +50,28 @@ function fixture() {
   })
   return { profileId, user, incoming, calls, session, gateway }
 }
+
+test('certificados seguem o sujeito selecionado e a emissão exige o SID original do documento', async () => {
+  const f = fixture(),
+    members = createMembersClient(f.gateway, { audience: 'adult' }),
+    certificateId = randomUUID(),
+    lessonId = randomUUID(),
+    blockId = randomUUID()
+  for (const read of [
+    () => members.listOwnCertificates(),
+    () => members.exportOwnCertificate(certificateId),
+    () => members.getCertificateState(lessonId, blockId),
+  ])
+    expect((await read()).status).toBe(200)
+  expect(f.calls).toHaveLength(3)
+  for (const headers of f.calls) expect(headers.get('x-learning-profile-id')).toBe(f.profileId)
+  expect((await members.issueCertificate(lessonId, blockId)).status).toBe(409)
+  expect(f.calls).toHaveLength(3)
+  f.incoming.set('x-sz-session', f.user.regularSessionId ?? '')
+  expect((await members.issueCertificate(lessonId, blockId)).status).toBe(200)
+  expect(f.calls).toHaveLength(4)
+  expect(f.calls[3]?.get('x-learning-profile-id')).toBe(f.profileId)
+})
 
 test('selected learning intent cannot silently reach an account-only upstream method', async () => {
   const f = fixture()

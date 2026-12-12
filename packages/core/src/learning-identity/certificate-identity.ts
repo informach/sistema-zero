@@ -1,6 +1,10 @@
 import { z } from 'zod'
 import { InstantSchema, VersionSchema } from '../contracts'
 import { LearnerProfileActorSchema } from '../family-identity'
+import { CertificateIdentityFactSchema } from './certificate-identity-fact'
+
+export type { CertificateIdentityFact } from './certificate-identity-fact'
+
 import { LearnerStorageIdentitySchema } from './index'
 
 /** Nome privado confirmado para emissão própria; não é licença nem identificação pública. */
@@ -19,9 +23,7 @@ export const ResolvedLearnerCertificateIdentitySchema = z
     request: LearnerCertificateIdentityRequestSchema,
     identity: LearnerStorageIdentitySchema,
     authorizationVersion: VersionSchema,
-    certificateIdentity: z
-      .strictObject({ fullName: z.string().min(1).max(200), confirmed: z.boolean() })
-      .readonly(),
+    certificateIdentity: CertificateIdentityFactSchema,
     checkedAt: InstantSchema,
     validUntil: InstantSchema,
   })
