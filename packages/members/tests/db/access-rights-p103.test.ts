@@ -17,6 +17,7 @@ import { AccessShadowService } from '../../src/application/access-rights/access-
 import { GuardianCoverageService } from '../../src/application/access-rights/guardian-coverage.service'
 import { WorkAccessResolver } from '../../src/application/access-rights/work-access.resolver'
 import { WorkContinuityService } from '../../src/application/access-rights/work-continuity.service'
+import { licenseCoverage } from '../../src/domain/access-rights/access-decision'
 import {
   type AccessSourceCommand,
   AccessSourceCommandSchema,
@@ -139,6 +140,19 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-03 no PostgreSQL real: cenários e
   let continuity: WorkContinuityService
   let works: WorkAccessResolver
   let ops: AccessOperationsService
+
+  async function expectContinuityBoundary(
+    profileId: string,
+    work: Awaited<ReturnType<typeof creation>>,
+    action: 'edit' | 'export',
+    end: number,
+  ) {
+    const selection = { profileId, resource: work, action }
+    const evidence = await rights.evidence(selection)
+    // A borda civil é exata; ler SQL e gravar a auditoria consome tempo físico real.
+    expect(licenseCoverage(selection, evidence, new Date(end - 1)).state).toBe('covered')
+    expect(licenseCoverage(selection, evidence, new Date(end)).state).toBe('expired')
+  }
 
   beforeAll(async () => {
     database = await openAccessRightsDatabase()
@@ -268,10 +282,12 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-03 no PostgreSQL real: cenários e
     expect(receipt?.coveredUntil.toISOString()).toBe(T1.toISOString())
     const editEnd = T1.getTime() + 30 * DAY
     const readEnd = T1.getTime() + 90 * DAY
+    await expectContinuityBoundary(profileId, work, 'edit', editEnd)
+    await expectContinuityBoundary(profileId, work, 'export', readEnd)
     for (const [instant, action, status] of [
-      [editEnd - 1, 'edit', 'allowed'],
+      [editEnd - 60_000, 'edit', 'allowed'],
       [editEnd, 'edit', 'denied'],
-      [readEnd - 1, 'export', 'allowed'],
+      [readEnd - 60_000, 'export', 'allowed'],
       [readEnd, 'export', 'denied'],
       [readEnd - 1, 'start', 'denied'],
     ] as const) {
@@ -385,7 +401,8 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-03 no PostgreSQL real: cenários e
     const state = await operations.profileState(profileId)
     expect(state.works[0]?.continuity[0]).toMatchObject({ cause: 'commercial_end' })
     expect(state.works[0]?.continuity[0]?.coveredUntil).toBe(R.toISOString())
-    at(new Date(R.getTime() + 30 * DAY - 1))
+    await expectContinuityBoundary(profileId, work, 'edit', R.getTime() + 30 * DAY)
+    at(new Date(R.getTime() + 30 * DAY - 60_000))
     expect((await works.decide(learner(profileId), profileId, work, 'edit')).status).toBe('allowed')
     at(new Date(R.getTime() + 30 * DAY))
     expect((await works.decide(learner(profileId), profileId, work, 'edit')).status).toBe('denied')
@@ -553,7 +570,8 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-03 no PostgreSQL real: cenários e
     expect(await continuity.runCycle()).toBe(1)
     const state = await operations.profileState(profileId)
     expect(state.works[0]?.continuity[0]?.coveredUntil).toBe(released.toISOString())
-    at(new Date(released.getTime() + 30 * DAY - 1))
+    await expectContinuityBoundary(profileId, work, 'edit', released.getTime() + 30 * DAY)
+    at(new Date(released.getTime() + 30 * DAY - 60_000))
     expect((await works.decide(learner(profileId), profileId, work, 'edit')).status).toBe('allowed')
     // Realocada e liberada de novo: o novo trecho tem o próprio recibo (não fica bloqueado).
     const again = new Date(T0.getTime() + 10 * DAY)

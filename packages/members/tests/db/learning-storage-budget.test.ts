@@ -7,7 +7,10 @@ import {
   withLearningStorageRead,
   withLearningStorageWrite,
 } from '../../src/infrastructure/persistence/drizzle/learning-storage-context'
-import { learningCreations } from '../../src/infrastructure/persistence/drizzle/schema'
+import {
+  learningCreations,
+  learningPreferences,
+} from '../../src/infrastructure/persistence/drizzle/schema'
 import { insertCreationSubjectGenerationFixture } from '../support/creation-subject-generation-fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
@@ -38,6 +41,80 @@ describe.skipIf(!accessRightsDatabaseUrl)(
     }, 60000)
     afterAll(async () => {
       await database?.close()
+    })
+    test('leitura não entrega o retrato após espera física com relógio civil parado', async () => {
+      await expect(
+        withLearningStorageRead(
+          db(),
+          adult(randomUUID()),
+          () => new Date(base),
+          async (tx, _identity, budget) => {
+            await budget()
+            await tx.execute(sql`select 1`)
+            await Bun.sleep(2_100)
+            return 'retrato fora do prazo'
+          },
+        ),
+      ).rejects.toBeInstanceOf(LearningIdentityUnavailableError)
+    })
+    test('gravação atrasada não cria preferência com relógio civil parado', async () => {
+      const accountId = randomUUID(),
+        context = adult(accountId)
+      await expect(
+        withLearningStorageWrite(
+          db(),
+          context,
+          () => new Date(base),
+          async (tx, identity, at, budget) => {
+            await Bun.sleep(2_100)
+            await budget()
+            if (identity.kind !== 'adult_account') throw new Error('Fixture adulta ausente.')
+            await tx.insert(learningPreferences).values({
+              subjectKind: 'adult_account',
+              subjectId: identity.accountId,
+              palette: 'pink',
+              updatedAt: at,
+            })
+          },
+        ),
+      ).rejects.toBeInstanceOf(LearningIdentityUnavailableError)
+      expect(
+        await db()
+          .select()
+          .from(learningPreferences)
+          .where(eq(learningPreferences.subjectId, accountId)),
+      ).toHaveLength(0)
+    })
+    test('o commit real também consome o prazo do retrato entregue', async () => {
+      const options = database.connection.sql.options,
+        previous = options.debug
+      let civilAt = new Date(base),
+        sawCommit = false
+      // Instrumentação oficial do driver: muda só o relógio da prova ao enviar o COMMIT real.
+      options.debug = (_connection, query) => {
+        if (query.trim().toLowerCase() === 'commit') {
+          sawCommit = true
+          civilAt = new Date(base + 2000)
+        }
+      }
+      try {
+        const error = await withLearningStorageRead(
+          db(),
+          adult(randomUUID()),
+          () => civilAt,
+          async (tx) => {
+            await tx.execute(sql`select 1`)
+            return 'retrato antes do commit'
+          },
+        ).then(
+          () => null,
+          (cause: unknown) => cause,
+        )
+        expect(sawCommit).toBe(true)
+        expect(error).toBeInstanceOf(LearningIdentityUnavailableError)
+      } finally {
+        options.debug = previous
+      }
     })
     test('leitura cancela lifecycle bloqueado no PostgreSQL antes de liberar a tabela', async () => {
       const profileId = randomUUID(),

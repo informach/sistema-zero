@@ -28,6 +28,7 @@ export const productionCiJobs = Object.freeze([
   'desktop-windows',
   'studio-storage-macos',
   'community-kids-e2e',
+  'community-kids-scenes',
   'studio-e2e-chromium-1',
   'studio-e2e-chromium-2',
   'studio-e2e-chromium-3',

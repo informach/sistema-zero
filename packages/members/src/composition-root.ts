@@ -1175,7 +1175,7 @@ export async function createApplication(env: Env): Promise<Application> {
   // Mural do Explorador (11/12/2026): a criança pede para mostrar um jogo; o responsável decide.
   const pedidosMural = new DrizzlePedidoMuralRepository(db)
   // O Meu acervo do Construtor (11/12/2026): as imagens que a criança baixou do Pinta.
-  const creationExports = new DrizzleCreationExportRepository(db)
+  const creationExports = new DrizzleCreationExportRepository(db, clock)
   // Trilhas por faixa (T6b e U2): as trilhas de quem está na sessão e as do filho no resumo dos pais.
   const learnerTracks = new LearnerTracksService({
     actors: createCurrentLearningActorHttpGateway({
@@ -2047,7 +2047,9 @@ export async function createApplication(env: Env): Promise<Application> {
       internalToken: env.INTERNAL_API_TOKEN,
     },
     creationExports: {
-      service: new CreationExportsService({ exportacoes: creationExports, clock }),
+      service: new CreationExportsService({ exportacoes: creationExports }),
+      learner,
+      clock,
       internalToken: env.INTERNAL_API_TOKEN,
     },
     ...commerceFulfillmentHttpDeps({ db, clock, env, live: liveService }),

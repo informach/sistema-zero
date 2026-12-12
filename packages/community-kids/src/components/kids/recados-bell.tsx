@@ -1,12 +1,12 @@
 'use client'
 
-import { useTeacherUnread } from '@sistemazero/member-shell/lib/teacher-unread'
 import { Mail } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import type { CSSProperties } from 'react'
 import { tamanhoFx } from '@/lib/band-visual'
 import { cn } from '@/lib/cn'
+import { useKidsTeacherUnread } from './teacher-unread-provider'
 
 /**
  * Atalho "recados do professor": busca o contador de conversas NÃO-LIDAS (server-backed,
@@ -26,7 +26,7 @@ export function RecadosBell({
   variant?: 'bell' | 'pill' | 'faisca' | 'explorador' | 'construtor' | 'inventor' | 'arquiteto'
 }) {
   const pathname = usePathname()
-  const count = useTeacherUnread(pathname)
+  const count = useKidsTeacherUnread() ?? 0
   const active = pathname === '/recados' || pathname.startsWith('/recados/')
 
   const countLabel = count > 9 ? '9+' : String(count)

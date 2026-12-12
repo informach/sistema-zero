@@ -4,6 +4,7 @@ import {
   type ExportacaoFerramenta,
   type ExportacaoPedido,
 } from '@sistemazero/core/creations/exportacoes'
+import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
 import type {
   CreationExportRepository,
   ExportacaoGuardada,
@@ -21,28 +22,25 @@ const paraTela = (guardada: ExportacaoGuardada): Exportacao => ({
  * baixa a imagem de um desenho, e o acervo lê numa consulta só quais desenhos têm imagem.
  */
 export class CreationExportsService {
-  constructor(
-    private readonly deps: { exportacoes: CreationExportRepository; clock: () => Date },
-  ) {}
+  constructor(private readonly deps: { exportacoes: CreationExportRepository }) {}
 
-  async registrar(crianca: { profileId: string }, pedido: ExportacaoPedido): Promise<Exportacao> {
+  async registrar(context: LearningStorageContext, pedido: ExportacaoPedido): Promise<Exportacao> {
     return paraTela(
       await this.deps.exportacoes.registrar({
-        profileId: crianca.profileId,
+        context,
         ferramenta: pedido.ferramenta,
         itemId: pedido.itemId,
         formato: pedido.formato,
-        agora: this.deps.clock(),
       }),
     )
   }
 
   async listar(
-    crianca: { profileId: string },
+    context: LearningStorageContext,
     ferramenta: ExportacaoFerramenta,
   ): Promise<{ items: Exportacao[] }> {
     const guardadas = await this.deps.exportacoes.recentes(
-      crianca.profileId,
+      context,
       ferramenta,
       EXPORTACOES_LISTA_MAX,
     )

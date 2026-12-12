@@ -9,6 +9,7 @@ import { and, eq, isNull, lte, or, sql } from 'drizzle-orm'
 import type { Database } from '../../db/client'
 import { annualRenewalNotices, annualRenewalNoticeAttempts as attempts } from '../../db/schema'
 import type { AnnualNoticeClaim, AnnualNoticeStore } from './annual-notices'
+import { familyBaseDeliveryPredicate } from './family-base-delivery.sql'
 
 type Reader = Pick<Database, 'execute'>
 type Selection = Readonly<{ now: Date; until: Date; limit: number }>
@@ -62,10 +63,7 @@ export function createAnnualNoticeStore(db: Database): AnnualNoticeStore {
       }
       and c.value->>'id'=f.component_id::text
       and c.value->'duration'->>'kind'='calendar_months' and c.value->'duration'->>'months'='12'
-      and c.value->'delivery'->>'kind'='resource_access'
-      and c.value->'delivery'->>'profileCapacity' is not null
-      and c.value->'delivery'->'resources' @> '[{"kind":"journey","audience":"kids"}]'::jsonb
-      and not c.value->'delivery'->'resources' @> '[{"kind":"activity_library"}]'::jsonb
+      and ${familyBaseDeliveryPredicate(sql`c.value->'delivery'`)}
       and f.period->>'endsAt' is not null
       and (f.period->>'endsAt')::timestamptz>${now.toISOString()}::timestamptz
       and (f.period->>'endsAt')::timestamptz<=${until.toISOString()}::timestamptz

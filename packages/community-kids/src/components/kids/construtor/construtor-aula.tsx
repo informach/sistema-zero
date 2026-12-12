@@ -4,7 +4,7 @@ import type { LessonLearnerNote } from '@sistemazero/core/learning/lesson-learne
 import type { ProjectCheckOutcome } from '@sistemazero/member-shell/components/lesson-player-context'
 import { VoiceInputButton } from '@sistemazero/member-shell/components/voice-input/voice-input-button'
 import { Check, ClipboardList, Eye, RotateCcw } from 'lucide-react'
-import { type CSSProperties, useEffect, useId, useRef, useState } from 'react'
+import { type CSSProperties, type ReactNode, useEffect, useId, useRef, useState } from 'react'
 import { cn } from '@/lib/cn'
 import type { PassoDoPlano } from '../explorador/explorador-aula'
 import {
@@ -189,7 +189,7 @@ export function casosQueBatem(resposta: ProjectCheckOutcome) {
  * A lista de conferência da parte depois de cada verificação (prancha P6): cada objetivo como um
  * caso, o que se esperava (o objetivo), o que aconteceu e se bate; com a previsão escrita ao lado.
  * "Aconteceu" mostra o valor que o jogo mostrou no fim quando a verificação o leu (`observado`,
- * objetivos "O jogo faz algo" de JavaScript); nos outros, "Sim" ou "Ainda não".
+ * objetivos "O jogo faz algo" de JavaScript e de Python); nos outros, "Sim" ou "Ainda não".
  */
 export function ConstrutorListaDeCasos({
   resposta,
@@ -289,10 +289,12 @@ export function ConstrutorListaDeCasos({
 export function ConstrutorRespostaFaixa({
   resposta,
   onFechar,
+  continuationAction,
   inventor = false,
 }: {
   resposta: ProjectCheckOutcome
   onFechar: () => void
+  continuationAction: ReactNode
   /**
    * O Inventor (prancha P6 da proposta dele): a faixa fala da hipótese ("Sua hipótese se
    * confirmou" ou "Ainda não") e manda conferir as partes ligadas ou voltar à hipótese.
@@ -310,14 +312,6 @@ export function ConstrutorRespostaFaixa({
       ? 'Sua hipótese se confirmou'
       : `Ainda não: ${batem} de ${total} ${total === 1 ? 'caso bate' : 'casos batem'}`
     : `${resposta.passed ? 'Isso!' : 'Quase!'} ${batem} de ${total} ${total === 1 ? 'caso bate' : 'casos batem'}.`
-  function seguir() {
-    onFechar()
-    const proximo = document.querySelector<HTMLButtonElement>(
-      '.sz-lesson-nav-immersive .sz-lesson-nav-next, .sz-lesson-nav-immersive button.sz-btn-gradient',
-    )
-    if (proximo && !proximo.disabled) proximo.click()
-    else proximo?.focus()
-  }
   return (
     <div
       ref={faixa}
@@ -365,14 +359,7 @@ export function ConstrutorRespostaFaixa({
         </p>
       </div>
       {resposta.passed ? (
-        <button
-          type="button"
-          onClick={seguir}
-          className={`fx-botao ${inventor ? 'fx-botao--in' : 'fx-botao--co'} fx-botao--g`}
-          style={{ '--fx-cor': '#58a700', '--fx-degrau': '#3f7a00' } as CSSProperties}
-        >
-          Continuar
-        </button>
+        continuationAction
       ) : (
         <button
           type="button"

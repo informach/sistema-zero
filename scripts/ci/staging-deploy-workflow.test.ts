@@ -7,6 +7,7 @@ import {
   STAGING_DEPLOYMENT_TIMEOUT_MS,
   STAGING_ROLLOUT_TIMEOUT_MS,
 } from './kids-journey-rollout.mjs'
+import { productionCiJobs } from './production-release.mjs'
 
 const workflow = readFileSync('.github/workflows/ci.yml', 'utf8')
 const { jobs } = Bun.YAML.parse(workflow) as {
@@ -29,6 +30,21 @@ const { jobs } = Bun.YAML.parse(workflow) as {
 }
 const deploy = workflow.slice(workflow.indexOf('\n  deploy-staging:'))
 const resolver = resolve('scripts/ci/staging-deploy-baseline.mjs')
+
+test('cenas completas rodam em paralelo e continuam obrigatórias nas duas promoções', () => {
+  const scenes = jobs['community-kids-scenes']
+  const screens = jobs['community-kids-e2e']
+  if (!scenes || !screens) throw new Error('As duas baterias precisam existir.')
+  expect(scenes.steps.filter((step) => step.run === 'bun run e2e:scenes')).toHaveLength(1)
+  expect(screens.steps.some((step) => step.run === 'bun run e2e:scenes')).toBe(false)
+  expect(scenes.needs).toBeUndefined()
+  expect(
+    scenes.steps.some((step) => step.run?.includes('playwright install --with-deps chromium')),
+  ).toBe(true)
+  expect(jobs['deploy-staging']?.needs).toContain('community-kids-e2e')
+  expect(jobs['deploy-staging']?.needs).toContain('community-kids-scenes')
+  expect(productionCiJobs).toContain('community-kids-scenes')
+})
 
 test('a new push cannot cancel an active staging validation or deployment wave', () => {
   const { concurrency } = Bun.YAML.parse(workflow) as { concurrency: Record<string, unknown> }
@@ -182,6 +198,7 @@ test('CI and deployment budgets preserve individual proofs and other job deadlin
     'studio-storage-macos': 15,
     'desktop-windows': 20,
     'community-kids-e2e': 45,
+    'community-kids-scenes': 45,
     'virada-browser': 15,
     'studio-e2e-chromium': 40,
     'studio-e2e-firefox': 20,

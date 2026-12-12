@@ -89,6 +89,38 @@ test('pre-aborted callers never dispatch and a late ignored abort never becomes 
   ).toBeInstanceOf(AiClientError)
 })
 
+test('o remetente normaliza motivos arbitrários de cancelamento sem despachar', async () => {
+  for (const reason of ['cancelado', { operation: 'ended' }]) {
+    const controller = new AbortController()
+    controller.abort(reason)
+    let calls = 0
+    const sender = createGatewaySender({
+      gatewayUrl: 'https://gateway.invalid',
+      consumerId: 'member-shell',
+      hmacSecret: 'synthetic-secret',
+      fetchImpl: Object.assign(
+        async () => {
+          calls++
+          return Response.json(success('late'))
+        },
+        { preconnect() {} },
+      ),
+    })
+    expect(
+      await rejected(
+        sender({
+          method: 'POST',
+          path: '/ai/internal/complete',
+          body: {},
+          timeoutMs: 1000,
+          signal: controller.signal,
+        }),
+      ),
+    ).toBeInstanceOf(AiClientError)
+    expect(calls).toBe(0)
+  }
+})
+
 test('generation lookup is correlated to the exact generation and status proves every declared use', async () => {
   const client = createAiClient(async () => ({
     status: 200,

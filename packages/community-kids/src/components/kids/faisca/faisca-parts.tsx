@@ -74,10 +74,12 @@ export function ZappyFala({
   className?: string
 }) {
   return (
-    <div className={cn('flex items-center gap-2', className)}>
+    <div className={cn('flex min-w-0 flex-wrap items-center gap-2', className)}>
       <KidsMascot expression={pose} className={tamanho} />
-      <div className="fx-balao">
-        <p className="font-extrabold text-xl leading-snug md:text-2xl">{texto}</p>
+      <div className="fx-balao min-w-0 flex-1 basis-56">
+        <p className="min-w-0 flex-1 basis-40 break-words font-extrabold text-xl leading-snug md:text-2xl">
+          {texto}
+        </p>
         <ZappyOuvirButton textos={[texto]} rotulo="Ouvir o Zappy" className="fx-ouvir shrink-0" />
       </div>
     </div>
@@ -203,7 +205,7 @@ export function FaiscaBotao({
       className={cn('fx-botao', branco && 'fx-botao--branco', grande && 'fx-botao--g', className)}
     >
       {icone}
-      <span>{children}</span>
+      <span className="min-w-0 break-words">{children}</span>
     </Link>
   )
 }
