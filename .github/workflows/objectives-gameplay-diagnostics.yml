@@ -1,0 +1,58 @@
+name: Objetivos — diagnóstico da imagem preservada
+on:
+  workflow_dispatch:
+    inputs:
+      image_run:
+        description: Run da imagem de desempenho preservada
+        required: true
+      image_sha:
+        description: SHA da imagem preservada
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnostics:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario: [correto, renomeada, sem-memoria, sem-decisao, sem-movimento]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: runtime-performance-image-${{ inputs.image_sha }}
+          run-id: ${{ inputs.image_run }}
+          github-token: ${{ github.token }}
+          path: .cache/runtime-image
+      - name: Conferir imagem e origem; execução somente no GitHub
+        env:
+          IMAGE_SHA: ${{ inputs.image_sha }}
+        run: |
+          set -euo pipefail
+          test "$(cat .cache/runtime-image/source-sha.txt)" = "$IMAGE_SHA"
+          git fetch --no-tags --depth=1 origin "$IMAGE_SHA"
+          git diff --exit-code "$IMAGE_SHA" HEAD -- packages/studio-runtime/runtime packages/studio-runtime/Dockerfile
+          sha256sum --check .cache/runtime-image/SHA256SUMS
+          gzip -dc .cache/runtime-image/image.tar.gz | docker image load
+          test "$(docker image inspect sistemazero-studio-runtime:verify --format '{{.Id}}')" = "$(cat .cache/runtime-image/image-id.txt)"
+      - name: Preservar diagnóstico antes de exigir o resultado
+        env:
+          SCENARIO: ${{ matrix.scenario }}
+        run: |
+          export STUDIO_PERFORMANCE_IMAGE="$(cat .cache/runtime-image/image-id.txt)"
+          export STUDIO_BASELINE_IMAGE="$(cat .cache/runtime-image/baseline-image-id.txt)"
+          bun packages/studio-runtime/tests/jardim-performance-image.ts "$SCENARIO" 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gameplay-diagnostic-${{ matrix.scenario }}
+          path: .cache/runtime-performance
+          if-no-files-found: warn
+          retention-days: 3
