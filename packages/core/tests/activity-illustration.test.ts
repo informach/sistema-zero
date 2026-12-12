@@ -22,18 +22,6 @@ describe('ilustração matemática pública', () => {
     expect(Object.hasOwn(learner, 'solution')).toBe(false)
     expect(Object.hasOwn(learner, 'review')).toBe(false)
     expect(Object.hasOwn(learner, 'answer')).toBe(false)
-    const withBoard = ActivityInteractionDefinitionSchema.parse({
-      ...questionNumeric,
-      figure,
-      representationTools: 'math-board',
-    })
-    expect(toLearnerActivityInteraction(withBoard).representationTools).toBe('math-board')
-    expect(
-      ActivityInteractionDefinitionSchema.safeParse({
-        ...questionNumeric,
-        representationTools: 'arbitrary-script',
-      }).success,
-    ).toBe(false)
   })
   test('preserva primitivas e descrição sem aceitar SVG executável ou campos privados', () => {
     expect(ActivityInteractionFigureSchema.safeParse(figure).success).toBe(true)

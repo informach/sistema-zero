@@ -504,7 +504,7 @@ test('Realizador Kids conserva público, atividades e a separação da trilha se
   ).toBe(kids.id)
 })
 
-test('a biblioteca inteira como etapa (Marco B): só no Kids e, com faixa, com atividade no ar dela', async () => {
+test('a biblioteca inteira como etapa: planejamento em rascunho; publicação no Kids com atividade no ar da faixa', async () => {
   const { service, add } = montar()
   const regras = add({
     kind: 'library',
@@ -527,16 +527,20 @@ test('a biblioteca inteira como etapa (Marco B): só no Kids e, com faixa, com a
       ),
     ),
   ).toContain('não tem atividade no ar nesta faixa')
+  const adult = await service.create(
+    ADMIN,
+    trilha({
+      audience: 'adult',
+      ageBand: 'realizador',
+      items: [{ kind: 'library', id: regras.id, challenge: false }],
+    }),
+  )
   expect(
     await recusa(() =>
-      service.create(
-        ADMIN,
-        trilha({
-          audience: 'adult',
-          ageBand: 'realizador',
-          items: [{ kind: 'library', id: regras.id, challenge: false }],
-        }),
-      ),
+      service.update(ADMIN, adult.id, {
+        version: adult.version,
+        publish: true,
+      }),
     ),
   ).toContain('não entram na trilha dos adultos')
   // A trilha livre aceita a biblioteca ainda sem atividade no ar (a criança só a vê depois).

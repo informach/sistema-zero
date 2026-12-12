@@ -280,7 +280,7 @@ export class BandTrackService {
           throw bandTrackInvalid('Um dos cursos não é do aplicativo desta trilha.')
         if (checkBand && ref.ageBand !== band && !ref.allAges)
           throw bandTrackInvalid('Um dos cursos é de outra faixa (ou ainda não tem faixa).')
-      } else if (audience === 'adult' && publishing)
+      } else if (audience === 'adult' && (publishing || ref.kind === 'activity'))
         throw bandTrackInvalid(
           'As atividades da biblioteca são jogadas no Kids: não entram na trilha dos adultos.',
         )
