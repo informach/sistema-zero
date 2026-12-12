@@ -82,19 +82,19 @@ Quem recebe o empréstimo? (MA02/MT02); Proteção tem cobertura e limite (MA02/
 
 **Roteiro:** [olitef-arquiteto-fundamentos-a12.roteiro.md](olitef-arquiteto-fundamentos-a12.roteiro.md).
 
-Emprestar e ser sócio são papéis diferentes (MA03/MT01); Bolsa, índices e diferentes fundos (MA03/MT02–03).
+Emprestar e ser sócio são papéis diferentes (MA03/MT01); Bolsa, índices e diferentes fundos (MA03/MT02 a 03).
 
 ## Aula 13. Resultados e datas
 
 **Roteiro:** [olitef-arquiteto-fundamentos-a13.roteiro.md](olitef-arquiteto-fundamentos-a13.roteiro.md).
 
-Ganhar reais e ganhar poder de compra (MA01/MT02–03; MA02); Comparar valores em datas diferentes (MA01/MT02–04; MA02).
+Ganhar reais e ganhar poder de compra (MA01/MT02 a 03; MA02); Comparar valores em datas diferentes (MA01/MT02 a 04; MA02).
 
 ## Aula 14. Ler situações e continuar a preparação
 
 **Roteiro:** [olitef-arquiteto-fundamentos-a14.roteiro.md](olitef-arquiteto-fundamentos-a14.roteiro.md).
 
-Ofertas, pressão e proteção dos dados (MA01/MT04; transversal); Como pensar e conferir suas respostas (Transversal: MA01–MA03).
+Ofertas, pressão e proteção dos dados (MA01/MT04; transversal); Como pensar e conferir suas respostas (Transversal: MA01 a MA03).
 
 ## Produção e conferência
 

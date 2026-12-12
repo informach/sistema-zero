@@ -1,4 +1,4 @@
-name: Educação financeira — revisão e materiais
+name: Educação financeira, revisão e materiais
 on:
   push:
     branches: [qa/olitef-full-review-20261212]
@@ -24,6 +24,7 @@ jobs:
       - name: Contratos nativos e regressões focais
         run: |
           python docs/aulas-interativas/educacao-financeira/_producao/fontes-editoriais/revisar_bancos.py
+          python docs/aulas-interativas/educacao-financeira/_producao/fontes-editoriais/revisar_linguagem.py --apply
           bun --no-env-file docs/aulas-interativas/educacao-financeira/_producao/preparar-laboratorios.ts
           python docs/aulas-interativas/educacao-financeira/_producao/fontes-editoriais/nativo.py
           bun --no-env-file docs/aulas-interativas/educacao-financeira/_producao/verificar-nativo.ts
@@ -47,6 +48,7 @@ jobs:
           SOURCE=docs/aulas-interativas/educacao-financeira/_producao/fontes-editoriais
           python "$SOURCE/construir.py" preparar
           python "$SOURCE/construir.py" derivados
+          python "$SOURCE/revisar_linguagem.py" --apply --build
           python "$SOURCE/qa_coerencia_visual.py"
           python "$SOURCE/renderizar_visual.py"
           python "$SOURCE/construir.py" documentos
@@ -56,9 +58,11 @@ jobs:
           python "$SOURCE/qa_html_direto.py"
           python "$SOURCE/qa_portal.py"
           python "$SOURCE/verificar_final.py"
+          python "$SOURCE/revisar_linguagem.py" --build
           python "$SOURCE/construir.py" distribuir
           python "$SOURCE/qa_html_direto.py" --repo
           python "$SOURCE/qa_distribuicao.py"
+          python "$SOURCE/revisar_linguagem.py"
       - name: Guardar os derivados e a evidência
         if: always()
         uses: actions/upload-artifact@v4

@@ -58,8 +58,8 @@ def generate():
         track=next((t for t in tracks if t['name']==source['title']),None)
         def lib_link(tier):
             library=next((l for l in libraries if l['profile']==source['profile'] and l['tier']==tier),None)
-            return '[Testar]('+library['testUrl']+')' if library else '—'
-        lines.append('| '+source['profile']+' | '+('[Abrir](https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/'+track['id']+')' if track else '—')+' | '+lib_link('basico')+' | '+lib_link('intermediario')+' | '+lib_link('avancado')+' | '+(lib_link('desafio') if source['profile']=='faisca' else lib_link('avaliacao'))+' |')
+            return '[Testar]('+library['testUrl']+')' if library else 'Não se aplica'
+        lines.append('| '+source['profile']+' | '+('[Abrir](https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/'+track['id']+')' if track else 'Não se aplica')+' | '+lib_link('basico')+' | '+lib_link('intermediario')+' | '+lib_link('avancado')+' | '+(lib_link('desafio') if source['profile']=='faisca' else lib_link('avaliacao'))+' |')
     (COMMON/'revisao/RECIBO-STAGING.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
     print(json.dumps(dict(courses=len(courses),libraries=len(libraries),tracks=len(tracks),previews=len(previews)),ensure_ascii=False))
 

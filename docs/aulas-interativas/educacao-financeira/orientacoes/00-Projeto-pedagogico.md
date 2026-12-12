@@ -12,13 +12,13 @@ Uma pequena experiência dentro do curso entra apenas quando torna uma relação
 
 ## Duas classificações independentes
 
-Na apresentação ao aluno, o nome é **Educação financeira**, acompanhado de um título amigável para cada perfil. A referência OLITEF fica na curadoria, nos identificadores e na matriz interna. As bibliotecas aparecem como Educação financeira — Básico, Intermediário e Avançado; a avaliação final aparece como Simulado de educação financeira. As regras específicas da competição ficam nas orientações internas e no encaminhamento da escola, sem transformar o nome do curso numa marca de olimpíada.
+Na apresentação ao aluno, o nome é **Educação financeira**, acompanhado de um título amigável para cada perfil. A referência OLITEF fica na curadoria, nos identificadores e na matriz interna. As bibliotecas aparecem como Educação financeira: Básico, Intermediário e Avançado; a avaliação final aparece como Simulado de educação financeira. As regras específicas da competição ficam nas orientações internas e no encaminhamento da escola, sem transformar o nome do curso numa marca de olimpíada.
 
 | Classificação | O que organiza | Exemplo |
 |---|---|---|
-| Perfil pedagógico | Linguagem, apoios, repertório observado e forma de participação | Construtor: 9–10 anos |
+| Perfil pedagógico | Linguagem, apoios, repertório observado e forma de participação | Construtor: 9 a 10 anos |
 | Dificuldade dentro da faixa | Relações que a tarefa exige e autonomia possível após o ensino | Básico, intermediário e avançado |
-| Nível oficial da prova | Ano ou etapa de matrícula, conforme regulamento | Anos Iniciais: 3º–5º; N1: 6º–7º; N2: 8º–9º; N3: Ensino Médio |
+| Nível oficial da prova | Ano ou etapa de matrícula, conforme regulamento | Anos Iniciais: 3º a 5º; N1: 6º a 7º; N2: 8º a 9º; N3: Ensino Médio |
 
 O avançado do Construtor aprofunda a análise própria dessa faixa; não é um curso do Ensino Médio antecipado. Leitura, rapidez, duração e necessidade de apoio motor não determinam por si a dificuldade do raciocínio financeiro. Idade orienta a apresentação; matrícula encaminha à prova; evidência observada orienta os apoios.
 
@@ -26,12 +26,12 @@ O avançado do Construtor aprofunda a análise própria dessa faixa; não é um 
 
 | Perfil | Curso | Aulas | Encaminhamento |
 |---|---|---:|---|
-| Faísca • 5–6 anos | Dinheiro nas pequenas escolhas | 6 | Iniciação, anterior à elegibilidade usual da OLITEF |
-| Explorador • 7–8 anos | Descobrindo o dinheiro | 13 | Anos Iniciais quando a matrícula for no 3º ano; antes disso, formação de base |
-| Construtor • 9–10 anos | Planejar, comparar e cuidar | 13 | Anos Iniciais quando a matrícula for do 3º ao 5º ano |
-| Inventor • 11–12 anos | Entendendo as escolhas financeiras | 13 | Nível 1 quando a matrícula for no 6º ou 7º ano |
-| Arquiteto • 13–14 anos | Analisando dinheiro e investimentos | 14 | Nível 2 quando a matrícula for no 8º ou 9º ano |
-| Visionário • 15–17 anos | Decidir com números e contexto | 14 | Nível 3 quando a matrícula for no Ensino Médio |
+| Faísca • 5 a 6 anos | Dinheiro nas pequenas escolhas | 6 | Iniciação, anterior à elegibilidade usual da OLITEF |
+| Explorador • 7 a 8 anos | Descobrindo o dinheiro | 13 | Anos Iniciais quando a matrícula for no 3º ano; antes disso, formação de base |
+| Construtor • 9 a 10 anos | Planejar, comparar e cuidar | 13 | Anos Iniciais quando a matrícula for do 3º ao 5º ano |
+| Inventor • 11 a 12 anos | Entendendo as escolhas financeiras | 13 | Nível 1 quando a matrícula for no 6º ou 7º ano |
+| Arquiteto • 13 a 14 anos | Analisando dinheiro e investimentos | 14 | Nível 2 quando a matrícula for no 8º ou 9º ano |
+| Visionário • 15 a 17 anos | Decidir com números e contexto | 14 | Nível 3 quando a matrícula for no Ensino Médio |
 | Realizador • estudante adulto/EJA | Estudar e resolver problemas financeiros | 14 | Trilha única até o Ensino Médio, sem seleção de série |
 | Realizador • pais e responsáveis | Acompanhar a aprendizagem financeira | 20 | 14 aulas comuns + 6 aulas próprias do papel |
 | Realizador • professores e educadores | Ensinar educação financeira | 20 | 14 aulas comuns + 6 aulas próprias do papel |
@@ -42,7 +42,7 @@ A formação do público adulto tem três cursos separados. O estudante adulto/E
 
 Cada aula reúne duas partes conceituais relacionadas. Cada parte tem objetivo, fala integral, exemplo resolvido, direção visual e referência editorial. A fala integral fica nos roteiros de produção. A apostila resume ideias e exemplos para consulta opcional; nenhuma aula do aluno é em texto. Na produção, números, grupos e linhas de tempo entram progressivamente; a pessoa não precisa ouvir uma explicação enquanto lê um texto longo diferente.
 
-A carga de estudo será definida após gravação e ensaio. Como referência de produção, a soma das falas pode ser dividida por uma taxa de leitura de 120–150 palavras por minuto e acrescida dos intervalos visuais. Isso não define atenção, capacidade ou duração obrigatória por idade. Tempo de prática e apoio é individual.
+A carga de estudo será definida após gravação e ensaio. Como referência de produção, a soma das falas pode ser dividida por uma taxa de leitura de 120 a 150 palavras por minuto e acrescida dos intervalos visuais. Isso não define atenção, capacidade ou duração obrigatória por idade. Tempo de prática e apoio é individual.
 
 O aluno pode responder por fala, desenho, demonstração, escrita ou comunicação assistida. O adulto pode ler ou operar o aparelho sem escolher a resposta. Para todos, é importante separar dificuldade de leitura, de cálculo, de compreensão do conceito e de operação.
 
@@ -72,7 +72,7 @@ Uma composição editorial inicial pode usar seis núcleos em cada biblioteca: d
 
 ## Simulado e revisão
 
-Nos Anos Iniciais, o simulado proposto acompanha 15 questões, sendo 8 de educação financeira básica, 5 de renda fixa e 2 de renda variável. Nos níveis 1–3, acompanha 20, distribuídas em 10, 8 e 2. Foram escritos cinco simulados autorais completos, com correção separada: dois de Anos Iniciais e um de cada Nível 1–3. Não são provas oficiais nem itens calibrados com estudantes.
+Nos Anos Iniciais, o simulado proposto acompanha 15 questões, sendo 8 de educação financeira básica, 5 de renda fixa e 2 de renda variável. Nos níveis 1 a 3, acompanha 20, distribuídas em 10, 8 e 2. Foram escritos cinco simulados autorais completos, com correção separada: dois de Anos Iniciais e um de cada Nível 1 a 3. Não são provas oficiais nem itens calibrados com estudantes.
 
 Nos Anos Iniciais, a distribuição de dificuldade é: MA01 com 4 fáceis, 2 médias e 2 difíceis; MA02 com 3 fáceis, 1 média e 1 difícil; MA03 com 2 fáceis. Nos demais níveis: MA01 com 5 fáceis, 3 médias e 2 difíceis; MA02 com 3 fáceis, 3 médias e 2 difíceis; MA03 com 2 fáceis. O tempo máximo oficial é de 90 ou 100 minutos, respectivamente. Durante o estudo, pausas e consulta continuam disponíveis; a simulação das condições é uma etapa identificada.
 
@@ -108,4 +108,4 @@ Os Word e PDF são apostilas opcionais no padrão visual do repositório. O port
 
 Gravação, escuta dos áudios, edição, integração, ensaio com estudantes e publicação são etapas seguintes. A conferência editorial e automática não demonstra eficácia pedagógica. O objetivo é domínio amplo e acerto integral como meta de treino, sem garantia de pontuação real.
 
-**Fonte das regras de prova:** [Regulamento oficial 2027, seções 6–7](https://upmat-gestao.s3.us-west-2.amazonaws.com/Olitef/2027/Regulamento_da_Olimpiada_OLITEF_2027.pdf).
+**Fonte das regras de prova:** [Regulamento oficial 2027, seções 6 a 7](https://upmat-gestao.s3.us-west-2.amazonaws.com/Olitef/2027/Regulamento_da_Olimpiada_OLITEF_2027.pdf).

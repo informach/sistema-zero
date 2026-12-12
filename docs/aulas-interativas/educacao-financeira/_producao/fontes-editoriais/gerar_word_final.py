@@ -12,7 +12,7 @@ def admin_documents():
     definitions=[n for n in tree.body if isinstance(n,(ast.Import,ast.ImportFrom,ast.FunctionDef)) and (not isinstance(n,ast.ImportFrom) or n.module not in ['conteudos','perfis'])]
     namespace={};exec(compile(ast.Module(body=definitions,type_ignores=[]),str(path),'exec'),namespace)
     fonts=make_fonts()
-    for source in BASE.glob('0[0-8]-*.md'):
+    for source in BASE.glob('0[0-9]-*.md'):
         target=BASE/'documentos'/('Equipe-'+source.stem+'.docx')
         namespace['md_docx'](source.read_text(encoding='utf-8'),target)
         doc=Document(target)

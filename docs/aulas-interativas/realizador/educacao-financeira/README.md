@@ -1,4 +1,4 @@
-# Educação financeira • Realizador — Estudar e resolver problemas financeiros
+# Educação financeira • Realizador: Estudar e resolver problemas financeiros
 
 Curso em vídeo com apostila ilustrada opcional. Os roteiros são arquivos da equipe; não são aulas obrigatórias em texto.
 

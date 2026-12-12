@@ -1,4 +1,4 @@
-# Revisão completa — educação financeira
+# Revisão completa: educação financeira
 
 12 de dezembro de 2026. Referência interna: OLITEF. O nome apresentado ao aluno é educação financeira. Este relatório separa a autoria, as verificações dos arquivos e o estado real da plataforma.
 
@@ -33,7 +33,7 @@ As ilustrações humanas usam Dedé e Debinha; nas faixas maiores, suas evoluç�
 - 21 bibliotecas de treino: 762 atividades em pares, com 1.524 passos escritos. Uma justificativa vinculada ao passo anterior não é contada como questão independente.
 - 120 experiências com 240 casos; 72 casos de formação para responsáveis e educadores.
 - Cinco simulados originais de prova, um desafio sem nota para Faísca e encaminhamento único do Realizador ao conteúdo do Ensino Médio, sem seletor de série.
-- Integração nativa: 34 bibliotecas, 52 lotes de manifesto, 961 atividades e 1.880 passos. Inclui seis conjuntos de revisão final — o N3 também vinculado ao Realizador — e o desafio da Faísca. Esses conjuntos nativos não se apresentam como prova oficial cronometrada.
+- Integração nativa: 34 bibliotecas, 52 lotes de manifesto, 961 atividades e 1.880 passos. Inclui seis conjuntos de revisão final: o N3 também vinculado ao Realizador: e o desafio da Faísca. Esses conjuntos nativos não se apresentam como prova oficial cronometrada.
 
 ## Verificações executadas
 

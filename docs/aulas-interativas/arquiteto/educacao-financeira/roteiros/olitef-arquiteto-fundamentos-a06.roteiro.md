@@ -17,9 +17,9 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 [engaging, conversational voice] Crédito antecipa um recurso que precisa ser devolvido. A devolução do principal é chamada amortização. Juros remuneram o uso do dinheiro. Tarifas, seguros e outros encargos podem aumentar o custo. Em contratos reais, o custo efetivo total, ou CET, ajuda a comparar o conjunto dos encargos.
 
-[engaging, conversational voice] A comparação precisa usar alternativas possíveis: preço, entrada, datas, número de parcelas e custo completo. Também precisamos saber se o compromisso cabe no orçamento sem comprometer despesas essenciais. O menor custo total e a menor parcela são critérios diferentes.
+[engaging, conversational voice] Para comparar as propostas, vamos conferir o preço, a entrada, as datas, o número de parcelas e o custo completo. Também precisamos saber se o compromisso cabe no orçamento sem comprometer despesas essenciais. O menor custo total e a menor parcela são critérios diferentes.
 
-[engaging, conversational voice] Não existe uma resposta universal de que qualquer dívida seja boa ou ruim. Finalidade, condições e capacidade de pagamento importam. Uma questão pode simplificar esses dados; vamos respeitar suas hipóteses. E promessa de ganho rápido, aposta ou compra por pressão não deve ser tratada como plano seguro para pagar uma obrigação.
+[engaging, conversational voice] Para entender uma dívida, vamos olhar o motivo, o custo e o prazo. Finalidade, condições e capacidade de pagamento importam. Na prova, vamos fazer a conta com as condições que o enunciado informa. E promessa de ganho rápido, aposta ou compra por pressão não deve ser tratada como plano seguro para pagar uma obrigação.
 
 [engaging, conversational voice] Vamos somar o compromisso. Um preço à vista é 500 reais. Outra proposta tem quatro parcelas de 130. O total parcelado é 520; a diferença nominal é vinte reais. Isso não significa taxa mensal de cinco reais nem de cinco por cento: a taxa depende do fluxo e dos valores financiados.
 ```
@@ -41,7 +41,7 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 [engaging, conversational voice] Uma família pode perceber aumentos diferentes dos do índice porque seu consumo tem outra composição. Na prova, use o índice e o período informados. Não troque uma taxa mensal por uma anual nem suponha que o preço de todos os itens muda igualmente.
 
-[engaging, conversational voice] Para comparar rendimento e inflação, precisamos do mesmo período. Se um investimento cresce dez por cento e os preços sobem dez por cento, o poder de compra bruto fica aproximadamente preservado nesse modelo, antes de custos. Ter rendimento nominal positivo, sozinho, não demonstra ganho real.
+[engaging, conversational voice] Para comparar rendimento e inflação, precisamos do mesmo período. Se um investimento cresce dez por cento e os preços sobem dez por cento, o poder de compra bruto fica aproximadamente preservado nesse modelo, antes de custos. O saldo pode crescer e ainda comprar menos. Por isso, precisamos comparar o rendimento com a inflação.
 
 [engaging, conversational voice] Olhe o dinheiro e os preços. Compare duas imagens da mesma cesta: antes ela custava cem reais, depois cento e dez. Um saldo de cem compra uma cesta antes e menos de uma depois. Um saldo de cento e dez compra uma cesta depois. O exemplo compara poder de compra, não só o número de reais.
 ```

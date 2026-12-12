@@ -17,7 +17,7 @@ def generate():
         if src.is_file():mapping[src.resolve()]=dst.resolve()
     for name in ['COMECE-AQUI.html','README.md']:
         add(BASE/name,COMMON/('index.html' if name.endswith('.html') else name))
-    for f in BASE.glob('0[0-8]-*'):
+    for f in BASE.glob('0[0-9]-*'):
         if f.suffix in ['.md','.html']:add(f,COMMON/'orientacoes'/f.name)
     courses=json.loads((BASE/'autoria/cursos-compilados.json').read_text(encoding='utf-8'))+json.loads((BASE/'autoria/cursos-realizador-papeis.json').read_text(encoding='utf-8'))
     for c in courses:

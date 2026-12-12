@@ -35,11 +35,11 @@ Faísca trabalha uma base anterior à participação usual. Explorador e Constru
 | Quem recebe o empréstimo? | MA02/MT02 | Base posterior | A11/P1 | A11/P1 | A11/P1 | A11/P1 | A11/P1 | A11/P1 |
 | Proteção tem cobertura e limite | MA02/MT02 | Base posterior | A11/P2 | A11/P2 | A11/P2 | A11/P2 | A11/P2 | A11/P2 |
 | Emprestar e ser sócio são papéis diferentes | MA03/MT01 | A06/P1 | A12/P1 | A12/P1 | A12/P1 | A12/P1 | A12/P1 | A12/P1 |
-| Bolsa, índices e diferentes fundos | MA03/MT02–03 | A06/P2 | A12/P2 | A12/P2 | A12/P2 | A12/P2 | A12/P2 | A12/P2 |
-| Ganhar reais e ganhar poder de compra | MA01/MT02–03; MA02 | Base posterior | Base posterior | Base posterior | Base posterior | A13/P1 | A13/P1 | A13/P1 |
-| Comparar valores em datas diferentes | MA01/MT02–04; MA02 | Base posterior | Base posterior | Base posterior | Base posterior | A13/P2 | A13/P2 | A13/P2 |
+| Bolsa, índices e diferentes fundos | MA03/MT02 a 03 | A06/P2 | A12/P2 | A12/P2 | A12/P2 | A12/P2 | A12/P2 | A12/P2 |
+| Ganhar reais e ganhar poder de compra | MA01/MT02 a 03; MA02 | Base posterior | Base posterior | Base posterior | Base posterior | A13/P1 | A13/P1 | A13/P1 |
+| Comparar valores em datas diferentes | MA01/MT02 a 04; MA02 | Base posterior | Base posterior | Base posterior | Base posterior | A13/P2 | A13/P2 | A13/P2 |
 | Ofertas, pressão e proteção dos dados | MA01/MT04; transversal | Base posterior | A13/P1 | A13/P1 | A13/P1 | A14/P1 | A14/P1 | A14/P1 |
-| Como pensar e conferir suas respostas | Transversal: MA01–MA03 | Base posterior | A13/P2 | A13/P2 | A13/P2 | A14/P2 | A14/P2 | A14/P2 |
+| Como pensar e conferir suas respostas | Transversal: MA01 a MA03 | Base posterior | A13/P2 | A13/P2 | A13/P2 | A14/P2 | A14/P2 | A14/P2 |
 
 ## Exigência por faixa
 

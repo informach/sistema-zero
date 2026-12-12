@@ -24,13 +24,13 @@ Uma pequena experiência dentro do curso entra apenas quando torna uma relação
 
 ## Duas classificações independentes
 
-Na apresentação ao aluno, o nome é **Educação financeira**, acompanhado de um título amigável para cada perfil. A referência OLITEF fica na curadoria, nos identificadores e na matriz interna. As bibliotecas aparecem como Educação financeira — Básico, Intermediário e Avançado; a avaliação final aparece como Simulado de educação financeira. As regras específicas da competição ficam nas orientações internas e no encaminhamento da escola, sem transformar o nome do curso numa marca de olimpíada.
+Na apresentação ao aluno, o nome é **Educação financeira**, acompanhado de um título amigável para cada perfil. A referência OLITEF fica na curadoria, nos identificadores e na matriz interna. As bibliotecas aparecem como Educação financeira: Básico, Intermediário e Avançado; a avaliação final aparece como Simulado de educação financeira. As regras específicas da competição ficam nas orientações internas e no encaminhamento da escola, sem transformar o nome do curso numa marca de olimpíada.
 
 | Classificação | O que organiza | Exemplo |
 |---|---|---|
-| Perfil pedagógico | Linguagem, apoios, repertório observado e forma de participação | Construtor: 9–10 anos |
+| Perfil pedagógico | Linguagem, apoios, repertório observado e forma de participação | Construtor: 9 a 10 anos |
 | Dificuldade dentro da faixa | Relações que a tarefa exige e autonomia possível após o ensino | Básico, intermediário e avançado |
-| Nível oficial da prova | Ano ou etapa de matrícula, conforme regulamento | Anos Iniciais: 3º–5º; N1: 6º–7º; N2: 8º–9º; N3: Ensino Médio |
+| Nível oficial da prova | Ano ou etapa de matrícula, conforme regulamento | Anos Iniciais: 3º a 5º; N1: 6º a 7º; N2: 8º a 9º; N3: Ensino Médio |
 
 O avançado do Construtor aprofunda a análise própria dessa faixa; não é um curso do Ensino Médio antecipado. Leitura, rapidez, duração e necessidade de apoio motor não determinam por si a dificuldade do raciocínio financeiro. Idade orienta a apresentação; matrícula encaminha à prova; evidência observada orienta os apoios.
 
@@ -47,7 +47,7 @@ O Realizador foi incluído porque consta no guia fornecido. O nome aparece como 
 
 Cada aula reúne duas partes conceituais relacionadas. Cada parte tem objetivo, fala integral, exemplo resolvido, direção visual e referência editorial. O material de consulta reproduz a explicação. Na produção, números, grupos e linhas de tempo entram progressivamente; a pessoa não precisa ouvir uma explicação enquanto lê um texto longo diferente.
 
-A carga de estudo será definida após gravação e ensaio. Como referência de produção, a soma das falas pode ser dividida por uma taxa de leitura de 120–150 palavras por minuto e acrescida dos intervalos visuais. Isso não define atenção, capacidade ou duração obrigatória por idade. Tempo de prática e apoio é individual.
+A carga de estudo será definida após gravação e ensaio. Como referência de produção, a soma das falas pode ser dividida por uma taxa de leitura de 120 a 150 palavras por minuto e acrescida dos intervalos visuais. Isso não define atenção, capacidade ou duração obrigatória por idade. Tempo de prática e apoio é individual.
 
 O aluno pode responder por fala, desenho, demonstração, escrita ou comunicação assistida. O adulto pode ler ou operar o aparelho sem escolher a resposta. Para todos, é importante separar dificuldade de leitura, de cálculo, de compreensão do conceito e de operação.
 
@@ -77,7 +77,7 @@ Uma composição editorial inicial pode usar seis núcleos em cada biblioteca: d
 
 ## Simulado e revisão
 
-Nos Anos Iniciais, o simulado proposto acompanha 15 questões, sendo 8 de educação financeira básica, 5 de renda fixa e 2 de renda variável. Nos níveis 1–3, acompanha 20, distribuídas em 10, 8 e 2. São modelos editoriais para futura autoria, não provas oficiais novas.
+Nos Anos Iniciais, o simulado proposto acompanha 15 questões, sendo 8 de educação financeira básica, 5 de renda fixa e 2 de renda variável. Nos níveis 1 a 3, acompanha 20, distribuídas em 10, 8 e 2. São modelos editoriais para futura autoria, não provas oficiais novas.
 
 Nos Anos Iniciais, a distribuição de dificuldade é: MA01 com 4 fáceis, 2 médias e 2 difíceis; MA02 com 3 fáceis, 1 média e 1 difícil; MA03 com 2 fáceis. Nos demais níveis: MA01 com 5 fáceis, 3 médias e 2 difíceis; MA02 com 3 fáceis, 3 médias e 2 difíceis; MA03 com 2 fáceis. O tempo máximo oficial é de 90 ou 100 minutos, respectivamente. Durante o estudo, pausas e consulta continuam disponíveis; a simulação das condições é uma etapa identificada.
 
@@ -109,7 +109,7 @@ Estão preparados os sete cursos em texto integral, os roteiros de produção e 
 
 Gravação, edição, escuta dos áudios, ensaio com alunos, autoria das lacunas das bibliotecas, composição dos simulados completos e publicação na plataforma são etapas posteriores. Este pacote não altera o aplicativo nem publica trilhas. O relatório de bibliotecas distingue reaproveitamento, adaptação e conteúdo a criar.
 '''
-plan+='\n**Fonte das regras de prova:** '+link('S01','Regulamento oficial 2027, seções6–7')+'.\n'
+plan+='\n**Fonte das regras de prova:** '+link('S01','Regulamento oficial 2027, seções6 a 7')+'.\n'
 (BASE/'00-Projeto-pedagogico.md').write_text(plan,encoding='utf-8')
 
 report='''# Estudo das fontes e decisões pedagógicas
@@ -132,7 +132,7 @@ O regulamento inclui estudantes do 3º ao 5º ano num nível novo, além de N1, 
 
 ## O que os cadernos e provas revelam
 
-Os três cadernos de 2026 compartilham os mesmos grandes conceitos. Varia a aproximação com a vida e há seções narrativas e de empreendedorismo. Não seria fiel afirmar que renda variável só é assunto do Ensino Médio ou que o N1 trata apenas de orçamento. As provas N1 de 2024–2025 incluem juros, economia, produtos financeiros e riscos.
+Os três cadernos de 2026 compartilham os mesmos grandes conceitos. Varia a aproximação com a vida e há seções narrativas e de empreendedorismo. Não seria fiel afirmar que renda variável só é assunto do Ensino Médio ou que o N1 trata apenas de orçamento. As provas N1 de 2024 a 2025 incluem juros, economia, produtos financeiros e riscos.
 
 O conteúdo foi desdobrado em 28 unidades autorais: dinheiro; pagamentos e instituições; necessidades; orçamento; preços; metas; porcentagem; descontos; juros simples; juros compostos; crédito; inflação; Selic; PIB; poupar; riscos; renda fixa; indexadores; poupança; títulos públicos; emissores; garantias; ações; bolsa e fundos; retorno real; valor no tempo; ofertas digitais; leitura de prova. Retorno real e equivalência temporal são aprofundamentos explicitamente identificados; não se convertem em exigência formal para todos os pequenos.
 
@@ -142,15 +142,15 @@ As questões mudam a operação pedida: algumas exigem reconhecer uma instituiç
 
 | Páginas do PDF | Contribuição aproveitada | Tratamento no curso |
 |---|---|---|
-| 6–10 | Dinheiro em situações concretas; representação de recursos limitados | Histórias e fichas fictícias; sem mesada obrigatória ou compra real |
-| 11–16 | Desejos, necessidades e objetivos visíveis | Contexto e finalidade; sem moralizar desejos ou avaliar a espera como traço da criança |
-| 18–20 | Compartilhamento de recursos, tempo e cuidado | Possibilidade contextual, sem doação obrigatória ou exposição familiar |
-| 21–25 | Meta de poupança e progresso visível | Corrigir exemplo numérico e separar aporte de rendimento |
-| 26–31 | Organizar orçamento com representações | Usar dados fictícios; apoio antes de exigir; não pedir contas reais da família |
-| 32–34 | Reconhecer compras por impulso | Comparar escolhas sem transformar recompensa familiar em retorno de investimento |
-| 36–39 | Reserva para imprevistos | Relação entre finalidade e acesso; sem transferir despesas essenciais para a criança |
-| 40–46 | Pressão social e compras digitais | Situações fictícias e critérios; não dar cartão nem pedir cadastro para praticar |
-| 47–49 | Reconhecer serviços bancários e dados pessoais | Adaptar ao Brasil e distinguir conta, pagamento, produto e proteção |
+| 6 a 10 | Dinheiro em situações concretas; representação de recursos limitados | Histórias e fichas fictícias; sem mesada obrigatória ou compra real |
+| 11 a 16 | Desejos, necessidades e objetivos visíveis | Contexto e finalidade; sem moralizar desejos ou avaliar a espera como traço da criança |
+| 18 a 20 | Compartilhamento de recursos, tempo e cuidado | Possibilidade contextual, sem doação obrigatória ou exposição familiar |
+| 21 a 25 | Meta de poupança e progresso visível | Corrigir exemplo numérico e separar aporte de rendimento |
+| 26 a 31 | Organizar orçamento com representações | Usar dados fictícios; apoio antes de exigir; não pedir contas reais da família |
+| 32 a 34 | Reconhecer compras por impulso | Comparar escolhas sem transformar recompensa familiar em retorno de investimento |
+| 36 a 39 | Reserva para imprevistos | Relação entre finalidade e acesso; sem transferir despesas essenciais para a criança |
+| 40 a 46 | Pressão social e compras digitais | Situações fictícias e critérios; não dar cartão nem pedir cadastro para praticar |
+| 47 a 49 | Reconhecer serviços bancários e dados pessoais | Adaptar ao Brasil e distinguir conta, pagamento, produto e proteção |
 
 Na página22, o texto afirma que um dólar por semana dos oito aos dezesseis anos supera três mil dólares. Sem rendimento e sem outros aportes, 1 × 52 × 8 = 416 dólares. A quantia declarada não decorre dos dados. O curso substitui por contas verificáveis e explicita quando há rendimento.
 
@@ -193,8 +193,8 @@ for k,label in labels.items():report+=f"- {k}: {link(k,label)} • {S[k]['pages'
 report+='''
 Fontes locais fornecidas:
 
-- `C:/Users/tocha/Downloads/735139218-Financial-Education-for-Kids.pdf` — Financial Education for Kids, 49 páginas; sem atribuição autoral segura identificada.
-- `C:/Users/tocha/Downloads/Guia_Perfis_Pedagogicos_Sistema_Zero (1).docx` — guia de perfis, edição de6 de dezembro de2026.
+- `C:/Users/tocha/Downloads/735139218-Financial-Education-for-Kids.pdf`: Financial Education for Kids, 49 páginas; sem atribuição autoral segura identificada.
+- `C:/Users/tocha/Downloads/Guia_Perfis_Pedagogicos_Sistema_Zero (1).docx`: guia de perfis, edição de6 de dezembro de2026.
 
 Referências do projeto consultadas: diretrizes pedagógicas e de voz das aulas; roteiro e módulos do curso para pais Transformando o vilão em aliado; catálogo, classificações e trilhas da Missão Saber. A decisão do usuário de priorizar curso teórico e separar bibliotecas prevalece sobre o formato de montagem de jogos.
 '''
@@ -367,7 +367,7 @@ qmap={
 qmap['S08']=['orcamento','necessidades','pagamentos','juros-compostos','metas','metas','juros-compostos','inflacao','titulos-publicos','selic','risco','indexadores','garantias','bolsa','bolsa']
 exam_report='''# Mapa de questões oficiais e diagnóstico de cobertura
 
-As referências abaixo apontam o assunto principal de cada questão nas provas2024–2025 e simulados2025. São165 referências. Uma questão pode envolver vários conteúdos; o índice escolhe um destino de retomada e não substitui sua leitura. Não foram reproduzidos enunciados ou alternativas.
+As referências abaixo apontam o assunto principal de cada questão nas provas2024 a 2025 e simulados2025. São165 referências. Uma questão pode envolver vários conteúdos; o índice escolhe um destino de retomada e não substitui sua leitura. Não foram reproduzidos enunciados ou alternativas.
 
 O mapa é útil para a autoria e para localizar exemplos oficiais depois do ensino. Não é uma lista de questões a expor antes de um simulado reservado nem uma previsão da prova de2027.
 '''
@@ -376,7 +376,7 @@ for sid,keys in qmap.items():
     expected=15 if sid in ['S06','S07','S08'] else 20
     assert len(keys)==expected,(sid,len(keys))
     t=(PESQ/'oficiais'/f'{sid}.txt').read_text(encoding='utf-8')
-    answers={int(q):a for q,a in re.findall(r'Questão\s+(\d{2})\s*[–-]\s*Alternativa\s+([A-E])',t)}
+    answers={int(q):a for q,a in re.findall(r'Questão\s+(\d{2})\s*[\u2013-]\s*Alternativa\s+([A-E])',t)}
     assert len(answers)==expected,(sid,len(answers))
     exam_report+=f"\n## {labels[sid]}\n\nFonte: {link(sid,labels[sid])}.\n\n| Questão | Unidade de retomada | Gabarito publicado |\n|---|---|---|\n"
     for n,k in enumerate(keys,1):
