@@ -45,7 +45,7 @@ jobs:
         run: |
           set -euo pipefail
           baseline_dir="$RUNNER_TEMP/sz-objectives-bundle-reference"
-          git -c gc.auto=0 -c maintenance.auto=false worktree add --no-checkout --detach "$baseline_dir" a395dd944bf2a063a5173c517fce477043789251
+          git -c gc.auto=0 -c maintenance.auto=false worktree add --no-checkout --detach "$baseline_dir" 407bd1de5b1ad4d5d95e83808164ef6998403b5d
           git -C "$baseline_dir" sparse-checkout set packages patches docs scripts experiments
           git -C "$baseline_dir" checkout
           (cd "$baseline_dir" && bun install --frozen-lockfile --ignore-scripts)
