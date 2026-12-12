@@ -882,7 +882,7 @@ export class DrizzleProfileMergeRepository {
    * Os pares que o adulto pode juntar a partir de um perfil (a página do filho): o provisório
    * arquivado ligado a este perfil (coorte a) e o perfil assumido da escola com outro perfil da
    * conta (coorte b, só para o dono de S). `organizes` diz quais perfis o adulto organiza agora (a
-   * guarda de agora). A coorte a só aparece quando S tem trabalho (`hasWork`, a leitura do
+   * guarda de agora). A coorte a só aparece quando S tem trabalho (a leitura em lote do
    * Members). A junção de outro adulto aparece com o estado e sem o id (só quem começou a lê).
    */
   async candidates(
@@ -890,7 +890,7 @@ export class DrizzleProfileMergeRepository {
     profileId: string,
     deps: {
       organizes: (profileIds: string[]) => Promise<Set<string>>
-      hasWork: (profileId: string) => Promise<boolean>
+      hasWorkBatch: (profileIds: readonly string[]) => Promise<ReadonlyMap<string, boolean>>
       authorityWindow?: AuthorityWindowClock
     },
   ): Promise<ProfileMergeCandidate[]> {
@@ -1064,12 +1064,25 @@ export class DrizzleProfileMergeRepository {
       ) latest on true`),
     )
     const historyByPair = new Map(histories.map((history) => [history.pairIndex, history]))
+    const workIds = [
+      ...new Set(
+        eligible.flatMap((pair, index) =>
+          pair.origin === 'linked_archived' && historyByPair.get(index)?.state !== 'done'
+            ? [pair.source.id]
+            : [],
+        ),
+      ),
+    ]
+    const work = workIds.length
+      ? await read(() => deps.hasWorkBatch(workIds))
+      : new Map<string, boolean>()
+    if (work.size !== workIds.length || workIds.some((id) => typeof work.get(id) !== 'boolean'))
+      throw new FamilyAuthorityUnavailableError()
     const visible: { pair: Pair; last: (typeof histories)[number] | undefined }[] = []
     for (const [index, pair] of eligible.entries()) {
       const last = historyByPair.get(index)
       if (last?.state === 'done') continue
-      if (pair.origin === 'linked_archived' && !(await read(() => deps.hasWork(pair.source.id))))
-        continue
+      if (pair.origin === 'linked_archived' && work.get(pair.source.id) !== true) continue
       visible.push({ pair, last })
     }
     const names = await read(() =>

@@ -1,5 +1,15 @@
 # CLAUDE.md — @sistemazero/members
 
+## Trabalho escolar em lote (revisão Família, 12/12/2026)
+
+`POST /members/internal/kids-journey/school-provisional-work/batch` usa a mesma credencial
+dedicada de admissão do Auth e recusa contexto humano. Não é publicada no gateway. O contrato
+limita50 UUIDs distintos e correlaciona cada booleano ao perfil pedido. O leitor Drizzle faz
+uma consulta com `VALUES` limitado e `EXISTS` por perfil nos mesmos dois fatos anteriores:
+registro canônico ou tentativa `institution_assignment`. Não admite, trava ou grava perfis.
+A consulta individual delega ao mesmo leitor com um perfil. A qualificação de SQL é remota;
+contagem de consultas não é uma medida de latência do staging.
+
 
 ## Fontes Python privadas dos objetivos — candidata isolada (10/12)
 

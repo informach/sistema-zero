@@ -9,7 +9,7 @@ import { Elysia } from 'elysia'
 import { KidsProfileAdmissionService } from '../../src/application/kids-journey/kids-profile-admission.service'
 import { ProfileAdmissionInstitutionalOriginError } from '../../src/domain/kids-journey/kids-journey.errors'
 import type { KidsJourneyOwner } from '../../src/domain/ports/kids-journey-repository.port'
-import type { SchoolProvisionalWorkReader } from '../../src/domain/ports/school-provisional-work.port'
+import type { SchoolProvisionalWorkBatchReader } from '../../src/domain/ports/school-provisional-work.port'
 import { loadEnv } from '../../src/infrastructure/config/env'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
 import { kidsProfileAdmissionRoutes } from '../../src/interfaces/http/routes/kids-profile-admission.routes'
@@ -23,7 +23,7 @@ function app(
   published = true,
   institutional: 'mounted' | 'absent' = 'mounted',
   accountRoute: 'family' | 'school_origin' = 'family',
-  schoolProvisionalWork?: SchoolProvisionalWorkReader,
+  schoolProvisionalWork?: SchoolProvisionalWorkBatchReader,
 ) {
   const calls: KidsJourneyOwner[] = []
   const v2Calls: LearnerMaterializationV2Command[] = []
@@ -251,10 +251,14 @@ describe('revisão final da Escola: o trabalho do perfil provisório', () => {
 
   function withWork(hasWork: boolean) {
     const asked: string[] = []
-    const reader: SchoolProvisionalWorkReader = {
+    const reader: SchoolProvisionalWorkBatchReader = {
       async hasWork(id) {
         asked.push(id)
         return hasWork
+      },
+      async hasWorkBatch(ids) {
+        asked.push(...ids)
+        return new Map(ids.map((id) => [id, hasWork]))
       },
     }
     return { asked, f: app(token, true, 'mounted', 'family', reader) }
@@ -301,5 +305,40 @@ describe('revisão final da Escola: o trabalho do perfil provisório', () => {
     expect(((await response.json()) as { error?: { code?: string } }).error?.code).toBe(
       'SCHOOL_ACCESS_UNAVAILABLE',
     )
+  })
+
+  test('o lote tem a mesma credencial privada e recusa ids repetidos ou fora do limite', async () => {
+    const { asked, f } = withWork(true)
+    const batchPath = `${path}/batch`
+    const ids = [profileId, randomUUID()]
+    const input = { purpose: 'school_provisional_work_batch_v1', profileIds: ids }
+    expect((await f.request(input, {}, batchPath)).status).toBe(401)
+    expect(
+      (
+        await f.request(
+          { ...input, profileIds: [profileId, profileId] },
+          { 'x-internal-token': token },
+          batchPath,
+        )
+      ).status,
+    ).toBe(400)
+    expect(
+      (
+        await f.request(
+          { ...input, profileIds: Array.from({ length: 51 }, () => randomUUID()) },
+          { 'x-internal-token': token },
+          batchPath,
+        )
+      ).status,
+    ).toBe(400)
+    expect(asked.length).toBe(0)
+    const result = await f.request(input, { 'x-internal-token': token }, batchPath)
+    expect(result.status).toBe(200)
+    expect(result.headers.get('cache-control')).toBe('private, no-store')
+    expect(await result.json()).toEqual({
+      purpose: input.purpose,
+      items: ids.map((id) => ({ profileId: id, hasWork: true })),
+    })
+    expect(asked).toEqual(ids)
   })
 })

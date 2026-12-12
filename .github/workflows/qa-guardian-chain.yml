@@ -85,6 +85,7 @@ jobs:
           packages/core/tests/account-session-authentication.test.ts
           packages/core/tests/profile-merge.test.ts packages/core/tests/profile-merge-staff-revert.test.ts
           packages/auth/tests/unit/profile-merge.service.test.ts
+          packages/auth/tests/unit/members-school-provisional-work-gateway.test.ts
           packages/auth/tests/unit/profile-age.test.ts
           packages/auth/tests/unit/guardian-governance-service.test.ts
       - name: Coortes e regressões do trabalhador da junção com sessões reais
@@ -219,6 +220,7 @@ jobs:
           packages/members/tests/integration/owned-creative-tools-access.test.ts
           packages/members/tests/unit/free-tool-access.service.test.ts
           packages/members/tests/unit/owned-pensa-board.test.ts
+          packages/members/tests/unit/kids-profile-admission.test.ts
           packages/members/tests/native-free-creations-routes.test.ts
           packages/hub/tests/unit/hub-actor-identity-http.gateway.test.ts
           packages/helpdesk/tests/unit/protected-hub-target-client.test.ts
@@ -256,6 +258,7 @@ jobs:
         run: >-
           bun --no-env-file test tests/db/access-rights.repository.test.ts
           tests/db/family-dependency-source.test.ts tests/db/family-dependency-allocation.test.ts
+          tests/db/school-provisional-work.test.ts
           tests/db/family-dependency-producer-integration.test.ts
           tests/db/parent-controls.repository.test.ts
           tests/db/commerce-fulfillment.test.ts tests/db/family-commerce-coverage.test.ts

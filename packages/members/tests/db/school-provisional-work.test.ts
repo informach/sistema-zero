@@ -40,6 +40,22 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       }).prepare(createSchoolLearningExecutionRequest(f.options))
       expect(await reader.hasWork(f.profileId)).toBe(true)
       expect(await reader.hasWork(randomUUID())).toBe(false)
+      const absent = randomUUID()
+      const ids = [absent, f.profileId, randomUUID()]
+      const options = database.connection.sql.options
+      const previous = options.debug
+      let reads = 0
+      options.debug = () => {
+        reads += 1
+      }
+      try {
+        expect([...(await reader.hasWorkBatch(ids))]).toEqual(
+          ids.map((id) => [id, id === f.profileId]),
+        )
+        expect(reads).toBe(1)
+      } finally {
+        options.debug = previous
+      }
     }, 30_000)
 
     test('a tentativa da Biblioteca Escolar no tablet conta (o gravador real do lote K)', async () => {
@@ -76,6 +92,11 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       })
       expect(started.created).toBe(true)
       expect(await reader.hasWork(bia)).toBe(true)
+      const missing = randomUUID()
+      expect([...(await reader.hasWorkBatch([missing, bia]))]).toEqual([
+        [missing, false],
+        [bia, true],
+      ])
     }, 30_000)
   },
 )

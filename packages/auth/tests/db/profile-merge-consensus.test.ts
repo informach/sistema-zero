@@ -138,7 +138,7 @@ describe.skipIf(!url)('junção com concordância dos responsáveis afetados', (
         s.child.id,
         {
           organizes: async () => new Set(),
-          hasWork: async () => false,
+          hasWorkBatch: async (ids) => new Map(ids.map((id) => [id, false])),
         },
       ),
     ).toMatchObject([{ runId: s.runId, state: 'preview', target: { profileId: s.child.id } }])

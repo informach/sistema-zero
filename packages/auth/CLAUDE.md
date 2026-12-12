@@ -1,5 +1,14 @@
 # CLAUDE.md — @sistemazero/auth
 
+## Leitura de trabalho escolar em lote (revisão Família, 12/12/2026)
+
+A busca de candidatos de junção pede de uma vez o trabalho dos perfis arquivados elegíveis:
+`hasWorkBatch` chama a porta privada do Members com até50 UUIDs únicos. A seleção de pares,
+guarda e descarte de junções já concluídas vêm antes da chamada. O mesmo prazo factual original
+cerca o lote antes e depois; não nasce outra janela. Resultado incompleto ou de outro perfil
+fecha a leitura inteira, nunca vira `false`, lista parcial ou fallback para chamadas individuais.
+O resgate do bilhete conserva `hasWork` individual, que continua usando o mesmo transporte.
+
 ## Reversão manual de junção (revisão Família, 11/12/2026)
 
 - Não aceitar staffId como autorização. `profile-merge-staff.repository.ts` exige

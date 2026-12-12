@@ -74,3 +74,58 @@ test('resposta de outro perfil, torta ou com erro vira falha', async () => {
     expect(await rejection(client.hasWork(profileId))).toBeInstanceOf(Error)
   }
 })
+
+test('um lote usa uma chamada e conserva os resultados de cada perfil na ordem pedida', async () => {
+  const ids = [profileId, randomUUID(), randomUUID()]
+  const { client, calls } = gateway('test-admission-token', (_url, init) => {
+    const request = JSON.parse(String(init?.body))
+    return Response.json({
+      purpose: request.purpose,
+      items: request.profileIds.map((id: string, index: number) => ({
+        profileId: id,
+        hasWork: index === 1,
+      })),
+    })
+  })
+  expect([...(await client.hasWorkBatch(ids))]).toEqual(ids.map((id, index) => [id, index === 1]))
+  expect(calls.length).toBe(1)
+  expect(calls[0]!.url).toBe(
+    'http://members.test/members/internal/kids-journey/school-provisional-work/batch',
+  )
+  expect(JSON.parse(String(calls[0]!.init?.body))).toEqual({
+    purpose: 'school_provisional_work_batch_v1',
+    profileIds: ids,
+  })
+})
+
+test('lote incompleto, repetido, trocado ou excessivo nunca vira ausência de trabalho', async () => {
+  const ids = [profileId, randomUUID()]
+  for (const entries of [
+    [{ profileId: ids[0], hasWork: false }],
+    [
+      { profileId: ids[0], hasWork: false },
+      { profileId: ids[0], hasWork: false },
+    ],
+    [
+      { profileId: ids[1], hasWork: false },
+      { profileId: ids[0], hasWork: false },
+    ],
+    [
+      { profileId: ids[0], hasWork: false },
+      { profileId: randomUUID(), hasWork: false },
+    ],
+  ]) {
+    const { client } = gateway('test-admission-token', () =>
+      Response.json({ purpose: 'school_provisional_work_batch_v1', items: entries }),
+    )
+    expect(await rejection(client.hasWorkBatch(ids))).toBeInstanceOf(Error)
+  }
+  const { client, calls } = gateway('test-admission-token', () => Response.json({}))
+  for (const invalid of [
+    [],
+    [profileId, profileId],
+    Array.from({ length: 51 }, () => randomUUID()),
+  ])
+    expect(await rejection(client.hasWorkBatch(invalid))).toBeInstanceOf(Error)
+  expect(calls.length).toBe(0)
+})

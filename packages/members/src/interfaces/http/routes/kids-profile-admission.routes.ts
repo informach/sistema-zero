@@ -6,6 +6,8 @@ import { FamilyLearnerMaterializationCommandSchema } from '@sistemazero/core/pro
 
 import {
   InstitutionalProfileAdmissionCommandSchema,
+  SchoolProvisionalWorkBatchReceiptSchema,
+  SchoolProvisionalWorkBatchRequestSchema,
   SchoolProvisionalWorkReceiptSchema,
   SchoolProvisionalWorkRequestSchema,
 } from '@sistemazero/core/profile-admission/institutional-admission'
@@ -16,7 +18,7 @@ import { Elysia, t } from 'elysia'
 
 import type { KidsProfileAdmissionService } from '../../../application/kids-journey/kids-profile-admission.service'
 
-import type { SchoolProvisionalWorkReader } from '../../../domain/ports/school-provisional-work.port'
+import type { SchoolProvisionalWorkBatchReader } from '../../../domain/ports/school-provisional-work.port'
 
 import { SchoolAccessUnavailableError } from '../../../domain/school-access/school-access.errors'
 
@@ -30,7 +32,7 @@ export function kidsProfileAdmissionRoutes(deps: {
   admissionToken: string | undefined
 
   /** Revisão final da Escola: sem o leitor, a rota responde 503 e o Auth recusa ligar o perfil. */
-  schoolProvisionalWork?: SchoolProvisionalWorkReader
+  schoolProvisionalWork?: SchoolProvisionalWorkBatchReader
 }) {
   const provisionalWork = deps.schoolProvisionalWork
 
@@ -118,6 +120,28 @@ export function kidsProfileAdmissionRoutes(deps: {
           })
         },
         { body: SchoolProvisionalWorkRequestSchema },
+      )
+
+      .post(
+        '/school-provisional-work/batch',
+        async ({ body, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          if (!provisionalWork) throw new SchoolAccessUnavailableError()
+          const result = await provisionalWork.hasWorkBatch(body.profileIds)
+          if (
+            result.size !== body.profileIds.length ||
+            body.profileIds.some((id) => typeof result.get(id) !== 'boolean')
+          )
+            throw new SchoolAccessUnavailableError()
+          return SchoolProvisionalWorkBatchReceiptSchema.parse({
+            purpose: body.purpose,
+            items: body.profileIds.map((profileId) => ({
+              profileId,
+              hasWork: result.get(profileId),
+            })),
+          })
+        },
+        { body: SchoolProvisionalWorkBatchRequestSchema },
       )
 
       .post(

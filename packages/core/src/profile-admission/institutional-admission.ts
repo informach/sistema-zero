@@ -102,3 +102,29 @@ export const SchoolProvisionalWorkReceiptSchema = z
   })
   .readonly()
 export type SchoolProvisionalWorkReceipt = z.infer<typeof SchoolProvisionalWorkReceiptSchema>
+
+export const SCHOOL_PROVISIONAL_WORK_BATCH_MAX = 50
+const distinctProfiles = (ids: readonly string[]) =>
+  new Set(ids.map((id) => id.toLowerCase())).size === ids.length
+export const SchoolProvisionalWorkBatchRequestSchema = z
+  .strictObject({
+    purpose: z.literal('school_provisional_work_batch_v1'),
+    profileIds: z
+      .array(IdentityUuidSchema)
+      .min(1)
+      .max(SCHOOL_PROVISIONAL_WORK_BATCH_MAX)
+      .refine(distinctProfiles, 'Perfis repetidos.')
+      .readonly(),
+  })
+  .readonly()
+export const SchoolProvisionalWorkBatchReceiptSchema = z
+  .strictObject({
+    purpose: z.literal('school_provisional_work_batch_v1'),
+    items: z
+      .array(z.strictObject({ profileId: IdentityUuidSchema, hasWork: z.boolean() }).readonly())
+      .min(1)
+      .max(SCHOOL_PROVISIONAL_WORK_BATCH_MAX)
+      .refine((items) => distinctProfiles(items.map((item) => item.profileId)), 'Perfis repetidos.')
+      .readonly(),
+  })
+  .readonly()

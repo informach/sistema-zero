@@ -30,6 +30,7 @@ import {
   type ProfileMergeWork,
   type StepRecord,
 } from '../../src/infrastructure/persistence/drizzle/profile-merge.repository'
+import { schoolProvisionalWorkFixture } from '../support/school-provisional-work-fixture'
 
 // Lote M do Sistema Zero Escola: o coordenador da junção no Auth, com o repositório e os pares
 // falsos. O SQL do repositório tem a prova no Postgres real (tests/db/profile-merge.test.ts).
@@ -346,7 +347,7 @@ function service(
     repository: repository as never,
     peers: peers(log, behavior),
     guardianAuthority,
-    provisionalWork: { hasWork: async () => true },
+    provisionalWork: schoolProvisionalWorkFixture(async () => true),
     allowance: { getAllowance: async () => ({ maxProfiles: 4 }) },
     logger: { warn() {}, error() {} },
     ...options,
@@ -365,13 +366,11 @@ describe('o passo seguinte', () => {
     const { merges, repository } = service([], {}, () => true, {
       clock: () => now,
       monotonic: () => mono,
-      provisionalWork: {
-        hasWork: async () => {
-          workReads++
-          mono += 100
-          return true
-        },
-      },
+      provisionalWork: schoolProvisionalWorkFixture(async () => {
+        workReads++
+        mono += 100
+        return true
+      }),
       guardianAuthority: {
         authorize: async () => {
           throw new Error('Unexpected individual authority')
@@ -390,7 +389,7 @@ describe('o passo seguinte', () => {
     })
     repository.candidates = async (_actor, _profileId, deps) => {
       await deps.organizes([S, F])
-      await deps.hasWork(S)
+      await deps.hasWorkBatch([S])
       return []
     }
     await expect(merges.candidates(ACTOR, F)).rejects.toBeInstanceOf(
@@ -407,18 +406,16 @@ describe('o passo seguinte', () => {
     let wall = now.getTime(),
       mono = 0,
       workReads = 0,
-      oldHasWork: (id: string) => Promise<boolean> = async () => {
+      oldHasWork: (ids: readonly string[]) => Promise<ReadonlyMap<string, boolean>> = async () => {
         throw new Error('Missing captured operation')
       }
     const { merges, repository } = service([], {}, () => true, {
       clock: () => new Date(wall),
       monotonic: () => mono,
-      provisionalWork: {
-        hasWork: async () => {
-          workReads++
-          return true
-        },
-      },
+      provisionalWork: schoolProvisionalWorkFixture(async () => {
+        workReads++
+        return true
+      }),
       guardianAuthority: {
         authorize: async () => {
           throw new Error('Unexpected individual authority')
@@ -434,7 +431,7 @@ describe('o passo seguinte', () => {
     })
     repository.candidates = async (_actor, _profileId, deps) => {
       expect(await deps.organizes([S, F])).toEqual(new Set([S, F]))
-      oldHasWork = deps.hasWork
+      oldHasWork = deps.hasWorkBatch
       if (mode === 'wall') wall += 100
       else if (mode === 'monotonic') mono += 100
       else wall -= 1
@@ -445,7 +442,7 @@ describe('o passo seguinte', () => {
     )
     wall = now.getTime()
     mono = 0
-    await expect(oldHasWork(S)).rejects.toBeInstanceOf(FamilyAuthorityUnavailableError)
+    await expect(oldHasWork([S])).rejects.toBeInstanceOf(FamilyAuthorityUnavailableError)
     expect(workReads).toBe(0)
   })
   test('a listagem confere toda a guarda em um lote, sem uma autorização por perfil', async () => {
@@ -485,6 +482,47 @@ describe('o passo seguinte', () => {
     await merges.candidates(ACTOR, F)
     expect(single).toBe(0)
     expect(batches).toBe(1)
+  })
+
+  test('o trabalho em lote conserva cada booleano e recusa resultado incompleto ou trocado', async () => {
+    for (const reply of [
+      new Map([
+        [S, true],
+        [F, false],
+      ]),
+      new Map([[S, true]]),
+      new Map([
+        [S, true],
+        [RUN, false],
+      ]),
+    ]) {
+      let calls = 0
+      const { merges, repository } = service([], {}, () => true, {
+        provisionalWork: {
+          hasWork: async () => {
+            throw Error('Unexpected individual work read')
+          },
+          hasWorkBatch: async (ids) => {
+            calls++
+            expect(ids).toEqual([S, F])
+            return reply
+          },
+        },
+      })
+      repository.candidates = async (_actor, _profileId, deps) => {
+        expect([...(await deps.hasWorkBatch([S, F]))]).toEqual([
+          [S, true],
+          [F, false],
+        ])
+        return []
+      }
+      if (reply.has(F)) await merges.candidates(ACTOR, F)
+      else
+        await expect(merges.candidates(ACTOR, F)).rejects.toBeInstanceOf(
+          FamilyAuthorityUnavailableError,
+        )
+      expect(calls).toBe(1)
+    }
   })
 
   test('a decisão de outra sessão da mesma conta não autoriza iniciar uma junção', async () => {
@@ -692,7 +730,7 @@ describe('ProfileMergeService', () => {
           repository: fakeRepository([]) as never,
           peers: peers([]).slice(0, 2),
           guardianAuthority: { authorize: async () => ({}) } as never,
-          provisionalWork: { hasWork: async () => false },
+          provisionalWork: schoolProvisionalWorkFixture(async () => false),
           allowance: { getAllowance: async () => ({ maxProfiles: 0 }) },
           logger: { warn() {}, error() {} },
         }),

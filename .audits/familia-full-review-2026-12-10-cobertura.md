@@ -1,6 +1,21 @@
 # Cobertura da revisão integral
 
 ## Registro de12/12/2026 — revisão ainda em execução
+Atualização de infraestrutura: a identidade privada CI era legível, mas sua chave pública não
+estava registrada no contexto da credencial API. Registro da chave pública existente pelo CLI
+oficial, sem trocar segredos ou remover chaves:49015055506 passou; leitura independente posterior
+49015573822 confirmou fingerprint presente e preflight oficial Auth/Members aprovado.
+Nenhum deploy/apply foi feito por essas duas provas. FULL49011983700/bb564 concluiu integralmente
+com sucesso. O diagnóstico isolado foi integrado ao público em a67cd0ac64; CI49016266143 aguarda
+a onda pública anterior. Ainda não foi implantado nem resolveu o circuito do processo em execução.
+QA49014246489/5e566eb55b e QA49015551319/a83c66494e concluíram todos os19grupos com sucesso.
+
+F17: a leitura de trabalho escolar foi agrupada em uma RPC privada de até50perfis únicos,
+com correlação completa e prazo original, depois das mesmas guardas de elegibilidade. O Members
+consulta os dois fatos anteriores em uma SQL, sem efeitos de admissão. Os45casos focais/195asserts
+passaram; os novos casos reais de SQL, contagem de consulta e seleção de origens arquivadas
+ainda aguardam o runner. Não há medida nova de latência ou qualificação de staging deste lote.
+
 Atualização posterior: QA49011734745/3caa54a367 concluiu os19grupos com sucesso,
 incluindo PostgreSQL16/18 e Pensa sob o perfil físico P, leitura após revogação e escrita
 recusada. FULL53ea49006539005 encerrou com falhas: aridade do roteador corrigida em232048cf9c;

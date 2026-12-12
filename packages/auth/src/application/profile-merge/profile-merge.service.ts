@@ -29,7 +29,7 @@ import {
 } from '../../domain/ports/guardian-authorization-repository.port'
 import type { ProfileAllowanceGateway } from '../../domain/ports/profile-allowance-gateway.port'
 import type { ProfileMergePeerClient } from '../../domain/ports/profile-merge-peer.port'
-import type { SchoolProvisionalWorkReader } from '../../domain/ports/school-provisional-work.port'
+import type { SchoolProvisionalWorkBatchReader } from '../../domain/ports/school-provisional-work.port'
 import {
   ProfileMergeConsentMismatchError,
   ProfileMergeNotAllowedError,
@@ -74,7 +74,7 @@ export interface ProfileMergeServiceDeps {
   repository: Repository
   peers: readonly ProfileMergePeerClient[]
   guardianAuthority: GuardianAuthorizationRepository
-  provisionalWork: SchoolProvisionalWorkReader
+  provisionalWork: SchoolProvisionalWorkBatchReader
   /** O teto de perfis da conta (o Members): a volta da cerca só reativa S se couber. */
   allowance: ProfileAllowanceGateway
   logger: Pick<Logger, 'warn' | 'error'>
@@ -303,10 +303,12 @@ export class ProfileMergeService {
         }
         return allowed
       },
-      hasWork: async (id) => {
+      hasWorkBatch: async (ids) => {
         window.current()
-        const work = await this.deps.provisionalWork.hasWork(id)
+        const work = await this.deps.provisionalWork.hasWorkBatch(ids)
         window.current()
+        if (work.size !== ids.length || ids.some((id) => typeof work.get(id) !== 'boolean'))
+          throw new FamilyAuthorityUnavailableError()
         return work
       },
     })

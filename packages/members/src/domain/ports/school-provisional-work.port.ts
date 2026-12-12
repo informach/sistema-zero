@@ -7,3 +7,7 @@
 export interface SchoolProvisionalWorkReader {
   hasWork(profileId: string): Promise<boolean>
 }
+
+export interface SchoolProvisionalWorkBatchReader extends SchoolProvisionalWorkReader {
+  hasWorkBatch(profileIds: readonly string[]): Promise<ReadonlyMap<string, boolean>>
+}

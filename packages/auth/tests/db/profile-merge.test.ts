@@ -61,6 +61,7 @@ import { DrizzleUserRepository } from '../../src/infrastructure/persistence/driz
 import { createJoseTokenIssuer } from '../../src/infrastructure/security/jose-token-issuer'
 import { hs256Signing, TEST_AUDIENCE, TEST_ISSUER } from '../helpers'
 import { familyShowcaseAuthFixture } from '../support/family-showcase-v2-fixture'
+import { schoolProvisionalWorkFixture } from '../support/school-provisional-work-fixture'
 
 /**
  * Lote M do Sistema Zero Escola no PostgreSQL real: a junção do perfil da escola no da família,
@@ -122,7 +123,7 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
         },
       },
       guardianAuthority: new DrizzleGuardianAuthorizationRepository(conn.db),
-      provisionalWork: { hasWork: async () => false },
+      provisionalWork: schoolProvisionalWorkFixture(async () => false),
     })
 
   const actor = () => ({ actorId: adult.id, sessionId: adultSessionId })
@@ -361,7 +362,7 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
         apply: unexpected,
         revert: unexpected,
       })),
-      provisionalWork: { hasWork: unexpected },
+      provisionalWork: schoolProvisionalWorkFixture(unexpected),
       allowance: { getAllowance: unexpected },
       logger: { warn() {}, error() {} },
     })
@@ -620,7 +621,7 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
     }
     const candidates = await merges.candidates(initiator, target, {
       organizes: async (ids) => new Set(ids),
-      hasWork: async () => true,
+      hasWorkBatch: schoolProvisionalWorkFixture(async () => true).hasWorkBatch,
     })
     expect(candidates.map((candidate) => candidate.source.profileId)).toContain(
       student.provisionalId,
@@ -679,6 +680,41 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
     })
   })
 
+  test('as origens arquivadas elegíveis são lidas em um único lote, sem transformar falha em lista parcial', async () => {
+    const target = await familyChild()
+    const sources: string[] = []
+    for (let index = 0; index < 3; index++) {
+      const student = await learnerWithTicket()
+      await school().redeemTicket(claimsOf(), {
+        code: student.code,
+        birthDate: '2016-03-14',
+        mode: 'link_existing',
+        profileId: target,
+      })
+      sources.push(student.provisionalId)
+    }
+    // Members is a boundary double here. Auth links, eligibility and SQL are real.
+    const observed: string[][] = []
+    const result = await merges.candidates(actor(), target, {
+      organizes: async (ids) => new Set(ids),
+      hasWorkBatch: async (ids) => {
+        observed.push([...ids])
+        return new Map(ids.map((id) => [id, id !== sources[1]]))
+      },
+    })
+    expect(observed.length).toBe(1)
+    expect([...observed[0]!].sort()).toEqual([...sources].sort())
+    expect(result.map((row) => row.source.profileId).sort()).toEqual(
+      sources.filter((id) => id !== sources[1]).sort(),
+    )
+    await expect(
+      merges.candidates(actor(), target, {
+        organizes: async (ids) => new Set(ids),
+        hasWorkBatch: async () => new Map(),
+      }),
+    ).rejects.toBeInstanceOf(FamilyAuthorityUnavailableError)
+  })
+
   test('os candidatos da página do filho: o assumido aparece para o outro perfil da conta', async () => {
     const student = await learnerWithTicket()
     await school().redeemTicket(claimsOf(), {
@@ -690,21 +726,21 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
     const target = await familyChild()
     const fromTarget = await merges.candidates(actor(), target, {
       organizes: async (ids) => new Set(ids),
-      hasWork: async () => true,
+      hasWorkBatch: schoolProvisionalWorkFixture(async () => true).hasWorkBatch,
     })
     expect(fromTarget.map((entry) => [entry.origin, entry.source.profileId])).toEqual([
       ['taken_provisional', student.provisionalId],
     ])
     const fromSource = await merges.candidates(actor(), student.provisionalId, {
       organizes: async (ids) => new Set(ids),
-      hasWork: async () => true,
+      hasWorkBatch: schoolProvisionalWorkFixture(async () => true).hasWorkBatch,
     })
     expect(fromSource.map((entry) => entry.target.profileId)).toEqual([target])
     // Sem organizar S, nada.
     expect(
       await merges.candidates(actor(), target, {
         organizes: async () => new Set([target]),
-        hasWork: async () => true,
+        hasWorkBatch: schoolProvisionalWorkFixture(async () => true).hasWorkBatch,
       }),
     ).toEqual([])
     // A junção de outro adulto aparece com o estado e sem o id (só quem começou a lê).
@@ -717,7 +753,7 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
     )
     const mine = await merges.candidates(actor(), target, {
       organizes: async (ids) => new Set(ids),
-      hasWork: async () => true,
+      hasWorkBatch: schoolProvisionalWorkFixture(async () => true).hasWorkBatch,
     })
     expect(mine.map((entry) => [entry.runId, entry.state])).toEqual([[runId, 'previewing']])
     // Outro adulto que organiza os dois não é o dono de S: o par da coorte b nem aparece.
@@ -725,7 +761,7 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
     expect(
       await merges.candidates({ actorId: stranger.userId, sessionId: stranger.sessionId }, target, {
         organizes: async (ids) => new Set(ids),
-        hasWork: async () => true,
+        hasWorkBatch: schoolProvisionalWorkFixture(async () => true).hasWorkBatch,
       }),
     ).toEqual([])
   })
@@ -1004,7 +1040,7 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
       await expect(
         repository.candidates(actor(), target, {
           organizes: async (ids) => new Set(ids),
-          hasWork: async () => true,
+          hasWorkBatch: schoolProvisionalWorkFixture(async () => true).hasWorkBatch,
         }),
       ).rejects.toBeInstanceOf(FamilyAuthorityUnavailableError)
     } finally {
