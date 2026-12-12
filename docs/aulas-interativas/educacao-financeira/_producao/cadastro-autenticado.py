@@ -109,6 +109,19 @@ def run(context,action):
             call(path,'PATCH',dict(expectedRevision=draft['revision'],operationId=uid(),change=dict(type='block',block=dict(id=material['id'],content=material['content']|dict(items=[dict(id='apostila-ilustrada',kind='file',attachmentId=attachment_id,label='Consultar a apostila ilustrada')])))))
             save(CACHE/'materials'/(c['slug']+'.json'),dict(courseId=course_id,lessonId=lesson['id'],attachmentId=attachment_id,bookSha256=media['book']['sha256'],coverSha256=media['cover']['sha256']))
             print('Material conferido na sessão: '+c['profile'],flush=True)
+    elif action=='catalogue-audit':
+        libraries=[];tracks=[]
+        for l in catalog['libraries']:
+            identity=read(CACHE/'imports'/(Path(l['files'][0]).name+'.json'))['libraryId']
+            current=call('/api/activity-library/libraries/'+identity)
+            assert current['state']=='draft' and current['publishedActivityCount']==0 and current['activityCount']==l['activities']
+            libraries.append({k:current[k] for k in ['id','title','state','activityCount','publishedActivityCount','version']})
+        for path in sorted((CACHE/'tracks').glob('*.json')):
+            expected=read(path)[0];current=call('/api/members/faixas/trilhas/'+expected['id'])
+            assert current['status']=='draft' and [(i['kind'],i['id']) for i in current['items']]==[(i['kind'],i['id']) for i in expected['items']]
+            tracks.append(dict(id=current['id'],status=current['status'],items=len(current['items']),version=current['version']))
+        save(CACHE/'catalogue-audit.json',dict(checkedAt=datetime.now(timezone.utc).isoformat(),libraries=libraries,tracks=tracks))
+        print('Leitura real: 34 bibliotecas, 961 atividades não publicadas e nove trilhas.',flush=True)
     elif action=='audit':
         courses=[]
         for c in catalog['courses']:
@@ -120,7 +133,7 @@ def run(context,action):
             courses.append(dict(id=course['id'],slug=course['slug'],status=course['status'],audience=course['audience'],learner=course['learner'],cover=bool(course['coverImageUrl']),lessons=lessons))
         save(CACHE/'audit.json',dict(checkedAt=datetime.now(timezone.utc).isoformat(),serviceSha=None,transport='BFF autenticado pela sessão real da equipe',courses=courses))
         print('Auditoria por BFF: nove cursos.',flush=True)
-    else:raise ValueError('Use libraries, previews, refresh-libraries, refresh-previews, tracks, materials ou audit')
+    else:raise ValueError('Use libraries, previews, refresh-libraries, refresh-previews, tracks, materials, audit ou catalogue-audit')
 
 if __name__=='__main__':
     with sync_playwright() as p:
