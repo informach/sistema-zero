@@ -3,7 +3,6 @@ import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared
 import { PathnameContext } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
 import { createRoot } from 'react-dom/client'
 import { AppSidebar } from '../../src/components/kids/app-sidebar'
-import { ArquitetoAprender } from '../../src/components/kids/arquiteto/arquiteto-aprender'
 import { ArquitetoCriacoes } from '../../src/components/kids/arquiteto/arquiteto-criacoes'
 import {
   ArquitetoAulaTrancada,
@@ -27,7 +26,7 @@ import { FaiscaFerramentas } from '../../src/components/kids/faisca/faisca-criar
 import { FaiscaCursoHeroi } from '../../src/components/kids/faisca/faisca-curso-heroi'
 import { FaiscaEspacoTopo } from '../../src/components/kids/faisca/faisca-espaco'
 import { FaiscaTrilha } from '../../src/components/kids/faisca/faisca-trilha'
-import { AprenderDaFaixa } from '../../src/components/kids/faixa/aprender-faixa'
+import { AprenderLista } from '../../src/components/kids/faixa/aprender-faixa'
 import { FocusModeProvider } from '../../src/components/kids/focus-mode'
 import { FaiscaHome } from '../../src/components/kids/home/faisca-home'
 import { HomeEntry } from '../../src/components/kids/home/home-entry'
@@ -227,13 +226,6 @@ function Fixture() {
                         concluidas={1}
                         total={3}
                       />
-                    ) : location.pathname === '/trilhas' && band === 'arquiteto' ? (
-                      <ArquitetoAprender
-                        view={arqTracksView()}
-                        catalog={null}
-                        bandName="Arquiteto"
-                        gamification={arqGamification}
-                      />
                     ) : location.pathname === '/trilha' && band === 'arquiteto' ? (
                       <ArquitetoTrilha
                         track={arqTrilha()}
@@ -246,14 +238,40 @@ function Fixture() {
                         progresso={<div className="aq-carta p-5">3 de 9 cursos</div>}
                         lado={<div className="aq-carta p-5">Nesta trilha você vai</div>}
                       />
-                    ) : location.pathname === '/aprender-mais' &&
-                      (band === 'faisca' || band === 'explorador' || band === 'construtor') ? (
-                      <AprenderDaFaixa
-                        visual={band}
+                    ) : location.pathname === '/aprender-mais' ? (
+                      // Marco C (C1): o Aprender numa coluna só, nas 7 faixas.
+                      <AprenderLista
+                        look={
+                          band === 'arquiteto'
+                            ? { kind: 'arquiteto' }
+                            : band === 'faisca' ||
+                                band === 'explorador' ||
+                                band === 'construtor' ||
+                                band === 'inventor'
+                              ? { kind: 'faixa', visual: band }
+                              : { kind: 'kids' }
+                        }
+                        band={band}
                         catalog={null}
                         view={{
                           ...learningTracks(band),
-                          official: [learningTrack()],
+                          official: [
+                            learningTrack(),
+                            {
+                              ...learningTrack(),
+                              id: 'mat',
+                              name: 'Matemática',
+                              areaSlug: 'matematica',
+                              done: 0,
+                            },
+                            {
+                              ...learningTrack(),
+                              id: 'arte',
+                              name: 'Arte',
+                              areaSlug: 'arte',
+                              done: 3,
+                            },
+                          ],
                           free: [],
                           review: [
                             {
@@ -277,24 +295,6 @@ function Fixture() {
                             ],
                           },
                         }}
-                        outras={[
-                          {
-                            ...learningTrack(),
-                            id: 'mat',
-                            name: 'Matemática',
-                            areaSlug: 'matematica',
-                            done: 0,
-                          },
-                          {
-                            ...learningTrack(),
-                            id: 'arte',
-                            name: 'Arte',
-                            areaSlug: 'arte',
-                            done: 3,
-                          },
-                        ]}
-                        semTrilhaPrincipal={false}
-                        ladoMostraExtras={false}
                         cursos={[
                           {
                             ...homeCourse(1, 'aula-2'),

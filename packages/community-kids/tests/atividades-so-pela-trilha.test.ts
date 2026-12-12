@@ -7,12 +7,7 @@ import { join } from 'node:path'
  * leva mais a "Minhas bibliotecas" e o índice `/bibliotecas` volta ao Aprender.
  */
 const raiz = join(import.meta.dir, '..', 'src')
-const APRENDER = [
-  'app/(app)/trilhas/page.tsx',
-  'components/kids/faixa/aprender-faixa.tsx',
-  'components/kids/arquiteto/arquiteto-aprender.tsx',
-  'components/kids/explorador/explorador-aprender.tsx',
-]
+const APRENDER = ['app/(app)/trilhas/page.tsx', 'components/kids/faixa/aprender-faixa.tsx']
 
 describe('atividades só pela trilha', () => {
   test('o Aprender não tem "Minhas bibliotecas" nem link para o índice das bibliotecas', () => {

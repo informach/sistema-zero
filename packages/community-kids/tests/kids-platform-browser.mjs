@@ -258,6 +258,30 @@ await runKidsComponentBrowser(
             verdict: 'PASS',
           })
         }
+        {
+          // Marco C (C1): o Aprender numa coluna só, nas 7 faixas: as trilhas em lista, o desafio
+          // por último (nenhum no Realizador) e "Para relembrar" no fim. Sem liga, missões, mapa
+          // ou o "Caminho/Lista" (ficam no Início e na página da trilha).
+          await page.goto(`${origin}/aprender-mais?band=${band}`)
+          for (const secao of ['Para todas as idades', 'Para relembrar', 'Seus outros cursos'])
+            await page.getByRole('heading', { name: secao, exact: true }).waitFor()
+          const titulos = await page.locator('main h2').allTextContents()
+          assert.equal(titulos.at(-1), 'Para relembrar', `${band}: ${titulos.join(' | ')}`)
+          const desafio = page.getByText(/^Desafio · faixa /)
+          assert.equal(await desafio.count(), band === 'realizador' ? 0 : 1)
+          assert.equal(await page.getByRole('button', { name: 'Lista', exact: true }).count(), 0)
+          assert.equal(await page.getByText('Missões do dia').count(), 0)
+          assert.equal(await page.locator('main a[href="/bibliotecas"]').count(), 0)
+          assert.equal(
+            await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1),
+            false,
+            `${band}/aprender-mais/${width}: horizontal overflow`,
+          )
+          await page.screenshot({
+            path: join(artifacts, `${band}-aprender-mais-${width}.png`),
+            fullPage: true,
+          })
+        }
         if (band === 'arquiteto') {
           // A trilha do Arquiteto começa na lista (prancha P4) e tem o mapa a um clique (P4b).
           await page.goto(`${origin}/trilha?band=arquiteto`)
@@ -273,31 +297,6 @@ await runKidsComponentBrowser(
             fullPage: true,
           })
           continue
-        }
-        if (band === 'faisca' || band === 'explorador' || band === 'construtor') {
-          // O Aprender abaixo da trilha principal, no jeito da faixa (redesenho por faixa).
-          await page.goto(`${origin}/aprender-mais?band=${band}`)
-          for (const secao of [
-            'Mais trilhas da sua faixa',
-            'Para todas as idades',
-            'Para relembrar',
-            'Seus outros cursos',
-            'Para fazer',
-          ])
-            await page.getByRole('heading', { name: secao, exact: true }).waitFor()
-          // Marco B (B2): a atividade só abre pela trilha; o Aprender leva ao "Para fazer" e não
-          // mais à lista das bibliotecas.
-          assert.ok((await page.locator('main a[href="/atividades"]').count()) > 0)
-          assert.equal(await page.locator('main a[href="/bibliotecas"]').count(), 0)
-          assert.equal(
-            await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1),
-            false,
-            `${band}/aprender-mais/${width}: horizontal overflow`,
-          )
-          await page.screenshot({
-            path: join(artifacts, `${band}-aprender-mais-${width}.png`),
-            fullPage: true,
-          })
         }
         await page.goto(`${origin}/trilhas?band=${band}`)
         if (band === 'faisca' || band === 'explorador' || band === 'construtor') {
