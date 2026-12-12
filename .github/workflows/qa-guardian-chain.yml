@@ -226,6 +226,7 @@ jobs:
           packages/members/tests/unit/kids-profile-admission.test.ts
           packages/members/tests/native-free-creations-routes.test.ts
           packages/hub/tests/unit/hub-actor-identity-http.gateway.test.ts
+          packages/hub/tests/unit/error-handler.test.ts
           packages/helpdesk/tests/unit/protected-hub-target-client.test.ts
           packages/members/tests/unit/family-dependency-facts-gateway.test.ts
           packages/members/tests/unit/family-dependency-admission.test.ts
