@@ -277,28 +277,35 @@ export class SectionProgressionService {
     checks: readonly SectionPythonProjectCheck[]
     project: unknown
     userId: string
-    accountId: string
+    accountId: string | null
     curation: StudioProjectCuration
+    references: PythonObjectiveReferenceLease
+    authorize(signal: AbortSignal): Promise<void>
     signal?: AbortSignal
   }) {
     if (!this.python) throw new StudioPythonProjectCheckUnavailableError()
     const curation = StudioProjectCurationSchema.parse(input.curation)
+    const checks = structuredClone(input.checks)
+    const authorize = input.authorize
     const graded = await this.python.checker.grade({
       userId: input.userId,
       accountId: input.accountId,
       project: input.project,
-      checks: input.checks,
+      checks,
+      references: input.references,
       ...(input.signal ? { signal: input.signal } : {}),
       async authorize(signal) {
+        signal.throwIfAborted()
+        await authorize(signal)
         signal.throwIfAborted()
         return curation
       },
     })
     const byId = new Map(graded.results.map((item) => [item.checkId, item.passed]))
-    if (input.checks.some((check) => !byId.has(check.id)))
+    if (checks.some((check) => !byId.has(check.id)))
       throw new StudioPythonProjectCheckUnavailableError()
     const evaluation = summarizeSectionObjectives(
-      input.checks.map((check) => ({
+      checks.map((check) => ({
         checkId: check.id,
         passed: byId.get(check.id) === true,
         optional: Boolean(check.optional),

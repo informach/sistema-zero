@@ -21,6 +21,7 @@ import type { ArquipelagoObjectivesService } from '../../../application/arquipel
 import type { ArquipelagoReadsService } from '../../../application/arquipelago/arquipelago-reads.service'
 import type { ArquipelagoRoomService } from '../../../application/arquipelago/arquipelago-room.service'
 import type { ArquipelagoRuntimeService } from '../../../application/arquipelago/arquipelago-runtime.service'
+import type { StudioObjectiveRequestAuthority } from '../../../application/studio/python-mission-objective-references'
 import { AccessDeniedError } from '../../../domain/entitlement/entitlement.errors'
 import {
   ProjectCheckBusyError,
@@ -100,11 +101,14 @@ const PerguntaDasAulas = z.object({
   de: z.iso.datetime({ offset: true }).transform((v) => new Date(v)),
   ate: z.iso.datetime({ offset: true }).transform((v) => new Date(v)),
 })
-const PedidoDeVerificacao = z.object({
+const PedidoDeVerificacao = z.strictObject({
   requester: z.uuid(),
+  accountId: z.uuid().nullable(),
+  mission: z.strictObject({ id: z.uuid(), revision: z.number().int().positive() }),
   audience: Publico,
   objetivos: z.array(Objetivo).min(1).max(20),
   projetoInicial: Projeto,
+  gabarito: Projeto,
   projeto: Projeto,
 })
 
@@ -180,6 +184,19 @@ export function arquipelagoInternalRoutes(deps: {
   }
   token?: string
 }) {
+  const objectiveAuthority = (request: Request): StudioObjectiveRequestAuthority => {
+    const token = request.headers.get('x-arquipelago-token')
+    const signal = AbortSignal.any([request.signal, AbortSignal.timeout(160_000)])
+    return Object.freeze({
+      signal,
+      async assertCurrent(current: AbortSignal) {
+        current.throwIfAborted()
+        signal.throwIfAborted()
+        if (!deps.token || !token || !safeEqual(token, deps.token))
+          throw new UnauthorizedError('Chamada não autorizada')
+      },
+    })
+  }
   return (
     new Elysia({ prefix: '/members/internal/arquipelago' })
       .onBeforeHandle(({ headers }) => {
@@ -364,26 +381,28 @@ export function arquipelagoInternalRoutes(deps: {
        * Confere um desafio com o verificador das aulas (`AnaliseDosMembrosSchema`): blocos do
        * gabarito, vista dos objetivos, problemas e o gabarito/inicial em cada objetivo.
        */
-      .post('/objetivos/analisar', async ({ body, set }) => {
+      .post('/objetivos/analisar', async ({ body, set, request }) => {
         const pedido = PedidoDeAnalise.safeParse(body)
         if (!pedido.success) {
           set.status = 400
           return { error: { code: 'INVALID_BODY' } }
         }
-        return deps.objetivos.analisar(pedido.data)
+        set.headers['cache-control'] = 'private, no-store'
+        return deps.objetivos.analisar(pedido.data, objectiveAuthority(request))
       })
       /**
        * Confere o projeto de quem joga (`VerificacaoDosMembrosSchema`), sem guardar nada.
        * 400 projeto inválido, 409 sincronizando, 424 executor fora, 429 executor ocupado.
        */
-      .post('/objetivos/verificar', async ({ body, set }) => {
+      .post('/objetivos/verificar', async ({ body, set, request }) => {
         const pedido = PedidoDeVerificacao.safeParse(body)
         if (!pedido.success) {
           set.status = 400
           return { error: { code: 'INVALID_BODY' } }
         }
         try {
-          return await deps.objetivos.verificar(pedido.data)
+          set.headers['cache-control'] = 'private, no-store'
+          return await deps.objetivos.verificar(pedido.data, objectiveAuthority(request))
         } catch (error) {
           const { status, code, message } = erroDaVerificacao(error)
           set.status = status

@@ -52,8 +52,13 @@ export function rotasDosDesafios(deps: { desafios: ServicoDosDesafios; tokenInte
       const resposta = await desafios.abrir(lerJogador(headers), idDe(params))
       return filtro.apresentacao === '1' ? resposta : semImagem(resposta)
     })
-    .post('/:id/verificar', ({ headers, params, body }) =>
-      desafios.verificar(lerJogador(headers), idDe(params), validar(VerificarDesafioSchema, body)),
+    .post('/:id/verificar', ({ headers, params, body, request }) =>
+      desafios.verificar(
+        lerJogador(headers),
+        idDe(params),
+        validar(VerificarDesafioSchema, body),
+        request.signal,
+      ),
     )
     .post('/:id/ambiente', ({ headers, params, body }) =>
       desafios.ambiente(

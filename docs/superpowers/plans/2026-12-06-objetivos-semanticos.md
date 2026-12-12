@@ -15,7 +15,7 @@ com limites explícitos de análise e indisponibilidade distinguível de erro do
 **Tecnologias:** Core TypeScript puro, IR/Blockly e AST JavaScript/Python, Members, Admin,
 studio-runtime e execução isolada; QA e medições no GitHub/serviços remotos.
 
-## Estado atual — 11/12, conceitos Python qualificados no SDK real; consumidores e corte pendentes
+## Estado atual — 12/12, aulas/autoria qualificadas; missões em implementação
 
 **Ainda não integrar nem promover o motor completo.** A branch de implementação continua
 `feat/objectives-complete-20261206`, no worktree `D:/sz-jornada-hotfix-20261206`. A correção de
@@ -34,9 +34,73 @@ observador e tipos. Perfil atual `cf3aa1f2…`, gerado/conferido no GitHub e imp
 **Pendências de entrega:** papéis locais necessários aos critérios, consumidores
 concretos de todos os destinos/status, migração protegida, compatibilidade de
 SDK/abas e latência integral. Depois dos aceites, reconciliar a staging atual e
-fazer o corte público único. Nenhum leitor público usa ainda o motor completo.
+fazer o corte público único. As aulas já usam o novo contexto nesta branch isolada;
+nenhum serviço publicado recebeu este lote.
 Os registros abaixo documentam os incrementos anteriores; as pendências descritas
 em cada baseline se referem àquela fonte. A evidência mais recente está no fim.
+
+**Lote concluído — aulas:** ligado `SectionProgressionService.checkProject` ao lease de
+referências privadas já qualificado. Capturar a associação da parte por revisão
+do bloco, estrutura, workspace e critérios; manter a autorização do baseline/sala
+e do perfil em cada atestado e antes de salvar progresso. Compor os serviços de
+fonte/namespace no servidor quando o executor estiver configurado, sem expor
+referências no HTTP da criança. A ausência de leitor/configuração ou associação
+inválida deve recusar a avaliação, sem retomar comparação nominal.
+
+Qualificação do lote: compartilhar o transporte controlado já usado no QA do
+namespace para os testes HTTP das aulas; manter snapshots, políticas, comprovantes,
+grader e controle de progresso reais. Acrescentar associação correta, ausência de
+vazamento, troca da referência durante execução, cancelamento e autoria inválida.
+Rodar regressões/tipos/banco exclusivamente no GitHub e atualizar este plano.
+Missões/bibliotecas, migração, compatibilidade e desempenho integral
+continuam pendentes. Este trabalho permanece na branch isolada, sem deploy.
+
+**Execução contínua autorizada em 12/12:** a Helena determinou seguir até concluir
+toda a implementação, integração nas stagings local/remota e publicação, sem
+paradas entre lotes. Preservar as outras frentes; executar testes/builds pesados
+apenas no GitHub; manter um único caminho público ao final do corte.
+
+**Aceite das aulas:** fonte de produção `eacea458c4`, QA final `30ad1b6f94`.
+Referências 48955413014 APROVADAS: contraprova histórica do HTTP 200 indevido com
+referência inválida, restauração da candidata, 96 contratos, 28 HTTP, cinco testes
+PostgreSQL e tipos Members. A primeira rodada foi rejeitada por alias de objetos
+no transporte de teste; `58458d450f` separa os fatos de cada fonte e acrescenta o
+controle de que o gabarito não fornece o laço que falta ao aluno. Cancelamento após
+admissão também aprovado, com retirada confirmada e sem execução/progresso.
+Matriz 48955457695 APROVADA nos nove jobs: 1297 funcionais/29 grupos, banco,
+inventário 157/1995, observador e tipos dos cinco pacotes+runtime.test. Focal
+48955413051 APROVADO nos cinco jobs. Core/runtime executável não mudou em relação
+à imagem 48907720295; sua prova não substitui o futuro aceite hospedado da integração.
+
+**Autoria implementada e qualificada:** o ensaio identifica a seção e lê somente seus exemplos
+no rascunho persistido da revisão autorizada. `referenceProject` deixa de ser fonte
+de autoridade do navegador. Compartilhar a projeção SQL com o leitor publicado;
+recusar seção/workspace/revisão incorretos e conservar os snapshots antes do próximo
+await. Qualificar SQL real, escopos/cópias/cancelamento e o ensaio HTTP com o mesmo
+grader, incluindo mudança de rascunho durante execução. Continuar em seguida com
+missões/bibliotecas e os demais gates, sem aguardar nova confirmação.
+
+Aceite da autoria: fonte `bf226ef7d9`, ajuste de QA `32489e512d`.
+Referências 48957528635 APROVADAS nos três jobs (contratos/histórico, sete casos
+PostgreSQL e tipos Members). Matriz 48957795175 APROVADA nos nove jobs; ensaio real
+do navegador 48957269295 aprovado. Geração remota 48957299992 aprovada: os oito
+arquivos resultantes são idênticos aos existentes, mantendo o perfil `cf3aa1f2…`.
+Não houve geração pesada local nem alteração de imagem executável neste lote.
+
+**Missões em implementação:** o produtor Arquipélago encaminha ao Members a revisão
+publicada fixada, o gabarito privado e a conta real do dono, além do sinal de
+cancelamento. O Members prende os snapshots privados à autoridade da chamada
+interna autenticada e limitada; essa autoridade não é uma nova prova de acesso do
+aluno. Antes de persistir tentativa/prêmio, o jogo relê publicação/disponibilidade.
+Uma revisão nova não invalida a publicação anterior já aberta, mas arquivamento e
+perda de disponibilidade impedem gravação. As referências também alimentam o
+avaliador JavaScript, preservando o programa original. Testes, tipos e banco
+continuam exclusivos do GitHub; nenhuma publicação foi feita neste lote.
+
+**Ordem obrigatória do corte dos serviços:** publicar o produtor Arquipélago com os
+campos internos novos antes de ativar o consumidor Members que os exige. A API
+pública e o navegador não recebem gabarito nem novos campos de autoridade. O teto
+privado S2S acomoda três projetos UTF-8; o teto público do aluno é preservado.
 
 **Incremento qualificado — identidades de acessos/métodos por escopo:** a análise Core única
 passa a atender chamadas, acessos e bindings. Preserva o último lookup real de

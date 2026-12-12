@@ -29,6 +29,7 @@ import {
   InMemoryStudioSubmissionRepository,
 } from '../fakes/in-memory'
 import { InMemoryLearningRepository } from '../fakes/learning-in-memory'
+import { studioObjectiveRequestAuthority } from '../fakes/studio-objective-request-authority'
 
 /**
  * C02 (30/10/2026): os desafios do jogo aceitam Python clássico (o `PythonProjectCheckerService`
@@ -179,7 +180,13 @@ function criar(
     undefined,
     opcoes.python ? { checker: opcoes.python, bindings: { find: async () => null } } : undefined,
   )
-  return new ArquipelagoObjectivesService({ verificador })
+  const service = new ArquipelagoObjectivesService({ verificador })
+  return {
+    analisar: (input: Parameters<ArquipelagoObjectivesService['analisar']>[0]) =>
+      service.analisar(input, studioObjectiveRequestAuthority()),
+    verificar: (input: Parameters<ArquipelagoObjectivesService['verificar']>[0]) =>
+      service.verificar(input, studioObjectiveRequestAuthority()),
+  }
 }
 
 const codigos = (analise: { problemas: { codigo: string }[] }) =>
@@ -377,9 +384,12 @@ describe('Python clássico', () => {
     const requester = '7a1f3c4e-2b8d-4c6a-9e1f-0d2c3b4a5e6f'
     const resposta = await servico.verificar({
       requester,
+      accountId: '1b2c3d4e-5f60-4718-9a2b-3c4d5e6f7a8b',
+      mission: { id: requester, revision: 1 },
       audience: 'kids',
       objetivos: [acertar, reiniciar],
       projetoInicial: inicialPy,
+      gabarito: gabaritoPy,
       projeto: { ...gabaritoPy, id: 'outro-id-local', mode: 'bridge' },
     })
     expect(VerificacaoDosMembrosSchema.parse(resposta)).toEqual(resposta)
@@ -391,19 +401,33 @@ describe('Python clássico', () => {
       ],
     })
     expect(chamadas[0]?.input.userId).toBe(requester)
+    expect(chamadas[0]?.input.accountId).toBe('1b2c3d4e-5f60-4718-9a2b-3c4d5e6f7a8b')
+    expect(await chamadas[0]?.input.references?.read(new AbortController().signal)).toEqual({
+      initial: inicialPy,
+      solution: gabaritoPy,
+    })
     expect(chamadas[0]?.curadoria).toEqual(CURADORIA_DO_DESAFIO_PYTHON)
     const naoPassa = await servico.verificar({
       requester,
+      accountId: null,
+      mission: { id: requester, revision: 1 },
       audience: 'kids',
       objetivos: [acertar, reiniciar],
       projetoInicial: inicialPy,
+      gabarito: gabaritoPy,
       projeto: inicialPy,
     })
     expect(naoPassa.passou).toBe(false)
   })
 
   test('verificar recusa outro ambiente, JavaScript, Python Pro e erros de política; o verificador fora sobe', async () => {
-    const base = { requester: '7a1f3c4e-2b8d-4c6a-9e1f-0d2c3b4a5e6f', audience: 'kids' as const }
+    const base = {
+      requester: '7a1f3c4e-2b8d-4c6a-9e1f-0d2c3b4a5e6f',
+      audience: 'kids' as const,
+      accountId: null,
+      mission: { id: '7a1f3c4e-2b8d-4c6a-9e1f-0d2c3b4a5e6f', revision: 1 },
+      gabarito: gabaritoPy,
+    }
     const servico = criar({ python: verificadorPythonFalso(() => true).checker })
     await expect(
       servico.verificar({
@@ -509,9 +533,12 @@ describe('JavaScript Pro', () => {
     const servico = criar({ executor })
     const base = {
       requester: '7a1f3c4e-2b8d-4c6a-9e1f-0d2c3b4a5e6f',
+      accountId: null,
+      mission: { id: '7a1f3c4e-2b8d-4c6a-9e1f-0d2c3b4a5e6f', revision: 1 },
       audience: 'kids' as const,
       objetivos: [construir],
       projetoInicial: pro('export function podeConstruir() { return true }'),
+      gabarito: pro('// PRONTO\nexport function podeConstruir() { return false }'),
     }
     const passou = await servico.verificar({ ...base, projeto: pro('// PRONTO') })
     expect(passou).toEqual({ passou: true, resultados: [{ id: 'construir', passou: true }] })

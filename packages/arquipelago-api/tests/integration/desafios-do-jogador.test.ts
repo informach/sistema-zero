@@ -551,6 +551,74 @@ describe('abrir', () => {
 })
 
 describe('conferir', () => {
+  test('a conta adulta é dona da execução; o gabarito continua privado', async () => {
+    publicar(BORBOLETA, metadados({ publico: 'adulto' }), conteudo('A borboleta'), [])
+    const response = await conferir(BORBOLETA, 1, adulto)
+    expect(response.status).toBe(200)
+    expect(verificar.mock.calls[0]?.[0]).toMatchObject({
+      requester: ADULTO,
+      accountId: ADULTO,
+      mission: { id: BORBOLETA, revision: 1 },
+      gabarito: { segredo: 'gabarito-nunca-vai-ao-navegador' },
+    })
+    expect(JSON.stringify(response.corpo)).not.toContain('gabarito-nunca-vai-ao-navegador')
+  })
+
+  for (const change of ['archive', 'blocks', 'island'] as const) {
+    test(`mudança durante a conferência não registra tentativa ou prêmio: ${change}`, async () => {
+      verificar.mockImplementation(async () => {
+        if (change === 'archive') {
+          const mission = repo.desafios.get(BORBOLETA)
+          if (!mission) throw new Error('Missing mission')
+          mission.situacao = 'arquivado'
+        } else if (change === 'blocks') blocos = []
+        else posicao = 0
+        return { passou: true, resultados: [{ id: 'o1', passou: true }] }
+      })
+      const response = await conferir()
+      expect([403, 409]).toContain(response.status)
+      expect(repo.progressos.size).toBe(0)
+      expect(repo.concluidos.size).toBe(0)
+      expect(repo.medidas.size).toBe(0)
+      expect(creditar).not.toHaveBeenCalled()
+    })
+  }
+
+  test('cancelamento durante a conferência não registra tentativa ou prêmio', async () => {
+    const abort = new AbortController()
+    verificar.mockImplementation(async (_request: unknown, signal?: AbortSignal) => {
+      expect(signal).toBeDefined()
+      abort.abort()
+      return { passou: true, resultados: [{ id: 'o1', passou: true }] }
+    })
+    const response = await app.handle(
+      new Request(`http://local/arquipelago/desafios/${BORBOLETA}/verificar`, {
+        method: 'POST',
+        signal: abort.signal,
+        headers: { ...crianca(), 'content-type': 'application/json' },
+        body: JSON.stringify({ revisao: 1, projeto }),
+      }),
+    )
+    expect(response.status).not.toBe(200)
+    expect(repo.progressos.size).toBe(0)
+    expect(repo.concluidos.size).toBe(0)
+    expect(creditar).not.toHaveBeenCalled()
+  })
+
+  test('nova revisão publicada preserva a conferência da revisão já aberta', async () => {
+    verificar.mockImplementation(async () => {
+      publicar(BORBOLETA, metadados({}), conteudo('Nova missão'), ['sz_js_repeat'], 2)
+      return { passou: true, resultados: [{ id: 'o1', passou: true }] }
+    })
+    const response = await conferir()
+    expect(response.status).toBe(200)
+    expect(repo.concluidos.get(`${PERFIL}:${BORBOLETA}`)?.revisao).toBe(1)
+    expect(verificar.mock.calls[0]?.[0]).toMatchObject({
+      mission: { id: BORBOLETA, revision: 1 },
+      gabarito: conteudo('').gabarito,
+    })
+  })
+
   test('passou: conclui uma vez só, paga as moedas com a chave única e pinta o quadro', async () => {
     const r = await conferir()
     expect(r.status).toBe(200)
@@ -566,6 +634,9 @@ describe('conferir', () => {
     expect(verificar).toHaveBeenCalledTimes(1)
     const pedido = verificar.mock.calls[0]?.[0] as Record<string, unknown>
     expect(pedido.requester).toBe(PERFIL)
+    expect(pedido.accountId).toBe(CONTA)
+    expect(pedido.mission).toEqual({ id: BORBOLETA, revision: 1 })
+    expect(pedido.gabarito).toEqual(conteudo('').gabarito)
     expect(pedido.audience).toBe('kids')
     expect(pedido.projeto).toEqual(projeto)
     expect(creditar).toHaveBeenCalledTimes(1)

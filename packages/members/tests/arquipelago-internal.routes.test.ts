@@ -112,9 +112,12 @@ const pedidoDeAnalise = {
 }
 const pedidoDeVerificacao = {
   requester: userId,
+  accountId,
+  mission: { id: userId, revision: 1 },
   audience: 'kids',
   objetivos: [objetivo],
   projetoInicial: projeto,
+  gabarito: projeto,
   projeto,
 }
 const analiseVazia = {
@@ -154,7 +157,13 @@ test('analisar valida o corpo e devolve a análise do serviço', async () => {
   const ok = await app.handle(postar('/objetivos/analisar', pedidoDeAnalise))
   expect(ok.status).toBe(200)
   expect(await ok.json()).toEqual(analiseVazia)
-  expect(analisar).toHaveBeenCalledWith(pedidoDeAnalise)
+  expect(analisar).toHaveBeenCalledWith(
+    pedidoDeAnalise,
+    expect.objectContaining({
+      signal: expect.any(AbortSignal),
+      assertCurrent: expect.any(Function),
+    }),
+  )
 })
 
 test('verificar traduz os erros do verificador (400, 409, 424, 429)', async () => {
@@ -207,7 +216,13 @@ test('verificar valida o corpo e repassa o pedido', async () => {
     expect((await app.handle(postar('/objetivos/verificar', ruim))).status).toBe(400)
   const ok = await app.handle(postar('/objetivos/verificar', pedidoDeVerificacao))
   expect(await ok.json()).toEqual({ passou: true, resultados: [{ id: 'repetir', passou: true }] })
-  expect(verificar).toHaveBeenCalledWith(pedidoDeVerificacao)
+  expect(verificar).toHaveBeenCalledWith(
+    pedidoDeVerificacao,
+    expect.objectContaining({
+      signal: expect.any(AbortSignal),
+      assertCurrent: expect.any(Function),
+    }),
+  )
 })
 
 test('C02: perfil e entradas do objetivo Python chegam inteiros ao serviço; o Python fora é 424', async () => {
@@ -228,10 +243,22 @@ test('C02: perfil e entradas do objetivo Python chegam inteiros ao serviço; o P
   const { app } = criar({ objetivos: { analisar, verificar } })
   const analise = { ...pedidoDeAnalise, objetivos: [python] }
   expect((await app.handle(postar('/objetivos/analisar', analise))).status).toBe(200)
-  expect(analisar).toHaveBeenCalledWith(analise)
+  expect(analisar).toHaveBeenCalledWith(
+    analise,
+    expect.objectContaining({
+      signal: expect.any(AbortSignal),
+      assertCurrent: expect.any(Function),
+    }),
+  )
   const verificacao = { ...pedidoDeVerificacao, objetivos: [python] }
   expect((await app.handle(postar('/objetivos/verificar', verificacao))).status).toBe(200)
-  expect(verificar).toHaveBeenCalledWith(verificacao)
+  expect(verificar).toHaveBeenCalledWith(
+    verificacao,
+    expect.objectContaining({
+      signal: expect.any(AbortSignal),
+      assertCurrent: expect.any(Function),
+    }),
+  )
   for (const ruim of [
     { ...python, stdin: ['1', '2', '3', '4', '5'] },
     { ...python, profileId: 'x'.repeat(97) },
