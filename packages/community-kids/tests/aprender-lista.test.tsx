@@ -6,7 +6,13 @@ import type { LearnerTracksView, LearnerTrackView } from '@sistemazero/core/band
 import { renderToStaticMarkup } from 'react-dom/server'
 import { AprenderLista, ComoAprender } from '../src/components/kids/faixa/aprender-faixa'
 import type { ParaFazerLook } from '../src/components/kids/para-fazer/para-fazer'
-import { aprenderDesafios, aprenderTrilhas, etapasLine, proximaEtapa } from '../src/lib/band-tracks'
+import {
+  aprenderDesafios,
+  aprenderTrilhas,
+  etapasFalada,
+  etapasLine,
+  proximaEtapa,
+} from '../src/lib/band-tracks'
 import { learningTrack, learningTrackItem, learningTracks } from './fixtures/learning-track'
 
 /** Marco C (C1, pranchas XX-1): o Aprender numa coluna só, nas 7 faixas. */
@@ -81,6 +87,13 @@ describe('Aprender numa coluna só', () => {
     expect(proximaEtapa({ items: [{ ...learningTrackItem(0), done: true }] })).toBeNull()
     expect(etapasLine(3, 6)).toBe('3 de 6 etapas')
     expect(etapasLine(1, 1)).toBe('1 de 1 etapa')
+    // A voz do Zappy ouve uma frase inteira, com os números por extenso ("0 de 8" saía embolado).
+    expect(etapasFalada(0, 8)).toBe('Esta trilha tem oito etapas. Você ainda não começou.')
+    expect(etapasFalada(2, 8)).toBe('Você já fez duas de oito etapas.')
+    expect(etapasFalada(21, 32)).toBe('Você já fez vinte e uma de trinta e duas etapas.')
+    expect(etapasFalada(8, 8)).toBe('Você fez todas as oito etapas.')
+    expect(etapasFalada(0, 1)).toBe('Esta trilha tem uma etapa.')
+    expect(etapasFalada(0, 0)).toBe('')
   })
 
   test('o desafio da faixa seguinte é um cartão por trilha; o Realizador não tem', () => {
