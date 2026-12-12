@@ -1,5 +1,5 @@
 """Publica somente a lista permitida de recibos, sem operador, credenciais ou conteúdo privado."""
-import json,hashlib
+import json,hashlib,shutil,subprocess
 from pathlib import Path
 from projeto import REPO,COMMON
 
@@ -43,6 +43,9 @@ def generate():
     if (cache/'downloads-html-review.json').is_file():result['downloadsHtmlTest']=read(cache/'downloads-html-review.json')
     if (cache/'zappy-voice-test.json').is_file():result['zappyVoiceTest']=read(cache/'zappy-voice-test.json')
     target=COMMON/'revisao/RECIBO-STAGING.json';target.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    bun=shutil.which('bun')
+    if not bun:raise RuntimeError('Bun é necessário para formatar o recibo com o Biome do repositório.')
+    subprocess.run([bun,'x','--no-install','biome','format','--write',str(target)],cwd=REPO,check=True)
     service='Serviço members: `'+audit['serviceSha']+'`.' if audit['serviceSha'] else 'A leitura usa o BFF autenticado; ele não expõe o SHA do serviço members.'
     lines=['# Recibo de staging','','Leitura real das APIs em '+audit['checkedAt']+'. '+service+' Este recibo registra o estado observado; a aprovação de homologação pela autora não representa revisão independente ou vídeos gravados.','','| Perfil | Curso no Admin | Aulas | Partes de vídeo planejadas | Apostila privada |','| --- | --- | ---: | ---: | ---: |']
     lines += ['| '+c['profile']+' | ['+c['title']+']('+c['url']+') | '+str(c['lessons'])+' | '+str(c['plannedVideos'])+' | '+str(c['privateBooks'])+' |' for c in courses]
