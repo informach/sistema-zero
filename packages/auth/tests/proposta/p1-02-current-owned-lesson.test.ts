@@ -104,9 +104,9 @@ describe.skipIf(!configured)('FAM115 real current regular session to legacy own 
     await s.membersSql`insert into members.courses(id,slug,title,status,audience,learner,version,created_at,updated_at) values(${courseId},${slug},'Curso parental sintético','published','kids','parents',1,${at},${at})`
     await s.membersSql`insert into members.modules(id,course_id,title,created_at,updated_at) values(${moduleId},${courseId},'Módulo',${at},${at})`
     await s.membersSql`insert into members.lessons(id,course_id,module_id,slug,title,is_published,created_at,updated_at) values(${lessonId},${courseId},${moduleId},'aula','Modelo',true,${at},${at})`
-    await s.membersSql`insert into members.lesson_blocks(id,lesson_id,kind,content_revision,content) values(${itemId},${lessonId},'molda','v1',${JSON.stringify({ kind: 'molda', start: { kind: 'empty' }, modelName: 'peca' })}::jsonb)`
+    await s.membersSql`insert into members.lesson_blocks(id,lesson_id,kind,content_revision,content) values(${itemId},${lessonId},'molda','v1',${JSON.stringify({ kind: 'molda', start: { kind: 'empty' }, modelName: 'peca' })}::text::jsonb)`
     await s.membersSql`insert into members.entitlements(id,user_id,product_id,product_kind,access_type,course_ref,source_kind,source_id,idempotency_key,snapshot,granted_at,created_at,updated_at)
-      values(${id},${accountId},${productId},'course','course',${slug},'manual',${id},${id},${JSON.stringify(snapshot)}::jsonb,${at},${at},${at})`
+      values(${id},${accountId},${productId},'course','course',${slug},'manual',${id},${id},${JSON.stringify(snapshot)}::text::jsonb,${at},${at},${at})`
     return {
       tool: 'lesson-molda' as const,
       itemId,

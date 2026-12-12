@@ -6,6 +6,7 @@ import { CurrentLearningActorUnavailableError } from '@sistemazero/core/learning
 import { LessonCreationAccessService } from '../../src/application/creations/lesson-creation-access.service'
 import { LearnerSectionProgressionService } from '../../src/application/learning/learner-section-progression.service'
 import { isSchoolLearningExecutionRequest } from '../../src/application/learning/learning-execution-request'
+import { LearningOwnIdentityService } from '../../src/application/learning/learning-own-identity.service'
 import { SchoolLessonAuthorization } from '../../src/application/school-access/school-lesson-authorization'
 import type { Course, LessonWithContent } from '../../src/domain/course/course'
 import { LessonNotFoundError } from '../../src/domain/course/course.errors'
@@ -28,14 +29,17 @@ const unexpected = async (): Promise<never> => {
   throw new Error('Porta fora do escopo desta operação.')
 }
 
-function fixture(school?: ReturnType<typeof schoolExecutionRequestFixture>) {
+function fixture(
+  school?: ReturnType<typeof schoolExecutionRequestFixture>,
+  kind: 'learner_profile' | 'owned_learner_profile' = 'learner_profile',
+) {
   let now = base,
     writes = 0,
     lessons = 0,
     resolutions = 0,
     schoolSeat = true
   const clock = school?.options.clock ?? (() => new Date(now)),
-    source = freeToolActorFixture({ clock }),
+    source = freeToolActorFixture({ clock, kind }),
     course: Course = {
       id: randomUUID(),
       version: 1,
@@ -184,14 +188,22 @@ function fixture(school?: ReturnType<typeof schoolExecutionRequestFixture>) {
               clock,
             }).lesson(request, lesson.id)
           }
-          const context = await request.storage.resolve()
+          const own = await new LearningOwnIdentityService({
+            regular: { read: unexpected },
+            clock,
+          }).resolve(request)
+          const context = own.context
           return {
             context,
             lesson,
             course,
             privileged: false,
             commerceAccessSource: null,
-            assertCurrent: () => source.assertCurrent(),
+            assertCurrent: () => {
+              const at = source.assertCurrent()
+              own.assertCurrent()
+              return at
+            },
           }
         },
       },
@@ -234,8 +246,11 @@ function fixture(school?: ReturnType<typeof schoolExecutionRequestFixture>) {
   }
 }
 
-test('quatro ferramentas conservam P/A/B/C/geração e capacidade exclusiva, sem licença FREE ou escrita', async () => {
-  const f = fixture()
+test.each([
+  'learner_profile',
+  'owned_learner_profile',
+] as const)('quatro ferramentas conservam P/A/B/C/geração e capacidade exclusiva, sem licença FREE ou escrita: %s', async (kind) => {
+  const f = fixture(undefined, kind)
   for (const [index, tool] of [
     'lesson-studio',
     'lesson-pinta',

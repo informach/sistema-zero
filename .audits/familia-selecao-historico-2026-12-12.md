@@ -138,3 +138,13 @@ Bind. A fixture agora declara JSON codificado e cast jsonb nas duas escritas SQL
 antes e depois da composição. A comparação dos dados usa array de linhas, sem exigir que o
 esperado seja RowList com metadados do driver. Produção e asserções factuais permanecem iguais.
 QA48986828730: tipos Auth e histórico16/18 falharam nessas fixtures; nova qualificação pendente.
+
+QA48987257738 em69aca6645a expôs o caminho real: autorização curricular Owned construía
+actor.userId=D embora o contexto nominal fosse P. Teste unitário agora usa LearningOwnIdentityService
+real (fontes e currículo ainda sintéticos): RED AccessDenied no Owned; GREEN22 testes231asserções
+após propagar P como sujeito e D/SID como autenticação. A captura ancestral original acompanha
+resolve/capture, evitando perder relógio físico e fatos financeiros ou criar ciclo de restrições.
+A correlação inclui explicitamente o scope Owned e somente adulto de conta usa prévia da equipe.
+A fixture SQL usa parâmetro text com cast text::jsonb: o cast jsonb direto ainda fazia o driver
+sem Drizzle serializar novamente uma string JSON. Nenhum serializer global foi alterado.
+A prova real completa desse ajuste ainda aguarda nova execução PostgreSQL16/18.

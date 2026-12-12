@@ -82,7 +82,8 @@ export class LessonCreationAccessService implements LessonCreationAccess {
       if (canonicalJson(origin.actor) !== canonicalJson(request.actor))
         throw new LearningIdentityUnavailableError()
       creation = LearningCreationContext.capture(origin, clock)
-      const actor = origin.actor
+      const actor = origin.actor,
+        captured = creation.captureAccountSession()
       execution = {
         actor:
           actor.kind === 'learner_profile'
@@ -93,13 +94,13 @@ export class LessonCreationAccessService implements LessonCreationAccess {
                 sessionExpiresAt: actor.sessionExpiresAt,
               }
             : {
-                userId: actor.accountId,
+                userId: actor.kind === 'owned_learner_profile' ? actor.profileId : actor.accountId,
                 accountId: actor.accountId,
-                privileged: isTeamRole(origin.currentRole),
+                privileged: actor.kind === 'adult_account' && isTeamRole(origin.currentRole),
                 regularSessionId: actor.sessionId,
                 sessionExpiresAt: actor.sessionExpiresAt,
               },
-        storage: { resolve: async () => creation.accountSessionStorage },
+        storage: { resolve: async () => captured.context, capture: async () => captured },
       }
     }
     creation.assertCurrent()
@@ -132,7 +133,13 @@ export class LessonCreationAccessService implements LessonCreationAccess {
       (actual.kind === 'learner_profile' &&
         (expected.kind !== 'learner_profile' ||
           canonicalJson(actual.scope) !== canonicalJson(expected.scope))) ||
-      authorized.privileged !== (creation.currentRole !== null && isTeamRole(creation.currentRole))
+      (actual.kind === 'owned_learner_profile' &&
+        (expected.kind !== 'owned_learner_profile' ||
+          canonicalJson(actual.scope) !== canonicalJson(expected.scope))) ||
+      authorized.privileged !==
+        (request.actor.kind === 'adult_account' &&
+          creation.currentRole !== null &&
+          isTeamRole(creation.currentRole))
     )
       throw new LearningIdentityUnavailableError()
     if (!actual.executionWindow) throw new LearningIdentityUnavailableError()
