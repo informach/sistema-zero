@@ -11,6 +11,7 @@ import Link from 'next/link'
 import { mainEnrollment } from '@/lib/child-school'
 import type { ProfileView } from '@/lib/types'
 import { ArquipelagoLimitCard } from '../_components/arquipelago-limit-card'
+import { AttentionList, attentionItems } from '../_components/attention-list'
 import { AddChildCard, ChildCard } from '../_components/child-card'
 import { GuardedChildCard } from '../_components/guarded-child-card'
 import { PendingRemovals } from '../_components/learner-removal'
@@ -71,8 +72,8 @@ export function FamilyClient({
       semAreaDaCrianca={semAreaDaCrianca}
     >
       <ParentPageTitle
-        title="Família"
-        text="Cada filho tem a sua página, com o que aprendeu, os aparelhos em que entra, o que fez no jogo e o perfil."
+        title="Minha família"
+        text="Cada filho tem a sua página: o que aprendeu, os aparelhos, os limites, as autorizações e o perfil."
         action={
           <div className="flex flex-wrap gap-2">
             <Link href="/minha-familia/criancas/nova" className={SECONDARY_ACTION}>
@@ -83,6 +84,21 @@ export function FamilyClient({
             </Link>
           </div>
         }
+      />
+      <AttentionList
+        items={attentionItems(
+          profiles.length || guardedProfiles.length
+            ? [
+                ...profiles.filter((profile) => profile.id in access),
+                ...guardedProfiles
+                  .filter((profile) => profile.profileId in access)
+                  .map((profile) => ({ id: profile.profileId, name: profile.label })),
+              ]
+            : [],
+          access,
+        )}
+        photoByProfile={avatarPhotoByProfile}
+        studentDestination={studentDestination}
       />
       <PendingRemovals />
       <ParentSection title="Seus filhos" id="children-title">

@@ -8,6 +8,7 @@ import {
   ArrowLeft,
   ArrowUpRight,
   CalendarDays,
+  FileCheck,
   Monitor,
   Pencil,
   School,
@@ -31,7 +32,7 @@ import { profileAgeOn } from '@/lib/profile-age'
 import type { ProfileView } from '@/lib/types'
 import { ArquipelagoDoFilho } from '../../_components/arquipelago-do-filho'
 import { BandHowItWorks, ChildBandCard } from '../../_components/child-band-explainer'
-import { ChildLimits } from '../../_components/child-limits'
+import { ChildAuthorizations, ChildLimits } from '../../_components/child-limits'
 import { ChildProgress } from '../../_components/child-progress'
 import { ParentShell } from '../../_components/parent-shell'
 import { ChildBandChip, PRIMARY_ACTION, SECONDARY_ACTION } from '../../_components/parent-ui'
@@ -53,6 +54,7 @@ const ALL_TABS: { id: ChildTab; label: string; icon: typeof Monitor }[] = [
   { id: 'escola', label: 'Escola', icon: School },
   { id: 'aparelhos', label: 'Aparelhos', icon: Monitor },
   { id: 'limites', label: 'Limites', icon: ShieldCheck },
+  { id: 'autorizacoes', label: 'Autorizações', icon: FileCheck },
   { id: 'jogo', label: 'No jogo', icon: TreePalm },
   { id: 'perfil', label: 'Perfil', icon: Pencil },
 ]
@@ -352,6 +354,16 @@ export function ChildClient({
             name={profile.name}
             multiplayerControls={multiplayerControls}
           />
+        ) : null}
+      </div>
+      <div
+        role="tabpanel"
+        id="painel-autorizacoes"
+        aria-labelledby="tab-autorizacoes"
+        hidden={tab !== 'autorizacoes'}
+      >
+        {tab === 'autorizacoes' ? (
+          <ChildAuthorizations profileId={profile.id} name={profile.name} />
         ) : null}
       </div>
       <div role="tabpanel" id="painel-jogo" aria-labelledby="tab-jogo" hidden={tab !== 'jogo'}>

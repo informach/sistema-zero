@@ -113,6 +113,10 @@ describe('percurso parental por guarda', () => {
     expect(screen.queryByRole('tab', { name: 'Progresso' }) === null).toBe(true)
     await screen.findByRole('switch', { name: /conversar com o Zappy/ })
     fireEvent.keyDown(limits, { key: 'ArrowRight' })
+    // Redesenho do Realizador (12/12/2026): Autorizações é a aba depois de Limites.
+    const authorizations = screen.getByRole('tab', { name: 'Autorizações' })
+    expect(authorizations.getAttribute('aria-selected')).toBe('true')
+    fireEvent.keyDown(authorizations, { key: 'ArrowRight' })
     expect(screen.getByRole('tab', { name: 'Perfil' }).getAttribute('aria-selected')).toBe('true')
     expect(paths.some((path) => /\/usage$|\/cadastro$|children-stats|\/grants/.test(path))).toBe(
       false,
