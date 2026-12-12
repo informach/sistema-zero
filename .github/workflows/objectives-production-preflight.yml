@@ -7,6 +7,7 @@ on:
       - scripts/ci/production-release.test.ts
       - scripts/ci/kids-journey-rollout.mjs
       - scripts/ci/kids-journey-rollout.test.ts
+      - scripts/ci/objectives-production-inventory.mjs
       - .github/workflows/objectives-production-preflight.yml
   workflow_dispatch:
 permissions:
@@ -15,6 +16,29 @@ concurrency:
   group: objectives-production-preflight-${{ github.ref }}
   cancel-in-progress: false
 jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          sparse-checkout: scripts
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Inventário Git sem seleção automática de publicação
+        env:
+          OBJECTIVES_PRODUCTION_SHA: '16a89d791394995343b71daf4e5e147369e3d9bf'
+          OBJECTIVES_CANDIDATE_SHA: '1091ae23d942124b31c1780b61df9143743f91a6'
+          OBJECTIVES_FIRST_COMMIT: 'e58bcf80490426ad8581b6eeaf5b2561fa8fc278'
+        run: node scripts/ci/objectives-production-inventory.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: objectives-production-inventory-${{ github.sha }}
+          path: output/objectives-production-inventory
+          if-no-files-found: error
+          retention-days: 14
   release-contracts:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
