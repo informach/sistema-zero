@@ -29,12 +29,51 @@ import {
   creatorBandVisual,
   creatorGalleryLook,
 } from '@sistemazero/core/creator-tools/band-visual'
-import { Ellipsis, Plus } from 'lucide-react'
 import { type ReactNode, useEffect, useId, useRef, useState } from 'react'
-import { Escolha, type OpcaoDaEscolha } from './band-controls'
 import { useCreatorPresentation } from './creator-presentation'
 
 export type CreatorGalleryTool = 'estudio' | 'pinta' | 'molda' | 'pensa'
+
+/*
+ * ⚠️ Esta folha entra na PRIMEIRA tela das ferramentas (a lista do Estúdio tem teto,
+ * `studio/src/projects/__tests__/initialBundleBudget.test.ts`). Por isso ela não importa o
+ * `lucide-react` (o barril puxava para a lista inicial os ícones de outros pedaços, como os do menu
+ * Apoios) nem o `band-controls` (o módulo inteiro ia junto, com os interruptores do menu): os dois
+ * ícones são desenhados aqui e o "Ordenar" mora em `creator-gallery-order.tsx`.
+ */
+function IconeMais() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M5 12h14" />
+      <path d="M12 5v14" />
+    </svg>
+  )
+}
+function IconeReticencias() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="1" />
+      <circle cx="19" cy="12" r="1" />
+      <circle cx="5" cy="12" r="1" />
+    </svg>
+  )
+}
 
 /** A faixa da galeria, perguntada ao core (nunca comparada à mão em cada ferramenta). */
 export function useCreatorGalleryBand(): CreatorBandVisual | null {
@@ -166,7 +205,7 @@ export function CreatorGalleryBandIntro({
       disabled={disabled}
       onClick={onStart}
     >
-      <Plus aria-hidden="true" />
+      <IconeMais />
       {copy.start}
     </button>
   )
@@ -264,7 +303,7 @@ export function CreatorGalleryItemMenu({
         disabled={disabled}
         onClick={() => setOpen((value) => !value)}
       >
-        <Ellipsis aria-hidden="true" />
+        <IconeReticencias />
       </button>
       {open ? (
         <div
@@ -338,12 +377,6 @@ export function CreatorGalleryBlock({
 
 export type CreatorGalleryOrder = 'recentes' | 'nome' | 'antigos'
 
-const ORDER_OPTIONS: readonly OpcaoDaEscolha<CreatorGalleryOrder>[] = [
-  { valor: 'recentes', rotulo: 'Recentes' },
-  { valor: 'nome', rotulo: 'Nome (A–Z)' },
-  { valor: 'antigos', rotulo: 'Mais antigos' },
-]
-
 /** Ordena uma cópia; os empates mantêm a ordem que chegou. */
 export function sortCreatorGallery<T>(
   items: readonly T[],
@@ -375,30 +408,6 @@ export function creatorGalleryWhen(updatedAt: number, now: number = Date.now()):
   if (days === 1) return 'ontem'
   if (days < 7) return `há ${days} dias`
   return new Date(updatedAt).toLocaleDateString('pt-BR')
-}
-
-/**
- * O "Ordenar" das galerias: a `Escolha` da faixa (três botões lado a lado, o marcado em relevo),
- * no lugar da lista nativa (C3, 12/12/2026).
- */
-export function CreatorGalleryOrderChoice({
-  value,
-  onChange,
-}: {
-  value: CreatorGalleryOrder
-  onChange: (order: CreatorGalleryOrder) => void
-}) {
-  const band = useCreatorPresentation()?.band
-  return (
-    <Escolha
-      className="sz-tool-order"
-      rotulo="Ordenar"
-      opcoes={ORDER_OPTIONS}
-      valor={value}
-      onMudar={onChange}
-      faixa={band}
-    />
-  )
 }
 
 /**

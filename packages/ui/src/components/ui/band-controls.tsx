@@ -1,6 +1,10 @@
 'use client'
 
 import type { AgeBand } from '@sistemazero/core/age-bands'
+// `clsx` e não o `cn` (que leva o tailwind-merge, ~25 kB): estes controles entram na primeira
+// tela das ferramentas (a lista do Estúdio tem teto, `initialBundleBudget.test.ts`) e só juntam
+// as classes próprias com a do chamador, sem conflito de utilitárias para resolver.
+import { clsx as cn } from 'clsx'
 import { Check, ChevronDown } from 'lucide-react'
 import {
   type CSSProperties,
@@ -11,7 +15,6 @@ import {
   useRef,
   useState,
 } from 'react'
-import { cn } from '../../lib/cn'
 
 /**
  * Os controles da faixa (proposta "Atividades, perfil, apoios e ferramentas nas 7 faixas",

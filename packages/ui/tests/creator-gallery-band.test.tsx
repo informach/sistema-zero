@@ -10,7 +10,6 @@ import {
   CreatorGalleryBlock,
   CreatorGalleryEmpty,
   CreatorGalleryMeta,
-  CreatorGalleryOrderChoice,
   CreatorGalleryRow,
   CreatorGalleryTable,
   creatorGalleryHasNewCard,
@@ -19,6 +18,7 @@ import {
   creatorGalleryWhen,
   sortCreatorGallery,
 } from '../src/components/ui/creator-gallery-band'
+import { CreatorGalleryOrderChoice } from '../src/components/ui/creator-gallery-order'
 
 const css = await Bun.file(join(import.meta.dir, '../src/styles/tool-chrome.css')).text()
 

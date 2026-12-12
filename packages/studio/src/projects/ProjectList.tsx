@@ -1,5 +1,4 @@
 import { StudioCreationRefusedError } from '@sistemazero/core/studio/creation-refusal'
-import { Escolha } from '@sistemazero/ui/band-controls'
 import {
   CreatorGalleryBandIntro,
   CreatorGalleryEmpty,
@@ -10,8 +9,6 @@ import {
   useCreatorGalleryBand,
   useCreatorGalleryLook,
 } from '@sistemazero/ui/creator-gallery-band'
-import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
-import { CreatorPresentationControls } from '@sistemazero/ui/creator-presentation-controls'
 import type { JSX } from 'react'
 import {
   lazy,
@@ -82,6 +79,17 @@ import {
 
 /** Folga para juntar os ids que chegam em rajada (descida da nuvem) numa leitura só. */
 const REFRESH_COALESCE_MS = 40
+
+/**
+ * O menu "Apoios" da galeria SOB DEMANDA (12/12/2026): ele traz os controles da faixa
+ * (`band-controls`), o `apoios-menu` e os ícones dele, que estouravam o teto da lista inicial
+ * (`initialBundleBudget.test.ts`). A barra do editor o importa direto (é outro pedaço). Enquanto o
+ * pedaço chega, nada aparece no lugar (é só o quadrado dos apoios ao lado do menu).
+ */
+const LazyCreatorPresentationControls = lazy(async () => {
+  const module = await import('@sistemazero/ui/creator-presentation-controls')
+  return { default: module.CreatorPresentationControls }
+})
 
 const LazyKitGallery = lazy(async () => {
   const module = await import('./KitGallery')
@@ -259,7 +267,6 @@ export function ProjectList({
   // "+ Novo projeto" do cabeçalho; o cartão da grade sai), o portfólio do Visionário e a tabela do
   // Realizador. O cartão "Novo projeto" da grade fica só sem faixa (playgrounds, Família).
   const look = useCreatorGalleryLook()
-  const band = useCreatorPresentation()?.band
   const cardLayout = creatorGalleryLayout(look)
   const gridClass = creatorGalleryListClass(look)
   const hasNewCard = creatorGalleryHasNewCard(look)
@@ -781,19 +788,25 @@ export function ProjectList({
           />
         </label>
         {look ? (
-          // Nas faixas, a Escolha (sem lista nativa): dois botões lado a lado.
-          <Escolha
-            className="sz-tool-order"
-            rotulo={t('projects.sort')}
-            rotuloOculto
-            opcoes={[
-              { valor: 'recent', rotulo: t('projects.sortRecent') },
-              { valor: 'name', rotulo: t('projects.sortName') },
-            ]}
-            valor={projectSort}
-            onMudar={(value) => void setProjectSort(value as ProjectSortOrder)}
-            faixa={band}
-          />
+          // Nas faixas, sem lista nativa: os dois botões lado a lado, no desenho dos filtros
+          // (`aria-pressed`). Não é a `Escolha` da ui de propósito: ela entraria na lista inicial,
+          // que tem teto (`initialBundleBudget.test.ts`).
+          <fieldset className="sz-tool-chips sz-tool-order">
+            <legend className="sr-only">{t('projects.sort')}</legend>
+            {(['recent', 'name'] as const).map((value) => (
+              <button
+                key={value}
+                type="button"
+                aria-pressed={projectSort === value}
+                onClick={() => {
+                  if (projectSort !== value) void setProjectSort(value)
+                }}
+                className="sz-tool-chip"
+              >
+                {t(value === 'recent' ? 'projects.sortRecent' : 'projects.sortName')}
+              </button>
+            ))}
+          </fieldset>
         ) : (
           <span className="sz-tool-select-wrap">
             <select
@@ -838,7 +851,9 @@ export function ProjectList({
                     {hostChrome?.menu || hostChrome?.back ? (
                       <div className="sz-tool-header__nav">
                         {hostChrome.menu ? <HostMenuButton menu={hostChrome.menu} /> : null}
-                        <CreatorPresentationControls />
+                        <Suspense fallback={null}>
+                          <LazyCreatorPresentationControls />
+                        </Suspense>
                         {hostChrome.back ? <HostBackLink back={hostChrome.back} /> : null}
                       </div>
                     ) : null}

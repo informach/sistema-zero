@@ -1,9 +1,12 @@
 'use client'
 
 import type { ApoiosDeUso } from '@sistemazero/core/kids-platform'
+// `clsx` e não o `cn` (que leva o tailwind-merge, ~25 kB): estes controles entram na primeira
+// tela das ferramentas (a lista do Estúdio tem teto, `initialBundleBudget.test.ts`) e só juntam
+// as classes próprias com a do chamador, sem conflito de utilitárias para resolver.
+import { clsx as cn } from 'clsx'
 import { Captions, CirclePause, Maximize2, SlidersHorizontal, Volume2, X } from 'lucide-react'
 import { type ReactNode, useEffect, useId, useRef, useState } from 'react'
-import { cn } from '../../lib/cn'
 import { type FaixaDosControles, faixaPequena, LinhaInterruptor } from './band-controls'
 
 /**

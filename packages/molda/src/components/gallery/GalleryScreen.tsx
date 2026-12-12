@@ -2,7 +2,6 @@ import {
   CreatorGalleryBandIntro,
   CreatorGalleryEmpty,
   type CreatorGalleryOrder,
-  CreatorGalleryOrderChoice,
   CreatorGalleryTableHead,
   creatorGalleryHasNewCard,
   creatorGalleryLayout,
@@ -11,6 +10,7 @@ import {
   useCreatorGalleryBand,
   useCreatorGalleryLook,
 } from '@sistemazero/ui/creator-gallery-band'
+import { CreatorGalleryOrderChoice } from '@sistemazero/ui/creator-gallery-order'
 import { CreatorPresentationControls } from '@sistemazero/ui/creator-presentation-controls'
 /**
  * A galeria "Minhas criações 3D": cabeçalho com as ações, busca + filtro de

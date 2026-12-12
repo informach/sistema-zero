@@ -260,9 +260,10 @@ levados para as receitas e os componentes.
 - **Estado vazio** (`CreatorGalleryEmpty`, frases em `CREATOR_GALLERY_EMPTY`): o Zappy falando até
   o Inventor (o da abertura da Faísca sai, `zappy={false}` no `CreatorGalleryBandIntro`) e só texto
   do Arquiteto em diante, citando o único começo da faixa.
-- **"Ordenar"** = `CreatorGalleryOrderChoice` (a `Escolha`, três botões; o `CreatorGalleryOrderSelect`
-  saiu). No Estúdio, com faixa, a ordem de sempre (2 opções) também é a `Escolha`; sem faixa segue a
-  lista de sempre. Vale nas tabelas (Construtor, Inventor e Realizador).
+- **"Ordenar"** = `CreatorGalleryOrderChoice` (`@sistemazero/ui/creator-gallery-order`: a `Escolha`,
+  três botões; o `CreatorGalleryOrderSelect` saiu). Vale nas tabelas (Construtor, Inventor e
+  Realizador). No Estúdio, com faixa, a ordem de sempre (2 opções) vira dois botões no desenho dos
+  filtros (`aria-pressed`); sem faixa segue a lista de sempre.
 - **Ações dos cartões** no Pinta e no Molda: `sz-tool-act` (ícone com o nome embaixo, o secundário da
   faixa); do Visionário em diante e nas linhas da tabela, só o ícone (o nome segue no nome
   acessível). No Estúdio o "⋯" virou o secundário redondo e o "Abrir" deixou de ser azul nas faixas
@@ -285,7 +286,13 @@ levados para as receitas e os componentes.
   `ProjectList.hostChrome.test.tsx`), `studio/src/state/projectSummary.test.ts`,
   `pinta/.../galleryHeaderUi.test.tsx` e `AssetCard.test.tsx`, `molda/.../MoldaApp.test.tsx`,
   `pensa/src/board/PensaBoardApp.gallery.test.tsx`.
-- ⚠️ `studio/src/projects/__tests__/initialBundleBudget.test.ts` JÁ reprovava antes do C3 (medido
-  no `a1ad6d25b7`: 411.869 bytes crus / 136.114 gzip, tetos de 380.000 / 120.000; o Marco A pôs
-  `band-controls` e `apoios-menu` na lista inicial). Com o C3: 419.921 / 138.014 (+8.052 crus). Fica
-  para decidir: subir o teto ou carregar os controles sob demanda.
+- Orçamento da lista inicial do Estúdio (`initialBundleBudget.test.ts`, teto 380.000 crus): o Marco
+  A o estourou (411.869 no `a1ad6d25b7`). O peso era o `tailwind-merge` (~27,5 kB), que o `cn` do
+  `band-controls`/`apoios-menu` puxava: eles usam `clsx` agora. E, para a lista ficar abaixo do
+  teto com o C3: o menu Apoios da galeria do Estúdio carrega sob demanda (`lazy` no `ProjectList`;
+  a barra do editor segue importando direto), o `creator-gallery-band` não importa mais o
+  `lucide-react` (o barril levava para a lista os ícones do menu) nem o `band-controls` (o
+  "Ordenar" foi para `@sistemazero/ui/creator-gallery-order`), e a ordem do Estúdio nas faixas usa
+  os botões dos filtros (`sz-tool-chip` com `aria-pressed`). Medido aqui: 378.862 crus. ⚠️ O gzip
+  medido NESTA máquina (Windows) é 124.087 (teto 120.000), mas o mesmo estado de antes do Marco A
+  dá 124.945 aqui e passou no CI da staging (Linux): o gzip local não é o do CI. Conferir no CI.

@@ -19,11 +19,11 @@ import {
   CreatorGalleryEmpty,
   CreatorGalleryMeta,
   type CreatorGalleryOrder,
-  CreatorGalleryOrderChoice,
   CreatorGalleryRow,
   CreatorGalleryTable,
   sortCreatorGallery,
 } from '@sistemazero/ui/creator-gallery-band'
+import { CreatorGalleryOrderChoice } from '@sistemazero/ui/creator-gallery-order'
 import { type Ref, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { ConfirmDialog } from '../components/ConfirmDialog'
 import {
