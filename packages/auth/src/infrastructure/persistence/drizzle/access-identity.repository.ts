@@ -13,6 +13,7 @@ import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
 import { readGuardian } from './family.repository'
 import { guardianAuthorityDeadline, profileHasGuardianHistory } from './guardian-authority-state'
+import { nativeFamilyProfilePredicate } from './native-family-profile'
 import { guardianSessionState, verifyGuardianSessionRow } from './parent-session-state'
 import {
   familyAccounts,
@@ -50,7 +51,7 @@ export class DrizzleAccessIdentityRepository implements AccessIdentityRepository
           .select({
             status: profiles.status,
             allocated: sql<boolean>`exists(select 1 from ${institutionLearnerProfiles} s
-          where s.provisional_profile_id=${profiles.id})`,
+          where s.provisional_profile_id=${profiles.id}) or ${nativeFamilyProfilePredicate(profiles.id)}`,
           })
           .from(profiles)
           .where(eq(profiles.id, profileId))

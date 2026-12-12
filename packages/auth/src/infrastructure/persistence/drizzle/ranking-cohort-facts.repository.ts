@@ -12,6 +12,7 @@ import type { RankingCohortFactsRepository } from '../../../domain/ports/ranking
 import { RankingCohortFactsUnavailableError } from '../../../domain/profile/ranking-cohort-facts.errors'
 import type { Database } from './db'
 import { readLearnerFamilyOrigin } from './learner-legacy-origin-facts'
+import { readNativeFamilyProfileIds } from './native-family-profile'
 import { readSubjectFinancialFactsOn } from './subject-financial-facts.reader'
 
 /** Uma fotografia readonly e um único prazo para todo o batch, sem renovar por alvo. */
@@ -40,6 +41,13 @@ export class DrizzleRankingCohortFactsRepository implements RankingCohortFactsRe
             assertCurrent()
           }
           const records: Array<RankingCohortFacts['records'][number]> = []
+          const nativeProfiles = await readNativeFamilyProfileIds(
+            tx,
+            request.targets.flatMap((target) =>
+              target.identity.kind === 'learner_profile' ? [target.identity.profileId] : [],
+            ),
+            beforeSql,
+          )
           for (const target of request.targets) {
             const result = await readSubjectFinancialFactsOn(tx, target, beforeSql)
             assertCurrent()
@@ -47,7 +55,9 @@ export class DrizzleRankingCohortFactsRepository implements RankingCohortFactsRe
             if (
               result.state === 'observed' &&
               result.lifecycle.kind === 'learner_profile' &&
-              result.lifecycle.profile?.creatorAccountSnapshotId === null &&
+              result.lifecycle.profile &&
+              (result.lifecycle.profile.creatorAccountSnapshotId === null ||
+                nativeProfiles.has(result.lifecycle.profileId)) &&
               result.lifecycle.profile.registrationKind !== 'unproven'
             ) {
               const custody = result.lifecycle.profile.custody

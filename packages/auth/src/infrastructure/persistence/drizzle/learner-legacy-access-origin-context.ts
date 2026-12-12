@@ -53,7 +53,7 @@ export async function readLearnerLegacyOriginContext(
     () => beforeRead(scope.validUntil),
   )
   return {
-    requiresProfileAllocation: provenance.identity.creatorAccountSnapshotId === null,
+    requiresProfileAllocation: provenance.identity.creatorAccountSnapshotId === null || !!intent,
     identity: provenance.identity,
     authCreatedAtUTC6: provenance.authCreatedAtUTC6,
     authorizationVersion: scope.authorizationVersion,

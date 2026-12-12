@@ -75,8 +75,8 @@ export async function readSubjectFinancialFactsOn(
     profile: { ...profile, registrationKind: registration.kind },
   }
   // V1 cannot describe a positive profile allocation. Never advertise the guardian's legacy
-  // account as the financial source of an originally institutional subject.
-  if (profile.creatorAccountSnapshotId === null)
+  // account as the financial source of a subject admitted against profile allocation.
+  if (profile.creatorAccountSnapshotId === null || intent)
     return {
       state: 'observed',
       lifecycle,
