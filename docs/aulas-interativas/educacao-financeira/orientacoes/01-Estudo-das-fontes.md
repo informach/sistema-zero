@@ -18,7 +18,7 @@ O regulamento inclui estudantes do 3º ao 5º ano num nível novo, além de N1, 
 
 ## O que os cadernos e provas revelam
 
-Os três cadernos de 2026 compartilham os mesmos grandes conceitos. Varia a aproximação com a vida e há seções narrativas e de empreendedorismo. Não seria fiel afirmar que renda variável só é assunto do Ensino Médio ou que o N1 trata apenas de orçamento. As provas N1 de 2024–2025 incluem juros, economia, produtos financeiros e riscos.
+Os três cadernos de 2026 compartilham os mesmos grandes conceitos. Varia a aproximação com a vida e há seções narrativas e de empreendedorismo. Não seria fiel afirmar que renda variável só é assunto do Ensino Médio ou que o N1 trata apenas de orçamento. As provas N1 de 2024 a 2025 incluem juros, economia, produtos financeiros e riscos.
 
 O conteúdo foi desdobrado em 28 unidades autorais: dinheiro; pagamentos e instituições; necessidades; orçamento; preços; metas; porcentagem; descontos; juros simples; juros compostos; crédito; inflação; Selic; PIB; poupar; riscos; renda fixa; indexadores; poupança; títulos públicos; emissores; garantias; ações; bolsa e fundos; retorno real; valor no tempo; ofertas digitais; leitura de prova. Retorno real e equivalência temporal são aprofundamentos explicitamente identificados; não se convertem em exigência formal para todos os pequenos.
 
@@ -28,15 +28,15 @@ As questões mudam a operação pedida: algumas exigem reconhecer uma instituiç
 
 | Páginas do PDF | Contribuição aproveitada | Tratamento no curso |
 |---|---|---|
-| 6–10 | Dinheiro em situações concretas; representação de recursos limitados | Histórias e fichas fictícias; sem mesada obrigatória ou compra real |
-| 11–16 | Desejos, necessidades e objetivos visíveis | Contexto e finalidade; sem moralizar desejos ou avaliar a espera como traço da criança |
-| 18–20 | Compartilhamento de recursos, tempo e cuidado | Possibilidade contextual, sem doação obrigatória ou exposição familiar |
-| 21–25 | Meta de poupança e progresso visível | Corrigir exemplo numérico e separar aporte de rendimento |
-| 26–31 | Organizar orçamento com representações | Usar dados fictícios; apoio antes de exigir; não pedir contas reais da família |
-| 32–34 | Reconhecer compras por impulso | Comparar escolhas sem transformar recompensa familiar em retorno de investimento |
-| 36–39 | Reserva para imprevistos | Relação entre finalidade e acesso; sem transferir despesas essenciais para a criança |
-| 40–46 | Pressão social e compras digitais | Situações fictícias e critérios; não dar cartão nem pedir cadastro para praticar |
-| 47–49 | Reconhecer serviços bancários e dados pessoais | Adaptar ao Brasil e distinguir conta, pagamento, produto e proteção |
+| 6 a 10 | Dinheiro em situações concretas; representação de recursos limitados | Histórias e fichas fictícias; sem mesada obrigatória ou compra real |
+| 11 a 16 | Desejos, necessidades e objetivos visíveis | Contexto e finalidade; sem moralizar desejos ou avaliar a espera como traço da criança |
+| 18 a 20 | Compartilhamento de recursos, tempo e cuidado | Possibilidade contextual, sem doação obrigatória ou exposição familiar |
+| 21 a 25 | Meta de poupança e progresso visível | Corrigir exemplo numérico e separar aporte de rendimento |
+| 26 a 31 | Organizar orçamento com representações | Usar dados fictícios; apoio antes de exigir; não pedir contas reais da família |
+| 32 a 34 | Reconhecer compras por impulso | Comparar escolhas sem transformar recompensa familiar em retorno de investimento |
+| 36 a 39 | Reserva para imprevistos | Relação entre finalidade e acesso; sem transferir despesas essenciais para a criança |
+| 40 a 46 | Pressão social e compras digitais | Situações fictícias e critérios; não dar cartão nem pedir cadastro para praticar |
+| 47 a 49 | Reconhecer serviços bancários e dados pessoais | Adaptar ao Brasil e distinguir conta, pagamento, produto e proteção |
 
 Na página22, o texto afirma que um dólar por semana dos oito aos dezesseis anos supera três mil dólares. Sem rendimento e sem outros aportes, 1 × 52 × 8 = 416 dólares. A quantia declarada não decorre dos dados. O curso substitui por contas verificáveis e explicita quando há rendimento.
 
@@ -78,9 +78,9 @@ As taxas dos exemplos são hipotéticas, não cotações. Detalhes operacionais 
 - S06: [Prova2024 N1 e gabarito](https://upmat-gestao.s3.us-west-2.amazonaws.com/Olitef/2024/Provas+e+Gabaritos/Prova+e+Gabarito+Nível+1+(6º++e+7º+ANOS)+-+OLITEF+2024.pdf) • 7 páginas.
 - S07: [Prova2024 N2 e gabarito](https://upmat-gestao.s3.us-west-2.amazonaws.com/Olitef/2024/Provas+e+Gabaritos/Prova+e+Gabarito+Nível+2+(8º+e+9º+ANOS)+-+OLITEF+2024.pdf) • 7 páginas.
 - S08: [Prova2024 N3 e gabarito](https://upmat-gestao.s3.us-west-2.amazonaws.com/Olitef/2024/Provas+e+Gabaritos/Prova+e+Gabarito+Nível+3+(1º+Ano+do+Ensino+Médio)+-+OLITEF+2024.pdf) • 7 páginas.
-- S10: [Simulado2025 N1](https://upmat-gestao.s3.us-west-2.amazonaws.com/Olitef/2025/SIMULADO+2025+%2B+GABARITO+–+NÍVEL+1+–+6º+E+7º+ANOS.pdf) • 11 páginas.
-- S11: [Simulado2025 N2](https://upmat-gestao.s3.us-west-2.amazonaws.com/Olitef/2025/SIMULADO+2025+%2B+GABARITO+–+NÍVEL+2+–+8º+E+9º+ANOS.pdf) • 12 páginas.
-- S12: [Simulado2025 N3](https://upmat-gestao.s3.us-west-2.amazonaws.com/Olitef/2025/SIMULADO+2025+%2B+GABARITO+–+NÍVEL+3+–+ENSINO+MÉDIO.pdf) • 10 páginas.
+- S10: [Simulado2025 N1](https://upmat-gestao.s3.us-west-2.amazonaws.com/Olitef/2025/SIMULADO+2025+%2B+GABARITO+ a +NÍVEL+1+ a +6º+E+7º+ANOS.pdf) • 11 páginas.
+- S11: [Simulado2025 N2](https://upmat-gestao.s3.us-west-2.amazonaws.com/Olitef/2025/SIMULADO+2025+%2B+GABARITO+ a +NÍVEL+2+ a +8º+E+9º+ANOS.pdf) • 12 páginas.
+- S12: [Simulado2025 N3](https://upmat-gestao.s3.us-west-2.amazonaws.com/Olitef/2025/SIMULADO+2025+%2B+GABARITO+ a +NÍVEL+3+ a +ENSINO+MÉDIO.pdf) • 10 páginas.
 - S13: [Caderno2026 N1](https://www.olitef.com.br/_files/ugd/0fe426_ce0d4c1e5ca54a9eb57be2004215148e.pdf) • 50 páginas.
 - S14: [Caderno2026 N2](https://www.olitef.com.br/_files/ugd/0fe426_59087fbe95cf46fab1f0a2d1f3702832.pdf) • 47 páginas.
 - S15: [Caderno2026 N3](https://www.olitef.com.br/_files/ugd/0fe426_f95e228187174ce2ad1f01d32694f9e9.pdf) • 55 páginas.
@@ -92,7 +92,7 @@ As taxas dos exemplos são hipotéticas, não cotações. Detalhes operacionais 
 
 Fontes locais fornecidas:
 
-- `C:/Users/tocha/Downloads/735139218-Financial-Education-for-Kids.pdf` — Financial Education for Kids, 49 páginas; sem atribuição autoral segura identificada.
-- `C:/Users/tocha/Downloads/Guia_Perfis_Pedagogicos_Sistema_Zero (1).docx` — guia de perfis, edição de6 de dezembro de2026.
+- `C:/Users/tocha/Downloads/735139218-Financial-Education-for-Kids.pdf`: Financial Education for Kids, 49 páginas; sem atribuição autoral segura identificada.
+- `C:/Users/tocha/Downloads/Guia_Perfis_Pedagogicos_Sistema_Zero (1).docx`: guia de perfis, edição de6 de dezembro de2026.
 
 Referências do projeto consultadas: diretrizes pedagógicas e de voz das aulas; roteiro e módulos do curso para pais Transformando o vilão em aliado; catálogo, classificações e trilhas da Missão Saber. A decisão do usuário de priorizar curso teórico e separar bibliotecas prevalece sobre o formato de montagem de jogos.

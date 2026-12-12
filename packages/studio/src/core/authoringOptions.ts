@@ -52,7 +52,7 @@ export function studioAuthoringChoices(
   ]
   if (!prepared.catalog || !prepared.options.catalog) return choices
   for (const policy of prepared.options.catalog.releases) {
-    if (policy.status !== 'active') continue
+    if (policy.status !== 'active' || policy.purpose === 'source-analysis') continue
     const release = selectStudioRuntimeRelease(prepared.catalog, policy.runtime)
     if (
       !release?.manifest.kinds.includes(kind) ||

@@ -215,8 +215,16 @@
       "minimumFooterGapPt": 46.5,
       "renderedPages": 3,
       "source": "/home/runner/work/sistema-zero/sistema-zero/.cache/educacao-financeira/autoria/word-render/Equipe-08-Adequacao-por-perfil-e-voz.pdf"
+    },
+    {
+      "profile": "Equipe-09-Linguagem-e-conversa",
+      "kind": "equipe",
+      "pages": 1,
+      "minimumFooterGapPt": 129.1,
+      "renderedPages": 1,
+      "source": "/home/runner/work/sistema-zero/sistema-zero/.cache/educacao-financeira/autoria/word-render/Equipe-09-Linguagem-e-conversa.pdf"
     }
   ],
   "errors": [],
-  "totalPages": 776
+  "totalPages": 777
 }

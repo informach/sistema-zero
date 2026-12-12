@@ -6,7 +6,7 @@
     {
       "profile": "faisca",
       "slug": "educacao-financeira-faisca",
-      "title": "Educação financeira • Faísca — Dinheiro nas pequenas escolhas",
+      "title": "Educação financeira • Faísca: Dinheiro nas pequenas escolhas",
       "folder": "docs/aulas-interativas/faisca/educacao-financeira/nativo",
       "audience": "kids",
       "learner": "child",
@@ -122,7 +122,7 @@
     {
       "profile": "explorador",
       "slug": "educacao-financeira-explorador",
-      "title": "Educação financeira • Explorador — Descobrindo o dinheiro",
+      "title": "Educação financeira • Explorador: Descobrindo o dinheiro",
       "folder": "docs/aulas-interativas/explorador/educacao-financeira/nativo",
       "audience": "kids",
       "learner": "child",
@@ -357,7 +357,7 @@
     {
       "profile": "construtor",
       "slug": "educacao-financeira-construtor",
-      "title": "Educação financeira • Construtor — Planejar, comparar e cuidar",
+      "title": "Educação financeira • Construtor: Planejar, comparar e cuidar",
       "folder": "docs/aulas-interativas/construtor/educacao-financeira/nativo",
       "audience": "kids",
       "learner": "child",
@@ -592,7 +592,7 @@
     {
       "profile": "inventor",
       "slug": "educacao-financeira-inventor",
-      "title": "Educação financeira • Inventor — Entendendo as escolhas financeiras",
+      "title": "Educação financeira • Inventor: Entendendo as escolhas financeiras",
       "folder": "docs/aulas-interativas/inventor/educacao-financeira/nativo",
       "audience": "kids",
       "learner": "child",
@@ -827,7 +827,7 @@
     {
       "profile": "arquiteto",
       "slug": "educacao-financeira-arquiteto",
-      "title": "Educação financeira • Arquiteto — Analisando dinheiro e investimentos",
+      "title": "Educação financeira • Arquiteto: Analisando dinheiro e investimentos",
       "folder": "docs/aulas-interativas/arquiteto/educacao-financeira/nativo",
       "audience": "kids",
       "learner": "child",
@@ -1079,7 +1079,7 @@
     {
       "profile": "visionario",
       "slug": "educacao-financeira-visionario",
-      "title": "Educação financeira • Visionário — Decidir com números e contexto",
+      "title": "Educação financeira • Visionário: Decidir com números e contexto",
       "folder": "docs/aulas-interativas/visionario/educacao-financeira/nativo",
       "audience": "kids",
       "learner": "child",
@@ -1331,7 +1331,7 @@
     {
       "profile": "realizador",
       "slug": "educacao-financeira-realizador",
-      "title": "Educação financeira • Realizador — Estudar e resolver problemas financeiros",
+      "title": "Educação financeira • Realizador: Estudar e resolver problemas financeiros",
       "folder": "docs/aulas-interativas/realizador/educacao-financeira/nativo",
       "audience": "kids",
       "learner": "child",
@@ -2626,7 +2626,7 @@
     {
       "key": "educacao-financeira-faisca",
       "profile": "faisca",
-      "title": "Educação financeira • Faísca — Dinheiro nas pequenas escolhas",
+      "title": "Educação financeira • Faísca: Dinheiro nas pequenas escolhas",
       "audience": "kids",
       "ageBand": "faisca",
       "items": [
@@ -2655,7 +2655,7 @@
     {
       "key": "educacao-financeira-explorador",
       "profile": "explorador",
-      "title": "Educação financeira • Explorador — Descobrindo o dinheiro",
+      "title": "Educação financeira • Explorador: Descobrindo o dinheiro",
       "audience": "kids",
       "ageBand": "explorador",
       "items": [
@@ -2684,7 +2684,7 @@
     {
       "key": "educacao-financeira-construtor",
       "profile": "construtor",
-      "title": "Educação financeira • Construtor — Planejar, comparar e cuidar",
+      "title": "Educação financeira • Construtor: Planejar, comparar e cuidar",
       "audience": "kids",
       "ageBand": "construtor",
       "items": [
@@ -2713,7 +2713,7 @@
     {
       "key": "educacao-financeira-inventor",
       "profile": "inventor",
-      "title": "Educação financeira • Inventor — Entendendo as escolhas financeiras",
+      "title": "Educação financeira • Inventor: Entendendo as escolhas financeiras",
       "audience": "kids",
       "ageBand": "inventor",
       "items": [
@@ -2742,7 +2742,7 @@
     {
       "key": "educacao-financeira-arquiteto",
       "profile": "arquiteto",
-      "title": "Educação financeira • Arquiteto — Analisando dinheiro e investimentos",
+      "title": "Educação financeira • Arquiteto: Analisando dinheiro e investimentos",
       "audience": "kids",
       "ageBand": "arquiteto",
       "items": [
@@ -2771,7 +2771,7 @@
     {
       "key": "educacao-financeira-visionario",
       "profile": "visionario",
-      "title": "Educação financeira • Visionário — Decidir com números e contexto",
+      "title": "Educação financeira • Visionário: Decidir com números e contexto",
       "audience": "kids",
       "ageBand": "visionario",
       "items": [
@@ -2800,7 +2800,7 @@
     {
       "key": "educacao-financeira-realizador",
       "profile": "realizador",
-      "title": "Educação financeira • Realizador — Estudar e resolver problemas financeiros",
+      "title": "Educação financeira • Realizador: Estudar e resolver problemas financeiros",
       "audience": "kids",
       "ageBand": "realizador",
       "items": [

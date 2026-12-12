@@ -1,4 +1,4 @@
-# Educação financeira • Faísca — Dinheiro nas pequenas escolhas
+# Educação financeira • Faísca: Dinheiro nas pequenas escolhas
 
 Curso em vídeo com apostila ilustrada opcional. Os roteiros são arquivos da equipe; não são aulas obrigatórias em texto.
 

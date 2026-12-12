@@ -2,6 +2,7 @@
 import json,hashlib
 from pathlib import Path
 from projeto import REPO,COMMON
+from revisar_linguagem import rewrite
 
 def read(path):return json.loads(path.read_text(encoding='utf-8'))
 
@@ -13,6 +14,7 @@ def generate():
     courses=[]
     for course in audit['courses']:
         source=next(c for c in catalog['courses'] if c['slug']==course['slug'])
+        assert course['title']==source['title'],'Nome remoto de outra versão'
         lessons=course['lessons']
         material=read(cache/'materials'/(course['slug']+'.json'))
         expected_sha=hashlib.sha256((REPO/source['folder']).parent.joinpath('apostila.pdf').read_bytes()).hexdigest()
@@ -31,7 +33,7 @@ def generate():
         libraries.append(dict(profile=source['profile'],tier=source['tier'],slug=source['slug'],id=current['id'],importedBatches=len(batches),expectedBatches=len(source['files']),activities=sum(len(r['items']) for r in batches),state=current['state'],publishedActivities=current['publishedActivityCount']))
         libraries[-1]['testUrl']='https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/'+libraries[-1]['id']+'/testar'
     previews=[row for p in (cache/'previews').glob('*.json') for row in read(p)]
-    tracks=[row | dict(status=current_tracks[row['id']]['status']) for p in (cache/'tracks').glob('*.json') for row in read(p)]
+    tracks=[row | dict(name=current_tracks[row['id']]['name'],status=current_tracks[row['id']]['status']) for p in (cache/'tracks').glob('*.json') for row in read(p)]
     browser=read(cache/'browser-review.json') if (cache/'browser-review.json').is_file() else None
     if browser:
         browser['passed']=len(browser['coursePages'])==9 and all(not c['pageErrors'] and not c['mobileHorizontalOverflow'] for c in browser['coursePages'])
@@ -42,7 +44,9 @@ def generate():
     if (cache/'browser-publication.json').is_file():result['publicationBrowserReadback']=read(cache/'browser-publication.json')
     if (cache/'downloads-html-review.json').is_file():result['downloadsHtmlTest']=read(cache/'downloads-html-review.json')
     if (cache/'zappy-voice-test.json').is_file():result['zappyVoiceTest']=read(cache/'zappy-voice-test.json')
-    target=COMMON/'revisao/RECIBO-STAGING.json';target.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    # Padroniza a apresentação dos nomes também nos resultados históricos da interface.
+    # Datas, resultados, identificadores e hashes são preservados.
+    target=COMMON/'revisao/RECIBO-STAGING.json';target.write_text(rewrite(json.dumps(result,ensure_ascii=False,indent=2))+'\n',encoding='utf-8')
     service='Serviço members: `'+audit['serviceSha']+'`.' if audit['serviceSha'] else 'A leitura usa o BFF autenticado; ele não expõe o SHA do serviço members.'
     lines=['# Recibo de staging','','Leitura real das APIs em '+audit['checkedAt']+'. '+service+' Este recibo registra o estado observado; a aprovação de homologação pela autora não representa revisão independente ou vídeos gravados.','','| Perfil | Curso no Admin | Aulas | Partes de vídeo planejadas | Apostila privada |','| --- | --- | ---: | ---: | ---: |']
     lines += ['| '+c['profile']+' | ['+c['title']+']('+c['url']+') | '+str(c['lessons'])+' | '+str(c['plannedVideos'])+' | '+str(c['privateBooks'])+' |' for c in courses]
@@ -58,8 +62,8 @@ def generate():
         track=next((t for t in tracks if t['name']==source['title']),None)
         def lib_link(tier):
             library=next((l for l in libraries if l['profile']==source['profile'] and l['tier']==tier),None)
-            return '[Testar]('+library['testUrl']+')' if library else '—'
-        lines.append('| '+source['profile']+' | '+('[Abrir](https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/'+track['id']+')' if track else '—')+' | '+lib_link('basico')+' | '+lib_link('intermediario')+' | '+lib_link('avancado')+' | '+(lib_link('desafio') if source['profile']=='faisca' else lib_link('avaliacao'))+' |')
+            return '[Testar]('+library['testUrl']+')' if library else 'Não se aplica'
+        lines.append('| '+source['profile']+' | '+('[Abrir](https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/'+track['id']+')' if track else 'Não se aplica')+' | '+lib_link('basico')+' | '+lib_link('intermediario')+' | '+lib_link('avancado')+' | '+(lib_link('desafio') if source['profile']=='faisca' else lib_link('avaliacao'))+' |')
     (COMMON/'revisao/RECIBO-STAGING.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
     print(json.dumps(dict(courses=len(courses),libraries=len(libraries),tracks=len(tracks),previews=len(previews)),ensure_ascii=False))
 

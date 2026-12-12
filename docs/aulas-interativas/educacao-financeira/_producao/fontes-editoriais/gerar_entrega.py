@@ -121,7 +121,7 @@ def make_script(t,p):
             if extra:core+='\n\n'+extra
     # Um exemplo varia por público, mesmo quando a explicação conceitual pode ser comum.
     if mode=='adulto':
-        core=core.replace('E nenhuma criança precisa ganhar dinheiro ou resolver o orçamento da família para participar destas aulas.','Não é preciso demonstrar renda ou expor o orçamento pessoal para participar destas aulas.')
+        core=core.replace('E nenhuma criança precisa ganhar dinheiro ou resolver o orçamento da família para participar destas aulas.','Aqui, você pode estudar com as situações inventadas do curso, sem contar quanto ganha ou como organiza o seu dinheiro.')
         core=core.replace('Para crianças, o cuidado com despesas essenciais continua sendo responsabilidade dos adultos.','O estudo pode usar dados fictícios, com respeito às responsabilidades e às condições reais de cada pessoa.')
     openers={
     'dinheiro':'Veja essa troca.','pagamentos':'Acompanhe este movimento.','necessidades':'Agora olhe a situação.',
@@ -199,7 +199,7 @@ def embed_activity(key,p):
       instructions='Mostre necessidade de usar o recurso amanhã. Cartão A permite retirada nas condições necessárias; B só depois de 90 dias. Pergunte qual atende ao prazo. Depois troque a necessidade para 120 dias e discuta o que ainda precisa ser verificado.',
       feedback='A atende ao primeiro prazo. No segundo, o prazo sozinho já não exclui B; outras condições precisam ser analisadas.',evidence='Usa o prazo para justificar e percebe que mudar a necessidade pode mudar a comparação.')
 
-def course_title(p):return f"Educação financeira • {p['name']} — {p['title']}"
+def course_title(p):return f"Educação financeira • {p['name']}: {p['title']}"
 
 all_courses=[]
 for pi,p in enumerate(PROFILES,1):

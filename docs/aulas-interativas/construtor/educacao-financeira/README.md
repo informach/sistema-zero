@@ -1,4 +1,4 @@
-# Educação financeira • Construtor — Planejar, comparar e cuidar
+# Educação financeira • Construtor: Planejar, comparar e cuidar
 
 Curso em vídeo com apostila ilustrada opcional. Os roteiros são arquivos da equipe; não são aulas obrigatórias em texto.
 
