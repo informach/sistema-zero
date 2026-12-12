@@ -298,9 +298,14 @@ describe.skipIf(!configured)('G3 próprio com Auth e Members reais', () => {
     // posição inventada, marcada `rankingUnavailable` (antes era 503).
     const ranked = await s.membersRequest(`${own}/me?audience=kids&ranking=true`, { headers })
     expect(ranked.status).toBe(200)
-    const rankedBody = (await ranked.json()) as { rankingUnavailable?: boolean; ranking?: unknown }
-    expect(rankedBody.rankingUnavailable).toBe(true)
-    expect(rankedBody.ranking).toBeUndefined()
+    const rankedBody = z
+      .object({
+        rankingUnavailable: z.boolean().optional(),
+        rankingNotInPlan: z.boolean().optional(),
+        ranking: z.unknown().optional(),
+      })
+      .parse(await ranked.json())
+    expect(rankedBody).toEqual({ rankingUnavailable: true })
     await s.db
       .update(refreshTokenFamilies)
       .set({ revokedAt: new Date() })
