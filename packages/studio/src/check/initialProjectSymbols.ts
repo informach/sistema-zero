@@ -12,6 +12,7 @@ import {
 } from './projectRoleDeclaration'
 import { type ProjectSymbolKind, projectSymbolReferenceFields } from './projectSymbolReferences'
 import { createProjectSymbolSyntax, type ProjectJavaScriptIndex } from './projectSymbolSyntax'
+import { sourceRoleConsumerSignatures } from './sourceRoleConsumers'
 import {
   type SourceSignatureContext,
   sourceRoleCategory,
@@ -439,6 +440,25 @@ export function bindInitialProjectSymbolNames(
     }
     for (const [key, sources] of sourcesBySignature)
       bindUnique(sources, candidatesBySignature.get(key))
+    const incomingSource = new Map<string, Declaration[]>()
+    const incomingCurrent = new Map<string, Declaration[]>()
+    for (const [items, index, source] of [
+      [unresolved, incomingSource, true],
+      [candidates, incomingCurrent, false],
+    ] as const)
+      for (const item of items) {
+        if (source ? matches.has(item) : claimed.has(item)) continue
+        const keys = new Set<string>()
+        const definitions = source ? (sourceDefinitions.get(item) ?? [item]) : [item]
+        for (const definition of definitions)
+          for (const key of sourceRoleConsumerSignatures(
+            definition,
+            sourceContext(source, reverse),
+          ))
+            keys.add(key)
+        for (const key of keys) append(index, key, item)
+      }
+    for (const [key, sources] of incomingSource) bindUnique(sources, incomingCurrent.get(key))
     // Unique categories/kinds select candidates; only actual checks can approve them.
     const byFamily = (items: readonly Declaration[], coarse: boolean) => {
       const index = new Map<string, Declaration[]>()
