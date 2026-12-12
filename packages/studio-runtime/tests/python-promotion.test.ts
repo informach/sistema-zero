@@ -17,6 +17,8 @@ import {
   createStudioRuntimeRelease,
   StudioRuntimeReleaseSchema,
 } from '@sistemazero/core/studio/runtime-catalog'
+import { StudioRuntimeSubjectSchema } from '@sistemazero/core/studio/runtime-subject'
+import { createStudioProjectPolicy } from '../../members/src/domain/studio/project-policy'
 import {
   prepareStudioAuthoringOptions,
   studioAuthoringChoices,
@@ -174,6 +176,7 @@ test('private compiler promotion preserves the learner SDK and exposes no author
       manifestSha256: plan.deployment.release.manifestSha256,
     },
     status: 'active',
+    purpose: 'source-analysis',
     proTemplateIds: [],
     blockIds: [],
     categoryIds: [],
@@ -189,6 +192,36 @@ test('private compiler promotion preserves the learner SDK and exposes no author
   for (const kind of ['classic', 'pro'] as const)
     expect(studioAuthoringChoices(options, kind)).toEqual(studioAuthoringChoices(baseline, kind))
   expect(plan.deployment.release.manifest.capabilities).toEqual(['execute'])
+  const serverPolicy = await createStudioProjectPolicy(plan.configuration.members)
+  const compilerRuntime = plan.configuration.members.releases[1]!.runtime
+  const forged = StudioRuntimeSubjectSchema.parse({
+    formatVersion: 3,
+    id: crypto.randomUUID(),
+    kind: 'classic',
+    mode: 'blocks',
+    programmingLanguage: 'python',
+    runtime: compilerRuntime,
+    installedExtensions: [],
+    requirements: '',
+    python: {
+      entrypoint: 'main.py',
+      dependencyLock: {
+        lockVersion: 1,
+        target: 'browser',
+        pythonVersion: '3.14.2',
+        runtimeManifestSha256: compilerRuntime.manifestSha256,
+        requirementsSha256: await sha256Hex(''),
+        packages: [],
+      },
+    },
+  })
+  expect(() =>
+    serverPolicy.resolve(forged, {
+      hostOperations: ['execute'],
+      grantedCapabilities: ['execute'],
+      curation: {},
+    }),
+  ).toThrow('compilador privado')
 })
 
 test('private compiler refuses authoring rights and incomplete analysis features', async () => {
