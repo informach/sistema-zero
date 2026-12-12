@@ -60,3 +60,20 @@ atual tem13 testes/71 asserções, zero falhas, incluindo Inventor e premiação
 O parâmetro target sem uso nas palavras e a variante big sem consumidores foram retirados,
 preservando o tamanho uniforme definido pelo ramo público e a celebração da última unidade.
 Isto qualifica essa regressão de componente; não substitui CI completo nem deploy/fluxo real.
+
+## Matemática por faixa: integração pública950ce5359d
+O ramo staging avançou novamente:6913arquivos/1.557.333linhas adicionadas, dos quais11arquivos
+de código/testes em packages e o restante principalmente conteúdo/vozes/manifestos/QA editorial.
+Manifesto completo local public-950ce5359d-file-manifest.txt. Não há migration/schema alterado.
+Merge9353ffeec2 preservou a revisão privada sem conflitos. Não editar conteúdo gerado à mão.
+
+A revisão de código conferiu o contrato de primitivas públicas (limites de geometria/quantidade,
+sem HTML/SVG executável/URL/gabarito), a preservação da geometria importada no Admin e o quadro
+carregado sob demanda. Uma falha concreta de múltiplos ponteiros foi reproduzida no React real:
+o segundo ponteiro substituía o arrasto e movia outra peça. A posse agora usa o pointerId;
+ponteiros secundários não substituem nem encerram o gesto, inclusive em cancelamento/perda
+de captura. O teclado permanece independente. A prova isola o DOM; geometria/captura são
+dublês explícitos da fronteira do navegador, não ensaio de dispositivo real.
+GREEN:7casos/23asserções de estado+wrapper (dois casos React internos) e3casos/14asserções
+do contrato de ilustração. O QA editorial volumoso e a composição geral dependem de cloud CI.
+FULL48994576279 em39c763630f terminou SUCCESS; antecede este lote e não o qualifica.

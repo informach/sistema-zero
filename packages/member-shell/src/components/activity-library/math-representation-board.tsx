@@ -92,6 +92,9 @@ export function MathRepresentationBoard({
   const [storageAvailable, setStorageAvailable] = useState(true)
   const drag = useRef<{ id: number; pointerId: number } | null>(null)
   const board = useRef<SVGSVGElement>(null)
+  const releaseDrag = (event: { pointerId: number }) => {
+    if (drag.current?.pointerId === event.pointerId) drag.current = null
+  }
   const storageKey = `sz-math-board-v1:${draftKey}`
   useEffect(() => {
     try {
@@ -202,14 +205,15 @@ export function MathRepresentationBoard({
             className="block w-full min-w-80 touch-pan-x"
             style={zoom ? { minWidth: 960 } : undefined}
             onPointerUp={(event) => {
-              const id = drag.current?.id ?? selected,
+              const held = drag.current
+              if (!event.isPrimary || (held && held.pointerId !== event.pointerId)) return
+              const id = held?.id ?? selected,
                 p = position(event)
               if (id !== null && p && !disabled) apply({ type: 'move', id, ...p })
-              drag.current = null
+              releaseDrag(event)
             }}
-            onPointerCancel={() => {
-              drag.current = null
-            }}
+            onPointerCancel={releaseDrag}
+            onLostPointerCapture={releaseDrag}
           >
             <title>Organize sua própria representação</title>
             {CELLS.map((cell) => (
@@ -236,7 +240,12 @@ export function MathRepresentationBoard({
                 transform={`translate(${token.x * 100 + 50} ${token.y * 100 + 50}) rotate(${token.rotation * 45})`}
                 className="touch-none cursor-pointer focus:outline-none"
                 onPointerDown={(event) => {
-                  if (disabled) return
+                  if (
+                    disabled ||
+                    !event.isPrimary ||
+                    (drag.current && drag.current.pointerId !== event.pointerId)
+                  )
+                    return
                   event.stopPropagation()
                   setSelected(token.id)
                   drag.current = { id: token.id, pointerId: event.pointerId }

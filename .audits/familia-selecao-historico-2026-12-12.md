@@ -266,3 +266,8 @@ perfil alheio e SID revogado devem recusar leitura/escrita, sem alterar a posiç
 A etapa HMAC do Gateway continua declarada, não instanciada nesse stack; não há R2 nem navegador.
 Resultado desta ampliação ainda pendente. O CI anterior apontou somente inferência string da
 lista esperada no teste SDK; callback passou a declarar o próprio tipo learningScope, sem cast.
+
+A primeira execução dessa prova HTTP recusou a coleção porque a fixture enviava
+x-auth-account-id em sessão regular, header reservado a pfl no Gateway real. O login passou
+a solicitar app=familia explicitamente e os headers regulares agora espelham esse resolvedor,
+sem fabricar contexto infantil. A expectativa200 não foi alterada. Nova execução pendente.

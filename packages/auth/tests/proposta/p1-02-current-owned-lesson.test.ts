@@ -315,7 +315,7 @@ describe.skipIf(!configured)('FAM115 real current regular session to legacy own 
     if (!native) throw new Error('Native course fixture absent.')
     const headers = {
         'x-auth-user-id': f.actor.accountId,
-      'x-consumer-id': 'member-shell',
+        'x-consumer-id': 'member-shell',
         'x-auth-user-role': 'customer',
         'x-auth-user-status': 'active',
         'x-auth-app': 'familia',
