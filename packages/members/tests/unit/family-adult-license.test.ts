@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { familyGraceAccessEnd } from '@sistemazero/core/family-commerce'
 import {
   CurrentAccountFamilyMembershipSchema,
   FamilyAdultSourceEvidenceSchema,
@@ -34,7 +35,15 @@ function source(id = sourceId) {
     familyId,
     profileCapacity: 2,
     periodsRecorded: true,
-    currentPeriods: [{ startsAt, endsAt, baseSourceId: null, additionalProfiles: null }],
+    currentPeriods: [
+      {
+        startsAt,
+        endsAt,
+        pricingMode: 'subscription',
+        baseSourceId: null,
+        additionalProfiles: null,
+      },
+    ],
     grants: [
       { kind: 'digital_catalog', audience: 'family' },
       { kind: 'free_tool', tool: 'molda' },
@@ -45,7 +54,7 @@ function source(id = sourceId) {
       beneficiary: { kind: 'family', familyId },
       actions: ['start', 'read', 'continue', 'export'],
       startsAt,
-      endsAt,
+      endsAt: familyGraceAccessEnd(endsAt),
       policyVersion: 'v1',
       status: 'active',
     })),
@@ -59,11 +68,15 @@ const selection = (id = accountId) => ({
 
 test('os dois adultos usam concessões familiares reais sem fabricar perfil, vaga ou matrícula', () => {
   const fact = source()
+  const toolGrant = fact.grants.find(
+    (grant) => grant.resource.kind === 'free_tool' && grant.resource.tool === 'molda',
+  )
+  if (!toolGrant) throw new Error('Concessão da ferramenta ausente.')
   for (const id of [accountId, peerId]) {
     const result = familyAdultLicenseCoverage(selection(id), membership(id), [fact], at)
     expect(result.state).toBe('covered')
     if (result.state !== 'covered') throw new Error('Fonte familiar não coberta.')
-    expect(result.sourceGrantIds).toEqual([fact.grants[1]?.id])
+    expect(result.sourceGrantIds).toEqual([toolGrant.id])
     expect(
       result.grants.every(
         (entry) => entry.grant.beneficiary.kind === 'family' && entry.allocation === null,
@@ -112,7 +125,15 @@ test('período base, recursos e ação continuam obrigatórios; extra de filho n
       [
         {
           ...fact,
-          currentPeriods: [{ startsAt, endsAt, baseSourceId: randomUUID(), additionalProfiles: 1 }],
+          currentPeriods: [
+            {
+              startsAt,
+              endsAt,
+              pricingMode: 'subscription',
+              baseSourceId: randomUUID(),
+              additionalProfiles: 1,
+            },
+          ],
         },
       ],
       at,
@@ -142,6 +163,20 @@ test('período base, recursos e ação continuam obrigatórios; extra de filho n
       [fact],
       at,
     ).state,
+  ).toBe('not_covered')
+})
+
+test('o adulto conserva a carência contratual da assinatura; um avulso não ganha carência artificial', () => {
+  const time = new Date('2027-01-03T12:00:00.000Z'),
+    fact = source(),
+    member = membership(),
+    fresh = {
+      ...member,
+      window: { checkedAt: time.toISOString(), validUntil: '2027-01-03T12:00:02.000Z' },
+    }
+  expect(familyAdultLicenseCoverage(selection(), fresh, [fact], time).state).toBe('covered')
+  expect(
+    familyAdultLicenseCoverage(selection(), fresh, [{ ...fact, currentPeriods: [] }], time).state,
   ).toBe('not_covered')
 })
 

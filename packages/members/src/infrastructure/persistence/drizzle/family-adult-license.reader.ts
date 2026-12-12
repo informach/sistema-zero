@@ -1,5 +1,6 @@
 import { type ResourceRef, resourcesCovering } from '@sistemazero/core/access-rights'
-import { and, asc, eq, gt, inArray, lte, type SQLWrapper, sql } from 'drizzle-orm'
+import { FAMILY_SUBSCRIPTION_RULES } from '@sistemazero/core/family-commerce'
+import { and, asc, eq, gt, inArray, lte, or, type SQLWrapper, sql } from 'drizzle-orm'
 import { AccessEvidenceUnavailableError } from '../../../domain/access-rights/access-evidence.errors'
 import {
   type CurrentAccountFamilyMembership,
@@ -104,7 +105,17 @@ export async function readFamilyAdultSourceEvidenceOn(
         and(
           selectedSources(purchaseSourcePeriods.sourceKind, purchaseSourcePeriods.sourceId),
           lte(purchaseSourcePeriods.periodStartsAt, now),
-          gt(purchaseSourcePeriods.periodEndsAt, now),
+          or(
+            gt(purchaseSourcePeriods.periodEndsAt, now),
+            and(
+              eq(purchaseSourcePeriods.pricingMode, 'subscription'),
+              sql`${purchaseSourcePeriods.periodEndsAt} + (${FAMILY_SUBSCRIPTION_RULES.graceDays} * interval '24 hours') > ${now.toISOString()}::timestamptz`,
+              // O período pago atual prevalece sobre a carência do anterior.
+              sql`not exists(select 1 from ${purchaseSourcePeriods} paid
+                where paid.source_kind=${purchaseSourcePeriods.sourceKind} and paid.source_id=${purchaseSourcePeriods.sourceId}
+                  and paid.period_starts_at<=${now.toISOString()}::timestamptz and paid.period_ends_at>${now.toISOString()}::timestamptz)`,
+            ),
+          ),
         ),
       )
       .orderBy(asc(purchaseSourcePeriods.sourceId), asc(purchaseSourcePeriods.periodStartsAt))
@@ -141,6 +152,7 @@ export async function readFamilyAdultSourceEvidenceOn(
       currentPeriods: (periodsBySource.get(key) ?? []).map((period) => ({
         startsAt: period.periodStartsAt.toISOString(),
         endsAt: period.periodEndsAt.toISOString(),
+        pricingMode: period.pricingMode,
         baseSourceId: period.baseSourceId,
         additionalProfiles: period.additionalProfiles,
       })),

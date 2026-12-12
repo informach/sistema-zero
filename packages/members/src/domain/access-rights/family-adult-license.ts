@@ -5,7 +5,7 @@ import {
 } from '@sistemazero/core/access-rights'
 import { AccountFamilyMembershipSchema } from '@sistemazero/core/account-session'
 import { AuthorityWindowSchema, InstantSchema } from '@sistemazero/core/contracts'
-import { isFamilyBaseResources } from '@sistemazero/core/family-commerce'
+import { familyGraceAccessEnd, isFamilyBaseResources } from '@sistemazero/core/family-commerce'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { z } from 'zod'
 import { evaluateGrantCoverage, type LicenseCoverage } from './access-decision'
@@ -31,6 +31,7 @@ const PeriodSchema = z
   .strictObject({
     startsAt: InstantSchema,
     endsAt: InstantSchema,
+    pricingMode: z.enum(['one_time', 'subscription']),
     baseSourceId: IdentityUuidSchema.nullable(),
     additionalProfiles: z.number().int().positive().nullable(),
   })
@@ -145,11 +146,13 @@ export function familyAdultLicenseCoverage(
       if (!fact.periodsRecorded) return { state: 'unavailable' }
       const period = fact.currentPeriods[0]
       if (!period) continue
-      if (Date.parse(period.startsAt) > now || Date.parse(period.endsAt) <= now)
+      const accessEnd =
+        period.pricingMode === 'subscription' ? familyGraceAccessEnd(period.endsAt) : period.endsAt
+      if (Date.parse(period.startsAt) > now || Date.parse(accessEnd) <= now)
         return { state: 'unavailable' }
       // Extras ampliam vagas de dependentes; não substituem a licença base dos adultos.
       if (period.baseSourceId !== null) continue
-      deadline = Math.min(deadline, Date.parse(period.endsAt))
+      deadline = Math.min(deadline, Date.parse(accessEnd))
     } else if (fact.periodsRecorded) return { state: 'unavailable' }
     deadlines.set(id, deadline)
     evidence.push(

@@ -205,6 +205,7 @@ jobs:
           tests/db/activity-work-continuity-atomic.test.ts tests/db/access-rights-p103.test.ts
           tests/db/legacy-entitlement-migration.test.ts
           tests/db/free-tool-access.test.ts tests/db/native-free-creations-application.test.ts
+          tests/db/family-adult-license.test.ts
       - name: Autoridade parental original em leituras e conversas SQL
         working-directory: packages/members
         env:
