@@ -109,6 +109,20 @@ Cada opção tem o desenho da faixa (o `Interruptor`) e uma frase curta do que f
   - No editor da trilha, "Adicionar etapa" passa a ter Curso, Atividade e **Biblioteca inteira**.
   - Nova lista "Atividades fora de trilha", com "Pôr numa trilha".
 
+## Aprender e missões do dia (decisões de 12/12/2026)
+
+- **O Aprender mostra a lista das trilhas da faixa**, sem mapa aberto e sem o seletor "Ver como caminho / Lista". O mapa e esse seletor ficam só na página da trilha.
+- **O desafio é a última trilha da lista**, com o selo "Desafio · faixa seguinte" e "XP em dobro". O Realizador não tem desafio.
+- **Layout em duas colunas desde o topo:**
+  - à esquerda, o "Para fazer" e a lista das trilhas;
+  - à direita, a liga, "Para relembrar" e "Como aprender";
+  - o recado "Para o adulto" (a ordem é uma sugestão) fica só na página da trilha.
+- **Missões do dia só no Início, nunca no Aprender.**
+  - **Têm no Início:** Explorador, Construtor, Inventor e Arquiteto. O Arquiteto passa a ter, num cartão compacto.
+  - **Não têm:** Faísca, porque o Início já é uma sequência guiada com o adulto. Visionário e Realizador também não, porque o Guia pede autonomia e objetivos próprios; o Início deles mostra o projeto em andamento e o próximo passo.
+  - **O servidor não muda:** as missões continuam pagando XP.
+- **O Guia de Perfis não trata de missões, XP nem liga.** A regra acima é da gamificação da plataforma, alinhada ao tom de cada faixa.
+
 ## Perfil (Meu espaço)
 
 - **"Do seu jeito":** usa o `Interruptor` para "Botões maiores" e "Menos movimento" (as mesmas opções dos Apoios) e a `Escolha` para "Ao abrir o Início".
