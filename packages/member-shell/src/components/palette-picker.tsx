@@ -34,6 +34,8 @@ export function PalettePicker({
   initial,
   readOnly = false,
   labelledBy,
+  aparencia = 'bolinhas',
+  faixa = null,
   className,
 }: {
   /** O perfil dono da escolha — vira o `x-sz-viewer`, que o BFF confere. */
@@ -54,9 +56,18 @@ export function PalettePicker({
    * tela anunciava os dois.
    */
   labelledBy?: string
+  /**
+   * `cartoes` (Meu espaço do Kids, 12/12/2026): amostras grandes em cartões com o nome da paleta,
+   * no tamanho e no relevo da faixa (`.sz-amostra`, em `@sistemazero/ui/band-controls.css`). Sem a
+   * prop, as caixinhas redondas de sempre (o Família as veste pelo CSS dele).
+   */
+  aparencia?: 'bolinhas' | 'cartoes'
+  /** A faixa da apresentação, para o desenho dos cartões. */
+  faixa?: string | null
   className?: string
 }) {
   const grupo = useId()
+  const cartoes = aparencia === 'cartoes'
   const [escolhida, setEscolhida] = useState<Palette | null>(initial)
   const [erro, setErro] = useState<string | null>(null)
   const [salvando, setSalvando] = useState(false)
@@ -212,7 +223,8 @@ export function PalettePicker({
       <div
         role="radiogroup"
         aria-labelledby={labelledBy || grupo}
-        className="mt-3 flex flex-wrap gap-3"
+        className={cartoes ? 'sz-amostras mt-3' : 'mt-3 flex flex-wrap gap-3'}
+        data-faixa={cartoes ? (faixa ?? undefined) : undefined}
       >
         {labelledBy ? null : (
           <span id={grupo} className="sr-only">
@@ -221,6 +233,36 @@ export function PalettePicker({
         )}
         {PALETTES.map((palette) => {
           const ativa = escolhida === palette
+          if (cartoes)
+            return (
+              <label
+                key={palette}
+                data-sz-palette={palette}
+                data-ativa={ativa ? 'true' : undefined}
+                className={cn('sz-amostra', readOnly && 'cursor-not-allowed opacity-60')}
+              >
+                <input
+                  type="radio"
+                  name={`sz-palette-${grupo}`}
+                  value={palette}
+                  checked={ativa}
+                  onChange={() => escolher(palette)}
+                  className="sr-only"
+                />
+                {/* A cor de verdade (o `--sz-action` da própria paleta), com duas barrinhas de
+                    "tela" e a marca não-cromática da escolhida. */}
+                <span aria-hidden className="sz-amostra__cor">
+                  <i style={{ width: '38%' }} />
+                  <i style={{ width: '22%', opacity: 0.6 }} />
+                  {ativa ? (
+                    <span className="sz-amostra__marca">
+                      <Check className="size-4" />
+                    </span>
+                  ) : null}
+                </span>
+                <span className="sz-amostra__nome">{PALETTE_LABELS[palette]}</span>
+              </label>
+            )
           return (
             <label
               key={palette}

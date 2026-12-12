@@ -12,24 +12,117 @@
  * - Construtor (9–10): o nível da ferramenta na faixa, "Novo projeto" e a tabela de projetos
  *   (miniatura, nome, quando mudou, ordem).
  * - Inventor (11–12): a mesma galeria do Construtor (`creatorBandVisual` responde 'construtor').
- * - Sem faixa, e do Arquiteto em diante: nada daqui aparece (a galeria de sempre).
+ * - Do Arquiteto em diante (C3, 12/12/2026, `useCreatorGalleryLook`): a galeria de sempre com um
+ *   só botão de começar (o do cabeçalho; sai o cartão "Novo" da grade), o portfólio do Visionário
+ *   (`sz-tool-grid--portfolio`) e a tabela do Realizador (`sz-tool-table--tipo`, com o Tipo).
+ * - Em todas as faixas: o estado vazio (`CreatorGalleryEmpty`: o Zappy até o Inventor, só texto
+ *   depois), o "Ordenar" como `Escolha` e as versões/publicação só quando o dado existe
+ *   (`CreatorGalleryMeta`).
+ * - Sem faixa: nada daqui aparece (a galeria de sempre, com o cartão "Novo" na grade).
  *
  * ⚠️ Só apresentação: cada ferramenta passa os MESMOS botões e funções de hoje (abrir, renomear,
  * apagar, duplicar, importar). Nada aqui grava, lê ou decide acesso.
  */
 import {
   type CreatorBandVisual,
+  type CreatorGalleryLook,
   creatorBandVisual,
+  creatorGalleryLook,
 } from '@sistemazero/core/creator-tools/band-visual'
-import { Ellipsis, Plus } from 'lucide-react'
 import { type ReactNode, useEffect, useId, useRef, useState } from 'react'
 import { useCreatorPresentation } from './creator-presentation'
 
 export type CreatorGalleryTool = 'estudio' | 'pinta' | 'molda' | 'pensa'
 
+/*
+ * ⚠️ Esta folha entra na PRIMEIRA tela das ferramentas (a lista do Estúdio tem teto,
+ * `studio/src/projects/__tests__/initialBundleBudget.test.ts`). Por isso ela não importa o
+ * `lucide-react` (o barril puxava para a lista inicial os ícones de outros pedaços, como os do menu
+ * Apoios) nem o `band-controls` (o módulo inteiro ia junto, com os interruptores do menu): os dois
+ * ícones são desenhados aqui e o "Ordenar" mora em `creator-gallery-order.tsx`.
+ */
+function IconeMais() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M5 12h14" />
+      <path d="M12 5v14" />
+    </svg>
+  )
+}
+function IconeReticencias() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="1" />
+      <circle cx="19" cy="12" r="1" />
+      <circle cx="5" cy="12" r="1" />
+    </svg>
+  )
+}
+
 /** A faixa da galeria, perguntada ao core (nunca comparada à mão em cada ferramenta). */
 export function useCreatorGalleryBand(): CreatorBandVisual | null {
   return creatorBandVisual(useCreatorPresentation()?.band)
+}
+
+/**
+ * O desenho da galeria nas 7 faixas (C3, 12/12/2026): o de `useCreatorGalleryBand` até o Inventor
+ * e, do Arquiteto em diante, `arquiteto` (a galeria de sempre com um só começo), `visionario`
+ * (portfólio) e `realizador` (tabela). `null` sem faixa.
+ */
+export function useCreatorGalleryLook(): CreatorGalleryLook | null {
+  return creatorGalleryLook(useCreatorPresentation()?.band)
+}
+
+/**
+ * Como cada criação aparece: o bloco grande (Faísca), a linha da tabela (Construtor, Inventor e
+ * Realizador) ou o cartão (sem faixa, Explorador, Arquiteto e Visionário, este no portfólio).
+ */
+export function creatorGalleryLayout(look: CreatorGalleryLook | null): 'block' | 'row' | 'card' {
+  if (look === 'faisca') return 'block'
+  if (look === 'construtor' || look === 'realizador') return 'row'
+  return 'card'
+}
+
+/** A classe da lista de criações na faixa (grade, blocos, portfólio ou tabela). */
+export function creatorGalleryListClass(look: CreatorGalleryLook | null): string {
+  if (look === 'faisca') return 'sz-tool-grid sz-tool-grid--blocks'
+  if (look === 'construtor') return 'sz-tool-table'
+  if (look === 'realizador') return 'sz-tool-table sz-tool-table--tipo'
+  if (look === 'visionario') return 'sz-tool-grid sz-tool-grid--portfolio'
+  return 'sz-tool-grid'
+}
+
+/**
+ * Um só botão de começar por galeria: o cartão "Novo" da grade só existe SEM faixa (os
+ * playgrounds e o Família). Até o Inventor o começo é o botão grande da abertura; do Arquiteto em
+ * diante, o botão principal do cabeçalho.
+ */
+export function creatorGalleryHasNewCard(look: CreatorGalleryLook | null): boolean {
+  return look === null
+}
+
+/** O botão principal do cabeçalho do Arquiteto em diante (o mesmo de sempre de cada ferramenta). */
+export const CREATOR_GALLERY_HEADER_START: Record<CreatorGalleryTool, string> = {
+  estudio: 'Novo projeto',
+  pinta: 'Criar novo',
+  molda: 'Criar novo',
+  pensa: 'Nova ideia',
 }
 
 interface BandCopy {
@@ -89,6 +182,7 @@ export function CreatorGalleryBandIntro({
   onStart,
   disabled = false,
   zappySrc = '/zappy/happy.webp',
+  zappy = true,
 }: {
   tool: CreatorGalleryTool
   visual: CreatorBandVisual
@@ -96,6 +190,11 @@ export function CreatorGalleryBandIntro({
   disabled?: boolean
   /** A imagem do Zappy servida pelo host (o kids tem `/zappy/happy.webp`). */
   zappySrc?: string
+  /**
+   * Na Faísca, o Zappy da abertura. Com a galeria vazia ele sai daqui: quem fala é o do estado
+   * vazio (`CreatorGalleryEmpty`), para não aparecer duas vezes.
+   */
+  zappy?: boolean
 }) {
   const copy = CREATOR_GALLERY_BAND_COPY[tool][visual]
   const [zappyMissing, setZappyMissing] = useState(false)
@@ -106,13 +205,13 @@ export function CreatorGalleryBandIntro({
       disabled={disabled}
       onClick={onStart}
     >
-      <Plus aria-hidden="true" />
+      <IconeMais />
       {copy.start}
     </button>
   )
   return (
     <div className="sz-tool-band-intro" data-sz-gallery-band={visual} data-sz-gallery-tool={tool}>
-      {visual === 'faisca' ? (
+      {visual === 'faisca' && !zappy ? null : visual === 'faisca' ? (
         <div className="sz-tool-band-intro__zappy">
           {zappyMissing ? null : (
             // Decorativa: a fala é o texto ao lado. Sem a imagem no host, some sem deixar ícone
@@ -204,7 +303,7 @@ export function CreatorGalleryItemMenu({
         disabled={disabled}
         onClick={() => setOpen((value) => !value)}
       >
-        <Ellipsis aria-hidden="true" />
+        <IconeReticencias />
       </button>
       {open ? (
         <div
@@ -278,12 +377,6 @@ export function CreatorGalleryBlock({
 
 export type CreatorGalleryOrder = 'recentes' | 'nome' | 'antigos'
 
-const ORDER_LABEL: Record<CreatorGalleryOrder, string> = {
-  recentes: 'Mudados por último',
-  nome: 'Nome (A–Z)',
-  antigos: 'Mais antigos primeiro',
-}
-
 /** Ordena uma cópia; os empates mantêm a ordem que chegou. */
 export function sortCreatorGallery<T>(
   items: readonly T[],
@@ -317,48 +410,54 @@ export function creatorGalleryWhen(updatedAt: number, now: number = Date.now()):
   return new Date(updatedAt).toLocaleDateString('pt-BR')
 }
 
-/** O "Ordenar" da tabela do Construtor (o `<select>` de pílula das galerias). */
-export function CreatorGalleryOrderSelect({
-  value,
-  onChange,
-}: {
-  value: CreatorGalleryOrder
-  onChange: (order: CreatorGalleryOrder) => void
-}) {
-  return (
-    <label className="sz-tool-select-wrap">
-      <select
-        className="sz-tool-select"
-        aria-label="Ordenar"
-        value={value}
-        onChange={(event) => onChange(event.target.value as CreatorGalleryOrder)}
-      >
-        {(Object.keys(ORDER_LABEL) as CreatorGalleryOrder[]).map((order) => (
-          <option key={order} value={order}>
-            {ORDER_LABEL[order]}
-          </option>
-        ))}
-      </select>
-    </label>
-  )
-}
-
 /**
  * A tabela de projetos do Construtor: a cabeça das colunas (decorativa: cada linha diz tudo no
  * próprio nome acessível) e a lista. `children` são `CreatorGalleryRow`.
  */
-export function CreatorGalleryTable({ label, children }: { label: string; children: ReactNode }) {
+export function CreatorGalleryTable({
+  label,
+  children,
+  tipo = false,
+}: {
+  label: string
+  children: ReactNode
+  /** A coluna "Tipo" (a tabela do Realizador), quando a ferramenta tem o tipo da criação. */
+  tipo?: boolean
+}) {
   return (
     <div>
-      <div className="sz-tool-table__head" aria-hidden="true">
-        <span />
-        <span>Nome</span>
-        <span>Mudou</span>
-        <span />
-      </div>
-      <ul className="sz-tool-table" aria-label={label}>
+      <CreatorGalleryTableHead tipo={tipo} />
+      <ul
+        className={tipo ? 'sz-tool-table sz-tool-table--tipo' : 'sz-tool-table'}
+        aria-label={label}
+      >
         {children}
       </ul>
+    </div>
+  )
+}
+
+/**
+ * A cabeça das colunas da tabela (decorativa: cada linha diz tudo no próprio nome acessível). Com
+ * `tipo`, as colunas do Realizador: Nome, Tipo e Mudou, em larguras fixas para casar com as linhas.
+ */
+export function CreatorGalleryTableHead({ tipo = false }: { tipo?: boolean }) {
+  return tipo ? (
+    <div className="sz-tool-table__head sz-tool-table__head--tipo" aria-hidden="true">
+      <span />
+      <span className="sz-tool-table__head-main">
+        <span>Nome</span>
+        <span>Tipo</span>
+      </span>
+      <span>Mudou</span>
+      <span />
+    </div>
+  ) : (
+    <div className="sz-tool-table__head" aria-hidden="true">
+      <span />
+      <span>Nome</span>
+      <span>Mudou</span>
+      <span />
     </div>
   )
 }
@@ -407,5 +506,125 @@ export function CreatorGalleryRow({
       <span className="sz-tool-row__when">{when ? `Mudou ${when}` : ''}</span>
       <div className="sz-tool-row__actions">{actions}</div>
     </li>
+  )
+}
+
+/**
+ * O estado da criação no portfólio (Visionário) e na tabela (Realizador): o número de versões e o
+ * "Publicado" aparecem SÓ quando a ferramenta tem o dado (o Estúdio guarda as versões dos blocos;
+ * nenhuma ferramenta guarda ainda a publicação na lista). Sem dado, nada aparece: nunca um número
+ * de exemplo.
+ */
+export function CreatorGalleryMeta({
+  versions,
+  published,
+}: {
+  versions?: number | null
+  published?: boolean | null
+}) {
+  const hasVersions = typeof versions === 'number' && versions > 0
+  if (!hasVersions && published !== true) return null
+  return (
+    <span className="sz-tool-meta">
+      {hasVersions ? (
+        <span className="sz-tool-selo sz-tool-selo--versao">
+          {versions === 1 ? '1 versão' : `${versions} versões`}
+        </span>
+      ) : null}
+      {published === true ? (
+        <span className="sz-tool-selo sz-tool-selo--publicado">Publicado</span>
+      ) : null}
+    </span>
+  )
+}
+
+/** A frase do estado vazio de cada ferramenta em cada faixa, citando o ÚNICO botão de começar. */
+export const CREATOR_GALLERY_EMPTY: Record<
+  CreatorGalleryTool,
+  Record<CreatorGalleryLook, readonly [titulo: string, frase: string]>
+> = {
+  estudio: {
+    faisca: ['Ainda não tem jogo aqui.', 'Toque em Criar um jogo e faça o primeiro!'],
+    explorador: ['Sua galeria está vazia.', 'Toque em Novo jogo para começar o primeiro.'],
+    construtor: ['Nenhum projeto ainda.', 'Comece em Novo projeto: um jogo com regras e fases.'],
+    arquiteto: ['Nenhum projeto ainda.', 'Use Novo projeto para começar.'],
+    visionario: ['Seu portfólio ainda está vazio.', 'Crie o primeiro trabalho em Novo projeto.'],
+    realizador: ['Nenhum projeto.', 'Crie um em Novo projeto.'],
+  },
+  pinta: {
+    faisca: ['Ainda não tem desenho aqui.', 'Toque em Desenhar e faça o primeiro!'],
+    explorador: ['Sua galeria está vazia.', 'Toque em Novo desenho para começar o primeiro.'],
+    construtor: [
+      'Nenhum desenho ainda.',
+      'Comece em Novo projeto: um personagem, um cenário, peças ou um mapa.',
+    ],
+    arquiteto: [
+      'Nenhum desenho ainda.',
+      'Use Criar novo para começar, ou Trazer de volta para abrir um arquivo do Pinta.',
+    ],
+    visionario: [
+      'Seu portfólio ainda está vazio.',
+      'Crie o primeiro trabalho em Criar novo ou traga um arquivo do Pinta.',
+    ],
+    realizador: ['Nenhum desenho.', 'Crie um em Criar novo ou importe um arquivo do Pinta.'],
+  },
+  molda: {
+    faisca: ['Ainda não tem modelo aqui.', 'Toque em Montar e faça o primeiro!'],
+    explorador: ['Sua galeria está vazia.', 'Toque em Novo modelo para começar o primeiro.'],
+    construtor: [
+      'Nenhuma criação ainda.',
+      'Comece em Novo projeto: um modelo, uma textura ou um céu.',
+    ],
+    arquiteto: [
+      'Nenhuma criação ainda.',
+      'Use Criar novo para começar, ou Importar projeto para abrir um arquivo do Molda.',
+    ],
+    visionario: [
+      'Seu portfólio ainda está vazio.',
+      'Crie o primeiro trabalho em Criar novo ou traga um arquivo do Molda.',
+    ],
+    realizador: ['Nenhuma criação.', 'Crie uma em Criar novo ou importe um arquivo do Molda.'],
+  },
+  pensa: {
+    faisca: ['Ainda não tem ideia aqui.', 'Toque em Guardar uma ideia e faça a primeira!'],
+    explorador: ['Seus quadros estão vazios.', 'Toque em Nova ideia para começar o primeiro.'],
+    construtor: ['Nenhum quadro ainda.', 'Comece em Novo projeto: o plano do jogo com o Zappy.'],
+    arquiteto: [
+      'Nenhum quadro ainda.',
+      'Use Nova ideia para começar, ou Abrir cópia de um quadro.',
+    ],
+    visionario: ['Seu portfólio ainda está vazio.', 'Crie o primeiro quadro em Nova ideia.'],
+    realizador: ['Nenhum quadro.', 'Crie um em Nova ideia ou abra a cópia de um quadro.'],
+  },
+}
+
+/**
+ * O estado vazio da galeria na faixa: o Zappy falando até o Inventor e só o texto do Arquiteto em
+ * diante, com o raio e o relevo da faixa. A frase cita o único botão de começar da galeria.
+ */
+export function CreatorGalleryEmpty({
+  tool,
+  look,
+  zappySrc = '/zappy/speaking.webp',
+}: {
+  tool: CreatorGalleryTool
+  look: CreatorGalleryLook
+  zappySrc?: string
+}) {
+  const [titulo, frase] = CREATOR_GALLERY_EMPTY[tool][look]
+  const comZappy = look === 'faisca' || look === 'explorador' || look === 'construtor'
+  const [zappyMissing, setZappyMissing] = useState(false)
+  return (
+    <div
+      className={`sz-tool-empty${comZappy ? ' sz-tool-empty--zappy' : ''}`}
+      data-sz-gallery-empty={look}
+    >
+      {comZappy && !zappyMissing ? (
+        <img src={zappySrc} alt="" width={132} height={132} onError={() => setZappyMissing(true)} />
+      ) : null}
+      <p className="sz-tool-empty__fala">
+        <b>{titulo}</b> <span>{frase}</span>
+      </p>
+    </div>
   )
 }

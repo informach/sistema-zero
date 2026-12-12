@@ -355,22 +355,28 @@ await runKidsComponentBrowser(
     await page.goBack()
     await page.locator('main[data-ready]').waitFor()
     await page.goto(`${origin}/perfil?band=realizador`)
-    await page.getByRole('checkbox', { name: 'Controles maiores' }).click()
+    // O interruptor é a linha inteira (o campo fica escondido para os olhos).
+    await page
+      .locator('label', { has: page.getByRole('switch', { name: 'Botões maiores' }) })
+      .click()
     await page.getByRole('status').filter({ hasText: 'Preferência guardada.' }).waitFor()
-    assert.equal(await page.getByRole('checkbox', { name: 'Controles maiores' }).isChecked(), true)
+    assert.equal(await page.getByRole('switch', { name: 'Botões maiores' }).isChecked(), true)
     assert.equal(await page.locator('html').getAttribute('data-sz-large-controls'), 'true')
     failPreference = true
-    await page.getByRole('checkbox', { name: 'Menos movimento e animações' }).click()
+    // O interruptor é a linha inteira (o campo fica escondido para os olhos).
+    await page
+      .locator('label', { has: page.getByRole('switch', { name: 'Menos movimento' }) })
+      .click()
     await page
       .getByRole('status')
       .filter({ hasText: 'Sua preferência anterior foi mantida' })
       .waitFor()
-    assert.equal(
-      await page.getByRole('checkbox', { name: 'Menos movimento e animações' }).isChecked(),
-      false,
-    )
+    assert.equal(await page.getByRole('switch', { name: 'Menos movimento' }).isChecked(), false)
     failPreference = false
-    await page.getByRole('checkbox', { name: 'Menos movimento e animações' }).click()
+    // O interruptor é a linha inteira (o campo fica escondido para os olhos).
+    await page
+      .locator('label', { has: page.getByRole('switch', { name: 'Menos movimento' }) })
+      .click()
     await page.getByRole('status').filter({ hasText: 'Preferência guardada.' }).waitFor()
     assert.equal(await page.locator('html').getAttribute('data-sz-reduced-motion'), 'true')
     await page.screenshot({ path: join(artifacts, 'realizador-apoios-mobile.png'), fullPage: true })

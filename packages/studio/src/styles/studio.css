@@ -284,6 +284,68 @@
 }
 
 /*
+ * As galerias nas 7 faixas (C3, 12/12/2026), escopadas pelo `data-band` da plataforma no <html>.
+ * Visionário: o portfólio (`.sz-tool-grid--portfolio`), com a capa larga e o cartão mais alto.
+ * Realizador: a tabela com o Tipo (`.sz-tool-table--tipo`), nas colunas fixas da cabeça
+ * `.sz-tool-table__head--tipo` (capa, nome, tipo, quando mudou, "Abrir"): o "JavaScript · Blocos"
+ * que a linha já mostrava abaixo do nome vira a coluna Tipo. O "⋯" do cartão é o secundário
+ * redondo da faixa. Fora de camada, como as regras da linha logo acima.
+ */
+[data-sz-theme] .sz-tool-grid--portfolio > .sz-project-card {
+  height: 22rem;
+  contain-intrinsic-size: auto 304px 352px;
+}
+[data-sz-theme] .sz-tool-table--tipo {
+  display: flex;
+  flex-direction: column;
+}
+[data-sz-theme] .sz-tool-table--tipo > .sz-project-card--row {
+  grid-template-columns: 3.5rem minmax(0, 1fr) var(--sz-tabela-tipo, 11rem) var(
+      --sz-tabela-mudou,
+      9rem
+    ) 9rem;
+  gap: 0.25rem 1rem;
+  border-radius: 0;
+  box-shadow: none;
+  contain-intrinsic-size: auto 600px 64px;
+}
+[data-sz-theme] .sz-tool-table--tipo > .sz-project-card--row + .sz-project-card--row {
+  border-top: 1px solid var(--sz-tool-line, var(--color-sz-border));
+}
+[data-sz-theme] .sz-tool-table--tipo > .sz-project-card--row > .sz-project-card__cover {
+  grid-row: 1;
+  width: 3.5rem;
+  height: 2.5rem;
+}
+[data-sz-theme] .sz-tool-table--tipo > .sz-project-card--row > .sz-project-card__origin {
+  grid-column: 3;
+  grid-row: 1;
+}
+[data-sz-theme] .sz-tool-table--tipo > .sz-project-card--row > .sz-tool-meta {
+  grid-column: 2;
+  grid-row: 2;
+}
+[data-sz-theme] .sz-tool-table--tipo > .sz-project-card--row .sz-project-card__foot-item {
+  grid-row: 1 / span 2;
+}
+[data-sz-theme] .sz-tool-table--tipo > .sz-project-card--row .sz-project-card__when {
+  grid-column: 4;
+}
+[data-sz-theme] .sz-tool-table--tipo > .sz-project-card--row .sz-project-card__open {
+  grid-column: 5;
+}
+[data-band] [data-sz-theme] .sz-project-card [aria-label="Mais ações"] {
+  min-width: var(--fx-toque, 2.75rem);
+  min-height: var(--fx-toque, 2.75rem);
+  border-radius: 9999px;
+  background: var(--sz-tool-surface, var(--color-sz-panel));
+  color: var(--sz-tool-ink, var(--color-sz-fg));
+  box-shadow:
+    inset 0 0 0 var(--fx-contorno, 1px) var(--sz-tool-line, var(--color-sz-border)),
+    0 var(--fx-relevo, 0px) 0 var(--sz-tool-degrau, var(--color-sz-border));
+}
+
+/*
  * Títulos e marca do Studio na fonte de DISPLAY do host (Baloo no kids).
  * ⚠️ Nome `sz-ui-display`, NUNCA `sz-display`: essa última é do community-kids
  * e as duas brigariam por "última definição vence" dentro do mesmo documento.
@@ -2702,4 +2764,93 @@
   color: #b9a4ff;
   font-style: italic;
   opacity: 0.85;
+}
+
+/*
+ * ── A BARRA DO EDITOR NAS 7 FAIXAS (C4, 12/12/2026) ─────────────────────────────────────
+ * A proposta "Atividades, perfil, apoios e ferramentas nas 7 faixas", escopada pelo `data-band`
+ * que a plataforma põe no <html> (fora do kids, nada daqui vale) e lendo os tokens da faixa
+ * (`--fx-toque`, `--fx-relevo`, `--fx-contorno`, `--fx-letra`).
+ * - Um só padrão de botão secundário na barra: a superfície com o contorno da faixa, no toque da
+ *   faixa, em pílula (círculo quando é só o ícone). O "Parar" é secundário, com o quadrado
+ *   vermelho; Blocos/Ponte é um segmentado branco com o marcado em tinta clara.
+ * - UMA ação colorida com relevo: o Rodar no Jogo 2D (e no Pro); na Cena Viva (sem Rodar e Parar
+ *   na barra: o jogo se controla pelo palco, `data-sz-cena-viva`) é o Compartilhar.
+ * - O nome do projeto inteiro a partir de 1280px (quem cede espaço são os vãos).
+ * - Os botões dos painéis (cabeçalho "Jogo", gaveta, "Uma mudança, um teste") no mesmo
+ *   secundário, planos; dentro do editor nada tem o degrau de cartão.
+ */
+@layer components {
+  [data-band] .sz-bar {
+    --sz-bar-hit: var(--fx-toque);
+    --sz-bar-sec: var(--sz-tool-surface, var(--color-sz-panel));
+    --sz-bar-linha: var(--sz-tool-line, var(--color-sz-border));
+    min-height: calc(var(--fx-toque) + 1.25rem);
+    gap: 0.5rem;
+  }
+  [data-band] .sz-bar :is(.sz-bar__start, .sz-bar__end) {
+    gap: 0.5rem;
+  }
+  [data-band] .sz-bar :is(.sz-bar-icon-btn, .sz-bar-pill:not(.sz-bar-pill--primary), .sz-bar-modes),
+  [data-band] .sz-bar .sz-bar-back__circle {
+    background: var(--sz-bar-sec);
+    color: var(--color-sz-fg);
+    box-shadow: inset 0 0 0 max(var(--fx-contorno), 1.5px) var(--sz-bar-linha);
+    font-size: calc(var(--fx-letra, 0.9375rem) - 0.0625rem);
+  }
+  [data-band] .sz-bar :is(.sz-bar-pill, .sz-bar-mode) {
+    min-height: var(--fx-toque);
+  }
+  [data-band] .sz-bar .sz-bar-pill--stop:not(:disabled) {
+    color: var(--color-sz-fg);
+  }
+  [data-band] .sz-bar .sz-bar-pill--stop:not(:disabled) > svg {
+    color: var(--color-sz-error);
+  }
+  [data-band] .sz-bar .sz-bar-modes {
+    padding: calc(max(var(--fx-contorno), 1.5px) + 3px);
+  }
+  [data-band] .sz-bar .sz-bar-mode[aria-pressed="true"],
+  [data-band] .sz-bar .sz-bar-mode[aria-pressed="true"]:hover {
+    background: color-mix(in oklab, var(--sz-bar-cta) 14%, var(--sz-bar-sec));
+    color: var(--color-sz-fg);
+  }
+  /* A única principal: o Rodar (Jogo 2D, Pro). */
+  [data-band] .sz-bar .sz-bar-pill--primary {
+    min-height: var(--fx-toque);
+    box-shadow: 0 var(--fx-relevo) 0
+      var(--sz-tool-cta-degrau, color-mix(in oklab, var(--sz-bar-cta) 62%, black));
+    font-size: calc(var(--fx-letra, 0.9375rem) - 0.0625rem);
+  }
+  /* Na Cena Viva a principal da barra é o Compartilhar (o amarelo, com o degrau). */
+  [data-band] .sz-bar[data-sz-cena-viva] .sz-bar-pill--joy {
+    background: var(--color-sz-joy);
+    color: var(--color-sz-on-joy);
+    box-shadow: 0 var(--fx-relevo) 0 color-mix(in oklab, var(--color-sz-joy) 60%, black);
+  }
+  @media (min-width: 80rem) {
+    [data-band] .sz-bar .sz-bar__start > .sz-bar-name:not(.sz-bar-name--icon) {
+      flex-shrink: 0;
+      max-width: none;
+    }
+    [data-band] .sz-bar .sz-bar-name__text {
+      overflow: visible;
+      text-overflow: clip;
+    }
+  }
+  /* Os botões dos painéis do editor: o mesmo secundário, plano e no toque da faixa. */
+  [data-band] :is(.sz-pro-stage, .sz-pro-dock, [data-sz-uma-mudanca]) .sz-pro-btn {
+    min-height: var(--fx-toque);
+    border: 0;
+    background: var(--sz-tool-surface, var(--color-sz-panel));
+    color: var(--color-sz-fg);
+    box-shadow: inset 0 0 0 max(var(--fx-contorno), 1.5px)
+      var(--sz-tool-line, var(--color-sz-border));
+  }
+  [data-band] .sz-pro-dock .sz-pro-btn--primary {
+    color: var(--color-sz-fg);
+  }
+  [data-band] .sz-pro-hard {
+    box-shadow: none;
+  }
 }

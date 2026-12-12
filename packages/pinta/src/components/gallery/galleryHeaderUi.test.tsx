@@ -208,9 +208,9 @@ describe('galeria: a tela inicial por faixa', () => {
     const desenhar = screen.getByRole('button', { name: 'Desenhar' })
     expect(header?.contains(desenhar)).toBe(true)
     expect(desenhar.className).toContain('sz-tool-band-start--faisca')
-    // Um "Desenhar" só (o do cabeçalho saiu), e o "Criar novo" segue no cabeçalho.
+    // Um só botão de começar (C3): o "Desenhar" da abertura; o "Criar novo" do cabeçalho saiu.
     expect(screen.getAllByRole('button', { name: 'Desenhar' })).toHaveLength(1)
-    expect(screen.getByRole('button', { name: COPY.gallery.create })).toBeTruthy()
+    expect(screen.queryByRole('button', { name: COPY.gallery.create })).toBeNull()
     expect(screen.getByText('Vamos desenhar?')).toBeTruthy()
     // O bloco grande, sem o cartão "Criar novo" na grade.
     const abrir = screen.getByRole('button', { name: /Abrir nave/ })
@@ -219,8 +219,12 @@ describe('galeria: a tela inicial por faixa', () => {
     expect(screen.queryByRole('button', { name: NEW_CARD_NAME })).toBeNull()
     // A busca e os filtros moram no "Procurar".
     expect(screen.getByText('Procurar').closest('details') !== null).toBe(true)
-    // As três ações de sempre à vista no bloco (sem menu), e renomear abre o mesmo diálogo.
+    // As três ações de sempre à vista no bloco (sem menu), com o nome embaixo, e renomear abre
+    // o mesmo diálogo.
     const bloco = within(abrir.closest('.sz-tool-block') as HTMLElement)
+    const renomear = bloco.getByRole('button', { name: `${COPY.gallery.rename} nave` })
+    expect(renomear.className).toContain('sz-tool-act')
+    expect(renomear.textContent).toBe(COPY.gallery.rename)
     expect(bloco.getByRole('button', { name: `${COPY.gallery.duplicate} nave` })).toBeTruthy()
     expect(bloco.getByRole('button', { name: `${COPY.gallery.remove} nave` })).toBeTruthy()
     expect(screen.queryByRole('button', { name: 'Mais para nave' })).toBeNull()
@@ -249,8 +253,10 @@ describe('galeria: a tela inicial por faixa', () => {
     expect(linhas).toHaveLength(2)
     expect(linhas[0]?.textContent).toContain('Mudou hoje')
     expect(within(tabela).getByRole('button', { name: `${COPY.gallery.remove} nave` })).toBeTruthy()
-    const ordenar = screen.getByRole('combobox', { name: 'Ordenar' }) as HTMLSelectElement
-    fireEvent.change(ordenar, { target: { value: 'nome' } })
+    // O "Ordenar" é a Escolha da faixa (três botões), sem lista nativa.
+    expect(screen.queryByRole('combobox', { name: 'Ordenar' })).toBeNull()
+    const ordenar = screen.getByRole('group', { name: 'Ordenar' })
+    fireEvent.click(within(ordenar).getByRole('button', { name: 'Nome (A–Z)' }))
     const nomes = within(tabela)
       .getAllByRole('listitem')
       .map((li) => li.querySelector('.sz-tool-row__name')?.textContent)
@@ -262,10 +268,60 @@ describe('galeria: a tela inicial por faixa', () => {
     expect(document.querySelector('[data-sz-gallery-band="construtor"]')).toBeTruthy()
   })
 
-  it('Arquiteto e sem faixa: a galeria de sempre', async () => {
+  it('Arquiteto: a galeria de sempre com UM começo, o "Criar novo" do cabeçalho', async () => {
     await galeriaNaFaixa('arquiteto', 'nave')
     expect(document.querySelector('.sz-tool-band-intro')).toBeNull()
-    expect(screen.getByRole('button', { name: NEW_CARD_NAME })).toBeTruthy()
+    // Saem o cartão "Criar novo" da grade e o "Desenhar" do cabeçalho (eram o 2º e o 3º começo).
+    expect(screen.queryByRole('button', { name: NEW_CARD_NAME })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Desenhar' })).toBeNull()
+    expect(screen.getAllByRole('button', { name: COPY.gallery.create })).toHaveLength(1)
     expect(screen.getByRole('button', { name: `${COPY.gallery.rename} nave` })).toBeTruthy()
+  })
+
+  it('Visionário: o portfólio, sem versão nem "Publicado" (o Pinta não guarda esse dado)', async () => {
+    await galeriaNaFaixa('visionario', 'nave')
+    const abrir = screen.getByRole('button', { name: /Abrir nave/ })
+    expect(abrir.closest('.sz-tool-grid--portfolio') !== null).toBe(true)
+    expect(screen.queryByRole('button', { name: NEW_CARD_NAME })).toBeNull()
+    expect(document.querySelector('.sz-tool-meta')).toBeNull()
+    expect(screen.queryByText(/Publicado|Rascunho|Versão/)).toBeNull()
+  })
+
+  it('Realizador: a tabela com o Tipo e o "Ordenar" junto dos filtros', async () => {
+    await galeriaNaFaixa('realizador', 'nave', 'arvore')
+    const tabela = screen.getByRole('list', { name: COPY.gallery.title })
+    expect(tabela.className).toContain('sz-tool-table--tipo')
+    expect(document.querySelector('.sz-tool-table__head--tipo')?.textContent).toBe('NomeTipoMudou')
+    expect(screen.getByRole('group', { name: 'Ordenar' })).toBeTruthy()
+    expect(screen.getAllByRole('button', { name: COPY.gallery.create })).toHaveLength(1)
+  })
+
+  it('a galeria vazia na faixa: o estado vazio cita o único começo (sem o cartão da grade)', async () => {
+    render(
+      <PintaApp
+        persistence={createMemoryPersistence([])}
+        adapter={{ presentation: creatorPedagogicalPresentation('pinta', 'faisca') }}
+      />,
+    )
+    await waitFor(() => {
+      expect(screen.getByText('Toque em Desenhar e faça o primeiro!')).toBeTruthy()
+    })
+    expect(screen.queryByRole('button', { name: NEW_CARD_NAME })).toBeNull()
+    // O Zappy da abertura sai: quem fala é o do estado vazio.
+    expect(document.querySelector('.sz-tool-band-intro__zappy')).toBeNull()
+    expect(document.querySelector('.sz-tool-empty--zappy')).toBeTruthy()
+  })
+
+  it('a galeria vazia do Arquiteto em diante: só o texto, sem o Zappy', async () => {
+    render(
+      <PintaApp
+        persistence={createMemoryPersistence([])}
+        adapter={{ presentation: creatorPedagogicalPresentation('pinta', 'realizador') }}
+      />,
+    )
+    await waitFor(() => {
+      expect(screen.getByText('Crie um em Criar novo ou importe um arquivo do Pinta.')).toBeTruthy()
+    })
+    expect(document.querySelector('.sz-tool-empty--zappy')).toBeNull()
   })
 })

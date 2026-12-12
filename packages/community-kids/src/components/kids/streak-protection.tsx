@@ -1,16 +1,24 @@
 'use client'
 
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
-
+import { Dias, diaPorExtenso, type PeriodoDosDias } from '@sistemazero/ui/band-controls'
 import { Palmtree, Shield, ShieldCheck } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { toast } from 'sonner'
+import { bandVisual, tamanhoFx } from '@/lib/band-visual'
 import { cn } from '@/lib/cn'
+import { corDa } from './faisca/faisca-parts'
+import { usePlatformBand } from './platform-supports'
 
 /** A pílula miúda da fileira de baixo (protetores, férias). */
 const CHIP =
   'inline-flex min-h-8 items-center gap-1.5 rounded-full px-3 font-bold text-[0.8125rem] any-pointer-coarse:min-h-11'
+
+/** "13 de março": a data curta do resumo do período. */
+function diaCurto(iso: string): string {
+  return diaPorExtenso(iso).split(', ')[1] ?? iso
+}
 
 /**
  * Proteção da sequência (ético/guilt-free): o protetor grátis do mês e o modo férias. Copy
@@ -21,8 +29,9 @@ const CHIP =
  * pago que force o retorno, e o members recusa a compra (410). Os protetores já guardados seguem
  * valendo. Os pais podem esconder a sequência inteira (a página nem monta este cartão).
  *
- * Desenho das telas-modelo (11/09/2026): um cartão branco só, com o escudo num ladrilho
- * creme à esquerda, o texto e a fileira de pílulas (quantos protetores, o modo férias em menta).
+ * Desde 12/12/2026 (pranchas XX-5-Perfil) o período das férias é a fila dos próximos 14 dias
+ * (`Dias`), tocando no primeiro e no último, no lugar das duas datas nativas; o cartão e os botões
+ * são os da faixa.
  */
 export function StreakProtection({
   freezesAvailable,
@@ -36,13 +45,16 @@ export function StreakProtection({
   className?: string
 }) {
   const router = useRouter()
+  const band = usePlatformBand()
+  const visual = bandVisual(band)
+  const tam = tamanhoFx(visual) ? ` fx-botao--${tamanhoFx(visual)}` : ''
   const [busy, setBusy] = useState(false)
   const [planning, setPlanning] = useState(false)
-  const [from, setFrom] = useState('')
-  const [to, setTo] = useState('')
-  // Início depois do fim: o servidor recusa (toast genérico), mas é melhor barrar
-  // ANTES p/ a criança — compara `YYYY-MM-DD` como texto (ordenação lexicográfica OK).
-  const invalidRange = Boolean(from && to && from > to)
+  // O primeiro dia da fila: hoje, no aparelho (a fila só aparece depois do toque, no cliente).
+  const [hoje] = useState(() => new Date())
+  const [periodo, setPeriodo] = useState<PeriodoDosDias>({ inicio: null, fim: null })
+  const from = periodo.inicio ?? ''
+  const to = periodo.fim ?? periodo.inicio ?? ''
 
   async function saveVacation(clear: boolean) {
     if (busy) return
@@ -59,6 +71,7 @@ export function StreakProtection({
       }
       toast.success(clear ? 'Férias canceladas.' : 'Modo férias ativado! Bom descanso 🌴')
       setPlanning(false)
+      setPeriodo({ inicio: null, fim: null })
       router.refresh()
     } catch {
       toast.error('Não consegui agora. Tente de novo!')
@@ -67,33 +80,43 @@ export function StreakProtection({
     }
   }
 
+  const principal = visual ? `fx-botao${tam}` : 'sz-btn-gradient px-5'
+  const secundario = visual
+    ? `fx-botao fx-botao--branco${tam}`
+    : 'sz-btn-gradient sz-btn-contorno px-5'
+
   return (
     <section
       aria-labelledby="proteja-sua-sequencia"
-      className={cn('kids-carta p-5 md:p-7', className)}
+      className={cn(visual ? 'fx-carta' : 'kids-carta', 'p-5 md:p-7', className)}
     >
-      <div className="flex flex-col gap-4 md:flex-row md:items-center md:gap-5">
+      <div className="flex flex-col gap-4 md:flex-row md:items-start md:gap-5">
         {/* O escudo em coral sobre o creme: o creme é da faixa (troca de tom no escuro) e o
             coral é cor de fundo das oficinas, que não segue o tema. */}
         <span
           aria-hidden="true"
-          className="grid size-14 shrink-0 place-items-center rounded-2xl bg-(--band-creme)"
+          className={cn(
+            'grid size-14 shrink-0 place-items-center rounded-2xl bg-(--band-creme)',
+            visual && 'hidden',
+          )}
         >
           <Shield className="size-7 text-(--tool-pinta)" />
         </span>
         <div className="min-w-0 flex-1">
-          <h3 id="proteja-sua-sequencia" className="sz-display text-xl md:text-[1.375rem]">
-            Proteja sua sequência
-          </h3>
+          <div className="flex flex-wrap items-center gap-3">
+            <h3 id="proteja-sua-sequencia" className="sz-display flex-1 text-xl md:text-[1.375rem]">
+              Proteja sua sequência
+            </h3>
+            <span className={cn(CHIP, 'bg-[#fff3c4] text-[#7a5400]')}>
+              <ShieldCheck className="size-4" aria-hidden />
+              {freezesAvailable} {freezesAvailable === 1 ? 'protetor' : 'protetores'}
+            </span>
+          </div>
           <p className="mt-1 font-medium text-[0.9375rem] text-muted-foreground">
             Faltar um dia acontece. A contagem recomeça, e nada do que você ganhou sai. Todo mês
             chega um protetor de presente, e o modo férias pausa a contagem enquanto você viaja.
           </p>
           <div className="mt-3.5 flex flex-wrap items-center gap-2">
-            <span className={cn(CHIP, 'bg-background')}>
-              <ShieldCheck className="size-4 text-primary" aria-hidden />
-              {freezesAvailable} {freezesAvailable === 1 ? 'protetor' : 'protetores'}
-            </span>
             {onVacation ? (
               <>
                 <span className={cn(CHIP, 'bg-(--band-menta)')}>
@@ -104,10 +127,7 @@ export function StreakProtection({
                   type="button"
                   onClick={() => saveVacation(true)}
                   disabled={busy}
-                  className={cn(
-                    CHIP,
-                    'bg-card ring-1 ring-border ring-inset hover:bg-muted disabled:opacity-60',
-                  )}
+                  className={cn(secundario, 'disabled:opacity-60')}
                 >
                   Cancelar
                 </button>
@@ -126,48 +146,39 @@ export function StreakProtection({
             )}
           </div>
           {planning && !onVacation ? (
-            <div className="mt-4 space-y-3 rounded-[1.25rem] bg-background p-4">
-              <div className="flex flex-wrap items-center gap-3 font-bold text-sm">
-                <label className="flex items-center gap-2">
-                  De
-                  <input
-                    type="date"
-                    value={from}
-                    onChange={(e) => setFrom(e.target.value)}
-                    className="h-11 rounded-xl border-2 border-input bg-card px-3 font-semibold"
-                  />
-                </label>
-                <label className="flex items-center gap-2">
-                  até
-                  <input
-                    type="date"
-                    value={to}
-                    onChange={(e) => setTo(e.target.value)}
-                    className="h-11 rounded-xl border-2 border-input bg-card px-3 font-semibold"
-                  />
-                </label>
-              </div>
-              {invalidRange ? (
-                <p role="alert" className="text-muted-foreground text-xs">
-                  A data de início precisa vir antes da data de fim.
-                </p>
-              ) : null}
-              <div className="flex flex-wrap gap-2">
+            <div className="mt-4 flex flex-col gap-3">
+              <p className="flex items-center gap-2 font-bold" aria-live="polite">
+                <Palmtree className="size-5 shrink-0 text-(--sz-action)" aria-hidden />
+                {periodo.inicio
+                  ? `Modo férias: de ${diaCurto(from)} a ${diaCurto(to)}`
+                  : 'Toque no primeiro e no último dia da viagem.'}
+              </p>
+              <Dias
+                rotulo="Os próximos 14 dias"
+                hoje={hoje}
+                periodo={periodo}
+                onMudar={setPeriodo}
+                faixa={band}
+                desligado={busy}
+              />
+              <div className="flex flex-wrap gap-3">
                 <button
                   type="button"
                   onClick={() => saveVacation(false)}
-                  disabled={busy || !from || !to || invalidRange}
-                  className={cn(
-                    'sz-btn-gradient px-5',
-                    (busy || !from || !to || invalidRange) && 'opacity-60',
-                  )}
+                  disabled={busy || !from}
+                  className={cn(principal, (busy || !from) && 'opacity-60')}
+                  style={visual ? corDa('inicio') : undefined}
                 >
+                  <Palmtree className="size-5" aria-hidden />
                   Ativar férias
                 </button>
                 <button
                   type="button"
-                  onClick={() => setPlanning(false)}
-                  className="sz-btn-gradient sz-btn-contorno px-5"
+                  onClick={() => {
+                    setPlanning(false)
+                    setPeriodo({ inicio: null, fim: null })
+                  }}
+                  className={secundario}
                 >
                   Cancelar
                 </button>

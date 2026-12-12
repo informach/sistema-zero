@@ -166,14 +166,17 @@ function button(label: string): HTMLButtonElement {
   return found
 }
 
-function checkbox(label: string): HTMLInputElement {
-  const element = [...host!.querySelectorAll('label')].find((item) => item.textContent === label)
-  const field = element?.querySelector<HTMLInputElement>('input[type="checkbox"]')
-  if (!field) throw new Error(`Controle não encontrado: ${label}`)
+/** O interruptor do menu Apoios pelo nome da linha (`aria-labelledby`). */
+function chave(nome: string): HTMLInputElement {
+  const field = [...host!.querySelectorAll<HTMLInputElement>('input[role="switch"]')].find(
+    (item) =>
+      document.getElementById(item.getAttribute('aria-labelledby') ?? '')?.textContent === nome,
+  )
+  if (!field) throw new Error(`Interruptor não encontrado: ${nome}`)
   return field
 }
-async function toggle(label: string) {
-  await act(async () => checkbox(label).click())
+async function alternar(nome: string) {
+  await act(async () => chave(nome).click())
 }
 
 test('lê o endpoint existente com perfil e sessão; defaults nunca disparam PUT', async () => {
@@ -333,43 +336,80 @@ test('falha de leitura exige nova leitura, sem salvar um fallback por acidente',
   expect(current.canSave).toBe(true)
 })
 
-test('apoios preservam a referência e só mudam a apresentação após confirmação', async () => {
+test('apoios valem na hora: gravam no perfil, sem "Guardar apoios" e sem mexer na referência', async () => {
   await render({ picker: true })
   await respond(0, snapshot({ studio: ADVANCED }))
   expect(host!.querySelector('select')).toBeNull()
   expect(host!.textContent).not.toContain('Abrir o estúdio')
-  await toggle('Controles maiores')
-  expect(calls).toHaveLength(1)
+  expect(host!.textContent).not.toContain('Guardar apoios')
+  expect(host!.textContent).not.toContain('Usar padrão')
+  expect(chave('Botões maiores').checked).toBe(false)
+  await alternar('Botões maiores')
+  expect(JSON.parse(String(calls[1]!.init.body))).toEqual({
+    platform: { version: 1, largeControls: true },
+  })
+  // Enquanto o servidor não confirma, o interruptor já mostra a escolha e os outros esperam.
+  expect(chave('Botões maiores').checked).toBe(true)
+  expect(chave('Menos movimento').disabled).toBe(true)
+  await respond(1, {
+    ...snapshot({ studio: ADVANCED }),
+    platform: { version: 1, largeControls: true },
+  })
+  expect(current.platform).toEqual({ version: 1, largeControls: true })
   expect(current.preference).toEqual(ADVANCED)
-  await act(async () => button('Guardar apoios').click())
-  const requested = {
-    ...ADVANCED,
-    supports: { words: true, largeControls: true, reducedMotion: true, narration: false },
-  }
-  expect(JSON.parse(String(calls[1]!.init.body))).toEqual({ tool: 'studio', preference: requested })
-  await respond(1, snapshot({ studio: requested }))
-  expect(button('Guardar apoios').disabled).toBe(true)
+  expect(chave('Botões maiores').checked).toBe(true)
+  expect(chave('Menos movimento').disabled).toBe(false)
 })
 
-test('restaurar padrão limpa só os apoios da ferramenta após resposta do servidor', async () => {
+test('a escolha antiga da ferramenta só vale enquanto o perfil não tem a sua', async () => {
   await render({ picker: true })
-  await respond(0, snapshot({ studio: ADVANCED, pinta: PINTA }))
-  await act(async () => button('Usar padrão').click())
-  expect(JSON.parse(String(calls[1]!.init.body))).toEqual({ tool: 'studio', preference: null })
-  await respond(1, snapshot({ pinta: PINTA }))
-  expect(current.preference).toBeNull()
-  expect(checkbox('Reduzir movimentos').checked).toBe(false)
+  // ADVANCED guardou "menos movimento" e "palavras" no Estúdio, antes do menu único.
+  await respond(0, snapshot({ studio: ADVANCED }))
+  expect(chave('Menos movimento').checked).toBe(true)
+  await render({ picker: true, viewerId: 'bia' })
+  await respond(1, {
+    ...snapshot({ studio: ADVANCED }),
+    platform: { version: 1, reducedMotion: false },
+  })
+  expect(chave('Menos movimento').checked).toBe(false)
 })
 
-test('rascunho dos apoios não atravessa a troca de perfil', async () => {
-  await render({ picker: true, viewerId: 'ana' })
+test('falha ao gravar devolve o interruptor e avisa, sem trocar a referência', async () => {
+  await render({ picker: true })
   await respond(0, snapshot({ studio: ENTRY }))
-  await toggle('Reduzir movimentos')
-  await render({ picker: true, viewerId: 'bia' })
-  expect(checkbox('Reduzir movimentos').checked).toBe(false)
-  await respond(1, snapshot({ studio: ENTRY }))
-  expect(button('Guardar apoios').disabled).toBe(true)
+  await alternar('Menos movimento')
+  await respond(1, { error: { code: 'UNAVAILABLE' } }, 503)
+  expect(chave('Menos movimento').checked).toBe(false)
+  expect(host!.textContent).toContain('Não consegui confirmar sua escolha agora')
+  expect(current.preference).toEqual(ENTRY)
   expect(calls).toHaveLength(2)
+})
+
+test('a escolha do menu não atravessa a troca de perfil', async () => {
+  await render({ picker: true, viewerId: 'ana' })
+  await respond(0, {
+    ...snapshot({ studio: ENTRY }),
+    platform: { version: 1, reducedMotion: true },
+  })
+  expect(chave('Menos movimento').checked).toBe(true)
+  await render({ picker: true, viewerId: 'bia' })
+  expect(chave('Menos movimento').checked).toBe(false)
+  await respond(1, snapshot({ studio: ENTRY }))
+  expect(chave('Menos movimento').checked).toBe(false)
+  expect(calls).toHaveLength(2)
+})
+
+test('o menu da página grava e o das ferramentas segue o mesmo retrato, sem gravar de volta', async () => {
+  await render({ picker: true })
+  await respond(0, snapshot({ studio: ENTRY }))
+  const { avisarApoios } = await import('../../src/lib/apoios-evento')
+  await act(async () => avisarApoios('ana', { version: 1, words: false, listen: true }))
+  expect(chave('Palavras junto aos ícones').checked).toBe(false)
+  expect(chave('Botão para ouvir').checked).toBe(true)
+  // Outro perfil na mesma página não mexe neste.
+  await act(async () => avisarApoios('bia', { version: 1, words: true }))
+  expect(chave('Palavras junto aos ícones').checked).toBe(false)
+  expect(calls).toHaveLength(1)
 })
 
 test('referência futura permanece guardada sem seletor nem gravação automática', async () => {
@@ -387,22 +427,23 @@ test('referência futura permanece guardada sem seletor nem gravação automáti
 test('recusa de formato futuro mantém escolha e bloqueia outra gravação', async () => {
   await render({ picker: true })
   await respond(0, snapshot({ studio: ENTRY }))
-  await toggle('Reduzir movimentos')
-  await act(async () => button('Guardar apoios').click())
+  await alternar('Menos movimento')
   await respond(1, { error: { code: 'INVALID_STATE_TRANSITION' } }, 409)
   expect(current.preference).toEqual(ENTRY)
   expect(current.canSave).toBe(false)
   expect(host!.textContent).toContain('formato mais novo')
   expect(await current.save(EXPANDED)).toBe(false)
+  expect(await current.savePlatform({ words: false })).toBe(false)
   expect(calls).toHaveLength(2)
 })
 
 test('apoios em suporte não podem alterar a preferência', async () => {
   await render({ picker: true, readOnly: true })
   await respond(0, snapshot({ studio: ENTRY }))
-  expect(checkbox('Reduzir movimentos').disabled).toBe(true)
-  expect(button('Guardar apoios').disabled).toBe(true)
+  expect(chave('Menos movimento').disabled).toBe(true)
+  expect(host!.textContent).toContain('Esta sessão só permite consultar.')
   expect(await current.save(EXPANDED)).toBe(false)
+  expect(await current.savePlatform({ reducedMotion: true })).toBe(false)
   expect(calls).toHaveLength(1)
 })
 

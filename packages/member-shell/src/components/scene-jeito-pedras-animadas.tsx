@@ -19,6 +19,7 @@ import {
   sceneNativeCast,
 } from '@sistemazero/core/learning/scene'
 import { useEffect, useState } from 'react'
+import { menosMovimentoAgora } from '../lib/use-menos-movimento'
 import { SceneButton } from './exploration-stage'
 import { FundoDoCenario } from './scene-arte'
 import { Escolha } from './scene-bench'
@@ -125,7 +126,7 @@ function useTrocas(anima: boolean, qps: number, trecho: number): number {
     setTrocas(0)
     if (!anima) return
     // Menos movimento: a troca continua (é o que a aula mostra), no máximo duas vezes por segundo.
-    const menos = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true
+    const menos = menosMovimentoAgora()
     const intervalo = 1000 / (menos ? Math.min(qps, 2) : qps)
     const id = window.setInterval(() => setTrocas((g) => g + 1), intervalo)
     return () => window.clearInterval(id)

@@ -43,7 +43,8 @@ test('tamanho na oficina: centralizar pixels, desfazer/refazer, salvar e reabrir
   ).toBeVisible()
   await press(COPY.editor.redo)
   await press(COPY.editor.back)
-  await expect(page.getByRole('button', { name: 'Criar novo', exact: true })).toBeVisible()
+  // A galeria voltou (C3: na Faísca o único começo é o "Desenhar"; o título é o marco).
+  await expect(page.getByRole('heading', { name: 'Meus desenhos', exact: true })).toBeVisible()
   await page.reload()
   await open.click()
   await expect(
