@@ -392,5 +392,25 @@
         "path": "docs/aulas-interativas-tecnico/qa/poderes-objetivos-navegador.ts"
       }
     ]
+  },
+  {
+    "reason": "Move somente a fase do produtor de missões para antes da barreira. Preserva o bootstrap atual da Jornada e os nove jobs da main; não inclui o corte institucional nem a remoção do bootstrap FC2 presentes no contexto de staging.",
+    "commit": "84bd097aef382be243f0974fd98dd474c132ffd6",
+    "files": [
+      {
+        "sourceBlob": "647abf7f9567aab44ea06b70861eaa773c342f37",
+        "substitutions": [
+          {
+            "after": "",
+            "before": "          # O gateway só recebe a nova URL depois de o serviço e a migração estarem saudáveis.\n          if [ -n \"${WANT[arquipelago-api]:-}\" ]; then\n            ARQUIPELAGO_FRESH=$(node scripts/ci/staging-arquipelago-preflight.mjs \"$GITHUB_SHA\")\n            if [ \"$ARQUIPELAGO_FRESH\" != \"$ARQUIPELAGO_STATE\" ]; then\n              echo '::error::Estado do Arquipélago mudou durante a onda'; exit 1\n            fi\n            disparar arquipelago-api\n            esperar arquipelago-api\n            unset 'WANT[arquipelago-api]' 'DEP[arquipelago-api]'\n          fi\n"
+          },
+          {
+            "after": "          # O produtor envia o contexto privado antes de ativar o consumidor novo.\n          if [ -n \"${WANT[arquipelago-api]:-}\" ]; then\n            ARQUIPELAGO_FRESH=$(node scripts/ci/staging-arquipelago-preflight.mjs \"$GITHUB_SHA\")\n            if [ \"$ARQUIPELAGO_FRESH\" != \"$ARQUIPELAGO_STATE\" ]; then\n              echo '::error::Estado do Arquipélago mudou durante a onda'; exit 1\n            fi\n            disparar arquipelago-api\n            esperar arquipelago-api\n            unset 'WANT[arquipelago-api]' 'DEP[arquipelago-api]'\n          fi\n\n          # O wrapper é a barreira canônica: migrations/V0 -> Auth novo e antigos",
+            "before": "          # O wrapper é a barreira canônica: migrations/V0 -> Auth novo e antigos"
+          }
+        ],
+        "path": ".github/workflows/ci.yml"
+      }
+    ]
   }
 ]
