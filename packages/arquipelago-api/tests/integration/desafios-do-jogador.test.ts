@@ -224,7 +224,7 @@ async function chamar(
   return { status: r.status, corpo: (await r.json()) as Record<string, unknown> }
 }
 
-const conferir = (id = BORBOLETA, revisao = 1, headers = crianca()) =>
+const conferir = (id = BORBOLETA, revisao = 1, headers: Record<string, string> = crianca()) =>
   chamar('POST', `/${id}/verificar`, headers, { revisao, projeto })
 
 describe('cores conquistadas', () => {

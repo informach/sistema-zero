@@ -197,9 +197,11 @@ const passaNoGabarito = (input: Parameters<Grade>[0]) =>
 describe('Python clássico', () => {
   test('gabarito e inicial começam juntos para caber na janela de uma conferência', async () => {
     const liberar = Promise.withResolvers<void>()
+    const ambos = Promise.withResolvers<void>()
     const iniciados: string[] = []
     const { checker } = verificadorPythonFalso(async (input) => {
       iniciados.push(passaNoGabarito(input) ? 'gabarito' : 'inicial')
+      if (iniciados.length === 2) ambos.resolve()
       await liberar.promise
       return passaNoGabarito(input)
     })
@@ -209,7 +211,7 @@ describe('Python clássico', () => {
       gabarito: gabaritoPy,
       objetivos: [acertar],
     })
-    await new Promise<void>((resolve) => setImmediate(resolve))
+    await ambos.promise
     const ambosIniciaram = iniciados.length === 2
     liberar.resolve()
     const analise = await pendente
@@ -222,11 +224,13 @@ describe('Python clássico', () => {
 
   test('aguarda a outra avaliação terminar mesmo quando uma falha inesperadamente', async () => {
     const liberar = Promise.withResolvers<void>()
+    const inicialIniciou = Promise.withResolvers<void>()
     const falha = new Error('Falha interna de teste')
     let iniciouInicial = false
     const { checker } = verificadorPythonFalso(async (input) => {
       if (passaNoGabarito(input)) return falha
       iniciouInicial = true
+      inicialIniciou.resolve()
       await liberar.promise
       return false
     })
@@ -246,7 +250,7 @@ describe('Python clássico', () => {
         terminou = true
       },
     )
-    await new Promise<void>((resolve) => setImmediate(resolve))
+    await inicialIniciou.promise
     const aguardou = iniciouInicial && !terminou
     liberar.resolve()
     await expect(pendente).rejects.toBe(falha)
