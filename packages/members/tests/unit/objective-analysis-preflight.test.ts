@@ -148,7 +148,7 @@ test('the shared service sends the prepared private function binding to the exec
   expect(result.passed).toBe(true)
 })
 
-test('an unresolved known runtime role is inconclusive before requesting execution', async () => {
+test('a proven absent runtime role is unmet without requesting execution', async () => {
   let requested = 0
   const { sectionProgression } = buildApp({
     projectExecutor: {
@@ -158,11 +158,41 @@ test('an unresolved known runtime role is inconclusive before requesting executi
       },
     },
   })
+  const result = await sectionProgression.evaluateObjectives({
+    requester: 'synthetic-author',
+    screenshots: false,
+    project: model('responder', false),
+    initialProject: model('consultar'),
+    checks: [
+      {
+        id: 'function',
+        rule: { type: 'functionReturns', name: 'consultar', cases: [{ args: [], expected: 4 }] },
+      },
+    ],
+  })
+  expect(result).toEqual({ results: [{ id: 'function', passed: false }], passed: false })
+  expect(requested).toBe(0)
+})
+
+test('two indistinguishable runtime roles remain inconclusive before requesting execution', async () => {
+  let requested = 0
+  const { sectionProgression } = buildApp({
+    projectExecutor: {
+      async check() {
+        requested++
+        return { results: [] }
+      },
+    },
+  })
+  const project = model('primeira')
+  project.ir.behavior.start = ['primeira', 'segunda'].flatMap((name, index) =>
+    model(name).ir.behavior.start.map((node) => ({ ...node, __id: `recreated-${index}` })),
+  )
   await expect(
     sectionProgression.evaluateObjectives({
       requester: 'synthetic-author',
       screenshots: false,
-      project: model('responder', false),
+      project,
       initialProject: model('consultar'),
       checks: [
         {
