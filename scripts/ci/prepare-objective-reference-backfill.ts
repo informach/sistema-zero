@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto'
 import { readFile, writeFile } from 'node:fs/promises'
 import { z } from 'zod'
 import {
+  isExecutionRule,
   isSectionCompletion,
   readManifestStudioProjectExamples,
   readStudioProjectExamples,
@@ -10,6 +11,7 @@ import {
   studioProjectExampleEnvironmentIssues,
   studioProjectExampleSectionIssues,
 } from '../../packages/core/src/learning'
+import { prepareStudioSectionObjectives } from '../../packages/studio/src/blockly/projectCheckAuthoring'
 
 assert.equal(process.env.GITHUB_ACTIONS, 'true', 'Prepare on GitHub only')
 const directory = 'output/objective-reference-catalogue'
@@ -115,6 +117,21 @@ async function registryFor(
   assert(next.kind === 'valid')
   assert.deepEqual(studioProjectExampleEnvironmentIssues(next.value, content.initialProject), [])
   assert.deepEqual(studioProjectExampleSectionIssues(next.value, blockId, sections), [])
+  for (const section of missing) {
+    assert(isSectionCompletion(section.completion))
+    const checks = (section.completion.projectChecks ?? []).filter(
+      (check) => check.programmingLanguage !== 'python' && !isExecutionRule(check.rule),
+    )
+    const tested = prepareStudioSectionObjectives(checks, project, content.initialProject, [
+      project,
+    ]).finish()
+    const failures = tested.results.filter((result) => !result.optional && !result.passed)
+    assert.deepEqual(
+      failures,
+      [],
+      `${course}/${lesson}/${section.id}: official reference must satisfy recorded structural criteria`,
+    )
+  }
   associations += missing.length
   return next.value
 }
