@@ -11,12 +11,25 @@ export interface StudioDraftRuntimeContext {
   block: { kind: string | null; environment: unknown; curation: unknown } | null
 }
 
+export interface StudioDraftObjectiveReferenceScope {
+  lessonId: string
+  blockId: string
+  sectionId: string
+  draftRevision: string
+}
+
 /** Server-side admission only; never populated from the public draft command body. */
 export interface LessonDraftModelAdmission {
   verifiedPintaModels: readonly PintaLessonModel[]
 }
 
 export interface LessonDraftRepository {
+  /** Private source snapshots of this section only; never materializes a draft. */
+  readStudioObjectiveReferences(
+    scope: StudioDraftObjectiveReferenceScope,
+  ): Promise<{ initialProject: unknown; registry: unknown } | null>
+  /** Scalar fence for the same existing draft/block/section association. */
+  isStudioObjectiveReferencesCurrent(scope: StudioDraftObjectiveReferenceScope): Promise<boolean>
   /** Existing draft only; no materialization, sources, assets or publication reads. */
   readStudioRuntimeContext(
     lessonId: string,

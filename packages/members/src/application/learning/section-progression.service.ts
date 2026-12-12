@@ -69,11 +69,15 @@ import type { QuizAttemptRepository } from '../../domain/ports/quiz-attempt-repo
 import type { StudioLessonBindingRepository } from '../../domain/ports/studio-lesson-binding-repository.port'
 import type { StudioSubmissionRepository } from '../../domain/ports/studio-submission-repository.port'
 import { stableJson } from '../../domain/shared/stable-json'
+import { pythonCheckOwnerSha256 } from '../../domain/studio/python-check-owner'
 import { StudioPythonProjectCheckUnavailableError } from '../../domain/studio/python-project-check.errors'
 import type { AwardGamificationService } from '../gamification/award-gamification.service'
 import type { LiveWorkspaceService } from '../live/live-workspace.service'
 import type { GamificationDeltaView } from '../mappers/views'
-import { captureLessonPythonObjectiveReferences } from '../studio/python-objective-references'
+import {
+  captureLessonPythonObjectiveReferences,
+  type PythonObjectiveReferenceLease,
+} from '../studio/python-objective-references'
 import type { PythonProjectCheckerService } from '../studio/python-project-checker.service'
 
 export class SectionProgressionService {
@@ -218,7 +222,7 @@ export class SectionProgressionService {
   async testPythonObjectives(input: {
     checks: readonly SectionPythonProjectCheck[]
     project: unknown
-    referenceProject?: unknown
+    references: PythonObjectiveReferenceLease
     userId: string
     accountId: string
     signal?: AbortSignal
@@ -226,19 +230,28 @@ export class SectionProgressionService {
   }) {
     if (!this.python) throw new StudioPythonProjectCheckUnavailableError()
     let project = StudioProjectDocumentSchema.parse(copyStudioProjectJson(input.project))
+    const checks = structuredClone(input.checks)
+    const references = input.references
+    const signal = AbortSignal.any([
+      AbortSignal.timeout(155_000),
+      ...(input.signal ? [input.signal] : []),
+    ])
     if (project.programmingLanguage !== 'python')
       throw new ValidationError('Escolha um projeto Python para estes objetivos.')
-    if (input.referenceProject !== undefined) {
-      const reference = StudioProjectDocumentSchema.parse(
-        copyStudioProjectJson(input.referenceProject),
+    if (
+      references.identity.kind !== 'authoring' ||
+      references.ownerSha256 !==
+        pythonCheckOwnerSha256({ userId: input.userId, accountId: input.accountId })
+    )
+      throw new StudioPythonProjectCheckUnavailableError()
+    const { initial } = await references.read(signal)
+    if (!initial) throw new StudioPythonProjectCheckUnavailableError()
+    const issue = studioProjectContinuityIssue(project, initial)
+    if (issue)
+      throw new ValidationError(
+        'O projeto de teste precisa usar o mesmo ambiente do projeto inicial.',
       )
-      const issue = studioProjectContinuityIssue(project, reference)
-      if (issue)
-        throw new ValidationError(
-          'O projeto de teste precisa usar o mesmo ambiente do projeto inicial.',
-        )
-      project = { ...project, id: reference.id }
-    }
+    project = { ...project, id: initial.id }
     const authorize = input.authorize
     const captured = project,
       subject = studioRuntimeSubject(project)
@@ -246,8 +259,9 @@ export class SectionProgressionService {
       userId: input.userId,
       accountId: input.accountId,
       project: captured,
-      checks: input.checks,
-      signal: input.signal,
+      checks,
+      references,
+      signal,
       authorize: (signal) => authorize(signal, subject),
     })
   }

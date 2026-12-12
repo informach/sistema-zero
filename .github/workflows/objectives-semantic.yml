@@ -67,7 +67,7 @@ jobs:
       - run: bun --no-env-file test --cwd packages/core src/studio/python-source-service.test.ts src/studio/python-source-client.test.ts
       - run: bun --no-env-file test --cwd packages/studio-runtime tests/python-source-isolation.test.ts tests/python-source-requests.test.ts
       - run: bun --no-env-file test --cwd packages/members tests/unit/python-check-owner.test.ts tests/unit/python-project-checker.test.ts tests/integration/python-section-project.test.ts tests/integration/python-project-check-authoring.test.ts
-      - run: bun --no-env-file test --cwd packages/members tests/unit/python-objective-references.test.ts tests/unit/python-objective-source-analysis.test.ts
+      - run: bun --no-env-file test --cwd packages/members tests/unit/python-objective-references.test.ts tests/unit/python-objective-source-analysis.test.ts tests/unit/python-authoring-objective-references.test.ts
       - run: bun --no-env-file test --cwd packages/studio src/generators/__tests__
       - run: bun --no-env-file test --cwd packages/studio src/check/__tests__/instrumentCheckScript.test.ts src/check/__tests__/serverCheckScope.test.ts src/preview/__tests__/bootstrap.test.ts src/preview/__tests__/renderProject.test.ts src/studentTests/runner.test.ts src/studentTests/driver.test.ts src/studentTests/pythonRunner.test.ts
       - run: bun --no-env-file test --cwd packages/studio src/blockly/__tests__/projectCheckSemanticNames.test.ts
@@ -80,7 +80,7 @@ jobs:
       - run: bun --no-env-file test --cwd packages/members tests/unit/section-objectives-analysis-limit.test.ts tests/integration/section-objectives.test.ts tests/integration/section-objectives-execution.test.ts
       - run: bun --no-env-file test --cwd packages/members tests/arquipelago-internal.routes.test.ts tests/unit/arquipelago-objectives.service.test.ts tests/unit/arquipelago-objectives-c02.test.ts tests/unit/activity-studio-objective-rules.test.ts
       - run: bun --no-env-file test --cwd packages/admin tests/objectives-test.test.ts tests/section-objective-references.test.ts tests/objective-private-symbols.test.ts
-      - run: bun --no-env-file test --cwd packages/admin tests/execution-objectives.test.tsx tests/objective-test-context.test.tsx
+      - run: bun --no-env-file test --cwd packages/admin tests/execution-objectives.test.tsx tests/objective-test-context.test.tsx tests/python-objective-authoring-request.test.ts
       - run: bun --no-env-file test --cwd packages/admin tests/objective-tools.test.tsx tests/project-pattern-editor.test.tsx
   types:
     if: github.event_name == 'workflow_dispatch' && inputs.contracts_only != true && inputs.private_witness_only != true

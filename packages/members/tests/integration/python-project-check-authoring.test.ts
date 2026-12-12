@@ -1,28 +1,56 @@
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { defaultLessonSection } from '@sistemazero/core/learning'
 import { verifyStudioPythonExecutionMetadata } from '@sistemazero/core/studio/python-execution-content'
 import { StudioPythonInspectionReportSchema } from '@sistemazero/core/studio/python-inspection'
-import { studioRuntimeSubject } from '@sistemazero/core/studio/runtime-subject'
 import { PythonProjectCheckerService } from '../../src/application/studio/python-project-checker.service'
-import { createStudioRuntimeHosts } from '../../src/domain/studio/runtime-hosts'
-import { createStudioRuntimePolicy } from '../../src/domain/studio/runtime-policy'
 import { controlledPythonValidation } from '../fakes/python-execution-evidence'
+import { pythonObjectiveTransportFixture } from '../fakes/python-objective-transport'
 import { authoringFixture } from '../fakes/studio-authoring-policy'
 import { buildApp, seedSampleCourse } from '../helpers'
 
-test('Admin objective rehearsal checks the exact current draft, active staff and authoritative checker without saving learner progress', async () => {
+const STAFF = '11111111-1111-4111-8111-111111111111'
+async function setup(afterExecute: () => void = () => {}) {
   const f = await authoringFixture('python', 'pro')
-  const policy = await createStudioRuntimePolicy(
-    f.configuration,
-    createStudioRuntimeHosts(f.configuration.catalog, [
-      { runtime: f.project.runtime, origin: 'https://runtime.example.test' },
-    ]),
+  if (f.project.programmingLanguage !== 'python' || f.project.kind !== 'pro')
+    throw new Error('Python required')
+  f.project.python.entrypoint = 'main.py'
+  f.project.tree = {
+    'main.py': { kind: 'file', content: 'pass\n' },
+    'requirements.txt': { kind: 'file', content: '' },
+  }
+  const transport = await pythonObjectiveTransportFixture(
+    true,
+    undefined,
+    { userId: STAFF, accountId: STAFF },
+    f,
   )
+  transport.setReport((report) => {
+    for (const input of report.inputs)
+      for (const file of input.files) {
+        if (!file.structure) throw new Error('Controlled compiler facts required')
+        file.structure.usesLoop = input.id === 'solution'
+        file.structure.bindings.namespace = {
+          version: 1,
+          all: null,
+          issues: [],
+          events: [],
+          reservedImports: [],
+          mutations: [],
+          unstable: [],
+        }
+      }
+    const files = report.inputs.flatMap((input) => input.files)
+    report.compilation.uniqueSources = new Set(files.map((file) => file.sha256)).size
+    report.compilation.cacheHits = files.length - report.compilation.uniqueSources
+    return report
+  })
   let called = 0
   const checker = new PythonProjectCheckerService({
-    policy,
-    runtimeUrl: 'https://runtime.example.test',
-    runtimeToken: 's'.repeat(32),
+    policy: transport.policy,
+    runtimeUrl: 'https://runtime.example',
+    runtimeToken: 'server-only-token',
+    namespace: transport.namespaceService,
     validate: async (options) => {
       called++
       const snapshot = await verifyStudioPythonExecutionMetadata(options.snapshot)
@@ -39,35 +67,44 @@ test('Admin objective rehearsal checks the exact current draft, active staff and
             sha256: file.sha256,
             status: 'passed',
             diagnostics: [],
-            structure: {
-              version: 2,
-              bindings: {
-                version: 2 as const,
-                status: 'complete' as const,
-                issues: [],
-                imports: [],
-                scopes: [{ id: 's0', parent: null, kind: 'module' as const, name: 'top', line: 0 }],
-                symbols: [],
-                calls: [],
-              },
-              nodesVisited: 1,
-              usesLoop: false,
-              usesConditional: false,
-              assignedNames: [],
-              definedFunctions: [],
-              callTargets: [],
-            },
           })),
       })
+      afterExecute()
       return controlledPythonValidation(options, inspection)
     },
   })
-  const env = buildApp({ studioRuntimePolicy: policy, pythonProjectChecker: checker })
+  const env = buildApp({ studioRuntimePolicy: transport.policy, pythonProjectChecker: checker })
   const course = seedSampleCourse(env.courses)
   const lessonId = course.lessonIds[0]
   const draft = await env.drafts.read(lessonId)
+  const blockId = randomUUID(),
+    sectionId = randomUUID(),
+    solutionId = randomUUID()
+  const solution = structuredClone(f.project)
+  solution.name = 'PRIVATE_AUTHORING_SOLUTION'
+  solution.tree['main.py'] = {
+    kind: 'file',
+    content: '# PRIVATE_AUTHORING_SOLUTION\nwhile False: pass\n',
+  }
+  const registry = {
+    version: 1,
+    examples: { [solutionId]: solution },
+    sections: { [sectionId]: { solutionExampleId: solutionId } },
+  }
+  const saved = structuredClone(draft)
+  saved.document.blocks = [
+    {
+      id: blockId,
+      content: { kind: 'studio', initialProject: f.project, projectExamples: registry },
+    },
+  ]
+  saved.document.sections = [
+    { ...defaultLessonSection(sectionId, 'Objetivo', [blockId]), workspaceBlockId: blockId },
+  ]
+  env.drafts.drafts.set(lessonId, saved)
   const body = {
     project: f.project,
+    sectionId,
     checks: [
       {
         id: 'loop',
@@ -80,9 +117,9 @@ test('Admin objective rehearsal checks the exact current draft, active staff and
     context: {
       kind: 'authoring',
       lessonId,
-      draftRevision: draft.revision,
-      blockId: null,
-      purpose: 'authoring',
+      draftRevision: saved.revision,
+      blockId,
+      purpose: 'rehearsal',
     },
   }
   const request = (input: unknown = body, headers: Record<string, string> = {}) =>
@@ -91,7 +128,7 @@ test('Admin objective rehearsal checks the exact current draft, active staff and
         method: 'POST',
         headers: {
           'content-type': 'application/json',
-          'x-auth-user-id': '11111111-1111-4111-8111-111111111111',
+          'x-auth-user-id': STAFF,
           'x-auth-user-role': 'staff',
           'x-auth-user-status': 'active',
           ...headers,
@@ -99,35 +136,72 @@ test('Admin objective rehearsal checks the exact current draft, active staff and
         body: JSON.stringify(input),
       }),
     )
-  const response = await request()
+  return { ...env, body, request, saved, registry, solutionId, transport, called: () => called }
+}
+
+test('Admin objective rehearsal checks persisted section references and active staff without saving learner progress', async () => {
+  const f = await setup()
+  const response = await f.request()
   expect(response.status).toBe(200)
   expect(response.headers.get('cache-control')).toBe('private, no-store')
-  expect(await response.json()).toMatchObject({
+  const text = await response.text()
+  expect(JSON.parse(text)).toMatchObject({
     passed: false,
     results: [{ checkId: 'loop', verifiedBy: 'server', kind: 'structure', passed: false }],
   })
-  expect(called).toBe(1)
-  const large = structuredClone(body)
-  if (large.project.programmingLanguage !== 'python' || large.project.kind !== 'pro')
-    throw new Error('Missing Pro fixture')
+  expect(text).not.toContain('PRIVATE_AUTHORING_SOLUTION')
+  expect(f.called()).toBe(1)
+  expect(f.transport.getOpen()?.batch.inputs.map((input) => input.id)).toEqual([
+    'learner',
+    'initial',
+    'solution',
+  ])
+  const large = structuredClone(f.body)
   large.project.tree['main.py'] = {
     kind: 'file',
     content: '# projeto real com mais de 64 KB\n'.repeat(3000),
   }
-  expect((await request(large)).status).toBe(200)
-  expect(called).toBe(2)
-  expect((await request(body, { 'content-length': '4500001' })).status).toBe(413)
+  expect((await f.request(large)).status).toBe(200)
+  expect(f.called()).toBe(2)
+  expect((await f.request(f.body, { 'content-length': '4500001' })).status).toBe(413)
   const deniedHeaders: Record<string, string>[] = [
     { 'x-auth-user-role': 'student' },
     { 'x-auth-user-status': 'inactive' },
     { 'x-auth-impersonator-id': randomUUID() },
   ]
-  for (const headers of deniedHeaders) expect((await request(body, headers)).status).toBe(403)
+  for (const headers of deniedHeaders) expect((await f.request(f.body, headers)).status).toBe(403)
   expect(
-    (await request({ ...body, clientResults: [{ checkId: 'loop', passed: true }] })).status,
+    (await f.request({ ...f.body, clientResults: [{ checkId: 'loop', passed: true }] })).status,
   ).toBe(400)
-  env.drafts.drafts.get(lessonId)!.revision = randomUUID()
-  expect((await request()).status).toBe(409)
-  expect(called).toBe(2)
-  expect(studioRuntimeSubject(f.project).programmingLanguage).toBe('python')
+  expect((await f.request({ ...f.body, referenceProject: f.body.project })).status).toBe(400)
+  f.saved.revision = randomUUID()
+  expect((await f.request()).status).toBe(409)
+  expect(f.called()).toBe(2)
+})
+
+test('invalid private draft examples cannot fall back to nominal Python rehearsal', async () => {
+  const f = await setup()
+  f.registry.sections[f.body.sectionId] = { solutionExampleId: randomUUID() }
+  const response = await f.request()
+  expect(response.status).toBe(503)
+  expect(f.called()).toBe(0)
+  expect(f.transport.calls).toHaveLength(0)
+})
+
+test('a foreign authoring section cannot select another private model', async () => {
+  const f = await setup()
+  expect((await f.request({ ...f.body, sectionId: randomUUID() })).status).toBe(409)
+  expect(f.called()).toBe(0)
+  expect(f.transport.calls).toHaveLength(0)
+})
+
+test('a draft changed during rehearsal cannot return a stale grade', async () => {
+  let withdraw = () => {}
+  const f = await setup(() => withdraw())
+  withdraw = () => {
+    f.saved.revision = randomUUID()
+  }
+  expect((await f.request()).status).toBe(409)
+  expect(f.called()).toBe(1)
+  expect(f.transport.calls.filter((path) => path.endsWith('/remove'))).toHaveLength(1)
 })

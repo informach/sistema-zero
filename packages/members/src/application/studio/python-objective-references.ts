@@ -36,6 +36,28 @@ function privateProject(raw: unknown): PythonProject {
     throw new StudioPythonProjectCheckUnavailableError()
   }
 }
+
+/** Detach both selected programs before the destination awaits another fence. */
+export function readPythonObjectiveSectionReferences(input: {
+  registry: unknown
+  sectionId: string
+  initialProject?: unknown
+}) {
+  const parsed = readStudioProjectExamples(input.registry)
+  if (parsed.kind === 'invalid') throw new StudioPythonProjectCheckUnavailableError()
+  const resolved = resolveStudioSectionExamples(
+    parsed.kind === 'valid' ? parsed.value : undefined,
+    input.sectionId,
+  )
+  if (resolved.kind === 'invalid') throw new StudioPythonProjectCheckUnavailableError()
+  const initial =
+    resolved.kind === 'resolved' ? (resolved.entry ?? input.initialProject) : input.initialProject
+  const solution = resolved.kind === 'resolved' ? resolved.solution : undefined
+  return {
+    ...(initial === undefined ? {} : { initial: privateProject(initial) }),
+    ...(solution === undefined ? {} : { solution: privateProject(solution) }),
+  }
+}
 /** Host-only lease. Its callbacks and identity must come from the authorized destination,
  * never request fields. Captures private projects synchronously before any await.
  */
@@ -119,13 +141,11 @@ export async function captureLessonPythonObjectiveReferences(input: {
   signal.throwIfAborted()
   const selected = await awaitWithSignal(() => reader.read(scope), signal)
   if (!selected) throw new LearningConflictError()
-  const parsed = readStudioProjectExamples(selected.registry)
-  if (parsed.kind === 'invalid') throw new StudioPythonProjectCheckUnavailableError()
-  const resolved = resolveStudioSectionExamples(
-    parsed.kind === 'valid' ? parsed.value : undefined,
-    scope.sectionId,
-  )
-  if (resolved.kind === 'invalid') throw new StudioPythonProjectCheckUnavailableError()
+  const projects = readPythonObjectiveSectionReferences({
+    registry: selected.registry,
+    sectionId: scope.sectionId,
+    initialProject: initial,
+  })
   const identity: PythonObjectiveReferenceIdentity = {
     version: 1,
     kind: 'lesson-section',
@@ -137,8 +157,7 @@ export async function captureLessonPythonObjectiveReferences(input: {
     userId,
     accountId,
     identity,
-    initial: resolved.kind === 'resolved' ? (resolved.entry ?? initial) : initial,
-    ...(resolved.kind === 'resolved' && resolved.solution ? { solution: resolved.solution } : {}),
+    ...projects,
     assertCurrent,
   })
 }

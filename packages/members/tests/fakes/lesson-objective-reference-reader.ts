@@ -1,6 +1,28 @@
 import type { CourseRepository } from '../../src/domain/ports/course-repository.port'
 import type { LessonObjectiveReferenceReader } from '../../src/domain/ports/lesson-objective-reference-reader.port'
 
+export function projectPrivateSectionExamples(registry: unknown, sectionId: string) {
+  const record = (value: unknown): value is Record<string, unknown> =>
+    typeof value === 'object' && value !== null && !Array.isArray(value)
+  if (!record(registry) || !record(registry.examples) || !record(registry.sections))
+    return { registry }
+  const associated = Object.hasOwn(registry.sections, sectionId)
+  const binding = registry.sections[sectionId]
+  const examples: Record<string, unknown> = {}
+  if (record(binding))
+    for (const role of ['entryExampleId', 'solutionExampleId']) {
+      const id = binding[role]
+      if (typeof id === 'string') examples[id] = registry.examples[id] ?? null
+    }
+  return {
+    registry: {
+      ...registry,
+      examples,
+      sections: associated ? { [sectionId]: binding } : {},
+    },
+  }
+}
+
 /** Mirrors the private boundary; the PostgreSQL suite separately verifies driver projection. */
 export class InMemoryLessonObjectiveReferenceReader implements LessonObjectiveReferenceReader {
   constructor(private readonly courses: Pick<CourseRepository, 'findLessonWithContent'>) {}
@@ -20,24 +42,6 @@ export class InMemoryLessonObjectiveReferenceReader implements LessonObjectiveRe
     if (block?.content.kind !== 'studio' || block.contentRevision !== input.contentRevision)
       return null
     const registry = block.content.projectExamples
-    const record = (value: unknown): value is Record<string, unknown> =>
-      typeof value === 'object' && value !== null && !Array.isArray(value)
-    if (!record(registry) || !record(registry.examples) || !record(registry.sections))
-      return { registry }
-    const associated = Object.hasOwn(registry.sections, input.sectionId)
-    const binding = registry.sections[input.sectionId]
-    const examples: Record<string, unknown> = {}
-    if (record(binding))
-      for (const role of ['entryExampleId', 'solutionExampleId']) {
-        const id = binding[role]
-        if (typeof id === 'string') examples[id] = registry.examples[id] ?? null
-      }
-    return {
-      registry: {
-        ...registry,
-        examples,
-        sections: associated ? { [input.sectionId]: binding } : {},
-      },
-    }
+    return projectPrivateSectionExamples(registry, input.sectionId)
   }
 }

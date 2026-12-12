@@ -971,7 +971,7 @@ export function SectionCompletionEditor({
                   throw new Error('Invalid project')
                 const source = 'project' in project ? project.project : project
                 if (python) {
-                  if (!runtimeScope || mismatched)
+                  if (!runtimeScope || mismatched || !sectionId)
                     throw new Error(
                       'Salve o rascunho e confirme o ambiente Python antes de simular.',
                     )
@@ -982,7 +982,7 @@ export function SectionCompletionEditor({
                   assertCurrent()
                   const results = await checkPythonSectionProject({
                     project: source,
-                    referenceProject: initialProject,
+                    sectionId,
                     checks: pythonChecks,
                     scope: runtimeScope,
                     signal: controller.signal,
