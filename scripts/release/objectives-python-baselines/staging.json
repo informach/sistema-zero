@@ -4,9 +4,7 @@
       {
         "deployment": {
           "distribution": {
-            "features": [
-              "turtle-compound-shapes"
-            ],
+            "features": ["turtle-compound-shapes"],
             "files": [
               {
                 "bytes": 16725,
@@ -312,10 +310,7 @@
                   ],
                   "audio": {
                     "assetsTotalBytes": 33554432,
-                    "channels": [
-                      1,
-                      2
-                    ],
+                    "channels": [1, 2],
                     "container": "RIFF/WAVE",
                     "encoding": "PCM16",
                     "policy": {
@@ -563,27 +558,16 @@
               "extensions": [
                 {
                   "id": "python-turtle",
-                  "versions": [
-                    "1.0.0"
-                  ]
+                  "versions": ["1.0.0"]
                 }
               ],
-              "kinds": [
-                "classic",
-                "pro"
-              ],
+              "kinds": ["classic", "pro"],
               "manifestVersion": 1,
-              "modes": [
-                "blocks",
-                "bridge",
-                "code"
-              ],
+              "modes": ["blocks", "bridge", "code"],
               "profileId": "python-browser",
               "programmingLanguage": "python",
               "python": {
-                "features": [
-                  "turtle-compound-shapes"
-                ],
+                "features": ["turtle-compound-shapes"],
                 "packages": [],
                 "providedModules": [
                   {
@@ -620,10 +604,7 @@
                       ],
                       "audio": {
                         "assetsTotalBytes": 33554432,
-                        "channels": [
-                          1,
-                          2
-                        ],
+                        "channels": [1, 2],
                         "container": "RIFF/WAVE",
                         "encoding": "PCM16",
                         "policy": {
@@ -690,16 +671,8 @@
                 "version": "3.14.2"
               },
               "releaseId": "2026-10-22-visual-games-3",
-              "requiredBrowserFeatures": [
-                "wasm",
-                "worker",
-                "jspi",
-                "trusted-types"
-              ],
-              "sourceTargets": [
-                "browser",
-                "desktop"
-              ]
+              "requiredBrowserFeatures": ["wasm", "worker", "jspi", "trusted-types"],
+              "sourceTargets": ["browser", "desktop"]
             },
             "manifestSha256": "bc5710a137facb82e4f1a24df6e370406217f5fc4707c64861adf381d10d3e80",
             "profileId": "python-browser",
@@ -711,10 +684,7 @@
       {
         "deployment": {
           "distribution": {
-            "features": [
-              "turtle-compound-shapes",
-              "project-missions-v1"
-            ],
+            "features": ["turtle-compound-shapes", "project-missions-v1"],
             "files": [
               {
                 "bytes": 1130,
@@ -1160,10 +1130,7 @@
                   ],
                   "audio": {
                     "assetsTotalBytes": 33554432,
-                    "channels": [
-                      1,
-                      2
-                    ],
+                    "channels": [1, 2],
                     "container": "RIFF/WAVE",
                     "encoding": "PCM16",
                     "policy": {
@@ -1515,34 +1482,20 @@
               "extensions": [
                 {
                   "id": "python-turtle",
-                  "versions": [
-                    "1.0.0"
-                  ]
+                  "versions": ["1.0.0"]
                 },
                 {
                   "id": "python-pgzero",
-                  "versions": [
-                    "1.0.0"
-                  ]
+                  "versions": ["1.0.0"]
                 }
               ],
-              "kinds": [
-                "classic",
-                "pro"
-              ],
+              "kinds": ["classic", "pro"],
               "manifestVersion": 1,
-              "modes": [
-                "blocks",
-                "bridge",
-                "code"
-              ],
+              "modes": ["blocks", "bridge", "code"],
               "profileId": "python-browser",
               "programmingLanguage": "python",
               "python": {
-                "features": [
-                  "turtle-compound-shapes",
-                  "project-missions-v1"
-                ],
+                "features": ["turtle-compound-shapes", "project-missions-v1"],
                 "packages": [],
                 "providedModules": [
                   {
@@ -1579,10 +1532,7 @@
                       ],
                       "audio": {
                         "assetsTotalBytes": 33554432,
-                        "channels": [
-                          1,
-                          2
-                        ],
+                        "channels": [1, 2],
                         "container": "RIFF/WAVE",
                         "encoding": "PCM16",
                         "policy": {
@@ -1649,16 +1599,8 @@
                 "version": "3.14.2"
               },
               "releaseId": "2026-10-25-project-objectives-1",
-              "requiredBrowserFeatures": [
-                "wasm",
-                "worker",
-                "jspi",
-                "trusted-types"
-              ],
-              "sourceTargets": [
-                "browser",
-                "desktop"
-              ]
+              "requiredBrowserFeatures": ["wasm", "worker", "jspi", "trusted-types"],
+              "sourceTargets": ["browser", "desktop"]
             },
             "manifestSha256": "9e5441dc67a8d0a435c2ea1e9dfaf66eb7d9b8fa5a0d78c64c2e97da101d3e1e",
             "profileId": "python-browser",
@@ -1670,10 +1612,7 @@
       {
         "deployment": {
           "distribution": {
-            "features": [
-              "turtle-compound-shapes",
-              "project-missions-v1"
-            ],
+            "features": ["turtle-compound-shapes", "project-missions-v1"],
             "files": [
               {
                 "bytes": 1130,
@@ -2344,10 +2283,7 @@
                   ],
                   "audio": {
                     "assetsTotalBytes": 33554432,
-                    "channels": [
-                      1,
-                      2
-                    ],
+                    "channels": [1, 2],
                     "container": "RIFF/WAVE",
                     "encoding": "PCM16",
                     "policy": {
@@ -2871,46 +2807,28 @@
               "extensions": [
                 {
                   "id": "python-turtle",
-                  "versions": [
-                    "1.0.0"
-                  ]
+                  "versions": ["1.0.0"]
                 },
                 {
                   "id": "python-pgzero",
-                  "versions": [
-                    "1.0.0"
-                  ]
+                  "versions": ["1.0.0"]
                 },
                 {
                   "id": "python-raylib-2d",
-                  "versions": [
-                    "1.0.0"
-                  ]
+                  "versions": ["1.0.0"]
                 },
                 {
                   "id": "python-raylib-3d",
-                  "versions": [
-                    "1.0.0"
-                  ]
+                  "versions": ["1.0.0"]
                 }
               ],
-              "kinds": [
-                "classic",
-                "pro"
-              ],
+              "kinds": ["classic", "pro"],
               "manifestVersion": 1,
-              "modes": [
-                "blocks",
-                "bridge",
-                "code"
-              ],
+              "modes": ["blocks", "bridge", "code"],
               "profileId": "python-browser",
               "programmingLanguage": "python",
               "python": {
-                "features": [
-                  "turtle-compound-shapes",
-                  "project-missions-v1"
-                ],
+                "features": ["turtle-compound-shapes", "project-missions-v1"],
                 "packages": [],
                 "providedModules": [
                   {
@@ -2947,10 +2865,7 @@
                       ],
                       "audio": {
                         "assetsTotalBytes": 33554432,
-                        "channels": [
-                          1,
-                          2
-                        ],
+                        "channels": [1, 2],
                         "container": "RIFF/WAVE",
                         "encoding": "PCM16",
                         "policy": {
@@ -3017,16 +2932,8 @@
                 "version": "3.14.2"
               },
               "releaseId": "2026-10-25-raylib-1",
-              "requiredBrowserFeatures": [
-                "wasm",
-                "worker",
-                "jspi",
-                "trusted-types"
-              ],
-              "sourceTargets": [
-                "browser",
-                "desktop"
-              ]
+              "requiredBrowserFeatures": ["wasm", "worker", "jspi", "trusted-types"],
+              "sourceTargets": ["browser", "desktop"]
             },
             "manifestSha256": "ebf22fb7962d057fd29757c4b7d5e4c5fc69d9b3c11b92c0cb116c7386fba078",
             "profileId": "python-browser",
@@ -3038,10 +2945,7 @@
       {
         "deployment": {
           "distribution": {
-            "features": [
-              "turtle-compound-shapes",
-              "project-missions-v1"
-            ],
+            "features": ["turtle-compound-shapes", "project-missions-v1"],
             "files": [
               {
                 "bytes": 4380,
@@ -3787,10 +3691,7 @@
                   ],
                   "audio": {
                     "assetsTotalBytes": 33554432,
-                    "channels": [
-                      1,
-                      2
-                    ],
+                    "channels": [1, 2],
                     "container": "RIFF/WAVE",
                     "encoding": "PCM16",
                     "policy": {
@@ -4374,52 +4275,32 @@
               "extensions": [
                 {
                   "id": "python-turtle",
-                  "versions": [
-                    "1.0.0"
-                  ]
+                  "versions": ["1.0.0"]
                 },
                 {
                   "id": "python-pgzero",
-                  "versions": [
-                    "1.0.0"
-                  ]
+                  "versions": ["1.0.0"]
                 },
                 {
                   "id": "python-pygame",
-                  "versions": [
-                    "1.0.0"
-                  ]
+                  "versions": ["1.0.0"]
                 },
                 {
                   "id": "python-raylib-2d",
-                  "versions": [
-                    "1.0.0"
-                  ]
+                  "versions": ["1.0.0"]
                 },
                 {
                   "id": "python-raylib-3d",
-                  "versions": [
-                    "1.0.0"
-                  ]
+                  "versions": ["1.0.0"]
                 }
               ],
-              "kinds": [
-                "classic",
-                "pro"
-              ],
+              "kinds": ["classic", "pro"],
               "manifestVersion": 1,
-              "modes": [
-                "blocks",
-                "bridge",
-                "code"
-              ],
+              "modes": ["blocks", "bridge", "code"],
               "profileId": "python-browser",
               "programmingLanguage": "python",
               "python": {
-                "features": [
-                  "turtle-compound-shapes",
-                  "project-missions-v1"
-                ],
+                "features": ["turtle-compound-shapes", "project-missions-v1"],
                 "packages": [],
                 "providedModules": [
                   {
@@ -4456,10 +4337,7 @@
                       ],
                       "audio": {
                         "assetsTotalBytes": 33554432,
-                        "channels": [
-                          1,
-                          2
-                        ],
+                        "channels": [1, 2],
                         "container": "RIFF/WAVE",
                         "encoding": "PCM16",
                         "policy": {
@@ -4526,16 +4404,8 @@
                 "version": "3.14.2"
               },
               "releaseId": "2026-10-25-integrated-games-2",
-              "requiredBrowserFeatures": [
-                "wasm",
-                "worker",
-                "jspi",
-                "trusted-types"
-              ],
-              "sourceTargets": [
-                "browser",
-                "desktop"
-              ]
+              "requiredBrowserFeatures": ["wasm", "worker", "jspi", "trusted-types"],
+              "sourceTargets": ["browser", "desktop"]
             },
             "manifestSha256": "0d27adb3af80195770b95545f3d1a40c4153941d4cf5cfc56f513b95e07371e1",
             "profileId": "python-browser",
@@ -5305,10 +5175,7 @@
                   ],
                   "audio": {
                     "assetsTotalBytes": 33554432,
-                    "channels": [
-                      1,
-                      2
-                    ],
+                    "channels": [1, 2],
                     "container": "RIFF/WAVE",
                     "encoding": "PCM16",
                     "policy": {
@@ -5896,45 +5763,28 @@
               "extensions": [
                 {
                   "id": "python-turtle",
-                  "versions": [
-                    "1.0.0"
-                  ]
+                  "versions": ["1.0.0"]
                 },
                 {
                   "id": "python-pgzero",
-                  "versions": [
-                    "1.0.0"
-                  ]
+                  "versions": ["1.0.0"]
                 },
                 {
                   "id": "python-pygame",
-                  "versions": [
-                    "1.0.0"
-                  ]
+                  "versions": ["1.0.0"]
                 },
                 {
                   "id": "python-raylib-2d",
-                  "versions": [
-                    "1.0.0"
-                  ]
+                  "versions": ["1.0.0"]
                 },
                 {
                   "id": "python-raylib-3d",
-                  "versions": [
-                    "1.0.0"
-                  ]
+                  "versions": ["1.0.0"]
                 }
               ],
-              "kinds": [
-                "classic",
-                "pro"
-              ],
+              "kinds": ["classic", "pro"],
               "manifestVersion": 1,
-              "modes": [
-                "blocks",
-                "bridge",
-                "code"
-              ],
+              "modes": ["blocks", "bridge", "code"],
               "profileId": "python-browser",
               "programmingLanguage": "python",
               "python": {
@@ -5982,10 +5832,7 @@
                       ],
                       "audio": {
                         "assetsTotalBytes": 33554432,
-                        "channels": [
-                          1,
-                          2
-                        ],
+                        "channels": [1, 2],
                         "container": "RIFF/WAVE",
                         "encoding": "PCM16",
                         "policy": {
@@ -6052,16 +5899,8 @@
                 "version": "3.14.2"
               },
               "releaseId": "2026-11-20-pinta-cenarios-6",
-              "requiredBrowserFeatures": [
-                "wasm",
-                "worker",
-                "jspi",
-                "trusted-types"
-              ],
-              "sourceTargets": [
-                "browser",
-                "desktop"
-              ]
+              "requiredBrowserFeatures": ["wasm", "worker", "jspi", "trusted-types"],
+              "sourceTargets": ["browser", "desktop"]
             },
             "manifestSha256": "cf021c32b386662fac7477b06e917bb88c0ff33cbb7c88bb1f6058f8b670e4a0",
             "profileId": "python-browser",
@@ -6832,10 +6671,7 @@
                   ],
                   "audio": {
                     "assetsTotalBytes": 33554432,
-                    "channels": [
-                      1,
-                      2
-                    ],
+                    "channels": [1, 2],
                     "container": "RIFF/WAVE",
                     "encoding": "PCM16",
                     "policy": {
@@ -7423,45 +7259,28 @@
               "extensions": [
                 {
                   "id": "python-turtle",
-                  "versions": [
-                    "1.0.0"
-                  ]
+                  "versions": ["1.0.0"]
                 },
                 {
                   "id": "python-pgzero",
-                  "versions": [
-                    "1.0.0"
-                  ]
+                  "versions": ["1.0.0"]
                 },
                 {
                   "id": "python-pygame",
-                  "versions": [
-                    "1.0.0"
-                  ]
+                  "versions": ["1.0.0"]
                 },
                 {
                   "id": "python-raylib-2d",
-                  "versions": [
-                    "1.0.0"
-                  ]
+                  "versions": ["1.0.0"]
                 },
                 {
                   "id": "python-raylib-3d",
-                  "versions": [
-                    "1.0.0"
-                  ]
+                  "versions": ["1.0.0"]
                 }
               ],
-              "kinds": [
-                "classic",
-                "pro"
-              ],
+              "kinds": ["classic", "pro"],
               "manifestVersion": 1,
-              "modes": [
-                "blocks",
-                "bridge",
-                "code"
-              ],
+              "modes": ["blocks", "bridge", "code"],
               "profileId": "python-browser",
               "programmingLanguage": "python",
               "python": {
@@ -7510,10 +7329,7 @@
                       ],
                       "audio": {
                         "assetsTotalBytes": 33554432,
-                        "channels": [
-                          1,
-                          2
-                        ],
+                        "channels": [1, 2],
                         "container": "RIFF/WAVE",
                         "encoding": "PCM16",
                         "policy": {
@@ -7580,16 +7396,8 @@
                 "version": "3.14.2"
               },
               "releaseId": "2026-11-22-areas-1",
-              "requiredBrowserFeatures": [
-                "wasm",
-                "worker",
-                "jspi",
-                "trusted-types"
-              ],
-              "sourceTargets": [
-                "browser",
-                "desktop"
-              ]
+              "requiredBrowserFeatures": ["wasm", "worker", "jspi", "trusted-types"],
+              "sourceTargets": ["browser", "desktop"]
             },
             "manifestSha256": "c74c1500a32ee8fa58999937bceb685daf6c54f556a331ff95b9fc0ef9b2ec47",
             "profileId": "python-browser",
@@ -8377,10 +8185,7 @@
                   ],
                   "audio": {
                     "assetsTotalBytes": 33554432,
-                    "channels": [
-                      1,
-                      2
-                    ],
+                    "channels": [1, 2],
                     "container": "RIFF/WAVE",
                     "encoding": "PCM16",
                     "policy": {
@@ -8980,45 +8785,28 @@
               "extensions": [
                 {
                   "id": "python-turtle",
-                  "versions": [
-                    "1.0.0"
-                  ]
+                  "versions": ["1.0.0"]
                 },
                 {
                   "id": "python-pgzero",
-                  "versions": [
-                    "1.0.0"
-                  ]
+                  "versions": ["1.0.0"]
                 },
                 {
                   "id": "python-pygame",
-                  "versions": [
-                    "1.0.0"
-                  ]
+                  "versions": ["1.0.0"]
                 },
                 {
                   "id": "python-raylib-2d",
-                  "versions": [
-                    "1.0.0"
-                  ]
+                  "versions": ["1.0.0"]
                 },
                 {
                   "id": "python-raylib-3d",
-                  "versions": [
-                    "1.0.0"
-                  ]
+                  "versions": ["1.0.0"]
                 }
               ],
-              "kinds": [
-                "classic",
-                "pro"
-              ],
+              "kinds": ["classic", "pro"],
               "manifestVersion": 1,
-              "modes": [
-                "blocks",
-                "bridge",
-                "code"
-              ],
+              "modes": ["blocks", "bridge", "code"],
               "profileId": "python-browser",
               "programmingLanguage": "python",
               "python": {
@@ -9069,10 +8857,7 @@
                       ],
                       "audio": {
                         "assetsTotalBytes": 33554432,
-                        "channels": [
-                          1,
-                          2
-                        ],
+                        "channels": [1, 2],
                         "container": "RIFF/WAVE",
                         "encoding": "PCM16",
                         "policy": {
@@ -9139,16 +8924,8 @@
                 "version": "3.14.2"
               },
               "releaseId": "2026-11-23-pinta-regioes-1",
-              "requiredBrowserFeatures": [
-                "wasm",
-                "worker",
-                "jspi",
-                "trusted-types"
-              ],
-              "sourceTargets": [
-                "browser",
-                "desktop"
-              ]
+              "requiredBrowserFeatures": ["wasm", "worker", "jspi", "trusted-types"],
+              "sourceTargets": ["browser", "desktop"]
             },
             "manifestSha256": "efc1ad5e9a62442321853e023db793b7bc59329ddbe5a92c89f4330fb6636b1e",
             "profileId": "python-browser",
@@ -9936,10 +9713,7 @@
                   ],
                   "audio": {
                     "assetsTotalBytes": 33554432,
-                    "channels": [
-                      1,
-                      2
-                    ],
+                    "channels": [1, 2],
                     "container": "RIFF/WAVE",
                     "encoding": "PCM16",
                     "policy": {
@@ -10539,45 +10313,28 @@
               "extensions": [
                 {
                   "id": "python-turtle",
-                  "versions": [
-                    "1.0.0"
-                  ]
+                  "versions": ["1.0.0"]
                 },
                 {
                   "id": "python-pgzero",
-                  "versions": [
-                    "1.0.0"
-                  ]
+                  "versions": ["1.0.0"]
                 },
                 {
                   "id": "python-pygame",
-                  "versions": [
-                    "1.0.0"
-                  ]
+                  "versions": ["1.0.0"]
                 },
                 {
                   "id": "python-raylib-2d",
-                  "versions": [
-                    "1.0.0"
-                  ]
+                  "versions": ["1.0.0"]
                 },
                 {
                   "id": "python-raylib-3d",
-                  "versions": [
-                    "1.0.0"
-                  ]
+                  "versions": ["1.0.0"]
                 }
               ],
-              "kinds": [
-                "classic",
-                "pro"
-              ],
+              "kinds": ["classic", "pro"],
               "manifestVersion": 1,
-              "modes": [
-                "blocks",
-                "bridge",
-                "code"
-              ],
+              "modes": ["blocks", "bridge", "code"],
               "profileId": "python-browser",
               "programmingLanguage": "python",
               "python": {
@@ -10628,10 +10385,7 @@
                       ],
                       "audio": {
                         "assetsTotalBytes": 33554432,
-                        "channels": [
-                          1,
-                          2
-                        ],
+                        "channels": [1, 2],
                         "container": "RIFF/WAVE",
                         "encoding": "PCM16",
                         "policy": {
@@ -10698,16 +10452,8 @@
                 "version": "3.14.2"
               },
               "releaseId": "2026-11-28-cenarios-1",
-              "requiredBrowserFeatures": [
-                "wasm",
-                "worker",
-                "jspi",
-                "trusted-types"
-              ],
-              "sourceTargets": [
-                "browser",
-                "desktop"
-              ]
+              "requiredBrowserFeatures": ["wasm", "worker", "jspi", "trusted-types"],
+              "sourceTargets": ["browser", "desktop"]
             },
             "manifestSha256": "cd2b449386dfcc7975b29faac0a378f8ce8c4daf222ce02e6de334e721a4a07e",
             "profileId": "python-browser",
@@ -10729,19 +10475,10 @@
       "profiles": [
         {
           "id": "python-browser",
-          "kinds": [
-            "classic",
-            "pro"
-          ],
-          "languages": [
-            "python"
-          ],
+          "kinds": ["classic", "pro"],
+          "languages": ["python"],
           "levels": [],
-          "modes": [
-            "blocks",
-            "bridge",
-            "code"
-          ],
+          "modes": ["blocks", "bridge", "code"],
           "releases": [
             {
               "id": "2026-10-22-visual-games-3",
@@ -10951,27 +10688,16 @@
             "extensions": [
               {
                 "id": "python-turtle",
-                "versions": [
-                  "1.0.0"
-                ]
+                "versions": ["1.0.0"]
               }
             ],
-            "kinds": [
-              "classic",
-              "pro"
-            ],
+            "kinds": ["classic", "pro"],
             "manifestVersion": 1,
-            "modes": [
-              "blocks",
-              "bridge",
-              "code"
-            ],
+            "modes": ["blocks", "bridge", "code"],
             "profileId": "python-browser",
             "programmingLanguage": "python",
             "python": {
-              "features": [
-                "turtle-compound-shapes"
-              ],
+              "features": ["turtle-compound-shapes"],
               "packages": [],
               "providedModules": [
                 {
@@ -11008,10 +10734,7 @@
                     ],
                     "audio": {
                       "assetsTotalBytes": 33554432,
-                      "channels": [
-                        1,
-                        2
-                      ],
+                      "channels": [1, 2],
                       "container": "RIFF/WAVE",
                       "encoding": "PCM16",
                       "policy": {
@@ -11078,16 +10801,8 @@
               "version": "3.14.2"
             },
             "releaseId": "2026-10-22-visual-games-3",
-            "requiredBrowserFeatures": [
-              "wasm",
-              "worker",
-              "jspi",
-              "trusted-types"
-            ],
-            "sourceTargets": [
-              "browser",
-              "desktop"
-            ]
+            "requiredBrowserFeatures": ["wasm", "worker", "jspi", "trusted-types"],
+            "sourceTargets": ["browser", "desktop"]
           },
           "manifestSha256": "bc5710a137facb82e4f1a24df6e370406217f5fc4707c64861adf381d10d3e80",
           "profileId": "python-browser",
@@ -11609,52 +11324,32 @@
             "extensions": [
               {
                 "id": "python-turtle",
-                "versions": [
-                  "1.0.0"
-                ]
+                "versions": ["1.0.0"]
               },
               {
                 "id": "python-pgzero",
-                "versions": [
-                  "1.0.0"
-                ]
+                "versions": ["1.0.0"]
               },
               {
                 "id": "python-pygame",
-                "versions": [
-                  "1.0.0"
-                ]
+                "versions": ["1.0.0"]
               },
               {
                 "id": "python-raylib-2d",
-                "versions": [
-                  "1.0.0"
-                ]
+                "versions": ["1.0.0"]
               },
               {
                 "id": "python-raylib-3d",
-                "versions": [
-                  "1.0.0"
-                ]
+                "versions": ["1.0.0"]
               }
             ],
-            "kinds": [
-              "classic",
-              "pro"
-            ],
+            "kinds": ["classic", "pro"],
             "manifestVersion": 1,
-            "modes": [
-              "blocks",
-              "bridge",
-              "code"
-            ],
+            "modes": ["blocks", "bridge", "code"],
             "profileId": "python-browser",
             "programmingLanguage": "python",
             "python": {
-              "features": [
-                "turtle-compound-shapes",
-                "project-missions-v1"
-              ],
+              "features": ["turtle-compound-shapes", "project-missions-v1"],
               "packages": [],
               "providedModules": [
                 {
@@ -11691,10 +11386,7 @@
                     ],
                     "audio": {
                       "assetsTotalBytes": 33554432,
-                      "channels": [
-                        1,
-                        2
-                      ],
+                      "channels": [1, 2],
                       "container": "RIFF/WAVE",
                       "encoding": "PCM16",
                       "policy": {
@@ -11761,16 +11453,8 @@
               "version": "3.14.2"
             },
             "releaseId": "2026-10-25-integrated-games-2",
-            "requiredBrowserFeatures": [
-              "wasm",
-              "worker",
-              "jspi",
-              "trusted-types"
-            ],
-            "sourceTargets": [
-              "browser",
-              "desktop"
-            ]
+            "requiredBrowserFeatures": ["wasm", "worker", "jspi", "trusted-types"],
+            "sourceTargets": ["browser", "desktop"]
           },
           "manifestSha256": "0d27adb3af80195770b95545f3d1a40c4153941d4cf5cfc56f513b95e07371e1",
           "profileId": "python-browser",
@@ -12296,45 +11980,28 @@
             "extensions": [
               {
                 "id": "python-turtle",
-                "versions": [
-                  "1.0.0"
-                ]
+                "versions": ["1.0.0"]
               },
               {
                 "id": "python-pgzero",
-                "versions": [
-                  "1.0.0"
-                ]
+                "versions": ["1.0.0"]
               },
               {
                 "id": "python-pygame",
-                "versions": [
-                  "1.0.0"
-                ]
+                "versions": ["1.0.0"]
               },
               {
                 "id": "python-raylib-2d",
-                "versions": [
-                  "1.0.0"
-                ]
+                "versions": ["1.0.0"]
               },
               {
                 "id": "python-raylib-3d",
-                "versions": [
-                  "1.0.0"
-                ]
+                "versions": ["1.0.0"]
               }
             ],
-            "kinds": [
-              "classic",
-              "pro"
-            ],
+            "kinds": ["classic", "pro"],
             "manifestVersion": 1,
-            "modes": [
-              "blocks",
-              "bridge",
-              "code"
-            ],
+            "modes": ["blocks", "bridge", "code"],
             "profileId": "python-browser",
             "programmingLanguage": "python",
             "python": {
@@ -12382,10 +12049,7 @@
                     ],
                     "audio": {
                       "assetsTotalBytes": 33554432,
-                      "channels": [
-                        1,
-                        2
-                      ],
+                      "channels": [1, 2],
                       "container": "RIFF/WAVE",
                       "encoding": "PCM16",
                       "policy": {
@@ -12452,16 +12116,8 @@
               "version": "3.14.2"
             },
             "releaseId": "2026-11-20-pinta-cenarios-6",
-            "requiredBrowserFeatures": [
-              "wasm",
-              "worker",
-              "jspi",
-              "trusted-types"
-            ],
-            "sourceTargets": [
-              "browser",
-              "desktop"
-            ]
+            "requiredBrowserFeatures": ["wasm", "worker", "jspi", "trusted-types"],
+            "sourceTargets": ["browser", "desktop"]
           },
           "manifestSha256": "cf021c32b386662fac7477b06e917bb88c0ff33cbb7c88bb1f6058f8b670e4a0",
           "profileId": "python-browser",
@@ -12987,45 +12643,28 @@
             "extensions": [
               {
                 "id": "python-turtle",
-                "versions": [
-                  "1.0.0"
-                ]
+                "versions": ["1.0.0"]
               },
               {
                 "id": "python-pgzero",
-                "versions": [
-                  "1.0.0"
-                ]
+                "versions": ["1.0.0"]
               },
               {
                 "id": "python-pygame",
-                "versions": [
-                  "1.0.0"
-                ]
+                "versions": ["1.0.0"]
               },
               {
                 "id": "python-raylib-2d",
-                "versions": [
-                  "1.0.0"
-                ]
+                "versions": ["1.0.0"]
               },
               {
                 "id": "python-raylib-3d",
-                "versions": [
-                  "1.0.0"
-                ]
+                "versions": ["1.0.0"]
               }
             ],
-            "kinds": [
-              "classic",
-              "pro"
-            ],
+            "kinds": ["classic", "pro"],
             "manifestVersion": 1,
-            "modes": [
-              "blocks",
-              "bridge",
-              "code"
-            ],
+            "modes": ["blocks", "bridge", "code"],
             "profileId": "python-browser",
             "programmingLanguage": "python",
             "python": {
@@ -13074,10 +12713,7 @@
                     ],
                     "audio": {
                       "assetsTotalBytes": 33554432,
-                      "channels": [
-                        1,
-                        2
-                      ],
+                      "channels": [1, 2],
                       "container": "RIFF/WAVE",
                       "encoding": "PCM16",
                       "policy": {
@@ -13144,16 +12780,8 @@
               "version": "3.14.2"
             },
             "releaseId": "2026-11-22-areas-1",
-            "requiredBrowserFeatures": [
-              "wasm",
-              "worker",
-              "jspi",
-              "trusted-types"
-            ],
-            "sourceTargets": [
-              "browser",
-              "desktop"
-            ]
+            "requiredBrowserFeatures": ["wasm", "worker", "jspi", "trusted-types"],
+            "sourceTargets": ["browser", "desktop"]
           },
           "manifestSha256": "c74c1500a32ee8fa58999937bceb685daf6c54f556a331ff95b9fc0ef9b2ec47",
           "profileId": "python-browser",
@@ -13691,45 +13319,28 @@
             "extensions": [
               {
                 "id": "python-turtle",
-                "versions": [
-                  "1.0.0"
-                ]
+                "versions": ["1.0.0"]
               },
               {
                 "id": "python-pgzero",
-                "versions": [
-                  "1.0.0"
-                ]
+                "versions": ["1.0.0"]
               },
               {
                 "id": "python-pygame",
-                "versions": [
-                  "1.0.0"
-                ]
+                "versions": ["1.0.0"]
               },
               {
                 "id": "python-raylib-2d",
-                "versions": [
-                  "1.0.0"
-                ]
+                "versions": ["1.0.0"]
               },
               {
                 "id": "python-raylib-3d",
-                "versions": [
-                  "1.0.0"
-                ]
+                "versions": ["1.0.0"]
               }
             ],
-            "kinds": [
-              "classic",
-              "pro"
-            ],
+            "kinds": ["classic", "pro"],
             "manifestVersion": 1,
-            "modes": [
-              "blocks",
-              "bridge",
-              "code"
-            ],
+            "modes": ["blocks", "bridge", "code"],
             "profileId": "python-browser",
             "programmingLanguage": "python",
             "python": {
@@ -13780,10 +13391,7 @@
                     ],
                     "audio": {
                       "assetsTotalBytes": 33554432,
-                      "channels": [
-                        1,
-                        2
-                      ],
+                      "channels": [1, 2],
                       "container": "RIFF/WAVE",
                       "encoding": "PCM16",
                       "policy": {
@@ -13850,16 +13458,8 @@
               "version": "3.14.2"
             },
             "releaseId": "2026-11-23-pinta-regioes-1",
-            "requiredBrowserFeatures": [
-              "wasm",
-              "worker",
-              "jspi",
-              "trusted-types"
-            ],
-            "sourceTargets": [
-              "browser",
-              "desktop"
-            ]
+            "requiredBrowserFeatures": ["wasm", "worker", "jspi", "trusted-types"],
+            "sourceTargets": ["browser", "desktop"]
           },
           "manifestSha256": "efc1ad5e9a62442321853e023db793b7bc59329ddbe5a92c89f4330fb6636b1e",
           "profileId": "python-browser",
@@ -14397,45 +13997,28 @@
             "extensions": [
               {
                 "id": "python-turtle",
-                "versions": [
-                  "1.0.0"
-                ]
+                "versions": ["1.0.0"]
               },
               {
                 "id": "python-pgzero",
-                "versions": [
-                  "1.0.0"
-                ]
+                "versions": ["1.0.0"]
               },
               {
                 "id": "python-pygame",
-                "versions": [
-                  "1.0.0"
-                ]
+                "versions": ["1.0.0"]
               },
               {
                 "id": "python-raylib-2d",
-                "versions": [
-                  "1.0.0"
-                ]
+                "versions": ["1.0.0"]
               },
               {
                 "id": "python-raylib-3d",
-                "versions": [
-                  "1.0.0"
-                ]
+                "versions": ["1.0.0"]
               }
             ],
-            "kinds": [
-              "classic",
-              "pro"
-            ],
+            "kinds": ["classic", "pro"],
             "manifestVersion": 1,
-            "modes": [
-              "blocks",
-              "bridge",
-              "code"
-            ],
+            "modes": ["blocks", "bridge", "code"],
             "profileId": "python-browser",
             "programmingLanguage": "python",
             "python": {
@@ -14486,10 +14069,7 @@
                     ],
                     "audio": {
                       "assetsTotalBytes": 33554432,
-                      "channels": [
-                        1,
-                        2
-                      ],
+                      "channels": [1, 2],
                       "container": "RIFF/WAVE",
                       "encoding": "PCM16",
                       "policy": {
@@ -14556,16 +14136,8 @@
               "version": "3.14.2"
             },
             "releaseId": "2026-11-28-cenarios-1",
-            "requiredBrowserFeatures": [
-              "wasm",
-              "worker",
-              "jspi",
-              "trusted-types"
-            ],
-            "sourceTargets": [
-              "browser",
-              "desktop"
-            ]
+            "requiredBrowserFeatures": ["wasm", "worker", "jspi", "trusted-types"],
+            "sourceTargets": ["browser", "desktop"]
           },
           "manifestSha256": "cd2b449386dfcc7975b29faac0a378f8ce8c4daf222ce02e6de334e721a4a07e",
           "profileId": "python-browser",
@@ -14853,9 +14425,7 @@
           "Tratamento de erros",
           "Variáveis"
         ],
-        "proTemplateIds": [
-          "python-blank"
-        ],
+        "proTemplateIds": ["python-blank"],
         "runtime": {
           "manifestSha256": "bc5710a137facb82e4f1a24df6e370406217f5fc4707c64861adf381d10d3e80",
           "profileId": "python-browser",
@@ -15619,9 +15189,7 @@
           "Vetores 3D",
           "Vetores e retângulos"
         ],
-        "proTemplateIds": [
-          "python-blank"
-        ],
+        "proTemplateIds": ["python-blank"],
         "runtime": {
           "manifestSha256": "0d27adb3af80195770b95545f3d1a40c4153941d4cf5cfc56f513b95e07371e1",
           "profileId": "python-browser",
@@ -16387,9 +15955,7 @@
           "Vetores 3D",
           "Vetores e retângulos"
         ],
-        "proTemplateIds": [
-          "python-blank"
-        ],
+        "proTemplateIds": ["python-blank"],
         "runtime": {
           "manifestSha256": "cf021c32b386662fac7477b06e917bb88c0ff33cbb7c88bb1f6058f8b670e4a0",
           "profileId": "python-browser",
@@ -17161,9 +16727,7 @@
           "Vetores 3D",
           "Vetores e retângulos"
         ],
-        "proTemplateIds": [
-          "python-blank"
-        ],
+        "proTemplateIds": ["python-blank"],
         "runtime": {
           "manifestSha256": "c74c1500a32ee8fa58999937bceb685daf6c54f556a331ff95b9fc0ef9b2ec47",
           "profileId": "python-browser",
@@ -17963,9 +17527,7 @@
           "Vetores 3D",
           "Vetores e retângulos"
         ],
-        "proTemplateIds": [
-          "python-blank"
-        ],
+        "proTemplateIds": ["python-blank"],
         "runtime": {
           "manifestSha256": "efc1ad5e9a62442321853e023db793b7bc59329ddbe5a92c89f4330fb6636b1e",
           "profileId": "python-browser",
@@ -18765,9 +18327,7 @@
           "Vetores 3D",
           "Vetores e retângulos"
         ],
-        "proTemplateIds": [
-          "python-blank"
-        ],
+        "proTemplateIds": ["python-blank"],
         "runtime": {
           "manifestSha256": "cd2b449386dfcc7975b29faac0a378f8ce8c4daf222ce02e6de334e721a4a07e",
           "profileId": "python-browser",
@@ -18830,14 +18390,8 @@
   ],
   "previewOrigin": "https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev",
   "frameOrigins": {
-    "community": [
-      "https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev"
-    ],
-    "community-kids": [
-      "https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev"
-    ],
-    "admin": [
-      "https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev"
-    ]
+    "community": ["https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev"],
+    "community-kids": ["https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev"],
+    "admin": ["https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev"]
   }
 }
