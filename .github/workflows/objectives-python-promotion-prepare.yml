@@ -1,0 +1,63 @@
+name: Objetivos — preparar distribuição Python qualificada
+on:
+  workflow_call:
+    inputs:
+      qualification_run:
+        type: string
+        required: true
+      qualification_sha:
+        type: string
+        required: true
+  workflow_dispatch:
+    inputs:
+      qualification_run:
+        required: true
+      qualification_sha:
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      QUALIFICATION_RUN: ${{ inputs.qualification_run }}
+      QUALIFICATION_SHA: ${{ inputs.qualification_sha }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Exigir qualificação nativa integral e origem incluída
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict'
+          import {execFileSync} from 'node:child_process'
+          const {QUALIFICATION_RUN:run,QUALIFICATION_SHA:sha,GITHUB_REPOSITORY:repo,GH_TOKEN:token}=process.env
+          assert(/^[0-9]+$/.test(run)&&/^[a-f0-9]{40}$/.test(sha))
+          const response=await fetch(`https://api.github.com/repos/${repo}/actions/runs/${run}`,{headers:{Authorization:`Bearer ${token}`},signal:AbortSignal.timeout(30000)})
+          assert(response.ok)
+          const proof=await response.json()
+          assert(proof.status==='completed'&&proof.conclusion==='success'&&proof.head_sha===sha&&proof.path==='.github/workflows/studio-runtime-image.yml')
+          execFileSync('git',['merge-base','--is-ancestor',sha,'HEAD'])
+          JS
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.qualification_run }}
+          name: studio-runtime-image-${{ inputs.qualification_sha }}
+          path: qualified/public
+      - name: Preparar os dois ambientes sem publicar nem ativar configurações
+        run: bun --no-env-file scripts/release/prepare-objectives-python-runtime.ts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: objectives-python-promotion-${{ github.run_id }}
+          path: output/python-runtime-promotion
+          if-no-files-found: error
+          retention-days: 14
