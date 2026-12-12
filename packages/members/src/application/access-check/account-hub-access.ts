@@ -9,6 +9,18 @@ import { profileCourseCoverage } from '../learning/profile-course-coverage'
 import type { HubAccessReadSession } from './hub-access-read.port'
 import { projectHubCommunities } from './hub-community-projection'
 
+export const EMPTY_ACCOUNT_HUB_ACCESS: HubAccessFacts = Object.freeze({
+  granted: Object.freeze([]),
+  communities: Object.freeze([]),
+  profileSpaces: Object.freeze([]),
+  hasMaster: false,
+  hasMasterKids: false,
+  fullPlan: false,
+  familyTier: null,
+  clube: null,
+  liveMural: 'unavailable',
+})
+
 /** Financial membership grants no ownership. The caller first resolves P/A/D in Auth. */
 export async function readAccountHubAccess(
   context: Exclude<CurrentLearningActorContext, { kind: 'learner_profile' }>,
@@ -81,15 +93,9 @@ export async function readAccountHubAccess(
   if (current() >= validUntil) throw new LearningIdentityUnavailableError()
   return {
     access: {
+      ...EMPTY_ACCOUNT_HUB_ACCESS,
       granted: [...granted].sort(),
-      communities: [],
       profileSpaces: communities.profileSpaces,
-      hasMaster: false,
-      hasMasterKids: false,
-      fullPlan: false,
-      familyTier: null,
-      clube: null,
-      liveMural: 'unavailable',
     },
     validUntil,
   }

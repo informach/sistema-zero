@@ -79,9 +79,11 @@ function fixture(kind: 'owned_learner_profile' | 'adult_account' = 'owned_learne
     ],
   })
   const profileReads: string[] = []
+  const familyRequests: boolean[] = []
   let legacyReads = 0,
     controlReads = 0,
-    familyReads = 0
+    familyReads = 0,
+    transactionReads = 0
   const session: HubAccessReadSession = {
     access: {
       executeQualified: async () => {
@@ -125,12 +127,13 @@ function fixture(kind: 'owned_learner_profile' | 'adult_account' = 'owned_learne
     actors: {
       resolve: async (actor, _signal, requirements) => {
         expect(actor).toEqual(context.actor)
-        expect(requirements?.includeFamilyMembership).toBe(true)
+        familyRequests.push(requirements?.includeFamilyMembership === true)
         return context
       },
     },
     reader: {
       read: async (window, work) => {
+        transactionReads++
         expect(window.validUntil).toBe(context.validUntil)
         window.assertCurrent()
         return work(session)
@@ -145,6 +148,8 @@ function fixture(kind: 'owned_learner_profile' | 'adult_account' = 'owned_learne
     spaceId,
     otherSpace,
     profileReads,
+    familyRequests,
+    transactions: () => transactionReads,
     counts: () => ({ legacyReads, controlReads, familyReads }),
     revoke: () => {
       family = { ...family, source: { ...family.source, state: 'revoked' } }
@@ -266,6 +271,7 @@ test('titular conserva P/A/D distintos e a família concede somente o espaço pr
       result.identity.creatorAccountSnapshotId !== result.authorizerAccountId,
   ).toBe(true)
   expect(result.profileAgeVersion).toBe(1)
+  expect(f.familyRequests).toEqual([true])
   expect(result.currentRole).toBe('admin')
   expect(
     result.access.profileSpaces?.find((target) => target.spaceId === f.spaceId)?.publishRefs,
@@ -371,4 +377,16 @@ test('a licença encurta a janela original e uma fonte financeira indisponível 
   unavailable.session.positive.family = undefined
   await expect(unavailable.service.execute(unavailable.request)).rejects.toThrow()
   expect(unavailable.counts()).toEqual({ legacyReads: 0, controlReads: 0, familyReads: 0 })
+})
+
+test('uma consulta pública sem referências comerciais não lê licenças, controles ou composição financeira', async () => {
+  const f = fixture()
+  const result = await f.service.execute({ ...f.request, communityRefs: [], communityTargets: [] })
+  if (result.state !== 'resolved') throw Error('Acesso não resolvido.')
+  expect(result.identity).toEqual(f.context.identity)
+  expect(result.access.profileSpaces).toEqual([])
+  expect(f.counts()).toEqual({ legacyReads: 0, controlReads: 0, familyReads: 0 })
+  expect(f.profileReads).toEqual([])
+  expect(f.familyRequests).toEqual([false])
+  expect(f.transactions()).toBe(0)
 })

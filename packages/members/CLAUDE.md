@@ -9,7 +9,9 @@ coleção de cursos por pedido; não cria matrícula, vaga infantil, Study ou co
 Uma licença de comunidade cobre somente o ID do espaço e a ação concedida; catálogo digital
 não inclui comunidade. Perfil próprio não lê controles dos pais nem matrículas de D.
 Cursos exigem situação acessível; catálogo não abre curso arquivado sem licença direta,
-rascunho, curso institucional ou oficina ao vivo. `hub-community-projection` centraliza a
+rascunho, curso institucional ou oficina ao vivo. Consulta própria sem curso ou referência
+comercial por espaço conserva a autoridade de identidade, mas não pede composição financeira
+nem abre transação SQL de licença. `hub-community-projection` centraliza a
 projeção por espaço dos dois leitores. A borda/seletor próprios continuam em preparação F08.
 
 ## Catálogo de descrições publicado (revisão Família, 12/12/2026)

@@ -10,7 +10,7 @@ import { currentActorFamilyDependency } from '../../domain/access-rights/current
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
 import type { CurrentLearningActorAuthority } from '../../domain/ports/current-learning-actor-authority.port'
 import type { ProfileAgeBandSource } from '../../domain/ports/learner-band-sources.port'
-import { readAccountHubAccess } from './account-hub-access'
+import { EMPTY_ACCOUNT_HUB_ACCESS, readAccountHubAccess } from './account-hub-access'
 import type { HubAccessReadPort } from './hub-access-read.port'
 import { readProfileHubAccess } from './profile-hub-access'
 
@@ -26,10 +26,17 @@ export class HubAccessCheckService {
 
   async execute(input: unknown) {
     const request = HubAccessCheckRequestSchema.parse(input)
+    const needsLicenseProjection =
+      request.courseRefs.length > 0 ||
+      request.communityTargets?.some(
+        (target) => target.readRefs.length > 0 || target.publishRefs.length > 0,
+      ) === true
     const context = await this.deps.actors.resolve(
       request.actor,
       undefined,
-      request.actor.kind === 'learner_profile' ? undefined : { includeFamilyMembership: true },
+      request.actor.kind !== 'learner_profile' && needsLicenseProjection
+        ? { includeFamilyMembership: true }
+        : undefined,
     )
     let deadline = Date.parse(context.validUntil),
       closed = false
@@ -67,7 +74,9 @@ export class HubAccessCheckService {
       }
     }
     let access: HubAccessFacts
-    if (context.kind === 'adult_account' && isTeamRole(context.currentRole)) {
+    if (context.kind === 'owned_learner_profile' && !needsLicenseProjection) {
+      access = EMPTY_ACCOUNT_HUB_ACCESS
+    } else if (context.kind === 'adult_account' && isTeamRole(context.currentRole)) {
       // Effective team access is not a paid family, enrollment, award or Study.
       access = {
         granted: [...request.courseRefs],
