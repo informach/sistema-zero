@@ -1,14 +1,14 @@
 import { canonicalJson } from '@sistemazero/core/creations'
 import { sql } from 'drizzle-orm'
-import { licenseCoverage } from '../../../domain/access-rights/access-decision'
 import type { Course } from '../../../domain/course/course'
 import { isSchoolCourse } from '../../../domain/course/course-distribution'
 import { LearningCreationContext } from '../../../domain/creations/learning-creation-context'
-import {
-  type LearningCourseLicenseCoverage,
-  learningCoursePeriodForCoverage,
-} from '../../../domain/learning/learning-course-period'
+import type { LearningCourseLicenseCoverage } from '../../../domain/learning/learning-course-period'
 import { LearningIdentityUnavailableError } from '../../../domain/learning/learning-identity.errors'
+import {
+  ownedProfileCourseLicenseCoverage,
+  ownedProfileCourseResources,
+} from '../../../domain/learning/owned-profile-course-license'
 import type { CapturedLearningStorage } from '../../../domain/ports/learning-storage-provider.port'
 import type { OwnedProfileCourseLicenseReader } from '../../../domain/ports/owned-profile-course-license-reader.port'
 import { readProfileGrantEvidenceBatchOn } from './access-rights.repository'
@@ -61,12 +61,7 @@ export class DrizzleOwnedProfileCourseLicenseReader implements OwnedProfileCours
           at()
         }
         const profileId = source.identity.profileId,
-          resources = [
-            { kind: 'course' as const, courseId: course.id },
-            ...(course.origin === 'shared_journey'
-              ? [{ kind: 'journey' as const, audience: 'kids' as const }]
-              : []),
-          ]
+          resources = ownedProfileCourseResources(course)
         let unavailable = false
         for (const resource of resources) {
           const all = await readProfileGrantEvidenceBatchOn(
@@ -76,25 +71,19 @@ export class DrizzleOwnedProfileCourseLicenseReader implements OwnedProfileCours
               context.familyDependency,
               resource,
             ),
-            evidence = (all.get(profileId) ?? []).filter(
-              (item) =>
-                item.grant.beneficiary.kind !== 'institution' &&
-                item.source.kind !== 'institution_link' &&
-                item.source.kind !== 'institution_contract' &&
-                (course.status === 'published' || item.grant.resource.kind !== 'digital_catalog'),
-            )
-          const coverage = licenseCoverage(
-            { profileId, resource, action: 'read' },
+            evidence = all.get(profileId)
+          if (!evidence) throw new LearningIdentityUnavailableError()
+          const coverage = ownedProfileCourseLicenseCoverage(
+            profileId,
+            course,
             evidence,
             new Date(at()),
           )
           if (coverage.state === 'unavailable') unavailable = true
           if (coverage.state !== 'covered') continue
-          const period = learningCoursePeriodForCoverage(coverage)
           at()
           return {
             ...coverage,
-            period,
             validUntil: Math.min(coverage.validUntil ?? Infinity, Date.parse(context.validUntil)),
           }
         }

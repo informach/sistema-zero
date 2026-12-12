@@ -20,6 +20,20 @@ export async function readProfileLicenseEvidenceOn(
   lock: boolean,
   dependency?: FamilyDependencySnapshot,
 ) {
+  const evidence = await readProfileGrantEvidenceOn(tx, input, at, budget, lock, dependency)
+  return licenseCoverage(input, evidence, new Date(at()))
+}
+
+/** Same bounded evidence and lock order for policies that additionally distinguish adult delivery. */
+export async function readProfileGrantEvidenceOn(
+  tx: Tx,
+  input: AccessSelection,
+  at: () => number,
+  budget: () => Promise<void>,
+  lock: boolean,
+  dependency?: FamilyDependencySnapshot,
+) {
+  at()
   const selection = AccessSelectionSchema.parse(input)
   let keys: Set<string> | null = null,
     ids: Set<string> | null = null
@@ -55,5 +69,6 @@ export async function readProfileLicenseEvidenceOn(
       (ids === null || ids.has(item.grant.id)) &&
       (keys === null || keys.has(`${item.grant.source.kind}:${item.grant.source.id}`)),
   )
-  return licenseCoverage(selection, selected, new Date(at()))
+  at()
+  return selected
 }

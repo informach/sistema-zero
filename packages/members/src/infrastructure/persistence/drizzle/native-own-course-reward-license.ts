@@ -5,10 +5,17 @@ import type { LearningCreationContext } from '../../../domain/creations/learning
 import { AccessDeniedError } from '../../../domain/entitlement/entitlement.errors'
 import { INDEPENDENT_JOURNEY_COURSES } from '../../../domain/entitlement/independent-course-access'
 import { NativeOwnGamificationUnavailableError } from '../../../domain/gamification/native-own-gamification.errors'
+import {
+  ownedProfileCourseLicenseCoverage,
+  ownedProfileCourseResources,
+} from '../../../domain/learning/owned-profile-course-license'
 import type { Database } from './db'
 import { readFamilyAdultSourceEvidenceOn } from './family-adult-license.reader'
 import { readOpenLearningLiveSeatsForReward } from './learning-live-lesson.reader'
-import { readProfileLicenseEvidenceOn } from './profile-license-evidence'
+import {
+  readProfileGrantEvidenceOn,
+  readProfileLicenseEvidenceOn,
+} from './profile-license-evidence'
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
 
@@ -21,8 +28,50 @@ export async function assertNativeAdultRecordedCourseRewardOn(
 ) {
   const membership = context.familyMembership,
     accountId = context.adultSelfAccountId
-  if (!membership || !accountId || isSchoolCourse(course) || course.modality === 'live')
+  if (!accountId || isSchoolCourse(course) || course.modality === 'live')
     throw new AccessDeniedError()
+  let profileUnavailable = false
+  if (
+    context.storage.kind === 'owned_learner_profile' &&
+    context.identity.kind === 'learner_profile'
+  ) {
+    const profileId = context.identity.profileId
+    for (const resource of ownedProfileCourseResources(course)) {
+      const selection = { profileId, resource, action: 'read' as const },
+        read = (lock: boolean) =>
+          readProfileGrantEvidenceOn(
+            tx,
+            selection,
+            () => context.assertCurrent(),
+            budget,
+            lock,
+            context.familyDependency,
+          ),
+        evidence = await read(false),
+        prepared = ownedProfileCourseLicenseCoverage(
+          profileId,
+          course,
+          evidence,
+          new Date(context.assertCurrent()),
+        )
+      if (prepared.state === 'unavailable') profileUnavailable = true
+      if (prepared.state !== 'covered') continue
+      const accepted = ownedProfileCourseLicenseCoverage(
+        profileId,
+        course,
+        await read(true),
+        new Date(context.assertCurrent()),
+      )
+      if (accepted.state !== 'covered') throw new NativeOwnGamificationUnavailableError()
+      if (accepted.validUntil !== null)
+        context.restrictUntil(new Date(accepted.validUntil).toISOString())
+      return
+    }
+  }
+  if (!membership) {
+    if (profileUnavailable) throw new NativeOwnGamificationUnavailableError()
+    throw new AccessDeniedError()
+  }
   const resource = { kind: 'course' as const, courseId: course.id },
     sources = await readFamilyAdultSourceEvidenceOn(
       tx,
@@ -38,7 +87,8 @@ export async function assertNativeAdultRecordedCourseRewardOn(
       sources,
       new Date(context.assertCurrent()),
     )
-  if (coverage.state === 'unavailable') throw new NativeOwnGamificationUnavailableError()
+  if (coverage.state === 'unavailable' || (coverage.state !== 'covered' && profileUnavailable))
+    throw new NativeOwnGamificationUnavailableError()
   if (coverage.state !== 'covered') throw new AccessDeniedError()
   if (coverage.validUntil !== null)
     context.restrictUntil(new Date(coverage.validUntil).toISOString())

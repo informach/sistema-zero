@@ -27,6 +27,7 @@ import {
   purchaseSourceId,
 } from '../../src/domain/commerce/purchase-delivery'
 import { LearningCreationContext } from '../../src/domain/creations/learning-creation-context'
+import { AccessDeniedError } from '../../src/domain/entitlement/entitlement.errors'
 import type { FamilyDependencyFactsReader } from '../../src/domain/ports/family-dependency-facts.port'
 import { DrizzleAccessRightsRepository } from '../../src/infrastructure/persistence/drizzle/access-rights.repository'
 import { DrizzleAccessRightsOperationsRepository } from '../../src/infrastructure/persistence/drizzle/access-rights-operations.repository'
@@ -42,6 +43,7 @@ import { DrizzleFamilyProfileSourcesReader } from '../../src/infrastructure/pers
 import { DrizzleFreeToolAccessReader } from '../../src/infrastructure/persistence/drizzle/free-tool-access.reader'
 import { assertFreeToolReservationOn } from '../../src/infrastructure/persistence/drizzle/free-tool-reservation-policy'
 import { withLearningStorageWrite } from '../../src/infrastructure/persistence/drizzle/learning-storage-context'
+import { assertNativeAdultRecordedCourseRewardOn } from '../../src/infrastructure/persistence/drizzle/native-own-course-reward-license'
 import { DrizzleOwnedProfileCourseLicenseReader } from '../../src/infrastructure/persistence/drizzle/owned-profile-course-license.reader'
 import { DrizzleProfileCapacityRepository } from '../../src/infrastructure/persistence/drizzle/profile-capacity.repository'
 import { readProfileLicenseEvidenceOn } from '../../src/infrastructure/persistence/drizzle/profile-license-evidence'
@@ -1150,6 +1152,17 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         }
       expect((await courseAccess())?.period.endsAt).toBe(cutoff)
       expect(financialReads).toBe(0)
+      const reward = () => {
+        const current = LearningCreationContext.capture(capture(), clock)
+        return withLearningStorageWrite(
+          db(),
+          current.storage,
+          clock,
+          (tx, _identity, _at, budget) =>
+            assertNativeAdultRecordedCourseRewardOn(tx, current, course, budget),
+        )
+      }
+      await reward()
       now = Date.parse(cutoff)
       const expiredAccess = access()
       expect((await expiredAccess.service.inspect(expiredAccess.request)).view.canReserve).toBe(
@@ -1157,6 +1170,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       )
       expect((await allocation(allocationId))?.state).toBe('active')
       expect(await courseAccess()).toBeNull()
+      await expect(reward()).rejects.toBeInstanceOf(AccessDeniedError)
     })
 
     test('a licença nativa sob lock usa o fato Study atual mesmo com metadados legados nulos', async () => {

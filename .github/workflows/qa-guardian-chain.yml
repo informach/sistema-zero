@@ -156,6 +156,7 @@ jobs:
           packages/members/tests/unit/adult-self-study-controls.test.ts
           packages/core/tests/account-session-family-membership.test.ts
           packages/members/tests/unit/family-adult-license.test.ts
+          packages/members/tests/unit/owned-profile-course-license.test.ts
           packages/members/tests/native-free-creations-routes.test.ts
           packages/hub/tests/unit/hub-actor-identity-http.gateway.test.ts
           packages/helpdesk/tests/unit/protected-hub-target-client.test.ts
