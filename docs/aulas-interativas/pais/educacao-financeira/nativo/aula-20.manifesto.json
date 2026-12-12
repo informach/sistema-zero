@@ -1,0 +1,62 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-realizador-responsaveis",
+  "lessonSlug": "educacao-financeira-realizador-responsaveis-aula-20",
+  "title": "Lidar com expectativas de resultado / Montar o plano de acompanhamento",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Lidar com expectativas de resultado\n\nUsar domínio como meta de treino sem prometer medalha.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-responsaveis-a06-p01"
+    },
+    {
+      "key": "ponte-1",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+      }
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Montar o plano de acompanhamento\n\nIntegrar vídeos, atividades, registros e revisão final.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-responsaveis-a06-p02"
+    },
+    {
+      "key": "ponte-2",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Lidar com expectativas de resultado",
+      "objective": "Usar domínio como meta de treino sem prometer medalha.",
+      "intent": "explanation",
+      "blockKeys": ["video-1", "ponte-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Montar o plano de acompanhamento",
+      "objective": "Integrar vídeos, atividades, registros e revisão final.",
+      "intent": "explanation",
+      "blockKeys": ["video-2", "ponte-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    }
+  ]
+}

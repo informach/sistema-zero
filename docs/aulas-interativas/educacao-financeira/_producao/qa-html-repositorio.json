@@ -1,0 +1,92 @@
+[
+  {
+    "profile": "faisca",
+    "path": "/home/runner/work/sistema-zero/sistema-zero/docs/aulas-interativas/faisca/educacao-financeira/apostila.html",
+    "openedDirectly": true,
+    "stableAfterReload": true,
+    "pages": 18,
+    "footerSafeAreaMm": 38,
+    "minimumFooterGapPx": 194,
+    "errors": []
+  },
+  {
+    "profile": "explorador",
+    "path": "/home/runner/work/sistema-zero/sistema-zero/docs/aulas-interativas/explorador/educacao-financeira/apostila.html",
+    "openedDirectly": true,
+    "stableAfterReload": true,
+    "pages": 34,
+    "footerSafeAreaMm": 38,
+    "minimumFooterGapPx": 197,
+    "errors": []
+  },
+  {
+    "profile": "construtor",
+    "path": "/home/runner/work/sistema-zero/sistema-zero/docs/aulas-interativas/construtor/educacao-financeira/apostila.html",
+    "openedDirectly": true,
+    "stableAfterReload": true,
+    "pages": 32,
+    "footerSafeAreaMm": 38,
+    "minimumFooterGapPx": 191,
+    "errors": []
+  },
+  {
+    "profile": "inventor",
+    "path": "/home/runner/work/sistema-zero/sistema-zero/docs/aulas-interativas/inventor/educacao-financeira/apostila.html",
+    "openedDirectly": true,
+    "stableAfterReload": true,
+    "pages": 57,
+    "footerSafeAreaMm": 38,
+    "minimumFooterGapPx": 195,
+    "errors": []
+  },
+  {
+    "profile": "arquiteto",
+    "path": "/home/runner/work/sistema-zero/sistema-zero/docs/aulas-interativas/arquiteto/educacao-financeira/apostila.html",
+    "openedDirectly": true,
+    "stableAfterReload": true,
+    "pages": 60,
+    "footerSafeAreaMm": 38,
+    "minimumFooterGapPx": 105,
+    "errors": []
+  },
+  {
+    "profile": "visionario",
+    "path": "/home/runner/work/sistema-zero/sistema-zero/docs/aulas-interativas/visionario/educacao-financeira/apostila.html",
+    "openedDirectly": true,
+    "stableAfterReload": true,
+    "pages": 60,
+    "footerSafeAreaMm": 38,
+    "minimumFooterGapPx": 105,
+    "errors": []
+  },
+  {
+    "profile": "realizador",
+    "path": "/home/runner/work/sistema-zero/sistema-zero/docs/aulas-interativas/realizador/educacao-financeira/apostila.html",
+    "openedDirectly": true,
+    "stableAfterReload": true,
+    "pages": 60,
+    "footerSafeAreaMm": 38,
+    "minimumFooterGapPx": 105,
+    "errors": []
+  },
+  {
+    "profile": "realizador-responsaveis",
+    "path": "/home/runner/work/sistema-zero/sistema-zero/docs/aulas-interativas/pais/educacao-financeira/apostila.html",
+    "openedDirectly": true,
+    "stableAfterReload": true,
+    "pages": 28,
+    "footerSafeAreaMm": 38,
+    "minimumFooterGapPx": 195,
+    "errors": []
+  },
+  {
+    "profile": "realizador-educadores",
+    "path": "/home/runner/work/sistema-zero/sistema-zero/docs/aulas-interativas/educadores/educacao-financeira/apostila.html",
+    "openedDirectly": true,
+    "stableAfterReload": true,
+    "pages": 28,
+    "footerSafeAreaMm": 38,
+    "minimumFooterGapPx": 173,
+    "errors": []
+  }
+]

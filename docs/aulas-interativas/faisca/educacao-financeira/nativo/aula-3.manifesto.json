@@ -1,0 +1,62 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-faisca",
+  "lessonSlug": "educacao-financeira-faisca-aula-3",
+  "title": "Olhar preços e esperar",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O mesmo item com dois preços\n\nComparar dois preços representados por fichas para a mesma quantidade.\n\nVídeo ainda não gravado. Fala integral: olitef-faisca-fundamentos-a03-p01"
+    },
+    {
+      "key": "ponte-1",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+      }
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Um pouco de cada vez\n\nRelacionar o que já foi guardado ao que falta numa meta visual.\n\nVídeo ainda não gravado. Fala integral: olitef-faisca-fundamentos-a03-p02"
+    },
+    {
+      "key": "ponte-2",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "O mesmo item com dois preços",
+      "objective": "Comparar dois preços representados por fichas para a mesma quantidade.",
+      "intent": "explanation",
+      "blockKeys": ["video-1", "ponte-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Um pouco de cada vez",
+      "objective": "Relacionar o que já foi guardado ao que falta numa meta visual.",
+      "intent": "explanation",
+      "blockKeys": ["video-2", "ponte-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    }
+  ]
+}

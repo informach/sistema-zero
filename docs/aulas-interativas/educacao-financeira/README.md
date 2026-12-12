@@ -1,0 +1,32 @@
+# Educação financeira • Sistema Zero
+
+Abra **index.html** para navegar no pacote: cursos, roteiros, bibliotecas, experiências, apostilas e avaliações.
+
+São seis cursos infantojuvenis e três cursos para o público adulto: estudante adulto/EJA, pais e responsáveis e professores e educadores. O estudante adulto percorre uma preparação única até o Ensino Médio, sem seleção de série. Os outros dois cursos reutilizam a base financeira e acrescentam formação própria do papel.
+
+As aulas serão todas em vídeo. Os arquivos `.roteiro.md` e `.elevenlabs.txt` têm falas integrais para produção; não são aulas em texto do aluno. As nove apostilas em Word e PDF são consulta opcional, diagramadas conforme o caderno visual do repositório.
+
+As 21 bibliotecas contêm 1.524 questões e passos escritos, com soluções em arquivos separados. Os dois papéis adultos têm outros 72 estudos de caso. As 120 atividades experimentais especificadas têm 240 casos e seis motores funcionais numa prévia local. Há cinco simulados completos e desafio Faísca. OLITEF aparece na referência interna; o nome amigável é Educação financeira.
+
+O portal é um navegador de revisão e produção, não uma publicação na plataforma. Os JSONs são fontes editoriais e precisam de adaptação e validação para importação nativa. Gravação, edição, escuta, ensaio com estudantes, integração e publicação ainda serão realizados.
+
+Os Anos Iniciais incluem a estrutura e os macrotemas confirmados de 2027; o detalhamento dos microtemas é uma adaptação pedagógica, pois não foi localizado um caderno oficial público específico na consulta registrada. O objetivo de domínio completo orienta o treino, sem garantia de pontuação na prova.
+
+Fontes e decisões: documentos 00 a 08. Inventário de URLs: `pesquisa/inventario.json`. Materiais originais fornecidos e cópias de PDFs oficiais não são redistribuídos nesta entrega editorial. Rubricas, gabaritos e arquivos de autoria são para a equipe e não devem ser enviados ao player como soluções antes da tentativa.
+
+O HTML das apostilas pagina automaticamente ao ser aberto, depois de carregar fontes e imagens, e reserva uma área de segurança acima do rodapé. O PDF utiliza a mesma regra de composição. O Word tem margens próprias e foi renderizado para conferência; alterações posteriores no Word precisam de nova revisão de paginação.
+
+As ilustrações infantis usam Dedé e Debinha; as adolescentes, evoluções reconhecíveis; as adultas, André e Débora. Referências e briefings estão em [Identidade e produção](ilustracoes/IDENTIDADE-E-PRODUCAO.md).
+
+
+## Pastas dos cursos
+
+- [Educação financeira • Faísca — Dinheiro nas pequenas escolhas](../faisca/educacao-financeira/README.md).
+- [Educação financeira • Explorador — Descobrindo o dinheiro](../explorador/educacao-financeira/README.md).
+- [Educação financeira • Construtor — Planejar, comparar e cuidar](../construtor/educacao-financeira/README.md).
+- [Educação financeira • Inventor — Entendendo as escolhas financeiras](../inventor/educacao-financeira/README.md).
+- [Educação financeira • Arquiteto — Analisando dinheiro e investimentos](../arquiteto/educacao-financeira/README.md).
+- [Educação financeira • Visionário — Decidir com números e contexto](../visionario/educacao-financeira/README.md).
+- [Educação financeira • Realizador — Estudar e resolver problemas financeiros](../realizador/educacao-financeira/README.md).
+- [Educação financeira • Acompanhar a aprendizagem financeira](../pais/educacao-financeira/README.md).
+- [Educação financeira • Ensinar educação financeira](../educadores/educacao-financeira/README.md).

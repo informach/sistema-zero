@@ -1,0 +1,2427 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.educacao-financeira",
+  "key": "educacao-financeira-realizador-responsaveis-avancado",
+  "contentVersion": 2,
+  "library": {
+    "slug": "educacao-financeira-realizador-responsaveis-avancado",
+    "title": "Educação financeira • Pais • avancado",
+    "description": "Autoria Sistema Zero. Preparação e retomadas com dificuldade relativa à faixa. Importação cria rascunhos; publicação é uma etapa distinta.",
+    "curriculumFramework": null
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "realizador-responsaveis-avancado-01",
+      "contentVersion": 2,
+      "content": {
+        "title": "Acompanhar sem tomar a decisão",
+        "description": "Distinguir apoio de acesso e resposta financeira.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Distinguir apoio de acesso e resposta financeira.",
+            "criterionKeys": ["criterio-1"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "criterio-1",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+        ],
+        "professionalGuidance": [
+          "Observe a relação que foi compreendida e os apoios utilizados. Uma explicação aberta requer revisão; não recebe nota automática.",
+          "BNCC não foi atribuída por analogia de tema. A classificação é editorial e não valida aprendizagem com estudantes."
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "ageBand": "realizador",
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Educação financeira",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Revisão editorial por faixa: Distinguir apoio de acesso e resposta financeira.",
+              "objective": "Distinguir apoio de acesso e resposta financeira.",
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
+              "supports": [
+                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "realizador-responsaveis-avancado-01",
+          "sourceKind": "mission",
+          "skillKeys": ["Distinguir apoio de acesso e resposta financeira."],
+          "prerequisiteKeys": [],
+          "trackKeys": ["educacao-financeira-realizador-responsaveis"],
+          "stage": "practice"
+        },
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Praticar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 5,
+            "prerequisites": [],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Há oito fichas e três foram usadas. A criança aponta cinco como o que ficou, e você move as fichas conforme a indicação. O cálculo foi dela; a operação foi apoiada. Se você primeiro separar cinco e perguntar se está certo, a cena já oferece a resposta. Na próxima rodada, troque os valores e observe de novo. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "A análise deve conservar a relação: Distinguir apoio de acesso e resposta financeira.",
+                      "rubric": [
+                        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+                        "Preservar privacidade e decisão de quem aprende.",
+                        "Alterar uma condição pertinente e prever como observar transferência."
+                      ],
+                      "explanation": "Imagine que a criança entende a história, mas ainda não lê a pergunta. Você pode ler. Se o movimento na tela for difícil, pode tocar na opção indicada por ela. O que precisamos preservar é a decisão: qual situação ela escolheu e por quê? Ajudar no acesso não apaga a aprendizagem. Já escolher por ela deixa uma resposta correta sem revelar o que compreendeu.\n\nAntes de começar, veja o vídeo da faixa e prepare só o que o exemplo precisa. Conte uma instrução por vez e dê espaço para uma resposta por fala, gesto, desenho ou recurso de comunicação. Espere uma indicação antes de completar a frase. O tempo necessário pode variar de uma atividade para outra; rapidez não é o objetivo financeiro.\n\nDurante uma tentativa, uma pergunta útil é: o que mudou nesta história? Ela aponta para a relação estudada sem dizer a solução. Se ainda faltar uma base, volte ao vídeo ou mostre outro exemplo. Nesse momento você está ensinando de novo. Registre a tentativa seguinte como uma nova oportunidade, em vez de tratar uma resposta feita em conjunto como resposta independente."
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-1"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Distinguir apoio de acesso e resposta financeira.",
+                  "problemFamilyKey": "realizador-responsaveis-avancado-01",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "realizador-responsaveis-avancado-01"
+                }
+              }
+            ]
+          },
+          {
+            "key": "educador",
+            "title": "Praticar com mediação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "professional",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 5,
+            "prerequisites": [],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Há oito fichas e três foram usadas. A criança aponta cinco como o que ficou, e você move as fichas conforme a indicação. O cálculo foi dela; a operação foi apoiada. Se você primeiro separar cinco e perguntar se está certo, a cena já oferece a resposta. Na próxima rodada, troque os valores e observe de novo. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "A análise deve conservar a relação: Distinguir apoio de acesso e resposta financeira.",
+                      "rubric": [
+                        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+                        "Preservar privacidade e decisão de quem aprende.",
+                        "Alterar uma condição pertinente e prever como observar transferência."
+                      ],
+                      "explanation": "Imagine que a criança entende a história, mas ainda não lê a pergunta. Você pode ler. Se o movimento na tela for difícil, pode tocar na opção indicada por ela. O que precisamos preservar é a decisão: qual situação ela escolheu e por quê? Ajudar no acesso não apaga a aprendizagem. Já escolher por ela deixa uma resposta correta sem revelar o que compreendeu.\n\nAntes de começar, veja o vídeo da faixa e prepare só o que o exemplo precisa. Conte uma instrução por vez e dê espaço para uma resposta por fala, gesto, desenho ou recurso de comunicação. Espere uma indicação antes de completar a frase. O tempo necessário pode variar de uma atividade para outra; rapidez não é o objetivo financeiro.\n\nDurante uma tentativa, uma pergunta útil é: o que mudou nesta história? Ela aponta para a relação estudada sem dizer a solução. Se ainda faltar uma base, volte ao vídeo ou mostre outro exemplo. Nesse momento você está ensinando de novo. Registre a tentativa seguinte como uma nova oportunidade, em vez de tratar uma resposta feita em conjunto como resposta independente."
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-1"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Distinguir apoio de acesso e resposta financeira.",
+                  "problemFamilyKey": "realizador-responsaveis-avancado-01",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "realizador-responsaveis-avancado-01"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "realizador-responsaveis-avancado-02",
+      "contentVersion": 2,
+      "content": {
+        "title": "Conhecer a faixa e observar a pessoa",
+        "description": "Escolher apoios pelo perfil e pela resposta observada.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Escolher apoios pelo perfil e pela resposta observada.",
+            "criterionKeys": ["criterio-1"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "criterio-1",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+        ],
+        "professionalGuidance": [
+          "Observe a relação que foi compreendida e os apoios utilizados. Uma explicação aberta requer revisão; não recebe nota automática.",
+          "BNCC não foi atribuída por analogia de tema. A classificação é editorial e não valida aprendizagem com estudantes."
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "ageBand": "realizador",
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Educação financeira",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Revisão editorial por faixa: Escolher apoios pelo perfil e pela resposta observada.",
+              "objective": "Escolher apoios pelo perfil e pela resposta observada.",
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
+              "supports": [
+                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "realizador-responsaveis-avancado-02",
+          "sourceKind": "mission",
+          "skillKeys": ["Escolher apoios pelo perfil e pela resposta observada."],
+          "prerequisiteKeys": [],
+          "trackKeys": ["educacao-financeira-realizador-responsaveis"],
+          "stage": "practice"
+        },
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Praticar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 5,
+            "prerequisites": [],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma estudante calcula oito menos três com objetos, mas não entende uma tabela de entradas e saídas. Você mantém os mesmos valores e liga cada linha a um movimento dos objetos. Depois oferece outro caso com a tabela. Assim a passagem de representação é ensinada, em vez de cobrada como algo já dominado. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "A análise deve conservar a relação: Escolher apoios pelo perfil e pela resposta observada.",
+                      "rubric": [
+                        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+                        "Preservar privacidade e decisão de quem aprende.",
+                        "Alterar uma condição pertinente e prever como observar transferência."
+                      ],
+                      "explanation": "As faixas do guia ajudam a preparar a linguagem e as representações. Elas não descrevem uma criança inteira nem garantem uma habilidade pelo aniversário. Duas crianças da mesma idade podem precisar de apoios diferentes para ler, contar ou acompanhar uma comparação. Comece por uma situação pequena e observe a ideia que ela consegue explicar.\n\nNo Faísca, fichas, imagens e uma mudança visível tornam o dinheiro compreensível. No Explorador, mantenha histórias curtas e leitura disponível. No Construtor, ligue imagens, tabelas e contas. Com o Inventor, ensine a passagem do exemplo para a regra. Arquiteto e Visionário podem comparar condições e modelos, sem perder o direito a exemplos e retomadas.\n\nSe uma criança não conhece a palavra saldo, explique antes de usar a palavra para avaliar. Saldo é o que fica depois dos movimentos que estamos comparando. Se ela compreende usando fichas e se perde com uma tabela, a dificuldade pode estar na representação. Isso orienta a próxima explicação; não autoriza concluir que ela não sabe nada de finanças. Troque um apoio de cada vez e observe o efeito."
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-1"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Escolher apoios pelo perfil e pela resposta observada.",
+                  "problemFamilyKey": "realizador-responsaveis-avancado-02",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "realizador-responsaveis-avancado-02"
+                }
+              }
+            ]
+          },
+          {
+            "key": "educador",
+            "title": "Praticar com mediação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "professional",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 5,
+            "prerequisites": [],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma estudante calcula oito menos três com objetos, mas não entende uma tabela de entradas e saídas. Você mantém os mesmos valores e liga cada linha a um movimento dos objetos. Depois oferece outro caso com a tabela. Assim a passagem de representação é ensinada, em vez de cobrada como algo já dominado. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "A análise deve conservar a relação: Escolher apoios pelo perfil e pela resposta observada.",
+                      "rubric": [
+                        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+                        "Preservar privacidade e decisão de quem aprende.",
+                        "Alterar uma condição pertinente e prever como observar transferência."
+                      ],
+                      "explanation": "As faixas do guia ajudam a preparar a linguagem e as representações. Elas não descrevem uma criança inteira nem garantem uma habilidade pelo aniversário. Duas crianças da mesma idade podem precisar de apoios diferentes para ler, contar ou acompanhar uma comparação. Comece por uma situação pequena e observe a ideia que ela consegue explicar.\n\nNo Faísca, fichas, imagens e uma mudança visível tornam o dinheiro compreensível. No Explorador, mantenha histórias curtas e leitura disponível. No Construtor, ligue imagens, tabelas e contas. Com o Inventor, ensine a passagem do exemplo para a regra. Arquiteto e Visionário podem comparar condições e modelos, sem perder o direito a exemplos e retomadas.\n\nSe uma criança não conhece a palavra saldo, explique antes de usar a palavra para avaliar. Saldo é o que fica depois dos movimentos que estamos comparando. Se ela compreende usando fichas e se perde com uma tabela, a dificuldade pode estar na representação. Isso orienta a próxima explicação; não autoriza concluir que ela não sabe nada de finanças. Troque um apoio de cada vez e observe o efeito."
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-1"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Escolher apoios pelo perfil e pela resposta observada.",
+                  "problemFamilyKey": "realizador-responsaveis-avancado-02",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "realizador-responsaveis-avancado-02"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "realizador-responsaveis-avancado-03",
+      "contentVersion": 2,
+      "content": {
+        "title": "Dinheiro sem vergonha ou obrigação",
+        "description": "Usar situações fictícias sem transferir responsabilidades adultas.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Usar situações fictícias sem transferir responsabilidades adultas.",
+            "criterionKeys": ["criterio-1"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "criterio-1",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+        ],
+        "professionalGuidance": [
+          "Observe a relação que foi compreendida e os apoios utilizados. Uma explicação aberta requer revisão; não recebe nota automática.",
+          "BNCC não foi atribuída por analogia de tema. A classificação é editorial e não valida aprendizagem com estudantes."
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "ageBand": "realizador",
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Educação financeira",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Revisão editorial por faixa: Usar situações fictícias sem transferir responsabilidades adultas.",
+              "objective": "Usar situações fictícias sem transferir responsabilidades adultas.",
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
+              "supports": [
+                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "realizador-responsaveis-avancado-03",
+          "sourceKind": "mission",
+          "skillKeys": ["Usar situações fictícias sem transferir responsabilidades adultas."],
+          "prerequisiteKeys": [],
+          "trackKeys": ["educacao-financeira-realizador-responsaveis"],
+          "stage": "practice"
+        },
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Praticar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 5,
+            "prerequisites": [],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A personagem tem dez fichas e dois objetivos que custam oito cada. Não consegue realizar ambos agora. A criança pode escolher um, propor outro prazo ou pedir novos dados. O estudo é sobre a restrição do caso. Não precisamos perguntar quanto a família dela ganha nem dizer que querer os dois é um defeito. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "A análise deve conservar a relação: Usar situações fictícias sem transferir responsabilidades adultas.",
+                      "rubric": [
+                        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+                        "Preservar privacidade e decisão de quem aprende.",
+                        "Alterar uma condição pertinente e prever como observar transferência."
+                      ],
+                      "explanation": "Educação financeira pode começar sem mesada, conta bancária ou compras reais. Uma história com recursos inventados já permite comparar um preço, perceber uma falta e planejar um objetivo. Não é necessário pedir renda, dívidas ou patrimônio da família. Os exemplos devem permitir que qualquer criança participe sem se expor.\n\nUma necessidade depende da situação. Comprar material escolar que falta pode ter uma finalidade diferente de comprar outro item que a personagem já possui. Isso ajuda a analisar escolhas, mas não transforma famílias com menos recursos em famílias que planejam mal. Renda, preços, acesso e acontecimentos inesperados também afetam possibilidades.\n\nConvide a criança a pensar sobre o caso apresentado, sem exigir que resolva contas essenciais da casa ou ganhe dinheiro para merecer participar. Responsabilidades de cuidado e sustento continuam com os adultos. Evite classificar a criança como gastadora ou poupadora a partir de uma resposta. Mostre a relação: esta escolha usa este recurso e deixa esta consequência. Uma preferência pode mudar quando aparecem informações novas."
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-1"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Usar situações fictícias sem transferir responsabilidades adultas.",
+                  "problemFamilyKey": "realizador-responsaveis-avancado-03",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "realizador-responsaveis-avancado-03"
+                }
+              }
+            ]
+          },
+          {
+            "key": "educador",
+            "title": "Praticar com mediação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "professional",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 5,
+            "prerequisites": [],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A personagem tem dez fichas e dois objetivos que custam oito cada. Não consegue realizar ambos agora. A criança pode escolher um, propor outro prazo ou pedir novos dados. O estudo é sobre a restrição do caso. Não precisamos perguntar quanto a família dela ganha nem dizer que querer os dois é um defeito. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "A análise deve conservar a relação: Usar situações fictícias sem transferir responsabilidades adultas.",
+                      "rubric": [
+                        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+                        "Preservar privacidade e decisão de quem aprende.",
+                        "Alterar uma condição pertinente e prever como observar transferência."
+                      ],
+                      "explanation": "Educação financeira pode começar sem mesada, conta bancária ou compras reais. Uma história com recursos inventados já permite comparar um preço, perceber uma falta e planejar um objetivo. Não é necessário pedir renda, dívidas ou patrimônio da família. Os exemplos devem permitir que qualquer criança participe sem se expor.\n\nUma necessidade depende da situação. Comprar material escolar que falta pode ter uma finalidade diferente de comprar outro item que a personagem já possui. Isso ajuda a analisar escolhas, mas não transforma famílias com menos recursos em famílias que planejam mal. Renda, preços, acesso e acontecimentos inesperados também afetam possibilidades.\n\nConvide a criança a pensar sobre o caso apresentado, sem exigir que resolva contas essenciais da casa ou ganhe dinheiro para merecer participar. Responsabilidades de cuidado e sustento continuam com os adultos. Evite classificar a criança como gastadora ou poupadora a partir de uma resposta. Mostre a relação: esta escolha usa este recurso e deixa esta consequência. Uma preferência pode mudar quando aparecem informações novas."
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-1"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Usar situações fictícias sem transferir responsabilidades adultas.",
+                  "problemFamilyKey": "realizador-responsaveis-avancado-03",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "realizador-responsaveis-avancado-03"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "realizador-responsaveis-avancado-04",
+      "contentVersion": 2,
+      "content": {
+        "title": "Explicar uma conta sem pular a ideia",
+        "description": "Mostrar base, movimento e resultado antes de pedir rapidez.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Mostrar base, movimento e resultado antes de pedir rapidez.",
+            "criterionKeys": ["criterio-1"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "criterio-1",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+        ],
+        "professionalGuidance": [
+          "Observe a relação que foi compreendida e os apoios utilizados. Uma explicação aberta requer revisão; não recebe nota automática.",
+          "BNCC não foi atribuída por analogia de tema. A classificação é editorial e não valida aprendizagem com estudantes."
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "ageBand": "realizador",
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Educação financeira",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Revisão editorial por faixa: Mostrar base, movimento e resultado antes de pedir rapidez.",
+              "objective": "Mostrar base, movimento e resultado antes de pedir rapidez.",
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
+              "supports": [
+                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "realizador-responsaveis-avancado-04",
+          "sourceKind": "mission",
+          "skillKeys": ["Mostrar base, movimento e resultado antes de pedir rapidez."],
+          "prerequisiteKeys": [],
+          "trackKeys": ["educacao-financeira-realizador-responsaveis"],
+          "stage": "practice"
+        },
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Praticar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 5,
+            "prerequisites": [],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma resposta diz que o desconto foi trinta num preço de quarenta com dez de abatimento. Peça para indicar o que saiu e o que será pago. Refaça a representação e ofereça outro caso, agora cinquenta com dez de desconto. O objetivo é distinguir as grandezas, não decorar a resposta anterior. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "A análise deve conservar a relação: Mostrar base, movimento e resultado antes de pedir rapidez.",
+                      "rubric": [
+                        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+                        "Preservar privacidade e decisão de quem aprende.",
+                        "Alterar uma condição pertinente e prever como observar transferência."
+                      ],
+                      "explanation": "Vamos olhar uma oferta: o produto custa quarenta reais e tem desconto de metade do preço. Primeiro mostramos o todo, quarenta. Depois dividimos em duas partes iguais, vinte e vinte. Uma parte foi retirada do preço. A outra é o que será pago. A conta fica ligada ao significado de cada número.\n\nO erro de responder vinte pode não aparecer nesse exemplo, porque desconto e preço final coincidem. Para conferir se a diferença foi compreendida, use outro caso que já tenha sido ensinado: um preço de quarenta com desconto de dez reais. O desconto é dez; o preço final é trinta. A mudança separa as duas ideias.\n\nCom crianças menores, use quantidades pequenas e visíveis. Para quem já trabalha com porcentagens, mostre a base e o fator que permanece. Um desconto de vinte por cento em cem deixa oitenta. Um novo aumento de vinte por cento usa oitenta como base e chega a noventa e seis. Somar as taxas apagaria a mudança de referência. Não é preciso transformar a conversa numa competição de cálculo mental; peça que a pessoa mostre o que o número representa."
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-1"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Mostrar base, movimento e resultado antes de pedir rapidez.",
+                  "problemFamilyKey": "realizador-responsaveis-avancado-04",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "realizador-responsaveis-avancado-04"
+                }
+              }
+            ]
+          },
+          {
+            "key": "educador",
+            "title": "Praticar com mediação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "professional",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 5,
+            "prerequisites": [],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma resposta diz que o desconto foi trinta num preço de quarenta com dez de abatimento. Peça para indicar o que saiu e o que será pago. Refaça a representação e ofereça outro caso, agora cinquenta com dez de desconto. O objetivo é distinguir as grandezas, não decorar a resposta anterior. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "A análise deve conservar a relação: Mostrar base, movimento e resultado antes de pedir rapidez.",
+                      "rubric": [
+                        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+                        "Preservar privacidade e decisão de quem aprende.",
+                        "Alterar uma condição pertinente e prever como observar transferência."
+                      ],
+                      "explanation": "Vamos olhar uma oferta: o produto custa quarenta reais e tem desconto de metade do preço. Primeiro mostramos o todo, quarenta. Depois dividimos em duas partes iguais, vinte e vinte. Uma parte foi retirada do preço. A outra é o que será pago. A conta fica ligada ao significado de cada número.\n\nO erro de responder vinte pode não aparecer nesse exemplo, porque desconto e preço final coincidem. Para conferir se a diferença foi compreendida, use outro caso que já tenha sido ensinado: um preço de quarenta com desconto de dez reais. O desconto é dez; o preço final é trinta. A mudança separa as duas ideias.\n\nCom crianças menores, use quantidades pequenas e visíveis. Para quem já trabalha com porcentagens, mostre a base e o fator que permanece. Um desconto de vinte por cento em cem deixa oitenta. Um novo aumento de vinte por cento usa oitenta como base e chega a noventa e seis. Somar as taxas apagaria a mudança de referência. Não é preciso transformar a conversa numa competição de cálculo mental; peça que a pessoa mostre o que o número representa."
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-1"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Mostrar base, movimento e resultado antes de pedir rapidez.",
+                  "problemFamilyKey": "realizador-responsaveis-avancado-04",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "realizador-responsaveis-avancado-04"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "realizador-responsaveis-avancado-05",
+      "contentVersion": 2,
+      "content": {
+        "title": "Conversar sobre economia e investimentos",
+        "description": "Ajudar a distinguir função, regra e risco sem recomendar aplicações.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Ajudar a distinguir função, regra e risco sem recomendar aplicações.",
+            "criterionKeys": ["criterio-1"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "criterio-1",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+        ],
+        "professionalGuidance": [
+          "Observe a relação que foi compreendida e os apoios utilizados. Uma explicação aberta requer revisão; não recebe nota automática.",
+          "BNCC não foi atribuída por analogia de tema. A classificação é editorial e não valida aprendizagem com estudantes."
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "ageBand": "realizador",
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Educação financeira",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Revisão editorial por faixa: Ajudar a distinguir função, regra e risco sem recomendar aplicações.",
+              "objective": "Ajudar a distinguir função, regra e risco sem recomendar aplicações.",
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
+              "supports": [
+                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "realizador-responsaveis-avancado-05",
+          "sourceKind": "mission",
+          "skillKeys": ["Ajudar a distinguir função, regra e risco sem recomendar aplicações."],
+          "prerequisiteKeys": [],
+          "trackKeys": ["educacao-financeira-realizador-responsaveis"],
+          "stage": "practice"
+        },
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Praticar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 5,
+            "prerequisites": [],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A criança diz que renda fixa nunca perde e que toda ação sempre sobe. Você apresenta dois cartões: um compromisso com regra conhecida, mas sujeito a condições, e uma participação com duas trajetórias de preço. O contraexemplo desfaz as duas certezas sem pedir nenhuma transação real. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "A análise deve conservar a relação: Ajudar a distinguir função, regra e risco sem recomendar aplicações.",
+                      "rubric": [
+                        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+                        "Preservar privacidade e decisão de quem aprende.",
+                        "Alterar uma condição pertinente e prever como observar transferência."
+                      ],
+                      "explanation": "Os três macrotemas da preparação incluem planejamento financeiro, renda fixa e renda variável. A criança não precisa aplicar dinheiro para compreender essas relações. Podemos estudar empréstimo e participação com contratos e cartões fictícios. Quem empresta tem um compromisso de pagamento a conhecer. Quem compra uma ação passa a ter uma participação, cujo resultado pode variar.\n\nRenda fixa significa que a regra de remuneração é definida. O valor futuro pode depender de uma referência ainda desconhecida. Uma promessa de cem por cento do CDI não significa dobrar o capital. Primeiro identificamos a regra; depois olhamos devedor, prazo, acesso, custos e proteção, quando houver.\n\nNa economia, mais reais e maior poder de compra também são ideias diferentes. Se o saldo cresce e a mesma cesta de produtos fica proporcionalmente mais cara, talvez o dinheiro compre menos. Uma notícia sobre Selic não é uma notícia sobre PIB: a primeira trata de uma referência de juros; o segundo, da produção num período. A conversa fica mais clara quando cada palavra responde a uma pergunta concreta. Se a dúvida ultrapassar o que você conhece, consulte a explicação do curso antes de improvisar uma regra."
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-1"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Ajudar a distinguir função, regra e risco sem recomendar aplicações.",
+                  "problemFamilyKey": "realizador-responsaveis-avancado-05",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "realizador-responsaveis-avancado-05"
+                }
+              }
+            ]
+          },
+          {
+            "key": "educador",
+            "title": "Praticar com mediação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "professional",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 5,
+            "prerequisites": [],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A criança diz que renda fixa nunca perde e que toda ação sempre sobe. Você apresenta dois cartões: um compromisso com regra conhecida, mas sujeito a condições, e uma participação com duas trajetórias de preço. O contraexemplo desfaz as duas certezas sem pedir nenhuma transação real. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "A análise deve conservar a relação: Ajudar a distinguir função, regra e risco sem recomendar aplicações.",
+                      "rubric": [
+                        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+                        "Preservar privacidade e decisão de quem aprende.",
+                        "Alterar uma condição pertinente e prever como observar transferência."
+                      ],
+                      "explanation": "Os três macrotemas da preparação incluem planejamento financeiro, renda fixa e renda variável. A criança não precisa aplicar dinheiro para compreender essas relações. Podemos estudar empréstimo e participação com contratos e cartões fictícios. Quem empresta tem um compromisso de pagamento a conhecer. Quem compra uma ação passa a ter uma participação, cujo resultado pode variar.\n\nRenda fixa significa que a regra de remuneração é definida. O valor futuro pode depender de uma referência ainda desconhecida. Uma promessa de cem por cento do CDI não significa dobrar o capital. Primeiro identificamos a regra; depois olhamos devedor, prazo, acesso, custos e proteção, quando houver.\n\nNa economia, mais reais e maior poder de compra também são ideias diferentes. Se o saldo cresce e a mesma cesta de produtos fica proporcionalmente mais cara, talvez o dinheiro compre menos. Uma notícia sobre Selic não é uma notícia sobre PIB: a primeira trata de uma referência de juros; o segundo, da produção num período. A conversa fica mais clara quando cada palavra responde a uma pergunta concreta. Se a dúvida ultrapassar o que você conhece, consulte a explicação do curso antes de improvisar uma regra."
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-1"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Ajudar a distinguir função, regra e risco sem recomendar aplicações.",
+                  "problemFamilyKey": "realizador-responsaveis-avancado-05",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "realizador-responsaveis-avancado-05"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "realizador-responsaveis-avancado-06",
+      "contentVersion": 2,
+      "content": {
+        "title": "Telas, anúncios e pedidos de ajuda",
+        "description": "Ensinar verificação de ofertas e proteção de informações.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Ensinar verificação de ofertas e proteção de informações.",
+            "criterionKeys": ["criterio-1"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "criterio-1",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+        ],
+        "professionalGuidance": [
+          "Observe a relação que foi compreendida e os apoios utilizados. Uma explicação aberta requer revisão; não recebe nota automática.",
+          "BNCC não foi atribuída por analogia de tema. A classificação é editorial e não valida aprendizagem com estudantes."
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "ageBand": "realizador",
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Educação financeira",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Revisão editorial por faixa: Ensinar verificação de ofertas e proteção de informações.",
+              "objective": "Ensinar verificação de ofertas e proteção de informações.",
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
+              "supports": [
+                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "realizador-responsaveis-avancado-06",
+          "sourceKind": "mission",
+          "skillKeys": ["Ensinar verificação de ofertas e proteção de informações."],
+          "prerequisiteKeys": [],
+          "trackKeys": ["educacao-financeira-realizador-responsaveis"],
+          "stage": "practice"
+        },
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Praticar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 5,
+            "prerequisites": [],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um anúncio promete um prêmio imediato e exige um código recebido no celular. A resposta segura na atividade é parar e buscar ajuda, sem informar o código. Compare depois com um anúncio fictício que informa total e condições, mas ainda precisa ser avaliado pelo objetivo e pelo orçamento. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "A análise deve conservar a relação: Ensinar verificação de ofertas e proteção de informações.",
+                      "rubric": [
+                        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+                        "Preservar privacidade e decisão de quem aprende.",
+                        "Alterar uma condição pertinente e prever como observar transferência."
+                      ],
+                      "explanation": "Uma oferta pode chamar atenção para o menor número e deixar outras condições em segundo plano. Por isso, olhamos produto, quantidade, entrega e total. Se a história apresenta um item por vinte com frete de oito e outro por vinte e cinco com entrega incluída, os totais são vinte e oito e vinte e cinco. A menor etiqueta não foi o menor custo.\n\nTambém precisamos reconhecer situações em que a melhor ação é interromper e pedir apoio. Uma mensagem pede senha, código ou segredo para liberar um prêmio? Não use uma conta real para testar. Na preparação, podemos comparar mensagens fictícias e praticar uma frase: vou conferir com uma pessoa de confiança antes de continuar.\n\nSe a criança já compartilhou algo ou clicou numa mensagem, acolha o pedido de ajuda. Uma ameaça de castigo pode dificultar que ela conte da próxima vez. O adulto cuida das medidas necessárias. O aprendizado financeiro é reconhecer sinais, conferir condições e procurar apoio. Ele não depende de uma criança conseguir identificar sozinha toda tentativa de engano."
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-1"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Ensinar verificação de ofertas e proteção de informações.",
+                  "problemFamilyKey": "realizador-responsaveis-avancado-06",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "realizador-responsaveis-avancado-06"
+                }
+              }
+            ]
+          },
+          {
+            "key": "educador",
+            "title": "Praticar com mediação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "professional",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 5,
+            "prerequisites": [],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um anúncio promete um prêmio imediato e exige um código recebido no celular. A resposta segura na atividade é parar e buscar ajuda, sem informar o código. Compare depois com um anúncio fictício que informa total e condições, mas ainda precisa ser avaliado pelo objetivo e pelo orçamento. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "A análise deve conservar a relação: Ensinar verificação de ofertas e proteção de informações.",
+                      "rubric": [
+                        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+                        "Preservar privacidade e decisão de quem aprende.",
+                        "Alterar uma condição pertinente e prever como observar transferência."
+                      ],
+                      "explanation": "Uma oferta pode chamar atenção para o menor número e deixar outras condições em segundo plano. Por isso, olhamos produto, quantidade, entrega e total. Se a história apresenta um item por vinte com frete de oito e outro por vinte e cinco com entrega incluída, os totais são vinte e oito e vinte e cinco. A menor etiqueta não foi o menor custo.\n\nTambém precisamos reconhecer situações em que a melhor ação é interromper e pedir apoio. Uma mensagem pede senha, código ou segredo para liberar um prêmio? Não use uma conta real para testar. Na preparação, podemos comparar mensagens fictícias e praticar uma frase: vou conferir com uma pessoa de confiança antes de continuar.\n\nSe a criança já compartilhou algo ou clicou numa mensagem, acolha o pedido de ajuda. Uma ameaça de castigo pode dificultar que ela conte da próxima vez. O adulto cuida das medidas necessárias. O aprendizado financeiro é reconhecer sinais, conferir condições e procurar apoio. Ele não depende de uma criança conseguir identificar sozinha toda tentativa de engano."
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-1"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Ensinar verificação de ofertas e proteção de informações.",
+                  "problemFamilyKey": "realizador-responsaveis-avancado-06",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "realizador-responsaveis-avancado-06"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "realizador-responsaveis-avancado-07",
+      "contentVersion": 2,
+      "content": {
+        "title": "Usar as três bibliotecas",
+        "description": "Distinguir reconhecer, aplicar e combinar uma ideia.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Distinguir reconhecer, aplicar e combinar uma ideia.",
+            "criterionKeys": ["criterio-1"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "criterio-1",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+        ],
+        "professionalGuidance": [
+          "Observe a relação que foi compreendida e os apoios utilizados. Uma explicação aberta requer revisão; não recebe nota automática.",
+          "BNCC não foi atribuída por analogia de tema. A classificação é editorial e não valida aprendizagem com estudantes."
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "ageBand": "realizador",
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Educação financeira",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Revisão editorial por faixa: Distinguir reconhecer, aplicar e combinar uma ideia.",
+              "objective": "Distinguir reconhecer, aplicar e combinar uma ideia.",
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
+              "supports": [
+                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "realizador-responsaveis-avancado-07",
+          "sourceKind": "mission",
+          "skillKeys": ["Distinguir reconhecer, aplicar e combinar uma ideia."],
+          "prerequisiteKeys": [],
+          "trackKeys": ["educacao-financeira-realizador-responsaveis"],
+          "stage": "practice"
+        },
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Praticar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 5,
+            "prerequisites": [],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A criança reconhece que o frete entra no total, mas escolhe a menor etiqueta num problema com duas lojas. Ela conhece a frase e ainda precisa aplicar a relação. Retome a soma dos custos e ofereça outra comparação. Mandar repetir toda a biblioteca básica não esclarece necessariamente essa dificuldade. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "A análise deve conservar a relação: Distinguir reconhecer, aplicar e combinar uma ideia.",
+                      "rubric": [
+                        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+                        "Preservar privacidade e decisão de quem aprende.",
+                        "Alterar uma condição pertinente e prever como observar transferência."
+                      ],
+                      "explanation": "Depois do curso, a biblioteca básica trabalha o reconhecimento das relações e os fundamentos que a pessoa ainda precisa construir. A intermediária coloca a ideia em uso com dados e condições. A avançada combina relações, pede uma justificativa ou altera uma hipótese. Esses nomes descrevem tarefas dentro da faixa; não são rótulos de inteligência.\n\nNão precisamos cumprir um grande bloco sem pausa. Escolha um conjunto pequeno, observe a resposta e consulte a devolutiva depois da tentativa. Um acerto por eliminação ou memória pode ser um começo, mas precisa ser confirmado num caso diferente. Uma resposta errada também informa: faltou entender uma palavra, escolher a regra, calcular ou conferir o pedido?\n\nUse o vínculo com a parte do vídeo para retomar a dúvida específica. Depois tente uma variação que não seja a mesma pergunta com a resposta já lembrada. A criança pode manter áudio, leitura apoiada e objetos no estudo. Na preparação para a prova, introduza progressivamente as condições da avaliação, sem retirar apoios de aprendizagem antes de ensinar o que falta."
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-1"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Distinguir reconhecer, aplicar e combinar uma ideia.",
+                  "problemFamilyKey": "realizador-responsaveis-avancado-07",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "realizador-responsaveis-avancado-07"
+                }
+              }
+            ]
+          },
+          {
+            "key": "educador",
+            "title": "Praticar com mediação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "professional",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 5,
+            "prerequisites": [],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A criança reconhece que o frete entra no total, mas escolhe a menor etiqueta num problema com duas lojas. Ela conhece a frase e ainda precisa aplicar a relação. Retome a soma dos custos e ofereça outra comparação. Mandar repetir toda a biblioteca básica não esclarece necessariamente essa dificuldade. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "A análise deve conservar a relação: Distinguir reconhecer, aplicar e combinar uma ideia.",
+                      "rubric": [
+                        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+                        "Preservar privacidade e decisão de quem aprende.",
+                        "Alterar uma condição pertinente e prever como observar transferência."
+                      ],
+                      "explanation": "Depois do curso, a biblioteca básica trabalha o reconhecimento das relações e os fundamentos que a pessoa ainda precisa construir. A intermediária coloca a ideia em uso com dados e condições. A avançada combina relações, pede uma justificativa ou altera uma hipótese. Esses nomes descrevem tarefas dentro da faixa; não são rótulos de inteligência.\n\nNão precisamos cumprir um grande bloco sem pausa. Escolha um conjunto pequeno, observe a resposta e consulte a devolutiva depois da tentativa. Um acerto por eliminação ou memória pode ser um começo, mas precisa ser confirmado num caso diferente. Uma resposta errada também informa: faltou entender uma palavra, escolher a regra, calcular ou conferir o pedido?\n\nUse o vínculo com a parte do vídeo para retomar a dúvida específica. Depois tente uma variação que não seja a mesma pergunta com a resposta já lembrada. A criança pode manter áudio, leitura apoiada e objetos no estudo. Na preparação para a prova, introduza progressivamente as condições da avaliação, sem retirar apoios de aprendizagem antes de ensinar o que falta."
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-1"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Distinguir reconhecer, aplicar e combinar uma ideia.",
+                  "problemFamilyKey": "realizador-responsaveis-avancado-07",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "realizador-responsaveis-avancado-07"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "realizador-responsaveis-avancado-08",
+      "contentVersion": 2,
+      "content": {
+        "title": "Dar devolutiva e retomar",
+        "description": "Transformar o erro em informação sobre o próximo estudo.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Transformar o erro em informação sobre o próximo estudo.",
+            "criterionKeys": ["criterio-1"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "criterio-1",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+        ],
+        "professionalGuidance": [
+          "Observe a relação que foi compreendida e os apoios utilizados. Uma explicação aberta requer revisão; não recebe nota automática.",
+          "BNCC não foi atribuída por analogia de tema. A classificação é editorial e não valida aprendizagem com estudantes."
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "ageBand": "realizador",
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Educação financeira",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Revisão editorial por faixa: Transformar o erro em informação sobre o próximo estudo.",
+              "objective": "Transformar o erro em informação sobre o próximo estudo.",
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
+              "supports": [
+                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "realizador-responsaveis-avancado-08",
+          "sourceKind": "mission",
+          "skillKeys": ["Transformar o erro em informação sobre o próximo estudo."],
+          "prerequisiteKeys": [],
+          "trackKeys": ["educacao-financeira-realizador-responsaveis"],
+          "stage": "practice"
+        },
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Praticar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 5,
+            "prerequisites": [],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "No exemplo cem, cento e dez, cento e vinte e um, a criança diz que o segundo aumento foi dez. Você compara o saldo antes e depois e mostra onze. Em outro exemplo com saldos preparados, pergunta de qual valor saiu o novo acréscimo. Assim observa a mudança de base, sem exigir uma fórmula ainda não ensinada. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "A análise deve conservar a relação: Transformar o erro em informação sobre o próximo estudo.",
+                      "rubric": [
+                        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+                        "Preservar privacidade e decisão de quem aprende.",
+                        "Alterar uma condição pertinente e prever como observar transferência."
+                      ],
+                      "explanation": "Uma devolutiva útil aponta o que foi observado e qual relação precisa ser revista. Dizer você é bom nisso pode agradar, mas não mostra como continuar. Dizer você não sabe porcentagem também é amplo demais. Prefira algo verificável: você encontrou a parte retirada, mas a pergunta pede o que será pago.\n\nDepois da explicação, deixe a criança refazer com outros valores. Se você resolver tudo e pedir que repita, observará a reprodução do caminho. Para observar compreensão, mude uma condição e peça uma previsão. A resposta pode vir por fala ou demonstração. Não transforme escrita longa numa condição para demonstrar uma ideia financeira.\n\nRegistre só o necessário: assunto, tipo de dúvida, apoio utilizado e resultado de outra tentativa. Não use comparação pública entre irmãos ou colegas. Um apoio pode continuar necessário mesmo quando há avanço. O critério é conseguir usar a relação com os recursos combinados, e não parecer independente a qualquer custo."
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-1"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Transformar o erro em informação sobre o próximo estudo.",
+                  "problemFamilyKey": "realizador-responsaveis-avancado-08",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "realizador-responsaveis-avancado-08"
+                }
+              }
+            ]
+          },
+          {
+            "key": "educador",
+            "title": "Praticar com mediação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "professional",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 5,
+            "prerequisites": [],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "No exemplo cem, cento e dez, cento e vinte e um, a criança diz que o segundo aumento foi dez. Você compara o saldo antes e depois e mostra onze. Em outro exemplo com saldos preparados, pergunta de qual valor saiu o novo acréscimo. Assim observa a mudança de base, sem exigir uma fórmula ainda não ensinada. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "A análise deve conservar a relação: Transformar o erro em informação sobre o próximo estudo.",
+                      "rubric": [
+                        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+                        "Preservar privacidade e decisão de quem aprende.",
+                        "Alterar uma condição pertinente e prever como observar transferência."
+                      ],
+                      "explanation": "Uma devolutiva útil aponta o que foi observado e qual relação precisa ser revista. Dizer você é bom nisso pode agradar, mas não mostra como continuar. Dizer você não sabe porcentagem também é amplo demais. Prefira algo verificável: você encontrou a parte retirada, mas a pergunta pede o que será pago.\n\nDepois da explicação, deixe a criança refazer com outros valores. Se você resolver tudo e pedir que repita, observará a reprodução do caminho. Para observar compreensão, mude uma condição e peça uma previsão. A resposta pode vir por fala ou demonstração. Não transforme escrita longa numa condição para demonstrar uma ideia financeira.\n\nRegistre só o necessário: assunto, tipo de dúvida, apoio utilizado e resultado de outra tentativa. Não use comparação pública entre irmãos ou colegas. Um apoio pode continuar necessário mesmo quando há avanço. O critério é conseguir usar a relação com os recursos combinados, e não parecer independente a qualquer custo."
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-1"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Transformar o erro em informação sobre o próximo estudo.",
+                  "problemFamilyKey": "realizador-responsaveis-avancado-08",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "realizador-responsaveis-avancado-08"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "realizador-responsaveis-avancado-09",
+      "contentVersion": 2,
+      "content": {
+        "title": "Organizar uma rotina possível",
+        "description": "Construir um plano de estudo ajustável, sem sessões rígidas por idade.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Construir um plano de estudo ajustável, sem sessões rígidas por idade.",
+            "criterionKeys": ["criterio-1"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "criterio-1",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+        ],
+        "professionalGuidance": [
+          "Observe a relação que foi compreendida e os apoios utilizados. Uma explicação aberta requer revisão; não recebe nota automática.",
+          "BNCC não foi atribuída por analogia de tema. A classificação é editorial e não valida aprendizagem com estudantes."
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "ageBand": "realizador",
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Educação financeira",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Revisão editorial por faixa: Construir um plano de estudo ajustável, sem sessões rígidas por idade.",
+              "objective": "Construir um plano de estudo ajustável, sem sessões rígidas por idade.",
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
+              "supports": [
+                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "realizador-responsaveis-avancado-09",
+          "sourceKind": "mission",
+          "skillKeys": ["Construir um plano de estudo ajustável, sem sessões rígidas por idade."],
+          "prerequisiteKeys": [],
+          "trackKeys": ["educacao-financeira-realizador-responsaveis"],
+          "stage": "practice"
+        },
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Praticar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 5,
+            "prerequisites": [],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A família dispõe de três momentos curtos na semana. No primeiro, assiste e conversa sobre um conceito. No segundo, pratica e identifica uma dúvida. No terceiro, retoma e tenta uma variação. Se uma semana mudar, reajusta o plano a partir do último registro, sem tratar a mudança como fracasso. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "A análise deve conservar a relação: Construir um plano de estudo ajustável, sem sessões rígidas por idade.",
+                      "rubric": [
+                        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+                        "Preservar privacidade e decisão de quem aprende.",
+                        "Alterar uma condição pertinente e prever como observar transferência."
+                      ],
+                      "explanation": "Uma rotina de preparação precisa caber nas condições da família. Comece combinando momentos possíveis e uma meta de estudo concreta: assistir a uma parte, explicar o exemplo e tentar poucas atividades. O tempo de uma sessão não é uma medida da maturidade da criança. Pausas, retomadas e mudanças de apoio podem fazer parte do plano.\n\nDepois de cada conjunto, escolha o próximo passo pela evidência. Se a ideia ficou clara e se aplica num caso novo, avance. Se a dúvida foi uma base necessária, retome essa base. Se a pessoa cansou ou perdeu o acesso à tarefa, preserve o ponto e volte depois. Não é necessário terminar toda uma dificuldade num único dia.\n\nUma tabela simples pode ter assunto, tentativa, apoio e próxima ação. Use dados fictícios e registro privado. O planejamento também precisa de folga para imprevistos. O objetivo é chegar às situações de prova com compreensão e familiaridade com o formato, mantendo o estudo possível. O calendário ajuda a distribuir oportunidades; ele não garante uma pontuação."
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-1"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Construir um plano de estudo ajustável, sem sessões rígidas por idade.",
+                  "problemFamilyKey": "realizador-responsaveis-avancado-09",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "realizador-responsaveis-avancado-09"
+                }
+              }
+            ]
+          },
+          {
+            "key": "educador",
+            "title": "Praticar com mediação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "professional",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 5,
+            "prerequisites": [],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A família dispõe de três momentos curtos na semana. No primeiro, assiste e conversa sobre um conceito. No segundo, pratica e identifica uma dúvida. No terceiro, retoma e tenta uma variação. Se uma semana mudar, reajusta o plano a partir do último registro, sem tratar a mudança como fracasso. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "A análise deve conservar a relação: Construir um plano de estudo ajustável, sem sessões rígidas por idade.",
+                      "rubric": [
+                        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+                        "Preservar privacidade e decisão de quem aprende.",
+                        "Alterar uma condição pertinente e prever como observar transferência."
+                      ],
+                      "explanation": "Uma rotina de preparação precisa caber nas condições da família. Comece combinando momentos possíveis e uma meta de estudo concreta: assistir a uma parte, explicar o exemplo e tentar poucas atividades. O tempo de uma sessão não é uma medida da maturidade da criança. Pausas, retomadas e mudanças de apoio podem fazer parte do plano.\n\nDepois de cada conjunto, escolha o próximo passo pela evidência. Se a ideia ficou clara e se aplica num caso novo, avance. Se a dúvida foi uma base necessária, retome essa base. Se a pessoa cansou ou perdeu o acesso à tarefa, preserve o ponto e volte depois. Não é necessário terminar toda uma dificuldade num único dia.\n\nUma tabela simples pode ter assunto, tentativa, apoio e próxima ação. Use dados fictícios e registro privado. O planejamento também precisa de folga para imprevistos. O objetivo é chegar às situações de prova com compreensão e familiaridade com o formato, mantendo o estudo possível. O calendário ajuda a distribuir oportunidades; ele não garante uma pontuação."
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-1"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Construir um plano de estudo ajustável, sem sessões rígidas por idade.",
+                  "problemFamilyKey": "realizador-responsaveis-avancado-09",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "realizador-responsaveis-avancado-09"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "realizador-responsaveis-avancado-10",
+      "contentVersion": 2,
+      "content": {
+        "title": "Preparar a experiência de prova",
+        "description": "Distinguir treino com ajuda e simulado com condições combinadas.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Distinguir treino com ajuda e simulado com condições combinadas.",
+            "criterionKeys": ["criterio-1"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "criterio-1",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+        ],
+        "professionalGuidance": [
+          "Observe a relação que foi compreendida e os apoios utilizados. Uma explicação aberta requer revisão; não recebe nota automática.",
+          "BNCC não foi atribuída por analogia de tema. A classificação é editorial e não valida aprendizagem com estudantes."
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "ageBand": "realizador",
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Educação financeira",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Revisão editorial por faixa: Distinguir treino com ajuda e simulado com condições combinadas.",
+              "objective": "Distinguir treino com ajuda e simulado com condições combinadas.",
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
+              "supports": [
+                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "realizador-responsaveis-avancado-10",
+          "sourceKind": "mission",
+          "skillKeys": ["Distinguir treino com ajuda e simulado com condições combinadas."],
+          "prerequisiteKeys": [],
+          "trackKeys": ["educacao-financeira-realizador-responsaveis"],
+          "stage": "practice"
+        },
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Praticar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 5,
+            "prerequisites": [],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Durante um simulado, a criança pergunta se cem por cento do CDI significa ganhar cem por cento do dinheiro. Se você explicar a regra e ela mudar a resposta, registre que houve ensino durante a tentativa. Na correção, ensine a distinção e depois use outro item para verificar a aprendizagem. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "A análise deve conservar a relação: Distinguir treino com ajuda e simulado com condições combinadas.",
+                      "rubric": [
+                        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+                        "Preservar privacidade e decisão de quem aprende.",
+                        "Alterar uma condição pertinente e prever como observar transferência."
+                      ],
+                      "explanation": "No estudo, a explicação, a consulta e novas tentativas ajudam a aprender. No simulado, primeiro vem a tentativa; depois, a correção. Separar esses momentos permite observar o que a pessoa consegue mobilizar nas condições combinadas. Guarde as respostas comentadas para depois, sem transformar essa separação em pressão.\n\nNa edição de dois mil e vinte e sete consultada, Anos Iniciais tem quinze questões e noventa minutos. Os demais níveis têm vinte questões e cem minutos. Há cinco alternativas e uma correta; calculadora e consulta não são permitidas. As condições de acesso da aplicação devem ser verificadas com a escola. A leitura prevista para o terceiro ano não autoriza explicar o conteúdo ou sugerir alternativas.\n\nO Faísca encerra com um desafio de compreensão, sem imitar uma prova formal para a qual ainda não tem a elegibilidade usual. No Explorador, confirme a matrícula no terceiro ano para participação oficial. O perfil de idade orienta a explicação; o regulamento define a participação. Uma preparação cuidadosa conhece as duas referências."
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-1"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Distinguir treino com ajuda e simulado com condições combinadas.",
+                  "problemFamilyKey": "realizador-responsaveis-avancado-10",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "realizador-responsaveis-avancado-10"
+                }
+              }
+            ]
+          },
+          {
+            "key": "educador",
+            "title": "Praticar com mediação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "professional",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 5,
+            "prerequisites": [],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Durante um simulado, a criança pergunta se cem por cento do CDI significa ganhar cem por cento do dinheiro. Se você explicar a regra e ela mudar a resposta, registre que houve ensino durante a tentativa. Na correção, ensine a distinção e depois use outro item para verificar a aprendizagem. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "A análise deve conservar a relação: Distinguir treino com ajuda e simulado com condições combinadas.",
+                      "rubric": [
+                        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+                        "Preservar privacidade e decisão de quem aprende.",
+                        "Alterar uma condição pertinente e prever como observar transferência."
+                      ],
+                      "explanation": "No estudo, a explicação, a consulta e novas tentativas ajudam a aprender. No simulado, primeiro vem a tentativa; depois, a correção. Separar esses momentos permite observar o que a pessoa consegue mobilizar nas condições combinadas. Guarde as respostas comentadas para depois, sem transformar essa separação em pressão.\n\nNa edição de dois mil e vinte e sete consultada, Anos Iniciais tem quinze questões e noventa minutos. Os demais níveis têm vinte questões e cem minutos. Há cinco alternativas e uma correta; calculadora e consulta não são permitidas. As condições de acesso da aplicação devem ser verificadas com a escola. A leitura prevista para o terceiro ano não autoriza explicar o conteúdo ou sugerir alternativas.\n\nO Faísca encerra com um desafio de compreensão, sem imitar uma prova formal para a qual ainda não tem a elegibilidade usual. No Explorador, confirme a matrícula no terceiro ano para participação oficial. O perfil de idade orienta a explicação; o regulamento define a participação. Uma preparação cuidadosa conhece as duas referências."
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-1"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Distinguir treino com ajuda e simulado com condições combinadas.",
+                  "problemFamilyKey": "realizador-responsaveis-avancado-10",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "realizador-responsaveis-avancado-10"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "realizador-responsaveis-avancado-11",
+      "contentVersion": 2,
+      "content": {
+        "title": "Lidar com expectativas de resultado",
+        "description": "Usar domínio como meta de treino sem prometer medalha.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Usar domínio como meta de treino sem prometer medalha.",
+            "criterionKeys": ["criterio-1"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "criterio-1",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+        ],
+        "professionalGuidance": [
+          "Observe a relação que foi compreendida e os apoios utilizados. Uma explicação aberta requer revisão; não recebe nota automática.",
+          "BNCC não foi atribuída por analogia de tema. A classificação é editorial e não valida aprendizagem com estudantes."
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "ageBand": "realizador",
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Educação financeira",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Revisão editorial por faixa: Usar domínio como meta de treino sem prometer medalha.",
+              "objective": "Usar domínio como meta de treino sem prometer medalha.",
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
+              "supports": [
+                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "realizador-responsaveis-avancado-11",
+          "sourceKind": "mission",
+          "skillKeys": ["Usar domínio como meta de treino sem prometer medalha."],
+          "prerequisiteKeys": [],
+          "trackKeys": ["educacao-financeira-realizador-responsaveis"],
+          "stage": "practice"
+        },
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Praticar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 5,
+            "prerequisites": [],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um treino teve acerto total, mas todos os itens eram conhecidos. Antes de concluir que o assunto está dominado, ofereça uma situação nova. Se aparecer dúvida, o registro fica mais preciso: houve domínio daquele conjunto e ainda falta generalizar a relação. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "A análise deve conservar a relação: Usar domínio como meta de treino sem prometer medalha.",
+                      "rubric": [
+                        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+                        "Preservar privacidade e decisão de quem aprende.",
+                        "Alterar uma condição pertinente e prever como observar transferência."
+                      ],
+                      "explanation": "Queremos uma preparação que dê condições de compreender todos os assuntos e resolver questões exigentes. Podemos usar acertar tudo como meta de treino. Isso pede cobertura do conteúdo, boa explicação, prática variada e revisão das dúvidas. Não permite prometer que toda criança terá uma pontuação específica no dia da prova.\n\nUma resposta depende de conhecimento e também de interpretação, cálculo, condições de acesso e atenção naquele momento. Observe esses componentes sem atribuir um erro a falta de vontade. Se o estudo só treina reconhecimento de frases, a pessoa pode se surpreender quando o mesmo conceito aparecer de outra forma. Por isso, as bibliotecas incluem aplicação e variação.\n\nConverse sobre o resultado como informação. A criança pode dizer o que aprendeu, o que ainda precisa retomar e que apoio ajudou. Não use medalha ou comparação pública como medida de valor pessoal. Um objetivo ambicioso de aprendizagem cabe junto com o direito de perguntar, revisar e precisar de tempo."
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-1"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Usar domínio como meta de treino sem prometer medalha.",
+                  "problemFamilyKey": "realizador-responsaveis-avancado-11",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "realizador-responsaveis-avancado-11"
+                }
+              }
+            ]
+          },
+          {
+            "key": "educador",
+            "title": "Praticar com mediação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "professional",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 5,
+            "prerequisites": [],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um treino teve acerto total, mas todos os itens eram conhecidos. Antes de concluir que o assunto está dominado, ofereça uma situação nova. Se aparecer dúvida, o registro fica mais preciso: houve domínio daquele conjunto e ainda falta generalizar a relação. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "A análise deve conservar a relação: Usar domínio como meta de treino sem prometer medalha.",
+                      "rubric": [
+                        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+                        "Preservar privacidade e decisão de quem aprende.",
+                        "Alterar uma condição pertinente e prever como observar transferência."
+                      ],
+                      "explanation": "Queremos uma preparação que dê condições de compreender todos os assuntos e resolver questões exigentes. Podemos usar acertar tudo como meta de treino. Isso pede cobertura do conteúdo, boa explicação, prática variada e revisão das dúvidas. Não permite prometer que toda criança terá uma pontuação específica no dia da prova.\n\nUma resposta depende de conhecimento e também de interpretação, cálculo, condições de acesso e atenção naquele momento. Observe esses componentes sem atribuir um erro a falta de vontade. Se o estudo só treina reconhecimento de frases, a pessoa pode se surpreender quando o mesmo conceito aparecer de outra forma. Por isso, as bibliotecas incluem aplicação e variação.\n\nConverse sobre o resultado como informação. A criança pode dizer o que aprendeu, o que ainda precisa retomar e que apoio ajudou. Não use medalha ou comparação pública como medida de valor pessoal. Um objetivo ambicioso de aprendizagem cabe junto com o direito de perguntar, revisar e precisar de tempo."
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-1"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Usar domínio como meta de treino sem prometer medalha.",
+                  "problemFamilyKey": "realizador-responsaveis-avancado-11",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "realizador-responsaveis-avancado-11"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "realizador-responsaveis-avancado-12",
+      "contentVersion": 2,
+      "content": {
+        "title": "Montar o plano de acompanhamento",
+        "description": "Integrar vídeos, atividades, registros e revisão final.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Integrar vídeos, atividades, registros e revisão final.",
+            "criterionKeys": ["criterio-1"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "criterio-1",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+        ],
+        "professionalGuidance": [
+          "Observe a relação que foi compreendida e os apoios utilizados. Uma explicação aberta requer revisão; não recebe nota automática.",
+          "BNCC não foi atribuída por analogia de tema. A classificação é editorial e não valida aprendizagem com estudantes."
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "ageBand": "realizador",
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Educação financeira",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Revisão editorial por faixa: Integrar vídeos, atividades, registros e revisão final.",
+              "objective": "Integrar vídeos, atividades, registros e revisão final.",
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
+              "supports": [
+                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "realizador-responsaveis-avancado-12",
+          "sourceKind": "mission",
+          "skillKeys": ["Integrar vídeos, atividades, registros e revisão final."],
+          "prerequisiteKeys": [],
+          "trackKeys": ["educacao-financeira-realizador-responsaveis"],
+          "stage": "practice"
+        },
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Praticar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 5,
+            "prerequisites": [],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "No plano fictício, preços já foi aplicado bem, juros compostos ainda depende de copiar a tabela e liquidez foi compreendida com cartões de prazo. A semana seguinte retoma a mudança de base e mantém uma pequena variação de preços e liquidez, em vez de reiniciar todo o curso. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "A análise deve conservar a relação: Integrar vídeos, atividades, registros e revisão final.",
+                      "rubric": [
+                        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+                        "Preservar privacidade e decisão de quem aprende.",
+                        "Alterar uma condição pertinente e prever como observar transferência."
+                      ],
+                      "explanation": "Agora podemos organizar o acompanhamento em quatro movimentos. Primeiro, conheça o curso e os apoios da faixa. Depois, ofereça a explicação em vídeo e uma conversa curta sobre o exemplo. Em seguida, use as três bibliotecas para observar reconhecimento, aplicação e combinação. Por fim, faça a avaliação adequada e transforme a correção num plano de revisão.\n\nO plano pode escolher poucos assuntos por vez. Não precisa expor dados financeiros da família nem comprar materiais. Use os exemplos fictícios e os meios de comunicação da criança. Para cada dúvida, procure a parte de vídeo ligada ao tópico e uma nova situação de prática. Um registro curto evita repetir tudo sem saber o que está sendo retomado.\n\nSeu papel é criar condições, ajudar a acessar e preservar a decisão da criança. Se ela pedir uma explicação que você ainda não sabe dar, consulte o curso comum de fundamentos financeiros. Aprender junto é possível. O que dá confiança ao acompanhamento é conseguir mostrar uma relação, reconhecer um limite e escolher um próximo passo compreensível."
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-1"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Integrar vídeos, atividades, registros e revisão final.",
+                  "problemFamilyKey": "realizador-responsaveis-avancado-12",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "realizador-responsaveis-avancado-12"
+                }
+              }
+            ]
+          },
+          {
+            "key": "educador",
+            "title": "Praticar com mediação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "professional",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 5,
+            "prerequisites": [],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "No plano fictício, preços já foi aplicado bem, juros compostos ainda depende de copiar a tabela e liquidez foi compreendida com cartões de prazo. A semana seguinte retoma a mudança de base e mantém uma pequena variação de preços e liquidez, em vez de reiniciar todo o curso. Proponha uma variação pertinente e diga que evidência distinguiria compreensão de repetição.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "A análise deve conservar a relação: Integrar vídeos, atividades, registros e revisão final.",
+                      "rubric": [
+                        "Relacionar a intervenção à aprendizagem e ao apoio necessário.",
+                        "Preservar privacidade e decisão de quem aprende.",
+                        "Alterar uma condição pertinente e prever como observar transferência."
+                      ],
+                      "explanation": "Agora podemos organizar o acompanhamento em quatro movimentos. Primeiro, conheça o curso e os apoios da faixa. Depois, ofereça a explicação em vídeo e uma conversa curta sobre o exemplo. Em seguida, use as três bibliotecas para observar reconhecimento, aplicação e combinação. Por fim, faça a avaliação adequada e transforme a correção num plano de revisão.\n\nO plano pode escolher poucos assuntos por vez. Não precisa expor dados financeiros da família nem comprar materiais. Use os exemplos fictícios e os meios de comunicação da criança. Para cada dúvida, procure a parte de vídeo ligada ao tópico e uma nova situação de prática. Um registro curto evita repetir tudo sem saber o que está sendo retomado.\n\nSeu papel é criar condições, ajudar a acessar e preservar a decisão da criança. Se ela pedir uma explicação que você ainda não sabe dar, consulte o curso comum de fundamentos financeiros. Aprender junto é possível. O que dá confiança ao acompanhamento é conseguir mostrar uma relação, reconhecer um limite e escolher um próximo passo compreensível."
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-1"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Integrar vídeos, atividades, registros e revisão final.",
+                  "problemFamilyKey": "realizador-responsaveis-avancado-12",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "realizador-responsaveis-avancado-12"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -38,24 +38,52 @@ type Manifesto = {
 
 describe.each(cursos)('curso para pais %s', (curso) => {
   const pasta = resolve(PASTA_PAIS, curso)
-  const arquivos = readdirSync(pasta)
-  const manifestos = arquivos.filter((nome) => nome.endsWith('.manifesto.json')).sort()
+  const pacotePath = resolve(pasta, 'nativo/curso.json')
+  const pacote = existsSync(pacotePath)
+    ? (JSON.parse(readFileSync(pacotePath, 'utf8')) as {
+        courseSlug: string
+        learner: string
+        lessonFiles: string[]
+      })
+    : null
+  const pastaManifestos = pacote ? resolve(pasta, 'nativo') : pasta
+  const arquivos = readdirSync(pasta, { withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => entry.name)
+    .concat(
+      pacote
+        ? readdirSync(resolve(pasta, 'roteiros'))
+            .filter((nome) => /\.(roteiro\.md|elevenlabs\.txt)$/.test(nome))
+            .map((nome) => `roteiros/${nome}`)
+        : [],
+    )
+  const manifestos = readdirSync(pastaManifestos)
+    .filter((nome) => nome.endsWith('.manifesto.json'))
+    .sort()
 
   const conteudoDaApostila = resolve(import.meta.dir, `../recursos/${curso}/caderno-conteudo.json`)
 
   // A apostila pode vir numa segunda etapa: ela é cobrada quando o conteúdo dela já existe.
   test('tem aulas, módulos, fontes e, quando há conteúdo de apostila, o PDF', () => {
     expect(manifestos.length).toBeGreaterThan(0)
-    const obrigatorios = ['README.md', 'modulos.md', 'fontes.md']
+    const obrigatorios = ['README.md', pacote ? 'nativo/modulos.md' : 'modulos.md', 'fontes.md']
     if (existsSync(conteudoDaApostila)) obrigatorios.push('apostila.pdf')
     for (const nome of obrigatorios) expect(existsSync(resolve(pasta, nome))).toBe(true)
+    if (pacote) {
+      expect(pacote.learner).toBe('parents')
+      expect([...pacote.lessonFiles].sort()).toEqual(manifestos)
+    }
   })
 
   test.each(manifestos)('%s passa no validador do core', (nome) => {
-    const manifesto = JSON.parse(readFileSync(resolve(pasta, nome), 'utf8')) as Manifesto
+    const manifesto = JSON.parse(readFileSync(resolve(pastaManifestos, nome), 'utf8')) as Manifesto
     expect(isLearningManifest(manifesto)).toBe(true)
-    expect(manifesto.courseSlug).toBe(curso)
-    expect(nome).toBe(`${manifesto.lessonSlug}.manifesto.json`)
+    expect(manifesto.courseSlug).toBe(pacote?.courseSlug ?? curso)
+    expect(manifesto.lessonSlug).toBe(
+      pacote
+        ? `${pacote.courseSlug}-${nome.replace('.manifesto.json', '')}`
+        : nome.replace('.manifesto.json', ''),
+    )
     for (const secao of manifesto.sections) {
       expect(isSectionCompletion(secao.completion)).toBe(true)
       expect(secao.workspaceKey).toBeNull()
@@ -67,7 +95,7 @@ describe.each(cursos)('curso para pais %s', (curso) => {
   })
 
   test.each(manifestos)('%s não usa Estúdio nem Pinta (régua de publicação)', (nome) => {
-    const manifesto = JSON.parse(readFileSync(resolve(pasta, nome), 'utf8')) as Manifesto
+    const manifesto = JSON.parse(readFileSync(resolve(pastaManifestos, nome), 'utf8')) as Manifesto
     const blocos = manifesto.blocks
       .filter((bloco) => bloco.content)
       .map((bloco) => ({ id: bloco.key, content: { kind: String(bloco.content?.kind) } }))
@@ -102,7 +130,11 @@ describe.each(cursos)('curso para pais %s', (curso) => {
   test('o que os pais leem não cita outra autora nem a palestra de origem', () => {
     const textoDoCurso = arquivos
       .filter((n) => /\.(roteiro\.md|manifesto\.json)$/.test(n) || /-aula-\d+\.md$/.test(n))
-      .concat(['README.md', 'modulos.md'])
+      .concat([
+        'README.md',
+        pacote ? 'nativo/modulos.md' : 'modulos.md',
+        ...manifestos.map((nome) => (pacote ? `nativo/${nome}` : nome)),
+      ])
       .map((nome) => ({ nome, texto: readFileSync(resolve(pasta, nome), 'utf8') }))
     if (existsSync(conteudoDaApostila))
       textoDoCurso.push({

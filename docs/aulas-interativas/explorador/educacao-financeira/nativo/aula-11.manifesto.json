@@ -1,0 +1,62 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-explorador",
+  "lessonSlug": "educacao-financeira-explorador-aula-11",
+  "title": "Emissores e proteções",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Quem recebe o empréstimo?\n\nRelacionar, com consulta, um título à instituição que recebeu o empréstimo.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a11-p01"
+    },
+    {
+      "key": "ponte-1",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+      }
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Proteção tem cobertura e limite\n\nReconhecer que a proteção depende de produto e condições, sem memorizar limites.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a11-p02"
+    },
+    {
+      "key": "ponte-2",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Quem recebe o empréstimo?",
+      "objective": "Relacionar, com consulta, um título à instituição que recebeu o empréstimo.",
+      "intent": "explanation",
+      "blockKeys": ["video-1", "ponte-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Proteção tem cobertura e limite",
+      "objective": "Reconhecer que a proteção depende de produto e condições, sem memorizar limites.",
+      "intent": "explanation",
+      "blockKeys": ["video-2", "ponte-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    }
+  ]
+}

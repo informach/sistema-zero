@@ -1,0 +1,62 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-realizador-educadores",
+  "lessonSlug": "educacao-financeira-realizador-educadores-aula-15",
+  "title": "Planejar pela matriz e pela evidência / Diagnosticar sem confundir barreiras",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Planejar pela matriz e pela evidência\n\nLigar conteúdo, representação, prática e avaliação.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-educadores-a01-p01"
+    },
+    {
+      "key": "ponte-1",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+      }
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Diagnosticar sem confundir barreiras\n\nDistinguir leitura, operação, matemática e conceito financeiro.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-educadores-a01-p02"
+    },
+    {
+      "key": "ponte-2",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Planejar pela matriz e pela evidência",
+      "objective": "Ligar conteúdo, representação, prática e avaliação.",
+      "intent": "explanation",
+      "blockKeys": ["video-1", "ponte-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Diagnosticar sem confundir barreiras",
+      "objective": "Distinguir leitura, operação, matemática e conceito financeiro.",
+      "intent": "explanation",
+      "blockKeys": ["video-2", "ponte-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    }
+  ]
+}
