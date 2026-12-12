@@ -5,7 +5,12 @@ export interface LessonObjectiveReferenceReader {
     blockId: string
     sectionId: string
     contentRevision: string
-  }): Promise<{ registry: unknown } | null>
+  }): Promise<{ registry: unknown; referenceRevision: string } | null>
   /** Scalar revision fence; never reload private snapshots during a transfer. */
-  isCurrent(input: Parameters<LessonObjectiveReferenceReader['read']>[0]): Promise<boolean>
+  isCurrent(
+    input: Parameters<LessonObjectiveReferenceReader['read']>[0] & {
+      /** Opaque storage revision, including private-only updates that preserve contentRevision. */
+      referenceRevision: string
+    },
+  ): Promise<boolean>
 }

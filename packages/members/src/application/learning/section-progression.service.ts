@@ -819,6 +819,7 @@ export class SectionProgressionService {
     }
     // O que o jogo mostrou em cada objetivo de execução (JavaScript e Python).
     const observados = new Map<string, string>()
+    let assertReferencesCurrent: (() => Promise<void>) | undefined
     if (pythonChecks.length) {
       const checker = this.python?.checker
       const reader = this.objectiveReferences
@@ -894,6 +895,18 @@ export class SectionProgressionService {
           }),
         )
         if (!selected) throw new LearningConflictError()
+        const privateScope = {
+          lessonId: lesson.id,
+          blockId: initialWorkspace.id,
+          sectionId: section.id,
+          contentRevision,
+          referenceRevision: selected.referenceRevision,
+        }
+        assertReferencesCurrent = async () => {
+          if (!(await owned(() => referenceReader.isCurrent(privateScope))))
+            throw new LearningConflictError()
+        }
+        await assertReferencesCurrent()
         registry = selected.registry
       }
       const parsedExamples = readStudioProjectExamples(registry)
@@ -937,6 +950,7 @@ export class SectionProgressionService {
       if (!context.privileged)
         await owned(() => this.assertSection(owner, fresh, sectionId, false, { signal }))
     }
+    await assertReferencesCurrent?.()
     const results = evaluation.results.map((r) => ({ id: r.checkId, passed: r.passed }))
     // A resposta leva também o que o jogo mostrou (coluna "Aconteceu" do Construtor); o progresso
     // guardado continua só com o veredito.

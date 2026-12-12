@@ -5,7 +5,7 @@ import {
   readStudioProjectExamples,
   resolveStudioSectionExamples,
 } from '@sistemazero/core/learning'
-import { eq } from 'drizzle-orm'
+import { eq, sql } from 'drizzle-orm'
 import { captureAuthoringPythonObjectiveReferences } from '../../src/application/studio/python-authoring-objective-references'
 import { captureLessonPythonObjectiveReferences } from '../../src/application/studio/python-objective-references'
 import { DrizzleCourseRepository } from '../../src/infrastructure/persistence/drizzle/course.repository'
@@ -124,7 +124,8 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       const mirrored = await new InMemoryLessonObjectiveReferenceReader(
         new DrizzleCourseRepository(db()),
       ).read(input)
-      expect(mirrored).toEqual(selected)
+      expect(mirrored?.registry).toEqual(selected?.registry)
+      expect(selected?.referenceRevision).toMatch(/^\d+$/)
       const result = await parsed(input)
       if (result.kind !== 'valid') throw new Error('Invalid selected registry')
       expect(Object.keys(result.value.examples).sort()).toEqual([entryId, solutionId].sort())
@@ -212,19 +213,40 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       const visible = await new DrizzleCourseRepository(db()).findLessonWithContent(input.lessonId)
       expect(JSON.stringify(visible)).not.toContain('PRIVATE PYTHON SOLUTION')
       expect(JSON.stringify(visible)).not.toContain('private_model_only')
-      expect(await reader().isCurrent(input)).toBe(true)
+      const selected = await reader().read(input)
+      if (!selected) throw new Error('Missing private revision')
+      const pinned = { ...input, referenceRevision: selected.referenceRevision }
+      expect(await reader().isCurrent(pinned)).toBe(true)
+      const changed = structuredClone(registry)
+      changed.examples[solutionId]!.name = 'Privately changed without resetting the learner'
+      await db()
+        .update(lessonBlocks)
+        .set({
+          content: sql`jsonb_set(${lessonBlocks.content}, '{projectExamples}', ${JSON.stringify(changed)}::jsonb)`,
+        })
+        .where(eq(lessonBlocks.id, input.blockId))
+      expect(await reader().read(input)).not.toBeNull()
+      expect(await reader().isCurrent(pinned)).toBe(false)
+      await expect(lease.assertCurrent(new AbortController().signal)).rejects.toThrow()
       await db()
         .update(lessonBlocks)
         .set({ contentRevision: 'c'.repeat(32) })
         .where(eq(lessonBlocks.id, input.blockId))
-      expect(await reader().isCurrent(input)).toBe(false)
+      expect(await reader().isCurrent(pinned)).toBe(false)
       await expect(lease.assertCurrent(new AbortController().signal)).rejects.toThrow()
-      expect(await reader().isCurrent({ ...input, contentRevision: 'c'.repeat(32) })).toBe(true)
+      const next = await reader().read({ ...input, contentRevision: 'c'.repeat(32) })
+      if (!next) throw new Error('Missing current revision')
+      const current = {
+        ...input,
+        contentRevision: 'c'.repeat(32),
+        referenceRevision: next.referenceRevision,
+      }
+      expect(await reader().isCurrent(current)).toBe(true)
       await db()
         .update(lessonBlocks)
         .set({ archivedAt: new Date() })
         .where(eq(lessonBlocks.id, input.blockId))
-      expect(await reader().isCurrent({ ...input, contentRevision: 'c'.repeat(32) })).toBe(false)
+      expect(await reader().isCurrent(current)).toBe(false)
     })
 
     test('invalid headers, versions, associations and dangling references never become absence', async () => {

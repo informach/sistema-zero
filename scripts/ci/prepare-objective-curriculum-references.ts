@@ -54,7 +54,7 @@ for (const [index, lesson] of aulasDino.entries()) {
 }
 await writeFile(
   resolve(target, 'receipt.json'),
-  JSON.stringify({ version: 1, sourceSha: process.env.GITHUB_SHA, receipt }, null, 2) + '\n',
+  `${JSON.stringify({ version: 1, sourceSha: process.env.GITHUB_SHA, receipt }, null, 2)}\n`,
 )
 console.log(
   JSON.stringify({

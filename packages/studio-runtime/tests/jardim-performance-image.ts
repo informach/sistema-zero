@@ -126,6 +126,10 @@ for (let sample = 0; sample < count; sample++) {
         memoryPeakBytes <= 3 * 1024 ** 3,
     )
     assert.equal(output.observations.length, options.objectives.length)
+    await writeFile(
+      resolve(root, `.cache/runtime-performance/${scenario}-${sample}-${policy}-execution.json`),
+      JSON.stringify({ scenario, sample, policy, image: activeImage, output, timings }, null, 2),
+    )
     assert(
       output.observations.every(
         (item: { error?: unknown; errors?: unknown[] } | null) =>

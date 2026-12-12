@@ -1498,7 +1498,10 @@
             "freeExploration": true,
             "preset": {
               "id": "duas-caixas-nave",
-              "areas": ["start", "loop"],
+              "areas": [
+                "start",
+                "loop"
+              ],
               "cards": [
                 {
                   "id": "move",
@@ -1507,7 +1510,10 @@
                 }
               ]
             },
-            "goals": ["once", "always"],
+            "goals": [
+              "once",
+              "always"
+            ],
             "goalCopy": {
               "once": {
                 "label": "Uma vez, no começo: o Dino andou um pouquinho e parou",
@@ -1565,7 +1571,11 @@
           "cenario": "corre-dino",
           "setup": {
             "freeExploration": true,
-            "goals": ["border-on", "resized", "target"],
+            "goals": [
+              "border-on",
+              "resized",
+              "target"
+            ],
             "goalCopy": {
               "border-on": {
                 "label": "A borda mostra onde a tela acaba",
@@ -1639,7 +1649,11 @@
           "cenario": "corre-dino",
           "setup": {
             "freeExploration": true,
-            "goals": ["right", "down", "origin"],
+            "goals": [
+              "right",
+              "down",
+              "origin"
+            ],
             "goalCopy": {
               "right": {
                 "label": "Um x maior levou o Dino para a direita",
@@ -1689,7 +1703,10 @@
           "cenario": "corre-dino",
           "setup": {
             "freeExploration": true,
-            "goals": ["hidden", "visible"],
+            "goals": [
+              "hidden",
+              "visible"
+            ],
             "goalCopy": {
               "hidden": {
                 "label": "O Dino existe nos bastidores, mesmo sem aparecer",
@@ -1736,7 +1753,9 @@
         "purpose": "submission",
         "chain": "corre-dino",
         "level": "iniciante-2d",
-        "allowedModes": ["blocks"],
+        "allowedModes": [
+          "blocks"
+        ],
         "allowLevelReveal": false,
         "allowBlocks": [
           "sz_frame_start",
@@ -1789,6 +1808,202 @@
               "installedAt": 0
             }
           ]
+        },
+        "projectExamples": {
+          "version": 1,
+          "examples": {
+            "ef36026a-3f88-578b-a6fd-daac33570c7d": {
+              "formatVersion": 2,
+              "projectTools": [],
+              "id": "manifest-dino-etapa-1",
+              "name": "Corre, Dino!",
+              "createdAt": 0,
+              "updatedAt": 0,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Corre, Dino!</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "SZGame2D.onStart(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZGame2D.restart());\n  // Ao iniciar\n  SZGame2D.setupStage(480, 270, \"#81d4fa\");\n  SZGame2D.showStageBorder(\"#ffffff\", 4);\n  const dino = SZGame2D.createDino({ x: 110, y: 150, size: 64, color: \"#8b5cf6\" });\n  // Quando acontecer\n  // Enquanto estiver rodando\n}, \"__sz-project\");\n"
+              },
+              "extraFiles": [],
+              "assets": [],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "g2d:setupStage",
+                      "width": {
+                        "type": "num",
+                        "value": 480,
+                        "__id": "dino-ref-2"
+                      },
+                      "height": {
+                        "type": "num",
+                        "value": 270,
+                        "__id": "dino-ref-3"
+                      },
+                      "bg": "#81d4fa",
+                      "__id": "dino-ref-1"
+                    },
+                    {
+                      "type": "g2d:stageBorder",
+                      "color": "#ffffff",
+                      "width": {
+                        "type": "num",
+                        "value": 4,
+                        "__id": "dino-ref-5"
+                      },
+                      "__id": "dino-ref-4"
+                    },
+                    {
+                      "type": "g2d:createDino",
+                      "varName": "dino",
+                      "x": {
+                        "type": "num",
+                        "value": 110,
+                        "__id": "dino-ref-7"
+                      },
+                      "y": {
+                        "type": "num",
+                        "value": 150,
+                        "__id": "dino-ref-8"
+                      },
+                      "size": {
+                        "type": "num",
+                        "value": 64,
+                        "__id": "dino-ref-9"
+                      },
+                      "color": "#8b5cf6",
+                      "__id": "dino-ref-6"
+                    }
+                  ],
+                  "events": [],
+                  "loops": []
+                },
+                "extensions": [
+                  {
+                    "extensionId": "game-2d"
+                  }
+                ]
+              },
+              "blocksState": {
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "sz_frame_start",
+                      "fields": {},
+                      "inputs": {
+                        "CHILDREN": {
+                          "block": {
+                            "type": "sz_g2d_setup_stage",
+                            "fields": {
+                              "BG": "#81d4fa"
+                            },
+                            "inputs": {
+                              "W": {
+                                "shadow": {
+                                  "type": "sz_val_number",
+                                  "fields": {
+                                    "NUM": 480
+                                  }
+                                }
+                              },
+                              "H": {
+                                "shadow": {
+                                  "type": "sz_val_number",
+                                  "fields": {
+                                    "NUM": 270
+                                  }
+                                }
+                              }
+                            },
+                            "next": {
+                              "block": {
+                                "type": "sz_g2d_stage_border",
+                                "fields": {
+                                  "COLOR": "#ffffff"
+                                },
+                                "inputs": {
+                                  "WIDTH": {
+                                    "shadow": {
+                                      "type": "sz_val_number",
+                                      "fields": {
+                                        "NUM": 4
+                                      }
+                                    }
+                                  }
+                                },
+                                "next": {
+                                  "block": {
+                                    "type": "sz_g2d_create_dino",
+                                    "fields": {
+                                      "NAME": "dino",
+                                      "COLOR": "#8b5cf6"
+                                    },
+                                    "inputs": {
+                                      "X": {
+                                        "shadow": {
+                                          "type": "sz_val_number",
+                                          "fields": {
+                                            "NUM": 110
+                                          }
+                                        }
+                                      },
+                                      "Y": {
+                                        "shadow": {
+                                          "type": "sz_val_number",
+                                          "fields": {
+                                            "NUM": 150
+                                          }
+                                        }
+                                      },
+                                      "SIZE": {
+                                        "shadow": {
+                                          "type": "sz_val_number",
+                                          "fields": {
+                                            "NUM": 64
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "installedExtensions": [
+                {
+                  "id": "game-2d",
+                  "version": "1.2.0",
+                  "installedAt": 0
+                }
+              ]
+            }
+          },
+          "sections": {
+            "area-e-tela": {
+              "solutionExampleId": "ef36026a-3f88-578b-a6fd-daac33570c7d"
+            },
+            "borda": {
+              "solutionExampleId": "ef36026a-3f88-578b-a6fd-daac33570c7d"
+            },
+            "criar-dino": {
+              "solutionExampleId": "ef36026a-3f88-578b-a6fd-daac33570c7d"
+            },
+            "entrega": {
+              "solutionExampleId": "ef36026a-3f88-578b-a6fd-daac33570c7d"
+            }
+          }
         }
       }
     }
@@ -1799,13 +2014,20 @@
       "title": "Jogue antes de construir",
       "intent": "presentation",
       "objective": "Sua vez! Jogue a versão pronta e pule os cactos com a barra de espaço, a seta para cima ou um toque na parte de cima da tela. Quando terminar, clique em Próxima parte.",
-      "blockKeys": ["video-abertura", "fala-apresentacao", "jogo-pronto"],
+      "blockKeys": [
+        "video-abertura",
+        "fala-apresentacao",
+        "jogo-pronto"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-abertura", "jogo-pronto"]
+        "blockIds": [
+          "video-abertura",
+          "jogo-pronto"
+        ]
       }
     },
     {
@@ -1813,13 +2035,19 @@
       "title": "Seu passo a passo do projeto",
       "intent": "material",
       "objective": "Este é o seu Passo a passo do projeto! Quando precisar de um passo, você pode ler aqui mesmo ou baixar para guardar. Para continuar, clique em Próxima parte.",
-      "blockKeys": ["video-caderno", "fala-caderno", "caderno"],
+      "blockKeys": [
+        "video-caderno",
+        "fala-caderno",
+        "caderno"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-caderno"]
+        "blockIds": [
+          "video-caderno"
+        ]
       }
     },
     {
@@ -1837,7 +2065,10 @@
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-uma-vez-e-sempre", "experiencia-uma-vez-e-sempre"]
+        "blockIds": [
+          "video-uma-vez-e-sempre",
+          "experiencia-uma-vez-e-sempre"
+        ]
       }
     },
     {
@@ -1845,13 +2076,20 @@
       "title": "Qual é o tamanho da tela?",
       "intent": "exploration",
       "objective": "Sua vez! Investigue o que a largura e a altura mudam na tela do jogo. O Zappy te mostra o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.",
-      "blockKeys": ["video-limite-da-tela", "fala-limite-da-tela", "experiencia-tela"],
+      "blockKeys": [
+        "video-limite-da-tela",
+        "fala-limite-da-tela",
+        "experiencia-tela"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-limite-da-tela", "experiencia-tela"]
+        "blockIds": [
+          "video-limite-da-tela",
+          "experiencia-tela"
+        ]
       }
     },
     {
@@ -1859,13 +2097,18 @@
       "title": "Prepare a tela do jogo",
       "intent": "application",
       "objective": "Agora prepare a tela do seu jogo! Coloque Ao iniciar no projeto e, dentro dela, a tela de 480 por 270. Depois, clique em Verificar projeto e, em seguida, em Próxima parte.",
-      "blockKeys": ["video-area-e-tela", "fala-area-e-tela"],
+      "blockKeys": [
+        "video-area-e-tela",
+        "fala-area-e-tela"
+      ],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-area-e-tela"],
+        "blockIds": [
+          "video-area-e-tela"
+        ],
         "projectChecks": [
           {
             "id": "area-iniciar",
@@ -1897,13 +2140,18 @@
       "title": "Mostre o limite da tela",
       "intent": "application",
       "objective": "Agora mostre onde a tela do seu jogo acaba! Coloque Mostrar a borda da tela logo abaixo da preparação, com espessura 4. Depois, clique em Verificar projeto e, em seguida, em Próxima parte.",
-      "blockKeys": ["video-borda", "fala-borda"],
+      "blockKeys": [
+        "video-borda",
+        "fala-borda"
+      ],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-borda"],
+        "blockIds": [
+          "video-borda"
+        ],
         "projectChecks": [
           {
             "id": "tela-antes-da-borda",
@@ -1947,13 +2195,20 @@
       "title": "Onde fica o Dino?",
       "intent": "exploration",
       "objective": "Sua vez! Investigue como dois números dizem o lugar do Dino na tela. O Zappy te mostra o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.",
-      "blockKeys": ["video-coordenadas", "fala-coordenadas", "experiencia-coordenadas"],
+      "blockKeys": [
+        "video-coordenadas",
+        "fala-coordenadas",
+        "experiencia-coordenadas"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-coordenadas", "experiencia-coordenadas"]
+        "blockIds": [
+          "video-coordenadas",
+          "experiencia-coordenadas"
+        ]
       }
     },
     {
@@ -1961,13 +2216,20 @@
       "title": "Existir e aparecer",
       "intent": "exploration",
       "objective": "Sua vez! Investigue se o Dino que existe no jogo já aparece na tela. O Zappy te mostra o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.",
-      "blockKeys": ["video-criar-e-mostrar", "fala-criar-e-mostrar", "descoberta"],
+      "blockKeys": [
+        "video-criar-e-mostrar",
+        "fala-criar-e-mostrar",
+        "descoberta"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-criar-e-mostrar", "descoberta"]
+        "blockIds": [
+          "video-criar-e-mostrar",
+          "descoberta"
+        ]
       }
     },
     {
@@ -1975,13 +2237,18 @@
       "title": "Crie o Dino nos bastidores",
       "intent": "application",
       "objective": "Agora crie o seu Dino! Coloque Criar dinossauro logo abaixo da borda, com x 110, y 150 e tamanho 64. Depois, clique em Verificar projeto e, em seguida, em Próxima parte.",
-      "blockKeys": ["video-criar-dino", "fala-criar-dino"],
+      "blockKeys": [
+        "video-criar-dino",
+        "fala-criar-dino"
+      ],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-criar-dino"],
+        "blockIds": [
+          "video-criar-dino"
+        ],
         "projectChecks": [
           {
             "id": "borda-antes-do-dino",
@@ -2055,13 +2322,20 @@
       "title": "Teste e envie seu jogo",
       "intent": "delivery",
       "objective": "Hora de conferir e enviar o seu jogo! Confira a tela, a borda e o Dino, clique em Verificar projeto e depois em Enviar meu projeto. Confirme em Enviar e, quando o envio terminar, clique em Concluir aula.",
-      "blockKeys": ["video-entrega", "fala-entrega", "projeto"],
+      "blockKeys": [
+        "video-entrega",
+        "fala-entrega",
+        "projeto"
+      ],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-entrega", "projeto"],
+        "blockIds": [
+          "video-entrega",
+          "projeto"
+        ],
         "projectChecks": [
           {
             "id": "area-iniciar",

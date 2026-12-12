@@ -67,6 +67,7 @@ jobs:
       - run: bun --no-env-file test --cwd packages/members tests/unit/python-objective-references.test.ts tests/unit/python-objective-source-analysis.test.ts tests/unit/python-authoring-objective-references.test.ts
       - run: bun --no-env-file test --cwd packages/members tests/unit/python-project-checker.test.ts
       - run: bun --no-env-file test --cwd packages/members tests/integration/python-section-project.test.ts tests/integration/python-project-check-authoring.test.ts
+      - run: bun --no-env-file test --cwd packages/members tests/integration/section-objectives-execution.test.ts
       - run: bun --no-env-file test --cwd packages/admin tests/python-objective-authoring-request.test.ts
       - run: bun --no-env-file test --cwd packages/members tests/unit/activity-studio-objective-rules.test.ts
       - run: bun --no-env-file packages/members/tests/fixtures/python-objective-source-fence.ts

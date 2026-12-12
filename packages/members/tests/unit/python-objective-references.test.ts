@@ -41,7 +41,7 @@ async function fixture(owner: PythonCheckOwner = { userId: 'learner', accountId:
         sectionId: scope.sectionId,
         contentRevision: scope.contentRevision,
       })
-      return selected
+      return selected ? { ...selected, referenceRevision: 'private-v1' } : null
     },
     async isCurrent() {
       fences++

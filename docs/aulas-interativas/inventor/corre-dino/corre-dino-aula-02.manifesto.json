@@ -73,7 +73,11 @@
           "cenario": "corre-dino",
           "setup": {
             "freeExploration": true,
-            "goals": ["frozen", "trail", "moving"],
+            "goals": [
+              "frozen",
+              "trail",
+              "moving"
+            ],
             "goalCopy": {
               "frozen": {
                 "label": "Desenhando só no começo, a tela não mudou",
@@ -147,7 +151,11 @@
           "cenario": "corre-dino",
           "setup": {
             "freeExploration": true,
-            "goals": ["front", "covered", "back-in-front"],
+            "goals": [
+              "front",
+              "covered",
+              "back-in-front"
+            ],
             "goalCopy": {
               "front": {
                 "label": "Com o Dino desenhado por último, o Dino apareceu inteiro",
@@ -221,7 +229,11 @@
           "cenario": "corre-dino",
           "setup": {
             "freeExploration": true,
-            "goals": ["heard-empty", "says-goal", "says-control"],
+            "goals": [
+              "heard-empty",
+              "says-goal",
+              "says-control"
+            ],
             "goalCopy": {
               "heard-empty": {
                 "label": "Sem frase, a pessoa ouve só Imagem",
@@ -272,7 +284,9 @@
         "purpose": "submission",
         "chain": "corre-dino",
         "level": "iniciante-2d",
-        "allowedModes": ["blocks"],
+        "allowedModes": [
+          "blocks"
+        ],
         "allowLevelReveal": false,
         "allowBlocks": [
           "sz_frame_loops",
@@ -468,6 +482,267 @@
               "installedAt": 0
             }
           ]
+        },
+        "projectExamples": {
+          "version": 1,
+          "examples": {
+            "4deeedb6-afba-585e-a487-11bea25c601d": {
+              "formatVersion": 2,
+              "projectTools": [],
+              "id": "manifest-dino-etapa-2",
+              "name": "Corre, Dino!",
+              "createdAt": 0,
+              "updatedAt": 0,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Corre, Dino!</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "SZGame2D.onStart(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZGame2D.restart());\n  // Ao iniciar\n  SZGame2D.setupStage(480, 270, \"#81d4fa\");\n  SZGame2D.setStageDescription(\"Corra com o dino e pule os cactos apertando espaço\");\n  const dino = SZGame2D.createDino({ x: 110, y: 150, size: 64, color: \"#8b5cf6\" });\n  // Quando acontecer\n  // Enquanto estiver rodando\n  // O jogo roda 60 passos por segundo: cada volta desenha um \"quadro\" do filme.\n  SZGame2D.gameLoop(function update() {\n    SZGame2D.clear();\n    SZGame2D.drawForest(ctx, 5);\n    SZGame2D.drawSprite(ctx, dino);\n  }, \"dino-ref-10\");\n}, \"__sz-project\");\n"
+              },
+              "extraFiles": [],
+              "assets": [],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "g2d:setupStage",
+                      "width": {
+                        "type": "num",
+                        "value": 480,
+                        "__id": "dino-ref-2"
+                      },
+                      "height": {
+                        "type": "num",
+                        "value": 270,
+                        "__id": "dino-ref-3"
+                      },
+                      "bg": "#81d4fa",
+                      "__id": "dino-ref-1"
+                    },
+                    {
+                      "type": "g2d:setStageDescription",
+                      "description": "Corra com o dino e pule os cactos apertando espaço",
+                      "__id": "dino-ref-4"
+                    },
+                    {
+                      "type": "g2d:createDino",
+                      "varName": "dino",
+                      "x": {
+                        "type": "num",
+                        "value": 110,
+                        "__id": "dino-ref-6"
+                      },
+                      "y": {
+                        "type": "num",
+                        "value": 150,
+                        "__id": "dino-ref-7"
+                      },
+                      "size": {
+                        "type": "num",
+                        "value": 64,
+                        "__id": "dino-ref-8"
+                      },
+                      "color": "#8b5cf6",
+                      "__id": "dino-ref-5"
+                    }
+                  ],
+                  "events": [],
+                  "loops": [
+                    {
+                      "type": "g2d:updateEachFrame",
+                      "body": [
+                        {
+                          "type": "g2d:clear",
+                          "__id": "dino-ref-11"
+                        },
+                        {
+                          "type": "g2d:forest",
+                          "ctxVar": "ctx",
+                          "speed": {
+                            "type": "num",
+                            "value": 5,
+                            "__id": "dino-ref-13"
+                          },
+                          "__id": "dino-ref-12"
+                        },
+                        {
+                          "type": "g2d:drawSprite",
+                          "spriteVar": "dino",
+                          "ctxVar": "ctx",
+                          "__id": "dino-ref-14"
+                        }
+                      ],
+                      "__id": "dino-ref-10"
+                    }
+                  ]
+                },
+                "extensions": [
+                  {
+                    "extensionId": "game-2d"
+                  }
+                ]
+              },
+              "blocksState": {
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "sz_frame_start",
+                      "fields": {},
+                      "inputs": {
+                        "CHILDREN": {
+                          "block": {
+                            "type": "sz_g2d_setup_stage",
+                            "fields": {
+                              "BG": "#81d4fa"
+                            },
+                            "inputs": {
+                              "W": {
+                                "shadow": {
+                                  "type": "sz_val_number",
+                                  "fields": {
+                                    "NUM": 480
+                                  }
+                                }
+                              },
+                              "H": {
+                                "shadow": {
+                                  "type": "sz_val_number",
+                                  "fields": {
+                                    "NUM": 270
+                                  }
+                                }
+                              }
+                            },
+                            "next": {
+                              "block": {
+                                "type": "sz_g2d_set_stage_description",
+                                "fields": {
+                                  "DESCRIPTION": "Corra com o dino e pule os cactos apertando espaço"
+                                },
+                                "inputs": {},
+                                "next": {
+                                  "block": {
+                                    "type": "sz_g2d_create_dino",
+                                    "fields": {
+                                      "NAME": "dino",
+                                      "COLOR": "#8b5cf6"
+                                    },
+                                    "inputs": {
+                                      "X": {
+                                        "shadow": {
+                                          "type": "sz_val_number",
+                                          "fields": {
+                                            "NUM": 110
+                                          }
+                                        }
+                                      },
+                                      "Y": {
+                                        "shadow": {
+                                          "type": "sz_val_number",
+                                          "fields": {
+                                            "NUM": 150
+                                          }
+                                        }
+                                      },
+                                      "SIZE": {
+                                        "shadow": {
+                                          "type": "sz_val_number",
+                                          "fields": {
+                                            "NUM": 64
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "sz_frame_loops",
+                      "fields": {},
+                      "inputs": {
+                        "CHILDREN": {
+                          "block": {
+                            "type": "sz_g2d_update_each_frame",
+                            "fields": {},
+                            "inputs": {
+                              "BODY": {
+                                "block": {
+                                  "type": "sz_g2d_clear",
+                                  "fields": {},
+                                  "inputs": {},
+                                  "next": {
+                                    "block": {
+                                      "type": "sz_g2d_forest",
+                                      "fields": {},
+                                      "inputs": {
+                                        "SPEED": {
+                                          "shadow": {
+                                            "type": "sz_val_number",
+                                            "fields": {
+                                              "NUM": 5
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "sz_g2d_draw_sprite",
+                                          "fields": {
+                                            "SPRITE": "dino"
+                                          },
+                                          "inputs": {}
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "installedExtensions": [
+                {
+                  "id": "game-2d",
+                  "version": "1.2.0",
+                  "installedAt": 0
+                }
+              ]
+            }
+          },
+          "sections": {
+            "motor-e-dino": {
+              "solutionExampleId": "4deeedb6-afba-585e-a487-11bea25c601d"
+            },
+            "limpeza": {
+              "solutionExampleId": "4deeedb6-afba-585e-a487-11bea25c601d"
+            },
+            "ordem-certa": {
+              "solutionExampleId": "4deeedb6-afba-585e-a487-11bea25c601d"
+            },
+            "retirar-borda": {
+              "solutionExampleId": "4deeedb6-afba-585e-a487-11bea25c601d"
+            },
+            "descrever-jogo": {
+              "solutionExampleId": "4deeedb6-afba-585e-a487-11bea25c601d"
+            },
+            "entrega": {
+              "solutionExampleId": "4deeedb6-afba-585e-a487-11bea25c601d"
+            }
+          }
         }
       }
     }
@@ -478,13 +753,20 @@
       "title": "Desenhar uma vez ou em todo quadro?",
       "intent": "exploration",
       "objective": "Sua vez! Investigue o que a tela mostra em cada jeito de desenhar o Dino. O Zappy te mostra o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.",
-      "blockKeys": ["video-quadros", "fala-quadros", "experiencia-laco"],
+      "blockKeys": [
+        "video-quadros",
+        "fala-quadros",
+        "experiencia-laco"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-quadros", "experiencia-laco"]
+        "blockIds": [
+          "video-quadros",
+          "experiencia-laco"
+        ]
       }
     },
     {
@@ -492,13 +774,18 @@
       "title": "Mostre o Dino a cada quadro",
       "intent": "application",
       "objective": "Agora faça o seu Dino aparecer! Coloque A cada quadro do jogo em Enquanto estiver rodando e, dentro dele, Desenhar o sprite dino. Depois, clique em Verificar projeto e, em seguida, em Próxima parte.",
-      "blockKeys": ["video-motor-e-dino", "fala-motor-e-dino"],
+      "blockKeys": [
+        "video-motor-e-dino",
+        "fala-motor-e-dino"
+      ],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-motor-e-dino"],
+        "blockIds": [
+          "video-motor-e-dino"
+        ],
         "projectChecks": [
           {
             "id": "motor",
@@ -530,13 +817,18 @@
       "title": "Prepare uma imagem nova em cada quadro",
       "intent": "application",
       "objective": "Agora prepare uma imagem nova em cada quadro! Coloque Limpar a tela antes de Desenhar o sprite dino. Depois, clique em Verificar projeto e, em seguida, em Próxima parte.",
-      "blockKeys": ["video-limpeza", "fala-limpeza"],
+      "blockKeys": [
+        "video-limpeza",
+        "fala-limpeza"
+      ],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-limpeza"],
+        "blockIds": [
+          "video-limpeza"
+        ],
         "projectChecks": [
           {
             "id": "limpar",
@@ -557,13 +849,20 @@
       "title": "Quem fica na frente?",
       "intent": "exploration",
       "objective": "Sua vez! Investigue o que muda na tela quando a ordem dos desenhos muda. O Zappy te mostra o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.",
-      "blockKeys": ["video-camadas", "fala-camadas", "experiencia-camadas"],
+      "blockKeys": [
+        "video-camadas",
+        "fala-camadas",
+        "experiencia-camadas"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-camadas", "experiencia-camadas"]
+        "blockIds": [
+          "video-camadas",
+          "experiencia-camadas"
+        ]
       }
     },
     {
@@ -571,13 +870,18 @@
       "title": "Coloque a floresta atrás do Dino",
       "intent": "application",
       "objective": "Agora deixe a floresta atrás do seu Dino! Coloque Desenhar fundo de floresta, com velocidade 5, entre a limpeza e o desenho do Dino. Depois, clique em Verificar projeto e, em seguida, em Próxima parte.",
-      "blockKeys": ["video-ordem-certa", "fala-ordem-certa"],
+      "blockKeys": [
+        "video-ordem-certa",
+        "fala-ordem-certa"
+      ],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-ordem-certa"],
+        "blockIds": [
+          "video-ordem-certa"
+        ],
         "projectChecks": [
           {
             "id": "limpar-primeiro",
@@ -642,13 +946,18 @@
       "title": "Retire a borda de teste",
       "intent": "application",
       "objective": "Agora retire a borda de teste! Tire só Mostrar a borda da tela e deixe Criar dinossauro em Ao iniciar. Depois, clique em Verificar projeto e, em seguida, em Próxima parte.",
-      "blockKeys": ["video-retirar-borda", "fala-retirar-borda"],
+      "blockKeys": [
+        "video-retirar-borda",
+        "fala-retirar-borda"
+      ],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-retirar-borda"],
+        "blockIds": [
+          "video-retirar-borda"
+        ],
         "projectChecks": [
           {
             "id": "sem-borda",
@@ -679,13 +988,20 @@
       "title": "O que o leitor de tela conta?",
       "intent": "exploration",
       "objective": "Sua vez! Investigue o que uma pessoa que usa leitor de tela ouve do seu jogo. O Zappy te mostra o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.",
-      "blockKeys": ["video-descricao", "fala-descricao", "experiencia-descricao"],
+      "blockKeys": [
+        "video-descricao",
+        "fala-descricao",
+        "experiencia-descricao"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-descricao", "experiencia-descricao"]
+        "blockIds": [
+          "video-descricao",
+          "experiencia-descricao"
+        ]
       }
     },
     {
@@ -693,13 +1009,18 @@
       "title": "Escreva a descrição do jogo",
       "intent": "application",
       "objective": "Agora conte como se joga o seu jogo! Escreva na descrição a frase Corra com o dino e pule os cactos apertando espaço, sem ponto no fim. Depois, clique em Verificar projeto e, em seguida, em Próxima parte.",
-      "blockKeys": ["video-descrever-jogo", "fala-descrever-jogo"],
+      "blockKeys": [
+        "video-descrever-jogo",
+        "fala-descrever-jogo"
+      ],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-descrever-jogo"],
+        "blockIds": [
+          "video-descrever-jogo"
+        ],
         "projectChecks": [
           {
             "id": "descricao",
@@ -723,13 +1044,20 @@
       "title": "Teste e envie seu jogo",
       "intent": "delivery",
       "objective": "Hora de testar e enviar o seu jogo! Confira o Dino na frente da floresta, clique em Verificar projeto e depois em Enviar meu projeto. Confirme em Enviar e, quando o envio terminar, clique em Concluir aula.",
-      "blockKeys": ["video-entrega", "fala-entrega", "projeto"],
+      "blockKeys": [
+        "video-entrega",
+        "fala-entrega",
+        "projeto"
+      ],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-entrega", "projeto"],
+        "blockIds": [
+          "video-entrega",
+          "projeto"
+        ],
         "projectChecks": [
           {
             "id": "desenhar",

@@ -128,14 +128,6 @@ export async function captureLessonPythonObjectiveReferences(input: {
   const expected = Object.freeze({ ...scope, structureRevision })
   const initial =
     input.initialProject === undefined ? undefined : copyStudioProjectJson(input.initialProject)
-  const assertCurrent = async (signal: AbortSignal) => {
-    signal.throwIfAborted()
-    await awaitWithSignal(() => assertContext(signal, expected), signal)
-    signal.throwIfAborted()
-    if (!(await awaitWithSignal(() => reader.isCurrent(scope), signal)))
-      throw new LearningConflictError()
-    signal.throwIfAborted()
-  }
   signal.throwIfAborted()
   await awaitWithSignal(() => assertContext(signal, expected), signal)
   signal.throwIfAborted()
@@ -146,11 +138,23 @@ export async function captureLessonPythonObjectiveReferences(input: {
     sectionId: scope.sectionId,
     initialProject: initial,
   })
+  const referenceRevision = z.string().min(1).max(128).parse(selected.referenceRevision)
+  const privateScope = Object.freeze({ ...scope, referenceRevision })
+  const assertCurrent = async (signal: AbortSignal) => {
+    signal.throwIfAborted()
+    await awaitWithSignal(() => assertContext(signal, expected), signal)
+    signal.throwIfAborted()
+    if (!(await awaitWithSignal(() => reader.isCurrent(privateScope), signal)))
+      throw new LearningConflictError()
+    signal.throwIfAborted()
+  }
   const identity: PythonObjectiveReferenceIdentity = {
     version: 1,
     kind: 'lesson-section',
     id: `${scope.lessonId}/${scope.blockId}/${scope.sectionId}`,
-    revision: await sha256Hex(canonicalJson({ version: 1, ...scope, structureRevision })),
+    revision: await sha256Hex(
+      canonicalJson({ version: 1, ...scope, structureRevision, referenceRevision }),
+    ),
   }
   await assertCurrent(signal)
   return capturePythonObjectiveReferences({

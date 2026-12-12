@@ -509,10 +509,13 @@ test.each([
 })
 
 test.each([
-  'kids',
-  'adult',
-] as const)('learner-created roles use only this section private examples for %s', async (audience) => {
+  ['kids', false],
+  ['adult', false],
+  ['kids', true],
+  ['adult', true],
+] as const)('learner-created roles use only this section private examples for %s; private update=%s', async (audience, privateUpdate) => {
   const observed: string[] = []
+  let mutateReference = () => {}
   const executor: ProjectExecutionChecker = {
     async check(input) {
       return {
@@ -535,6 +538,7 @@ test.each([
           const passed = new Function(
             `${captured.files['script.js']}\ntry { return ${rule.expect.target.path} === false } catch { return false }`,
           )()
+          mutateReference()
           return { id: objective.id, passed }
         }),
       }
@@ -599,7 +603,20 @@ test.each([
       },
     ],
   }
+  const publicRevision = workspace.contentRevision
+  if (privateUpdate)
+    mutateReference = () => {
+      if (workspace.content.kind !== 'studio') throw new Error('Missing workspace')
+      delete workspace.content.projectExamples
+    }
   const response = await ctx.check(author('possoAbrir', 'learner-memory'))
+  if (privateUpdate) {
+    expect(workspace.contentRevision).toBe(publicRevision)
+    expect(response.status).toBe(409)
+    expect((await ctx.read()).sectionProgress.sections[0]?.objectives).toBeUndefined()
+    expect(ctx.gamification.events).toHaveLength(0)
+    return
+  }
   expect(response.status).toBe(200)
   const body = await response.json()
   expect(body.passed).toBe(true)
