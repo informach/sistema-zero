@@ -58,4 +58,16 @@ export interface HostingPolicy {
     readonly actor: MultiplayerActor
     readonly now: Date
   }): Promise<HostingDecision>
+  /**
+   * A sala aberta pergunta de novo pela pessoa que entrou por pedido aprovado (5.3c), sem a sessão
+   * viva: a conta e o público vêm do pedido. Negado tira só essa pessoa.
+   */
+  authorizeParticipationContinuation(input: {
+    readonly participant: {
+      readonly accountId: string
+      readonly profileId: string
+      readonly audience: 'kids' | 'adult'
+    }
+    readonly now: Date
+  }): Promise<HostingDecision>
 }

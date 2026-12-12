@@ -115,6 +115,18 @@ export class RoomGateway {
     await matchMaker.remoteRoomCall(room.roomId, 'shutdown', [reason]).catch(() => undefined)
   }
 
+  /**
+   * Tira uma pessoa da sala aberta neste processo (expulsão, 5.3c). O banco já registrou a saída e
+   * o bloqueio; aqui a conexão cai e o lugar sai do kernel pelo caminho da saída consentida.
+   */
+  async remove(roomId: string, profileId: string): Promise<void> {
+    const room = await this.#find(roomId.toLowerCase())
+    if (!room) return
+    await matchMaker
+      .remoteRoomCall(room.roomId, 'remove', [profileId.toLowerCase()])
+      .catch(() => undefined)
+  }
+
   /** As salas abertas no Colyseus deste processo (o matchmaker é local: um por processo). */
   async localRooms(): Promise<string[]> {
     const rooms = await matchMaker.query({ name: AUTHORITATIVE_ROOM_NAME })
@@ -180,12 +192,21 @@ export const ROOMS_HTTP_ROUTES: readonly (readonly [string, 'GET' | 'POST'])[] =
   ['/v1/rooms/:roomId/close', 'POST'],
   ['/v1/rooms/:roomId/connect', 'POST'],
   ['/v1/rooms/:roomId/artifact', 'GET'],
+  // Convites, pedidos e expulsão (Etapa 5.3).
+  ['/v1/rooms/:roomId/invitations', 'POST'],
+  ['/v1/rooms/:roomId/admissions', 'GET'],
+  ['/v1/rooms/:roomId/admissions/:requestId/:verdict', 'POST'],
+  ['/v1/rooms/:roomId/participants/:profileId/kick', 'POST'],
+  ['/v1/invitations/resolve', 'POST'],
+  ['/v1/invitations/request', 'POST'],
+  ['/v1/admissions/:requestId', 'GET'],
   // Entre os nós do serviço e da borda (6.6), só com o token interno.
   ['/internal/v1/socket-route', 'POST'],
   ['/internal/v1/node', 'GET'],
   ['/internal/v1/drain', 'POST'],
   ['/internal/v1/rooms/:roomId/recover', 'POST'],
   ['/internal/v1/rooms/:roomId/shutdown', 'POST'],
+  ['/internal/v1/rooms/:roomId/remove', 'POST'],
 ] as const)
 
 /**

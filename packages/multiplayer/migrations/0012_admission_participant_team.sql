@@ -1,0 +1,1 @@
+ALTER TABLE "multiplayer"."admission_requests" ADD COLUMN "participant_team" boolean DEFAULT false NOT NULL;

@@ -3,6 +3,7 @@ import { type SQL, sql } from 'drizzle-orm'
 import {
   type AnyPgColumn,
   bigint,
+  boolean,
   check,
   foreignKey,
   index,
@@ -373,6 +374,11 @@ export const admissionRequests = multiplayer.table(
     consentHash: text('consent_hash'),
     /** Etapa 5.3: o nome de exibição que quem hospeda vê no pedido (o da sessão, nunca do corpo). */
     displayLabel: text('display_label'),
+    /** Etapa 5.3c: a conta e o público de quem pediu (a sessão), para reconferir o lugar sem ela. */
+    participantAccountId: uuid('participant_account_id'),
+    participantAudience: text('participant_audience', { enum: ['kids', 'adult'] }),
+    /** A equipe (papel da sessão) entrou por pedido: a reconferência por lugar não a trata como criança. */
+    participantTeam: boolean('participant_team').notNull().default(false),
     createdAt: instant('created_at').notNull().defaultNow(),
     expiresAt: instant('expires_at').notNull(),
     decidedAt: instant('decided_at'),
@@ -394,6 +400,10 @@ export const admissionRequests = multiplayer.table(
     ),
     strictCheck('admission_expiry_order', sql`${t.expiresAt} > ${t.createdAt}`),
     strictCheck(
+      'admission_participant_audience_allowed',
+      sql`${t.participantAudience} is null or ${t.participantAudience} in ('kids','adult')`,
+    ),
+    strictCheck(
       'admission_label_length',
       sql`${t.displayLabel} is null or char_length(${t.displayLabel}) between 1 and 60`,
     ),
@@ -404,6 +414,26 @@ export const admissionRequests = multiplayer.table(
     index('admission_room_idx').on(t.roomId),
     index('admission_invitation_idx').on(t.invitationId),
     index('admission_expiry_idx').on(t.expiresAt),
+  ],
+)
+
+/**
+ * Etapa 5.3c: quem foi expulso de uma sala não volta a ela (nem pede, nem reserva lugar). O bloqueio
+ * é desta sala só; outra sala da mesma pessoa não muda.
+ */
+export const roomBlocks = multiplayer.table(
+  'room_blocks',
+  {
+    roomId: uuid('room_id')
+      .notNull()
+      .references(() => rooms.id, { onDelete: 'cascade' }),
+    profileId: uuid('profile_id').notNull(),
+    blockedByProfileId: uuid('blocked_by_profile_id').notNull(),
+    createdAt: instant('created_at').notNull().defaultNow(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.roomId, t.profileId] }),
+    strictCheck('room_block_not_self', sql`${t.profileId} <> ${t.blockedByProfileId}`),
   ],
 )
 
