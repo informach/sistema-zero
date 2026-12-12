@@ -1,7 +1,7 @@
 /** SQL real; as primeiras provas não fornecem fatos Auth e devem recusar só a nova base. */
 import { afterAll, afterEach, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import type { AccessAction, GrantSource } from '@sistemazero/core/access-rights'
+import type { AccessAction, GrantSource, ResourceRef } from '@sistemazero/core/access-rights'
 import type { ComponentFulfillmentCommand } from '@sistemazero/core/commerce/family-order'
 import { createAuthorityWindow } from '@sistemazero/core/contracts'
 import type { FamilyDependencyFacts } from '@sistemazero/core/family-continuity'
@@ -11,6 +11,7 @@ import { AllocateAccessProfileService } from '../../src/application/access-right
 import { CurrentFamilyDependencyService } from '../../src/application/access-rights/current-family-dependency.service'
 import { WorkContinuityService } from '../../src/application/access-rights/work-continuity.service'
 import { FulfillPurchasedComponentsService } from '../../src/application/commerce/fulfill-purchased-components.service'
+import { FreeToolAccessService } from '../../src/application/creations/free-tool-access.service'
 import { ProfileCapacityService } from '../../src/application/kids-journey/profile-capacity.service'
 import { FamilyDependencyAdmission } from '../../src/application/profile-admission/family-dependency-admission'
 import { FamilyProfileAllocationsService } from '../../src/application/profile-admission/family-profile-allocations.service'
@@ -29,11 +30,14 @@ import type { FamilyDependencyFactsReader } from '../../src/domain/ports/family-
 import { DrizzleAccessRightsRepository } from '../../src/infrastructure/persistence/drizzle/access-rights.repository'
 import { DrizzleAccessRightsOperationsRepository } from '../../src/infrastructure/persistence/drizzle/access-rights-operations.repository'
 import { DrizzleWorkOwnership } from '../../src/infrastructure/persistence/drizzle/access-work-ownership.repository'
+import { qualifyCreationSubjectGeneration } from '../../src/infrastructure/persistence/drizzle/creation-subject-generation'
 import { DrizzleFamilyDependencyChangesInbox } from '../../src/infrastructure/persistence/drizzle/family-dependency-changes.inbox'
 import { DrizzleFamilyDependencyReconciliationRepository } from '../../src/infrastructure/persistence/drizzle/family-dependency-reconciliation.repository'
 import { DrizzleFamilyDependencySourceReader } from '../../src/infrastructure/persistence/drizzle/family-dependency-source.reader'
 import { DrizzleFamilyProfileAllocationsRepository } from '../../src/infrastructure/persistence/drizzle/family-profile-allocations.repository'
 import { DrizzleFamilyProfileSourcesReader } from '../../src/infrastructure/persistence/drizzle/family-profile-sources.reader'
+import { DrizzleFreeToolAccessReader } from '../../src/infrastructure/persistence/drizzle/free-tool-access.reader'
+import { withLearningStorageWrite } from '../../src/infrastructure/persistence/drizzle/learning-storage-context'
 import { DrizzleProfileCapacityRepository } from '../../src/infrastructure/persistence/drizzle/profile-capacity.repository'
 import { readProfileLicenseEvidenceOn } from '../../src/infrastructure/persistence/drizzle/profile-license-evidence'
 import { DrizzlePurchaseFulfillmentRepository } from '../../src/infrastructure/persistence/drizzle/purchase-fulfillment.repository'
@@ -70,6 +74,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       policy = PURCHASE_FULFILLMENT_POLICY,
       actions: AccessAction[] = ['read', 'start'],
       capacity = 1,
+      resources: readonly ResourceRef[] = [{ kind: 'digital_catalog', audience: 'family' }],
     ) {
       const rights = new DrizzleAccessRightsRepository(db())
       const source = { kind, id: randomUUID(), version: 1 }
@@ -82,19 +87,17 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           state: 'confirmed',
           beneficiary,
           profileCapacity: capacity,
-          grants: [
-            {
-              id: randomUUID(),
-              source,
-              beneficiary,
-              resource: { kind: 'digital_catalog', audience: 'family' },
-              actions,
-              startsAt: clock().toISOString(),
-              endsAt: null,
-              policyVersion: policy,
-              status: 'active',
-            },
-          ],
+          grants: resources.map((resource) => ({
+            id: randomUUID(),
+            source,
+            beneficiary,
+            resource,
+            actions,
+            startsAt: clock().toISOString(),
+            endsAt: null,
+            policyVersion: policy,
+            status: 'active',
+          })),
         },
         clock(),
       )
@@ -1028,6 +1031,66 @@ describe.skipIf(!accessRightsDatabaseUrl)(
             .where(eq(accessRightsOperations.id, command.operationId)),
         ).toEqual([])
       }
+    })
+
+    test('o titular autônomo conserva sua alocação financiada até o corte de 25, sem virar adulto responsável da família', async () => {
+      const fixture = await seed('purchase', PURCHASE_FULFILLMENT_POLICY, ['read', 'start'], 1, [
+          { kind: 'digital_catalog', audience: 'family' },
+          { kind: 'free_tool', tool: 'pinta' },
+        ]),
+        current = admission(fixture),
+        profileId = randomUUID(),
+        creator = randomUUID(),
+        owner = randomUUID(),
+        sessionId = randomUUID(),
+        allocationId = randomUUID()
+      await current.service.allocate({
+        operationId: randomUUID(),
+        allocationId,
+        source: fixture.source,
+        profileId,
+      })
+      const capture = () =>
+          freeToolActorFixture({
+            clock,
+            kind: 'owned_learner_profile',
+            subjectId: profileId,
+            creator,
+            authorizer: owner,
+            sessionId,
+            familyId: fixture.familyId,
+            familyMemberships: [],
+            dependency: { profileAgeVersion: 8, dependentUntil: cutoff },
+          }),
+        source = capture(),
+        creation = LearningCreationContext.capture(source, clock)
+      await withLearningStorageWrite(db(), creation.storage, clock, (tx, _identity, _at, budget) =>
+        qualifyCreationSubjectGeneration(tx, creation, true, budget),
+      )
+      const inspect = async () => {
+        const source = capture(),
+          reader = new DrizzleFreeToolAccessReader(db(), clock),
+          service = new FreeToolAccessService({
+            actors: { resolve: async () => source },
+            reader,
+            subjects: reader,
+            clock,
+            shadow: { observeTools: () => {} },
+          })
+        return service.inspect({
+          purpose: 'free_tool_access_v1',
+          actor: source.actor,
+          selection: {
+            resource: { kind: 'free_tool', tool: 'pinta' },
+            catalogAudience: 'adult',
+            operation: 'inspect',
+          },
+        })
+      }
+      expect((await inspect()).view.canReserve).toBe(true)
+      now = Date.parse(cutoff)
+      expect((await inspect()).view.canReserve).toBe(false)
+      expect((await allocation(allocationId))?.state).toBe('active')
     })
 
     test('a licença nativa sob lock usa o fato Study atual mesmo com metadados legados nulos', async () => {

@@ -136,6 +136,9 @@ export class AuthorizedLessonCreationContext {
   get currentRole() {
     return this.#creation.currentRole
   }
+  get presentationAudience() {
+    return this.#creation.presentationAudience
+  }
   get validUntil() {
     this.assertCurrent()
     return new Date(this.#deadline).toISOString()
