@@ -291,6 +291,8 @@ jobs:
           ./tests/current-owned-lesson-creations.test.ts ./tests/current-owned-lesson-window.test.ts
           ./tests/adult-lesson-draft-scope.test.ts ./tests/creator-storage-namespace.test.ts
           ./tests/owned-lesson-draft-cloud.test.ts
+          ./tests/creation-library-pages.test.ts
+          ./tests/own-creation-library.test.ts
       - name: Autoridade parental original em leituras e conversas SQL
         working-directory: packages/members
         env:

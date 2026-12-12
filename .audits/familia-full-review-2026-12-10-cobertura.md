@@ -1,6 +1,25 @@
 # Cobertura da revisão integral
 
 ## Registro de12/12/2026 — revisão ainda em execução
+Atualização posterior: QA49011734745/3caa54a367 concluiu os19grupos com sucesso,
+incluindo PostgreSQL16/18 e Pensa sob o perfil físico P, leitura após revogação e escrita
+recusada. FULL53ea49006539005 encerrou com falhas: aridade do roteador corrigida em232048cf9c;
+LG04 recusou a conexão com o CDN do Pyodide depois de151 testes Chromium aprovados.
+Não há prova de defeito ABI nesse evento; não foram inseridos retries ou ajustes de memória.
+O diagnóstico protegido do circuito Gateway foi isolado em bb564f166d (base pública fe94),
+com focado49011984876 verde e FULL49011983700 ainda em execução. Não foi implantado.
+O erro503 da manutenção de publicação continua em investigação, com bloqueio CIRCUIT_OPEN
+no Gateway e Hub direto saudável. Ver registro específico de12/12; não é um achado resolvido.
+
+O acervo Pinta/Molda agora tem superfície de consulta/exportação separada do editor,
+com entrada no aviso de licença bloqueada. A listagem lê24metadados por página; o JSON só é
+baixado quando pedido. DOM/codec com portas HTTP e download substituídas confirmou SID/P,
+ausência de cabeçalhos privados no R2, exportação integral e bloqueio de entregas após saída
+ou sinal de sessão trocada. As provas reais de autoridade e licença são as integrações SQL
+anteriores; esta prova de interface não representa um login ou leitura real do R2.
+Seleção principal continua desligada, sem promoção ou migração privada.
+
+Leituras anteriores, conservadas como histórico:
 Leitura mais recente: QA49006466742/53ea71fbc8 concluiu todos os19grupos com sucesso.
 Inclui tipos, cadeia e integrações históricas PostgreSQL16/18 após a correção de boot,
 o produtor de acesso selecionado e a integração de navegação. FULL49006539005/53ea está

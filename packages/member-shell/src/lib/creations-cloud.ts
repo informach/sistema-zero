@@ -285,6 +285,20 @@ export interface CreationsCloud {
   dispose(options?: { abort?: boolean }): void
 }
 
+export interface PagedCreationsCloud extends CreationsCloud {
+  /** One bounded metadata page. A source transition invalidates all previous cursors/items. */
+  readPage(options?: {
+    cursor?: string | null
+    limit?: number
+    signal?: AbortSignal
+    pageTimeoutMs?: number
+  }): Promise<{
+    items: CloudCreationSummary[]
+    nextCursor: string | null
+    restarted: boolean
+  }>
+}
+
 /** O que `peek` devolve. */
 export interface CloudPeek {
   pintaLessonStorage?: unknown
@@ -659,7 +673,7 @@ export function createCreationsCloud(options: {
    * rascunho da aula na pausa passa ao transporte canônico da aula, que é outro).
    */
   onCreationSource?: (source: 'canonical_subject' | 'legacy') => void
-}): CreationsCloud {
+}): PagedCreationsCloud {
   const tool = options.tool
   const optionsViewerId = options.viewerId
   const optionsAudience = options.audience ?? 'kids'
@@ -915,26 +929,66 @@ export function createCreationsCloud(options: {
     const seen = new Set<string>()
     let cursor: string | null = null
     for (let page = 0; page < 100; page += 1) {
-      const path: string = cursor ? `?cursor=${encodeURIComponent(cursor)}` : ''
-      let body: CloudListPage
-      try {
-        body = await listPage(path, page, options)
-      } catch (error) {
-        // A leitura recusada que diz a fonte: a lista recomeça pelo fio indicado.
-        if (followRefusal(error)) return list(options)
-        throw error
+      const body = await readPage({ ...options, cursor }, page)
+      if (body.restarted) {
+        items.length = 0
+        seen.clear()
       }
-      // A lista V1 disse que as criações moram no canônico: o que ela trouxe não vale, a lista
-      // recomeça no fio canônico.
-      if (observeSource(body.creationSource)) return list(options)
-      items.push(...body.items.map(toSummary))
-      const next: string | null = body.nextCursor ?? null
+      items.push(...body.items)
+      const next = body.nextCursor
       if (!next) return items
       if (seen.has(next)) throw new Error('Cursor repetido na lista de criações')
       seen.add(next)
       cursor = next
     }
     throw new Error('A lista de criações excedeu o limite de páginas')
+  }
+
+  async function readPage(
+    options?: {
+      cursor?: string | null
+      limit?: number
+      signal?: AbortSignal
+      pageTimeoutMs?: number
+    },
+    page = 0,
+  ) {
+    let cursor = options?.cursor ?? null
+    const limit = options?.limit
+    if (limit !== undefined && (!Number.isInteger(limit) || limit < 1 || limit > 500))
+      throw new TypeError('Tamanho de página inválido.')
+    if (cursor !== null && (!cursor.length || cursor.length > 512))
+      throw new TypeError('Cursor inválido.')
+    let restarted = false
+    const visited = new Set<CreationsWire['source']>()
+    while (!visited.has(wire.source)) {
+      visited.add(wire.source)
+      const query = [
+        ...(cursor ? [`cursor=${encodeURIComponent(cursor)}`] : []),
+        ...(limit === undefined ? [] : [`limit=${limit}`]),
+      ].join('&')
+      const path = query ? `?${query}` : ''
+      let body: CloudListPage
+      try {
+        body = await listPage(path, page, options)
+      } catch (error) {
+        if (!followRefusal(error)) throw error
+        cursor = null
+        restarted = true
+        continue
+      }
+      if (observeSource(body.creationSource)) {
+        cursor = null
+        restarted = true
+        continue
+      }
+      return {
+        items: body.items.map(toSummary),
+        nextCursor: body.nextCursor ?? null,
+        restarted,
+      }
+    }
+    throw new Error('A fonte das criações mudou durante a leitura. Abra o acervo novamente.')
   }
 
   /**
@@ -1942,6 +1996,7 @@ export function createCreationsCloud(options: {
 
   return {
     tool,
+    readPage,
     ...(paletteWriter ? { readPalette, confirmPalette } : {}),
     ...(pintaCausal
       ? {

@@ -7,13 +7,13 @@ import {
 } from '@sistemazero/core/creations'
 import {
   type CreationMeta,
-  type CreationsCloud,
   type CreationsWire,
   type CreationsWireIo,
   type CreationTool,
   createCreationsCloud,
   type FetchLike,
   gzipText,
+  type PagedCreationsCloud,
   v1CreationsWire,
 } from './creations-cloud'
 import type { SyncedMarks } from './creations-sync'
@@ -216,7 +216,7 @@ function wiresFor(options: CloudOptions, initial: 'legacy' | 'canonical') {
 }
 
 /** A nuvem no fio canônico (a fonte é `canonical`); volta ao V1 só se o servidor mandar. */
-export function createCanonicalCreationsCloud(options: CloudOptions): CreationsCloud {
+export function createCanonicalCreationsCloud(options: CloudOptions): PagedCreationsCloud {
   return createCreationsCloud({ ...options, wires: wiresFor(options, 'canonical') })
 }
 
@@ -225,7 +225,7 @@ export function createCanonicalCreationsCloud(options: CloudOptions): CreationsC
  * que guarda neste aparelho e tenta de novo depois do `retry-after`. Depois da pausa, a fila esvazia
  * no V1 (a virada voltou atrás) ou no canônico (o gravador V1 recusa dizendo `canonical_subject`).
  */
-export function createMigratingCreationsCloud(options: CloudOptions): CreationsCloud {
+export function createMigratingCreationsCloud(options: CloudOptions): PagedCreationsCloud {
   return createCreationsCloud({ ...options, wires: wiresFor(options, 'legacy'), migrating: true })
 }
 
@@ -237,7 +237,7 @@ export function createMigratingCreationsCloud(options: CloudOptions): CreationsC
 export function creationsCloudFor(
   source: CreationSource | undefined,
   options: CloudOptions,
-): CreationsCloud {
+): PagedCreationsCloud {
   if (!isFreeTool(options.tool)) return createCreationsCloud(options)
   if (source === 'canonical') return createCanonicalCreationsCloud(options)
   if (source === 'migrating') return createMigratingCreationsCloud(options)

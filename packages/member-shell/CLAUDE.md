@@ -1,5 +1,22 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Consulta do acervo sem edição (revisão Família, 12/12/2026)
+
+`creator/own-creation-library` usa somente lista e download do transporte existente, sem montar
+editor ou reconciliar rascunhos locais. A conta e SID vêm do documento regular; o P selecionado
+vem do `LearningDocumentProvider`. Cada chamada continua dependendo da autoridade atual no BFF.
+O download conserva o JSON nativo inteiro; arquivos com partes externas são recusados nesta
+superfície de Pinta/Molda, para não produzir uma exportação incompleta. URLs do R2 não levam
+cabeçalhos de conta/SID/P. Desmontagem ou sinal de troca de sessão aborta as leituras e impede
+a entrega tardia. A qualificação DOM usa portas HTTP/download substituídas; não é prova de R2.
+
+As fábricas de nuvem retornam `PagedCreationsCloud`, extensão de `CreationsCloud` com `readPage`:
+uma página por chamada, limite explícito (24 no acervo), sem baixar blobs na lista. `list` mantém
+a leitura completa exigida pelos reconciliadores antigos e compartilha o mesmo leitor de página.
+Uma mudança de fonte reinicia pelo primeiro cursor e devolve `restarted`, para descartar as
+páginas anteriores. A seleção de P nunca admite retorno ao V1. A transição entre fontes é
+limitada; não há recursão infinita se o servidor alternar as duas fontes na mesma leitura.
+
 ## O desenho como resposta na aula (Explorador, 11/12/2026)
 
 `routes/lesson-drawing.ts` (subpath `./routes/lesson-drawing`): `learningDrawing.GET|PUT`

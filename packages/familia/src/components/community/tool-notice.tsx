@@ -74,6 +74,11 @@ export function ToolNotice({
                 : lockedCopy(name, lock)}
           </p>
           <div className="flex flex-wrap gap-3">
+            {!readOnly && (tool === 'pinta' || tool === 'molda') ? (
+              <Link href={`/criar/acervo/${tool}`} prefetch={false} className="sz-btn-outline">
+                Ver criações guardadas
+              </Link>
+            ) : null}
             {unavailable ? (
               <button type="button" onClick={() => window.location.reload()} className="sz-btn">
                 Tentar novamente
