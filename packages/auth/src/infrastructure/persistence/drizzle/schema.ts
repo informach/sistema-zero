@@ -260,7 +260,8 @@ export const adultRemovalOperations = auth.table(
 /**
  * Exclusão definitiva do perfil da criança (proposta Família, 06/12/2026). Sem FK para o perfil: a
  * linha é o registro mínimo que sobra depois da exclusão (ids, datas, recibos, sem conteúdo).
- * Uma operação viva por criança (`scheduled`/`erasing`/`review`); `cancelled` e `finalized` ficam.
+ * Uma operação viva por criança (`awaiting_consents`/`scheduled`/`erasing`/`review`);
+ * `cancelled` e `finalized` ficam no histórico.
  */
 export const learnerRemovalOperations = auth.table(
   'learner_removal_operations',
@@ -296,9 +297,8 @@ export const learnerRemovalOperations = auth.table(
     finalizedAt: timestamp('finalized_at', { withTimezone: true }),
   },
   (t) => [
-    uniqueIndex('learner_removal_operations_live_uq')
-      .on(t.profileId)
-      .where(sql`${t.state} in ('awaiting_consents','scheduled','erasing','review')`),
+    // Live uniqueness, including awaiting_consents, is installed CONCURRENTLY by
+    // the Auth deployment migrator before replacing the legacy transactional index.
     index('learner_removal_operations_due_idx')
       .on(t.eraseAfter, t.id)
       .where(sql`${t.state} in ('scheduled','erasing')`),

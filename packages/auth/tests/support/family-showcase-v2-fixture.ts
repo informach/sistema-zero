@@ -1,8 +1,7 @@
 import { randomUUID } from 'node:crypto'
-import path from 'node:path'
-import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { decodeJwt } from 'jose'
 import postgres from 'postgres'
+import { migrateAuthDatabase } from '../../scripts/migrate'
 import { LoginService } from '../../src/application/login/login.service'
 import { AuthTokenService } from '../../src/application/tokens/auth-token.service'
 import { UserAggregate } from '../../src/domain/user/user.aggregate'
@@ -32,14 +31,7 @@ export async function familyShowcaseAuthFixture(baseUrl: string) {
   base.pathname = `/${name}`
   const connection = createDbConnection(base.toString(), { max: 5 })
   try {
-    await migrate(connection.db, {
-      migrationsFolder: path.resolve(
-        import.meta.dir,
-        '../../src/infrastructure/persistence/drizzle/migrations',
-      ),
-      migrationsTable: 'auth_migrations',
-      migrationsSchema: 'drizzle',
-    })
+    await migrateAuthDatabase(base.toString())
   } catch (error) {
     await connection.close()
     await admin.unsafe(`drop database "${name}"`)

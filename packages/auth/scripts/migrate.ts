@@ -3,7 +3,11 @@ import { fileURLToPath } from 'node:url'
 import { drizzle } from 'drizzle-orm/postgres-js'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import postgres from 'postgres'
-import { assertAuthMigrationLineage, ensureProfileRequestIndexes } from './migration-operations'
+import {
+  assertAuthMigrationLineage,
+  ensureLearnerRemovalConsensusIndex,
+  ensureProfileRequestIndexes,
+} from './migration-operations'
 
 /** Official Drizzle migrator and online indexes share one process/session and deployment lock. */
 export async function migrateAuthDatabase(databaseUrl: string) {
@@ -47,6 +51,8 @@ export async function migrateAuthDatabase(databaseUrl: string) {
     }
     await assertAuthMigrationLineage(sql)
     if (connectionLost) throw new Error('Sessão de migração perdida; reinicie o comando completo.')
+    await ensureLearnerRemovalConsensusIndex(sql, true)
+    if (connectionLost) throw new Error('Sessão de migração perdida; reinicie o comando completo.')
     await migrate(drizzle(sql), {
       migrationsFolder: fileURLToPath(
         new URL('../src/infrastructure/persistence/drizzle/migrations', import.meta.url),
@@ -56,6 +62,8 @@ export async function migrateAuthDatabase(databaseUrl: string) {
     })
     if (connectionLost) throw new Error('Sessão de migração perdida; reinicie o comando completo.')
     await ensureProfileRequestIndexes(sql)
+    if (connectionLost) throw new Error('Sessão de migração perdida; reinicie o comando completo.')
+    await ensureLearnerRemovalConsensusIndex(sql)
     console.log('Auth: schema migrado e índices operacionais válidos.')
   } finally {
     try {

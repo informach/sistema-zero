@@ -1,0 +1,43 @@
+{
+  "sourceCommit": "cc1f327d6d26d19556c9e450a8122179875be1de",
+  "generationBaseline": "bef8b4b02b9327979b37972fd30092306e5b70da",
+  "publicBaseline": "b5b18ae568cdf3f6a6ddb720e24a46caa13ba5a0",
+  "stagingEvidence": {
+    "service": "auth",
+    "state": "observed",
+    "at": "2026-12-12T01:10:31.531Z",
+    "source": "b3e94a68c23d39a604dee622a1f1e08480afaf70",
+    "deployment": "ca103b97-eb4d-4c64-b350-a4f5bfb73c6e",
+    "readOnly": true,
+    "counts": [
+      {
+        "applied_total": 61,
+        "last_when": "1796738788462",
+        "private_tail_applied": 0,
+        "staff_cases_present": false,
+        "age_queue_present": false,
+        "consent_columns": 0
+      }
+    ],
+    "privateHashes": {
+      "0068_learner_removal_guardian_consent.sql": "bcb461ea7409ff53026ecaf64a747f711c57668485069cfaaa0eebb47a8f553e",
+      "0069_profile_merge_guardian_consent.sql": "40f86be7478eec53b1eb0c1bbad2581a5913aba146f1eef96be5014e562e5da7",
+      "0070_learner_removal_private_consents.sql": "6a6aa7a1c492a5c554ef5c04cc5034733ff3197aebc82d95a29b4c7169a252cb",
+      "0071_profile_merge_staff_cases.sql": "c9bdc2c644928687dc79e0dda671ea992a49ff32cc664ab81ad258004e4dd693",
+      "0072_family_dependency_changes.sql": "0ac009dc194930c24f6fef2ada6eb415a597072e5f34b489591e33694ea7e6ef"
+    }
+  },
+  "sha256": {
+    "packages/auth/src/infrastructure/persistence/drizzle/migrations/0068_learner_removal_guardian_consent.sql": "bcb461ea7409ff53026ecaf64a747f711c57668485069cfaaa0eebb47a8f553e",
+    "packages/auth/src/infrastructure/persistence/drizzle/migrations/meta/0068_snapshot.json": "49f3c2b3cee6551f42fb8e5455c7f843a2cd7b884448c5416f9202648b7fdf8e",
+    "packages/auth/src/infrastructure/persistence/drizzle/migrations/0069_profile_merge_guardian_consent.sql": "40f86be7478eec53b1eb0c1bbad2581a5913aba146f1eef96be5014e562e5da7",
+    "packages/auth/src/infrastructure/persistence/drizzle/migrations/meta/0069_snapshot.json": "f9b776d6733fdd0aecc85867e497c73a11c0c70086405461bc79a892aaff3d37",
+    "packages/auth/src/infrastructure/persistence/drizzle/migrations/0070_learner_removal_private_consents.sql": "6a6aa7a1c492a5c554ef5c04cc5034733ff3197aebc82d95a29b4c7169a252cb",
+    "packages/auth/src/infrastructure/persistence/drizzle/migrations/meta/0070_snapshot.json": "8dceae635b2f778f61736e5092b4bf077c665d5d421b0f47f0b52573cc22c9ef",
+    "packages/auth/src/infrastructure/persistence/drizzle/migrations/0071_profile_merge_staff_cases.sql": "c9bdc2c644928687dc79e0dda671ea992a49ff32cc664ab81ad258004e4dd693",
+    "packages/auth/src/infrastructure/persistence/drizzle/migrations/meta/0071_snapshot.json": "7538733ac7e89e7c786cb2d526bbf13b641212a6edf0b1695eb4f53860a8276a",
+    "packages/auth/src/infrastructure/persistence/drizzle/migrations/0072_family_dependency_changes.sql": "0ac009dc194930c24f6fef2ada6eb415a597072e5f34b489591e33694ea7e6ef",
+    "packages/auth/src/infrastructure/persistence/drizzle/migrations/meta/0072_snapshot.json": "51bc4b3aded7164c1ba75e98de66e687fe91f8b07a1a51ff96f85f635a0e32e0",
+    "packages/auth/src/infrastructure/persistence/drizzle/migrations/meta/_journal.json": "e290ec2f7ce3b0a3b5e00cffc09e7d0144c785ed786f72c69d15ea3d33db6f7d"
+  }
+}

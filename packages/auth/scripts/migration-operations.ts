@@ -14,14 +14,38 @@ export const SUPERSEDED_AUTH_MIGRATIONS = [
   },
 ] as const
 
+/** Unapplied private tail consolidated by official generation; exact originals remain in cc1f327d6d. */
+export const SUPERSEDED_FAMILY_GOVERNANCE_MIGRATIONS = [
+  {
+    tag: '0068_learner_removal_guardian_consent',
+    hash: 'bcb461ea7409ff53026ecaf64a747f711c57668485069cfaaa0eebb47a8f553e',
+  },
+  {
+    tag: '0069_profile_merge_guardian_consent',
+    hash: '40f86be7478eec53b1eb0c1bbad2581a5913aba146f1eef96be5014e562e5da7',
+  },
+  {
+    tag: '0070_learner_removal_private_consents',
+    hash: '6a6aa7a1c492a5c554ef5c04cc5034733ff3197aebc82d95a29b4c7169a252cb',
+  },
+  {
+    tag: '0071_profile_merge_staff_cases',
+    hash: 'c9bdc2c644928687dc79e0dda671ea992a49ff32cc664ab81ad258004e4dd693',
+  },
+  {
+    tag: '0072_family_dependency_changes',
+    hash: '0ac009dc194930c24f6fef2ada6eb415a597072e5f34b489591e33694ea7e6ef',
+  },
+] as const
+
 export async function assertAuthMigrationLineage(sql: Sql) {
   const [journal] = await sql<
     { name: string | null }[]
   >`select to_regclass('drizzle.auth_migrations')::text as name`
   if (!journal?.name) return
   const applied = await sql<{ hash: string }[]>`select hash from drizzle.auth_migrations`
-  const conflict = SUPERSEDED_AUTH_MIGRATIONS.find((migration) =>
-    applied.some((row) => row.hash === migration.hash),
+  const conflict = [...SUPERSEDED_AUTH_MIGRATIONS, ...SUPERSEDED_FAMILY_GOVERNANCE_MIGRATIONS].find(
+    (migration) => applied.some((row) => row.hash === migration.hash),
   )
   if (conflict)
     throw new Error(
@@ -34,6 +58,13 @@ export const PROFILE_REQUEST_INDEXES = [
   { name: 'profile_admission_changes_unacknowledged_idx', table: 'profile_admission_changes' },
 ] as const
 type Spec = (typeof PROFILE_REQUEST_INDEXES)[number]
+type IndexIdentity = Readonly<{ name: string; table: string }>
+
+export const LEARNER_REMOVAL_CONSENSUS_INDEX = {
+  name: 'learner_removal_operations_consensus_live_uq',
+  table: 'learner_removal_operations',
+} as const
+const LIVE_REMOVAL_STATES = ['awaiting_consents', 'scheduled', 'erasing', 'review'] as const
 type IndexState = {
   table_schema: string
   table_name: string
@@ -49,7 +80,7 @@ type IndexState = {
   predicate: string | null
 }
 
-async function readIndex(sql: Sql, spec: Spec): Promise<IndexState | null> {
+async function readIndex(sql: Sql, spec: IndexIdentity): Promise<IndexState | null> {
   const [row] = await sql<
     IndexState[]
   >`select ns.nspname as table_schema, tab.relname as table_name,
@@ -69,6 +100,49 @@ async function readIndex(sql: Sql, spec: Spec): Promise<IndexState | null> {
     join pg_class tab on tab.oid=i.indrelid join pg_namespace ns on ns.oid=tab.relnamespace
     join pg_am am on am.oid=idx.relam where ins.nspname='auth' and idx.relname=${spec.name}`
   return row ?? null
+}
+
+function matchesRemovalConsensus(row: IndexState) {
+  const expected = `state=anyarray[${LIVE_REMOVAL_STATES.map((state) => `'${state}'::text`).join(',')}]`
+  return (
+    row.table_schema === 'auth' &&
+    row.table_name === LEARNER_REMOVAL_CONSENSUS_INDEX.table &&
+    row.method === 'btree' &&
+    row.unique &&
+    row.key_count === 1 &&
+    row.attribute_count === 1 &&
+    row.plain &&
+    row.standard_keys &&
+    JSON.stringify(row.columns) === JSON.stringify(['profile_id']) &&
+    row.predicate?.replace(/[()\s"]/g, '').toLowerCase() === expected
+  )
+}
+
+/** Preflight protects an existing table before legacy-index removal; postflight covers a fresh DB. */
+export async function ensureLearnerRemovalConsensusIndex(sql: Sql, allowMissingTable = false) {
+  const [table] = await sql<{ present: boolean }[]>`
+    select to_regclass('auth.learner_removal_operations') is not null as present`
+  if (!table?.present) {
+    if (allowMissingTable) return
+    throw new Error('A tabela Auth de exclusão deve existir antes de liberar o deploy.')
+  }
+  const spec = LEARNER_REMOVAL_CONSENSUS_INDEX
+  const existing = await readIndex(sql, spec)
+  if (existing && !matchesRemovalConsensus(existing))
+    throw new Error(
+      `O índice auth.${spec.name} tem definição inesperada. Nenhum índice foi substituído.`,
+    )
+  if (existing?.valid && existing.ready) return
+  if (existing) await sql.unsafe(`DROP INDEX CONCURRENTLY IF EXISTS "auth"."${spec.name}"`)
+  // All identifiers and states are fixed by this operational registry; no request input enters DDL.
+  const predicate = LIVE_REMOVAL_STATES.map((state) => `'${state}'`).join(',')
+  await sql.unsafe(`CREATE UNIQUE INDEX CONCURRENTLY IF NOT EXISTS "${spec.name}"
+    ON "auth"."${spec.table}" USING btree ("profile_id") WHERE "state" IN (${predicate})`)
+  const complete = await readIndex(sql, spec)
+  if (!complete || !matchesRemovalConsensus(complete) || !complete.valid || !complete.ready)
+    throw new Error(
+      `O índice auth.${spec.name} não ficou válido. O deploy deve permanecer bloqueado.`,
+    )
 }
 
 function matches(row: IndexState, spec: Spec) {

@@ -1,5 +1,5 @@
 {
-  "id": "10aaca30-a3b0-469a-b78e-d4304ff7918f",
+  "id": "73f40503-55cb-4f9e-b4ed-c9d902982b52",
   "prevId": "c4f787f4-8eda-4ed8-9ac9-f3f1c43c4a52",
   "version": "7",
   "dialect": "postgresql",
@@ -2924,6 +2924,90 @@
         "family_adult_invitations_dates_ck": {
           "name": "family_adult_invitations_dates_ck",
           "value": "\"auth\".\"family_adult_invitations\".\"expires_at\" > \"auth\".\"family_adult_invitations\".\"created_at\""
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "auth.family_dependency_changes": {
+      "name": "family_dependency_changes",
+      "schema": "auth",
+      "columns": {
+        "profile_id": {
+          "name": "profile_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "profile_age_version": {
+          "name": "profile_age_version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "changed_at": {
+          "name": "changed_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "claim_id": {
+          "name": "claim_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "lease_until": {
+          "name": "lease_until",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "family_dependency_changes_pending_idx": {
+          "name": "family_dependency_changes_pending_idx",
+          "columns": [
+            {
+              "expression": "lease_until",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "changed_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "profile_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "family_dependency_changes_age_version_ck": {
+          "name": "family_dependency_changes_age_version_ck",
+          "value": "\"auth\".\"family_dependency_changes\".\"profile_age_version\" > 0"
+        },
+        "family_dependency_changes_changed_at_ck": {
+          "name": "family_dependency_changes_changed_at_ck",
+          "value": "isfinite(\"auth\".\"family_dependency_changes\".\"changed_at\")"
+        },
+        "family_dependency_changes_lease_ck": {
+          "name": "family_dependency_changes_lease_ck",
+          "value": "(\"auth\".\"family_dependency_changes\".\"claim_id\" is null and \"auth\".\"family_dependency_changes\".\"lease_until\" is null) or (\"auth\".\"family_dependency_changes\".\"claim_id\" is not null and \"auth\".\"family_dependency_changes\".\"lease_until\" is not null and isfinite(\"auth\".\"family_dependency_changes\".\"lease_until\"))"
         }
       },
       "isRLSEnabled": false
@@ -6883,6 +6967,12 @@
           "primaryKey": false,
           "notNull": true
         },
+        "parental_consent": {
+          "name": "parental_consent",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
         "cancelled_at": {
           "name": "cancelled_at",
           "type": "timestamp with time zone",
@@ -6935,22 +7025,6 @@
         }
       },
       "indexes": {
-        "learner_removal_operations_live_uq": {
-          "name": "learner_removal_operations_live_uq",
-          "columns": [
-            {
-              "expression": "profile_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": true,
-          "where": "\"auth\".\"learner_removal_operations\".\"state\" in ('awaiting_consents','scheduled','erasing','review')",
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
         "learner_removal_operations_due_idx": {
           "name": "learner_removal_operations_due_idx",
           "columns": [
@@ -6986,6 +7060,10 @@
         "learner_removal_operations_dates_ck": {
           "name": "learner_removal_operations_dates_ck",
           "value": "\"auth\".\"learner_removal_operations\".\"erase_after\" = \"auth\".\"learner_removal_operations\".\"requested_at\" + interval '7 days' and (\"auth\".\"learner_removal_operations\".\"state\"='cancelled') = (\"auth\".\"learner_removal_operations\".\"cancelled_at\" is not null) and (\"auth\".\"learner_removal_operations\".\"state\"='finalized') = (\"auth\".\"learner_removal_operations\".\"finalized_at\" is not null) and \"auth\".\"learner_removal_operations\".\"purpose_hash\" ~ '^[a-f0-9]{64}$' and \"auth\".\"learner_removal_operations\".\"attempts\" >= 0"
+        },
+        "learner_removal_operations_parental_consent_ck": {
+          "name": "learner_removal_operations_parental_consent_ck",
+          "value": "(\"auth\".\"learner_removal_operations\".\"state\"<>'awaiting_consents' or \"auth\".\"learner_removal_operations\".\"parental_consent\" is not null) and (\"auth\".\"learner_removal_operations\".\"parental_consent\" is null or (\"auth\".\"learner_removal_operations\".\"confirmation_record\"->'author' is null and jsonb_typeof(\"auth\".\"learner_removal_operations\".\"parental_consent\")='array' and jsonb_array_length(\"auth\".\"learner_removal_operations\".\"parental_consent\") between 1 and 100))"
         }
       },
       "isRLSEnabled": false
@@ -9136,6 +9214,12 @@
           "primaryKey": false,
           "notNull": false
         },
+        "pending_consent": {
+          "name": "pending_consent",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
         "consent_hash": {
           "name": "consent_hash",
           "type": "text",
@@ -9356,9 +9440,237 @@
           "name": "profile_merge_runs_consent_ck",
           "value": "\"auth\".\"profile_merge_runs\".\"state\" in ('previewing','preview','unavailable','expired') or \"auth\".\"profile_merge_runs\".\"consent_hash\" is not null"
         },
+        "profile_merge_runs_pending_consent_ck": {
+          "name": "profile_merge_runs_pending_consent_ck",
+          "value": "\"auth\".\"profile_merge_runs\".\"pending_consent\" is null or (\"auth\".\"profile_merge_runs\".\"state\" in ('preview','expired','unavailable') and \"auth\".\"profile_merge_runs\".\"consent_record\" is null and jsonb_typeof(\"auth\".\"profile_merge_runs\".\"pending_consent\")='object')"
+        },
         "profile_merge_runs_finished_ck": {
           "name": "profile_merge_runs_finished_ck",
           "value": "(\"auth\".\"profile_merge_runs\".\"state\" in ('unavailable','expired','done','reverted','failed')) = (\"auth\".\"profile_merge_runs\".\"finished_at\" is not null) and \"auth\".\"profile_merge_runs\".\"updated_at\" >= \"auth\".\"profile_merge_runs\".\"created_at\""
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "auth.profile_merge_staff_cases": {
+      "name": "profile_merge_staff_cases",
+      "schema": "auth",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "policy": {
+          "name": "policy",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'profile_merge_staff_revert_v1'"
+        },
+        "run_id": {
+          "name": "run_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "request_id": {
+          "name": "request_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "operator_user_id": {
+          "name": "operator_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "operator_session_id": {
+          "name": "operator_session_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "request_hash": {
+          "name": "request_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "state": {
+          "name": "state",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "reason": {
+          "name": "reason",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "note": {
+          "name": "note",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nonce": {
+          "name": "nonce",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "scope_hash": {
+          "name": "scope_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "inspection_hash": {
+          "name": "inspection_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "reviewed": {
+          "name": "reviewed",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "prepared_at": {
+          "name": "prepared_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "expires_at": {
+          "name": "expires_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "confirmed_at": {
+          "name": "confirmed_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "profile_merge_staff_cases_request_uq": {
+          "name": "profile_merge_staff_cases_request_uq",
+          "columns": [
+            {
+              "expression": "operator_user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "request_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "profile_merge_staff_cases_nonce_uq": {
+          "name": "profile_merge_staff_cases_nonce_uq",
+          "columns": [
+            {
+              "expression": "nonce",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "profile_merge_staff_cases_run_idx": {
+          "name": "profile_merge_staff_cases_run_idx",
+          "columns": [
+            {
+              "expression": "run_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "prepared_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "profile_merge_staff_cases_run_id_profile_merge_runs_id_fk": {
+          "name": "profile_merge_staff_cases_run_id_profile_merge_runs_id_fk",
+          "tableFrom": "profile_merge_staff_cases",
+          "tableTo": "profile_merge_runs",
+          "schemaTo": "auth",
+          "columnsFrom": [
+            "run_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "profile_merge_staff_cases_policy_ck": {
+          "name": "profile_merge_staff_cases_policy_ck",
+          "value": "\"auth\".\"profile_merge_staff_cases\".\"policy\" = 'profile_merge_staff_revert_v1'"
+        },
+        "profile_merge_staff_cases_reason_ck": {
+          "name": "profile_merge_staff_cases_reason_ck",
+          "value": "\"auth\".\"profile_merge_staff_cases\".\"reason\" in ('dispute','recovery')"
+        },
+        "profile_merge_staff_cases_note_ck": {
+          "name": "profile_merge_staff_cases_note_ck",
+          "value": "char_length(btrim(\"auth\".\"profile_merge_staff_cases\".\"note\")) between 10 and 2000"
+        },
+        "profile_merge_staff_cases_hashes_ck": {
+          "name": "profile_merge_staff_cases_hashes_ck",
+          "value": "\"auth\".\"profile_merge_staff_cases\".\"request_hash\" ~ '^[a-f0-9]{64}$' and \"auth\".\"profile_merge_staff_cases\".\"scope_hash\" ~ '^[a-f0-9]{64}$' and \"auth\".\"profile_merge_staff_cases\".\"inspection_hash\" ~ '^[a-f0-9]{64}$'"
+        },
+        "profile_merge_staff_cases_reviewed_ck": {
+          "name": "profile_merge_staff_cases_reviewed_ck",
+          "value": "jsonb_typeof(\"auth\".\"profile_merge_staff_cases\".\"reviewed\") = 'object' and pg_column_size(\"auth\".\"profile_merge_staff_cases\".\"reviewed\") <= 65536"
+        },
+        "profile_merge_staff_cases_window_ck": {
+          "name": "profile_merge_staff_cases_window_ck",
+          "value": "\"auth\".\"profile_merge_staff_cases\".\"expires_at\" > \"auth\".\"profile_merge_staff_cases\".\"prepared_at\" and \"auth\".\"profile_merge_staff_cases\".\"expires_at\" <= \"auth\".\"profile_merge_staff_cases\".\"prepared_at\" + interval '15 minutes'"
+        },
+        "profile_merge_staff_cases_state_ck": {
+          "name": "profile_merge_staff_cases_state_ck",
+          "value": "(\"auth\".\"profile_merge_staff_cases\".\"state\" = 'prepared' and \"auth\".\"profile_merge_staff_cases\".\"confirmed_at\" is null) or (\"auth\".\"profile_merge_staff_cases\".\"state\" = 'confirmed' and \"auth\".\"profile_merge_staff_cases\".\"confirmed_at\" is not null and \"auth\".\"profile_merge_staff_cases\".\"confirmed_at\" >= \"auth\".\"profile_merge_staff_cases\".\"prepared_at\" and \"auth\".\"profile_merge_staff_cases\".\"confirmed_at\" < \"auth\".\"profile_merge_staff_cases\".\"expires_at\")"
         }
       },
       "isRLSEnabled": false

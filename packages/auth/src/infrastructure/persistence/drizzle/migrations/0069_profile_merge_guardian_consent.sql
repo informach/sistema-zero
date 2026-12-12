@@ -1,2 +1,0 @@
-ALTER TABLE "auth"."profile_merge_runs" ADD COLUMN "pending_consent" jsonb;--> statement-breakpoint
-ALTER TABLE "auth"."profile_merge_runs" ADD CONSTRAINT "profile_merge_runs_pending_consent_ck" CHECK ("auth"."profile_merge_runs"."pending_consent" is null or ("auth"."profile_merge_runs"."state" in ('preview','expired','unavailable') and "auth"."profile_merge_runs"."consent_record" is null and jsonb_typeof("auth"."profile_merge_runs"."pending_consent")='object'));

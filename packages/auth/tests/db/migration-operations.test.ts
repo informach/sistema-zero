@@ -12,9 +12,12 @@ import postgres from 'postgres'
 import { z } from 'zod'
 import { migrateAuthDatabase } from '../../scripts/migrate'
 import {
+  ensureLearnerRemovalConsensusIndex,
   ensureProfileRequestIndexes,
+  LEARNER_REMOVAL_CONSENSUS_INDEX,
   PROFILE_REQUEST_INDEXES,
   SUPERSEDED_AUTH_MIGRATIONS,
+  SUPERSEDED_FAMILY_GOVERNANCE_MIGRATIONS,
 } from '../../scripts/migration-operations'
 
 const configuredUrl = Bun.env.FAMILY_IDENTITY_TEST_DATABASE_URL
@@ -138,6 +141,167 @@ describe.skipIf(!configuredUrl)('migração operacional Auth no PostgreSQL real'
         await holder.end({ timeout: 3 })
         if (pending) await pending
       }
+    })
+  }, 45_000)
+
+  test('índice vivo de exclusão é válido, único e repetível; definição alheia não é substituída', async () => {
+    await withDatabase(async (sql, url) => {
+      await migrateAuthDatabase(url)
+      const before = await journal(sql)
+      const [index] = await sql<{ oid: string; valid: boolean; ready: boolean; unique: boolean }[]>`
+        select i.indexrelid::text as oid, i.indisvalid as valid, i.indisready as ready, i.indisunique as "unique"
+        from pg_index i join pg_class c on c.oid=i.indexrelid
+        join pg_namespace n on n.oid=c.relnamespace
+        where n.nspname='auth' and c.relname=${LEARNER_REMOVAL_CONSENSUS_INDEX.name}`
+      expect(index).toMatchObject({ valid: true, ready: true, unique: true })
+      await ensureLearnerRemovalConsensusIndex(sql)
+      expect(await journal(sql)).toEqual(before)
+      const [same] = await sql<{ oid: string }[]>`
+        select 'auth.learner_removal_operations_consensus_live_uq'::regclass::oid::text as oid`
+      expect(same?.oid).toBe(index?.oid)
+      await sql`drop index concurrently auth.learner_removal_operations_consensus_live_uq`
+      await sql`create index learner_removal_operations_consensus_live_uq
+        on auth.learner_removal_operations(profile_id)`
+      const [foreign] = await sql<{ oid: string }[]>`
+        select 'auth.learner_removal_operations_consensus_live_uq'::regclass::oid::text as oid`
+      const rejected = await failure(() => ensureLearnerRemovalConsensusIndex(sql))
+      expect(rejected instanceof Error && rejected.message.includes('definição inesperada')).toBe(
+        true,
+      )
+      const [retained] = await sql<{ oid: string }[]>`
+        select 'auth.learner_removal_operations_consensus_live_uq'::regclass::oid::text as oid`
+      expect(retained).toEqual(foreign)
+      expect(await journal(sql)).toEqual(before)
+    })
+  }, 45_000)
+
+  test('upgrade instala unicidade concorrente antes do DDL e preserva a exclusão histórica', async () => {
+    const prefix = await mkdtemp(join(tmpdir(), 'auth-migration-consensus-'))
+    try {
+      await cp(migrationsFolder, prefix, { recursive: true })
+      const source = z
+        .object({ entries: z.array(z.object({ idx: z.number() }).passthrough()) })
+        .passthrough()
+        .parse(JSON.parse(await readFile(join(prefix, 'meta/_journal.json'), 'utf8')))
+      await writeFile(
+        join(prefix, 'meta/_journal.json'),
+        JSON.stringify({
+          ...source,
+          entries: source.entries.filter((entry) => entry.idx <= 67),
+        }),
+      )
+      await withDatabase(async (sql, url) => {
+        await migrate(drizzle(sql), {
+          migrationsFolder: prefix,
+          migrationsTable: 'auth_migrations',
+          migrationsSchema: 'drizzle',
+        })
+        const profileId = randomUUID(),
+          id = randomUUID(),
+          requestedBy = randomUUID()
+        // Structural historical row in this GUID database only; no operational or parental approval.
+        await sql`insert into auth.learner_removal_operations
+          (id,profile_id,requested_by,state,requested_at,erase_after,purpose_hash,confirmation_record)
+          values (${id},${profileId},${requestedBy},'scheduled',now(),now()+interval '7 days',${'a'.repeat(64)},'{}'::jsonb)`
+        const oldRows =
+          await sql`select id,profile_id,state,purpose_hash,confirmation_record,receipts
+          from auth.learner_removal_operations`
+        const holder = postgres(url, { max: 1, connect_timeout: 3, onnotice: () => {} })
+        let pending: Promise<void> | undefined
+        try {
+          await holder`begin`
+          await holder`lock table auth.learner_removal_operations in row exclusive mode`
+          pending = migrateAuthDatabase(url)
+          let waiting = false
+          const deadline = performance.now() + 5_000
+          while (!waiting && performance.now() < deadline) {
+            const [state] = await sql<{ waiting: boolean }[]>`
+              select exists(select 1 from pg_stat_activity where datname=current_database()
+                and application_name='sistema-zero-auth-migrator' and state='active'
+                and query ilike '%create unique index concurrently%learner_removal_operations_consensus_live_uq%'
+                and wait_event_type='Lock') as waiting`
+            waiting = state?.waiting === true
+            if (!waiting) await setTimeout(5)
+          }
+          expect(waiting).toBe(true)
+          // Another writer is compatible while the concurrent build waits for the first writer.
+          await sql.begin(async (tx) => {
+            await tx`lock table auth.learner_removal_operations in row exclusive mode nowait`
+          })
+        } finally {
+          await holder`rollback`
+          await holder.end({ timeout: 3 })
+          if (pending) await pending
+        }
+        expect(
+          await sql`select id,profile_id,state,purpose_hash,confirmation_record,receipts
+          from auth.learner_removal_operations`,
+        ).toEqual(oldRows)
+        const [indexes] = await sql<{ legacy: string | null; valid: boolean }[]>`
+          select to_regclass('auth.learner_removal_operations_live_uq')::text as legacy,
+            (select indisvalid and indisready and indisunique from pg_index
+              where indexrelid='auth.learner_removal_operations_consensus_live_uq'::regclass) as valid`
+        expect(indexes).toEqual({ legacy: null, valid: true })
+        const duplicate = await failure(
+          () => sql`insert into auth.learner_removal_operations
+          (id,profile_id,requested_by,state,requested_at,erase_after,purpose_hash,confirmation_record)
+          values (${randomUUID()},${profileId},${requestedBy},'review',now(),now()+interval '7 days',${'b'.repeat(64)},'{}'::jsonb)`,
+        )
+        expect(databaseCode(duplicate)).toBe('23505')
+      })
+    } finally {
+      await removeTemporaryFixture(prefix, 'auth-migration-consensus-')
+    }
+  }, 45_000)
+
+  test('retoma somente a construção concorrente própria interrompida antes de liberar o deploy', async () => {
+    await withDatabase(async (sql, url) => {
+      await migrateAuthDatabase(url)
+      const before = await journal(sql)
+      await sql`drop index concurrently auth.learner_removal_operations_consensus_live_uq`
+      const holder = postgres(url, { max: 1, connect_timeout: 3, onnotice: () => {} })
+      try {
+        await holder`begin`
+        await holder`lock table auth.learner_removal_operations in row exclusive mode`
+        await sql`set statement_timeout='300ms'`
+        const interrupted = await failure(
+          () => sql`create unique index concurrently
+          learner_removal_operations_consensus_live_uq on auth.learner_removal_operations
+          using btree(profile_id) where state in ('awaiting_consents','scheduled','erasing','review')`,
+        )
+        expect(databaseCode(interrupted)).toBe('57014')
+        const [index] = await sql<{ valid: boolean }[]>`
+          select indisvalid as valid from pg_index
+          where indexrelid='auth.learner_removal_operations_consensus_live_uq'::regclass`
+        expect(index?.valid).toBe(false)
+      } finally {
+        await holder`rollback`
+        await holder.end({ timeout: 3 })
+        await sql`set statement_timeout='5000ms'`
+      }
+      await ensureLearnerRemovalConsensusIndex(sql)
+      const [index] = await sql<{ valid: boolean; ready: boolean }[]>`
+        select indisvalid as valid, indisready as ready from pg_index
+        where indexrelid='auth.learner_removal_operations_consensus_live_uq'::regclass`
+      expect(index).toEqual({ valid: true, ready: true })
+      expect(await journal(sql)).toEqual(before)
+    })
+  }, 45_000)
+
+  test('cauda privada substituída nunca é tratada como upgrade automático ou reescrita do journal', async () => {
+    await withDatabase(async (sql, url) => {
+      await migrateAuthDatabase(url)
+      const before = await journal(sql)
+      for (const migration of SUPERSEDED_FAMILY_GOVERNANCE_MIGRATIONS) {
+        // Explicit incompatible-history simulation in this disposable database only.
+        await sql`insert into drizzle.auth_migrations(hash,created_at) values (${migration.hash},1)`
+        const incompatible = await journal(sql)
+        const rejected = await failure(() => migrateAuthDatabase(url))
+        expect(rejected instanceof Error && rejected.message.includes(migration.tag)).toBe(true)
+        expect(await journal(sql)).toEqual(incompatible)
+        await sql`delete from drizzle.auth_migrations where hash=${migration.hash}`
+      }
+      expect(await journal(sql)).toEqual(before)
     })
   }, 45_000)
 
