@@ -7,7 +7,10 @@ import type {
 } from '@sistemazero/core/learning'
 import { SERVER_BLOCK_CATALOG } from '../blockly/blockCatalog'
 import { createBlockSymbolScopes } from './blockSymbolScopes'
-import type { bindInitialProjectSymbolNames } from './initialProjectSymbols'
+import {
+  type bindInitialProjectSymbolNames,
+  MissingProjectRoleError,
+} from './initialProjectSymbols'
 
 type Symbols = ReturnType<typeof bindInitialProjectSymbolNames>
 const fields = new Map(
@@ -78,7 +81,18 @@ export function bindExecutionRuleSymbols(
         ...value,
         actorPath: path(value.actorPath),
         targetPath: path(value.targetPath),
-        ...(value.avoidPaths ? { avoidPaths: value.avoidPaths.map(path) } : {}),
+        ...(value.avoidPaths
+          ? {
+              avoidPaths: value.avoidPaths.flatMap((value) => {
+                try {
+                  return [path(value)]
+                } catch (error) {
+                  if (error instanceof MissingProjectRoleError) return []
+                  throw error
+                }
+              }),
+            }
+          : {}),
       }
     if (value.action === 'clickTarget' && value.target.kind !== 'lastPoint')
       return {

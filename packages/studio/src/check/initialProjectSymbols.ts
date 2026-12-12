@@ -22,6 +22,8 @@ import {
 type Node = Record<string, unknown>
 type Kind = ProjectSymbolKind
 type Scope = 'project'
+/** Complete source analysis proved that a private role has no learner binding. */
+export class MissingProjectRoleError extends Error {}
 type Reference =
   | { source: 'literal'; name: string }
   | { source: 'absent' }
@@ -545,7 +547,7 @@ export function bindInitialProjectSymbolNames(
   }
   const resolve = (name: string, kind: Kind) => {
     const result = referenceFor(name, kind)
-    if (result.source === 'absent') throw new ProjectSymbolResolutionError()
+    if (result.source === 'absent') throw new MissingProjectRoleError()
     return result.name
   }
   let originalEmitted: Map<string, Declaration[]> | undefined
@@ -578,7 +580,11 @@ export function bindInitialProjectSymbolNames(
     if (record(project) && project.bridgeCodeAhead === true)
       throw new ProjectSymbolResolutionError()
     const matched = matches.get(sources[0])
-    if (!matched) throw new ProjectSymbolResolutionError()
+    if (!matched) {
+      if (referenceFor(sources[0].name, kind).source === 'absent')
+        throw new MissingProjectRoleError()
+      throw new ProjectSymbolResolutionError()
+    }
     return syntax.identifier(project, matched.name, matched.native)
   }
   const conceptReference = (name: string, kind: 'variable' | 'function') => {

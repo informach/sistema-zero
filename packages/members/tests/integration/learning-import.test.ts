@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { resolve } from 'node:path'
 import {
+  type DraftBlockContent,
   isLearningManifest,
   readManifestStudioProjectExamples,
   readStudioProjectExamples,
@@ -14,7 +15,7 @@ import { changeDraft, readDraft } from '../draft-authoring-helpers'
 import { buildApp, seedSampleCourse } from '../helpers'
 
 const actor = '11111111-1111-1111-1111-111111111111'
-function importedStudioContent(content: unknown, lessonId: string) {
+function importedStudioContent(content: DraftBlockContent, lessonId: string): DraftBlockContent {
   if (typeof content !== 'object' || content === null || !('projectExamples' in content))
     return content
   const examples = readManifestStudioProjectExamples(content.projectExamples)

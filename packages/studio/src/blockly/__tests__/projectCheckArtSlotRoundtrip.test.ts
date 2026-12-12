@@ -96,6 +96,18 @@ test('a not-yet-created 3D piece is missing evidence in the entry snapshot, whil
       check.programmingLanguage !== 'python' && !isExecutionRule(check.rule),
   )
   expect(structural).toHaveLength(3)
+  const allChecks = (part?.completion?.projectChecks ?? []).filter(
+    (check): check is SectionJavaScriptProjectCheck => check.programmingLanguage !== 'python',
+  )
+  const incomplete = prepareStudioSectionObjectives(
+    allChecks,
+    entry,
+    workspace.content.initialProject,
+    [entry, solution],
+  )
+  expect(incomplete.executionChecks).toHaveLength(0)
+  expect(incomplete.finish(new Map(allChecks.map((check) => [check.id, true]))).passed).toBe(false)
+  expect(incomplete.finish().results.every((result) => !result.passed)).toBe(true)
   expect(
     prepareStudioSectionObjectives(structural, entry, workspace.content.initialProject, [
       entry,

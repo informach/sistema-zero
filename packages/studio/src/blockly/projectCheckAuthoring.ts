@@ -18,7 +18,10 @@ import {
   sectionCompletionIssues,
   summarizeSectionObjectives,
 } from '@sistemazero/core/learning'
-import { bindInitialProjectSymbolNames } from '../check/initialProjectSymbols'
+import {
+  bindInitialProjectSymbolNames,
+  MissingProjectRoleError,
+} from '../check/initialProjectSymbols'
 import { createProjectConceptSymbolEvaluator } from '../check/projectConceptSymbols'
 import {
   bindExecutionRuleSymbols,
@@ -112,8 +115,21 @@ function structureEvaluation(
   const fieldMatcher = createBlockSymbolFieldMatcher(readableProject(project), symbolsFor)
   const concept = createProjectConceptSymbolEvaluator(symbolsFor)
   return {
-    evaluate: (rule: SectionObjectiveRule) =>
-      evaluateStructureWithSymbols(rule, project, baseline, symbolsFor, fieldMatcher, concept),
+    evaluate: (rule: SectionObjectiveRule) => {
+      try {
+        return evaluateStructureWithSymbols(
+          rule,
+          project,
+          baseline,
+          symbolsFor,
+          fieldMatcher,
+          concept,
+        )
+      } catch (error) {
+        if (error instanceof MissingProjectRoleError) return false
+        throw error
+      }
+    },
     bindExecution: (rule: SectionExecutionRule) => bindExecutionRuleSymbols(rule, symbolsFor),
   }
 }
@@ -171,9 +187,19 @@ export function prepareStudioSectionObjectives(
     passed: isExecutionRule(check.rule) ? undefined : evaluate(check.rule),
     optional: Boolean(check.optional),
   }))
-  const executionChecks = checks.flatMap((check) =>
-    isExecutionRule(check.rule) ? [{ id: check.id, rule: bindExecution(check.rule) }] : [],
-  )
+  const executionChecks = checks.flatMap((check) => {
+    if (!isExecutionRule(check.rule)) return []
+    try {
+      return [{ id: check.id, rule: bindExecution(check.rule) }]
+    } catch (error) {
+      if (!(error instanceof MissingProjectRoleError)) throw error
+      // An absent required actor/target cannot satisfy its objective. Do not
+      // start paid execution or let a supplied result override this proof.
+      const result = prepared.find((result) => result.checkId === check.id)
+      if (result) result.passed = false
+      return []
+    }
+  })
   const finish = (executed?: ReadonlyMap<string, boolean>) =>
     summarizeSectionObjectives(
       prepared.map((check) => ({
