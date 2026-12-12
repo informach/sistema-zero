@@ -13,8 +13,13 @@ catálogo. `/members/catalog` continua sendo a leitura comercial dos consumidore
 `creator/own-creation-library` usa somente lista e download do transporte existente, sem montar
 editor ou reconciliar rascunhos locais. A conta e SID vêm do documento regular; o P selecionado
 vem do `LearningDocumentProvider`. Cada chamada continua dependendo da autoridade atual no BFF.
-O download conserva o JSON nativo inteiro; arquivos com partes externas são recusados nesta
-superfície de Pinta/Molda, para não produzir uma exportação incompleta. URLs do R2 não levam
+O download conserva o JSON nativo inteiro; partes externas de Pinta/Molda são recusadas para
+não produzir uma exportação incompleta. O Estúdio usa `createStudioCloudTransport`, com a
+capacidade de leitura selada vigente, e o mesmo `resolveStudioCloudDocument` do editor para
+conferir manifesto/partes e remontar o documento com seus assets. A resolução só carrega ao
+pedir o arquivo. Exporta `.szproject.json` e usa `core/studio/project-session` para retirar
+apenas credenciais de sala no nível principal; o Estúdio reexporta essa mesma função.
+Não monta o editor nem usa o disco local como fonte das partes. URLs do R2 não levam
 cabeçalhos de conta/SID/P. Desmontagem ou sinal de troca de sessão aborta as leituras e impede
 a entrega tardia. A qualificação DOM usa portas HTTP/download substituídas; não é prova de R2.
 

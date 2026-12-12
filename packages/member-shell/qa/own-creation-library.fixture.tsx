@@ -1,6 +1,8 @@
 /** Real React DOM + cloud codec; HTTP and browser download ports are boundary doubles. */
 import { afterEach, expect, mock, spyOn, test } from 'bun:test'
+import { createHash } from 'node:crypto'
 import { GlobalRegistrator } from '@happy-dom/global-registrator'
+import { studioSealedFixture } from '../tests/fixtures/studio-sealed.fixture'
 
 GlobalRegistrator.register({ url: 'https://familia.test/criar/acervo/molda' })
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
@@ -35,7 +37,10 @@ const item = (itemId: string) => ({
   revision: 1,
   bytes: 20,
 })
-function mount(selected = profileId) {
+function mount(
+  selected = profileId,
+  tool: Parameters<typeof OwnCreationLibrary>[0]['tool'] = 'molda',
+) {
   const meta = document.createElement('meta')
   meta.name = 'sz-session'
   meta.content = sessionId
@@ -45,7 +50,7 @@ function mount(selected = profileId) {
   return act(async () => {
     root.render(
       <LearningDocumentProvider scope={{ accountId, sessionId, profileId: selected }}>
-        <OwnCreationLibrary tool="molda" accountId={accountId} sessionId={sessionId} />
+        <OwnCreationLibrary tool={tool} accountId={accountId} sessionId={sessionId} />
       </LearningDocumentProvider>,
     )
   })
@@ -123,6 +128,80 @@ test('lê páginas sob D/SID/P e exporta o JSON somente com operações de leitu
   expect(r2.headers.has('x-sz-viewer')).toBe(false)
   expect(r2.headers.has('x-learning-profile-id')).toBe(false)
 })
+
+for (const variant of ['complete', 'corrupt', 'session-change'] as const)
+  test(`Estúdio: exportação integral e proteção do documento (${variant})`, async () => {
+    const asset = { id: 'imagem', name: 'Desenho', dataUrl: 'data:image/png;base64,b3JpZ2luYWw=' }
+    const fixture = await studioSealedFixture({ assets: [asset], documentId: 'jogo' })
+    const program = { ...fixture.project, assets: [], sessionId: 'private-session' }
+    const native = JSON.stringify({ ...JSON.parse(fixture.json), program })
+    const compressed = Bun.gzipSync(native)
+    const delayedPart = Promise.withResolvers<Response>()
+    const hash = (value: string | Uint8Array) => createHash('sha256').update(value).digest('hex')
+    transport((path) => {
+      if (path === '/api/criacoes/livres/studio?limit=24')
+        return Response.json({ items: [{ ...item('jogo'), kind: 'classic', formatVersion: 2 }] })
+      if (path.startsWith('/api/criacoes/livres/studio/jogo/baixar?studioReader='))
+        return Response.json({
+          item: { ...item('jogo'), kind: 'classic', formatVersion: 2 },
+          revision: 1,
+          bytes: compressed.length,
+          parts: fixture.parts.map((part) => ({
+            hash: part.hash,
+            bytes: part.bytes.length,
+            url: 'https://r2.test/asset',
+          })),
+          downloadUrl: 'https://r2.test/project',
+          studioSealReceipt: {
+            protocol: fixture.ticket.protocol,
+            nonce: fixture.ticket.nonce,
+            requirements: fixture.ticket.requirements,
+            gzipSha256: hash(compressed),
+            jsonSha256: hash(native),
+            manifestBytes: compressed.length,
+          },
+        })
+      if (path === 'https://r2.test/project') return new Response(compressed)
+      if (path === 'https://r2.test/asset')
+        return variant === 'session-change'
+          ? delayedPart.promise
+          : new Response(variant === 'corrupt' ? Bun.gzipSync('{}') : fixture.parts[0]!.bytes)
+      throw Error(`Pedido inesperado: ${path}`)
+    })
+    await mount(profileId, 'studio')
+    await until(() => host.textContent?.includes('Baixar arquivo') === true)
+    await act(async () => button('Baixar arquivo').click())
+    if (variant === 'session-change') {
+      await until(() => requests.some((request) => request.path === 'https://r2.test/asset'))
+      await act(async () => {
+        window.dispatchEvent(new Event('sz:session-changed'))
+        delayedPart.resolve(new Response(fixture.parts[0]!.bytes))
+        await new Promise((resolve) => setTimeout(resolve, 20))
+      })
+      expect(saved).toEqual([])
+      expect(blobs).toEqual([])
+    } else if (variant === 'corrupt') {
+      await until(() => host.textContent?.includes('Não foi possível baixar') === true)
+      expect(saved).toEqual([])
+    } else {
+      await until(() => saved.length === 1)
+      expect(saved).toEqual(['jogo.szproject.json'])
+      const exported = JSON.parse(await blobs[0]!.text())
+      expect(exported.id).toBe('jogo')
+      expect(exported.assets).toEqual([asset])
+      expect(exported.files).toEqual(fixture.project.files)
+      expect(Object.hasOwn(exported, 'sessionId')).toBe(false)
+    }
+    expect(requests.every((request) => request.method === 'GET')).toBe(true)
+    expect(requests.some((request) => request.path === 'https://r2.test/asset')).toBe(true)
+    for (const request of requests.filter((request) =>
+      request.path.startsWith('https://r2.test/'),
+    )) {
+      expect(request.headers.has('x-sz-session')).toBe(false)
+      expect(request.headers.has('x-sz-viewer')).toBe(false)
+      expect(request.headers.has('x-learning-profile-id')).toBe(false)
+    }
+  })
 
 for (const change of ['unmount', 'session'] as const)
   test(`a mudança de ${change} impede um arquivo atrasado de ser entregue`, async () => {

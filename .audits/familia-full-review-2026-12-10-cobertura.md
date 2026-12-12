@@ -1,6 +1,19 @@
 # Cobertura da revisão integral
 
 ## Registro de12/12/2026 — revisão ainda em execução
+QA49023973922/fc29eaf156 concluiu os19grupos com sucesso, incluindo tipos de Família/Hub,
+o catálogo separado, F17 e históricos PostgreSQL16/18. FULL49023973234 segue em execução;
+não qualifica ainda a árvore completa. Corrigidos contratos de filtros/cartões para exigir
+somente os campos usados, duas fixtures Pinta sem usePathname e o tipo do spy de Logger.
+Admissão documental e navegação compartilham a política de caminhos: URL direta de conta,
+compras, gestão parental e vitrine de bibliotecas não seleciona P. Oito casos/54asserts verdes.
+
+O acervo de consulta/exportação passou a incluir Estúdio: transporte e leitor nativos selados,
+remontagem das partes com hashes conferidos, formato `.szproject.json` existente e retirada
+centralizada de credenciais de sala. DOM com HTTP/download substituídos conferiu assets,
+arquivo corrompido e troca de sessão enquanto uma parte está em trânsito. A prova não
+representa login/R2 reais nem habilita a seleção principal, que continua desligada.
+
 Atualização mais recente: QA49017378573/cb44e39f5a concluiu todos os19grupos com sucesso,
 incluindo o novo lote de trabalho escolar em SQL e a seleção de três históricos de escolas
 distintas em PostgreSQL16/18. A primeira montagem do teste usava três bilhetes da mesma escola

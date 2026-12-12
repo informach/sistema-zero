@@ -1,12 +1,14 @@
 'use client'
 
+import { withoutProjectSession } from '@sistemazero/core/studio/project-session'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { creationsCloudFor } from '../../lib/canonical-creations-cloud'
 import type { CloudCreationSummary, PagedCreationsCloud } from '../../lib/creations-cloud'
 import { sessionFetch } from '../../lib/session-fetch'
+import { createStudioCloudTransport } from '../../lib/studio-cloud-transport'
 import { useLearningDocumentScope } from '../learning-document-provider'
 
-export type OwnCreationLibraryTool = 'pinta' | 'molda'
+export type OwnCreationLibraryTool = 'pinta' | 'molda' | 'studio'
 
 /** Read/export surface: no editor, local drafts or reconciliation writes. */
 export function OwnCreationLibrary({
@@ -102,20 +104,23 @@ function Library({
 
   useEffect(() => {
     const abort = new AbortController()
-    const cloud = creationsCloudFor('canonical', {
-      tool,
-      audience: 'adult',
+    const options = {
+      audience: 'adult' as const,
       viewerId: accountId,
       ...(profileId ? { selectedProfileId: profileId } : {}),
       // Bind the regular SID even if a newer document is mounted before a callback finishes.
-      fetch: (input, init) => {
+      fetch: (input: RequestInfo | URL, init?: RequestInit) => {
         const headers = new Headers(init?.headers)
         // R2 signed URLs receive no account/session headers.
         if (typeof input === 'string' && input.startsWith('/api/'))
           headers.set('x-sz-session', sessionId)
         return sessionFetch(input, { ...init, headers })
       },
-    })
+    }
+    const cloud =
+      tool === 'studio'
+        ? createStudioCloudTransport({ ...options, source: 'canonical' })
+        : creationsCloudFor('canonical', { ...options, tool })
     const current = { cloud, abort, seen: new Set<string>(), loading: false, downloading: false }
     instance.current = current
     const close = () => {
@@ -148,12 +153,27 @@ function Library({
     try {
       const file = await current.cloud.download(item.itemId, { signal: current.abort.signal })
       if (current.abort.signal.aborted || instance.current !== current) return
-      if (!file || file.parts.length || file.summary.itemId !== item.itemId)
+      if (!file || file.summary.itemId !== item.itemId)
         throw Error('Arquivo indisponível ou incompleto.')
-      const url = URL.createObjectURL(new Blob([file.json], { type: 'application/json' }))
+      let json = file.json
+      if (tool === 'studio') {
+        const { resolveStudioCloudDocument } = await import('../../lib/studio-cloud')
+        const project = await resolveStudioCloudDocument(file, [])
+        if (
+          !project ||
+          typeof project !== 'object' ||
+          !('id' in project) ||
+          project.id !== item.itemId
+        )
+          throw Error('O projeto não corresponde ao arquivo solicitado.')
+        json = JSON.stringify(withoutProjectSession(project), null, 2)
+      } else if (file.parts.length) throw Error('Arquivo incompleto.')
+      if (current.abort.signal.aborted || instance.current !== current) return
+      const url = URL.createObjectURL(new Blob([json], { type: 'application/json' }))
       const anchor = document.createElement('a')
       anchor.href = url
-      anchor.download = `${file.summary.name.replace(/[^\p{L}\p{N}._-]+/gu, '-').slice(0, 80) || 'criacao'}.${tool}.json`
+      const extension = tool === 'studio' ? 'szproject.json' : `${tool}.json`
+      anchor.download = `${file.summary.name.replace(/[^\p{L}\p{N}._-]+/gu, '-').slice(0, 80) || 'criacao'}.${extension}`
       document.body.append(anchor)
       anchor.click()
       anchor.remove()

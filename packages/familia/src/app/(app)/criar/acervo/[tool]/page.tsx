@@ -12,13 +12,15 @@ export default async function OwnCreationLibraryPage({
   params: Promise<{ tool: string }>
 }) {
   const { tool } = await params
-  if (tool !== 'pinta' && tool !== 'molda') notFound()
+  if (tool !== 'pinta' && tool !== 'molda' && tool !== 'studio') notFound()
   const parent = parentSessionOf(await getSession())
   if (!parent) return <p>Entre com a sua conta para consultar suas criações.</p>
   return (
     <div className="sz-page space-y-6 py-8">
       <div className="space-y-3">
-        <h1 className="sz-h1">Seu acervo do {tool === 'pinta' ? 'Pinta' : 'Molda'}</h1>
+        <h1 className="sz-h1">
+          Seu acervo do {tool === 'pinta' ? 'Pinta' : tool === 'molda' ? 'Molda' : 'Estúdio'}
+        </h1>
         <LearningLink className="sz-link" href="/criar" prefetch={false}>
           Voltar para Criar
         </LearningLink>

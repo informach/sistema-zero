@@ -74,8 +74,12 @@ export function ToolNotice({
                 : lockedCopy(name, lock)}
           </p>
           <div className="flex flex-wrap gap-3">
-            {!readOnly && (tool === 'pinta' || tool === 'molda') ? (
-              <Link href={`/criar/acervo/${tool}`} prefetch={false} className="sz-btn-outline">
+            {!readOnly && tool !== 'pensa' ? (
+              <Link
+                href={`/criar/acervo/${tool === 'estudio' || tool === 'estudio-pro' ? 'studio' : tool}`}
+                prefetch={false}
+                className="sz-btn-outline"
+              >
                 Ver criações guardadas
               </Link>
             ) : null}
