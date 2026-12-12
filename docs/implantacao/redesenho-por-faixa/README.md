@@ -257,6 +257,13 @@ levados para as receitas e os componentes.
   Até o Inventor o começo é o botão grande da abertura; do Arquiteto em diante, o do cabeçalho. No
   Pinta saíram o "Desenhar" e o "Criar novo" duplicados do cabeçalho; no Pensa, do Arquiteto em
   diante, o cartão "Nova ideia" virou o "+ Nova ideia" (a ação), com o "Abrir cópia" ao lado.
+- **Pinta na Faísca, "Começar de um modelo"** (decisão da dona, 12/12/2026): ao lado do "Desenhar", um
+  segundo bloco no mesmo desenho (`sz-tool-band-start--faisca`, pela prop `extra` do
+  `CreatorGalleryBandIntro`) abre a janela de criar SÓ nos modelos prontos (`NewAssetDialog`
+  `onlyTemplates`: sem o passo de pixel/vetor; voltar dali fecha). Prova:
+  `galleryHeaderUi.test.tsx`; o e2e `pinta-terrain-scenes.flow.ts` ("Começar: criar o bosque
+  pronto") voltou à Faísca por esse bloco. O `pinta-projected.flow.ts` roda num host sem faixa
+  (`scripts/homologacao/projectedWorkshop.tsx`), onde o "Criar novo" do cabeçalho continua.
 - **Estado vazio** (`CreatorGalleryEmpty`, frases em `CREATOR_GALLERY_EMPTY`): o Zappy falando até
   o Inventor (o da abertura da Faísca sai, `zappy={false}` no `CreatorGalleryBandIntro`) e só texto
   do Arquiteto em diante, citando o único começo da faixa.

@@ -74,6 +74,7 @@ import {
   Puzzle,
   Search,
   Shapes,
+  Sparkles,
   SquareCheckBig,
   Upload,
   X,
@@ -212,6 +213,8 @@ export function GalleryScreen(): JSX.Element {
   const loading = usePintaGallery((state) => state.loading)
   const loadError = usePintaGallery((state) => state.loadError)
   const [createOpen, setCreateOpen] = useState(false)
+  // Faísca: o bloco "Começar de um modelo" abre a MESMA janela só com os modelos prontos.
+  const [onlyTemplates, setOnlyTemplates] = useState(false)
   const [creating, setCreating] = useState(false)
   // Intent do Pensa (missão de arte): abre o "Criar novo" pré-configurado. É
   // consumido no efeito (não no initializer) p/ o duplo-mount do StrictMode
@@ -224,6 +227,7 @@ export function GalleryScreen(): JSX.Element {
     const taken = takeInitialIntent()
     if (taken) {
       setIntent(taken)
+      setOnlyTemplates(false)
       setCreateOpen(true)
     }
   }, [takeInitialIntent, initialIntentVersion])
@@ -563,6 +567,13 @@ export function GalleryScreen(): JSX.Element {
   // silêncio no meio do gesto.
   const openCreate = (): void => {
     if (selectionMode) exitSelection()
+    setOnlyTemplates(false)
+    setCreateOpen(true)
+  }
+  /** Faísca (decisão da dona, 12/12/2026): só os modelos prontos, sem o passo de pixel/vetor. */
+  const openTemplates = (): void => {
+    if (selectionMode) exitSelection()
+    setOnlyTemplates(true)
     setCreateOpen(true)
   }
 
@@ -785,6 +796,20 @@ export function GalleryScreen(): JSX.Element {
                   disabled={creating}
                   onStart={bandVisual === 'faisca' ? () => void startDrawing() : openCreate}
                   zappy={!(ready && assets.length === 0)}
+                  extra={
+                    bandVisual === 'faisca' ? (
+                      // O segundo bloco da Faísca, no mesmo desenho do "Desenhar".
+                      <button
+                        type="button"
+                        className="sz-tool-band-start sz-tool-band-start--faisca sz-tool-band-start--modelo"
+                        disabled={creating}
+                        onClick={openTemplates}
+                      >
+                        <Sparkles aria-hidden="true" />
+                        {COPY.gallery.startFromTemplate}
+                      </button>
+                    ) : null
+                  }
                 />
               ) : null}
               {ready && assets.length > 0 ? (
@@ -1047,8 +1072,9 @@ export function GalleryScreen(): JSX.Element {
 
       {/* Montado só quando aberto: o passo de estilo nasce do lastStyle ATUAL. */}
       <NewAssetDialog
-        key={String(createOpen)}
+        key={`${createOpen}-${onlyTemplates}`}
         open={createOpen}
+        onlyTemplates={onlyTemplates}
         tilesets={tilesets}
         takenNames={takenNames}
         nativeWriterVersion={persistence.nativeWriterVersion}
