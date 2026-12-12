@@ -358,12 +358,14 @@ function Fixture() {
                         gamification={state === 'start' ? null : arqGamification}
                         semana={{
                           xpSemana: 340,
+                          diasSeguidos: 12,
                           dias: [true, true, false, true, true, false, false],
                           hoje: 4,
                           mostrarDias: true,
                         }}
                         liga={arqLiga}
                         rankingShown
+                        missoes={[]}
                         retomada={{
                           aula: 'Duas soluções para o pulo',
                           partes: [

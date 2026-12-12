@@ -364,12 +364,20 @@ async function ExploradorInicio(
 async function ArquitetoInicio(
   props: Omit<
     Parameters<typeof ArquitetoHome>[0],
-    'bandName' | 'gamification' | 'semana' | 'liga' | 'rankingShown' | 'retomada' | 'paraRetomar'
+    | 'bandName'
+    | 'gamification'
+    | 'semana'
+    | 'liga'
+    | 'rankingShown'
+    | 'missoes'
+    | 'retomada'
+    | 'paraRetomar'
   >,
 ) {
-  const [gamification, league, catalog, retomada, duvidas, testes] = await Promise.all([
+  const [gamification, league, missions, catalog, retomada, duvidas, testes] = await Promise.all([
     getGamificationReadonly({ withRanking: true }).catch(() => null),
     getLeagueReadonly().catch(() => null),
+    getMissionsReadonly().catch(() => null),
     ageBandsReadonly().catch(() => null),
     props.model.primary?.kind === 'course'
       ? retomadaDaAula(props.model.primary.href)
@@ -410,6 +418,7 @@ async function ArquitetoInicio(
   const semana: ArqSemana | null = g
     ? {
         xpSemana: liga?.entries.find((entry) => entry.isMe)?.weeklyXp ?? null,
+        diasSeguidos: g.streak.current,
         dias: g.streak.weekDays,
         hoje: hojeNaSemana(),
         mostrarDias: parentShowsStreak(g),
@@ -423,6 +432,7 @@ async function ArquitetoInicio(
       semana={semana}
       liga={liga}
       rankingShown={rankingShownFor(g)}
+      missoes={missions?.status === 200 ? (missions.body?.daily ?? []) : []}
       retomada={retomada}
       paraRetomar={paraRetomar}
     />

@@ -11,16 +11,14 @@ import { brilho, casas, cenaComposta } from '../faisca/cena-art'
 import { FAISCA_COR, FaiscaBotao } from '../faisca/faisca-parts'
 import { FAISCA_FERRAMENTA } from '../home/faisca-home'
 import { HomeRetry } from '../home/home-retry'
+import { SeuDia } from '../home/seu-dia'
 import { EscolhaDoTema } from '../inventor/escolha-do-tema'
 import { HipoteseEmAberto } from '../inventor/hipotese-em-aberto'
-import { MetaDoDiaCartao, PartesEmGrade } from '../inventor/inventor-inicio'
+import { PartesEmGrade } from '../inventor/inventor-inicio'
 import { OQueJaFez } from '../inventor/o-que-ja-fez'
 import { KidsMascot } from '../mascot'
 import {
-  DiasCartao,
   ExploradorNumeros,
-  LigaCartao,
-  MissoesCartao,
   type ParteDaAula,
   PartesDaAula,
   PlanoDasPartes,
@@ -195,14 +193,17 @@ export function ExploradorHome({
           <SuasCriacoes creations={creations} construtor={construtor} />
         </div>
         {primeiraVez ? null : (
-          <aside aria-label="Seu dia" className="flex flex-col gap-5 xl:w-[21.25rem] xl:shrink-0">
-            {inventor ? <MetaDoDiaCartao meta={numeros?.meta ?? null} /> : null}
-            <MissoesCartao missoes={missoes} />
-            {rankingShown ? <LigaCartao liga={liga} descida={construtor} /> : null}
-            {numeros?.mostrarDias ? (
-              <DiasCartao dias={numeros.dias} semana={numeros.semana} hoje={numeros.hoje} />
-            ) : null}
-          </aside>
+          // Marco C (C2): um cartão só, "Seu dia" (a sequência, as missões e a liga). A meta do dia
+          // em anel do Inventor saiu da coluna (a prancha IN-8 não a tem).
+          <SeuDia
+            dias={
+              numeros?.mostrarDias
+                ? { dias: numeros.dias, semana: numeros.semana, hoje: numeros.hoje }
+                : null
+            }
+            missoes={missoes}
+            liga={rankingShown ? liga : null}
+          />
         )}
       </div>
     </div>
