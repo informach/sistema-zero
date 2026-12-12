@@ -67,6 +67,24 @@ async function setup(afterExecute: () => void = () => {}) {
             sha256: file.sha256,
             status: 'passed',
             diagnostics: [],
+            structure: {
+              version: 2,
+              nodesVisited: 1,
+              usesLoop: false,
+              usesConditional: false,
+              assignedNames: [],
+              definedFunctions: [],
+              callTargets: [],
+              bindings: {
+                version: 2,
+                status: 'complete',
+                issues: [],
+                imports: [],
+                scopes: [{ id: 's0', parent: null, kind: 'module', name: 'top', line: 0 }],
+                symbols: [],
+                calls: [],
+              },
+            },
           })),
       })
       afterExecute()
