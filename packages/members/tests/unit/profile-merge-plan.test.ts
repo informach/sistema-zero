@@ -342,7 +342,15 @@ describe('as chaves das criações', () => {
 describe('o Pinta livre e o Estúdio selado (a régua da V4)', () => {
   test('todas as ferramentas são copiadas', () => {
     expect([...MERGE_COPIED_TOOLS].sort()).toEqual(
-      ['lesson-molda', 'lesson-pinta', 'lesson-studio', 'molda', 'pinta', 'studio'].sort(),
+      [
+        'lesson-molda',
+        'lesson-pensa',
+        'lesson-pinta',
+        'lesson-studio',
+        'molda',
+        'pinta',
+        'studio',
+      ].sort(),
     )
   })
 

@@ -37,7 +37,7 @@ const descriptions: Record<LessonBlockKind, string> = {
 export function catalogKinds(audience: 'kids' | 'adult', live = false): LessonBlockKind[] {
   const preferred: LessonBlockKind[] =
     audience === 'kids'
-      ? ['video', 'dialogue', 'interactive', 'studio', 'pinta', 'molda', 'pensa', 'conheca']
+      ? ['video', 'dialogue', 'interactive', 'studio', 'pinta', 'molda', 'conheca', 'pensa']
       : ['rich_text', 'video', 'interactive', 'studio', 'pinta']
   const ordered = [...preferred, ...LESSON_BLOCK_KINDS.filter((kind) => !preferred.includes(kind))]
   return live ? ordered.filter((kind) => kind !== 'video') : ordered
