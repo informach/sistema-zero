@@ -274,6 +274,7 @@ export async function run(p) {
       }
       courses.push({
         id: c.id,
+        title: c.title,
         slug: c.slug,
         status: c.status,
         audience: c.audience,

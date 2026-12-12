@@ -121,7 +121,7 @@ def run(context,action):
         for path in sorted((CACHE/'tracks').glob('*.json')):
             expected=read(path)[0];current=call('/api/members/faixas/trilhas/'+expected['id'])
             assert current['status'] in ['draft','published'] and [(i['kind'],i['id']) for i in current['items']]==[(i['kind'],i['id']) for i in expected['items']]
-            tracks.append(dict(id=current['id'],status=current['status'],items=len(current['items']),version=current['version']))
+            tracks.append(dict(id=current['id'],name=current['name'],status=current['status'],items=len(current['items']),version=current['version']))
         save(CACHE/'catalogue-audit.json',dict(checkedAt=datetime.now(timezone.utc).isoformat(),libraries=libraries,tracks=tracks))
         print(f"Leitura real: {len(libraries)} bibliotecas ({sum(l['state']=='published' for l in libraries)} publicadas), {sum(l['publishedActivityCount'] for l in libraries)} atividades publicadas e {sum(t['status']=='published' for t in tracks)}/{len(tracks)} trilhas publicadas.",flush=True)
     elif action=='audit':
@@ -132,7 +132,7 @@ def run(context,action):
             for lesson in [l for m in course['modules'] for l in m['lessons']]:
                 draft=call('/api/members/lessons/'+lesson['id']+'/draft');doc=draft['document']
                 lessons.append(dict(id=lesson['id'],slug=lesson['slug'],published=lesson['isPublished'],revision=draft['revision'],sections=len(doc['sections']),plannedVideos=len(doc['plannedVideos']),readyVideos=sum(bool(v.get('videoId')) for v in doc['plannedVideos']),blockKinds=[b['content']['kind'] for b in doc['blocks']],attachments=[dict(id=a['id'],fileType=a['fileType'],sizeBytes=a['sizeBytes'],private=a['url'].startswith('r2priv:'),zappyStudentNotebook=a['zappyStudentNotebook']) for a in doc['attachments']]))
-            courses.append(dict(id=course['id'],slug=course['slug'],status=course['status'],audience=course['audience'],learner=course['learner'],cover=bool(course['coverImageUrl']),lessons=lessons))
+            courses.append(dict(id=course['id'],title=course['title'],slug=course['slug'],status=course['status'],audience=course['audience'],learner=course['learner'],cover=bool(course['coverImageUrl']),lessons=lessons))
         save(CACHE/'audit.json',dict(checkedAt=datetime.now(timezone.utc).isoformat(),serviceSha=None,transport='BFF autenticado pela sessão real da equipe',courses=courses))
         print('Auditoria por BFF: nove cursos.',flush=True)
     else:raise ValueError('Use libraries, previews, refresh-libraries, refresh-previews, tracks, materials, audit ou catalogue-audit')
