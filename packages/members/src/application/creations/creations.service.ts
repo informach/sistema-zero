@@ -274,6 +274,7 @@ export class ReserveCreationUploadService {
     subjectKind?: 'learner_profile' | 'adult_account'
     session?: CourseSession
   }): Promise<CreationUploadTicket> {
+    if (input.tool === 'lesson-pensa') throw new CreationReopenRequiredError()
     if (isLessonCreationTool(input.tool)) {
       if (!this.lessonDraftAccess) throw new AccessDeniedError('Rascunho de fase indisponível')
       await this.lessonDraftAccess.assert({
@@ -328,6 +329,7 @@ export class CommitCreationUploadService {
     studioProof?: StudioSealedCommitProof
     pintaLessonProof?: PintaLessonDraftSealProof
   }): Promise<CreationCommitOutcome> {
+    if (input.tool === 'lesson-pensa') throw new CreationReopenRequiredError()
     const { uploadedParts } = prepareCreationCommit(input)
     const result = await this.creations.commit({
       userId: input.userId,

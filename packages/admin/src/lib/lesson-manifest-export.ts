@@ -137,6 +137,7 @@ export function buildLessonManifest(
         return { tipo: 'video' }
       case 'studio':
       case 'pinta':
+      case 'pensa':
       case 'molda':
       case 'conheca':
       case 'certificate':

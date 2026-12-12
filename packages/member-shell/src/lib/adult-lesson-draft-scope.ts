@@ -17,7 +17,7 @@ export function createAdultLessonDraftScope(options: {
   lessonId: string
   fetch?: FetchLike
   createCloud?: typeof createLessonDraftCloud
-  marks?: Partial<Record<'studio' | 'pinta' | 'molda', SyncedMarks>>
+  marks?: Partial<Record<'studio' | 'pinta' | 'molda' | 'pensa', SyncedMarks>>
   /**
    * Virada, lote V6: a fonte que a leitura da aula disse (`lessonDraftSource`). `canonical`: o
    * transporte de todo sujeito; `migrating`: a nuvem da pausa; ausente: a nuvem V1 de sempre. As
@@ -29,7 +29,7 @@ export function createAdultLessonDraftScope(options: {
   const assertCurrent = () => {
     if (!active) changed()
   }
-  const marks = (tool: 'studio' | 'pinta' | 'molda'): SyncedMarks => {
+  const marks = (tool: 'studio' | 'pinta' | 'molda' | 'pensa'): SyncedMarks => {
     const source =
       options.marks?.[tool] ??
       createStoredSyncedMarks(`sz:creations-synced:lesson-${tool}:adult:${options.viewerId}`)
@@ -54,7 +54,12 @@ export function createAdultLessonDraftScope(options: {
     headers.set('x-sz-session', options.sessionId)
     return (options.fetch ?? fetch)(input, { ...init, headers })
   }
-  const scopedMarks = { studio: marks('studio'), pinta: marks('pinta'), molda: marks('molda') }
+  const scopedMarks = {
+    studio: marks('studio'),
+    pinta: marks('pinta'),
+    molda: marks('molda'),
+    pensa: marks('pensa'),
+  }
   const subject = {
     lessonId: options.lessonId,
     viewerId: options.viewerId,
@@ -131,6 +136,7 @@ export function createAdultLessonDraftScope(options: {
     studio: channel(raw.studio),
     pinta: channel(raw.pinta),
     molda: raw.molda ? channel(raw.molda) : undefined,
+    pensa: raw.pensa ? channel(raw.pensa) : undefined,
     registerEditor(lessonId, tool, blockId, editor) {
       assertCurrent()
       if (lessonId !== options.lessonId) changed()

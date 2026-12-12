@@ -39,7 +39,7 @@ import { lessonEvidence, lessons } from './schema'
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 const markerSchema = z.strictObject({
   version: z.literal(1),
-  kind: z.enum(['studio', 'pinta', 'molda']),
+  kind: z.enum(['studio', 'pinta', 'molda', 'pensa']),
   scope: z.strictObject({ audience: z.enum(['kids', 'adult']), scopeKey: z.literal('profile') }),
   noteMessageId: IdentityUuidSchema.nullable(),
 })

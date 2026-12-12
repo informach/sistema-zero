@@ -245,6 +245,7 @@ export const MEMBER_ACTIVITY_KINDS = [
   'studio_submission',
   'pinta_submission',
   'molda_submission',
+  'pensa_submission',
 ] as const
 export type MemberActivityKind = (typeof MEMBER_ACTIVITY_KINDS)[number]
 
@@ -553,6 +554,7 @@ export const LESSON_BLOCK_KINDS = [
   'purchase',
   'molda',
   'conheca',
+  'pensa',
 ] as const
 export type LessonBlockKind = (typeof LESSON_BLOCK_KINDS)[number]
 
@@ -585,6 +587,7 @@ export const LESSON_BLOCK_KIND_LABELS: Record<LessonBlockKind, string> = {
   materials: 'Materiais complementares',
   gift: 'Presente / bolsa',
   purchase: 'Compra / assinatura',
+  pensa: 'Pensa (quadro de ideias)',
   molda: 'Molda (modelo 3D)',
   conheca: 'Conheça a aula',
 }
@@ -826,6 +829,7 @@ export interface PintaBlock {
  * um modelo pronto), o nome do modelo, a faixa de ferramentas, o teto de triângulos e a vaga de
  * arte. Forma e régua no core (`moldaLessonBlockIssue`), a mesma que o members aplica.
  */
+export type PensaBlock = import('@sistemazero/core/learning').PensaLessonBlock
 export type MoldaBlock = import('@sistemazero/core/learning').MoldaLessonBlock
 
 /**
@@ -872,6 +876,7 @@ export type LessonBlockContent =
   | StudioBlock
   | PintaBlock
   | MoldaBlock
+  | PensaBlock
   | ConhecaBlock
   | CertificateBlock
   | ComingSoonBlock

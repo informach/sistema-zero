@@ -13,7 +13,7 @@ const UNAVAILABLE = {
   },
 }
 const Params = z.strictObject({
-  tool: z.enum(['lesson-studio', 'lesson-pinta', 'lesson-molda']),
+  tool: z.enum(['lesson-studio', 'lesson-pinta', 'lesson-molda', 'lesson-pensa']),
   blockId: z.uuid(),
 })
 /**

@@ -1,5 +1,6 @@
 import { ValidationError } from '@sistemazero/core/errors'
 import { PayloadTooLargeError } from '@sistemazero/core/http'
+import { PensaBoardDocumentSchema } from '@sistemazero/core/pensa'
 import {
   STUDIO_PROJECT_FORMAT_VERSION,
   STUDIO_PROJECT_SUPPORTED_FORMAT_VERSION,
@@ -24,6 +25,7 @@ const documentLimits: Record<SubmissionBlockKind, number> = {
   studio: MAX_STUDIO_PROJECT_CHARS,
   pinta: MAX_PINTA_ASSET_CHARS,
   molda: MAX_MOLDA_LESSON_CHARS,
+  pensa: 2_000_000,
 }
 
 export function submissionNote(message: string | null | undefined, spoken: boolean) {
@@ -69,6 +71,11 @@ export function prepareInlineSubmissionDocument(
 ) {
   let canonical = project,
     triangleCount: number | null = null
+  if (kind === 'pensa') {
+    const parsed = PensaBoardDocumentSchema.safeParse(project)
+    if (!parsed.success) throw new ValidationError('O quadro do Pensa é inválido')
+    canonical = parsed.data
+  }
   if (kind === 'pinta') {
     const asset = pintaAssetFromWire(project)
     if (!asset) throw new ValidationError('O desenho do Pinta é inválido')

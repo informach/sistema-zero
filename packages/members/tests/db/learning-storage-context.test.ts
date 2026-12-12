@@ -12,6 +12,7 @@ import { randomUUID } from 'node:crypto'
 import { gzipSync } from 'node:zlib'
 import type { LearnerTracksView } from '@sistemazero/core/band-tracks'
 import { createAuthorityWindow } from '@sistemazero/core/contracts'
+import { pensaContentFingerprint } from '@sistemazero/core/creations/pensa-content-fingerprint'
 import { pintaLessonDraftSealedKey } from '@sistemazero/core/creations/pinta-lesson-storage'
 import { ParentDashboardSchema } from '@sistemazero/core/family-identity/parent-dashboard'
 import { ForbiddenError } from '@sistemazero/core/http'
@@ -32,6 +33,7 @@ import {
   type HistoryIdentityRecord,
 } from '@sistemazero/core/learning-identity'
 import { createLogger } from '@sistemazero/core/logging'
+import { emptyPensaBoard } from '@sistemazero/core/pensa'
 import { sha256Hex } from '@sistemazero/core/security'
 import type { ResolvedStaffConversationAuthorization } from '@sistemazero/core/staff'
 import { StudioProjectDocumentSchema } from '@sistemazero/core/studio/project-document'
@@ -9093,7 +9095,9 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
         ? { kind, initialProject: null, gallery: { minItems: 1, maxItems: 1 } }
         : kind === 'pinta'
           ? { kind, initialAsset: null, gallery: { minItems: 1, maxItems: 2 } }
-          : { kind, start: { kind: 'empty' }, modelName: 'meu-modelo' }
+          : kind === 'pensa'
+            ? { kind, initialBoard: null }
+            : { kind, start: { kind: 'empty' }, modelName: 'meu-modelo' }
     await current().db.insert(lessonBlocks).values({
       id: blockId,
       lessonId: fixture.lessonId,
@@ -9124,6 +9128,48 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       },
     }
   }
+
+  test('Pensa: SQL confirma quadro, recado e evidência atomicamente, repete ACK e isola o sujeito', async () => {
+    const [source] = await current().db.select().from(conversationSourceControls)
+    if (source?.mode !== 'canonical')
+      await activateEmptyConversationSourceFixture(current().db, clock)
+    const c = child(),
+      fixture = await submissionFixture('pensa'),
+      project = { ...emptyPensaBoard(), title: 'Ideias preservadas' },
+      command = {
+        ...fixture.command(),
+        kind: 'pensa' as const,
+        project,
+        contentFingerprint: await pensaContentFingerprint(project),
+      },
+      repo = new DrizzleLearningSubmissionDeliveryRepository(current().db, clock)
+    const first = await repo.deliver(c.scope, command, fixture.publication)
+    expect(first.state).toBe('recorded')
+    expect(
+      await current()
+        .db.select()
+        .from(studioSubmissions)
+        .where(eq(studioSubmissions.blockId, fixture.blockId)),
+    ).toMatchObject([
+      { userId: c.profileId, project, contentFingerprint: command.contentFingerprint },
+    ])
+    expect(await repo.deliver(c.scope, command, fixture.publication)).toMatchObject({
+      state: 'replayed',
+      submittedAt: first.submittedAt,
+    })
+    expect(
+      await current().db.select().from(lessonEvidence).where(eq(lessonEvidence.id, command.id)),
+    ).toHaveLength(1)
+    expect(
+      await current()
+        .db.select()
+        .from(learningConversationMessages)
+        .where(eq(learningConversationMessages.authorId, c.profileId)),
+    ).toMatchObject([{ body: command.message }])
+    expect(await rejected(() => repo.findReceipt(child().scope, command))).toBeInstanceOf(
+      LearningConflictError,
+    )
+  })
 
   test('entrega composta confirma recado e evidência juntos e conserva ACK histórico após outra publicação', async () => {
     const [source] = await current().db.select().from(conversationSourceControls)

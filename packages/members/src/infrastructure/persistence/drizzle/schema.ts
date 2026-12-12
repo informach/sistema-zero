@@ -568,6 +568,7 @@ export const lessonBlockKindEnum = members.enum('lesson_block_kind', [
   'molda',
   // CONHEÇA A AULA (11/12/2026) — a experiência guiada do ambiente da aula; nunca trava.
   'conheca',
+  'pensa',
 ])
 export const accessTypeEnum = members.enum('access_type', [
   'download',

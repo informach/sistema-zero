@@ -59,7 +59,7 @@ describe('bloco molda no domínio', () => {
     expect(LESSON_BLOCK_KINDS).toContain('molda')
     // ⚠️ Depois de todos os anteriores: espelha o `ADD VALUE` da migration 0179 (o schema põe na
     // mesma ordem). O Conheça a aula (0320) veio depois dele.
-    expect(LESSON_BLOCK_KINDS.slice(-2)).toEqual(['molda', 'conheca'])
+    expect(LESSON_BLOCK_KINDS.slice(-3)).toEqual(['molda', 'conheca', 'pensa'])
     expect(isSubmissionBlockKind('molda')).toBe(true)
     expect(LESSON_CREATION_BLOCK_KIND['lesson-molda']).toBe('molda')
   })

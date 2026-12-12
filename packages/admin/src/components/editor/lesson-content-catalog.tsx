@@ -11,6 +11,7 @@ const descriptions: Record<LessonBlockKind, string> = {
   interactive: 'Escolher uma cena para explorar, demonstrar ou resolver uma atividade.',
   studio: 'Criar um jogo na aula ou receber um projeto da galeria.',
   pinta: 'Desenhar na aula ou receber desenhos da galeria.',
+  pensa: 'Organizar ideias, desenhos, imagens e ligações em um quadro manual na aula.',
   molda: 'Modelar um objeto 3D na aula, do zero ou a partir de um modelo pronto.',
   // ⚠️ Sem nome de outro bloco aqui: a busca do catálogo também lê a descrição, e "estúdio"
   // passaria a achar dois cartões.
@@ -36,7 +37,7 @@ const descriptions: Record<LessonBlockKind, string> = {
 export function catalogKinds(audience: 'kids' | 'adult', live = false): LessonBlockKind[] {
   const preferred: LessonBlockKind[] =
     audience === 'kids'
-      ? ['video', 'dialogue', 'interactive', 'studio', 'pinta', 'molda', 'conheca']
+      ? ['video', 'dialogue', 'interactive', 'studio', 'pinta', 'molda', 'conheca', 'pensa']
       : ['rich_text', 'video', 'interactive', 'studio', 'pinta']
   const ordered = [...preferred, ...LESSON_BLOCK_KINDS.filter((kind) => !preferred.includes(kind))]
   return live ? ordered.filter((kind) => kind !== 'video') : ordered

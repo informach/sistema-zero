@@ -10,6 +10,8 @@ import {
 } from '@sistemazero/core/creations'
 import { canonicalLessonCreationObjectKey } from '@sistemazero/core/creations/lesson-creation-intent'
 import { moldaContentFingerprint } from '@sistemazero/core/creations/molda-content-fingerprint'
+import { pensaContentFingerprint } from '@sistemazero/core/creations/pensa-content-fingerprint'
+import { emptyPensaBoard } from '@sistemazero/core/pensa'
 import { createLessonSceneDocument, sceneToJsonText } from '@sistemazero/molda/scene-document'
 
 /**
@@ -780,4 +782,84 @@ describe('BFF dos rascunhos da aula do tablet', () => {
       }
     }
   })
+})
+
+test('Pensa: a confirmação lê bytes reais do quadro e recusa conteúdo divergente', async () => {
+  const { captureSchoolLessonIntent, verifySchoolLessonUpload } = await import(
+    '../src/server/school-lesson-creation-files'
+  )
+  const document = emptyPensaBoard(),
+    text = canonicalJson(document),
+    gzip = gzipSync(text)
+  const fingerprint = await pensaContentFingerprint(document)
+  if (!fingerprint) throw Error('Impressão ausente')
+  const request = {
+    ...lessonRequest({ gzip, fingerprint }),
+    tool: 'lesson-pensa',
+    name: document.title,
+    kind: 'board',
+    formatVersion: 1,
+    encoding: { kind: 'pensa_board_document' },
+  }
+  const { ticket, ticketHash } = ticketFor(request, {
+    tool: 'lesson-pensa',
+    encoding: request.encoding,
+    storageKey: key(1, PROFILE, 'lesson-pensa'),
+    uploadKey: key(1, PROFILE, 'lesson-pensa'),
+  })
+  const intent = captureSchoolLessonIntent({
+    ticket,
+    ticketHash,
+    request,
+    claims: { profileId: PROFILE },
+    tool: 'lesson-pensa',
+    blockId: BLOCK,
+    now: NOW,
+  })
+  const storage = {
+    open: async () => ({
+      body: new Blob([Uint8Array.from(gzip)]).stream(),
+      contentType: 'application/gzip',
+      contentLength: gzip.byteLength,
+    }),
+    create: async () => true,
+  }
+  const proof = await verifySchoolLessonUpload({
+    intent,
+    storage,
+    signal: new AbortController().signal,
+    now: () => NOW,
+  })
+  expect(proof).toMatchObject({
+    verifiedFormatVersion: 1,
+    gzipSha256: sha(gzip),
+    jsonSha256: sha(text),
+    parts: [],
+  })
+  await expect(
+    verifySchoolLessonUpload({
+      intent: {
+        ...intent,
+        request: { ...intent.request, contentFingerprint: `v1:${'f'.repeat(64)}` },
+      },
+      storage,
+      signal: new AbortController().signal,
+      now: () => NOW,
+    }),
+  ).rejects.toThrow()
+  await expect(
+    verifySchoolLessonUpload({
+      intent,
+      storage: {
+        ...storage,
+        open: async () => ({
+          body: new Blob([Uint8Array.from(gzipSync('{}'))]).stream(),
+          contentType: 'application/gzip',
+          contentLength: gzipSync('{}').byteLength,
+        }),
+      },
+      signal: new AbortController().signal,
+      now: () => NOW,
+    }),
+  ).rejects.toThrow()
 })

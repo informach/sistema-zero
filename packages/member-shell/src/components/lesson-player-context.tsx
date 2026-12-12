@@ -184,7 +184,7 @@ export interface LessonPlayerContextValue {
    * o texto da galeria fica só para quem não guarda os trabalhos da aula (o perfil da família no
    * tablet, o perfil da escola ainda em preparo em casa). Ausente = as entregas de sempre.
    */
-  deliveryUnavailable?: { pinta?: string; gallery?: string }
+  deliveryUnavailable?: { pinta?: string; gallery?: string; pensa?: string }
   /**
    * D3 (tablet da escola e casa do perfil que veio da escola): a galeria da aula escolhe entre os
    * trabalhos DESTA aula (o rascunho guardado de cada editor do Estúdio ou do Pinta da aula, na

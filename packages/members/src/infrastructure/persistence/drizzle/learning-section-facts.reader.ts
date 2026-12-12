@@ -141,6 +141,7 @@ export async function readQualifiedLearningSectionFacts(
       ['studio', 'lesson-studio'],
       ['pinta', 'lesson-pinta'],
       ['molda', 'lesson-molda'],
+      ['pensa', 'lesson-pensa'],
     ] as const) {
       const ids = workspaces
         .filter((workspace) => workspace.kind === kind)

@@ -85,7 +85,7 @@ export const lessonCreationIntents = members.table(
     ),
     check(
       'lesson_creation_intents_tool_ck',
-      sql`(${t.tool} in ('lesson-pinta','lesson-studio','lesson-molda') and ${t.revision}>0) is true`,
+      sql`(${t.tool}::text in ('lesson-pinta','lesson-studio','lesson-molda','lesson-pensa') and ${t.revision}>0) is true`,
     ),
     check(
       'lesson_creation_intents_window_ck',
@@ -210,7 +210,7 @@ export const learningLessonCreationObjects = members.table(
     ),
     check(
       'lesson_creation_objects_metadata_ck',
-      sql`(${t.tool} in ('lesson-pinta','lesson-studio','lesson-molda') and ${t.role} in ('staged','main','part') and (${t.role}<>'staged' or ${t.tool}='lesson-pinta') and (${t.role}<>'part' or ${t.tool}='lesson-studio') and ${t.revision}>0 and ${t.bytes}>0 and ${t.bytes}<=41943040 and ${t.attempts}>=0 and ${t.gzipSha256} ~ '^[0-9a-f]{64}$' and (${t.ticketHash} is null or ${t.ticketHash} ~ '^[0-9a-f]{64}$')) is true`,
+      sql`(${t.tool}::text in ('lesson-pinta','lesson-studio','lesson-molda','lesson-pensa') and ${t.role} in ('staged','main','part') and (${t.role}<>'staged' or ${t.tool}='lesson-pinta') and (${t.role}<>'part' or ${t.tool}='lesson-studio') and ${t.revision}>0 and ${t.bytes}>0 and ${t.bytes}<=41943040 and ${t.attempts}>=0 and ${t.gzipSha256} ~ '^[0-9a-f]{64}$' and (${t.ticketHash} is null or ${t.ticketHash} ~ '^[0-9a-f]{64}$')) is true`,
     ),
     check(
       'lesson_creation_objects_key_ck',

@@ -14,6 +14,7 @@ import {
   isPdfAttachment,
   moldaLessonBlockIssue,
   newArtSlotCourseIssues,
+  pensaLessonBlockIssue,
   pintaArtSlotIssue,
   readStudioProjectExamples,
   studioArtSlotsIssue,
@@ -718,6 +719,11 @@ export function assertBlockCoherent(
   }
   // Molda (29/11/2026): a régua inteira é a do core (forma, modelo pronto, faixa, teto, vaga com
   // entrega). O DTO só confere o envelope; o manifesto portátil passa pela mesma função.
+  if (content.kind === 'pensa') {
+    const issue = pensaLessonBlockIssue(content)
+    if (issue) throw new InvalidContentCommandError(issue)
+    return
+  }
   if (content.kind === 'molda') {
     const issue = moldaLessonBlockIssue(content)
     if (issue) throw new InvalidContentCommandError(issue)

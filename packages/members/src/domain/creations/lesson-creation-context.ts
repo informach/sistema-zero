@@ -16,7 +16,7 @@ export const LessonCreationSelectionSchema = z
       'inspect_accepted',
       'confirm_accepted',
     ]),
-    tool: z.enum(['lesson-studio', 'lesson-pinta', 'lesson-molda']),
+    tool: z.enum(['lesson-studio', 'lesson-pinta', 'lesson-molda', 'lesson-pensa']),
     blockId: z.uuid(),
     lessonId: z.uuid().optional(),
   })

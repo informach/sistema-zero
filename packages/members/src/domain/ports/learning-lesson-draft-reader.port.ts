@@ -3,7 +3,7 @@ import type { CreationDraftState, CreationTool } from '../creations/creation'
 
 export type LessonDraftTool = Extract<
   CreationTool,
-  'lesson-studio' | 'lesson-pinta' | 'lesson-molda'
+  'lesson-studio' | 'lesson-pinta' | 'lesson-molda' | 'lesson-pensa'
 >
 
 export interface LearningLessonDraftReader {

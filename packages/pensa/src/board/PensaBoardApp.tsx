@@ -20,7 +20,7 @@ import {
   CreatorGalleryTable,
   sortCreatorGallery,
 } from '@sistemazero/ui/creator-gallery-band'
-import { useEffect, useRef, useState } from 'react'
+import { type Ref, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { ConfirmDialog } from '../components/ConfirmDialog'
 import {
   CardIcon,
@@ -33,6 +33,7 @@ import {
 } from '../components/icons'
 import { ScreenHeader } from '../components/screens/ScreenHeader'
 import type { PensaHostAdapter } from '../core/types'
+import type { PensaLessonHandle } from '../lesson/types'
 import { BoardCanvas } from './BoardCanvas'
 import { construtorStarterBoard } from './construtorStarterBoard'
 import { DuvidasAbertas } from './DuvidasAbertas'
@@ -46,6 +47,9 @@ export function PensaBoardApp(props: {
   adapter: PensaHostAdapter
   presentation: CreatorPedagogicalPresentation
   aiAllowed: boolean
+  lesson?: boolean
+  lessonHandle?: Ref<PensaLessonHandle>
+  onDirtyChange?(dirty: boolean): void
   initialBoardId?: string | null
   onOpenPlanner?(): void
   onWorkspaceChange?(open: boolean): void
@@ -57,17 +61,23 @@ function BoardWorkspace({
   presentation,
   aiAllowed,
   initialBoardId,
+  lesson = false,
+  lessonHandle,
+  onDirtyChange,
   onOpenPlanner,
   onWorkspaceChange,
 }: {
   adapter: PensaHostAdapter
   presentation: CreatorPedagogicalPresentation
   aiAllowed: boolean
+  lesson?: boolean
+  lessonHandle?: Ref<PensaLessonHandle>
+  onDirtyChange?(dirty: boolean): void
   initialBoardId?: string | null
   onOpenPlanner?(): void
   onWorkspaceChange?(open: boolean): void
 }) {
-  const state = usePensaBoard(adapter.transport, adapter.readOnly === true, initialBoardId)
+  const state = usePensaBoard(adapter.transport, adapter.readOnly === true, initialBoardId, lesson)
   const [focusNewId, setFocusNewId] = useState<string | null>(null)
   const [selection, setSelection] = useState<string | null>(null),
     [drawing, setDrawing] = useState(false),
@@ -100,6 +110,14 @@ function BoardWorkspace({
       revision: number
     } | null>(null),
     [asking, setAsking] = useState(false)
+  useImperativeHandle(
+    lessonHandle,
+    () => ({ flush: () => (editing ? Promise.resolve(null) : state.flush()) }),
+    [editing, state.flush],
+  )
+  useEffect(() => {
+    onDirtyChange?.(editing || state.dirty)
+  }, [editing, state.dirty, onDirtyChange])
   const boardFile = useRef<HTMLInputElement>(null)
   const file = useRef<HTMLInputElement>(null),
     alive = useRef(true)
@@ -353,10 +371,10 @@ function BoardWorkspace({
           }}
         />
         <ScreenHeader
-          title={state.board ? 'Minhas ideias' : 'Pensa'}
-          hostBack={!state.board}
+          title={lesson ? 'Quadro da aula' : state.board ? 'Minhas ideias' : 'Pensa'}
+          hostBack={!lesson && !state.board}
           back={
-            state.board
+            state.board && !lesson
               ? {
                   label: 'Voltar aos quadros',
                   onClick: state.back,
@@ -374,12 +392,18 @@ function BoardWorkspace({
                       ? 'Guardando…'
                       : state.dirty
                         ? 'Edição nesta janela'
-                        : adapter.boardStorage === 'temporary'
-                          ? 'Guardado nesta prévia'
-                          : 'Guardado na conta'
+                        : lesson
+                          ? adapter.readOnly
+                            ? 'Visualização do quadro'
+                            : adapter.boardStorage === 'temporary'
+                              ? 'Guardado nesta prévia'
+                              : 'Guardado neste aparelho'
+                          : adapter.boardStorage === 'temporary'
+                            ? 'Guardado nesta prévia'
+                            : 'Guardado na conta'
                   : 'Um lugar para suas ideias'}
               </span>
-              {onOpenPlanner ? (
+              {onOpenPlanner && !lesson ? (
                 <button
                   type="button"
                   className="pz-btn pz-btn--card"
@@ -395,7 +419,9 @@ function BoardWorkspace({
         <p className="pz-muted">{presentation.help}</p>
         {adapter.readOnly ? (
           <p role="status" className="pz-note">
-            A sessão de suporte permite somente consultar.
+            {lesson
+              ? 'Este quadro está em modo de visualização.'
+              : 'A sessão de suporte permite somente consultar.'}
           </p>
         ) : null}
         {state.error ? (
@@ -408,7 +434,9 @@ function BoardWorkspace({
               onClick={() =>
                 void (state.board
                   ? state.save()
-                  : state.refresh().catch(() => setNotice('Não foi possível atualizar a lista.')))
+                  : lesson && initialBoardId
+                    ? state.open(initialBoardId)
+                    : state.refresh().catch(() => setNotice('Não foi possível atualizar a lista.')))
               }
             >
               Tentar novamente
@@ -475,6 +503,8 @@ function BoardWorkspace({
         ) : null}
         {state.loading ? (
           <p role="status">Abrindo seus quadros…</p>
+        ) : !doc && lesson ? (
+          <p role="status">Não foi possível abrir o quadro desta aula.</p>
         ) : !doc && bandVisual ? (
           <>
             <CreatorGalleryBandIntro
@@ -662,15 +692,17 @@ function BoardWorkspace({
                 <button type="button" className="pz-btn pz-btn--card" onClick={() => download(doc)}>
                   Baixar quadro
                 </button>
-                <button
-                  type="button"
-                  className="pz-btn pz-btn--card"
-                  disabled={blocked || editing || state.dirty}
-                  onClick={() => setDeleting(true)}
-                >
-                  <TrashIcon />
-                  Apagar quadro
-                </button>
+                {!lesson ? (
+                  <button
+                    type="button"
+                    className="pz-btn pz-btn--card"
+                    disabled={blocked || editing || state.dirty}
+                    onClick={() => setDeleting(true)}
+                  >
+                    <TrashIcon />
+                    Apagar quadro
+                  </button>
+                ) : null}
               </div>
             ) : null}
             <div className="pz-board__workspace">
@@ -743,7 +775,7 @@ function BoardWorkspace({
                       state.change({ ...doc, links: doc.links.filter((link) => link.id !== id) })
                     }
                   />
-                  {aiAllowed ? (
+                  {aiAllowed && !lesson ? (
                     <details className="pz-board__help">
                       <summary>
                         <SparkleIcon />

@@ -9,6 +9,7 @@ import {
   CertificateGateNotIssuedError,
   LessonComingSoonError,
   MoldaGateNotSubmittedError,
+  PensaGateNotSubmittedError,
   PintaGateNotSubmittedError,
   QuizGateNotPassedError,
   StudioGateNotSubmittedError,
@@ -59,6 +60,7 @@ export function learningLessonRequirements(
       studioState: { submitted: facts.submissions.has(block.id) },
       pintaState: { submitted: facts.submissions.has(block.id) },
       moldaState: { submitted: facts.submissions.has(block.id) },
+      pensaState: { submitted: facts.submissions.has(block.id) },
       certificateState: { issued: facts.certificateIssued },
     })),
   })
@@ -84,6 +86,8 @@ export function assertLessonRequirements(
       throw new StudioGateNotSubmittedError()
     case 'PINTA_GATE_NOT_SUBMITTED':
       throw new PintaGateNotSubmittedError()
+    case 'PENSA_GATE_NOT_SUBMITTED':
+      throw new PensaGateNotSubmittedError()
     case 'MOLDA_GATE_NOT_SUBMITTED':
       throw new MoldaGateNotSubmittedError()
     case 'CERTIFICATE_GATE_NOT_ISSUED':
