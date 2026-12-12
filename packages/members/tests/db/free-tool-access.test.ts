@@ -10,11 +10,14 @@ import { qualifyCreationSubjectGeneration } from '../../src/infrastructure/persi
 import { DrizzleFreeToolAccessReader } from '../../src/infrastructure/persistence/drizzle/free-tool-access.reader'
 import { withLearningStorageWrite } from '../../src/infrastructure/persistence/drizzle/learning-storage-context'
 import {
+  accessGrantSources,
+  accessGrants,
   adultJourneyGrants,
   ageBandToolPolicy,
   canonicalLearnerProfiles,
   creationSubjectGenerations,
   entitlements,
+  learnerBandSnapshots,
   parentControls,
   usageTimeDays,
 } from '../../src/infrastructure/persistence/drizzle/schema'
@@ -139,6 +142,51 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         canReserve: false,
         blockedBy: 'daily_limit',
       })
+    })
+    test('consulta da reserva nativa não toma locks de escrita em transação somente leitura', async () => {
+      const source = freeToolActorFixture({ clock, allocationRequired: true }),
+        id = randomUUID()
+      if (source.identity.kind !== 'learner_profile') throw new Error('Perfil sintético ausente.')
+      const profileId = source.identity.profileId
+      await beginGeneration(source)
+      // Concessão manual declarada só neste banco descartável; não há cobrança nem aceite humano.
+      await db().insert(accessGrantSources).values({
+        kind: 'manual',
+        id,
+        version: 1,
+        state: 'confirmed',
+        beneficiaryKind: 'profile',
+        beneficiaryId: profileId,
+        profileCapacity: null,
+        updatedAt: clock(),
+      })
+      await db()
+        .insert(accessGrants)
+        .values({
+          id: randomUUID(),
+          sourceKind: 'manual',
+          sourceId: id,
+          sourceVersion: 1,
+          beneficiaryKind: 'profile',
+          beneficiaryId: profileId,
+          resource: { kind: 'free_tool', tool: 'pinta' },
+          actions: ['start', 'read'],
+          startsAt: new Date(base - 1000),
+          endsAt: null,
+          policyVersion: 'test-native',
+          status: 'active',
+        })
+      await db().insert(learnerBandSnapshots).values({
+        profileId,
+        band: 'realizador',
+        ageBand: 'realizador',
+        source: 'age',
+        computedOn: '2027-04-01',
+        updatedAt: clock(),
+      })
+      expect((await service(source).authorize(request(source, 'reserve'))).view.canReserve).toBe(
+        true,
+      )
     })
     test('P/A/B/C distintos: somente matrícula real de C abre; GET não materializa identidade', async () => {
       const source = freeToolActorFixture({ clock }),
