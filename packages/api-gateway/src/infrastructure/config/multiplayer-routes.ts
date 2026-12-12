@@ -193,6 +193,13 @@ export function multiplayerGatewayFromEnv(
         rateLimit: { max: 20, windowMs: 60_000, by: 'principal' },
       },
       {
+        // Denunciar (5.3c): motivo pronto, limitado por pessoa no serviço e aqui.
+        ...room,
+        id: 'multiplayer-room-report',
+        pathPattern: '/multiplayer/v1/rooms/:roomId/reports',
+        rateLimit: { max: 5, windowMs: 60_000, by: 'principal' },
+      },
+      {
         ...room,
         id: 'multiplayer-admission-status',
         methods: ['GET'],

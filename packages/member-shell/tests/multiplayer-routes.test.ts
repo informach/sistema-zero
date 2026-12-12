@@ -997,3 +997,15 @@ describe('BFF da expulsão (Etapa 5.3c, só a equipe)', () => {
     ])
   })
 })
+
+describe('BFF da denúncia (Etapa 5.3c, só a equipe)', () => {
+  test('só o motivo pronto segue para a borda; texto livre não chega', async () => {
+    const s = setup()
+    await s.routes.reportRoom.POST(post({ reason: 'unexpected-player' }), ctx)
+    for (const body of [{ reason: 'xingou' }, { reason: 'other', text: 'detalhe' }, {}])
+      expect((await s.routes.reportRoom.POST(post(body), ctx)).status).toBe(400)
+    expect(s.calls.map((call) => [call.opts.method, call.path, call.opts.body])).toEqual([
+      ['POST', `/multiplayer/v1/rooms/${roomId}/reports`, { reason: 'unexpected-player' }],
+    ])
+  })
+})

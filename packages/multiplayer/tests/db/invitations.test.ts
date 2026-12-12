@@ -321,3 +321,25 @@ dbTest(
     )
   },
 )
+
+dbTest('denunciar: só quem esteve na sala, motivo pronto e limite por pessoa', async () => {
+  const { rig, rooms, invitations, host, room } = await setup()
+  // Quem nunca esteve na sala recebe o mesmo que uma sala inexistente; motivo fora da lista, não.
+  expect(await refusalCode(invitations.report(childOf(host), room.roomId, 'other'))).toBe(
+    'INVITE_INVALID',
+  )
+  expect(await refusalCode(invitations.report(host, room.roomId, 'xingou'))).toBe('RULES_INVALID')
+  const { invitation } = await invitations.issue(host, room.roomId)
+  const child = childOf(host)
+  const asked = await invitations.request(child, invitation.code)
+  await invitations.decide(host, room.roomId, asked.request.id, 'approve')
+  await rooms.reserveSeat(child, { roomId: room.roomId, generation: room.generation })
+  for (const reason of ['unsafe-content', 'unexpected-player', 'other'])
+    expect(await invitations.report(child, room.roomId, reason)).toEqual({ reported: true })
+  expect(await refusalCode(invitations.report(child, room.roomId, 'other'))).toBe('RATE_LIMITED')
+  expect(await invitations.report(host, room.roomId, 'unsafe-content')).toEqual({ reported: true })
+  const rows = await rig.db.sql<{ reporter_profile_id: string; status: string }[]>`
+    select reporter_profile_id, status from multiplayer.reports where room_id=${room.roomId}`
+  expect(rows).toHaveLength(4)
+  expect(rows.every((row) => row.status === 'open')).toBe(true)
+})

@@ -21,6 +21,8 @@ const ROOM_ROUTE = /^\/v1\/rooms\/([0-9a-f-]{36})\/(seats|close|connect|artifact
 const INVITE_ROOM_ROUTE =
   /^\/v1\/rooms\/([0-9a-f-]{36})\/(invitations|admissions)(?:\/([0-9a-f-]{36})\/(approve|deny))?$/i
 const INVITE_ROUTE = /^\/v1\/invitations\/(resolve|request)$/
+/** Denunciar (5.3c): quem hospeda ou teve lugar registra um motivo pronto. */
+const REPORT_ROUTE = /^\/v1\/rooms\/([0-9a-f-]{36})\/reports$/i
 /** Expulsar (5.3c): quem hospeda tira uma pessoa da sala. */
 const KICK_ROUTE = /^\/v1\/rooms\/([0-9a-f-]{36})\/participants\/([0-9a-f-]{36})\/kick$/i
 const ADMISSION_ROUTE = /^\/v1\/admissions\/([0-9a-f-]{36})$/i
@@ -264,6 +266,13 @@ export function createHttpApi(deps: HttpApiDeps) {
       const actor = actorFromGateway(request.headers)
       const service = deps.invitations
       if (!service) throw new RoomRefusal('SERVICE_UNAVAILABLE')
+      const reported = REPORT_ROUTE.exec(url.pathname)
+      if (reported) {
+        if (request.method !== 'POST') return json(405, { error: { code: 'METHOD_NOT_ALLOWED' } })
+        const body = await readBody(request, MAX_BODY_BYTES, deps.bodyDeadlineMs)
+        if (!body) throw new RoomRefusal('RULES_INVALID')
+        return json(201, await service.report(actor, reported[1] as string, body.reason))
+      }
       const kick = KICK_ROUTE.exec(url.pathname)
       if (kick) {
         if (request.method !== 'POST') return json(405, { error: { code: 'METHOD_NOT_ALLOWED' } })
@@ -337,7 +346,8 @@ export function createHttpApi(deps: HttpApiDeps) {
       INVITE_ROOM_ROUTE.exec(url.pathname) ??
       INVITE_ROUTE.exec(url.pathname) ??
       ADMISSION_ROUTE.exec(url.pathname) ??
-      KICK_ROUTE.exec(url.pathname)
+      KICK_ROUTE.exec(url.pathname) ??
+      REPORT_ROUTE.exec(url.pathname)
     if (invite) return invitationRoute(request, url)
     const roomRoute = ROOM_ROUTE.exec(url.pathname)
     const isCreate = url.pathname === '/v1/rooms'

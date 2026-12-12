@@ -19,8 +19,10 @@ import type { HostingPolicy } from '../../domain/ports/hosting-policy.port'
 import { RoomRefusal } from '../../domain/room-refusal'
 import {
   admissionRequests,
+  reports,
   roomBlocks,
   roomInvitations,
+  roomParticipants,
   rooms,
 } from '../../infrastructure/persistence/drizzle/schema'
 import { SeatRepository } from '../../infrastructure/persistence/drizzle/seat.repository'
@@ -31,6 +33,10 @@ import {
 } from '../../infrastructure/persistence/drizzle/transaction'
 
 const TEAM = new Set<string>(TEAM_ROLES)
+/** Os motivos prontos da denúncia (os mesmos do banco); nenhum texto livre. */
+export const REPORT_REASONS = ['unsafe-content', 'unexpected-player', 'other'] as const
+const MAX_OPEN_REPORTS_PER_ROOM = 3
+const MAX_REPORTS_PER_DAY = 10
 const sha256 = (value: string) => createHash('sha256').update(value).digest('hex')
 const uuid = z.uuid()
 const refuse = (code: ConstructorParameters<typeof RoomRefusal>[0]): never => {
@@ -397,6 +403,55 @@ export class InvitationService {
       state: 'participant',
       participant: { accountId: row.accountId, profileId: person, audience: row.audience },
     }
+  }
+
+  /**
+   * Denunciar (5.3c): quem hospeda ou já teve lugar nesta sala registra um motivo pronto, sem texto
+   * livre nem dado de outra pessoa (a equipe revê pela sala e pela hora). Limitado por pessoa: no
+   * máximo 3 abertas por sala e 10 por dia.
+   */
+  async report(
+    actor: MultiplayerActor,
+    rawRoomId: string,
+    rawReason: unknown,
+  ): Promise<{ reported: true }> {
+    const roomId = this.roomIdOf(rawRoomId)
+    const reason = REPORT_REASONS.find((value) => value === rawReason)
+    if (!reason) return refuse('RULES_INVALID')
+    const profileId = actor.subjectId.toLowerCase()
+    const now = this.deps.clock()
+    const [room] = await this.deps.db.select().from(rooms).where(eq(rooms.id, roomId))
+    if (!room) return refuse('INVITE_INVALID')
+    if (room.hostProfileId !== profileId) {
+      const [seat] = await this.deps.db
+        .select({ profileId: roomParticipants.profileId })
+        .from(roomParticipants)
+        .where(and(eq(roomParticipants.roomId, room.id), eq(roomParticipants.profileId, profileId)))
+        .limit(1)
+      // Quem nunca esteve na sala recebe o mesmo que uma sala inexistente.
+      if (!seat) return refuse('INVITE_INVALID')
+    }
+    const since = new Date(now.getTime() - 24 * 60 * 60_000)
+    const recent = await this.deps.db
+      .select({ roomId: reports.roomId, status: reports.status })
+      .from(reports)
+      .where(and(eq(reports.reporterProfileId, profileId), gt(reports.createdAt, since)))
+    if (recent.length >= MAX_REPORTS_PER_DAY) return refuse('RATE_LIMITED')
+    if (
+      recent.filter((row) => row.roomId === room.id && row.status === 'open').length >=
+      MAX_OPEN_REPORTS_PER_ROOM
+    )
+      return refuse('RATE_LIMITED')
+    await this.deps.db.insert(reports).values({
+      id: randomUUID(),
+      roomId: room.id,
+      reporterProfileId: profileId,
+      reason,
+      status: 'open',
+      correlationId: randomUUID(),
+      createdAt: now,
+    })
+    return { reported: true as const }
   }
 
   /** Esta pessoa foi expulsa desta sala? (o lugar recusa sem perguntar mais nada). */
