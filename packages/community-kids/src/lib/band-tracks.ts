@@ -216,3 +216,64 @@ export function unitStartingAt(
   const unit = units[order]
   return unit ? { unit, order, total: units.length } : null
 }
+
+/**
+ * Marco C (C1): as trilhas do Aprender numa lista só. A que está em andamento vem primeiro (e é a
+ * maior); sem nenhuma em andamento, a principal da faixa. As outras seguem na ordem do Members
+ * (as oficiais da faixa e depois as livres).
+ */
+export function aprenderTrilhas(view: LearnerTracksView): {
+  destaque: LearnerTrackView | null
+  demais: LearnerTrackView[]
+} {
+  const todas = [...view.official, ...view.free]
+  const emAndamento = todas.find((track) => track.done > 0 && track.done < track.total)
+  const principal = mainTrack(view)
+  const destaque =
+    emAndamento ??
+    (principal && principal.done < principal.total ? principal : null) ??
+    todas[0] ??
+    null
+  return { destaque, demais: todas.filter((track) => track.id !== destaque?.id) }
+}
+
+/** "Próxima etapa: Sequências · biblioteca inteira" (`null` com a trilha toda feita). */
+export function proximaEtapa(track: Pick<LearnerTrackView, 'items'>): string | null {
+  const next = track.items.find((item) => !item.done)
+  if (!next) return null
+  return `Próxima etapa: ${next.title}${next.kind === 'library' ? ' · biblioteca inteira' : ''}`
+}
+
+/** "3 de 6 etapas" (e "1 de 1 etapa"). */
+export function etapasLine(done: number, total: number): string {
+  return `${done} de ${total} ${total === 1 ? 'etapa' : 'etapas'}`
+}
+
+export interface AprenderDesafio {
+  readonly trackId: string
+  readonly trackName: string
+  readonly areaSlug: string | null
+  /** A faixa de onde o desafio vem (a seguinte). */
+  readonly band: AgeBand
+  readonly done: number
+  readonly total: number
+  readonly proxima: string | null
+}
+
+/**
+ * Marco C (C1): o desafio da faixa seguinte, o último cartão da lista do Aprender (um por trilha
+ * de origem). O Realizador não tem faixa seguinte: nada.
+ */
+export function aprenderDesafios(view: LearnerTracksView, band: AgeBand | null): AprenderDesafio[] {
+  const faixa = view.challenges?.band
+  if (!faixa || band === 'realizador') return []
+  return challengeGroups(view).map((group) => ({
+    trackId: group.trackId,
+    trackName: group.trackName,
+    areaSlug: group.areaSlug,
+    band: faixa,
+    done: group.items.filter((item) => item.done).length,
+    total: group.items.length,
+    proxima: proximaEtapa(group),
+  }))
+}

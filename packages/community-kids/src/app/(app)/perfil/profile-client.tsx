@@ -3,7 +3,7 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { AgeBandsCatalog } from '@sistemazero/core/band-authoring'
 import { Dialog } from '@sistemazero/ui/dialog'
-import { Sparkles } from 'lucide-react'
+import { Pencil, Sparkles } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
@@ -126,11 +126,36 @@ export function ProfileClient({
   )
 }
 
+/**
+ * Marco C (C6): o "Editar perfil" sozinho, para o cabeçalho do Meu espaço da Faísca (junto do "Meu
+ * personagem" e do "Meu quarto", no mesmo desenho de botão). Abre o mesmo modal do cartão.
+ */
+export function EditarPerfilBotao({
+  profileId,
+  className,
+}: {
+  profileId: string
+  className?: string
+}) {
+  const [editing, setEditing] = useState(false)
+  return (
+    <>
+      <button type="button" onClick={() => setEditing(true)} className={className}>
+        <Pencil className="size-7" aria-hidden />
+        <span className="min-w-0 break-words">Editar perfil</span>
+      </button>
+      <Dialog open={editing} onClose={() => setEditing(false)} title="Editar perfil">
+        <LearnerProfileForm profileId={profileId} onDone={() => setEditing(false)} />
+      </Dialog>
+    </>
+  )
+}
+
 const PILULA =
   'inline-flex min-h-8 items-center rounded-full bg-background px-3 py-1 font-extrabold text-sm'
 
 /** A pílula da posição no ranking do mês, ou o porquê de não haver posição. */
-function RankingPill({
+export function RankingPill({
   ranking,
   rankingOff,
 }: {

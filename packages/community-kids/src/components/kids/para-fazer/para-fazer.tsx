@@ -3,7 +3,6 @@ import {
   PARA_FAZER_STATE_LABELS,
   type ParaFazerContinueItem,
   type ParaFazerFamilyItem,
-  type ParaFazerHighlight,
   type ParaFazerView,
   paraFazerCount,
   paraFazerDue,
@@ -385,23 +384,10 @@ export function ParaFazerPagina({
   )
 }
 
-function linhaDoDestaque(highlight: ParaFazerHighlight): { selo: string; titulo: string } {
-  if (highlight.kind === 'escola')
-    return {
-      selo: highlight.item.dueOn ? paraFazerDue(highlight.item.dueOn) : 'Da escola',
-      titulo: highlight.item.title,
-    }
-  if (highlight.kind === 'familia')
-    return { selo: 'Sugestão da família', titulo: highlight.item.suggestion.activityTitle }
-  return {
-    selo: PARA_FAZER_STATE_LABELS[highlight.item.state],
-    titulo: highlight.item.attempt.activityTitle,
-  }
-}
-
 /**
- * O destaque "Para fazer" do topo do Aprender (Marco B): até 3 cartões e "Ver tudo". Só aparece
- * quando há alguma coisa (sem nada, `null`). Pronto para o lote do layout do Aprender usar.
+ * O destaque "Para fazer" do topo do Aprender (Marco B; posto no Aprender no Marco C, C1): até 3
+ * cartões, os mesmos da página (Da escola, Sugestão da família, Continuar, prancha XX-1), e "Ver
+ * tudo". Só aparece quando há alguma coisa (sem nada, `null`).
  */
 export function ParaFazerDestaque({
   view,
@@ -423,45 +409,38 @@ export function ParaFazerDestaque({
         <h2 id="aprender-para-fazer" className={estilo.titulo}>
           Para fazer
         </h2>
-        <Link href="/atividades" prefetch={false} className="font-extrabold text-(--sz-action)">
+        <Link
+          href="/atividades"
+          prefetch={false}
+          className="inline-flex min-h-11 items-center font-black text-(--sz-action) text-sm uppercase tracking-[0.06em]"
+        >
           Ver tudo
         </Link>
       </div>
-      <ul className="m-0 grid list-none gap-3 p-0 md:grid-cols-3">
-        {highlights.map((highlight) => {
-          const { selo, titulo } = linhaDoDestaque(highlight)
-          const href =
-            highlight.kind === 'escola'
-              ? schoolHomeHref(highlight.item, courseSlugs)
-              : highlight.kind === 'familia'
-                ? familyHref(highlight.item)
-                : continueHref(highlight.item)
-          const conteudo = (
-            <>
-              <span className="font-black text-(--sz-ink-muted) text-xs uppercase tracking-[0.06em]">
-                {selo}
-              </span>
-              <span className="font-black leading-tight">{titulo}</span>
-            </>
-          )
-          const key =
-            highlight.kind === 'escola'
-              ? highlight.item.activityId
-              : highlight.kind === 'familia'
-                ? highlight.item.suggestion.suggestionId
-                : highlight.item.attempt.attemptId
-          return (
-            <li key={`${highlight.kind}:${key}`}>
-              {href ? (
-                <Link href={href} prefetch={false} className={`${estilo.carta} h-full`}>
-                  {conteudo}
-                </Link>
-              ) : (
-                <div className={`${estilo.carta} h-full`}>{conteudo}</div>
-              )}
-            </li>
-          )
-        })}
+      <ul className="m-0 grid list-none gap-4 p-0 md:grid-cols-2 xl:grid-cols-3">
+        {highlights.map((highlight) =>
+          highlight.kind === 'escola' ? (
+            <CartaoEscola
+              key={`escola:${highlight.item.activityId}`}
+              activity={highlight.item}
+              href={schoolHomeHref(highlight.item, courseSlugs)}
+              look={look}
+              adulto={adulto}
+            />
+          ) : highlight.kind === 'familia' ? (
+            <CartaoFamilia
+              key={`familia:${highlight.item.suggestion.suggestionId}`}
+              item={highlight.item}
+              look={look}
+            />
+          ) : (
+            <CartaoContinuar
+              key={`continuar:${highlight.item.attempt.attemptId}`}
+              item={highlight.item}
+              look={look}
+            />
+          ),
+        )}
       </ul>
     </section>
   )

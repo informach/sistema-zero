@@ -63,6 +63,24 @@ describe.skipIf(!url)('Pensa livre: SQL privado, revisões e concorrência', () 
     expect(refusal instanceof Error ? refusal.message : '').toContain('outra alteração')
     expect(await repo.history(context(), id)).toHaveLength(1)
   })
+  test('Marco C (C3b): salvar guarda a miniatura desenhada e a lista a devolve', async () => {
+    const id = crypto.randomUUID()
+    await repo.save(context(), id, {
+      requestId: crypto.randomUUID(),
+      baseRevision: 0,
+      document: { ...emptyPensaBoard(), nodes: [pensaBoardNode('text')] },
+    })
+    const item = (await repo.list(context())).find((board) => board.id === id)
+    expect(item?.thumb?.startsWith('data:image/svg+xml,')).toBe(true)
+    await repo.delete(context(), id)
+    const vazio = crypto.randomUUID()
+    await repo.save(context(), vazio, {
+      requestId: crypto.randomUUID(),
+      baseRevision: 0,
+      document: emptyPensaBoard(),
+    })
+    expect((await repo.list(context())).find((board) => board.id === vazio)?.thumb).toBeNull()
+  })
   test('dúvidas em aberto: o jsonpath traz só as Dúvidas do dono, sem as resolvidas', async () => {
     const id = crypto.randomUUID(),
       outro = crypto.randomUUID()

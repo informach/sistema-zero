@@ -1,9 +1,13 @@
 'use client'
 
+import type { CreativeToolId } from '@sistemazero/core/journey'
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
 import Link from 'next/link'
-import { useState } from 'react'
+import { type ReactNode, useState } from 'react'
 import { z } from 'zod'
+import { cn } from '@/lib/cn'
+import { creationThumb } from '@/lib/creation-thumb'
+import { ToolArt } from './tool-art'
 
 const Page = z.object({
   items: z.array(
@@ -12,6 +16,7 @@ const Page = z.object({
         itemId: z.string(),
         name: z.string(),
         deletedAt: z.string().nullable().optional(),
+        thumb: z.string().nullable().optional(),
       }),
       z.object({ itemId: z.string(), deletedAt: z.string() }),
     ]),
@@ -19,7 +24,45 @@ const Page = z.object({
   nextCursor: z.string().nullable().optional(),
   restarted: z.boolean().optional(),
 })
-type Item = { itemId: string; name: string }
+type Item = { itemId: string; name: string; thumb?: string | null }
+
+const FERRAMENTA: Record<string, CreativeToolId> = {
+  studio: 'estudio-completo',
+  pinta: 'pinta',
+  molda: 'molda',
+  pensa: 'pensa',
+}
+
+/**
+ * Marco C (C3b): a miniatura do trabalho (a que a ferramenta guardou no índice da nuvem, ou a do
+ * quadro do Pensa); sem ela (trabalho antigo), a imagem da ferramenta.
+ */
+export function MiniaturaDoTrabalho({
+  thumb,
+  tool,
+  className,
+}: {
+  thumb: string | null | undefined
+  tool: CreativeToolId | undefined
+  className?: string
+}) {
+  const imagem = creationThumb(thumb)
+  // Sem miniatura: a imagem aprovada da ferramenta (Marco C, C7) num ladrilho claro.
+  return (
+    <span
+      aria-hidden
+      data-miniatura={imagem ? 'imagem' : 'icone'}
+      className={cn('grid shrink-0 place-items-center overflow-hidden', className)}
+      style={{ background: imagem ? '#fff' : 'var(--sz-surface-2, #eef1f8)' }}
+    >
+      {imagem ? (
+        <img src={imagem} alt="" className="size-full object-contain" />
+      ) : tool ? (
+        <ToolArt tool={tool} className="size-3/5 max-h-16 max-w-16" />
+      ) : null}
+    </span>
+  )
+}
 
 export function ArchiveItems({
   initialItems,
@@ -28,6 +71,7 @@ export function ArchiveItems({
   viewerId,
   editorHref,
   parameter,
+  grande = false,
 }: {
   initialItems: Item[]
   nextCursor?: string | null
@@ -35,7 +79,10 @@ export function ArchiveItems({
   viewerId: string
   editorHref: string | null
   parameter: string
+  /** A Faísca: a miniatura é o principal do cartão (grande) e o nome fica pequeno embaixo. */
+  grande?: boolean
 }) {
+  const ferramenta = FERRAMENTA[tool]
   const [items, setItems] = useState(initialItems)
   const [cursor, setCursor] = useState(nextCursor)
   const [visible, setVisible] = useState(4)
@@ -61,7 +108,9 @@ export function ArchiveItems({
           [
             ...(page.restarted ? [] : previous),
             ...page.items.flatMap((item) =>
-              'name' in item && !item.deletedAt ? [{ itemId: item.itemId, name: item.name }] : [],
+              'name' in item && !item.deletedAt
+                ? [{ itemId: item.itemId, name: item.name, thumb: item.thumb ?? null }]
+                : [],
             ),
           ].map((item) => [item.itemId, item]),
         ).values(),
@@ -76,24 +125,46 @@ export function ArchiveItems({
   }
   return (
     <div className="mt-5 flex flex-col gap-3">
-      <ul className="space-y-2">
-        {items.slice(0, visible).map((item) => (
-          <li key={item.itemId}>
-            {editorHref ? (
-              <Link
-                href={`${editorHref}?${parameter}=${encodeURIComponent(item.itemId)}`}
-                prefetch={false}
-                className="flex min-h-12 items-center rounded-xl bg-background px-4 py-2 font-bold"
-              >
-                {item.name}
-              </Link>
-            ) : (
-              <span className="flex min-h-12 items-center rounded-xl bg-background px-4 py-2 font-bold">
-                {item.name}
-              </span>
-            )}
-          </li>
-        ))}
+      <ul className={grande ? 'm-0 grid list-none grid-cols-2 gap-4 p-0' : 'space-y-2'}>
+        {items.slice(0, visible).map((item) => {
+          const corpo: ReactNode = grande ? (
+            <>
+              <MiniaturaDoTrabalho
+                thumb={item.thumb}
+                tool={ferramenta}
+                className="aspect-[8/5] w-full rounded-2xl shadow-[0_0_0_2px_var(--sz-line)]"
+              />
+              <span className="px-1 font-bold text-sm leading-tight">{item.name}</span>
+            </>
+          ) : (
+            <>
+              <MiniaturaDoTrabalho
+                thumb={item.thumb}
+                tool={ferramenta}
+                className="h-10 w-16 rounded-lg shadow-[0_0_0_1px_var(--sz-line)]"
+              />
+              <span className="min-w-0 flex-1">{item.name}</span>
+            </>
+          )
+          const classe = grande
+            ? 'flex flex-col gap-2'
+            : 'flex min-h-12 items-center gap-3 rounded-xl bg-background px-3 py-2 font-bold'
+          return (
+            <li key={item.itemId}>
+              {editorHref ? (
+                <Link
+                  href={`${editorHref}?${parameter}=${encodeURIComponent(item.itemId)}`}
+                  prefetch={false}
+                  className={classe}
+                >
+                  {corpo}
+                </Link>
+              ) : (
+                <span className={classe}>{corpo}</span>
+              )}
+            </li>
+          )
+        })}
       </ul>
       {visible < items.length || cursor ? (
         <button

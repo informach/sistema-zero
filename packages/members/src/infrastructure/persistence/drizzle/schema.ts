@@ -319,6 +319,11 @@ export const pensaBoards = members.table(
     document: jsonb('document')
       .$type<import('@sistemazero/core/pensa').PensaBoardDocument>()
       .notNull(),
+    /**
+     * Marco C (C3b): a miniatura desenhada do quadro (`pensaBoardThumb`: os blocos e as ligações,
+     * sem texto nem imagem), gerada ao salvar para as listas. Nula no quadro salvo antes dela.
+     */
+    thumb: text('thumb'),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
     deletedAt: timestamp('deleted_at', { withTimezone: true }),
   },

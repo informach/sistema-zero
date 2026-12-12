@@ -155,6 +155,26 @@ describe('Pensa: a tela inicial por faixa', () => {
     expect(document.querySelector('.sz-tool-empty--zappy')).toBeNull()
   })
 
+  test('Marco C (C3b): a miniatura desenhada do quadro em todas as faixas; sem ela, o ícone', async () => {
+    const miniatura =
+      'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%2F%3E'
+    for (const band of [
+      'faisca',
+      'explorador',
+      'construtor',
+      'arquiteto',
+      'visionario',
+      'realizador',
+    ] as const) {
+      setup(band, [{ ...QUADROS[0], thumb: miniatura }, QUADROS[1]])
+      await waitFor(() => expect(screen.queryByText('Castelo') !== null).toBe(true))
+      const imagens = document.querySelectorAll('img[data-miniatura-do-quadro]')
+      expect([band, imagens.length]).toEqual([band, 1])
+      expect(imagens[0]?.getAttribute('src')).toBe(miniatura)
+      cleanup()
+    }
+  })
+
   test('sem faixa: a galeria de sempre, com o cartão "Nova ideia"', async () => {
     setup(null)
     await waitFor(() => expect(screen.queryByText('Castelo') !== null).toBe(true))

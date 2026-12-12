@@ -12,6 +12,7 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { Suspense } from 'react'
 import { BadgeShowcase } from '@/components/kids/badge-showcase'
+import { BandChip } from '@/components/kids/band-tracks/track-parts'
 import { ConstrutorTopo, NumeroGrande } from '@/components/kids/explorador/explorador-parts'
 import { FaiscaApoios } from '@/components/kids/faisca/faisca-apoios'
 import { FaiscaEspacoTopo } from '@/components/kids/faisca/faisca-espaco'
@@ -46,7 +47,7 @@ import { getKidsPlatformContext } from '@/server/platform-context'
 import { getPlatformPreferences } from '@/server/platform-preferences'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell-context'
-import { ProfileClient, type RankingOff } from './profile-client'
+import { EditarPerfilBotao, ProfileClient, type RankingOff, RankingPill } from './profile-client'
 
 export const dynamic = 'force-dynamic'
 
@@ -153,7 +154,23 @@ export default async function ProfilePage() {
               fala={['Meu espaço', copy.space]}
               extra={<FaiscaApoios />}
             />
-            <FaiscaEspacoTopo nome={profile.name} fotoDoAvatar={avatarPhotoUrl} trilhas={tracks} />
+            {/* Marco C (C6): o nome, o avatar, a faixa, o ranking e o "Editar perfil" num lugar só. */}
+            <FaiscaEspacoTopo
+              nome={profile.name}
+              fotoDoAvatar={avatarPhotoUrl}
+              trilhas={tracks}
+              selos={
+                <>
+                  <BandChip band="faisca" catalog={catalog} large />
+                  {position || rankingOff ? (
+                    <RankingPill ranking={position ? { position } : null} rankingOff={rankingOff} />
+                  ) : null}
+                </>
+              }
+              editar={
+                <EditarPerfilBotao profileId={profile.id} className="fx-botao fx-botao--branco" />
+              }
+            />
           </>
         ) : jeitoDeProjeto(visual) ? (
           <ConstrutorTopo titulo="Meu espaço" frase={copy.space} />
@@ -170,16 +187,18 @@ export default async function ProfilePage() {
         <Suspense fallback={null}>
           <OwnContinuationNotice />
         </Suspense>
-        <ProfileClient
-          profile={{ id: profile.id, name: profile.name, whatsapp: profile.whatsapp }}
-          ranking={position ? { position } : null}
-          rankingOff={position ? null : rankingOff}
-          avatarPhotoUrl={avatarPhotoUrl}
-          division={division}
-          band={band}
-          catalog={catalog}
-          visual={visual}
-        />
+        {band === 'faisca' ? null : (
+          <ProfileClient
+            profile={{ id: profile.id, name: profile.name, whatsapp: profile.whatsapp }}
+            ranking={position ? { position } : null}
+            rankingOff={position ? null : rankingOff}
+            avatarPhotoUrl={avatarPhotoUrl}
+            division={division}
+            band={band}
+            catalog={catalog}
+            visual={visual}
+          />
+        )}
         {explorador && gamification ? (
           <section aria-labelledby="meu-percurso" className="flex flex-col gap-4">
             <h2 id="meu-percurso" className="sz-display text-3xl">
