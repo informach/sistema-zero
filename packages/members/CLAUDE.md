@@ -13,7 +13,7 @@ Recibos das políticas anteriores continuam reconhecidos. Testes reais impedem r
 A remoção das conversas canônicas fixa UTC apenas na transação: seus hashes foram capturados
 em UTC e não podem depender do fuso padrão da conexão. A regressão usa America/Sao_Paulo.
 
-## O diário de testes do Inventor (11/12/2026, migration 0327)
+## O diário de testes do Inventor (11/12/2026, migration 0328)
 
 `lesson_learner_investigations` (Inventor, pranchas P5 a P7 e P13): um registro por teste da
 investigação da aula (caso, esperava, hipótese com rótulo `sei|suponho|vou-verificar`, mudança,

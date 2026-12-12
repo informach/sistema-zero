@@ -26,7 +26,7 @@ const columns = {
 }
 const newest = [desc(t.updatedAt), desc(t.id)] as const
 
-/** O diário de testes do Inventor, na conta (`lesson_learner_investigations`, members 0327). */
+/** O diário de testes do Inventor, na conta (`lesson_learner_investigations`, members 0328). */
 export class DrizzleLessonInvestigationRepository implements LessonInvestigationRepository {
   constructor(private readonly db: Database) {}
 

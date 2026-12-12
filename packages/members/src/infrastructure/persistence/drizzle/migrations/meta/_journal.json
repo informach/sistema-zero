@@ -2297,6 +2297,13 @@
       "when": 1797032245802,
       "tag": "0327_icy_radioactive_man",
       "breakpoints": true
+    },
+    {
+      "idx": 328,
+      "version": "7",
+      "when": 1797057759657,
+      "tag": "0328_lesson_learner_investigations",
+      "breakpoints": true
     }
   ]
 }

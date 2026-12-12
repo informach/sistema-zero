@@ -52,7 +52,7 @@ staging primeiro.
 ## Na conta e no aparelho
 
 **Na conta (11/12/2026, a pedido dela):**
-- O diário de testes vai para `members.lesson_learner_investigations` (members 0327), um registro
+- O diário de testes vai para `members.lesson_learner_investigations` (members 0328), um registro
   por teste, várias por parte.
   - A investigação escreve primeiro no aparelho (`sz:diario:<perfil>`) e sobe cada entrada nova ou
     mudada (`lib/diario-na-conta.ts`).

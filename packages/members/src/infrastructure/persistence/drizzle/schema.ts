@@ -8577,7 +8577,7 @@ export const creatorJourneyAdultSyncs = members.table(
  * O que a criança escreve ou fala na aula, guardado na conta (11/12/2026): a reflexão do fim da aula
  * do Explorador, a previsão de cada parte do Construtor e o "O que você aprendeu a fazer?" do fim da
  * aula do Construtor (e, do Inventor, o "Conte o que você aprendeu" em três partes: `aprendi_sei`,
- * `aprendi_suponho` e `aprendi_verificar`, members 0327). Um registro por perfil, aula, parte e tipo
+ * `aprendi_suponho` e `aprendi_verificar`, members 0328). Um registro por perfil, aula, parte e tipo
  * (`nulls not distinct`: a reflexão e os "aprendi" são da aula toda, sem parte); gravar de novo troca o texto. O responsável lê os
  * recentes no acompanhamento do Família. É texto da criança: sai na exclusão do perfil e na purga
  * da conta e vai com a junção do perfil da escola (`learner-removal-coverage.ts`,

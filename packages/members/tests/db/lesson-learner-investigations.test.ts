@@ -12,7 +12,7 @@ import {
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
 /**
- * O diário de testes do Inventor (members 0327) com as migrations reais: o id da tela troca só a
+ * O diário de testes do Inventor (members 0328) com as migrations reais: o id da tela troca só a
  * linha do mesmo perfil e aula, o teto por perfil, os números, as leituras com a aula, o curso e a
  * parte, e os CHECKs (rótulo, estado e tamanhos). Também os três "aprendi" do Inventor no CHECK de
  * `lesson_learner_notes`. Só roda com `ACCESS_RIGHTS_TEST_DATABASE_URL` local.
