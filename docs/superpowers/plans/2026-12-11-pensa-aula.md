@@ -1,42 +1,30 @@
 # Pensa na aula — execução do plano aprovado
 
-## Decisões
+## Decisões preservadas
 
 - Quadro manual genérico, sem chamadas de IA ou planejador de jogos.
-- A faixa efetiva atual vem do servidor. Apresentação e apoios mudam; conteúdo e dificuldade continuam editoriais.
-- As sete faixas incluem Realizador (18–24 no Kids). Manter estilos e resolvedores existentes das quatro ferramentas.
-- Um quadro por identidade de aprendizagem, aula e bloco; rascunhos distintos dos quadros livres.
-- Exploração ou entrega, com os mesmos critérios de confirmação dos outros blocos. Guardar não demonstra domínio.
-- Executar cinco lotes, revisar entre eles e fazer revisão integrada antes de staging.
+- Faixa efetiva atual fornecida pelo servidor. Apresentação e apoios mudam; conteúdo e dificuldade continuam editoriais.
+- Sete faixas, incluindo Realizador de 18 a 24 anos no Kids. Estilos e resolvedores nativos de Studio, Pinta, Molda e Pensa preservados.
+- Um quadro por identidade de aprendizagem, aula e bloco; rascunhos separados dos quadros livres.
+- Exploração ou entrega, usando confirmação do servidor para liberar progresso. Guardar ou enviar não demonstra domínio.
+- Cinco lotes sequenciais, revisão entre eles, revisão integrada e integração em staging local e remoto.
 
-## Estado deste checkpoint
+## Estado
 
-Worktree `C:/Users/tocha/projects/sistema-zero-pensa-aula-20261211`, branch `qa/pensa-aula-20261211`, base `417c2611c4`.
+Cinco lotes concluídos, com revisão entre os lotes e revisão integrada final. CI completo e deploy aprovados em `6aeff638ee14e0190d4e1cff19f612037feb4d3e`. Fonte integrada à staging local e `origin/staging`, publicada e conferida no ambiente remoto. Migração 0327 validada; testes reais pós-deploy aprovados. Produção/main não alteradas. O commit de fechamento posterior atualiza somente estes registros, sem alterar o runtime qualificado.
 
-**Plano em execução. Lote 1 implementado e revisado; qualificação integrada de tipos/SQL pendente. Lote 2 implementado e revisado. Lote 3 implementado e revisado; lote 4 revisado; lote 5 de qualificação integrada em andamento. Sem integração ou deploy em staging.**
+Worktree de execução `C:/Users/tocha/projects/sistema-zero-pensa-aula-20261211`, branch `qa/pensa-aula-20261211`, base inicial `417c2611c4`. Integração local em `C:/Users/tocha/projects/sistema-zero-staging`, incorporando as demais frentes antes da qualificação final.
 
-Fundação implementada: `PensaLessonBlockSchema`, validação do modelo inicial, impressão digital do quadro e entrada `@sistemazero/pensa/lesson`. O componente reutiliza o editor manual com o contexto pedagógico, abre somente o quadro indicado, não lista a conta, não oferece apagar o quadro ou navegar à galeria e não aciona IA. Mantém suporte somente leitura. Testes cobrem sete faixas e faixa desconhecida, mudança de faixa sem reinicialização, troca de aluno e erro ao abrir.
+## Lotes e revisões
 
-Na revisão, a habilitação em manifestos/menus/progresso foi adiada: não registrar o novo tipo no contrato geral antes de completar persistência e entrega no servidor. Os contratos novos têm subpaths próprios e o componente não está conectado ao player publicado.
+1. **Contratos e persistência — concluído.** `pensa` nos contratos de aula; `lesson-pensa` no armazenamento canônico; documento `pensa_board_document` v1 sem partes; validação/prova de bytes no BFF; fingerprints, limites, limpeza/exclusão, reserva e confirmação para família, adulto e escola. Migração aditiva 0327 gerada pelo Drizzle, sem editar SQL/snapshot à mão. Porta legada continua recusando o novo tipo. [Revisão do lote 1](../../qa/pensa-aula/lote-1.md).
+2. **Editor incorporado — concluído.** Quadro nativo único, modelo editorial apenas na primeira entrada; trabalho salvo prevalece. Canal canônico de rascunho, IndexedDB com CAS, nonce estável, histórico de 20 versões, Outra versão, proteção de versão futura e coordenador de saída/avanço. Carregamento sob demanda; prévia e suporte sem escrita na conta do aluno. [Revisão do lote 2](../../qa/pensa-aula/lote-2.md).
+3. **Autoria e entrega — concluído.** Admin com finalidade e modelo visual temporário, catálogo, duplicação, manifesto e ensaio. GET/POST `.../lessons/:lessonId/blocks/:blockId/pensa-submission`, serviço compartilhado, `pensaState`, `PENSA_GATE_NOT_SUBMITTED`, seções/envio em dia, revisão docente e download preservado. Aulas da professora na Escola usam também a porta própria `/api/members`. Ferramenta permanece excluída dos cursos para pais conforme os outros blocos. [Revisão do lote 3](../../qa/pensa-aula/lote-3.md).
+4. **Quatro blocos e faixas — concluído.** Conferidos Studio/Pinta/Molda/Pensa em aulas normais, escola e ao vivo. Faixa desconhecida usa apoios conservadores; faixa não entra na identidade do documento. Permissão da aula suficiente, sem exigir licença da ferramenta livre. Apoios readonly em prévia/suporte e faixa própria no ensaio. Matriz das 28 combinações coberta. [Revisão do lote 4](../../qa/pensa-aula/lote-4.md).
+5. **Revisão integrada e staging — concluído.** PostgreSQL real, quatro shards de tipos e todas as suítes obrigatórias do CI aprovados; Chromium real com sete faixas × três larguras, resposta perdida, duas abas, dois blocos, troca de aluno/faixa e prévia sem efeitos. Inspeção visual com CSS/fontes nativos. Publicação confirmada por SHA servido, migração/CHECKs, autorização da rota e curso/aula de referência. Ambiente com 27 serviços sem falhas/alertas e nenhum deployment pendente. [Revisão do lote 5](../../qa/pensa-aula/lote-5.md).
 
-## Trabalho restante em ordem
+## Qualificação e recuperação
 
-1. **Contratos e persistência:** registrar `pensa` em todos os contratos de aula e `lesson-pensa` no armazenamento canônico. Codificação `pensa_board_document` v1, sem partes. Expandir validação/prova de bytes no BFF, fingerprints, limites, limpeza/exclusão, reservas e confirmações para família, adulto e escola. Migração aditiva dos enums e CHECKs, gerada sobre a staging atual. Testar CAS, idempotência, isolamento e SQL real.
-2. **Editor incorporado:** conectar o componente extraído ao canal canônico de rascunhos e ao coordenador da aula. Semear apenas na primeira entrada; rascunho existente vence modelo editorial. Preservar conflitos, trabalho local, histórico e saída com edição pendente. Carregamento sob demanda.
-3. **Autoria e entrega:** campos no Admin para modelo inicial e finalidade. Prévia temporária sem efeitos. GET/POST `.../lessons/:lessonId/blocks/:blockId/pensa-submission`, usando serviço compartilhado; `pensaState` e `PENSA_GATE_NOT_SUBMITTED`, progresso de seções, envio em dia, revisão docente e visualização somente leitura. Duplicação, publicação e manifesto completos. Não habilitar ferramenta em curso para pais quando os irmãos são vedados.
-4. **Quatro blocos:** conferir faixa e apoios em Studio/Pinta/Molda/Pensa, aulas normais, escola e ao vivo. Preservar permissões e curadoria docente, não depender da licença da ferramenta livre, não reinicializar documento em aniversário ou troca de faixa.
-5. **Revisão integrada:** 28 combinações, acessibilidade, primeira entrada/retomada, falha de rede, duas abas, dois blocos na mesma aula, troca de aluno, aniversário/turma, faixa desconhecida, preview sem efeitos, SQL real, CI remoto e desempenho. Só então integrar e implantar staging e registrar commit local/remoto.
+Resultados, correções encontradas nas rodadas, desempenho e limites das provas estão na [revisão integrada](../../qa/pensa-aula/revisao-integrada.md). [CI completo da fonte integrada](https://github.com/informach/sistema-zero/actions/runs/48913967692).
 
-## Verificação da fundação
-
-Executar testes focados do Core (`pensa-block.test.ts`, regressões de Molda, requisitos e seções) e Pensa (`PensaLesson.test.tsx`, galeria e `usePensaBoard.test.tsx` com preload DOM). Tipos de Core e Pensa. Biome nos arquivos alterados e `git diff --check`. Suítes completas e banco real ainda pendentes; testes do componente com transporte de teste não qualificam autorização nem persistência reais.
-
-Resultado local deste checkpoint: Core 27 testes passaram; Pensa 18 testes passaram; tipos Core/Pensa passaram; Biome dos nove arquivos TypeScript/JSON e `git diff --check` sem erros. Total de 45 testes focados, incluindo regressões. Nenhuma migração aplicada, nenhuma chamada de publicação ou deploy.
-
-Revisão do lote 1: `docs/qa/pensa-aula/lote-1.md`. Migração 0327 gerada pelo Drizzle; verificar conflito de numeração com outras frentes antes da integração. Não editar SQL/snapshot gerados à mão.
-
-Revisão do lote 2: `docs/qa/pensa-aula/lote-2.md`. Tipos de Members passaram após correção do parser canônico; versão de TypeScript usa heap de 8 GB e cache incremental local.
-
-Revisão do lote 3: `docs/qa/pensa-aula/lote-3.md`. Qualificação SQL e tipos globais seguem para o CI remoto antes de integrar staging.
-
-Revisão do lote 4: `docs/qa/pensa-aula/lote-4.md`. Nenhum bloqueio pendente de produto; qualificação remota e integração ainda não realizadas.
+A migração é aditiva. Em falha, preservar documentos, objetos e rascunhos; reverter o aplicativo para uma versão compatível. Não remover valores dos enums nem apagar quadros. Credenciais e sessões de homologação não entram no repositório. A implantação de código não publica conteúdo curricular.
