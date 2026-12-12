@@ -43,10 +43,10 @@ studio-runtime e execução isolada; QA e medições no GitHub/serviços remotos
   repetidas não viram papéis duplicados; ambiguidade continua recusada. O fixture
   preserva o caso sintético real, sem dados de alunos nem binários.
 - **Desempenho:** ensaio 48966973934 usa a mesma imagem dos SDKs reais. Os quatro
-  controles passaram (três amostras cada); a série correta de 20 ainda está em
-  andamento neste registro. O diagnóstico anterior válido mediu aproximadamente
-  36 s no container para cinco objetivos 3D, contra aproximadamente 38 s da
-  referência. Uma amostra não comprova ganho; o alvo de 15 s não foi atingido.
+  controles passaram (três amostras cada); as 20 amostras corretas passaram nos
+  cinco objetivos. Mediana 29.926 ms, P95 30.492 ms, intervalo 29.316–34.424 ms
+  dentro do container. A medição não comprova latência hospedada nem experiência
+  no Edge do aluno; o alvo de 15 s não foi atingido.
   Falhas técnicas não são aceitas como reprovação pedagógica. Não há promessa de
   equivalência universal de programas nem de latência hospedada já comprovada.
 - **Publicação:** o runtime de staging pode sair de candidata interna cujo SHA
@@ -55,6 +55,32 @@ studio-runtime e execução isolada; QA e medições no GitHub/serviços remotos
   main/PR/plano. Não há reconstrução de imagem nem atualização de variáveis no
   deploy. Antes de publicar, conferir novamente a versão ativa do Worker e a
   ausência de deriva de outras frentes.
+- **Entrada ainda incompleta:** fonte completa sem candidato para um papel
+  privado comprova objetivo não cumprido; não é ambiguidade técnica. O preparo
+  não paga execução de uma regra cujo ator/alvo obrigatório está comprovadamente
+  ausente, e resultado fornecido posteriormente não pode sobrepor essa prova.
+  Obstáculo opcional ausente sai somente da lista de desvio. Vários candidatos
+  indistinguíveis, análise incompleta e limite excedido continuam inconclusivos.
+  A prova inclui a peça do Molda antes de sua criação e a proteção contra uma
+  variável local se passar pela raiz observável do jogo.
+- **Grupos recriados pelo Blockly:** a nave do Meu Jeito revelou que dois grupos
+  vazios não se distinguem pela declaração. Cabeçalhos de chamadas e callbacks,
+  com identidade léxica e demais papéis já resolvidos, selecionam o grupo usado.
+  Não usam posição da declaração, grafia, corpo do callback ou valor esperado
+  como prova de resultado. O caso sintético foi capturado do navegador em
+  48972928517; testes incluem a renomeação dos dois grupos. Qualificação pendente.
+- **Integração concorrente:** a candidata inclui a staging `65d760e07c`, com os
+  Marcos B/C das faixas. O único conflito dessa conciliação foi documental em
+  `packages/members/CLAUDE.md`; os dois registros foram preservados. A staging
+  local recebeu essa integração. A onda CI espera o produtor Arquipélago antes
+  do consumidor Members e preserva a barreira Members/Auth dos demais trabalhos.
+- **Credencial operacional:** secret temporário do GitHub configurado a partir
+  do acesso OAuth já autenticado, sem refresh token ou segredo no repositório.
+  Remover `SZ_RUNTIME_EPHEMERAL_TOKEN` ao encerrar a operação. Nenhum deploy
+  desta candidata ou backfill confirmado até este registro. Ensaio transacional
+  48973236300 repetido com ROLLBACK: oito blocos e oito rascunhos, sem alteração
+  pública/dados de alunos. Backup preservado em
+  `D:/sistema-zero-backups/objectives-20261212`.
 
 Todos os testes, builds, geração Blockly e execuções de navegadores/containers
 continuam no GitHub. Nesta máquina ficam operações leves de Git, leitura de
