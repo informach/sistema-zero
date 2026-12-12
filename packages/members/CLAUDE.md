@@ -1,5 +1,17 @@
 # CLAUDE.md — @sistemazero/members
 
+## Leitor nativo das licenças da comunidade (revisão Família, 12/12/2026)
+
+`HubAccessCheckService` pede a composição familiar atual do Auth para sessões adultas/próprias.
+`account-hub-access` combina a evidência positiva de P e a compra familiar de D no mesmo leitor
+RR, com a janela original e orçamento antes de cada SQL. Lê uma composição financeira e uma
+coleção de cursos por pedido; não cria matrícula, vaga infantil, Study ou concessão legada.
+Uma licença de comunidade cobre somente o ID do espaço e a ação concedida; catálogo digital
+não inclui comunidade. Perfil próprio não lê controles dos pais nem matrículas de D.
+Cursos exigem situação acessível; catálogo não abre curso arquivado sem licença direta,
+rascunho, curso institucional ou oficina ao vivo. `hub-community-projection` centraliza a
+projeção por espaço dos dois leitores. A borda/seletor próprios continuam em preparação F08.
+
 ## Catálogo de descrições publicado (revisão Família, 12/12/2026)
 
 `GET /members/catalog/metadata` devolve só descrições publicadas no contrato estrito do Core.

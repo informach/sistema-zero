@@ -75,6 +75,7 @@ export const HubAccessFactsSchema = z
   })
   .readonly()
 export type HubAccessFacts = z.infer<typeof HubAccessFactsSchema>
+const currentVersion = z.number().int().min(0).max(2147483647)
 export const ResolvedHubAccessCheckSchema = z
   .strictObject({
     state: z.literal('resolved'),
@@ -83,8 +84,9 @@ export const ResolvedHubAccessCheckSchema = z
     generationCreatedAt: z.iso.datetime({ precision: 6 }),
     authorizerAccountId: IdentityUuidSchema,
     currentRole: z.enum([...USER_ROLES, 'aluno']),
-    authorizationVersion: z.number().int().min(0).max(2147483647).nullable(),
-    currentUserVersion: z.number().int().min(0).max(2147483647).nullable(),
+    authorizationVersion: currentVersion.nullable(),
+    currentUserVersion: currentVersion.nullable(),
+    profileAgeVersion: currentVersion.optional(),
     financialOrigin: z
       .strictObject({
         state: z.literal('known'),
@@ -103,24 +105,43 @@ export const ResolvedHubAccessCheckSchema = z
       start = Date.parse(scope.checkedAt),
       until = Date.parse(scope.validUntil)
     const wrong =
-      actor.kind !== identity.kind ||
-      (actor.kind === 'adult_account'
+      actor.kind === 'adult_account'
         ? identity.kind !== 'adult_account' ||
           actor.accountId !== identity.accountId ||
           scope.authorizerAccountId !== actor.accountId ||
           scope.authorizationVersion !== null ||
           scope.currentUserVersion === null ||
+          scope.profileAgeVersion !== undefined ||
           scope.currentRole === 'aluno' ||
           scope.financialOrigin.accountId !== actor.accountId ||
           scope.financialOrigin.familyId !== null ||
           scope.financialOrigin.allocationRequired !== undefined
-        : identity.kind !== 'learner_profile' ||
-          actor.actor.profileId !== identity.profileId ||
-          scope.authorizerAccountId !== actor.actor.userId ||
-          scope.authorizationVersion === null ||
-          scope.currentUserVersion !== null ||
-          scope.currentRole !== 'aluno' ||
-          scope.access.clube === null)
+        : actor.kind === 'owned_learner_profile'
+          ? identity.kind !== 'learner_profile' ||
+            actor.profileId !== identity.profileId ||
+            scope.authorizerAccountId !== actor.accountId ||
+            scope.authorizationVersion === null ||
+            scope.currentUserVersion === null ||
+            scope.profileAgeVersion === undefined ||
+            scope.currentRole === 'aluno' ||
+            scope.financialOrigin.accountId !== actor.accountId ||
+            scope.financialOrigin.familyId !== null ||
+            scope.financialOrigin.allocationRequired !== undefined ||
+            scope.access.clube !== null ||
+            scope.access.hasMaster ||
+            scope.access.hasMasterKids ||
+            scope.access.communities.length > 0 ||
+            scope.access.fullPlan !== false ||
+            scope.access.familyTier !== null ||
+            scope.access.profileSpaces === undefined
+          : identity.kind !== 'learner_profile' ||
+            actor.actor.profileId !== identity.profileId ||
+            scope.authorizerAccountId !== actor.actor.userId ||
+            scope.authorizationVersion === null ||
+            scope.currentUserVersion !== null ||
+            scope.profileAgeVersion !== undefined ||
+            scope.currentRole !== 'aluno' ||
+            scope.access.clube === null
     if (wrong || until <= start || until > start + 2000)
       ctx.addIssue({
         code: 'custom',
@@ -144,7 +165,8 @@ export const ResolvedHubAccessCheckSchema = z
       ctx.addIssue({ code: 'custom', message: 'Uma vaga do perfil não concede o plano da conta.' })
     if (
       scope.access.profileSpaces !== undefined &&
-      scope.financialOrigin.allocationRequired !== true
+      scope.financialOrigin.allocationRequired !== true &&
+      actor.kind === 'learner_profile'
     )
       ctx.addIssue({
         code: 'custom',

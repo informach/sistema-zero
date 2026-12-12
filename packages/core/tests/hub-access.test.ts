@@ -74,6 +74,53 @@ function fixture() {
     validUntil: '2026-12-03T12:00:00.250Z',
   })
 }
+test('a conta titular usa o perfil original, com versões próprias e concessões por espaço', () => {
+  const base = fixture(),
+    target = { spaceId: a, readRefs: ['clube'], publishRefs: [] },
+    frame = {
+      ...base,
+      request: {
+        ...base.request,
+        actor: {
+          kind: 'owned_learner_profile',
+          accountId: b,
+          profileId: p,
+          sessionId: sid,
+          sessionExpiresAt: base.request.actor.sessionExpiresAt,
+        },
+        communityTargets: [target],
+      },
+      currentRole: 'customer',
+      currentUserVersion: 7,
+      profileAgeVersion: 3,
+      financialOrigin: { state: 'known', accountId: b, familyId: null },
+      access: {
+        ...base.access,
+        communities: [],
+        fullPlan: false,
+        clube: null,
+        profileSpaces: [target],
+      },
+    }
+  expect(ResolvedHubAccessCheckSchema.safeParse(frame).success).toBe(true)
+  for (const changed of [
+    { ...frame, profileAgeVersion: undefined },
+    { ...frame, authorizationVersion: null },
+    { ...frame, currentUserVersion: null },
+    { ...frame, authorizerAccountId: a },
+    { ...frame, identity: { kind: 'adult_account', accountId: b } },
+    { ...frame, identity: { ...base.identity, profileId: a } },
+    { ...frame, financialOrigin: { ...frame.financialOrigin, accountId: a } },
+    { ...frame, financialOrigin: { ...frame.financialOrigin, allocationRequired: true } },
+    { ...frame, access: { ...frame.access, clube: true } },
+    { ...frame, access: { ...frame.access, hasMaster: true } },
+    { ...frame, access: { ...frame.access, communities: ['clube'] } },
+    { ...frame, access: { ...frame.access, profileSpaces: undefined } },
+    { ...frame, access: { ...frame.access, profileSpaces: [{ ...target, spaceId: p }] } },
+    { ...base, profileAgeVersion: 3 },
+  ])
+    expect(ResolvedHubAccessCheckSchema.safeParse(changed).success).toBe(false)
+})
 test('contrato conserva sujeito/origem/autorizador e C nulo conhecido, com janela do recurso menor que2s', () => {
   const frame = fixture()
   expect(frame.identity).toEqual({

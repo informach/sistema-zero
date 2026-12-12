@@ -75,7 +75,7 @@ interface CourseAccess {
 
 /** O que a conta tem nas refs de comunidade pedidas (`accountCommunityAccess`). */
 export interface AccountCommunityAccess {
-  allocationRequired?: true
+  spaceScoped?: true
   profileSpaceAccess?: { readRefs: ReadonlySet<string>; publishRefs: ReadonlySet<string> }
   communities: ReadonlySet<string>
   hasMasterKids: boolean
@@ -246,7 +246,7 @@ export class AccessResolutionService {
       hasMasterKids: access.hasMasterKids,
       ...(access.profileSpaces
         ? {
-            allocationRequired: true as const,
+            spaceScoped: true as const,
             ...(space && access.profileSpaces.get(space.id)
               ? { profileSpaceAccess: access.profileSpaces.get(space.id) }
               : {}),
@@ -658,7 +658,12 @@ export class AccessResolutionService {
         if (courseAccess.profileSpaces) {
           const scoped = target ? courseAccess.profileSpaces.get(target.spaceId) : undefined
           const refs = target?.mode === 'publish' ? scoped?.publishRefs : scoped?.readRefs
-          return (access.communities ?? []).some((ref) => refs?.has(ref) === true)
+          return (access.communities ?? []).some(
+            (ref) =>
+              refs?.has(ref) === true ||
+              (actor.currentIdentity?.kind === 'adult_account' &&
+                courseAccess.communities.has(ref)),
+          )
         }
         // Tem o acesso de ALGUMA das comunidades exigidas (entitlement `community`).
         return (access.communities ?? []).some((c) => courseAccess.communities.has(c))

@@ -247,7 +247,11 @@ export class ReadCommunityService {
         [MURAL_FULL_REF, MURAL_VISITOR_REF],
         space,
       )
-      if (access.allocationRequired)
+      if (
+        access.spaceScoped &&
+        (actor.currentIdentity?.kind !== 'adult_account' ||
+          access.profileSpaceAccess?.publishRefs.has(MURAL_FULL_REF) === true)
+      )
         return {
           canPublish: access.profileSpaceAccess?.publishRefs.has(MURAL_FULL_REF) === true,
           notInPlan: false,

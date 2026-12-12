@@ -4,6 +4,7 @@ import { randomUUID } from 'node:crypto'
 import type { ComponentFulfillmentCommand } from '@sistemazero/core/commerce/family-order'
 import { currentLearningStorageContext } from '@sistemazero/core/learning-identity/current-actor'
 import { eq, sql } from 'drizzle-orm'
+import { HubAccessCheckService } from '../../src/application/access-check/hub-access-check.service'
 import { FulfillPurchasedComponentsService } from '../../src/application/commerce/fulfill-purchased-components.service'
 import { FreeToolAccessService } from '../../src/application/creations/free-tool-access.service'
 import { LearnerCoursesService } from '../../src/application/learning/learner-courses.service'
@@ -24,6 +25,7 @@ import { readFamilyAdultSourceEvidenceOn } from '../../src/infrastructure/persis
 import { DrizzleFamilyAdultLicenseReader } from '../../src/infrastructure/persistence/drizzle/family-adult-license.repository'
 import { DrizzleFreeToolAccessReader } from '../../src/infrastructure/persistence/drizzle/free-tool-access.reader'
 import { assertFreeToolReservationOn } from '../../src/infrastructure/persistence/drizzle/free-tool-reservation-policy'
+import { createHubAccessReader } from '../../src/infrastructure/persistence/drizzle/hub-access.reader'
 import { DrizzleLearningCourseCollectionReader } from '../../src/infrastructure/persistence/drizzle/learning-course-collection.reader'
 import { withLearningStorageWrite } from '../../src/infrastructure/persistence/drizzle/learning-storage-context'
 import { assertNativeAdultRecordedCourseRewardOn } from '../../src/infrastructure/persistence/drizzle/native-own-course-reward-license'
@@ -384,6 +386,50 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           { isolationLevel: 'repeatable read', accessMode: 'read only' },
         )
       }
+      async function hubProjection(
+        account: string,
+        kind: 'adult_account' | 'owned_learner_profile',
+      ) {
+        const context = freeToolActorFixture({
+          clock: current,
+          kind,
+          ...(kind === 'adult_account' ? { subjectId: account } : { authorizer: account }),
+          familyMemberships: [
+            {
+              familyId: communityFamily,
+              familyVersion: 1,
+              membershipVersion: 1,
+              startsAt: '2026-12-01T00:00:00.000Z',
+              endsAt: null,
+            },
+          ],
+        })
+        const service = new HubAccessCheckService({
+          actors: { resolve: async () => context },
+          reader: createHubAccessReader(db(), current),
+        })
+        const result = await service.execute({
+          purpose: 'hub_access_check_v1',
+          actor: context.actor,
+          courseRefs: [],
+          communityRefs: ['mesma-chave'],
+          communityTargets: [community.spaceId, randomUUID()].sort().map((spaceId) => ({
+            spaceId,
+            readRefs: ['mesma-chave'],
+            publishRefs: ['mesma-chave'],
+          })),
+        })
+        if (result.state !== 'resolved') throw Error('Projeção da comunidade não resolvida.')
+        expect(result.identity).toEqual(context.identity)
+        expect(result.authorizerAccountId).toBe(account)
+        expect(result.access.communities).toEqual([])
+        expect(
+          result.access.profileSpaces
+            ?.filter((target) => target.spaceId !== community.spaceId)
+            .every((target) => !target.readRefs.length && !target.publishRefs.length),
+        ).toBe(true)
+        return result.access.profileSpaces?.find((target) => target.spaceId === community.spaceId)
+      }
       for (const adult of adults) {
         const result = await coverage(adult, community)
         expect(result.state).toBe('covered')
@@ -394,6 +440,12 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         expect((await coverage(adult, { ...community, spaceId: randomUUID() })).state).toBe(
           'not_covered',
         )
+        for (const kind of ['adult_account', 'owned_learner_profile'] as const)
+          expect(await hubProjection(adult, kind)).toEqual({
+            spaceId: community.spaceId,
+            readRefs: ['mesma-chave'],
+            publishRefs: ['mesma-chave'],
+          })
         expect(
           await db().select().from(entitlements).where(eq(entitlements.userId, adult)),
         ).toEqual([])
@@ -409,6 +461,12 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         .set({ state: 'revoked', version: 2, updatedAt: current() })
         .where(eq(accessGrantSources.id, purchaseSourceId(purchase.orderId, purchase.componentId)))
       expect((await coverage(adults[0]!, community)).state).toBe('revoked')
+      for (const kind of ['adult_account', 'owned_learner_profile'] as const)
+        expect(await hubProjection(adults[0]!, kind)).toEqual({
+          spaceId: community.spaceId,
+          readRefs: [],
+          publishRefs: [],
+        })
     })
 
     test('a carência mantém acesso e o período renovado prevalece sobre a carência anterior', async () => {

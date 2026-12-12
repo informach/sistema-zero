@@ -1,5 +1,14 @@
 # CLAUDE.md — @sistemazero/hub
 
+## Licença familiar por espaço (revisão Família, 12/12/2026)
+
+O lease do Members conserva a versão de idade do perfil próprio, além das versões de usuário
+e titularidade. `spaceScoped` descreve a projeção por espaço, não uma vaga infantil. Somente
+a conta adulta pode combinar suas referências legadas com a projeção familiar; o perfil
+próprio usa exclusivamente as concessões positivas do espaço/ação. A publicação no mural
+aceita a concessão explícita do espaço antes da regra legada da conta adulta. Este preparo
+do leitor não habilita a seleção própria nem dispensa a revisão dos produtores HTTP.
+
 ## "De onde veio" como dado do post (Construtor, 11/12/2026, migration 0043)
 
 - `threads.origem` (jsonb, `0043_whole_frog_thor`): `[{tipo, quantidade}]` com os tipos de

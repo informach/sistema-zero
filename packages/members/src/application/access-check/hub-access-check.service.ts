@@ -10,6 +10,7 @@ import { currentActorFamilyDependency } from '../../domain/access-rights/current
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
 import type { CurrentLearningActorAuthority } from '../../domain/ports/current-learning-actor-authority.port'
 import type { ProfileAgeBandSource } from '../../domain/ports/learner-band-sources.port'
+import { readAccountHubAccess } from './account-hub-access'
 import type { HubAccessReadPort } from './hub-access-read.port'
 import { readProfileHubAccess } from './profile-hub-access'
 
@@ -25,7 +26,11 @@ export class HubAccessCheckService {
 
   async execute(input: unknown) {
     const request = HubAccessCheckRequestSchema.parse(input)
-    const context = await this.deps.actors.resolve(request.actor)
+    const context = await this.deps.actors.resolve(
+      request.actor,
+      undefined,
+      request.actor.kind === 'learner_profile' ? undefined : { includeFamilyMembership: true },
+    )
     let deadline = Date.parse(context.validUntil),
       closed = false
     const assertCurrent = () => {
@@ -89,6 +94,23 @@ export class HubAccessCheckService {
         { validUntil: new Date(deadline).toISOString(), assertCurrent, dependency },
         async (session) => {
           const { access: accessReader, controls: controlReader } = session
+          const account =
+            context.kind !== 'learner_profile' &&
+            (context.kind === 'owned_learner_profile' ||
+              context.familyMembership?.memberships.length)
+              ? await readAccountHubAccess(context, request, session, {
+                  validUntil: new Date(deadline).toISOString(),
+                  assertCurrent,
+                })
+              : null
+          if (account) {
+            deadline = Math.min(deadline, account.validUntil)
+            assertCurrent()
+          }
+          if (context.kind === 'owned_learner_profile') {
+            if (!account) throw new LearningIdentityUnavailableError()
+            return account.access
+          }
           if (
             context.kind === 'learner_profile' &&
             context.financialOrigin.allocationRequired === true
@@ -142,7 +164,8 @@ export class HubAccessCheckService {
               throw new LearningIdentityUnavailableError()
             const communities = new Set(request.communityRefs)
             return {
-              granted: [...facts.grants].sort(),
+              granted: [...new Set([...facts.grants, ...(account?.access.granted ?? [])])].sort(),
+              ...(account ? { profileSpaces: account.access.profileSpaces } : {}),
               communities: [
                 ...new Set(facts.communities.filter((ref) => communities.has(ref))),
               ].sort(),
@@ -168,6 +191,9 @@ export class HubAccessCheckService {
       currentRole: context.currentRole,
       authorizationVersion: context.authorizationVersion,
       currentUserVersion: context.currentUserVersion,
+      ...(context.kind === 'owned_learner_profile'
+        ? { profileAgeVersion: context.profileAgeVersion }
+        : {}),
       financialOrigin: context.financialOrigin,
       access: { ...access, personalBand },
       checkedAt: context.checkedAt,

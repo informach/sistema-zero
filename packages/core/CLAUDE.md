@@ -1,5 +1,14 @@
 # CLAUDE.md — @sistemazero/core
 
+## Acesso da comunidade pelo perfil próprio (revisão Família, 12/12/2026)
+
+`hub-access` distingue a sessão `owned_learner_profile` da identidade física `learner_profile`.
+O titular D, a autoria original A e o perfil P não são intercambiáveis. O recibo próprio exige
+as versões de titularidade, usuário e idade; a operação Hub compara as três à fonte original.
+Esse recibo usa concessões por espaço e ação, sem chaves-mestra, plano da conta ou controle
+infantil. A projeção de conta adulta pode somar concessões familiares por espaço aos direitos
+legados realmente lidos para D. Isso não habilita o seletor nem as rotas próprias da comunidade.
+
 ## Descrições publicadas e fatos do estudo (revisão Família, 12/12/2026)
 
 `course/published-catalog` define somente a descrição pública dos cursos: sem licença,

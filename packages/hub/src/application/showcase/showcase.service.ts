@@ -860,10 +860,10 @@ export class ShowcaseService {
     } catch {
       throw new AccessUnavailableError()
     }
-    if (access.allocationRequired) {
-      if (access.profileSpaceAccess?.publishRefs.has(MURAL_FULL_REF) !== true)
+    if (access.spaceScoped) {
+      if (access.profileSpaceAccess?.publishRefs.has(MURAL_FULL_REF) === true) return
+      if (actor.currentIdentity?.kind !== 'adult_account')
         throw new PostingNotAllowedError('O acesso deste perfil não permite publicar neste mural')
-      return
     }
     if (
       access.communities.has(MURAL_VISITOR_REF) &&

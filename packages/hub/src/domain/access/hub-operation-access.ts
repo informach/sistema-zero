@@ -45,6 +45,8 @@ export function beginHubOperationAccess(
       frame.currentRole !== source.currentRole ||
       frame.authorizationVersion !== source.authorizationVersion ||
       frame.currentUserVersion !== source.currentUserVersion ||
+      frame.profileAgeVersion !==
+        (source.kind === 'owned_learner_profile' ? source.profileAgeVersion : undefined) ||
       canonicalJson(frame.financialOrigin) !== canonicalJson(source.financialOrigin)
     ) {
       terminal = new HubActorIdentityUnavailableError()

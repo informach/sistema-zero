@@ -18,9 +18,9 @@ import { createHubAccessHttpGateway } from '../../src/infrastructure/gateways/hu
 import { FakeMembersGateway } from '../fakes/in-memory'
 import { hubGeneralIdentityFixture } from '../support/hub-general-identity-fixture'
 
-function fixture() {
+function fixture(kind: 'child' | 'adult' = 'child') {
   const f = hubGeneralIdentityFixture(),
-    original = f.child(),
+    original = f[kind](),
     operation = beginHubOperationAccess(original)
   const reply = (request: unknown) =>
     ResolvedHubAccessCheckSchema.parse({
@@ -38,17 +38,96 @@ function fixture() {
         hasMaster: false,
         hasMasterKids: false,
         communities: [],
-        clube: true,
+        clube: kind === 'child' ? true : null,
         fullPlan: true,
         familyTier: null,
         liveMural: 'unavailable',
-        personalBand: 'construtor',
+        personalBand: kind === 'child' ? 'construtor' : null,
       },
       checkedAt: new Date(f.started).toISOString(),
       validUntil: new Date(f.started + 250).toISOString(),
     })
   return { ...f, original, operation, reply }
 }
+
+function communitySpace(id: string, audience: 'kids' | 'adult', at: Date): Space {
+  return {
+    id,
+    version: 0,
+    slug: `sala-${id}`,
+    name: 'Sala',
+    description: null,
+    iconUrl: null,
+    audience,
+    accessConfig: {
+      visibility: 'community_gated',
+      courses: [],
+      roles: [],
+      communities: ['mesma-chave'],
+    },
+    requiresApproval: true,
+    teaserWhenLocked: true,
+    sortOrder: 0,
+    status: 'active',
+    wallKind: null,
+    institution: null,
+    createdAt: at,
+    updatedAt: at,
+  }
+}
+
+test('a comunidade adulta combina concessão do espaço e direito legado real, sem ampliar a licença familiar', async () => {
+  const f = fixture('adult'),
+    allowedId = randomUUID(),
+    otherId = randomUUID(),
+    members = new FakeMembersGateway(f.clock)
+  let legacy = false
+  const gateway = createHubAccessHttpGateway({
+    baseUrl: 'http://members',
+    internalToken: 'private-token',
+    clock: f.clock,
+    fetchImpl: async (_url, init) => {
+      const request = HubAccessCheckRequestSchema.parse(JSON.parse(String(init.body))),
+        frame = f.reply(request)
+      return Response.json({
+        ...frame,
+        access: {
+          ...frame.access,
+          communities: legacy ? ['mesma-chave'] : [],
+          profileSpaces: (request.communityTargets ?? []).map((target) => ({
+            spaceId: target.spaceId,
+            readRefs: target.spaceId === allowedId ? target.readRefs : [],
+            publishRefs: [],
+          })),
+        },
+      })
+    },
+  })
+  const actor: Actor = {
+      learningActor: f.original.actor,
+      currentIdentity: f.operation.context,
+      currentAccess: f.operation.access,
+      userId: f.same,
+      accountId: f.same,
+      displayName: 'Titular',
+      profilePublic: false,
+      role: 'customer',
+      status: 'active',
+      privileged: false,
+      institutions: [],
+      kidsContext: false,
+    },
+    service = new AccessResolutionService(members, undefined, undefined, gateway),
+    a = communitySpace(allowedId, 'adult', f.clock()),
+    b = communitySpace(otherId, 'adult', f.clock())
+  expect(await service.canAccessSpace(actor, a)).toBe(true)
+  expect(await service.canInteractSpace(actor, a)).toBe(false)
+  expect(await service.canAccessSpace(actor, b)).toBe(false)
+  legacy = true
+  expect(await service.canAccessSpace(actor, b)).toBe(true)
+  expect(await service.canInteractSpace(actor, b)).toBe(true)
+  expect(members.calls).toBe(0)
+})
 
 test('o Hub não transfere a concessão entre espaços ou da leitura para publicação e não consulta o plano do responsável', async () => {
   const f = hubGeneralIdentityFixture(randomUUID(), { allocated: true }),
@@ -118,29 +197,7 @@ test('o Hub não transfere a concessão entre espaços ou da leitura para public
   }
   // Junção: o cache de acesso saiu do serviço na staging remota (425699a8e).
   const service = new AccessResolutionService(members, undefined, undefined, gateway)
-  const space = (id: string): Space => ({
-    id,
-    version: 0,
-    slug: `sala-${id}`,
-    name: 'Sala',
-    description: null,
-    iconUrl: null,
-    audience: 'kids',
-    accessConfig: {
-      visibility: 'community_gated',
-      courses: [],
-      roles: [],
-      communities: ['mesma-chave'],
-    },
-    requiresApproval: true,
-    teaserWhenLocked: true,
-    sortOrder: 0,
-    status: 'active',
-    wallKind: null,
-    institution: null,
-    createdAt: f.clock(),
-    updatedAt: f.clock(),
-  })
+  const space = (id: string): Space => communitySpace(id, 'kids', f.clock())
   const a = space(allowedId),
     b = space(otherId)
   expect(await service.canAccessSpace(actor, a)).toBe(true)

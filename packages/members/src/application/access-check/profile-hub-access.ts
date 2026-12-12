@@ -1,8 +1,10 @@
 import type { HubAccessCheckRequest, HubAccessFacts } from '@sistemazero/core/hub-access'
 import { licenseCoverage } from '../../domain/access-rights/access-decision'
+import { isCourseAccessible } from '../../domain/course/course'
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
 import { profileCourseCoverage } from '../learning/profile-course-coverage'
 import type { HubAccessReadSession } from './hub-access-read.port'
+import { projectHubCommunities } from './hub-community-projection'
 
 /** Exact profile allocations; a community grant is projected only onto its own persisted space. */
 export async function readProfileHubAccess(
@@ -23,42 +25,23 @@ export async function readProfileHubAccess(
   const granted: string[] = []
   for (const course of courses) {
     if (!request.courseRefs.includes(course.slug)) throw new LearningIdentityUnavailableError()
+    if (!isCourseAccessible(course.status)) continue
     const covered = profileCourseCoverage(profileId, course, evidence, new Date(current()), 'read')
     if (!covered) continue
     granted.push(course.slug)
     if (covered.coverage.validUntil !== null)
       validUntil = Math.min(validUntil, covered.coverage.validUntil)
   }
-  const profileSpaces = (request.communityTargets ?? []).map((target) => {
-    const resource = { kind: 'community' as const, spaceId: target.spaceId, institutionId: null }
-    const read = licenseCoverage(
-      { profileId, resource, action: 'read' },
-      evidence,
-      new Date(current()),
-    )
-    const publish = licenseCoverage(
-      { profileId, resource, action: 'publish' },
-      evidence,
-      new Date(current()),
-    )
-    if (read.state === 'unavailable' || publish.state === 'unavailable')
-      throw new LearningIdentityUnavailableError()
-    for (const covered of [read, publish])
-      if (covered.state === 'covered' && covered.validUntil !== null)
-        validUntil = Math.min(validUntil, covered.validUntil)
-    return {
-      spaceId: target.spaceId,
-      readRefs: read.state === 'covered' ? target.readRefs : [],
-      publishRefs:
-        read.state === 'covered' && publish.state === 'covered' ? target.publishRefs : [],
-    }
-  })
+  const communities = projectHubCommunities(request, current, (resource, action) =>
+    licenseCoverage({ profileId, resource, action }, evidence, new Date(current())),
+  )
+  validUntil = Math.min(validUntil, communities.validUntil)
   if (current() >= validUntil) throw new LearningIdentityUnavailableError()
   return {
     access: {
       granted: [...new Set(granted)].sort(),
       communities: [],
-      profileSpaces,
+      profileSpaces: communities.profileSpaces,
       hasMaster: false,
       hasMasterKids: false,
       fullPlan: false,
