@@ -20,6 +20,7 @@ import {
 import {
   admissionRequests,
   hostRoomLeases,
+  roomBlocks,
   roomParticipants,
   rooms,
 } from '../../infrastructure/persistence/drizzle/schema'
@@ -115,6 +116,20 @@ async function admittedIn(
         eq(admissionRequests.status, 'approved'),
       ),
     )
+    .limit(1)
+  return Boolean(row)
+}
+
+/** Expulso desta sala por quem hospeda (5.3c). */
+async function blockedIn(
+  db: Pick<MultiplayerDatabase, 'select'>,
+  roomId: string,
+  profileId: string,
+): Promise<boolean> {
+  const [row] = await db
+    .select({ profileId: roomBlocks.profileId })
+    .from(roomBlocks)
+    .where(and(eq(roomBlocks.roomId, roomId), eq(roomBlocks.profileId, profileId)))
     .limit(1)
   return Boolean(row)
 }
@@ -350,6 +365,8 @@ export class RoomService {
           return refuse('STALE_GENERATION')
         // O direito de hospedar acabou no prazo guardado: ninguém novo entra até a sala fechar.
         if (rightsLapsed(room.accessEnd, now)) return refuse('HOSTING_UNAVAILABLE')
+        // Expulso desta sala (5.3c): não volta, nem com convite novo.
+        if (await blockedIn(context.db, room.id, profileId)) return refuse('SPACE_FORBIDDEN')
         const decision = await this.deps.policy.authorizeSeat({
           actor,
           room: { roomId: room.id, origin: roomOriginOf(room), hostProfileId: room.hostProfileId },
@@ -427,6 +444,8 @@ export class RoomService {
     // reserva ou volta vencida já não é lugar, mesmo que a linha ainda não diga `left`.
     if (!seat || !seatStillHeld(seat, now)) return refuse('SPACE_FORBIDDEN')
     const origin = roomOriginOf(room)
+    if (await blockedIn(this.deps.db, roomId, actor.subjectId.toLowerCase()))
+      return refuse('SPACE_FORBIDDEN')
     const decision = await this.deps.policy.authorizeSeat({
       actor,
       room: { roomId, origin, hostProfileId: room.hostProfileId },

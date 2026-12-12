@@ -325,11 +325,19 @@ describe('HTTP das salas', () => {
       ['/v1/rooms/:roomId/close', 'POST'],
       ['/v1/rooms/:roomId/connect', 'POST'],
       ['/v1/rooms/:roomId/artifact', 'GET'],
+      ['/v1/rooms/:roomId/invitations', 'POST'],
+      ['/v1/rooms/:roomId/admissions', 'GET'],
+      ['/v1/rooms/:roomId/admissions/:requestId/:verdict', 'POST'],
+      ['/v1/rooms/:roomId/participants/:profileId/kick', 'POST'],
+      ['/v1/invitations/resolve', 'POST'],
+      ['/v1/invitations/request', 'POST'],
+      ['/v1/admissions/:requestId', 'GET'],
       ['/internal/v1/socket-route', 'POST'],
       ['/internal/v1/node', 'GET'],
       ['/internal/v1/drain', 'POST'],
       ['/internal/v1/rooms/:roomId/recover', 'POST'],
       ['/internal/v1/rooms/:roomId/shutdown', 'POST'],
+      ['/internal/v1/rooms/:roomId/remove', 'POST'],
     ]
     expect([...ROOMS_HTTP_ROUTES].sort()).toEqual(expected.sort())
   })
@@ -590,5 +598,68 @@ describe('HTTP dos convites (5.3a)', () => {
     expect(calls).toEqual([])
     const off = api({})
     expect((await send(off, 'POST', '/v1/invitations/resolve', { code: 'abc' })).status).toBe(503)
+  })
+})
+
+describe('HTTP da expulsão (5.3c)', () => {
+  const ROOM = '2b7748bc-d3e3-4aff-bd94-3f514b53c44f'
+  const PERSON = 'fc8a1b29-ac14-4dc9-a7b3-03d497b8bf4f'
+
+  test('quem hospeda expulsa e a sala aberta é avisada; outro método não chama nada', async () => {
+    const calls: unknown[] = []
+    const handle = api(
+      {},
+      {
+        invitations: {
+          kick: async (actor: { subjectId: string }, roomId: string, profileId: string) => {
+            calls.push(['kick', actor.subjectId, roomId, profileId])
+            return { kicked: true }
+          },
+        } as unknown as NonNullable<HttpApiDeps['invitations']>,
+        onParticipantRemoved: async (roomId, profileId, owner) => {
+          calls.push(['removed', roomId, profileId, owner])
+        },
+      },
+    )
+    const path = `http://mp/v1/rooms/${ROOM}/participants/${PERSON}/kick`
+    expect(
+      (await handle(new Request(path, { method: 'POST', headers: gateway(), body: '{}' }))).status,
+    ).toBe(200)
+    expect((await handle(new Request(path, { method: 'GET', headers: gateway() }))).status).toBe(
+      405,
+    )
+    expect(calls).toEqual([
+      ['kick', USER, ROOM, PERSON],
+      ['removed', ROOM, PERSON, 'self'],
+    ])
+  })
+
+  test('o aviso interno de outro nó tira a pessoa só com id válido', async () => {
+    const removed: unknown[] = []
+    const handle = api(
+      {},
+      {
+        internal: {
+          recover: async () => ({}),
+          shutdown: async () => {},
+          remove: async (roomId, profileId) => {
+            removed.push([roomId, profileId])
+          },
+          drain: async () => ({}),
+          status: async () => ({}),
+        },
+      },
+    )
+    const send = (body: unknown) =>
+      handle(
+        new Request(`http://mp/internal/v1/rooms/${ROOM}/remove`, {
+          method: 'POST',
+          headers: gateway(),
+          body: JSON.stringify(body),
+        }),
+      )
+    expect((await send({ profileId: PERSON })).status).toBe(200)
+    expect((await send({ profileId: 'não-é-id' })).status).toBe(422)
+    expect(removed).toEqual([[ROOM, PERSON]])
   })
 })

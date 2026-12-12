@@ -36,6 +36,7 @@ function policyWith(participation: { decision: HostingDecision }): HostingPolicy
     authorizeRoom: (input) => team.authorizeRoom(input),
     authorizeContinuation: () => team.authorizeContinuation(),
     authorizeParticipation: async () => participation.decision,
+    authorizeParticipationContinuation: () => team.authorizeParticipationContinuation(),
     authorizeSeat: async (input) =>
       input.admitted && input.actor.subjectId !== input.room.hostProfileId
         ? participation.decision
@@ -271,3 +272,52 @@ dbTest('no máximo oito pedidos esperando por sala', async () => {
     'RATE_LIMITED',
   )
 })
+
+dbTest(
+  'expulsar: só quem hospeda tira, a pessoa sai, fica bloqueada nesta sala e o convite gira',
+  async () => {
+    const { rig, rooms, invitations, host, room } = await setup()
+    const { invitation } = await invitations.issue(host, room.roomId)
+    const child = childOf(host)
+    const asked = await invitations.request(child, invitation.code)
+    await invitations.decide(host, room.roomId, asked.request.id, 'approve')
+    await rooms.reserveSeat(child, { roomId: room.roomId, generation: room.generation })
+    expect(await seatsOf(rig, child.subjectId)).toBe(1)
+    // Quem não hospeda não expulsa (e não descobre a sala); quem hospeda não se expulsa.
+    expect(await refusalCode(invitations.kick(child, room.roomId, host.subjectId))).toBe(
+      'INVITE_INVALID',
+    )
+    expect(await refusalCode(invitations.kick(host, room.roomId, host.subjectId))).toBe(
+      'RULES_INVALID',
+    )
+    expect(await invitations.kick(host, room.roomId, child.subjectId)).toEqual({ kicked: true })
+    // Repetir não muda nada.
+    expect(await invitations.kick(host, room.roomId, child.subjectId)).toEqual({ kicked: true })
+    const [seat] = await rig.db.sql<{ status: string }[]>`
+    select status from multiplayer.room_participants where room_id=${room.roomId} and profile_id=${child.subjectId}`
+    expect(seat?.status).toBe('left')
+    expect((await invitations.status(child, asked.request.id)).request.status).toBe('revoked')
+    expect(await invitations.blocked(room.roomId, child.subjectId)).toBe(true)
+    // A vigia do lugar a tira mesmo que o aviso à sala se perca.
+    expect(await invitations.seatStanding(room.roomId, child.subjectId)).toEqual({
+      state: 'removed',
+    })
+    // Quem hospeda e quem entrou sem pedido ficam isentos da pergunta ao Members.
+    expect(await invitations.seatStanding(room.roomId, host.subjectId)).toEqual({ state: 'exempt' })
+    // Não reserva de novo, o código antigo não vale e nem com o convite novo ela pede.
+    expect(
+      await refusalCode(
+        rooms.reserveSeat(child, { roomId: room.roomId, generation: room.generation }),
+      ),
+    ).toBe('SPACE_FORBIDDEN')
+    expect(await refusalCode(invitations.resolve(invitation.code))).toBe('INVITE_INVALID')
+    const fresh = await invitations.issue(host, room.roomId)
+    expect(await refusalCode(invitations.request(child, fresh.invitation.code))).toBe(
+      'INVITE_INVALID',
+    )
+    // Outra pessoa da família segue podendo pedir com o convite novo.
+    expect((await invitations.request(childOf(host), fresh.invitation.code)).request.status).toBe(
+      'pending',
+    )
+  },
+)

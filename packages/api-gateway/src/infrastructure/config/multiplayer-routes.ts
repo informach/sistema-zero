@@ -186,6 +186,13 @@ export function multiplayerGatewayFromEnv(
         rateLimit: { max: 10, windowMs: 60_000, by: 'principal' },
       },
       {
+        // Expulsar (5.3c): só quem hospeda tira e bloqueia uma pessoa nesta sala.
+        ...room,
+        id: 'multiplayer-participant-kick',
+        pathPattern: '/multiplayer/v1/rooms/:roomId/participants/:profileId/kick',
+        rateLimit: { max: 20, windowMs: 60_000, by: 'principal' },
+      },
+      {
         ...room,
         id: 'multiplayer-admission-status',
         methods: ['GET'],

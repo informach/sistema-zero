@@ -1,4 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto'
+import { TEAM_ROLES } from '@sistemazero/core/identity'
 import {
   ADMISSION_REQUEST_TTL_MS,
   type AdmissionRequestView,
@@ -18,15 +19,18 @@ import type { HostingPolicy } from '../../domain/ports/hosting-policy.port'
 import { RoomRefusal } from '../../domain/room-refusal'
 import {
   admissionRequests,
+  roomBlocks,
   roomInvitations,
   rooms,
 } from '../../infrastructure/persistence/drizzle/schema'
+import { SeatRepository } from '../../infrastructure/persistence/drizzle/seat.repository'
 import {
   type MultiplayerDatabase,
   type RoomTransaction,
   withRoomTransaction,
 } from '../../infrastructure/persistence/drizzle/transaction'
 
+const TEAM = new Set<string>(TEAM_ROLES)
 const sha256 = (value: string) => createHash('sha256').update(value).digest('hex')
 const uuid = z.uuid()
 const refuse = (code: ConstructorParameters<typeof RoomRefusal>[0]): never => {
@@ -125,6 +129,12 @@ export class InvitationService {
           ),
         )
       if (!invitation) return refuse('INVITE_INVALID')
+      // Quem foi expulso desta sala não pede de novo (a resposta é a do convite inválido).
+      const [blocked] = await context.db
+        .select({ profileId: roomBlocks.profileId })
+        .from(roomBlocks)
+        .where(and(eq(roomBlocks.roomId, room.id), eq(roomBlocks.profileId, profileId)))
+      if (blocked) return refuse('INVITE_INVALID')
       await this.expirePending(context, room.id, at)
       const [existing] = await context.db
         .select()
@@ -153,6 +163,9 @@ export class InvitationService {
           invitationId: invitation.id,
           status: 'pending',
           displayLabel: labelOf(actor),
+          participantAccountId: actor.accountId.toLowerCase(),
+          participantAudience: actor.edge?.['x-auth-kids-context'] !== undefined ? 'kids' : 'adult',
+          participantTeam: TEAM.has(actor.role),
           createdAt: at,
           expiresAt: new Date(at.getTime() + ADMISSION_REQUEST_TTL_MS),
         })
@@ -291,6 +304,114 @@ export class InvitationService {
         .returning()
       return this.view(updated as typeof admissionRequests.$inferSelect, room)
     })
+  }
+
+  /**
+   * Expulsar (5.3c): só quem hospeda tira alguém da sala aberta. A pessoa sai do lugar, o pedido
+   * dela deixa de valer, ela fica bloqueada nesta sala (não pede nem reserva de novo) e o convite
+   * atual gira (um código que circulou não traz ninguém de volta). Quem chama o serviço avisa o
+   * processo dono da sala, que desconecta a pessoa. Quem hospeda não se expulsa.
+   */
+  async kick(
+    actor: MultiplayerActor,
+    rawRoomId: string,
+    rawProfileId: string,
+  ): Promise<{ kicked: true }> {
+    const roomId = this.roomIdOf(rawRoomId)
+    const target = uuid.safeParse(rawProfileId)
+    if (!target.success) return refuse('RULES_INVALID')
+    const profileId = target.data.toLowerCase()
+    return this.inRoom(roomId, async (context, room) => {
+      const now = this.deps.clock()
+      this.assertHost(actor, room)
+      if (!this.open(room, now)) return refuse('STALE_GENERATION')
+      if (profileId === room.hostProfileId) return refuse('RULES_INVALID')
+      await context.db
+        .insert(roomBlocks)
+        .values({
+          roomId: room.id,
+          profileId,
+          blockedByProfileId: room.hostProfileId,
+          createdAt: now,
+        })
+        .onConflictDoNothing()
+      await context.db
+        .update(admissionRequests)
+        .set({ status: 'revoked', decidedAt: now })
+        .where(
+          and(
+            eq(admissionRequests.roomId, room.id),
+            eq(admissionRequests.profileId, profileId),
+            inArray(admissionRequests.status, ['pending', 'approved']),
+          ),
+        )
+      await new SeatRepository(context).leave({ roomId: room.id, profileId, now })
+      await context.db
+        .update(roomInvitations)
+        .set({ revokedAt: now })
+        .where(and(eq(roomInvitations.roomId, room.id), isNull(roomInvitations.revokedAt)))
+      return { kicked: true as const }
+    })
+  }
+
+  /**
+   * A situação de quem ocupa um lugar (reconferência por lugar, 5.3c):
+   * - `removed`: foi expulsa desta sala (o aviso à sala pode ter se perdido; a vigia a tira);
+   * - `participant`: entrou por pedido aprovado e não é da equipe (pergunta ao Members pela conta e
+   *   pelo público gravados no pedido);
+   * - `exempt`: anfitrião, equipe ou quem entrou sem pedido (só confere de novo o bloqueio).
+   */
+  async seatStanding(
+    roomId: string,
+    profileId: string,
+  ): Promise<
+    | { state: 'removed' }
+    | { state: 'exempt' }
+    | {
+        state: 'participant'
+        participant: { accountId: string; profileId: string; audience: 'kids' | 'adult' }
+      }
+  > {
+    const room = roomId.toLowerCase()
+    const person = profileId.toLowerCase()
+    if (await this.blocked(room, person)) return { state: 'removed' }
+    const [row] = await this.deps.db
+      .select({
+        accountId: admissionRequests.participantAccountId,
+        audience: admissionRequests.participantAudience,
+        team: admissionRequests.participantTeam,
+      })
+      .from(admissionRequests)
+      .where(
+        and(
+          eq(admissionRequests.roomId, room),
+          eq(admissionRequests.profileId, person),
+          eq(admissionRequests.status, 'approved'),
+        ),
+      )
+      .limit(1)
+    if (!row || row.team) return { state: 'exempt' }
+    // Pedido aprovado sem a identidade gravada: não dá para perguntar por ele; sai (nunca fica).
+    if (!row.accountId || !row.audience) return { state: 'removed' }
+    return {
+      state: 'participant',
+      participant: { accountId: row.accountId, profileId: person, audience: row.audience },
+    }
+  }
+
+  /** Esta pessoa foi expulsa desta sala? (o lugar recusa sem perguntar mais nada). */
+  async blocked(roomId: string, profileId: string): Promise<boolean> {
+    const [row] = await this.deps.db
+      .select({ profileId: roomBlocks.profileId })
+      .from(roomBlocks)
+      .where(
+        and(
+          eq(roomBlocks.roomId, roomId.toLowerCase()),
+          eq(roomBlocks.profileId, profileId.toLowerCase()),
+        ),
+      )
+      .limit(1)
+    return Boolean(row)
   }
 
   /** Há pedido aprovado desta pessoa nesta sala? (o lugar confere, junto com a decisão atual). */
