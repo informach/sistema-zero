@@ -50,3 +50,10 @@ responsáveis por validar o comportamento da aplicação e as concordâncias rea
 Verificação local leve: migration-safety e migration-archive passaram4 testes,
 11 asserts; formatter e diff sem erros. As novas provas SQL e os tipos ainda
 precisam passar na nuvem. A mudança não foi aplicada em staging.
+
+Atualização: c1f176f5f7 / QA48912070869 passou os13 jobs. Auth executou502 testes
+SQL em14 arquivos, incluindo as quatro novas provas operacionais; Members também
+passou as integrações e o perfil de consultas. O CI completo anterior encontrou
+um teste de dashboard ainda avançando o relógio do leitor, embora a autoridade
+agora conserve o relógio de origem. A fixture foi ajustada para avançar o relógio
+da autorização; o mesmo SQL e a mesma recusa de resposta tardia serão repetidos.

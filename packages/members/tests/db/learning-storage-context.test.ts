@@ -5960,14 +5960,20 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     }
   }, 60_000)
 
-  function guardianSelection(c: ReturnType<typeof child>): GuardianActionAuthorization {
-    return guardianProof({
-      actor: { userId: randomUUID(), sessionId: randomUUID() },
-      profileId: c.profileId,
-      permission: 'read_progress',
-      validUntil: new Date(base + 1000).toISOString(),
-      authorizationVersion: 3,
-    })
+  function guardianSelection(
+    c: ReturnType<typeof child>,
+    fixtureClock = clock,
+  ): GuardianActionAuthorization {
+    return guardianProof(
+      {
+        actor: { userId: randomUUID(), sessionId: randomUUID() },
+        profileId: c.profileId,
+        permission: 'read_progress',
+        validUntil: new Date(base + 1000).toISOString(),
+        authorizationVersion: 3,
+      },
+      fixtureClock,
+    )
   }
 
   /** Explicit synthetic Auth decision, with a real original clock; never a serialized permission. */
@@ -6379,7 +6385,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       await release.promise
     })
     await locked.promise
-    const pending = rejectedOrNull(() => reader.read(guardianSelection(c)))
+    const pending = rejectedOrNull(() => reader.read(guardianSelection(c, () => new Date(time))))
     try {
       await waitForDatabaseWait('relation')
       time = base + 1001

@@ -98,6 +98,12 @@ SQL parental (relatórios/guarda), as demos nativas e o perfil de consultas. Tip
 e demais jobs dessa rodada ainda precisam ser conferidos. Falha HTTP do Admin
 tratada separadamente em familia-http-servidor-qa-2026-12-11.md.
 
+cc1f327d6d/QA48909741950 e c1f176f5f7/QA48912070869 passaram13 jobs cada.
+O CI completo cc1 (48909771262) encontrou a migração de índice corrigida emc1
+e uma fixture SQL de dashboard que injetava o relógio apenas no leitor. A prova
+agora conserva o relógio dinâmico na autorização nominal desde a origem; não há
+novo prazo no leitor. O filtro de QA SQL inclui explicitamente esse dashboard.
+
 efc760cc89/QA48903988517: os12 outros jobs passaram; Members falhou apenas nos
 dois novos SQL da inbox. Causa exata: o Drizzle emite SET TRANSACTION vazio quando
 recebe config{}. O ramo de escrita agora omite o argumento (undefined), mantendo

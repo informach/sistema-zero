@@ -191,7 +191,7 @@ jobs:
           ACCESS_RIGHTS_TEST_REQUIRED: '1'
         run: >-
           bun --no-env-file test tests/db/learning-storage-context.test.ts
-          --test-name-pattern 'parental|relatório parental|leitor parental'
+          --test-name-pattern 'parental|relatório parental|leitor parental|dashboard por guarda'
       - name: Medir consultas financeiras com volume representativo
         working-directory: packages/members
         env:
