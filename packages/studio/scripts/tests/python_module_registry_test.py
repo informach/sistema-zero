@@ -80,6 +80,24 @@ class Project:
 
 
 class ModuleRegistryTests(unittest.TestCase):
+    def test_missing_member_during_import_is_pending_not_absent(self):
+        with Project({'src/main.py': 'import helper', 'src/helper.py':
+                      'import qa_hook\nqa_hook.checkpoint()\ndef desenhar(a, b): return a + b\n'}) as p:
+            hook = types.ModuleType('qa_hook')
+            sys.modules['qa_hook'] = hook
+            seen = []
+
+            def checkpoint():
+                seen.append(True)
+                with self.assertRaisesRegex(RuntimeError, 'inicializa'):
+                    p.registry.resolve(p.address(['desenhar'], [p.witness('helper', 'src/helper.py')]))
+
+            hook.checkpoint = checkpoint
+            p.execute()
+            self.assertEqual(len(seen), 1)
+            result = p.function(['desenhar'], [p.witness('helper', 'src/helper.py')])
+            self.assertEqual([case['value'] for case in result['cases']], [5, 0])
+
     def test_observation_never_imports_a_second_copy(self):
         with Project({'src/main.py': 'import helper as h', 'src/helper.py': 'score = 7'}) as p:
             p.execute()

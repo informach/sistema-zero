@@ -13,6 +13,15 @@ on:
 permissions:
   contents: read
 jobs:
+  module-initialization:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.2'
+      - run: python3 -I -B packages/studio/scripts/tests/python_module_registry_test.py
   type-diagnostics:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
