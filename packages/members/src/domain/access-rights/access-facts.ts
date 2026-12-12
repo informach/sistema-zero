@@ -44,7 +44,7 @@ export const GrantAllocationSchema = z
   .readonly()
 export type GrantAllocation = z.infer<typeof GrantAllocationSchema>
 
-/** Fato financeiro corrente; null preserva a natureza de uma fonte independente. */
+/** Fato financeiro da alocação ou da origem da continuidade; null preserva fontes independentes. */
 export const FamilyDependencyLicenseSchema = z.discriminatedUnion('state', [
   z.strictObject({ state: z.literal('unavailable') }),
   KnownFamilyDependencyFactSchema.extend({ window: AuthorityWindowSchema }),

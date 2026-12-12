@@ -51,6 +51,7 @@ import {
   entitlements,
   profileAllocations,
 } from './schema'
+import { workGrantRevocationSql } from './work-continuity-context'
 
 export const MANUAL_ACCESS_POLICY = 'manual-access-v1'
 
@@ -523,15 +524,17 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
           join ${accessGrantSources} s on s.kind = a.source_kind and s.id = a.source_id
           join ${accessGrants} g on g.source_kind = s.kind and g.source_id = s.id
             and ${accessResourceCoverageSql(sql`g.resource`, sql`ws.licensed_resource`)}
+          left join ${accessSourceEndings} e on e.source_kind=g.source_kind and e.source_id=g.source_id
           where ${familyDependentSourcePredicate({
             kind: sql`s.kind`,
             id: sql`s.id`,
-            version: sql`s.version`,
-            beneficiaryKind: sql`s.beneficiary_kind`,
+            version: sql`g.source_version`,
+            beneficiaryKind: sql`g.beneficiary_kind`,
           })}
-            and least(g.ends_at, g.revoked_at, a.ends_at, a.family_dependent_until) <= ${now.toISOString()}::timestamptz
+            and least(g.ends_at, ${workGrantRevocationSql()}, a.ends_at, a.family_dependent_until) <= ${now.toISOString()}::timestamptz
             and not exists (select 1 from ${accessWorkContinuity} c
-              where c.work_start_id = ws.id and c.grant_id = g.id and c.allocation_id = a.id)
+              where c.work_start_id = ws.id and c.grant_id = g.id and c.allocation_id = a.id
+                and c.covered_until=least(g.ends_at,${workGrantRevocationSql()},a.ends_at,a.family_dependent_until))
           order by ws.profile_id
           limit ${Math.min(limit, FAMILY_DEPENDENCY_FACTS_MAX)}
         `)
@@ -585,8 +588,8 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
     const financial = familyDependentSourcePredicate({
       kind: sql`s.kind`,
       id: sql`s.id`,
-      version: sql`s.version`,
-      beneficiaryKind: sql`s.beneficiary_kind`,
+      version: sql`g.source_version`,
+      beneficiaryKind: sql`g.beneficiary_kind`,
     })
     const facts =
       dependency?.knownFacts().map((fact) => ({
@@ -606,7 +609,7 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
           ws.allowed_actions, g.source_kind, g.source_id, s.state as s_state,
           g.id as g_id, g.resource as g_resource, g.source_version, g.beneficiary_kind, g.beneficiary_id, g.actions as g_actions,
           g.starts_at as g_starts, g.ends_at as g_ends, g.policy_version, g.status as g_status,
-          coalesce(g.revoked_at, case when g.status = 'revoked' then coalesce(e.ended_at, s.updated_at) end) as g_revoked,
+          ${workGrantRevocationSql()} as g_revoked,
           a.id as a_id, a.version as a_version, a.state as a_state, a.beneficiary_kind as a_kind,
           a.beneficiary_id as a_owner, a.starts_at as a_starts,
           case when ${financial} then
@@ -674,6 +677,7 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
           select 1 from ${accessWorkContinuity} c
           where c.work_start_id = x.ws_id and c.grant_id = x.g_id
             and c.allocation_id is not distinct from x.a_id
+            and c.covered_until=x.seg_end and c.covered_from=x.seg_start
         ))
         and (${at ? sql`true` : sql`false`} is false or not exists (
           select 1 from seg y

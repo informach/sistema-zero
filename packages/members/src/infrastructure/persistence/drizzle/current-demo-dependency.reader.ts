@@ -11,6 +11,7 @@ import type { Database } from './db'
 import { familyDependentSourcePredicate } from './family-dependency-state'
 import {
   accessGrantSources,
+  accessGrants,
   accessWorkStarts,
   activityGuardianDemos,
   profileAllocations,
@@ -59,8 +60,9 @@ export class DrizzleCurrentDemoDependencyReader implements CurrentDemoDependency
         where exists (
           select 1 from ${profileAllocations} a
           join ${accessGrantSources} s on s.kind=a.source_kind and s.id=a.source_id
+          join ${accessGrants} g on g.source_kind=s.kind and g.source_id=s.id
           where a.profile_id=subjects.profile_id and a.state='active'
-            and ${familyDependentSourcePredicate({ kind: sql`s.kind`, id: sql`s.id`, version: sql`s.version`, beneficiaryKind: sql`s.beneficiary_kind` })}
+            and ${familyDependentSourcePredicate({ kind: sql`s.kind`, id: sql`s.id`, version: sql`g.source_version`, beneficiaryKind: sql`g.beneficiary_kind` })}
         )
         order by subjects.profile_id limit 1002
       `)

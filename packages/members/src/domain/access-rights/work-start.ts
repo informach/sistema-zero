@@ -1,8 +1,4 @@
-import {
-  type AccessAction,
-  type ResourceRef,
-  ResourceRefSchema,
-} from '@sistemazero/core/access-rights'
+import { type ResourceRef, ResourceRefSchema } from '@sistemazero/core/access-rights'
 import type { AuthorityWindowClock } from '@sistemazero/core/contracts'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { z } from 'zod'
@@ -12,21 +8,8 @@ import { licenseCoverage } from './access-decision'
 import { type GrantEvidence, GrantEvidenceSchema } from './access-facts'
 import { FamilyDependencySnapshot } from './family-dependency-snapshot'
 import { stableAccessId } from './stable-id'
+import { CONTINUABLE_WORK_KINDS, CONTINUITY_ACTIONS } from './work-continuity'
 
-const CONTINUABLE = [
-  'created_work',
-  'activity_attempt',
-  'activity_demo',
-  'journey_execution',
-  'assignment_variation_response',
-] as const
-export const CONTINUITY_ACTIONS: readonly AccessAction[] = [
-  'continue',
-  'edit',
-  'execute',
-  'read',
-  'export',
-]
 /** Comando do dono do conteúdo logo depois de uma decisão positiva de início. */
 export const RecordWorkStartSchema = z.strictObject({
   profileId: IdentityUuidSchema,
@@ -35,9 +18,12 @@ export const RecordWorkStartSchema = z.strictObject({
     .strictObject({ kind: z.literal('adult_account'), accountId: IdentityUuidSchema })
     .optional(),
   admission: z.literal('existing_work').optional(),
-  work: ResourceRefSchema.refine((ref) => (CONTINUABLE as readonly string[]).includes(ref.kind), {
-    message: 'Recurso não é trabalho próprio iniciado.',
-  }),
+  work: ResourceRefSchema.refine(
+    (ref) => CONTINUABLE_WORK_KINDS.some((kind) => kind === ref.kind),
+    {
+      message: 'Recurso não é trabalho próprio iniciado.',
+    },
+  ),
   licensedResource: ResourceRefSchema,
 })
 export type RecordWorkStart = z.infer<typeof RecordWorkStartSchema>

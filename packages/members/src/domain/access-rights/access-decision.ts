@@ -14,6 +14,7 @@ import {
   type GrantEvidence,
   GrantEvidenceSchema,
 } from './access-facts'
+import { isContinuityAction } from './work-continuity'
 
 export type { AccessSelection } from './access-facts'
 
@@ -160,6 +161,7 @@ export function licenseCoverage(
     if (ids.has(evidence.grant.id)) return { state: 'unavailable' }
     const grant = evidence.grant
     ids.add(grant.id)
+    if (grant.source.kind === 'work_continuity' && !isContinuityAction(selection.action)) continue
     if (!grantResourceCovers(grant.resource, resource) || !grant.actions.includes(selection.action))
       continue
     if (!allocatedToProfile(grant, evidence.allocation, selection.profileId, now)) continue
@@ -189,18 +191,25 @@ export function licenseCoverage(
     }
     const dependency = evidence.familyDependency
     if (dependency !== null) {
+      // Native continuity verifies the original financial segment in its source adapter.
+      // Its fact lease bounds this operation; the old child cutoff is not a new allocation.
+      const continuity = grant.source.kind === 'work_continuity'
       if (
         dependency.state === 'unavailable' ||
         dependency.profileId !== selection.profileId ||
-        grant.beneficiary.kind !== 'family' ||
-        dependency.familyId !== grant.beneficiary.familyId ||
+        (continuity
+          ? grant.beneficiary.kind !== 'profile' ||
+            grant.beneficiary.profileId !== selection.profileId ||
+            evidence.allocation !== null
+          : grant.beneficiary.kind !== 'family' ||
+            dependency.familyId !== grant.beneficiary.familyId) ||
         now < Date.parse(dependency.window.checkedAt) ||
         now >= Date.parse(dependency.window.validUntil)
       ) {
         unavailable = true
         continue
       }
-      if (now >= Date.parse(dependency.dependentUntil)) {
+      if (!continuity && now >= Date.parse(dependency.dependentUntil)) {
         expired = true
         continue
       }
@@ -218,7 +227,8 @@ export function licenseCoverage(
       earlier(evidence.grant.endsAt)
       earlier(evidence.allocation?.endsAt)
       if (evidence.familyDependency?.state === 'known') {
-        earlier(evidence.familyDependency.dependentUntil)
+        if (evidence.grant.source.kind !== 'work_continuity')
+          earlier(evidence.familyDependency.dependentUntil)
         earlier(evidence.familyDependency.window.validUntil)
       }
     }

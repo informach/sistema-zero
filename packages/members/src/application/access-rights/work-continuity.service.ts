@@ -4,11 +4,11 @@ import type { Logger } from '@sistemazero/core/logging'
 import { stableAccessId } from '../../domain/access-rights/stable-id'
 import {
   buildWorkContinuity,
+  isContinuityAction,
   WORK_CONTINUITY_POLICY,
 } from '../../domain/access-rights/work-continuity'
 import {
   assertWorkStartResource,
-  CONTINUITY_ACTIONS,
   OriginalWorkStart,
   type RecordWorkStart,
   RecordWorkStartSchema,
@@ -143,14 +143,17 @@ export function projectWorkContinuity(
     candidate.workStartId,
     grant.id,
     allocation?.id ?? 'profile',
+    String(from),
+    String(until),
   )
   // As ações provadas no início, limitadas ao que a concessão encerrada ainda permitia.
-  const allowed = candidate.allowedActions.filter(
-    (action) =>
-      CONTINUITY_ACTIONS.includes(action) &&
-      (grant.actions.includes(action) ||
-        (action === 'continue' && grant.actions.includes('start'))),
-  ) as ('continue' | 'edit' | 'execute' | 'read' | 'export')[]
+  const allowed = candidate.allowedActions
+    .filter(isContinuityAction)
+    .filter(
+      (action) =>
+        grant.actions.includes(action) ||
+        (action === 'continue' && grant.actions.includes('start')),
+    )
   let grants: ReturnType<typeof AccessGrantSchema.parse>[] = []
   if (
     allowed.length > 0 &&

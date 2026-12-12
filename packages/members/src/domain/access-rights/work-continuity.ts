@@ -11,16 +11,21 @@ import { z } from 'zod'
 import { InvalidStateTransitionError } from '../shared/errors'
 import { GrantAllocationSchema } from './access-facts'
 
-const continuityActions = ['continue', 'edit', 'execute', 'read', 'export'] as const
+export const CONTINUITY_ACTIONS = ['continue', 'edit', 'execute', 'read', 'export'] as const
+export const CONTINUABLE_WORK_KINDS = [
+  'created_work',
+  'activity_attempt',
+  'activity_demo',
+  'journey_execution',
+  'assignment_variation_response',
+] as const
+export function isContinuityAction(
+  action: AccessAction,
+): action is (typeof CONTINUITY_ACTIONS)[number] {
+  return CONTINUITY_ACTIONS.some((value) => value === action)
+}
 const continuable = ResourceRefSchema.refine(
-  (resource) =>
-    [
-      'created_work',
-      'activity_attempt',
-      'activity_demo',
-      'journey_execution',
-      'assignment_variation_response',
-    ].includes(resource.kind),
+  (resource) => CONTINUABLE_WORK_KINDS.some((kind) => kind === resource.kind),
   'Recurso não é trabalho próprio iniciado.',
 )
 
@@ -41,9 +46,9 @@ export const WorkCoverageReceiptSchema = z
     coveredFrom: InstantSchema,
     coveredUntil: InstantSchema,
     allowedActions: z
-      .array(z.enum(continuityActions))
+      .array(z.enum(CONTINUITY_ACTIONS))
       .min(1)
-      .max(continuityActions.length)
+      .max(CONTINUITY_ACTIONS.length)
       .refine((actions) => new Set(actions).size === actions.length)
       .readonly(),
   })

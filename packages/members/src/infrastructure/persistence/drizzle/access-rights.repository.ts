@@ -61,8 +61,8 @@ import {
   entitlements,
   profileAllocations,
 } from './schema'
-
 import { transientSqlFailure } from './transient-sql-failure'
+import { resolveWorkContinuityContext, workContinuityContextSql } from './work-continuity-context'
 
 function clock(now: Date) {
   if (!Number.isFinite(now.getTime())) throw new Error('Relógio de concessão inválido.')
@@ -204,7 +204,7 @@ export class DrizzleAccessRightsRepository implements AccessRightsRepository {
         entry.source.state === 'confirmed' &&
         entry.source.version === entry.grant.source.version &&
         entry.grant.status === 'active' &&
-        entry.allocation?.state === 'active' &&
+        (entry.allocation?.state === 'active' || entry.source.kind === 'work_continuity') &&
         Date.parse(entry.grant.startsAt) <= at.getTime() &&
         (entry.grant.endsAt === null || Date.parse(entry.grant.endsAt) > at.getTime()),
     )
@@ -475,6 +475,7 @@ async function readGrantEvidenceBatchRows(
       dependencyRequired: familyDependentSourcePredicate(),
       dependencyRevisionFloor: sql<number>`case when ${familyDependentSourcePredicate()}
         then ${familyDependencyRevisionFloorSql(targetProfile)} else 0 end`,
+      workContinuityContext: workContinuityContextSql(targetProfile),
       legacy: entitlements,
       continuityLegacyCurrent: sql<boolean>`not exists (
           select 1 from ${accessWorkContinuity} continuity_receipt
@@ -546,6 +547,7 @@ async function readGrantEvidenceBatchRows(
       continuityLegacyCurrent,
       dependencyRequired,
       dependencyRevisionFloor,
+      workContinuityContext,
     }) => {
       const legacyCurrent =
         source.kind !== 'legacy' ||
@@ -559,14 +561,21 @@ async function readGrantEvidenceBatchRows(
           : grant.beneficiaryKind === 'family'
             ? { kind: 'family', familyId: grant.beneficiaryId }
             : { kind: 'institution', institutionId: grant.beneficiaryId }
+      const continuity =
+        source.kind === 'work_continuity'
+          ? resolveWorkContinuityContext(workContinuityContext, dependency)
+          : { qualified: true, dependency: null }
       return {
         profileId: targetProfileId,
         evidence: GrantEvidenceSchema.parse({
-          familyDependency: dependencyRequired
-            ? (dependency?.license(targetProfileId, dependencyRevisionFloor) ?? {
-                state: 'unavailable',
-              })
-            : null,
+          familyDependency:
+            source.kind === 'work_continuity'
+              ? continuity.dependency
+              : dependencyRequired
+                ? (dependency?.license(targetProfileId, dependencyRevisionFloor) ?? {
+                    state: 'unavailable',
+                  })
+                : null,
           grant: AccessGrantSchema.parse({
             id: grant.id,
             beneficiary,
@@ -582,7 +591,10 @@ async function readGrantEvidenceBatchRows(
             kind: source.kind,
             id: source.id,
             version: source.version,
-            state: legacyCurrent && continuityLegacyCurrent ? source.state : 'unavailable',
+            state:
+              legacyCurrent && continuityLegacyCurrent && continuity.qualified
+                ? source.state
+                : 'unavailable',
           },
           allocation: allocation
             ? {

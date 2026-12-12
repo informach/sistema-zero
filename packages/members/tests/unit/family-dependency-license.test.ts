@@ -9,6 +9,7 @@ import type {
 } from '../../src/domain/access-rights/access-facts'
 import { FamilyDependencyUnavailableError } from '../../src/domain/access-rights/family-dependency.errors'
 import { FamilyDependencySnapshot } from '../../src/domain/access-rights/family-dependency-snapshot'
+import { WORK_CONTINUITY_POLICY } from '../../src/domain/access-rights/work-continuity'
 import { PURCHASE_FULFILLMENT_POLICY } from '../../src/domain/commerce/purchase-delivery'
 
 // Fatos sintéticos explícitos: qualifica política/protocolo, não emissão de identidade Auth.
@@ -34,6 +35,35 @@ function fact(cut = at + 60000): Extract<FamilyDependencyLicense, { state: 'know
     },
   }
 }
+test('native financial continuity uses the original fact lease without recreating a child allocation', () => {
+  const base = evidence(fact(at - 1000))
+  const source = { kind: 'work_continuity' as const, id: randomUUID(), version: 1 }
+  const resource = { kind: 'activity_attempt' as const, attemptId: randomUUID() }
+  const continuation: GrantEvidence = {
+    ...base,
+    allocation: null,
+    source: { ...source, state: 'confirmed' },
+    grant: {
+      ...base.grant,
+      source,
+      beneficiary: { kind: 'profile', profileId },
+      resource,
+      actions: ['read', 'export'],
+      endsAt: new Date(at + 90 * 86_400_000).toISOString(),
+      policyVersion: WORK_CONTINUITY_POLICY,
+    },
+  }
+  const query = { profileId, resource, action: 'export' as const }
+  expect(licenseCoverage(query, [continuation], new Date(at))).toMatchObject({
+    state: 'covered',
+    validUntil: at + 2000,
+  })
+  expect(licenseCoverage(query, [continuation], new Date(at + 2000)).state).not.toBe('covered')
+  expect(
+    licenseCoverage({ ...query, action: 'start' }, [continuation], new Date(at)).state,
+  ).not.toBe('covered')
+})
+
 function evidence(familyDependency: FamilyDependencyLicense | null): GrantEvidence {
   const grantId = randomUUID(),
     source = {
