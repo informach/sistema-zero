@@ -21,6 +21,11 @@ import {
 } from '@sistemazero/core/family-continuity'
 import { VerifiedActorSchema } from '@sistemazero/core/family-identity'
 import { UnauthorizedError } from '@sistemazero/core/http'
+import {
+  OWNED_LEARNING_PROFILE_PATH,
+  OwnedLearningProfileRequestSchema,
+  OwnedLearningProfileScopeSchema,
+} from '@sistemazero/core/learning-identity'
 import { sha256Hex } from '@sistemazero/core/security'
 import { saoPauloDayKey } from '@sistemazero/core/time'
 import { and, eq, sql } from 'drizzle-orm'
@@ -49,6 +54,7 @@ import { DrizzleLearnerLegacyAccessOriginV2Repository } from '../../src/infrastr
 import { DrizzleLearnerProfileRepository } from '../../src/infrastructure/persistence/drizzle/learner-profile.repository'
 import { DrizzleLearnerRemovalRepository } from '../../src/infrastructure/persistence/drizzle/learner-removal.repository'
 import { DrizzleLearnerStorageRepository } from '../../src/infrastructure/persistence/drizzle/learner-storage.repository'
+import { DrizzleOwnedLearningProfileRepository } from '../../src/infrastructure/persistence/drizzle/owned-learning-profile.repository'
 import { DrizzleProfileRepository } from '../../src/infrastructure/persistence/drizzle/profile.repository'
 import { DrizzleProfileAdministrationRepository } from '../../src/infrastructure/persistence/drizzle/profile-administration.repository'
 import { DrizzleProfileAdultNoticeRepository } from '../../src/infrastructure/persistence/drizzle/profile-adult-notice.repository'
@@ -65,6 +71,7 @@ import {
   profileGuardians,
   profiles,
   refreshTokenFamilies,
+  refreshTokens,
   studyCodes,
   users,
 } from '../../src/infrastructure/persistence/drizzle/schema'
@@ -76,6 +83,7 @@ import {
   familyContinuityRoutes,
 } from '../../src/interfaces/http/routes/family-continuity.routes'
 import { familyDependencyFactsRoutes } from '../../src/interfaces/http/routes/family-dependency-facts.routes'
+import { ownedLearningProfileRoutes } from '../../src/interfaces/http/routes/owned-learning-profile.routes'
 import { silentLogger } from '../fakes/in-memory'
 import { familyShowcaseAuthFixture } from '../support/family-showcase-v2-fixture'
 
@@ -213,6 +221,155 @@ describe.skipIf(!url)(
       })
       return { parent, owner, profile, repository, command, invitation, claim, otpId, birthDate }
     }
+
+    test('a sessão regular do titular resolve o perfil original após os25 sem guarda infantil ou troca de autoria', async () => {
+      const s = await setup(),
+        db = fixture.connection.db
+      const reader = new DrizzleOwnedLearningProfileRepository(db, () => new Date())
+      const request = OwnedLearningProfileRequestSchema.parse({
+        purpose: 'own_learning_profile',
+        actor: { userId: s.owner.userId, sessionId: s.owner.sessionId, profileId: s.profile.id },
+      })
+      expect((await reader.read(request)).state).toBe('denied')
+      expect(await s.repository.claim(s.owner, s.claim)).toMatchObject({ kind: 'claimed' })
+      await db
+        .update(profiles)
+        .set({
+          birthDate: `${new Date().getUTCFullYear() - 26}-01-01`,
+          ageVersion: 8,
+        })
+        .where(eq(profiles.id, s.profile.id))
+      await db
+        .update(profileGuardians)
+        .set({ state: 'revoked', endsAt: new Date() })
+        .where(eq(profileGuardians.profileId, s.profile.id))
+      const proof = OwnedLearningProfileScopeSchema.parse(await reader.read(request))
+      expect(proof.state).toBe('resolved')
+      if (proof.state !== 'resolved') throw new Error('Titular sintético não resolvido.')
+      expect(proof.identity).toEqual({
+        kind: 'learner_profile',
+        profileId: s.profile.id,
+        creatorAccountSnapshotId: s.parent.userId,
+      })
+      expect(proof.session.accountId).toBe(s.owner.userId)
+      expect(proof.profileAgeVersion).toBe(8)
+      expect(proof.ownershipVersion).toBe(1)
+      expect(proof.session.validUntil).toBe(proof.validUntil)
+      expect(Date.parse(proof.validUntil) - Date.parse(proof.checkedAt)).toBeLessThanOrEqual(2000)
+      const before = await db.select().from(profiles).where(eq(profiles.id, s.profile.id))
+      expect(
+        (
+          await reader.read({
+            ...request,
+            actor: { ...request.actor, userId: s.parent.userId, sessionId: s.parent.sessionId },
+          })
+        ).state,
+      ).toBe('denied')
+      expect(
+        (await reader.read({ ...request, actor: { ...request.actor, profileId: randomUUID() } }))
+          .state,
+      ).toBe('denied')
+      await db
+        .update(profileAdultOwners)
+        .set({ version: 2 })
+        .where(eq(profileAdultOwners.profileId, s.profile.id))
+      expect(await reader.read(request)).toMatchObject({ state: 'resolved', ownershipVersion: 2 })
+      expect(await db.select().from(profiles).where(eq(profiles.id, s.profile.id))).toEqual(before)
+      await db
+        .update(profiles)
+        .set({ birthDate: `${new Date().getUTCFullYear() - 17}-01-01`, ageVersion: 9 })
+        .where(eq(profiles.id, s.profile.id))
+      expect((await reader.read(request)).state).toBe('denied')
+      await db.update(profiles).set({ birthDate: null }).where(eq(profiles.id, s.profile.id))
+      expect((await reader.read(request)).state).toBe('denied')
+      await db
+        .update(profiles)
+        .set({ birthDate: s.birthDate, ageVersion: 10, status: 'archived' })
+        .where(eq(profiles.id, s.profile.id))
+      expect((await reader.read(request)).state).toBe('denied')
+      await db.update(profiles).set({ status: 'active' }).where(eq(profiles.id, s.profile.id))
+      await db
+        .update(refreshTokens)
+        .set({ activeProfileId: s.profile.id })
+        .where(eq(refreshTokens.familyId, s.owner.sessionId))
+      expect((await reader.read(request)).state).toBe('denied')
+      await db
+        .update(refreshTokens)
+        .set({ activeProfileId: null })
+        .where(eq(refreshTokens.familyId, s.owner.sessionId))
+      await db
+        .update(refreshTokenFamilies)
+        .set({ impersonatorUserId: s.parent.userId })
+        .where(eq(refreshTokenFamilies.id, s.owner.sessionId))
+      expect((await reader.read(request)).state).toBe('denied')
+      await db
+        .update(refreshTokenFamilies)
+        .set({ impersonatorUserId: null, desktopContext: sql`'{}'::jsonb` })
+        .where(eq(refreshTokenFamilies.id, s.owner.sessionId))
+      expect((await reader.read(request)).state).toBe('denied')
+      await db
+        .update(refreshTokenFamilies)
+        .set({ desktopContext: null, app: 'escola' })
+        .where(eq(refreshTokenFamilies.id, s.owner.sessionId))
+      expect((await reader.read(request)).state).toBe('denied')
+      await db
+        .update(refreshTokenFamilies)
+        .set({ app: 'familia' })
+        .where(eq(refreshTokenFamilies.id, s.owner.sessionId))
+      expect((await reader.read(request)).state).toBe('resolved')
+      await db
+        .update(refreshTokenFamilies)
+        .set({ revokedAt: new Date() })
+        .where(eq(refreshTokenFamilies.id, s.owner.sessionId))
+      expect((await reader.read(request)).state).toBe('denied')
+    })
+
+    test('a autoridade do perfil próprio exige consumidor Members e origem privada', async () => {
+      const s = await setup()
+      await s.repository.claim(s.owner, s.claim)
+      const reader = new DrizzleOwnedLearningProfileRepository(
+        fixture.connection.db,
+        () => new Date(),
+      )
+      const app = new Elysia()
+        .onError({ as: 'global' }, ({ code, error, set }) => {
+          const result = buildErrorResponse({ code, error, logger: silentLogger })
+          set.status = result.status
+          return result.body
+        })
+        .use(ownedLearningProfileRoutes({ reader, internalToken: 'synthetic-owned-profile-token' }))
+      const request = OwnedLearningProfileRequestSchema.parse({
+        purpose: 'own_learning_profile',
+        actor: {
+          userId: s.owner.userId,
+          sessionId: s.owner.sessionId,
+          profileId: s.profile.id,
+        },
+      })
+      const send = (headers: Record<string, string>) =>
+        app.handle(
+          new Request(`http://localhost${OWNED_LEARNING_PROFILE_PATH}`, {
+            method: 'POST',
+            headers: { 'content-type': 'application/json', ...headers },
+            body: JSON.stringify(request),
+          }),
+        )
+      const valid = {
+        'x-internal-token': 'synthetic-owned-profile-token',
+        'x-consumer-id': 'members',
+      }
+      const response = await send(valid)
+      expect(response.status).toBe(200)
+      expect(response.headers.get('cache-control')).toBe('private, no-store')
+      expect(OwnedLearningProfileScopeSchema.parse(await response.json()).state).toBe('resolved')
+      for (const headers of [
+        {},
+        { ...valid, 'x-consumer-id': 'familia' },
+        { ...valid, authorization: 'Bearer synthetic-browser-token' },
+        { ...valid, 'x-auth-user-id': s.owner.userId },
+      ])
+        expect((await send(headers)).status).toBe(401)
+    })
 
     test('o marco financeiro é factual e em lote, independente de guarda/delegação e sem apagar histórico aos25', async () => {
       const s = await setup()

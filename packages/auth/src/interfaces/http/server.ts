@@ -82,6 +82,7 @@ import type { StaffOperationsService } from '../../application/staff/staff-opera
 import type { StudyAccessService } from '../../application/study-access/study-access.service'
 import type { SupportChildViewService } from '../../application/support-child-view/support-child-view.service'
 import type { FamilyDirectoryReader } from '../../domain/ports/family-directory.port'
+import type { OwnedLearningProfileReader } from '../../domain/ports/owned-learning-profile.port'
 import type { ProfileRepository } from '../../domain/ports/profile-repository.port'
 import type { TokenIssuer } from '../../domain/ports/token-issuer.port'
 import type { UserRepository } from '../../domain/ports/user-repository.port'
@@ -142,6 +143,7 @@ import { learnerStorageRoutes } from './routes/learner-storage.routes'
 import { learningEventDeliveryLifecycleRoutes } from './routes/learning-event-delivery-lifecycle.routes'
 import { ownParentSessionRoutes } from './routes/own-parent-session.routes'
 import { ownRegularSessionRoutes } from './routes/own-regular-session.routes'
+import { ownedLearningProfileRoutes } from './routes/owned-learning-profile.routes'
 import { parentAgeDeclarationRoutes } from './routes/parent-age-declaration.routes'
 import { parentConsentsRoutes } from './routes/parent-consents.routes'
 import { parentLearnerDirectoryRoutes } from './routes/parent-learner-directory.routes'
@@ -192,6 +194,7 @@ export interface HttpDeps {
   learnerCertificateIdentity?: ReadLearnerCertificateIdentityService
   ownParentSession?: ReadOwnParentSessionService
   ownRegularSession?: ReadOwnRegularSessionService
+  ownedLearningProfile?: OwnedLearningProfileReader
   staffLearningPreview?: ReadStaffLearningPreviewService
   staffConversationAuthority?: ReadStaffConversationAuthorityService
   staffAccessRightsAuthority?: ReadStaffAccessRightsAuthorityService
@@ -763,6 +766,13 @@ export function createServer(deps: HttpDeps) {
     app.use(
       ownRegularSessionRoutes({
         service: deps.ownRegularSession,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  if (deps.ownedLearningProfile)
+    app.use(
+      ownedLearningProfileRoutes({
+        reader: deps.ownedLearningProfile,
         internalToken: deps.env.AUTH_INTERNAL_TOKEN,
       }),
     )

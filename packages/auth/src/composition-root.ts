@@ -180,6 +180,7 @@ import { DrizzleLegacyFamilyBridgeRepository } from './infrastructure/persistenc
 import { DrizzleOtpCodeRepository } from './infrastructure/persistence/drizzle/otp-code.repository'
 import { DrizzleOwnParentSessionRepository } from './infrastructure/persistence/drizzle/own-parent-session.repository'
 import { DrizzleOwnRegularSessionRepository } from './infrastructure/persistence/drizzle/own-regular-session.repository'
+import { DrizzleOwnedLearningProfileRepository } from './infrastructure/persistence/drizzle/owned-learning-profile.repository'
 import { DrizzleParentAgeDeclarationRepository } from './infrastructure/persistence/drizzle/parent-age-declaration.repository'
 import { DrizzleParentLearnerDirectoryRepository } from './infrastructure/persistence/drizzle/parent-learner-directory.repository'
 import { DrizzleParentReportDeliveryRepository } from './infrastructure/persistence/drizzle/parent-report-delivery.repository'
@@ -883,6 +884,7 @@ export async function createApplication(env: Env): Promise<Application> {
     ownRegularSession: new ReadOwnRegularSessionService(
       new DrizzleOwnRegularSessionRepository(db, () => new Date()),
     ),
+    ownedLearningProfile: new DrizzleOwnedLearningProfileRepository(db, () => new Date()),
     staffLearningPreview: new ReadStaffLearningPreviewService(
       new DrizzleStaffLearningPreviewRepository(db, () => new Date()),
     ),
