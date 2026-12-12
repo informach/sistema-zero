@@ -57,6 +57,17 @@ beforeEach(() => {
 })
 
 describe('C2: o player do tablet fala com o BFF do crachá', () => {
+  test('sem escopo documental não resolve uma URL relativa antes de usar o transporte comum', async () => {
+    metas.delete('sz-session')
+    const savedLocation = globalThis.location
+    Object.assign(globalThis, { location: { href: 'about:blank', origin: 'null' } })
+    try {
+      expect((await sessionFetch('/api/test')).status).toBe(200)
+      expect(sent[0]?.session).toBeNull()
+    } finally {
+      Object.assign(globalThis, { location: savedLocation })
+    }
+  })
   test('uma leitura antes da meta existir não impede capturar o documento quando ele fica pronto', async () => {
     metas.delete('sz-session')
     await sessionFetch('/api/test')

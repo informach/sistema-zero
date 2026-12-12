@@ -235,10 +235,11 @@ export function createNativeFreeCreationsClient(
 ) {
   const requestSignal = options.signal
   const capturedUser = structuredClone(user),
-    actor = matchLearningDeliveryActor(capturedUser, options.actor),
+    candidate = matchLearningDeliveryActor(capturedUser, options.actor),
     clock = options.clock ?? Date.now
-  if (!actor) throw new NativeFreeClientError(403, 'FREE_SESSION_REQUIRED')
-  const namespace = actor.kind === 'learner_profile' ? 'learner' : 'adult',
+  if (!candidate) throw new NativeFreeClientError(403, 'FREE_SESSION_REQUIRED')
+  const actor = candidate,
+    namespace = actor.kind === 'learner_profile' ? 'learner' : 'adult',
     expiresAt = Date.parse(actor.sessionExpiresAt)
   let observed = clock(),
     sessionClosed = false

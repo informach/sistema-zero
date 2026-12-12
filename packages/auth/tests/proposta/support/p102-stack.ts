@@ -55,10 +55,12 @@ import { ReadStaffConversationAuthorityService } from '../../../src/application/
 import { ReadStaffLearningPreviewService } from '../../../src/application/internal/read-staff-learning-preview.service'
 import { ReadStaffRecipientDirectoryService } from '../../../src/application/internal/read-staff-recipient-directory.service'
 import { FamilyAdmissionService } from '../../../src/application/profiles/family-admission.service'
+import { ProfileAdmissionService } from '../../../src/application/profiles/profile-admission.service'
 import { ProfileAggregate } from '../../../src/domain/profile/profile.aggregate'
 import { createAdultRemovalPeerHttpGateway } from '../../../src/infrastructure/gateways/adult-removal-peer-http.gateway'
 import { createMembersLearnerMaterializationGateway } from '../../../src/infrastructure/gateways/members-learner-materialization.gateway'
 import { createMembersProfileCapacityGateway } from '../../../src/infrastructure/gateways/members-profile-capacity.gateway'
+import { createMembersProfileJourneyGateway } from '../../../src/infrastructure/gateways/members-profile-journey.gateway'
 import { DrizzleAccessIdentityRepository } from '../../../src/infrastructure/persistence/drizzle/access-identity.repository'
 import { DrizzleAdultAuthDetachmentRepository } from '../../../src/infrastructure/persistence/drizzle/adult-auth-detachment.repository'
 import { DrizzleAdultRemovalCaseRepository } from '../../../src/infrastructure/persistence/drizzle/adult-removal-case.repository'
@@ -95,6 +97,7 @@ import { DrizzleOwnParentSessionRepository } from '../../../src/infrastructure/p
 import { DrizzleOwnRegularSessionRepository } from '../../../src/infrastructure/persistence/drizzle/own-regular-session.repository'
 import { DrizzleParentReportDeliveryRepository } from '../../../src/infrastructure/persistence/drizzle/parent-report-delivery.repository'
 import { DrizzleProfileRepository } from '../../../src/infrastructure/persistence/drizzle/profile.repository'
+import { DrizzleProfileAdmissionRepository } from '../../../src/infrastructure/persistence/drizzle/profile-admission.repository'
 import { DrizzleProfileAffiliationsRepository } from '../../../src/infrastructure/persistence/drizzle/profile-affiliations.repository'
 import { DrizzleRankingCohortFactsRepository } from '../../../src/infrastructure/persistence/drizzle/ranking-cohort-facts.repository'
 import {
@@ -867,26 +870,42 @@ export async function startP102Stack(configuredUrl: string) {
       home: Awaited<ReturnType<typeof household>>,
       name = 'Criança Histórica',
     ) {
-      const snapshot = ProfileAggregate.create({
+      const historical = ProfileAggregate.create({
         id: randomUUID(),
         accountUserId: home.principalId,
         name,
         publicNickname: 'Criador',
         birthDate: childBirthDate(),
         now: new Date('2026-01-01T12:00:00.000Z'),
-      }).toSnapshot()
+      })
+      const created = await new DrizzleProfileRepository(db).createWithinLimit(historical, 1, {
+        requestId: randomUUID(),
+        requestHash: sha256Hex(historical.id),
+      })
+      if (created.outcome !== 'created') throw new Error('Cadastro histórico não criado.')
+      await new ProfileAdmissionService(
+        new DrizzleProfileAdmissionRepository(db),
+        createMembersProfileJourneyGateway({
+          baseUrl: members.url,
+          admissionToken: tokens.membersAdmission,
+          timeoutMs: 5000,
+        }),
+        clock,
+        logger,
+      ).tryProfile(historical.id, home.principalId)
+      if ((await admissionState(historical.id)).profile !== 'ready')
+        throw new Error('A admissão histórica real não terminou.')
       await db.transaction(async (tx) => {
-        await tx.insert(profiles).values({ ...snapshot, admissionState: 'ready' })
         await attachLegacyProfileGuardian(
           tx,
-          snapshot.id,
+          historical.id,
           home.principalId,
           home.familyId,
           clock(),
           randomUUID,
         )
       })
-      return snapshot.id
+      return historical.id
     }
 
     async function familyVersion(familyId: string) {

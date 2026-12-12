@@ -35,8 +35,11 @@ e material aceitam Owned somente quando a intenção exata acompanha a conta reg
 A porta causal do Pinta separa catálogo adulto de coordenadas físicas infantis; o teste de leitura
 do objeto antigo passou sem mudar a chave, o criador ou a conta autenticada.
 
-QA de d15753597c encontrou ausência documental guardada como definitiva durante montagem tardia;
-reprodução unitária RED confirmou. A correção captura SID e seleção juntos em um único elemento:
+QA de d15753597c e 60eb23408f encontrou falhas nos testes de componente sem documento autenticado.
+A investigação reproduziu normalização de URL relativa sem SID, antes do transporte comum,
+e uma ausência documental guardada como definitiva durante montagem tardia. Ambos tiveram
+provas unitárias RED. O retorno sem SID voltou a ocorrer antes da normalização; o caso de exclusão
+do titular passou no teste de componente focal. A captura de SID e seleção usa um único elemento:
 `meta[name="sz-session"][data-learning-profile]`. Ausência antes de a meta existir não vira fonte,
 e seleção nula de um documento capturado permanece nula. Mudança posterior encerra os envios.
 O tipo da fixture de sessão foi corrigido com `satisfies SessionUser`, preservando os campos

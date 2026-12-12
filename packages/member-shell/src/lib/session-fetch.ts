@@ -98,10 +98,10 @@ export async function sessionFetch(
 ): Promise<Response> {
   const sessionId = pageSessionId()
   const profileId = pageLearningProfileId()
+  if (!sessionId) return profileId === null ? fetch(input, init) : changedDocument()
   if (typeof location === 'undefined') return fetch(input, init)
   const url = new URL(input instanceof Request ? input.url : input.toString(), location.href)
   if (url.origin !== location.origin || !url.pathname.startsWith('/api/')) return fetch(input, init)
-  if (!sessionId) return profileId === null ? fetch(input, init) : changedDocument()
   const headers = new Headers(
     init?.headers ?? (input instanceof Request ? input.headers : undefined),
   )

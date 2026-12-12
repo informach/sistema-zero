@@ -110,7 +110,7 @@ test.each([
       verifyAccessToken: async () => ({ ok: false as const, expired: true }),
     },
     gateway = { refreshSession: async () => ({ state: 'invalid' as const }) },
-    request = (sid: string | null, method = 'POST', selected = profileId) =>
+    request = (sid: string | null, method = 'POST', selected: string = profileId) =>
       new Request('https://familia.test/api/test', {
         method,
         headers: { 'x-learning-profile-id': selected, ...(sid ? { 'x-sz-session': sid } : {}) },
