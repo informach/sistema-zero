@@ -1,5 +1,6 @@
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { OWNED_LEARNING_PROFILE_HEADER } from '@sistemazero/core/learning-identity'
+import { isLearningProfilePath } from './learning-profile-path'
 
 export const LEARNING_PROFILE_QUERY = 'perfilDeEstudo'
 
@@ -12,10 +13,9 @@ export function learningProfileSelectionFromRequest(
   request: Pick<Request, 'url' | 'headers'>,
 ): LearningProfileSelection {
   const url = new URL(request.url),
+    api = url.pathname.startsWith('/api/'),
     values = url.searchParams.getAll(LEARNING_PROFILE_QUERY),
-    header = url.pathname.startsWith('/api/')
-      ? request.headers.get(OWNED_LEARNING_PROFILE_HEADER)
-      : null
+    header = api ? request.headers.get(OWNED_LEARNING_PROFILE_HEADER) : null
   if (values.length > 1) return { state: 'invalid' }
   const query = values[0]
   if (header !== null && query !== undefined && header !== query) return { state: 'invalid' }
@@ -24,7 +24,8 @@ export function learningProfileSelectionFromRequest(
   if (profile && !profile.success) return { state: 'invalid' }
   return {
     state: 'valid',
-    profileId: profile?.success ? profile.data : null,
+    profileId:
+      (api || isLearningProfilePath(url.pathname)) && profile?.success ? profile.data : null,
     documentSessionId: request.headers.get('x-sz-session'),
   }
 }

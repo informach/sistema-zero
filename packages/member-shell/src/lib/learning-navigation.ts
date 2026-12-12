@@ -1,41 +1,9 @@
 import type { UrlObject } from 'node:url'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
+import { isLearningProfilePath } from './learning-profile-path'
 import { LEARNING_PROFILE_QUERY, withLearningProfileHref } from './learning-profile-selection'
 
-const learningRoots = [
-  '/aprender',
-  '/cursos',
-  '/oficinas',
-  '/criador',
-  '/criar',
-  '/estudio',
-  '/pinta',
-  '/molda',
-  '/pensa',
-  '/progresso',
-  '/ranking',
-  '/meu-avatar',
-  '/quarto',
-  '/desafios',
-  '/comunidade',
-  '/recados',
-  '/ajuda',
-  '/como-fazer',
-  '/arquipelago',
-]
-
-const accountRoots = ['/ajuda/entrar', '/aprender/bibliotecas']
-
-/** Account, billing and parental pages always open the account's own document. */
-export function isLearningProfilePath(pathname: string) {
-  // These pages manage account recovery and the parent's library selection/purchases.
-  if (accountRoots.some((root) => pathname === root || pathname.startsWith(`${root}/`)))
-    return false
-  return (
-    pathname === '/' ||
-    learningRoots.some((root) => pathname === root || pathname.startsWith(`${root}/`))
-  )
-}
+export { isLearningProfilePath } from './learning-profile-path'
 
 function explicitProfile(values: readonly unknown[]): string | undefined {
   if (!values.length) return undefined

@@ -12,6 +12,22 @@ const profileId = randomUUID(),
   accountId = randomUUID(),
   sessionId = randomUUID()
 
+test('URL direta de conta ou gestão parental não seleciona o histórico de estudo', () => {
+  for (const path of [
+    '/conta',
+    '/conta/compras',
+    '/minha-familia',
+    '/aprender/bibliotecas',
+    '/ajuda/entrar',
+  ]) {
+    expect(
+      learningProfileSelectionFromRequest(
+        new Request(`https://familia.test${path}?perfilDeEstudo=${profileId}`),
+      ),
+    ).toMatchObject({ state: 'valid', profileId: null })
+  }
+})
+
 test('URL e cabeçalho são intenções correlacionadas; duplicata ou perfil inválido falha fechado', () => {
   expect(
     learningProfileSelectionFromRequest(
