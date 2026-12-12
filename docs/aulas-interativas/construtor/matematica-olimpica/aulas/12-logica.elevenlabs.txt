@@ -1,0 +1,25 @@
+[engaging, energetic, conversational voice] Uma pista restringe as possibilidades; uma conclusão certa precisa valer em todas as possibilidades restantes. Se todos os quadrados são azuis, uma peça quadrada é azul, mas uma peça azul não precisa ser quadrada. Para encadear pistas de ordem, desenhe posições ou setas. Para refutar uma afirmação universal, basta construir um caso permitido em que ela falha. Não confunda possível com necessário: uma solução que funciona mostra existência, mas pode não mostrar unicidade. Ao usar tentativa, registre também por que uma alternativa foi eliminada. Palavras como não, exatamente, pelo menos e no máximo mudam a tarefa. Releia essas condições antes de responder e confira se sua conclusão usa apenas o que foi informado.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Vou mostrar como uma informação do enunciado aparece na representação. Confira cada pista sem trocar possível por necessário. Todos os cartões triangulares são listrados. Um cartão é triangular. O que se pode concluir? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Ele é listrado. Confira a unidade e ligue cada passo à situação. Compare outro caso: Todos os quadrados de uma caixa são azuis. Encontramos uma peça quadrada dessa caixa. O que sabemos? Pause para tentar. Ao continuar, confira: A regra vale para cada quadrado. Ela não afirma que só quadrados podem ser azuis nem que há uma única peça.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Observe uma condição de cada vez. Depois vamos usá-las juntas. Confira cada pista sem trocar possível por necessário. Todos os cartões triangulares são listrados. Um cartão é triangular. O que se pode concluir? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Ele é listrado. Mostre onde as duas condições foram respeitadas. Compare outro caso: Qual exemplo refuta a frase todo número ímpar é primo? Pause para tentar. Ao continuar, confira: 9 é ímpar, mas é divisível por 3. Portanto não é primo e refuta a afirmação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Complete um registro parcial antes de conferir a resolução. Confira cada pista sem trocar possível por necessário. Todos os cartões triangulares são listrados. Um cartão é listrado. Ele precisa ser triangular? Dê uma justificativa. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Não. Pode existir cartão quadrado listrado; isso respeita a regra sobre os triângulos. Compare o passo completado e explique a relação usada. Compare outro caso: Qual é a negação lógica de “Todos os robôs acenderam”? Pause para tentar. Ao continuar, confira: Para negar uma afirmação universal, basta afirmar a existência de pelo menos um contraexemplo.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Neste caso, escolha uma representação. Faça uma previsão antes da conta. Confira cada pista sem trocar possível por necessário. Todos os cartões triangulares são listrados. Um cartão é listrado. Ele precisa ser triangular? Dê uma justificativa. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Não. Pode existir cartão quadrado listrado; isso respeita a regra sobre os triângulos. Confira o resultado por outra leitura do modelo ou pela operação inversa. Compare outro caso: Qual é a negação lógica de “Todos os times pontuaram”? Pause para tentar. Ao continuar, confira: Para negar uma afirmação universal, basta afirmar a existência de pelo menos um contraexemplo.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Resolva com uma etapa a menos de apoio. As convenções podem continuar visíveis. Confira cada pista sem trocar possível por necessário. Todos os cartões triangulares são listrados. Um cartão é listrado. Ele precisa ser triangular? Dê uma justificativa. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Não. Pode existir cartão quadrado listrado; isso respeita a regra sobre os triângulos. Diga o que você precisou retomar e mostre como usaria a ideia em outro caso. Compare outro caso: Qual é a negação lógica de “Todos os vasos têm etiqueta”? Pause para tentar. Ao continuar, confira: Para negar uma afirmação universal, basta afirmar a existência de pelo menos um contraexemplo.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Inverter uma implicação ou apresentar uma possibilidade como se fosse a única conclusão. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.

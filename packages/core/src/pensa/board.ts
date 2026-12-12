@@ -93,6 +93,11 @@ export const PensaBoardListSchema = z
       title: z.string(),
       revision: z.number().int().positive(),
       updatedAt: z.iso.datetime(),
+      /**
+       * Marco C (C3b): a miniatura desenhada do quadro (`pensaBoardThumb`, gerada e guardada pelo
+       * Members ao salvar). Opcional: o quadro salvo antes dela (e o Members de antes) não tem.
+       */
+      thumb: z.string().max(20_000).nullable().optional(),
     }),
   )
   .max(100)

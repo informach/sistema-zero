@@ -1,0 +1,946 @@
+[
+  {
+    "id": "cadernos-de-prova-p0001",
+    "title": "Canguru E · 5º–6º anos",
+    "kicker": "Avaliação reservada",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "24 questões · duração de referência: 100 minutos.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Canguru: cada erro desconta 25% dos pontos da questão; branco vale zero; acrescentam-se 24 pontos (P/E) ou 30 (demais).",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Nome: __________________________________\n\nData: ___________________\n\nReserve esta tentativa para depois da prática. Ajuda na solução e correção somente após o encerramento. A escola deve conferir as condições de acessibilidade e regras da edição oficial.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0002",
+    "title": "Sua tentativa",
+    "kicker": "Canguru E · 5º–6º anos",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "1. Três caixas têm juntas 57 peças. A segunda tem o dobro da primeira; a terceira tem 2 a mais que a segunda. Quantas peças há na terceira?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 23 B) 25 C) 24 D) 22 E) 26",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "2. Três caixas têm juntas 62 peças. A segunda tem o dobro da primeira; a terceira tem 2 a mais que a segunda. Quantas peças há na terceira?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 27 B) 25 C) 26 D) 28 E) 24",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0003",
+    "title": "Sua tentativa",
+    "kicker": "Canguru E · 5º–6º anos",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "3. Um sinal toca agora e depois a cada 8 minutos; outro toca agora e depois a cada 16 minutos. Quantas vezes tocarão juntos nos próximos 48 minutos, sem contar agora e incluindo o último instante?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 1 B) 4 C) 5 D) 3 E) 2",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "4. Três caixas têm juntas 67 peças. A segunda tem o dobro da primeira; a terceira tem 2 a mais que a segunda. Quantas peças há na terceira?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 26 B) 27 C) 30 D) 28 E) 29",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0004",
+    "title": "Sua tentativa",
+    "kicker": "Canguru E · 5º–6º anos",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "5. Um sinal toca agora e depois a cada 11 minutos; outro toca agora e depois a cada 22 minutos. Quantas vezes tocarão juntos nos próximos 88 minutos, sem contar agora e incluindo o último instante?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 5 B) 3 C) 6 D) 4 E) 2",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "6. Uma fita começa na marca 2 e termina na marca 5 de uma régua em centímetros. Quanto mede?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/simulados/ilustracoes/exam.mo.canguru-e.6.png",
+        "height": 180
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 4 B) 3 C) 1 D) 5 E) 2",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0005",
+    "title": "Sua tentativa",
+    "kicker": "Canguru E · 5º–6º anos",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "7. Um retângulo tem 3 linhas e 4 colunas de quadradinhos unitários. Qual é a área?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/simulados/ilustracoes/exam.mo.canguru-e.7.png",
+        "height": 180
+      },
+      {
+        "kind": "text",
+        "text": "A) 10 B) 14 C) 13 D) 12 E) 11",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "8. Um cubo 7×7×7 é pintado em todas as faces e dividido em cubinhos unitários. Quantos cubinhos têm exatamente duas faces pintadas?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 60 B) 59 C) 58 D) 62 E) 61",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0006",
+    "title": "Sua tentativa",
+    "kicker": "Canguru E · 5º–6º anos",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "9. Num grupo de 37 pessoas, 20 usam A e 25 usam B. Exatamente quatro não usam nenhum. Quantas usam ambos?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 14 B) 13 C) 12 D) 11 E) 10",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "10. Quantos caminhos de (0,0) a (7,3), só para a direita ou para cima, evitam o ponto (1,1)?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 62 B) 64 C) 65 D) 63 E) 66",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0007",
+    "title": "Sua tentativa",
+    "kicker": "Canguru E · 5º–6º anos",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "11. 11 pessoas usam A, 12 usam B e 3 usam ambos. Quantas usam pelo menos um?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 18 B) 22 C) 19 D) 21 E) 20",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "12. Três caixas têm juntas 72 peças. A segunda tem o dobro da primeira; a terceira tem 2 a mais que a segunda. Quantas peças há na terceira?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 32 B) 29 C) 31 D) 28 E) 30",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0008",
+    "title": "Sua tentativa",
+    "kicker": "Canguru E · 5º–6º anos",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "13. Duas peças iguais e mais 4 unidades somam 16. Quanto vale cada peça?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 7 B) 8 C) 5 D) 6 E) 4",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "14. Um sinal toca agora e depois a cada 12 minutos; outro toca agora e depois a cada 24 minutos. Quantas vezes tocarão juntos nos próximos 120 minutos, sem contar agora e incluindo o último instante?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 5 B) 4 C) 3 D) 7 E) 6",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0009",
+    "title": "Sua tentativa",
+    "kicker": "Canguru E · 5º–6º anos",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "15. Três caixas têm juntas 77 peças. A segunda tem o dobro da primeira; a terceira tem 2 a mais que a segunda. Quantas peças há na terceira?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 34 B) 30 C) 32 D) 33 E) 31",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "16. Um sinal toca agora e depois a cada 13 minutos; outro toca agora e depois a cada 26 minutos. Quantas vezes tocarão juntos nos próximos 130 minutos, sem contar agora e incluindo o último instante?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 4 B) 5 C) 6 D) 7 E) 3",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0010",
+    "title": "Sua tentativa",
+    "kicker": "Canguru E · 5º–6º anos",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "17. Um sinal toca agora e depois a cada 5 minutos; outro toca agora e depois a cada 10 minutos. Quantas vezes tocarão juntos nos próximos 20 minutos, sem contar agora e incluindo o último instante?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 2 B) 0 C) 1 D) 3 E) 4",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "18. Um retângulo tem perímetro 22 cm. Seu comprimento é 5 cm maior que a largura. Qual é sua área?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/simulados/ilustracoes/exam.mo.canguru-e.18.png",
+        "height": 180
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 23 B) 22 C) 25 D) 24 E) 26",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0011",
+    "title": "Sua tentativa",
+    "kicker": "Canguru E · 5º–6º anos",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "19. Um cubo 3×3×3 é pintado em todas as faces e dividido em cubinhos unitários. Quantos cubinhos têm exatamente duas faces pintadas?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 12 B) 13 C) 11 D) 10 E) 14",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "20. Num grupo de 33 pessoas, 20 usam A e 21 usam B. Exatamente quatro não usam nenhum. Quantas usam ambos?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 11 B) 13 C) 12 D) 10 E) 14",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0012",
+    "title": "Sua tentativa",
+    "kicker": "Canguru E · 5º–6º anos",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "21. Quantos caminhos de (0,0) a (4,3), só para a direita ou para cima, evitam o ponto (1,1)?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 16 B) 17 C) 14 D) 13 E) 15",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "22. Num grupo de 34 pessoas, 20 usam A e 22 usam B. Exatamente quatro não usam nenhum. Quantas usam ambos?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 14 B) 10 C) 11 D) 12 E) 13",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0013",
+    "title": "Sua tentativa",
+    "kicker": "Canguru E · 5º–6º anos",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "23. Três caixas têm juntas 82 peças. A segunda tem o dobro da primeira; a terceira tem 2 a mais que a segunda. Quantas peças há na terceira?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 32 B) 34 C) 35 D) 33 E) 36",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "24. Três caixas têm juntas 87 peças. A segunda tem o dobro da primeira; a terceira tem 2 a mais que a segunda. Quantas peças há na terceira?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 35 B) 34 C) 38 D) 36 E) 37",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0014",
+    "title": "OBMEP 1 · 1ª fase",
+    "kicker": "Avaliação reservada",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "20 questões · duração de referência: 150 minutos.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Cada questão objetiva vale um ponto.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Nome: __________________________________\n\nData: ___________________\n\nReserve esta tentativa para depois da prática. Ajuda na solução e correção somente após o encerramento. A escola deve conferir as condições de acessibilidade e regras da edição oficial.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0015",
+    "title": "Sua tentativa",
+    "kicker": "OBMEP 1 · 1ª fase",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "1. Uma coleção perde um quarto das peças. Depois recebe 42 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 503 B) 506 C) 504 D) 505 E) 502",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "2. Uma coleção perde um quarto das peças. Depois recebe 45 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 539 B) 540 C) 542 D) 541 E) 538",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0016",
+    "title": "Sua tentativa",
+    "kicker": "OBMEP 1 · 1ª fase",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "3. Uma coleção perde um quarto das peças. Depois recebe 48 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 576 B) 574 C) 578 D) 575 E) 577",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "4. Quantos inteiros positivos menores que 124 deixam resto 1 por 3 e resto 2 por 5?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 9 B) 7 C) 6 D) 10 E) 8",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0017",
+    "title": "Sua tentativa",
+    "kicker": "OBMEP 1 · 1ª fase",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "5. Quantos inteiros positivos menores que 125 deixam resto 1 por 3 e resto 2 por 5?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 7 B) 10 C) 8 D) 6 E) 9",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "6. Resolva 3x+4=22.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 8 B) 5 C) 7 D) 6 E) 4",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0018",
+    "title": "Sua tentativa",
+    "kicker": "OBMEP 1 · 1ª fase",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "7. De um retângulo 7 por 8, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 51 B) 52 C) 49 D) 48 E) 50",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "8. Um cubo 14×14×14 é pintado em todas as faces e dividido em cubinhos unitários. Quantos cubinhos têm exatamente duas faces pintadas?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 145 B) 142 C) 144 D) 143 E) 146",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0019",
+    "title": "Sua tentativa",
+    "kicker": "OBMEP 1 · 1ª fase",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "9. Num grupo de 41 pessoas, 20 usam A e 29 usam B. Exatamente quatro não usam nenhum. Quantas usam ambos?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 14 B) 11 C) 12 D) 10 E) 13",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "10. Uma urna tem 10 peças A e 2 peças B, todas igualmente prováveis em cada retirada. Duas são retiradas sem reposição. Qual é a chance de sair uma de cada tipo, em qualquer ordem?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 10/33 B) 317/1155 C) 383/1155 D) 284/1155 E) 416/1155",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0020",
+    "title": "Sua tentativa",
+    "kicker": "OBMEP 1 · 1ª fase",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "11. Uma coleção perde um quarto das peças. Depois recebe 51 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 613 B) 614 C) 610 D) 611 E) 612",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "12. Uma coleção perde um quarto das peças. Depois recebe 54 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 646 B) 649 C) 648 D) 650 E) 647",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0021",
+    "title": "Sua tentativa",
+    "kicker": "OBMEP 1 · 1ª fase",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "13. Uma coleção perde um quarto das peças. Depois recebe 57 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 686 B) 683 C) 684 D) 685 E) 682",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "14. Quantos inteiros positivos menores que 126 deixam resto 1 por 3 e resto 2 por 5?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 9 B) 7 C) 8 D) 6 E) 10",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0022",
+    "title": "Sua tentativa",
+    "kicker": "OBMEP 1 · 1ª fase",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "15. Quantos inteiros positivos menores que 127 deixam resto 1 por 3 e resto 2 por 5?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 9 B) 6 C) 8 D) 10 E) 7",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "16. Para x real, qual é o menor valor de x²−26x+171?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 1 B) 2 C) 3 D) 0 E) 4",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0023",
+    "title": "Sua tentativa",
+    "kicker": "OBMEP 1 · 1ª fase",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "17. Um retângulo tem perímetro 82 cm. Seu comprimento é 15 cm maior que a largura. Qual é sua área?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/simulados/ilustracoes/exam.mo.obmep-1-fase-1.17.png",
+        "height": 180
+      },
+      {
+        "kind": "text",
+        "text": "A) 366 B) 365 C) 364 D) 363 E) 362",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "18. Um cubo 15×15×15 é pintado em todas as faces e dividido em cubinhos unitários. Quantos cubinhos têm exatamente duas faces pintadas?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 155 B) 158 C) 156 D) 154 E) 157",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0024",
+    "title": "Sua tentativa",
+    "kicker": "OBMEP 1 · 1ª fase",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "19. Num grupo de 42 pessoas, 20 usam A e 30 usam B. Exatamente quatro não usam nenhum. Quantas usam ambos?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 13 B) 12 C) 14 D) 10 E) 11",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "20. Uma urna tem 5 peças A e 2 peças B, todas igualmente prováveis em cada retirada. Duas são retiradas sem reposição. Qual é a chance de sair uma de cada tipo, em qualquer ordem?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 10/21 B) 188/483 C) 251/483 D) 272/483 E) 209/483",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0025",
+    "title": "OBMEP 1 · 2ª fase",
+    "kicker": "Avaliação reservada",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "6 questões · duração de referência: 180 minutos.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Seis questões de até 20 pontos; a=4, b=6, c=10 na rubrica deste simulado. Métodos alternativos corretos são aceitos.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Nome: __________________________________\n\nData: ___________________\n\nReserve esta tentativa para depois da prática. Ajuda na solução e correção somente após o encerramento. A escola deve conferir as condições de acessibilidade e regras da edição oficial.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0026",
+    "title": "Sua tentativa",
+    "kicker": "OBMEP 1 · 2ª fase",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "1. Uma coleção tem 120 peças. Primeiro separam-se um terço delas. Depois, um quarto das que restaram. As peças de cada separação são retiradas da coleção.\n\na) Quantas peças restam depois da primeira separação?\n\nb) Quantas peças restam depois das duas separações?\n\nc) Se a coleção inicial tiver N peças, com N múltiplo de 12, que fração dela restará? Justifique sem escolher outro valor para N.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "→\nSeu registro\n\n__________________________________________________\n\n__________________________________________________\n\n__________________________________________________",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0027",
+    "title": "Sua tentativa",
+    "kicker": "OBMEP 1 · 2ª fase",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "2. Considere um número inteiro n. Vamos comparar o produto n(n+1) e o número n²−1.\n\na) Para n=8, calcule os dois números.\n\nb) Prove que n(n+1) é par para todo inteiro n.\n\nc) Determine para quais restos de n na divisão por 3 o número n²−1 é divisível por 3. Justifique os três casos.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "→\nSeu registro\n\n__________________________________________________\n\n__________________________________________________\n\n__________________________________________________",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0028",
+    "title": "Sua tentativa",
+    "kicker": "OBMEP 1 · 2ª fase",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "3. Um retângulo de 10 por 8 quadradinhos unitários tem um retângulo de 2 por 1 retirado de cada um dos quatro cantos, sem sobrepor as retiradas.\n\na) Qual era a área antes das retiradas?\n\nb) Qual área resta?\n\nc) O perímetro da figura restante mudou? Compare os segmentos retirados e acrescentados em cada canto.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "→\nSeu registro\n\n__________________________________________________\n\n__________________________________________________\n\n__________________________________________________",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0029",
+    "title": "Sua tentativa",
+    "kicker": "OBMEP 1 · 2ª fase",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "4. Um código usa apenas A, B e C. A ordem importa e duas letras vizinhas não podem ser iguais.\n\na) Quantos códigos têm duas letras?\n\nb) Quantos têm três letras? Organize a contagem para não repetir nem esquecer códigos.\n\nc) Para n≥1, explique por que a quantidade de códigos com n letras é 3×2^(n−1).",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "→\nSeu registro\n\n__________________________________________________\n\n__________________________________________________\n\n__________________________________________________",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0030",
+    "title": "Sua tentativa",
+    "kicker": "OBMEP 1 · 2ª fase",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "5. Uma sacola contém 4 peças vermelhas, 5 azuis e 6 verdes. As retiradas acontecem sem olhar e sem reposição.\n\na) É possível tirar três peças sem obter duas da mesma cor? Mostre uma possibilidade.\n\nb) Qual é o menor número de retiradas que garante duas peças da mesma cor? Justifique também por que uma retirada a menos não basta.\n\nc) Qual é o menor número que garante pelo menos uma peça de cada cor? Apresente o pior caso.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "→\nSeu registro\n\n__________________________________________________\n\n__________________________________________________\n\n__________________________________________________",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0031",
+    "title": "Sua tentativa",
+    "kicker": "OBMEP 1 · 2ª fase",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "6. Num tabuleiro 4×4, linhas e colunas são numeradas de 1 a 4. Casas cuja soma das coordenadas é par são claras; as outras são escuras. Um dominó cobre duas casas vizinhas por um lado.\n\na) Quantas casas de cada cor há antes de retirar casas?\n\nb) Retire (1,1) e (4,4). É possível cobrir o restante com dominós? Justifique por uma propriedade de cada dominó.\n\nc) Em outro tabuleiro igual, retire (1,1) e (1,2). Mostre uma cobertura do restante. Ter cores em igual quantidade, sozinho, é uma construção?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "→\nSeu registro\n\n__________________________________________________\n\n__________________________________________________\n\n__________________________________________________",
+        "path": null,
+        "height": null
+      }
+    ]
+  }
+]

@@ -36,6 +36,7 @@ import {
   sha256,
   unavailableArtifact,
 } from './artifacts'
+import { fetchWithRuntimeTokens, runtimeTokens } from './runtime-auth'
 
 /** R2 conditional writes serialize pointer changes without an application-local lock. */
 export interface PublicationBucket extends ArtifactBucket {
@@ -993,6 +994,7 @@ export function createPublicationAuthorizer(
   endpoint: string | readonly string[] | undefined,
   token: string,
   fetchImpl: (url: string, init?: RequestInit) => Promise<Response> = fetch,
+  nextToken?: string,
 ) {
   const endpoints = Object.freeze(typeof endpoint === 'string' ? [endpoint] : [...(endpoint ?? [])])
   const pending = new Map<string, Promise<boolean>>()
@@ -1007,18 +1009,23 @@ export function createPublicationAuthorizer(
       .then(() =>
         Promise.any(
           endpoints.map(async (url, index) => {
-            const response = await fetchImpl(url, {
-              method: 'POST',
-              // Workers supports manual/follow; manual keeps the service token on this endpoint.
-              redirect: 'manual',
-              cache: 'no-store',
-              headers: {
-                Authorization: `Bearer ${token}`,
-                'Content-Type': 'application/json',
+            const response = await fetchWithRuntimeTokens(
+              url,
+              {
+                method: 'POST',
+                // Workers supports manual/follow; manual keeps the service token on this endpoint.
+                redirect: 'manual',
+                cache: 'no-store',
+                headers: {
+                  Authorization: `Bearer ${token}`,
+                  'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ playId }),
+                signal: AbortSignal.any([AbortSignal.timeout(5000), controllers[index]!.signal]),
               },
-              body: JSON.stringify({ playId }),
-              signal: AbortSignal.any([AbortSignal.timeout(5000), controllers[index]!.signal]),
-            })
+              runtimeTokens(token, nextToken),
+              fetchImpl,
+            )
             if (!response.ok) {
               void response.body?.cancel().catch(() => {})
               throw new Error('Publication authorization unavailable')

@@ -1,0 +1,25 @@
+[engaging, energetic, conversational voice] Fatorar é enxergar um número como produto. Um primo tem exatamente dois divisores positivos: um e ele próprio; um não é primo. A decomposição em primos mostra como formar divisores. O máximo divisor comum reúne os fatores compartilhados com menores expoentes; o mínimo múltiplo comum reúne todos os fatores necessários com maiores expoentes. Para dois inteiros positivos, o produto do MDC pelo MMC é o produto dos números. Escrever um número por valor posicional ajuda nos problemas de algarismos: um número de duas ordens é dez vezes a dezena mais a unidade. Potências representam multiplicações repetidas, e raízes procuram números com determinada potência. Preserve as condições de sinal e de existência ao operar. Teste fatores e restos antes de usar contas extensas.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Vamos começar por um caso concreto e dar significado a cada símbolo usado. Identifique os dados, a condição e a pergunta antes de decidir. Qual é o máximo divisor comum de 30 e 45? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 30 é igual a 2 vezes 15; 45 é igual a 3 vezes 15; como 2 e 3 são coprimos, o MDC é 15. Relacione o resultado ao desenho ou à tabela antes de generalizar. Compare outro caso: Quantos divisores positivos tem 360? Pause para tentar. Ao continuar, confira: 360 é igual a 2 ao cubo vezes 3 ao quadrado vezes 5; (3 mais 1)(2 mais 1)(1 mais 1) é igual a 24.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Formule uma previsão para este segundo caso e registre por que a espera. Identifique os dados, a condição e a pergunta antes de decidir. Quanto vale 2 elevado a 6? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Multiplique 6 fatores iguais a dois: 64. Compare previsão e resultado. Separe o que observou da explicação que propôs.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Acompanhe a mesma relação numa representação diferente. Identifique os dados, a condição e a pergunta antes de decidir. Um número deixa resto 2 na divisão por 5. Qual resto seu triplo mais 1 deixa por 5? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 3 vezes 2 mais 1 é igual a 7, cujo resto por 5 é 2. Indique o que cada parte do registro representa e onde as duas leituras concordam.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Teste uma mudança por vez e observe quais condições continuam necessárias. Identifique os dados, a condição e a pergunta antes de decidir. Dois sinais repetem a cada 12 e 18 segundos. Tocam juntos agora. Daqui a quantos segundos voltam a coincidir? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. MMC(12,18) é igual a 36. Um caso favorável pode apoiar uma hipótese, mas sozinho não prova que ela vale sempre. Compare outro caso: Um número de dois algarismos é igual a 4 vezes a soma de seus algarismos. Se o algarismo das dezenas é 1, qual é o número? Pause para tentar. Ao continuar, confira: 10 mais b é igual a 4(1 mais b) dá 10 mais b é igual a 4 mais 4b, b é igual a 2.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Agora a tarefa pede explicar ou justificar. Prepare um argumento antes de conferir. Identifique os dados, a condição e a pergunta antes de decidir. Uma pessoa afirma que a raiz quadrada de (16 mais 9) é sempre 7. Dê uma conta que teste a afirmação e explique o erro geral. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. (a mais b) ao quadrado é igual a a ao quadrado mais 2ab mais b ao quadrado, e 2ab>0 para estes a,b positivos. Logo a raiz de a ao quadrado mais b ao quadrado é menor que a mais b. Confira se o argumento atende a todos os casos declarados. Uma fala ou um esquema pode preparar a escrita.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Tratar um como primo, confundir algarismo e número ou aplicar regras de potências a somas. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.

@@ -12,6 +12,7 @@ import { z } from 'zod'
 import type { HomeAction, HomeCreation, HomeCreationRead, HomeSources } from '@/lib/home-model'
 import { TOOL_SIGNATURE } from '@/lib/tool-signature'
 import type { getCreativeTools } from '../server/creative-tools'
+import { creationThumb } from './creation-thumb'
 
 type Read = GatewayModule['gatewayFetchReadonly']
 export type HomeCourseRead = GatewayResponse<NativeCourseCollectionView> | null
@@ -44,18 +45,17 @@ const creationPage = z.object({
         deletedAt: z.string().nullable().optional(),
         /** A miniatura guardada com a criação (data URL pequena), quando há. */
         thumb: z.string().nullable().optional(),
+        /** O tamanho guardado da revisão atual (o Members manda; o Inventor vê no acervo). */
+        bytes: z.number().int().nonnegative().optional(),
       }),
       z.object({ itemId: z.string(), deletedAt: z.string() }),
     ]),
   ),
   nextCursor: z.string().nullable().optional(),
 })
-/** Só a miniatura que o members guardaria: imagem em data URL, até 20 mil caracteres. */
-export function creationThumb(thumb: string | null | undefined): string | null {
-  return typeof thumb === 'string' && thumb.startsWith('data:image/') && thumb.length <= 20_000
-    ? thumb
-    : null
-}
+
+// A régua da miniatura mora em `creation-thumb` (a lista do Criar, no cliente, usa a mesma).
+export { creationThumb } from './creation-thumb'
 
 const CLOUD = [
   { id: 'estudio-completo', tool: 'studio', parameter: 'projeto' },
@@ -94,6 +94,7 @@ async function cloudRead(
             updatedAt: item.itemUpdatedAt,
             tool: space.id,
             itemId: item.itemId,
+            ...(item.bytes !== undefined ? { bytes: item.bytes } : {}),
           },
         ]
       : [],
@@ -138,7 +139,8 @@ async function boardRead(read: Read, editable: boolean): Promise<HomeCreationRea
       updatedAt: board.updatedAt,
       href: editable ? `/pensa?quadro=${encodeURIComponent(board.id)}` : '/criar#acervo',
       description: 'Sua ideia guardada no Pensa.',
-      coverImageUrl: null,
+      // Marco C (C3b): a miniatura desenhada do quadro (o Members gera ao salvar).
+      coverImageUrl: creationThumb(board.thumb),
       tool: 'pensa' as const,
     })),
   }

@@ -1,0 +1,97 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-explorador",
+  "lessonSlug": "matematica-olimpica-explorador-15-operacoes",
+  "title": "Escolher e conferir as quatro operações",
+  "blocks": [
+    {
+      "key": "video-15-ideia",
+      "plannedVideo": "Título: Escolher e conferir as quatro operações\n\nFala integral e direção visual no roteiro 15-operacoes.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-15-aplicar",
+      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 15-operacoes.roteiro.md, Parte 2."
+    },
+    {
+      "key": "verificacao",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 100,
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Guarde 31 peças em caixas que comportam no máximo 5. Qual é a menor quantidade de caixas para guardar todas?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "7.0"
+              },
+              {
+                "id": "b",
+                "label": "8.0"
+              },
+              {
+                "id": "c",
+                "label": "9.0"
+              },
+              {
+                "id": "d",
+                "label": "10.0"
+              },
+              {
+                "id": "e",
+                "label": "11.0"
+              }
+            ],
+            "correctChoiceIds": ["a"],
+            "explanation": "6 caixas guardam 30, mas sobra uma peça. É necessária a caixa 7."
+          }
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Escolher e conferir as quatro operações",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "intent": "explanation",
+      "blockKeys": ["video-15-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-15-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Um exemplo para conferir",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "intent": "explanation",
+      "blockKeys": ["video-15-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-15-aplicar"]
+      }
+    },
+    {
+      "key": "revisao",
+      "title": "Uma resposta para conferir",
+      "objective": "Aplicar a ideia num caso novo.",
+      "intent": "explanation",
+      "blockKeys": ["verificacao"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": []
+      }
+    }
+  ]
+}

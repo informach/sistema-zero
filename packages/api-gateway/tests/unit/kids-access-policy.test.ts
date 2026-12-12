@@ -401,3 +401,28 @@ describe('suporte na área da criança (kids.support)', () => {
       expect(kidsMayAccess(support, path, 'GET', 'crianca')).toBe(false)
   })
 })
+
+test('Marco B (B3): o "Para fazer" de casa lê só as atividades da escola da própria criança', () => {
+  const path = '/institutions/learner/school-activities'
+  const support: KidsSessionClaim = { kind: 'support', sessionId: crypto.randomUUID() }
+  const school: KidsSessionClaim = {
+    kind: 'school',
+    sessionId: crypto.randomUUID(),
+    deviceId: crypto.randomUUID(),
+    institutionId: crypto.randomUUID(),
+    badgeId: crypto.randomUUID(),
+  }
+  expect(kidsMayAccess(student, path, 'GET', 'crianca')).toBe(true)
+  expect(kidsMayAccess(support, path, 'GET', 'crianca')).toBe(true)
+  // Só o GET exato; o crachá da escola usa as rotas do tablet.
+  expect(kidsMayAccess(student, path, 'POST', 'crianca')).toBe(false)
+  expect(kidsMayAccess(support, path, 'POST', 'crianca')).toBe(false)
+  expect(kidsMayAccess(school, path, 'GET', 'crianca')).toBe(false)
+  for (const outro of [
+    `${path}/x`,
+    '/institutions/learner',
+    '/institutions/learner/school-activities/../school',
+    '/institutions/family/children/11111111-1111-4111-8111-111111111111/school',
+  ])
+    expect([outro, kidsMayAccess(student, outro, 'GET', 'crianca')]).toEqual([outro, false])
+})

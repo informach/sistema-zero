@@ -1,0 +1,351 @@
+{
+  "kind": "illustration",
+  "title": "Comparar quadrados para localizar uma raiz",
+  "description": "Quadrados de lados quatro e cinco têm áreas dezesseis e vinte e cinco. A raiz de vinte está entre quatro e cinco.",
+  "width": 800,
+  "height": 440,
+  "elements": [
+    {
+      "shape": "rect",
+      "origin": [90, 60],
+      "width": 60,
+      "height": 60,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [150, 60],
+      "width": 60,
+      "height": 60,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [210, 60],
+      "width": 60,
+      "height": 60,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [270, 60],
+      "width": 60,
+      "height": 60,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [90, 120],
+      "width": 60,
+      "height": 60,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [150, 120],
+      "width": 60,
+      "height": 60,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [210, 120],
+      "width": 60,
+      "height": 60,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [270, 120],
+      "width": 60,
+      "height": 60,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [90, 180],
+      "width": 60,
+      "height": 60,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [150, 180],
+      "width": 60,
+      "height": 60,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [210, 180],
+      "width": 60,
+      "height": 60,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [270, 180],
+      "width": 60,
+      "height": 60,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [90, 240],
+      "width": 60,
+      "height": 60,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [150, 240],
+      "width": 60,
+      "height": 60,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [210, 240],
+      "width": 60,
+      "height": 60,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [270, 240],
+      "width": 60,
+      "height": 60,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [440, 60],
+      "width": 60,
+      "height": 60,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [500, 60],
+      "width": 60,
+      "height": 60,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [560, 60],
+      "width": 60,
+      "height": 60,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [620, 60],
+      "width": 60,
+      "height": 60,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [680, 60],
+      "width": 60,
+      "height": 60,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [440, 120],
+      "width": 60,
+      "height": 60,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [500, 120],
+      "width": 60,
+      "height": 60,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [560, 120],
+      "width": 60,
+      "height": 60,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [620, 120],
+      "width": 60,
+      "height": 60,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [680, 120],
+      "width": 60,
+      "height": 60,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [440, 180],
+      "width": 60,
+      "height": 60,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [500, 180],
+      "width": 60,
+      "height": 60,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [560, 180],
+      "width": 60,
+      "height": 60,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [620, 180],
+      "width": 60,
+      "height": 60,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [680, 180],
+      "width": 60,
+      "height": 60,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [440, 240],
+      "width": 60,
+      "height": 60,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [500, 240],
+      "width": 60,
+      "height": 60,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [560, 240],
+      "width": 60,
+      "height": 60,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [620, 240],
+      "width": 60,
+      "height": 60,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [680, 240],
+      "width": 60,
+      "height": 60,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [440, 300],
+      "width": 60,
+      "height": 60,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [500, 300],
+      "width": 60,
+      "height": 60,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [560, 300],
+      "width": 60,
+      "height": 60,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [620, 300],
+      "width": 60,
+      "height": 60,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [680, 300],
+      "width": 60,
+      "height": 60,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [130, 370],
+      "text": "16 < 20",
+      "size": 30,
+      "color": "ink"
+    },
+    {
+      "shape": "text",
+      "origin": [470, 400],
+      "text": "20 < 25",
+      "size": 30,
+      "color": "ink"
+    }
+  ]
+}

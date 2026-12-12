@@ -60,13 +60,13 @@ test('salva escolha por perfil e não altera a preferência confirmada se houver
       <PlatformPreferences />
     </PlatformSupports>,
   )
-  fireEvent.click(view.getByRole('checkbox', { name: 'Controles maiores' }))
+  fireEvent.click(view.getByRole('switch', { name: 'Botões maiores' }))
   await waitFor(() =>
     expect(view.getByRole('status').textContent).toContain('preferência anterior'),
   )
-  expect(
-    view.getByRole('checkbox', { name: 'Controles maiores' }).getAttribute('checked'),
-  ).toBeNull()
+  expect((view.getByRole('switch', { name: 'Botões maiores' }) as HTMLInputElement).checked).toBe(
+    false,
+  )
   expect(document.documentElement.dataset.szLargeControls).toBe('false')
 })
 test('somente leitura não altera preferências; participação não é autorizada por um checkbox infantil', () => {
@@ -85,9 +85,9 @@ test('somente leitura não altera preferências; participação não é autoriza
       </PlatformSupports>,
     )
     expect(view.queryByRole('checkbox', { name: /ranking/ })).toBeNull()
-    expect(
-      view.getByRole('checkbox', { name: 'Controles maiores' }).closest('fieldset')?.disabled,
-    ).toBe(true)
+    expect(view.getByRole('switch', { name: 'Botões maiores' }).closest('fieldset')?.disabled).toBe(
+      true,
+    )
     cleanup()
   }
 })

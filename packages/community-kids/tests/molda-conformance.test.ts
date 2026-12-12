@@ -51,6 +51,7 @@ describe('a tool `molda` no members (fonte)', () => {
       'lesson-studio',
       'lesson-pinta',
       'lesson-molda',
+      'lesson-pensa',
     ])
     expect(CREATION_ACCESS_REF.molda).toBe('molda')
     expect(Object.keys(emptyCountByTool())).toEqual([...CREATION_TOOLS])
@@ -136,7 +137,10 @@ describe('os espelhos fora do members', () => {
     expect(read('members/src/domain/creations/creation.ts')).toContain(
       "import { CREATION_STORAGE_TOOLS as CREATION_TOOLS } from '@sistemazero/core/creations'",
     )
-    expect(toolEnumOf(read('member-shell/src/routes/creations.ts'))).toEqual([...CREATION_TOOLS])
+    // O Pensa da aula só escreve pelo protocolo canônico; a porta legada deve recusá-lo.
+    expect(toolEnumOf(read('member-shell/src/routes/creations.ts'))).toEqual(
+      CREATION_TOOLS.filter((tool) => tool !== 'lesson-pensa'),
+    )
     expect(unionOf(read('member-shell/src/lib/types.ts'), 'CreationToolView')).toEqual([
       ...CREATION_TOOLS,
     ])

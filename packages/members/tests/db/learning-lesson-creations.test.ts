@@ -223,6 +223,70 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect((await db().select().from(lessonCreationIntents)).length).toBe(1)
       expect((await db().select().from(learningLessonCreationObjects)).length).toBe(1)
     })
+    test('Pensa: migration admite intenção e objeto da aula e impede partes e sujeito estrangeiro', async () => {
+      const f = lessonCreationProtocolFixture('lesson-pensa'),
+        ticket = buildLessonCreationTicket(f.origin(), 1, [], [], f.clock()),
+        identity = f.context.identity
+      if (identity.kind !== 'learner_profile') throw Error('Perfil esperado')
+      await insertCreationSubjectGenerationFixture(db(), {
+        identity,
+        authCreatedAtUTC6: ticket.generationCreatedAt,
+        acceptedAt: f.clock(),
+      })
+      const row: typeof lessonCreationIntents.$inferInsert = {
+        subjectKind: identity.kind,
+        subjectId: identity.profileId,
+        creatorAccountSnapshotId: identity.creatorAccountSnapshotId,
+        authCreatedAt: ticket.generationCreatedAt,
+        operationId: ticket.operationId,
+        tool: ticket.tool,
+        blockId: ticket.blockId,
+        revision: 1,
+        request: f.request,
+        requestHash: ticket.requestHash,
+        ticket,
+        ticketHash: lessonCreationHash(ticket),
+        acceptedAt: new Date(ticket.acceptedAt),
+        expiresAt: new Date(ticket.expiresAt),
+      }
+      await db().insert(lessonCreationIntents).values(row)
+      const object: typeof learningLessonCreationObjects.$inferInsert = {
+        id: randomUUID(),
+        subjectKind: identity.kind,
+        subjectId: identity.profileId,
+        creatorAccountSnapshotId: identity.creatorAccountSnapshotId,
+        authCreatedAt: ticket.generationCreatedAt,
+        operationId: ticket.operationId,
+        tool: ticket.tool,
+        blockId: ticket.blockId,
+        revision: 1,
+        ticketHash: row.ticketHash,
+        objectKey: ticket.storageKey,
+        role: 'main',
+        gzipSha256: ticket.gzipSha256,
+        bytes: ticket.manifestBytes,
+        notBefore: new Date(Date.parse(ticket.expiresAt) + 1200000),
+      }
+      await db().insert(learningLessonCreationObjects).values(object)
+      const parts = await failure(
+        db()
+          .insert(learningLessonCreationObjects)
+          .values({ ...object, id: randomUUID(), role: 'part' }),
+      )
+      expect(sqlFailureMatches(parts, ['23514'])).toBe(true)
+      const foreign = await failure(
+        db()
+          .insert(lessonCreationIntents)
+          .values({ ...row, subjectId: randomUUID(), operationId: randomUUID() }),
+      )
+      expect(sqlFailureMatches(foreign, ['23503', '23514'])).toBe(true)
+      expect(
+        await db()
+          .select()
+          .from(lessonCreationIntents)
+          .where(eq(lessonCreationIntents.operationId, ticket.operationId)),
+      ).toHaveLength(1)
+    })
     test('legacy e pausa real recusam store sem criar índice/intenção/objeto/âncora; não devolvem falso vazio', async () => {
       const f = lessonCreationProtocolFixture('lesson-molda', 'reserve', {
           id: randomUUID(),

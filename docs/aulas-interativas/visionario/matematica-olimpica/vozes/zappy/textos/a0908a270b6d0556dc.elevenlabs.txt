@@ -1,0 +1,1 @@
+[engaging, conversational voice] Prove o passo de indução da soma dos primeiros n ímpares: suponha que a soma até k é k ao quadrado e mostre a soma até k mais 1.

@@ -1,0 +1,2620 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "sistemazero.matematica.olimpica",
+  "key": "matematica-construtor-basico",
+  "contentVersion": 1,
+  "library": {
+    "slug": "matematica-construtor-basico",
+    "title": "Matemática · Construtor · Básico",
+    "description": "Composição editorial de matemática por faixa e dificuldade. Importar como rascunho e conferir identidades e vínculos na prévia.",
+    "curriculumFramework": null
+  },
+  "activities": [
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.construtor.calendario.basic.3",
+      "contentVersion": 1,
+      "content": {
+        "title": "Básico · Desafio 88",
+        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Separar compreensão do enunciado, domínio da operação e uso da representação. Ensinar unidades, legenda e referência usadas.",
+          "Conectar desenho, tabela e conta. Apresentar cada condição isolada e depois mostrar como elas atuam juntas.",
+          "Oferecer um registro parcial para completar e um plano curto consultável. Pedir que mostre como um dado aparece no modelo.",
+          "Apresentar outro problema com a mesma relação e retirar uma etapa do modelo. Conservar a consulta às convenções.",
+          "Relacionar duas condições, conferir e explicar o que mudou no novo caso. Dificuldade de cálculo não é automaticamente dificuldade conceitual."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": [
+              "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Hoje é segunda-feira. Daqui a 28 dias, quantos dias terão passado depois da última segunda-feira?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
+                    },
+                    "solution": {
+                      "value": 0.0,
+                      "tolerance": 0,
+                      "misreads": [],
+                      "explanation": "28 dias são 4 semanas completas. O dia da semana é novamente segunda-feira."
+                    },
+                    "representationTools": "math-board"
+                  }
+                },
+                "learning": {
+                  "skillKey": "calendario",
+                  "problemFamilyKey": "mo:calendario:basic",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.construtor.calendario.basic.3"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 4,
+            "to": 5
+          },
+          "suggestedAges": {
+            "from": 9,
+            "to": 10
+          },
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "construtor",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Calendario",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Uma relação central explícita.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.construtor.calendario.basic.3",
+          "sourceKind": "mission",
+          "skillKeys": ["calendario"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 4,
+            "to": 5
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.construtor.calendario.basic.4",
+      "contentVersion": 1,
+      "content": {
+        "title": "Básico · Desafio 89",
+        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Separar compreensão do enunciado, domínio da operação e uso da representação. Ensinar unidades, legenda e referência usadas.",
+          "Conectar desenho, tabela e conta. Apresentar cada condição isolada e depois mostrar como elas atuam juntas.",
+          "Oferecer um registro parcial para completar e um plano curto consultável. Pedir que mostre como um dado aparece no modelo.",
+          "Apresentar outro problema com a mesma relação e retirar uma etapa do modelo. Conservar a consulta às convenções.",
+          "Relacionar duas condições, conferir e explicar o que mudou no novo caso. Dificuldade de cálculo não é automaticamente dificuldade conceitual."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": [
+              "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Hoje é segunda-feira. Daqui a 35 dias, quantos dias terão passado depois da última segunda-feira?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
+                    },
+                    "solution": {
+                      "value": 0.0,
+                      "tolerance": 0,
+                      "misreads": [],
+                      "explanation": "35 dias são 5 semanas completas. O dia da semana é novamente segunda-feira."
+                    },
+                    "representationTools": "math-board"
+                  }
+                },
+                "learning": {
+                  "skillKey": "calendario",
+                  "problemFamilyKey": "mo:calendario:basic",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.construtor.calendario.basic.4"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 4,
+            "to": 5
+          },
+          "suggestedAges": {
+            "from": 9,
+            "to": 10
+          },
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "construtor",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Calendario",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Uma relação central explícita.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.construtor.calendario.basic.4",
+          "sourceKind": "mission",
+          "skillKeys": ["calendario"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 4,
+            "to": 5
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.construtor.extremos.basic.1",
+      "contentVersion": 1,
+      "content": {
+        "title": "Básico · Desafio 90",
+        "description": "Resolver, conferir e explicar uma relação de extremos.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Separar compreensão do enunciado, domínio da operação e uso da representação. Ensinar unidades, legenda e referência usadas.",
+          "Conectar desenho, tabela e conta. Apresentar cada condição isolada e depois mostrar como elas atuam juntas.",
+          "Oferecer um registro parcial para completar e um plano curto consultável. Pedir que mostre como um dado aparece no modelo.",
+          "Apresentar outro problema com a mesma relação e retirar uma etapa do modelo. Conservar a consulta às convenções.",
+          "Relacionar duas condições, conferir e explicar o que mudou no novo caso. Dificuldade de cálculo não é automaticamente dificuldade conceitual."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": [
+              "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual é o maior número de três algarismos formado usando 0, 2 e 3 uma única vez?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
+                    },
+                    "solution": {
+                      "value": 320.0,
+                      "tolerance": 0,
+                      "misreads": [],
+                      "explanation": "A centena recebe 3, a dezena 2 e a unidade zero."
+                    },
+                    "representationTools": "math-board"
+                  }
+                },
+                "learning": {
+                  "skillKey": "extremos",
+                  "problemFamilyKey": "mo:extremos:basic",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.construtor.extremos.basic.1"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 4,
+            "to": 5
+          },
+          "suggestedAges": {
+            "from": 9,
+            "to": 10
+          },
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "construtor",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Extremos",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Uma relação central explícita.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.construtor.extremos.basic.1",
+          "sourceKind": "mission",
+          "skillKeys": ["extremos"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 4,
+            "to": 5
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.construtor.extremos.basic.2",
+      "contentVersion": 1,
+      "content": {
+        "title": "Básico · Desafio 91",
+        "description": "Resolver, conferir e explicar uma relação de extremos.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Separar compreensão do enunciado, domínio da operação e uso da representação. Ensinar unidades, legenda e referência usadas.",
+          "Conectar desenho, tabela e conta. Apresentar cada condição isolada e depois mostrar como elas atuam juntas.",
+          "Oferecer um registro parcial para completar e um plano curto consultável. Pedir que mostre como um dado aparece no modelo.",
+          "Apresentar outro problema com a mesma relação e retirar uma etapa do modelo. Conservar a consulta às convenções.",
+          "Relacionar duas condições, conferir e explicar o que mudou no novo caso. Dificuldade de cálculo não é automaticamente dificuldade conceitual."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": [
+              "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual é o maior número de três algarismos formado usando 0, 3 e 4 uma única vez?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
+                    },
+                    "solution": {
+                      "value": 430.0,
+                      "tolerance": 0,
+                      "misreads": [],
+                      "explanation": "A centena recebe 4, a dezena 3 e a unidade zero."
+                    },
+                    "representationTools": "math-board"
+                  }
+                },
+                "learning": {
+                  "skillKey": "extremos",
+                  "problemFamilyKey": "mo:extremos:basic",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.construtor.extremos.basic.2"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 4,
+            "to": 5
+          },
+          "suggestedAges": {
+            "from": 9,
+            "to": 10
+          },
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "construtor",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Extremos",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Uma relação central explícita.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.construtor.extremos.basic.2",
+          "sourceKind": "mission",
+          "skillKeys": ["extremos"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 4,
+            "to": 5
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.construtor.extremos.basic.3",
+      "contentVersion": 1,
+      "content": {
+        "title": "Básico · Desafio 92",
+        "description": "Resolver, conferir e explicar uma relação de extremos.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Separar compreensão do enunciado, domínio da operação e uso da representação. Ensinar unidades, legenda e referência usadas.",
+          "Conectar desenho, tabela e conta. Apresentar cada condição isolada e depois mostrar como elas atuam juntas.",
+          "Oferecer um registro parcial para completar e um plano curto consultável. Pedir que mostre como um dado aparece no modelo.",
+          "Apresentar outro problema com a mesma relação e retirar uma etapa do modelo. Conservar a consulta às convenções.",
+          "Relacionar duas condições, conferir e explicar o que mudou no novo caso. Dificuldade de cálculo não é automaticamente dificuldade conceitual."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": [
+              "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual é o maior número de três algarismos formado usando 0, 4 e 5 uma única vez?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
+                    },
+                    "solution": {
+                      "value": 540.0,
+                      "tolerance": 0,
+                      "misreads": [],
+                      "explanation": "A centena recebe 5, a dezena 4 e a unidade zero."
+                    },
+                    "representationTools": "math-board"
+                  }
+                },
+                "learning": {
+                  "skillKey": "extremos",
+                  "problemFamilyKey": "mo:extremos:basic",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.construtor.extremos.basic.3"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 4,
+            "to": 5
+          },
+          "suggestedAges": {
+            "from": 9,
+            "to": 10
+          },
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "construtor",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Extremos",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Uma relação central explícita.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.construtor.extremos.basic.3",
+          "sourceKind": "mission",
+          "skillKeys": ["extremos"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 4,
+            "to": 5
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.construtor.extremos.basic.4",
+      "contentVersion": 1,
+      "content": {
+        "title": "Básico · Desafio 93",
+        "description": "Resolver, conferir e explicar uma relação de extremos.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Separar compreensão do enunciado, domínio da operação e uso da representação. Ensinar unidades, legenda e referência usadas.",
+          "Conectar desenho, tabela e conta. Apresentar cada condição isolada e depois mostrar como elas atuam juntas.",
+          "Oferecer um registro parcial para completar e um plano curto consultável. Pedir que mostre como um dado aparece no modelo.",
+          "Apresentar outro problema com a mesma relação e retirar uma etapa do modelo. Conservar a consulta às convenções.",
+          "Relacionar duas condições, conferir e explicar o que mudou no novo caso. Dificuldade de cálculo não é automaticamente dificuldade conceitual."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": [
+              "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual é o maior número de três algarismos formado usando 0, 5 e 6 uma única vez?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
+                    },
+                    "solution": {
+                      "value": 650.0,
+                      "tolerance": 0,
+                      "misreads": [],
+                      "explanation": "A centena recebe 6, a dezena 5 e a unidade zero."
+                    },
+                    "representationTools": "math-board"
+                  }
+                },
+                "learning": {
+                  "skillKey": "extremos",
+                  "problemFamilyKey": "mo:extremos:basic",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.construtor.extremos.basic.4"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 4,
+            "to": 5
+          },
+          "suggestedAges": {
+            "from": 9,
+            "to": 10
+          },
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "construtor",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Extremos",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Uma relação central explícita.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.construtor.extremos.basic.4",
+          "sourceKind": "mission",
+          "skillKeys": ["extremos"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 4,
+            "to": 5
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.construtor.poligonos.basic.1",
+      "contentVersion": 1,
+      "content": {
+        "title": "Básico · Desafio 94",
+        "description": "Resolver, conferir e explicar uma relação de poligonos.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Separar compreensão do enunciado, domínio da operação e uso da representação. Ensinar unidades, legenda e referência usadas.",
+          "Conectar desenho, tabela e conta. Apresentar cada condição isolada e depois mostrar como elas atuam juntas.",
+          "Oferecer um registro parcial para completar e um plano curto consultável. Pedir que mostre como um dado aparece no modelo.",
+          "Apresentar outro problema com a mesma relação e retirar uma etapa do modelo. Conservar a consulta às convenções.",
+          "Relacionar duas condições, conferir e explicar o que mudou no novo caso. Dificuldade de cálculo não é automaticamente dificuldade conceitual."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": [
+              "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um polígono convexo tem 5 lados. Em quantos triângulos ele se divide ao traçar todas as diagonais a partir de um vértice?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
+                    },
+                    "solution": {
+                      "value": 3.0,
+                      "tolerance": 0,
+                      "misreads": [],
+                      "explanation": "De um vértice, a divisão produz n−2: 5−2=3."
+                    },
+                    "representationTools": "math-board"
+                  }
+                },
+                "learning": {
+                  "skillKey": "poligonos",
+                  "problemFamilyKey": "mo:poligonos:basic",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.construtor.poligonos.basic.1"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 4,
+            "to": 5
+          },
+          "suggestedAges": {
+            "from": 9,
+            "to": 10
+          },
+          "primaryArea": "ma-formas-transformacoes",
+          "secondaryAreas": [],
+          "ageBand": "construtor",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Poligonos",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Uma relação central explícita.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.construtor.poligonos.basic.1",
+          "sourceKind": "mission",
+          "skillKeys": ["poligonos"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 4,
+            "to": 5
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.construtor.poligonos.basic.2",
+      "contentVersion": 1,
+      "content": {
+        "title": "Básico · Desafio 95",
+        "description": "Resolver, conferir e explicar uma relação de poligonos.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Separar compreensão do enunciado, domínio da operação e uso da representação. Ensinar unidades, legenda e referência usadas.",
+          "Conectar desenho, tabela e conta. Apresentar cada condição isolada e depois mostrar como elas atuam juntas.",
+          "Oferecer um registro parcial para completar e um plano curto consultável. Pedir que mostre como um dado aparece no modelo.",
+          "Apresentar outro problema com a mesma relação e retirar uma etapa do modelo. Conservar a consulta às convenções.",
+          "Relacionar duas condições, conferir e explicar o que mudou no novo caso. Dificuldade de cálculo não é automaticamente dificuldade conceitual."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": [
+              "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um polígono convexo tem 6 lados. Em quantos triângulos ele se divide ao traçar todas as diagonais a partir de um vértice?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
+                    },
+                    "solution": {
+                      "value": 4.0,
+                      "tolerance": 0,
+                      "misreads": [],
+                      "explanation": "De um vértice, a divisão produz n−2: 6−2=4."
+                    },
+                    "representationTools": "math-board"
+                  }
+                },
+                "learning": {
+                  "skillKey": "poligonos",
+                  "problemFamilyKey": "mo:poligonos:basic",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.construtor.poligonos.basic.2"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 4,
+            "to": 5
+          },
+          "suggestedAges": {
+            "from": 9,
+            "to": 10
+          },
+          "primaryArea": "ma-formas-transformacoes",
+          "secondaryAreas": [],
+          "ageBand": "construtor",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Poligonos",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Uma relação central explícita.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.construtor.poligonos.basic.2",
+          "sourceKind": "mission",
+          "skillKeys": ["poligonos"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 4,
+            "to": 5
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.construtor.poligonos.basic.3",
+      "contentVersion": 1,
+      "content": {
+        "title": "Básico · Desafio 96",
+        "description": "Resolver, conferir e explicar uma relação de poligonos.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Separar compreensão do enunciado, domínio da operação e uso da representação. Ensinar unidades, legenda e referência usadas.",
+          "Conectar desenho, tabela e conta. Apresentar cada condição isolada e depois mostrar como elas atuam juntas.",
+          "Oferecer um registro parcial para completar e um plano curto consultável. Pedir que mostre como um dado aparece no modelo.",
+          "Apresentar outro problema com a mesma relação e retirar uma etapa do modelo. Conservar a consulta às convenções.",
+          "Relacionar duas condições, conferir e explicar o que mudou no novo caso. Dificuldade de cálculo não é automaticamente dificuldade conceitual."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": [
+              "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um polígono convexo tem 7 lados. Em quantos triângulos ele se divide ao traçar todas as diagonais a partir de um vértice?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
+                    },
+                    "solution": {
+                      "value": 5.0,
+                      "tolerance": 0,
+                      "misreads": [],
+                      "explanation": "De um vértice, a divisão produz n−2: 7−2=5."
+                    },
+                    "representationTools": "math-board"
+                  }
+                },
+                "learning": {
+                  "skillKey": "poligonos",
+                  "problemFamilyKey": "mo:poligonos:basic",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.construtor.poligonos.basic.3"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 4,
+            "to": 5
+          },
+          "suggestedAges": {
+            "from": 9,
+            "to": 10
+          },
+          "primaryArea": "ma-formas-transformacoes",
+          "secondaryAreas": [],
+          "ageBand": "construtor",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Poligonos",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Uma relação central explícita.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.construtor.poligonos.basic.3",
+          "sourceKind": "mission",
+          "skillKeys": ["poligonos"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 4,
+            "to": 5
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.construtor.poligonos.basic.4",
+      "contentVersion": 1,
+      "content": {
+        "title": "Básico · Desafio 97",
+        "description": "Resolver, conferir e explicar uma relação de poligonos.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Separar compreensão do enunciado, domínio da operação e uso da representação. Ensinar unidades, legenda e referência usadas.",
+          "Conectar desenho, tabela e conta. Apresentar cada condição isolada e depois mostrar como elas atuam juntas.",
+          "Oferecer um registro parcial para completar e um plano curto consultável. Pedir que mostre como um dado aparece no modelo.",
+          "Apresentar outro problema com a mesma relação e retirar uma etapa do modelo. Conservar a consulta às convenções.",
+          "Relacionar duas condições, conferir e explicar o que mudou no novo caso. Dificuldade de cálculo não é automaticamente dificuldade conceitual."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": [
+              "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um polígono convexo tem 8 lados. Em quantos triângulos ele se divide ao traçar todas as diagonais a partir de um vértice?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
+                    },
+                    "solution": {
+                      "value": 6.0,
+                      "tolerance": 0,
+                      "misreads": [],
+                      "explanation": "De um vértice, a divisão produz n−2: 8−2=6."
+                    },
+                    "representationTools": "math-board"
+                  }
+                },
+                "learning": {
+                  "skillKey": "poligonos",
+                  "problemFamilyKey": "mo:poligonos:basic",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.construtor.poligonos.basic.4"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 4,
+            "to": 5
+          },
+          "suggestedAges": {
+            "from": 9,
+            "to": 10
+          },
+          "primaryArea": "ma-formas-transformacoes",
+          "secondaryAreas": [],
+          "ageBand": "construtor",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Poligonos",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Uma relação central explícita.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.construtor.poligonos.basic.4",
+          "sourceKind": "mission",
+          "skillKeys": ["poligonos"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 4,
+            "to": 5
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.construtor.gavetas.basic.1",
+      "contentVersion": 1,
+      "content": {
+        "title": "Básico · Desafio 98",
+        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Separar compreensão do enunciado, domínio da operação e uso da representação. Ensinar unidades, legenda e referência usadas.",
+          "Conectar desenho, tabela e conta. Apresentar cada condição isolada e depois mostrar como elas atuam juntas.",
+          "Oferecer um registro parcial para completar e um plano curto consultável. Pedir que mostre como um dado aparece no modelo.",
+          "Apresentar outro problema com a mesma relação e retirar uma etapa do modelo. Conservar a consulta às convenções.",
+          "Relacionar duas condições, conferir e explicar o que mudou no novo caso. Dificuldade de cálculo não é automaticamente dificuldade conceitual."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": [
+              "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Você distribui 3 peças em 2 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
+                    },
+                    "solution": {
+                      "value": 2.0,
+                      "tolerance": 0,
+                      "misreads": [],
+                      "explanation": "Se cada caixa tivesse no máximo uma, só caberiam 2 peças."
+                    },
+                    "representationTools": "math-board"
+                  }
+                },
+                "learning": {
+                  "skillKey": "gavetas",
+                  "problemFamilyKey": "mo:gavetas:basic",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.construtor.gavetas.basic.1"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 4,
+            "to": 5
+          },
+          "suggestedAges": {
+            "from": 9,
+            "to": 10
+          },
+          "primaryArea": "ma-contagem-numeracao",
+          "secondaryAreas": [],
+          "ageBand": "construtor",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Gavetas",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Uma relação central explícita.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.construtor.gavetas.basic.1",
+          "sourceKind": "mission",
+          "skillKeys": ["gavetas"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 4,
+            "to": 5
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.construtor.gavetas.basic.2",
+      "contentVersion": 1,
+      "content": {
+        "title": "Básico · Desafio 99",
+        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Separar compreensão do enunciado, domínio da operação e uso da representação. Ensinar unidades, legenda e referência usadas.",
+          "Conectar desenho, tabela e conta. Apresentar cada condição isolada e depois mostrar como elas atuam juntas.",
+          "Oferecer um registro parcial para completar e um plano curto consultável. Pedir que mostre como um dado aparece no modelo.",
+          "Apresentar outro problema com a mesma relação e retirar uma etapa do modelo. Conservar a consulta às convenções.",
+          "Relacionar duas condições, conferir e explicar o que mudou no novo caso. Dificuldade de cálculo não é automaticamente dificuldade conceitual."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": [
+              "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Você distribui 4 peças em 3 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
+                    },
+                    "solution": {
+                      "value": 2.0,
+                      "tolerance": 0,
+                      "misreads": [],
+                      "explanation": "Se cada caixa tivesse no máximo uma, só caberiam 3 peças."
+                    },
+                    "representationTools": "math-board"
+                  }
+                },
+                "learning": {
+                  "skillKey": "gavetas",
+                  "problemFamilyKey": "mo:gavetas:basic",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.construtor.gavetas.basic.2"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 4,
+            "to": 5
+          },
+          "suggestedAges": {
+            "from": 9,
+            "to": 10
+          },
+          "primaryArea": "ma-contagem-numeracao",
+          "secondaryAreas": [],
+          "ageBand": "construtor",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Gavetas",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Uma relação central explícita.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.construtor.gavetas.basic.2",
+          "sourceKind": "mission",
+          "skillKeys": ["gavetas"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 4,
+            "to": 5
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.construtor.gavetas.basic.3",
+      "contentVersion": 1,
+      "content": {
+        "title": "Básico · Desafio 100",
+        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Separar compreensão do enunciado, domínio da operação e uso da representação. Ensinar unidades, legenda e referência usadas.",
+          "Conectar desenho, tabela e conta. Apresentar cada condição isolada e depois mostrar como elas atuam juntas.",
+          "Oferecer um registro parcial para completar e um plano curto consultável. Pedir que mostre como um dado aparece no modelo.",
+          "Apresentar outro problema com a mesma relação e retirar uma etapa do modelo. Conservar a consulta às convenções.",
+          "Relacionar duas condições, conferir e explicar o que mudou no novo caso. Dificuldade de cálculo não é automaticamente dificuldade conceitual."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": [
+              "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Você distribui 5 peças em 4 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
+                    },
+                    "solution": {
+                      "value": 2.0,
+                      "tolerance": 0,
+                      "misreads": [],
+                      "explanation": "Se cada caixa tivesse no máximo uma, só caberiam 4 peças."
+                    },
+                    "representationTools": "math-board"
+                  }
+                },
+                "learning": {
+                  "skillKey": "gavetas",
+                  "problemFamilyKey": "mo:gavetas:basic",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.construtor.gavetas.basic.3"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 4,
+            "to": 5
+          },
+          "suggestedAges": {
+            "from": 9,
+            "to": 10
+          },
+          "primaryArea": "ma-contagem-numeracao",
+          "secondaryAreas": [],
+          "ageBand": "construtor",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Gavetas",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Uma relação central explícita.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.construtor.gavetas.basic.3",
+          "sourceKind": "mission",
+          "skillKeys": ["gavetas"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 4,
+            "to": 5
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.construtor.gavetas.basic.4",
+      "contentVersion": 1,
+      "content": {
+        "title": "Básico · Desafio 101",
+        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Separar compreensão do enunciado, domínio da operação e uso da representação. Ensinar unidades, legenda e referência usadas.",
+          "Conectar desenho, tabela e conta. Apresentar cada condição isolada e depois mostrar como elas atuam juntas.",
+          "Oferecer um registro parcial para completar e um plano curto consultável. Pedir que mostre como um dado aparece no modelo.",
+          "Apresentar outro problema com a mesma relação e retirar uma etapa do modelo. Conservar a consulta às convenções.",
+          "Relacionar duas condições, conferir e explicar o que mudou no novo caso. Dificuldade de cálculo não é automaticamente dificuldade conceitual."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": [
+              "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Você distribui 6 peças em 5 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
+                    },
+                    "solution": {
+                      "value": 2.0,
+                      "tolerance": 0,
+                      "misreads": [],
+                      "explanation": "Se cada caixa tivesse no máximo uma, só caberiam 5 peças."
+                    },
+                    "representationTools": "math-board"
+                  }
+                },
+                "learning": {
+                  "skillKey": "gavetas",
+                  "problemFamilyKey": "mo:gavetas:basic",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.construtor.gavetas.basic.4"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 4,
+            "to": 5
+          },
+          "suggestedAges": {
+            "from": 9,
+            "to": 10
+          },
+          "primaryArea": "ma-contagem-numeracao",
+          "secondaryAreas": [],
+          "ageBand": "construtor",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Gavetas",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Uma relação central explícita.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.construtor.gavetas.basic.4",
+          "sourceKind": "mission",
+          "skillKeys": ["gavetas"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 4,
+            "to": 5
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.construtor.oficina-pecas.basic",
+      "contentVersion": 1,
+      "content": {
+        "title": "Oficina de peças · Básico",
+        "description": "Prever, construir uma montagem própria, conferir em vistas diferentes e transferir para um caso novo.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta", "montagem", "transferir"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "montagem",
+            "statement": "Preencher o alvo com todas as peças e sem sobreposição.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "transferir",
+            "statement": "Aplicar a relação em um caso diferente e justificar por fala, desenho ou escrita.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia e ajude a operar sem escolher o encaixe.",
+          "Pergunte o que a tentativa mostrou e deixe a pessoa decidir a próxima mudança."
+        ],
+        "professionalGuidance": [
+          "Separar compreensão do enunciado, domínio da operação e uso da representação. Ensinar unidades, legenda e referência usadas.",
+          "Conectar desenho, tabela e conta. Apresentar cada condição isolada e depois mostrar como elas atuam juntas.",
+          "Oferecer um registro parcial para completar e um plano curto consultável. Pedir que mostre como um dado aparece no modelo.",
+          "Apresentar outro problema com a mesma relação e retirar uma etapa do modelo. Conservar a consulta às convenções.",
+          "Relacionar duas condições, conferir e explicar o que mudou no novo caso. Dificuldade de cálculo não é automaticamente dificuldade conceitual."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 15,
+            "prerequisites": [],
+            "supports": [
+              "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Antes de montar: sua previsão",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Antes de montar, as peças têm, respectivamente, 5, 1, 6 unidades. Quantas unidades há ao todo? Conte todas as camadas.",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
+                    },
+                    "solution": {
+                      "value": 12.0,
+                      "tolerance": 0,
+                      "misreads": [],
+                      "explanation": "Some as células de cada peça. O alvo completo tem 3×2×2=12 unidades."
+                    },
+                    "representationTools": "math-board",
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "As unidades de cada peça",
+                      "description": "Cada quadradinho desenhado representa uma unidade. As peças estão separadas para contar sem repetir nenhuma.",
+                      "width": 800,
+                      "height": 440,
+                      "elements": [
+                        {
+                          "shape": "text",
+                          "origin": [35, 65],
+                          "text": "Peça 1",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [35, 85],
+                          "width": 25,
+                          "height": 25,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [63, 85],
+                          "width": 25,
+                          "height": 25,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [91, 85],
+                          "width": 25,
+                          "height": 25,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [119, 85],
+                          "width": 25,
+                          "height": 25,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [147, 85],
+                          "width": 25,
+                          "height": 25,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [290, 65],
+                          "text": "Peça 2",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [290, 85],
+                          "width": 25,
+                          "height": 25,
+                          "color": "amber",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [545, 65],
+                          "text": "Peça 3",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [545, 85],
+                          "width": 25,
+                          "height": 25,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [573, 85],
+                          "width": 25,
+                          "height": 25,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [601, 85],
+                          "width": 25,
+                          "height": 25,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [629, 85],
+                          "width": 25,
+                          "height": 25,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [657, 85],
+                          "width": 25,
+                          "height": 25,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [685, 85],
+                          "width": 25,
+                          "height": 25,
+                          "color": "blue",
+                          "outline": true
+                        }
+                      ]
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "cubos",
+                  "problemFamilyKey": "mo:cubos:basic",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.construtor.oficina-pecas.basic"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              },
+              {
+                "key": "montar",
+                "title": "Construa e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "pieces",
+                    "prompt": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+                    "hints": [
+                      "Procure os cantos e as bordas do alvo.",
+                      "Compare a peça escolhida em outra orientação.",
+                      "Nos sólidos, confira também uma vista diferente antes de concluir."
+                    ],
+                    "config": {
+                      "challenge": {
+                        "id": "mo-construtor-0",
+                        "nome": "Montagem 3×2×2",
+                        "conhecidoComo": "Oficina de peças do Sistema Zero",
+                        "faixa": "b",
+                        "objetivo": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+                        "tipo": "malha-espaco",
+                        "pecas": [
+                          {
+                            "id": "p1",
+                            "nome": "Peça 1",
+                            "cor": "#0b6b74",
+                            "celulas": [[0, 0, 0], [0, 1, 0], [1, 0, 0], [1, 1, 0], [1, 1, 1]]
+                          },
+                          {
+                            "id": "p2",
+                            "nome": "Peça 2",
+                            "cor": "#1b5cf3",
+                            "celulas": [[0, 0, 0]]
+                          },
+                          {
+                            "id": "p3",
+                            "nome": "Peça 3",
+                            "cor": "#a34a00",
+                            "celulas": [
+                              [0, 0, 1],
+                              [1, 0, 1],
+                              [2, 0, 0],
+                              [2, 0, 1],
+                              [2, 1, 0],
+                              [2, 1, 1]
+                            ]
+                          }
+                        ],
+                        "alvo": [
+                          [0, 0, 0],
+                          [1, 0, 0],
+                          [2, 0, 0],
+                          [0, 1, 0],
+                          [1, 1, 0],
+                          [2, 1, 0],
+                          [0, 0, 1],
+                          [1, 0, 1],
+                          [2, 0, 1],
+                          [0, 1, 1],
+                          [1, 1, 1],
+                          [2, 1, 1]
+                        ]
+                      },
+                      "initialArrangement": {
+                        "tipo": "malha",
+                        "poses": {
+                          "p1": {
+                            "x": 0,
+                            "y": -5,
+                            "z": 0,
+                            "o": 0
+                          },
+                          "p2": {
+                            "x": 5,
+                            "y": -5,
+                            "z": 0,
+                            "o": 0
+                          },
+                          "p3": {
+                            "x": 10,
+                            "y": -5,
+                            "z": 0,
+                            "o": 0
+                          }
+                        }
+                      }
+                    },
+                    "solution": {
+                      "engineVersion": "pieces-v1",
+                      "explanation": "A referência é uma solução possível. Qualquer montagem que preencha o alvo, com todas as peças dentro e sem sobreposição, é geometricamente válida.",
+                      "referenceArrangement": {
+                        "tipo": "malha",
+                        "poses": {
+                          "p1": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "o": 0
+                          },
+                          "p2": {
+                            "x": 0,
+                            "y": 1,
+                            "z": 1,
+                            "o": 0
+                          },
+                          "p3": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "o": 0
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "cubos",
+                  "problemFamilyKey": "mo:pecas:construtor:basic",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.construtor.oficina-pecas.basic:montar"
+                },
+                "criterionKeys": ["montagem"],
+                "assets": []
+              },
+              {
+                "key": "novo-caso",
+                "title": "Use a ideia em outro caso",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Duas construções diferentes podem ter a mesma vista de frente? Mostre um exemplo e diga qual outra informação ajudaria a distingui-las.",
+                    "hints": [
+                      "Teste um caso pequeno e registre sua estratégia.",
+                      "Explique por que a ideia funciona para todos os casos permitidos."
+                    ],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Mostre ou explique sua ideia",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+                      "rubric": [
+                        "Constrói ou descreve dois exemplos válidos.",
+                        "Confere a mesma projeção frontal.",
+                        "Aponta uma informação que distingue os exemplos."
+                      ],
+                      "explanation": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade."
+                    },
+                    "representationTools": "math-board"
+                  }
+                },
+                "learning": {
+                  "skillKey": "cubos",
+                  "problemFamilyKey": "mo:cubos:basic",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.construtor.oficina-pecas.basic:transferir"
+                },
+                "criterionKeys": ["transferir"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 4,
+            "to": 5
+          },
+          "suggestedAges": {
+            "from": 9,
+            "to": 10
+          },
+          "primaryArea": "ma-formas-transformacoes",
+          "secondaryAreas": [],
+          "ageBand": "construtor",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Cubos",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Uma relação central explícita.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.construtor.oficina-pecas.basic",
+          "sourceKind": "pieces",
+          "skillKeys": ["composicao-de-figuras", "espaco"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 4,
+            "to": 5
+          }
+        }
+      }
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import {
   ConstrutorAcervo,
   quandoComHora,
   quandoFoi,
+  tamanhoLegivel,
 } from '../src/components/kids/construtor/construtor-acervo'
 import { acervoPublicados } from '../src/lib/acervo-marcas'
 import { readCreationArchive } from '../src/lib/home-data-read'
@@ -86,13 +87,19 @@ test('Inventor: o formato de cada criação e quando mudou com a hora', () => {
       completo
       inventor
       criacoes={[
-        criacao('Estação Órbita', 'estudio-completo', '2026-12-11T10:00:00Z'),
+        {
+          ...criacao('Estação Órbita', 'estudio-completo', '2026-12-11T10:00:00Z'),
+          bytes: 123_456,
+        },
         criacao('Plano', 'pensa', '2026-12-10T10:00:00Z'),
       ]}
     />,
   )
-  expect(view.getByText(/Projeto do Estúdio · editável/)).toBeTruthy()
-  expect(view.getByText(/Quadro do Pensa · editável/)).toBeTruthy()
+  expect(view.getByText(/Projeto do Estúdio · editável · 123 KB/)).toBeTruthy()
+  // O Pensa não manda tamanho: nada é inventado.
+  expect(view.getByText(/Quadro do Pensa · editável/).textContent?.includes('KB')).toBe(false)
+  expect(tamanhoLegivel(800)).toBe('800 B')
+  expect(tamanhoLegivel(1_400_000)).toBe('1,4 MB')
   expect(
     view.getByRole('link', { name: 'Abrir Estação Órbita' }).className.includes('fx-botao--in'),
   ).toBe(true)

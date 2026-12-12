@@ -30,3 +30,19 @@ test('prévia guarda, reabre e repete confirmações sem compartilhar dados entr
   expect(await first.request('/boards')).toEqual([])
   await expect(first.request('/help', { method: 'POST' })).rejects.toThrow('indisponível')
 })
+
+test('modelo editorial inicia em memória e não é alterado ao editar sua prévia', async () => {
+  const id = crypto.randomUUID(),
+    document = { ...emptyPensaBoard(), title: 'Modelo' }
+  const transport = createPreviewBoardTransport({ id, document })
+  const changed = { ...document, title: 'Rascunho temporário' }
+  const saved = PensaBoardSaveResultSchema.parse(
+    await transport.request(`/boards/${id}`, {
+      method: 'PUT',
+      body: { requestId: crypto.randomUUID(), baseRevision: 1, document: changed },
+    }),
+  )
+  expect(saved.board.document.title).toBe('Rascunho temporário')
+  expect(document.title).toBe('Modelo')
+  expect(await createPreviewBoardTransport().request('/boards')).toEqual([])
+})

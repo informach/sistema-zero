@@ -6,6 +6,7 @@ import { gameKit3DRuntime, gameKit3DRuntimeForVariant } from './game-3d-advanced
 import {
   THREE_INVESTIGATION_DECLARE_MARKER,
   THREE_INVESTIGATION_FRAME_MARKER,
+  THREE_INVESTIGATION_VIEW_MARKER,
   withThreeInvestigation,
 } from './three3dInvestigation'
 import { loadExampleWorld } from './world-3d/__tests__/kitHarness'
@@ -27,6 +28,8 @@ interface Leitura {
   pause: () => void
   resume: () => void
   step: () => void
+  topView: boolean
+  setTopView: (ligada: boolean) => void
 }
 
 type Registro = Record<string, () => Leitura>
@@ -67,8 +70,10 @@ describe('a variante investigar dos motores 3D', () => {
         const comum = variante(base)
         const investigar = variante([base, 'investigar'].filter(Boolean).join('+'))
         expect(comum).not.toContain('_szJogados')
+        expect(comum).not.toContain('_szDeCima')
         expect(comum).not.toContain('__SZ_3D_INVESTIGAR')
         expect(investigar).toContain('_szJogados')
+        expect(investigar).toContain('_szDeCima')
         expect(investigar).not.toContain('__SZ_3D_INVESTIGAR')
         // Compila (o motor é um módulo: tira o import, como a bancada).
         expect(() => new Function('THREE', 'window', 'document', corpo(investigar))).not.toThrow()
@@ -80,8 +85,8 @@ describe('a variante investigar dos motores 3D', () => {
     expect(() => withThreeInvestigation('var x = 1;\n', null)).toThrow(/marcador/)
     const dois = `  ${THREE_INVESTIGATION_DECLARE_MARKER}\n  ${THREE_INVESTIGATION_DECLARE_MARKER}\n  ${THREE_INVESTIGATION_FRAME_MARKER}\n`
     expect(() => withThreeInvestigation(dois, null)).toThrow(/marcador/)
-    const certo = `a\n    ${THREE_INVESTIGATION_DECLARE_MARKER}\nb\n\t${THREE_INVESTIGATION_FRAME_MARKER}\nc\n`
-    expect(withThreeInvestigation(certo, null)).toBe('a\nb\nc\n')
+    const certo = `a\n    ${THREE_INVESTIGATION_DECLARE_MARKER}\nb\n\t${THREE_INVESTIGATION_FRAME_MARKER}\nc\n  ${THREE_INVESTIGATION_VIEW_MARKER}\nd\n`
+    expect(withThreeInvestigation(certo, null)).toBe('a\nb\nc\nd\n')
   })
 })
 
@@ -204,6 +209,28 @@ describe('Jogo 3D investigado', () => {
     noFim.resume()
     j.quadro()
     expect(document.querySelector('.szr-screen')).not.toBeNull()
+  })
+
+  it('a vista de cima sobe a câmera só no desenho e devolve a pose no quadro seguinte', () => {
+    const j = boot()
+    const alturas: number[] = []
+    const render = j.renderer.render as (cena: unknown, camera: THREE.Camera) => void
+    j.renderer.render = (cena: unknown, camera: THREE.Camera) => {
+      alturas.push(camera.position.y)
+      render(cena, camera)
+    }
+    j.quadro()
+    const normal = alturas.at(-1) as number
+    expect(j.ler().topView).toBe(false)
+    j.ler().setTopView(true)
+    j.quadro()
+    expect(j.ler().topView).toBe(true)
+    expect((alturas.at(-1) as number) > normal + 10).toBe(true)
+    j.ler().setTopView(false)
+    j.quadro()
+    // A pose do jogo volta no começo do quadro: o desenho seguinte é o de sempre.
+    expect(alturas.at(-1)).toBe(normal)
+    expect(j.quadros()).toBe(3)
   })
 
   it('conta os objetos da cena e os desenhos do último quadro', () => {

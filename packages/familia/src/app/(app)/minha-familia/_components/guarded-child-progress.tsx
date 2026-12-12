@@ -6,6 +6,7 @@ import { useBandNames } from '@/components/familia/band-names-provider'
 import { childBandMissingLine } from '@/lib/child-band'
 import { SkillsMonthCard } from './child-skills'
 import { GuardianGamesCard } from './guardian-games-card'
+import { GuardianInvestigationsCard } from './guardian-investigations-card'
 import { GuardianLessonNotesCard } from './guardian-lesson-notes-card'
 import { GuardianMuralPedidosCard } from './guardian-mural-pedidos-card'
 import { ConversationCard } from './parent-progress-parts'
@@ -109,6 +110,7 @@ export function GuardedChildProgress({
         ) : null}
         <GuardianGamesCard key={view.profileId} profileId={view.profileId} />
         <GuardianLessonNotesCard key={`notas:${view.profileId}`} profileId={view.profileId} />
+        <GuardianInvestigationsCard key={`testes:${view.profileId}`} profileId={view.profileId} />
       </div>
       <aside className="space-y-4">
         <section className="sz-card flex min-w-0 flex-col gap-3 p-6" aria-label="No total">

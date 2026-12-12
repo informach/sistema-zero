@@ -1,0 +1,9 @@
+[engaging, energetic, conversational voice] Uma justificativa precisa tornar as relações verificáveis. Comece com fala, desenho ou manipulação e avance para registros escritos. Peça que o estudante explique por que os casos cobrem todas as possibilidades, por que uma propriedade é conservada ou por que um limite não pode ser ultrapassado. Use rubricas por evidência, não por extensão. Compare uma resposta numérica correta sem justificativa com uma solução que explicita o caminho. Em problemas de máximo ou mínimo, exija limite e construção. Em impossibilidade, exija uma propriedade geral. Um exemplo resolvido pode modelar a escrita, mas a avaliação precisa de outro problema.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma soma máxima foi encontrada por tentativa. A justificativa precisa mostrar por que nenhuma distribuição permitida pode superá-la.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Prepare uma rubrica com três evidências e exemplos de atendimento parcial. Confira sua proposta por este critério: A rubrica aceita métodos alternativos corretos e identifica a passagem decisiva. Quando terminar, clique em Concluir aula.

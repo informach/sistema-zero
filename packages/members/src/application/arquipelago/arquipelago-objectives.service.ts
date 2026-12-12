@@ -40,6 +40,10 @@ import {
 } from '../../domain/learning/learning.errors'
 import { StudioPythonProjectCheckUnavailableError } from '../../domain/studio/python-project-check.errors'
 import type { SectionProgressionService } from '../learning/section-progression.service'
+import {
+  captureMissionPythonObjectiveReferences,
+  type StudioObjectiveRequestAuthority,
+} from '../studio/python-mission-objective-references'
 import { blocosACompletar } from './blocos-a-completar'
 
 /**
@@ -199,12 +203,16 @@ export class ArquipelagoObjectivesService {
    * verificador; com o executor fora, os objetivos que rodam o jogo ficam `passou: false` e entra
    * o problema `EXECUTOR_INDISPONIVEL` (nunca uma aprovação inventada).
    */
-  async analisar(input: {
-    audience: CourseAudience
-    projetoInicial: unknown
-    gabarito: unknown
-    objetivos: readonly ObjetivoRecebido[]
-  }): Promise<AnaliseDoDesafio> {
+  async analisar(
+    input: {
+      audience: CourseAudience
+      projetoInicial: unknown
+      gabarito: unknown
+      objetivos: readonly ObjetivoRecebido[]
+    },
+    authority: StudioObjectiveRequestAuthority,
+  ): Promise<AnaliseDoDesafio> {
+    const objetivos = structuredClone(input.objetivos)
     const problemas: ProblemaDaAnalise[] = []
     const problema = (codigo: string, mensagem: string, objetivoId?: string) => {
       if (problemas.length >= LIMITES_DOS_OBJETIVOS.problemas) return
@@ -275,15 +283,15 @@ export class ArquipelagoObjectivesService {
     }
 
     // ── Os objetivos ──
-    if (input.objetivos.length === 0) impede('SEM_OBJETIVOS', 'O desafio precisa de um objetivo.')
-    if (input.objetivos.length > LIMITES_DOS_OBJETIVOS.objetivos)
+    if (objetivos.length === 0) impede('SEM_OBJETIVOS', 'O desafio precisa de um objetivo.')
+    if (objetivos.length > LIMITES_DOS_OBJETIVOS.objetivos)
       impede(
         'OBJETIVOS_DEMAIS',
-        `O desafio tem ${input.objetivos.length} objetivos; o limite é ${LIMITES_DOS_OBJETIVOS.objetivos}.`,
+        `O desafio tem ${objetivos.length} objetivos; o limite é ${LIMITES_DOS_OBJETIVOS.objetivos}.`,
       )
     const vistos = new Set<string>()
     const validos: SectionProjectCheck[] = []
-    for (const objetivo of input.objetivos) {
+    for (const objetivo of objetivos) {
       if (vistos.has(objetivo.id)) {
         impede(
           'OBJETIVO_REPETIDO',
@@ -304,7 +312,7 @@ export class ArquipelagoObjectivesService {
       }
       validos.push(valido)
     }
-    if (input.objetivos.length > 0 && input.objetivos.every((objetivo) => objetivo.optional))
+    if (objetivos.length > 0 && objetivos.every((objetivo) => objetivo.optional))
       problema(
         'SEM_OBRIGATORIO',
         'Objetivos extras não fecham o desafio. Marque ao menos um objetivo como obrigatório.',
@@ -380,17 +388,33 @@ export class ArquipelagoObjectivesService {
 
     // ── O gabarito e o inicial no verificador das aulas ──
     // `null` = não deu para conferir (executor fora): sai como `passou: false`, sem acusar o gabarito.
+    await authority.assertCurrent(authority.signal)
+    const references = python
+      ? await captureMissionPythonObjectiveReferences({
+          userId: REQUISITANTE_DA_ANALISE,
+          accountId: null,
+          context: { kind: 'authoring', id: crypto.randomUUID(), revision: 0 },
+          initial: inicial,
+          solution: gabarito,
+          checks: validos.filter(ehPython),
+          authority,
+        })
+      : undefined
     let executorFora = false
     const conferirPython = async (projeto: Projeto): Promise<Map<string, boolean | null>> => {
       const semResposta = () => new Map<string, boolean | null>(validos.map((c) => [c.id, null]))
       if (executorFora) return semResposta()
       try {
+        if (!references) throw new StudioPythonProjectCheckUnavailableError()
         const avaliado = await this.deps.verificador.evaluatePythonObjectives({
           checks: validos.filter(ehPython),
           project: projeto,
           userId: REQUISITANTE_DA_ANALISE,
-          accountId: REQUISITANTE_DA_ANALISE,
+          accountId: null,
           curation: CURADORIA_DO_DESAFIO_PYTHON,
+          references,
+          signal: authority.signal,
+          authorize: (signal) => authority.assertCurrent(signal),
         })
         return new Map(avaliado.results.map((resultado) => [resultado.id, resultado.passed]))
       } catch (error) {
@@ -418,6 +442,8 @@ export class ArquipelagoObjectivesService {
               checks,
               project: projeto,
               initialProject: inicial,
+              referenceProjects: [inicial, gabarito],
+              signal: authority.signal,
               requester: REQUISITANTE_DA_ANALISE,
               screenshots: false,
             })
@@ -481,6 +507,7 @@ export class ArquipelagoObjectivesService {
     const [doGabaritoConferido, doInicialConferido] = python
       ? await conferirParPython(gabarito, inicial)
       : [await conferir(gabarito), await conferir(inicial)]
+    await authority.assertCurrent(authority.signal)
     for (const check of validos) {
       if (doGabaritoConferido.get(check.id) === false)
         problema(
@@ -512,18 +539,28 @@ export class ArquipelagoObjectivesService {
    * Passa quando todos os OBRIGATÓRIOS passam (sem obrigatório, não passa). Erros: projeto
    * inválido ou de outro tipo (400), sincronizando (409), executor fora (424) ou ocupado (429).
    */
-  async verificar(input: {
-    requester: string
-    audience: CourseAudience
-    objetivos: readonly ObjetivoRecebido[]
-    projetoInicial: unknown
-    projeto: unknown
-  }): Promise<VerificacaoDoDesafio> {
+  async verificar(
+    input: {
+      requester: string
+      accountId: string | null
+      mission: { id: string; revision: number }
+      audience: CourseAudience
+      objetivos: readonly ObjetivoRecebido[]
+      projetoInicial: unknown
+      gabarito: unknown
+      projeto: unknown
+    },
+    authority: StudioObjectiveRequestAuthority,
+  ): Promise<VerificacaoDoDesafio> {
+    const { requester, accountId } = input
+    const mission = structuredClone(input.mission)
     const projeto = copiarProjeto(input.projeto)
     if (!projeto) throw new ValidationError('Projeto inválido ou muito grande.')
     const inicial = copiarProjeto(input.projetoInicial)
     if (!inicial) throw new ValidationError('O projeto inicial do desafio é inválido.')
-    const checks = input.objetivos.map(objetivoValido)
+    const gabarito = copiarProjeto(input.gabarito)
+    if (!gabarito) throw new ValidationError('O gabarito do desafio é inválido.')
+    const checks = structuredClone(input.objetivos).map(objetivoValido)
     const completion = { version: 1 as const, blockIds: [], projectChecks: checks }
     if (
       !checks.length ||
@@ -548,15 +585,35 @@ export class ArquipelagoObjectivesService {
       sectionProjectChecksEnvironmentIssue(validos, inicial) ??
       sectionProjectChecksEnvironmentIssue(validos, projeto)
     if (ambiente) throw new ValidationError(ambiente)
+    if (
+      linguagemDoProjeto(gabarito) !== linguagemDoProjeto(inicial) ||
+      tipoDoProjeto(gabarito) !== tipoDoProjeto(inicial) ||
+      (python && studioProjectContinuityIssue(gabarito, inicial) !== null) ||
+      (tipoDoProjeto(inicial) === 'pro' && modeloPro(gabarito) !== modeloPro(inicial))
+    )
+      throw new ValidationError('O gabarito não é do ambiente deste desafio.')
+    await authority.assertCurrent(authority.signal)
     if (python) {
+      const references = await captureMissionPythonObjectiveReferences({
+        userId: requester,
+        accountId,
+        context: { kind: 'mission', id: mission.id, revision: mission.revision },
+        initial: inicial,
+        solution: gabarito,
+        checks: validos.filter(ehPython),
+        authority,
+      })
       let avaliadoPython: Awaited<ReturnType<SectionProgressionService['evaluatePythonObjectives']>>
       try {
         avaliadoPython = await this.deps.verificador.evaluatePythonObjectives({
           checks: validos.filter(ehPython),
           project: projeto,
-          userId: input.requester,
-          accountId: input.requester,
+          userId: requester,
+          accountId,
           curation: CURADORIA_DO_DESAFIO_PYTHON,
+          references,
+          signal: authority.signal,
+          authorize: (signal) => authority.assertCurrent(signal),
         })
       } catch (error) {
         // Política de runtime (release, modo, extensão) recusada vira projeto recusado, nunca 5xx.
@@ -568,6 +625,7 @@ export class ArquipelagoObjectivesService {
           throw new ValidationError(error.message)
         throw error
       }
+      await authority.assertCurrent(authority.signal)
       return {
         passou: avaliadoPython.passed,
         resultados: avaliadoPython.results.map((r) => ({ id: r.id, passou: r.passed })),
@@ -577,9 +635,12 @@ export class ArquipelagoObjectivesService {
       checks: validos.filter(ehJavaScript),
       project: projeto,
       initialProject: inicial,
-      requester: input.requester,
+      referenceProjects: [inicial, gabarito],
+      signal: authority.signal,
+      requester,
       screenshots: false,
     })
+    await authority.assertCurrent(authority.signal)
     return {
       passou: avaliado.passed,
       resultados: avaliado.results.map((resultado) => ({

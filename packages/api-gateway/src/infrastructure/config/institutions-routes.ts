@@ -1300,6 +1300,17 @@ export function institutionsGateway(opts: {
         pathPattern: '/institutions/school-student/class-ranking',
         timeoutMs: 15_000,
       },
+      // Marco B (B3): o "Para fazer" de casa. A criança pela sessão do perfil no Kids (ou o suporte
+      // em modo leitura) lê as atividades abertas da escola que recebeu; o serviço recusa qualquer
+      // outra sessão e confere no Auth que o perfil é da conta. A política do Kids libera só o GET.
+      {
+        ...alunoDoTablet,
+        id: 'institutions-learner-school-activities',
+        methods: ['GET'],
+        pathPattern: '/institutions/learner/school-activities',
+        // O serviço pergunta ao Auth (dono do perfil) antes de ler.
+        timeoutMs: 10_000,
+      },
       // O tablet no Auth: preparar (poucas por IP: o código é de uso único), reconhecer, desligar, o
       // "É você?", entrar, renovar a sessão parada e sair.
       {

@@ -1,0 +1,1 @@
+[engaging, conversational voice] Em um triângulo, o ângulo externo num vértice é igual à soma dos dois internos não adjacentes. Prove essa relação.

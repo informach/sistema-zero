@@ -1,0 +1,25 @@
+[engaging, energetic, conversational voice] Um inteiro par pode ser organizado em pares sem sobra; um ímpar deixa uma unidade. Par com par produz soma par; ímpar com ímpar também; par com ímpar produz ímpar. Em produtos, basta um fator par para o resultado ser par. Essas relações permitem provar que uma situação é impossível sem tentar todos os valores. Se cada jogada muda um total em dois, a paridade desse total permanece. Em tabuleiros alternados, um movimento pode trocar sempre a cor da casa; isso restringe os destinos após certa quantidade de passos. Diga qual propriedade está acompanhando, o que cada ação faz com ela e por que o objetivo contradiz essa regra. Um exemplo isolado não prova que todos os casos são impossíveis.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Vamos começar por um caso concreto e dar significado a cada símbolo usado. Identifique os dados, a condição e a pergunta antes de decidir. Qual é o resto de 15 na divisão por 2? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Um número ímpar deixa resto um ao ser repartido em pares. Relacione o resultado ao desenho ou à tabela antes de generalizar. Compare outro caso: A soma de dois números ímpares é sempre de que tipo? Pause para tentar. Ao continuar, confira: Cada ímpar deixa uma sobra ao formar pares. As duas sobras formam mais um par.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Formule uma previsão para este segundo caso e registre por que a espera. Identifique os dados, a condição e a pergunta antes de decidir. Qual é o resto de 17 na divisão por 2? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Um número ímpar deixa resto um ao ser repartido em pares. Compare previsão e resultado. Separe o que observou da explicação que propôs. Compare outro caso: Uma pilha começa com 12 fichas. Em cada jogada retiramos 2. Pode terminar com exatamente 1 ficha? Pause para tentar. Ao continuar, confira: Retirar 2 preserva a paridade. Uma quantidade inicialmente par não pode virar 1, que é ímpar.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Acompanhe a mesma relação numa representação diferente. Identifique os dados, a condição e a pergunta antes de decidir. É possível que a soma de três números ímpares seja par? Explique por pares ou por expressões. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Não. Dois ímpares somam um par; somar outro ímpar produz ímpar. Indique o que cada parte do registro representa e onde as duas leituras concordam. Compare outro caso: A soma de 3 números ímpares tem qual paridade? Pause para tentar. Ao continuar, confira: Pares de ímpares formam uma soma par; sobra um ímpar quando a quantidade é ímpar.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Teste uma mudança por vez e observe quais condições continuam necessárias. Identifique os dados, a condição e a pergunta antes de decidir. É possível que a soma de três números ímpares seja par? Explique por pares ou por expressões. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Não. Dois ímpares somam um par; somar outro ímpar produz ímpar. Um caso favorável pode apoiar uma hipótese, mas sozinho não prova que ela vale sempre. Compare outro caso: A soma de 5 números ímpares tem qual paridade? Pause para tentar. Ao continuar, confira: Pares de ímpares formam uma soma par; sobra um ímpar quando a quantidade é ímpar.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Agora a tarefa pede explicar ou justificar. Prepare um argumento antes de conferir. Identifique os dados, a condição e a pergunta antes de decidir. Um tabuleiro 5 vezes 5 alterna duas cores e tem os quatro cantos da mesma cor. Pode ser coberto por dominós 1 vezes 2 sem cortar nem sobrepor? Apresente uma razão geral. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Não. Há 25 casas, número ímpar, e cada dominó cobre duas. Também há 13 casas de uma cor e 12 da outra, enquanto cada dominó cobre uma de cada. Confira se o argumento atende a todos os casos declarados. Uma fala ou um esquema pode preparar a escrita. Compare outro caso: A soma de 7 números ímpares tem qual paridade? Pause para tentar. Ao continuar, confira: Pares de ímpares formam uma soma par; sobra um ímpar quando a quantidade é ímpar.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Afirmar impossibilidade porque algumas tentativas falharam, sem explicar uma propriedade que vale em toda jogada. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.

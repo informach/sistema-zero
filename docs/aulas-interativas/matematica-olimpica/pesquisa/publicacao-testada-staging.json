@@ -1,0 +1,98 @@
+{
+  "checkedAt": "2026-12-12T21:03:23.704705+00:00",
+  "environment": "staging",
+  "checks": [
+    {
+      "flow": "matrix",
+      "studentTracks": 7
+    },
+    {
+      "flow": "published-course",
+      "profile": "faisca",
+      "mobileHorizontalOverflow": false
+    },
+    {
+      "flow": "published-track",
+      "profile": "faisca"
+    },
+    {
+      "flow": "published-course",
+      "profile": "explorador",
+      "mobileHorizontalOverflow": false
+    },
+    {
+      "flow": "published-track",
+      "profile": "explorador"
+    },
+    {
+      "flow": "published-course",
+      "profile": "construtor",
+      "mobileHorizontalOverflow": false
+    },
+    {
+      "flow": "published-track",
+      "profile": "construtor"
+    },
+    {
+      "flow": "published-course",
+      "profile": "inventor",
+      "mobileHorizontalOverflow": false
+    },
+    {
+      "flow": "published-track",
+      "profile": "inventor"
+    },
+    {
+      "flow": "published-course",
+      "profile": "arquiteto",
+      "mobileHorizontalOverflow": false
+    },
+    {
+      "flow": "published-track",
+      "profile": "arquiteto"
+    },
+    {
+      "flow": "published-course",
+      "profile": "visionario",
+      "mobileHorizontalOverflow": false
+    },
+    {
+      "flow": "published-track",
+      "profile": "visionario"
+    },
+    {
+      "flow": "published-course",
+      "profile": "realizador",
+      "mobileHorizontalOverflow": false
+    },
+    {
+      "flow": "published-track",
+      "profile": "realizador"
+    },
+    {
+      "flow": "published-course",
+      "profile": "pais",
+      "mobileHorizontalOverflow": false
+    },
+    {
+      "flow": "published-track",
+      "profile": "pais"
+    },
+    {
+      "flow": "published-course",
+      "profile": "professores",
+      "mobileHorizontalOverflow": false
+    },
+    {
+      "flow": "published-track",
+      "profile": "professores"
+    },
+    {
+      "flow": "published-libraries",
+      "libraries": 56,
+      "activities": 2847
+    }
+  ],
+  "pageErrors": [],
+  "scope": "Conferência autenticada no Admin de cursos, trilhas e bibliotecas publicados. Sem matrícula ou progresso de aluno. O navegador do aluno exige seu próprio código de acesso, não disponível nesta sessão."
+}

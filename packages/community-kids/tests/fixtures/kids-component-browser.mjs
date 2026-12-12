@@ -43,6 +43,12 @@ export async function runKidsComponentBrowser(options, verify) {
   writeFileSync(join(artifacts, 'fontes.json'), JSON.stringify(fonts.proofs, null, 2))
   let server, browser, page
   try {
+    // O mesmo acervo verificado do build: os posters têm hash e não vivem no public versionado.
+    execFileSync('bun', ['--no-env-file', '../edisvg/scripts/sync-assets.ts', 'public'], {
+      cwd: kidsRoot,
+      stdio: 'pipe',
+      windowsHide: true,
+    })
     // Revisão do C2: `--outdir` com o nome fixo da entrada. O player do tablet traz o Estúdio, que
     // importa CSS (Monaco, xterm): com `--outfile` o CSS e o JS caíam no mesmo arquivo e o
     // `bun build` recusava ("Multiple files share the same output path").
@@ -148,6 +154,10 @@ export async function runKidsComponentBrowser(options, verify) {
         ) {
           response.writeHead(200, { 'content-type': mime })
           return response.end(readFileSync(publicFile))
+        }
+        if (mime) {
+          response.writeHead(404)
+          return response.end()
         }
         response.writeHead(200, { 'content-type': 'text/html', 'cache-control': 'no-store' })
         response.end(

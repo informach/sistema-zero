@@ -61,9 +61,11 @@ export class GetMemberActivityService {
         kind:
           s.blockKind === 'pinta'
             ? ('pinta_submission' as const)
-            : s.blockKind === 'molda'
-              ? ('molda_submission' as const)
-              : ('studio_submission' as const),
+            : s.blockKind === 'pensa'
+              ? ('pensa_submission' as const)
+              : s.blockKind === 'molda'
+                ? ('molda_submission' as const)
+                : ('studio_submission' as const),
         at: s.submittedAt.toISOString(),
         lessonId: s.lessonId,
         lessonTitle: s.lessonTitle,

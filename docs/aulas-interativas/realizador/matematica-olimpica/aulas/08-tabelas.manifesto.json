@@ -1,0 +1,187 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-realizador",
+  "lessonSlug": "matematica-olimpica-realizador-08-tabelas",
+  "title": "Ler dados antes de calcular",
+  "blocks": [
+    {
+      "key": "video-8-ideia",
+      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 08-tabelas.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-8-ideia-1",
+      "plannedVideo": "Título: Linhas e colunas\n\nFala integral e direção visual no roteiro 08-tabelas.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-8-ideia-2",
+      "plannedVideo": "Título: Totais e diferenças\n\nFala integral e direção visual no roteiro 08-tabelas.roteiro.md, Parte 3."
+    },
+    {
+      "key": "video-8-ideia-3",
+      "plannedVideo": "Título: Barras que contam\n\nFala integral e direção visual no roteiro 08-tabelas.roteiro.md, Parte 4."
+    },
+    {
+      "key": "video-8-ideia-4",
+      "plannedVideo": "Título: Completar a tabela\n\nFala integral e direção visual no roteiro 08-tabelas.roteiro.md, Parte 5."
+    },
+    {
+      "key": "video-8-ideia-5",
+      "plannedVideo": "Título: Perguntas para a tabela\n\nFala integral e direção visual no roteiro 08-tabelas.roteiro.md, Parte 6."
+    },
+    {
+      "key": "video-8-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 08-tabelas.roteiro.md, Parte 7."
+    },
+    {
+      "key": "verificacao",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 100,
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "As medidas são 4, 6 e 11. Qual é a mediana?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "9.0"
+              },
+              {
+                "id": "b",
+                "label": "10.0"
+              },
+              {
+                "id": "c",
+                "label": "6.0"
+              },
+              {
+                "id": "d",
+                "label": "7.0"
+              },
+              {
+                "id": "e",
+                "label": "8.0"
+              }
+            ],
+            "correctChoiceIds": ["c"],
+            "explanation": "Os valores estão em ordem; a mediana é o central."
+          }
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A ideia que organiza a solução",
+      "objective": "Explicar e aplicar ler dados antes de calcular, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-8-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-8-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Linhas e colunas",
+      "objective": "Explicar e aplicar ler dados antes de calcular, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-8-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-8-ideia-1"]
+      }
+    },
+    {
+      "key": "ideia-2",
+      "title": "Totais e diferenças",
+      "objective": "Explicar e aplicar ler dados antes de calcular, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-8-ideia-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-8-ideia-2"]
+      }
+    },
+    {
+      "key": "ideia-3",
+      "title": "Barras que contam",
+      "objective": "Explicar e aplicar ler dados antes de calcular, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-8-ideia-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-8-ideia-3"]
+      }
+    },
+    {
+      "key": "ideia-4",
+      "title": "Completar a tabela",
+      "objective": "Explicar e aplicar ler dados antes de calcular, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-8-ideia-4"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-8-ideia-4"]
+      }
+    },
+    {
+      "key": "ideia-5",
+      "title": "Perguntas para a tabela",
+      "objective": "Explicar e aplicar ler dados antes de calcular, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-8-ideia-5"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-8-ideia-5"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Uma escolha sua",
+      "objective": "Explicar e aplicar ler dados antes de calcular, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-8-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-8-conferir"]
+      }
+    },
+    {
+      "key": "revisao",
+      "title": "Uma resposta para conferir",
+      "objective": "Aplicar a ideia num caso novo.",
+      "intent": "explanation",
+      "blockKeys": ["verificacao"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": []
+      }
+    }
+  ]
+}

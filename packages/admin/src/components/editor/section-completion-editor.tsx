@@ -12,14 +12,11 @@ import {
   PLATFORM_ACTIONS,
   PROJECT_CHECK_HINT_MAX,
   ProjectStructureAnalysisLimitError,
+  ProjectSymbolResolutionError,
 } from '@sistemazero/core/learning'
 import { studioProTemplate } from '@sistemazero/core/studio/pro-templates'
 import { StudioProjectDocumentSchema } from '@sistemazero/core/studio/project-document'
-import {
-  evaluateStudioSectionObjectives,
-  kitStateFields,
-  projectCheckAuthoring,
-} from '@sistemazero/studio/server-project-checks'
+import { kitStateFields, projectCheckAuthoring } from '@sistemazero/studio/project-check-model'
 import { Button } from '@sistemazero/ui/button'
 import { Input } from '@sistemazero/ui/input'
 import { Select } from '@sistemazero/ui/select'
@@ -33,8 +30,8 @@ import {
   type ObjectiveVerdict,
   resolveSectionObjectiveProjects,
   runExecutionTest,
-  testResolvedSectionObjectives,
-} from '@/lib/objectives-test'
+  sectionObjectiveReferenceProjects,
+} from '@/lib/objective-projects'
 import type { StudioAuthoringRuntimeScope } from '../studio/use-studio-authoring-runtime'
 import { ExecutionRuleEditor } from './execution-rule-editor'
 import { describeGameCausality, GameCausalityRuleEditor } from './game-causality-rule-editor'
@@ -164,8 +161,33 @@ export function SectionCompletionEditor({
     () => projectCheckAuthoring(workspace ?? { allowBlocks: fallbackAllowBlocks }),
     [workspace, fallbackAllowBlocks],
   )
+  const references = useMemo(
+    () => resolveSectionObjectiveProjects(workspace, sectionId),
+    [workspace, sectionId],
+  )
   const [simulationProject, setSimulationProject] = useState<unknown>(null)
   const [simulationMessage, setSimulationMessage] = useState('')
+  const [tested, setTested] = useState(false)
+  const [evaluator, setEvaluator] = useState<typeof import('@/lib/objectives-test') | null>(null)
+  const [evaluatorError, setEvaluatorError] = useState(false)
+  const [loadEvaluator, setLoadEvaluator] = useState(() => () => import('@/lib/objectives-test'))
+  const needsEvaluation = !python && (tested || simulationProject !== null)
+  useEffect(() => {
+    if (!needsEvaluation || evaluator) return
+    let active = true
+    setEvaluatorError(false)
+    void loadEvaluator().then(
+      (module) => {
+        if (active) setEvaluator(module)
+      },
+      () => {
+        if (active) setEvaluatorError(true)
+      },
+    )
+    return () => {
+      active = false
+    }
+  }, [needsEvaluation, evaluator, loadEvaluator])
   const simulationRequest = useRef(0)
   const simulationLifetime = useRef<AbortController | null>(null)
   const criteriaKey = JSON.stringify(allChecks)
@@ -205,33 +227,36 @@ export function SectionCompletionEditor({
           ? simulationMessage
           : ''
     if (mismatched || simulationProject === null) return simulationMessage
+    if (!evaluator)
+      return evaluatorError
+        ? 'Não foi possível preparar a conferência. Tente carregar novamente.'
+        : 'Preparando a conferência do projeto…'
     try {
-      return evaluateStudioSectionObjectives(
-        checks,
+      const results = evaluator.evaluateStudioSectionObjectives(
+        checks.filter((check) => !isExecutionRule(check.rule)),
         simulationProject,
-        typeof workspace === 'object' && workspace !== null && 'initialProject' in workspace
-          ? workspace.initialProject
-          : undefined,
-      )
-        .results.map((result, index) => {
-          const check = checks.find((c) => c.id === result.checkId)
-          const name = check?.label.trim() || `Objetivo ${index + 1}`
-          if (check && isExecutionRule(check.rule))
-            return `Roda o jogo (use "Testar agora"): ${name}`
-          return `${result.passed ? 'Cumprido' : 'Falta'}: ${name}${result.optional ? ' (extra)' : ''}`
+        references.initial,
+        undefined,
+        sectionObjectiveReferenceProjects(references),
+      ).results
+      return checks
+        .map((check, index) => {
+          const name = check.label.trim() || `Objetivo ${index + 1}`
+          if (isExecutionRule(check.rule)) return `Roda o jogo (use "Testar agora"): ${name}`
+          const result = results.find((result) => result.checkId === check.id)
+          return `${result?.passed ? 'Cumprido' : 'Falta'}: ${name}${check.optional ? ' (extra)' : ''}`
         })
         .join('\n')
     } catch (error) {
-      if (error instanceof ProjectStructureAnalysisLimitError) return error.message
+      if (
+        error instanceof ProjectStructureAnalysisLimitError ||
+        error instanceof ProjectSymbolResolutionError
+      )
+        return error.message
       throw error
     }
   })()
   // Structure updates immediately. Execution belongs to one captured part/revision/context.
-  const [tested, setTested] = useState(false)
-  const references = useMemo(
-    () => resolveSectionObjectiveProjects(workspace, sectionId),
-    [workspace, sectionId],
-  )
   const executionOwner = useMemo(
     () => ({ sectionId, workspaceBlockId, references, criteriaKey, scopeKey }),
     [sectionId, workspaceBlockId, references, criteriaKey, scopeKey],
@@ -257,8 +282,11 @@ export function SectionCompletionEditor({
   const executed: ExecutedProjects = runCurrent && run ? run.executed : NOT_EXECUTED
   const running = runCurrent && OBJECTIVE_PROJECT_ROLES.some((role) => executed[role] === 'pending')
   const report = useMemo(
-    () => (tested ? testResolvedSectionObjectives(checks, references, executed) : null),
-    [tested, checks, references, executed],
+    () =>
+      tested && evaluator
+        ? evaluator.testResolvedSectionObjectives(checks, references, executed)
+        : null,
+    [tested, evaluator, checks, references, executed],
   )
   const runExecution = () => {
     const execution = executionChecksOf(checks)
@@ -289,6 +317,7 @@ export function SectionCompletionEditor({
             fetch,
             projects.initial,
             controller.signal,
+            sectionObjectiveReferenceProjects(projects),
           )
         } catch (error) {
           if (!current()) return
@@ -829,6 +858,11 @@ export function SectionCompletionEditor({
             parte. Pré-requisitos preparados podem estar cumpridos. Os testes de execução rodam um
             projeto por vez e levam alguns segundos.
           </p>
+          {needsEvaluation && !evaluator && !evaluatorError && (
+            <p role="status" className="text-sm text-muted-foreground">
+              Preparando a conferência do projeto…
+            </p>
+          )}
           {report && (
             <div role="status" className="space-y-2 rounded-lg border border-border p-3 text-sm">
               <ul className="space-y-1">
@@ -881,6 +915,18 @@ export function SectionCompletionEditor({
           )}
         </div>
       )}
+      {needsEvaluation && evaluatorError && (
+        <div role="alert" className="space-y-2 text-sm">
+          <p>Não foi possível preparar a conferência. Os critérios continuam nesta tela.</p>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setLoadEvaluator(() => () => import('@/lib/objectives-test'))}
+          >
+            Tentar carregar novamente
+          </Button>
+        </div>
+      )}
       {allChecks.length > 0 && !mismatched && (
         <details className="space-y-2">
           <summary className="cursor-pointer text-sm">Testar com outro projeto (arquivo)</summary>
@@ -925,7 +971,7 @@ export function SectionCompletionEditor({
                   throw new Error('Invalid project')
                 const source = 'project' in project ? project.project : project
                 if (python) {
-                  if (!runtimeScope || mismatched)
+                  if (!runtimeScope || mismatched || !sectionId)
                     throw new Error(
                       'Salve o rascunho e confirme o ambiente Python antes de simular.',
                     )
@@ -936,7 +982,7 @@ export function SectionCompletionEditor({
                   assertCurrent()
                   const results = await checkPythonSectionProject({
                     project: source,
-                    referenceProject: initialProject,
+                    sectionId,
                     checks: pythonChecks,
                     scope: runtimeScope,
                     signal: controller.signal,

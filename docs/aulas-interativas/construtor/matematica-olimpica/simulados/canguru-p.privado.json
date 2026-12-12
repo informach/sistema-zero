@@ -1,0 +1,996 @@
+{
+  "id": "canguru-p",
+  "titulo": "Canguru P · 3º–4º anos",
+  "band": "construtor",
+  "questoes": 24,
+  "minutos": 100,
+  "discursivo": false,
+  "items": [
+    {
+      "topic": "decimal",
+      "prompt": "Um número tem 2 centenas, 3 dezenas e 2 unidades. Qual é ele?",
+      "answer": "232",
+      "value": 232.0,
+      "kind": "numeric",
+      "solution": "2×100+3×10+2=232.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "234"
+        },
+        {
+          "id": "B",
+          "label": "230"
+        },
+        {
+          "id": "C",
+          "label": "233"
+        },
+        {
+          "id": "D",
+          "label": "231"
+        },
+        {
+          "id": "E",
+          "label": "232"
+        }
+      ],
+      "correctChoice": "E",
+      "id": "exam.mo.canguru-p.1",
+      "number": 1,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 3
+    },
+    {
+      "topic": "igualdade",
+      "prompt": "2+□=5. Qual é o número escondido?",
+      "answer": "3",
+      "value": 3.0,
+      "kind": "numeric",
+      "solution": "5−2=3.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "4"
+        },
+        {
+          "id": "B",
+          "label": "3"
+        },
+        {
+          "id": "C",
+          "label": "2"
+        },
+        {
+          "id": "D",
+          "label": "1"
+        },
+        {
+          "id": "E",
+          "label": "5"
+        }
+      ],
+      "correctChoice": "B",
+      "id": "exam.mo.canguru-p.2",
+      "number": 2,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 3
+    },
+    {
+      "topic": "ciclo",
+      "prompt": "Um sinal toca agora e depois a cada 4 minutos; outro toca agora e depois a cada 16 minutos. Quantas vezes tocarão juntos nos próximos 64 minutos, sem contar agora e incluindo o último instante?",
+      "answer": "4",
+      "value": 4.0,
+      "kind": "numeric",
+      "solution": "Coincidem a cada 16 minutos. Os instantes são 16, 32, 48, 64. São 4 coincidências.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "3"
+        },
+        {
+          "id": "B",
+          "label": "5"
+        },
+        {
+          "id": "C",
+          "label": "4"
+        },
+        {
+          "id": "D",
+          "label": "6"
+        },
+        {
+          "id": "E",
+          "label": "2"
+        }
+      ],
+      "correctChoice": "C",
+      "id": "exam.mo.canguru-p.3",
+      "number": 3,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 3
+    },
+    {
+      "topic": "fila",
+      "prompt": "Três caixas têm juntas 14 peças. A segunda tem o dobro da primeira; a terceira tem 4 a mais que a segunda. Quantas peças há na terceira?",
+      "answer": "8",
+      "value": 8.0,
+      "kind": "numeric",
+      "solution": "Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=2; a terceira tem 8.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "8"
+        },
+        {
+          "id": "B",
+          "label": "7"
+        },
+        {
+          "id": "C",
+          "label": "10"
+        },
+        {
+          "id": "D",
+          "label": "9"
+        },
+        {
+          "id": "E",
+          "label": "6"
+        }
+      ],
+      "correctChoice": "A",
+      "id": "exam.mo.canguru-p.4",
+      "number": 4,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 3
+    },
+    {
+      "topic": "relogio",
+      "prompt": "Um sinal toca agora e depois a cada 5 minutos; outro toca agora e depois a cada 20 minutos. Quantas vezes tocarão juntos nos próximos 100 minutos, sem contar agora e incluindo o último instante?",
+      "answer": "5",
+      "value": 5.0,
+      "kind": "numeric",
+      "solution": "Coincidem a cada 20 minutos. Os instantes são 20, 40, 60, 80, 100. São 5 coincidências.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "3"
+        },
+        {
+          "id": "B",
+          "label": "6"
+        },
+        {
+          "id": "C",
+          "label": "5"
+        },
+        {
+          "id": "D",
+          "label": "7"
+        },
+        {
+          "id": "E",
+          "label": "4"
+        }
+      ],
+      "correctChoice": "C",
+      "id": "exam.mo.canguru-p.5",
+      "number": 5,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 3
+    },
+    {
+      "topic": "regua",
+      "prompt": "Um sinal toca agora e depois a cada 6 minutos; outro toca agora e depois a cada 24 minutos. Quantas vezes tocarão juntos nos próximos 120 minutos, sem contar agora e incluindo o último instante?",
+      "answer": "5",
+      "value": 5.0,
+      "kind": "numeric",
+      "solution": "Coincidem a cada 24 minutos. Os instantes são 24, 48, 72, 96, 120. São 5 coincidências.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "4"
+        },
+        {
+          "id": "B",
+          "label": "7"
+        },
+        {
+          "id": "C",
+          "label": "3"
+        },
+        {
+          "id": "D",
+          "label": "6"
+        },
+        {
+          "id": "E",
+          "label": "5"
+        }
+      ],
+      "correctChoice": "E",
+      "id": "exam.mo.canguru-p.6",
+      "number": 6,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 3
+    },
+    {
+      "topic": "area",
+      "prompt": "Um retângulo tem 4 linhas e 6 colunas de quadradinhos unitários. Qual é a área?",
+      "answer": "24",
+      "value": 24.0,
+      "kind": "numeric",
+      "solution": "4×6=24 unidades quadradas.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "26"
+        },
+        {
+          "id": "B",
+          "label": "23"
+        },
+        {
+          "id": "C",
+          "label": "24"
+        },
+        {
+          "id": "D",
+          "label": "25"
+        },
+        {
+          "id": "E",
+          "label": "22"
+        }
+      ],
+      "correctChoice": "C",
+      "id": "exam.mo.canguru-p.7",
+      "number": 7,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 3
+    },
+    {
+      "topic": "cubos",
+      "prompt": "Uma construção tem duas camadas completas. Em cada camada há 8 fileiras de 2 cubinhos. Retiram-se dois cubinhos da camada de cima. Quantos ficam?",
+      "answer": "30",
+      "value": 30.0,
+      "kind": "numeric",
+      "solution": "Cada camada contém 16 cubinhos. As duas têm 32; retirando dois, ficam 30.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "32"
+        },
+        {
+          "id": "B",
+          "label": "28"
+        },
+        {
+          "id": "C",
+          "label": "31"
+        },
+        {
+          "id": "D",
+          "label": "29"
+        },
+        {
+          "id": "E",
+          "label": "30"
+        }
+      ],
+      "correctChoice": "E",
+      "id": "exam.mo.canguru-p.8",
+      "number": 8,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 3
+    },
+    {
+      "topic": "contagem",
+      "prompt": "Há 4 símbolos e 6 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos?",
+      "answer": "23",
+      "value": 23.0,
+      "kind": "numeric",
+      "solution": "24 pares totais menos um proibido: 23.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "21"
+        },
+        {
+          "id": "B",
+          "label": "25"
+        },
+        {
+          "id": "C",
+          "label": "23"
+        },
+        {
+          "id": "D",
+          "label": "24"
+        },
+        {
+          "id": "E",
+          "label": "22"
+        }
+      ],
+      "correctChoice": "C",
+      "id": "exam.mo.canguru-p.9",
+      "number": 9,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 4
+    },
+    {
+      "topic": "caminhos",
+      "prompt": "Quantos caminhos de (0,0) a (3,3), só para a direita ou para cima, evitam o ponto (1,1)?",
+      "answer": "8",
+      "value": 8.0,
+      "kind": "numeric",
+      "solution": "Total C(6,3)=20. Pelo ponto proibido: 2×C(4,2)=12. Subtraia os proibidos.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "8"
+        },
+        {
+          "id": "B",
+          "label": "10"
+        },
+        {
+          "id": "C",
+          "label": "9"
+        },
+        {
+          "id": "D",
+          "label": "6"
+        },
+        {
+          "id": "E",
+          "label": "7"
+        }
+      ],
+      "correctChoice": "A",
+      "id": "exam.mo.canguru-p.10",
+      "number": 10,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 4
+    },
+    {
+      "topic": "decimal",
+      "prompt": "Três caixas têm juntas 19 peças. A segunda tem o dobro da primeira; a terceira tem 4 a mais que a segunda. Quantas peças há na terceira?",
+      "answer": "10",
+      "value": 10.0,
+      "kind": "numeric",
+      "solution": "Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=3; a terceira tem 10.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "11"
+        },
+        {
+          "id": "B",
+          "label": "12"
+        },
+        {
+          "id": "C",
+          "label": "8"
+        },
+        {
+          "id": "D",
+          "label": "10"
+        },
+        {
+          "id": "E",
+          "label": "9"
+        }
+      ],
+      "correctChoice": "D",
+      "id": "exam.mo.canguru-p.11",
+      "number": 11,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 4
+    },
+    {
+      "topic": "igualdade",
+      "prompt": "Três caixas têm juntas 24 peças. A segunda tem o dobro da primeira; a terceira tem 4 a mais que a segunda. Quantas peças há na terceira?",
+      "answer": "12",
+      "value": 12.0,
+      "kind": "numeric",
+      "solution": "Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=4; a terceira tem 12.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "11"
+        },
+        {
+          "id": "B",
+          "label": "13"
+        },
+        {
+          "id": "C",
+          "label": "10"
+        },
+        {
+          "id": "D",
+          "label": "14"
+        },
+        {
+          "id": "E",
+          "label": "12"
+        }
+      ],
+      "correctChoice": "E",
+      "id": "exam.mo.canguru-p.12",
+      "number": 12,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 4
+    },
+    {
+      "topic": "ciclo",
+      "prompt": "Um sinal toca agora e depois a cada 7 minutos; outro toca agora e depois a cada 28 minutos. Quantas vezes tocarão juntos nos próximos 140 minutos, sem contar agora e incluindo o último instante?",
+      "answer": "5",
+      "value": 5.0,
+      "kind": "numeric",
+      "solution": "Coincidem a cada 28 minutos. Os instantes são 28, 56, 84, 112, 140. São 5 coincidências.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "3"
+        },
+        {
+          "id": "B",
+          "label": "5"
+        },
+        {
+          "id": "C",
+          "label": "4"
+        },
+        {
+          "id": "D",
+          "label": "7"
+        },
+        {
+          "id": "E",
+          "label": "6"
+        }
+      ],
+      "correctChoice": "B",
+      "id": "exam.mo.canguru-p.13",
+      "number": 13,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 4
+    },
+    {
+      "topic": "fila",
+      "prompt": "Três caixas têm juntas 29 peças. A segunda tem o dobro da primeira; a terceira tem 4 a mais que a segunda. Quantas peças há na terceira?",
+      "answer": "14",
+      "value": 14.0,
+      "kind": "numeric",
+      "solution": "Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=5; a terceira tem 14.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "13"
+        },
+        {
+          "id": "B",
+          "label": "15"
+        },
+        {
+          "id": "C",
+          "label": "12"
+        },
+        {
+          "id": "D",
+          "label": "14"
+        },
+        {
+          "id": "E",
+          "label": "16"
+        }
+      ],
+      "correctChoice": "D",
+      "id": "exam.mo.canguru-p.14",
+      "number": 14,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 4
+    },
+    {
+      "topic": "relogio",
+      "prompt": "Um sinal toca agora e depois a cada 8 minutos; outro toca agora e depois a cada 32 minutos. Quantas vezes tocarão juntos nos próximos 64 minutos, sem contar agora e incluindo o último instante?",
+      "answer": "2",
+      "value": 2.0,
+      "kind": "numeric",
+      "solution": "Coincidem a cada 32 minutos. Os instantes são 32, 64. São 2 coincidências.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "3"
+        },
+        {
+          "id": "B",
+          "label": "4"
+        },
+        {
+          "id": "C",
+          "label": "1"
+        },
+        {
+          "id": "D",
+          "label": "0"
+        },
+        {
+          "id": "E",
+          "label": "2"
+        }
+      ],
+      "correctChoice": "E",
+      "id": "exam.mo.canguru-p.15",
+      "number": 15,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 4
+    },
+    {
+      "topic": "regua",
+      "prompt": "Um sinal toca agora e depois a cada 9 minutos; outro toca agora e depois a cada 36 minutos. Quantas vezes tocarão juntos nos próximos 72 minutos, sem contar agora e incluindo o último instante?",
+      "answer": "2",
+      "value": 2.0,
+      "kind": "numeric",
+      "solution": "Coincidem a cada 36 minutos. Os instantes são 36, 72. São 2 coincidências.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "0"
+        },
+        {
+          "id": "B",
+          "label": "3"
+        },
+        {
+          "id": "C",
+          "label": "4"
+        },
+        {
+          "id": "D",
+          "label": "2"
+        },
+        {
+          "id": "E",
+          "label": "1"
+        }
+      ],
+      "correctChoice": "D",
+      "id": "exam.mo.canguru-p.16",
+      "number": 16,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 4
+    },
+    {
+      "topic": "area",
+      "prompt": "Uma montagem retangular tem 2 linhas com 2 quadradinhos em cada. Retiram-se dois quadradinhos de um canto. Quantos ficam?",
+      "answer": "2",
+      "value": 2.0,
+      "kind": "numeric",
+      "solution": "Antes havia 2×2=4 quadradinhos. Depois da retirada, restam 2.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "2"
+        },
+        {
+          "id": "B",
+          "label": "0"
+        },
+        {
+          "id": "C",
+          "label": "3"
+        },
+        {
+          "id": "D",
+          "label": "1"
+        },
+        {
+          "id": "E",
+          "label": "4"
+        }
+      ],
+      "correctChoice": "A",
+      "id": "exam.mo.canguru-p.17",
+      "number": 17,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 5
+    },
+    {
+      "topic": "cubos",
+      "prompt": "Uma construção tem duas camadas completas. Em cada camada há 2 fileiras de 2 cubinhos. Retiram-se dois cubinhos da camada de cima. Quantos ficam?",
+      "answer": "6",
+      "value": 6.0,
+      "kind": "numeric",
+      "solution": "Cada camada contém 4 cubinhos. As duas têm 8; retirando dois, ficam 6.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "5"
+        },
+        {
+          "id": "B",
+          "label": "6"
+        },
+        {
+          "id": "C",
+          "label": "4"
+        },
+        {
+          "id": "D",
+          "label": "7"
+        },
+        {
+          "id": "E",
+          "label": "8"
+        }
+      ],
+      "correctChoice": "B",
+      "id": "exam.mo.canguru-p.18",
+      "number": 18,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 5
+    },
+    {
+      "topic": "contagem",
+      "prompt": "Um tabuleiro tem 7 linhas de 2 casas. Uma linha inteira ficou bloqueada; as outras estão livres. Quantas casas livres há?",
+      "answer": "12",
+      "value": 12.0,
+      "kind": "numeric",
+      "solution": "Restam 6 linhas de 2 casas: 12.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "14"
+        },
+        {
+          "id": "B",
+          "label": "11"
+        },
+        {
+          "id": "C",
+          "label": "12"
+        },
+        {
+          "id": "D",
+          "label": "13"
+        },
+        {
+          "id": "E",
+          "label": "10"
+        }
+      ],
+      "correctChoice": "C",
+      "id": "exam.mo.canguru-p.19",
+      "number": 19,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 5
+    },
+    {
+      "topic": "caminhos",
+      "prompt": "Quantos caminhos de (0,0) a (2,2), só para a direita ou para cima, evitam o ponto (1,1)?",
+      "answer": "2",
+      "value": 2.0,
+      "kind": "numeric",
+      "solution": "Total C(4,2)=6. Pelo ponto proibido: 2×C(2,1)=4. Subtraia os proibidos.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "2"
+        },
+        {
+          "id": "B",
+          "label": "4"
+        },
+        {
+          "id": "C",
+          "label": "3"
+        },
+        {
+          "id": "D",
+          "label": "1"
+        },
+        {
+          "id": "E",
+          "label": "0"
+        }
+      ],
+      "correctChoice": "A",
+      "id": "exam.mo.canguru-p.20",
+      "number": 20,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 5
+    },
+    {
+      "topic": "decimal",
+      "prompt": "Três caixas têm juntas 34 peças. A segunda tem o dobro da primeira; a terceira tem 4 a mais que a segunda. Quantas peças há na terceira?",
+      "answer": "16",
+      "value": 16.0,
+      "kind": "numeric",
+      "solution": "Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=6; a terceira tem 16.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "17"
+        },
+        {
+          "id": "B",
+          "label": "14"
+        },
+        {
+          "id": "C",
+          "label": "15"
+        },
+        {
+          "id": "D",
+          "label": "16"
+        },
+        {
+          "id": "E",
+          "label": "18"
+        }
+      ],
+      "correctChoice": "D",
+      "id": "exam.mo.canguru-p.21",
+      "number": 21,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 5
+    },
+    {
+      "topic": "igualdade",
+      "prompt": "Três caixas têm juntas 39 peças. A segunda tem o dobro da primeira; a terceira tem 4 a mais que a segunda. Quantas peças há na terceira?",
+      "answer": "18",
+      "value": 18.0,
+      "kind": "numeric",
+      "solution": "Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=7; a terceira tem 18.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "18"
+        },
+        {
+          "id": "B",
+          "label": "19"
+        },
+        {
+          "id": "C",
+          "label": "16"
+        },
+        {
+          "id": "D",
+          "label": "20"
+        },
+        {
+          "id": "E",
+          "label": "17"
+        }
+      ],
+      "correctChoice": "A",
+      "id": "exam.mo.canguru-p.22",
+      "number": 22,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 5
+    },
+    {
+      "topic": "ciclo",
+      "prompt": "Um sinal toca agora e depois a cada 10 minutos; outro toca agora e depois a cada 40 minutos. Quantas vezes tocarão juntos nos próximos 80 minutos, sem contar agora e incluindo o último instante?",
+      "answer": "2",
+      "value": 2.0,
+      "kind": "numeric",
+      "solution": "Coincidem a cada 40 minutos. Os instantes são 40, 80. São 2 coincidências.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "3"
+        },
+        {
+          "id": "B",
+          "label": "0"
+        },
+        {
+          "id": "C",
+          "label": "2"
+        },
+        {
+          "id": "D",
+          "label": "4"
+        },
+        {
+          "id": "E",
+          "label": "1"
+        }
+      ],
+      "correctChoice": "C",
+      "id": "exam.mo.canguru-p.23",
+      "number": 23,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 5
+    },
+    {
+      "topic": "fila",
+      "prompt": "Três caixas têm juntas 44 peças. A segunda tem o dobro da primeira; a terceira tem 4 a mais que a segunda. Quantas peças há na terceira?",
+      "answer": "20",
+      "value": 20.0,
+      "kind": "numeric",
+      "solution": "Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=8; a terceira tem 20.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "19"
+        },
+        {
+          "id": "B",
+          "label": "21"
+        },
+        {
+          "id": "C",
+          "label": "20"
+        },
+        {
+          "id": "D",
+          "label": "22"
+        },
+        {
+          "id": "E",
+          "label": "18"
+        }
+      ],
+      "correctChoice": "C",
+      "id": "exam.mo.canguru-p.24",
+      "number": 24,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 5
+    }
+  ],
+  "nota": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+  "regra": "Canguru: cada erro desconta 25% dos pontos da questão; branco vale zero; acrescentam-se 24 pontos (P/E) ou 30 (demais)."
+}

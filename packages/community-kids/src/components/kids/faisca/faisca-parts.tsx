@@ -1,5 +1,5 @@
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
-import { ArrowRight, Star } from 'lucide-react'
+import { Pointer, Star } from 'lucide-react'
 import Link from 'next/link'
 import type { CSSProperties, ReactNode } from 'react'
 import { cn } from '@/lib/cn'
@@ -74,10 +74,12 @@ export function ZappyFala({
   className?: string
 }) {
   return (
-    <div className={cn('flex items-center gap-2', className)}>
+    <div className={cn('flex min-w-0 flex-wrap items-center gap-2', className)}>
       <KidsMascot expression={pose} className={tamanho} />
-      <div className="fx-balao">
-        <p className="font-extrabold text-xl leading-snug md:text-2xl">{texto}</p>
+      <div className="fx-balao min-w-0 flex-1 basis-56">
+        <p className="min-w-0 flex-1 basis-40 break-words font-extrabold text-xl leading-snug md:text-2xl">
+          {texto}
+        </p>
         <ZappyOuvirButton textos={[texto]} rotulo="Ouvir o Zappy" className="fx-ouvir shrink-0" />
       </div>
     </div>
@@ -115,7 +117,7 @@ export function FaiscaEstrelas({
   )
 }
 
-/** Bloco de cor clicável: o desenho em cima, o nome em branco e a seta embaixo. */
+/** Bloco de cor clicável: o desenho em cima, o nome em branco e a mãozinha de entrar embaixo. */
 export function FaiscaBloco({
   href,
   parte,
@@ -130,7 +132,7 @@ export function FaiscaBloco({
   titulo: string
   frase?: string
   desenho: ReactNode
-  /** Substitui a seta (o Ouvir dos temas da ajuda). */
+  /** Substitui a mãozinha (o Ouvir dos temas da ajuda). */
   acao?: ReactNode
   className?: string
 }) {
@@ -159,7 +161,8 @@ export function FaiscaBloco({
             className="fx-peca hidden size-14 shrink-0 rounded-[1.1rem] lg:grid"
             style={{ color: cor }}
           >
-            <ArrowRight className="size-7" strokeWidth={3} />
+            {/* Marco C (C2b): a mãozinha de entrar no lugar da seta. */}
+            <Pointer className="size-7" strokeWidth={2.5} />
           </span>
         )}
       </span>
@@ -203,7 +206,7 @@ export function FaiscaBotao({
       className={cn('fx-botao', branco && 'fx-botao--branco', grande && 'fx-botao--g', className)}
     >
       {icone}
-      <span>{children}</span>
+      <span className="min-w-0 break-words">{children}</span>
     </Link>
   )
 }

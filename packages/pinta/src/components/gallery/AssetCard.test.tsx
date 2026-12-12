@@ -54,7 +54,7 @@ describe('AssetCard', () => {
     }
   })
 
-  it('as três ações ficam NO card, cada uma com alvo de 44px', () => {
+  it('as três ações ficam NO card, com o nome embaixo e o alvo da faixa', () => {
     const asset = createPixelSpriteAsset({ name: 'heroi', frameSize: 8 })
     render(
       <AssetCard
@@ -67,10 +67,11 @@ describe('AssetCard', () => {
     )
     for (const label of [COPY.gallery.rename, COPY.gallery.duplicate, COPY.gallery.remove]) {
       const botao = screen.getByRole('button', { name: `${label} heroi` })
-      // `min-h-11`/`min-w-11` = 44px: a regra de toque infantil é o que define a
-      // largura mínima do card (3×44 + respiros ⇒ ~164px na grade).
-      expect(botao.className).toContain('min-h-11')
-      expect(botao.className).toContain('min-w-11')
+      // `sz-tool-act` (C3, 12/12/2026): o ícone com o nome embaixo, no alvo da ferramenta
+      // (`--sz-tool-hit`: o toque da faixa, nunca menos de 44px com o dedo), conferido no
+      // contrato do `tool-chrome.css` (`ui/tests/creator-gallery-band.test.tsx`).
+      expect(botao.className).toContain('sz-tool-act')
+      expect(botao.textContent).toBe(label)
     }
   })
 

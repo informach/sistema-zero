@@ -31,7 +31,7 @@ const trilha = (items: ReturnType<typeof item>[]) =>
     items,
   }) as unknown as LearnerTrackView
 
-test('Inventor: banner roxo, a etapa de agora com o cartão ao lado e o baú no fim', () => {
+test('Inventor: banner roxo e a etapa de agora com o cartão ao lado', () => {
   const view = render(
     <FaiscaTrilha
       track={trilha([item('um', true), item('dois'), item('tres')])}
@@ -47,19 +47,20 @@ test('Inventor: banner roxo, a etapa de agora com o cartão ao lado e o baú no 
   const agora = view.getByRole('link', { name: /Curso dois/ })
   expect(agora.getAttribute('aria-current')).toBe('step')
   expect(agora.textContent).toContain('Etapa 2 · agora')
-  expect(view.getByText('Baú da trilha: termine as etapas para abrir')).toBeTruthy()
 })
 
-test('Inventor: com a trilha feita, o baú aparece aberto', () => {
-  const view = render(
-    <FaiscaTrilha track={trilha([item('um', true)])} viewerId="v" readOnly compacta inventor />,
-  )
-  expect(view.getByText('Baú da trilha aberto')).toBeTruthy()
-})
-
-test('as outras faixas não ganham o baú', () => {
-  const view = render(
-    <FaiscaTrilha track={trilha([item('um'), item('dois')])} viewerId="v" readOnly compacta />,
-  )
-  expect(view.queryByText(/Baú da trilha/) === null).toBe(true)
+test('sem unidades na leitura, nenhum baú de enfeite (o baú é sempre o da unidade)', () => {
+  for (const inventor of [true, false]) {
+    const view = render(
+      <FaiscaTrilha
+        track={trilha([item('um', true)])}
+        viewerId="v"
+        readOnly
+        compacta
+        inventor={inventor}
+      />,
+    )
+    expect(view.queryByText(/Baú da trilha/) === null).toBe(true)
+    view.unmount()
+  }
 })

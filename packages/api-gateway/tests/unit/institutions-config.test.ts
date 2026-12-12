@@ -1751,6 +1751,19 @@ describe('Instituições no gateway', () => {
       'v1',
     )?.route
     expect(escolaDoFilho?.id).toBe('institutions-family-school')
+    // Marco B (B3): o "Para fazer" de casa da criança (só leitura, sem papel na borda).
+    const paraFazer = registry.resolve(
+      'GET',
+      '/institutions/learner/school-activities',
+      'v1',
+    )?.route
+    expect(paraFazer?.id).toBe('institutions-learner-school-activities')
+    expect(paraFazer?.auth).toEqual({ required: true, mode: 'any', strategies: ['jwt'] })
+    expect(paraFazer?.authorize).toEqual({ statuses: ['active'] })
+    expect(paraFazer?.audit).toBeUndefined()
+    expect(
+      registry.resolve('POST', '/institutions/learner/school-activities', 'v1'),
+    ).toBeUndefined()
     expect(escolaDoFilho?.auth).toEqual({ required: true, mode: 'any', strategies: ['jwt'] })
     expect(escolaDoFilho?.authorize).toEqual({ statuses: ['active'] })
     expect(escolaDoFilho?.audit).toBeUndefined()

@@ -1,0 +1,97 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-inventor",
+  "lessonSlug": "matematica-olimpica-inventor-19-codigos",
+  "title": "Códigos e números escondidos",
+  "blocks": [
+    {
+      "key": "video-19-ideia",
+      "plannedVideo": "Título: Códigos e números escondidos\n\nFala integral e direção visual no roteiro 19-codigos.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-19-aplicar",
+      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 19-codigos.roteiro.md, Parte 2."
+    },
+    {
+      "key": "verificacao",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 100,
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Duas peças iguais e mais 6 unidades somam 16. Quanto vale cada peça?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "9.0"
+              },
+              {
+                "id": "b",
+                "label": "5.0"
+              },
+              {
+                "id": "c",
+                "label": "6.0"
+              },
+              {
+                "id": "d",
+                "label": "7.0"
+              },
+              {
+                "id": "e",
+                "label": "8.0"
+              }
+            ],
+            "correctChoiceIds": ["b"],
+            "explanation": "Retire 6: sobram 10; divida por duas peças: 5."
+          }
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Códigos e números escondidos",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "intent": "explanation",
+      "blockKeys": ["video-19-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-19-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Um exemplo para conferir",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "intent": "explanation",
+      "blockKeys": ["video-19-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-19-aplicar"]
+      }
+    },
+    {
+      "key": "revisao",
+      "title": "Uma resposta para conferir",
+      "objective": "Aplicar a ideia num caso novo.",
+      "intent": "explanation",
+      "blockKeys": ["verificacao"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": []
+      }
+    }
+  ]
+}

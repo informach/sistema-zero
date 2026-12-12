@@ -7,6 +7,7 @@ import {
   assertInternalCaller,
   familyAccount,
   familyGuardianSession,
+  homeLearner,
   requireInternalConsumer,
   schoolActor,
 } from './auth'
@@ -509,5 +510,17 @@ export function activityRoutes(deps: {
       { params: childParams, body: emptyBody },
     )
 
-  return new Elysia().use(space).use(internal).use(family)
+  // Marco B (B3): o "Para fazer" de casa da própria criança (a sessão do perfil no Kids ou o suporte
+  // só leitura). Todas as atividades abertas da escola que ela recebeu, inclusive as só de sala.
+  const learner = new Elysia({ prefix: '/institutions/learner' })
+    .onTransform(({ headers, set }) => {
+      assertInternalCaller(headers['x-internal-token'], deps.internalToken)
+      set.headers['cache-control'] = 'private, no-store'
+    })
+    .get('/school-activities', async ({ headers }) => {
+      const { accountId, profileId } = homeLearner(headers)
+      return { activities: await deps.activities.learnerHomeActivities(accountId, profileId) }
+    })
+
+  return new Elysia().use(space).use(internal).use(family).use(learner)
 }

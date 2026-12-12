@@ -1,0 +1,355 @@
+{
+  "key": "olitef-arquiteto-simulado-autoral",
+  "publicName": "Simulado de educação financeira",
+  "internalLevel": "Nível2",
+  "ageBand": "arquiteto",
+  "state": "autoria-local-nao-publicada",
+  "durationMinutes": 100,
+  "questions": [
+    {
+      "prompt": "Um município quer comparar trocas e registrar preços na mesma unidade. Que função do dinheiro está em uso?",
+      "options": [
+        "Substituição de todo planejamento.",
+        "Garantia de que todo preço será fixo.",
+        "Criação automática de recursos por cartão.",
+        "Unidade de conta, além de facilitar pagamentos.",
+        "Garantia de que qualquer pessoa tem a mesma renda."
+      ],
+      "correctAnswer": "Unidade de conta, além de facilitar pagamentos.",
+      "explanation": "Uma unidade comum permite expressar e comparar valores.",
+      "responseType": "choice",
+      "key": "olitef-arquiteto-simulado-autoral-q01",
+      "family": "avaliacao-reservada-arquiteto-1",
+      "reservedForAssessment": true,
+      "macro": "MA01",
+      "targetDifficulty": "fácil",
+      "points": 3
+    },
+    {
+      "prompt": "Uma pessoa quer contratar seguro e outra quer intermediar compra de investimentos. Qual correspondência é adequada?",
+      "options": [
+        "Índice de inflação e salário.",
+        "Cartão de crédito e moeda.",
+        "Seguradora e corretora de valores, respectivamente.",
+        "Somente uma loja de bens de consumo.",
+        "As instituições têm todas exatamente a mesma função."
+      ],
+      "correctAnswer": "Seguradora e corretora de valores, respectivamente.",
+      "explanation": "Os serviços são diferentes; é necessário reconhecer a função institucional.",
+      "responseType": "choice",
+      "key": "olitef-arquiteto-simulado-autoral-q02",
+      "family": "avaliacao-reservada-arquiteto-2",
+      "reservedForAssessment": true,
+      "macro": "MA01",
+      "targetDifficulty": "fácil",
+      "points": 3
+    },
+    {
+      "prompt": "No período entram 750 reais. Saem 280,170 e 140. Quanto permanece?",
+      "options": ["R$ 590,00", "R$ 140,00", "R$ 750,00", "R$ 160,00", "R$ 170,00"],
+      "correctAnswer": "R$ 160,00",
+      "explanation": "Saídas de 590; saldo de 750−590=160.",
+      "responseType": "choice",
+      "key": "olitef-arquiteto-simulado-autoral-q03",
+      "family": "avaliacao-reservada-arquiteto-3",
+      "reservedForAssessment": true,
+      "macro": "MA01",
+      "targetDifficulty": "fácil",
+      "points": 3
+    },
+    {
+      "prompt": "Um anúncio usa urgência e um brinde para antecipar uma compra fora do plano. Qual verificação é pertinente?",
+      "options": [
+        "Utilidade, custo completo e efeito sobre os outros compromissos.",
+        "Somar limite do cartão à renda.",
+        "Ignorar as demais despesas.",
+        "Somente o tamanho do brinde.",
+        "Comprar antes de conhecer o total."
+      ],
+      "correctAnswer": "Utilidade, custo completo e efeito sobre os outros compromissos.",
+      "explanation": "O anúncio não demonstra adequação ao orçamento ou ao objetivo.",
+      "responseType": "choice",
+      "key": "olitef-arquiteto-simulado-autoral-q04",
+      "family": "avaliacao-reservada-arquiteto-4",
+      "reservedForAssessment": true,
+      "macro": "MA01",
+      "targetDifficulty": "fácil",
+      "points": 3
+    },
+    {
+      "prompt": "A meta da Selic é diferente do IPCA porque:",
+      "options": [
+        "A primeira é referência de juros decidida pelo Copom; o segundo é índice de inflação.",
+        "IPCA é o órgão que decide a Selic.",
+        "As duas expressões são sinônimos de PIB.",
+        "Selic é uma taxa máxima que toda loja cobra.",
+        "As duas medem exclusivamente o lucro das empresas."
+      ],
+      "correctAnswer": "A primeira é referência de juros decidida pelo Copom; o segundo é índice de inflação.",
+      "explanation": "Identifique as variáveis antes de relacionar efeitos.",
+      "responseType": "choice",
+      "key": "olitef-arquiteto-simulado-autoral-q05",
+      "family": "avaliacao-reservada-arquiteto-5",
+      "reservedForAssessment": true,
+      "macro": "MA01",
+      "targetDifficulty": "fácil",
+      "points": 3
+    },
+    {
+      "prompt": "Um preço de 200 reais aumenta 20% e depois recebe 25% de desconto sobre o novo preço. Quanto fica?",
+      "options": ["R$ 190,00", "R$ 200,00", "R$ 150,00", "R$ 240,00", "R$ 180,00"],
+      "correctAnswer": "R$ 180,00",
+      "explanation": "200 × 1,20=240;240 × 0,75=180. A segunda base é 240.",
+      "responseType": "choice",
+      "key": "olitef-arquiteto-simulado-autoral-q06",
+      "family": "avaliacao-reservada-arquiteto-6",
+      "reservedForAssessment": true,
+      "macro": "MA01",
+      "targetDifficulty": "médio",
+      "points": 4
+    },
+    {
+      "prompt": "Uma dívida chegou a 363 reais após 2 períodos de 10% compostos, sem pagamentos intermediários. Qual era o capital?",
+      "options": ["R$ 300,00", "R$ 360,00", "R$ 330,00", "R$ 326,70", "R$ 290,40"],
+      "correctAnswer": "R$ 300,00",
+      "explanation": "O fator é 1,10²=1,21.363 ÷ 1,21=300.",
+      "responseType": "choice",
+      "key": "olitef-arquiteto-simulado-autoral-q07",
+      "family": "avaliacao-reservada-arquiteto-7",
+      "reservedForAssessment": true,
+      "macro": "MA01",
+      "targetDifficulty": "médio",
+      "points": 4
+    },
+    {
+      "prompt": "O PIB cresceu. Podemos afirmar, só com isso, que a renda de todas as famílias cresceu na mesma proporção?",
+      "options": [
+        "Sim; PIB é o extrato individual de cada pessoa.",
+        "A produção de serviços nunca entra no PIB.",
+        "Não; o indicador não mostra sozinho a distribuição.",
+        "Sim; crescimento elimina qualquer desigualdade.",
+        "Sim; toda família recebe a mesma fração do PIB."
+      ],
+      "correctAnswer": "Não; o indicador não mostra sozinho a distribuição.",
+      "explanation": "Produção agregada e distribuição são informações diferentes.",
+      "responseType": "choice",
+      "key": "olitef-arquiteto-simulado-autoral-q08",
+      "family": "avaliacao-reservada-arquiteto-8",
+      "reservedForAssessment": true,
+      "macro": "MA01",
+      "targetDifficulty": "médio",
+      "points": 4
+    },
+    {
+      "prompt": "Uma meta custa 420 reais. Já há 60. Depois de guardar 80 em cada uma de 3 rodadas, o preço sobe 20 reais. Quantos reais ainda faltam?",
+      "options": ["R$ 100,00", "R$ 200,00", "R$ 120,00", "R$ 140,00", "R$ 60,00"],
+      "correctAnswer": "R$ 140,00",
+      "explanation": "O saldo é 60+240=300. A nova meta é 440. Faltam 140.",
+      "responseType": "choice",
+      "key": "olitef-arquiteto-simulado-autoral-q09",
+      "family": "avaliacao-reservada-arquiteto-9",
+      "reservedForAssessment": true,
+      "macro": "MA01",
+      "targetDifficulty": "difícil",
+      "points": 5
+    },
+    {
+      "prompt": "Uma receita de 900 tem despesas equivalentes a 70%. A pessoa quer guardar 150 e comprar um item de 180 com o que sobra. Quanto falta para fazer os dois sem nova entrada?",
+      "options": ["R$ 90,00", "R$ 60,00", "R$ 270,00", "R$ 30,00", "R$ 0,00"],
+      "correctAnswer": "R$ 60,00",
+      "explanation": "As despesas são 630, sobra 270. Meta e compra somam 330; faltam 60.",
+      "responseType": "choice",
+      "key": "olitef-arquiteto-simulado-autoral-q10",
+      "family": "avaliacao-reservada-arquiteto-10",
+      "reservedForAssessment": true,
+      "macro": "MA01",
+      "targetDifficulty": "difícil",
+      "points": 5
+    },
+    {
+      "prompt": "Um título paga 100% do CDI, cujo valor futuro não foi informado. O que já é conhecido?",
+      "options": [
+        "A ausência de qualquer regra.",
+        "O preço futuro de todas as ações.",
+        "Uma taxa de inflação obrigatoriamente igual ao CDI.",
+        "Um ganho certo de 100% sobre o capital.",
+        "A regra de remuneração, mas não necessariamente o valor nominal futuro."
+      ],
+      "correctAnswer": "A regra de remuneração, mas não necessariamente o valor nominal futuro.",
+      "explanation": "Conhecer a regra não é conhecer o valor que a referência ainda terá.",
+      "responseType": "choice",
+      "key": "olitef-arquiteto-simulado-autoral-q11",
+      "family": "avaliacao-reservada-arquiteto-11",
+      "reservedForAssessment": true,
+      "macro": "MA02",
+      "targetDifficulty": "fácil",
+      "points": 3
+    },
+    {
+      "prompt": "O recurso precisa estar disponível em 10 dias. Uma aplicação só libera em 180 dias. Qual condição impede sua adequação?",
+      "options": [
+        "Uma rentabilidade abaixo da inflação, que não foi informada.",
+        "Uma mudança da meta Selic, que não foi informada.",
+        "A existência de taxa anual.",
+        "A preferência pessoal pelo número 180.",
+        "A restrição de liquidez diante do prazo necessário."
+      ],
+      "correctAnswer": "A restrição de liquidez diante do prazo necessário.",
+      "explanation": "O prazo de acesso não atende à necessidade.",
+      "responseType": "choice",
+      "key": "olitef-arquiteto-simulado-autoral-q12",
+      "family": "avaliacao-reservada-arquiteto-12",
+      "reservedForAssessment": true,
+      "macro": "MA02",
+      "targetDifficulty": "fácil",
+      "points": 3
+    },
+    {
+      "prompt": "Qual desenho de compromisso corresponde ao Tesouro Educa+?",
+      "options": [
+        "Pagamentos mensais por 5 anos a partir de uma data, conforme as regras do produto.",
+        "Dividendo fixo perpétuo de uma empresa.",
+        "Retorno definido pela nota do aluno.",
+        "Garantia de vaga universitária.",
+        "Um CDB de cooperativa, obrigatoriamente."
+      ],
+      "correctAnswer": "Pagamentos mensais por 5 anos a partir de uma data, conforme as regras do produto.",
+      "explanation": "É um título público com fluxo próprio; o nome não garante vaga ou uso obrigatório numa instituição.",
+      "responseType": "choice",
+      "key": "olitef-arquiteto-simulado-autoral-q13",
+      "family": "avaliacao-reservada-arquiteto-13",
+      "reservedForAssessment": true,
+      "macro": "MA02",
+      "targetDifficulty": "fácil",
+      "points": 3
+    },
+    {
+      "prompt": "Uma debênture foi comprada num aplicativo de banco. Isso a torna coberta pela garantia ordinária do FGC?",
+      "options": [
+        "Não; o produto não recebe essa cobertura por causa do canal de venda.",
+        "Sim; toda dívida de empresa é depósito bancário.",
+        "Sim; a taxa define o direito à cobertura.",
+        "A garantia ordinária cobre qualquer perda de preço.",
+        "Sim; qualquer ativo no aplicativo recebe a garantia."
+      ],
+      "correctAnswer": "Não; o produto não recebe essa cobertura por causa do canal de venda.",
+      "explanation": "A elegibilidade depende de produto, emissor e regras, não do aplicativo.",
+      "responseType": "choice",
+      "key": "olitef-arquiteto-simulado-autoral-q14",
+      "family": "avaliacao-reservada-arquiteto-14",
+      "reservedForAssessment": true,
+      "macro": "MA02",
+      "targetDifficulty": "médio",
+      "points": 4
+    },
+    {
+      "prompt": "Uma empresa quer recursos por dívida e outra por participação societária. Qual par corresponde?",
+      "options": [
+        "Saldo e limite de cartão.",
+        "Ações e CDB emitido pela empresa não financeira.",
+        "Debêntures e ações, respectivamente.",
+        "IPCA e TR.",
+        "Pix e orçamento."
+      ],
+      "correctAnswer": "Debêntures e ações, respectivamente.",
+      "explanation": "Dívida cria compromisso de pagamento; participação tem outra relação de risco e resultado.",
+      "responseType": "choice",
+      "key": "olitef-arquiteto-simulado-autoral-q15",
+      "family": "avaliacao-reservada-arquiteto-15",
+      "reservedForAssessment": true,
+      "macro": "MA02",
+      "targetDifficulty": "médio",
+      "points": 4
+    },
+    {
+      "prompt": "Um material afirma que poder sacar a poupança em qualquer dia significa receber o rendimento completo de um ciclo ainda não encerrado. Qual é o erro?",
+      "options": [
+        "Confundir liquidez com o momento e a regra de crédito de rendimento.",
+        "Confundir PIB com produção industrial apenas.",
+        "Não chamar toda aplicação de ação.",
+        "Não é erro: sacar sempre garante o ciclo integral.",
+        "Tratar o limite de crédito como prazo."
+      ],
+      "correctAnswer": "Confundir liquidez com o momento e a regra de crédito de rendimento.",
+      "explanation": "A regra da poupança usa período, menor saldo e aniversário; o acesso é uma questão diferente.",
+      "responseType": "choice",
+      "key": "olitef-arquiteto-simulado-autoral-q16",
+      "family": "avaliacao-reservada-arquiteto-16",
+      "reservedForAssessment": true,
+      "macro": "MA02",
+      "targetDifficulty": "médio",
+      "points": 4
+    },
+    {
+      "prompt": "Num modelo anual sem custos, a inflação é 4% e a taxa real é 5%. Qual é o rendimento nominal exato?",
+      "options": [
+        "5 porcentagem",
+        "4 porcentagem",
+        "20 porcentagem",
+        "9.2 porcentagem",
+        "9 porcentagem"
+      ],
+      "correctAnswer": "9.2 porcentagem",
+      "explanation": "1,04 × 1,05−1=0,092. Somar taxas produz apenas aproximação.",
+      "responseType": "choice",
+      "key": "olitef-arquiteto-simulado-autoral-q17",
+      "family": "avaliacao-reservada-arquiteto-17",
+      "reservedForAssessment": true,
+      "macro": "MA02",
+      "targetDifficulty": "difícil",
+      "points": 5
+    },
+    {
+      "prompt": "Uma garantia cobre crédito elegível, mas o título pode oscilar antes do vencimento. Qual conclusão está correta?",
+      "options": [
+        "Cobertura significa resgate instantâneo de qualquer produto.",
+        "Oscilação é sempre a mesma coisa que inadimplência.",
+        "A garantia de crédito não elimina automaticamente o risco de mercado ou de liquidez.",
+        "Toda garantia fixa o preço de qualquer venda.",
+        "Não é preciso conhecer o devedor."
+      ],
+      "correctAnswer": "A garantia de crédito não elimina automaticamente o risco de mercado ou de liquidez.",
+      "explanation": "As fontes de risco e as proteções devem ser analisadas separadamente.",
+      "responseType": "choice",
+      "key": "olitef-arquiteto-simulado-autoral-q18",
+      "family": "avaliacao-reservada-arquiteto-18",
+      "reservedForAssessment": true,
+      "macro": "MA02",
+      "targetDifficulty": "difícil",
+      "points": 5
+    },
+    {
+      "prompt": "Qual correspondência de produto e característica é adequada?",
+      "options": [
+        "Fiagro investe exclusivamente em ações de bancos.",
+        "Todo ETF investe somente em uma ação.",
+        "BDR é o nome de uma conta corrente nacional.",
+        "ETF busca acompanhar um índice; FII se liga a ativos imobiliários.",
+        "FII é uma taxa de inflação."
+      ],
+      "correctAnswer": "ETF busca acompanhar um índice; FII se liga a ativos imobiliários.",
+      "explanation": "A classificação depende da estrutura e dos ativos; não garante rendimento fixo.",
+      "responseType": "choice",
+      "key": "olitef-arquiteto-simulado-autoral-q19",
+      "family": "avaliacao-reservada-arquiteto-19",
+      "reservedForAssessment": true,
+      "macro": "MA03",
+      "targetDifficulty": "fácil",
+      "points": 3
+    },
+    {
+      "prompt": "Uma participação custou 80 reais, distribuiu 7 e foi vendida por 76. Sem custos, qual foi o resultado bruto?",
+      "options": ["R$ -4,00", "R$ 11,00", "R$ 4,00", "R$ 3,00", "R$ 7,00"],
+      "correctAnswer": "R$ 3,00",
+      "explanation": "76+7−80=3. Considerar só a venda deixaria a distribuição de fora.",
+      "responseType": "choice",
+      "key": "olitef-arquiteto-simulado-autoral-q20",
+      "family": "avaliacao-reservada-arquiteto-20",
+      "reservedForAssessment": true,
+      "macro": "MA03",
+      "targetDifficulty": "fácil",
+      "points": 3
+    }
+  ],
+  "maximumPoints": 74
+}

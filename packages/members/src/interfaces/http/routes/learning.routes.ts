@@ -3,7 +3,9 @@ import {
   isSectionCompletion,
   SectionPythonProjectTestRequestSchema,
 } from '@sistemazero/core/learning'
+import { StudioProjectDocumentSchema } from '@sistemazero/core/studio/project-document'
 import { StudioAuthoringRuntimeRequestSchema } from '@sistemazero/core/studio/runtime-authorization'
+import { studioRuntimeSubject } from '@sistemazero/core/studio/runtime-subject'
 import { Elysia, t } from 'elysia'
 import type { LearningService } from '../../../application/learning/learning.service'
 import type { LearningExecutionService } from '../../../application/learning/learning-execution.service'
@@ -12,11 +14,13 @@ import type {
   LearningPintaDeliveryExecution,
 } from '../../../application/learning/learning-gallery-execution'
 import type { LearningImportService } from '../../../application/learning/learning-import.service'
+import type { LessonInvestigationsService } from '../../../application/learning/lesson-learner-investigations.service'
 import type { LessonLearnerNotesService } from '../../../application/learning/lesson-learner-notes.service'
 import type { PintaLessonModelAuthoringService } from '../../../application/learning/pinta-lesson-model-authoring.service'
 import type { ResolveLearnerExecutionService } from '../../../application/learning/resolve-learner-execution.service'
 import type { LearningPreferencesService } from '../../../application/profile-preferences/learning-preferences.service'
 import type { AuthorizeAuthoringRuntimeService } from '../../../application/studio/authorize-authoring-runtime.service'
+import { captureAuthoringPythonObjectiveReferences } from '../../../application/studio/python-authoring-objective-references'
 import { LessonLearnerNotesUnavailableError } from '../../../domain/learning/lesson-learner-note.errors'
 import type { LessonDraftRepository } from '../../../domain/ports/lesson-draft-repository.port'
 import {
@@ -39,6 +43,8 @@ import {
   LearningLessonParams,
   LearningNavigationBody,
   LearningProgressBody,
+  LessonInvestigationBody,
+  LessonInvestigationParams,
   LessonLearnerDrawingBody,
   LessonLearnerNoteBody,
   ProjectChecksTestBody,
@@ -89,6 +95,8 @@ export interface LearningRoutesDeps {
   requireAdminEnabled: boolean
   /** O que a criança conta na aula (11/12/2026); sem o serviço, as rotas respondem 503. */
   notes?: Pick<LessonLearnerNotesService, 'list' | 'write' | 'drawing' | 'saveDrawing'>
+  /** O diário de testes do Inventor (11/12/2026); sem o serviço, as rotas respondem 503. */
+  investigations?: Pick<LessonInvestigationsService, 'list' | 'write' | 'recent'>
 }
 const actor = (headers: Record<string, string | undefined>) => ({
   userId: resolveUserId(headers),
@@ -188,6 +196,42 @@ export function learningRoutes(deps: LearningRoutesDeps) {
         },
         { params: LearningLessonParams, body: LessonLearnerDrawingBody },
       )
+      // O diário de testes do Inventor (11/12/2026): os testes da aula, um teste pelo id da tela e
+      // os recentes do perfil todo (Início e Meu espaço).
+      .get(
+        '/lessons/:lessonId/investigations',
+        ({ headers, params, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          if (!deps.investigations) throw new LessonLearnerNotesUnavailableError()
+          return deps.investigations.list(executionRequest(headers), params.lessonId)
+        },
+        { params: LearningLessonParams },
+      )
+      .put(
+        '/lessons/:lessonId/investigations/:investigationId',
+        ({ headers, params, body, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          if (!deps.investigations) throw new LessonLearnerNotesUnavailableError()
+          return deps.investigations.write(
+            executionRequest(headers),
+            params.lessonId,
+            params.investigationId,
+            body,
+          )
+        },
+        { params: LessonInvestigationParams, body: LessonInvestigationBody },
+      )
+      .get(
+        '/learner-investigations/recent',
+        ({ headers, request, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          if (new URL(request.url).searchParams.size > 0)
+            throw new ValidationError('A leitura do diário não aceita filtros.')
+          if (!deps.investigations) throw new LessonLearnerNotesUnavailableError()
+          return deps.investigations.recent(executionRequest(headers))
+        },
+        { query: t.Object({}, { additionalProperties: false }) },
+      )
       .post(
         '/lessons/:lessonId/section-help',
         ({ headers, params, body }) =>
@@ -266,21 +310,47 @@ export function learningRoutes(deps: LearningRoutesDeps) {
           .onBeforeHandle(({ headers }) => requireAdmin(headers, deps.requireAdminEnabled))
           .post(
             '/python-project-checks/test',
-            ({ headers, body, request, set }) => {
+            async ({ headers, body, request, set }) => {
               set.headers['cache-control'] = 'private, no-store'
               const currentActor = {
                 ...actor(headers),
                 readOnly: Boolean(headers['x-auth-impersonator-id']?.trim()),
               }
+              const context = structuredClone(body.context)
+              if (context.blockId === null)
+                throw new ValidationError('Salve a parte e seu espaço de Estúdio antes de testar.')
+              const subject = studioRuntimeSubject(StudioProjectDocumentSchema.parse(body.project))
+              const references = await captureAuthoringPythonObjectiveReferences({
+                userId: currentActor.userId,
+                accountId: currentActor.accountId,
+                reader: deps.drafts,
+                scope: {
+                  lessonId: context.lessonId,
+                  blockId: context.blockId,
+                  sectionId: body.sectionId,
+                  draftRevision: context.draftRevision,
+                },
+                signal: request.signal,
+                async assertContext(signal) {
+                  signal.throwIfAborted()
+                  await deps.authorizeStudioRuntime.authorizeContext(currentActor, {
+                    context,
+                    subject,
+                    operation: 'execute',
+                  })
+                  signal.throwIfAborted()
+                },
+              })
               return deps.learning.sections.testPythonObjectives({
                 ...body,
+                references,
                 userId: currentActor.userId,
                 accountId: currentActor.accountId,
                 signal: request.signal,
                 async authorize(signal, subject) {
                   signal.throwIfAborted()
                   const result = await deps.authorizeStudioRuntime.authorizeContext(currentActor, {
-                    context: body.context,
+                    context,
                     subject,
                     operation: 'execute',
                   })
@@ -418,6 +488,9 @@ export function learningRoutes(deps: LearningRoutesDeps) {
                 ...(body.initialProject === undefined
                   ? {}
                   : { initialProject: body.initialProject }),
+                ...(body.referenceProjects === undefined
+                  ? {}
+                  : { referenceProjects: body.referenceProjects }),
                 requester: `admin-${resolveUserId(headers)}`,
               })
             },

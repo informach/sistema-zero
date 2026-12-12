@@ -42,8 +42,8 @@ const entrada = (answers: LearningAnswers, positionSeconds: number | null = null
 const opcoes = { materialCriterion: false, at: new Date('2026-12-11T12:00:00Z') }
 
 describe('bloco Conheça a aula', () => {
-  it('é o último kind e NUNCA trava a conclusão da aula', () => {
-    expect(LESSON_BLOCK_KINDS.at(-1)).toBe('conheca')
+  it('continua conhecido e NUNCA trava a conclusão da aula', () => {
+    expect(LESSON_BLOCK_KINDS).toContain('conheca')
     expect(isCompletionGatingBlock({ kind: 'conheca', tema: 'video' })).toBe(false)
   })
 

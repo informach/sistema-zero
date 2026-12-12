@@ -35,12 +35,14 @@ import { assertPintaModelReferences } from '../../src/domain/learning/pinta-less
 import type {
   LessonDraftModelAdmission,
   LessonDraftRepository,
+  StudioDraftObjectiveReferenceScope,
 } from '../../src/domain/ports/lesson-draft-repository.port'
 import type { StudioAuthoringPolicy } from '../../src/domain/studio/authoring-policy'
 import { studioChainCandidate } from '../../src/domain/studio/chain-environment'
 import { parsePublishedLessonBlock } from '../../src/interfaces/http/lesson-draft.dtos'
 import type { InMemoryCourseRepository } from './in-memory'
 import type { InMemoryLearningRepository } from './learning-in-memory'
+import { projectPrivateSectionExamples } from './lesson-objective-reference-reader'
 
 /** HTTP/auth fixtures use this store; publication atomicity is tested against PostgreSQL. */
 export class InMemoryLessonDraftRepository implements LessonDraftRepository {
@@ -83,6 +85,32 @@ export class InMemoryLessonDraftRepository implements LessonDraftRepository {
           }
         : null,
     }
+  }
+
+  private objectiveReferenceContext(scope: StudioDraftObjectiveReferenceScope) {
+    const draft = this.drafts.get(scope.lessonId)
+    const block = draft?.document.blocks.find((item) => item.id === scope.blockId)
+    const section = draft?.document.sections.find((item) => item.id === scope.sectionId)
+    if (
+      draft?.revision !== scope.draftRevision ||
+      block?.content.kind !== 'studio' ||
+      section?.workspaceBlockId !== scope.blockId
+    )
+      return null
+    return block.content
+  }
+
+  async readStudioObjectiveReferences(scope: StudioDraftObjectiveReferenceScope) {
+    const content = this.objectiveReferenceContext(scope)
+    if (!content) return null
+    return {
+      initialProject: structuredClone(content.initialProject),
+      ...projectPrivateSectionExamples(content.projectExamples, scope.sectionId),
+    }
+  }
+
+  async isStudioObjectiveReferencesCurrent(scope: StudioDraftObjectiveReferenceScope) {
+    return this.objectiveReferenceContext(scope) !== null
   }
 
   async read(lessonId: string) {

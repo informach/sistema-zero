@@ -1,0 +1,1 @@
+[engaging, conversational voice] P(A) é igual a 1 dividido por 2; P(B) é igual a 1 dividido por 3; interseção é igual a {6}, chance 1 dividido por 6, igual ao produto. São independentes e não disjuntos, pois 6 pertence a ambos.

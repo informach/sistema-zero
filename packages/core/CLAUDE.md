@@ -2325,6 +2325,165 @@ O módulo continua seguro para browser: o hash é calculado no Hub, sem crypto d
 A validação de transporte aplica-se a cada página; a coleção acumulada pela interface pode
 conter mais de 48 itens e não deve ser revalidada como uma única página de transporte.
 
+
+## Papéis de arquivos Python e grafo de imports (10/12, motor isolado)
+
+`studio/python-file-roles.ts`: correspondência privada entre arquivos de snapshots
+verificados. Entry point é raiz pela configuração; demais papéis exigem namespace
+próprio do host, fonte/SDK atestados. `StudioPythonFileNamespaceRequiredError` pede
+a projeção quando ela ainda não existe; não é erro do aluno nem fallback por nome.
+`target`, `modelFile` e `reached` não importam nem executam programas. `pairs` devolve
+cópias. Nomes/paths são retornados para preparar sondas dos arquivos REAIS, nunca
+reescritos no projeto. Um candidato precisa ser observado/julgado depois.
+
+`prepareStudioPythonNamespace.importGraph()` conserva a origem de cada import no
+instante da projeção, mesmo quando o alias depois é sobrescrito. O histórico é por
+import, não por exportação de star; retorna registros copiados. Work/bytes continuam
+limitados. `STUDIO_PYTHON_NAMESPACE_MODULES_MAX` é o único teto conjunto de módulos
+SDK/próprios/namespace, compartilhado com o mapeador. O teto do inventário só do SDK
+é separado. Empate e duas instâncias do mesmo arquivo nunca são resolvidos por
+filename. Qualificação e limites atuais no plano dos objetivos semânticos.
+
+
+## Origem de imports dos papéis Python (10/12, motor isolado)
+
+`python-symbol-roles.ts` não usa mais a grafia do import como assinatura. O callback
+privado `importIdentity` recebe owner/file/binding; sem ele a origem é desconhecida,
+nunca nominal. O componente continua produzindo candidatos, não prova de execução
+ou de uso de uma API. O host que fornece origem precisa usar fonte/SDK atestados.
+
+`python-import-roles.ts` prepara esse callback a partir do namespace verificado.
+`importGraph` agora conserva binding e índice de cada ocorrência, além da origem
+antes de alterações posteriores. Origens SDK são canônicas; módulos próprios usam
+papéis de arquivo e declarações usam o papel do binding. Múltiplas ocorrências têm
+ordem preservada. Origem opaca/mutada não recebe nome nominal de fallback. Propostas
+de declaração que entram novamente em um arquivo em preparação falham tecnicamente;
+a proteção de recursão é retirada em finally, sem contaminar a próxima tentativa.
+
+O mapa de arquivos inclui as inicializações dos pais de cada módulo filho que o
+loader realmente carregou. Pais vêm da hierarquia real e podem ser pacotes próprios,
+SDK ou namespace; só arquivos próprios viram dependências de arquivo. Não inferir
+um __init__.py inexistente pelo path. Valores de module continuam sem ser JSON;
+este suporte identifica dependências e não libera module como objetivo final.
+
+
+## Caminhos de membros em módulos próprios (10/12, motor isolado)
+
+`python-member-roles.ts` resolve caminhos explícitos de2 a32 segmentos a partir
+do namespace alcançado e dos papéis de arquivos/bindings já comprovados pelo host.
+`namespace.members()` fornece cópias dos slots projetados, com storage e origem;
+não importa módulos nem executa getattr ou código para enumerar membros.
+
+Cada intermediário exige módulo próprio concreto e correspondência única. O
+segmento final exige binding de storage no arquivo atual, não igualdade de valor
+nem grafia. Alterar uma função no mesmo storage não pode fazer o resolvedor
+observá-la em outro lugar: a sonda precisa recusar o comportamento errado ali.
+Um arquivo com duas instâncias carregadas, aliases indistinguíveis, propostas
+conflitantes entre modelos e callback que aponta a binding inexistente falham
+tecnicamente. Modelo inicial legitimamente sem o caminho pode ser complementado
+pelo modelo final; não há veredicto de ausência ou aprovação por esse resultado.
+
+Namespaces/objetos/sprites/SDK como intermediários ainda exigem prova própria e
+não entram neste recorte. Índices de slots por módulo são preparados uma vez,
+com orçamento global e snapshots limitados. O consumidor deve atestar os leases
+de fonte/SDK e a autorização antes/depois, além de autorizar a execução. A normalização
+de acessos vinculados dentro dos corpos foi acrescentada no lote seguinte; o
+julgamento e os objetos/atributos locais continuam pendentes.
+
+
+## Acessos vinculados fora dos hashes Python (10/12, motor isolado)
+
+O analisador nativo emite `accesses` v1 com ID local, escopo, raiz vinculada,
+caminho e modo read/write/update/delete. A tabela inventaria também operações
+que não declaram uma variável; assinaturas usam tokens `access` e conservam o
+token do vínculo raiz. Nenhum texto é substituído no hash e nenhuma fonte é
+reescrita. IDs de acesso nunca servem como correspondência entre arquivos.
+O leitor v2 confere referências, ordem dos IDs, escopos, nomes e orçamentos;
+a tabela é opcional apenas para ler compilações antigas. O consumidor novo
+exige capacidade `python-bound-member-evidence-v1` e tabela presente.
+
+`python-access-roles.ts` associa o acesso a storage próprio ou origem SDK
+curada, usando papéis já comprovados de arquivo/declaração. Preserva o modo e
+o storage mesmo se a função atual for substituída; execução decide o resultado.
+Raiz local/sombreada, objeto ou namespace opaco não ganha assinatura nominal.
+Sem projeção há demanda explícita; sem prova o resolvedor fica sem assinatura,
+não transforma acesso em binding nem usa grafia para desempatar. Guardas de
+reentrada e atestação atual continuam obrigatórias.
+
+O perfil alfa de arquivo não interpreta IDs locais de acesso: enquanto não tem
+prova desses membros, não usa esse corpo como âncora de arquivo. O grafo de
+imports e as correspondências únicas continuam disponíveis. Isso é conservador,
+não é equivalência universal nem liberação do julgamento. Ainda faltam objetos,
+sprites, SDK implícito/star e fluxo/conceitos locais.
+
+
+## Handles de sprites em módulos próprios (10/12, motor isolado)
+
+`projectSprite` usa o mesmo endereço com arquivo/hash e instância de cada módulo
+das sondas de valor/função; não aceita resposta scalar/legacy nem objetos/SDK
+como intermediários. O SDK ORIGINAL precisa anunciar a capacidade
+`python-project-sprite-probes-v1`, além de module-probes-v1; um compilador mais
+novo não supre essa capacidade. Nunca fazer fallback de leitura nominal.
+
+A receita só prepara o alvo e o observador devolve a identidade reconhecida
+pelo adaptador de tipos do SDK. Isso não comprova origem de classe imutável,
+presença, renderização, posição, movimento nem objetivo pedagógico: antes de
+julgar, ligar o handle ao frame autoritativo e aos critérios. O reconhecedor
+existente cobre RawTurtle, Actor e pygame.Sprite; o aceite real deste lote usa
+Turtle. As outras famílias exigem qualificação específica ao ampliar o uso.
+
+O observador retém até 512 objetos emitidos por execução descartável, impedindo
+reutilização de ID entre observações. Colisão, falta do adaptador, erro de dono
+e esgotamento da cota são técnicos; objeto ausente/não reconhecido é observação
+found:false. Não trocar o storage atual pelo objeto de origem de uma cópia.
+Nenhum getter de objeto é percorrido por essa sonda.
+
+
+## Pose de projectSprite no frame aplicado (10/12, motor isolado)
+
+A nova capacidade `python-project-sprite-frame-v1` é independente da identificação
+do objeto. O preparo de projectSprite exige ambas no SDK ORIGINAL, junto da
+capacidade de módulos; não reclassificar um SDK anterior ou usar o compilador
+como substituto. Sem contrato visual, a indisponibilidade é explícita.
+
+O envelope de frame de projectSprite exige pose explícita: amostra aplicada
+pelo renderer ou null. Campo ausente é falha técnica, não ausência de desenho.
+Pose em valor/função é inválida, mesmo null; sprite não encontrado não pode
+carregar pose não nula. A sonda antiga sprite conserva a pose opcional para
+compatibilidade com distribuições imutáveis. Endereço/hash/instâncias continuam
+validados contra a sonda original no canal da execução.
+
+Posição do objeto Python não é posição apresentada. Os limites dos adaptadores
+continuam relevantes: Turtle é o aceite real deste lote; Actor/pygame e outros
+objetos exigem suas provas. A amostra não aprova um objetivo nem comprova todos
+os conceitos/fluxos. Compor julgamento e migrar critérios ainda são gates.
+
+
+Pygame e proveniência de desenho (10/12): o preparo de projectSprite verifica
+`supportsPythonSpriteDrawEvidence` com as extensões do snapshot ORIGINAL. Para
+python-pygame, exige `python-pygame-group-draw-evidence-v1`, além das capacidades
+de módulo/sprite/frame. Um SDK anterior que só forneça pose derivada de rect não
+é admitido como se trouxesse a evidência nova. Turtle/pgzero não herdam essa
+exigência específica. A condição é compartilhada por Core, Members e sessão.
+Não interpretar uma pose como visibilidade pixel a pixel ou conceito aprovado.
+
+
+Assinaturas Python com raiz local (10/12, lote isolado qualificado):
+prepareStudioPythonRoleResolution usa o binding léxico nativo da raiz junto ao
+mesmo índice alfa dos tokens binding para path/mode de acesso. Conserva nomes
+literais de atributos/APIs e read/write/update/delete; não consulta curadoria de
+módulo para uma raiz local, mesmo homônima a import global. Isto identifica o
+papel estrutural de uma função, não objeto runtime, propriedade renomeada ou
+correção. As sondas/namespace públicos continuam restritos aos módulos próprios
+atestados, e acessos com raiz de módulo mantêm a exigência de identidade curada.
+
+
+Aceite do lote local: corpus48600681375 (35 casos/17 execuções), focal48600681918
+(168 contratos), matriz48601946676 (1169 funcionais e tipos) e imagem48601946238
+(12 cenários/252 observações). Fonte produtiva b8afc636d7, qualificada com perfil
+na fonte ccb1a2b222. Isso não amplia prepareStudioPythonAccessIdentities para
+objetos runtime nem constitui aprovação de objetivo. Conciliação da base e
+julgamento/destinos/migração/desempenho público ainda impedem liberar o motor.
 ## Bloco Conheça a aula (11/12/2026)
 
 `learning/conheca.ts`: o contrato do bloco `{ kind: 'conheca', tema }` (cinco temas: vídeo,

@@ -1,5 +1,7 @@
-import { type JSX, useEffect, useId, useState } from 'react'
-import { useProjectStore } from '../../state/projectStore'
+import { type JSX, useEffect, useId, useRef, useState } from 'react'
+import { javaScriptProject } from '../../core/editableProject'
+import { useProjectStore, useProjectStoreApi } from '../../state/projectStore'
+import { useUIStore, useUIStoreApi } from '../../state/uiStore'
 import { useStudioConfig } from '../../studio/config'
 import { INVENTOR_COPY } from '../inventor/inventorCopy'
 
@@ -12,7 +14,12 @@ export type EstadoDaParte = (typeof ESTADOS_DA_PARTE)[number]
 export interface ParteDoProjeto {
   nome: string
   estado: EstadoDaParte
+  /** Os ids das raízes das pilhas da parte ("Testar só esta parte"). Ids órfãos são tolerados. */
+  pilhas: string[]
 }
+
+/** Quantas pilhas uma parte guarda. */
+export const PILHAS_MAX = 20
 
 /** Quantas partes um projeto guarda e o tamanho do nome de cada uma. */
 export const PARTES_MAX = 8
@@ -32,7 +39,21 @@ export function lerPartes(valor: string | null): ParteDoProjeto[] {
         typeof item.nome === 'string' &&
         item.nome.trim() &&
         ESTADOS_DA_PARTE.includes(item.estado)
-          ? [{ nome: item.nome.trim().slice(0, NOME_DA_PARTE_MAX), estado: item.estado }]
+          ? [
+              {
+                nome: item.nome.trim().slice(0, NOME_DA_PARTE_MAX),
+                estado: item.estado,
+                pilhas: Array.isArray(item.pilhas)
+                  ? [
+                      ...new Set(
+                        (item.pilhas as unknown[]).filter(
+                          (id): id is string => typeof id === 'string' && id.length <= 64,
+                        ),
+                      ),
+                    ].slice(0, PILHAS_MAX)
+                  : [],
+              },
+            ]
           : [],
       )
       .filter((parte, i, todas) => todas.findIndex((outra) => outra.nome === parte.nome) === i)
@@ -62,6 +83,25 @@ export function InventorPartes(): JSX.Element | null {
 function PartesDoInventor(): JSX.Element | null {
   const campo = useId()
   const projectId = useProjectStore((s) => s.project?.id ?? null)
+  const projetos = useProjectStoreApi()
+  const ui = useUIStoreApi()
+  const trialRun = useUIStore((s) => s.trialRun)
+  const [aviso, setAviso] = useState<string | null>(null)
+  const acendeu = useRef(false)
+  // As pilhas da parte em teste ficam acesas na bancada (só aparência).
+  useEffect(() => {
+    const ids = trialRun && trialRun.projectId === projectId ? trialRun.rootIds : []
+    if (!ids.length && !acendeu.current) return
+    acendeu.current = ids.length > 0
+    ui.getState().testeDaParte?.acender(ids)
+  }, [trialRun, projectId, ui])
+  // Sair do Estúdio (ou trocar de projeto) volta ao jogo inteiro.
+  useEffect(
+    () => () => {
+      if (ui.getState().trialRun) ui.setState({ trialRun: null })
+    },
+    [ui],
+  )
   const [partes, setPartes] = useState<ParteDoProjeto[]>([])
   const [nova, setNova] = useState('')
   useEffect(() => {
@@ -86,10 +126,33 @@ function PartesDoInventor(): JSX.Element | null {
     const nome = nova.trim().slice(0, NOME_DA_PARTE_MAX)
     // O nome identifica a parte: dois iguais seriam a mesma parte.
     if (!nome || partes.length >= PARTES_MAX || partes.some((parte) => parte.nome === nome)) return
-    guardar([...partes, { nome, estado: 'todo' }])
+    guardar([...partes, { nome, estado: 'todo', pilhas: [] }])
     setNova('')
   }
   const feitas = partes.filter((parte) => parte.estado === 'done').length
+  const emTeste = trialRun && trialRun.projectId === projectId ? trialRun : null
+  const porPilha = (index: number) => {
+    const teste = ui.getState().testeDaParte
+    if (!teste) return setAviso(C.semBlocos)
+    const pilha = teste.pilhaEscolhida()
+    if (!pilha) return setAviso(C.semPilha)
+    const parte = partes[index]
+    if (!parte || parte.pilhas.includes(pilha.id) || parte.pilhas.length >= PILHAS_MAX) return
+    setAviso(C.pilhaPosta(pilha.titulo, parte.nome))
+    guardar(
+      partes.map((item, i) =>
+        i === index ? { ...item, pilhas: [...item.pilhas, pilha.id] } : item,
+      ),
+    )
+  }
+  const testar = (parte: ParteDoProjeto) => {
+    const pecas = ui.getState().testeDaParte
+    if (!pecas) return setAviso(C.semBlocos)
+    const teste = pecas.script(javaScriptProject(projetos.getState().project), parte.pilhas)
+    if ('motivo' in teste) return setAviso(C.semTeste[teste.motivo])
+    setAviso(null)
+    ui.setState({ trialRun: { projectId, parte: parte.nome, rootIds: parte.pilhas } })
+  }
 
   return (
     <div
@@ -116,6 +179,25 @@ function PartesDoInventor(): JSX.Element | null {
               <span>{parte.nome}</span>
               <span className="text-xs text-sz-fg-soft">· {C.estado[parte.estado]}</span>
             </button>
+            <button
+              type="button"
+              className="sz-pro-btn sz-pro-btn--sm"
+              aria-label={C.porPilha(parte.nome)}
+              title={C.porPilha(parte.nome)}
+              onClick={() => porPilha(index)}
+            >
+              +{parte.pilhas.length ? ` ${parte.pilhas.length}` : ''}
+            </button>
+            {parte.pilhas.length ? (
+              <button
+                type="button"
+                className="sz-pro-btn sz-pro-btn--sm"
+                aria-pressed={emTeste?.parte === parte.nome}
+                onClick={() => testar(parte)}
+              >
+                {C.testar(parte.nome)}
+              </button>
+            ) : null}
             <button
               type="button"
               className="sz-pro-btn sz-pro-btn--sm"
@@ -153,6 +235,26 @@ function PartesDoInventor(): JSX.Element | null {
       ) : null}
       {partes.length ? (
         <span className="ml-auto text-xs text-sz-fg-soft">{C.conta(feitas, partes.length)}</span>
+      ) : null}
+      {emTeste ? (
+        <p
+          role="status"
+          data-sz-inventor-teste-da-parte=""
+          className="m-0 flex w-full flex-wrap items-center gap-2 rounded-md bg-[#eee8fd] px-2 py-1 text-sm font-bold text-[#4b2a9a]"
+        >
+          {C.testando(emTeste.parte)}
+          <button
+            type="button"
+            className="sz-pro-btn sz-pro-btn--sm"
+            onClick={() => ui.setState({ trialRun: null })}
+          >
+            {C.voltar}
+          </button>
+        </p>
+      ) : aviso ? (
+        <p role="status" className="m-0 w-full text-xs text-sz-fg-soft">
+          {aviso}
+        </p>
       ) : null}
     </div>
   )

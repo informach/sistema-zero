@@ -1,0 +1,88 @@
+{
+  "kind": "illustration",
+  "title": "Combine vistas para compreender",
+  "description": "Três cubos unitários apoiados na mesa, com um quarto cubo apoiado sobre um dos anteriores. A vista frontal pode esconder parte da profundidade.",
+  "width": 800,
+  "height": 440,
+  "elements": [
+    {
+      "shape": "polygon",
+      "points": [[250, 210], [305, 179.75], [360, 210], [305, 240.25]],
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "polygon",
+      "points": [[250, 210], [305, 240.25], [305, 295.25], [250, 265]],
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "polygon",
+      "points": [[305, 240.25], [360, 210], [360, 265], [305, 295.25]],
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "polygon",
+      "points": [[360, 210], [415, 179.75], [470, 210], [415, 240.25]],
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "polygon",
+      "points": [[360, 210], [415, 240.25], [415, 295.25], [360, 265]],
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "polygon",
+      "points": [[415, 240.25], [470, 210], [470, 265], [415, 295.25]],
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "polygon",
+      "points": [[305, 150], [360, 119.75], [415, 150], [360, 180.25]],
+      "color": "violet",
+      "outline": true
+    },
+    {
+      "shape": "polygon",
+      "points": [[305, 150], [360, 180.25], [360, 235.25], [305, 205]],
+      "color": "violet",
+      "outline": true
+    },
+    {
+      "shape": "polygon",
+      "points": [[360, 180.25], [415, 150], [415, 205], [360, 235.25]],
+      "color": "violet",
+      "outline": true
+    },
+    {
+      "shape": "polygon",
+      "points": [[305, 95], [360, 64.75], [415, 95], [360, 125.25]],
+      "color": "amber",
+      "outline": true
+    },
+    {
+      "shape": "polygon",
+      "points": [[305, 95], [360, 125.25], [360, 180.25], [305, 150]],
+      "color": "amber",
+      "outline": true
+    },
+    {
+      "shape": "polygon",
+      "points": [[360, 125.25], [415, 95], [415, 150], [360, 180.25]],
+      "color": "amber",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [100, 390],
+      "text": "Olhe de frente, de cima e de lado.",
+      "size": 28,
+      "color": "ink"
+    }
+  ]
+}

@@ -1,0 +1,2287 @@
+[
+  {
+    "id": "matematica-arquiteto-basico",
+    "faixa": "arquiteto",
+    "dificuldade": "basic",
+    "existentes": 17,
+    "novas": 161,
+    "atividades": [
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "coordenadas-1"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "equacoes-1"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "pitagoras-1"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "proporcao-2"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "restos-1"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l03.base-e-acima-de-cem"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l03.base-percentual"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l03.grandezas-e-unidades"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l03.taxa-unitaria"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l05.decompor-e-recortar"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l06.escalas"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l06.forma-e-razao"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l07.pontos-quadrantes"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l09.pa-termo"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l10.paridade"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l12.produto"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l18.alturas-diagonais"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.divisibilidade.basic.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.divisibilidade.basic.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.divisibilidade.basic.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.divisibilidade.basic.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.mdc.basic.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.mdc.basic.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.mdc.basic.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.mdc.basic.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.paridade.basic.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.paridade.basic.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.paridade.basic.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.paridade.basic.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.gavetas.basic.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.gavetas.basic.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.gavetas.basic.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.gavetas.basic.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.equacao.basic.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.equacao.basic.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.equacao.basic.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.equacao.basic.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.potencias.basic.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.potencias.basic.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.potencias.basic.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.potencias.basic.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.angulos.basic.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.angulos.basic.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.angulos.basic.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.angulos.basic.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.pitagoras.basic.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.pitagoras.basic.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.pitagoras.basic.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.pitagoras.basic.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.circulo.basic.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.circulo.basic.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.circulo.basic.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.circulo.basic.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.coordenadas.basic.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.coordenadas.basic.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.coordenadas.basic.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.coordenadas.basic.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.semelhanca.basic.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.semelhanca.basic.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.semelhanca.basic.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.semelhanca.basic.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.funcao.basic.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.funcao.basic.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.funcao.basic.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.funcao.basic.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.polinomio.basic.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.polinomio.basic.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.polinomio.basic.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.polinomio.basic.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.combinatoria.basic.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.combinatoria.basic.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.combinatoria.basic.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.combinatoria.basic.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.probabilidade.basic.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.probabilidade.basic.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.probabilidade.basic.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.probabilidade.basic.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.invariante.basic.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.logica.basic.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.dados.basic.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.dados.basic.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.dados.basic.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.dados.basic.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.espacial.basic.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.espacial.basic.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.espacial.basic.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.espacial.basic.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.sistemas.basic.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.sistemas.basic.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.sistemas.basic.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.sistemas.basic.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.algoritmos.basic.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.algoritmos.basic.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.algoritmos.basic.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.algoritmos.basic.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.quadrados-magicos.basic.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.quadrados-magicos.basic.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.quadrados-magicos.basic.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.quadrados-magicos.basic.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.poligonos.basic.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.poligonos.basic.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.poligonos.basic.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.poligonos.basic.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.decimal.basic.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.decimal.basic.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.decimal.basic.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.decimal.basic.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.igualdade.basic.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.igualdade.basic.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.igualdade.basic.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.igualdade.basic.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.fila.basic.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.fila.basic.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.fila.basic.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.fila.basic.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.fracoes.basic.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.fracoes.basic.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.fracoes.basic.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.fracoes.basic.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.ciclo.basic.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.ciclo.basic.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.ciclo.basic.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.ciclo.basic.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.contagem.basic.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.contagem.basic.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.contagem.basic.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.contagem.basic.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.caminhos.basic.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.caminhos.basic.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.caminhos.basic.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.porcentagem.basic.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.porcentagem.basic.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.porcentagem.basic.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.porcentagem.basic.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.proporcao.basic.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.proporcao.basic.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.proporcao.basic.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.proporcao.basic.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.area.basic.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.area.basic.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.area.basic.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.area.basic.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.cubos.basic.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.cubos.basic.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.cubos.basic.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.cubos.basic.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.conjuntos.basic.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.conjuntos.basic.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.conjuntos.basic.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.conjuntos.basic.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.operacoes.basic.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.operacoes.basic.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.operacoes.basic.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.operacoes.basic.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.medidas-unidades.basic.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.medidas-unidades.basic.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.medidas-unidades.basic.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.medidas-unidades.basic.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.calendario.basic.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.calendario.basic.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.calendario.basic.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.calendario.basic.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.extremos.basic.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.extremos.basic.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.extremos.basic.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.extremos.basic.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.trocas-posicionais.basic.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.trocas-posicionais.basic.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.trocas-posicionais.basic.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.trocas-posicionais.basic.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.multiplicar-decompor.basic.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.multiplicar-decompor.basic.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.multiplicar-decompor.basic.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.multiplicar-decompor.basic.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.divisao-euclidiana.basic.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.divisao-euclidiana.basic.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.divisao-euclidiana.basic.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.divisao-euclidiana.basic.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.oficina-pecas.basic"
+      }
+    ],
+    "arquivos": [
+      "matematica-arquiteto-basico-01.json",
+      "matematica-arquiteto-basico-02.json",
+      "matematica-arquiteto-basico-03.json",
+      "matematica-arquiteto-basico-04.json",
+      "matematica-arquiteto-basico-05.json",
+      "matematica-arquiteto-basico-06.json"
+    ],
+    "experienciasNovas": 1
+  },
+  {
+    "id": "matematica-arquiteto-intermediario",
+    "faixa": "arquiteto",
+    "dificuldade": "intermediate",
+    "existentes": 91,
+    "novas": 149,
+    "atividades": [
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "contagem-casos-1"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "contagem-casos-2"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "contagem-casos-4"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "contagem-casos-recuperacao-1"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "contagem-casos-recuperacao-2"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "coordenadas-2"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "coordenadas-3"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "coordenadas-4"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "coordenadas-recuperacao-1"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "coordenadas-recuperacao-2"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "equacoes-2"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "equacoes-3"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "equacoes-4"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "equacoes-recuperacao-1"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "equacoes-recuperacao-2"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "invariantes-1"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "invariantes-2"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "invariantes-recuperacao-1"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "invariantes-recuperacao-2"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "logica-n2-1"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "logica-n2-2"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "logica-n2-4"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "logica-n2-recuperacao-1"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "logica-n2-recuperacao-2"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "pitagoras-2"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "pitagoras-3"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "pitagoras-4"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "pitagoras-5"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "pitagoras-recuperacao-1"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "pitagoras-recuperacao-2"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "porcentagem-n2-1"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "porcentagem-n2-2"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "porcentagem-n2-3"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "porcentagem-n2-4"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "porcentagem-n2-5"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "porcentagem-n2-recuperacao-1"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "porcentagem-n2-recuperacao-2"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "proporcao-1"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "proporcao-3"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "proporcao-4"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "proporcao-recuperacao-1"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "proporcao-recuperacao-2"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "restos-2"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "restos-4"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "restos-recuperacao-1"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "restos-recuperacao-2"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "semelhanca-1"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "semelhanca-2"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "semelhanca-recuperacao-1"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "semelhanca-recuperacao-2"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l03.aumento-e-desconto"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l03.fatores-sucessivos"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l03.inversa-produto-constante"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l03.partilha-e-grandezas-compostas"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l03.pontos-percentuais"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l03.porcentagem-de-porcentagem"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l03.promocoes-impostos-e-critica"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l03.razao-sobre-base"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l03.recuperar-base"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l03.taxa-de-variacao"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l05.area-coordenadas"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l06.escala-e-area"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l07.deslocamentos-caminhos"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l07.distancias-e-areas"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l07.problemas-com-transformacoes"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l08.dois-lados-e-parenteses"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l08.sistemas-substituir-eliminar"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l08.traduzir-e-resolver"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l09.maquinas-condicionais"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l09.pa-soma"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l09.recorrencia-afim"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l10.aritmetica-modular"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l10.quociente-e-resto"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l10.restos"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l12.anagramas-com-repeticao"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l12.contagem-dupla"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l12.escolhas-sem-ordem"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l12.filas-anagramas"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l12.relacoes-contagem-dupla"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l14.percentuais-em-dados"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l14.totais-diferencas"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l15.quantificadores"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l16.leve-pague"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l18.altura-para-area"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l18.alturas-e-projecoes"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l18.cateto-desconhecido"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l18.catetos-hipotenusa-e-quadrados"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l18.classificar-distancias"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l18.quadrilateros-e-alturas"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l19.diagonal-espacial"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l19.poliedros-euler"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.divisibilidade.intermediate.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.mdc.intermediate.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.mdc.intermediate.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.mdc.intermediate.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.mdc.intermediate.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.paridade.intermediate.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.gavetas.intermediate.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.gavetas.intermediate.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.gavetas.intermediate.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.gavetas.intermediate.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.equacao.intermediate.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.equacao.intermediate.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.equacao.intermediate.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.equacao.intermediate.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.potencias.intermediate.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.potencias.intermediate.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.potencias.intermediate.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.potencias.intermediate.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.angulos.intermediate.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.angulos.intermediate.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.angulos.intermediate.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.angulos.intermediate.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.pitagoras.intermediate.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.pitagoras.intermediate.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.pitagoras.intermediate.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.pitagoras.intermediate.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.circulo.intermediate.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.circulo.intermediate.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.circulo.intermediate.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.circulo.intermediate.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.coordenadas.intermediate.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.coordenadas.intermediate.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.coordenadas.intermediate.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.coordenadas.intermediate.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.semelhanca.intermediate.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.semelhanca.intermediate.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.semelhanca.intermediate.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.semelhanca.intermediate.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.funcao.intermediate.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.funcao.intermediate.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.funcao.intermediate.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.funcao.intermediate.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.polinomio.intermediate.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.polinomio.intermediate.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.polinomio.intermediate.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.polinomio.intermediate.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.combinatoria.intermediate.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.combinatoria.intermediate.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.combinatoria.intermediate.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.combinatoria.intermediate.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.probabilidade.intermediate.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.probabilidade.intermediate.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.probabilidade.intermediate.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.probabilidade.intermediate.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.invariante.intermediate.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.logica.intermediate.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.dados.intermediate.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.dados.intermediate.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.dados.intermediate.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.dados.intermediate.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.espacial.intermediate.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.espacial.intermediate.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.espacial.intermediate.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.espacial.intermediate.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.sistemas.intermediate.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.sistemas.intermediate.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.sistemas.intermediate.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.sistemas.intermediate.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.algoritmos.intermediate.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.algoritmos.intermediate.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.algoritmos.intermediate.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.algoritmos.intermediate.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.quadrados-magicos.intermediate.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.poligonos.intermediate.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.poligonos.intermediate.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.poligonos.intermediate.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.poligonos.intermediate.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.decimal.intermediate.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.decimal.intermediate.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.decimal.intermediate.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.decimal.intermediate.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.igualdade.intermediate.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.igualdade.intermediate.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.igualdade.intermediate.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.igualdade.intermediate.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.fila.intermediate.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.fila.intermediate.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.fila.intermediate.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.fila.intermediate.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.fracoes.intermediate.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.fracoes.intermediate.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.fracoes.intermediate.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.fracoes.intermediate.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.ciclo.intermediate.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.ciclo.intermediate.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.ciclo.intermediate.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.ciclo.intermediate.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.contagem.intermediate.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.contagem.intermediate.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.contagem.intermediate.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.contagem.intermediate.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.caminhos.intermediate.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.caminhos.intermediate.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.caminhos.intermediate.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.porcentagem.intermediate.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.porcentagem.intermediate.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.porcentagem.intermediate.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.porcentagem.intermediate.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.proporcao.intermediate.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.proporcao.intermediate.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.proporcao.intermediate.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.proporcao.intermediate.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.area.intermediate.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.area.intermediate.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.area.intermediate.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.area.intermediate.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.cubos.intermediate.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.cubos.intermediate.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.cubos.intermediate.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.cubos.intermediate.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.conjuntos.intermediate.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.conjuntos.intermediate.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.conjuntos.intermediate.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.conjuntos.intermediate.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.operacoes.intermediate.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.operacoes.intermediate.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.operacoes.intermediate.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.operacoes.intermediate.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.medidas-unidades.intermediate.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.medidas-unidades.intermediate.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.medidas-unidades.intermediate.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.medidas-unidades.intermediate.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.calendario.intermediate.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.calendario.intermediate.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.calendario.intermediate.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.calendario.intermediate.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.extremos.intermediate.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.trocas-posicionais.intermediate.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.trocas-posicionais.intermediate.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.trocas-posicionais.intermediate.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.trocas-posicionais.intermediate.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.multiplicar-decompor.intermediate.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.multiplicar-decompor.intermediate.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.multiplicar-decompor.intermediate.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.multiplicar-decompor.intermediate.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.divisao-euclidiana.intermediate.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.divisao-euclidiana.intermediate.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.divisao-euclidiana.intermediate.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.divisao-euclidiana.intermediate.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.oficina-pecas.intermediate"
+      }
+    ],
+    "arquivos": [
+      "matematica-arquiteto-intermediario-01.json",
+      "matematica-arquiteto-intermediario-02.json",
+      "matematica-arquiteto-intermediario-03.json",
+      "matematica-arquiteto-intermediario-04.json",
+      "matematica-arquiteto-intermediario-05.json",
+      "matematica-arquiteto-intermediario-06.json",
+      "matematica-arquiteto-intermediario-07.json"
+    ],
+    "experienciasNovas": 1
+  },
+  {
+    "id": "matematica-arquiteto-avancado",
+    "faixa": "arquiteto",
+    "dificuldade": "advanced",
+    "existentes": 48,
+    "novas": 89,
+    "atividades": [
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "contagem-casos-3"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "contagem-casos-5"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "coordenadas-5"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "equacoes-5"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "invariantes-4"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "invariantes-5"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "investigacao.contagem-casos"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "investigacao.coordenadas"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "investigacao.equacoes"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "investigacao.logica-n2"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "investigacao.porcentagem-n2"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "investigacao.proporcao"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "investigacao.semelhanca"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "logica-n2-5"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "proporcao-5"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "semelhanca-3"
+      },
+      {
+        "namespace": "informach.missao-saber.acervo",
+        "key": "semelhanca-5"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l05.coloracao-triminos"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l06.criterios"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l08.modelar"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l08.modelar-e-interpretar"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l10.ciclos-e-algarismos"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l10.invariante"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l10.multiplas-condicoes"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l10.processos-invariantes"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l12.algarismos-e-restricoes"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l12.complementar-inclusao-exclusao"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l12.filas-com-bloco"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l12.mesa-redonda"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l12.restricoes-caminhos-e-distribuicoes"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l12.senhas-e-restricoes"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l12.teto-media"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l15.conjectura-ou-teorema"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l15.contraexemplos"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l15.encadear-implicacoes"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l15.extremos"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l15.implicacao-reciproca-contrapositiva"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l15.impossibilidade"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l15.processo-bolas"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l15.processo-camaleoes"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l15.processo-copos"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l15.processo-diferenca-absoluta"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l15.processo-sinais"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l15.processo-soma"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l15.provas"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l15.quantificadores-negacao"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l16.ofertas"
+      },
+      {
+        "namespace": "informach.missao-saber.laboratorios",
+        "key": "laboratorio.l19.cortes-vistas-projecoes"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.divisibilidade.advanced.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.mdc.advanced.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.mdc.advanced.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.mdc.advanced.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.mdc.advanced.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.paridade.advanced.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.gavetas.advanced.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.gavetas.advanced.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.gavetas.advanced.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.gavetas.advanced.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.equacao.advanced.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.equacao.advanced.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.equacao.advanced.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.equacao.advanced.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.potencias.advanced.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.potencias.advanced.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.potencias.advanced.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.potencias.advanced.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.angulos.advanced.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.pitagoras.advanced.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.circulo.advanced.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.coordenadas.advanced.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.semelhanca.advanced.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.funcao.advanced.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.funcao.advanced.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.funcao.advanced.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.funcao.advanced.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.polinomio.advanced.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.polinomio.advanced.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.polinomio.advanced.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.polinomio.advanced.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.combinatoria.advanced.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.combinatoria.advanced.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.combinatoria.advanced.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.combinatoria.advanced.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.probabilidade.advanced.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.invariante.advanced.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.logica.advanced.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.dados.advanced.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.dados.advanced.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.dados.advanced.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.dados.advanced.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.espacial.advanced.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.sistemas.advanced.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.algoritmos.advanced.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.quadrados-magicos.advanced.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.poligonos.advanced.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.decimal.advanced.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.decimal.advanced.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.decimal.advanced.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.decimal.advanced.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.igualdade.advanced.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.igualdade.advanced.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.igualdade.advanced.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.igualdade.advanced.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.fila.advanced.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.fracoes.advanced.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.fracoes.advanced.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.fracoes.advanced.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.fracoes.advanced.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.ciclo.advanced.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.ciclo.advanced.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.ciclo.advanced.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.ciclo.advanced.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.contagem.advanced.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.contagem.advanced.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.contagem.advanced.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.contagem.advanced.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.caminhos.advanced.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.caminhos.advanced.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.caminhos.advanced.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.porcentagem.advanced.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.proporcao.advanced.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.area.advanced.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.cubos.advanced.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.conjuntos.advanced.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.conjuntos.advanced.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.conjuntos.advanced.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.conjuntos.advanced.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.operacoes.advanced.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.operacoes.advanced.2"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.operacoes.advanced.3"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.operacoes.advanced.4"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.medidas-unidades.advanced.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.calendario.advanced.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.extremos.advanced.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.trocas-posicionais.advanced.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.multiplicar-decompor.advanced.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.divisao-euclidiana.advanced.1"
+      },
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.arquiteto.oficina-pecas.advanced"
+      }
+    ],
+    "arquivos": [
+      "matematica-arquiteto-avancado-01.json",
+      "matematica-arquiteto-avancado-02.json",
+      "matematica-arquiteto-avancado-03.json",
+      "matematica-arquiteto-avancado-04.json"
+    ],
+    "experienciasNovas": 1
+  }
+]

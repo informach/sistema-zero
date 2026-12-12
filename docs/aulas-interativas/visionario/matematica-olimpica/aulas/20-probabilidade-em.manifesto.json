@@ -1,0 +1,187 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-visionario",
+  "lessonSlug": "matematica-olimpica-visionario-20-probabilidade-em",
+  "title": "Dependência, condicionamento e equiprobabilidade",
+  "blocks": [
+    {
+      "key": "video-20-ideia",
+      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 20-probabilidade-em.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-20-ideia-1",
+      "plannedVideo": "Título: Casos favoráveis, casos possíveis\n\nFala integral e direção visual no roteiro 20-probabilidade-em.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-20-ideia-2",
+      "plannedVideo": "Título: Contar para calcular\n\nFala integral e direção visual no roteiro 20-probabilidade-em.roteiro.md, Parte 3."
+    },
+    {
+      "key": "video-20-ideia-3",
+      "plannedVideo": "Título: Ou, e, não\n\nFala integral e direção visual no roteiro 20-probabilidade-em.roteiro.md, Parte 4."
+    },
+    {
+      "key": "video-20-ideia-4",
+      "plannedVideo": "Título: Dado que...\n\nFala integral e direção visual no roteiro 20-probabilidade-em.roteiro.md, Parte 5."
+    },
+    {
+      "key": "video-20-ideia-5",
+      "plannedVideo": "Título: Decidir com probabilidade\n\nFala integral e direção visual no roteiro 20-probabilidade-em.roteiro.md, Parte 6."
+    },
+    {
+      "key": "video-20-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 20-probabilidade-em.roteiro.md, Parte 7."
+    },
+    {
+      "key": "verificacao",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 100,
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Dois lançamentos independentes de uma moeda justa são feitos. Qual é a chance de pelo menos uma cara?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "0.75"
+              },
+              {
+                "id": "b",
+                "label": "1.75"
+              },
+              {
+                "id": "c",
+                "label": "2.75"
+              },
+              {
+                "id": "d",
+                "label": "3.75"
+              },
+              {
+                "id": "e",
+                "label": "4.75"
+              }
+            ],
+            "correctChoiceIds": ["a"],
+            "explanation": "O contrário é nenhuma cara, com chance 1/4. Logo, 1−1/4=3/4."
+          }
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A ideia que organiza a solução",
+      "objective": "Explicar e aplicar dependência, condicionamento e equiprobabilidade, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-20-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-20-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Casos favoráveis, casos possíveis",
+      "objective": "Explicar e aplicar dependência, condicionamento e equiprobabilidade, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-20-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-20-ideia-1"]
+      }
+    },
+    {
+      "key": "ideia-2",
+      "title": "Contar para calcular",
+      "objective": "Explicar e aplicar dependência, condicionamento e equiprobabilidade, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-20-ideia-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-20-ideia-2"]
+      }
+    },
+    {
+      "key": "ideia-3",
+      "title": "Ou, e, não",
+      "objective": "Explicar e aplicar dependência, condicionamento e equiprobabilidade, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-20-ideia-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-20-ideia-3"]
+      }
+    },
+    {
+      "key": "ideia-4",
+      "title": "Dado que...",
+      "objective": "Explicar e aplicar dependência, condicionamento e equiprobabilidade, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-20-ideia-4"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-20-ideia-4"]
+      }
+    },
+    {
+      "key": "ideia-5",
+      "title": "Decidir com probabilidade",
+      "objective": "Explicar e aplicar dependência, condicionamento e equiprobabilidade, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-20-ideia-5"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-20-ideia-5"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Uma escolha sua",
+      "objective": "Explicar e aplicar dependência, condicionamento e equiprobabilidade, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-20-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-20-conferir"]
+      }
+    },
+    {
+      "key": "revisao",
+      "title": "Uma resposta para conferir",
+      "objective": "Aplicar a ideia num caso novo.",
+      "intent": "explanation",
+      "blockKeys": ["verificacao"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": []
+      }
+    }
+  ]
+}

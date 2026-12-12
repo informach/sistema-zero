@@ -4,14 +4,18 @@ import type {
   CreatorPresentationTool,
   CreatorToolPreference,
 } from '@sistemazero/core/creator-tools'
+import type { ApoiosDeUso, KidsPlatformPreferences } from '@sistemazero/core/kids-platform'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { avisarApoios, ouvirApoios } from '../../lib/apoios-evento'
 import {
   CREATOR_TOOL_PREFERENCES_PATH,
   type CreatorToolPreferencesEndpoint,
   CreatorToolPreferencesRequestError,
   creatorPreferencesRequirePageReload,
-  readCreatorToolPreferencesForViewer,
+  type PreferencesSnapshot,
+  readPreferencesSnapshotForViewer,
   saveCreatorToolPreferenceForViewer,
+  savePlatformApoiosForViewer,
 } from '../../lib/creator-tool-preferences-client'
 
 type PreferenceStatus = 'loading' | 'ready' | 'saving' | 'error'
@@ -20,6 +24,8 @@ type PreferenceErrorKind = 'load' | 'save' | null
 interface PreferenceState {
   scopeKey: string
   preference: CreatorToolPreference | null
+  /** Os apoios de uso do perfil (namespace `platform`), da mesma leitura. */
+  platform: KidsPlatformPreferences | null
   status: PreferenceStatus
   error: string | null
   errorCode: string | null
@@ -43,6 +49,8 @@ export interface CreatorToolPreferenceController {
   readonly scopeKey: string
   /** Só a resposta confirmada; nunca o rascunho do seletor. */
   readonly preference: CreatorToolPreference | null
+  /** Os apoios de uso guardados no perfil (12/12/2026), confirmados pelo servidor. */
+  readonly platform: KidsPlatformPreferences | null
   readonly status: PreferenceStatus
   readonly error: string | null
   readonly errorCode: string | null
@@ -52,6 +60,8 @@ export interface CreatorToolPreferenceController {
   /** Só fica true depois de um PUT confirmado no escopo atual. */
   readonly saved: boolean
   readonly save: (next: CreatorToolPreference | null) => Promise<boolean>
+  /** Grava apoios de uso no perfil, na hora: valem para a plataforma e as quatro ferramentas. */
+  readonly savePlatform: (patch: Partial<ApoiosDeUso>) => Promise<boolean>
   readonly reload: () => void
 }
 
@@ -59,6 +69,7 @@ function initialState(scopeKey: string): PreferenceState {
   return {
     scopeKey,
     preference: null,
+    platform: null,
     status: 'loading',
     error: null,
     errorCode: null,
@@ -116,6 +127,7 @@ export function useCreatorToolPreference({
       ...initialState(scopeKey),
       // Uma conferência da mesma pessoa mantém o último valor confirmado à vista.
       preference: previous.scopeKey === scopeKey ? previous.preference : null,
+      platform: previous.scopeKey === scopeKey ? previous.platform : null,
     }))
     if (!viewerId) {
       setState({
@@ -125,13 +137,14 @@ export function useCreatorToolPreference({
         errorKind: 'load',
       })
     } else {
-      void readCreatorToolPreferencesForViewer(viewerId, request.read.signal, endpoint)
-        .then((preferences) => {
+      void readPreferencesSnapshotForViewer(viewerId, request.read.signal, endpoint)
+        .then((snapshot) => {
           if (!current() || request.read.signal.aborted) return
           request.loaded = true
           setState({
             ...initialState(scopeKey),
-            preference: preferences.tools[tool] ?? null,
+            preference: snapshot.creatorTools.tools[tool] ?? null,
+            platform: snapshot.platform,
             status: 'ready',
             loaded: true,
           })
@@ -155,8 +168,19 @@ export function useCreatorToolPreference({
     }
   }, [scopeKey, viewerId, tool, endpoint, attempt])
 
-  const save = useCallback(
-    async (next: CreatorToolPreference | null): Promise<boolean> => {
+  /**
+   * Uma gravação por vez no escopo atual. `run` faz o PUT e devolve o retrato confirmado; a
+   * leitura anterior é abortada para nunca reaplicar um retrato de antes do PUT.
+   */
+  const write = useCallback(
+    async (
+      // Sem `platform`, o PUT não mexeu nos apoios do perfil: ficam os que já estavam.
+      run: (signal: AbortSignal) => Promise<
+        Omit<PreferencesSnapshot, 'platform'> & {
+          platform?: PreferencesSnapshot['platform']
+        }
+      >,
+    ): Promise<boolean> => {
       const request = scope.current
       if (
         !viewerId ||
@@ -186,21 +210,16 @@ export function useCreatorToolPreference({
         saved: false,
       }))
       try {
-        const preferences = await saveCreatorToolPreferenceForViewer(
-          viewerId,
-          tool,
-          next,
-          controller.signal,
-          endpoint,
-        )
+        const snapshot = await run(controller.signal)
         if (!current()) return false
-        setState({
+        setState((previous) => ({
           ...initialState(scopeKey),
-          preference: preferences.tools[tool] ?? null,
+          preference: snapshot.creatorTools.tools[tool] ?? null,
+          platform: snapshot.platform === undefined ? previous.platform : snapshot.platform,
           status: 'ready',
           loaded: true,
           saved: true,
-        })
+        }))
         return true
       } catch (cause: unknown) {
         if (!current()) return false
@@ -224,8 +243,50 @@ export function useCreatorToolPreference({
         if (request.write === controller) request.write = null
       }
     },
-    [scopeKey, viewerId, tool, readOnly, endpoint],
+    [scopeKey, viewerId, tool, readOnly],
   )
+
+  const save = useCallback(
+    (next: CreatorToolPreference | null): Promise<boolean> =>
+      viewerId
+        ? write(async (signal) => ({
+            creatorTools: await saveCreatorToolPreferenceForViewer(
+              viewerId,
+              tool,
+              next,
+              signal,
+              endpoint,
+            ),
+          }))
+        : Promise.resolve(false),
+    [write, viewerId, tool, endpoint],
+  )
+
+  const savePlatform = useCallback(
+    async (patch: Partial<ApoiosDeUso>): Promise<boolean> => {
+      if (!viewerId) return false
+      let confirmed: KidsPlatformPreferences | null = null
+      const ok = await write(async (signal) => {
+        const snapshot = await savePlatformApoiosForViewer(viewerId, patch, signal, endpoint)
+        confirmed = snapshot.platform
+        return snapshot
+      })
+      // A página (o menu e o `PlatformSupports`) muda junto, sem recarregar.
+      if (ok && confirmed) avisarApoios(viewerId, confirmed)
+      return ok
+    },
+    [write, viewerId, endpoint],
+  )
+
+  // O menu da página gravou: os apoios das ferramentas seguem o mesmo retrato.
+  useEffect(() => {
+    if (!viewerId) return
+    return ouvirApoios(viewerId, (platform) =>
+      setState((previous) =>
+        previous.scopeKey === scopeKey && previous.loaded ? { ...previous, platform } : previous,
+      ),
+    )
+  }, [viewerId, scopeKey])
 
   const reload = useCallback(() => {
     if (currentKey.current !== scopeKey || scope.current?.write) return
@@ -253,6 +314,7 @@ export function useCreatorToolPreference({
     endpoint,
     scopeKey,
     preference: view.preference,
+    platform: view.platform,
     status: view.status,
     error: view.error,
     errorCode: view.errorCode,
@@ -261,6 +323,7 @@ export function useCreatorToolPreference({
     canSave: !!viewerId && !readOnly && view.loaded && view.status !== 'saving',
     saved: view.saved,
     save,
+    savePlatform,
     reload,
   }
 }

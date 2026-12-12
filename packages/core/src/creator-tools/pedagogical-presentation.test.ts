@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { AGE_BANDS } from '../age-bands'
+import { creatorGalleryLook } from './band-visual'
 import {
   CreatorPedagogicalPresentationSchema,
   creatorBandDeProjeto,
@@ -102,4 +103,18 @@ test('a tela inicial das ferramentas tem apresentação própria até o Construt
   expect(creatorBandVisual(undefined)).toBeNull()
   // O trilho do Pinta/Molda não muda por causa da galeria.
   expect(creatorBandLayout('construtor')).toBeNull()
+})
+
+test('a galeria tem um desenho em cada uma das 7 faixas (e nenhum sem faixa)', () => {
+  expect(AGE_BANDS.map((band) => creatorGalleryLook(band))).toEqual([
+    'faisca',
+    'explorador',
+    'construtor',
+    'construtor',
+    'arquiteto',
+    'visionario',
+    'realizador',
+  ])
+  expect(creatorGalleryLook(null)).toBeNull()
+  expect(creatorGalleryLook(undefined)).toBeNull()
 })

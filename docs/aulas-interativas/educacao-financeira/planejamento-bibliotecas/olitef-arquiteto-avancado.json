@@ -1,0 +1,247 @@
+{
+  "schemaVersion": 1,
+  "key": "olitef-arquiteto-avancado",
+  "title": "Educação financeira • Arquiteto • Avançado",
+  "internalAlignment": "OLITEF2027",
+  "state": "proposta-editorial-sem-publicacao",
+  "ageBand": "arquiteto",
+  "difficultyWithinBand": "advanced",
+  "examLevelDeterminedBy": "matricula-escolar",
+  "existingActivityReferences": [
+    {
+      "key": "inflacao-5",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Inflação para decidir",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-arquiteto-02.json",
+      "sourceLibrary": "missao-saber-acervo-arquiteto",
+      "skills": ["inflacao"],
+      "classification": {
+        "ageBand": "arquiteto",
+        "topic": "Inflação e poder de compra",
+        "difficulty": {
+          "from": "advanced",
+          "to": "advanced"
+        },
+        "status": "reviewed",
+        "rationale": "Integra taxas nominais, reais e cestas ponderadas e precisa construir um exemplo que explique por que o mesmo índice não descreve igualmente duas famílias. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Analisar afirmações e escolhas financeiras considerando a inflação.",
+        "prerequisites": [
+          "Interpretar percentuais, fatores de variação e comparação entre quantias na mesma data."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["inflacao-4"],
+      "band": "arquiteto",
+      "from": "advanced",
+      "to": "advanced"
+    },
+    {
+      "key": "investigacao.porcentagem-n2",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "A promoção que promete demais",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-arquiteto-03.json",
+      "sourceLibrary": "missao-saber-acervo-arquiteto",
+      "skills": ["porcentagem-n2"],
+      "classification": {
+        "ageBand": "arquiteto",
+        "topic": "Porcentagem e base de comparação",
+        "difficulty": {
+          "from": "advanced",
+          "to": "advanced"
+        },
+        "status": "reviewed",
+        "rationale": "Seleciona anúncios reais, identifica bases ausentes, testa uma hipótese numérica e reescreve os textos para tornar explícito o que sustenta a porcentagem. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Colecione três anúncios reais com porcentagens (desconto, aumento, juros ou pesquisa) e descubra, em cada um, qual é a base. Depois reescreva cada anúncio de um jeito que não engane ninguém.",
+        "prerequisites": [
+          "Relacionar fração, porcentagem e valor de referência; interpretar aumentos e reduções."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "deep-challenge",
+      "prerequisites": ["porcentagem-n2-5"],
+      "band": "arquiteto",
+      "from": "advanced",
+      "to": "advanced"
+    },
+    {
+      "key": "investigacao.juros",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "A compra que a família quer fazer",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-arquiteto-03.json",
+      "sourceLibrary": "missao-saber-acervo-arquiteto",
+      "skills": ["juros"],
+      "classification": {
+        "ageBand": "arquiteto",
+        "topic": "Juros e condições de pagamento",
+        "difficulty": {
+          "from": "advanced",
+          "to": "advanced"
+        },
+        "status": "reviewed",
+        "rationale": "Recolhe condições reais, constrói três caminhos com custos e prazos distintos e justifica uma escolha sob a restrição de capacidade de pagamento. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Escolha uma compra que a família pretende fazer e monte três caminhos: pagar à vista hoje, parcelar, ou guardar por alguns meses e pagar à vista depois. Compare os totais e recomende um caminho.",
+        "prerequisites": [
+          "Distinguir capital, taxa, período e valor total; calcular percentuais e comparar quantias na mesma unidade."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "deep-challenge",
+      "prerequisites": ["juros-5"],
+      "band": "arquiteto",
+      "from": "advanced",
+      "to": "advanced"
+    },
+    {
+      "key": "investigacao.orcamento-n2",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Um mês da casa em números",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-arquiteto-03.json",
+      "sourceLibrary": "missao-saber-acervo-arquiteto",
+      "skills": ["orcamento-n2"],
+      "classification": {
+        "ageBand": "arquiteto",
+        "topic": "Orçamento e escolhas",
+        "difficulty": {
+          "from": "advanced",
+          "to": "advanced"
+        },
+        "status": "reviewed",
+        "rationale": "Organiza dados de um mês, propõe um ajuste próprio e articula a nova meta com a perda ou mudança que a escolha provoca. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Com ajuda da família, registre as entradas e saídas de um mês da casa, separe fixas e variáveis e proponha um ajuste que libere dinheiro para uma meta, mostrando o que se perde com ele.",
+        "prerequisites": [
+          "Distinguir entrada, saída e saldo; somar quantias e relacionar um gasto mensal a um prazo."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "deep-challenge",
+      "prerequisites": ["orcamento-n2-5"],
+      "band": "arquiteto",
+      "from": "advanced",
+      "to": "advanced"
+    },
+    {
+      "key": "investigacao.inflacao",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "O preço que a família lembra",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-arquiteto-03.json",
+      "sourceLibrary": "missao-saber-acervo-arquiteto",
+      "skills": ["inflacao"],
+      "classification": {
+        "ageBand": "arquiteto",
+        "topic": "Inflação e poder de compra",
+        "difficulty": {
+          "from": "advanced",
+          "to": "advanced"
+        },
+        "status": "reviewed",
+        "rationale": "Reúne dados de épocas distintas, escolhe o índice e período de referência e sustenta uma comparação real de preços e salário com evidências externas. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Pergunte a alguém mais velho da família quanto custava um produto do dia a dia há dez ou vinte anos e quanto se ganhava. Compare com hoje, corrija pela inflação acumulada e diga o que ficou mais caro ou mais barato de verdade.",
+        "prerequisites": [
+          "Interpretar percentuais, fatores de variação e comparação entre quantias na mesma data."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "deep-challenge",
+      "prerequisites": ["inflacao-5"],
+      "band": "arquiteto",
+      "from": "advanced",
+      "to": "advanced"
+    },
+    {
+      "key": "investigacao.investimentos",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Três caixinhas para um objetivo",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-arquiteto-03.json",
+      "sourceLibrary": "missao-saber-acervo-arquiteto",
+      "skills": ["investimentos"],
+      "classification": {
+        "ageBand": "arquiteto",
+        "topic": "Rendimento, prazo e risco",
+        "difficulty": {
+          "from": "advanced",
+          "to": "advanced"
+        },
+        "status": "reviewed",
+        "rationale": "Define uma meta, pesquisa condições de alternativas e constrói uma distribuição própria justificando a compatibilidade entre prazos, resgate e incerteza. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Escolha um objetivo da família com prazo (uma viagem, um curso, um conserto). Monte uma divisão do dinheiro guardado em até três tipos de investimento, com prazo e risco compatíveis, e explique a escolha.",
+        "prerequisites": [
+          "Calcular percentuais sobre uma base e distinguir valor inicial, rendimento, custo e prazo."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "deep-challenge",
+      "prerequisites": ["investimentos-5"],
+      "band": "arquiteto",
+      "from": "advanced",
+      "to": "advanced"
+    }
+  ],
+  "coverageTopics": [
+    "dinheiro",
+    "pagamentos",
+    "necessidades",
+    "orcamento",
+    "precos",
+    "metas",
+    "porcentagem",
+    "descontos",
+    "juros-simples",
+    "juros-compostos",
+    "credito",
+    "inflacao",
+    "selic",
+    "pib",
+    "poupar",
+    "risco",
+    "renda-fixa",
+    "indexadores",
+    "poupanca",
+    "titulos-publicos",
+    "cdb",
+    "garantias",
+    "acoes",
+    "bolsa",
+    "retorno-real",
+    "valor-tempo",
+    "digital",
+    "prova"
+  ],
+  "gapsNeedAuthoring": [
+    "dinheiro e sistema financeiro",
+    "Selic e PIB",
+    "produtos e garantias em profundidade própria da faixa"
+  ],
+  "note": "A presença na curadoria não confirma disponibilidade publicada nem cobertura integral. Revisar os itens e sua relação com o curso antes de importar; fontes com soluções não são conteúdo público.",
+  "authoringState": "reaproveitamento-parcial-e-complementacao"
+}

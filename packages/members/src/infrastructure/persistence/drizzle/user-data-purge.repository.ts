@@ -61,6 +61,7 @@ import {
   lessonCompletions,
   lessonEvidence,
   lessonLearnerDrawings,
+  lessonLearnerInvestigations,
   lessonLearnerNotes,
   lessonMaterialDownloads,
   lessonNavigation,
@@ -455,6 +456,10 @@ export class DrizzleUserDataPurgeRepository
       await tx
         .delete(lessonLearnerDrawings)
         .where(inArray(lessonLearnerDrawings.profileId, userIds))
+      // O diário de testes do Inventor (o caso, a hipótese e o resultado de cada teste).
+      await tx
+        .delete(lessonLearnerInvestigations)
+        .where(inArray(lessonLearnerInvestigations.profileId, userIds))
       // Quem baixou cada material (Saúde do curso, Lote 11 da melhoria do admin).
       await tx
         .delete(lessonMaterialDownloads)

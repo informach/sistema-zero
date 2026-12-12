@@ -1,0 +1,4320 @@
+[
+  {
+    "id": "abertura",
+    "title": "Seu percurso de matemática",
+    "kicker": "ANTES DE COMEÇAR",
+    "opening": true,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/apostila-abertura.png",
+        "height": 245
+      },
+      {
+        "kind": "support",
+        "text": "Compreender\n\nAcompanhe as ideias e os exemplos nos vídeos.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "support",
+        "text": "Praticar\n\nExperimente no computador e avance pelas bibliotecas.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "support",
+        "text": "Relembrar\n\nConsulte a apostila e aplique a ideia em outro problema.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "support",
+        "text": "Consulte quando precisar. Faça pausas e retome os fundamentos necessários.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0001",
+    "title": "Seu mapa de estudo",
+    "kicker": "Apostila do curso",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "01. Contar, comparar e transformar quantidades\n\n02. Frações com um inteiro de referência\n\n03. A porcentagem precisa de uma base\n\n04. Razões, proporcionalidade e situações que não são proporcionais\n\n05. Divisibilidade e o que sobra\n\n06. Pares, ímpares e impossibilidades\n\n07. Fatores, primos, representações e relações\n\n08. Transformar relações em equações\n\n09. Do desenho à generalização\n\n10. Pontos e movimentos no plano\n\n11. Relações geométricas que explicam a figura\n\n12. Área e perímetro são perguntas diferentes",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nExemplos numéricos antes da generalização. Diagrama, tabela e expressão conectados explicitamente. Planejar em etapas.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0002",
+    "title": "Seu mapa de estudo",
+    "kicker": "Apostila do curso",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "13. Construções, vistas, planificações e volume\n\n14. Contagem em etapas e por casos\n\n15. Garantir exige olhar o pior caso\n\n16. Contar chances sem supor igualdade indevida\n\n17. Pistas, certezas e contraexemplos\n\n18. O que uma transformação não consegue mudar\n\n19. Códigos e números escondidos\n\n20. Média, mediana e conclusões sustentadas pelos dados\n\n21. Sinais, frações e operações com significado\n\n22. Conjuntos que se sobrepõem\n\n23. Somar e subtrair entendendo as trocas\n\n24. Multiplicação pela decomposição dos fatores",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nExemplos numéricos antes da generalização. Diagrama, tabela e expressão conectados explicitamente. Planejar em etapas.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0003",
+    "title": "Seu mapa de estudo",
+    "kicker": "Apostila do curso",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "25. Dividir em etapas e interpretar o resto\n\n26. Lados, cantos e decomposições de polígonos\n\n27. Somar linhas, colunas e diagonais sem tentar às cegas\n\n28. Seguir, desfazer e explicar um procedimento\n\n29. Escolher e conferir as quatro operações\n\n30. Comprimento, massa e capacidade: a unidade importa\n\n31. Semanas, meses e intervalos de tempo\n\n32. Como saber que não existe uma escolha melhor",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nExemplos numéricos antes da generalização. Diagrama, tabela e expressão conectados explicitamente. Planejar em etapas.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0004",
+    "title": "Contar, comparar e transformar quantidades",
+    "kicker": "Aula 1 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/01-contar-e-comparar.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Imagine duas coleções espalhadas. A posição dos objetos pode enganar: uma fileira mais comprida nem sempre tem mais peças. Encoste uma peça de uma coleção em uma da outra. Se não sobrar nenhuma, as quantidades são iguais. Para contar, escolha um percurso, toque cada objeto uma vez e mantenha o que já foi contado separado. O último número diz quantos há. Agrupar dez unidades produz uma dezena; três dezenas e duas unidades representam trinta e dois, não cinco. Juntar, retirar, comparar e completar são perguntas diferentes.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nFaça uma previsão. Compare. Explique o que descobriu.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0005",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 1 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Quantos são?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Vamos começar por um caso concreto e dar significado a cada símbolo usado.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Um número tem 5 centenas, 3 dezenas e 2 unidades. Qual é ele?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n5×100+3×10+2=532.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0005-continuacao",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 1 · Exemplos comentados · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Mais ou menos?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Formule uma previsão para este segundo caso e registre por que a espera.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "6+□=10. Qual é o número escondido?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n10−6=4.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/01-contar-e-comparar.png",
+        "height": 200
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0006",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 1 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Juntar e separar",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Acompanhe a mesma relação numa representação diferente.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Numa fila de 12 pessoas, A está na posição 3 da esquerda e B na posição 4 da direita. Quantas pessoas há entre elas?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nB está na posição 9 da esquerda. Entre eles: 9−3−1=5.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Dobro, metade e grupos",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Teste uma mudança por vez e observe quais condições continuam necessárias.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Forme o maior número de três algarismos usando uma vez cada um: 0, 3, 4.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nA maior ordem recebe 4, depois 3; zero fica na unidade.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0007",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 1 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Pensar antes de contar",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Agora a tarefa pede explicar ou justificar. Prepare um argumento antes de conferir.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma coleção tem o triplo de outra. Ao transferir 4 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nNa menor havia 4; na maior, 12. Se a menor é x, 3x−4=x+4, então x=4.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0008",
+    "title": "Frações com um inteiro de referência",
+    "kicker": "Aula 2 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/02-fracoes.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Uma fração depende do inteiro escolhido e de partes iguais. Três quartos de uma fita curta podem ser menores que metade de uma fita longa. Antes de operar, identifique o inteiro. Dividir numerador e denominador pelo mesmo número não nulo conserva a fração, porque muda a unidade de contagem das partes sem mudar a quantidade. Para somar frações, represente-as na mesma unidade: meios e quartos podem virar quartos. Multiplicar por uma fração encontra uma parte de uma quantidade; dividir pergunta quantas vezes uma medida cabe em outra.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nFaça uma previsão. Compare. Explique o que descobriu.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0009",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 2 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "O tamanho de uma parte",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Vamos começar por um caso concreto e dar significado a cada símbolo usado.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma fita de 30 cm é repartida em seis partes iguais. Quanto mede cada parte?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n30÷6=5 cm.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0009-continuacao",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 2 · Exemplos comentados · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Inteiros diferentes",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Formule uma previsão para este segundo caso e registre por que a espera.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma fita de 36 cm é repartida em seis partes iguais. Quanto mede cada parte?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n36÷6=6 cm.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/02-fracoes.png",
+        "height": 200
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0010",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 2 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Quatro jeitos de mostrar uma ideia",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Acompanhe a mesma relação numa representação diferente.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma coleção tem 12 peças. Usa-se metade dela e depois um terço do que restou. Quantas peças sobram?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nApós usar metade, restam 6. Um terço dessas é 2; sobram 4.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Frações em relações",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Teste uma mudança por vez e observe quais condições continuam necessárias.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma coleção tem 18 peças. Usa-se metade dela e depois um terço do que restou. Quantas peças sobram?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nApós usar metade, restam 9. Um terço dessas é 3; sobram 6.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0011",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 2 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Frações em várias etapas",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Agora a tarefa pede explicar ou justificar. Prepare um argumento antes de conferir.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Duas pessoas usam uma coleção de 48 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAmbas deixam 16. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0012",
+    "title": "A porcentagem precisa de uma base",
+    "kicker": "Aula 3 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/03-porcentagem.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Por cento significa a cada cem. Vinte e cinco por cento representa vinte e cinco centésimos, equivalentes a um quarto. O valor da porcentagem depende da base: metade de quarenta não é metade de oitenta. Descubra qual total corresponde a cem por cento antes da conta. Um aumento de vinte por cento multiplica por um vírgula dois; uma redução de vinte por cento multiplica por zero vírgula oito. Em mudanças sucessivas, a segunda taxa usa o novo valor.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nFaça uma previsão. Compare. Explique o que descobriu.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0013",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 3 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Cem partes, uma referência",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Vamos começar por um caso concreto e dar significado a cada símbolo usado.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Quanto é 25% de 100?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n25% é um quarto: 100÷4=25.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0013-continuacao",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 3 · Exemplos comentados · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Quando a base muda",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Formule uma previsão para este segundo caso e registre por que a espera.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Quanto é 25% de 120?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n25% é um quarto: 120÷4=30.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/03-porcentagem.png",
+        "height": 200
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0014",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 3 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "A base da porcentagem",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Acompanhe a mesma relação numa representação diferente.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma quantidade de 200 aumenta 20% e depois diminui 25% do novo valor. Qual é o resultado?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n200×1,2×0,75=180.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Mudanças percentuais",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Teste uma mudança por vez e observe quais condições continuam necessárias.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma quantidade de 300 aumenta 20% e depois diminui 25% do novo valor. Qual é o resultado?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n300×1,2×0,75=270.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0015",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 3 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Porcentagens de trás para frente",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Agora a tarefa pede explicar ou justificar. Prepare um argumento antes de conferir.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma quantidade aumenta 20% e depois diminui 20%. Ela volta ao início? Prove com fatores e explique a diferença entre as bases.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nNão. O fator é 1,2×0,8=0,96: fica 4% abaixo do início. O desconto usa a base já aumentada.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0016",
+    "title": "Razões, proporcionalidade e situações que não são proporcionais",
+    "kicker": "Aula 4 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/04-proporcao.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Uma razão compara grandezas em uma ordem definida. Três peças azuis para duas verdes não é a mesma razão que duas para três. Em uma proporcionalidade direta, multiplicar uma grandeza por um fator multiplica a outra pelo mesmo fator. Em uma inversa, o produto fica constante, sob condições mantidas. Dobrar o número de torneiras só reduz o tempo pela metade se vazões forem iguais e simultâneas, sem outras limitações. Comece por uma tabela e verifique que relação permanece, em vez de montar regra de três automaticamente.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nFaça uma previsão. Compare. Explique o que descobriu.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0017",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 4 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Razões que comparam",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Vamos começar por um caso concreto e dar significado a cada símbolo usado.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Para cada 5 peças claras há 3 escuras. Se há 10 claras, quantas escuras mantêm a razão?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nDobrar uma quantidade exige dobrar a outra para conservar a razão.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0017-continuacao",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 4 · Exemplos comentados · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Grandezas que caminham juntas",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Formule uma previsão para este segundo caso e registre por que a espera.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Para cada 6 peças claras há 4 escuras. Se há 12 claras, quantas escuras mantêm a razão?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nDobrar uma quantidade exige dobrar a outra para conservar a razão.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/04-proporcao.png",
+        "height": 200
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0018",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 4 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Escala, velocidade e densidade",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Acompanhe a mesma relação numa representação diferente.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Um mapa tem escala 1:2000. Um segmento de 3 cm representa quantos metros?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n3×2000 cm=6000 cm=60 m.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Quando uma cresce e a outra diminui",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Teste uma mudança por vez e observe quais condições continuam necessárias.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Um mapa tem escala 1:3000. Um segmento de 3 cm representa quantos metros?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n3×3000 cm=9000 cm=90 m.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0019",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 4 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Proporções encadeadas",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Agora a tarefa pede explicar ou justificar. Prepare um argumento antes de conferir.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma figura é ampliada com todos os comprimentos dobrados. Um colega diz que a área também dobra. Mostre se isso é correto e explique.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nNão: a área quadruplica. Um retângulo de lados x,y passa a 2x,2y e sua área vira 4xy; a decomposição em unidades quadradas mostra o mesmo fator.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0020",
+    "title": "Divisibilidade e o que sobra",
+    "kicker": "Aula 5 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/05-restos.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Dividir um inteiro por um inteiro positivo produz quociente e resto: dividendo igual a divisor vezes quociente mais resto, com resto entre zero e divisor menos um. Essa condição faz o resto ser único. Agrupamentos e calendários dão sentido à relação. Dois números com o mesmo resto têm diferença divisível pelo divisor. Nas somas e produtos, podemos substituir números pelos restos e reduzir novamente.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nFaça uma previsão. Compare. Explique o que descobriu.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0021",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 5 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "O que o resto conta",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Vamos começar por um caso concreto e dar significado a cada símbolo usado.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Dividindo 16 por 3, qual é o resto?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n16=3×5+1; 1 é menor que 3.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0021-continuacao",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 5 · Exemplos comentados · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Critérios que economizam contas",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Formule uma previsão para este segundo caso e registre por que a espera.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Dividindo 25 por 4, qual é o resto?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n25=4×6+1; 1 é menor que 4.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/05-restos.png",
+        "height": 200
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0022",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 5 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Restos que se somam e se multiplicam",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Acompanhe a mesma relação numa representação diferente.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Um número deixa resto 2 na divisão por 5. Qual resto seu triplo mais 1 deixa por 5?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n3×2+1=7, cujo resto por 5 é 2.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Problemas que só o resto resolve",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Teste uma mudança por vez e observe quais condições continuam necessárias.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Um número deixa resto 2 na divisão por 5. Qual resto seu triplo mais 1 deixa por 5?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n3×2+1=7, cujo resto por 5 é 2.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0023",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 5 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Restos para provar",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Agora a tarefa pede explicar ou justificar. Prepare um argumento antes de conferir.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Prove que a soma de três inteiros consecutivos é divisível por três. Depois diga se o produto deles também é divisível por três e por quê.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nA soma é n+(n+1)+(n+2)=3(n+1). Entre três consecutivos há um múltiplo de três, então o produto também é divisível por três.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0024",
+    "title": "Pares, ímpares e impossibilidades",
+    "kicker": "Aula 6 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/06-paridade.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Um inteiro par pode ser organizado em pares sem sobra; um ímpar deixa uma unidade. Par com par produz soma par; ímpar com ímpar também; par com ímpar produz ímpar. Em produtos, basta um fator par para o resultado ser par. Essas relações permitem provar que uma situação é impossível sem tentar todos os valores. Se cada jogada muda um total em dois, a paridade desse total permanece.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nFaça uma previsão. Compare. Explique o que descobriu.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0025",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 6 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "O que sobra ao formar pares",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Vamos começar por um caso concreto e dar significado a cada símbolo usado.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Qual é o resto de 15 na divisão por 2?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nUm número ímpar deixa resto um ao ser repartido em pares.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0025-continuacao",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 6 · Exemplos comentados · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Uma razão para ser impossível",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Formule uma previsão para este segundo caso e registre por que a espera.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Qual é o resto de 17 na divisão por 2?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nUm número ímpar deixa resto um ao ser repartido em pares.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/06-paridade.png",
+        "height": 200
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0026",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 6 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Pares, ímpares e possibilidades",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Acompanhe a mesma relação numa representação diferente.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "É possível que a soma de três números ímpares seja par? Explique por pares ou por expressões.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nNão. Dois ímpares somam um par; somar outro ímpar produz ímpar.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Restos que organizam",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Teste uma mudança por vez e observe quais condições continuam necessárias.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "É possível que a soma de três números ímpares seja par? Explique por pares ou por expressões.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nNão. Dois ímpares somam um par; somar outro ímpar produz ímpar.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0027",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 6 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Ciclos numéricos",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Agora a tarefa pede explicar ou justificar. Prepare um argumento antes de conferir.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Um tabuleiro 5×5 alterna duas cores e tem os quatro cantos da mesma cor. Pode ser coberto por dominós 1×2 sem cortar nem sobrepor? Apresente uma razão geral.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nNão. Há 25 casas, número ímpar, e cada dominó cobre duas. Também há 13 casas de uma cor e 12 da outra, enquanto cada dominó cobre uma de cada.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0028",
+    "title": "Fatores, primos, representações e relações",
+    "kicker": "Aula 7 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/07-estruturas-numericas.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Fatorar é enxergar um número como produto. Um primo tem exatamente dois divisores positivos: um e ele próprio; um não é primo. A decomposição em primos mostra como formar divisores. O máximo divisor comum reúne os fatores compartilhados com menores expoentes; o mínimo múltiplo comum reúne todos os fatores necessários com maiores expoentes. Para dois inteiros positivos, o produto do MDC pelo MMC é o produto dos números.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nFaça uma previsão. Compare. Explique o que descobriu.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0029",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 7 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Fatorar para enxergar",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Vamos começar por um caso concreto e dar significado a cada símbolo usado.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Qual é o máximo divisor comum de 30 e 45?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n30=2×15; 45=3×15; como 2 e 3 são coprimos, o MDC é 15.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0029-continuacao",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 7 · Exemplos comentados · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "MDC e MMC",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Formule uma previsão para este segundo caso e registre por que a espera.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Quanto vale 2 elevado a 6?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nMultiplique 6 fatores iguais a dois: 64.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/07-estruturas-numericas.png",
+        "height": 200
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0030",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 7 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Restos e congruências",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Acompanhe a mesma relação numa representação diferente.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Um número deixa resto 2 na divisão por 5. Qual resto seu triplo mais 1 deixa por 5?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n3×2+1=7, cujo resto por 5 é 2.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Dígitos e representações",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Teste uma mudança por vez e observe quais condições continuam necessárias.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Dois sinais repetem a cada 12 e 18 segundos. Tocam juntos agora. Daqui a quantos segundos voltam a coincidir?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nMMC(12,18)=36.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0031",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 7 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Provar com inteiros",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Agora a tarefa pede explicar ou justificar. Prepare um argumento antes de conferir.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma pessoa afirma que a raiz quadrada de (16+9) é sempre 7. Dê uma conta que teste a afirmação e explique o erro geral.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0032",
+    "title": "Transformar relações em equações",
+    "kicker": "Aula 8 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/08-equacoes.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Uma equação afirma que duas expressões têm o mesmo valor. A letra pode representar uma quantidade desconhecida. Defina o significado e a unidade dessa quantidade antes de escrever. Fazer a mesma operação reversível nos dois lados conserva as soluções; dividir exige divisor não nulo. Para resolver, simplifique, isole o desconhecido e confira na relação original. Um sistema combina condições: a resposta precisa satisfazer todas. Substituir uma expressão por outra equivalente ou somar equações pode eliminar uma incógnita.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nFaça uma previsão. Compare. Explique o que descobriu.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0033",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 8 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Da frase à igualdade",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Vamos começar por um caso concreto e dar significado a cada símbolo usado.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Resolva 3x+5=14.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n3x=9; x=3. Conferir na equação inicial.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0033-continuacao",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 8 · Exemplos comentados · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Mantendo o equilíbrio",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Formule uma previsão para este segundo caso e registre por que a espera.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Resolva 3x+6=18.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n3x=12; x=4. Conferir na equação inicial.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/08-equacoes.png",
+        "height": 200
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0034",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 8 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Problemas que viram equações",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Acompanhe a mesma relação numa representação diferente.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Dois números somam 7; a diferença entre o maior e o menor é 3. Qual é o maior?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nSomando as equações, duas vezes o maior é 10; maior=5.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Duas incógnitas, duas condições",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Teste uma mudança por vez e observe quais condições continuam necessárias.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Dois números somam 9; a diferença entre o maior e o menor é 3. Qual é o maior?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nSomando as equações, duas vezes o maior é 12; maior=6.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0035",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 8 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Equações que argumentam",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Agora a tarefa pede explicar ou justificar. Prepare um argumento antes de conferir.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma pessoa escreve x²=16 e conclui que x=4. A conclusão contém todas as soluções reais? Justifique e depois explique o que muda se x for uma medida de comprimento positiva.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAs soluções reais são 4 e −4. Se x representa comprimento positivo, só 4 é admissível.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0036",
+    "title": "Do desenho à generalização",
+    "kicker": "Aula 9 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/09-padroes.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Uma regra recursiva diz como chegar ao próximo termo; uma regra explícita relaciona diretamente posição e valor. Uma tabela ajuda a distinguir essas funções. Em uma fileira de quadrados feitos com palitos, o primeiro exige quatro e cada novo quadrado compartilhando um lado acrescenta três. Para n quadrados, temos quatro mais três vezes n menos um. A expressão só vale para a construção descrita. Diferenças constantes sugerem uma relação linear; segundas diferenças constantes sugerem uma quadrática, mas uma lista finita, sozinha, não determina uma regra única.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nFaça uma previsão. Compare. Explique o que descobriu.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0037",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 9 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Descobrir e verificar uma regra",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Vamos começar por um caso concreto e dar significado a cada símbolo usado.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A sequência começa em 5 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nExistem três saltos: 5+3×3=14.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0037-continuacao",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 9 · Exemplos comentados · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Do desenho à generalização",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Formule uma previsão para este segundo caso e registre por que a espera.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A sequência começa em 6 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nExistem três saltos: 6+3×3=15.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/09-padroes.png",
+        "height": 200
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0038",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 9 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Da repetição à regra",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Acompanhe a mesma relação numa representação diferente.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 23? Explique.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\ncírculo; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Posição e termo",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Teste uma mudança por vez e observe quais condições continuam necessárias.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 24? Explique.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nquadrado; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0039",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 9 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Padrões de diferenças",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Agora a tarefa pede explicar ou justificar. Prepare um argumento antes de conferir.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A posição 25 de um padrão está no símbolo estrela. O bloco declarado é estrela, círculo, quadrado. Em quais das posições 25, 26, 27, 28, 29, 30 aparece o mesmo símbolo? Justifique sem desenhar tudo.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nNas posições 25 e 28. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0040",
+    "title": "Pontos e movimentos no plano",
+    "kicker": "Aula 10 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/10-coordenadas.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Um par ordenado funciona como endereço: primeiro a posição horizontal, depois a vertical, em relação à origem e às unidades dos eixos. Trocar as coordenadas geralmente muda o ponto. Uma translação acrescenta o mesmo deslocamento aos pontos da figura; uma reflexão no eixo horizontal troca o sinal da coordenada vertical. Distância em linha reta é diferente de comprimento de um caminho pela malha. Para distâncias horizontais ou verticais, use a diferença das coordenadas; em outros casos, se houver pré-requisito, construa um triângulo retângulo.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nFaça uma previsão. Compare. Explique o que descobriu.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0041",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 10 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Endereço de um ponto",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Vamos começar por um caso concreto e dar significado a cada símbolo usado.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "O ponto (5,3) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nApenas x aumenta três: x=8.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0041-continuacao",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 10 · Exemplos comentados · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Andar pela malha",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Formule uma previsão para este segundo caso e registre por que a espera.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "O ponto (6,4) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nApenas x aumenta três: x=9.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/10-coordenadas.png",
+        "height": 200
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0042",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 10 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Distâncias e áreas na malha",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Acompanhe a mesma relação numa representação diferente.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A=(0,0) e B=(12,16). Qual é a distância AB?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nPitágoras: raiz de 144+256=20.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Simetria e reflexão por coordenadas",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Teste uma mudança por vez e observe quais condições continuam necessárias.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A=(0,0) e B=(18,24). Qual é a distância AB?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nPitágoras: raiz de 324+576=30.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0043",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 10 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Coordenadas para argumentar",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Agora a tarefa pede explicar ou justificar. Prepare um argumento antes de conferir.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Os pontos A=(0,0), B=(4,0), C=(4,3) formam um triângulo. Encontre o ponto médio de AC e explique por que ele equidista dos três vértices.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nM=(2; 1,5), onde 1,5 é a coordenada vertical. MA=MC=2,5; MB também é raiz de 2²+1,5²=2,5. É o ponto médio da hipotenusa de um triângulo retângulo.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0044",
+    "title": "Relações geométricas que explicam a figura",
+    "kicker": "Aula 11 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/11-geometria-plana.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Uma figura fornece relações, não somente uma aparência. Marque ângulos retos, lados iguais e paralelismo apenas quando forem dados ou demonstrados. Ângulos opostos pelo vértice são iguais; em um triângulo plano, a soma interna é cento e oitenta graus. Triângulos com a mesma altura têm áreas proporcionais às bases; a área é base vezes altura perpendicular dividida por dois. Ao decompor uma figura, preserve áreas e procure regiões comuns que possam ser canceladas. Em círculos, distinga raio, diâmetro, comprimento da circunferência e área.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nFaça uma previsão. Compare. Explique o que descobriu.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0045",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 11 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Ângulos que se encontram",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Vamos começar por um caso concreto e dar significado a cada símbolo usado.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Um triângulo tem ângulos de 35° e 55°. Quanto mede o terceiro?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nA soma dos dois é 90°; 180°−90°=90°.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0045-continuacao",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 11 · Exemplos comentados · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Semelhança e razões",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Formule uma previsão para este segundo caso e registre por que a espera.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Qual é a área dividida por π de um círculo de raio 6?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nA=πr²=36π.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/11-geometria-plana.png",
+        "height": 200
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0046",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 11 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Áreas por decomposição",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Acompanhe a mesma relação numa representação diferente.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "De um retângulo 5 por 7, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nÁrea total 35, menos 6: 29.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Círculos",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Teste uma mudança por vez e observe quais condições continuam necessárias.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Um polígono regular tem 5 lados. Quanto mede a soma dos ângulos internos?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nDe um vértice, dividimos em 3 triângulos: 540°.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0047",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 11 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Argumentar com figuras",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Agora a tarefa pede explicar ou justificar. Prepare um argumento antes de conferir.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "O raio de um círculo dobra. Compare o comprimento da circunferência e a área e explique por que os fatores são diferentes.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nComprimento dobra: 2π·2r=2(2πr). Área quadruplica: π(2r)²=4πr².",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0048",
+    "title": "Área e perímetro são perguntas diferentes",
+    "kicker": "Aula 12 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/12-medidas.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Perímetro mede o contorno; área mede a superfície coberta. Em um retângulo, somamos duas larguras e duas alturas para o perímetro. Para a área, contamos linhas de quadradinhos: largura vezes altura. Cortar e rearranjar peças sem perda conserva a área, mas pode alterar o contorno. Quando duas peças se encostam por um segmento, esse segmento deixa de pertencer ao contorno externo e foi contado duas vezes na soma dos perímetros. Para figuras irregulares, decomponha em regiões conhecidas ou complete um retângulo e retire as partes que sobram.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nFaça uma previsão. Compare. Explique o que descobriu.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0049",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 12 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Por dentro e pela borda",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Vamos começar por um caso concreto e dar significado a cada símbolo usado.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Um retângulo tem 5 linhas e 3 colunas de quadradinhos unitários. Qual é a área?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n5×3=15 unidades quadradas.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0049-continuacao",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 12 · Exemplos comentados · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Tirar uma peça muda o quê?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Formule uma previsão para este segundo caso e registre por que a espera.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Um retângulo tem lados 6 cm e 4 cm. Qual é o perímetro?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n6+4+6+4=20 cm.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/12-medidas.png",
+        "height": 200
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0050",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 12 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Contorno e cobertura",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Acompanhe a mesma relação numa representação diferente.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "De um retângulo 5 por 7, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nÁrea total 35, menos 6: 29.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0050-continuacao",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 12 · Exemplos comentados · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Compor e recortar áreas",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Teste uma mudança por vez e observe quais condições continuam necessárias.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Dois quadrados de lado 3 cm são unidos por um lado inteiro. Qual é o perímetro externo?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nA soma dos perímetros é 24; o lado compartilhado foi contado duas vezes: 24−6=18.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0051",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 12 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Medidas em representações",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Agora a tarefa pede explicar ou justificar. Prepare um argumento antes de conferir.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Um triângulo e um retângulo têm a mesma base e a mesma altura perpendicular. Compare suas áreas e explique usando uma composição.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nO triângulo tem metade da área do retângulo. Duas cópias congruentes do triângulo formam um paralelogramo com essa base e altura; a área total é base×altura.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0052",
+    "title": "Construções, vistas, planificações e volume",
+    "kicker": "Aula 13 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/13-espaco.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Um sólido pode exigir várias representações: montagem, vista de cima, frente, lado e planificação. Cada vista perde uma informação; combinar vistas reduz ambiguidades, mas nem sempre determina uma construção única. Contar cubos exige incluir os escondidos quando o apoio é obrigatório. Volume mede o espaço ocupado: em um bloco retangular, multiplicamos as três dimensões na mesma unidade. Área total soma as superfícies expostas, retirando as faces de contato. Uma planificação de cubo precisa dobrar em seis faces distintas sem sobreposição; ter seis quadrados é necessário, mas não suficiente.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nFaça uma previsão. Compare. Explique o que descobriu.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0053",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 13 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Vértices, arestas e faces",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Vamos começar por um caso concreto e dar significado a cada símbolo usado.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Um bloco retangular tem dimensões 5, 3 e 2. Qual é seu volume?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nV=5×3×2=30.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0053-continuacao",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 13 · Exemplos comentados · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Planificações e áreas",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Formule uma previsão para este segundo caso e registre por que a espera.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Um bloco tem 6 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nSão duas camadas com 12 cubos: 24.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/13-espaco.png",
+        "height": 200
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0054",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 13 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Volumes",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Acompanhe a mesma relação numa representação diferente.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma pirâmide tem área da base 30 e altura 2. Qual é seu volume?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nV=Ab×h/3=30×2/3=20.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Seções e sombras",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Teste uma mudança por vez e observe quais condições continuam necessárias.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma construção tem três colunas de alturas 3, 4 e 5, todas apoiadas na mesa e completas. Quantos cubinhos há?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nSomando as alturas: 3+4+5=12.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0055",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 13 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Coordenadas e decisões no espaço",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Agora a tarefa pede explicar ou justificar. Prepare um argumento antes de conferir.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Um recipiente cilíndrico tem raio dobrado e altura reduzida à metade. Compare os volumes e explique.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nVnovo=π(2r)²(h/2)=2πr²h: o volume dobra.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0056",
+    "title": "Contagem em etapas e por casos",
+    "kicker": "Aula 14 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/14-contagem-casos.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Separe a decisão que organiza o problema. Se os casos não se sobrepõem, suas contagens podem ser somadas. Se toda escolha tem uma quantidade fixa de continuações, use o produto. Quando algumas escolhas bloqueiam outras, faça uma árvore ou separe em casos com regras explícitas. Para contar caminhos mínimos com a movimentos horizontais e b verticais, escolha as posições de um dos tipos de passo entre a mais b posições. Essa contagem pressupõe ausência de obstáculos e movimentos monotônicos.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nFaça uma previsão. Compare. Explique o que descobriu.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0057",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 14 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Multiplicar possibilidades",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Vamos começar por um caso concreto e dar significado a cada símbolo usado.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Há 5 símbolos e 3 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nPara cada símbolo há 3 molduras; 5×3=15.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0057-continuacao",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 14 · Exemplos comentados · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Separar em casos",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Formule uma previsão para este segundo caso e registre por que a espera.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Um trajeto tem 2 passos para a direita e 2 para cima, sem voltas. Quantos passos tem?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n2+2=4.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/14-contagem-casos.png",
+        "height": 200
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0058",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 14 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Arranjos e ordem",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Acompanhe a mesma relação numa representação diferente.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Há 2 símbolos e 5 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n10 pares totais menos um proibido: 9.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Escolher sem ordem",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Teste uma mudança por vez e observe quais condições continuam necessárias.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Numa malha sem obstáculos, quantos caminhos usam exatamente 4 passos para a direita e 2 para cima, em qualquer ordem?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nEscolha as 2 posições dos passos para cima entre 6: C(6,2)=15.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0059",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 14 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Contagem para argumentar",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Agora a tarefa pede explicar ou justificar. Prepare um argumento antes de conferir.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Forme códigos de duas letras distintas usando 6 letras. Trocar a ordem muda o código. Depois explique como a resposta muda se a ordem deixar de importar.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nCom ordem: 30. Sem ordem: 15. Cada par não ordenado aparece em duas ordens, e as letras são distintas.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0060",
+    "title": "Garantir exige olhar o pior caso",
+    "kicker": "Aula 15 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/15-gavetas.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Se há mais objetos que caixas, alguma caixa recebe pelo menos dois objetos. Para garantir pelo menos k objetos numa das n caixas, são suficientes n vezes k menos um, mais um objeto. A razão é o pior caso: sem atingir k, cada caixa comporta no máximo k menos um. Primeiro defina o que são objetos e o que são caixas; podem ser pessoas e meses, números e restos, ou pontos e regiões.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nFaça uma previsão. Compare. Explique o que descobriu.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0061",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 15 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Quando uma repetição é certa",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Vamos começar por um caso concreto e dar significado a cada símbolo usado.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Você distribui 6 peças em 5 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nSe cada caixa tivesse no máximo uma, só caberiam 5 peças.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0061-continuacao",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 15 · Exemplos comentados · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Inventar os grupos certos",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Formule uma previsão para este segundo caso e registre por que a espera.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Você distribui 7 peças em 6 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nSe cada caixa tivesse no máximo uma, só caberiam 6 peças.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/15-gavetas.png",
+        "height": 200
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0062",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 15 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Quando repetir é inevitável",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Acompanhe a mesma relação numa representação diferente.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 2 caixas?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nSem quatro, cabem no máximo três por caixa: 6; mais uma garante quatro.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Garantias no pior caso",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Teste uma mudança por vez e observe quais condições continuam necessárias.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 3 caixas?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nSem quatro, cabem no máximo três por caixa: 9; mais uma garante quatro.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0063",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 15 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Distribuições e limites",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Agora a tarefa pede explicar ou justificar. Prepare um argumento antes de conferir.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Qual é a menor quantidade de peças que garante pelo menos 3 numa das 4 caixas? Prove que sua quantidade garante e que uma a menos não garante.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n9. Sem 3, cada caixa comporta no máximo 2, total 8. Essa distribuição é possível; acrescentar uma força o objetivo.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0064",
+    "title": "Contar chances sem supor igualdade indevida",
+    "kicker": "Aula 16 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/16-probabilidade.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Probabilidade compara casos favoráveis e possíveis quando os resultados elementares têm a mesma chance. Uma roleta com setores de tamanhos diferentes não permite contar setores como se fossem iguais. Duas etapas pedem pares ordenados ou uma árvore; retirar uma peça sem reposição modifica a segunda escolha. O evento contrário pode simplificar a conta: chance de pelo menos um sucesso é um menos a chance de nenhum sucesso. Frequência observada em poucas tentativas pode diferir da probabilidade teórica. Uma simulação ajuda a comparar, mas não demonstra a fórmula.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nFaça uma previsão. Compare. Explique o que descobriu.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0065",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 16 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Medir uma chance",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Vamos começar por um caso concreto e dar significado a cada símbolo usado.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma urna tem 5 peças A e 3 peças B, todas com igual chance de retirada. Qual é a chance de A, como fração?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nCasos favoráveis=5; possíveis=8; chance=5/8.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0065-continuacao",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 16 · Exemplos comentados · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Duas escolhas, novos casos",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Formule uma previsão para este segundo caso e registre por que a espera.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma urna tem 6 peças A e 4 peças B, todas com igual chance de retirada. Qual é a chance de A, como fração?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nCasos favoráveis=6; possíveis=10; chance=6/10.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/16-probabilidade.png",
+        "height": 200
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0066",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 16 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Casos favoráveis e possíveis",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Acompanhe a mesma relação numa representação diferente.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma urna tem 2 peças A e 5 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nPrimeira A: 2/7. Segunda A, após A: 1/6. Multiplique.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Eventos em sequência",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Teste uma mudança por vez e observe quais condições continuam necessárias.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma urna tem 3 peças A e 6 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nPrimeira A: 3/9. Segunda A, após A: 2/8. Multiplique.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0067",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 16 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Modelo e frequência",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Agora a tarefa pede explicar ou justificar. Prepare um argumento antes de conferir.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Dois dados justos são lançados. Um colega diz que as somas 2 a 12 têm a mesma chance. Refute calculando as chances de soma 2 e soma 7.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nHá 36 pares ordenados equiprováveis. Soma 2 só tem (1,1): 1/36. Soma 7 tem seis pares: 6/36=1/6. As somas não são equiprováveis.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0068",
+    "title": "Pistas, certezas e contraexemplos",
+    "kicker": "Aula 17 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/17-logica.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Uma pista restringe as possibilidades; uma conclusão certa precisa valer em todas as possibilidades restantes. Se todos os quadrados são azuis, uma peça quadrada é azul, mas uma peça azul não precisa ser quadrada. Para encadear pistas de ordem, desenhe posições ou setas. Para refutar uma afirmação universal, basta construir um caso permitido em que ela falha. Não confunda possível com necessário: uma solução que funciona mostra existência, mas pode não mostrar unicidade. Ao usar tentativa, registre também por que uma alternativa foi eliminada.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nFaça uma previsão. Compare. Explique o que descobriu.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0069",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 17 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "O que as pistas permitem concluir",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Vamos começar por um caso concreto e dar significado a cada símbolo usado.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Todos os cartões triangulares são listrados. Um cartão é triangular. O que se pode concluir?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nEle é listrado.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0069-continuacao",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 17 · Exemplos comentados · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Convencer com um argumento",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Formule uma previsão para este segundo caso e registre por que a espera.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Todos os cartões triangulares são listrados. Um cartão é triangular. O que se pode concluir?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nEle é listrado.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/17-logica.png",
+        "height": 200
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0070",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 17 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Pistas e conclusões",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Acompanhe a mesma relação numa representação diferente.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Todos os cartões triangulares são listrados. Um cartão é listrado. Ele precisa ser triangular? Dê uma justificativa.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nNão. Pode existir cartão quadrado listrado; isso respeita a regra sobre os triângulos.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0070-continuacao",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 17 · Exemplos comentados · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Condições sem inversão",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Teste uma mudança por vez e observe quais condições continuam necessárias.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Todos os cartões triangulares são listrados. Um cartão é listrado. Ele precisa ser triangular? Dê uma justificativa.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nNão. Pode existir cartão quadrado listrado; isso respeita a regra sobre os triângulos.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0071",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 17 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Argumentos e contraexemplos",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Agora a tarefa pede explicar ou justificar. Prepare um argumento antes de conferir.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Neste conjunto há cartões triangulares. Negue corretamente: todo cartão triangular é listrado. Depois explique por que nenhum cartão triangular é listrado é uma afirmação mais forte que a negação.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nNegação: existe ao menos um cartão triangular que não é listrado. Isso permite outros triângulos listrados; nenhum excluiria todos.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0072",
+    "title": "O que uma transformação não consegue mudar",
+    "kicker": "Aula 18 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/18-invariantes.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Um invariante é uma propriedade que permanece após cada ação permitida. Pode ser um total, um resto, uma diferença, a paridade ou uma coloração. Para usá-lo, defina a propriedade, verifique uma ação genérica e compare início e objetivo. Se os valores forem incompatíveis, o objetivo é impossível. Também é útil procurar uma quantidade que só aumenta ou diminui: ela pode limitar o número de passos. Em problemas de extremos, escolher o maior, menor ou mais à esquerda pode forçar uma relação.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nFaça uma previsão. Compare. Explique o que descobriu.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0073",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 18 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "O que não muda",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Vamos começar por um caso concreto e dar significado a cada símbolo usado.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma operação retira duas peças de uma coleção. A paridade da quantidade muda?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nNão. Subtrair dois conserva o resto na divisão por dois.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0073-continuacao",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 18 · Exemplos comentados · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Colorir para provar",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Formule uma previsão para este segundo caso e registre por que a espera.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma operação retira duas peças de uma coleção. A paridade da quantidade muda?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nNão. Subtrair dois conserva o resto na divisão por dois.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/18-invariantes.png",
+        "height": 200
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0074",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 18 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Casos extremos",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Acompanhe a mesma relação numa representação diferente.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Você começa com 5 peças e cada jogada acrescenta ou retira duas. Pode chegar a 12? Justifique.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nNão. Todas as quantidades alcançadas são ímpares; 12 é par.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Contar de dois jeitos",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Teste uma mudança por vez e observe quais condições continuam necessárias.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Você começa com 5 peças e cada jogada acrescenta ou retira duas. Pode chegar a 12? Justifique.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nNão. Todas as quantidades alcançadas são ímpares; 12 é par.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0075",
+    "title": "Veja o raciocínio",
+    "kicker": "Aula 18 · Exemplos comentados",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Invariantes para provar",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Agora a tarefa pede explicar ou justificar. Prepare um argumento antes de conferir.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Numa operação, dois inteiros a e b são trocados por a+1 e b−1. Partindo de (3,9), é possível chegar a (5,8)? Justifique. Depois descreva um objetivo alcançável.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nNão: a soma inicial é 12, o objetivo soma 13 e toda operação conserva a soma. (5,7) é alcançável em duas operações.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0076",
+    "title": "Códigos e números escondidos",
+    "kicker": "Aula 19 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/19-codigos.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Um código combina uma regra e sinais. Letras ou desenhos iguais representam valores iguais quando essa condição é declarada. Se estrela mais estrela vale 14, cada estrela vale 7. Se estrela mais lua vale 11, a lua vale 4. Confira os valores em todas as relações. Em códigos com algarismos, a posição importa: AB representa 10A+B, não A+B, e o primeiro algarismo de um número de duas ordens não pode ser zero. Na conta 10A+B+10B+A=77, temos 11(A+B)=77, então A+B=7.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nFaça uma previsão. Compare. Explique o que descobriu.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0077",
+    "title": "Uma relação para aplicar",
+    "kicker": "Aula 19 · Confira",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Um código combina uma regra e sinais. Letras ou desenhos iguais representam valores iguais quando essa condição é declarada. Se estrela mais estrela vale 14, cada estrela vale 7. Se estrela mais lua vale 11, a lua vale 4. Confira os valores em todas as relações. Em códigos com algarismos, a posição importa: AB representa 10A+B, não A+B, e o primeiro algarismo de um número de duas ordens não pode ser zero. Na conta 10A+B+10B+A=77, temos 11(A+B)=77, então A+B=7. Se as letras precisam representar algarismos diferentes, essa condição também precisa ser conferida. Antes de usar símbolos, modele a mesma relação com peças ou barras.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Duas peças iguais e mais 6 unidades somam 16. Quanto vale cada peça?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Retire 6: sobram 10; divida por duas peças: 5.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/19-codigos.png",
+        "height": 253.328125
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0078",
+    "title": "Média, mediana e conclusões sustentadas pelos dados",
+    "kicker": "Aula 20 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/20-estatistica.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "A média aritmética é a soma dos valores dividida pela quantidade de observações. A mediana depende da ordem: é o valor central; com quantidade par, usa-se a média dos dois centrais. A moda é o valor mais frequente e pode não ser única. Para 2, 3 e 10, a média é 5, a mediana 3 e não há moda única por frequência maior. Um valor extremo costuma alterar mais a média que a mediana. Frequência é quantidade de ocorrências; frequência relativa divide essa quantidade pelo total.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nFaça uma previsão. Compare. Explique o que descobriu.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0079",
+    "title": "Uma relação para aplicar",
+    "kicker": "Aula 20 · Confira",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "A média aritmética é a soma dos valores dividida pela quantidade de observações. A mediana depende da ordem: é o valor central; com quantidade par, usa-se a média dos dois centrais. A moda é o valor mais frequente e pode não ser única. Para 2, 3 e 10, a média é 5, a mediana 3 e não há moda única por frequência maior. Um valor extremo costuma alterar mais a média que a mediana. Frequência é quantidade de ocorrências; frequência relativa divide essa quantidade pelo total. Confira título, unidade, escala e se os grupos são exclusivos antes de somar. Uma amostra informa sobre quem foi observado; generalizar para outra população exige justificar a seleção. Associação entre duas medidas não demonstra por si só que uma causa a outra.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "As medidas são 6, 8 e 13. Qual é a mediana?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Os valores estão em ordem; a mediana é o central.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/20-estatistica.png",
+        "height": 253.328125
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0080",
+    "title": "Sinais, frações e operações com significado",
+    "kicker": "Aula 21 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/21-inteiros-racionais.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Na reta, números à direita são maiores. Subtrair um número significa somar seu oposto: 4−(−3)=4+3=7. No produto, sinais iguais produzem resultado positivo e sinais diferentes, negativo; a distributividade explica por que essa regra é coerente, em vez de apenas mandar decorar. Multiplicar uma fração por outra compõe partes: metade de um terço é um sexto. Dividir por uma fração pergunta quantas dessas partes cabem na quantidade, por isso 2 dividido por 1/2 vale 4. Para comparar negativos, observe a posição: −2 é maior que −5.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nFaça uma previsão. Compare. Explique o que descobriu.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0081",
+    "title": "Uma relação para aplicar",
+    "kicker": "Aula 21 · Confira",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Na reta, números à direita são maiores. Subtrair um número significa somar seu oposto: 4−(−3)=4+3=7. No produto, sinais iguais produzem resultado positivo e sinais diferentes, negativo; a distributividade explica por que essa regra é coerente, em vez de apenas mandar decorar. Multiplicar uma fração por outra compõe partes: metade de um terço é um sexto. Dividir por uma fração pergunta quantas dessas partes cabem na quantidade, por isso 2 dividido por 1/2 vale 4. Para comparar negativos, observe a posição: −2 é maior que −5. Respeite parênteses e precedência das operações. Na potência, (−3)² vale 9, enquanto −3² significa o oposto de 3², isto é, −9.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Dois números somam 11; a diferença entre o maior e o menor é 1. Qual é o maior?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Somando as equações, duas vezes o maior é 12; maior=6.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/21-inteiros-racionais.png",
+        "height": 253.328125
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0082",
+    "title": "Conjuntos que se sobrepõem",
+    "kicker": "Aula 22 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/22-conjuntos.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Uma coleção pode pertencer a dois grupos. Para contar quem está em A ou B, some os totais e retire quem foi contado duas vezes: interseção. Se há 12 leitores de aventura, 9 de mistério e 4 dos dois, a união tem 12+9−4=17. Só aventura tem 12−4=8. Se a turma tem 20, três não estão em nenhum grupo. O desenho de regiões precisa distinguir só A, ambos, só B e nenhum. Não subtraia a interseção de novo quando a pergunta já fornece grupos exclusivos.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nFaça uma previsão. Compare. Explique o que descobriu.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0083",
+    "title": "Uma relação para aplicar",
+    "kicker": "Aula 22 · Confira",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Uma coleção pode pertencer a dois grupos. Para contar quem está em A ou B, some os totais e retire quem foi contado duas vezes: interseção. Se há 12 leitores de aventura, 9 de mistério e 4 dos dois, a união tem 12+9−4=17. Só aventura tem 12−4=8. Se a turma tem 20, três não estão em nenhum grupo. O desenho de regiões precisa distinguir só A, ambos, só B e nenhum. Não subtraia a interseção de novo quando a pergunta já fornece grupos exclusivos.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "13 pessoas usam A, 11 usam B e 3 usam ambos. Quantas usam pelo menos um?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Some e retire a interseção: 13+11−3=21.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/22-conjuntos.png",
+        "height": 253.328125
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0084",
+    "title": "Somar e subtrair entendendo as trocas",
+    "kicker": "Aula 23 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/23-trocas-posicionais.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Na numeração decimal, dez unidades formam uma dezena, dez dezenas formam uma centena e dez centenas formam um milhar. Para somar 1358 e 2764, alinhe as ordens. Oito mais quatro são doze unidades: registre duas e troque dez por uma dezena. Cinco dezenas mais seis dezenas mais a recebida dão doze dezenas: registre duas e troque dez por uma centena. Três centenas mais sete mais a recebida dão onze centenas: fica uma e vai um milhar. Um milhar mais dois mais o recebido dão quatro.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nFaça uma previsão. Compare. Explique o que descobriu.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0085",
+    "title": "Uma relação para aplicar",
+    "kicker": "Aula 23 · Confira",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Na numeração decimal, dez unidades formam uma dezena, dez dezenas formam uma centena e dez centenas formam um milhar. Para somar 1358 e 2764, alinhe as ordens. Oito mais quatro são doze unidades: registre duas e troque dez por uma dezena. Cinco dezenas mais seis dezenas mais a recebida dão doze dezenas: registre duas e troque dez por uma centena. Três centenas mais sete mais a recebida dão onze centenas: fica uma e vai um milhar. Um milhar mais dois mais o recebido dão quatro. O total é 4122. A troca reorganiza o valor, sem criar quantidade. Para 4002 menos 1786, é preciso trocar um milhar por dez centenas; depois uma centena por dez dezenas e uma dezena por dez unidades. O registro fica com três milhares, nove centenas, nove dezenas e doze unidades. Agora retire por ordem: doze menos seis, nove menos oito, nove menos sete e três menos um. O resultado é 2216. Confira juntando 2216 e 1786 para reconstruir 4002. Uma estimativa também ajuda: quatro mil menos aproximadamente mil e oitocentos deve ficar perto de dois mil e duzentos. Ensine o significado da troca com quadro de ordens antes de pedir rapidez no algoritmo.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Calcule 4006−1756 e confira pela operação inversa.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Reagrupe pelas ordens e subtraia. O resultado é 2250; somando o que foi retirado, reconstrói 4006.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0085-continuacao",
+    "title": "Uma relação para aplicar",
+    "kicker": "Aula 23 · Confira · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/23-trocas-posicionais.png",
+        "height": 253.328125
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0086",
+    "title": "Multiplicação pela decomposição dos fatores",
+    "kicker": "Aula 24 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/24-multiplicar-decompor.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Multiplicar por catorze é multiplicar por dez e por quatro e juntar os resultados. Para 26×14, faça 26×10=260 e 26×4=104. A soma é 364. Um retângulo com lados 26 e 14 representa a mesma relação: divida um lado em vinte e seis e o outro em dez e quatro. Os quatro retângulos menores têm áreas 200, 80, 60 e 24, que somam 364. A distributividade justifica o procedimento: cada parte é contada uma vez.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nFaça uma previsão. Compare. Explique o que descobriu.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0087",
+    "title": "Uma relação para aplicar",
+    "kicker": "Aula 24 · Confira",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Multiplicar por catorze é multiplicar por dez e por quatro e juntar os resultados. Para 26×14, faça 26×10=260 e 26×4=104. A soma é 364. Um retângulo com lados 26 e 14 representa a mesma relação: divida um lado em vinte e seis e o outro em dez e quatro. Os quatro retângulos menores têm áreas 200, 80, 60 e 24, que somam 364. A distributividade justifica o procedimento: cada parte é contada uma vez. No algoritmo escrito, a linha de multiplicar por um na dezena representa dez vezes o multiplicando; por isso o valor não pode ser tratado como 26. Para 38×24, decomponha 24 em vinte e quatro unidades, isto é, 20+4: 38×20=760 e 38×4=152, total 912. Confira com outra decomposição, como 40×24 menos 2×24: 960−48=912. Uma estimativa de 40×25=1000 ajuda a detectar um resultado dez vezes maior ou menor. Antes de organizar produtos parciais, identifique o valor posicional de cada algarismo do multiplicador. O desenho, a expressão e o algoritmo precisam representar os mesmos grupos.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Um retângulo mede 26 por 15. Divida os dois lados em dezenas e unidades. Qual é a soma das quatro áreas?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "As parcelas são 200, 100, 60 e 30; a soma é 390.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0087-continuacao",
+    "title": "Uma relação para aplicar",
+    "kicker": "Aula 24 · Confira · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/24-multiplicar-decompor.png",
+        "height": 253.328125
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0088",
+    "title": "Dividir em etapas e interpretar o resto",
+    "kicker": "Aula 25 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/25-divisao-euclidiana.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Dividir 1234 por sete procura quantos grupos completos de sete cabem e o que sobra. Podemos decompor o quociente: cem grupos usam setecentas unidades e deixam 534; setenta grupos usam 490 e deixam 44; seis grupos usam 42 e deixam dois. Ao todo são 176 grupos e resto dois, pois 1234=7×176+2.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nFaça uma previsão. Compare. Explique o que descobriu.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0089",
+    "title": "Uma relação para aplicar",
+    "kicker": "Aula 25 · Confira",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Dividir 1234 por sete procura quantos grupos completos de sete cabem e o que sobra. Podemos decompor o quociente: cem grupos usam setecentas unidades e deixam 534; setenta grupos usam 490 e deixam 44; seis grupos usam 42 e deixam dois. Ao todo são 176 grupos e resto dois, pois 1234=7×176+2. O algoritmo escrito organiza essas mesmas trocas por ordem: em doze centenas cabem uma centena de grupos de sete e sobram cinco centenas; com as três dezenas, são 53 dezenas, que dão sete dezenas de grupos e sobram quatro dezenas; com as quatro unidades, temos 44, que dão seis grupos e resto dois. Esse resto precisa ser não negativo e menor que o divisor. Quando o resto é zero, a divisão é exata. Se 1234 pessoas precisam de transporte em veículos de sete lugares, 176 veículos deixam duas pessoas sem lugar; são necessários 177 veículos. Se o problema pede grupos completos, a resposta pode ser 176. O contexto decide como usar quociente e resto. Confira sempre multiplicando e reconstruindo o dividendo; não escolha arredondamento automaticamente.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Qual é o resto de 1125 dividido por 7?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "1125=7×160+5.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0089-continuacao",
+    "title": "Uma relação para aplicar",
+    "kicker": "Aula 25 · Confira · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/25-divisao-euclidiana.png",
+        "height": 253.328125
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0090",
+    "title": "Lados, cantos e decomposições de polígonos",
+    "kicker": "Aula 26 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/26-poligonos.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Um polígono tem contorno fechado formado por segmentos que se encontram pelos extremos. Um triângulo tem três lados; um quadrilátero, quatro; um hexágono, seis. Lados e ângulos podem ser diferentes: seis lados não tornam um hexágono regular. Um quadrado tem quatro lados iguais e quatro ângulos retos. Todo quadrado também é um retângulo, porque respeita a definição de quatro ângulos retos; nem todo retângulo é quadrado. A orientação do desenho não altera essas propriedades. Uma diagonal une dois vértices não vizinhos.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nFaça uma previsão. Compare. Explique o que descobriu.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0091",
+    "title": "Uma relação para aplicar",
+    "kicker": "Aula 26 · Confira",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Um polígono tem contorno fechado formado por segmentos que se encontram pelos extremos. Um triângulo tem três lados; um quadrilátero, quatro; um hexágono, seis. Lados e ângulos podem ser diferentes: seis lados não tornam um hexágono regular. Um quadrado tem quatro lados iguais e quatro ângulos retos. Todo quadrado também é um retângulo, porque respeita a definição de quatro ângulos retos; nem todo retângulo é quadrado. A orientação do desenho não altera essas propriedades. Uma diagonal une dois vértices não vizinhos. Num polígono convexo com n lados, trace diagonais de um vértice aos não vizinhos: aparecem n−2 triângulos sem sobreposição. Cada triângulo soma 180 graus nos ângulos internos, então o polígono soma (n−2)×180 graus. Para um hexágono, são quatro triângulos e 720 graus. Dividir por seis só fornece cada ângulo se todos forem iguais. Quando o problema envolve área, procure uma decomposição em retângulos ou triângulos com alturas perpendiculares. Nas crianças menores, conte lados, compare peças e mostre a decomposição antes de introduzir a fórmula geral.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Qual é a soma dos ângulos internos de um polígono convexo com 9 lados?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "São 7 triângulos de 180°: 1260°.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0091-continuacao",
+    "title": "Uma relação para aplicar",
+    "kicker": "Aula 26 · Confira · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/26-poligonos.png",
+        "height": 253.328125
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0092",
+    "title": "Somar linhas, colunas e diagonais sem tentar às cegas",
+    "kicker": "Aula 27 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/27-quadrados-magicos.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Num quadrado mágico, todas as linhas, colunas e as duas diagonais principais têm a mesma soma. Confira se o enunciado exige também números diferentes ou um conjunto específico. Com os números de um a nove usados uma vez, a soma total é 45. As três linhas repartem esse total igualmente, logo a soma mágica é 15. Um exemplo válido tem linhas 8,1,6; 3,5,7; 4,9,2. Confira: as linhas, colunas e diagonais somam 15.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nFaça uma previsão. Compare. Explique o que descobriu.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0093",
+    "title": "Uma relação para aplicar",
+    "kicker": "Aula 27 · Confira",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Num quadrado mágico, todas as linhas, colunas e as duas diagonais principais têm a mesma soma. Confira se o enunciado exige também números diferentes ou um conjunto específico. Com os números de um a nove usados uma vez, a soma total é 45. As três linhas repartem esse total igualmente, logo a soma mágica é 15. Um exemplo válido tem linhas 8,1,6; 3,5,7; 4,9,2. Confira: as linhas, colunas e diagonais somam 15. Em uma versão incompleta, uma linha com 8 e 1 precisa de 6; não basta encontrar um valor que funciona em uma direção, ele precisa respeitar as outras. Para descobrir o centro nesse caso clássico, some as quatro linhas que passam por ele: a linha central, a coluna central e as duas diagonais. Elas somam sessenta. Cada número fora do centro aparece uma vez e o centro aparece quatro vezes. Assim, sessenta é 45 mais três vezes o centro: o centro é cinco. O argumento depende das regras específicas; outro conjunto de números pode produzir outro centro. Use as somas compartilhadas para reduzir as tentativas e confira todas as condições no final.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Usando os números de 1 a 9 uma vez em um quadrado mágico 3×3, qual é a soma de cada linha?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A soma de todos é 45; as três linhas têm a mesma soma: 45/3=15.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0093-continuacao",
+    "title": "Uma relação para aplicar",
+    "kicker": "Aula 27 · Confira · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/27-quadrados-magicos.png",
+        "height": 253.328125
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0094",
+    "title": "Seguir, desfazer e explicar um procedimento",
+    "kicker": "Aula 28 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/28-algoritmos.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Um algoritmo é um procedimento com ações e regras explícitas. Comece com um número, dobre e some três. A entrada quatro produz onze. Para desfazer, inverta a ordem das ações: de onze retire três e depois divida por dois; a entrada era quatro. Dividir primeiro e retirar três em seguida corresponde a outro procedimento. Uma tabela registra o estado a cada passo e evita perder uma condição. Se a regra diz repetir enquanto o número for maior que um, confira a condição antes de cada repetição.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nFaça uma previsão. Compare. Explique o que descobriu.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0095",
+    "title": "Uma relação para aplicar",
+    "kicker": "Aula 28 · Confira",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Um algoritmo é um procedimento com ações e regras explícitas. Comece com um número, dobre e some três. A entrada quatro produz onze. Para desfazer, inverta a ordem das ações: de onze retire três e depois divida por dois; a entrada era quatro. Dividir primeiro e retirar três em seguida corresponde a outro procedimento. Uma tabela registra o estado a cada passo e evita perder uma condição. Se a regra diz repetir enquanto o número for maior que um, confira a condição antes de cada repetição. Para números inteiros positivos, o algoritmo de Euclides encontra o MDC substituindo o par pelo divisor e pelo resto: com 30 e 18, ficam 18 e 12; depois 12 e 6; depois 6 e zero. O último resto não nulo é seis. A justificativa é que os divisores comuns de a e b são os mesmos de b e a−qb. Simular três exemplos não prova que todo algoritmo termina nem que sempre produz o resultado correto. Procure uma quantidade inteira não negativa que diminui estritamente e uma relação que cada passo preserva. Em provas, siga exatamente a regra declarada, incluindo ordem, condição de parada e casos de fronteira.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma máquina dobra e depois soma 5. Sua saída foi 17. Qual era a entrada?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Desfaça na ordem inversa: (17−5)/2=6.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0095-continuacao",
+    "title": "Uma relação para aplicar",
+    "kicker": "Aula 28 · Confira · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/28-algoritmos.png",
+        "height": 253.328125
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0096",
+    "title": "Escolher e conferir as quatro operações",
+    "kicker": "Aula 29 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/29-operacoes.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Uma operação representa uma ação. Juntar 27 e 18 peças dá 45: primeiro juntamos 20 com 10, depois 7 com 8, e trocamos dez unidades por uma dezena. Retirar 18 de 45 reconstrói 27. Na comparação, 45 menos 27 encontra a diferença de 18. Multiplicar conta grupos iguais: quatro bandejas com seis peças têm 6+6+6+6, ou 4×6=24. A divisão pode repartir ou formar grupos. Repartir 24 peças entre quatro bandejas dá seis em cada; formar grupos de quatro dá seis grupos.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nFaça uma previsão. Compare. Explique o que descobriu.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0097",
+    "title": "Uma relação para aplicar",
+    "kicker": "Aula 29 · Confira",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Uma operação representa uma ação. Juntar 27 e 18 peças dá 45: primeiro juntamos 20 com 10, depois 7 com 8, e trocamos dez unidades por uma dezena. Retirar 18 de 45 reconstrói 27. Na comparação, 45 menos 27 encontra a diferença de 18. Multiplicar conta grupos iguais: quatro bandejas com seis peças têm 6+6+6+6, ou 4×6=24. A divisão pode repartir ou formar grupos. Repartir 24 peças entre quatro bandejas dá seis em cada; formar grupos de quatro dá seis grupos. A conta é parecida, mas a unidade da resposta muda. Em 23 dividido por quatro, cabem cinco grupos e sobram três: 23=4×5+3. O resto deve ser menor que quatro; se sobrassem quatro, ainda caberia outro grupo. Para conferir, multiplique o quociente pelo divisor e junte o resto. Quando todos precisam viajar, 23 pessoas em carros de quatro lugares exigem seis carros, embora a divisão tenha quociente cinco. Pergunte sempre o que o resto significa. Antes de armar uma conta, desenhe a ação; depois confira por agrupamentos ou operação inversa.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Guarde 31 peças em caixas que comportam no máximo 5. Qual é a menor quantidade de caixas para guardar todas?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "6 caixas guardam 30, mas sobra uma peça. É necessária a caixa 7.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0097-continuacao",
+    "title": "Uma relação para aplicar",
+    "kicker": "Aula 29 · Confira · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/29-operacoes.png",
+        "height": 253.328125
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0098",
+    "title": "Comprimento, massa e capacidade: a unidade importa",
+    "kicker": "Aula 30 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/30-medidas-unidades.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Quinhentos gramas não são quinhentos quilogramas. A unidade faz parte da informação. Um quilograma corresponde a mil gramas; um metro, a cem centímetros; um quilômetro, a mil metros; um litro, a mil mililitros. Três pacotes de 250 g têm 750 g, menos que um quilograma. Antes de somar medidas, coloque-as na mesma unidade: dois metros e trinta centímetros são duzentos e trinta centímetros. Para comparar recipientes, altura sozinha não decide a capacidade: uma jarra baixa e larga pode conter mais que uma alta e estreita.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nFaça uma previsão. Compare. Explique o que descobriu.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0099",
+    "title": "Uma relação para aplicar",
+    "kicker": "Aula 30 · Confira",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Quinhentos gramas não são quinhentos quilogramas. A unidade faz parte da informação. Um quilograma corresponde a mil gramas; um metro, a cem centímetros; um quilômetro, a mil metros; um litro, a mil mililitros. Três pacotes de 250 g têm 750 g, menos que um quilograma. Antes de somar medidas, coloque-as na mesma unidade: dois metros e trinta centímetros são duzentos e trinta centímetros. Para comparar recipientes, altura sozinha não decide a capacidade: uma jarra baixa e larga pode conter mais que uma alta e estreita. Escolha uma unidade estável e compare. Se uma medida de comprimento é multiplicada por dez, a unidade de área correspondente envolve cem quadradinhos, e a de volume, mil cubinhos; não use automaticamente a mesma conversão para todas as grandezas. Também não confunda massa com capacidade: saber quantos litros cabem num recipiente não diz a massa de qualquer material colocado nele. Em problemas, faça uma previsão aproximada antes da conta e escreva a unidade depois de calcular. Um resultado pode ter conta correta e ainda representar a grandeza errada.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma caixa suporta 6 kg. Já contém 5650 g. Quantos gramas ainda pode receber?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "O limite é 6000 g; subtraindo a massa presente, sobram 350 g.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0099-continuacao",
+    "title": "Uma relação para aplicar",
+    "kicker": "Aula 30 · Confira · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/30-medidas-unidades.png",
+        "height": 253.328125
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0100",
+    "title": "Semanas, meses e intervalos de tempo",
+    "kicker": "Aula 31 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/31-calendario.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Uma semana tem sete dias. Se hoje é terça-feira, daqui a sete dias será terça outra vez; daqui a oito, quarta-feira. Faça sete movimentos no calendário, sem contar o dia inicial como primeiro movimento. Os meses não têm todos trinta dias. Janeiro tem 31; fevereiro tem 28, ou 29 no ano bissexto; abril, junho, setembro e novembro têm 30. Os demais têm 31. Nos problemas, confira o ano e as informações fornecidas.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nFaça uma previsão. Compare. Explique o que descobriu.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0101",
+    "title": "Uma relação para aplicar",
+    "kicker": "Aula 31 · Confira",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Uma semana tem sete dias. Se hoje é terça-feira, daqui a sete dias será terça outra vez; daqui a oito, quarta-feira. Faça sete movimentos no calendário, sem contar o dia inicial como primeiro movimento. Os meses não têm todos trinta dias. Janeiro tem 31; fevereiro tem 28, ou 29 no ano bissexto; abril, junho, setembro e novembro têm 30. Os demais têm 31. Nos problemas, confira o ano e as informações fornecidas. Entre 28 de abril e 3 de maio passam cinco dias: dois para terminar abril e três em maio. Contar datas incluindo as duas extremidades responde outra pergunta e produz seis datas. Um dia tem 24 horas e uma hora tem 60 minutos. De 9h45 até 11h10 passam quinze minutos até dez horas, uma hora até onze e mais dez minutos: 85 minutos. Somar minutos pode exigir uma troca de sessenta, diferente da troca de dez na numeração decimal. Use uma linha do tempo e marque as etapas. Para os menores, comece com os dias visíveis e só depois procure um atalho pelo ciclo de sete.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Um evento começa às 9h45 e dura 90 minutos. Em quantos minutos passa das 10h?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Faltam 15 minutos para as dez. Restam 90−15=75 minutos.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0101-continuacao",
+    "title": "Uma relação para aplicar",
+    "kicker": "Aula 31 · Confira · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/31-calendario.png",
+        "height": 253.328125
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0102",
+    "title": "Como saber que não existe uma escolha melhor",
+    "kicker": "Aula 32 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/32-extremos.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Encontrar uma opção boa não prova que ela é a melhor. Para obter o maior número com 0, 4 e 7 sem repetição, coloque 7 na centena e 4 na dezena: 740. Uma escolha menor na primeira posição nunca será compensada pelas demais, pois uma centena vale mais que todas as dezenas e unidades disponíveis. Para minimizar o contorno de um retângulo com doze quadradinhos, liste os pares de lados inteiros: 1 e 12, 2 e 6, 3 e 4. Os perímetros são 26, 16 e 14.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nFaça uma previsão. Compare. Explique o que descobriu.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0103",
+    "title": "Uma relação para aplicar",
+    "kicker": "Aula 32 · Confira",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Encontrar uma opção boa não prova que ela é a melhor. Para obter o maior número com 0, 4 e 7 sem repetição, coloque 7 na centena e 4 na dezena: 740. Uma escolha menor na primeira posição nunca será compensada pelas demais, pois uma centena vale mais que todas as dezenas e unidades disponíveis. Para minimizar o contorno de um retângulo com doze quadradinhos, liste os pares de lados inteiros: 1 e 12, 2 e 6, 3 e 4. Os perímetros são 26, 16 e 14. Como os pares foram todos examinados, 14 é o menor nesse recorte. Isso não prova a mesma conclusão para qualquer figura ou para lados não inteiros: o conjunto de possibilidades precisa estar declarado. Em muitos problemas, estabeleça primeiro um limite: nenhum resultado pode passar daqui. Depois construa um exemplo que atinge esse limite. As duas partes juntas provam o extremo. Se o exemplo não alcança o limite, ainda falta melhorar a construção ou o argumento. Compare sempre escolhas permitidas e diga por que sua lista ou seu limite não esquece um caso.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Com 12 quadradinhos, forme um retângulo com lados inteiros. Qual é o menor perímetro?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Os pares de lados são 1×12, 2×6 e 3×4, com perímetros 26, 16 e 14.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0103-continuacao",
+    "title": "Uma relação para aplicar",
+    "kicker": "Aula 32 · Confira · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/ilustracoes/32-extremos.png",
+        "height": 253.328125
+      }
+    ]
+  }
+]

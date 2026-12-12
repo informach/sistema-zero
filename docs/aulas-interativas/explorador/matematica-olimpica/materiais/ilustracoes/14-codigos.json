@@ -1,0 +1,212 @@
+{
+  "kind": "illustration",
+  "title": "A mesma mudança dos dois lados",
+  "description": "Dois lados de uma igualdade: duas peças X e quatro unidades equivalem a dezoito unidades. Retirar quatro unidades de cada lado conserva a igualdade.",
+  "width": 800,
+  "height": 440,
+  "elements": [
+    {
+      "shape": "line",
+      "points": [[90, 260], [700, 260]],
+      "color": "ink",
+      "dashed": false
+    },
+    {
+      "shape": "polygon",
+      "points": [[350, 350], [420, 260], [490, 350]],
+      "color": "violet",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [130, 110],
+      "width": 65,
+      "height": 65,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [148, 153],
+      "text": "X",
+      "size": 30,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [215, 110],
+      "width": 65,
+      "height": 65,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [233, 153],
+      "text": "X",
+      "size": 30,
+      "color": "ink"
+    },
+    {
+      "shape": "circle",
+      "center": [145, 215],
+      "radius": 12,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [185, 215],
+      "radius": 12,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [225, 215],
+      "radius": 12,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [265, 215],
+      "radius": 12,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [490, 125],
+      "radius": 10,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [522, 125],
+      "radius": 10,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [554, 125],
+      "radius": 10,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [586, 125],
+      "radius": 10,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [618, 125],
+      "radius": 10,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [650, 125],
+      "radius": 10,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [490, 157],
+      "radius": 10,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [522, 157],
+      "radius": 10,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [554, 157],
+      "radius": 10,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [586, 157],
+      "radius": 10,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [618, 157],
+      "radius": 10,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [650, 157],
+      "radius": 10,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [490, 189],
+      "radius": 10,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [522, 189],
+      "radius": 10,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [554, 189],
+      "radius": 10,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [586, 189],
+      "radius": 10,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [618, 189],
+      "radius": 10,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [650, 189],
+      "radius": 10,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "text",
+      "origin": [85, 405],
+      "text": "Retire a mesma quantidade dos dois lados.",
+      "size": 23,
+      "color": "ink"
+    }
+  ]
+}

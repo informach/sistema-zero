@@ -237,3 +237,40 @@ test('figures can be created and edited without JSON; invalid coordinates block 
     await editor.close()
   }
 })
+
+test('editing an imported illustration preserves its geometry and representation tools', async () => {
+  const base = template('explicar-caminho')
+  const figure = {
+    kind: 'illustration' as const,
+    title: 'Uma fila',
+    description: 'Duas peças alinhadas numa única fila.',
+    width: 800,
+    height: 440,
+    elements: [
+      {
+        shape: 'circle' as const,
+        center: [150, 220] as const,
+        radius: 25,
+        color: 'teal' as const,
+        outline: false,
+      },
+      {
+        shape: 'circle' as const,
+        center: [250, 220] as const,
+        radius: 25,
+        color: 'teal' as const,
+        outline: false,
+      },
+    ],
+  }
+  const editor = await mount({ ...base, figure, representationTools: 'math-board' })
+  try {
+    await editor.change('interaction-figure-kind', 'illustration')
+    await editor.change('interaction-figure-title', 'Compare a fila')
+    expect(editor.value().figure).toEqual({ ...figure, title: 'Compare a fila' })
+    expect(editor.value().representationTools).toBe('math-board')
+    expect(ActivityInteractionDefinitionSchema.safeParse(editor.value()).success).toBe(true)
+  } finally {
+    await editor.close()
+  }
+})

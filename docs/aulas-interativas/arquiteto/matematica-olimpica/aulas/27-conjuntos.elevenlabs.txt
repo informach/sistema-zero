@@ -1,0 +1,5 @@
+[engaging, energetic, conversational voice] Uma coleção pode pertencer a dois grupos. Para contar quem está em A ou B, some os totais e retire quem foi contado duas vezes: interseção. Se há 12 leitores de aventura, 9 de mistério e 4 dos dois, a união tem 12 mais 9 menos 4 é igual a 17. Só aventura tem 12 menos 4 é igual a 8. Se a turma tem 20, três não estão em nenhum grupo. O desenho de regiões precisa distinguir só A, ambos, só B e nenhum. Não subtraia a interseção de novo quando a pergunta já fornece grupos exclusivos.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Escolha uma representação e diga o que ela ajuda a enxergar. Identifique as condições e a pergunta antes de decidir. 13 pessoas usam A, 11 usam B e 3 usam ambos. Quantas usam pelo menos um? Pause para preparar sua ideia. Depois continue para conferir. Some e retire a interseção: 13 mais 11 menos 3 é igual a 21. Compare sua escolha com o método mostrado, usando as mesmas condições. Quando terminar, clique em Concluir aula.

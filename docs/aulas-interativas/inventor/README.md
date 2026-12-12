@@ -1,5 +1,9 @@
 # Inventor(a)
 
+[Educação financeira](educacao-financeira/README.md): curso em vídeo para 11 a 12 anos, exemplos resolvidos, três bibliotecas de prática e simulado.
+
+O preparatório de **matemática olímpica** reúne cursos, bibliotecas interativas e materiais de apoio por perfil. [Abrir a preparação Canguru, OBMEP e Mirim](matematica-olimpica/README.md).
+
 Gênero do posto: corrida infinita. Organização conforme a [Jornada do Criador](../../jornada-do-criador.md).
 
 | Papel | Curso | Estado da autoria local |

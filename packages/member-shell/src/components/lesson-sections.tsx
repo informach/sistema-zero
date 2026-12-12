@@ -357,7 +357,7 @@ function useLessonContentWidth() {
   return { container, width, handleWidth }
 }
 
-export function LessonSections(props: {
+export interface LessonSectionsProps {
   lesson: LessonDetailView
   renderBlocks: (blocks: LessonBlockView[]) => ReactNode
   kids?: boolean
@@ -372,6 +372,8 @@ export function LessonSections(props: {
   immersive?: boolean
   completionAction?: ReactNode
   completionMessage?: ReactNode
+  /** Apresentação da resposta usa a mesma ação real de avanço/conclusão, com suas travas. */
+  renderFeedback?: (forwardAction: ReactNode) => ReactNode
   /**
    * Sala AO VIVO (14/10/2026): a transmissão (ou a gravação), FIXA no alto da coluna da esquerda e,
    * empilhado, fixa no alto da parte. Com uma atividade ampliada ela vira o flutuante (o mesmo do
@@ -385,7 +387,9 @@ export function LessonSections(props: {
    * Ausente ou `null`: a navegação de sempre.
    */
   sectionControl?: LiveSectionControl | null
-}) {
+}
+
+export function LessonSections(props: LessonSectionsProps) {
   const player = useLessonPlayer()
   return <LessonSectionsContent key={`${player?.viewerId}:${props.lesson.id}`} {...props} />
 }
@@ -399,29 +403,11 @@ function LessonSectionsContent({
   immersive = false,
   completionAction,
   completionMessage,
+  renderFeedback,
   stage,
   stageLayout = 'video',
   sectionControl = null,
-}: {
-  lesson: LessonDetailView
-  renderBlocks: (blocks: LessonBlockView[]) => ReactNode
-  kids?: boolean
-  /**
-   * O título da AULA. Presente, o cabeçalho da parte vira o `<h1>` da página e
-   * identifica "aula · seção" para o leitor de tela. No player imersivo ele
-   * fica visualmente oculto; no ensaio mantém o título e o índice visíveis.
-   * Ausente (ensaio e pré-visualização do admin, onde o título já está em volta),
-   * o cabeçalho segue sendo o `<h2>` só com o nome da parte.
-   */
-  lessonTitle?: string
-  onSectionChange?: (posicao: { index: number; total: number; sectionId: string }) => void
-  immersive?: boolean
-  completionAction?: ReactNode
-  completionMessage?: ReactNode
-  stage?: ReactNode
-  stageLayout?: 'video' | 'compact'
-  sectionControl?: LiveSectionControl | null
-}) {
+}: LessonSectionsProps) {
   const player = useLessonPlayer()
   const copy = useLessonCopy()
   const rehearsal = useLessonPreview()
@@ -1339,6 +1325,8 @@ function LessonSectionsContent({
       {LIVE_SECTION_COPY.esperaAProfessora}
     </span>
   ) : null
+  const forwardAction =
+    index === sections.length - 1 && completionAction ? completionAction : nextButton
   return (
     <LessonPlayerProvider
       value={
@@ -1794,9 +1782,7 @@ function LessonSectionsContent({
                     <div className="ml-auto flex items-center gap-2">
                       {avisoDeEspera}
                       {helpButton}
-                      {index === sections.length - 1 && completionAction
-                        ? completionAction
-                        : nextButton}
+                      {forwardAction}
                     </div>
                   </div>
                 ) : (
@@ -1815,6 +1801,7 @@ function LessonSectionsContent({
           </LessonSectionProvider>
         </LessonVideoToggleContext.Provider>
       </LessonVideoBusContext.Provider>
+      {renderFeedback?.(forwardAction)}
     </LessonPlayerProvider>
   )
 }

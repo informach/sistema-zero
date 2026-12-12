@@ -75,6 +75,7 @@ export type CreationTool =
   | 'lesson-studio'
   | 'lesson-pinta'
   | 'lesson-molda'
+  | 'lesson-pensa'
 
 /** O `fetch` injetável (testes): só a assinatura de chamada, sem o `preconnect` do Bun. */
 export type FetchLike = (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>

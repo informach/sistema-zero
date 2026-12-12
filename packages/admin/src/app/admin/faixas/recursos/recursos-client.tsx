@@ -147,7 +147,8 @@ export function RecursosClient({ currentRole }: { currentRole: string }) {
           <CreatorBandMatrix policy={draft} />
           <ToolPolicyHistory key={JSON.stringify([...revisions])} />
           <Panel title="O que cada faixa libera" titleId="recursos-titulo">
-            <div className="overflow-x-auto">
+            {/* Os rótulos sr-only absolutos ficam contidos nesta área rolável. */}
+            <div className="relative overflow-x-auto">
               <table className="w-full min-w-[860px] text-[15px]">
                 <thead>
                   <tr className="border-b border-border text-[13px] font-bold">

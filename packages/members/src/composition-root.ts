@@ -100,6 +100,7 @@ import { LearnerSectionProgressionService } from './application/learning/learner
 import { LearningService } from './application/learning/learning.service'
 import { LearningImportService } from './application/learning/learning-import.service'
 import { LearningOwnIdentityService } from './application/learning/learning-own-identity.service'
+import { LessonInvestigationsService } from './application/learning/lesson-learner-investigations.service'
 import { LessonLearnerNotesService } from './application/learning/lesson-learner-notes.service'
 import { LessonSectionGate } from './application/learning/lesson-section-gate'
 import { PintaLessonModelAuthoringService } from './application/learning/pinta-lesson-model-authoring.service'
@@ -167,6 +168,8 @@ import { AuthorizeLiveRuntimeService } from './application/studio/authorize-live
 import { AuthorizePublicRuntimeService } from './application/studio/authorize-public-runtime.service'
 import { AuthorizePythonAnalysisService } from './application/studio/authorize-python-analysis.service'
 import { FreeStudioAccessService } from './application/studio/free-studio-access.service'
+import { PythonObjectiveNamespaceService } from './application/studio/python-objective-namespace.service'
+import { PythonObjectiveSourceAnalysisService } from './application/studio/python-objective-source-analysis.service'
 import { PythonProjectCheckerService } from './application/studio/python-project-checker.service'
 import { StudioStudentTestsService } from './application/studio/studio-student-tests.service'
 import { StudioPythonBuilderPolicy } from './application/studio-pro/python-builder-policy'
@@ -291,7 +294,9 @@ import { DrizzleLessonCurriculumRefsRepository } from './infrastructure/persiste
 import { DrizzleLessonDraftRepository } from './infrastructure/persistence/drizzle/lesson-draft.repository'
 import { DrizzleLessonEvidenceRepository } from './infrastructure/persistence/drizzle/lesson-evidence.repository'
 import { DrizzleLessonLearnerDrawingRepository } from './infrastructure/persistence/drizzle/lesson-learner-drawing.repository'
+import { DrizzleLessonInvestigationRepository } from './infrastructure/persistence/drizzle/lesson-learner-investigation.repository'
 import { DrizzleLessonLearnerNoteRepository } from './infrastructure/persistence/drizzle/lesson-learner-note.repository'
+import { DrizzleLessonObjectiveReferenceReader } from './infrastructure/persistence/drizzle/lesson-objective-reference.reader'
 import { DrizzleLessonSetRepository } from './infrastructure/persistence/drizzle/lesson-set.repository'
 import { DrizzleLiveRepository } from './infrastructure/persistence/drizzle/live.repository'
 import { DrizzleLiveBenefitsRepository } from './infrastructure/persistence/drizzle/live-benefits.repository'
@@ -1166,16 +1171,19 @@ export async function createApplication(env: Env): Promise<Application> {
   const lessonLearnerNotes = new DrizzleLessonLearnerNoteRepository(db)
   // E o desenho como resposta (Explorador): o arquivo no bucket, a chave na linha.
   const lessonLearnerDrawings = new DrizzleLessonLearnerDrawingRepository(db)
+  // E o diário de testes do Inventor: um registro por teste, pelo id da tela.
+  const lessonInvestigations = new DrizzleLessonInvestigationRepository(db)
   const guardianLessonNotes = new GetGuardianLessonNotesService({
     authority: guardianAuthority,
     notes: lessonLearnerNotes,
     drawings: lessonLearnerDrawings,
+    investigations: lessonInvestigations,
     clock,
   })
   // Mural do Explorador (11/12/2026): a criança pede para mostrar um jogo; o responsável decide.
   const pedidosMural = new DrizzlePedidoMuralRepository(db)
   // O Meu acervo do Construtor (11/12/2026): as imagens que a criança baixou do Pinta.
-  const creationExports = new DrizzleCreationExportRepository(db)
+  const creationExports = new DrizzleCreationExportRepository(db, clock)
   // Trilhas por faixa (T6b e U2): as trilhas de quem está na sessão e as do filho no resumo dos pais.
   const learnerTracks = new LearnerTracksService({
     actors: createCurrentLearningActorHttpGateway({
@@ -1237,11 +1245,31 @@ export async function createApplication(env: Env): Promise<Application> {
   const creationsRepo = new DrizzleCreationsRepository(db)
   const awardGamification = new AwardGamificationService(gamificationRepo, clock, logger)
   const studioBindings = new DrizzleStudioLessonBindingRepository(db)
+  const pythonCleanupFailed = () => logger.warn('studio.python_activity.cleanup_failed')
+  const pythonNamespace =
+    env.STUDIO_PYTHON_RUNTIME_URL &&
+    env.STUDIO_PYTHON_RUNTIME_TOKEN &&
+    studioRuntimePolicy &&
+    studioAuthoringPolicy
+      ? new PythonObjectiveNamespaceService({
+          sourceAnalysis: new PythonObjectiveSourceAnalysisService({
+            runtimeUrl: env.STUDIO_PYTHON_RUNTIME_URL,
+            runtimeToken: env.STUDIO_PYTHON_RUNTIME_TOKEN,
+            policy: studioRuntimePolicy,
+            authoring: studioAuthoringPolicy,
+            cleanupFailed: pythonCleanupFailed,
+          }),
+          runtimeUrl: env.STUDIO_PYTHON_RUNTIME_URL,
+          runtimeToken: env.STUDIO_PYTHON_RUNTIME_TOKEN,
+          cleanupFailed: pythonCleanupFailed,
+        })
+      : undefined
   const pythonProjectChecker = new PythonProjectCheckerService({
     runtimeUrl: env.STUDIO_PYTHON_RUNTIME_URL,
     runtimeToken: env.STUDIO_PYTHON_RUNTIME_TOKEN,
     policy: studioRuntimePolicy,
-    cleanupFailed: () => logger.warn('studio.python_activity.cleanup_failed'),
+    namespace: pythonNamespace,
+    cleanupFailed: pythonCleanupFailed,
   })
   const sectionProgression = new SectionProgressionService(
     learningRepository,
@@ -1256,6 +1284,7 @@ export async function createApplication(env: Env): Promise<Application> {
     projectExecutor,
     async (courseId) => (await courses.findCourseById(courseId))?.audience ?? 'kids',
     { checker: pythonProjectChecker, bindings: studioBindings, live: liveWorkspace },
+    new DrizzleLessonObjectiveReferenceReader(db),
   )
   // Etapa 2 da A1+A2: o portão e o assentamento das partes são nativos (sujeito atestado pelo
   // Auth); o SectionProgressionService antigo só calcula para os S2S ainda não trocados.
@@ -1545,7 +1574,16 @@ export async function createApplication(env: Env): Promise<Application> {
     targets: new DrizzleEditorialTargetStatus(db),
   })
   // Autoria de conteúdo (painel)
-  const courseAdmin = new CourseAdminService(content, courses, editorial)
+  const stagingPublicationEnvironment = {
+    id: process.env.RAILWAY_ENVIRONMENT_ID,
+    name: process.env.RAILWAY_ENVIRONMENT_NAME,
+  }
+  const courseAdmin = new CourseAdminService(
+    content,
+    courses,
+    editorial,
+    stagingPublicationEnvironment,
+  )
   const moduleAdmin = new ModuleAdminService(content, courses)
   const lessonAdmin = new LessonAdminService(content, courses, learning, editorial)
 
@@ -1868,6 +1906,7 @@ export async function createApplication(env: Env): Promise<Application> {
     db,
     env,
     clock,
+    publicationEnvironment: stagingPublicationEnvironment,
     access: accessRights.learner,
   })
   // P1-14: ajuda, recados e roteamento (módulo próprio; ver support-routing.composition.ts).
@@ -2047,7 +2086,9 @@ export async function createApplication(env: Env): Promise<Application> {
       internalToken: env.INTERNAL_API_TOKEN,
     },
     creationExports: {
-      service: new CreationExportsService({ exportacoes: creationExports, clock }),
+      service: new CreationExportsService({ exportacoes: creationExports }),
+      learner,
+      clock,
       internalToken: env.INTERNAL_API_TOKEN,
     },
     ...commerceFulfillmentHttpDeps({ db, clock, env, live: liveService }),
@@ -2208,6 +2249,12 @@ export async function createApplication(env: Env): Promise<Application> {
         drawings: lessonLearnerDrawings,
         clock,
       }),
+      investigations: new LessonInvestigationsService({
+        lessons: learningExecution,
+        content: learningRepository,
+        investigations: lessonInvestigations,
+        clock,
+      }),
     },
     env,
     logger,
@@ -2232,6 +2279,8 @@ export async function createApplication(env: Env): Promise<Application> {
         bands: learnerBands.service,
         tools: toolAccess,
         ranking: currentRanking,
+        // Marco B (B5): o baú de cada unidade confere a trilha como a criança vê.
+        tracks: learnerTracks,
       }),
       execution: learningExecution,
       courseExecution,

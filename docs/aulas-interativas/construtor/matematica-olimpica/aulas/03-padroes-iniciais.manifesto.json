@@ -1,0 +1,136 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-construtor",
+  "lessonSlug": "matematica-olimpica-construtor-03-padroes-iniciais",
+  "title": "Padrões em números, tabelas e desenhos",
+  "blocks": [
+    {
+      "key": "video-3-ideia",
+      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 03-padroes-iniciais.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-3-ideia-1",
+      "plannedVideo": "Título: O que vem depois?\n\nFala integral e direção visual no roteiro 03-padroes-iniciais.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-3-ideia-2",
+      "plannedVideo": "Título: Qual é a regra?\n\nFala integral e direção visual no roteiro 03-padroes-iniciais.roteiro.md, Parte 3."
+    },
+    {
+      "key": "video-3-ideia-3",
+      "plannedVideo": "Título: Padrões que dão voltas\n\nFala integral e direção visual no roteiro 03-padroes-iniciais.roteiro.md, Parte 4."
+    },
+    {
+      "key": "video-3-ideia-4",
+      "plannedVideo": "Título: Padrões em tabelas e figuras\n\nFala integral e direção visual no roteiro 03-padroes-iniciais.roteiro.md, Parte 5."
+    },
+    {
+      "key": "video-3-ideia-5",
+      "plannedVideo": "Título: Padrões para resolver problemas\n\nFala integral e direção visual no roteiro 03-padroes-iniciais.roteiro.md, Parte 6."
+    },
+    {
+      "key": "video-3-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 03-padroes-iniciais.roteiro.md, Parte 7."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A ideia que organiza a solução",
+      "objective": "Explicar e aplicar padrões em números, tabelas e desenhos, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-3-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "O que vem depois?",
+      "objective": "Explicar e aplicar padrões em números, tabelas e desenhos, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-3-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3-ideia-1"]
+      }
+    },
+    {
+      "key": "ideia-2",
+      "title": "Qual é a regra?",
+      "objective": "Explicar e aplicar padrões em números, tabelas e desenhos, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-3-ideia-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3-ideia-2"]
+      }
+    },
+    {
+      "key": "ideia-3",
+      "title": "Padrões que dão voltas",
+      "objective": "Explicar e aplicar padrões em números, tabelas e desenhos, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-3-ideia-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3-ideia-3"]
+      }
+    },
+    {
+      "key": "ideia-4",
+      "title": "Padrões em tabelas e figuras",
+      "objective": "Explicar e aplicar padrões em números, tabelas e desenhos, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-3-ideia-4"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3-ideia-4"]
+      }
+    },
+    {
+      "key": "ideia-5",
+      "title": "Padrões para resolver problemas",
+      "objective": "Explicar e aplicar padrões em números, tabelas e desenhos, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-3-ideia-5"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3-ideia-5"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Uma escolha sua",
+      "objective": "Explicar e aplicar padrões em números, tabelas e desenhos, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-3-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3-conferir"]
+      }
+    }
+  ]
+}

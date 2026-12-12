@@ -34,6 +34,7 @@ import type {
   ClassStudentRef,
   FamilySchoolRecord,
   FamilyThreadRecord,
+  LearnerHomeActivityRecord,
   MessagePage,
   MessageReader,
   NewActivityMessage,
@@ -1099,6 +1100,70 @@ class InMemoryActivitiesSystem implements SchoolActivitiesSystemRepository {
           activities,
         }
       })
+  }
+
+  /** Marco B (B3): as atividades abertas da criança em casa (a régua do repositório real). */
+  async learnerHomeActivities(
+    profileId: string,
+    limit: number,
+  ): Promise<LearnerHomeActivityRecord[]> {
+    const s = this.world.state
+    const seen = new Set<string>()
+    return s.enrollments
+      .filter((e) => e.profileId === profileId && e.status === 'ativa')
+      .flatMap((enrollment) => {
+        const klass = s.classes.find(
+          (c) => c.id === enrollment.classId && c.institutionId === enrollment.institutionId,
+        )
+        const school = s.institutions.get(enrollment.institutionId)
+        return s.students
+          .filter(
+            (row) =>
+              row.classEnrollmentId === enrollment.enrollmentId &&
+              row.institutionId === enrollment.institutionId,
+          )
+          .flatMap((row) => {
+            const activity = s.activities.find(
+              (a) => a.id === row.activityId && a.institutionId === row.institutionId,
+            )
+            if (!activity) return []
+            if (activity.status !== 'ativa' || seen.has(activity.id)) return []
+            seen.add(activity.id)
+            const threads = s.threads.filter(
+              (t) =>
+                t.assignmentId === activity.id && t.classEnrollmentId === enrollment.enrollmentId,
+            )
+            const unread = s.messages.filter(
+              (m) =>
+                threads.some((t) => t.id === m.threadId) &&
+                m.authorKind === 'professor' &&
+                m.readByStudentAt === null,
+            ).length
+            return [
+              {
+                activityId: activity.id,
+                institutionName: school?.name ?? '',
+                className: klass?.name ?? '',
+                content: { ...activity.content },
+                dueAt: activity.dueAt,
+                mayContinueAtHome: activity.mayContinueAtHome,
+                teacherName: activity.createdByName,
+                unreadMessages: unread,
+                receivedAt: row.createdAt,
+              },
+            ]
+          })
+      })
+      .sort((a, b) =>
+        a.dueAt === b.dueAt
+          ? b.receivedAt.localeCompare(a.receivedAt)
+          : a.dueAt === null
+            ? 1
+            : b.dueAt === null
+              ? -1
+              : a.dueAt.localeCompare(b.dueAt),
+      )
+      .slice(0, limit)
   }
 }
 

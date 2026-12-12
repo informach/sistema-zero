@@ -1,0 +1,25 @@
+[engaging, energetic, conversational voice] O teorema de Pitágoras relaciona os quadrados dos lados de um triângulo retângulo. Os catetos formam o ângulo reto; a hipotenusa fica em frente e é o maior lado. A soma dos quadrados dos catetos é o quadrado da hipotenusa. A figura dos quadrados construídos sobre os lados explica por que a relação envolve áreas, não soma simples de comprimentos. Para achar um cateto, subtraia os quadrados e depois extraia a raiz. No plano, diferenças de coordenadas podem formar os catetos de uma distância. Em blocos, aplique o teorema primeiro na base e depois na diagonal espacial. Verifique a presença de ângulo reto ou demonstre-a; aplicar a fórmula a qualquer triângulo é inválido. Conserve unidades compatíveis e só arredonde no final.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Comece dizendo o que esta situação pede. Escolha desenho, tabela ou conta para acompanhá-la. Identifique os dados, a condição e a pergunta antes de decidir. Um triângulo retângulo tem catetos 15 e 20 cm. Qual é a hipotenusa? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. (15) ao quadrado mais (20) ao quadrado é igual a 625; raiz é igual a 25. Se alguma operação ou palavra for nova, retome-a com o exemplo antes de avançar.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Identifique os dados, a condição e a pergunta antes de decidir. Um triângulo retângulo tem catetos 18 e 24 cm. Qual é a hipotenusa? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. (18) ao quadrado mais (24) ao quadrado é igual a 900; raiz é igual a 30. Compare o raciocínio com o modelo. Apoio de leitura continua disponível.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Resolva este caso em etapas e mantenha um registro que permita retomar depois. Identifique os dados, a condição e a pergunta antes de decidir. Um retângulo tem um lado 10 e diagonal 26. Qual é o outro lado? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Outro lado ao quadrado é igual a (26) ao quadrado menos (10) ao quadrado é igual a 576; lado é igual a 24. Confira a unidade e as condições; você pode explicar por fala ou esquema antes da escrita.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Observe uma mudança na pergunta e decida quais partes do método permanecem úteis. Identifique os dados, a condição e a pergunta antes de decidir. Um retângulo tem um lado 15 e diagonal 39. Qual é o outro lado? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Outro lado ao quadrado é igual a (39) ao quadrado menos (15) ao quadrado é igual a 1296; lado é igual a 36. Diga por que a resposta atende à situação, além de conferir a conta.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Prepare uma justificativa para este novo caso, com o apoio necessário. Identifique os dados, a condição e a pergunta antes de decidir. Um colega afirma que qualquer triângulo de lados 6, 8 e 10 é retângulo. Justifique a conclusão sem depender do desenho. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 6 ao quadrado mais 8 ao quadrado é igual a 36 mais 64 é igual a 100 é igual a 10 ao quadrado. Pela recíproca de Pitágoras, o triângulo é retângulo, com hipotenusa 10. Combine uma retomada em outro contexto e observe se consegue escolher o método. A experiência anterior não dispensa essa verificação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Somar os comprimentos em vez de seus quadrados ou escolher como hipotenusa um lado que encosta no ângulo reto. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.

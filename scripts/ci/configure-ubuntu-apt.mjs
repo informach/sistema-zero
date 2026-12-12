@@ -23,6 +23,22 @@ export function useOfficialUbuntuArchive(content) {
 
 export function configureUbuntuApt(directory = '/etc/apt') {
   const sources = join(directory, 'sources.list.d')
+  // These jobs install distro browser/media dependencies only. Runner images also carry
+  // unrelated vendor feeds (Microsoft returned 403 in run 48759377023), which must not
+  // become dependencies of every apt update. Keep the runner's Ubuntu source and keyring
+  // intact; select it through APT configuration instead of weakening authentication.
+  const ubuntuSources = join(sources, 'ubuntu.sources')
+  if (
+    !existsSync(ubuntuSources) ||
+    !/^Signed-By:[\t ]*\/usr\/share\/keyrings\/ubuntu-archive-keyring\.gpg[\t ]*\r?$/m.test(
+      readFileSync(ubuntuSources, 'utf8'),
+    )
+  )
+    throw new Error('Signed Ubuntu deb822 sources are required')
+  const sourceParts = join(directory, 'sistema-zero-sources.list.d')
+  mkdirSync(sourceParts, { recursive: true })
+  if (readdirSync(sourceParts).length)
+    throw new Error('The Ubuntu CI source-parts directory must be empty')
   const files = [join(directory, 'apt-mirrors.txt'), join(directory, 'sources.list')]
   if (existsSync(sources))
     files.push(
@@ -49,7 +65,9 @@ export function configureUbuntuApt(directory = '/etc/apt') {
   mkdirSync(configuration, { recursive: true })
   writeFileSync(
     join(configuration, '99sistema-zero-update-errors'),
-    'APT::Update::Error-Mode \"any\";\n',
+    'APT::Update::Error-Mode "any";\n' +
+      'Dir::Etc::sourcelist "sources.list.d/ubuntu.sources";\n' +
+      'Dir::Etc::sourceparts "sistema-zero-sources.list.d";\n',
     'utf8',
   )
   return { inspected, changed }

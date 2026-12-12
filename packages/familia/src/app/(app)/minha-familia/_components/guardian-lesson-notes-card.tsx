@@ -15,6 +15,10 @@ const TIPO: Record<LessonLearnerNoteKind, string> = {
   reflexao: 'O que mudou',
   previsao: 'O que esperava',
   aprendi: 'O que aprendeu',
+  // O "Conte o que você aprendeu" do Inventor, em três partes.
+  aprendi_sei: 'O que sabe',
+  aprendi_suponho: 'O que supõe',
+  aprendi_verificar: 'O que vai verificar',
 }
 
 type Note = ParentLessonNotes['notes'][number]

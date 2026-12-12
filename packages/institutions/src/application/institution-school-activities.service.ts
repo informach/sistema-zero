@@ -28,6 +28,7 @@ import {
   SCHOOL_ATTENTION_MAX_ACTIVITIES,
   SCHOOL_FAMILY_ACTIVITIES_MAX,
   SCHOOL_HELP_CALL_TEXT,
+  SCHOOL_LEARNER_HOME_ACTIVITIES_MAX,
   SCHOOL_MESSAGE_MAX,
   SCHOOL_MESSAGES_PAGE_MAX,
   SCHOOL_MESSAGES_PAGE_SIZE,
@@ -48,6 +49,7 @@ import {
   type SchoolContentRef,
   type SchoolFamilyChildView,
   type SchoolFamilyThreadView,
+  type SchoolLearnerHomeActivityView,
   type SchoolMessageView,
   type SchoolStaffRole,
   type SchoolStudentActivityView,
@@ -1931,6 +1933,44 @@ export class InstitutionSchoolActivitiesService {
         })),
       })),
     }
+  }
+
+  /**
+   * Marco B (B3): o "Para fazer" de CASA da própria criança: as atividades abertas da escola que ela
+   * recebeu (todas as matrículas ativas, também as só de sala), com o prazo, quem passou e os recados
+   * da professora ainda não lidos. A sessão é a do perfil (a conta vem do token assinado); o Auth
+   * confere de novo que o perfil é da conta. Ler aqui não marca recado nenhum como lido.
+   */
+  async learnerHomeActivities(
+    accountId: string,
+    profileId: string,
+  ): Promise<SchoolLearnerHomeActivityView[]> {
+    await this.assertFamilyChild(accountId, profileId, {
+      permission: 'read_progress',
+      guardianSessionId: null,
+    })
+    const records = await this.deps.system.learnerHomeActivities(
+      profileId,
+      SCHOOL_LEARNER_HOME_ACTIVITIES_MAX,
+    )
+    return records.map((record) => ({
+      activityId: record.activityId,
+      institutionName: record.institutionName,
+      className: record.className,
+      kind: record.content.kind,
+      contentId: record.content.id,
+      contentRevisionId: record.content.revisionId,
+      title: record.content.title,
+      parentId: record.content.parentId,
+      parentTitle: record.content.parentTitle,
+      number: record.content.number,
+      dueAt: record.dueAt,
+      dueOn: record.dueAt ? assignmentDueDay(record.dueAt) : null,
+      mayContinueAtHome: record.mayContinueAtHome,
+      teacherName: record.teacherName,
+      unreadMessages: record.unreadMessages,
+      receivedAt: record.receivedAt,
+    }))
   }
 
   /**

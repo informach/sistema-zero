@@ -1,0 +1,62 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-construtor",
+  "lessonSlug": "educacao-financeira-construtor-aula-2",
+  "title": "Escolhas e organização",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O que importa nesta escolha?\n\nComparar necessidades, desejos, contexto e influência da publicidade sem moralizar o consumo.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a02-p01"
+    },
+    {
+      "key": "ponte-1",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+      }
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Entradas, saídas e saldo\n\nOrganizar receitas e despesas do mesmo período e calcular ou representar o saldo.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a02-p02"
+    },
+    {
+      "key": "ponte-2",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "O que importa nesta escolha?",
+      "objective": "Comparar necessidades, desejos, contexto e influência da publicidade sem moralizar o consumo.",
+      "intent": "explanation",
+      "blockKeys": ["video-1", "ponte-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Entradas, saídas e saldo",
+      "objective": "Organizar receitas e despesas do mesmo período e calcular ou representar o saldo.",
+      "intent": "explanation",
+      "blockKeys": ["video-2", "ponte-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    }
+  ]
+}

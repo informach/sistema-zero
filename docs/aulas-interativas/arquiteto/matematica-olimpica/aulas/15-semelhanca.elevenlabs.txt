@@ -1,0 +1,25 @@
+[engaging, energetic, conversational voice] Figuras semelhantes têm ângulos correspondentes iguais e lados correspondentes proporcionais. Identifique a correspondência antes de montar razões. Nos triângulos, dois ângulos iguais bastam para a semelhança; não é necessário medir todos os lados. Um fator linear k multiplica perímetros por k, áreas por k ao quadrado e volumes de sólidos semelhantes por k ao cubo. Dois triângulos com a mesma altura podem ter áreas comparadas pela razão das bases, mesmo sem serem semelhantes. Em construções com paralelas, procure triângulos formados por ângulos correspondentes. Um desenho fora de escala pede argumentos, não medidas feitas na tela. Para conferir uma resposta, reconstrua a razão dos lados e verifique se a razão das áreas usa o quadrado correto.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Declare as condições e confira os fundamentos usados neste exemplo. Identifique os dados, a condição e a pergunta antes de decidir. Uma figura tem um lado de 5 cm e é ampliada por fator 3. Quanto mede o lado correspondente? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Medidas correspondentes são multiplicadas pelo fator três. Separe leitura da notação, cálculo e relação matemática ao revisar. Compare outro caso: Dois retângulos têm lados 4 cm por 6 cm e 6 cm por 9 cm. Eles são semelhantes? Pause para tentar. Ao continuar, confira: Semelhança exige razão constante entre lados correspondentes: 6 dividido por 4 é igual a 1,5 e 9 dividido por 6 é igual a 1,5.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Escolha uma representação e diga o que ela ajuda a enxergar. Identifique os dados, a condição e a pergunta antes de decidir. Uma figura tem um lado de 6 cm e é ampliada por fator 3. Quanto mede o lado correspondente? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Medidas correspondentes são multiplicadas pelo fator três. Compare sua escolha com o método mostrado, usando as mesmas condições. Compare outro caso: Os triângulos ABC e DEF são semelhantes, com AB correspondendo a DE e BC a EF. Se AB é igual a 4, DE é igual a 10 e BC é igual a 6, quanto mede EF? Pause para tentar. Ao continuar, confira: A razão é 10 dividido por 4 é igual a 2,5; EF é igual a 6 vezes 2,5 é igual a 15.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Antes de conferir, procure uma segunda maneira de começar. Identifique os dados, a condição e a pergunta antes de decidir. Dois triângulos semelhantes têm razão linear 2. O menor tem área 6. Qual é a área do maior? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. A razão das áreas é 2 ao quadrado é igual a 4; área é igual a 24. Explique qual método organiza melhor os dados deste caso e por quê. Compare outro caso: Em um triângulo ABC, uma reta paralela a BC corta AB em D e AC em E. Se AD é igual a 4, DB é igual a 6 e AE é igual a 6, quanto mede EC? Pause para tentar. Ao continuar, confira: AD dividido por DB é igual a AE dividido por EC: 4 dividido por 6 é igual a 6 dividido por EC, então EC é igual a 9.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Considere uma alteração e pergunte se o método continua válido. Identifique os dados, a condição e a pergunta antes de decidir. Dois triângulos semelhantes têm razão linear 2. O menor tem área 9. Qual é a área do maior? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. A razão das áreas é 2 ao quadrado é igual a 4; área é igual a 36. Procure uma condição necessária ou um contraexemplo permitido, sem depender da aparência.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Construa uma justificativa verificável antes de consultar a referência. Identifique os dados, a condição e a pergunta antes de decidir. Em um triângulo, um segmento une os pontos médios de dois lados. Explique por que o triângulo menor tem um quarto da área do maior. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. O segmento é paralelo ao terceiro lado; os triângulos são semelhantes com razão linear 1 dividido por 2. A razão de áreas é (1 dividido por 2) ao quadrado é igual a 1 dividido por 4. Revise a conclusão, as hipóteses e os casos excluídos. Métodos diferentes podem produzir argumentos corretos. Compare outro caso: Para garantir que dois triângulos são semelhantes, basta que: Pause para tentar. Ao continuar, confira: Dois ângulos iguais determinam o terceiro: os triângulos têm a mesma forma.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Comparar lados que não correspondem ou usar o fator linear para áreas e volumes. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.

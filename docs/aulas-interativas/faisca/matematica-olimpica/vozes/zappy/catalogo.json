@@ -1,0 +1,3065 @@
+[
+  {
+    "id": "13e002de1fd1037ce4",
+    "personagem": "Zappy",
+    "texto": "Ouça a pergunta. Mostre sua ideia. Depois confira.",
+    "roteiro": "[engaging, conversational voice] Ouça a pergunta. Mostre sua ideia. Depois confira.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-contar.advanced.1",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.advanced.2",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.advanced.3",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.advanced.4",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.advanced.1",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.advanced.2",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.advanced.3",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.advanced.4",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-padrao.advanced.1",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-forma.advanced.1",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-caminho.advanced.1",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-medida.advanced.1",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-pistas.advanced.1",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-chance.advanced.1",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-tempo.advanced.1",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-montagem.advanced.1",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.oficina-pecas.advanced",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.basic.1",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.basic.2",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.basic.3",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.basic.4",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.basic.1",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.basic.2",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.basic.3",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.basic.4",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-padrao.basic.1",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-forma.basic.1",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-caminho.basic.1",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-caminho.basic.2",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-caminho.basic.3",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-caminho.basic.4",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-medida.basic.1",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-medida.basic.2",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-medida.basic.3",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-medida.basic.4",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-pistas.basic.1",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-chance.basic.1",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-tempo.basic.1",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-montagem.basic.1",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.oficina-pecas.basic",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.intermediate.1",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.intermediate.2",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.intermediate.3",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.intermediate.4",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.intermediate.1",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.intermediate.2",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.intermediate.3",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.intermediate.4",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-padrao.intermediate.1",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-padrao.intermediate.2",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-padrao.intermediate.3",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-padrao.intermediate.4",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-forma.intermediate.1",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-caminho.intermediate.1",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-medida.intermediate.1",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-pistas.intermediate.1",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-chance.intermediate.1",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-tempo.intermediate.1",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.f-montagem.intermediate.1",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      },
+      {
+        "atividade": "mo.faisca.oficina-pecas.intermediate",
+        "etapa": "iniciar",
+        "funcao": "abertura"
+      }
+    ]
+  },
+  {
+    "id": "01f3dab326d8615f95",
+    "personagem": "Zappy",
+    "texto": "Monte dois grupos com 3 peças cada, um em fila e outro espalhado. Mostre como conferir que são iguais, sem confiar no comprimento da fila.",
+    "roteiro": "[engaging, conversational voice] Monte dois grupos com 3 peças cada, um em fila e outro espalhado. Mostre como conferir que são iguais, sem confiar no comprimento da fila.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-contar.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "90a4c4484e6df399e0",
+    "personagem": "Zappy",
+    "texto": "Faça pares com as peças.",
+    "roteiro": "[engaging, conversational voice] Faça pares com as peças.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-contar.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.advanced.2",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.advanced.3",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.advanced.4",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.basic.1",
+        "etapa": "contar-depois",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.basic.2",
+        "etapa": "contar-depois",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.basic.3",
+        "etapa": "contar-depois",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.basic.4",
+        "etapa": "contar-depois",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.intermediate.1",
+        "etapa": "contar-depois",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.intermediate.2",
+        "etapa": "contar-depois",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.intermediate.3",
+        "etapa": "contar-depois",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.intermediate.4",
+        "etapa": "contar-depois",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "2774c2dec03ea87a9b",
+    "personagem": "Zappy",
+    "texto": "Compare sua ideia com as peças ou o desenho.",
+    "roteiro": "[engaging, conversational voice] Compare sua ideia com as peças ou o desenho.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-contar.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.advanced.2",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.advanced.3",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.advanced.4",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.advanced.2",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.advanced.3",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.advanced.4",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-padrao.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-forma.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-caminho.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-medida.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-pistas.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-chance.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-tempo.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-montagem.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.basic.1",
+        "etapa": "contar-depois",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.basic.2",
+        "etapa": "contar-depois",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.basic.3",
+        "etapa": "contar-depois",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.basic.4",
+        "etapa": "contar-depois",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.basic.1",
+        "etapa": "contar-depois",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.basic.2",
+        "etapa": "contar-depois",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.basic.3",
+        "etapa": "contar-depois",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.basic.4",
+        "etapa": "contar-depois",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-padrao.basic.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-forma.basic.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-caminho.basic.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-caminho.basic.2",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-caminho.basic.3",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-caminho.basic.4",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-medida.basic.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-medida.basic.2",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-medida.basic.3",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-medida.basic.4",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-pistas.basic.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-chance.basic.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-tempo.basic.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-montagem.basic.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.intermediate.1",
+        "etapa": "contar-depois",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.intermediate.2",
+        "etapa": "contar-depois",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.intermediate.3",
+        "etapa": "contar-depois",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.intermediate.4",
+        "etapa": "contar-depois",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.intermediate.2",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.intermediate.3",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.intermediate.4",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-padrao.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-padrao.intermediate.2",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-padrao.intermediate.3",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-padrao.intermediate.4",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-forma.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-caminho.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-medida.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-pistas.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-chance.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-tempo.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-montagem.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "691ef49605c7e29806",
+    "personagem": "Zappy",
+    "texto": "Formar 3 pares, um objeto de cada grupo, sem sobrar peças.",
+    "roteiro": "[engaging, conversational voice] Formar 3 pares, um objeto de cada grupo, sem sobrar peças.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-contar.advanced.1",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "48b3fca471baa71a5a",
+    "personagem": "Zappy",
+    "texto": "Monte dois grupos com 4 peças cada, um em fila e outro espalhado. Mostre como conferir que são iguais, sem confiar no comprimento da fila.",
+    "roteiro": "[engaging, conversational voice] Monte dois grupos com 4 peças cada, um em fila e outro espalhado. Mostre como conferir que são iguais, sem confiar no comprimento da fila.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-contar.advanced.2",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "552654da774e3380d0",
+    "personagem": "Zappy",
+    "texto": "Formar 4 pares, um objeto de cada grupo, sem sobrar peças.",
+    "roteiro": "[engaging, conversational voice] Formar 4 pares, um objeto de cada grupo, sem sobrar peças.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-contar.advanced.2",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "913d672061bf8517ce",
+    "personagem": "Zappy",
+    "texto": "Monte dois grupos com 5 peças cada, um em fila e outro espalhado. Mostre como conferir que são iguais, sem confiar no comprimento da fila.",
+    "roteiro": "[engaging, conversational voice] Monte dois grupos com 5 peças cada, um em fila e outro espalhado. Mostre como conferir que são iguais, sem confiar no comprimento da fila.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-contar.advanced.3",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "5202ac873f85b2d451",
+    "personagem": "Zappy",
+    "texto": "Formar 5 pares, um objeto de cada grupo, sem sobrar peças.",
+    "roteiro": "[engaging, conversational voice] Formar 5 pares, um objeto de cada grupo, sem sobrar peças.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-contar.advanced.3",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "fce02dbb1d249ea309",
+    "personagem": "Zappy",
+    "texto": "Monte dois grupos com 6 peças cada, um em fila e outro espalhado. Mostre como conferir que são iguais, sem confiar no comprimento da fila.",
+    "roteiro": "[engaging, conversational voice] Monte dois grupos com 6 peças cada, um em fila e outro espalhado. Mostre como conferir que são iguais, sem confiar no comprimento da fila.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-contar.advanced.4",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "47d782ae5287111e68",
+    "personagem": "Zappy",
+    "texto": "Formar 6 pares, um objeto de cada grupo, sem sobrar peças.",
+    "roteiro": "[engaging, conversational voice] Formar 6 pares, um objeto de cada grupo, sem sobrar peças.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-contar.advanced.4",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "02698c5aaf4a2b243e",
+    "personagem": "Zappy",
+    "texto": "Há 5 peças em um grupo e 3 em outro. Você pode transferir peças. Deixe os grupos iguais e mostre por que funciona.",
+    "roteiro": "[engaging, conversational voice] Há 5 peças em um grupo e 3 em outro. Você pode transferir peças. Deixe os grupos iguais e mostre por que funciona.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-operar.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "f14079cc9e8bc2d137",
+    "personagem": "Zappy",
+    "texto": "Mostre o que chegou ou saiu.",
+    "roteiro": "[engaging, conversational voice] Mostre o que chegou ou saiu.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-operar.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.advanced.2",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.advanced.3",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.advanced.4",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.basic.1",
+        "etapa": "contar-depois",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.basic.2",
+        "etapa": "contar-depois",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.basic.3",
+        "etapa": "contar-depois",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.basic.4",
+        "etapa": "contar-depois",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.intermediate.2",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.intermediate.3",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.intermediate.4",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "1811db784c1180c7bd",
+    "personagem": "Zappy",
+    "texto": "Transferir uma peça: ambos ficam com 4. O grupo maior perde uma e o menor ganha uma.",
+    "roteiro": "[engaging, conversational voice] Transferir uma peça: ambos ficam com 4. O grupo maior perde uma e o menor ganha uma.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-operar.advanced.1",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "8850af9370d512ef73",
+    "personagem": "Zappy",
+    "texto": "Há 6 peças em um grupo e 4 em outro. Você pode transferir peças. Deixe os grupos iguais e mostre por que funciona.",
+    "roteiro": "[engaging, conversational voice] Há 6 peças em um grupo e 4 em outro. Você pode transferir peças. Deixe os grupos iguais e mostre por que funciona.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-operar.advanced.2",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "6be488ca0c16373628",
+    "personagem": "Zappy",
+    "texto": "Transferir uma peça: ambos ficam com 5. O grupo maior perde uma e o menor ganha uma.",
+    "roteiro": "[engaging, conversational voice] Transferir uma peça: ambos ficam com 5. O grupo maior perde uma e o menor ganha uma.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-operar.advanced.2",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "d386c7d55ee81a9ca7",
+    "personagem": "Zappy",
+    "texto": "Há 7 peças em um grupo e 5 em outro. Você pode transferir peças. Deixe os grupos iguais e mostre por que funciona.",
+    "roteiro": "[engaging, conversational voice] Há 7 peças em um grupo e 5 em outro. Você pode transferir peças. Deixe os grupos iguais e mostre por que funciona.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-operar.advanced.3",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "b5d08ed8074321dd96",
+    "personagem": "Zappy",
+    "texto": "Transferir uma peça: ambos ficam com 6. O grupo maior perde uma e o menor ganha uma.",
+    "roteiro": "[engaging, conversational voice] Transferir uma peça: ambos ficam com 6. O grupo maior perde uma e o menor ganha uma.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-operar.advanced.3",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "b4073d38c380ab7861",
+    "personagem": "Zappy",
+    "texto": "Há 8 peças em um grupo e 6 em outro. Você pode transferir peças. Deixe os grupos iguais e mostre por que funciona.",
+    "roteiro": "[engaging, conversational voice] Há 8 peças em um grupo e 6 em outro. Você pode transferir peças. Deixe os grupos iguais e mostre por que funciona.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-operar.advanced.4",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "e59c4edff10655b647",
+    "personagem": "Zappy",
+    "texto": "Transferir uma peça: ambos ficam com 7. O grupo maior perde uma e o menor ganha uma.",
+    "roteiro": "[engaging, conversational voice] Transferir uma peça: ambos ficam com 7. O grupo maior perde uma e o menor ganha uma.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-operar.advanced.4",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "4023cef692d3da5ce1",
+    "personagem": "Zappy",
+    "texto": "Crie um bloco com três posições e dois tipos de figura. Repita-o três vezes e esconda uma figura do meio. Mostre como a regra permite descobri-la.",
+    "roteiro": "[engaging, conversational voice] Crie um bloco com três posições e dois tipos de figura. Repita-o três vezes e esconda uma figura do meio. Mostre como a regra permite descobri-la.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-padrao.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "458835c8d36b49b2b8",
+    "personagem": "Zappy",
+    "texto": "Mostre a parte que recomeça.",
+    "roteiro": "[engaging, conversational voice] Mostre a parte que recomeça.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-padrao.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-padrao.basic.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-padrao.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-padrao.intermediate.2",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-padrao.intermediate.3",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-padrao.intermediate.4",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "b224e5c3032839c040",
+    "personagem": "Zappy",
+    "texto": "Por exemplo, sol, lua, lua; três repetições mantêm o bloco. A figura escondida deve coincidir com a posição correspondente do bloco.",
+    "roteiro": "[engaging, conversational voice] Por exemplo, sol, lua, lua; três repetições mantêm o bloco. A figura escondida deve coincidir com a posição correspondente do bloco.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-padrao.advanced.1",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "7837348344a2bd3deb",
+    "personagem": "Zappy",
+    "texto": "Um colega diz que um quadrado deixa de ser quadrado quando uma ponta fica para baixo. Mostre uma maneira de conferir a ideia.",
+    "roteiro": "[engaging, conversational voice] Um colega diz que um quadrado deixa de ser quadrado quando uma ponta fica para baixo. Mostre uma maneira de conferir a ideia.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-forma.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "c3f41f18d01716c81e",
+    "personagem": "Zappy",
+    "texto": "Passe o dedo pelo contorno.",
+    "roteiro": "[engaging, conversational voice] Passe o dedo pelo contorno.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-forma.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-forma.basic.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-forma.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "80269c9378680b7aa3",
+    "personagem": "Zappy",
+    "texto": "Girar uma peça quadrada e comparar seus lados e cantos; eles permanecem os mesmos.",
+    "roteiro": "[engaging, conversational voice] Girar uma peça quadrada e comparar seus lados e cantos; eles permanecem os mesmos.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-forma.advanced.1",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "7288b3cda50f286589",
+    "personagem": "Zappy",
+    "texto": "Crie dois caminhos diferentes para a mesma peça chegar ao mesmo destino numa malha pequena. Mostre o começo e o fim.",
+    "roteiro": "[engaging, conversational voice] Crie dois caminhos diferentes para a mesma peça chegar ao mesmo destino numa malha pequena. Mostre o começo e o fim.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-caminho.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "7c27e0c7d028ccefed",
+    "personagem": "Zappy",
+    "texto": "Marque o começo do caminho.",
+    "roteiro": "[engaging, conversational voice] Marque o começo do caminho.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-caminho.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-caminho.basic.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-caminho.basic.2",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-caminho.basic.3",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-caminho.basic.4",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-caminho.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "fe88e3b51ccfce4658",
+    "personagem": "Zappy",
+    "texto": "Por exemplo: direita e cima; ou cima e direita. Ambos chegam à casa diagonalmente vizinha.",
+    "roteiro": "[engaging, conversational voice] Por exemplo: direita e cima; ou cima e direita. Ambos chegam à casa diagonalmente vizinha.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-caminho.advanced.1",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "5145e57571cdad4e47",
+    "personagem": "Zappy",
+    "texto": "Duas fitas parecem diferentes porque uma começa mais à frente. Como conferir qual é mais comprida?",
+    "roteiro": "[engaging, conversational voice] Duas fitas parecem diferentes porque uma começa mais à frente. Como conferir qual é mais comprida?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-medida.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "89a3d66387d7d807d3",
+    "personagem": "Zappy",
+    "texto": "Compare usando a mesma unidade.",
+    "roteiro": "[engaging, conversational voice] Compare usando a mesma unidade.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-medida.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-medida.basic.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-medida.basic.2",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-medida.basic.3",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-medida.basic.4",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-medida.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "f2e9d567f34fed0d2b",
+    "personagem": "Zappy",
+    "texto": "Alinhar os começos e comparar as pontas, ou medir ambas com a mesma unidade.",
+    "roteiro": "[engaging, conversational voice] Alinhar os começos e comparar as pontas, ou medir ambas com a mesma unidade.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-medida.advanced.1",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "2edbf5f3efb8d6bc0a",
+    "personagem": "Zappy",
+    "texto": "A pista diz somente: a peça tem quatro lados. Há um quadrado e um retângulo de lados diferentes. Mostre se dá para escolher uma única peça.",
+    "roteiro": "[engaging, conversational voice] A pista diz somente: a peça tem quatro lados. Há um quadrado e um retângulo de lados diferentes. Mostre se dá para escolher uma única peça.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-pistas.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "0446eed23aa4eba501",
+    "personagem": "Zappy",
+    "texto": "Confira uma pista de cada vez.",
+    "roteiro": "[engaging, conversational voice] Confira uma pista de cada vez.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-pistas.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-pistas.basic.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-pistas.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "7e5f627c3e7d2f76ad",
+    "personagem": "Zappy",
+    "texto": "Não. As duas respeitam a pista; falta uma informação para decidir.",
+    "roteiro": "[engaging, conversational voice] Não. As duas respeitam a pista; falta uma informação para decidir.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-pistas.advanced.1",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "9c1931f50ce91ab591",
+    "personagem": "Zappy",
+    "texto": "Monte duas caixas: em uma, sair estrela deve ser certo; na outra, deve ser possível, mas não certo. Mostre como conferir.",
+    "roteiro": "[engaging, conversational voice] Monte duas caixas: em uma, sair estrela deve ser certo; na outra, deve ser possível, mas não certo. Mostre como conferir.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-chance.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "443a460895398251ce",
+    "personagem": "Zappy",
+    "texto": "Olhe todas as peças da caixa.",
+    "roteiro": "[engaging, conversational voice] Olhe todas as peças da caixa.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-chance.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-chance.basic.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-chance.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "df01335f1c79f14f92",
+    "personagem": "Zappy",
+    "texto": "Primeira caixa só com estrelas; segunda com estrela e pelo menos um outro símbolo.",
+    "roteiro": "[engaging, conversational voice] Primeira caixa só com estrelas; segunda com estrela e pelo menos um outro símbolo.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-chance.advanced.1",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "dc2c2328891134cc3e",
+    "personagem": "Zappy",
+    "texto": "Uma planta está maior em uma imagem. Só isso conta quantos dias passaram? Mostre o que falta saber.",
+    "roteiro": "[engaging, conversational voice] Uma planta está maior em uma imagem. Só isso conta quantos dias passaram? Mostre o que falta saber.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-tempo.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "c2f67e439114ca2ff9",
+    "personagem": "Zappy",
+    "texto": "Mostre o que mudou de uma imagem para outra.",
+    "roteiro": "[engaging, conversational voice] Mostre o que mudou de uma imagem para outra.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-tempo.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-tempo.basic.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-tempo.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "910757b32ba9c15ae4",
+    "personagem": "Zappy",
+    "texto": "Não. As imagens mostram uma ordem de crescimento, mas não medem quantos dias decorreram. Faltam datas ou um registro de passagem do tempo.",
+    "roteiro": "[engaging, conversational voice] Não. As imagens mostram uma ordem de crescimento, mas não medem quantos dias decorreram. Faltam datas ou um registro de passagem do tempo.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-tempo.advanced.1",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "416f7b4653e16fa230",
+    "personagem": "Zappy",
+    "texto": "Use quatro quadradinhos. Faça duas montagens com contornos diferentes. Mostre o que ficou igual.",
+    "roteiro": "[engaging, conversational voice] Use quatro quadradinhos. Faça duas montagens com contornos diferentes. Mostre o que ficou igual.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-montagem.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "2f357750484829716f",
+    "personagem": "Zappy",
+    "texto": "Olhe a borda e o espaço de dentro.",
+    "roteiro": "[engaging, conversational voice] Olhe a borda e o espaço de dentro.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-montagem.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-montagem.basic.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-montagem.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "c9c5645b0e4d455cca",
+    "personagem": "Zappy",
+    "texto": "Um quadrado dois por dois e uma fila com quatro quadradinhos têm a mesma quantidade de unidades e contornos diferentes.",
+    "roteiro": "[engaging, conversational voice] Um quadrado dois por dois e uma fila com quatro quadradinhos têm a mesma quantidade de unidades e contornos diferentes.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-montagem.advanced.1",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "4400c0622ba5d77ed8",
+    "personagem": "Zappy",
+    "texto": "As peças têm 1, 4, 1 quadradinhos. Quantos há ao todo?",
+    "roteiro": "[engaging, conversational voice] As peças têm 1, 4, 1 quadradinhos. Quantos há ao todo?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.oficina-pecas.advanced",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "237191a133eba8e06b",
+    "personagem": "Zappy",
+    "texto": "Represente as quantidades e identifique a pergunta.",
+    "roteiro": "[engaging, conversational voice] Represente as quantidades e identifique a pergunta.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.oficina-pecas.advanced",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.oficina-pecas.basic",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.oficina-pecas.intermediate",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "565b174df1b2986f49",
+    "personagem": "Zappy",
+    "texto": "Procure a relação que permanece ou organize os casos.",
+    "roteiro": "[engaging, conversational voice] Procure a relação que permanece ou organize os casos.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.oficina-pecas.advanced",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.oficina-pecas.basic",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.oficina-pecas.intermediate",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "594671c04771a245d4",
+    "personagem": "Zappy",
+    "texto": "Some as células de cada peça. O alvo completo tem 3 vezes 2 vezes 1 é igual a 6 unidades.",
+    "roteiro": "[engaging, conversational voice] Some as células de cada peça. O alvo completo tem 3 vezes 2 vezes 1 é igual a 6 unidades.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.oficina-pecas.advanced",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "68393b23d6e3a44440",
+    "personagem": "Zappy",
+    "texto": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+    "roteiro": "[engaging, conversational voice] Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.oficina-pecas.advanced",
+        "etapa": "montar",
+        "funcao": "pergunta"
+      },
+      {
+        "atividade": "mo.faisca.oficina-pecas.basic",
+        "etapa": "montar",
+        "funcao": "pergunta"
+      },
+      {
+        "atividade": "mo.faisca.oficina-pecas.intermediate",
+        "etapa": "montar",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "4a35fba58a6ec5d5cb",
+    "personagem": "Zappy",
+    "texto": "Procure os cantos e as bordas do alvo.",
+    "roteiro": "[engaging, conversational voice] Procure os cantos e as bordas do alvo.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.oficina-pecas.advanced",
+        "etapa": "montar",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.oficina-pecas.basic",
+        "etapa": "montar",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.oficina-pecas.intermediate",
+        "etapa": "montar",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "ee85b3cce24df83b1c",
+    "personagem": "Zappy",
+    "texto": "Compare a peça escolhida em outra orientação.",
+    "roteiro": "[engaging, conversational voice] Compare a peça escolhida em outra orientação.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.oficina-pecas.advanced",
+        "etapa": "montar",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.oficina-pecas.basic",
+        "etapa": "montar",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.oficina-pecas.intermediate",
+        "etapa": "montar",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "2bac32fce570d6149d",
+    "personagem": "Zappy",
+    "texto": "Nos sólidos, confira também uma vista diferente antes de concluir.",
+    "roteiro": "[engaging, conversational voice] Nos sólidos, confira também uma vista diferente antes de concluir.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.oficina-pecas.advanced",
+        "etapa": "montar",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.oficina-pecas.basic",
+        "etapa": "montar",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.oficina-pecas.intermediate",
+        "etapa": "montar",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "5855d9a9215c123be7",
+    "personagem": "Zappy",
+    "texto": "A referência é uma solução possível. Qualquer montagem que preencha o alvo, com todas as peças dentro e sem sobreposição, é geometricamente válida.",
+    "roteiro": "[engaging, conversational voice] A referência é uma solução possível. Qualquer montagem que preencha o alvo, com todas as peças dentro e sem sobreposição, é geometricamente válida.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.oficina-pecas.advanced",
+        "etapa": "montar",
+        "funcao": "correcao-depois-da-tentativa"
+      },
+      {
+        "atividade": "mo.faisca.oficina-pecas.basic",
+        "etapa": "montar",
+        "funcao": "correcao-depois-da-tentativa"
+      },
+      {
+        "atividade": "mo.faisca.oficina-pecas.intermediate",
+        "etapa": "montar",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "64f7a77c3465f0bc27",
+    "personagem": "Zappy",
+    "texto": "Duas montagens com a mesma quantidade de quadradinhos precisam ter o mesmo contorno? Mostre dois exemplos.",
+    "roteiro": "[engaging, conversational voice] Duas montagens com a mesma quantidade de quadradinhos precisam ter o mesmo contorno? Mostre dois exemplos.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.oficina-pecas.advanced",
+        "etapa": "novo-caso",
+        "funcao": "pergunta"
+      },
+      {
+        "atividade": "mo.faisca.oficina-pecas.basic",
+        "etapa": "novo-caso",
+        "funcao": "pergunta"
+      },
+      {
+        "atividade": "mo.faisca.oficina-pecas.intermediate",
+        "etapa": "novo-caso",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "4a3e400567ad52adce",
+    "personagem": "Zappy",
+    "texto": "Teste um caso pequeno e registre sua estratégia.",
+    "roteiro": "[engaging, conversational voice] Teste um caso pequeno e registre sua estratégia.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.oficina-pecas.advanced",
+        "etapa": "novo-caso",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.oficina-pecas.basic",
+        "etapa": "novo-caso",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.oficina-pecas.intermediate",
+        "etapa": "novo-caso",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "56d7640fb0134d376e",
+    "personagem": "Zappy",
+    "texto": "Explique por que a ideia funciona para todos os casos permitidos.",
+    "roteiro": "[engaging, conversational voice] Explique por que a ideia funciona para todos os casos permitidos.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.oficina-pecas.advanced",
+        "etapa": "novo-caso",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.oficina-pecas.basic",
+        "etapa": "novo-caso",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.oficina-pecas.intermediate",
+        "etapa": "novo-caso",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "4258d9c880f8901b07",
+    "personagem": "Zappy",
+    "texto": "Não. Seis quadradinhos em fila formam perímetro 14; um retângulo 2 vezes 3 tem perímetro 10. Para os menores, comparar as bordas por apontamento ou peças é suficiente.",
+    "roteiro": "[engaging, conversational voice] Não. Seis quadradinhos em fila formam perímetro 14; um retângulo 2 vezes 3 tem perímetro 10. Para os menores, comparar as bordas por apontamento ou peças é suficiente.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.oficina-pecas.advanced",
+        "etapa": "novo-caso",
+        "funcao": "correcao-depois-da-tentativa"
+      },
+      {
+        "atividade": "mo.faisca.oficina-pecas.basic",
+        "etapa": "novo-caso",
+        "funcao": "correcao-depois-da-tentativa"
+      },
+      {
+        "atividade": "mo.faisca.oficina-pecas.intermediate",
+        "etapa": "novo-caso",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "8cdc30a7139b6b3375",
+    "personagem": "Zappy",
+    "texto": "Coloque todas as peças em uma única fila. Cada espaço recebe uma peça.",
+    "roteiro": "[engaging, conversational voice] Coloque todas as peças em uma única fila. Cada espaço recebe uma peça.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-contar.basic.1",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.basic.2",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.basic.3",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.basic.4",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "356748d5896da93136",
+    "personagem": "Zappy",
+    "texto": "Escolha uma peça. Leve para um espaço marcado.",
+    "roteiro": "[engaging, conversational voice] Escolha uma peça. Leve para um espaço marcado.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-contar.basic.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.basic.2",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.basic.3",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.basic.4",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.basic.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.basic.2",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.basic.3",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.basic.4",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.intermediate.2",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.intermediate.3",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.intermediate.4",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "663eac0b25b6da0ac7",
+    "personagem": "Zappy",
+    "texto": "Confira se ficou um espaço vazio ou uma peça sobre outra.",
+    "roteiro": "[engaging, conversational voice] Confira se ficou um espaço vazio ou uma peça sobre outra.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-contar.basic.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.basic.2",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.basic.3",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.basic.4",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.basic.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.basic.2",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.basic.3",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.basic.4",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.intermediate.2",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.intermediate.3",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.intermediate.4",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "2fecc0c8d8f8024b35",
+    "personagem": "Zappy",
+    "texto": "As peças ocupam os lugares sem buracos nem sobreposição. Uma fila fica toda alinhada.",
+    "roteiro": "[engaging, conversational voice] As peças ocupam os lugares sem buracos nem sobreposição. Uma fila fica toda alinhada.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-contar.basic.1",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.basic.2",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.basic.3",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.basic.4",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.basic.1",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.basic.2",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.basic.3",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.basic.4",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "9e2f9c8acb734c9c64",
+    "personagem": "Zappy",
+    "texto": "Quantas peças há agora? Conte uma vez cada peça.",
+    "roteiro": "[engaging, conversational voice] Quantas peças há agora? Conte uma vez cada peça.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-contar.basic.1",
+        "etapa": "contar-depois",
+        "funcao": "pergunta"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.basic.2",
+        "etapa": "contar-depois",
+        "funcao": "pergunta"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.basic.3",
+        "etapa": "contar-depois",
+        "funcao": "pergunta"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.basic.4",
+        "etapa": "contar-depois",
+        "funcao": "pergunta"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.basic.1",
+        "etapa": "contar-depois",
+        "funcao": "pergunta"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.basic.2",
+        "etapa": "contar-depois",
+        "funcao": "pergunta"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.basic.3",
+        "etapa": "contar-depois",
+        "funcao": "pergunta"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.basic.4",
+        "etapa": "contar-depois",
+        "funcao": "pergunta"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.intermediate.1",
+        "etapa": "contar-depois",
+        "funcao": "pergunta"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.intermediate.2",
+        "etapa": "contar-depois",
+        "funcao": "pergunta"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.intermediate.3",
+        "etapa": "contar-depois",
+        "funcao": "pergunta"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.intermediate.4",
+        "etapa": "contar-depois",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "ccd388c25025db1769",
+    "personagem": "Zappy",
+    "texto": "Cada peça é contada uma vez; o último número é 3.",
+    "roteiro": "[engaging, conversational voice] Cada peça é contada uma vez; o último número é 3.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-contar.basic.1",
+        "etapa": "contar-depois",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "c4b574e70ac4d567f3",
+    "personagem": "Zappy",
+    "texto": "Cada peça é contada uma vez; o último número é 4.",
+    "roteiro": "[engaging, conversational voice] Cada peça é contada uma vez; o último número é 4.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-contar.basic.2",
+        "etapa": "contar-depois",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "98d021798e8007f74a",
+    "personagem": "Zappy",
+    "texto": "Cada peça é contada uma vez; o último número é 5.",
+    "roteiro": "[engaging, conversational voice] Cada peça é contada uma vez; o último número é 5.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-contar.basic.3",
+        "etapa": "contar-depois",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "b86eb81625b4303b3c",
+    "personagem": "Zappy",
+    "texto": "Cada peça é contada uma vez; o último número é 6.",
+    "roteiro": "[engaging, conversational voice] Cada peça é contada uma vez; o último número é 6.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-contar.basic.4",
+        "etapa": "contar-depois",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "1502890109e80bc261",
+    "personagem": "Zappy",
+    "texto": "Junte as peças que chegaram. Coloque todas em uma fila.",
+    "roteiro": "[engaging, conversational voice] Junte as peças que chegaram. Coloque todas em uma fila.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-operar.basic.1",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.basic.2",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.basic.3",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      },
+      {
+        "atividade": "mo.faisca.f-operar.basic.4",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "06ec0329fc14fa7a46",
+    "personagem": "Zappy",
+    "texto": "3 mais 2 é igual a 5. Mostre as duas peças novas.",
+    "roteiro": "[engaging, conversational voice] 3 mais 2 é igual a 5. Mostre as duas peças novas.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-operar.basic.1",
+        "etapa": "contar-depois",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "430ab0f81c7f570ce3",
+    "personagem": "Zappy",
+    "texto": "4 mais 2 é igual a 6. Mostre as duas peças novas.",
+    "roteiro": "[engaging, conversational voice] 4 mais 2 é igual a 6. Mostre as duas peças novas.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-operar.basic.2",
+        "etapa": "contar-depois",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "6ee5b3e9122c753509",
+    "personagem": "Zappy",
+    "texto": "5 mais 2 é igual a 7. Mostre as duas peças novas.",
+    "roteiro": "[engaging, conversational voice] 5 mais 2 é igual a 7. Mostre as duas peças novas.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-operar.basic.3",
+        "etapa": "contar-depois",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "49c70fcb0a0c90f6c7",
+    "personagem": "Zappy",
+    "texto": "6 mais 2 é igual a 8. Mostre as duas peças novas.",
+    "roteiro": "[engaging, conversational voice] 6 mais 2 é igual a 8. Mostre as duas peças novas.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-operar.basic.4",
+        "etapa": "contar-depois",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "60a2c0b06712df5085",
+    "personagem": "Zappy",
+    "texto": "A regra é repetir sol, lua. Quantas posições tem o bloco que se repete?",
+    "roteiro": "[engaging, conversational voice] A regra é repetir sol, lua. Quantas posições tem o bloco que se repete?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-padrao.basic.1",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "8e9bf7aa1ed9825cbf",
+    "personagem": "Zappy",
+    "texto": "O bloco tem sol e lua: duas posições.",
+    "roteiro": "[engaging, conversational voice] O bloco tem sol e lua: duas posições.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-padrao.basic.1",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "1965b6cf5ed8681790",
+    "personagem": "Zappy",
+    "texto": "Quantos lados retos tem um triângulo?",
+    "roteiro": "[engaging, conversational voice] Quantos lados retos tem um triângulo?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-forma.basic.1",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "601681fa9ef28357bf",
+    "personagem": "Zappy",
+    "texto": "Um triângulo é formado por três lados retos.",
+    "roteiro": "[engaging, conversational voice] Um triângulo é formado por três lados retos.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-forma.basic.1",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "17dbbaab72404e491a",
+    "personagem": "Zappy",
+    "texto": "Uma peça começa no lugar 1 de uma fila. Avança 3 espaços. Em que lugar chega?",
+    "roteiro": "[engaging, conversational voice] Uma peça começa no lugar 1 de uma fila. Avança 3 espaços. Em que lugar chega?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-caminho.basic.1",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "9603f21735d7efd63a",
+    "personagem": "Zappy",
+    "texto": "A partida é o lugar 1; depois de 3 movimentos, chega a 4.",
+    "roteiro": "[engaging, conversational voice] A partida é o lugar 1; depois de 3 movimentos, chega a 4.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-caminho.basic.1",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "64f6217b0bc9432ad1",
+    "personagem": "Zappy",
+    "texto": "Uma peça começa no lugar 1 de uma fila. Avança 4 espaços. Em que lugar chega?",
+    "roteiro": "[engaging, conversational voice] Uma peça começa no lugar 1 de uma fila. Avança 4 espaços. Em que lugar chega?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-caminho.basic.2",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "3d5238a50d68751011",
+    "personagem": "Zappy",
+    "texto": "A partida é o lugar 1; depois de 4 movimentos, chega a 5.",
+    "roteiro": "[engaging, conversational voice] A partida é o lugar 1; depois de 4 movimentos, chega a 5.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-caminho.basic.2",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "d2eded8514c34230bb",
+    "personagem": "Zappy",
+    "texto": "Uma peça começa no lugar 1 de uma fila. Avança 5 espaços. Em que lugar chega?",
+    "roteiro": "[engaging, conversational voice] Uma peça começa no lugar 1 de uma fila. Avança 5 espaços. Em que lugar chega?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-caminho.basic.3",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "b9272b3ad663a75c80",
+    "personagem": "Zappy",
+    "texto": "A partida é o lugar 1; depois de 5 movimentos, chega a 6.",
+    "roteiro": "[engaging, conversational voice] A partida é o lugar 1; depois de 5 movimentos, chega a 6.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-caminho.basic.3",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "f39b579404e762d28d",
+    "personagem": "Zappy",
+    "texto": "Uma peça começa no lugar 1 de uma fila. Avança 6 espaços. Em que lugar chega?",
+    "roteiro": "[engaging, conversational voice] Uma peça começa no lugar 1 de uma fila. Avança 6 espaços. Em que lugar chega?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-caminho.basic.4",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "daee73d4a086e3cd31",
+    "personagem": "Zappy",
+    "texto": "A partida é o lugar 1; depois de 6 movimentos, chega a 7.",
+    "roteiro": "[engaging, conversational voice] A partida é o lugar 1; depois de 6 movimentos, chega a 7.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-caminho.basic.4",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "a5ef4c297fb45010b7",
+    "personagem": "Zappy",
+    "texto": "Uma fita cobre 3 blocos iguais e outra cobre 5. Quantos blocos a segunda cobre a mais?",
+    "roteiro": "[engaging, conversational voice] Uma fita cobre 3 blocos iguais e outra cobre 5. Quantos blocos a segunda cobre a mais?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-medida.basic.1",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "9f49f61f08a9a3dab5",
+    "personagem": "Zappy",
+    "texto": "5 menos 3 é igual a 2, usando a mesma unidade.",
+    "roteiro": "[engaging, conversational voice] 5 menos 3 é igual a 2, usando a mesma unidade.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-medida.basic.1",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "59229289e3f988798a",
+    "personagem": "Zappy",
+    "texto": "Uma fita cobre 4 blocos iguais e outra cobre 6. Quantos blocos a segunda cobre a mais?",
+    "roteiro": "[engaging, conversational voice] Uma fita cobre 4 blocos iguais e outra cobre 6. Quantos blocos a segunda cobre a mais?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-medida.basic.2",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "41af1a910be9b5ce2d",
+    "personagem": "Zappy",
+    "texto": "6 menos 4 é igual a 2, usando a mesma unidade.",
+    "roteiro": "[engaging, conversational voice] 6 menos 4 é igual a 2, usando a mesma unidade.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-medida.basic.2",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "291b7e0736fb0e7948",
+    "personagem": "Zappy",
+    "texto": "Uma fita cobre 5 blocos iguais e outra cobre 7. Quantos blocos a segunda cobre a mais?",
+    "roteiro": "[engaging, conversational voice] Uma fita cobre 5 blocos iguais e outra cobre 7. Quantos blocos a segunda cobre a mais?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-medida.basic.3",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "c4a0020e9ee19a6db3",
+    "personagem": "Zappy",
+    "texto": "7 menos 5 é igual a 2, usando a mesma unidade.",
+    "roteiro": "[engaging, conversational voice] 7 menos 5 é igual a 2, usando a mesma unidade.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-medida.basic.3",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "403129a9de86af4423",
+    "personagem": "Zappy",
+    "texto": "Uma fita cobre 6 blocos iguais e outra cobre 8. Quantos blocos a segunda cobre a mais?",
+    "roteiro": "[engaging, conversational voice] Uma fita cobre 6 blocos iguais e outra cobre 8. Quantos blocos a segunda cobre a mais?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-medida.basic.4",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "0eb6504e951ccd08a0",
+    "personagem": "Zappy",
+    "texto": "8 menos 6 é igual a 2, usando a mesma unidade.",
+    "roteiro": "[engaging, conversational voice] 8 menos 6 é igual a 2, usando a mesma unidade.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-medida.basic.4",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "a461d1682e84bd19d1",
+    "personagem": "Zappy",
+    "texto": "Entre círculo, quadrado e triângulo, escolha uma figura com três lados retos.",
+    "roteiro": "[engaging, conversational voice] Entre círculo, quadrado e triângulo, escolha uma figura com três lados retos.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-pistas.basic.1",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "56945a8c96036f5c09",
+    "personagem": "Zappy",
+    "texto": "Triângulo.",
+    "roteiro": "[engaging, conversational voice] Triângulo.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-pistas.basic.1",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "b313c8e8240307352e",
+    "personagem": "Zappy",
+    "texto": "Uma caixa tem somente três peças com estrela. Tirar uma peça com lua é certo, possível ou impossível?",
+    "roteiro": "[engaging, conversational voice] Uma caixa tem somente três peças com estrela. Tirar uma peça com lua é certo, possível ou impossível?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-chance.basic.1",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "874a524e24c631c0a3",
+    "personagem": "Zappy",
+    "texto": "Impossível, pois nenhuma peça tem lua.",
+    "roteiro": "[engaging, conversational voice] Impossível, pois nenhuma peça tem lua.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-chance.basic.1",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "d7d2f5435ac0f0520e",
+    "personagem": "Zappy",
+    "texto": "Mostre o que vem primeiro: a semente ou o broto?",
+    "roteiro": "[engaging, conversational voice] Mostre o que vem primeiro: a semente ou o broto?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-tempo.basic.1",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "fb73a8bac6fd8f70e5",
+    "personagem": "Zappy",
+    "texto": "A semente vem antes do broto no crescimento mostrado.",
+    "roteiro": "[engaging, conversational voice] A semente vem antes do broto no crescimento mostrado.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-tempo.basic.1",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "fb7aea1bd2e03c1ee2",
+    "personagem": "Zappy",
+    "texto": "Junte as duas peças para cobrir o quadrado. Confira os buracos.",
+    "roteiro": "[engaging, conversational voice] Junte as duas peças para cobrir o quadrado. Confira os buracos.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-montagem.basic.1",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "3e87ca7b77d6c6809a",
+    "personagem": "Zappy",
+    "texto": "As duas peças com dois quadradinhos formam o quadrado de quatro quadradinhos, sem buracos nem sobreposição.",
+    "roteiro": "[engaging, conversational voice] As duas peças com dois quadradinhos formam o quadrado de quatro quadradinhos, sem buracos nem sobreposição.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-montagem.basic.1",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "b73487a432ae6d4de1",
+    "personagem": "Zappy",
+    "texto": "As peças têm 3, 1 quadradinhos. Quantos há ao todo?",
+    "roteiro": "[engaging, conversational voice] As peças têm 3, 1 quadradinhos. Quantos há ao todo?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.oficina-pecas.basic",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      },
+      {
+        "atividade": "mo.faisca.oficina-pecas.intermediate",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "1b659b4beaa53b1552",
+    "personagem": "Zappy",
+    "texto": "Some as células de cada peça. O alvo completo tem 2 vezes 2 vezes 1 é igual a 4 unidades.",
+    "roteiro": "[engaging, conversational voice] Some as células de cada peça. O alvo completo tem 2 vezes 2 vezes 1 é igual a 4 unidades.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.oficina-pecas.basic",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      },
+      {
+        "atividade": "mo.faisca.oficina-pecas.intermediate",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "6fd9a1034faac9b03c",
+    "personagem": "Zappy",
+    "texto": "Espalhe as peças pelos lugares marcados. Depois confira a quantidade.",
+    "roteiro": "[engaging, conversational voice] Espalhe as peças pelos lugares marcados. Depois confira a quantidade.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-contar.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.intermediate.2",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.intermediate.3",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.intermediate.4",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "f14750d6ab6f472581",
+    "personagem": "Zappy",
+    "texto": "As peças mudaram de lugar. Nenhuma foi colocada nem retirada.",
+    "roteiro": "[engaging, conversational voice] As peças mudaram de lugar. Nenhuma foi colocada nem retirada.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-contar.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.intermediate.2",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.intermediate.3",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.intermediate.4",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "2626f06b5ef7b64bc2",
+    "personagem": "Zappy",
+    "texto": "Mudar a posição não muda a quantidade de peças.",
+    "roteiro": "[engaging, conversational voice] Mudar a posição não muda a quantidade de peças.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-contar.intermediate.1",
+        "etapa": "contar-depois",
+        "funcao": "correcao-depois-da-tentativa"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.intermediate.2",
+        "etapa": "contar-depois",
+        "funcao": "correcao-depois-da-tentativa"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.intermediate.3",
+        "etapa": "contar-depois",
+        "funcao": "correcao-depois-da-tentativa"
+      },
+      {
+        "atividade": "mo.faisca.f-contar.intermediate.4",
+        "etapa": "contar-depois",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "31f2ace54119ed4f41",
+    "personagem": "Zappy",
+    "texto": "Há 6 peças. Saem 2 e chega 1. Quantas ficam?",
+    "roteiro": "[engaging, conversational voice] Há 6 peças. Saem 2 e chega 1. Quantas ficam?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-operar.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "004dd1fd547b1a5a27",
+    "personagem": "Zappy",
+    "texto": "6 menos 2 mais 1 é igual a 5. Acompanhe cada mudança.",
+    "roteiro": "[engaging, conversational voice] 6 menos 2 mais 1 é igual a 5. Acompanhe cada mudança.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-operar.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "3628ea5edfc672418d",
+    "personagem": "Zappy",
+    "texto": "Há 7 peças. Saem 2 e chega 1. Quantas ficam?",
+    "roteiro": "[engaging, conversational voice] Há 7 peças. Saem 2 e chega 1. Quantas ficam?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-operar.intermediate.2",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "5b81b84b688f192407",
+    "personagem": "Zappy",
+    "texto": "7 menos 2 mais 1 é igual a 6. Acompanhe cada mudança.",
+    "roteiro": "[engaging, conversational voice] 7 menos 2 mais 1 é igual a 6. Acompanhe cada mudança.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-operar.intermediate.2",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "f42db4a3441a2e7c9b",
+    "personagem": "Zappy",
+    "texto": "Há 8 peças. Saem 2 e chega 1. Quantas ficam?",
+    "roteiro": "[engaging, conversational voice] Há 8 peças. Saem 2 e chega 1. Quantas ficam?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-operar.intermediate.3",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "e6ac5e6fa08b23f14b",
+    "personagem": "Zappy",
+    "texto": "8 menos 2 mais 1 é igual a 7. Acompanhe cada mudança.",
+    "roteiro": "[engaging, conversational voice] 8 menos 2 mais 1 é igual a 7. Acompanhe cada mudança.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-operar.intermediate.3",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "e2bf8c076e30ccb4f6",
+    "personagem": "Zappy",
+    "texto": "Há 9 peças. Saem 2 e chega 1. Quantas ficam?",
+    "roteiro": "[engaging, conversational voice] Há 9 peças. Saem 2 e chega 1. Quantas ficam?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-operar.intermediate.4",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "4103e3ea861c9f71bb",
+    "personagem": "Zappy",
+    "texto": "9 menos 2 mais 1 é igual a 8. Acompanhe cada mudança.",
+    "roteiro": "[engaging, conversational voice] 9 menos 2 mais 1 é igual a 8. Acompanhe cada mudança.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-operar.intermediate.4",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "1ba4134aadc9bc8f1f",
+    "personagem": "Zappy",
+    "texto": "A regra é repetir sol, lua, lua. Qual figura fica na posição 5? Mostre o bloco.",
+    "roteiro": "[engaging, conversational voice] A regra é repetir sol, lua, lua. Qual figura fica na posição 5? Mostre o bloco.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-padrao.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "dc436b329f4da6c88b",
+    "personagem": "Zappy",
+    "texto": "lua",
+    "roteiro": "[engaging, conversational voice] lua",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-padrao.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      },
+      {
+        "atividade": "mo.faisca.f-padrao.intermediate.2",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      },
+      {
+        "atividade": "mo.faisca.f-padrao.intermediate.4",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "e8ed5eed452dbf0a35",
+    "personagem": "Zappy",
+    "texto": "A regra é repetir sol, lua, lua. Qual figura fica na posição 6? Mostre o bloco.",
+    "roteiro": "[engaging, conversational voice] A regra é repetir sol, lua, lua. Qual figura fica na posição 6? Mostre o bloco.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-padrao.intermediate.2",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "f485a1f2cda937e4d8",
+    "personagem": "Zappy",
+    "texto": "A regra é repetir sol, lua, lua. Qual figura fica na posição 7? Mostre o bloco.",
+    "roteiro": "[engaging, conversational voice] A regra é repetir sol, lua, lua. Qual figura fica na posição 7? Mostre o bloco.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-padrao.intermediate.3",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "8db59feb4d217f26c7",
+    "personagem": "Zappy",
+    "texto": "sol",
+    "roteiro": "[engaging, conversational voice] sol",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-padrao.intermediate.3",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "e2a0adde0a2a7fe750",
+    "personagem": "Zappy",
+    "texto": "A regra é repetir sol, lua, lua. Qual figura fica na posição 8? Mostre o bloco.",
+    "roteiro": "[engaging, conversational voice] A regra é repetir sol, lua, lua. Qual figura fica na posição 8? Mostre o bloco.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-padrao.intermediate.4",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "bbdcdd874eb5926702",
+    "personagem": "Zappy",
+    "texto": "Gire um quadrado. Quantos lados ele tem depois do giro?",
+    "roteiro": "[engaging, conversational voice] Gire um quadrado. Quantos lados ele tem depois do giro?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-forma.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "c6cd3a8e1f32d4311c",
+    "personagem": "Zappy",
+    "texto": "O giro muda a posição e conserva os quatro lados.",
+    "roteiro": "[engaging, conversational voice] O giro muda a posição e conserva os quatro lados.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-forma.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "b4590f5ab02572abb6",
+    "personagem": "Zappy",
+    "texto": "Uma peça avança três espaços e volta um, na mesma fila. Quantos espaços à frente da partida termina?",
+    "roteiro": "[engaging, conversational voice] Uma peça avança três espaços e volta um, na mesma fila. Quantos espaços à frente da partida termina?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-caminho.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "25993cb63edce53359",
+    "personagem": "Zappy",
+    "texto": "Três para a frente e um para trás deixam avanço de dois.",
+    "roteiro": "[engaging, conversational voice] Três para a frente e um para trás deixam avanço de dois.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-caminho.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "6ea4b68478bd9f6433",
+    "personagem": "Zappy",
+    "texto": "Uma fita cobre seis blocos pequenos. Cada bloco grande ocupa o mesmo que dois pequenos. Quantos grandes cobrem a fita?",
+    "roteiro": "[engaging, conversational voice] Uma fita cobre seis blocos pequenos. Cada bloco grande ocupa o mesmo que dois pequenos. Quantos grandes cobrem a fita?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-medida.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "1abc7a12b24fc79a28",
+    "personagem": "Zappy",
+    "texto": "Agrupar os seis pequenos em pares produz três grandes.",
+    "roteiro": "[engaging, conversational voice] Agrupar os seis pequenos em pares produz três grandes.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-medida.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "8ddef8c065d32082bb",
+    "personagem": "Zappy",
+    "texto": "Uma peça deve ter quatro lados e todos do mesmo tamanho. Entre um círculo, um quadrado e um retângulo de lados 2 e 4, qual serve?",
+    "roteiro": "[engaging, conversational voice] Uma peça deve ter quatro lados e todos do mesmo tamanho. Entre um círculo, um quadrado e um retângulo de lados 2 e 4, qual serve?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-pistas.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "f62cc7ccdf0fac25fe",
+    "personagem": "Zappy",
+    "texto": "Quadrado; satisfaz as duas condições.",
+    "roteiro": "[engaging, conversational voice] Quadrado; satisfaz as duas condições.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-pistas.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "91b5c5dabc126882d2",
+    "personagem": "Zappy",
+    "texto": "Uma caixa tem duas peças com estrela e uma com lua. Sair estrela é certo ou apenas possível?",
+    "roteiro": "[engaging, conversational voice] Uma caixa tem duas peças com estrela e uma com lua. Sair estrela é certo ou apenas possível?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-chance.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "bfd319bddd765a9b60",
+    "personagem": "Zappy",
+    "texto": "É possível, mas não é certo: também pode sair lua.",
+    "roteiro": "[engaging, conversational voice] É possível, mas não é certo: também pode sair lua.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-chance.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "2626615cab572a9a8f",
+    "personagem": "Zappy",
+    "texto": "Coloque em ordem: planta maior, semente, broto. Mostre o que mudou.",
+    "roteiro": "[engaging, conversational voice] Coloque em ordem: planta maior, semente, broto. Mostre o que mudou.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-tempo.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "57549449f32fb285bc",
+    "personagem": "Zappy",
+    "texto": "Semente, broto, planta maior. O crescimento relaciona as três imagens.",
+    "roteiro": "[engaging, conversational voice] Semente, broto, planta maior. O crescimento relaciona as três imagens.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-tempo.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "a308336e0389d35b17",
+    "personagem": "Zappy",
+    "texto": "Uma peça não encaixou. Gire e teste. O que mudou?",
+    "roteiro": "[engaging, conversational voice] Uma peça não encaixou. Gire e teste. O que mudou?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-montagem.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "88fbc12ea05d1ca35d",
+    "personagem": "Zappy",
+    "texto": "O giro muda a posição das partes e pode permitir um encaixe. O tamanho e a forma da peça permanecem.",
+    "roteiro": "[engaging, conversational voice] O giro muda a posição das partes e pode permitir um encaixe. O tamanho e a forma da peça permanecem.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.faisca.f-montagem.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  }
+]

@@ -1,0 +1,5 @@
+[engaging, energetic, conversational voice] Qual escolha deixa o maior número? Com quatro, sete e zero, sem repetir, coloque o sete primeiro. Assim temos sete centenas. Depois vem o quatro e, por último, o zero: setecentos e quarenta. Trocar o primeiro algarismo por um menor perde centenas que os outros lugares não conseguem devolver. Em uma montagem, você pode comparar todas as escolhas pequenas e guardar o resultado numa tabela. Uma escolha que funcionou pode ser boa, mas ainda precisamos conferir se existe outra melhor. Mostre como você organizou as possibilidades.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Vamos completar uma parte juntos. Antes de ouvir a resposta, mostre o próximo passo. Identifique as condições e a pergunta antes de decidir. Com 12 quadradinhos, forme um retângulo com lados inteiros. Qual é o menor perímetro? Pause para preparar sua ideia. Depois continue para conferir. Os pares de lados são 1 vezes 12, 2 vezes 6 e 3 vezes 4, com perímetros 26, 16 e 14. Compare esse passo com a sua escolha. Mostre o que ele representa. Quando terminar, clique em Concluir aula.

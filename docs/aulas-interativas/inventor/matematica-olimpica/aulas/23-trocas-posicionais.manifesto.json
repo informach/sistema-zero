@@ -1,0 +1,97 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-inventor",
+  "lessonSlug": "matematica-olimpica-inventor-23-trocas-posicionais",
+  "title": "Somar e subtrair entendendo as trocas",
+  "blocks": [
+    {
+      "key": "video-23-ideia",
+      "plannedVideo": "Título: Somar e subtrair entendendo as trocas\n\nFala integral e direção visual no roteiro 23-trocas-posicionais.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-23-aplicar",
+      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 23-trocas-posicionais.roteiro.md, Parte 2."
+    },
+    {
+      "key": "verificacao",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 100,
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Calcule 4006−1756 e confira pela operação inversa.",
+            "choices": [
+              {
+                "id": "a",
+                "label": "2253.0"
+              },
+              {
+                "id": "b",
+                "label": "2254.0"
+              },
+              {
+                "id": "c",
+                "label": "2250.0"
+              },
+              {
+                "id": "d",
+                "label": "2251.0"
+              },
+              {
+                "id": "e",
+                "label": "2252.0"
+              }
+            ],
+            "correctChoiceIds": ["c"],
+            "explanation": "Reagrupe pelas ordens e subtraia. O resultado é 2250; somando o que foi retirado, reconstrói 4006."
+          }
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Somar e subtrair entendendo as trocas",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "intent": "explanation",
+      "blockKeys": ["video-23-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-23-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Um exemplo para conferir",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "intent": "explanation",
+      "blockKeys": ["video-23-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-23-aplicar"]
+      }
+    },
+    {
+      "key": "revisao",
+      "title": "Uma resposta para conferir",
+      "objective": "Aplicar a ideia num caso novo.",
+      "intent": "explanation",
+      "blockKeys": ["verificacao"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": []
+      }
+    }
+  ]
+}

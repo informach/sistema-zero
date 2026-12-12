@@ -1,0 +1,25 @@
+[engaging, energetic, conversational voice] Uma figura fornece relações, não somente uma aparência. Marque ângulos retos, lados iguais e paralelismo apenas quando forem dados ou demonstrados. Ângulos opostos pelo vértice são iguais; em um triângulo plano, a soma interna é cento e oitenta graus. Triângulos com a mesma altura têm áreas proporcionais às bases; a área é base vezes altura perpendicular dividida por dois. Ao decompor uma figura, preserve áreas e procure regiões comuns que possam ser canceladas. Em círculos, distinga raio, diâmetro, comprimento da circunferência e área. O comprimento é dois pi vezes o raio; a área é pi vezes o quadrado do raio. Setores correspondem a frações da volta completa. Antes da conta, identifique quais relações justificam a fórmula escolhida.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Comece dizendo o que esta situação pede. Escolha desenho, tabela ou conta para acompanhá-la. Identifique os dados, a condição e a pergunta antes de decidir. Um triângulo tem ângulos de 35° e 55°. Quanto mede o terceiro? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. A soma dos dois é 90°; 180° menos 90° é igual a 90°. Se alguma operação ou palavra for nova, retome-a com o exemplo antes de avançar.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Identifique os dados, a condição e a pergunta antes de decidir. Qual é a área dividida por pi de um círculo de raio 6? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. A é igual a pi r ao quadrado é igual a 36 pi . Compare o raciocínio com o modelo. Apoio de leitura continua disponível.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Resolva este caso em etapas e mantenha um registro que permita retomar depois. Marque a superfície contada e explique a unidade quadrada. De um retângulo 5 por 7, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Área total 35, menos 6: 29. Confira a unidade e as condições; você pode explicar por fala ou esquema antes da escrita.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Observe uma mudança na pergunta e decida quais partes do método permanecem úteis. Identifique os dados, a condição e a pergunta antes de decidir. Um polígono regular tem 5 lados. Quanto mede a soma dos ângulos internos? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. De um vértice, dividimos em 3 triângulos: 540°. Diga por que a resposta atende à situação, além de conferir a conta.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Prepare uma justificativa para este novo caso, com o apoio necessário. Identifique os dados, a condição e a pergunta antes de decidir. O raio de um círculo dobra. Compare o comprimento da circunferência e a área e explique por que os fatores são diferentes. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Comprimento dobra: 2 pi ·2r é igual a 2(2 pi r). Área quadruplica: pi (2r) ao quadrado é igual a 4 pi r ao quadrado. Combine uma retomada em outro contexto e observe se consegue escolher o método. A experiência anterior não dispensa essa verificação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Usar um lado inclinado como altura sem verificar perpendicularidade ou concluir igualdade de medidas só pela aparência. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.

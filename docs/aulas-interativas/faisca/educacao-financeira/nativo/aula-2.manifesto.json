@@ -1,0 +1,62 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-faisca",
+  "lessonSlug": "educacao-financeira-faisca-aula-2",
+  "title": "Escolhas que cabem",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O que a personagem precisa?\n\nEscolher entre duas opções por uma necessidade visível na história.\n\nVídeo ainda não gravado. Fala integral: olitef-faisca-fundamentos-a02-p01"
+    },
+    {
+      "key": "ponte-1",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+      }
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: O que saiu e o que ficou\n\nIndicar o que saiu e o que ficou numa pequena coleção.\n\nVídeo ainda não gravado. Fala integral: olitef-faisca-fundamentos-a02-p02"
+    },
+    {
+      "key": "ponte-2",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "O que a personagem precisa?",
+      "objective": "Escolher entre duas opções por uma necessidade visível na história.",
+      "intent": "explanation",
+      "blockKeys": ["video-1", "ponte-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "O que saiu e o que ficou",
+      "objective": "Indicar o que saiu e o que ficou numa pequena coleção.",
+      "intent": "explanation",
+      "blockKeys": ["video-2", "ponte-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    }
+  ]
+}

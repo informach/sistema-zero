@@ -1,0 +1,400 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "sistemazero.matematica.olimpica.avaliacoes",
+  "key": "avaliacao-obmep-2-fase-2",
+  "contentVersion": 1,
+  "library": {
+    "slug": "avaliacao-obmep-2-fase-2",
+    "title": "Avaliação reservada · OBMEP 2 · 2ª fase",
+    "description": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+    "curriculumFramework": null
+  },
+  "activities": [
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "exam.mo.obmep-2-fase-2",
+      "contentVersion": 1,
+      "content": {
+        "title": "Simulado · OBMEP 2 · 2ª fase",
+        "description": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Registrar as respostas do simulado e revisar as relações matemáticas depois do encerramento.",
+            "criterionKeys": [
+              "questao-01",
+              "questao-02",
+              "questao-03",
+              "questao-04",
+              "questao-05",
+              "questao-06"
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "questao-01",
+            "statement": "Questão 1: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-02",
+            "statement": "Questão 2: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-03",
+            "statement": "Questão 3: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-04",
+            "statement": "Questão 4: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-05",
+            "statement": "Questão 5: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-06",
+            "statement": "Questão 6: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Tempo de referência: 180 minutos. Responda às questões nesta tentativa. Nas objetivas, você pode marcar Deixar esta questão em branco. A correção aparece somente depois de encerrar o simulado inteiro. O tempo é uma orientação de aplicação; não há encerramento automático pelo relógio.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Conferir a relação matemática e as condições do enunciado.",
+          "Usar a rubrica para justificativas; quantidade de texto não determina correção.",
+          "Seis questões de até 20 pontos; a=4, b=6, c=10 na rubrica deste simulado. Métodos alternativos corretos são aceitos.",
+          "A conclusão registra a entrega, não uma nota de aprovação. A pontuação ponderada Canguru deve ser calculada pela regra acima após encerrar; o player nativo não soma esses pesos automaticamente."
+        ],
+        "variants": [
+          {
+            "key": "prova",
+            "title": "OBMEP 2 · 2ª fase",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 180,
+            "prerequisites": [],
+            "supports": [
+              "Comparar estratégias com critérios. Manter exemplos e consulta disponíveis; ensinar a notação antes de exigi-la."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "questao-01",
+                "title": "Questão 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Dois números reais não negativos x e y têm soma 12.\n\na) Encontre x e y quando x−y=6.\n\nb) Qual é o maior produto xy? Mostre um par que o atinge.\n\nc) Se a soma fosse S, com S>0, prove que o produto não poderia ultrapassar S²/4.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Mostre ou explique sua ideia",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "a) Somando as equações, 2x=18; x=9 e y=3.\n\nb) O máximo é 36, em x=y=6. Como (x−y)²≥0, 144−4xy≥0.\n\nc) De (x−y)²=(x+y)²−4xy≥0 segue xy≤S²/4. A igualdade ocorre em x=y=S/2, um par admissível.",
+                      "rubric": [
+                        "Item a: resposta e procedimento coerente, até 4 pontos.",
+                        "Item b: relações e cálculo justificados, até 6 pontos.",
+                        "Item c: argumento completo, domínio e condições conferidos, até 10 pontos. Aceitar métodos alternativos corretos."
+                      ],
+                      "explanation": "a) Somando as equações, 2x=18; x=9 e y=3.\n\nb) O máximo é 36, em x=y=6. Como (x−y)²≥0, 144−4xy≥0.\n\nc) De (x−y)²=(x+y)²−4xy≥0 segue xy≤S²/4. A igualdade ocorre em x=y=S/2, um par admissível."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "equacao",
+                  "problemFamilyKey": "mo:equacao:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-2-fase-2.1"
+                },
+                "criterionKeys": ["questao-01"],
+                "assets": []
+              },
+              {
+                "key": "questao-02",
+                "title": "Questão 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um retângulo tem lados 6 cm e 8 cm. Uma segunda figura é um retângulo com lados 12 cm e 8 cm.\n\na) Calcule a diagonal do primeiro.\n\nb) Calcule a área e a diagonal do segundo.\n\nc) O segundo retângulo é semelhante ao primeiro? Justifique usando razões de lados correspondentes e explique por que dobrar apenas um lado não dobra necessariamente a diagonal.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Mostre ou explique sua ideia",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "a) Pela relação de Pitágoras, a diagonal é 10 cm.\n\nb) Área 96 cm²; diagonal √208=4√13 cm.\n\nc) Não: as razões dos lados são 2 e 1. A diagonal depende da soma dos quadrados dos dois lados, e só um deles dobrou.",
+                      "rubric": [
+                        "Item a: resposta e procedimento coerente, até 4 pontos.",
+                        "Item b: relações e cálculo justificados, até 6 pontos.",
+                        "Item c: argumento completo, domínio e condições conferidos, até 10 pontos. Aceitar métodos alternativos corretos."
+                      ],
+                      "explanation": "a) Pela relação de Pitágoras, a diagonal é 10 cm.\n\nb) Área 96 cm²; diagonal √208=4√13 cm.\n\nc) Não: as razões dos lados são 2 e 1. A diagonal depende da soma dos quadrados dos dois lados, e só um deles dobrou."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pitagoras",
+                  "problemFamilyKey": "mo:pitagoras:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-2-fase-2.2"
+                },
+                "criterionKeys": ["questao-02"],
+                "assets": []
+              },
+              {
+                "key": "questao-03",
+                "title": "Questão 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um triângulo tem base 12 cm e altura perpendicular 8 cm. Um segmento paralelo à base une os pontos médios dos outros dois lados.\n\na) Calcule a área do triângulo inteiro.\n\nb) Calcule a área do triângulo menor e a da região entre o segmento e a base.\n\nc) Se o triângulo menor tivesse razão linear t em relação ao inteiro, com 0<t<1, qual seria sua razão de áreas? Explique a relação entre base e altura.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Mostre ou explique sua ideia",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "a) 12×8/2=48 cm².\n\nb) A razão linear é 1/2; a área menor é 12 cm² e a região restante tem 36 cm².\n\nc) A razão é t²: base e altura perpendicular são ambas multiplicadas por t; a expressão base×altura/2 ganha o fator t².",
+                      "rubric": [
+                        "Item a: resposta e procedimento coerente, até 4 pontos.",
+                        "Item b: relações e cálculo justificados, até 6 pontos.",
+                        "Item c: argumento completo, domínio e condições conferidos, até 10 pontos. Aceitar métodos alternativos corretos."
+                      ],
+                      "explanation": "a) 12×8/2=48 cm².\n\nb) A razão linear é 1/2; a área menor é 12 cm² e a região restante tem 36 cm².\n\nc) A razão é t²: base e altura perpendicular são ambas multiplicadas por t; a expressão base×altura/2 ganha o fator t²."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "semelhanca",
+                  "problemFamilyKey": "mo:semelhanca:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-2-fase-2.3"
+                },
+                "criterionKeys": ["questao-03"],
+                "assets": []
+              },
+              {
+                "key": "questao-04",
+                "title": "Questão 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Numa malha, parta de (0,0) até (3,2), usando somente passos unitários para a direita ou para cima.\n\na) Quantos caminhos há ao todo?\n\nb) Quantos passam por (1,1)? Explique como juntar as partes do caminho.\n\nc) Quantos evitam (1,1)? Justifique por que sua subtração não perde nem repete caminhos.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Mostre ou explique sua ideia",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "a) São C(5,2)=10: escolher as duas posições dos passos para cima.\n\nb) Há 2 maneiras de chegar a (1,1) e 3 de ir dali a (3,2). São 6 caminhos.\n\nc) São 10−6=4. Todo caminho ou passa pelo ponto ou o evita; as duas classes são disjuntas e esgotam os caminhos.",
+                      "rubric": [
+                        "Item a: resposta e procedimento coerente, até 4 pontos.",
+                        "Item b: relações e cálculo justificados, até 6 pontos.",
+                        "Item c: argumento completo, domínio e condições conferidos, até 10 pontos. Aceitar métodos alternativos corretos."
+                      ],
+                      "explanation": "a) São C(5,2)=10: escolher as duas posições dos passos para cima.\n\nb) Há 2 maneiras de chegar a (1,1) e 3 de ir dali a (3,2). São 6 caminhos.\n\nc) São 10−6=4. Todo caminho ou passa pelo ponto ou o evita; as duas classes são disjuntas e esgotam os caminhos."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "caminhos",
+                  "problemFamilyKey": "mo:caminhos:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-2-fase-2.4"
+                },
+                "criterionKeys": ["questao-04"],
+                "assets": []
+              },
+              {
+                "key": "questao-05",
+                "title": "Questão 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma urna tem duas peças vermelhas e três azuis. Cada peça tem a mesma chance em cada retirada. Retiram-se duas sem reposição.\n\na) Qual é a chance de a primeira ser vermelha?\n\nb) Qual é a chance de as duas serem vermelhas?\n\nc) Qual é a chance de sair uma de cada cor, em qualquer ordem? Mostre os dois casos disjuntos.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Mostre ou explique sua ideia",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "a) 2/5.\n\nb) (2/5)×(1/4)=1/10.\n\nc) VA tem chance (2/5)×(3/4)=3/10; AV tem (3/5)×(2/4)=3/10. A soma é 3/5.",
+                      "rubric": [
+                        "Item a: resposta e procedimento coerente, até 4 pontos.",
+                        "Item b: relações e cálculo justificados, até 6 pontos.",
+                        "Item c: argumento completo, domínio e condições conferidos, até 10 pontos. Aceitar métodos alternativos corretos."
+                      ],
+                      "explanation": "a) 2/5.\n\nb) (2/5)×(1/4)=1/10.\n\nc) VA tem chance (2/5)×(3/4)=3/10; AV tem (3/5)×(2/4)=3/10. A soma é 3/5."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "probabilidade",
+                  "problemFamilyKey": "mo:probabilidade:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-2-fase-2.5"
+                },
+                "criterionKeys": ["questao-05"],
+                "assets": []
+              },
+              {
+                "key": "questao-06",
+                "title": "Questão 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Há duas caixas com 4 e 10 peças. Uma jogada transfere uma peça de uma caixa não vazia para a outra. Caixas vazias são permitidas.\n\na) Mostre como obter 7 peças em cada caixa.\n\nb) É possível obter 8 em cada uma? Apresente uma razão que valha para qualquer quantidade de jogadas.\n\nc) Descreva todos os pares de quantidades alcançáveis e prove que cada par descrito pode ser obtido.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Mostre ou explique sua ideia",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "a) Transfira três peças da segunda para a primeira.\n\nb) Não: toda jogada conserva a soma 14, mas 8+8=16.\n\nc) São (k,14−k), para inteiros 0≤k≤14. Para k≥4, transfira k−4 da segunda para a primeira; para k<4, transfira 4−k no sentido contrário. Há peças suficientes em cada caso.",
+                      "rubric": [
+                        "Item a: resposta e procedimento coerente, até 4 pontos.",
+                        "Item b: relações e cálculo justificados, até 6 pontos.",
+                        "Item c: argumento completo, domínio e condições conferidos, até 10 pontos. Aceitar métodos alternativos corretos."
+                      ],
+                      "explanation": "a) Transfira três peças da segunda para a primeira.\n\nb) Não: toda jogada conserva a soma 14, mas 8+8=16.\n\nc) São (k,14−k), para inteiros 0≤k≤14. Para k≥4, transfira k−4 da segunda para a primeira; para k<4, transfira 4−k no sentido contrário. Há peças suficientes em cada caso."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "invariante",
+                  "problemFamilyKey": "mo:invariante:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-2-fase-2.6"
+                },
+                "criterionKeys": ["questao-06"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "primaryArea": "ma-padroes-igualdade",
+          "secondaryAreas": [],
+          "ageBand": "arquiteto",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Equacao",
+              "difficulty": {
+                "from": "basic",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Simulado autoral com itens de demandas variadas; classificação editorial sem calibração com alunos.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Comparar estratégias com critérios. Manter exemplos e consulta disponíveis; ensinar a notação antes de exigi-la."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "exam.mo.obmep-2-fase-2",
+          "sourceKind": "assessment-bank",
+          "skillKeys": [
+            "equacao",
+            "pitagoras",
+            "semelhanca",
+            "caminhos",
+            "probabilidade",
+            "invariante"
+          ],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "assessment",
+          "gradeRange": {
+            "from": 8,
+            "to": 9
+          }
+        }
+      }
+    }
+  ]
+}

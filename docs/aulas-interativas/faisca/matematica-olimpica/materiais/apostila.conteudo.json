@@ -1,0 +1,562 @@
+{
+  "version": 1,
+  "stem": "apostila",
+  "title": "Um mundo de descobertas matemáticas",
+  "subtitle": "Faísca · 5–6 anos",
+  "band": "faisca",
+  "booktype": "Apostila do curso",
+  "pages": [
+    {
+      "title": "Um lugar para cada peça",
+      "kicker": "Aula 1 · Observe a ideia",
+      "blocks": [
+        {
+          "type": "image",
+          "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/01-um-a-um.png",
+          "height": 365,
+          "alt": "À esquerda, seis círculos; à direita, seis estrelas. As linhas relacionam uma peça de cada coleção, sem sobras."
+        },
+        {
+          "type": "text",
+          "text": "Faça um par de cada vez.",
+          "size": 19
+        },
+        {
+          "type": "text",
+          "text": "Mostre com peças, desenho ou apontamento.",
+          "size": 15
+        }
+      ],
+      "id": "apostila-p0001"
+    },
+    {
+      "title": "Sua vez de descobrir",
+      "kicker": "Aula 1 · Experimente",
+      "blocks": [
+        {
+          "type": "image",
+          "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/01-sua-vez.png",
+          "height": 360,
+          "alt": ""
+        },
+        {
+          "type": "text",
+          "text": "Coloque 5 peças em fila e conte uma por vez. Quantas peças há?",
+          "size": 18
+        },
+        {
+          "type": "text",
+          "text": "Como você sabe? Mostre sua ideia.",
+          "size": 17
+        }
+      ],
+      "id": "apostila-p0002"
+    },
+    {
+      "title": "O que chegou e o que saiu",
+      "kicker": "Aula 2 · Observe a ideia",
+      "blocks": [
+        {
+          "type": "image",
+          "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/02-juntar-retirar.png",
+          "height": 365,
+          "alt": "Quatro peças em uma coleção e duas peças novas se juntam. A coleção final contém seis peças. As duas peças novas mantêm uma marca visual diferente para acompanhar a transformação."
+        },
+        {
+          "type": "text",
+          "text": "Mostre o que chegou e o que saiu.",
+          "size": 19
+        },
+        {
+          "type": "text",
+          "text": "Mostre com peças, desenho ou apontamento.",
+          "size": 15
+        }
+      ],
+      "id": "apostila-p0003"
+    },
+    {
+      "title": "Sua vez de descobrir",
+      "kicker": "Aula 2 · Experimente",
+      "blocks": [
+        {
+          "type": "image",
+          "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/02-sua-vez.png",
+          "height": 360,
+          "alt": ""
+        },
+        {
+          "type": "text",
+          "text": "Há 5 peças. Chegam mais 2. Quantas ficam?",
+          "size": 18
+        },
+        {
+          "type": "text",
+          "text": "Como você sabe? Mostre sua ideia.",
+          "size": 17
+        }
+      ],
+      "id": "apostila-p0004"
+    },
+    {
+      "title": "Como deixar os grupos iguais",
+      "kicker": "Aula 3 · Observe a ideia",
+      "blocks": [
+        {
+          "type": "image",
+          "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/03-igual-diferente.png",
+          "height": 365,
+          "alt": "Um grupo tem cinco peças e outro três. A seta mostra a transferência de uma peça do grupo maior para o menor; ambos passam a ter quatro."
+        },
+        {
+          "type": "text",
+          "text": "Deixe os dois grupos iguais.",
+          "size": 19
+        },
+        {
+          "type": "text",
+          "text": "Mostre com peças, desenho ou apontamento.",
+          "size": 15
+        }
+      ],
+      "id": "apostila-p0005"
+    },
+    {
+      "title": "Sua vez de descobrir",
+      "kicker": "Aula 3 · Experimente",
+      "blocks": [
+        {
+          "type": "image",
+          "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/03-sua-vez.png",
+          "height": 360,
+          "alt": ""
+        },
+        {
+          "type": "text",
+          "text": "Há 7 peças em um grupo e 5 em outro. Você pode transferir peças. Deixe os grupos iguais e mostre por que funciona.",
+          "size": 18
+        },
+        {
+          "type": "text",
+          "text": "Como você sabe? Mostre sua ideia.",
+          "size": 17
+        }
+      ],
+      "id": "apostila-p0006"
+    },
+    {
+      "title": "A parte que recomeça",
+      "kicker": "Aula 4 · Observe a ideia",
+      "blocks": [
+        {
+          "type": "image",
+          "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/04-bloco.png",
+          "height": 365,
+          "alt": "A regra repete bola e cubo. Três pares aparecem separados por molduras. Falta a última peça do terceiro par."
+        },
+        {
+          "type": "text",
+          "text": "Qual parte recomeça?",
+          "size": 19
+        },
+        {
+          "type": "text",
+          "text": "Mostre com peças, desenho ou apontamento.",
+          "size": 15
+        }
+      ],
+      "id": "apostila-p0007"
+    },
+    {
+      "title": "Sua vez de descobrir",
+      "kicker": "Aula 4 · Experimente",
+      "blocks": [
+        {
+          "type": "image",
+          "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/04-sua-vez.png",
+          "height": 360,
+          "alt": ""
+        },
+        {
+          "type": "text",
+          "text": "A regra é repetir sol, lua. Quantas posições tem o bloco que se repete?",
+          "size": 18
+        },
+        {
+          "type": "text",
+          "text": "Como você sabe? Mostre sua ideia.",
+          "size": 17
+        }
+      ],
+      "id": "apostila-p0008"
+    },
+    {
+      "title": "A forma continua quando gira",
+      "kicker": "Aula 5 · Observe a ideia",
+      "blocks": [
+        {
+          "type": "image",
+          "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/05-formas.png",
+          "height": 365,
+          "alt": "Dois quadrados iguais, um apoiado numa base e outro girado; os quatro lados permanecem iguais. Ao lado, um triângulo e um círculo para comparar."
+        },
+        {
+          "type": "text",
+          "text": "Gire. O que continua igual?",
+          "size": 19
+        },
+        {
+          "type": "text",
+          "text": "Mostre com peças, desenho ou apontamento.",
+          "size": 15
+        }
+      ],
+      "id": "apostila-p0009"
+    },
+    {
+      "title": "Sua vez de descobrir",
+      "kicker": "Aula 5 · Experimente",
+      "blocks": [
+        {
+          "type": "image",
+          "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/05-sua-vez.png",
+          "height": 360,
+          "alt": ""
+        },
+        {
+          "type": "text",
+          "text": "Quantos lados retos tem um triângulo?",
+          "size": 18
+        },
+        {
+          "type": "text",
+          "text": "Como você sabe? Mostre sua ideia.",
+          "size": 17
+        }
+      ],
+      "id": "apostila-p0010"
+    },
+    {
+      "title": "Do começo até o destino",
+      "kicker": "Aula 6 · Observe a ideia",
+      "blocks": [
+        {
+          "type": "image",
+          "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/06-caminho.png",
+          "height": 365,
+          "alt": "Uma malha de quatro colunas e três linhas. O começo fica no canto inferior esquerdo e o destino no superior direito. Dois caminhos de sete passos seguem ordens diferentes, usando apenas direita e cima."
+        },
+        {
+          "type": "text",
+          "text": "Mostre um caminho até a estrela.",
+          "size": 19
+        },
+        {
+          "type": "text",
+          "text": "Mostre com peças, desenho ou apontamento.",
+          "size": 15
+        }
+      ],
+      "id": "apostila-p0011"
+    },
+    {
+      "title": "Sua vez de descobrir",
+      "kicker": "Aula 6 · Experimente",
+      "blocks": [
+        {
+          "type": "image",
+          "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/06-sua-vez.png",
+          "height": 360,
+          "alt": ""
+        },
+        {
+          "type": "text",
+          "text": "Uma peça começa no lugar 1 de uma fila. Avança 5 espaços. Em que lugar chega?",
+          "size": 18
+        },
+        {
+          "type": "text",
+          "text": "Como você sabe? Mostre sua ideia.",
+          "size": 17
+        }
+      ],
+      "id": "apostila-p0012"
+    },
+    {
+      "title": "Peças que formam outra figura",
+      "kicker": "Aula 7 · Observe a ideia",
+      "blocks": [
+        {
+          "type": "image",
+          "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/07-montagem.png",
+          "height": 365,
+          "alt": "Duas peças formadas por dois quadradinhos cada estão separadas. O alvo é um quadrado formado por quatro quadradinhos. É preciso juntar as duas peças sem sobrepor nem deixar buracos."
+        },
+        {
+          "type": "text",
+          "text": "Encaixe sem deixar buracos.",
+          "size": 19
+        },
+        {
+          "type": "text",
+          "text": "Mostre com peças, desenho ou apontamento.",
+          "size": 15
+        }
+      ],
+      "id": "apostila-p0013"
+    },
+    {
+      "title": "Sua vez de descobrir",
+      "kicker": "Aula 7 · Experimente",
+      "blocks": [
+        {
+          "type": "image",
+          "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/07-sua-vez.png",
+          "height": 360,
+          "alt": ""
+        },
+        {
+          "type": "text",
+          "text": "Junte as duas peças para cobrir o quadrado. Ficou algum buraco?",
+          "size": 18
+        },
+        {
+          "type": "text",
+          "text": "Como você sabe? Mostre sua ideia.",
+          "size": 17
+        }
+      ],
+      "id": "apostila-p0014"
+    },
+    {
+      "title": "Comparar com o mesmo começo",
+      "kicker": "Aula 8 · Observe a ideia",
+      "blocks": [
+        {
+          "type": "image",
+          "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/08-comprimento.png",
+          "height": 365,
+          "alt": "Duas fitas começam na mesma marca. A primeira cobre quatro unidades; a segunda, seis. A régua usa intervalos iguais."
+        },
+        {
+          "type": "text",
+          "text": "Alinhe os começos. Compare.",
+          "size": 19
+        },
+        {
+          "type": "text",
+          "text": "Mostre com peças, desenho ou apontamento.",
+          "size": 15
+        }
+      ],
+      "id": "apostila-p0015"
+    },
+    {
+      "title": "Sua vez de descobrir",
+      "kicker": "Aula 8 · Experimente",
+      "blocks": [
+        {
+          "type": "image",
+          "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/08-sua-vez.png",
+          "height": 360,
+          "alt": ""
+        },
+        {
+          "type": "text",
+          "text": "Uma fita cobre 5 blocos iguais e outra cobre 7. Quantos blocos a segunda cobre a mais?",
+          "size": 18
+        },
+        {
+          "type": "text",
+          "text": "Como você sabe? Mostre sua ideia.",
+          "size": 17
+        }
+      ],
+      "id": "apostila-p0016"
+    },
+    {
+      "title": "Antes, depois e o que se repete no dia",
+      "kicker": "Aula 9 · Observe a ideia",
+      "blocks": [
+        {
+          "type": "image",
+          "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/09-tempo.png",
+          "height": 365,
+          "alt": "Três etapas de uma planta: uma semente no vaso, um broto e uma planta com caule e folhas. A ordem representa o crescimento ao longo do tempo."
+        },
+        {
+          "type": "text",
+          "text": "Mostre o que vem depois.",
+          "size": 19
+        },
+        {
+          "type": "text",
+          "text": "Mostre com peças, desenho ou apontamento.",
+          "size": 15
+        }
+      ],
+      "id": "apostila-p0017"
+    },
+    {
+      "title": "Sua vez de descobrir",
+      "kicker": "Aula 9 · Experimente",
+      "blocks": [
+        {
+          "type": "image",
+          "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/09-sua-vez.png",
+          "height": 360,
+          "alt": ""
+        },
+        {
+          "type": "text",
+          "text": "Mostre: primeiro a semente, depois o broto, por último a planta. O que ajuda a ordenar?",
+          "size": 18
+        },
+        {
+          "type": "text",
+          "text": "Como você sabe? Mostre sua ideia.",
+          "size": 17
+        }
+      ],
+      "id": "apostila-p0018"
+    },
+    {
+      "title": "O que as pistas deixam escolher",
+      "kicker": "Aula 10 · Observe a ideia",
+      "blocks": [
+        {
+          "type": "image",
+          "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/10-pistas.png",
+          "height": 365,
+          "alt": "Três cartões: um triângulo listrado, um quadrado listrado e um círculo sem listras. A pista todos os triângulos são listrados não impede um quadrado de ser listrado."
+        },
+        {
+          "type": "text",
+          "text": "Confira uma pista de cada vez.",
+          "size": 19
+        },
+        {
+          "type": "text",
+          "text": "Mostre com peças, desenho ou apontamento.",
+          "size": 15
+        }
+      ],
+      "id": "apostila-p0019"
+    },
+    {
+      "title": "Sua vez de descobrir",
+      "kicker": "Aula 10 · Experimente",
+      "blocks": [
+        {
+          "type": "image",
+          "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/10-sua-vez.png",
+          "height": 360,
+          "alt": ""
+        },
+        {
+          "type": "text",
+          "text": "Entre círculo, quadrado e triângulo, escolha uma figura com três lados retos.",
+          "size": 18
+        },
+        {
+          "type": "text",
+          "text": "Como você sabe? Mostre sua ideia.",
+          "size": 17
+        }
+      ],
+      "id": "apostila-p0020"
+    },
+    {
+      "title": "Pode, não pode, vai acontecer",
+      "kicker": "Aula 11 · Observe a ideia",
+      "blocks": [
+        {
+          "type": "image",
+          "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/11-chance.png",
+          "height": 365,
+          "alt": "Na caixa da esquerda há três estrelas. Na caixa da direita há uma estrela e dois círculos. Somente na segunda é possível tirar um círculo."
+        },
+        {
+          "type": "text",
+          "text": "De qual caixa pode sair um círculo?",
+          "size": 19
+        },
+        {
+          "type": "text",
+          "text": "Mostre com peças, desenho ou apontamento.",
+          "size": 15
+        }
+      ],
+      "id": "apostila-p0021"
+    },
+    {
+      "title": "Sua vez de descobrir",
+      "kicker": "Aula 11 · Experimente",
+      "blocks": [
+        {
+          "type": "image",
+          "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/11-sua-vez.png",
+          "height": 360,
+          "alt": ""
+        },
+        {
+          "type": "text",
+          "text": "Uma caixa tem somente três peças com estrela. Tirar uma peça com lua é certo, possível ou impossível?",
+          "size": 18
+        },
+        {
+          "type": "text",
+          "text": "Como você sabe? Mostre sua ideia.",
+          "size": 17
+        }
+      ],
+      "id": "apostila-p0022"
+    },
+    {
+      "title": "Mostre como você descobriu",
+      "kicker": "Aula 12 · Observe a ideia",
+      "blocks": [
+        {
+          "type": "image",
+          "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/12-mostrar.png",
+          "height": 365,
+          "alt": "Três cartões: um triângulo listrado, um quadrado listrado e um círculo sem listras. A pista todos os triângulos são listrados não impede um quadrado de ser listrado."
+        },
+        {
+          "type": "text",
+          "text": "Mostre como você descobriu.",
+          "size": 19
+        },
+        {
+          "type": "text",
+          "text": "Mostre com peças, desenho ou apontamento.",
+          "size": 15
+        }
+      ],
+      "id": "apostila-p0023"
+    },
+    {
+      "title": "Sua vez de descobrir",
+      "kicker": "Aula 12 · Experimente",
+      "blocks": [
+        {
+          "type": "image",
+          "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/12-sua-vez.png",
+          "height": 360,
+          "alt": ""
+        },
+        {
+          "type": "text",
+          "text": "Monte dois grupos com 5 peças cada, um em fila e outro espalhado. Mostre como conferir que são iguais, sem confiar no comprimento da fila.",
+          "size": 18
+        },
+        {
+          "type": "text",
+          "text": "Como você sabe? Mostre sua ideia.",
+          "size": 17
+        }
+      ],
+      "id": "apostila-p0024"
+    }
+  ]
+}

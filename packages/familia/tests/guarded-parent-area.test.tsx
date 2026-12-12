@@ -80,7 +80,7 @@ describe('percurso parental por guarda', () => {
     expect(screen.queryByLabelText('Nome completo da criança') === null).toBe(true)
     fireEvent.click(screen.getByRole('tab', { name: 'Perfil' }))
     expect(screen.getByText('Seu acompanhamento')).toBeTruthy()
-    // Jogos, o que a criança contou e os desenhos das aulas têm fonte parental própria e não abrem cadastro,
+    // Jogos, o que a criança contou, os desenhos e os testes das aulas têm fonte parental própria e não abrem cadastro,
     // aparelhos ou cobrança.
     expect(
       paths.every(
@@ -88,7 +88,8 @@ describe('percurso parental por guarda', () => {
           path.startsWith('/api/familia/learners?') ||
           path === `/api/familia/children/${id}/games` ||
           path === `/api/familia/children/${id}/lesson-notes` ||
-          path === `/api/familia/children/${id}/lesson-drawings`,
+          path === `/api/familia/children/${id}/lesson-drawings` ||
+          path === `/api/familia/children/${id}/investigations`,
       ),
     ).toBe(true)
   })

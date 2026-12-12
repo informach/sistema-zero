@@ -1,0 +1,25 @@
+[engaging, energetic, conversational voice] Um invariante é uma propriedade que permanece após cada ação permitida. Pode ser um total, um resto, uma diferença, a paridade ou uma coloração. Para usá-lo, defina a propriedade, verifique uma ação genérica e compare início e objetivo. Se os valores forem incompatíveis, o objetivo é impossível. Também é útil procurar uma quantidade que só aumenta ou diminui: ela pode limitar o número de passos. Em problemas de extremos, escolher o maior, menor ou mais à esquerda pode forçar uma relação. Uma dupla contagem calcula o mesmo conjunto de duas maneiras; é preciso dizer o que cada lado conta. Exemplos ajudam a descobrir a propriedade, mas a prova precisa cobrir todas as jogadas permitidas.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Vamos começar por um caso concreto e dar significado a cada símbolo usado. Compare uma operação com a propriedade que ela pode preservar. Uma operação retira duas peças de uma coleção. A paridade da quantidade muda? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Não. Subtrair dois conserva o resto na divisão por dois. Relacione o resultado ao desenho ou à tabela antes de generalizar. Compare outro caso: Em uma lousa estão os números de 1 a 10. A cada passo, apagam-se dois números a e b e escreve-se a mais b. O que não muda a cada passo? Pause para tentar. Ao continuar, confira: Trocar a e b por a mais b mantém a soma total, que é sempre 55.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Formule uma previsão para este segundo caso e registre por que a espera. Compare uma operação com a propriedade que ela pode preservar. Uma operação retira duas peças de uma coleção. A paridade da quantidade muda? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Não. Subtrair dois conserva o resto na divisão por dois. Compare previsão e resultado. Separe o que observou da explicação que propôs. Compare outro caso: Um tabuleiro 8 vezes 8 perdeu duas casas de cantos opostos. É possível cobri-lo com 31 dominós de 1 vezes 2? Pause para tentar. Ao continuar, confira: Os cantos opostos têm a mesma cor, então restam 32 casas de uma cor e 30 da outra. Cada dominó cobre uma casa de cada cor, e 31 dominós cobririam 31 de cada.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Acompanhe a mesma relação numa representação diferente. Compare uma operação com a propriedade que ela pode preservar. Você começa com 5 peças e cada jogada acrescenta ou retira duas. Pode chegar a 12? Justifique. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Não. Todas as quantidades alcançadas são ímpares; 12 é par. Indique o que cada parte do registro representa e onde as duas leituras concordam.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Teste uma mudança por vez e observe quais condições continuam necessárias. Compare uma operação com a propriedade que ela pode preservar. Você começa com 5 peças e cada jogada acrescenta ou retira duas. Pode chegar a 12? Justifique. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Não. Todas as quantidades alcançadas são ímpares; 12 é par. Um caso favorável pode apoiar uma hipótese, mas sozinho não prova que ela vale sempre. Compare outro caso: Em uma turma, cada um dos 20 estudantes participa de exatamente 3 clubes, e cada clube tem exatamente 5 estudantes. Quantos clubes existem? Pause para tentar. Ao continuar, confira: Contando pares (estudante, clube): 20 vezes 3 é igual a 60 é igual a 5 vezes clubes, então há 12 clubes.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Agora a tarefa pede explicar ou justificar. Prepare um argumento antes de conferir. Compare uma operação com a propriedade que ela pode preservar. Numa operação, dois inteiros a e b são trocados por a mais 1 e b menos 1. Partindo de (3,9), é possível chegar a (5,8)? Justifique. Depois descreva um objetivo alcançável. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Não: a soma inicial é 12, o objetivo soma 13 e toda operação conserva a soma. (5,7) é alcançável em duas operações. Confira se o argumento atende a todos os casos declarados. Uma fala ou um esquema pode preparar a escrita. Compare outro caso: Na lousa estão escritos 10 sinais de mais e 15 sinais de menos. A cada passo, apagam-se dois sinais: iguais viram um mais, diferentes viram um menos. Qual sinal resta no fim? Pause para tentar. Ao continuar, confira: Dois menos viram um mais (menos diminui 2); dois mais viram um mais (menos não muda); um de cada vira menos (menos não muda). O número de sinais de menos nunca muda de paridade: começa em 15, ímpar, e termina em 1.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Observar um padrão em algumas jogadas sem justificar que toda ação permitida o conserva. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.

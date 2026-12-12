@@ -127,6 +127,21 @@ describe('a aula grava e lê o que a criança contou, na conta', () => {
     ])
   })
 
+  test('o "Conte o que você aprendeu" do Inventor: três registros da aula toda, sem parte', async () => {
+    const { notesService, notes } = service()
+    for (const kind of ['aprendi_sei', 'aprendi_suponho', 'aprendi_verificar'])
+      await notesService.write(casa, AULA, { kind, text: `Texto de ${kind}` })
+    expect(notes.rows.map((row) => [row.kind, row.sectionId])).toEqual([
+      ['aprendi_sei', null],
+      ['aprendi_suponho', null],
+      ['aprendi_verificar', null],
+    ])
+    await expect(
+      notesService.write(casa, AULA, { kind: 'aprendi_sei', sectionId: PARTE, text: 'Com parte' }),
+    ).rejects.toMatchObject({ code: 'VALIDATION_ERROR' })
+    expect(notes.rows).toHaveLength(3)
+  })
+
   test('a previsão precisa da parte, e a parte tem de ser da aula', async () => {
     const { notesService, notes } = service()
     for (const input of [

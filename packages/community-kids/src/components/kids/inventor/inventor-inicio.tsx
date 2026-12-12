@@ -1,8 +1,7 @@
 import { Bug, Check, Flag, FlaskConical, Gamepad2, Zap } from 'lucide-react'
 import type { CSSProperties } from 'react'
 import { cn } from '@/lib/cn'
-import type { MetaDoDia } from '@/lib/meta-do-dia'
-import { ExploradorCarta, type ParteDaAula } from '../explorador/explorador-parts'
+import type { ParteDaAula } from '../explorador/explorador-parts'
 
 /**
  * As peças do Início do Inventor (11–12 anos, proposta visual de 11/12/2026, pranchas P1 e P2).
@@ -77,49 +76,6 @@ export function PartesEmGrade({ partes }: { partes: readonly ParteDaAula[] }) {
         )
       })}
     </ol>
-  )
-}
-
-/** A meta do dia em anel (do Duolingo): XP de hoje contra a meta, com a frase do que falta. */
-export function MetaDoDiaCartao({ meta }: { meta: MetaDoDia | null }) {
-  if (!meta) return null
-  const raio = 34
-  const volta = 2 * Math.PI * raio
-  return (
-    <ExploradorCarta titulo="Meta do dia">
-      <div className="flex items-center gap-4">
-        <svg
-          width="92"
-          height="92"
-          viewBox="0 0 92 92"
-          role="img"
-          aria-label={`${meta.feito} de ${meta.meta} XP hoje`}
-          className="shrink-0"
-        >
-          <circle cx="46" cy="46" r={raio} fill="none" stroke="#dde5f0" strokeWidth="12" />
-          <circle
-            cx="46"
-            cy="46"
-            r={raio}
-            fill="none"
-            stroke="#ffc02e"
-            strokeWidth="12"
-            strokeLinecap="round"
-            strokeDasharray={`${(volta * meta.percentual) / 100} ${volta}`}
-            transform="rotate(-90 46 46)"
-          />
-          <g transform="translate(34 34)" className="text-[#b98100]">
-            <Zap width="24" height="24" fill="currentColor" stroke="none" aria-hidden />
-          </g>
-        </svg>
-        <div>
-          <p className="font-black text-xl">
-            {meta.feito} de {meta.meta} XP
-          </p>
-          <p className="font-bold text-(--sz-ink-muted) text-sm">{meta.frase}</p>
-        </div>
-      </div>
-    </ExploradorCarta>
   )
 }
 

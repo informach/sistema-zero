@@ -1,0 +1,61 @@
+{
+  "kind": "illustration",
+  "title": "O mesmo par respeita as duas condições",
+  "description": "Duas barras representam x+y=10 e x−y=2, com x=6 e y=4. A parte que sobra na comparação vale dois.",
+  "width": 800,
+  "height": 440,
+  "elements": [
+    {
+      "shape": "rect",
+      "origin": [100, 95],
+      "width": 360,
+      "height": 65,
+      "color": "teal",
+      "outline": false
+    },
+    {
+      "shape": "rect",
+      "origin": [460, 95],
+      "width": 240,
+      "height": 65,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "text",
+      "origin": [110, 75],
+      "text": "x + y = 10",
+      "size": 30,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [100, 230],
+      "width": 360,
+      "height": 65,
+      "color": "teal",
+      "outline": false
+    },
+    {
+      "shape": "rect",
+      "origin": [100, 320],
+      "width": 240,
+      "height": 65,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "line",
+      "points": [[340, 305], [460, 305]],
+      "color": "blue",
+      "dashed": false
+    },
+    {
+      "shape": "text",
+      "origin": [380, 345],
+      "text": "2",
+      "size": 30,
+      "color": "ink"
+    }
+  ]
+}

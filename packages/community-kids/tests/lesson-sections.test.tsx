@@ -26,8 +26,9 @@ import {
   type LessonDraftCloud,
 } from '@sistemazero/member-shell/lib/lesson-draft-cloud'
 import type { LessonDetailView } from '@sistemazero/member-shell/lib/types'
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { useState } from 'react'
+import { FaiscaRespostaFaixa } from '../src/components/kids/faisca/faisca-aula'
 import { KidsLessonCopy } from '../src/components/kids/kids-lesson-copy'
 
 import {
@@ -111,9 +112,14 @@ afterEach(() => {
 
 describe('aula por seções', () => {
   test.each([
-    false,
-    true,
-  ])('parte com envio em dia: o avanço espera o editor e a conta; falha impede o pedido: %s', async (fail) => {
+    { fail: false, feedback: false },
+    { fail: true, feedback: false },
+    { fail: false, feedback: true },
+    { fail: true, feedback: true },
+  ])('parte com envio em dia: avanço espera editor e conta; falha:$fail resposta:$feedback', async ({
+    fail,
+    feedback,
+  }) => {
     const local = Promise.withResolvers<void>()
     const remote = Promise.withResolvers<void>()
     let confirming = false
@@ -167,10 +173,30 @@ describe('aula por seções', () => {
     }
     render(
       <LessonPlayerProvider value={{ ...player, lessonDrafts: cloud }}>
-        <LessonSections lesson={marcada} renderBlocks={() => <Editor />} />
+        <LessonSections
+          lesson={marcada}
+          renderBlocks={() => <Editor />}
+          renderFeedback={
+            feedback
+              ? (forwardAction) => (
+                  <div data-testid="resposta-faixa">
+                    <FaiscaRespostaFaixa
+                      resposta={{ passed: true, objectives: [] }}
+                      onFechar={() => {}}
+                      continuationAction={forwardAction}
+                    />
+                  </div>
+                )
+              : undefined
+          }
+        />
       </LessonPlayerProvider>,
     )
-    fireEvent.click(screen.getByRole('button', { name: 'Próxima parte' }))
+    fireEvent.click(
+      (feedback ? within(screen.getByTestId('resposta-faixa')) : screen).getByRole('button', {
+        name: 'Próxima parte',
+      }),
+    )
     expect(navigated).not.toContain('second')
     expect(confirming).toBe(false)
     expect(screen.getByTestId('editor').hasAttribute('inert')).toBe(true)

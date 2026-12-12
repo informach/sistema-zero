@@ -195,7 +195,9 @@ export function ToolButton({
       {...props}
       style={{
         ...props.style,
-        ...(large ? { minHeight: 56, minWidth: 56 } : {}),
+        // "Botões maiores": o toque da faixa (o host já o sobe um degrau, C4 de 12/12/2026); sem
+        // faixa, os 56px de sempre.
+        ...(large ? { minHeight: 'var(--fx-toque, 56px)', minWidth: 'var(--fx-toque, 56px)' } : {}),
         ...(words ? { height: 'auto' } : {}),
         ...(presentation?.supports.reducedMotion ? { transition: 'none' } : {}),
       }}

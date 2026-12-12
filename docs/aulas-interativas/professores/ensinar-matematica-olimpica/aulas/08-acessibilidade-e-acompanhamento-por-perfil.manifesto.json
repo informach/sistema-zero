@@ -1,0 +1,64 @@
+{
+  "version": 5,
+  "courseSlug": "ensinar-matematica-olimpica",
+  "lessonSlug": "ensinar-matematica-olimpica-08-acessibilidade-e-acompanhamento-por-perfil",
+  "title": "Acessibilidade e acompanhamento por perfil",
+  "blocks": [
+    {
+      "key": "video-8-ideia",
+      "plannedVideo": "Título: Acessibilidade e acompanhamento por perfil\n\nFala integral e direção visual no roteiro 08-acessibilidade-e-acompanhamento-por-perfil.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-8-caso",
+      "plannedVideo": "Título: Uma situação para analisar\n\nFala integral e direção visual no roteiro 08-acessibilidade-e-acompanhamento-por-perfil.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-8-aplicar",
+      "plannedVideo": "Título: Leve a ideia para sua prática\n\nFala integral e direção visual no roteiro 08-acessibilidade-e-acompanhamento-por-perfil.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Acessibilidade e acompanhamento por perfil",
+      "objective": "As alternativas mantêm uma decisão matemática significativa.",
+      "intent": "explanation",
+      "blockKeys": ["video-8-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-8-ideia"]
+      }
+    },
+    {
+      "key": "caso",
+      "title": "Uma situação para analisar",
+      "objective": "As alternativas mantêm uma decisão matemática significativa.",
+      "intent": "explanation",
+      "blockKeys": ["video-8-caso"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-8-caso"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Leve a ideia para sua prática",
+      "objective": "As alternativas mantêm uma decisão matemática significativa.",
+      "intent": "explanation",
+      "blockKeys": ["video-8-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-8-aplicar"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "kind": "illustration",
+  "title": "Grupos completos e sobra",
+  "description": "Dezesseis unidades: dois grupos completos de sete e duas unidades fora dos grupos. O resto precisa ser menor que sete.",
+  "width": 800,
+  "height": 440,
+  "elements": [
+    {
+      "shape": "rect",
+      "origin": [55, 80],
+      "width": 250,
+      "height": 230,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "circle",
+      "center": [100, 135],
+      "radius": 18,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [175, 135],
+      "radius": 18,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [250, 135],
+      "radius": 18,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [100, 210],
+      "radius": 18,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [175, 210],
+      "radius": 18,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [250, 210],
+      "radius": 18,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [100, 285],
+      "radius": 18,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "rect",
+      "origin": [335, 80],
+      "width": 250,
+      "height": 230,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "circle",
+      "center": [380, 135],
+      "radius": 18,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [455, 135],
+      "radius": 18,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [530, 135],
+      "radius": 18,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [380, 210],
+      "radius": 18,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [455, 210],
+      "radius": 18,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [530, 210],
+      "radius": 18,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [380, 285],
+      "radius": 18,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [685, 155],
+      "radius": 23,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [685, 245],
+      "radius": 23,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "text",
+      "origin": [90, 390],
+      "text": "Grupos de sete. O que sobra?",
+      "size": 30,
+      "color": "ink"
+    }
+  ]
+}

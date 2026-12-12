@@ -6,6 +6,8 @@ import { SZ_AUDIO_MODULE_DESCRIPTOR } from '@sistemazero/core/studio/python-prov
 import { StudioPythonDistributionSchema } from '@sistemazero/core/studio/python-runtime-distribution'
 import {
   PYTHON_BACKGROUND_FOCUS_FEATURE,
+  PYTHON_BINDING_EVIDENCE_FEATURE,
+  PYTHON_BOUND_MEMBER_EVIDENCE_FEATURE,
   PYTHON_MOLDA_REGIONS_FEATURE,
   PYTHON_MOLDA_RELEVO_FEATURE,
   PYTHON_MOLDA_SCENE_FEATURE,
@@ -15,6 +17,12 @@ import {
   PYTHON_PINTA_SCENE_MODULE_PATHS,
   PYTHON_PINTA_WORLD_FEATURE,
   PYTHON_PROJECT_MISSION_FEATURE,
+  PYTHON_PROJECT_MODULE_PROBES_FEATURE,
+  PYTHON_PROJECT_SPRITE_FRAME_FEATURE,
+  PYTHON_PROJECT_SPRITE_PROBES_FEATURE,
+  PYTHON_PUBLIC_NAMESPACE_FEATURE,
+  PYTHON_PYGAME_GROUP_DRAW_FEATURE,
+  PYTHON_SOURCE_ANALYSIS_FEATURE,
 } from '@sistemazero/core/studio/python-runtime-features'
 import { PGZERO_MODULE_FILES } from '../src/runtime/python/pgzero/contract'
 import { buildPythonPintaScenesModule } from '../src/runtime/python/pintaScenesModule'
@@ -93,6 +101,7 @@ export async function buildPythonRuntimeDistribution(
     ['bootResourceReader', 'boot-reader'],
     ['standalone', 'standalone'],
     ['inspectStandalone', 'inspect'],
+    ['sourceAnalysisStandalone', 'source-analysis'],
     ['playtestStandalone', 'playtest'],
     ['turtle/renderer', 'turtle-renderer'],
     ['turtle/graphicsProtocol', 'turtle-protocol'],
@@ -254,6 +263,14 @@ export async function buildPythonRuntimeDistribution(
     features: [
       ...TURTLE_RUNTIME_FEATURES,
       PYTHON_PROJECT_MISSION_FEATURE,
+      PYTHON_BINDING_EVIDENCE_FEATURE,
+      PYTHON_BOUND_MEMBER_EVIDENCE_FEATURE,
+      PYTHON_SOURCE_ANALYSIS_FEATURE,
+      PYTHON_PUBLIC_NAMESPACE_FEATURE,
+      PYTHON_PROJECT_MODULE_PROBES_FEATURE,
+      PYTHON_PROJECT_SPRITE_PROBES_FEATURE,
+      PYTHON_PROJECT_SPRITE_FRAME_FEATURE,
+      PYTHON_PYGAME_GROUP_DRAW_FEATURE,
       PYTHON_PINTA_WORLD_FEATURE,
       PYTHON_PINTA_PHYSICS_FEATURE,
       ...(pintaScenes ? [PYTHON_PINTA_REGIONS_FEATURE] : []),

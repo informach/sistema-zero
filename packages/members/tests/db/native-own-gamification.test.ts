@@ -621,13 +621,18 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         s.context().storage,
         clock,
         async (tx, _identity, budget) => {
-          await budget(new Date(base + 1000).toISOString())
-          await budget(new Date(base + 1500).toISOString())
-          await budget()
-          const [row] = await tx.execute<{ timeout: string }>(
-            sql`select current_setting('statement_timeout') as timeout`,
-          )
-          expect(row?.timeout).toBe('1s')
+          let previous = 1000
+          for (const limit of [base + 1000, base + 1500, undefined]) {
+            await budget(limit === undefined ? undefined : new Date(limit).toISOString())
+            const [row] = await tx.execute<{ timeoutMs: number }>(
+              sql`select (extract(epoch from current_setting('statement_timeout')::interval)*1000)::integer as "timeoutMs"`,
+            )
+            // O relógio físico já consumiu parte do prazo, mesmo com o civil parado.
+            const remaining = row?.timeoutMs ?? 0
+            expect(remaining).toBeGreaterThan(0)
+            expect(remaining).toBeLessThanOrEqual(previous)
+            previous = remaining
+          }
         },
       )
     })

@@ -1,0 +1,64 @@
+{
+  "version": 5,
+  "courseSlug": "apoiar-a-preparacao-matematica",
+  "lessonSlug": "apoiar-a-preparacao-matematica-05-organizar-uma-rotina-que-pode-ser-retomada",
+  "title": "Organizar uma rotina que pode ser retomada",
+  "blocks": [
+    {
+      "key": "video-5-ideia",
+      "plannedVideo": "Título: Organizar uma rotina que pode ser retomada\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-05-organizar-uma-rotina-que-pode-ser-retomada.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-5-caso",
+      "plannedVideo": "Título: Uma situação para analisar\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-05-organizar-uma-rotina-que-pode-ser-retomada.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-5-aplicar",
+      "plannedVideo": "Título: Leve a ideia para sua prática\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-05-organizar-uma-rotina-que-pode-ser-retomada.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Organizar uma rotina que pode ser retomada",
+      "objective": "O plano é viável e identifica pelo menos uma retomada posterior com caso novo.",
+      "intent": "explanation",
+      "blockKeys": ["video-5-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-5-ideia"]
+      }
+    },
+    {
+      "key": "caso",
+      "title": "Uma situação para analisar",
+      "objective": "O plano é viável e identifica pelo menos uma retomada posterior com caso novo.",
+      "intent": "explanation",
+      "blockKeys": ["video-5-caso"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-5-caso"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Leve a ideia para sua prática",
+      "objective": "O plano é viável e identifica pelo menos uma retomada posterior com caso novo.",
+      "intent": "explanation",
+      "blockKeys": ["video-5-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-5-aplicar"]
+      }
+    }
+  ]
+}

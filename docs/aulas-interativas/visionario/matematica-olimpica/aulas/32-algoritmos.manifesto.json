@@ -1,0 +1,97 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-visionario",
+  "lessonSlug": "matematica-olimpica-visionario-32-algoritmos",
+  "title": "Seguir, desfazer e explicar um procedimento",
+  "blocks": [
+    {
+      "key": "video-32-ideia",
+      "plannedVideo": "Título: Seguir, desfazer e explicar um procedimento\n\nFala integral e direção visual no roteiro 32-algoritmos.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-32-aplicar",
+      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 32-algoritmos.roteiro.md, Parte 2."
+    },
+    {
+      "key": "verificacao",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 100,
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Uma máquina dobra e depois soma 5. Sua saída foi 17. Qual era a entrada?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "8.0"
+              },
+              {
+                "id": "b",
+                "label": "9.0"
+              },
+              {
+                "id": "c",
+                "label": "10.0"
+              },
+              {
+                "id": "d",
+                "label": "6.0"
+              },
+              {
+                "id": "e",
+                "label": "7.0"
+              }
+            ],
+            "correctChoiceIds": ["d"],
+            "explanation": "Desfaça na ordem inversa: (17−5)/2=6."
+          }
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Seguir, desfazer e explicar um procedimento",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "intent": "explanation",
+      "blockKeys": ["video-32-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-32-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Um exemplo para conferir",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "intent": "explanation",
+      "blockKeys": ["video-32-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-32-aplicar"]
+      }
+    },
+    {
+      "key": "revisao",
+      "title": "Uma resposta para conferir",
+      "objective": "Aplicar a ideia num caso novo.",
+      "intent": "explanation",
+      "blockKeys": ["verificacao"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "kind": "illustration",
+  "title": "Da observação ao próximo passo",
+  "description": "Um percurso em cinco etapas: observar, compreender a dificuldade, apoiar uma decisão, propor um caso novo e acompanhar a retomada.",
+  "width": 800,
+  "height": 440,
+  "elements": [
+    {
+      "shape": "rect",
+      "origin": [45, 60],
+      "width": 215,
+      "height": 110,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [60, 125],
+      "text": "Observe",
+      "size": 25,
+      "color": "ink"
+    },
+    {
+      "shape": "line",
+      "points": [[265, 115], [288, 115]],
+      "color": "ink",
+      "dashed": false
+    },
+    {
+      "shape": "rect",
+      "origin": [295, 60],
+      "width": 215,
+      "height": 110,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [310, 125],
+      "text": "Compreenda",
+      "size": 25,
+      "color": "ink"
+    },
+    {
+      "shape": "line",
+      "points": [[515, 115], [538, 115]],
+      "color": "ink",
+      "dashed": false
+    },
+    {
+      "shape": "rect",
+      "origin": [545, 60],
+      "width": 215,
+      "height": 110,
+      "color": "amber",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [560, 125],
+      "text": "Apoie",
+      "size": 25,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [45, 250],
+      "width": 215,
+      "height": 110,
+      "color": "violet",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [60, 315],
+      "text": "Novo caso",
+      "size": 25,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [295, 250],
+      "width": 215,
+      "height": 110,
+      "color": "green",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [310, 315],
+      "text": "Retome",
+      "size": 25,
+      "color": "ink"
+    }
+  ]
+}

@@ -21,7 +21,12 @@ const canonicalText = (max: number) =>
     .string()
     .min(1)
     .refine((value) => value === value.trim() && Array.from(value).length <= max)
-export const LessonCreationToolSchema = z.enum(['lesson-studio', 'lesson-pinta', 'lesson-molda'])
+export const LessonCreationToolSchema = z.enum([
+  'lesson-studio',
+  'lesson-pinta',
+  'lesson-molda',
+  'lesson-pensa',
+])
 export type LessonCreationTool = z.infer<typeof LessonCreationToolSchema>
 const distinctParts = <T extends { hash: string }>(parts: readonly T[]) =>
   new Set(parts.map((part) => part.hash)).size === parts.length
@@ -36,6 +41,7 @@ export const LessonCreationEncodingSchema = z.discriminatedUnion('kind', [
   }),
   z.strictObject({ kind: z.literal('studio_parts'), requirements: StudioSealedRequirementsSchema }),
   z.strictObject({ kind: z.literal('molda_document') }),
+  z.strictObject({ kind: z.literal('pensa_board_document') }),
 ])
 export const LessonCreationPublicationSchema = z.strictObject({
   courseId: z.uuid(),
@@ -52,7 +58,8 @@ const encodingMatches = (
 ) =>
   (tool === 'lesson-studio' && encoding.kind === 'studio_parts') ||
   (tool === 'lesson-pinta' && encoding.kind === 'pinta_lesson_document') ||
-  (tool === 'lesson-molda' && encoding.kind === 'molda_document')
+  (tool === 'lesson-molda' && encoding.kind === 'molda_document') ||
+  (tool === 'lesson-pensa' && encoding.kind === 'pensa_board_document')
 
 /** Independently hashed by the BFF; no browser-provided subject, publication or permission. */
 export const LessonCreationRequestSchema = z
@@ -89,7 +96,8 @@ export const LessonCreationRequestSchema = z
         request.encoding.requirements.projectFormat !== request.formatVersion) ||
       (request.encoding.kind === 'pinta_lesson_document' &&
         (request.formatVersion !== 8 || request.maxReadFormatVersion !== 8)) ||
-      (request.tool !== 'lesson-pinta' && request.maxReadFormatVersion !== null)
+      (request.tool !== 'lesson-pinta' && request.maxReadFormatVersion !== null) ||
+      (request.tool === 'lesson-pensa' && request.formatVersion !== 1)
     )
       ctx.addIssue({ code: 'custom', message: 'O formato não corresponde ao rascunho da aula.' })
     if (

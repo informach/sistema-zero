@@ -1,0 +1,1 @@
+[engaging, conversational voice] Aditividade dá f(0) é igual a 0 e f( menos x) é igual a menos f(x). Como q·f(1/q) é igual a f(1) é igual a 3, f(1/q) é igual a 3/q; somando ou usando sinal, f(p/q) é igual a 3p/q.

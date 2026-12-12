@@ -25,7 +25,7 @@ const GALLERY_COPY = `creations/@/lesson-submissions/${UUID}/${UUID}/${UUID}/`
 export const CREATION_SUBJECT_ERASURE_PREFIX_SHAPES = {
   learner_profile: [
     'creations/@/',
-    'creations/@/(studio|pinta|molda|lesson-studio|lesson-pinta|lesson-molda)/',
+    'creations/@/(studio|pinta|molda|lesson-studio|lesson-pinta|lesson-molda|lesson-pensa)/',
     GALLERY_COPY,
     'subject-creations/v1/learner_profile/creations/@/',
     `subject-lesson-creations/v1/learner_profile/${BIRTH}/creations/@/`,

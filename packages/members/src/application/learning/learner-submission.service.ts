@@ -1,3 +1,4 @@
+import { pensaContentFingerprint } from '@sistemazero/core/creations/pensa-content-fingerprint'
 import { ValidationError } from '@sistemazero/core/errors'
 import { ForbiddenError } from '@sistemazero/core/http'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
@@ -147,6 +148,8 @@ export class LearnerSubmissionService {
                 ? copyStudioProjectJson(captured.project)
                 : captured.project,
             ),
+      pensaFingerprint =
+        captured.kind === 'pensa' ? await pensaContentFingerprint(prepared.project) : null,
       command: LearningSubmissionDeliveryCommand = {
         id,
         lessonId,
@@ -158,8 +161,14 @@ export class LearnerSubmissionService {
         messageSpoken: noteSpoken,
         contentFingerprint:
           options.pintaDocument?.fingerprint ??
-          (options.gallery ? null : (captured.fingerprint ?? null)),
+          (options.gallery ? null : (pensaFingerprint ?? captured.fingerprint ?? null)),
       }
+    if (
+      captured.kind === 'pensa' &&
+      captured.fingerprint &&
+      captured.fingerprint !== pensaFingerprint
+    )
+      throw new ValidationError('O quadro mudou antes do envio. Confira e envie de novo.')
     assertSubmissionDocumentSize(captured.kind, command.project)
     const accepted = await this.deps.delivery.findReceipt(scope.context, command)
     if (accepted) {
@@ -176,7 +185,10 @@ export class LearnerSubmissionService {
       if (
         !block ||
         !content ||
-        (content.kind !== 'studio' && content.kind !== 'pinta' && content.kind !== 'molda')
+        (content.kind !== 'studio' &&
+          content.kind !== 'pinta' &&
+          content.kind !== 'molda' &&
+          content.kind !== 'pensa')
       )
         throw submissionBlockNotFoundError(captured.kind)
       if (
@@ -191,7 +203,10 @@ export class LearnerSubmissionService {
       // bloco de outro tipo, na mesma ordem de antes.
       this.deps.sections.assertSubmissionBlock(inspection, blockId)
       if (block.contentRevision !== captured.revision) throw new LearningConflictError()
-      if (Boolean(content.kind !== 'molda' && content.gallery) !== Boolean(options.gallery))
+      if (
+        Boolean((content.kind === 'studio' || content.kind === 'pinta') && content.gallery) !==
+        Boolean(options.gallery)
+      )
         throw new ValidationError('Use a seleção da galeria para enviar esta atividade.')
       if (options.gallery && options.gallery.revision !== captured.revision)
         throw new LearningConflictError()

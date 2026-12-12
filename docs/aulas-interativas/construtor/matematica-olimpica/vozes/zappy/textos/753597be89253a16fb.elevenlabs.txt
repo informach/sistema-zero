@@ -1,0 +1,1 @@
+[engaging, conversational voice] A posição 30 de um padrão está no símbolo quadrado. O bloco declarado é estrela, círculo, quadrado. Em quais das posições 30, 31, 32, 33, 34, 35 aparece o mesmo símbolo? Justifique sem desenhar tudo.

@@ -159,7 +159,7 @@ export function LessonRehearsal({
   const externalBlockIds =
     section?.completion?.blockIds.filter((id) => {
       const block = lesson.blocks.find((b) => b.id === id)
-      return block && ['studio', 'pinta', 'molda', 'video', 'ebook'].includes(block.kind)
+      return block && ['studio', 'pinta', 'molda', 'pensa', 'video', 'ebook'].includes(block.kind)
     }) ?? []
   const fixtureApplicable = Boolean(section?.completion?.platformAction || externalBlockIds.length)
   return (
@@ -340,6 +340,7 @@ export function LessonRehearsal({
                 assertCurrent()
                 checks = await checkPythonSectionProject({
                   project,
+                  sectionId: section.id,
                   checks: criteria.filter(
                     (criterion) => criterion.programmingLanguage === 'python',
                   ),

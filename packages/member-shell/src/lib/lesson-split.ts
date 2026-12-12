@@ -94,7 +94,11 @@ export type SplitBlock = { id: string; kind: string; content?: unknown; gallery?
 /** O editor embarcado: Estúdio, Pinta e Molda. É o único que fica MONTADO entre as partes. */
 export function ehEditorDeSecao(block: SplitBlock): boolean {
   return (
-    (block.kind === 'studio' || block.kind === 'pinta' || block.kind === 'molda') && !block.gallery
+    (block.kind === 'studio' ||
+      block.kind === 'pinta' ||
+      block.kind === 'molda' ||
+      block.kind === 'pensa') &&
+    !block.gallery
   )
 }
 

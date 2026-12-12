@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, test } from 'bun:test'
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
-import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { StrictMode } from 'react'
 import { COPY } from '../core/copy'
 import { GALLERY_SHELL_COPY } from '../core/galleryShellCopy'
@@ -826,9 +826,13 @@ describe('galeria: a tela inicial por faixa', () => {
     expect(linhas.every((li) => li.className.includes('sz-tool-row'))).toBe(true)
     expect(linhas[0]?.textContent).toContain('Mudou')
     expect(within(grid).getByRole('button', { name: `${COPY.gallery.remove} grama` })).toBeDefined()
-    fireEvent.change(screen.getByRole('combobox', { name: 'Ordenar' }), {
-      target: { value: 'nome' },
-    })
+    // O "Ordenar" é a Escolha da faixa (C3): três botões, sem lista nativa.
+    expect(screen.queryByRole('combobox', { name: 'Ordenar' })).toBeNull()
+    fireEvent.click(
+      within(screen.getByRole('group', { name: 'Ordenar' })).getByRole('button', {
+        name: 'Nome (A–Z)',
+      }),
+    )
     const nomes = creations(grid).map((li) => li.querySelector('.sz-tool-row__name')?.textContent)
     expect(nomes).toEqual([...nomes].sort((a, b) => (a ?? '').localeCompare(b ?? '', 'pt-BR')))
   })
@@ -838,10 +842,37 @@ describe('galeria: a tela inicial por faixa', () => {
     expect(document.querySelector('[data-sz-gallery-band="construtor"]')).toBeTruthy()
   })
 
-  test('Arquiteto: a galeria de sempre', async () => {
+  test('Arquiteto: a galeria de sempre com UM começo (sai o cartão "Nova criação")', async () => {
     await galeriaNaFaixa('arquiteto', [makeModel()])
     expect(document.querySelector('.sz-tool-band-intro')).toBeNull()
-    expect(screen.getByRole('button', { name: COPY.gallery.create })).toBeDefined()
-    expect(screen.getByRole('button', { name: NEW_CARD_NAME })).toBeDefined()
+    expect(screen.getAllByRole('button', { name: COPY.gallery.create })).toHaveLength(1)
+    expect(screen.queryByRole('button', { name: NEW_CARD_NAME })).toBeNull()
+    // As ações com o nome embaixo.
+    const renomear = screen.getByRole('button', { name: `${COPY.gallery.rename} nave` })
+    expect(renomear.className).toContain('sz-tool-act')
+    expect(renomear.textContent).toBe(COPY.gallery.rename)
+  })
+
+  test('Visionário e Realizador: o portfólio e a tabela com o Tipo, sem dado inventado', async () => {
+    const grid = await galeriaNaFaixa('visionario', [makeModel()])
+    expect(grid.className).toContain('sz-tool-grid--portfolio')
+    expect(screen.queryByText(/Publicado|Rascunho|Versão/)).toBeNull()
+    cleanup()
+    const tabela = await galeriaNaFaixa('realizador', [makeModel(), makeSky()])
+    expect(tabela.className).toContain('sz-tool-table--tipo')
+    expect(document.querySelector('.sz-tool-table__head--tipo')?.textContent).toBe('NomeTipoMudou')
+    expect(screen.getByRole('group', { name: 'Ordenar' })).toBeDefined()
+    expect(screen.queryByRole('button', { name: NEW_CARD_NAME })).toBeNull()
+  })
+
+  test('a galeria vazia na faixa: o estado vazio cita o único começo', async () => {
+    render(
+      <MoldaApp
+        persistence={createMemoryPersistence([])}
+        adapter={{ presentation: creatorPedagogicalPresentation('molda', 'explorador') }}
+      />,
+    )
+    expect(await screen.findByText('Toque em Novo modelo para começar o primeiro.')).toBeDefined()
+    expect(screen.queryByRole('button', { name: NEW_CARD_NAME })).toBeNull()
   })
 })

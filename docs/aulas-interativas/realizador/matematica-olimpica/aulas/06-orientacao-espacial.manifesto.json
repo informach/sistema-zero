@@ -1,0 +1,187 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-realizador",
+  "lessonSlug": "matematica-olimpica-realizador-06-orientacao-espacial",
+  "title": "Localizar, girar e mudar de perspectiva",
+  "blocks": [
+    {
+      "key": "video-6-ideia",
+      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 06-orientacao-espacial.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-6-ideia-1",
+      "plannedVideo": "Título: Onde está?\n\nFala integral e direção visual no roteiro 06-orientacao-espacial.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-6-ideia-2",
+      "plannedVideo": "Título: Passos na malha\n\nFala integral e direção visual no roteiro 06-orientacao-espacial.roteiro.md, Parte 3."
+    },
+    {
+      "key": "video-6-ideia-3",
+      "plannedVideo": "Título: Giros e voltas\n\nFala integral e direção visual no roteiro 06-orientacao-espacial.roteiro.md, Parte 4."
+    },
+    {
+      "key": "video-6-ideia-4",
+      "plannedVideo": "Título: De que lado se vê\n\nFala integral e direção visual no roteiro 06-orientacao-espacial.roteiro.md, Parte 5."
+    },
+    {
+      "key": "video-6-ideia-5",
+      "plannedVideo": "Título: Mapas e instruções\n\nFala integral e direção visual no roteiro 06-orientacao-espacial.roteiro.md, Parte 6."
+    },
+    {
+      "key": "video-6-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 06-orientacao-espacial.roteiro.md, Parte 7."
+    },
+    {
+      "key": "verificacao",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 100,
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Numa malha sem obstáculos, quantos caminhos usam exatamente 4 passos para a direita e 2 para cima, em qualquer ordem?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "16.0"
+              },
+              {
+                "id": "b",
+                "label": "17.0"
+              },
+              {
+                "id": "c",
+                "label": "18.0"
+              },
+              {
+                "id": "d",
+                "label": "19.0"
+              },
+              {
+                "id": "e",
+                "label": "15.0"
+              }
+            ],
+            "correctChoiceIds": ["e"],
+            "explanation": "Escolha as 2 posições dos passos para cima entre 6: C(6,2)=15."
+          }
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A ideia que organiza a solução",
+      "objective": "Explicar e aplicar localizar, girar e mudar de perspectiva, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-6-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-6-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Onde está?",
+      "objective": "Explicar e aplicar localizar, girar e mudar de perspectiva, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-6-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-6-ideia-1"]
+      }
+    },
+    {
+      "key": "ideia-2",
+      "title": "Passos na malha",
+      "objective": "Explicar e aplicar localizar, girar e mudar de perspectiva, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-6-ideia-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-6-ideia-2"]
+      }
+    },
+    {
+      "key": "ideia-3",
+      "title": "Giros e voltas",
+      "objective": "Explicar e aplicar localizar, girar e mudar de perspectiva, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-6-ideia-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-6-ideia-3"]
+      }
+    },
+    {
+      "key": "ideia-4",
+      "title": "De que lado se vê",
+      "objective": "Explicar e aplicar localizar, girar e mudar de perspectiva, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-6-ideia-4"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-6-ideia-4"]
+      }
+    },
+    {
+      "key": "ideia-5",
+      "title": "Mapas e instruções",
+      "objective": "Explicar e aplicar localizar, girar e mudar de perspectiva, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-6-ideia-5"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-6-ideia-5"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Uma escolha sua",
+      "objective": "Explicar e aplicar localizar, girar e mudar de perspectiva, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-6-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-6-conferir"]
+      }
+    },
+    {
+      "key": "revisao",
+      "title": "Uma resposta para conferir",
+      "objective": "Aplicar a ideia num caso novo.",
+      "intent": "explanation",
+      "blockKeys": ["verificacao"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": []
+      }
+    }
+  ]
+}

@@ -7,8 +7,17 @@ import {
 } from '@sistemazero/core/pensa'
 
 /** A separate, disposable transport. It has no fetch, identity, storage or AI adapter. */
-export function createPreviewBoardTransport() {
+export function createPreviewBoardTransport(seed?: { id: string; document: unknown }) {
   const boards = new Map<string, PensaBoardView[]>()
+  if (seed)
+    boards.set(seed.id, [
+      PensaBoardViewSchema.parse({
+        id: seed.id,
+        document: structuredClone(seed.document),
+        revision: 1,
+        updatedAt: new Date().toISOString(),
+      }),
+    ])
   const requests = new Map<string, unknown>()
   return {
     async request<T>(path: string, init?: { method?: string; body?: unknown }): Promise<T> {

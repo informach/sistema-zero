@@ -434,7 +434,13 @@ export class InMemoryLearningSectionFactsReader implements LearningSectionFactsR
         this.deps.submissions.summarizeByBlockIds(
           owner.userId,
           lesson.blocks
-            .filter((b) => b.kind === 'studio' || b.kind === 'pinta' || b.kind === 'molda')
+            .filter(
+              (b) =>
+                b.kind === 'studio' ||
+                b.kind === 'pinta' ||
+                b.kind === 'molda' ||
+                b.kind === 'pensa',
+            )
             .map((b) => b.id),
         ),
         this.deps.positions.findPosition(owner.userId, lesson.id, owner.subjectKind),
@@ -453,6 +459,7 @@ export class InMemoryLearningSectionFactsReader implements LearningSectionFactsR
         ['studio', 'lesson-studio'],
         ['pinta', 'lesson-pinta'],
         ['molda', 'lesson-molda'],
+        ['pensa', 'lesson-pensa'],
       ] as const) {
         const ids = workspaces.filter((w) => w.kind === kind).map((w) => w.blockId)
         if (!ids.length) continue

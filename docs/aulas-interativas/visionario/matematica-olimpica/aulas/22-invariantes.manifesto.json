@@ -1,0 +1,136 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-visionario",
+  "lessonSlug": "matematica-olimpica-visionario-22-invariantes",
+  "title": "O que uma transformação não consegue mudar",
+  "blocks": [
+    {
+      "key": "video-22-ideia",
+      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 22-invariantes.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-22-ideia-1",
+      "plannedVideo": "Título: O que não muda\n\nFala integral e direção visual no roteiro 22-invariantes.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-22-ideia-2",
+      "plannedVideo": "Título: Colorir para provar\n\nFala integral e direção visual no roteiro 22-invariantes.roteiro.md, Parte 3."
+    },
+    {
+      "key": "video-22-ideia-3",
+      "plannedVideo": "Título: Casos extremos\n\nFala integral e direção visual no roteiro 22-invariantes.roteiro.md, Parte 4."
+    },
+    {
+      "key": "video-22-ideia-4",
+      "plannedVideo": "Título: Contar de dois jeitos\n\nFala integral e direção visual no roteiro 22-invariantes.roteiro.md, Parte 5."
+    },
+    {
+      "key": "video-22-ideia-5",
+      "plannedVideo": "Título: Invariantes para provar\n\nFala integral e direção visual no roteiro 22-invariantes.roteiro.md, Parte 6."
+    },
+    {
+      "key": "video-22-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 22-invariantes.roteiro.md, Parte 7."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A ideia que organiza a solução",
+      "objective": "Explicar e aplicar o que uma transformação não consegue mudar, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-22-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-22-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "O que não muda",
+      "objective": "Explicar e aplicar o que uma transformação não consegue mudar, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-22-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-22-ideia-1"]
+      }
+    },
+    {
+      "key": "ideia-2",
+      "title": "Colorir para provar",
+      "objective": "Explicar e aplicar o que uma transformação não consegue mudar, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-22-ideia-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-22-ideia-2"]
+      }
+    },
+    {
+      "key": "ideia-3",
+      "title": "Casos extremos",
+      "objective": "Explicar e aplicar o que uma transformação não consegue mudar, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-22-ideia-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-22-ideia-3"]
+      }
+    },
+    {
+      "key": "ideia-4",
+      "title": "Contar de dois jeitos",
+      "objective": "Explicar e aplicar o que uma transformação não consegue mudar, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-22-ideia-4"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-22-ideia-4"]
+      }
+    },
+    {
+      "key": "ideia-5",
+      "title": "Invariantes para provar",
+      "objective": "Explicar e aplicar o que uma transformação não consegue mudar, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-22-ideia-5"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-22-ideia-5"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Uma escolha sua",
+      "objective": "Explicar e aplicar o que uma transformação não consegue mudar, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-22-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-22-conferir"]
+      }
+    }
+  ]
+}

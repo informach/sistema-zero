@@ -1,0 +1,223 @@
+{
+  "kind": "illustration",
+  "title": "A parte antiga e a parte nova",
+  "description": "Um quadrado de três por três tem nove unidades. Para chegar ao quadrado quatro por quatro, acrescentam-se sete unidades numa borda em L: uma coluna com quatro e uma linha com três novas unidades.",
+  "width": 800,
+  "height": 440,
+  "elements": [
+    {
+      "shape": "rect",
+      "origin": [100, 155],
+      "width": 55,
+      "height": 55,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [155, 155],
+      "width": 55,
+      "height": 55,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [210, 155],
+      "width": 55,
+      "height": 55,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [100, 210],
+      "width": 55,
+      "height": 55,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [155, 210],
+      "width": 55,
+      "height": 55,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [210, 210],
+      "width": 55,
+      "height": 55,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [100, 265],
+      "width": 55,
+      "height": 55,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [155, 265],
+      "width": 55,
+      "height": 55,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [210, 265],
+      "width": 55,
+      "height": 55,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [440, 100],
+      "width": 55,
+      "height": 55,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [495, 100],
+      "width": 55,
+      "height": 55,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [550, 100],
+      "width": 55,
+      "height": 55,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [605, 100],
+      "width": 55,
+      "height": 55,
+      "color": "amber",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [440, 155],
+      "width": 55,
+      "height": 55,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [495, 155],
+      "width": 55,
+      "height": 55,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [550, 155],
+      "width": 55,
+      "height": 55,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [605, 155],
+      "width": 55,
+      "height": 55,
+      "color": "amber",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [440, 210],
+      "width": 55,
+      "height": 55,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [495, 210],
+      "width": 55,
+      "height": 55,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [550, 210],
+      "width": 55,
+      "height": 55,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [605, 210],
+      "width": 55,
+      "height": 55,
+      "color": "amber",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [440, 265],
+      "width": 55,
+      "height": 55,
+      "color": "amber",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [495, 265],
+      "width": 55,
+      "height": 55,
+      "color": "amber",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [550, 265],
+      "width": 55,
+      "height": 55,
+      "color": "amber",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [605, 265],
+      "width": 55,
+      "height": 55,
+      "color": "amber",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [100, 375],
+      "text": "3 × 3",
+      "size": 30,
+      "color": "ink"
+    },
+    {
+      "shape": "text",
+      "origin": [440, 375],
+      "text": "4 × 4",
+      "size": 30,
+      "color": "ink"
+    }
+  ]
+}

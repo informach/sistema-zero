@@ -24,7 +24,7 @@ export function legacyLessonBlockOrder<T extends { kind: string }>(blocks: reado
   const rank = (kind: string) =>
     kind === 'video'
       ? 0
-      : kind === 'studio' || kind === 'pinta' || kind === 'molda'
+      : kind === 'studio' || kind === 'pinta' || kind === 'molda' || kind === 'pensa'
         ? 2
         : kind === 'quiz'
           ? 3
@@ -50,7 +50,7 @@ export function legacyLessonSections(
   const activity = ordered.filter((b) => b.kind !== 'quiz')
   const quizzes = ordered.filter((b) => b.kind === 'quiz')
   const workspace = activity.find(
-    (b) => b.kind === 'studio' || b.kind === 'pinta' || b.kind === 'molda',
+    (b) => b.kind === 'studio' || b.kind === 'pinta' || b.kind === 'molda' || b.kind === 'pensa',
   )
   const first = {
     ...defaultLessonSection(

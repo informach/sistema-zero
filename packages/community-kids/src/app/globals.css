@@ -32,10 +32,14 @@
    receitas são os do Molda, importados logo acima. O arquivo registra as próprias fontes. */
 @import "../../../molda-cenarios/src/oficina/oficina-regras.css";
 @import "@sistemazero/ui/styles/creator-theme.css";
+/* Os tokens de cada uma das 7 faixas (toque, raio, relevo, interruptor), em `[data-band]`. */
+@import "./faixa-tokens.css";
 /* A apresentação da Faísca (5–6 anos): peças `fx-*`, só nas telas dessa faixa. */
 @import "./faisca.css";
 @import "./faixa-aula.css";
 @import "./arquiteto.css";
+@import "./visionario.css";
+@import "./realizador.css";
 /* Componentes compartilhados (@sistemazero/ui + @sistemazero/member-shell) —
    o scanner do Tailwind v4 precisa VER as classes deles (sem isto renderizam pelados). */
 @source "../../../ui/src";
@@ -55,14 +59,88 @@
    passariam a seguir o modo escuro do sistema operacional. Com ela, e sem `.dark` em lugar
    nenhum, eles não fazem nada. */
 
-/* Apoios escolhidos no Meu espaço; preservam a identidade e a preferência do sistema. */
-[data-sz-large-controls="true"]
-  :is(button, a.sz-btn-gradient, input:not([type="checkbox"]), select, summary) {
-  min-height: 3.25rem;
+/* ============================================================
+   APOIOS DE USO (menu único, 12/12/2026; `PlatformSupports` põe os atributos no <html>).
+
+   "Botões maiores" (`data-sz-large-controls`): os tokens da faixa sobem um degrau
+   (`faixa-tokens.css`) e as peças que medem por eles crescem junto, inclusive os controles das
+   ferramentas (`--sz-tool-hit`). Aqui ficam as peças com medida PRÓPRIA: cada uma vai ao toque da
+   faixa sem nunca ficar menor que a sua medida de sempre (`max()`), e a letra sobe 2px. Em camada,
+   para a utilitária de quem chama continuar valendo (era fora de camada e encolhia o `.fx-botao`
+   de 68px para 52px). O botão sem peça nenhuma ganha o toque da faixa com especificidade zero.
+   ============================================================ */
+@layer components {
+  :where([data-sz-large-controls="true"])
+    :where(
+      button,
+      a.sz-btn-gradient,
+      summary,
+      select,
+      input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="hidden"])
+    ) {
+    min-height: clamp(2.75rem, var(--fx-toque, 3.25rem), 4.25rem);
+  }
+  :where([data-sz-large-controls="true"]) :where(button, a.sz-btn-gradient, select) {
+    font-size: max(1rem, 1em);
+  }
+  [data-sz-large-controls="true"] .fx-botao {
+    min-height: max(var(--fx-toque, 4.25rem), 4.25rem);
+    font-size: calc(1.4rem + 2px);
+  }
+  [data-sz-large-controls="true"] .fx-botao.fx-botao--g {
+    min-height: max(var(--fx-toque-g, 5.25rem), 5.25rem);
+    font-size: calc(1.75rem + 2px);
+  }
+  [data-sz-large-controls="true"] .fx-botao.fx-botao--ex {
+    min-height: max(var(--fx-toque, 3.625rem), 3.625rem);
+    font-size: calc(1.25rem + 2px);
+  }
+  [data-sz-large-controls="true"] .fx-botao.fx-botao--ex.fx-botao--g {
+    min-height: max(var(--fx-toque-g, 4.375rem), 4.375rem);
+    font-size: calc(1.5rem + 2px);
+  }
+  [data-sz-large-controls="true"] .fx-botao.fx-botao--co {
+    min-height: max(var(--fx-toque, 3.25rem), 3.25rem);
+    font-size: calc(1.125rem + 2px);
+  }
+  [data-sz-large-controls="true"] .fx-botao.fx-botao--co.fx-botao--g {
+    min-height: max(var(--fx-toque-g, 3.875rem), 3.875rem);
+    font-size: calc(1.3125rem + 2px);
+  }
+  [data-sz-large-controls="true"] .fx-botao.fx-botao--in {
+    min-height: max(var(--fx-toque, 3.125rem), 3.125rem);
+    font-size: calc(1.0625rem + 2px);
+  }
+  [data-sz-large-controls="true"] .fx-botao.fx-botao--in.fx-botao--g {
+    min-height: max(var(--fx-toque-g, 3.625rem), 3.625rem);
+    font-size: calc(1.25rem + 2px);
+  }
+  [data-sz-large-controls="true"] .aq-botao {
+    min-height: max(var(--fx-toque, 3.25rem), 3.25rem);
+    font-size: calc(1.0625rem + 2px);
+  }
+  [data-sz-large-controls="true"] .fx-ouvir {
+    min-height: max(var(--fx-toque, 3.25rem), 3.25rem);
+  }
+  /* O menu: o ladrilho e o item seguem o ladrilho da faixa (um degrau acima). */
+  [data-sz-large-controls="true"] .kids-menu :is(.fx-ladrilho, .aq-tile) {
+    width: max(var(--fx-ladrilho, 2.75rem), 2rem);
+    height: max(var(--fx-ladrilho, 2.75rem), 2rem);
+  }
+  [data-sz-large-controls="true"] .kids-menu .fx-menu-item {
+    min-height: calc(var(--fx-ladrilho, 2.75rem) + 1rem);
+    font-size: calc(1em + 2px);
+  }
 }
-[data-sz-large-controls="true"] :is(button, a.sz-btn-gradient, select) {
-  font-size: max(1rem, 1em);
+
+/* "Botão para ouvir" desligado de propósito: o Ouvir das telas some (sem escolha, fica o padrão de
+   cada tela). Fora de camada: o `inline-flex` do botão vem de uma utilitária. */
+html[data-sz-ouvir="false"] :is(.sz-zappy-ouvir, .fx-ouvir) {
+  display: none;
 }
+
+/* "Menos movimento": as transições e animações em CSS param (as cenas, o mascote e o confete leem
+   o mesmo atributo pelo `useMenosMovimento`). */
 [data-sz-reduced-motion="true"] *,
 [data-sz-reduced-motion="true"] *::before,
 [data-sz-reduced-motion="true"] *::after {

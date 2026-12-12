@@ -1,0 +1,6947 @@
+[
+  {
+    "topic": "f-contar",
+    "prompt": "Coloque 3 peças em fila e conte uma por vez. Quantas peças há?",
+    "answer": "3",
+    "value": 3.0,
+    "kind": "numeric",
+    "solution": "Cada peça é contada uma vez; o último número é 3.",
+    "hints": [
+      "Represente as quantidades e identifique a pergunta.",
+      "Procure a relação que permanece ou organize os casos."
+    ],
+    "unit": null,
+    "id": "mo.faisca.f-contar.basic.1",
+    "band": "faisca",
+    "difficulty": "basic",
+    "variant": 1,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 01",
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe e mostre sua ideia",
+      "description": "3 peças espalhadas para o estudante organizar em uma fila única.",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "circle",
+          "center": [150, 120],
+          "radius": 30,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [635, 310],
+          "radius": 30,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [380, 170],
+          "radius": 30,
+          "color": "teal",
+          "outline": false
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-contar",
+    "prompt": "Coloque 4 peças em fila e conte uma por vez. Quantas peças há?",
+    "answer": "4",
+    "value": 4.0,
+    "kind": "numeric",
+    "solution": "Cada peça é contada uma vez; o último número é 4.",
+    "hints": [
+      "Represente as quantidades e identifique a pergunta.",
+      "Procure a relação que permanece ou organize os casos."
+    ],
+    "unit": null,
+    "id": "mo.faisca.f-contar.basic.2",
+    "band": "faisca",
+    "difficulty": "basic",
+    "variant": 2,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 02",
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe e mostre sua ideia",
+      "description": "4 peças espalhadas para o estudante organizar em uma fila única.",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "circle",
+          "center": [150, 120],
+          "radius": 30,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [635, 310],
+          "radius": 30,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [380, 170],
+          "radius": 30,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [195, 320],
+          "radius": 30,
+          "color": "teal",
+          "outline": false
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-contar",
+    "prompt": "Coloque 5 peças em fila e conte uma por vez. Quantas peças há?",
+    "answer": "5",
+    "value": 5.0,
+    "kind": "numeric",
+    "solution": "Cada peça é contada uma vez; o último número é 5.",
+    "hints": [
+      "Represente as quantidades e identifique a pergunta.",
+      "Procure a relação que permanece ou organize os casos."
+    ],
+    "unit": null,
+    "id": "mo.faisca.f-contar.basic.3",
+    "band": "faisca",
+    "difficulty": "basic",
+    "variant": 3,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 03",
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe e mostre sua ideia",
+      "description": "5 peças espalhadas para o estudante organizar em uma fila única.",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "circle",
+          "center": [150, 120],
+          "radius": 30,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [635, 310],
+          "radius": 30,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [380, 170],
+          "radius": 30,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [195, 320],
+          "radius": 30,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [650, 115],
+          "radius": 30,
+          "color": "teal",
+          "outline": false
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-contar",
+    "prompt": "Coloque 6 peças em fila e conte uma por vez. Quantas peças há?",
+    "answer": "6",
+    "value": 6.0,
+    "kind": "numeric",
+    "solution": "Cada peça é contada uma vez; o último número é 6.",
+    "hints": [
+      "Represente as quantidades e identifique a pergunta.",
+      "Procure a relação que permanece ou organize os casos."
+    ],
+    "unit": null,
+    "id": "mo.faisca.f-contar.basic.4",
+    "band": "faisca",
+    "difficulty": "basic",
+    "variant": 4,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 04",
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe e mostre sua ideia",
+      "description": "6 peças espalhadas para o estudante organizar em uma fila única.",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "circle",
+          "center": [150, 120],
+          "radius": 30,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [635, 310],
+          "radius": 30,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [380, 170],
+          "radius": 30,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [195, 320],
+          "radius": 30,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [650, 115],
+          "radius": 30,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [460, 320],
+          "radius": 30,
+          "color": "teal",
+          "outline": false
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-contar",
+    "prompt": "Você tem 3 peças. Espalhe-as sem colocar nem tirar nenhuma. Quantas peças há agora?",
+    "answer": "3",
+    "value": 3.0,
+    "kind": "numeric",
+    "solution": "Mudar a posição não muda a quantidade de peças.",
+    "hints": [
+      "Represente as quantidades e identifique a pergunta.",
+      "Procure a relação que permanece ou organize os casos."
+    ],
+    "unit": null,
+    "id": "mo.faisca.f-contar.intermediate.1",
+    "band": "faisca",
+    "difficulty": "intermediate",
+    "variant": 1,
+    "usage": "practice",
+    "referenceLabel": "Intermediário · Desafio 01",
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe e mostre sua ideia",
+      "description": "3 peças numa fila única antes de mudar suas posições. Mover as peças não acrescenta nem retira nenhuma.",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "circle",
+          "center": [290.0, 220],
+          "radius": 30,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [400.0, 220],
+          "radius": 30,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [510.0, 220],
+          "radius": 30,
+          "color": "teal",
+          "outline": false
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-contar",
+    "prompt": "Você tem 4 peças. Espalhe-as sem colocar nem tirar nenhuma. Quantas peças há agora?",
+    "answer": "4",
+    "value": 4.0,
+    "kind": "numeric",
+    "solution": "Mudar a posição não muda a quantidade de peças.",
+    "hints": [
+      "Represente as quantidades e identifique a pergunta.",
+      "Procure a relação que permanece ou organize os casos."
+    ],
+    "unit": null,
+    "id": "mo.faisca.f-contar.intermediate.2",
+    "band": "faisca",
+    "difficulty": "intermediate",
+    "variant": 2,
+    "usage": "practice",
+    "referenceLabel": "Intermediário · Desafio 02",
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe e mostre sua ideia",
+      "description": "4 peças numa fila única antes de mudar suas posições. Mover as peças não acrescenta nem retira nenhuma.",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "circle",
+          "center": [235.0, 220],
+          "radius": 30,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [345.0, 220],
+          "radius": 30,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [455.0, 220],
+          "radius": 30,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [565.0, 220],
+          "radius": 30,
+          "color": "teal",
+          "outline": false
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-contar",
+    "prompt": "Você tem 5 peças. Espalhe-as sem colocar nem tirar nenhuma. Quantas peças há agora?",
+    "answer": "5",
+    "value": 5.0,
+    "kind": "numeric",
+    "solution": "Mudar a posição não muda a quantidade de peças.",
+    "hints": [
+      "Represente as quantidades e identifique a pergunta.",
+      "Procure a relação que permanece ou organize os casos."
+    ],
+    "unit": null,
+    "id": "mo.faisca.f-contar.intermediate.3",
+    "band": "faisca",
+    "difficulty": "intermediate",
+    "variant": 3,
+    "usage": "practice",
+    "referenceLabel": "Intermediário · Desafio 03",
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe e mostre sua ideia",
+      "description": "5 peças numa fila única antes de mudar suas posições. Mover as peças não acrescenta nem retira nenhuma.",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "circle",
+          "center": [180.0, 220],
+          "radius": 30,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [290.0, 220],
+          "radius": 30,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [400.0, 220],
+          "radius": 30,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [510.0, 220],
+          "radius": 30,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [620.0, 220],
+          "radius": 30,
+          "color": "teal",
+          "outline": false
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-contar",
+    "prompt": "Você tem 6 peças. Espalhe-as sem colocar nem tirar nenhuma. Quantas peças há agora?",
+    "answer": "6",
+    "value": 6.0,
+    "kind": "numeric",
+    "solution": "Mudar a posição não muda a quantidade de peças.",
+    "hints": [
+      "Represente as quantidades e identifique a pergunta.",
+      "Procure a relação que permanece ou organize os casos."
+    ],
+    "unit": null,
+    "id": "mo.faisca.f-contar.intermediate.4",
+    "band": "faisca",
+    "difficulty": "intermediate",
+    "variant": 4,
+    "usage": "practice",
+    "referenceLabel": "Intermediário · Desafio 04",
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe e mostre sua ideia",
+      "description": "6 peças numa fila única antes de mudar suas posições. Mover as peças não acrescenta nem retira nenhuma.",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "circle",
+          "center": [125.0, 220],
+          "radius": 30,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [235.0, 220],
+          "radius": 30,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [345.0, 220],
+          "radius": 30,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [455.0, 220],
+          "radius": 30,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [565.0, 220],
+          "radius": 30,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [675.0, 220],
+          "radius": 30,
+          "color": "teal",
+          "outline": false
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-contar",
+    "prompt": "Monte dois grupos com 3 peças cada, um em fila e outro espalhado. Mostre como conferir que são iguais, sem confiar no comprimento da fila.",
+    "answer": "Formar 3 pares, um objeto de cada grupo, sem sobrar peças.",
+    "kind": "justification",
+    "solution": "Formar 3 pares, um objeto de cada grupo, sem sobrar peças.",
+    "rubric": [
+      "Faz correspondência um a um.",
+      "Mostra que não sobrou objeto.",
+      "Mantém a quantidade ao mudar a disposição."
+    ],
+    "hints": [
+      "Teste um caso pequeno e registre sua estratégia.",
+      "Explique por que a ideia funciona para todos os casos permitidos."
+    ],
+    "id": "mo.faisca.f-contar.advanced.1",
+    "band": "faisca",
+    "difficulty": "advanced",
+    "variant": 1,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 01",
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe e mostre sua ideia",
+      "description": "Um grupo forma uma fila única. O outro está espalhado, com a mesma quantidade de peças, para comparar por pares.",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "circle",
+          "center": [55, 125],
+          "radius": 17,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [107, 125],
+          "radius": 17,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [159, 125],
+          "radius": 17,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [445, 110],
+          "radius": 23,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [670, 295],
+          "radius": 23,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [560, 205],
+          "radius": 23,
+          "color": "amber",
+          "outline": false
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-contar",
+    "prompt": "Monte dois grupos com 4 peças cada, um em fila e outro espalhado. Mostre como conferir que são iguais, sem confiar no comprimento da fila.",
+    "answer": "Formar 4 pares, um objeto de cada grupo, sem sobrar peças.",
+    "kind": "justification",
+    "solution": "Formar 4 pares, um objeto de cada grupo, sem sobrar peças.",
+    "rubric": [
+      "Faz correspondência um a um.",
+      "Mostra que não sobrou objeto.",
+      "Mantém a quantidade ao mudar a disposição."
+    ],
+    "hints": [
+      "Teste um caso pequeno e registre sua estratégia.",
+      "Explique por que a ideia funciona para todos os casos permitidos."
+    ],
+    "id": "mo.faisca.f-contar.advanced.2",
+    "band": "faisca",
+    "difficulty": "advanced",
+    "variant": 2,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 02",
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe e mostre sua ideia",
+      "description": "Um grupo forma uma fila única. O outro está espalhado, com a mesma quantidade de peças, para comparar por pares.",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "circle",
+          "center": [55, 125],
+          "radius": 17,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [107, 125],
+          "radius": 17,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [159, 125],
+          "radius": 17,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [211, 125],
+          "radius": 17,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [445, 110],
+          "radius": 23,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [670, 295],
+          "radius": 23,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [560, 205],
+          "radius": 23,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [715, 125],
+          "radius": 23,
+          "color": "amber",
+          "outline": false
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-contar",
+    "prompt": "Monte dois grupos com 5 peças cada, um em fila e outro espalhado. Mostre como conferir que são iguais, sem confiar no comprimento da fila.",
+    "answer": "Formar 5 pares, um objeto de cada grupo, sem sobrar peças.",
+    "kind": "justification",
+    "solution": "Formar 5 pares, um objeto de cada grupo, sem sobrar peças.",
+    "rubric": [
+      "Faz correspondência um a um.",
+      "Mostra que não sobrou objeto.",
+      "Mantém a quantidade ao mudar a disposição."
+    ],
+    "hints": [
+      "Teste um caso pequeno e registre sua estratégia.",
+      "Explique por que a ideia funciona para todos os casos permitidos."
+    ],
+    "id": "mo.faisca.f-contar.advanced.3",
+    "band": "faisca",
+    "difficulty": "advanced",
+    "variant": 3,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 03",
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe e mostre sua ideia",
+      "description": "Um grupo forma uma fila única. O outro está espalhado, com a mesma quantidade de peças, para comparar por pares.",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "circle",
+          "center": [55, 125],
+          "radius": 17,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [107, 125],
+          "radius": 17,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [159, 125],
+          "radius": 17,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [211, 125],
+          "radius": 17,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [263, 125],
+          "radius": 17,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [445, 110],
+          "radius": 23,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [670, 295],
+          "radius": 23,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [560, 205],
+          "radius": 23,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [715, 125],
+          "radius": 23,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [450, 325],
+          "radius": 23,
+          "color": "amber",
+          "outline": false
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-contar",
+    "prompt": "Monte dois grupos com 6 peças cada, um em fila e outro espalhado. Mostre como conferir que são iguais, sem confiar no comprimento da fila.",
+    "answer": "Formar 6 pares, um objeto de cada grupo, sem sobrar peças.",
+    "kind": "justification",
+    "solution": "Formar 6 pares, um objeto de cada grupo, sem sobrar peças.",
+    "rubric": [
+      "Faz correspondência um a um.",
+      "Mostra que não sobrou objeto.",
+      "Mantém a quantidade ao mudar a disposição."
+    ],
+    "hints": [
+      "Teste um caso pequeno e registre sua estratégia.",
+      "Explique por que a ideia funciona para todos os casos permitidos."
+    ],
+    "id": "mo.faisca.f-contar.advanced.4",
+    "band": "faisca",
+    "difficulty": "advanced",
+    "variant": 4,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 04",
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe e mostre sua ideia",
+      "description": "Um grupo forma uma fila única. O outro está espalhado, com a mesma quantidade de peças, para comparar por pares.",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "circle",
+          "center": [55, 125],
+          "radius": 17,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [107, 125],
+          "radius": 17,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [159, 125],
+          "radius": 17,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [211, 125],
+          "radius": 17,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [263, 125],
+          "radius": 17,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [315, 125],
+          "radius": 17,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [445, 110],
+          "radius": 23,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [670, 295],
+          "radius": 23,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [560, 205],
+          "radius": 23,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [715, 125],
+          "radius": 23,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [450, 325],
+          "radius": 23,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [650, 205],
+          "radius": 23,
+          "color": "amber",
+          "outline": false
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-operar",
+    "prompt": "Há 3 peças. Chegam mais 2. Quantas ficam?",
+    "answer": "5",
+    "value": 5.0,
+    "kind": "numeric",
+    "solution": "3+2=5. Mostre as duas peças novas.",
+    "hints": [
+      "Represente as quantidades e identifique a pergunta.",
+      "Procure a relação que permanece ou organize os casos."
+    ],
+    "unit": null,
+    "id": "mo.faisca.f-operar.basic.1",
+    "band": "faisca",
+    "difficulty": "basic",
+    "variant": 1,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 05",
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe e mostre sua ideia",
+      "description": "Há 3 peças. Chegam mais 2. Quantas ficam?",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "circle",
+          "center": [105, 140],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [170, 140],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [235, 140],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [450, 110],
+          "text": "Chegam:",
+          "size": 28,
+          "color": "ink"
+        },
+        {
+          "shape": "circle",
+          "center": [485, 190],
+          "radius": 23,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [575, 190],
+          "radius": 23,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [110, 390],
+          "text": "Mostre o que mudou.",
+          "size": 28,
+          "color": "ink"
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-operar",
+    "prompt": "Há 4 peças. Chegam mais 2. Quantas ficam?",
+    "answer": "6",
+    "value": 6.0,
+    "kind": "numeric",
+    "solution": "4+2=6. Mostre as duas peças novas.",
+    "hints": [
+      "Represente as quantidades e identifique a pergunta.",
+      "Procure a relação que permanece ou organize os casos."
+    ],
+    "unit": null,
+    "id": "mo.faisca.f-operar.basic.2",
+    "band": "faisca",
+    "difficulty": "basic",
+    "variant": 2,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 06",
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe e mostre sua ideia",
+      "description": "Há 4 peças. Chegam mais 2. Quantas ficam?",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "circle",
+          "center": [105, 140],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [170, 140],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [235, 140],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [300, 140],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [450, 110],
+          "text": "Chegam:",
+          "size": 28,
+          "color": "ink"
+        },
+        {
+          "shape": "circle",
+          "center": [485, 190],
+          "radius": 23,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [575, 190],
+          "radius": 23,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [110, 390],
+          "text": "Mostre o que mudou.",
+          "size": 28,
+          "color": "ink"
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-operar",
+    "prompt": "Há 5 peças. Chegam mais 2. Quantas ficam?",
+    "answer": "7",
+    "value": 7.0,
+    "kind": "numeric",
+    "solution": "5+2=7. Mostre as duas peças novas.",
+    "hints": [
+      "Represente as quantidades e identifique a pergunta.",
+      "Procure a relação que permanece ou organize os casos."
+    ],
+    "unit": null,
+    "id": "mo.faisca.f-operar.basic.3",
+    "band": "faisca",
+    "difficulty": "basic",
+    "variant": 3,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 07",
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe e mostre sua ideia",
+      "description": "Há 5 peças. Chegam mais 2. Quantas ficam?",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "circle",
+          "center": [105, 140],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [170, 140],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [235, 140],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [300, 140],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [105, 205],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [450, 110],
+          "text": "Chegam:",
+          "size": 28,
+          "color": "ink"
+        },
+        {
+          "shape": "circle",
+          "center": [485, 190],
+          "radius": 23,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [575, 190],
+          "radius": 23,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [110, 390],
+          "text": "Mostre o que mudou.",
+          "size": 28,
+          "color": "ink"
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-operar",
+    "prompt": "Há 6 peças. Chegam mais 2. Quantas ficam?",
+    "answer": "8",
+    "value": 8.0,
+    "kind": "numeric",
+    "solution": "6+2=8. Mostre as duas peças novas.",
+    "hints": [
+      "Represente as quantidades e identifique a pergunta.",
+      "Procure a relação que permanece ou organize os casos."
+    ],
+    "unit": null,
+    "id": "mo.faisca.f-operar.basic.4",
+    "band": "faisca",
+    "difficulty": "basic",
+    "variant": 4,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 08",
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe e mostre sua ideia",
+      "description": "Há 6 peças. Chegam mais 2. Quantas ficam?",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "circle",
+          "center": [105, 140],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [170, 140],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [235, 140],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [300, 140],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [105, 205],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [170, 205],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [450, 110],
+          "text": "Chegam:",
+          "size": 28,
+          "color": "ink"
+        },
+        {
+          "shape": "circle",
+          "center": [485, 190],
+          "radius": 23,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [575, 190],
+          "radius": 23,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [110, 390],
+          "text": "Mostre o que mudou.",
+          "size": 28,
+          "color": "ink"
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-operar",
+    "prompt": "Há 6 peças. Saem 2 e chega 1. Quantas ficam?",
+    "answer": "5",
+    "value": 5.0,
+    "kind": "numeric",
+    "solution": "6−2+1=5. Acompanhe cada mudança.",
+    "hints": [
+      "Represente as quantidades e identifique a pergunta.",
+      "Procure a relação que permanece ou organize os casos."
+    ],
+    "unit": null,
+    "id": "mo.faisca.f-operar.intermediate.1",
+    "band": "faisca",
+    "difficulty": "intermediate",
+    "variant": 1,
+    "usage": "practice",
+    "referenceLabel": "Intermediário · Desafio 05",
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe e mostre sua ideia",
+      "description": "Há 6 peças. Saem 2 e chega 1. Quantas ficam?",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "circle",
+          "center": [105, 140],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [170, 140],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [235, 140],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [300, 140],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [105, 205],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [170, 205],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [450, 105],
+          "text": "Saem:",
+          "size": 28,
+          "color": "ink"
+        },
+        {
+          "shape": "circle",
+          "center": [485, 165],
+          "radius": 23,
+          "color": "red",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [565, 165],
+          "radius": 23,
+          "color": "red",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [450, 260],
+          "text": "Chega:",
+          "size": 28,
+          "color": "ink"
+        },
+        {
+          "shape": "circle",
+          "center": [485, 320],
+          "radius": 23,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [110, 390],
+          "text": "Mostre o que mudou.",
+          "size": 28,
+          "color": "ink"
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-operar",
+    "prompt": "Há 7 peças. Saem 2 e chega 1. Quantas ficam?",
+    "answer": "6",
+    "value": 6.0,
+    "kind": "numeric",
+    "solution": "7−2+1=6. Acompanhe cada mudança.",
+    "hints": [
+      "Represente as quantidades e identifique a pergunta.",
+      "Procure a relação que permanece ou organize os casos."
+    ],
+    "unit": null,
+    "id": "mo.faisca.f-operar.intermediate.2",
+    "band": "faisca",
+    "difficulty": "intermediate",
+    "variant": 2,
+    "usage": "practice",
+    "referenceLabel": "Intermediário · Desafio 06",
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe e mostre sua ideia",
+      "description": "Há 7 peças. Saem 2 e chega 1. Quantas ficam?",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "circle",
+          "center": [105, 140],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [170, 140],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [235, 140],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [300, 140],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [105, 205],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [170, 205],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [235, 205],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [450, 105],
+          "text": "Saem:",
+          "size": 28,
+          "color": "ink"
+        },
+        {
+          "shape": "circle",
+          "center": [485, 165],
+          "radius": 23,
+          "color": "red",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [565, 165],
+          "radius": 23,
+          "color": "red",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [450, 260],
+          "text": "Chega:",
+          "size": 28,
+          "color": "ink"
+        },
+        {
+          "shape": "circle",
+          "center": [485, 320],
+          "radius": 23,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [110, 390],
+          "text": "Mostre o que mudou.",
+          "size": 28,
+          "color": "ink"
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-operar",
+    "prompt": "Há 8 peças. Saem 2 e chega 1. Quantas ficam?",
+    "answer": "7",
+    "value": 7.0,
+    "kind": "numeric",
+    "solution": "8−2+1=7. Acompanhe cada mudança.",
+    "hints": [
+      "Represente as quantidades e identifique a pergunta.",
+      "Procure a relação que permanece ou organize os casos."
+    ],
+    "unit": null,
+    "id": "mo.faisca.f-operar.intermediate.3",
+    "band": "faisca",
+    "difficulty": "intermediate",
+    "variant": 3,
+    "usage": "practice",
+    "referenceLabel": "Intermediário · Desafio 07",
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe e mostre sua ideia",
+      "description": "Há 8 peças. Saem 2 e chega 1. Quantas ficam?",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "circle",
+          "center": [105, 140],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [170, 140],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [235, 140],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [300, 140],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [105, 205],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [170, 205],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [235, 205],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [300, 205],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [450, 105],
+          "text": "Saem:",
+          "size": 28,
+          "color": "ink"
+        },
+        {
+          "shape": "circle",
+          "center": [485, 165],
+          "radius": 23,
+          "color": "red",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [565, 165],
+          "radius": 23,
+          "color": "red",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [450, 260],
+          "text": "Chega:",
+          "size": 28,
+          "color": "ink"
+        },
+        {
+          "shape": "circle",
+          "center": [485, 320],
+          "radius": 23,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [110, 390],
+          "text": "Mostre o que mudou.",
+          "size": 28,
+          "color": "ink"
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-operar",
+    "prompt": "Há 9 peças. Saem 2 e chega 1. Quantas ficam?",
+    "answer": "8",
+    "value": 8.0,
+    "kind": "numeric",
+    "solution": "9−2+1=8. Acompanhe cada mudança.",
+    "hints": [
+      "Represente as quantidades e identifique a pergunta.",
+      "Procure a relação que permanece ou organize os casos."
+    ],
+    "unit": null,
+    "id": "mo.faisca.f-operar.intermediate.4",
+    "band": "faisca",
+    "difficulty": "intermediate",
+    "variant": 4,
+    "usage": "practice",
+    "referenceLabel": "Intermediário · Desafio 08",
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe e mostre sua ideia",
+      "description": "Há 9 peças. Saem 2 e chega 1. Quantas ficam?",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "circle",
+          "center": [105, 140],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [170, 140],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [235, 140],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [300, 140],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [105, 205],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [170, 205],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [235, 205],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [300, 205],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [105, 270],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [450, 105],
+          "text": "Saem:",
+          "size": 28,
+          "color": "ink"
+        },
+        {
+          "shape": "circle",
+          "center": [485, 165],
+          "radius": 23,
+          "color": "red",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [565, 165],
+          "radius": 23,
+          "color": "red",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [450, 260],
+          "text": "Chega:",
+          "size": 28,
+          "color": "ink"
+        },
+        {
+          "shape": "circle",
+          "center": [485, 320],
+          "radius": 23,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [110, 390],
+          "text": "Mostre o que mudou.",
+          "size": 28,
+          "color": "ink"
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-operar",
+    "prompt": "Há 5 peças em um grupo e 3 em outro. Você pode transferir peças. Deixe os grupos iguais e mostre por que funciona.",
+    "answer": "Transferir uma peça: ambos ficam com 4. O grupo maior perde uma e o menor ganha uma.",
+    "kind": "justification",
+    "solution": "Transferir uma peça: ambos ficam com 4. O grupo maior perde uma e o menor ganha uma.",
+    "rubric": [
+      "Mostra uma transferência.",
+      "Confere as duas quantidades.",
+      "Explica as duas mudanças."
+    ],
+    "hints": [
+      "Teste um caso pequeno e registre sua estratégia.",
+      "Explique por que a ideia funciona para todos os casos permitidos."
+    ],
+    "id": "mo.faisca.f-operar.advanced.1",
+    "band": "faisca",
+    "difficulty": "advanced",
+    "variant": 1,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 05",
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe e mostre sua ideia",
+      "description": "Há 5 peças em um grupo e 3 em outro. Você pode transferir peças. Deixe os grupos iguais e mostre por que funciona.",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "circle",
+          "center": [105, 140],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [170, 140],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [235, 140],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [300, 140],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [105, 205],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [475, 140],
+          "radius": 20,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [540, 140],
+          "radius": 20,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [605, 140],
+          "radius": 20,
+          "color": "amber",
+          "outline": false
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-operar",
+    "prompt": "Há 6 peças em um grupo e 4 em outro. Você pode transferir peças. Deixe os grupos iguais e mostre por que funciona.",
+    "answer": "Transferir uma peça: ambos ficam com 5. O grupo maior perde uma e o menor ganha uma.",
+    "kind": "justification",
+    "solution": "Transferir uma peça: ambos ficam com 5. O grupo maior perde uma e o menor ganha uma.",
+    "rubric": [
+      "Mostra uma transferência.",
+      "Confere as duas quantidades.",
+      "Explica as duas mudanças."
+    ],
+    "hints": [
+      "Teste um caso pequeno e registre sua estratégia.",
+      "Explique por que a ideia funciona para todos os casos permitidos."
+    ],
+    "id": "mo.faisca.f-operar.advanced.2",
+    "band": "faisca",
+    "difficulty": "advanced",
+    "variant": 2,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 06",
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe e mostre sua ideia",
+      "description": "Há 6 peças em um grupo e 4 em outro. Você pode transferir peças. Deixe os grupos iguais e mostre por que funciona.",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "circle",
+          "center": [105, 140],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [170, 140],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [235, 140],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [300, 140],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [105, 205],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [170, 205],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [475, 140],
+          "radius": 20,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [540, 140],
+          "radius": 20,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [605, 140],
+          "radius": 20,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [670, 140],
+          "radius": 20,
+          "color": "amber",
+          "outline": false
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-operar",
+    "prompt": "Há 7 peças em um grupo e 5 em outro. Você pode transferir peças. Deixe os grupos iguais e mostre por que funciona.",
+    "answer": "Transferir uma peça: ambos ficam com 6. O grupo maior perde uma e o menor ganha uma.",
+    "kind": "justification",
+    "solution": "Transferir uma peça: ambos ficam com 6. O grupo maior perde uma e o menor ganha uma.",
+    "rubric": [
+      "Mostra uma transferência.",
+      "Confere as duas quantidades.",
+      "Explica as duas mudanças."
+    ],
+    "hints": [
+      "Teste um caso pequeno e registre sua estratégia.",
+      "Explique por que a ideia funciona para todos os casos permitidos."
+    ],
+    "id": "mo.faisca.f-operar.advanced.3",
+    "band": "faisca",
+    "difficulty": "advanced",
+    "variant": 3,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 07",
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe e mostre sua ideia",
+      "description": "Há 7 peças em um grupo e 5 em outro. Você pode transferir peças. Deixe os grupos iguais e mostre por que funciona.",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "circle",
+          "center": [105, 140],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [170, 140],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [235, 140],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [300, 140],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [105, 205],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [170, 205],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [235, 205],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [475, 140],
+          "radius": 20,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [540, 140],
+          "radius": 20,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [605, 140],
+          "radius": 20,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [670, 140],
+          "radius": 20,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [475, 205],
+          "radius": 20,
+          "color": "amber",
+          "outline": false
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-operar",
+    "prompt": "Há 8 peças em um grupo e 6 em outro. Você pode transferir peças. Deixe os grupos iguais e mostre por que funciona.",
+    "answer": "Transferir uma peça: ambos ficam com 7. O grupo maior perde uma e o menor ganha uma.",
+    "kind": "justification",
+    "solution": "Transferir uma peça: ambos ficam com 7. O grupo maior perde uma e o menor ganha uma.",
+    "rubric": [
+      "Mostra uma transferência.",
+      "Confere as duas quantidades.",
+      "Explica as duas mudanças."
+    ],
+    "hints": [
+      "Teste um caso pequeno e registre sua estratégia.",
+      "Explique por que a ideia funciona para todos os casos permitidos."
+    ],
+    "id": "mo.faisca.f-operar.advanced.4",
+    "band": "faisca",
+    "difficulty": "advanced",
+    "variant": 4,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 08",
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe e mostre sua ideia",
+      "description": "Há 8 peças em um grupo e 6 em outro. Você pode transferir peças. Deixe os grupos iguais e mostre por que funciona.",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "circle",
+          "center": [105, 140],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [170, 140],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [235, 140],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [300, 140],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [105, 205],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [170, 205],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [235, 205],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [300, 205],
+          "radius": 20,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [475, 140],
+          "radius": 20,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [540, 140],
+          "radius": 20,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [605, 140],
+          "radius": 20,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [670, 140],
+          "radius": 20,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [475, 205],
+          "radius": 20,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [540, 205],
+          "radius": 20,
+          "color": "amber",
+          "outline": false
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-padrao",
+    "prompt": "A regra é repetir sol, lua. Quantas posições tem o bloco que se repete?",
+    "answer": "2",
+    "value": 2.0,
+    "kind": "numeric",
+    "solution": "O bloco tem sol e lua: duas posições.",
+    "hints": [
+      "Represente as quantidades e identifique a pergunta.",
+      "Procure a relação que permanece ou organize os casos."
+    ],
+    "unit": null,
+    "id": "mo.faisca.f-padrao.basic.1",
+    "band": "faisca",
+    "difficulty": "basic",
+    "variant": 1,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 09",
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe e mostre sua ideia",
+      "description": "A regra é repetir sol, lua. Quantas posições tem o bloco que se repete?",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "circle",
+          "center": [65, 215],
+          "radius": 20,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "line",
+          "points": [[91.0, 215.0], [101.0, 215.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [83.38477631085024, 233.38477631085024],
+            [90.45584412271572, 240.45584412271572]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [[65.0, 241.0], [65.0, 251.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [46.615223689149765, 233.38477631085024],
+            [39.54415587728429, 240.45584412271572]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [[39.0, 215.0], [29.0, 215.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [46.61522368914976, 196.61522368914976],
+            [39.54415587728428, 189.54415587728428]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [[65.0, 189.0], [65.0, 179.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [83.38477631085023, 196.61522368914976],
+            [90.4558441227157, 189.54415587728428]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "text",
+          "origin": [57, 280],
+          "text": "1",
+          "size": 22,
+          "color": "ink"
+        },
+        {
+          "shape": "circle",
+          "center": [147, 215],
+          "radius": 25,
+          "color": "blue",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [159.0, 208.0],
+          "radius": 20.75,
+          "color": "paper",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [139, 280],
+          "text": "2",
+          "size": 22,
+          "color": "ink"
+        },
+        {
+          "shape": "circle",
+          "center": [229, 215],
+          "radius": 20,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "line",
+          "points": [[255.0, 215.0], [265.0, 215.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [247.38477631085024, 233.38477631085024],
+            [254.45584412271572, 240.45584412271572]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [[229.0, 241.0], [229.0, 251.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [210.61522368914976, 233.38477631085024],
+            [203.54415587728428, 240.45584412271572]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [[203.0, 215.0], [193.0, 215.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [210.61522368914976, 196.61522368914976],
+            [203.54415587728428, 189.54415587728428]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [[229.0, 189.0], [229.0, 179.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [247.38477631085024, 196.61522368914976],
+            [254.4558441227157, 189.54415587728428]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "text",
+          "origin": [221, 280],
+          "text": "3",
+          "size": 22,
+          "color": "ink"
+        },
+        {
+          "shape": "circle",
+          "center": [311, 215],
+          "radius": 25,
+          "color": "blue",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [323.0, 208.0],
+          "radius": 20.75,
+          "color": "paper",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [303, 280],
+          "text": "4",
+          "size": 22,
+          "color": "ink"
+        },
+        {
+          "shape": "circle",
+          "center": [393, 215],
+          "radius": 20,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "line",
+          "points": [[419.0, 215.0], [429.0, 215.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [411.3847763108502, 233.38477631085024],
+            [418.4558441227157, 240.45584412271572]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [[393.0, 241.0], [393.0, 251.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [374.6152236891498, 233.38477631085024],
+            [367.5441558772843, 240.45584412271572]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [[367.0, 215.0], [357.0, 215.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [374.6152236891498, 196.61522368914976],
+            [367.5441558772843, 189.54415587728428]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [[393.0, 189.0], [393.0, 179.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [411.3847763108502, 196.61522368914976],
+            [418.4558441227157, 189.54415587728428]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "text",
+          "origin": [385, 280],
+          "text": "5",
+          "size": 22,
+          "color": "ink"
+        },
+        {
+          "shape": "circle",
+          "center": [475, 215],
+          "radius": 25,
+          "color": "blue",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [487.0, 208.0],
+          "radius": 20.75,
+          "color": "paper",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [467, 280],
+          "text": "6",
+          "size": 22,
+          "color": "ink"
+        },
+        {
+          "shape": "circle",
+          "center": [557, 215],
+          "radius": 20,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "line",
+          "points": [[583.0, 215.0], [593.0, 215.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [575.3847763108503, 233.38477631085024],
+            [582.4558441227157, 240.45584412271572]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [[557.0, 241.0], [557.0, 251.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [538.6152236891497, 233.38477631085024],
+            [531.5441558772843, 240.45584412271572]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [[531.0, 215.0], [521.0, 215.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [538.6152236891497, 196.61522368914976],
+            [531.5441558772843, 189.54415587728428]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [[557.0, 189.0], [557.0, 179.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [575.3847763108503, 196.61522368914976],
+            [582.4558441227157, 189.54415587728428]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "text",
+          "origin": [549, 280],
+          "text": "7",
+          "size": 22,
+          "color": "ink"
+        },
+        {
+          "shape": "circle",
+          "center": [639, 215],
+          "radius": 25,
+          "color": "blue",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [651.0, 208.0],
+          "radius": 20.75,
+          "color": "paper",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [631, 280],
+          "text": "8",
+          "size": 22,
+          "color": "ink"
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-padrao",
+    "prompt": "A regra é repetir sol, lua, lua. Qual figura fica na posição 5? Mostre o bloco.",
+    "answer": "lua",
+    "kind": "justification",
+    "solution": "lua",
+    "rubric": ["Mantém a regra declarada.", "Conta posições sem pular o primeiro termo."],
+    "hints": [
+      "Teste um caso pequeno e registre sua estratégia.",
+      "Explique por que a ideia funciona para todos os casos permitidos."
+    ],
+    "id": "mo.faisca.f-padrao.intermediate.1",
+    "band": "faisca",
+    "difficulty": "intermediate",
+    "variant": 1,
+    "usage": "practice",
+    "referenceLabel": "Intermediário · Desafio 09",
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe e mostre sua ideia",
+      "description": "A regra é repetir sol, lua, lua. Qual figura fica na posição 5? Mostre o bloco. A posição 5 está coberta por um ponto de interrogação; use o bloco declarado para descobri-la.",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "circle",
+          "center": [65, 215],
+          "radius": 20,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "line",
+          "points": [[91.0, 215.0], [101.0, 215.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [83.38477631085024, 233.38477631085024],
+            [90.45584412271572, 240.45584412271572]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [[65.0, 241.0], [65.0, 251.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [46.615223689149765, 233.38477631085024],
+            [39.54415587728429, 240.45584412271572]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [[39.0, 215.0], [29.0, 215.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [46.61522368914976, 196.61522368914976],
+            [39.54415587728428, 189.54415587728428]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [[65.0, 189.0], [65.0, 179.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [83.38477631085023, 196.61522368914976],
+            [90.4558441227157, 189.54415587728428]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "text",
+          "origin": [57, 280],
+          "text": "1",
+          "size": 22,
+          "color": "ink"
+        },
+        {
+          "shape": "circle",
+          "center": [147, 215],
+          "radius": 25,
+          "color": "blue",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [159.0, 208.0],
+          "radius": 20.75,
+          "color": "paper",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [139, 280],
+          "text": "2",
+          "size": 22,
+          "color": "ink"
+        },
+        {
+          "shape": "circle",
+          "center": [229, 215],
+          "radius": 25,
+          "color": "blue",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [241.0, 208.0],
+          "radius": 20.75,
+          "color": "paper",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [221, 280],
+          "text": "3",
+          "size": 22,
+          "color": "ink"
+        },
+        {
+          "shape": "circle",
+          "center": [311, 215],
+          "radius": 20,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "line",
+          "points": [[337.0, 215.0], [347.0, 215.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [329.3847763108502, 233.38477631085024],
+            [336.4558441227157, 240.45584412271572]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [[311.0, 241.0], [311.0, 251.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [292.6152236891498, 233.38477631085024],
+            [285.5441558772843, 240.45584412271572]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [[285.0, 215.0], [275.0, 215.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [292.6152236891498, 196.61522368914976],
+            [285.5441558772843, 189.54415587728428]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [[311.0, 189.0], [311.0, 179.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [329.3847763108502, 196.61522368914976],
+            [336.4558441227157, 189.54415587728428]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "text",
+          "origin": [303, 280],
+          "text": "4",
+          "size": 22,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [364, 178],
+          "width": 58,
+          "height": 74,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [381, 230],
+          "text": "?",
+          "size": 40,
+          "color": "ink"
+        },
+        {
+          "shape": "text",
+          "origin": [385, 280],
+          "text": "5",
+          "size": 22,
+          "color": "ink"
+        },
+        {
+          "shape": "circle",
+          "center": [475, 215],
+          "radius": 25,
+          "color": "blue",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [487.0, 208.0],
+          "radius": 20.75,
+          "color": "paper",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [467, 280],
+          "text": "6",
+          "size": 22,
+          "color": "ink"
+        },
+        {
+          "shape": "circle",
+          "center": [557, 215],
+          "radius": 20,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "line",
+          "points": [[583.0, 215.0], [593.0, 215.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [575.3847763108503, 233.38477631085024],
+            [582.4558441227157, 240.45584412271572]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [[557.0, 241.0], [557.0, 251.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [538.6152236891497, 233.38477631085024],
+            [531.5441558772843, 240.45584412271572]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [[531.0, 215.0], [521.0, 215.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [538.6152236891497, 196.61522368914976],
+            [531.5441558772843, 189.54415587728428]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [[557.0, 189.0], [557.0, 179.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [575.3847763108503, 196.61522368914976],
+            [582.4558441227157, 189.54415587728428]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "text",
+          "origin": [549, 280],
+          "text": "7",
+          "size": 22,
+          "color": "ink"
+        },
+        {
+          "shape": "circle",
+          "center": [639, 215],
+          "radius": 25,
+          "color": "blue",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [651.0, 208.0],
+          "radius": 20.75,
+          "color": "paper",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [631, 280],
+          "text": "8",
+          "size": 22,
+          "color": "ink"
+        },
+        {
+          "shape": "circle",
+          "center": [721, 215],
+          "radius": 25,
+          "color": "blue",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [733.0, 208.0],
+          "radius": 20.75,
+          "color": "paper",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [713, 280],
+          "text": "9",
+          "size": 22,
+          "color": "ink"
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-padrao",
+    "prompt": "A regra é repetir sol, lua, lua. Qual figura fica na posição 6? Mostre o bloco.",
+    "answer": "lua",
+    "kind": "justification",
+    "solution": "lua",
+    "rubric": ["Mantém a regra declarada.", "Conta posições sem pular o primeiro termo."],
+    "hints": [
+      "Teste um caso pequeno e registre sua estratégia.",
+      "Explique por que a ideia funciona para todos os casos permitidos."
+    ],
+    "id": "mo.faisca.f-padrao.intermediate.2",
+    "band": "faisca",
+    "difficulty": "intermediate",
+    "variant": 2,
+    "usage": "practice",
+    "referenceLabel": "Intermediário · Desafio 10",
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe e mostre sua ideia",
+      "description": "A regra é repetir sol, lua, lua. Qual figura fica na posição 6? Mostre o bloco. A posição 6 está coberta por um ponto de interrogação; use o bloco declarado para descobri-la.",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "circle",
+          "center": [65, 215],
+          "radius": 20,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "line",
+          "points": [[91.0, 215.0], [101.0, 215.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [83.38477631085024, 233.38477631085024],
+            [90.45584412271572, 240.45584412271572]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [[65.0, 241.0], [65.0, 251.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [46.615223689149765, 233.38477631085024],
+            [39.54415587728429, 240.45584412271572]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [[39.0, 215.0], [29.0, 215.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [46.61522368914976, 196.61522368914976],
+            [39.54415587728428, 189.54415587728428]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [[65.0, 189.0], [65.0, 179.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [83.38477631085023, 196.61522368914976],
+            [90.4558441227157, 189.54415587728428]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "text",
+          "origin": [57, 280],
+          "text": "1",
+          "size": 22,
+          "color": "ink"
+        },
+        {
+          "shape": "circle",
+          "center": [147, 215],
+          "radius": 25,
+          "color": "blue",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [159.0, 208.0],
+          "radius": 20.75,
+          "color": "paper",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [139, 280],
+          "text": "2",
+          "size": 22,
+          "color": "ink"
+        },
+        {
+          "shape": "circle",
+          "center": [229, 215],
+          "radius": 25,
+          "color": "blue",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [241.0, 208.0],
+          "radius": 20.75,
+          "color": "paper",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [221, 280],
+          "text": "3",
+          "size": 22,
+          "color": "ink"
+        },
+        {
+          "shape": "circle",
+          "center": [311, 215],
+          "radius": 20,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "line",
+          "points": [[337.0, 215.0], [347.0, 215.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [329.3847763108502, 233.38477631085024],
+            [336.4558441227157, 240.45584412271572]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [[311.0, 241.0], [311.0, 251.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [292.6152236891498, 233.38477631085024],
+            [285.5441558772843, 240.45584412271572]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [[285.0, 215.0], [275.0, 215.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [292.6152236891498, 196.61522368914976],
+            [285.5441558772843, 189.54415587728428]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [[311.0, 189.0], [311.0, 179.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [329.3847763108502, 196.61522368914976],
+            [336.4558441227157, 189.54415587728428]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "text",
+          "origin": [303, 280],
+          "text": "4",
+          "size": 22,
+          "color": "ink"
+        },
+        {
+          "shape": "circle",
+          "center": [393, 215],
+          "radius": 25,
+          "color": "blue",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [405.0, 208.0],
+          "radius": 20.75,
+          "color": "paper",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [385, 280],
+          "text": "5",
+          "size": 22,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [446, 178],
+          "width": 58,
+          "height": 74,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [463, 230],
+          "text": "?",
+          "size": 40,
+          "color": "ink"
+        },
+        {
+          "shape": "text",
+          "origin": [467, 280],
+          "text": "6",
+          "size": 22,
+          "color": "ink"
+        },
+        {
+          "shape": "circle",
+          "center": [557, 215],
+          "radius": 20,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "line",
+          "points": [[583.0, 215.0], [593.0, 215.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [575.3847763108503, 233.38477631085024],
+            [582.4558441227157, 240.45584412271572]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [[557.0, 241.0], [557.0, 251.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [538.6152236891497, 233.38477631085024],
+            [531.5441558772843, 240.45584412271572]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [[531.0, 215.0], [521.0, 215.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [538.6152236891497, 196.61522368914976],
+            [531.5441558772843, 189.54415587728428]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [[557.0, 189.0], [557.0, 179.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [575.3847763108503, 196.61522368914976],
+            [582.4558441227157, 189.54415587728428]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "text",
+          "origin": [549, 280],
+          "text": "7",
+          "size": 22,
+          "color": "ink"
+        },
+        {
+          "shape": "circle",
+          "center": [639, 215],
+          "radius": 25,
+          "color": "blue",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [651.0, 208.0],
+          "radius": 20.75,
+          "color": "paper",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [631, 280],
+          "text": "8",
+          "size": 22,
+          "color": "ink"
+        },
+        {
+          "shape": "circle",
+          "center": [721, 215],
+          "radius": 25,
+          "color": "blue",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [733.0, 208.0],
+          "radius": 20.75,
+          "color": "paper",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [713, 280],
+          "text": "9",
+          "size": 22,
+          "color": "ink"
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-padrao",
+    "prompt": "A regra é repetir sol, lua, lua. Qual figura fica na posição 7? Mostre o bloco.",
+    "answer": "sol",
+    "kind": "justification",
+    "solution": "sol",
+    "rubric": ["Mantém a regra declarada.", "Conta posições sem pular o primeiro termo."],
+    "hints": [
+      "Teste um caso pequeno e registre sua estratégia.",
+      "Explique por que a ideia funciona para todos os casos permitidos."
+    ],
+    "id": "mo.faisca.f-padrao.intermediate.3",
+    "band": "faisca",
+    "difficulty": "intermediate",
+    "variant": 3,
+    "usage": "practice",
+    "referenceLabel": "Intermediário · Desafio 11",
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe e mostre sua ideia",
+      "description": "A regra é repetir sol, lua, lua. Qual figura fica na posição 7? Mostre o bloco. A posição 7 está coberta por um ponto de interrogação; use o bloco declarado para descobri-la.",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "circle",
+          "center": [65, 215],
+          "radius": 20,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "line",
+          "points": [[91.0, 215.0], [101.0, 215.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [83.38477631085024, 233.38477631085024],
+            [90.45584412271572, 240.45584412271572]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [[65.0, 241.0], [65.0, 251.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [46.615223689149765, 233.38477631085024],
+            [39.54415587728429, 240.45584412271572]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [[39.0, 215.0], [29.0, 215.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [46.61522368914976, 196.61522368914976],
+            [39.54415587728428, 189.54415587728428]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [[65.0, 189.0], [65.0, 179.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [83.38477631085023, 196.61522368914976],
+            [90.4558441227157, 189.54415587728428]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "text",
+          "origin": [57, 280],
+          "text": "1",
+          "size": 22,
+          "color": "ink"
+        },
+        {
+          "shape": "circle",
+          "center": [147, 215],
+          "radius": 25,
+          "color": "blue",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [159.0, 208.0],
+          "radius": 20.75,
+          "color": "paper",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [139, 280],
+          "text": "2",
+          "size": 22,
+          "color": "ink"
+        },
+        {
+          "shape": "circle",
+          "center": [229, 215],
+          "radius": 25,
+          "color": "blue",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [241.0, 208.0],
+          "radius": 20.75,
+          "color": "paper",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [221, 280],
+          "text": "3",
+          "size": 22,
+          "color": "ink"
+        },
+        {
+          "shape": "circle",
+          "center": [311, 215],
+          "radius": 20,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "line",
+          "points": [[337.0, 215.0], [347.0, 215.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [329.3847763108502, 233.38477631085024],
+            [336.4558441227157, 240.45584412271572]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [[311.0, 241.0], [311.0, 251.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [292.6152236891498, 233.38477631085024],
+            [285.5441558772843, 240.45584412271572]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [[285.0, 215.0], [275.0, 215.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [292.6152236891498, 196.61522368914976],
+            [285.5441558772843, 189.54415587728428]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [[311.0, 189.0], [311.0, 179.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [329.3847763108502, 196.61522368914976],
+            [336.4558441227157, 189.54415587728428]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "text",
+          "origin": [303, 280],
+          "text": "4",
+          "size": 22,
+          "color": "ink"
+        },
+        {
+          "shape": "circle",
+          "center": [393, 215],
+          "radius": 25,
+          "color": "blue",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [405.0, 208.0],
+          "radius": 20.75,
+          "color": "paper",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [385, 280],
+          "text": "5",
+          "size": 22,
+          "color": "ink"
+        },
+        {
+          "shape": "circle",
+          "center": [475, 215],
+          "radius": 25,
+          "color": "blue",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [487.0, 208.0],
+          "radius": 20.75,
+          "color": "paper",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [467, 280],
+          "text": "6",
+          "size": 22,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [528, 178],
+          "width": 58,
+          "height": 74,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [545, 230],
+          "text": "?",
+          "size": 40,
+          "color": "ink"
+        },
+        {
+          "shape": "text",
+          "origin": [549, 280],
+          "text": "7",
+          "size": 22,
+          "color": "ink"
+        },
+        {
+          "shape": "circle",
+          "center": [639, 215],
+          "radius": 25,
+          "color": "blue",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [651.0, 208.0],
+          "radius": 20.75,
+          "color": "paper",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [631, 280],
+          "text": "8",
+          "size": 22,
+          "color": "ink"
+        },
+        {
+          "shape": "circle",
+          "center": [721, 215],
+          "radius": 25,
+          "color": "blue",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [733.0, 208.0],
+          "radius": 20.75,
+          "color": "paper",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [713, 280],
+          "text": "9",
+          "size": 22,
+          "color": "ink"
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-padrao",
+    "prompt": "A regra é repetir sol, lua, lua. Qual figura fica na posição 8? Mostre o bloco.",
+    "answer": "lua",
+    "kind": "justification",
+    "solution": "lua",
+    "rubric": ["Mantém a regra declarada.", "Conta posições sem pular o primeiro termo."],
+    "hints": [
+      "Teste um caso pequeno e registre sua estratégia.",
+      "Explique por que a ideia funciona para todos os casos permitidos."
+    ],
+    "id": "mo.faisca.f-padrao.intermediate.4",
+    "band": "faisca",
+    "difficulty": "intermediate",
+    "variant": 4,
+    "usage": "practice",
+    "referenceLabel": "Intermediário · Desafio 12",
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe e mostre sua ideia",
+      "description": "A regra é repetir sol, lua, lua. Qual figura fica na posição 8? Mostre o bloco. A posição 8 está coberta por um ponto de interrogação; use o bloco declarado para descobri-la.",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "circle",
+          "center": [65, 215],
+          "radius": 20,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "line",
+          "points": [[91.0, 215.0], [101.0, 215.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [83.38477631085024, 233.38477631085024],
+            [90.45584412271572, 240.45584412271572]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [[65.0, 241.0], [65.0, 251.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [46.615223689149765, 233.38477631085024],
+            [39.54415587728429, 240.45584412271572]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [[39.0, 215.0], [29.0, 215.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [46.61522368914976, 196.61522368914976],
+            [39.54415587728428, 189.54415587728428]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [[65.0, 189.0], [65.0, 179.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [83.38477631085023, 196.61522368914976],
+            [90.4558441227157, 189.54415587728428]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "text",
+          "origin": [57, 280],
+          "text": "1",
+          "size": 22,
+          "color": "ink"
+        },
+        {
+          "shape": "circle",
+          "center": [147, 215],
+          "radius": 25,
+          "color": "blue",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [159.0, 208.0],
+          "radius": 20.75,
+          "color": "paper",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [139, 280],
+          "text": "2",
+          "size": 22,
+          "color": "ink"
+        },
+        {
+          "shape": "circle",
+          "center": [229, 215],
+          "radius": 25,
+          "color": "blue",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [241.0, 208.0],
+          "radius": 20.75,
+          "color": "paper",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [221, 280],
+          "text": "3",
+          "size": 22,
+          "color": "ink"
+        },
+        {
+          "shape": "circle",
+          "center": [311, 215],
+          "radius": 20,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "line",
+          "points": [[337.0, 215.0], [347.0, 215.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [329.3847763108502, 233.38477631085024],
+            [336.4558441227157, 240.45584412271572]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [[311.0, 241.0], [311.0, 251.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [292.6152236891498, 233.38477631085024],
+            [285.5441558772843, 240.45584412271572]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [[285.0, 215.0], [275.0, 215.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [292.6152236891498, 196.61522368914976],
+            [285.5441558772843, 189.54415587728428]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [[311.0, 189.0], [311.0, 179.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [329.3847763108502, 196.61522368914976],
+            [336.4558441227157, 189.54415587728428]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "text",
+          "origin": [303, 280],
+          "text": "4",
+          "size": 22,
+          "color": "ink"
+        },
+        {
+          "shape": "circle",
+          "center": [393, 215],
+          "radius": 25,
+          "color": "blue",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [405.0, 208.0],
+          "radius": 20.75,
+          "color": "paper",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [385, 280],
+          "text": "5",
+          "size": 22,
+          "color": "ink"
+        },
+        {
+          "shape": "circle",
+          "center": [475, 215],
+          "radius": 25,
+          "color": "blue",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [487.0, 208.0],
+          "radius": 20.75,
+          "color": "paper",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [467, 280],
+          "text": "6",
+          "size": 22,
+          "color": "ink"
+        },
+        {
+          "shape": "circle",
+          "center": [557, 215],
+          "radius": 20,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "line",
+          "points": [[583.0, 215.0], [593.0, 215.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [575.3847763108503, 233.38477631085024],
+            [582.4558441227157, 240.45584412271572]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [[557.0, 241.0], [557.0, 251.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [538.6152236891497, 233.38477631085024],
+            [531.5441558772843, 240.45584412271572]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [[531.0, 215.0], [521.0, 215.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [538.6152236891497, 196.61522368914976],
+            [531.5441558772843, 189.54415587728428]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [[557.0, 189.0], [557.0, 179.0]],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [
+            [575.3847763108503, 196.61522368914976],
+            [582.4558441227157, 189.54415587728428]
+          ],
+          "color": "amber",
+          "dashed": false
+        },
+        {
+          "shape": "text",
+          "origin": [549, 280],
+          "text": "7",
+          "size": 22,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [610, 178],
+          "width": 58,
+          "height": 74,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [627, 230],
+          "text": "?",
+          "size": 40,
+          "color": "ink"
+        },
+        {
+          "shape": "text",
+          "origin": [631, 280],
+          "text": "8",
+          "size": 22,
+          "color": "ink"
+        },
+        {
+          "shape": "circle",
+          "center": [721, 215],
+          "radius": 25,
+          "color": "blue",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [733.0, 208.0],
+          "radius": 20.75,
+          "color": "paper",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [713, 280],
+          "text": "9",
+          "size": 22,
+          "color": "ink"
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-padrao",
+    "prompt": "Crie um bloco com três posições e dois tipos de figura. Repita-o três vezes e esconda uma figura do meio. Mostre como a regra permite descobri-la.",
+    "answer": "Por exemplo, sol, lua, lua; três repetições mantêm o bloco. A figura escondida deve coincidir com a posição correspondente do bloco.",
+    "kind": "justification",
+    "solution": "Por exemplo, sol, lua, lua; três repetições mantêm o bloco. A figura escondida deve coincidir com a posição correspondente do bloco.",
+    "rubric": [
+      "Define bloco de três posições.",
+      "Repete sem mudar a regra.",
+      "Justifica a figura escondida pela posição."
+    ],
+    "hints": [
+      "Teste um caso pequeno e registre sua estratégia.",
+      "Explique por que a ideia funciona para todos os casos permitidos."
+    ],
+    "id": "mo.faisca.f-padrao.advanced.1",
+    "band": "faisca",
+    "difficulty": "advanced",
+    "variant": 1,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 09",
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe e mostre sua ideia",
+      "description": "Crie um bloco com três posições e dois tipos de figura. Repita-o três vezes e esconda uma figura do meio. Mostre como a regra permite descobri-la.",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "rect",
+          "origin": [130, 140],
+          "width": 140,
+          "height": 140,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [178, 230],
+          "text": "?",
+          "size": 45,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [320, 140],
+          "width": 140,
+          "height": 140,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [368, 230],
+          "text": "?",
+          "size": 45,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [510, 140],
+          "width": 140,
+          "height": 140,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [558, 230],
+          "text": "?",
+          "size": 45,
+          "color": "ink"
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-forma",
+    "prompt": "Quantos lados retos tem um triângulo?",
+    "answer": "3",
+    "value": 3.0,
+    "kind": "numeric",
+    "solution": "Um triângulo é formado por três lados retos.",
+    "hints": [
+      "Represente as quantidades e identifique a pergunta.",
+      "Procure a relação que permanece ou organize os casos."
+    ],
+    "unit": null,
+    "id": "mo.faisca.f-forma.basic.1",
+    "band": "faisca",
+    "difficulty": "basic",
+    "variant": 1,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 10",
+    "figure": {
+      "kind": "illustration",
+      "title": "A posição muda. A forma continua.",
+      "description": "Dois quadrados iguais, um apoiado numa base e outro girado; os quatro lados permanecem iguais. Ao lado, um triângulo e um círculo para comparar.",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "rect",
+          "origin": [110, 100],
+          "width": 110,
+          "height": 110,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "polygon",
+          "points": [[430, 80], [510, 160], [430, 240], [350, 160]],
+          "color": "blue",
+          "outline": true
+        },
+        {
+          "shape": "polygon",
+          "points": [[120, 360], [200, 270], [280, 360]],
+          "color": "amber",
+          "outline": true
+        },
+        {
+          "shape": "circle",
+          "center": [570, 315],
+          "radius": 55,
+          "color": "violet",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [100, 50],
+          "text": "Olhe os lados.",
+          "size": 32,
+          "color": "ink"
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-forma",
+    "prompt": "Gire um quadrado. Quantos lados ele tem depois do giro?",
+    "answer": "4",
+    "value": 4.0,
+    "kind": "numeric",
+    "solution": "O giro muda a posição e conserva os quatro lados.",
+    "hints": [
+      "Represente as quantidades e identifique a pergunta.",
+      "Procure a relação que permanece ou organize os casos."
+    ],
+    "unit": null,
+    "id": "mo.faisca.f-forma.intermediate.1",
+    "band": "faisca",
+    "difficulty": "intermediate",
+    "variant": 1,
+    "usage": "practice",
+    "referenceLabel": "Intermediário · Desafio 13",
+    "figure": {
+      "kind": "illustration",
+      "title": "A posição muda. A forma continua.",
+      "description": "Dois quadrados iguais, um apoiado numa base e outro girado; os quatro lados permanecem iguais. Ao lado, um triângulo e um círculo para comparar.",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "rect",
+          "origin": [110, 100],
+          "width": 110,
+          "height": 110,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "polygon",
+          "points": [[430, 80], [510, 160], [430, 240], [350, 160]],
+          "color": "blue",
+          "outline": true
+        },
+        {
+          "shape": "polygon",
+          "points": [[120, 360], [200, 270], [280, 360]],
+          "color": "amber",
+          "outline": true
+        },
+        {
+          "shape": "circle",
+          "center": [570, 315],
+          "radius": 55,
+          "color": "violet",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [100, 50],
+          "text": "Olhe os lados.",
+          "size": 32,
+          "color": "ink"
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-forma",
+    "prompt": "Um colega diz que um quadrado deixa de ser quadrado quando uma ponta fica para baixo. Mostre uma maneira de conferir a ideia.",
+    "answer": "Girar uma peça quadrada e comparar seus lados e cantos; eles permanecem os mesmos.",
+    "kind": "justification",
+    "solution": "Girar uma peça quadrada e comparar seus lados e cantos; eles permanecem os mesmos.",
+    "rubric": [
+      "Usa a mesma peça antes e depois.",
+      "Compara lados ou cantos.",
+      "Distingue forma de posição."
+    ],
+    "hints": [
+      "Teste um caso pequeno e registre sua estratégia.",
+      "Explique por que a ideia funciona para todos os casos permitidos."
+    ],
+    "id": "mo.faisca.f-forma.advanced.1",
+    "band": "faisca",
+    "difficulty": "advanced",
+    "variant": 1,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 10",
+    "figure": {
+      "kind": "illustration",
+      "title": "A posição muda. A forma continua.",
+      "description": "Dois quadrados iguais, um apoiado numa base e outro girado; os quatro lados permanecem iguais. Ao lado, um triângulo e um círculo para comparar.",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "rect",
+          "origin": [110, 100],
+          "width": 110,
+          "height": 110,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "polygon",
+          "points": [[430, 80], [510, 160], [430, 240], [350, 160]],
+          "color": "blue",
+          "outline": true
+        },
+        {
+          "shape": "polygon",
+          "points": [[120, 360], [200, 270], [280, 360]],
+          "color": "amber",
+          "outline": true
+        },
+        {
+          "shape": "circle",
+          "center": [570, 315],
+          "radius": 55,
+          "color": "violet",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [100, 50],
+          "text": "Olhe os lados.",
+          "size": 32,
+          "color": "ink"
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-caminho",
+    "prompt": "Uma peça começa no lugar 1 de uma fila. Avança 3 espaços. Em que lugar chega?",
+    "answer": "4",
+    "value": 4.0,
+    "kind": "numeric",
+    "solution": "A partida é o lugar 1; depois de 3 movimentos, chega a 4.",
+    "hints": [
+      "Represente as quantidades e identifique a pergunta.",
+      "Procure a relação que permanece ou organize os casos."
+    ],
+    "unit": null,
+    "id": "mo.faisca.f-caminho.basic.1",
+    "band": "faisca",
+    "difficulty": "basic",
+    "variant": 1,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 11",
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe e mostre sua ideia",
+      "description": "Uma peça começa no lugar 1 de uma fila. Avança 3 espaços. Em que lugar chega?",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "rect",
+          "origin": [50, 160],
+          "width": 80,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [77, 222],
+          "text": "1",
+          "size": 30,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [138, 160],
+          "width": 80,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [165, 222],
+          "text": "2",
+          "size": 30,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [226, 160],
+          "width": 80,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [253, 222],
+          "text": "3",
+          "size": 30,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [314, 160],
+          "width": 80,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [341, 222],
+          "text": "4",
+          "size": 30,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [402, 160],
+          "width": 80,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [429, 222],
+          "text": "5",
+          "size": 30,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [490, 160],
+          "width": 80,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [517, 222],
+          "text": "6",
+          "size": 30,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [578, 160],
+          "width": 80,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [605, 222],
+          "text": "7",
+          "size": 30,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [666, 160],
+          "width": 80,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [693, 222],
+          "text": "8",
+          "size": 30,
+          "color": "ink"
+        },
+        {
+          "shape": "polygon",
+          "points": [
+            [90.0, 85.0],
+            [96.47, 101.1],
+            [113.78, 102.27],
+            [100.46, 113.4],
+            [104.69, 130.23],
+            [90.0, 121.0],
+            [75.31, 130.23],
+            [79.54, 113.4],
+            [66.22, 102.27],
+            [83.53, 101.1]
+          ],
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [65, 360],
+          "text": "Comece aqui. Mostre os passos.",
+          "size": 30,
+          "color": "ink"
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-caminho",
+    "prompt": "Uma peça começa no lugar 1 de uma fila. Avança 4 espaços. Em que lugar chega?",
+    "answer": "5",
+    "value": 5.0,
+    "kind": "numeric",
+    "solution": "A partida é o lugar 1; depois de 4 movimentos, chega a 5.",
+    "hints": [
+      "Represente as quantidades e identifique a pergunta.",
+      "Procure a relação que permanece ou organize os casos."
+    ],
+    "unit": null,
+    "id": "mo.faisca.f-caminho.basic.2",
+    "band": "faisca",
+    "difficulty": "basic",
+    "variant": 2,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 12",
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe e mostre sua ideia",
+      "description": "Uma peça começa no lugar 1 de uma fila. Avança 4 espaços. Em que lugar chega?",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "rect",
+          "origin": [50, 160],
+          "width": 80,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [77, 222],
+          "text": "1",
+          "size": 30,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [138, 160],
+          "width": 80,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [165, 222],
+          "text": "2",
+          "size": 30,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [226, 160],
+          "width": 80,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [253, 222],
+          "text": "3",
+          "size": 30,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [314, 160],
+          "width": 80,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [341, 222],
+          "text": "4",
+          "size": 30,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [402, 160],
+          "width": 80,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [429, 222],
+          "text": "5",
+          "size": 30,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [490, 160],
+          "width": 80,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [517, 222],
+          "text": "6",
+          "size": 30,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [578, 160],
+          "width": 80,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [605, 222],
+          "text": "7",
+          "size": 30,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [666, 160],
+          "width": 80,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [693, 222],
+          "text": "8",
+          "size": 30,
+          "color": "ink"
+        },
+        {
+          "shape": "polygon",
+          "points": [
+            [90.0, 85.0],
+            [96.47, 101.1],
+            [113.78, 102.27],
+            [100.46, 113.4],
+            [104.69, 130.23],
+            [90.0, 121.0],
+            [75.31, 130.23],
+            [79.54, 113.4],
+            [66.22, 102.27],
+            [83.53, 101.1]
+          ],
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [65, 360],
+          "text": "Comece aqui. Mostre os passos.",
+          "size": 30,
+          "color": "ink"
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-caminho",
+    "prompt": "Uma peça começa no lugar 1 de uma fila. Avança 5 espaços. Em que lugar chega?",
+    "answer": "6",
+    "value": 6.0,
+    "kind": "numeric",
+    "solution": "A partida é o lugar 1; depois de 5 movimentos, chega a 6.",
+    "hints": [
+      "Represente as quantidades e identifique a pergunta.",
+      "Procure a relação que permanece ou organize os casos."
+    ],
+    "unit": null,
+    "id": "mo.faisca.f-caminho.basic.3",
+    "band": "faisca",
+    "difficulty": "basic",
+    "variant": 3,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 13",
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe e mostre sua ideia",
+      "description": "Uma peça começa no lugar 1 de uma fila. Avança 5 espaços. Em que lugar chega?",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "rect",
+          "origin": [50, 160],
+          "width": 80,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [77, 222],
+          "text": "1",
+          "size": 30,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [138, 160],
+          "width": 80,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [165, 222],
+          "text": "2",
+          "size": 30,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [226, 160],
+          "width": 80,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [253, 222],
+          "text": "3",
+          "size": 30,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [314, 160],
+          "width": 80,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [341, 222],
+          "text": "4",
+          "size": 30,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [402, 160],
+          "width": 80,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [429, 222],
+          "text": "5",
+          "size": 30,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [490, 160],
+          "width": 80,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [517, 222],
+          "text": "6",
+          "size": 30,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [578, 160],
+          "width": 80,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [605, 222],
+          "text": "7",
+          "size": 30,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [666, 160],
+          "width": 80,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [693, 222],
+          "text": "8",
+          "size": 30,
+          "color": "ink"
+        },
+        {
+          "shape": "polygon",
+          "points": [
+            [90.0, 85.0],
+            [96.47, 101.1],
+            [113.78, 102.27],
+            [100.46, 113.4],
+            [104.69, 130.23],
+            [90.0, 121.0],
+            [75.31, 130.23],
+            [79.54, 113.4],
+            [66.22, 102.27],
+            [83.53, 101.1]
+          ],
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [65, 360],
+          "text": "Comece aqui. Mostre os passos.",
+          "size": 30,
+          "color": "ink"
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-caminho",
+    "prompt": "Uma peça começa no lugar 1 de uma fila. Avança 6 espaços. Em que lugar chega?",
+    "answer": "7",
+    "value": 7.0,
+    "kind": "numeric",
+    "solution": "A partida é o lugar 1; depois de 6 movimentos, chega a 7.",
+    "hints": [
+      "Represente as quantidades e identifique a pergunta.",
+      "Procure a relação que permanece ou organize os casos."
+    ],
+    "unit": null,
+    "id": "mo.faisca.f-caminho.basic.4",
+    "band": "faisca",
+    "difficulty": "basic",
+    "variant": 4,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 14",
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe e mostre sua ideia",
+      "description": "Uma peça começa no lugar 1 de uma fila. Avança 6 espaços. Em que lugar chega?",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "rect",
+          "origin": [50, 160],
+          "width": 80,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [77, 222],
+          "text": "1",
+          "size": 30,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [138, 160],
+          "width": 80,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [165, 222],
+          "text": "2",
+          "size": 30,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [226, 160],
+          "width": 80,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [253, 222],
+          "text": "3",
+          "size": 30,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [314, 160],
+          "width": 80,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [341, 222],
+          "text": "4",
+          "size": 30,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [402, 160],
+          "width": 80,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [429, 222],
+          "text": "5",
+          "size": 30,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [490, 160],
+          "width": 80,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [517, 222],
+          "text": "6",
+          "size": 30,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [578, 160],
+          "width": 80,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [605, 222],
+          "text": "7",
+          "size": 30,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [666, 160],
+          "width": 80,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [693, 222],
+          "text": "8",
+          "size": 30,
+          "color": "ink"
+        },
+        {
+          "shape": "polygon",
+          "points": [
+            [90.0, 85.0],
+            [96.47, 101.1],
+            [113.78, 102.27],
+            [100.46, 113.4],
+            [104.69, 130.23],
+            [90.0, 121.0],
+            [75.31, 130.23],
+            [79.54, 113.4],
+            [66.22, 102.27],
+            [83.53, 101.1]
+          ],
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [65, 360],
+          "text": "Comece aqui. Mostre os passos.",
+          "size": 30,
+          "color": "ink"
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-caminho",
+    "prompt": "Uma peça avança três espaços e volta um, na mesma fila. Quantos espaços à frente da partida termina?",
+    "answer": "2",
+    "value": 2.0,
+    "kind": "numeric",
+    "solution": "Três para a frente e um para trás deixam avanço de dois.",
+    "hints": [
+      "Represente as quantidades e identifique a pergunta.",
+      "Procure a relação que permanece ou organize os casos."
+    ],
+    "unit": null,
+    "id": "mo.faisca.f-caminho.intermediate.1",
+    "band": "faisca",
+    "difficulty": "intermediate",
+    "variant": 1,
+    "usage": "practice",
+    "referenceLabel": "Intermediário · Desafio 14",
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe e mostre sua ideia",
+      "description": "Uma peça avança três espaços e volta um, na mesma fila. Quantos espaços à frente da partida termina?",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "rect",
+          "origin": [50, 160],
+          "width": 80,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [77, 222],
+          "text": "1",
+          "size": 30,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [138, 160],
+          "width": 80,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [165, 222],
+          "text": "2",
+          "size": 30,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [226, 160],
+          "width": 80,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [253, 222],
+          "text": "3",
+          "size": 30,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [314, 160],
+          "width": 80,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [341, 222],
+          "text": "4",
+          "size": 30,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [402, 160],
+          "width": 80,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [429, 222],
+          "text": "5",
+          "size": 30,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [490, 160],
+          "width": 80,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [517, 222],
+          "text": "6",
+          "size": 30,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [578, 160],
+          "width": 80,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [605, 222],
+          "text": "7",
+          "size": 30,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [666, 160],
+          "width": 80,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [693, 222],
+          "text": "8",
+          "size": 30,
+          "color": "ink"
+        },
+        {
+          "shape": "polygon",
+          "points": [
+            [90.0, 85.0],
+            [96.47, 101.1],
+            [113.78, 102.27],
+            [100.46, 113.4],
+            [104.69, 130.23],
+            [90.0, 121.0],
+            [75.31, 130.23],
+            [79.54, 113.4],
+            [66.22, 102.27],
+            [83.53, 101.1]
+          ],
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [65, 360],
+          "text": "Comece aqui. Mostre os passos.",
+          "size": 30,
+          "color": "ink"
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-caminho",
+    "prompt": "Crie dois caminhos diferentes para a mesma peça chegar ao mesmo destino numa malha pequena. Mostre o começo e o fim.",
+    "answer": "Por exemplo: direita e cima; ou cima e direita. Ambos chegam à casa diagonalmente vizinha.",
+    "kind": "justification",
+    "solution": "Por exemplo: direita e cima; ou cima e direita. Ambos chegam à casa diagonalmente vizinha.",
+    "rubric": [
+      "Marca a mesma partida.",
+      "Mostra duas ordens diferentes de passos.",
+      "Confere o mesmo destino."
+    ],
+    "hints": [
+      "Teste um caso pequeno e registre sua estratégia.",
+      "Explique por que a ideia funciona para todos os casos permitidos."
+    ],
+    "id": "mo.faisca.f-caminho.advanced.1",
+    "band": "faisca",
+    "difficulty": "advanced",
+    "variant": 1,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 11",
+    "figure": {
+      "kind": "illustration",
+      "title": "Do começo ao destino",
+      "description": "Uma malha de quatro colunas e três linhas. O começo fica no canto inferior esquerdo e o destino no superior direito. Dois caminhos de sete passos seguem ordens diferentes, usando apenas direita e cima.",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "rect",
+          "origin": [150, 110],
+          "width": 70,
+          "height": 70,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [220, 110],
+          "width": 70,
+          "height": 70,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [290, 110],
+          "width": 70,
+          "height": 70,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [360, 110],
+          "width": 70,
+          "height": 70,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [150, 180],
+          "width": 70,
+          "height": 70,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [220, 180],
+          "width": 70,
+          "height": 70,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [290, 180],
+          "width": 70,
+          "height": 70,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [360, 180],
+          "width": 70,
+          "height": 70,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [150, 250],
+          "width": 70,
+          "height": 70,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [220, 250],
+          "width": 70,
+          "height": 70,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [290, 250],
+          "width": 70,
+          "height": 70,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [360, 250],
+          "width": 70,
+          "height": 70,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "line",
+          "points": [[150, 320], [430, 320], [430, 110]],
+          "color": "blue",
+          "dashed": false
+        },
+        {
+          "shape": "line",
+          "points": [[150, 320], [150, 110], [430, 110]],
+          "color": "amber",
+          "dashed": true
+        },
+        {
+          "shape": "circle",
+          "center": [150, 320],
+          "radius": 12,
+          "color": "green",
+          "outline": false
+        },
+        {
+          "shape": "polygon",
+          "points": [
+            [430.0, 92.0],
+            [434.66, 103.59],
+            [447.12, 104.44],
+            [437.53, 112.45],
+            [440.58, 124.56],
+            [430.0, 117.92],
+            [419.42, 124.56],
+            [422.47, 112.45],
+            [412.88, 104.44],
+            [425.34, 103.59]
+          ],
+          "color": "red",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [75, 380],
+          "text": "Mude a ordem. Confira o destino.",
+          "size": 32,
+          "color": "ink"
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-medida",
+    "prompt": "Uma fita cobre 3 blocos iguais e outra cobre 5. Quantos blocos a segunda cobre a mais?",
+    "answer": "2",
+    "value": 2.0,
+    "kind": "numeric",
+    "solution": "5−3=2, usando a mesma unidade.",
+    "hints": [
+      "Represente as quantidades e identifique a pergunta.",
+      "Procure a relação que permanece ou organize os casos."
+    ],
+    "unit": null,
+    "id": "mo.faisca.f-medida.basic.1",
+    "band": "faisca",
+    "difficulty": "basic",
+    "variant": 1,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 15",
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe e mostre sua ideia",
+      "description": "Uma fita cobre 3 blocos iguais e outra cobre 5. Quantos blocos a segunda cobre a mais?",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "rect",
+          "origin": [100.0, 100],
+          "width": 112.0,
+          "height": 65,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [212.0, 100],
+          "width": 112.0,
+          "height": 65,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [324.0, 100],
+          "width": 112.0,
+          "height": 65,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [100.0, 250],
+          "width": 112.0,
+          "height": 65,
+          "color": "amber",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [212.0, 250],
+          "width": 112.0,
+          "height": 65,
+          "color": "amber",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [324.0, 250],
+          "width": 112.0,
+          "height": 65,
+          "color": "amber",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [436.0, 250],
+          "width": 112.0,
+          "height": 65,
+          "color": "amber",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [548.0, 250],
+          "width": 112.0,
+          "height": 65,
+          "color": "amber",
+          "outline": true
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-medida",
+    "prompt": "Uma fita cobre 4 blocos iguais e outra cobre 6. Quantos blocos a segunda cobre a mais?",
+    "answer": "2",
+    "value": 2.0,
+    "kind": "numeric",
+    "solution": "6−4=2, usando a mesma unidade.",
+    "hints": [
+      "Represente as quantidades e identifique a pergunta.",
+      "Procure a relação que permanece ou organize os casos."
+    ],
+    "unit": null,
+    "id": "mo.faisca.f-medida.basic.2",
+    "band": "faisca",
+    "difficulty": "basic",
+    "variant": 2,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 16",
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe e mostre sua ideia",
+      "description": "Uma fita cobre 4 blocos iguais e outra cobre 6. Quantos blocos a segunda cobre a mais?",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "rect",
+          "origin": [100.0, 100],
+          "width": 93.33333333333333,
+          "height": 65,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [193.33333333333331, 100],
+          "width": 93.33333333333333,
+          "height": 65,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [286.66666666666663, 100],
+          "width": 93.33333333333333,
+          "height": 65,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [380.0, 100],
+          "width": 93.33333333333333,
+          "height": 65,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [100.0, 250],
+          "width": 93.33333333333333,
+          "height": 65,
+          "color": "amber",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [193.33333333333331, 250],
+          "width": 93.33333333333333,
+          "height": 65,
+          "color": "amber",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [286.66666666666663, 250],
+          "width": 93.33333333333333,
+          "height": 65,
+          "color": "amber",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [380.0, 250],
+          "width": 93.33333333333333,
+          "height": 65,
+          "color": "amber",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [473.3333333333333, 250],
+          "width": 93.33333333333333,
+          "height": 65,
+          "color": "amber",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [566.6666666666666, 250],
+          "width": 93.33333333333333,
+          "height": 65,
+          "color": "amber",
+          "outline": true
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-medida",
+    "prompt": "Uma fita cobre 5 blocos iguais e outra cobre 7. Quantos blocos a segunda cobre a mais?",
+    "answer": "2",
+    "value": 2.0,
+    "kind": "numeric",
+    "solution": "7−5=2, usando a mesma unidade.",
+    "hints": [
+      "Represente as quantidades e identifique a pergunta.",
+      "Procure a relação que permanece ou organize os casos."
+    ],
+    "unit": null,
+    "id": "mo.faisca.f-medida.basic.3",
+    "band": "faisca",
+    "difficulty": "basic",
+    "variant": 3,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 17",
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe e mostre sua ideia",
+      "description": "Uma fita cobre 5 blocos iguais e outra cobre 7. Quantos blocos a segunda cobre a mais?",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "rect",
+          "origin": [100.0, 100],
+          "width": 80.0,
+          "height": 65,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [180.0, 100],
+          "width": 80.0,
+          "height": 65,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [260.0, 100],
+          "width": 80.0,
+          "height": 65,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [340.0, 100],
+          "width": 80.0,
+          "height": 65,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [420.0, 100],
+          "width": 80.0,
+          "height": 65,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [100.0, 250],
+          "width": 80.0,
+          "height": 65,
+          "color": "amber",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [180.0, 250],
+          "width": 80.0,
+          "height": 65,
+          "color": "amber",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [260.0, 250],
+          "width": 80.0,
+          "height": 65,
+          "color": "amber",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [340.0, 250],
+          "width": 80.0,
+          "height": 65,
+          "color": "amber",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [420.0, 250],
+          "width": 80.0,
+          "height": 65,
+          "color": "amber",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [500.0, 250],
+          "width": 80.0,
+          "height": 65,
+          "color": "amber",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [580.0, 250],
+          "width": 80.0,
+          "height": 65,
+          "color": "amber",
+          "outline": true
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-medida",
+    "prompt": "Uma fita cobre 6 blocos iguais e outra cobre 8. Quantos blocos a segunda cobre a mais?",
+    "answer": "2",
+    "value": 2.0,
+    "kind": "numeric",
+    "solution": "8−6=2, usando a mesma unidade.",
+    "hints": [
+      "Represente as quantidades e identifique a pergunta.",
+      "Procure a relação que permanece ou organize os casos."
+    ],
+    "unit": null,
+    "id": "mo.faisca.f-medida.basic.4",
+    "band": "faisca",
+    "difficulty": "basic",
+    "variant": 4,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 18",
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe e mostre sua ideia",
+      "description": "Uma fita cobre 6 blocos iguais e outra cobre 8. Quantos blocos a segunda cobre a mais?",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "rect",
+          "origin": [100.0, 100],
+          "width": 70.0,
+          "height": 65,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [170.0, 100],
+          "width": 70.0,
+          "height": 65,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [240.0, 100],
+          "width": 70.0,
+          "height": 65,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [310.0, 100],
+          "width": 70.0,
+          "height": 65,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [380.0, 100],
+          "width": 70.0,
+          "height": 65,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [450.0, 100],
+          "width": 70.0,
+          "height": 65,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [100.0, 250],
+          "width": 70.0,
+          "height": 65,
+          "color": "amber",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [170.0, 250],
+          "width": 70.0,
+          "height": 65,
+          "color": "amber",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [240.0, 250],
+          "width": 70.0,
+          "height": 65,
+          "color": "amber",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [310.0, 250],
+          "width": 70.0,
+          "height": 65,
+          "color": "amber",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [380.0, 250],
+          "width": 70.0,
+          "height": 65,
+          "color": "amber",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [450.0, 250],
+          "width": 70.0,
+          "height": 65,
+          "color": "amber",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [520.0, 250],
+          "width": 70.0,
+          "height": 65,
+          "color": "amber",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [590.0, 250],
+          "width": 70.0,
+          "height": 65,
+          "color": "amber",
+          "outline": true
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-medida",
+    "prompt": "Uma fita cobre seis blocos pequenos. Cada bloco grande ocupa o mesmo que dois pequenos. Quantos grandes cobrem a fita?",
+    "answer": "3",
+    "value": 3.0,
+    "kind": "numeric",
+    "solution": "Agrupar os seis pequenos em pares produz três grandes.",
+    "hints": [
+      "Represente as quantidades e identifique a pergunta.",
+      "Procure a relação que permanece ou organize os casos."
+    ],
+    "unit": null,
+    "id": "mo.faisca.f-medida.intermediate.1",
+    "band": "faisca",
+    "difficulty": "intermediate",
+    "variant": 1,
+    "usage": "practice",
+    "referenceLabel": "Intermediário · Desafio 15",
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe e mostre sua ideia",
+      "description": "Uma fita cobre seis blocos pequenos. Cada bloco grande ocupa o mesmo que dois pequenos. Quantos grandes cobrem a fita?",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "rect",
+          "origin": [100, 100],
+          "width": 90,
+          "height": 90,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [190, 100],
+          "width": 90,
+          "height": 90,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [280, 100],
+          "width": 90,
+          "height": 90,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [370, 100],
+          "width": 90,
+          "height": 90,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [460, 100],
+          "width": 90,
+          "height": 90,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [550, 100],
+          "width": 90,
+          "height": 90,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [100, 290],
+          "width": 180,
+          "height": 65,
+          "color": "amber",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [330, 335],
+          "text": "Um bloco grande",
+          "size": 29,
+          "color": "ink"
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-medida",
+    "prompt": "Duas fitas parecem diferentes porque uma começa mais à frente. Como conferir qual é mais comprida?",
+    "answer": "Alinhar os começos e comparar as pontas, ou medir ambas com a mesma unidade.",
+    "kind": "justification",
+    "solution": "Alinhar os começos e comparar as pontas, ou medir ambas com a mesma unidade.",
+    "rubric": [
+      "Alinha o início ou escolhe a mesma unidade.",
+      "Não compara só a posição final.",
+      "Mostra uma conferência."
+    ],
+    "hints": [
+      "Teste um caso pequeno e registre sua estratégia.",
+      "Explique por que a ideia funciona para todos os casos permitidos."
+    ],
+    "id": "mo.faisca.f-medida.advanced.1",
+    "band": "faisca",
+    "difficulty": "advanced",
+    "variant": 1,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 12",
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe e mostre sua ideia",
+      "description": "Duas fitas parecem diferentes porque uma começa mais à frente. Como conferir qual é mais comprida?",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "rect",
+          "origin": [80, 110],
+          "width": 430,
+          "height": 65,
+          "color": "teal",
+          "outline": false
+        },
+        {
+          "shape": "rect",
+          "origin": [250, 270],
+          "width": 380,
+          "height": 65,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [100, 410],
+          "text": "Como você pode conferir?",
+          "size": 30,
+          "color": "ink"
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-pistas",
+    "prompt": "Entre círculo, quadrado e triângulo, escolha uma figura com três lados retos.",
+    "answer": "Triângulo.",
+    "kind": "justification",
+    "solution": "Triângulo.",
+    "rubric": ["Identifica três lados retos."],
+    "hints": [
+      "Teste um caso pequeno e registre sua estratégia.",
+      "Explique por que a ideia funciona para todos os casos permitidos."
+    ],
+    "id": "mo.faisca.f-pistas.basic.1",
+    "band": "faisca",
+    "difficulty": "basic",
+    "variant": 1,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 19",
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe e mostre sua ideia",
+      "description": "Entre círculo, quadrado e triângulo, escolha uma figura com três lados retos.",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "polygon",
+          "points": [[75, 270], [145, 120], [215, 270]],
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [300, 125],
+          "width": 140,
+          "height": 140,
+          "color": "blue",
+          "outline": true
+        },
+        {
+          "shape": "circle",
+          "center": [600, 195],
+          "radius": 70,
+          "color": "amber",
+          "outline": true
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-pistas",
+    "prompt": "Uma peça deve ter quatro lados e todos do mesmo tamanho. Entre um círculo, um quadrado e um retângulo de lados 2 e 4, qual serve?",
+    "answer": "Quadrado; satisfaz as duas condições.",
+    "kind": "justification",
+    "solution": "Quadrado; satisfaz as duas condições.",
+    "rubric": ["Verifica quatro lados.", "Verifica igualdade dos lados."],
+    "hints": [
+      "Teste um caso pequeno e registre sua estratégia.",
+      "Explique por que a ideia funciona para todos os casos permitidos."
+    ],
+    "id": "mo.faisca.f-pistas.intermediate.1",
+    "band": "faisca",
+    "difficulty": "intermediate",
+    "variant": 1,
+    "usage": "practice",
+    "referenceLabel": "Intermediário · Desafio 16",
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe e mostre sua ideia",
+      "description": "Uma peça deve ter quatro lados e todos do mesmo tamanho. Entre um círculo, um quadrado e um retângulo de lados 2 e 4, qual serve?",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "polygon",
+          "points": [[75, 270], [145, 120], [215, 270]],
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [300, 125],
+          "width": 140,
+          "height": 140,
+          "color": "blue",
+          "outline": true
+        },
+        {
+          "shape": "circle",
+          "center": [600, 195],
+          "radius": 70,
+          "color": "amber",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [340, 330],
+          "width": 240,
+          "height": 70,
+          "color": "violet",
+          "outline": true
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-pistas",
+    "prompt": "A pista diz somente: a peça tem quatro lados. Há um quadrado e um retângulo de lados diferentes. Mostre se dá para escolher uma única peça.",
+    "answer": "Não. As duas respeitam a pista; falta uma informação para decidir.",
+    "kind": "justification",
+    "solution": "Não. As duas respeitam a pista; falta uma informação para decidir.",
+    "rubric": [
+      "Apresenta as duas possibilidades.",
+      "Verifica a pista em ambas.",
+      "Reconhece que os dados não garantem unicidade."
+    ],
+    "hints": [
+      "Teste um caso pequeno e registre sua estratégia.",
+      "Explique por que a ideia funciona para todos os casos permitidos."
+    ],
+    "id": "mo.faisca.f-pistas.advanced.1",
+    "band": "faisca",
+    "difficulty": "advanced",
+    "variant": 1,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 13",
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe e mostre sua ideia",
+      "description": "A pista diz somente: a peça tem quatro lados. Há um quadrado e um retângulo de lados diferentes. Mostre se dá para escolher uma única peça.",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "polygon",
+          "points": [[75, 270], [145, 120], [215, 270]],
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [300, 125],
+          "width": 140,
+          "height": 140,
+          "color": "blue",
+          "outline": true
+        },
+        {
+          "shape": "circle",
+          "center": [600, 195],
+          "radius": 70,
+          "color": "amber",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [340, 330],
+          "width": 240,
+          "height": 70,
+          "color": "violet",
+          "outline": true
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-chance",
+    "prompt": "Uma caixa tem somente três peças com estrela. Tirar uma peça com lua é certo, possível ou impossível?",
+    "answer": "Impossível, pois nenhuma peça tem lua.",
+    "kind": "justification",
+    "solution": "Impossível, pois nenhuma peça tem lua.",
+    "rubric": ["Relaciona a conclusão ao conteúdo da caixa."],
+    "hints": [
+      "Teste um caso pequeno e registre sua estratégia.",
+      "Explique por que a ideia funciona para todos os casos permitidos."
+    ],
+    "id": "mo.faisca.f-chance.basic.1",
+    "band": "faisca",
+    "difficulty": "basic",
+    "variant": 1,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 20",
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe e mostre sua ideia",
+      "description": "Uma caixa tem somente três peças com estrela. Tirar uma peça com lua é certo, possível ou impossível?",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "rect",
+          "origin": [155, 70],
+          "width": 470,
+          "height": 290,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "polygon",
+          "points": [
+            [250.0, 120.0],
+            [260.35, 145.76],
+            [288.04, 147.64],
+            [266.74, 165.44],
+            [273.51, 192.36],
+            [250.0, 177.6],
+            [226.49, 192.36],
+            [233.26, 165.44],
+            [211.96, 147.64],
+            [239.65, 145.76]
+          ],
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "polygon",
+          "points": [
+            [470.0, 120.0],
+            [480.35, 145.76],
+            [508.04, 147.64],
+            [486.74, 165.44],
+            [493.51, 192.36],
+            [470.0, 177.6],
+            [446.49, 192.36],
+            [453.26, 165.44],
+            [431.96, 147.64],
+            [459.65, 145.76]
+          ],
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "polygon",
+          "points": [
+            [360.0, 235.0],
+            [370.35, 260.76],
+            [398.04, 262.64],
+            [376.74, 280.44],
+            [383.51, 307.36],
+            [360.0, 292.6],
+            [336.49, 307.36],
+            [343.26, 280.44],
+            [321.96, 262.64],
+            [349.65, 260.76]
+          ],
+          "color": "amber",
+          "outline": false
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-chance",
+    "prompt": "Uma caixa tem duas peças com estrela e uma com lua. Sair estrela é certo ou apenas possível?",
+    "answer": "É possível, mas não é certo: também pode sair lua.",
+    "kind": "justification",
+    "solution": "É possível, mas não é certo: também pode sair lua.",
+    "rubric": ["Reconhece a possibilidade.", "Mostra um resultado que impede a certeza."],
+    "hints": [
+      "Teste um caso pequeno e registre sua estratégia.",
+      "Explique por que a ideia funciona para todos os casos permitidos."
+    ],
+    "id": "mo.faisca.f-chance.intermediate.1",
+    "band": "faisca",
+    "difficulty": "intermediate",
+    "variant": 1,
+    "usage": "practice",
+    "referenceLabel": "Intermediário · Desafio 17",
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe e mostre sua ideia",
+      "description": "Uma caixa tem duas peças com estrela e uma com lua. Sair estrela é certo ou apenas possível?",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "rect",
+          "origin": [155, 70],
+          "width": 470,
+          "height": 290,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "polygon",
+          "points": [
+            [250.0, 120.0],
+            [260.35, 145.76],
+            [288.04, 147.64],
+            [266.74, 165.44],
+            [273.51, 192.36],
+            [250.0, 177.6],
+            [226.49, 192.36],
+            [233.26, 165.44],
+            [211.96, 147.64],
+            [239.65, 145.76]
+          ],
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "polygon",
+          "points": [
+            [470.0, 120.0],
+            [480.35, 145.76],
+            [508.04, 147.64],
+            [486.74, 165.44],
+            [493.51, 192.36],
+            [470.0, 177.6],
+            [446.49, 192.36],
+            [453.26, 165.44],
+            [431.96, 147.64],
+            [459.65, 145.76]
+          ],
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [360, 275],
+          "radius": 36,
+          "color": "blue",
+          "outline": false
+        },
+        {
+          "shape": "circle",
+          "center": [377.28, 264.92],
+          "radius": 29.88,
+          "color": "paper",
+          "outline": false
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-chance",
+    "prompt": "Monte duas caixas: em uma, sair estrela deve ser certo; na outra, deve ser possível, mas não certo. Mostre como conferir.",
+    "answer": "Primeira caixa só com estrelas; segunda com estrela e pelo menos um outro símbolo.",
+    "kind": "justification",
+    "solution": "Primeira caixa só com estrelas; segunda com estrela e pelo menos um outro símbolo.",
+    "rubric": [
+      "Constrói uma situação de certeza.",
+      "Constrói uma de possibilidade sem certeza.",
+      "Explica a diferença usando os conteúdos."
+    ],
+    "hints": [
+      "Teste um caso pequeno e registre sua estratégia.",
+      "Explique por que a ideia funciona para todos os casos permitidos."
+    ],
+    "id": "mo.faisca.f-chance.advanced.1",
+    "band": "faisca",
+    "difficulty": "advanced",
+    "variant": 1,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 14",
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe e mostre sua ideia",
+      "description": "Monte duas caixas: em uma, sair estrela deve ser certo; na outra, deve ser possível, mas não certo. Mostre como conferir.",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "rect",
+          "origin": [70, 90],
+          "width": 290,
+          "height": 250,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [440, 90],
+          "width": 290,
+          "height": 250,
+          "color": "blue",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [105, 385],
+          "text": "Sua escolha",
+          "size": 30,
+          "color": "ink"
+        },
+        {
+          "shape": "text",
+          "origin": [475, 385],
+          "text": "Sua escolha",
+          "size": 30,
+          "color": "ink"
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-tempo",
+    "prompt": "Mostre o que vem primeiro: a semente ou o broto?",
+    "answer": "A semente vem antes do broto no crescimento mostrado.",
+    "kind": "justification",
+    "solution": "A semente vem antes do broto no crescimento mostrado.",
+    "rubric": ["Ordena os dois estados.", "Aponta uma mudança que sustenta a ordem."],
+    "hints": [
+      "Teste um caso pequeno e registre sua estratégia.",
+      "Explique por que a ideia funciona para todos os casos permitidos."
+    ],
+    "id": "mo.faisca.f-tempo.basic.1",
+    "band": "faisca",
+    "difficulty": "basic",
+    "variant": 1,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 21",
+    "figure": {
+      "kind": "illustration",
+      "title": "Primeiro, depois, por último",
+      "description": "Três etapas de uma planta: uma semente no vaso, um broto e uma planta com caule e folhas. A ordem representa o crescimento ao longo do tempo.",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "rect",
+          "origin": [90, 270],
+          "width": 140,
+          "height": 95,
+          "color": "amber",
+          "outline": true
+        },
+        {
+          "shape": "circle",
+          "center": [160, 300],
+          "radius": 14,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [70, 80],
+          "text": "Primeiro",
+          "size": 29,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [340, 270],
+          "width": 140,
+          "height": 95,
+          "color": "amber",
+          "outline": true
+        },
+        {
+          "shape": "circle",
+          "center": [410, 300],
+          "radius": 14,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [320, 80],
+          "text": "Depois",
+          "size": 29,
+          "color": "ink"
+        },
+        {
+          "shape": "line",
+          "points": [[410, 280], [410, 210]],
+          "color": "green",
+          "dashed": false
+        },
+        {
+          "shape": "polygon",
+          "points": [[410, 230], [360, 205], [380, 250]],
+          "color": "green",
+          "outline": false
+        },
+        {
+          "shape": "rect",
+          "origin": [590, 270],
+          "width": 140,
+          "height": 95,
+          "color": "amber",
+          "outline": true
+        },
+        {
+          "shape": "circle",
+          "center": [660, 300],
+          "radius": 14,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [570, 80],
+          "text": "Por último",
+          "size": 29,
+          "color": "ink"
+        },
+        {
+          "shape": "line",
+          "points": [[660, 280], [660, 160]],
+          "color": "green",
+          "dashed": false
+        },
+        {
+          "shape": "polygon",
+          "points": [[660, 230], [610, 205], [630, 250]],
+          "color": "green",
+          "outline": false
+        },
+        {
+          "shape": "polygon",
+          "points": [[660, 195], [715, 165], [690, 215]],
+          "color": "green",
+          "outline": false
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-tempo",
+    "prompt": "Coloque em ordem: planta maior, semente, broto. Mostre o que mudou.",
+    "answer": "Semente, broto, planta maior. O crescimento relaciona as três imagens.",
+    "kind": "justification",
+    "solution": "Semente, broto, planta maior. O crescimento relaciona as três imagens.",
+    "rubric": ["Ordena três estados.", "Mostra uma transformação."],
+    "hints": [
+      "Teste um caso pequeno e registre sua estratégia.",
+      "Explique por que a ideia funciona para todos os casos permitidos."
+    ],
+    "id": "mo.faisca.f-tempo.intermediate.1",
+    "band": "faisca",
+    "difficulty": "intermediate",
+    "variant": 1,
+    "usage": "practice",
+    "referenceLabel": "Intermediário · Desafio 18",
+    "figure": {
+      "kind": "illustration",
+      "title": "Primeiro, depois, por último",
+      "description": "Três etapas de uma planta: uma semente no vaso, um broto e uma planta com caule e folhas. A ordem representa o crescimento ao longo do tempo.",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "rect",
+          "origin": [90, 270],
+          "width": 140,
+          "height": 95,
+          "color": "amber",
+          "outline": true
+        },
+        {
+          "shape": "circle",
+          "center": [160, 300],
+          "radius": 14,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [70, 80],
+          "text": "Primeiro",
+          "size": 29,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [340, 270],
+          "width": 140,
+          "height": 95,
+          "color": "amber",
+          "outline": true
+        },
+        {
+          "shape": "circle",
+          "center": [410, 300],
+          "radius": 14,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [320, 80],
+          "text": "Depois",
+          "size": 29,
+          "color": "ink"
+        },
+        {
+          "shape": "line",
+          "points": [[410, 280], [410, 210]],
+          "color": "green",
+          "dashed": false
+        },
+        {
+          "shape": "polygon",
+          "points": [[410, 230], [360, 205], [380, 250]],
+          "color": "green",
+          "outline": false
+        },
+        {
+          "shape": "rect",
+          "origin": [590, 270],
+          "width": 140,
+          "height": 95,
+          "color": "amber",
+          "outline": true
+        },
+        {
+          "shape": "circle",
+          "center": [660, 300],
+          "radius": 14,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [570, 80],
+          "text": "Por último",
+          "size": 29,
+          "color": "ink"
+        },
+        {
+          "shape": "line",
+          "points": [[660, 280], [660, 160]],
+          "color": "green",
+          "dashed": false
+        },
+        {
+          "shape": "polygon",
+          "points": [[660, 230], [610, 205], [630, 250]],
+          "color": "green",
+          "outline": false
+        },
+        {
+          "shape": "polygon",
+          "points": [[660, 195], [715, 165], [690, 215]],
+          "color": "green",
+          "outline": false
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-tempo",
+    "prompt": "Uma planta está maior em uma imagem. Só isso conta quantos dias passaram? Mostre o que falta saber.",
+    "answer": "Não. As imagens mostram uma ordem de crescimento, mas não medem quantos dias decorreram. Faltam datas ou um registro de passagem do tempo.",
+    "kind": "justification",
+    "solution": "Não. As imagens mostram uma ordem de crescimento, mas não medem quantos dias decorreram. Faltam datas ou um registro de passagem do tempo.",
+    "rubric": ["Distingue ordem e duração.", "Aponta um dado que ajudaria a medir o intervalo."],
+    "hints": [
+      "Teste um caso pequeno e registre sua estratégia.",
+      "Explique por que a ideia funciona para todos os casos permitidos."
+    ],
+    "id": "mo.faisca.f-tempo.advanced.1",
+    "band": "faisca",
+    "difficulty": "advanced",
+    "variant": 1,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 15",
+    "figure": {
+      "kind": "illustration",
+      "title": "Primeiro, depois, por último",
+      "description": "Três etapas de uma planta: uma semente no vaso, um broto e uma planta com caule e folhas. A ordem representa o crescimento ao longo do tempo.",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "rect",
+          "origin": [90, 270],
+          "width": 140,
+          "height": 95,
+          "color": "amber",
+          "outline": true
+        },
+        {
+          "shape": "circle",
+          "center": [160, 300],
+          "radius": 14,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [70, 80],
+          "text": "Primeiro",
+          "size": 29,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [340, 270],
+          "width": 140,
+          "height": 95,
+          "color": "amber",
+          "outline": true
+        },
+        {
+          "shape": "circle",
+          "center": [410, 300],
+          "radius": 14,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [320, 80],
+          "text": "Depois",
+          "size": 29,
+          "color": "ink"
+        },
+        {
+          "shape": "line",
+          "points": [[410, 280], [410, 210]],
+          "color": "green",
+          "dashed": false
+        },
+        {
+          "shape": "polygon",
+          "points": [[410, 230], [360, 205], [380, 250]],
+          "color": "green",
+          "outline": false
+        },
+        {
+          "shape": "rect",
+          "origin": [590, 270],
+          "width": 140,
+          "height": 95,
+          "color": "amber",
+          "outline": true
+        },
+        {
+          "shape": "circle",
+          "center": [660, 300],
+          "radius": 14,
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [570, 80],
+          "text": "Por último",
+          "size": 29,
+          "color": "ink"
+        },
+        {
+          "shape": "line",
+          "points": [[660, 280], [660, 160]],
+          "color": "green",
+          "dashed": false
+        },
+        {
+          "shape": "polygon",
+          "points": [[660, 230], [610, 205], [630, 250]],
+          "color": "green",
+          "outline": false
+        },
+        {
+          "shape": "polygon",
+          "points": [[660, 195], [715, 165], [690, 215]],
+          "color": "green",
+          "outline": false
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-montagem",
+    "prompt": "Junte as duas peças para cobrir o quadrado. Confira os buracos.",
+    "answer": "As duas peças com dois quadradinhos formam o quadrado de quatro quadradinhos, sem buracos nem sobreposição.",
+    "kind": "justification",
+    "solution": "As duas peças com dois quadradinhos formam o quadrado de quatro quadradinhos, sem buracos nem sobreposição.",
+    "rubric": ["Usa as duas peças.", "Confere o interior e a borda."],
+    "hints": [
+      "Teste um caso pequeno e registre sua estratégia.",
+      "Explique por que a ideia funciona para todos os casos permitidos."
+    ],
+    "id": "mo.faisca.f-montagem.basic.1",
+    "band": "faisca",
+    "difficulty": "basic",
+    "variant": 1,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 22",
+    "figure": {
+      "kind": "illustration",
+      "title": "Como as peças se juntam?",
+      "description": "Duas peças formadas por dois quadradinhos cada estão separadas. O alvo é um quadrado formado por quatro quadradinhos. É preciso juntar as duas peças sem sobrepor nem deixar buracos.",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "rect",
+          "origin": [80, 120],
+          "width": 80,
+          "height": 80,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [160, 120],
+          "width": 80,
+          "height": 80,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [80, 270],
+          "width": 80,
+          "height": 80,
+          "color": "amber",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [160, 270],
+          "width": 80,
+          "height": 80,
+          "color": "amber",
+          "outline": true
+        },
+        {
+          "shape": "line",
+          "points": [[300, 225], [390, 225], [365, 205]],
+          "color": "violet",
+          "dashed": false
+        },
+        {
+          "shape": "rect",
+          "origin": [470, 145],
+          "width": 95,
+          "height": 95,
+          "color": "blue",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [565, 145],
+          "width": 95,
+          "height": 95,
+          "color": "blue",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [470, 240],
+          "width": 95,
+          "height": 95,
+          "color": "blue",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [565, 240],
+          "width": 95,
+          "height": 95,
+          "color": "blue",
+          "outline": true
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-montagem",
+    "prompt": "Uma peça não encaixou. Gire e teste. O que mudou?",
+    "answer": "O giro muda a posição das partes e pode permitir um encaixe. O tamanho e a forma da peça permanecem.",
+    "kind": "justification",
+    "solution": "O giro muda a posição das partes e pode permitir um encaixe. O tamanho e a forma da peça permanecem.",
+    "rubric": ["Testa outra orientação.", "Confere o encaixe sem alterar a peça."],
+    "hints": [
+      "Teste um caso pequeno e registre sua estratégia.",
+      "Explique por que a ideia funciona para todos os casos permitidos."
+    ],
+    "id": "mo.faisca.f-montagem.intermediate.1",
+    "band": "faisca",
+    "difficulty": "intermediate",
+    "variant": 1,
+    "usage": "practice",
+    "referenceLabel": "Intermediário · Desafio 19",
+    "figure": {
+      "kind": "illustration",
+      "title": "Como as peças se juntam?",
+      "description": "Duas peças formadas por dois quadradinhos cada estão separadas. O alvo é um quadrado formado por quatro quadradinhos. É preciso juntar as duas peças sem sobrepor nem deixar buracos.",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "rect",
+          "origin": [80, 120],
+          "width": 80,
+          "height": 80,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [160, 120],
+          "width": 80,
+          "height": 80,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [80, 270],
+          "width": 80,
+          "height": 80,
+          "color": "amber",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [160, 270],
+          "width": 80,
+          "height": 80,
+          "color": "amber",
+          "outline": true
+        },
+        {
+          "shape": "line",
+          "points": [[300, 225], [390, 225], [365, 205]],
+          "color": "violet",
+          "dashed": false
+        },
+        {
+          "shape": "rect",
+          "origin": [470, 145],
+          "width": 95,
+          "height": 95,
+          "color": "blue",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [565, 145],
+          "width": 95,
+          "height": 95,
+          "color": "blue",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [470, 240],
+          "width": 95,
+          "height": 95,
+          "color": "blue",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [565, 240],
+          "width": 95,
+          "height": 95,
+          "color": "blue",
+          "outline": true
+        }
+      ]
+    }
+  },
+  {
+    "topic": "f-montagem",
+    "prompt": "Use quatro quadradinhos. Faça duas montagens com contornos diferentes. Mostre o que ficou igual.",
+    "answer": "Um quadrado dois por dois e uma fila com quatro quadradinhos têm a mesma quantidade de unidades e contornos diferentes.",
+    "kind": "justification",
+    "solution": "Um quadrado dois por dois e uma fila com quatro quadradinhos têm a mesma quantidade de unidades e contornos diferentes.",
+    "rubric": [
+      "Mantém quatro unidades.",
+      "Constrói contornos diferentes.",
+      "Mostra a quantidade conservada."
+    ],
+    "hints": [
+      "Teste um caso pequeno e registre sua estratégia.",
+      "Explique por que a ideia funciona para todos os casos permitidos."
+    ],
+    "id": "mo.faisca.f-montagem.advanced.1",
+    "band": "faisca",
+    "difficulty": "advanced",
+    "variant": 1,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 16",
+    "figure": {
+      "kind": "illustration",
+      "title": "Como as peças se juntam?",
+      "description": "Duas peças formadas por dois quadradinhos cada estão separadas. O alvo é um quadrado formado por quatro quadradinhos. É preciso juntar as duas peças sem sobrepor nem deixar buracos.",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "rect",
+          "origin": [80, 120],
+          "width": 80,
+          "height": 80,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [160, 120],
+          "width": 80,
+          "height": 80,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [80, 270],
+          "width": 80,
+          "height": 80,
+          "color": "amber",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [160, 270],
+          "width": 80,
+          "height": 80,
+          "color": "amber",
+          "outline": true
+        },
+        {
+          "shape": "line",
+          "points": [[300, 225], [390, 225], [365, 205]],
+          "color": "violet",
+          "dashed": false
+        },
+        {
+          "shape": "rect",
+          "origin": [470, 145],
+          "width": 95,
+          "height": 95,
+          "color": "blue",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [565, 145],
+          "width": 95,
+          "height": 95,
+          "color": "blue",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [470, 240],
+          "width": 95,
+          "height": 95,
+          "color": "blue",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [565, 240],
+          "width": 95,
+          "height": 95,
+          "color": "blue",
+          "outline": true
+        }
+      ]
+    }
+  }
+]

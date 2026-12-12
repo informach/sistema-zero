@@ -825,6 +825,20 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       const base = command(plan)
       await service.fulfill(base)
       const baseId = purchaseSourceId(base.orderId, plan.id)
+      if (base.beneficiary.kind !== 'family') throw new Error('Família ausente.')
+      const coverageReader = new DrizzleFamilyCommerceCoverageRepository(database.connection.db)
+      const scope = {
+        familyId: base.beneficiary.familyId,
+        familyVersion: 1,
+        legacyAccountIds: [],
+        profileIds: [],
+      }
+      const at = new Date('2026-12-15T12:00:00.000Z')
+      const beforeExtra = await coverageReader.read(scope, at, () => {})
+      expect(beforeExtra.activeFamilyPlan).toMatchObject({
+        includesDigitalCatalog: true,
+        base: { licenseId: baseId, extraProfiles: 0 },
+      })
       const extra = component({
         grossCents: 4990,
         netCents: 4990,
@@ -845,6 +859,11 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       })
       const delivery = command(extra, { beneficiary: base.beneficiary })
       expect(await service.fulfill(delivery)).toMatchObject({ status: 'completed' })
+      const afterExtra = await coverageReader.read(scope, at, () => {})
+      expect(afterExtra.activeFamilyPlan).toMatchObject({
+        includesDigitalCatalog: true,
+        base: { licenseId: baseId, extraProfiles: 1 },
+      })
       const periods = await database.connection.db
         .select()
         .from(purchaseSourcePeriods)

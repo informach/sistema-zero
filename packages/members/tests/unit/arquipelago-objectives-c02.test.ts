@@ -29,6 +29,7 @@ import {
   InMemoryStudioSubmissionRepository,
 } from '../fakes/in-memory'
 import { InMemoryLearningRepository } from '../fakes/learning-in-memory'
+import { studioObjectiveRequestAuthority } from '../fakes/studio-objective-request-authority'
 
 /**
  * C02 (30/10/2026): os desafios do jogo aceitam Python clássico (o `PythonProjectCheckerService`
@@ -89,8 +90,9 @@ function projetoPython(
           files: { 'main.py': fonte, 'requirements.txt': '' },
         }
   // A fixture é um documento que o próprio Estúdio aceitaria.
-  expect(StudioProjectDocumentSchema.safeParse(projeto).success).toBe(true)
-  return projeto
+  const document = StudioProjectDocumentSchema.parse(projeto)
+  if (document.programmingLanguage !== 'python') throw new Error('Python required')
+  return document
 }
 const inicialPy = projetoPython('pontos = 0\n')
 const gabaritoPy = projetoPython('pontos = 0\ndef on_mouse_down(pos):\n    pass\n')
@@ -179,7 +181,13 @@ function criar(
     undefined,
     opcoes.python ? { checker: opcoes.python, bindings: { find: async () => null } } : undefined,
   )
-  return new ArquipelagoObjectivesService({ verificador })
+  const service = new ArquipelagoObjectivesService({ verificador })
+  return {
+    analisar: (input: Parameters<ArquipelagoObjectivesService['analisar']>[0]) =>
+      service.analisar(input, studioObjectiveRequestAuthority()),
+    verificar: (input: Parameters<ArquipelagoObjectivesService['verificar']>[0]) =>
+      service.verificar(input, studioObjectiveRequestAuthority()),
+  }
 }
 
 const codigos = (analise: { problemas: { codigo: string }[] }) =>
@@ -190,9 +198,11 @@ const passaNoGabarito = (input: Parameters<Grade>[0]) =>
 describe('Python clássico', () => {
   test('gabarito e inicial começam juntos para caber na janela de uma conferência', async () => {
     const liberar = Promise.withResolvers<void>()
+    const ambos = Promise.withResolvers<void>()
     const iniciados: string[] = []
     const { checker } = verificadorPythonFalso(async (input) => {
       iniciados.push(passaNoGabarito(input) ? 'gabarito' : 'inicial')
+      if (iniciados.length === 2) ambos.resolve()
       await liberar.promise
       return passaNoGabarito(input)
     })
@@ -202,7 +212,7 @@ describe('Python clássico', () => {
       gabarito: gabaritoPy,
       objetivos: [acertar],
     })
-    await new Promise<void>((resolve) => setImmediate(resolve))
+    await ambos.promise
     const ambosIniciaram = iniciados.length === 2
     liberar.resolve()
     const analise = await pendente
@@ -215,11 +225,13 @@ describe('Python clássico', () => {
 
   test('aguarda a outra avaliação terminar mesmo quando uma falha inesperadamente', async () => {
     const liberar = Promise.withResolvers<void>()
+    const inicialIniciou = Promise.withResolvers<void>()
     const falha = new Error('Falha interna de teste')
     let iniciouInicial = false
     const { checker } = verificadorPythonFalso(async (input) => {
       if (passaNoGabarito(input)) return falha
       iniciouInicial = true
+      inicialIniciou.resolve()
       await liberar.promise
       return false
     })
@@ -239,7 +251,7 @@ describe('Python clássico', () => {
         terminou = true
       },
     )
-    await new Promise<void>((resolve) => setImmediate(resolve))
+    await inicialIniciou.promise
     const aguardou = iniciouInicial && !terminou
     liberar.resolve()
     await expect(pendente).rejects.toBe(falha)
@@ -377,9 +389,12 @@ describe('Python clássico', () => {
     const requester = '7a1f3c4e-2b8d-4c6a-9e1f-0d2c3b4a5e6f'
     const resposta = await servico.verificar({
       requester,
+      accountId: '1b2c3d4e-5f60-4718-9a2b-3c4d5e6f7a8b',
+      mission: { id: requester, revision: 1 },
       audience: 'kids',
       objetivos: [acertar, reiniciar],
       projetoInicial: inicialPy,
+      gabarito: gabaritoPy,
       projeto: { ...gabaritoPy, id: 'outro-id-local', mode: 'bridge' },
     })
     expect(VerificacaoDosMembrosSchema.parse(resposta)).toEqual(resposta)
@@ -391,19 +406,33 @@ describe('Python clássico', () => {
       ],
     })
     expect(chamadas[0]?.input.userId).toBe(requester)
+    expect(chamadas[0]?.input.accountId).toBe('1b2c3d4e-5f60-4718-9a2b-3c4d5e6f7a8b')
+    expect(await chamadas[0]?.input.references?.read(new AbortController().signal)).toEqual({
+      initial: inicialPy,
+      solution: gabaritoPy,
+    })
     expect(chamadas[0]?.curadoria).toEqual(CURADORIA_DO_DESAFIO_PYTHON)
     const naoPassa = await servico.verificar({
       requester,
+      accountId: null,
+      mission: { id: requester, revision: 1 },
       audience: 'kids',
       objetivos: [acertar, reiniciar],
       projetoInicial: inicialPy,
+      gabarito: gabaritoPy,
       projeto: inicialPy,
     })
     expect(naoPassa.passou).toBe(false)
   })
 
   test('verificar recusa outro ambiente, JavaScript, Python Pro e erros de política; o verificador fora sobe', async () => {
-    const base = { requester: '7a1f3c4e-2b8d-4c6a-9e1f-0d2c3b4a5e6f', audience: 'kids' as const }
+    const base = {
+      requester: '7a1f3c4e-2b8d-4c6a-9e1f-0d2c3b4a5e6f',
+      audience: 'kids' as const,
+      accountId: null,
+      mission: { id: '7a1f3c4e-2b8d-4c6a-9e1f-0d2c3b4a5e6f', revision: 1 },
+      gabarito: gabaritoPy,
+    }
     const servico = criar({ python: verificadorPythonFalso(() => true).checker })
     await expect(
       servico.verificar({
@@ -509,9 +538,12 @@ describe('JavaScript Pro', () => {
     const servico = criar({ executor })
     const base = {
       requester: '7a1f3c4e-2b8d-4c6a-9e1f-0d2c3b4a5e6f',
+      accountId: null,
+      mission: { id: '7a1f3c4e-2b8d-4c6a-9e1f-0d2c3b4a5e6f', revision: 1 },
       audience: 'kids' as const,
       objetivos: [construir],
       projetoInicial: pro('export function podeConstruir() { return true }'),
+      gabarito: pro('// PRONTO\nexport function podeConstruir() { return false }'),
     }
     const passou = await servico.verificar({ ...base, projeto: pro('// PRONTO') })
     expect(passou).toEqual({ passou: true, resultados: [{ id: 'construir', passou: true }] })

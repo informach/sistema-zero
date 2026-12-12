@@ -1,0 +1,187 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-realizador",
+  "lessonSlug": "matematica-olimpica-realizador-17-medidas",
+  "title": "Área e perímetro são perguntas diferentes",
+  "blocks": [
+    {
+      "key": "video-17-ideia",
+      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 17-medidas.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-17-ideia-1",
+      "plannedVideo": "Título: Por dentro e pela borda\n\nFala integral e direção visual no roteiro 17-medidas.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-17-ideia-2",
+      "plannedVideo": "Título: Tirar uma peça muda o quê?\n\nFala integral e direção visual no roteiro 17-medidas.roteiro.md, Parte 3."
+    },
+    {
+      "key": "video-17-ideia-3",
+      "plannedVideo": "Título: Contorno e cobertura\n\nFala integral e direção visual no roteiro 17-medidas.roteiro.md, Parte 4."
+    },
+    {
+      "key": "video-17-ideia-4",
+      "plannedVideo": "Título: Compor e recortar áreas\n\nFala integral e direção visual no roteiro 17-medidas.roteiro.md, Parte 5."
+    },
+    {
+      "key": "video-17-ideia-5",
+      "plannedVideo": "Título: Medidas em representações\n\nFala integral e direção visual no roteiro 17-medidas.roteiro.md, Parte 6."
+    },
+    {
+      "key": "video-17-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 17-medidas.roteiro.md, Parte 7."
+    },
+    {
+      "key": "verificacao",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 100,
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "De um retângulo 7 por 6, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "38.0"
+              },
+              {
+                "id": "b",
+                "label": "39.0"
+              },
+              {
+                "id": "c",
+                "label": "40.0"
+              },
+              {
+                "id": "d",
+                "label": "36.0"
+              },
+              {
+                "id": "e",
+                "label": "37.0"
+              }
+            ],
+            "correctChoiceIds": ["d"],
+            "explanation": "Área total 42, menos 6: 36."
+          }
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A ideia que organiza a solução",
+      "objective": "Explicar e aplicar área e perímetro são perguntas diferentes, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-17-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-17-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Por dentro e pela borda",
+      "objective": "Explicar e aplicar área e perímetro são perguntas diferentes, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-17-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-17-ideia-1"]
+      }
+    },
+    {
+      "key": "ideia-2",
+      "title": "Tirar uma peça muda o quê?",
+      "objective": "Explicar e aplicar área e perímetro são perguntas diferentes, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-17-ideia-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-17-ideia-2"]
+      }
+    },
+    {
+      "key": "ideia-3",
+      "title": "Contorno e cobertura",
+      "objective": "Explicar e aplicar área e perímetro são perguntas diferentes, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-17-ideia-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-17-ideia-3"]
+      }
+    },
+    {
+      "key": "ideia-4",
+      "title": "Compor e recortar áreas",
+      "objective": "Explicar e aplicar área e perímetro são perguntas diferentes, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-17-ideia-4"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-17-ideia-4"]
+      }
+    },
+    {
+      "key": "ideia-5",
+      "title": "Medidas em representações",
+      "objective": "Explicar e aplicar área e perímetro são perguntas diferentes, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-17-ideia-5"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-17-ideia-5"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Uma escolha sua",
+      "objective": "Explicar e aplicar área e perímetro são perguntas diferentes, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-17-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-17-conferir"]
+      }
+    },
+    {
+      "key": "revisao",
+      "title": "Uma resposta para conferir",
+      "objective": "Aplicar a ideia num caso novo.",
+      "intent": "explanation",
+      "blockKeys": ["verificacao"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": []
+      }
+    }
+  ]
+}

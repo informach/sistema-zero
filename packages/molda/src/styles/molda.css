@@ -3534,3 +3534,142 @@
     color: var(--color-mld-danger);
   }
 }
+
+/*
+ * ── A OFICINA NAS 7 FAIXAS (C4, 12/12/2026) ──────────────────────────────────────────────
+ * A proposta "Atividades, perfil, apoios e ferramentas nas 7 faixas", lendo os tokens que a
+ * plataforma põe no <html> com o `data-band` (`--fx-toque`, `--fx-raio`, `--fx-relevo`,
+ * `--fx-contorno`, `--fx-letra`). Fora do kids (aula no admin, playground) só valem as receitas sem
+ * `[data-band]` (a lista "Mover para grupo" e o Interruptor desenhados aqui também).
+ * - Um padrão de botão secundário na barra (recolher, Apoios, Voltar, Desfazer, Refazer, ajuda,
+ *   Trazer 3D): a superfície com o contorno da faixa, no toque da faixa, com o mesmo raio. A única
+ *   ação colorida com relevo é o "Salvar e exportar".
+ * - Painéis flutuantes sem sombra (só o fio).
+ * - Títulos de seção sem caixa-alta até o Arquiteto; versalete discreto no VI e no RE.
+ * - Campos de número sem as setinhas do navegador.
+ */
+@layer components {
+  [data-band] [data-molda-theme] {
+    --mld-float-shadow: 0 0 0 1px var(--color-mld-border);
+    --mld-raio-btn: calc(var(--fx-raio) * 0.75);
+  }
+  [data-band] [data-molda-theme] .mld-workshop-header {
+    min-height: calc(var(--fx-toque) + 1.25rem);
+  }
+  [data-band]
+    [data-molda-theme]
+    .mld-workshop-header
+    :is(.sz-tool-btn-menu, .sz-tool-back, .sz-tool-icon-btn, .sz-tool-pill--outline) {
+    min-width: var(--fx-toque);
+    min-height: var(--fx-toque);
+    border: 0;
+    border-radius: var(--mld-raio-btn);
+    background: var(--color-mld-surface);
+    color: var(--color-mld-text);
+    box-shadow: inset 0 0 0 max(var(--fx-contorno), 1.5px) var(--color-mld-border);
+    font-size: calc(var(--fx-letra, 1rem) - 0.0625rem);
+  }
+  [data-band] [data-molda-theme] .mld-workshop-header .sz-tool-pill--primary {
+    min-height: var(--fx-toque);
+    border-radius: var(--mld-raio-btn);
+    box-shadow: 0 var(--fx-relevo) 0 var(--sz-tool-cta-degrau, var(--color-mld-accent));
+    font-size: calc(var(--fx-letra, 1rem) - 0.0625rem);
+  }
+  [data-band] [data-molda-theme] .mld-tile {
+    min-height: var(--fx-toque);
+    border-radius: var(--mld-raio-btn);
+    box-shadow: none;
+  }
+  /* Faísca e Explorador: o trilho em duas colunas, para as formas caberem com o toque. */
+  :is([data-band="faisca"], [data-band="explorador"]) [data-molda-theme] .mld-tool-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  [data-band] [data-molda-theme] .mld-kicker {
+    font-family: var(--sz-tool-font-display, inherit);
+    font-size: calc(var(--fx-letra, 1rem) - 0.0625rem);
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--color-mld-text);
+  }
+  [data-band] [data-molda-theme] .mld-workshop-rail .mld-kicker {
+    font-size: calc(var(--fx-letra, 1rem) - 0.25rem);
+    white-space: normal;
+  }
+  :is([data-band="visionario"], [data-band="realizador"]) [data-molda-theme] .mld-kicker {
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.05em;
+    color: var(--color-mld-muted);
+  }
+  [data-band] [data-molda-theme] input[type="number"] {
+    appearance: textfield;
+  }
+  [data-band] [data-molda-theme] input[type="number"]::-webkit-inner-spin-button,
+  [data-band] [data-molda-theme] input[type="number"]::-webkit-outer-spin-button {
+    margin: 0;
+    appearance: none;
+  }
+
+  /* "Mover para grupo": a lista da faixa (`ListaDaEscolha`) no lugar da lista nativa. */
+  [data-molda-theme] .mld-hierarchy-destino {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  [data-molda-theme] .mld-hierarchy-destino .sz-escolha-lista__botao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    width: 100%;
+    min-height: min(var(--fx-toque, 2.5rem), 3.25rem);
+    padding: 0 0.625rem;
+    border: 0;
+    border-radius: calc(var(--fx-raio, 0.75rem) * 0.6);
+    background: var(--color-mld-surface);
+    color: var(--color-mld-text);
+    box-shadow: inset 0 0 0 1px var(--color-mld-border);
+    font: inherit;
+    font-size: 0.8125rem;
+    text-align: start;
+    cursor: pointer;
+  }
+  [data-molda-theme] .mld-hierarchy-destino .sz-escolha-lista__botao:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  [data-molda-theme] .mld-hierarchy-destino .sz-escolha-lista__seta {
+    width: 1rem;
+    height: 1rem;
+  }
+  [data-molda-theme] .mld-hierarchy-destino .sz-escolha-lista__opcoes {
+    position: absolute;
+    top: calc(100% + 0.25rem);
+    right: 0;
+    left: 0;
+    z-index: 60;
+    max-height: 16rem;
+    padding: 0.25rem;
+    overflow-y: auto;
+    border-radius: calc(var(--fx-raio, 0.75rem) * 0.6);
+    background: var(--color-mld-surface);
+    box-shadow:
+      0 0 0 1px var(--color-mld-border),
+      0 12px 28px -12px color-mix(in oklab, var(--color-mld-text) 35%, transparent);
+  }
+  [data-molda-theme] .mld-hierarchy-destino .sz-escolha-lista__opcao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: min(var(--fx-toque, 2.5rem), 3rem);
+    padding: 0 0.625rem;
+    border-radius: 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  [data-molda-theme] .mld-hierarchy-destino .sz-escolha-lista__opcao[data-ativa="true"] {
+    background: color-mix(in oklab, var(--color-mld-accent) 12%, var(--color-mld-surface));
+  }
+}

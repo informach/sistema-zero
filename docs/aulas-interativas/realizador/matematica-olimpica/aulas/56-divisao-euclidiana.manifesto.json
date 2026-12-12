@@ -1,0 +1,97 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-realizador",
+  "lessonSlug": "matematica-olimpica-realizador-56-divisao-euclidiana",
+  "title": "Dividir em etapas e interpretar o resto",
+  "blocks": [
+    {
+      "key": "video-56-ideia",
+      "plannedVideo": "Título: Dividir em etapas e interpretar o resto\n\nFala integral e direção visual no roteiro 56-divisao-euclidiana.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-56-aplicar",
+      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 56-divisao-euclidiana.roteiro.md, Parte 2."
+    },
+    {
+      "key": "verificacao",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 100,
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Qual é o resto de 1125 dividido por 7?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "6.0"
+              },
+              {
+                "id": "b",
+                "label": "7.0"
+              },
+              {
+                "id": "c",
+                "label": "8.0"
+              },
+              {
+                "id": "d",
+                "label": "9.0"
+              },
+              {
+                "id": "e",
+                "label": "5.0"
+              }
+            ],
+            "correctChoiceIds": ["e"],
+            "explanation": "1125=7×160+5."
+          }
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Dividir em etapas e interpretar o resto",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "intent": "explanation",
+      "blockKeys": ["video-56-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-56-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Um exemplo para conferir",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "intent": "explanation",
+      "blockKeys": ["video-56-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-56-aplicar"]
+      }
+    },
+    {
+      "key": "revisao",
+      "title": "Uma resposta para conferir",
+      "objective": "Aplicar a ideia num caso novo.",
+      "intent": "explanation",
+      "blockKeys": ["verificacao"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": []
+      }
+    }
+  ]
+}

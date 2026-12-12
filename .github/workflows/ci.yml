@@ -1155,9 +1155,9 @@ jobs:
   community-kids-e2e:
     name: community-kids-e2e
     runs-on: ubuntu-24.04
-    # A suíte ampliada do Faísca tem 235 cenas: no CI 42675628789, o limite antigo
-    # cortou a cena 184 sem falhas, antes das provas de aula, Pinta e Molda.
-    # O orçamento inclui os builds; os limites de cada teste continuam os mesmos.
+    # As cenas ampliadas rodam em community-kids-scenes, em paralelo. No CI48874944226
+    # o job agregado atingiu45min depois das telas e do Pinta, antes de terminar Molda.
+    # Os dois jobs continuam obrigatórios; nenhum teste ou prazo de teste foi retirado.
     timeout-minutes: 45
     env:
       # O `next build` do Kids, com a integração do Pinta, passou de 4 GiB na verificação de
@@ -1187,28 +1187,39 @@ jobs:
       - name: Cartões de divulgação com QR legível no PNG
         run: node packages/ui/tests/share-card-browser.mjs
 
+      - name: Capturar fontes reais uma vez para toda a bateria de telas
+        run: node --input-type=module -e "import { loadKidsBrowserFonts } from './packages/community-kids/tests/fixtures/kids-browser-fonts.mjs'; const fonts = await loadKidsBrowserFonts(); console.log('Fontes reais verificadas:', fonts.proofs.length);"
+
       - name: Plataforma Kids por faixa, estados e larguras
-        run: node packages/community-kids/tests/kids-platform-browser.mjs
+        run: |
+          node packages/community-kids/tests/kids-platform-browser.mjs
+          node packages/community-kids/tests/faisca-visual-browser.mjs
 
       - name: Preservar matriz visual da plataforma Kids
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: kids-platform-browser-${{ github.sha }}
-          path: .cache/fase1-familias/kids-platform/
+          path: |
+            .cache/fase1-familias/kids-platform/
+            .cache/fase1-familias/faisca-visual/
           include-hidden-files: true
           if-no-files-found: warn
           retention-days: 7
 
       - name: Conheça a aula nos cinco temas e três jeitos
-        run: node packages/community-kids/tests/conheca-browser.mjs
+        run: |
+          node packages/community-kids/tests/conheca-browser.mjs
+          node packages/community-kids/tests/conheca-player-browser.mjs
 
       - name: Preservar fotos do Conheça a aula
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: conheca-browser-${{ github.sha }}
-          path: .cache/fase1-familias/conheca/
+          path: |
+            .cache/fase1-familias/conheca/
+            .cache/fase1-familias/conheca-player/
           include-hidden-files: true
           if-no-files-found: warn
           retention-days: 7
@@ -1225,10 +1236,6 @@ jobs:
       - name: Planejamento funcional do Pensa em navegador
         working-directory: packages/pensa
         run: bun run e2e
-
-      - name: Experiências ampliadas e responsivas
-        working-directory: packages/community-kids
-        run: bun run e2e:scenes
 
       - name: Calendário, cupom e cartões no Admin Kids e Adultos
         run: node packages/admin/tests/campaign-browser.mjs
@@ -1303,11 +1310,40 @@ jobs:
           name: community-kids-playwright
           path: |
             packages/community-kids/.cache/playwright-results
-            packages/community-kids/.cache/scene-results
             packages/community-kids/.cache/lesson-layout-results
             packages/community-kids/.cache/art-slots-results
             packages/pensa/.cache/playwright-results
             packages/molda/.cache/playwright-results
+          retention-days: 7
+
+  community-kids-scenes:
+    name: community-kids-scenes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      NODE_OPTIONS: --max-old-space-size=8192
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - name: Preparar fontes Ubuntu assinadas antes das instalações
+        run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - name: Instalar dependências (lockfile congelado)
+        run: bun install --frozen-lockfile
+      - name: Instalar Chromium da suíte de cenas
+        working-directory: packages/community-kids
+        run: bunx playwright install --with-deps chromium
+      - name: Experiências ampliadas e responsivas completas
+        working-directory: packages/community-kids
+        run: bun run e2e:scenes
+      - name: Preservar diagnóstico das cenas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: community-kids-scenes-${{ github.sha }}
+          path: packages/community-kids/.cache/scene-results
+          include-hidden-files: true
           retention-days: 7
 
   studio-e2e-chromium:
@@ -1643,7 +1679,7 @@ jobs:
 
   deploy-staging:
     name: deploy-staging
-    needs: [ci, arquipelago, studio-python-extensions, desktop-windows, studio-storage-macos, community-kids-e2e, virada-browser, studio-e2e-chromium, studio-e2e-firefox, studio-e2e-firefox-required, studio-e2e-firefox-webgl, studio-e2e-webkit, multiplayer-kernel, members-image, molda-cenarios-e2e]
+    needs: [ci, arquipelago, studio-python-extensions, desktop-windows, studio-storage-macos, community-kids-e2e, community-kids-scenes, virada-browser, studio-e2e-chromium, studio-e2e-firefox, studio-e2e-firefox-required, studio-e2e-firefox-webgl, studio-e2e-webkit, multiplayer-kernel, members-image, molda-cenarios-e2e]
     # Só push na staging (ou dispatch manual) — PR para a main NUNCA deploya.
     if: github.ref == 'refs/heads/staging' && (github.event_name == 'workflow_dispatch' || github.event_name == 'push')
     runs-on: ubuntu-24.04
@@ -1939,6 +1975,19 @@ jobs:
             unset 'WANT[api-gateway]' 'DEP[api-gateway]'
           fi
 
+          # O produtor envia revisão e referência privada da missão ao Members novo.
+          # Esperar sua retirada anterior antes de ativar o consumidor impede chamadas
+          # sem o contexto privado exigido pelo contrato atual.
+          if [ -n "${WANT[arquipelago-api]:-}" ]; then
+            ARQUIPELAGO_FRESH=$(node scripts/ci/staging-arquipelago-preflight.mjs "$GITHUB_SHA")
+            if [ "$ARQUIPELAGO_FRESH" != "$ARQUIPELAGO_STATE" ]; then
+              echo '::error::Estado do Arquipélago mudou durante a onda'; exit 1
+            fi
+            disparar arquipelago-api
+            esperar arquipelago-api
+            unset 'WANT[arquipelago-api]' 'DEP[arquipelago-api]'
+          fi
+
           # O wrapper é a barreira canônica: Members novo (o preDeploy roda as migrations) e
           # antigos REMOVED -> Auth novo e antigos REMOVED. Lote FC2: sem o bootstrap da
           # Jornada Kids. /readyz sozinho não libera os apps.
@@ -1948,16 +1997,6 @@ jobs:
             unset 'WANT[members]' 'WANT[auth]'
           elif [ -n "${WANT[community-kids]:-}" ] || [ -n "${WANT[community]:-}" ] || [ -n "${WANT[admin]:-}" ]; then
             node scripts/ci/kids-journey-rollout.mjs verify "$GITHUB_SHA"
-          fi
-          # O gateway só recebe a nova URL depois de o serviço e a migração estarem saudáveis.
-          if [ -n "${WANT[arquipelago-api]:-}" ]; then
-            ARQUIPELAGO_FRESH=$(node scripts/ci/staging-arquipelago-preflight.mjs "$GITHUB_SHA")
-            if [ "$ARQUIPELAGO_FRESH" != "$ARQUIPELAGO_STATE" ]; then
-              echo '::error::Estado do Arquipélago mudou durante a onda'; exit 1
-            fi
-            disparar arquipelago-api
-            esperar arquipelago-api
-            unset 'WANT[arquipelago-api]' 'DEP[arquipelago-api]'
           fi
           # Retirar os backends comerciais antigos antes de enviar filtros por
           # comunidade a partir do Admin novo. Nenhum POST repetido pelo monitor.

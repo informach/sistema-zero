@@ -46,14 +46,19 @@ export function tamanhoFx(visual: BandVisual | null): 'ex' | 'co' | 'in' | null 
 }
 
 /**
- * As faixas mais velhas com apresentação PRÓPRIA sobre as telas comuns (proposta do Arquiteto,
- * 13–14 anos, 11/12/2026). Não é layout simplificado: as ferramentas continuam completas, por isso
- * NÃO entra em `bandVisual`/`creatorBandLayout` (que ligam as versões das crianças pequenas no
- * Pinta, no Molda e no menu de ladrilhos grandes). O estilo vem de `[data-band="arquiteto"]`
- * (`app/arquiteto.css`) e dos componentes de `components/kids/arquiteto/`.
+ * As faixas mais velhas com apresentação PRÓPRIA sobre as telas comuns: o Arquiteto (13–14 anos,
+ * proposta de 11/12/2026), o Visionário (15–17) e o Realizador (18+), da proposta "Atividades,
+ * perfil, apoios e ferramentas nas 7 faixas" (12/12/2026). Não é layout simplificado: as
+ * ferramentas continuam completas, por isso NÃO entram em `bandVisual`/`creatorBandLayout` (que
+ * ligam as versões das crianças pequenas no Pinta, no Molda e no menu de ladrilhos grandes). O
+ * estilo vem de `[data-band="…"]` (`app/arquiteto.css`, `app/visionario.css`, `app/realizador.css`)
+ * e dos componentes de `components/kids/arquiteto/`.
+ *
+ * ⚠️ As telas próprias do Arquiteto comparam `bandTheme(band) === 'arquiteto'`: o Visionário e o
+ * Realizador ganham o desenho (menu, superfície, tipografia e as peças comuns), não as telas dele.
  */
-export type BandTheme = 'arquiteto'
+export type BandTheme = 'arquiteto' | 'visionario' | 'realizador'
 
 export function bandTheme(band: AgeBand | null | undefined): BandTheme | null {
-  return band === 'arquiteto' ? 'arquiteto' : null
+  return band === 'arquiteto' || band === 'visionario' || band === 'realizador' ? band : null
 }

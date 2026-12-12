@@ -1,0 +1,1 @@
+[engaging, conversational voice] A posição 37 de um padrão está no símbolo estrela. O bloco declarado é estrela, círculo, quadrado. Em quais das posições 37, 38, 39, 40, 41, 42 aparece o mesmo símbolo? Justifique sem desenhar tudo.

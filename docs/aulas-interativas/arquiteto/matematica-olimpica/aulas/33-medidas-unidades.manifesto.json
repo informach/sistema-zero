@@ -1,0 +1,97 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-arquiteto",
+  "lessonSlug": "matematica-olimpica-arquiteto-33-medidas-unidades",
+  "title": "Comprimento, massa e capacidade: a unidade importa",
+  "blocks": [
+    {
+      "key": "video-33-ideia",
+      "plannedVideo": "Título: Comprimento, massa e capacidade: a unidade importa\n\nFala integral e direção visual no roteiro 33-medidas-unidades.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-33-aplicar",
+      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 33-medidas-unidades.roteiro.md, Parte 2."
+    },
+    {
+      "key": "verificacao",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 100,
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Uma caixa suporta 6 kg. Já contém 5650 g. Quantos gramas ainda pode receber?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "353.0"
+              },
+              {
+                "id": "b",
+                "label": "354.0"
+              },
+              {
+                "id": "c",
+                "label": "350.0"
+              },
+              {
+                "id": "d",
+                "label": "351.0"
+              },
+              {
+                "id": "e",
+                "label": "352.0"
+              }
+            ],
+            "correctChoiceIds": ["c"],
+            "explanation": "O limite é 6000 g; subtraindo a massa presente, sobram 350 g."
+          }
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Comprimento, massa e capacidade: a unidade importa",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "intent": "explanation",
+      "blockKeys": ["video-33-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-33-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Um exemplo para conferir",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "intent": "explanation",
+      "blockKeys": ["video-33-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-33-aplicar"]
+      }
+    },
+    {
+      "key": "revisao",
+      "title": "Uma resposta para conferir",
+      "objective": "Aplicar a ideia num caso novo.",
+      "intent": "explanation",
+      "blockKeys": ["verificacao"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": []
+      }
+    }
+  ]
+}

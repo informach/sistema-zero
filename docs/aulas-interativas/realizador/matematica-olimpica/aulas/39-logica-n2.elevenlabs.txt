@@ -1,0 +1,25 @@
+[engaging, energetic, conversational voice] Uma tabela de possibilidades transforma pistas em restrições verificáveis. Comece pelas condições mais fortes e registre por que cada caso foi eliminado. Um argumento por contradição supõe uma possibilidade e mostra que ela viola uma condição, sem usar como premissa o que deseja provar. Nos problemas de verdade e mentira, cada fala precisa ser avaliada na mesma hipótese sobre quem é de cada tipo. Um procedimento também pode ser analisado: execute um caso pequeno, identifique o estado que muda e examine a parada. Palavras como todo, algum e nenhum têm negações diferentes. Negar que todos possuem uma propriedade significa existir pelo menos um que não a possui. Uma execução que funciona não prova que um algoritmo funciona em todos os casos.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Comece dizendo o que esta situação pede. Escolha desenho, tabela ou conta para acompanhá-la. Confira cada pista sem trocar possível por necessário. Todos os cartões triangulares são listrados. Um cartão é triangular. O que se pode concluir? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Ele é listrado. Se alguma operação ou palavra for nova, retome-a com o exemplo antes de avançar.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Confira cada pista sem trocar possível por necessário. Todos os cartões triangulares são listrados. Um cartão é triangular. O que se pode concluir? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Ele é listrado. Compare o raciocínio com o modelo. Apoio de leitura continua disponível.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Resolva este caso em etapas e mantenha um registro que permita retomar depois. Confira cada pista sem trocar possível por necessário. Todos os cartões triangulares são listrados. Um cartão é listrado. Ele precisa ser triangular? Dê uma justificativa. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Não. Pode existir cartão quadrado listrado; isso respeita a regra sobre os triângulos. Confira a unidade e as condições; você pode explicar por fala ou esquema antes da escrita.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Observe uma mudança na pergunta e decida quais partes do método permanecem úteis. Confira cada pista sem trocar possível por necessário. Todos os cartões triangulares são listrados. Um cartão é listrado. Ele precisa ser triangular? Dê uma justificativa. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Não. Pode existir cartão quadrado listrado; isso respeita a regra sobre os triângulos. Diga por que a resposta atende à situação, além de conferir a conta.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Prepare uma justificativa para este novo caso, com o apoio necessário. Confira cada pista sem trocar possível por necessário. Neste conjunto há cartões triangulares. Negue corretamente: todo cartão triangular é listrado. Depois explique por que nenhum cartão triangular é listrado é uma afirmação mais forte que a negação. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Negação: existe ao menos um cartão triangular que não é listrado. Isso permite outros triângulos listrados; nenhum excluiria todos. Combine uma retomada em outro contexto e observe se consegue escolher o método. A experiência anterior não dispensa essa verificação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Trocar a hipótese durante a análise ou negar todos por nenhum em vez de pelo menos um não. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.

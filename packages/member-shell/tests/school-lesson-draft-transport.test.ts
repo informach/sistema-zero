@@ -3,6 +3,8 @@ import { createHash, randomUUID } from 'node:crypto'
 import { gunzipSync, gzipSync } from 'node:zlib'
 import { CREATION_LIMITS } from '@sistemazero/core/creations'
 import { LessonCreationRequestSchema } from '@sistemazero/core/creations/lesson-creation-intent'
+import { pensaContentFingerprint } from '@sistemazero/core/creations/pensa-content-fingerprint'
+import { emptyPensaBoard } from '@sistemazero/core/pensa'
 import { createMemorySyncedMarks } from '../src/lib/creations-sync'
 import {
   LESSON_MOLDA_FORMAT_VERSION,
@@ -587,4 +589,36 @@ describe('virada, lote V6 (revisão): a fila do tablet não fica presa', () => {
     expect(cloud.molda?.getState(BLOCK)).toEqual({ status: 'saved', message: null })
     await cloud.dispose()
   })
+})
+
+test('Pensa envia o quadro v1 pelo protocolo da aula, com revisão e fingerprint', async () => {
+  const server = fakeServer(),
+    { cloud } = cloudWith(server)
+  const document = emptyPensaBoard(),
+    fingerprint = await pensaContentFingerprint(document)
+  expect(cloud.pensa).toBeDefined()
+  cloud.pensa!.enqueue(BLOCK, async () => ({
+    document,
+    name: document.title,
+    kind: 'board',
+    updatedAt: 1000,
+    fingerprint,
+    formatVersion: 1,
+  }))
+  await cloud.pensa!.confirm(BLOCK, 5000)
+  const reserve = server.calls.find((call) => call.url.endsWith('/reservar'))
+  const request = LessonCreationRequestSchema.parse(reserve?.body)
+  expect(request).toMatchObject({
+    tool: 'lesson-pensa',
+    baseRevision: 0,
+    formatVersion: 1,
+    kind: 'board',
+    encoding: { kind: 'pensa_board_document' },
+    parts: [],
+  })
+  const put = server.calls.find((call) => call.method === 'PUT')
+  expect(JSON.parse(gunzipSync(put!.body as Uint8Array).toString('utf8'))).toEqual(document)
+  expect(reserve?.headers['x-sz-session']).toBe(SESSION)
+  expect(cloud.pensa!.getState(BLOCK).status).toBe('saved')
+  await cloud.dispose()
 })

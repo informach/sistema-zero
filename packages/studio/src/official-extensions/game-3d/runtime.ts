@@ -3202,6 +3202,7 @@ const gameThreeDRuntimeBase = `import * as THREE from 'three';
         // Modelos do Molda: animação de cada objeto e pintura animada (pausado = congela).
         stepModelAnimations(world, frameDelta, now);
         updateImportedScene(world, frameDelta);
+        /*__SZ_3D_INVESTIGAR_VISTA__*/
         world.renderer.render(world.scene, world.camera);
         // Fim do quadro: "apertou agora" vale só para o quadro do aperto.
         clearJustPressed();
@@ -4896,6 +4897,7 @@ const GAME_3D_INVESTIGATION: ThreeInvestigationEngine = {
   frameRenderer: 'world.renderer',
   renderer: '(_currentWorld() || {}).renderer',
   scene: '(_currentWorld() || {}).scene',
+  camera: 'world.camera',
 }
 
 /**

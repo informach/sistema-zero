@@ -1,8 +1,12 @@
 import { ExportacaoPedidoSchema, ExportacaoSchema } from '@sistemazero/core/creations/exportacoes'
-import { RequestBodyTooLargeError, readJsonBodyWithLimit } from '@sistemazero/core/http'
+import {
+  awaitWithSignal,
+  RequestBodyTooLargeError,
+  readJsonBodyWithLimit,
+} from '@sistemazero/core/http'
 import { NextResponse } from 'next/server'
-import { isReadonlyImpersonation } from '../lib/act'
-import type { CallOpts, GatewayResponse } from '../server/gateway'
+import type { CallOpts, GatewayModule, GatewayResponse } from '../server/gateway'
+import { readLearningDeliverySession } from '../server/learning-delivery-session'
 import type { SessionModule } from '../server/session'
 
 const headers = { 'Cache-Control': 'private, no-store' }
@@ -16,36 +20,65 @@ const erro = (code: string, message: string, status: number) =>
  * download.
  */
 export function createCreationExportsRoutes(deps: {
-  session: Pick<SessionModule, 'getSession'>
-  gateway: { gatewayFetch: (path: string, opts: CallOpts) => Promise<GatewayResponse> }
+  session: Pick<SessionModule, 'getSession' | 'verifyAccessToken'>
+  gateway: {
+    gatewayFetch: (path: string, opts: CallOpts) => Promise<GatewayResponse>
+    refreshSession: GatewayModule['refreshSession']
+  }
 }) {
   return {
     POST: async (req: Request) => {
-      const user = await deps.session.getSession()
-      if (!user) return erro('UNAUTHORIZED', 'Sessão expirada.', 401)
-      if (isReadonlyImpersonation(user))
-        return erro('IMPERSONATION_READONLY', 'Sessão de suporte é somente-leitura.', 403)
-      if (user.status !== 'active') return erro('FORBIDDEN', 'Conta inativa.', 403)
+      let current: Awaited<ReturnType<typeof readLearningDeliverySession>>
+      try {
+        current = await awaitWithSignal(
+          () => readLearningDeliverySession(deps.session, deps.gateway),
+          req.signal,
+        )
+      } catch {
+        return req.signal.aborted
+          ? erro('REQUEST_CANCELLED', 'Pedido cancelado.', 499)
+          : erro('SESSION_UNAVAILABLE', 'Não foi possível conferir sua sessão agora.', 503)
+      }
+      if (current.state === 'denied') return erro(current.code, current.message, current.status)
+      if (current.actor.kind !== 'learner_profile' || current.user.kids?.kind !== 'student')
+        return erro('FORBIDDEN', 'Só o perfil da criança guarda as imagens que baixou.', 403)
+      if (req.headers.get('x-sz-session') !== current.actor.actor.sessionId)
+        return erro('SESSION_CHANGED', 'A sessão mudou. Reabra esta página.', 409)
       let body: unknown
       try {
         body = await readJsonBodyWithLimit(req, 1024, req.signal)
       } catch (cause) {
+        if (req.signal.aborted) return erro('REQUEST_CANCELLED', 'Pedido cancelado.', 499)
         return cause instanceof RequestBodyTooLargeError
           ? erro('PAYLOAD_TOO_LARGE', 'O pedido passou do limite.', 413)
           : erro('VALIDATION_ERROR', 'O pedido está incompleto.', 400)
       }
       const pedido = ExportacaoPedidoSchema.safeParse(body)
       if (!pedido.success) return erro('VALIDATION_ERROR', 'O pedido está incompleto.', 400)
-      const result = await deps.gateway.gatewayFetch('/members/creation-exports', {
-        method: 'POST',
-        body: pedido.data,
-        signal: req.signal,
-      })
+      let result: GatewayResponse
+      try {
+        result = await deps.gateway.gatewayFetch('/members/creation-exports', {
+          method: 'POST',
+          body: pedido.data,
+          signal: req.signal,
+        })
+      } catch {
+        return req.signal.aborted
+          ? erro('REQUEST_CANCELLED', 'Pedido cancelado.', 499)
+          : erro('UPSTREAM_ERROR', 'Não deu para guardar agora.', 502)
+      }
+      if (req.signal.aborted) return erro('REQUEST_CANCELLED', 'Pedido cancelado.', 499)
       if (result.status === 401) return erro('UNAUTHORIZED', 'Sessão expirada.', 401)
       if (result.status === 403)
         return erro('FORBIDDEN', 'Só o perfil da criança guarda as imagens que baixou.', 403)
       const guardada = ExportacaoSchema.safeParse(result.status === 200 ? result.body : null)
-      if (!guardada.success || guardada.data.itemId !== pedido.data.itemId)
+      if (
+        !guardada.success ||
+        guardada.data.itemId !== pedido.data.itemId ||
+        guardada.data.formato !== pedido.data.formato ||
+        guardada.data.ferramenta !== pedido.data.ferramenta ||
+        Date.parse(guardada.data.exportadoEm) > Date.now()
+      )
         return erro('UPSTREAM_ERROR', 'Não deu para guardar agora.', 502)
       return NextResponse.json(guardada.data, { headers })
     },

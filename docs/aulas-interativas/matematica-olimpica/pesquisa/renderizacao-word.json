@@ -1,0 +1,200 @@
+[
+  {
+    "arquivo": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/apostila.docx",
+    "paginas": 26,
+    "render": "tmp/matematica-olimpica/word-renderizado/docs__aulas-interativas__faisca__matematica-olimpica__materiais__apostila.pdf",
+    "estado": "renderizado-no-word"
+  },
+  {
+    "arquivo": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/atividades.docx",
+    "paginas": 59,
+    "render": "tmp/matematica-olimpica/word-renderizado/docs__aulas-interativas__faisca__matematica-olimpica__materiais__atividades.pdf",
+    "estado": "renderizado-no-word"
+  },
+  {
+    "arquivo": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/resolucoes.docx",
+    "paginas": 59,
+    "render": "tmp/matematica-olimpica/word-renderizado/docs__aulas-interativas__faisca__matematica-olimpica__materiais__resolucoes.pdf",
+    "estado": "renderizado-no-word"
+  },
+  {
+    "arquivo": "docs/aulas-interativas/explorador/matematica-olimpica/materiais/apostila.docx",
+    "paginas": 91,
+    "render": "tmp/matematica-olimpica/word-renderizado/docs__aulas-interativas__explorador__matematica-olimpica__materiais__apostila.pdf",
+    "estado": "renderizado-no-word"
+  },
+  {
+    "arquivo": "docs/aulas-interativas/explorador/matematica-olimpica/materiais/atividades.docx",
+    "paginas": 117,
+    "render": "tmp/matematica-olimpica/word-renderizado/docs__aulas-interativas__explorador__matematica-olimpica__materiais__atividades.pdf",
+    "estado": "renderizado-no-word"
+  },
+  {
+    "arquivo": "docs/aulas-interativas/explorador/matematica-olimpica/materiais/resolucoes.docx",
+    "paginas": 114,
+    "render": "tmp/matematica-olimpica/word-renderizado/docs__aulas-interativas__explorador__matematica-olimpica__materiais__resolucoes.pdf",
+    "estado": "renderizado-no-word"
+  },
+  {
+    "arquivo": "docs/aulas-interativas/explorador/matematica-olimpica/simulados/cadernos-de-prova.docx",
+    "paginas": 19,
+    "render": "tmp/matematica-olimpica/word-renderizado/docs__aulas-interativas__explorador__matematica-olimpica__simulados__cadernos-de-prova.pdf",
+    "estado": "renderizado-no-word"
+  },
+  {
+    "arquivo": "docs/aulas-interativas/explorador/matematica-olimpica/simulados/correcao-comentada.docx",
+    "paginas": 33,
+    "render": "tmp/matematica-olimpica/word-renderizado/docs__aulas-interativas__explorador__matematica-olimpica__simulados__correcao-comentada.pdf",
+    "estado": "renderizado-no-word"
+  },
+  {
+    "arquivo": "docs/aulas-interativas/construtor/matematica-olimpica/materiais/apostila.docx",
+    "paginas": 111,
+    "render": "tmp/matematica-olimpica/word-renderizado/docs__aulas-interativas__construtor__matematica-olimpica__materiais__apostila.pdf",
+    "estado": "renderizado-no-word"
+  },
+  {
+    "arquivo": "docs/aulas-interativas/construtor/matematica-olimpica/materiais/atividades.docx",
+    "paginas": 177,
+    "render": "tmp/matematica-olimpica/word-renderizado/docs__aulas-interativas__construtor__matematica-olimpica__materiais__atividades.pdf",
+    "estado": "renderizado-no-word"
+  },
+  {
+    "arquivo": "docs/aulas-interativas/construtor/matematica-olimpica/materiais/resolucoes.docx",
+    "paginas": 168,
+    "render": "tmp/matematica-olimpica/word-renderizado/docs__aulas-interativas__construtor__matematica-olimpica__materiais__resolucoes.pdf",
+    "estado": "renderizado-no-word"
+  },
+  {
+    "arquivo": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/cadernos-de-prova.docx",
+    "paginas": 32,
+    "render": "tmp/matematica-olimpica/word-renderizado/docs__aulas-interativas__construtor__matematica-olimpica__simulados__cadernos-de-prova.pdf",
+    "estado": "renderizado-no-word"
+  },
+  {
+    "arquivo": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/correcao-comentada.docx",
+    "paginas": 58,
+    "render": "tmp/matematica-olimpica/word-renderizado/docs__aulas-interativas__construtor__matematica-olimpica__simulados__correcao-comentada.pdf",
+    "estado": "renderizado-no-word"
+  },
+  {
+    "arquivo": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/apostila.docx",
+    "paginas": 135,
+    "render": "tmp/matematica-olimpica/word-renderizado/docs__aulas-interativas__inventor__matematica-olimpica__materiais__apostila.pdf",
+    "estado": "renderizado-no-word"
+  },
+  {
+    "arquivo": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/atividades.docx",
+    "paginas": 234,
+    "render": "tmp/matematica-olimpica/word-renderizado/docs__aulas-interativas__inventor__matematica-olimpica__materiais__atividades.pdf",
+    "estado": "renderizado-no-word"
+  },
+  {
+    "arquivo": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/resolucoes.docx",
+    "paginas": 218,
+    "render": "tmp/matematica-olimpica/word-renderizado/docs__aulas-interativas__inventor__matematica-olimpica__materiais__resolucoes.pdf",
+    "estado": "renderizado-no-word"
+  },
+  {
+    "arquivo": "docs/aulas-interativas/inventor/matematica-olimpica/simulados/cadernos-de-prova.docx",
+    "paginas": 32,
+    "render": "tmp/matematica-olimpica/word-renderizado/docs__aulas-interativas__inventor__matematica-olimpica__simulados__cadernos-de-prova.pdf",
+    "estado": "renderizado-no-word"
+  },
+  {
+    "arquivo": "docs/aulas-interativas/inventor/matematica-olimpica/simulados/correcao-comentada.docx",
+    "paginas": 54,
+    "render": "tmp/matematica-olimpica/word-renderizado/docs__aulas-interativas__inventor__matematica-olimpica__simulados__correcao-comentada.pdf",
+    "estado": "renderizado-no-word"
+  },
+  {
+    "arquivo": "docs/aulas-interativas/arquiteto/matematica-olimpica/materiais/apostila.docx",
+    "paginas": 161,
+    "render": "tmp/matematica-olimpica/word-renderizado/docs__aulas-interativas__arquiteto__matematica-olimpica__materiais__apostila.pdf",
+    "estado": "renderizado-no-word"
+  },
+  {
+    "arquivo": "docs/aulas-interativas/arquiteto/matematica-olimpica/materiais/atividades.docx",
+    "paginas": 267,
+    "render": "tmp/matematica-olimpica/word-renderizado/docs__aulas-interativas__arquiteto__matematica-olimpica__materiais__atividades.pdf",
+    "estado": "renderizado-no-word"
+  },
+  {
+    "arquivo": "docs/aulas-interativas/arquiteto/matematica-olimpica/materiais/resolucoes.docx",
+    "paginas": 248,
+    "render": "tmp/matematica-olimpica/word-renderizado/docs__aulas-interativas__arquiteto__matematica-olimpica__materiais__resolucoes.pdf",
+    "estado": "renderizado-no-word"
+  },
+  {
+    "arquivo": "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/cadernos-de-prova.docx",
+    "paginas": 51,
+    "render": "tmp/matematica-olimpica/word-renderizado/docs__aulas-interativas__arquiteto__matematica-olimpica__simulados__cadernos-de-prova.pdf",
+    "estado": "renderizado-no-word"
+  },
+  {
+    "arquivo": "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/correcao-comentada.docx",
+    "paginas": 90,
+    "render": "tmp/matematica-olimpica/word-renderizado/docs__aulas-interativas__arquiteto__matematica-olimpica__simulados__correcao-comentada.pdf",
+    "estado": "renderizado-no-word"
+  },
+  {
+    "arquivo": "docs/aulas-interativas/visionario/matematica-olimpica/materiais/apostila.docx",
+    "paginas": 197,
+    "render": "tmp/matematica-olimpica/word-renderizado/docs__aulas-interativas__visionario__matematica-olimpica__materiais__apostila.pdf",
+    "estado": "renderizado-no-word"
+  },
+  {
+    "arquivo": "docs/aulas-interativas/visionario/matematica-olimpica/materiais/atividades.docx",
+    "paginas": 291,
+    "render": "tmp/matematica-olimpica/word-renderizado/docs__aulas-interativas__visionario__matematica-olimpica__materiais__atividades.pdf",
+    "estado": "renderizado-no-word"
+  },
+  {
+    "arquivo": "docs/aulas-interativas/visionario/matematica-olimpica/materiais/resolucoes.docx",
+    "paginas": 265,
+    "render": "tmp/matematica-olimpica/word-renderizado/docs__aulas-interativas__visionario__matematica-olimpica__materiais__resolucoes.pdf",
+    "estado": "renderizado-no-word"
+  },
+  {
+    "arquivo": "docs/aulas-interativas/visionario/matematica-olimpica/simulados/cadernos-de-prova.docx",
+    "paginas": 51,
+    "render": "tmp/matematica-olimpica/word-renderizado/docs__aulas-interativas__visionario__matematica-olimpica__simulados__cadernos-de-prova.pdf",
+    "estado": "renderizado-no-word"
+  },
+  {
+    "arquivo": "docs/aulas-interativas/visionario/matematica-olimpica/simulados/correcao-comentada.docx",
+    "paginas": 87,
+    "render": "tmp/matematica-olimpica/word-renderizado/docs__aulas-interativas__visionario__matematica-olimpica__simulados__correcao-comentada.pdf",
+    "estado": "renderizado-no-word"
+  },
+  {
+    "arquivo": "docs/aulas-interativas/realizador/matematica-olimpica/materiais/apostila.docx",
+    "paginas": 294,
+    "render": "tmp/matematica-olimpica/word-renderizado/docs__aulas-interativas__realizador__matematica-olimpica__materiais__apostila.pdf",
+    "estado": "renderizado-no-word"
+  },
+  {
+    "arquivo": "docs/aulas-interativas/realizador/matematica-olimpica/materiais/atividades.docx",
+    "paginas": 276,
+    "render": "tmp/matematica-olimpica/word-renderizado/docs__aulas-interativas__realizador__matematica-olimpica__materiais__atividades.pdf",
+    "estado": "renderizado-no-word"
+  },
+  {
+    "arquivo": "docs/aulas-interativas/realizador/matematica-olimpica/materiais/resolucoes.docx",
+    "paginas": 291,
+    "render": "tmp/matematica-olimpica/word-renderizado/docs__aulas-interativas__realizador__matematica-olimpica__materiais__resolucoes.pdf",
+    "estado": "renderizado-no-word"
+  },
+  {
+    "arquivo": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/materiais/apostila.docx",
+    "paginas": 19,
+    "render": "tmp/matematica-olimpica/word-renderizado/docs__aulas-interativas__pais__apoiar-a-preparacao-matematica__materiais__apostila.pdf",
+    "estado": "renderizado-no-word"
+  },
+  {
+    "arquivo": "docs/aulas-interativas/professores/ensinar-matematica-olimpica/materiais/apostila.docx",
+    "paginas": 23,
+    "render": "tmp/matematica-olimpica/word-renderizado/docs__aulas-interativas__professores__ensinar-matematica-olimpica__materiais__apostila.pdf",
+    "estado": "renderizado-no-word"
+  }
+]

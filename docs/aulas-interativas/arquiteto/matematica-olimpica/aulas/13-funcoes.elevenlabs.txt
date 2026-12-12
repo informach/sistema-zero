@@ -1,0 +1,25 @@
+[engaging, energetic, conversational voice] Uma função associa a cada entrada do domínio uma única saída. Comece dizendo quais valores são admissíveis e o que cada eixo representa. Uma função afim tem variação constante: a taxa indica quanto a saída muda por unidade da entrada, e o termo independente mostra o valor em zero quando essa entrada pertence ao domínio. Uma quadrática pode aumentar e depois diminuir; completar quadrados mostra seu extremo. A mesma figura no papel pode enganar se as escalas mudarem. Ler raízes é encontrar entradas com saída zero; interseções comparam duas funções. Em uma função definida por partes, confira em que intervalo cada regra vale e o que acontece nas fronteiras. Exponenciais representam fatores constantes, não diferenças constantes. Uma expressão só é modelo de uma situação se respeitar suas condições.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Declare as condições e confira os fundamentos usados neste exemplo. Relacione entrada, saída e domínio antes de interpretar a expressão. Se f(x) é igual a 2x mais 5, quanto vale f(3)? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Substituindo x é igual a 3: 2 vezes 3 mais 5 é igual a 11. Separe leitura da notação, cálculo e relação matemática ao revisar. Compare outro caso: Se f(x) é igual a 3x menos 5, quanto vale f(4)? Pause para tentar. Ao continuar, confira: 3 vezes 4 menos 5 é igual a 7.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Escolha uma representação e diga o que ela ajuda a enxergar. Relacione entrada, saída e domínio antes de interpretar a expressão. Se f(x) é igual a 2x mais 6, quanto vale f(4)? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Substituindo x é igual a 4: 2 vezes 4 mais 6 é igual a 14. Compare sua escolha com o método mostrado, usando as mesmas condições. Compare outro caso: Uma função afim tem f(0) é igual a 3 e f(2) é igual a 11. Qual é o coeficiente angular? Pause para tentar. Ao continuar, confira: (11 menos 3) dividido por (2 menos 0) é igual a 4.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Antes de conferir, procure uma segunda maneira de começar. Relacione entrada, saída e domínio antes de interpretar a expressão. As regras f(x) é igual a 2x mais 2 e g(x) é igual a x mais 7 têm a mesma saída para qual x? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 2x mais 2 é igual a x mais 7; x é igual a 5. Explique qual método organiza melhor os dados deste caso e por quê. Compare outro caso: Qual é a abscissa (x) do vértice da parábola y é igual a x ao quadrado menos 6x mais 5? Pause para tentar. Ao continuar, confira: x é igual a menos b/(2a) é igual a 6 dividido por 2 é igual a 3.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Considere uma alteração e pergunte se o método continua válido. Relacione entrada, saída e domínio antes de interpretar a expressão. As regras f(x) é igual a 2x mais 3 e g(x) é igual a x mais 9 têm a mesma saída para qual x? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 2x mais 3 é igual a x mais 9; x é igual a 6. Procure uma condição necessária ou um contraexemplo permitido, sem depender da aparência.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Construa uma justificativa verificável antes de consultar a referência. Relacione entrada, saída e domínio antes de interpretar a expressão. Para x real, qual é o menor valor de (x menos 4) ao quadrado mais 3? Justifique e diga quando ocorre. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. O mínimo é 3, em x é igual a 4, pois o quadrado é não negativo e zera nesse ponto. Revise a conclusão, as hipóteses e os casos excluídos. Métodos diferentes podem produzir argumentos corretos. Compare outro caso: Uma loja vende x unidades a R$ (50 menos x) cada. Qual é a quantidade que maximiza a receita x(50 menos x)? Pause para tentar. Ao continuar, confira: Parábola com raízes 0 e 50: vértice em 25.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Confundir valor da função com entrada, comparar inclinações em escalas distintas ou aplicar uma regra fora de seu domínio. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.

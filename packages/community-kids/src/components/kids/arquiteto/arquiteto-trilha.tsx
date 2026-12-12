@@ -1,13 +1,19 @@
 'use client'
 
-import type { LearnerTrackItemView, LearnerTrackView } from '@sistemazero/core/band-tracks'
+import {
+  bandTrackUnitLine,
+  type LearnerTrackItemView,
+  type LearnerTrackView,
+} from '@sistemazero/core/band-tracks'
 import { Check, Play } from 'lucide-react'
 import Link from 'next/link'
-import { type ReactNode, useState } from 'react'
-import { itemHref, itemStatus, nextItem } from '@/lib/band-tracks'
+import { Fragment, type ReactNode, useState } from 'react'
+import { itemHref, itemStatus, nextItem, unitStartingAt } from '@/lib/band-tracks'
 import { cn } from '@/lib/cn'
 import { fromTrack } from '@/lib/course-return'
 import { savePlatformPreference } from '@/lib/save-platform-preference'
+import { TrackChestList } from '../band-tracks/track-chest'
+import { UnitAnimationThumb } from '../band-tracks/unit-animation'
 
 type Vista = 'path' | 'list'
 
@@ -72,20 +78,44 @@ export function ArquitetoTrilha({
               <span className="ml-auto">{seletor}</span>
             </div>
             <ol className="m-0 flex list-none flex-col gap-1.5 p-0">
-              {track.items.map((item, index) => (
-                <LinhaDaEtapa
-                  key={`${item.kind}:${item.id}`}
-                  item={item}
-                  numero={index + 1}
-                  agora={agora?.id === item.id && agora.kind === item.kind}
-                  href={itemHref(item, fromTrack(track.id))}
-                />
-              ))}
+              {track.items.map((item, index) => {
+                // Marco B (B5): o título da unidade antes do primeiro item dela.
+                const comeca = unitStartingAt(track, index)
+                return (
+                  <Fragment key={`${item.kind}:${item.id}`}>
+                    {comeca ? (
+                      <li className="flex items-center gap-3 pt-2">
+                        <span className="flex min-w-0 flex-1 flex-col">
+                          <span className="font-extrabold text-(--sz-ink-muted) text-xs uppercase tracking-[0.06em]">
+                            {bandTrackUnitLine(comeca.order, comeca.total)} · {comeca.unit.done} de{' '}
+                            {comeca.unit.count}
+                          </span>
+                          <span className="font-black">{comeca.unit.title}</span>
+                          {comeca.unit.summary ? (
+                            <span className="font-bold text-(--sz-ink-muted) text-sm">
+                              {comeca.unit.summary}
+                            </span>
+                          ) : null}
+                        </span>
+                        <UnitAnimationThumb animation={comeca.unit.animation} className="size-16" />
+                      </li>
+                    ) : null}
+                    <LinhaDaEtapa
+                      item={item}
+                      numero={index + 1}
+                      agora={agora?.id === item.id && agora.kind === item.kind}
+                      href={itemHref(item, fromTrack(track.id))}
+                    />
+                  </Fragment>
+                )
+              })}
             </ol>
           </section>
         ) : (
           <Mapa track={track} agora={agora} />
         )}
+        {/* Marco B (B5): as unidades e o baú de cada uma, depois do mapa ou da lista. */}
+        <TrackChestList track={track} readOnly={readOnly} className="aq-carta p-5" />
       </div>
       <aside aria-label="Sobre a trilha" className="flex flex-col gap-5">
         {vista === 'path' && agora ? (

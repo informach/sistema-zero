@@ -327,7 +327,7 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
           eq(lessons.courseId, courseId),
           eq(lessons.isPublished, true),
           isNull(lessonBlocks.archivedAt),
-          inArray(lessonBlocks.kind, ['studio', 'pinta', 'molda']),
+          inArray(lessonBlocks.kind, ['studio', 'pinta', 'molda', 'pensa']),
           lessonContentAvailable(lessons.id),
         ),
       )
@@ -1208,7 +1208,7 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
     // domínio, então uma divergência aqui passaria batida nos testes.
     const gating = or(
       and(
-        inArray(lessonBlocks.kind, ['studio', 'pinta', 'molda']),
+        inArray(lessonBlocks.kind, ['studio', 'pinta', 'molda', 'pensa']),
         sql`coalesce(${lessonBlocks.content}->>'purpose', 'submission') <> 'experiment'`,
       ),
       and(eq(lessonBlocks.kind, 'interactive'), sql`${lessonBlocks.content}->>'required' = 'true'`),

@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "key": "olitef-arquiteto-basico",
+  "title": "Educação financeira • Arquiteto • Básico",
+  "internalAlignment": "OLITEF2027",
+  "state": "proposta-editorial-sem-publicacao",
+  "ageBand": "arquiteto",
+  "difficultyWithinBand": "basic",
+  "examLevelDeterminedBy": "matricula-escolar",
+  "existingActivityReferences": [
+    {
+      "key": "juros-1",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "O preço do tempo",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-arquiteto-02.json",
+      "sourceLibrary": "missao-saber-acervo-arquiteto",
+      "skills": ["juros"],
+      "classification": {
+        "ageBand": "arquiteto",
+        "topic": "Juros e condições de pagamento",
+        "difficulty": {
+          "from": "basic",
+          "to": "basic"
+        },
+        "status": "reviewed",
+        "rationale": "Aplica um modelo explícito de acréscimo simples proporcional ao capital e ao tempo, encontrando um valor desconhecido e distinguindo juros de montante. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Calcular juros simples e entender taxa, período e montante.",
+        "prerequisites": [
+          "Distinguir capital, taxa, período e valor total; calcular percentuais e comparar quantias na mesma unidade."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": [],
+      "band": "arquiteto",
+      "from": "basic",
+      "to": "basic"
+    },
+    {
+      "key": "orcamento-n2-1",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Entradas, saídas e o que sobra",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-arquiteto-02.json",
+      "sourceLibrary": "missao-saber-acervo-arquiteto",
+      "skills": ["orcamento-n2"],
+      "classification": {
+        "ageBand": "arquiteto",
+        "topic": "Orçamento e escolhas",
+        "difficulty": {
+          "from": "basic",
+          "to": "basic"
+        },
+        "status": "reviewed",
+        "rationale": "Aplica diretamente somas, diferenças, divisão por uma poupança fixa e percentuais a um orçamento com dados explicitados. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Montar um orçamento simples e calcular o saldo.",
+        "prerequisites": [
+          "Distinguir entrada, saída e saldo; somar quantias e relacionar um gasto mensal a um prazo."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": [],
+      "band": "arquiteto",
+      "from": "basic",
+      "to": "basic"
+    },
+    {
+      "key": "investimentos-1",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Guardar com objetivo",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-arquiteto-02.json",
+      "sourceLibrary": "missao-saber-acervo-arquiteto",
+      "skills": ["investimentos"],
+      "classification": {
+        "ageBand": "arquiteto",
+        "topic": "Rendimento, prazo e risco",
+        "difficulty": {
+          "from": "basic",
+          "to": "basic"
+        },
+        "status": "reviewed",
+        "rationale": "Aplica percentuais diretamente ao capital, reconstrói a taxa e desconta um custo com base explicitada para comparar rendimentos de um período. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Entender por que investir é diferente de só guardar e calcular rendimentos simples.",
+        "prerequisites": [
+          "Calcular percentuais sobre uma base e distinguir valor inicial, rendimento, custo e prazo."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": [],
+      "band": "arquiteto",
+      "from": "basic",
+      "to": "basic"
+    },
+    {
+      "key": "orcamento-n2-recuperacao-1",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Orçamento e escolhas: novo encontro 1",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-arquiteto-03.json",
+      "sourceLibrary": "missao-saber-acervo-arquiteto",
+      "skills": ["orcamento-n2"],
+      "classification": {
+        "ageBand": "arquiteto",
+        "topic": "Orçamento e escolhas",
+        "difficulty": {
+          "from": "basic",
+          "to": "basic"
+        },
+        "status": "reviewed",
+        "rationale": "Aplica diretamente uma soma, diferença, multiplicação ou divisão a cada situação com dados completos e sem necessidade de criar um plano. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+        "prerequisites": [
+          "Distinguir entrada, saída e saldo; somar quantias e relacionar um gasto mensal a um prazo."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "recovery",
+      "prerequisites": [],
+      "band": "arquiteto",
+      "from": "basic",
+      "to": "basic"
+    },
+    {
+      "key": "orcamento-n2-recuperacao-2",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Orçamento e escolhas: novo encontro 2",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-arquiteto-03.json",
+      "sourceLibrary": "missao-saber-acervo-arquiteto",
+      "skills": ["orcamento-n2"],
+      "classification": {
+        "ageBand": "arquiteto",
+        "topic": "Orçamento e escolhas",
+        "difficulty": {
+          "from": "basic",
+          "to": "basic"
+        },
+        "status": "reviewed",
+        "rationale": "Aplica diretamente uma soma, diferença, multiplicação ou divisão a cada situação com dados completos e sem necessidade de criar um plano. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+        "prerequisites": [
+          "Distinguir entrada, saída e saldo; somar quantias e relacionar um gasto mensal a um prazo."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "recovery",
+      "prerequisites": [],
+      "band": "arquiteto",
+      "from": "basic",
+      "to": "basic"
+    }
+  ],
+  "coverageTopics": [
+    "dinheiro",
+    "pagamentos",
+    "necessidades",
+    "orcamento",
+    "precos",
+    "metas",
+    "porcentagem",
+    "descontos",
+    "juros-simples",
+    "juros-compostos",
+    "credito",
+    "inflacao",
+    "selic",
+    "pib",
+    "poupar",
+    "risco",
+    "renda-fixa",
+    "indexadores",
+    "poupanca",
+    "titulos-publicos",
+    "cdb",
+    "garantias",
+    "acoes",
+    "bolsa",
+    "retorno-real",
+    "valor-tempo",
+    "digital",
+    "prova"
+  ],
+  "gapsNeedAuthoring": [
+    "dinheiro e sistema financeiro",
+    "Selic e PIB",
+    "produtos e garantias em profundidade própria da faixa"
+  ],
+  "note": "A presença na curadoria não confirma disponibilidade publicada nem cobertura integral. Revisar os itens e sua relação com o curso antes de importar; fontes com soluções não são conteúdo público.",
+  "authoringState": "reaproveitamento-parcial-e-complementacao"
+}

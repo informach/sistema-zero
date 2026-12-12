@@ -58,7 +58,16 @@ export async function pythonGalleryFixture(
             status: 'passed',
             diagnostics: [],
             structure: {
-              version: 1,
+              version: 2,
+              bindings: {
+                version: 2 as const,
+                status: 'complete' as const,
+                issues: [],
+                imports: [],
+                scopes: [{ id: 's0', parent: null, kind: 'module' as const, name: 'top', line: 0 }],
+                symbols: [],
+                calls: [],
+              },
               nodesVisited: 1,
               usesLoop: file.path === 'main.py' && main.includes('while'),
               usesConditional: false,

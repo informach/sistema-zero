@@ -1,0 +1,3213 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.educacao-financeira",
+  "key": "educacao-financeira-arquiteto-intermediario",
+  "contentVersion": 2,
+  "library": {
+    "slug": "educacao-financeira-arquiteto-intermediario",
+    "title": "Educação financeira • Arquiteto • Intermediário",
+    "description": "Autoria Sistema Zero. Preparação e retomadas com dificuldade relativa à faixa. Importação cria rascunhos; publicação é uma etapa distinta.",
+    "curriculumFramework": null
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "olitef-arquiteto-intermediario-regra-poupanca",
+      "contentVersion": 2,
+      "content": {
+        "title": "Poupança: cenário, referência e período",
+        "description": "Identificar a regra aplicável ao cenário e distinguir taxa anual de remuneração mensal.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Identificar a regra aplicável ao cenário e distinguir taxa anual de remuneração mensal.",
+            "criterionKeys": ["criterio-1", "criterio-2"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "criterio-1",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-2",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+        ],
+        "professionalGuidance": [
+          "Observe a relação que foi compreendida e os apoios utilizados. Uma explicação aberta requer revisão; não recebe nota automática.",
+          "BNCC não foi atribuída por analogia de tema. A classificação é editorial e não valida aprendizagem com estudantes."
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "ageBand": "arquiteto",
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Educação financeira",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Revisão editorial por faixa: Identificar a regra aplicável ao cenário e distinguir taxa anual de remuneração mensal.",
+              "objective": "Identificar a regra aplicável ao cenário e distinguir taxa anual de remuneração mensal.",
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
+              "supports": [
+                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "olitef-arquiteto-intermediario-regra-poupanca",
+          "sourceKind": "mission",
+          "skillKeys": [
+            "Identificar a regra aplicável ao cenário e distinguir taxa anual de remuneração mensal."
+          ],
+          "prerequisiteKeys": ["olitef-arquiteto-fundamentos-a10-p01"],
+          "trackKeys": ["educacao-financeira-arquiteto"],
+          "stage": "practice"
+        },
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Praticar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [
+              "Assista à parte de vídeo “Poupar é uma ação; poupança é um produto” do curso de educação financeira."
+            ],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Num cenário fictício com meta Selic de 8% ao ano, qual é a referência adicional anual correspondente a 70% dessa meta, ANTES da mensalização e da TR? Responda em porcentagem ao ano, sem calcular a taxa mensal.",
+                    "hints": [],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Qual é o resultado?",
+                      "acceptedForms": ["integer", "decimal"],
+                      "unit": {
+                        "symbol": "porcentagem ao ano"
+                      }
+                    },
+                    "solution": {
+                      "value": 5.6,
+                      "tolerance": 0.005,
+                      "unitAliases": [],
+                      "misreads": [],
+                      "explanation": "70% de 8% = 0,70 × 8% = 5,6% ao ano. Isso ainda não é a taxa mensal creditada: respeite o período e a composição com a TR."
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-1"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Identificar a regra aplicável ao cenário e distinguir taxa anual de remuneração mensal.",
+                  "problemFamilyKey": "olitef-arquiteto-intermediario-regra-poupanca-q1",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-intermediario-regra-poupanca-q1"
+                }
+              },
+              {
+                "key": "etapa-2",
+                "title": "Situação 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Num cenário fictício com meta Selic de 8% ao ano, qual é a referência adicional anual correspondente a 70% dessa meta, ANTES da mensalização e da TR? Responda em porcentagem ao ano, sem calcular a taxa mensal.\n\nExplique qual regra e qual período ou agrupamento sustentam sua resposta. Diga uma condição que precisaria ser conferida em outro caso.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "70% de 8% = 0,70 × 8% = 5,6% ao ano. Isso ainda não é a taxa mensal creditada: respeite o período e a composição com a TR.",
+                      "rubric": [
+                        "Usar a regra e os dados do caso.",
+                        "Distinguir referência, período ou agrupamento; não repetir só o número."
+                      ],
+                      "explanation": "70% de 8% = 0,70 × 8% = 5,6% ao ano. Isso ainda não é a taxa mensal creditada: respeite o período e a composição com a TR."
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-2"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Identificar a regra aplicável ao cenário e distinguir taxa anual de remuneração mensal.",
+                  "problemFamilyKey": "olitef-arquiteto-intermediario-regra-poupanca-q2",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-intermediario-regra-poupanca-q2"
+                }
+              }
+            ]
+          },
+          {
+            "key": "educador",
+            "title": "Praticar com mediação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "professional",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [
+              "Assista à parte de vídeo “Poupar é uma ação; poupança é um produto” do curso de educação financeira."
+            ],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Num cenário fictício com meta Selic de 8% ao ano, qual é a referência adicional anual correspondente a 70% dessa meta, ANTES da mensalização e da TR? Responda em porcentagem ao ano, sem calcular a taxa mensal.",
+                    "hints": [],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Qual é o resultado?",
+                      "acceptedForms": ["integer", "decimal"],
+                      "unit": {
+                        "symbol": "porcentagem ao ano"
+                      }
+                    },
+                    "solution": {
+                      "value": 5.6,
+                      "tolerance": 0.005,
+                      "unitAliases": [],
+                      "misreads": [],
+                      "explanation": "70% de 8% = 0,70 × 8% = 5,6% ao ano. Isso ainda não é a taxa mensal creditada: respeite o período e a composição com a TR."
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-1"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Identificar a regra aplicável ao cenário e distinguir taxa anual de remuneração mensal.",
+                  "problemFamilyKey": "olitef-arquiteto-intermediario-regra-poupanca-q1",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-intermediario-regra-poupanca-q1"
+                }
+              },
+              {
+                "key": "etapa-2",
+                "title": "Situação 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Num cenário fictício com meta Selic de 8% ao ano, qual é a referência adicional anual correspondente a 70% dessa meta, ANTES da mensalização e da TR? Responda em porcentagem ao ano, sem calcular a taxa mensal.\n\nExplique qual regra e qual período ou agrupamento sustentam sua resposta. Diga uma condição que precisaria ser conferida em outro caso.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "70% de 8% = 0,70 × 8% = 5,6% ao ano. Isso ainda não é a taxa mensal creditada: respeite o período e a composição com a TR.",
+                      "rubric": [
+                        "Usar a regra e os dados do caso.",
+                        "Distinguir referência, período ou agrupamento; não repetir só o número."
+                      ],
+                      "explanation": "70% de 8% = 0,70 × 8% = 5,6% ao ano. Isso ainda não é a taxa mensal creditada: respeite o período e a composição com a TR."
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-2"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Identificar a regra aplicável ao cenário e distinguir taxa anual de remuneração mensal.",
+                  "problemFamilyKey": "olitef-arquiteto-intermediario-regra-poupanca-q2",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-intermediario-regra-poupanca-q2"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "olitef-arquiteto-intermediario-regra-fgc",
+      "contentVersion": 2,
+      "content": {
+        "title": "FGC: somar créditos e considerar os limites",
+        "description": "Aplicar o teto ordinário ao conglomerado e distinguir esse teto da janela global de cobertura.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Aplicar o teto ordinário ao conglomerado e distinguir esse teto da janela global de cobertura.",
+            "criterionKeys": ["criterio-1", "criterio-2"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "criterio-1",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-2",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+        ],
+        "professionalGuidance": [
+          "Observe a relação que foi compreendida e os apoios utilizados. Uma explicação aberta requer revisão; não recebe nota automática.",
+          "BNCC não foi atribuída por analogia de tema. A classificação é editorial e não valida aprendizagem com estudantes."
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "ageBand": "arquiteto",
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Educação financeira",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Revisão editorial por faixa: Aplicar o teto ordinário ao conglomerado e distinguir esse teto da janela global de cobertura.",
+              "objective": "Aplicar o teto ordinário ao conglomerado e distinguir esse teto da janela global de cobertura.",
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
+              "supports": [
+                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "olitef-arquiteto-intermediario-regra-fgc",
+          "sourceKind": "mission",
+          "skillKeys": [
+            "Aplicar o teto ordinário ao conglomerado e distinguir esse teto da janela global de cobertura."
+          ],
+          "prerequisiteKeys": ["olitef-arquiteto-fundamentos-a11-p02"],
+          "trackKeys": ["educacao-financeira-arquiteto"],
+          "stage": "practice"
+        },
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Praticar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [
+              "Assista à parte de vídeo “Proteção tem cobertura e limite” do curso de educação financeira."
+            ],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma pessoa fictícia tem R$ 180.000 em CDB e R$ 90.000 em RDB elegíveis no mesmo conglomerado. Neste modelo, as demais condições estão atendidas e o teto global não foi usado. Qual parcela da soma está dentro do limite ordinário de R$ 250.000?",
+                    "hints": [],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Qual é o resultado?",
+                      "acceptedForms": ["integer", "decimal"],
+                      "unit": {
+                        "symbol": "reais"
+                      }
+                    },
+                    "solution": {
+                      "value": 250000,
+                      "tolerance": 0.005,
+                      "unitAliases": [],
+                      "misreads": [],
+                      "explanation": "Os créditos somam R$ 270.000. O teto ordinário informado limita a parcela coberta deste modelo a R$ 250.000; R$ 20.000 excedem esse teto. Não se trata de promessa de prazo de pagamento."
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-1"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Aplicar o teto ordinário ao conglomerado e distinguir esse teto da janela global de cobertura.",
+                  "problemFamilyKey": "olitef-arquiteto-intermediario-regra-fgc-q1",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-intermediario-regra-fgc-q1"
+                }
+              },
+              {
+                "key": "etapa-2",
+                "title": "Situação 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma pessoa fictícia tem R$ 180.000 em CDB e R$ 90.000 em RDB elegíveis no mesmo conglomerado. Neste modelo, as demais condições estão atendidas e o teto global não foi usado. Qual parcela da soma está dentro do limite ordinário de R$ 250.000?\n\nExplique qual regra e qual período ou agrupamento sustentam sua resposta. Diga uma condição que precisaria ser conferida em outro caso.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "Os créditos somam R$ 270.000. O teto ordinário informado limita a parcela coberta deste modelo a R$ 250.000; R$ 20.000 excedem esse teto. Não se trata de promessa de prazo de pagamento.",
+                      "rubric": [
+                        "Usar a regra e os dados do caso.",
+                        "Distinguir referência, período ou agrupamento; não repetir só o número."
+                      ],
+                      "explanation": "Os créditos somam R$ 270.000. O teto ordinário informado limita a parcela coberta deste modelo a R$ 250.000; R$ 20.000 excedem esse teto. Não se trata de promessa de prazo de pagamento."
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-2"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Aplicar o teto ordinário ao conglomerado e distinguir esse teto da janela global de cobertura.",
+                  "problemFamilyKey": "olitef-arquiteto-intermediario-regra-fgc-q2",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-intermediario-regra-fgc-q2"
+                }
+              }
+            ]
+          },
+          {
+            "key": "educador",
+            "title": "Praticar com mediação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "professional",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [
+              "Assista à parte de vídeo “Proteção tem cobertura e limite” do curso de educação financeira."
+            ],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma pessoa fictícia tem R$ 180.000 em CDB e R$ 90.000 em RDB elegíveis no mesmo conglomerado. Neste modelo, as demais condições estão atendidas e o teto global não foi usado. Qual parcela da soma está dentro do limite ordinário de R$ 250.000?",
+                    "hints": [],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Qual é o resultado?",
+                      "acceptedForms": ["integer", "decimal"],
+                      "unit": {
+                        "symbol": "reais"
+                      }
+                    },
+                    "solution": {
+                      "value": 250000,
+                      "tolerance": 0.005,
+                      "unitAliases": [],
+                      "misreads": [],
+                      "explanation": "Os créditos somam R$ 270.000. O teto ordinário informado limita a parcela coberta deste modelo a R$ 250.000; R$ 20.000 excedem esse teto. Não se trata de promessa de prazo de pagamento."
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-1"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Aplicar o teto ordinário ao conglomerado e distinguir esse teto da janela global de cobertura.",
+                  "problemFamilyKey": "olitef-arquiteto-intermediario-regra-fgc-q1",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-intermediario-regra-fgc-q1"
+                }
+              },
+              {
+                "key": "etapa-2",
+                "title": "Situação 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma pessoa fictícia tem R$ 180.000 em CDB e R$ 90.000 em RDB elegíveis no mesmo conglomerado. Neste modelo, as demais condições estão atendidas e o teto global não foi usado. Qual parcela da soma está dentro do limite ordinário de R$ 250.000?\n\nExplique qual regra e qual período ou agrupamento sustentam sua resposta. Diga uma condição que precisaria ser conferida em outro caso.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "Os créditos somam R$ 270.000. O teto ordinário informado limita a parcela coberta deste modelo a R$ 250.000; R$ 20.000 excedem esse teto. Não se trata de promessa de prazo de pagamento.",
+                      "rubric": [
+                        "Usar a regra e os dados do caso.",
+                        "Distinguir referência, período ou agrupamento; não repetir só o número."
+                      ],
+                      "explanation": "Os créditos somam R$ 270.000. O teto ordinário informado limita a parcela coberta deste modelo a R$ 250.000; R$ 20.000 excedem esse teto. Não se trata de promessa de prazo de pagamento."
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-2"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Aplicar o teto ordinário ao conglomerado e distinguir esse teto da janela global de cobertura.",
+                  "problemFamilyKey": "olitef-arquiteto-intermediario-regra-fgc-q2",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-intermediario-regra-fgc-q2"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "olitef-arquiteto-intermediario-experiencia-orcamento",
+      "contentVersion": 2,
+      "content": {
+        "title": "O dinheiro tem um lugar",
+        "description": "Uma peça usada sai do disponível; a mesma peça não pode financiar dois destinos.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Uma peça usada sai do disponível; a mesma peça não pode financiar dois destinos.",
+            "criterionKeys": ["criterio-1"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "criterio-1",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+        ],
+        "professionalGuidance": [
+          "Observe a relação que foi compreendida e os apoios utilizados. Uma explicação aberta requer revisão; não recebe nota automática.",
+          "BNCC não foi atribuída por analogia de tema. A classificação é editorial e não valida aprendizagem com estudantes."
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "ageBand": "arquiteto",
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Educação financeira",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Revisão editorial por faixa: Uma peça usada sai do disponível; a mesma peça não pode financiar dois destinos.",
+              "objective": "Uma peça usada sai do disponível; a mesma peça não pode financiar dois destinos.",
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
+              "supports": [
+                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "olitef-arquiteto-intermediario-experiencia-orcamento",
+          "sourceKind": "lab",
+          "skillKeys": [
+            "Uma peça usada sai do disponível; a mesma peça não pode financiar dois destinos."
+          ],
+          "prerequisiteKeys": ["olitef-arquiteto-fundamentos-a02-p02"],
+          "trackKeys": ["educacao-financeira-arquiteto"],
+          "stage": "practice"
+        },
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Praticar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 5,
+            "prerequisites": [
+              "Assista à parte de vídeo “Entradas, saídas e saldo” do curso de educação financeira."
+            ],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Sem rendimentos, qual é a menor contribuição mensal em reais para alcançar a meta no prazo, considerando o que já está guardado? Arredonde para cima ao centavo para não faltar dinheiro.",
+                    "hints": [],
+                    "kind": "lab",
+                    "config": {
+                      "launch": {
+                        "family": "L16",
+                        "mode": "meta-prazo-contribuicao",
+                        "grade": 8,
+                        "variant": 0
+                      },
+                      "activity": {
+                        "title": "Uma meta com data",
+                        "prompt": "Sem rendimentos, qual é a menor contribuição mensal em reais para alcançar a meta no prazo, considerando o que já está guardado? Arredonde para cima ao centavo para não faltar dinheiro.",
+                        "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
+                        "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
+                        "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
+                        "answerLabel": "Seu valor em R$",
+                        "answerHint": "Use reais, como 12,50. Não é preciso escrever R$. Nos preços por kg, arredonde só a resposta final aos centavos.",
+                        "inputSymbols": ["decimal", "fraction"]
+                      },
+                      "initialState": {
+                        "kind": "budget",
+                        "incomeCents": 150000,
+                        "fixedCents": 60000,
+                        "weeklyCents": 10000,
+                        "annualCents": 120000,
+                        "leisureCents": 15000,
+                        "includeLeisure": true,
+                        "emergencyCents": 0,
+                        "goalCents": 120000,
+                        "alreadySavedCents": 20000,
+                        "months": 8,
+                        "contributionCents": 12500
+                      },
+                      "transfer": {
+                        "launch": {
+                          "family": "L16",
+                          "mode": "meta-prazo-contribuicao",
+                          "grade": 8,
+                          "variant": 1
+                        },
+                        "activity": {
+                          "title": "Uma meta com data",
+                          "prompt": "Sem rendimentos, qual é a menor contribuição mensal em reais para alcançar a meta no prazo, considerando o que já está guardado? Arredonde para cima ao centavo para não faltar dinheiro.",
+                          "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
+                          "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
+                          "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
+                          "answerLabel": "Seu valor em R$",
+                          "answerHint": "Use reais, como 12,50. Não é preciso escrever R$. Nos preços por kg, arredonde só a resposta final aos centavos.",
+                          "inputSymbols": ["decimal", "fraction"]
+                        },
+                        "initialState": {
+                          "kind": "budget",
+                          "incomeCents": 180000,
+                          "fixedCents": 60000,
+                          "weeklyCents": 12000,
+                          "annualCents": 120000,
+                          "leisureCents": 15000,
+                          "includeLeisure": true,
+                          "emergencyCents": 5000,
+                          "goalCents": 180000,
+                          "alreadySavedCents": 20000,
+                          "months": 10,
+                          "contributionCents": 12500
+                        }
+                      }
+                    },
+                    "solution": {
+                      "engineVersion": "missao-saber-labs-e26917c-v1",
+                      "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
+                      "rubric": [
+                        "Comparar períodos e unidades iguais",
+                        "Contar cada custo uma única vez",
+                        "Explicar sobras, prazo e escolhas"
+                      ],
+                      "transferRubric": [
+                        "Comparar períodos e unidades iguais",
+                        "Contar cada custo uma única vez",
+                        "Explicar sobras, prazo e escolhas"
+                      ]
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/labs/runtime",
+                      "sourceActivityId": "L16.meta-prazo-contribuicao",
+                      "sourceVersion": 1,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-1"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Uma peça usada sai do disponível; a mesma peça não pode financiar dois destinos.",
+                  "problemFamilyKey": "olitef-arquiteto-intermediario-experiencia-orcamento",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-intermediario-experiencia-orcamento"
+                }
+              }
+            ]
+          },
+          {
+            "key": "educador",
+            "title": "Praticar com mediação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "professional",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 5,
+            "prerequisites": [
+              "Assista à parte de vídeo “Entradas, saídas e saldo” do curso de educação financeira."
+            ],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Sem rendimentos, qual é a menor contribuição mensal em reais para alcançar a meta no prazo, considerando o que já está guardado? Arredonde para cima ao centavo para não faltar dinheiro.",
+                    "hints": [],
+                    "kind": "lab",
+                    "config": {
+                      "launch": {
+                        "family": "L16",
+                        "mode": "meta-prazo-contribuicao",
+                        "grade": 8,
+                        "variant": 0
+                      },
+                      "activity": {
+                        "title": "Uma meta com data",
+                        "prompt": "Sem rendimentos, qual é a menor contribuição mensal em reais para alcançar a meta no prazo, considerando o que já está guardado? Arredonde para cima ao centavo para não faltar dinheiro.",
+                        "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
+                        "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
+                        "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
+                        "answerLabel": "Seu valor em R$",
+                        "answerHint": "Use reais, como 12,50. Não é preciso escrever R$. Nos preços por kg, arredonde só a resposta final aos centavos.",
+                        "inputSymbols": ["decimal", "fraction"]
+                      },
+                      "initialState": {
+                        "kind": "budget",
+                        "incomeCents": 150000,
+                        "fixedCents": 60000,
+                        "weeklyCents": 10000,
+                        "annualCents": 120000,
+                        "leisureCents": 15000,
+                        "includeLeisure": true,
+                        "emergencyCents": 0,
+                        "goalCents": 120000,
+                        "alreadySavedCents": 20000,
+                        "months": 8,
+                        "contributionCents": 12500
+                      },
+                      "transfer": {
+                        "launch": {
+                          "family": "L16",
+                          "mode": "meta-prazo-contribuicao",
+                          "grade": 8,
+                          "variant": 1
+                        },
+                        "activity": {
+                          "title": "Uma meta com data",
+                          "prompt": "Sem rendimentos, qual é a menor contribuição mensal em reais para alcançar a meta no prazo, considerando o que já está guardado? Arredonde para cima ao centavo para não faltar dinheiro.",
+                          "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
+                          "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
+                          "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
+                          "answerLabel": "Seu valor em R$",
+                          "answerHint": "Use reais, como 12,50. Não é preciso escrever R$. Nos preços por kg, arredonde só a resposta final aos centavos.",
+                          "inputSymbols": ["decimal", "fraction"]
+                        },
+                        "initialState": {
+                          "kind": "budget",
+                          "incomeCents": 180000,
+                          "fixedCents": 60000,
+                          "weeklyCents": 12000,
+                          "annualCents": 120000,
+                          "leisureCents": 15000,
+                          "includeLeisure": true,
+                          "emergencyCents": 5000,
+                          "goalCents": 180000,
+                          "alreadySavedCents": 20000,
+                          "months": 10,
+                          "contributionCents": 12500
+                        }
+                      }
+                    },
+                    "solution": {
+                      "engineVersion": "missao-saber-labs-e26917c-v1",
+                      "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
+                      "rubric": [
+                        "Comparar períodos e unidades iguais",
+                        "Contar cada custo uma única vez",
+                        "Explicar sobras, prazo e escolhas"
+                      ],
+                      "transferRubric": [
+                        "Comparar períodos e unidades iguais",
+                        "Contar cada custo uma única vez",
+                        "Explicar sobras, prazo e escolhas"
+                      ]
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/labs/runtime",
+                      "sourceActivityId": "L16.meta-prazo-contribuicao",
+                      "sourceVersion": 1,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-1"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Uma peça usada sai do disponível; a mesma peça não pode financiar dois destinos.",
+                  "problemFamilyKey": "olitef-arquiteto-intermediario-experiencia-orcamento",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-intermediario-experiencia-orcamento"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "olitef-arquiteto-intermediario-experiencia-juros",
+      "contentVersion": 2,
+      "content": {
+        "title": "Dois caminhos para o saldo",
+        "description": "A base do segundo período distingue simples e composto.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "A base do segundo período distingue simples e composto.",
+            "criterionKeys": ["criterio-1"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "criterio-1",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+        ],
+        "professionalGuidance": [
+          "Observe a relação que foi compreendida e os apoios utilizados. Uma explicação aberta requer revisão; não recebe nota automática.",
+          "BNCC não foi atribuída por analogia de tema. A classificação é editorial e não valida aprendizagem com estudantes."
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "ageBand": "arquiteto",
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Educação financeira",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Revisão editorial por faixa: A base do segundo período distingue simples e composto.",
+              "objective": "A base do segundo período distingue simples e composto.",
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
+              "supports": [
+                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "olitef-arquiteto-intermediario-experiencia-juros",
+          "sourceKind": "lab",
+          "skillKeys": ["A base do segundo período distingue simples e composto."],
+          "prerequisiteKeys": ["olitef-arquiteto-fundamentos-a05-p02"],
+          "trackKeys": ["educacao-financeira-arquiteto"],
+          "stage": "practice"
+        },
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Praticar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 5,
+            "prerequisites": [
+              "Assista à parte de vídeo “Quando os juros entram na base” do curso de educação financeira."
+            ],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual é o montante no final do prazo, com juros compostos mensais? Compare a base de cálculo de dois meses consecutivos.",
+                    "hints": [],
+                    "kind": "lab",
+                    "config": {
+                      "launch": {
+                        "family": "L17",
+                        "mode": "juros-compostos",
+                        "grade": 8,
+                        "variant": 0
+                      },
+                      "activity": {
+                        "title": "Juros sobre o saldo de cada mês",
+                        "prompt": "Qual é o montante no final do prazo, com juros compostos mensais? Compare a base de cálculo de dois meses consecutivos.",
+                        "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
+                        "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
+                        "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
+                        "answerLabel": "Seu valor em R$",
+                        "answerHint": "Projeção didática com períodos mensais. Não arredonde os cálculos intermediários; arredonde o valor final aos centavos.",
+                        "inputSymbols": ["decimal", "fraction", "negative"]
+                      },
+                      "initialState": {
+                        "principalCents": 100000,
+                        "rateBps": 100,
+                        "periods": 6,
+                        "contributionCents": 10000,
+                        "timing": "end",
+                        "inflationBps": 50,
+                        "feeCents": 500,
+                        "taxBps": 1500,
+                        "downCents": 20000,
+                        "installmentCents": 15000,
+                        "portfolioA": 60,
+                        "returnABps": 1000,
+                        "returnBBps": -500,
+                        "priceCents": 2500,
+                        "variableCostCents": 1500,
+                        "fixedCostCents": 50000,
+                        "liquidityMonths": 6,
+                        "deadlineMonths": 4,
+                        "flows": [
+                          {
+                            "id": 1,
+                            "month": 0,
+                            "cents": -100000
+                          },
+                          {
+                            "id": 2,
+                            "month": 1,
+                            "cents": 40000
+                          },
+                          {
+                            "id": 3,
+                            "month": 2,
+                            "cents": 40000
+                          },
+                          {
+                            "id": 4,
+                            "month": 3,
+                            "cents": 40000
+                          }
+                        ],
+                        "assumptions": []
+                      },
+                      "transfer": {
+                        "launch": {
+                          "family": "L17",
+                          "mode": "juros-compostos",
+                          "grade": 8,
+                          "variant": 1
+                        },
+                        "activity": {
+                          "title": "Juros sobre o saldo de cada mês",
+                          "prompt": "Qual é o montante no final do prazo, com juros compostos mensais? Compare a base de cálculo de dois meses consecutivos.",
+                          "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
+                          "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
+                          "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
+                          "answerLabel": "Seu valor em R$",
+                          "answerHint": "Projeção didática com períodos mensais. Não arredonde os cálculos intermediários; arredonde o valor final aos centavos.",
+                          "inputSymbols": ["decimal", "fraction", "negative"]
+                        },
+                        "initialState": {
+                          "principalCents": 150000,
+                          "rateBps": 150,
+                          "periods": 9,
+                          "contributionCents": 10000,
+                          "timing": "end",
+                          "inflationBps": 75,
+                          "feeCents": 500,
+                          "taxBps": 1500,
+                          "downCents": 20000,
+                          "installmentCents": 17000,
+                          "portfolioA": 40,
+                          "returnABps": 1500,
+                          "returnBBps": -1000,
+                          "priceCents": 3000,
+                          "variableCostCents": 1500,
+                          "fixedCostCents": 60000,
+                          "liquidityMonths": 8,
+                          "deadlineMonths": 9,
+                          "flows": [
+                            {
+                              "id": 1,
+                              "month": 0,
+                              "cents": -150000
+                            },
+                            {
+                              "id": 2,
+                              "month": 1,
+                              "cents": 60000
+                            },
+                            {
+                              "id": 3,
+                              "month": 2,
+                              "cents": 60000
+                            },
+                            {
+                              "id": 4,
+                              "month": 3,
+                              "cents": 60000
+                            }
+                          ],
+                          "assumptions": []
+                        }
+                      }
+                    },
+                    "solution": {
+                      "engineVersion": "missao-saber-labs-e26917c-v1",
+                      "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
+                      "rubric": [
+                        "Vincular cada taxa ao seu período",
+                        "Declarar datas, custos e hipóteses",
+                        "Separar projeção de garantia"
+                      ],
+                      "transferRubric": [
+                        "Vincular cada taxa ao seu período",
+                        "Declarar datas, custos e hipóteses",
+                        "Separar projeção de garantia"
+                      ]
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/labs/runtime",
+                      "sourceActivityId": "L17.juros-compostos",
+                      "sourceVersion": 1,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-1"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "A base do segundo período distingue simples e composto.",
+                  "problemFamilyKey": "olitef-arquiteto-intermediario-experiencia-juros",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-intermediario-experiencia-juros"
+                }
+              }
+            ]
+          },
+          {
+            "key": "educador",
+            "title": "Praticar com mediação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "professional",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 5,
+            "prerequisites": [
+              "Assista à parte de vídeo “Quando os juros entram na base” do curso de educação financeira."
+            ],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual é o montante no final do prazo, com juros compostos mensais? Compare a base de cálculo de dois meses consecutivos.",
+                    "hints": [],
+                    "kind": "lab",
+                    "config": {
+                      "launch": {
+                        "family": "L17",
+                        "mode": "juros-compostos",
+                        "grade": 8,
+                        "variant": 0
+                      },
+                      "activity": {
+                        "title": "Juros sobre o saldo de cada mês",
+                        "prompt": "Qual é o montante no final do prazo, com juros compostos mensais? Compare a base de cálculo de dois meses consecutivos.",
+                        "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
+                        "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
+                        "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
+                        "answerLabel": "Seu valor em R$",
+                        "answerHint": "Projeção didática com períodos mensais. Não arredonde os cálculos intermediários; arredonde o valor final aos centavos.",
+                        "inputSymbols": ["decimal", "fraction", "negative"]
+                      },
+                      "initialState": {
+                        "principalCents": 100000,
+                        "rateBps": 100,
+                        "periods": 6,
+                        "contributionCents": 10000,
+                        "timing": "end",
+                        "inflationBps": 50,
+                        "feeCents": 500,
+                        "taxBps": 1500,
+                        "downCents": 20000,
+                        "installmentCents": 15000,
+                        "portfolioA": 60,
+                        "returnABps": 1000,
+                        "returnBBps": -500,
+                        "priceCents": 2500,
+                        "variableCostCents": 1500,
+                        "fixedCostCents": 50000,
+                        "liquidityMonths": 6,
+                        "deadlineMonths": 4,
+                        "flows": [
+                          {
+                            "id": 1,
+                            "month": 0,
+                            "cents": -100000
+                          },
+                          {
+                            "id": 2,
+                            "month": 1,
+                            "cents": 40000
+                          },
+                          {
+                            "id": 3,
+                            "month": 2,
+                            "cents": 40000
+                          },
+                          {
+                            "id": 4,
+                            "month": 3,
+                            "cents": 40000
+                          }
+                        ],
+                        "assumptions": []
+                      },
+                      "transfer": {
+                        "launch": {
+                          "family": "L17",
+                          "mode": "juros-compostos",
+                          "grade": 8,
+                          "variant": 1
+                        },
+                        "activity": {
+                          "title": "Juros sobre o saldo de cada mês",
+                          "prompt": "Qual é o montante no final do prazo, com juros compostos mensais? Compare a base de cálculo de dois meses consecutivos.",
+                          "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
+                          "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
+                          "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
+                          "answerLabel": "Seu valor em R$",
+                          "answerHint": "Projeção didática com períodos mensais. Não arredonde os cálculos intermediários; arredonde o valor final aos centavos.",
+                          "inputSymbols": ["decimal", "fraction", "negative"]
+                        },
+                        "initialState": {
+                          "principalCents": 150000,
+                          "rateBps": 150,
+                          "periods": 9,
+                          "contributionCents": 10000,
+                          "timing": "end",
+                          "inflationBps": 75,
+                          "feeCents": 500,
+                          "taxBps": 1500,
+                          "downCents": 20000,
+                          "installmentCents": 17000,
+                          "portfolioA": 40,
+                          "returnABps": 1500,
+                          "returnBBps": -1000,
+                          "priceCents": 3000,
+                          "variableCostCents": 1500,
+                          "fixedCostCents": 60000,
+                          "liquidityMonths": 8,
+                          "deadlineMonths": 9,
+                          "flows": [
+                            {
+                              "id": 1,
+                              "month": 0,
+                              "cents": -150000
+                            },
+                            {
+                              "id": 2,
+                              "month": 1,
+                              "cents": 60000
+                            },
+                            {
+                              "id": 3,
+                              "month": 2,
+                              "cents": 60000
+                            },
+                            {
+                              "id": 4,
+                              "month": 3,
+                              "cents": 60000
+                            }
+                          ],
+                          "assumptions": []
+                        }
+                      }
+                    },
+                    "solution": {
+                      "engineVersion": "missao-saber-labs-e26917c-v1",
+                      "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
+                      "rubric": [
+                        "Vincular cada taxa ao seu período",
+                        "Declarar datas, custos e hipóteses",
+                        "Separar projeção de garantia"
+                      ],
+                      "transferRubric": [
+                        "Vincular cada taxa ao seu período",
+                        "Declarar datas, custos e hipóteses",
+                        "Separar projeção de garantia"
+                      ]
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/labs/runtime",
+                      "sourceActivityId": "L17.juros-compostos",
+                      "sourceVersion": 1,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-1"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "A base do segundo período distingue simples e composto.",
+                  "problemFamilyKey": "olitef-arquiteto-intermediario-experiencia-juros",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-intermediario-experiencia-juros"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "olitef-arquiteto-intermediario-experiencia-cesta",
+      "contentVersion": 2,
+      "content": {
+        "title": "Dinheiro e preços em movimento",
+        "description": "Crescimento nominal precisa ser comparado à mudança de preços.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Crescimento nominal precisa ser comparado à mudança de preços.",
+            "criterionKeys": ["criterio-1"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "criterio-1",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+        ],
+        "professionalGuidance": [
+          "Observe a relação que foi compreendida e os apoios utilizados. Uma explicação aberta requer revisão; não recebe nota automática.",
+          "BNCC não foi atribuída por analogia de tema. A classificação é editorial e não valida aprendizagem com estudantes."
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "ageBand": "arquiteto",
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Educação financeira",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Revisão editorial por faixa: Crescimento nominal precisa ser comparado à mudança de preços.",
+              "objective": "Crescimento nominal precisa ser comparado à mudança de preços.",
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
+              "supports": [
+                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "olitef-arquiteto-intermediario-experiencia-cesta",
+          "sourceKind": "lab",
+          "skillKeys": ["Crescimento nominal precisa ser comparado à mudança de preços."],
+          "prerequisiteKeys": ["olitef-arquiteto-fundamentos-a06-p02"],
+          "trackKeys": ["educacao-financeira-arquiteto"],
+          "stage": "practice"
+        },
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Praticar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 5,
+            "prerequisites": [
+              "Assista à parte de vídeo “O mesmo dinheiro compra a mesma coisa?” do curso de educação financeira."
+            ],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual é a variação real percentual do poder de compra no prazo? Use o fator do rendimento nominal dividido pelo fator da inflação acumulada; subtrair taxas é apenas aproximação.",
+                    "hints": [],
+                    "kind": "lab",
+                    "config": {
+                      "launch": {
+                        "family": "L17",
+                        "mode": "nominal-real",
+                        "grade": 8,
+                        "variant": 0
+                      },
+                      "activity": {
+                        "title": "O saldo cresce mais que os preços?",
+                        "prompt": "Qual é a variação real percentual do poder de compra no prazo? Use o fator do rendimento nominal dividido pelo fator da inflação acumulada; subtrair taxas é apenas aproximação.",
+                        "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
+                        "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
+                        "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
+                        "answerLabel": "Resultado percentual (de 0 a 100 corresponde a 0% a 100%)",
+                        "answerHint": "Use o percentual, como 12,5 para 12,5%. Valores negativos são aceitos. Arredonde a resposta final a duas casas decimais.",
+                        "inputSymbols": ["decimal", "fraction", "negative"]
+                      },
+                      "initialState": {
+                        "principalCents": 100000,
+                        "rateBps": 100,
+                        "periods": 6,
+                        "contributionCents": 10000,
+                        "timing": "end",
+                        "inflationBps": 50,
+                        "feeCents": 500,
+                        "taxBps": 1500,
+                        "downCents": 20000,
+                        "installmentCents": 15000,
+                        "portfolioA": 60,
+                        "returnABps": 1000,
+                        "returnBBps": -500,
+                        "priceCents": 2500,
+                        "variableCostCents": 1500,
+                        "fixedCostCents": 50000,
+                        "liquidityMonths": 6,
+                        "deadlineMonths": 4,
+                        "flows": [
+                          {
+                            "id": 1,
+                            "month": 0,
+                            "cents": -100000
+                          },
+                          {
+                            "id": 2,
+                            "month": 1,
+                            "cents": 40000
+                          },
+                          {
+                            "id": 3,
+                            "month": 2,
+                            "cents": 40000
+                          },
+                          {
+                            "id": 4,
+                            "month": 3,
+                            "cents": 40000
+                          }
+                        ],
+                        "assumptions": []
+                      },
+                      "transfer": {
+                        "launch": {
+                          "family": "L17",
+                          "mode": "nominal-real",
+                          "grade": 8,
+                          "variant": 1
+                        },
+                        "activity": {
+                          "title": "O saldo cresce mais que os preços?",
+                          "prompt": "Qual é a variação real percentual do poder de compra no prazo? Use o fator do rendimento nominal dividido pelo fator da inflação acumulada; subtrair taxas é apenas aproximação.",
+                          "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
+                          "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
+                          "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
+                          "answerLabel": "Resultado percentual (de 0 a 100 corresponde a 0% a 100%)",
+                          "answerHint": "Use o percentual, como 12,5 para 12,5%. Valores negativos são aceitos. Arredonde a resposta final a duas casas decimais.",
+                          "inputSymbols": ["decimal", "fraction", "negative"]
+                        },
+                        "initialState": {
+                          "principalCents": 150000,
+                          "rateBps": 150,
+                          "periods": 9,
+                          "contributionCents": 10000,
+                          "timing": "end",
+                          "inflationBps": 75,
+                          "feeCents": 500,
+                          "taxBps": 1500,
+                          "downCents": 20000,
+                          "installmentCents": 17000,
+                          "portfolioA": 40,
+                          "returnABps": 1500,
+                          "returnBBps": -1000,
+                          "priceCents": 3000,
+                          "variableCostCents": 1500,
+                          "fixedCostCents": 60000,
+                          "liquidityMonths": 8,
+                          "deadlineMonths": 9,
+                          "flows": [
+                            {
+                              "id": 1,
+                              "month": 0,
+                              "cents": -150000
+                            },
+                            {
+                              "id": 2,
+                              "month": 1,
+                              "cents": 60000
+                            },
+                            {
+                              "id": 3,
+                              "month": 2,
+                              "cents": 60000
+                            },
+                            {
+                              "id": 4,
+                              "month": 3,
+                              "cents": 60000
+                            }
+                          ],
+                          "assumptions": []
+                        }
+                      }
+                    },
+                    "solution": {
+                      "engineVersion": "missao-saber-labs-e26917c-v1",
+                      "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
+                      "rubric": [
+                        "Vincular cada taxa ao seu período",
+                        "Declarar datas, custos e hipóteses",
+                        "Separar projeção de garantia"
+                      ],
+                      "transferRubric": [
+                        "Vincular cada taxa ao seu período",
+                        "Declarar datas, custos e hipóteses",
+                        "Separar projeção de garantia"
+                      ]
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/labs/runtime",
+                      "sourceActivityId": "L17.nominal-real",
+                      "sourceVersion": 1,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-1"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Crescimento nominal precisa ser comparado à mudança de preços.",
+                  "problemFamilyKey": "olitef-arquiteto-intermediario-experiencia-cesta",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-intermediario-experiencia-cesta"
+                }
+              }
+            ]
+          },
+          {
+            "key": "educador",
+            "title": "Praticar com mediação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "professional",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 5,
+            "prerequisites": [
+              "Assista à parte de vídeo “O mesmo dinheiro compra a mesma coisa?” do curso de educação financeira."
+            ],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual é a variação real percentual do poder de compra no prazo? Use o fator do rendimento nominal dividido pelo fator da inflação acumulada; subtrair taxas é apenas aproximação.",
+                    "hints": [],
+                    "kind": "lab",
+                    "config": {
+                      "launch": {
+                        "family": "L17",
+                        "mode": "nominal-real",
+                        "grade": 8,
+                        "variant": 0
+                      },
+                      "activity": {
+                        "title": "O saldo cresce mais que os preços?",
+                        "prompt": "Qual é a variação real percentual do poder de compra no prazo? Use o fator do rendimento nominal dividido pelo fator da inflação acumulada; subtrair taxas é apenas aproximação.",
+                        "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
+                        "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
+                        "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
+                        "answerLabel": "Resultado percentual (de 0 a 100 corresponde a 0% a 100%)",
+                        "answerHint": "Use o percentual, como 12,5 para 12,5%. Valores negativos são aceitos. Arredonde a resposta final a duas casas decimais.",
+                        "inputSymbols": ["decimal", "fraction", "negative"]
+                      },
+                      "initialState": {
+                        "principalCents": 100000,
+                        "rateBps": 100,
+                        "periods": 6,
+                        "contributionCents": 10000,
+                        "timing": "end",
+                        "inflationBps": 50,
+                        "feeCents": 500,
+                        "taxBps": 1500,
+                        "downCents": 20000,
+                        "installmentCents": 15000,
+                        "portfolioA": 60,
+                        "returnABps": 1000,
+                        "returnBBps": -500,
+                        "priceCents": 2500,
+                        "variableCostCents": 1500,
+                        "fixedCostCents": 50000,
+                        "liquidityMonths": 6,
+                        "deadlineMonths": 4,
+                        "flows": [
+                          {
+                            "id": 1,
+                            "month": 0,
+                            "cents": -100000
+                          },
+                          {
+                            "id": 2,
+                            "month": 1,
+                            "cents": 40000
+                          },
+                          {
+                            "id": 3,
+                            "month": 2,
+                            "cents": 40000
+                          },
+                          {
+                            "id": 4,
+                            "month": 3,
+                            "cents": 40000
+                          }
+                        ],
+                        "assumptions": []
+                      },
+                      "transfer": {
+                        "launch": {
+                          "family": "L17",
+                          "mode": "nominal-real",
+                          "grade": 8,
+                          "variant": 1
+                        },
+                        "activity": {
+                          "title": "O saldo cresce mais que os preços?",
+                          "prompt": "Qual é a variação real percentual do poder de compra no prazo? Use o fator do rendimento nominal dividido pelo fator da inflação acumulada; subtrair taxas é apenas aproximação.",
+                          "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
+                          "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
+                          "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
+                          "answerLabel": "Resultado percentual (de 0 a 100 corresponde a 0% a 100%)",
+                          "answerHint": "Use o percentual, como 12,5 para 12,5%. Valores negativos são aceitos. Arredonde a resposta final a duas casas decimais.",
+                          "inputSymbols": ["decimal", "fraction", "negative"]
+                        },
+                        "initialState": {
+                          "principalCents": 150000,
+                          "rateBps": 150,
+                          "periods": 9,
+                          "contributionCents": 10000,
+                          "timing": "end",
+                          "inflationBps": 75,
+                          "feeCents": 500,
+                          "taxBps": 1500,
+                          "downCents": 20000,
+                          "installmentCents": 17000,
+                          "portfolioA": 40,
+                          "returnABps": 1500,
+                          "returnBBps": -1000,
+                          "priceCents": 3000,
+                          "variableCostCents": 1500,
+                          "fixedCostCents": 60000,
+                          "liquidityMonths": 8,
+                          "deadlineMonths": 9,
+                          "flows": [
+                            {
+                              "id": 1,
+                              "month": 0,
+                              "cents": -150000
+                            },
+                            {
+                              "id": 2,
+                              "month": 1,
+                              "cents": 60000
+                            },
+                            {
+                              "id": 3,
+                              "month": 2,
+                              "cents": 60000
+                            },
+                            {
+                              "id": 4,
+                              "month": 3,
+                              "cents": 60000
+                            }
+                          ],
+                          "assumptions": []
+                        }
+                      }
+                    },
+                    "solution": {
+                      "engineVersion": "missao-saber-labs-e26917c-v1",
+                      "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
+                      "rubric": [
+                        "Vincular cada taxa ao seu período",
+                        "Declarar datas, custos e hipóteses",
+                        "Separar projeção de garantia"
+                      ],
+                      "transferRubric": [
+                        "Vincular cada taxa ao seu período",
+                        "Declarar datas, custos e hipóteses",
+                        "Separar projeção de garantia"
+                      ]
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/labs/runtime",
+                      "sourceActivityId": "L17.nominal-real",
+                      "sourceVersion": 1,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-1"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Crescimento nominal precisa ser comparado à mudança de preços.",
+                  "problemFamilyKey": "olitef-arquiteto-intermediario-experiencia-cesta",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-intermediario-experiencia-cesta"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "olitef-arquiteto-intermediario-experiencia-liquidez",
+      "contentVersion": 2,
+      "content": {
+        "title": "O recurso chega a tempo?",
+        "description": "Uma taxa maior não resolve uma data de acesso incompatível.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Uma taxa maior não resolve uma data de acesso incompatível.",
+            "criterionKeys": ["criterio-1"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "criterio-1",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+        ],
+        "professionalGuidance": [
+          "Observe a relação que foi compreendida e os apoios utilizados. Uma explicação aberta requer revisão; não recebe nota automática.",
+          "BNCC não foi atribuída por analogia de tema. A classificação é editorial e não valida aprendizagem com estudantes."
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "ageBand": "arquiteto",
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Educação financeira",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Revisão editorial por faixa: Uma taxa maior não resolve uma data de acesso incompatível.",
+              "objective": "Uma taxa maior não resolve uma data de acesso incompatível.",
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
+              "supports": [
+                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "olitef-arquiteto-intermediario-experiencia-liquidez",
+          "sourceKind": "lab",
+          "skillKeys": ["Uma taxa maior não resolve uma data de acesso incompatível."],
+          "prerequisiteKeys": ["olitef-arquiteto-fundamentos-a08-p02"],
+          "trackKeys": ["educacao-financeira-arquiteto"],
+          "stage": "practice"
+        },
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Praticar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 5,
+            "prerequisites": [
+              "Assista à parte de vídeo “Risco, retorno, prazo e liquidez” do curso de educação financeira."
+            ],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O recurso fica disponível no fim da carência indicada. Ele atende à data da necessidade? Esta comparação de datas não elimina o risco de perda.",
+                    "hints": [],
+                    "kind": "lab",
+                    "config": {
+                      "launch": {
+                        "family": "L17",
+                        "mode": "risco-liquidez-prazo",
+                        "grade": 8,
+                        "variant": 0
+                      },
+                      "activity": {
+                        "title": "O dinheiro estará disponível a tempo?",
+                        "prompt": "O recurso fica disponível no fim da carência indicada. Ele atende à data da necessidade? Esta comparação de datas não elimina o risco de perda.",
+                        "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
+                        "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
+                        "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
+                        "answerLabel": "O prazo atende à necessidade?",
+                        "answerHint": "Projeção didática com períodos mensais. Não arredonde os cálculos intermediários; arredonde o valor final aos centavos.",
+                        "choices": ["Sim", "Não"],
+                        "inputSymbols": []
+                      },
+                      "initialState": {
+                        "principalCents": 100000,
+                        "rateBps": 100,
+                        "periods": 6,
+                        "contributionCents": 10000,
+                        "timing": "end",
+                        "inflationBps": 50,
+                        "feeCents": 500,
+                        "taxBps": 1500,
+                        "downCents": 20000,
+                        "installmentCents": 15000,
+                        "portfolioA": 60,
+                        "returnABps": 1000,
+                        "returnBBps": -500,
+                        "priceCents": 2500,
+                        "variableCostCents": 1500,
+                        "fixedCostCents": 50000,
+                        "liquidityMonths": 6,
+                        "deadlineMonths": 4,
+                        "flows": [
+                          {
+                            "id": 1,
+                            "month": 0,
+                            "cents": -100000
+                          },
+                          {
+                            "id": 2,
+                            "month": 1,
+                            "cents": 40000
+                          },
+                          {
+                            "id": 3,
+                            "month": 2,
+                            "cents": 40000
+                          },
+                          {
+                            "id": 4,
+                            "month": 3,
+                            "cents": 40000
+                          }
+                        ],
+                        "assumptions": []
+                      },
+                      "transfer": {
+                        "launch": {
+                          "family": "L17",
+                          "mode": "risco-liquidez-prazo",
+                          "grade": 8,
+                          "variant": 1
+                        },
+                        "activity": {
+                          "title": "O dinheiro estará disponível a tempo?",
+                          "prompt": "O recurso fica disponível no fim da carência indicada. Ele atende à data da necessidade? Esta comparação de datas não elimina o risco de perda.",
+                          "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
+                          "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
+                          "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
+                          "answerLabel": "O prazo atende à necessidade?",
+                          "answerHint": "Projeção didática com períodos mensais. Não arredonde os cálculos intermediários; arredonde o valor final aos centavos.",
+                          "choices": ["Sim", "Não"],
+                          "inputSymbols": []
+                        },
+                        "initialState": {
+                          "principalCents": 150000,
+                          "rateBps": 150,
+                          "periods": 9,
+                          "contributionCents": 10000,
+                          "timing": "end",
+                          "inflationBps": 75,
+                          "feeCents": 500,
+                          "taxBps": 1500,
+                          "downCents": 20000,
+                          "installmentCents": 17000,
+                          "portfolioA": 40,
+                          "returnABps": 1500,
+                          "returnBBps": -1000,
+                          "priceCents": 3000,
+                          "variableCostCents": 1500,
+                          "fixedCostCents": 60000,
+                          "liquidityMonths": 8,
+                          "deadlineMonths": 9,
+                          "flows": [
+                            {
+                              "id": 1,
+                              "month": 0,
+                              "cents": -150000
+                            },
+                            {
+                              "id": 2,
+                              "month": 1,
+                              "cents": 60000
+                            },
+                            {
+                              "id": 3,
+                              "month": 2,
+                              "cents": 60000
+                            },
+                            {
+                              "id": 4,
+                              "month": 3,
+                              "cents": 60000
+                            }
+                          ],
+                          "assumptions": []
+                        }
+                      }
+                    },
+                    "solution": {
+                      "engineVersion": "missao-saber-labs-e26917c-v1",
+                      "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
+                      "rubric": [
+                        "Vincular cada taxa ao seu período",
+                        "Declarar datas, custos e hipóteses",
+                        "Separar projeção de garantia"
+                      ],
+                      "transferRubric": [
+                        "Vincular cada taxa ao seu período",
+                        "Declarar datas, custos e hipóteses",
+                        "Separar projeção de garantia"
+                      ]
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/labs/runtime",
+                      "sourceActivityId": "L17.risco-liquidez-prazo",
+                      "sourceVersion": 1,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-1"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Uma taxa maior não resolve uma data de acesso incompatível.",
+                  "problemFamilyKey": "olitef-arquiteto-intermediario-experiencia-liquidez",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-intermediario-experiencia-liquidez"
+                }
+              }
+            ]
+          },
+          {
+            "key": "educador",
+            "title": "Praticar com mediação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "professional",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 5,
+            "prerequisites": [
+              "Assista à parte de vídeo “Risco, retorno, prazo e liquidez” do curso de educação financeira."
+            ],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O recurso fica disponível no fim da carência indicada. Ele atende à data da necessidade? Esta comparação de datas não elimina o risco de perda.",
+                    "hints": [],
+                    "kind": "lab",
+                    "config": {
+                      "launch": {
+                        "family": "L17",
+                        "mode": "risco-liquidez-prazo",
+                        "grade": 8,
+                        "variant": 0
+                      },
+                      "activity": {
+                        "title": "O dinheiro estará disponível a tempo?",
+                        "prompt": "O recurso fica disponível no fim da carência indicada. Ele atende à data da necessidade? Esta comparação de datas não elimina o risco de perda.",
+                        "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
+                        "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
+                        "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
+                        "answerLabel": "O prazo atende à necessidade?",
+                        "answerHint": "Projeção didática com períodos mensais. Não arredonde os cálculos intermediários; arredonde o valor final aos centavos.",
+                        "choices": ["Sim", "Não"],
+                        "inputSymbols": []
+                      },
+                      "initialState": {
+                        "principalCents": 100000,
+                        "rateBps": 100,
+                        "periods": 6,
+                        "contributionCents": 10000,
+                        "timing": "end",
+                        "inflationBps": 50,
+                        "feeCents": 500,
+                        "taxBps": 1500,
+                        "downCents": 20000,
+                        "installmentCents": 15000,
+                        "portfolioA": 60,
+                        "returnABps": 1000,
+                        "returnBBps": -500,
+                        "priceCents": 2500,
+                        "variableCostCents": 1500,
+                        "fixedCostCents": 50000,
+                        "liquidityMonths": 6,
+                        "deadlineMonths": 4,
+                        "flows": [
+                          {
+                            "id": 1,
+                            "month": 0,
+                            "cents": -100000
+                          },
+                          {
+                            "id": 2,
+                            "month": 1,
+                            "cents": 40000
+                          },
+                          {
+                            "id": 3,
+                            "month": 2,
+                            "cents": 40000
+                          },
+                          {
+                            "id": 4,
+                            "month": 3,
+                            "cents": 40000
+                          }
+                        ],
+                        "assumptions": []
+                      },
+                      "transfer": {
+                        "launch": {
+                          "family": "L17",
+                          "mode": "risco-liquidez-prazo",
+                          "grade": 8,
+                          "variant": 1
+                        },
+                        "activity": {
+                          "title": "O dinheiro estará disponível a tempo?",
+                          "prompt": "O recurso fica disponível no fim da carência indicada. Ele atende à data da necessidade? Esta comparação de datas não elimina o risco de perda.",
+                          "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
+                          "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
+                          "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
+                          "answerLabel": "O prazo atende à necessidade?",
+                          "answerHint": "Projeção didática com períodos mensais. Não arredonde os cálculos intermediários; arredonde o valor final aos centavos.",
+                          "choices": ["Sim", "Não"],
+                          "inputSymbols": []
+                        },
+                        "initialState": {
+                          "principalCents": 150000,
+                          "rateBps": 150,
+                          "periods": 9,
+                          "contributionCents": 10000,
+                          "timing": "end",
+                          "inflationBps": 75,
+                          "feeCents": 500,
+                          "taxBps": 1500,
+                          "downCents": 20000,
+                          "installmentCents": 17000,
+                          "portfolioA": 40,
+                          "returnABps": 1500,
+                          "returnBBps": -1000,
+                          "priceCents": 3000,
+                          "variableCostCents": 1500,
+                          "fixedCostCents": 60000,
+                          "liquidityMonths": 8,
+                          "deadlineMonths": 9,
+                          "flows": [
+                            {
+                              "id": 1,
+                              "month": 0,
+                              "cents": -150000
+                            },
+                            {
+                              "id": 2,
+                              "month": 1,
+                              "cents": 60000
+                            },
+                            {
+                              "id": 3,
+                              "month": 2,
+                              "cents": 60000
+                            },
+                            {
+                              "id": 4,
+                              "month": 3,
+                              "cents": 60000
+                            }
+                          ],
+                          "assumptions": []
+                        }
+                      }
+                    },
+                    "solution": {
+                      "engineVersion": "missao-saber-labs-e26917c-v1",
+                      "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
+                      "rubric": [
+                        "Vincular cada taxa ao seu período",
+                        "Declarar datas, custos e hipóteses",
+                        "Separar projeção de garantia"
+                      ],
+                      "transferRubric": [
+                        "Vincular cada taxa ao seu período",
+                        "Declarar datas, custos e hipóteses",
+                        "Separar projeção de garantia"
+                      ]
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/labs/runtime",
+                      "sourceActivityId": "L17.risco-liquidez-prazo",
+                      "sourceVersion": 1,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-1"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Uma taxa maior não resolve uma data de acesso incompatível.",
+                  "problemFamilyKey": "olitef-arquiteto-intermediario-experiencia-liquidez",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-intermediario-experiencia-liquidez"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "olitef-arquiteto-intermediario-experiencia-ofertas",
+      "contentVersion": 2,
+      "content": {
+        "title": "O preço que aparece e o total",
+        "description": "Preço de etiqueta, preço unitário e gasto para a necessidade podem divergir.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Preço de etiqueta, preço unitário e gasto para a necessidade podem divergir.",
+            "criterionKeys": ["criterio-1"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "criterio-1",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+        ],
+        "professionalGuidance": [
+          "Observe a relação que foi compreendida e os apoios utilizados. Uma explicação aberta requer revisão; não recebe nota automática.",
+          "BNCC não foi atribuída por analogia de tema. A classificação é editorial e não valida aprendizagem com estudantes."
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "ageBand": "arquiteto",
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Educação financeira",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Revisão editorial por faixa: Preço de etiqueta, preço unitário e gasto para a necessidade podem divergir.",
+              "objective": "Preço de etiqueta, preço unitário e gasto para a necessidade podem divergir.",
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
+              "supports": [
+                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "olitef-arquiteto-intermediario-experiencia-ofertas",
+          "sourceKind": "lab",
+          "skillKeys": [
+            "Preço de etiqueta, preço unitário e gasto para a necessidade podem divergir."
+          ],
+          "prerequisiteKeys": ["olitef-arquiteto-fundamentos-a03-p01"],
+          "trackKeys": ["educacao-financeira-arquiteto"],
+          "stage": "practice"
+        },
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Praticar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 5,
+            "prerequisites": [
+              "Assista à parte de vídeo “Comparar o que realmente se compra” do curso de educação financeira."
+            ],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Ajuste a quantidade de pacotes A para atender à necessidade com o menor número de pacotes. Qual é o custo total dessa compra, incluindo o frete uma única vez?",
+                    "hints": [],
+                    "kind": "lab",
+                    "config": {
+                      "launch": {
+                        "family": "L16",
+                        "mode": "pacotes-sobras-e-total",
+                        "grade": 8,
+                        "variant": 0
+                      },
+                      "activity": {
+                        "title": "Só vendem pacotes inteiros",
+                        "prompt": "Ajuste a quantidade de pacotes A para atender à necessidade com o menor número de pacotes. Qual é o custo total dessa compra, incluindo o frete uma única vez?",
+                        "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
+                        "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
+                        "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
+                        "answerLabel": "Seu valor em R$",
+                        "answerHint": "Use reais, como 12,50. Não é preciso escrever R$. Nos preços por kg, arredonde só a resposta final aos centavos.",
+                        "inputSymbols": ["decimal", "fraction"]
+                      },
+                      "initialState": {
+                        "kind": "shop",
+                        "offerA": {
+                          "priceCents": 1200,
+                          "amount": 750,
+                          "freightCents": 400,
+                          "lossPercent": 10
+                        },
+                        "offerB": {
+                          "priceCents": 1500,
+                          "amount": 1000,
+                          "freightCents": 800,
+                          "lossPercent": 20
+                        },
+                        "needed": 1600,
+                        "packsA": 1,
+                        "packsB": 1,
+                        "purchases": 3
+                      },
+                      "transfer": {
+                        "launch": {
+                          "family": "L16",
+                          "mode": "pacotes-sobras-e-total",
+                          "grade": 8,
+                          "variant": 1
+                        },
+                        "activity": {
+                          "title": "Só vendem pacotes inteiros",
+                          "prompt": "Ajuste a quantidade de pacotes A para atender à necessidade com o menor número de pacotes. Qual é o custo total dessa compra, incluindo o frete uma única vez?",
+                          "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
+                          "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
+                          "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
+                          "answerLabel": "Seu valor em R$",
+                          "answerHint": "Use reais, como 12,50. Não é preciso escrever R$. Nos preços por kg, arredonde só a resposta final aos centavos.",
+                          "inputSymbols": ["decimal", "fraction"]
+                        },
+                        "initialState": {
+                          "kind": "shop",
+                          "offerA": {
+                            "priceCents": 1500,
+                            "amount": 750,
+                            "freightCents": 400,
+                            "lossPercent": 10
+                          },
+                          "offerB": {
+                            "priceCents": 1600,
+                            "amount": 1000,
+                            "freightCents": 800,
+                            "lossPercent": 20
+                          },
+                          "needed": 2200,
+                          "packsA": 1,
+                          "packsB": 1,
+                          "purchases": 4
+                        }
+                      }
+                    },
+                    "solution": {
+                      "engineVersion": "missao-saber-labs-e26917c-v1",
+                      "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
+                      "rubric": [
+                        "Comparar períodos e unidades iguais",
+                        "Contar cada custo uma única vez",
+                        "Explicar sobras, prazo e escolhas"
+                      ],
+                      "transferRubric": [
+                        "Comparar períodos e unidades iguais",
+                        "Contar cada custo uma única vez",
+                        "Explicar sobras, prazo e escolhas"
+                      ]
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/labs/runtime",
+                      "sourceActivityId": "L16.pacotes-sobras-e-total",
+                      "sourceVersion": 1,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-1"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Preço de etiqueta, preço unitário e gasto para a necessidade podem divergir.",
+                  "problemFamilyKey": "olitef-arquiteto-intermediario-experiencia-ofertas",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-intermediario-experiencia-ofertas"
+                }
+              }
+            ]
+          },
+          {
+            "key": "educador",
+            "title": "Praticar com mediação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "professional",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 5,
+            "prerequisites": [
+              "Assista à parte de vídeo “Comparar o que realmente se compra” do curso de educação financeira."
+            ],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Ajuste a quantidade de pacotes A para atender à necessidade com o menor número de pacotes. Qual é o custo total dessa compra, incluindo o frete uma única vez?",
+                    "hints": [],
+                    "kind": "lab",
+                    "config": {
+                      "launch": {
+                        "family": "L16",
+                        "mode": "pacotes-sobras-e-total",
+                        "grade": 8,
+                        "variant": 0
+                      },
+                      "activity": {
+                        "title": "Só vendem pacotes inteiros",
+                        "prompt": "Ajuste a quantidade de pacotes A para atender à necessidade com o menor número de pacotes. Qual é o custo total dessa compra, incluindo o frete uma única vez?",
+                        "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
+                        "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
+                        "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
+                        "answerLabel": "Seu valor em R$",
+                        "answerHint": "Use reais, como 12,50. Não é preciso escrever R$. Nos preços por kg, arredonde só a resposta final aos centavos.",
+                        "inputSymbols": ["decimal", "fraction"]
+                      },
+                      "initialState": {
+                        "kind": "shop",
+                        "offerA": {
+                          "priceCents": 1200,
+                          "amount": 750,
+                          "freightCents": 400,
+                          "lossPercent": 10
+                        },
+                        "offerB": {
+                          "priceCents": 1500,
+                          "amount": 1000,
+                          "freightCents": 800,
+                          "lossPercent": 20
+                        },
+                        "needed": 1600,
+                        "packsA": 1,
+                        "packsB": 1,
+                        "purchases": 3
+                      },
+                      "transfer": {
+                        "launch": {
+                          "family": "L16",
+                          "mode": "pacotes-sobras-e-total",
+                          "grade": 8,
+                          "variant": 1
+                        },
+                        "activity": {
+                          "title": "Só vendem pacotes inteiros",
+                          "prompt": "Ajuste a quantidade de pacotes A para atender à necessidade com o menor número de pacotes. Qual é o custo total dessa compra, incluindo o frete uma única vez?",
+                          "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
+                          "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
+                          "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
+                          "answerLabel": "Seu valor em R$",
+                          "answerHint": "Use reais, como 12,50. Não é preciso escrever R$. Nos preços por kg, arredonde só a resposta final aos centavos.",
+                          "inputSymbols": ["decimal", "fraction"]
+                        },
+                        "initialState": {
+                          "kind": "shop",
+                          "offerA": {
+                            "priceCents": 1500,
+                            "amount": 750,
+                            "freightCents": 400,
+                            "lossPercent": 10
+                          },
+                          "offerB": {
+                            "priceCents": 1600,
+                            "amount": 1000,
+                            "freightCents": 800,
+                            "lossPercent": 20
+                          },
+                          "needed": 2200,
+                          "packsA": 1,
+                          "packsB": 1,
+                          "purchases": 4
+                        }
+                      }
+                    },
+                    "solution": {
+                      "engineVersion": "missao-saber-labs-e26917c-v1",
+                      "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
+                      "rubric": [
+                        "Comparar períodos e unidades iguais",
+                        "Contar cada custo uma única vez",
+                        "Explicar sobras, prazo e escolhas"
+                      ],
+                      "transferRubric": [
+                        "Comparar períodos e unidades iguais",
+                        "Contar cada custo uma única vez",
+                        "Explicar sobras, prazo e escolhas"
+                      ]
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/labs/runtime",
+                      "sourceActivityId": "L16.pacotes-sobras-e-total",
+                      "sourceVersion": 1,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-1"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Preço de etiqueta, preço unitário e gasto para a necessidade podem divergir.",
+                  "problemFamilyKey": "olitef-arquiteto-intermediario-experiencia-ofertas",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-intermediario-experiencia-ofertas"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "olitef-arquiteto-intermediario-experiencia-contratos",
+      "contentVersion": 2,
+      "content": {
+        "title": "Emprestar ou participar?",
+        "description": "Uma dívida e uma participação criam relações diferentes; resultado não é promessa.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Uma dívida e uma participação criam relações diferentes; resultado não é promessa.",
+            "criterionKeys": ["criterio-1"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "criterio-1",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+        ],
+        "professionalGuidance": [
+          "Observe a relação que foi compreendida e os apoios utilizados. Uma explicação aberta requer revisão; não recebe nota automática.",
+          "BNCC não foi atribuída por analogia de tema. A classificação é editorial e não valida aprendizagem com estudantes."
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "ageBand": "arquiteto",
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Educação financeira",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Revisão editorial por faixa: Uma dívida e uma participação criam relações diferentes; resultado não é promessa.",
+              "objective": "Uma dívida e uma participação criam relações diferentes; resultado não é promessa.",
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
+              "supports": [
+                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "olitef-arquiteto-intermediario-experiencia-contratos",
+          "sourceKind": "lab",
+          "skillKeys": [
+            "Uma dívida e uma participação criam relações diferentes; resultado não é promessa."
+          ],
+          "prerequisiteKeys": ["olitef-arquiteto-fundamentos-a12-p01"],
+          "trackKeys": ["educacao-financeira-arquiteto"],
+          "stage": "practice"
+        },
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Praticar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 5,
+            "prerequisites": [
+              "Assista à parte de vídeo “Emprestar e ser sócio são papéis diferentes” do curso de educação financeira."
+            ],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual é o retorno percentual entre o preço inicial e o preço final? Não há dividendos, impostos nem tarifas neste modo. Relacione o valor ganho ou perdido com o preço inicial.",
+                    "hints": [],
+                    "kind": "lab",
+                    "config": {
+                      "launch": {
+                        "family": "L17",
+                        "mode": "preco-retorno",
+                        "grade": 8,
+                        "variant": 0
+                      },
+                      "activity": {
+                        "title": "Variação do preço e retorno",
+                        "prompt": "Qual é o retorno percentual entre o preço inicial e o preço final? Não há dividendos, impostos nem tarifas neste modo. Relacione o valor ganho ou perdido com o preço inicial.",
+                        "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
+                        "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
+                        "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
+                        "answerLabel": "Resultado percentual (de 0 a 100 corresponde a 0% a 100%)",
+                        "answerHint": "Use o percentual, como 12,5 para 12,5%. Valores negativos são aceitos. Arredonde a resposta final a duas casas decimais.",
+                        "inputSymbols": ["decimal", "fraction", "negative"]
+                      },
+                      "initialState": {
+                        "principalCents": 100000,
+                        "rateBps": 100,
+                        "periods": 6,
+                        "contributionCents": 10000,
+                        "timing": "end",
+                        "inflationBps": 50,
+                        "feeCents": 500,
+                        "taxBps": 1500,
+                        "downCents": 20000,
+                        "installmentCents": 15000,
+                        "portfolioA": 60,
+                        "returnABps": 1000,
+                        "returnBBps": -500,
+                        "priceCents": 110000,
+                        "variableCostCents": 1500,
+                        "fixedCostCents": 50000,
+                        "liquidityMonths": 6,
+                        "deadlineMonths": 4,
+                        "flows": [
+                          {
+                            "id": 1,
+                            "month": 0,
+                            "cents": -100000
+                          },
+                          {
+                            "id": 2,
+                            "month": 1,
+                            "cents": 40000
+                          },
+                          {
+                            "id": 3,
+                            "month": 2,
+                            "cents": 40000
+                          },
+                          {
+                            "id": 4,
+                            "month": 3,
+                            "cents": 40000
+                          }
+                        ],
+                        "assumptions": []
+                      },
+                      "transfer": {
+                        "launch": {
+                          "family": "L17",
+                          "mode": "preco-retorno",
+                          "grade": 8,
+                          "variant": 1
+                        },
+                        "activity": {
+                          "title": "Variação do preço e retorno",
+                          "prompt": "Qual é o retorno percentual entre o preço inicial e o preço final? Não há dividendos, impostos nem tarifas neste modo. Relacione o valor ganho ou perdido com o preço inicial.",
+                          "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
+                          "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
+                          "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
+                          "answerLabel": "Resultado percentual (de 0 a 100 corresponde a 0% a 100%)",
+                          "answerHint": "Use o percentual, como 12,5 para 12,5%. Valores negativos são aceitos. Arredonde a resposta final a duas casas decimais.",
+                          "inputSymbols": ["decimal", "fraction", "negative"]
+                        },
+                        "initialState": {
+                          "principalCents": 150000,
+                          "rateBps": 150,
+                          "periods": 9,
+                          "contributionCents": 10000,
+                          "timing": "end",
+                          "inflationBps": 75,
+                          "feeCents": 500,
+                          "taxBps": 1500,
+                          "downCents": 20000,
+                          "installmentCents": 17000,
+                          "portfolioA": 40,
+                          "returnABps": 1500,
+                          "returnBBps": -1000,
+                          "priceCents": 180000,
+                          "variableCostCents": 1500,
+                          "fixedCostCents": 60000,
+                          "liquidityMonths": 8,
+                          "deadlineMonths": 9,
+                          "flows": [
+                            {
+                              "id": 1,
+                              "month": 0,
+                              "cents": -150000
+                            },
+                            {
+                              "id": 2,
+                              "month": 1,
+                              "cents": 60000
+                            },
+                            {
+                              "id": 3,
+                              "month": 2,
+                              "cents": 60000
+                            },
+                            {
+                              "id": 4,
+                              "month": 3,
+                              "cents": 60000
+                            }
+                          ],
+                          "assumptions": []
+                        }
+                      }
+                    },
+                    "solution": {
+                      "engineVersion": "missao-saber-labs-e26917c-v1",
+                      "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
+                      "rubric": [
+                        "Vincular cada taxa ao seu período",
+                        "Declarar datas, custos e hipóteses",
+                        "Separar projeção de garantia"
+                      ],
+                      "transferRubric": [
+                        "Vincular cada taxa ao seu período",
+                        "Declarar datas, custos e hipóteses",
+                        "Separar projeção de garantia"
+                      ]
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/labs/runtime",
+                      "sourceActivityId": "L17.preco-retorno",
+                      "sourceVersion": 1,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-1"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Uma dívida e uma participação criam relações diferentes; resultado não é promessa.",
+                  "problemFamilyKey": "olitef-arquiteto-intermediario-experiencia-contratos",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-intermediario-experiencia-contratos"
+                }
+              }
+            ]
+          },
+          {
+            "key": "educador",
+            "title": "Praticar com mediação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "professional",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 5,
+            "prerequisites": [
+              "Assista à parte de vídeo “Emprestar e ser sócio são papéis diferentes” do curso de educação financeira."
+            ],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual é o retorno percentual entre o preço inicial e o preço final? Não há dividendos, impostos nem tarifas neste modo. Relacione o valor ganho ou perdido com o preço inicial.",
+                    "hints": [],
+                    "kind": "lab",
+                    "config": {
+                      "launch": {
+                        "family": "L17",
+                        "mode": "preco-retorno",
+                        "grade": 8,
+                        "variant": 0
+                      },
+                      "activity": {
+                        "title": "Variação do preço e retorno",
+                        "prompt": "Qual é o retorno percentual entre o preço inicial e o preço final? Não há dividendos, impostos nem tarifas neste modo. Relacione o valor ganho ou perdido com o preço inicial.",
+                        "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
+                        "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
+                        "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
+                        "answerLabel": "Resultado percentual (de 0 a 100 corresponde a 0% a 100%)",
+                        "answerHint": "Use o percentual, como 12,5 para 12,5%. Valores negativos são aceitos. Arredonde a resposta final a duas casas decimais.",
+                        "inputSymbols": ["decimal", "fraction", "negative"]
+                      },
+                      "initialState": {
+                        "principalCents": 100000,
+                        "rateBps": 100,
+                        "periods": 6,
+                        "contributionCents": 10000,
+                        "timing": "end",
+                        "inflationBps": 50,
+                        "feeCents": 500,
+                        "taxBps": 1500,
+                        "downCents": 20000,
+                        "installmentCents": 15000,
+                        "portfolioA": 60,
+                        "returnABps": 1000,
+                        "returnBBps": -500,
+                        "priceCents": 110000,
+                        "variableCostCents": 1500,
+                        "fixedCostCents": 50000,
+                        "liquidityMonths": 6,
+                        "deadlineMonths": 4,
+                        "flows": [
+                          {
+                            "id": 1,
+                            "month": 0,
+                            "cents": -100000
+                          },
+                          {
+                            "id": 2,
+                            "month": 1,
+                            "cents": 40000
+                          },
+                          {
+                            "id": 3,
+                            "month": 2,
+                            "cents": 40000
+                          },
+                          {
+                            "id": 4,
+                            "month": 3,
+                            "cents": 40000
+                          }
+                        ],
+                        "assumptions": []
+                      },
+                      "transfer": {
+                        "launch": {
+                          "family": "L17",
+                          "mode": "preco-retorno",
+                          "grade": 8,
+                          "variant": 1
+                        },
+                        "activity": {
+                          "title": "Variação do preço e retorno",
+                          "prompt": "Qual é o retorno percentual entre o preço inicial e o preço final? Não há dividendos, impostos nem tarifas neste modo. Relacione o valor ganho ou perdido com o preço inicial.",
+                          "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
+                          "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
+                          "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
+                          "answerLabel": "Resultado percentual (de 0 a 100 corresponde a 0% a 100%)",
+                          "answerHint": "Use o percentual, como 12,5 para 12,5%. Valores negativos são aceitos. Arredonde a resposta final a duas casas decimais.",
+                          "inputSymbols": ["decimal", "fraction", "negative"]
+                        },
+                        "initialState": {
+                          "principalCents": 150000,
+                          "rateBps": 150,
+                          "periods": 9,
+                          "contributionCents": 10000,
+                          "timing": "end",
+                          "inflationBps": 75,
+                          "feeCents": 500,
+                          "taxBps": 1500,
+                          "downCents": 20000,
+                          "installmentCents": 17000,
+                          "portfolioA": 40,
+                          "returnABps": 1500,
+                          "returnBBps": -1000,
+                          "priceCents": 180000,
+                          "variableCostCents": 1500,
+                          "fixedCostCents": 60000,
+                          "liquidityMonths": 8,
+                          "deadlineMonths": 9,
+                          "flows": [
+                            {
+                              "id": 1,
+                              "month": 0,
+                              "cents": -150000
+                            },
+                            {
+                              "id": 2,
+                              "month": 1,
+                              "cents": 60000
+                            },
+                            {
+                              "id": 3,
+                              "month": 2,
+                              "cents": 60000
+                            },
+                            {
+                              "id": 4,
+                              "month": 3,
+                              "cents": 60000
+                            }
+                          ],
+                          "assumptions": []
+                        }
+                      }
+                    },
+                    "solution": {
+                      "engineVersion": "missao-saber-labs-e26917c-v1",
+                      "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
+                      "rubric": [
+                        "Vincular cada taxa ao seu período",
+                        "Declarar datas, custos e hipóteses",
+                        "Separar projeção de garantia"
+                      ],
+                      "transferRubric": [
+                        "Vincular cada taxa ao seu período",
+                        "Declarar datas, custos e hipóteses",
+                        "Separar projeção de garantia"
+                      ]
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "e26917c48774e10cd3587b060056de831790f597",
+                      "path": "apps/missao-saber/src/features/labs/runtime",
+                      "sourceActivityId": "L17.preco-retorno",
+                      "sourceVersion": 1,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-1"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Uma dívida e uma participação criam relações diferentes; resultado não é promessa.",
+                  "problemFamilyKey": "olitef-arquiteto-intermediario-experiencia-contratos",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-arquiteto-intermediario-experiencia-contratos"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

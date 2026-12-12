@@ -10,4 +10,5 @@ export const creationToolEnum = members.enum('creation_tool', [
   'lesson-pinta',
   // O rascunho do bloco de Molda (29/11/2026), um item por bloco, como os dois de cima.
   'lesson-molda',
+  'lesson-pensa',
 ])

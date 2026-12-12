@@ -14,10 +14,11 @@ import { withLearningLessonRead } from './learning-lesson-context'
 import { learningAudience } from './learning-subject-coordinates'
 import { activeLessonBlocks as lessonBlocks } from './schema'
 
-const blockKind: Record<LessonDraftTool, SubmissionBlockKind> = {
+const blockKind: Record<LessonDraftTool, SubmissionBlockKind | 'pensa'> = {
   'lesson-studio': 'studio',
   'lesson-pinta': 'pinta',
   'lesson-molda': 'molda',
+  'lesson-pensa': 'pensa',
 }
 
 export class DrizzleLearningLessonDraftReader implements LearningLessonDraftReader {

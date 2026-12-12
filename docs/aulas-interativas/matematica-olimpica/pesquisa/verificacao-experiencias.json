@@ -1,0 +1,10 @@
+{
+  "checks": [
+    "planificação válida, retângulo, faixa e componentes separados",
+    "contagem de seis caminhos em grade 3×3 sem bloqueio",
+    "apresentação adulta por seleção de percurso",
+    "quatro experiências sem rolagem horizontal em 390 px"
+  ],
+  "errors": [],
+  "nota": "Áudio de prévia usa síntese do navegador; voz ElevenLabs ainda não gerada."
+}

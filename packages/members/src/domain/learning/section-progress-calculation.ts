@@ -199,6 +199,7 @@ export function calculateSectionProgress(input: CalculateSectionProgressInput): 
         studioState: { submitted: submissions.has(b.id) },
         pintaState: { submitted: submissions.has(b.id) },
         moldaState: { submitted: submissions.has(b.id) },
+        pensaState: { submitted: submissions.has(b.id) },
         certificateState: { issued: certificateIssued },
       }))
     const missing: SectionPendingItem[] = lessonCompletionRequirements({
@@ -268,7 +269,9 @@ export function calculateSectionProgress(input: CalculateSectionProgressInput): 
           ? 'projeto'
           : workspace.kind === 'molda'
             ? 'modelo 3D'
-            : 'desenho'
+            : workspace.kind === 'pensa'
+              ? 'quadro'
+              : 'desenho'
       if (freshness === 'missing')
         missing.push({
           kind:
@@ -276,7 +279,9 @@ export function calculateSectionProgress(input: CalculateSectionProgressInput): 
               ? 'STUDIO_GATE_NOT_SUBMITTED'
               : workspace.kind === 'molda'
                 ? 'MOLDA_GATE_NOT_SUBMITTED'
-                : 'PINTA_GATE_NOT_SUBMITTED',
+                : workspace.kind === 'pensa'
+                  ? 'PENSA_GATE_NOT_SUBMITTED'
+                  : 'PINTA_GATE_NOT_SUBMITTED',
           text: `Envie seu ${trabalho} para o professor`,
         })
       else if (freshness === 'outdated')

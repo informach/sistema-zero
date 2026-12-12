@@ -15,6 +15,27 @@ const empty = {
   digitalCatalog: false,
 }
 describe('cobertura familiar por licença', () => {
+  test('F49: pacote integral usa catálogo digital sem exigir Jornada; capacidade isolada segue inválida', () => {
+    const current = {
+      ...empty,
+      familyProfileCapacity: 2,
+      digitalCatalog: true,
+      globalCommunity: true,
+      freeTools: true,
+      game: true,
+    }
+    const parsed = FamilyOfferBenefitsSchema.safeParse(current)
+    expect(parsed.success).toBe(true)
+    if (!parsed.success) throw parsed.error
+    expect(parsed.data.journey).toBe(false)
+    expect(
+      FamilyOfferBenefitsSchema.safeParse({ ...empty, familyProfileCapacity: 2 }).success,
+    ).toBe(false)
+    expect(
+      FamilyOfferBenefitsSchema.safeParse({ ...empty, familyProfileCapacity: 2, journey: true })
+        .success,
+    ).toBe(true)
+  })
   test('extra não amplia biblioteca nem vende de novo jogo ou ferramentas', () => {
     const extra = { ...empty, additionalProfileCapacity: 1 }
     expect(FamilyOfferBenefitsSchema.safeParse(extra).success).toBe(true)

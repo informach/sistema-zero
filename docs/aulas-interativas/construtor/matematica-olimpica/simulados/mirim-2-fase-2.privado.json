@@ -1,0 +1,627 @@
+{
+  "id": "mirim-2-fase-2",
+  "titulo": "Mirim 2 · 2ª fase",
+  "band": "construtor",
+  "questoes": 15,
+  "minutos": 90,
+  "discursivo": false,
+  "items": [
+    {
+      "topic": "decimal",
+      "prompt": "Um número tem 3 centenas, 4 dezenas e 2 unidades. Qual é ele?",
+      "answer": "342",
+      "value": 342.0,
+      "kind": "numeric",
+      "solution": "3×100+4×10+2=342.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "343"
+        },
+        {
+          "id": "B",
+          "label": "340"
+        },
+        {
+          "id": "C",
+          "label": "344"
+        },
+        {
+          "id": "D",
+          "label": "341"
+        },
+        {
+          "id": "E",
+          "label": "342"
+        }
+      ],
+      "correctChoice": "E",
+      "id": "exam.mo.mirim-2-fase-2.1",
+      "number": 1,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "igualdade",
+      "prompt": "Três caixas têm juntas 33 peças. A segunda tem o dobro da primeira; a terceira tem 3 a mais que a segunda. Quantas peças há na terceira?",
+      "answer": "15",
+      "value": 15.0,
+      "kind": "numeric",
+      "solution": "Se a primeira tem x, o total é x+2x+(2x+3)=5x+3. Logo x=6; a terceira tem 15.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "13"
+        },
+        {
+          "id": "B",
+          "label": "17"
+        },
+        {
+          "id": "C",
+          "label": "15"
+        },
+        {
+          "id": "D",
+          "label": "16"
+        },
+        {
+          "id": "E",
+          "label": "14"
+        }
+      ],
+      "correctChoice": "C",
+      "id": "exam.mo.mirim-2-fase-2.2",
+      "number": 2,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "ciclo",
+      "prompt": "Um sinal toca agora e depois a cada 9 minutos; outro toca agora e depois a cada 27 minutos. Quantas vezes tocarão juntos nos próximos 81 minutos, sem contar agora e incluindo o último instante?",
+      "answer": "3",
+      "value": 3.0,
+      "kind": "numeric",
+      "solution": "Coincidem a cada 27 minutos. Os instantes são 27, 54, 81. São 3 coincidências.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "3"
+        },
+        {
+          "id": "B",
+          "label": "4"
+        },
+        {
+          "id": "C",
+          "label": "5"
+        },
+        {
+          "id": "D",
+          "label": "1"
+        },
+        {
+          "id": "E",
+          "label": "2"
+        }
+      ],
+      "correctChoice": "A",
+      "id": "exam.mo.mirim-2-fase-2.3",
+      "number": 3,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "fila",
+      "prompt": "Três caixas têm juntas 38 peças. A segunda tem o dobro da primeira; a terceira tem 3 a mais que a segunda. Quantas peças há na terceira?",
+      "answer": "17",
+      "value": 17.0,
+      "kind": "numeric",
+      "solution": "Se a primeira tem x, o total é x+2x+(2x+3)=5x+3. Logo x=7; a terceira tem 17.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "18"
+        },
+        {
+          "id": "B",
+          "label": "19"
+        },
+        {
+          "id": "C",
+          "label": "15"
+        },
+        {
+          "id": "D",
+          "label": "16"
+        },
+        {
+          "id": "E",
+          "label": "17"
+        }
+      ],
+      "correctChoice": "E",
+      "id": "exam.mo.mirim-2-fase-2.4",
+      "number": 4,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "relogio",
+      "prompt": "Um sinal toca agora e depois a cada 10 minutos; outro toca agora e depois a cada 30 minutos. Quantas vezes tocarão juntos nos próximos 90 minutos, sem contar agora e incluindo o último instante?",
+      "answer": "3",
+      "value": 3.0,
+      "kind": "numeric",
+      "solution": "Coincidem a cada 30 minutos. Os instantes são 30, 60, 90. São 3 coincidências.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "2"
+        },
+        {
+          "id": "B",
+          "label": "3"
+        },
+        {
+          "id": "C",
+          "label": "5"
+        },
+        {
+          "id": "D",
+          "label": "4"
+        },
+        {
+          "id": "E",
+          "label": "1"
+        }
+      ],
+      "correctChoice": "B",
+      "id": "exam.mo.mirim-2-fase-2.5",
+      "number": 5,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "regua",
+      "prompt": "Um sinal toca agora e depois a cada 2 minutos; outro toca agora e depois a cada 8 minutos. Quantas vezes tocarão juntos nos próximos 32 minutos, sem contar agora e incluindo o último instante?",
+      "answer": "4",
+      "value": 4.0,
+      "kind": "numeric",
+      "solution": "Coincidem a cada 8 minutos. Os instantes são 8, 16, 24, 32. São 4 coincidências.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "6"
+        },
+        {
+          "id": "B",
+          "label": "3"
+        },
+        {
+          "id": "C",
+          "label": "2"
+        },
+        {
+          "id": "D",
+          "label": "4"
+        },
+        {
+          "id": "E",
+          "label": "5"
+        }
+      ],
+      "correctChoice": "D",
+      "id": "exam.mo.mirim-2-fase-2.6",
+      "number": 6,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "fracoes",
+      "prompt": "Uma coleção perde metade das peças. Depois recebe 2 peças e fica com 16. Quantas peças tinha antes da retirada?",
+      "answer": "28",
+      "value": 28.0,
+      "kind": "numeric",
+      "solution": "Antes de receber as 2, havia 14. Essa era a metade: o total inicial era 28.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "28"
+        },
+        {
+          "id": "B",
+          "label": "27"
+        },
+        {
+          "id": "C",
+          "label": "30"
+        },
+        {
+          "id": "D",
+          "label": "29"
+        },
+        {
+          "id": "E",
+          "label": "26"
+        }
+      ],
+      "correctChoice": "A",
+      "id": "exam.mo.mirim-2-fase-2.7",
+      "number": 7,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "perimetro",
+      "prompt": "Uma montagem retangular tem 7 linhas com 2 quadradinhos em cada. Retiram-se dois quadradinhos de um canto. Quantos ficam?",
+      "answer": "12",
+      "value": 12.0,
+      "kind": "numeric",
+      "solution": "Antes havia 7×2=14 quadradinhos. Depois da retirada, restam 12.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "14"
+        },
+        {
+          "id": "B",
+          "label": "13"
+        },
+        {
+          "id": "C",
+          "label": "11"
+        },
+        {
+          "id": "D",
+          "label": "10"
+        },
+        {
+          "id": "E",
+          "label": "12"
+        }
+      ],
+      "correctChoice": "E",
+      "id": "exam.mo.mirim-2-fase-2.8",
+      "number": 8,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "area",
+      "prompt": "Uma montagem retangular tem 8 linhas com 2 quadradinhos em cada. Retiram-se dois quadradinhos de um canto. Quantos ficam?",
+      "answer": "14",
+      "value": 14.0,
+      "kind": "numeric",
+      "solution": "Antes havia 8×2=16 quadradinhos. Depois da retirada, restam 14.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "16"
+        },
+        {
+          "id": "B",
+          "label": "15"
+        },
+        {
+          "id": "C",
+          "label": "12"
+        },
+        {
+          "id": "D",
+          "label": "14"
+        },
+        {
+          "id": "E",
+          "label": "13"
+        }
+      ],
+      "correctChoice": "D",
+      "id": "exam.mo.mirim-2-fase-2.9",
+      "number": 9,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "cubos",
+      "prompt": "Uma construção tem duas camadas completas. Em cada camada há 7 fileiras de 2 cubinhos. Retiram-se dois cubinhos da camada de cima. Quantos ficam?",
+      "answer": "26",
+      "value": 26.0,
+      "kind": "numeric",
+      "solution": "Cada camada contém 14 cubinhos. As duas têm 28; retirando dois, ficam 26.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "28"
+        },
+        {
+          "id": "B",
+          "label": "24"
+        },
+        {
+          "id": "C",
+          "label": "26"
+        },
+        {
+          "id": "D",
+          "label": "27"
+        },
+        {
+          "id": "E",
+          "label": "25"
+        }
+      ],
+      "correctChoice": "C",
+      "id": "exam.mo.mirim-2-fase-2.10",
+      "number": 10,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "contagem",
+      "prompt": "Um tabuleiro tem 5 linhas de 2 casas. Uma linha inteira ficou bloqueada; as outras estão livres. Quantas casas livres há?",
+      "answer": "8",
+      "value": 8.0,
+      "kind": "numeric",
+      "solution": "Restam 4 linhas de 2 casas: 8.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "6"
+        },
+        {
+          "id": "B",
+          "label": "9"
+        },
+        {
+          "id": "C",
+          "label": "7"
+        },
+        {
+          "id": "D",
+          "label": "10"
+        },
+        {
+          "id": "E",
+          "label": "8"
+        }
+      ],
+      "correctChoice": "E",
+      "id": "exam.mo.mirim-2-fase-2.11",
+      "number": 11,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "decimal",
+      "prompt": "Três caixas têm juntas 43 peças. A segunda tem o dobro da primeira; a terceira tem 3 a mais que a segunda. Quantas peças há na terceira?",
+      "answer": "19",
+      "value": 19.0,
+      "kind": "numeric",
+      "solution": "Se a primeira tem x, o total é x+2x+(2x+3)=5x+3. Logo x=8; a terceira tem 19.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "17"
+        },
+        {
+          "id": "B",
+          "label": "21"
+        },
+        {
+          "id": "C",
+          "label": "19"
+        },
+        {
+          "id": "D",
+          "label": "20"
+        },
+        {
+          "id": "E",
+          "label": "18"
+        }
+      ],
+      "correctChoice": "C",
+      "id": "exam.mo.mirim-2-fase-2.12",
+      "number": 12,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "igualdade",
+      "prompt": "Três caixas têm juntas 48 peças. A segunda tem o dobro da primeira; a terceira tem 3 a mais que a segunda. Quantas peças há na terceira?",
+      "answer": "21",
+      "value": 21.0,
+      "kind": "numeric",
+      "solution": "Se a primeira tem x, o total é x+2x+(2x+3)=5x+3. Logo x=9; a terceira tem 21.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "20"
+        },
+        {
+          "id": "B",
+          "label": "21"
+        },
+        {
+          "id": "C",
+          "label": "22"
+        },
+        {
+          "id": "D",
+          "label": "19"
+        },
+        {
+          "id": "E",
+          "label": "23"
+        }
+      ],
+      "correctChoice": "B",
+      "id": "exam.mo.mirim-2-fase-2.13",
+      "number": 13,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "ciclo",
+      "prompt": "Um sinal toca agora e depois a cada 3 minutos; outro toca agora e depois a cada 12 minutos. Quantas vezes tocarão juntos nos próximos 48 minutos, sem contar agora e incluindo o último instante?",
+      "answer": "4",
+      "value": 4.0,
+      "kind": "numeric",
+      "solution": "Coincidem a cada 12 minutos. Os instantes são 12, 24, 36, 48. São 4 coincidências.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "4"
+        },
+        {
+          "id": "B",
+          "label": "6"
+        },
+        {
+          "id": "C",
+          "label": "3"
+        },
+        {
+          "id": "D",
+          "label": "2"
+        },
+        {
+          "id": "E",
+          "label": "5"
+        }
+      ],
+      "correctChoice": "A",
+      "id": "exam.mo.mirim-2-fase-2.14",
+      "number": 14,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "fila",
+      "prompt": "Três caixas têm juntas 53 peças. A segunda tem o dobro da primeira; a terceira tem 3 a mais que a segunda. Quantas peças há na terceira?",
+      "answer": "23",
+      "value": 23.0,
+      "kind": "numeric",
+      "solution": "Se a primeira tem x, o total é x+2x+(2x+3)=5x+3. Logo x=10; a terceira tem 23.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "25"
+        },
+        {
+          "id": "B",
+          "label": "22"
+        },
+        {
+          "id": "C",
+          "label": "23"
+        },
+        {
+          "id": "D",
+          "label": "21"
+        },
+        {
+          "id": "E",
+          "label": "24"
+        }
+      ],
+      "correctChoice": "C",
+      "id": "exam.mo.mirim-2-fase-2.15",
+      "number": 15,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 1
+    }
+  ],
+  "nota": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+  "regra": "Cada questão objetiva vale um ponto."
+}

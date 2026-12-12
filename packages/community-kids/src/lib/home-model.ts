@@ -27,6 +27,8 @@ export interface HomeCreation extends HomeAction {
   tool?: CreativeToolId
   /** O id da criação na conta (Estúdio, Pinta, Molda): a chave dos selos do Meu acervo. */
   itemId?: string
+  /** O tamanho guardado na conta, em bytes (Estúdio, Pinta, Molda; o Pensa não tem). */
+  bytes?: number
 }
 export interface HomeCreationRead {
   items: readonly HomeCreation[]
@@ -127,7 +129,8 @@ export function homeModel(
   const nextAction: HomeAction | null =
     next && nextHref
       ? {
-          kind: next.kind,
+          // A etapa biblioteca inteira (Marco B) entra no Início como atividade.
+          kind: next.kind === 'library' ? 'activity' : next.kind,
           title: next.title,
           href: nextHref,
           description: next.subtitle,

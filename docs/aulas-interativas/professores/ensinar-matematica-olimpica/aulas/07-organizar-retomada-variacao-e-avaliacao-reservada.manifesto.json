@@ -1,0 +1,64 @@
+{
+  "version": 5,
+  "courseSlug": "ensinar-matematica-olimpica",
+  "lessonSlug": "ensinar-matematica-olimpica-07-organizar-retomada-variacao-e-avaliacao-reservada",
+  "title": "Organizar retomada, variação e avaliação reservada",
+  "blocks": [
+    {
+      "key": "video-7-ideia",
+      "plannedVideo": "Título: Organizar retomada, variação e avaliação reservada\n\nFala integral e direção visual no roteiro 07-organizar-retomada-variacao-e-avaliacao-reservada.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-7-caso",
+      "plannedVideo": "Título: Uma situação para analisar\n\nFala integral e direção visual no roteiro 07-organizar-retomada-variacao-e-avaliacao-reservada.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-7-aplicar",
+      "plannedVideo": "Título: Leve a ideia para sua prática\n\nFala integral e direção visual no roteiro 07-organizar-retomada-variacao-e-avaliacao-reservada.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Organizar retomada, variação e avaliação reservada",
+      "objective": "Nenhum item reservado foi usado para ensinar e há registro das ajudas.",
+      "intent": "explanation",
+      "blockKeys": ["video-7-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-7-ideia"]
+      }
+    },
+    {
+      "key": "caso",
+      "title": "Uma situação para analisar",
+      "objective": "Nenhum item reservado foi usado para ensinar e há registro das ajudas.",
+      "intent": "explanation",
+      "blockKeys": ["video-7-caso"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-7-caso"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Leve a ideia para sua prática",
+      "objective": "Nenhum item reservado foi usado para ensinar e há registro das ajudas.",
+      "intent": "explanation",
+      "blockKeys": ["video-7-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-7-aplicar"]
+      }
+    }
+  ]
+}

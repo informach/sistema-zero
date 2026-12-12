@@ -24,7 +24,7 @@ import type { SessionModule } from '../server/session'
 
 const NO_STORE = { 'cache-control': 'private, no-store' }
 const ERROR_CODE = /^[A-Z][A-Z0-9_]{0,63}$/
-const Tool = z.enum(['lesson-studio', 'lesson-pinta', 'lesson-molda'])
+const Tool = z.enum(['lesson-studio', 'lesson-pinta', 'lesson-molda', 'lesson-pensa'])
 const Id = z.uuid()
 const RemoveBody = z.strictObject({
   baseRevision: z.number().int().nonnegative(),

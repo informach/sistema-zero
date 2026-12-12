@@ -1,0 +1,9 @@
+[engaging, energetic, conversational voice] Comece pela pergunta matemática, não pelo efeito visual. Defina o que o aluno prevê, qual variável pode alterar, o que observará e qual explicação será solicitada. Mude um aspecto por vez na primeira investigação. Preserve estados para comparação e permita repetição. O sistema pode conferir uma montagem ou um número, mas não deve atribuir compreensão por cliques ou tamanho de texto. Uma experiência termina com outro caso que retire parte do apoio. Recursos tridimensionais precisam de vistas fixas, controles por botões e alternativas ao arrasto. Explique as condições do modelo: apoio obrigatório de cubos, ausência de sobreposição, unidade de medida e movimentos permitidos.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma torre giratória sem pergunta pode virar brinquedo exploratório. Com previsão de cubos ocultos, comparação de vistas e novo caso estático, trabalha uma estratégia observável.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Especifique previsão, manipulação, observação, explicação e transferência de uma experiência. Confira sua proposta por este critério: Cada interação tem função no objetivo e há alternativa de acesso. Quando terminar, clique em Concluir aula.

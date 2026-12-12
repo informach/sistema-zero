@@ -16,7 +16,7 @@
  */
 export const cenaView3DSource = `
   var W = 1180, H = 600;
-  var VIEW = { kind: '3d', title: 'Cena Viva · palco 3D', addLabel: 'Trazer do Molda', addAction: 'trazer-molda', scenes: false };
+  var VIEW = { kind: '3d', addLabel: 'Trazer do Molda', addAction: 'trazer-molda', scenes: false };
   var V = { renderer: null, scene: null, camera: null, board: null, tiles: [], items: {}, ring: null, overlay: null, octx: null, particles: [], disposed: false, cancelRecovery: null, sceneKey: '', lightKey: '' };
   var warned = {};
   function warn(message) { try { console.warn('[Cena Viva] ' + message); } catch (e) { /* sem console */ } }
@@ -111,7 +111,7 @@ export const cenaView3DSource = `
     var canvas = el('canvas', 'display:block;max-width:100%;max-height:100%;aspect-ratio:1180/600;touch-action:none', box);
     canvas.id = 'tela';
     canvas.setAttribute('role', 'img');
-    canvas.setAttribute('aria-label', 'Palco 3D da Cena Viva');
+    canvas.setAttribute('aria-label', 'Palco');
     // A festa do fim (e o escuro sobre um cenário do Pinta) desenha por cima, num canvas 2D que não
     // recebe toque. Metade do tamanho por dentro: a capa escolhe o maior canvas, que é o do palco.
     V.overlay = el('canvas', 'position:absolute;pointer-events:none', box);

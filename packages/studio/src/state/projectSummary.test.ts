@@ -84,3 +84,23 @@ describe('a origem do Pro convertido no resumo', () => {
     ).not.toHaveProperty('originProjectId')
   })
 })
+
+// C3 (12/12/2026): o portfólio e a tabela mostram as versões SÓ quando o projeto as tem.
+describe('as versões nomeadas dos blocos no resumo', () => {
+  const base = { name: 'Coleta', createdAt: 1, updatedAt: 2, mode: 'blocks', kind: 'classic' }
+  test('conta as versões guardadas', () => {
+    expect(
+      toProjectSummary('c', { ...base, blockVersions: [{ id: 'a' }, { id: 'b' }] })
+        ?.blockVersionCount,
+    ).toBe(2)
+  })
+  test('sem versões (ou com o campo malformado), a chave nem existe', () => {
+    expect(toProjectSummary('c', base)).not.toHaveProperty('blockVersionCount')
+    expect(toProjectSummary('c', { ...base, blockVersions: [] })).not.toHaveProperty(
+      'blockVersionCount',
+    )
+    expect(toProjectSummary('c', { ...base, blockVersions: 'x' })).not.toHaveProperty(
+      'blockVersionCount',
+    )
+  })
+})

@@ -1,0 +1,1 @@
+[engaging, conversational voice] A posição 52 de um padrão está no símbolo estrela. O bloco declarado é estrela, círculo, quadrado. Em quais das posições 52, 53, 54, 55, 56, 57 aparece o mesmo símbolo? Justifique sem desenhar tudo.

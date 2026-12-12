@@ -1,0 +1,94 @@
+name: Objetivos — carregamento real da autoria
+on:
+  push:
+    branches: [feat/objectives-complete-20261206]
+    paths:
+      - .github/workflows/objectives-authoring-browser.yml
+      - packages/studio/scripts/check-objective-authoring-loading.mjs
+      - packages/admin/src/components/editor/section-completion-editor.tsx
+      - packages/admin/src/lib/objective-projects.ts
+      - packages/admin/src/lib/objectives-test.ts
+      - packages/studio/src/blockly/projectCheckModel.ts
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: objectives-authoring-browser-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  devtools:
+    needs: contracts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - working-directory: packages/studio
+        run: bunx playwright install --with-deps chromium
+      - name: Investigar e medir no documento real, com pausa e avanço de um quadro
+        working-directory: packages/studio
+        run: bunx playwright test e2e/devtools-panels.spec.ts --project=chromium
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: objectives-devtools-browser
+          path: packages/studio/.cache/playwright-results
+          include-hidden-files: true
+          if-no-files-found: warn
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - run: bun --no-env-file scripts/ci/diagnose-art-role-selection.ts
+      - run: bun --no-env-file test --cwd packages/studio src/blockly/__tests__/projectCheckArtSlotRoundtrip.test.ts src/blockly/__tests__/projectCheckSemanticNames.test.ts src/blockly/__tests__/projectCheckSymbolScopes.test.ts src/blockly/__tests__/projectCheckSourceRoles.test.ts src/blockly/__tests__/projectCheckDependencyRoles.test.ts src/blockly/__tests__/projectCheckRoleWitnesses.test.ts
+      - run: bun --no-env-file test docs/aulas-interativas-tecnico/qa/pedagogical-project-examples.test.ts docs/aulas-interativas-tecnico/qa/meu-jeito.test.ts
+      - run: bun --no-env-file test --cwd packages/studio src/official-extensions/game-2d/__tests__/docDrift.test.ts
+  chromium:
+    needs: contracts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            packages
+            patches
+            docs
+            scripts
+            experiments
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - working-directory: packages/studio
+        run: bunx playwright install --with-deps chromium
+      - working-directory: packages/studio
+        run: node -e "const p=require('playwright-core').chromium.executablePath();require('node:fs').accessSync(p);require('node:fs').appendFileSync(process.env.GITHUB_ENV,'SZ_CHECK_CHROMIUM='+p+'\n')"
+      - run: bun --no-env-file packages/studio/scripts/check-objective-authoring-loading.mjs output/objectives-authoring-browser.json
+      - name: Regressão real do Pinta e Molda integrados ao projeto e aos objetivos
+        working-directory: packages/community-kids
+        run: |
+          node node_modules/@playwright/test/cli.js install --with-deps chromium
+          bun run e2e:art-slots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: objectives-authoring-browser
+          path: output/objectives-authoring-browser.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: objectives-art-slots-browser
+          path: packages/community-kids/.cache/art-slots-results
+          if-no-files-found: warn

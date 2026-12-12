@@ -1,5 +1,11 @@
 import { isLearningAnswers, SectionProjectLiveContextSchema } from '@sistemazero/core/learning'
 import {
+  LessonInvestigationInputSchema,
+  LessonInvestigationSavedSchema,
+  LessonInvestigationsSchema,
+  RecentLessonInvestigationsSchema,
+} from '@sistemazero/core/learning/lesson-learner-investigations'
+import {
   LessonLearnerNoteInputSchema,
   LessonLearnerNoteSavedSchema,
   LessonLearnerNotesSchema,
@@ -41,6 +47,17 @@ export const learningSchemas = {
     operationId: z.uuid(),
     revision: z.string().min(1).max(256),
     asset: z.unknown(),
+    message: z.string().max(1000).optional(),
+    messageSpoken: z.boolean().optional(),
+    fingerprint: z
+      .string()
+      .regex(/^v1:[a-f0-9]{64}$/)
+      .optional(),
+  }),
+  'pensa-submission': z.strictObject({
+    operationId: z.uuid(),
+    revision: z.string().min(1).max(256),
+    board: z.unknown(),
     message: z.string().max(1000).optional(),
     messageSpoken: z.boolean().optional(),
     fingerprint: z
@@ -265,6 +282,87 @@ export function createLearningRoutes({
       )
     return NextResponse.json(valid.data, { headers })
   }
+  /** Teto do corpo de um teste do diário (seis campos de até 280 caracteres e a data). */
+  const INVESTIGATION_BODY_MAX = 8192
+  /**
+   * O diário de testes do Inventor (11/12/2026): ler os testes da aula, gravar um pelo id da tela e
+   * ler os recentes do perfil todo. Mesmas regras dos registros da aula: o Members confere a aula
+   * e o perfil da sessão; aqui só a forma, o tamanho e a resposta (fora do contrato vira 502).
+   */
+  async function learnerInvestigations(
+    req: Request,
+    params: { lessonId?: string; investigationId?: string },
+    method: 'GET' | 'PUT',
+  ) {
+    const denied = await authorizeViewer(req, method === 'PUT')
+    if (denied) return denied
+    const { lessonId, investigationId } = params
+    if (
+      (lessonId !== undefined && !z.uuid().safeParse(lessonId).success) ||
+      (method === 'PUT' && !z.uuid().safeParse(investigationId).success)
+    )
+      return invalidInput()
+    let body: unknown
+    if (method === 'PUT') {
+      const raw = await req.text()
+      if (new TextEncoder().encode(raw).length > INVESTIGATION_BODY_MAX)
+        return NextResponse.json(
+          { error: { code: 'PAYLOAD_TOO_LARGE', message: 'O teste passou do limite.' } },
+          { status: 413 },
+        )
+      try {
+        const parsed = LessonInvestigationInputSchema.safeParse(JSON.parse(raw))
+        if (!parsed.success) return invalidInput()
+        body = parsed.data
+      } catch {
+        return invalidInput()
+      }
+    }
+    const path =
+      lessonId === undefined
+        ? '/members/learner-investigations/recent'
+        : `/members/lessons/${encodeURIComponent(lessonId)}/investigations${
+            method === 'PUT' ? `/${encodeURIComponent(investigationId ?? '')}` : ''
+          }`
+    const result = await gateway.gatewayFetch(
+      path,
+      method === 'PUT' ? { method, body, signal: req.signal } : { method, signal: req.signal },
+    )
+    const headers = { 'Cache-Control': 'private, no-store' }
+    if (result.status !== 200)
+      return NextResponse.json(
+        result.body ?? {
+          error: { code: 'UPSTREAM_ERROR', message: 'Não foi possível guardar agora.' },
+        },
+        { status: result.status, headers },
+      )
+    const confirmed = (() => {
+      if (lessonId === undefined) {
+        const parsed = RecentLessonInvestigationsSchema.safeParse(result.body)
+        return parsed.success ? parsed.data : null
+      }
+      if (method === 'PUT') {
+        const parsed = LessonInvestigationSavedSchema.safeParse(result.body)
+        return parsed.success &&
+          parsed.data.investigation.id === investigationId &&
+          parsed.data.investigation.lessonId === lessonId
+          ? parsed.data
+          : null
+      }
+      const parsed = LessonInvestigationsSchema.safeParse(result.body)
+      return parsed.success &&
+        parsed.data.lessonId === lessonId &&
+        parsed.data.investigations.every((item) => item.lessonId === lessonId)
+        ? parsed.data
+        : null
+    })()
+    if (!confirmed)
+      return NextResponse.json(
+        { error: { code: 'UPSTREAM_ERROR', message: 'A operação não foi confirmada.' } },
+        { status: 502, headers },
+      )
+    return NextResponse.json(confirmed, { headers })
+  }
   const learningProjectCheckWarm = { POST: learningHandler('project-check-warm', 'POST') }
   return {
     learningResume: {
@@ -306,9 +404,53 @@ export function createLearningRoutes({
       PUT: (req: Request, ctx: { params: Promise<{ lessonId: string }> }) =>
         learnerNotes(req, ctx, 'PUT'),
     },
+    learningInvestigations: {
+      GET: async (req: Request, ctx: { params: Promise<{ lessonId: string }> }) =>
+        learnerInvestigations(req, await ctx.params, 'GET'),
+    },
+    learningInvestigation: {
+      PUT: async (
+        req: Request,
+        ctx: { params: Promise<{ lessonId: string; investigationId: string }> },
+      ) => learnerInvestigations(req, await ctx.params, 'PUT'),
+    },
+    learnerInvestigationsRecent: {
+      GET: (req: Request) => learnerInvestigations(req, {}, 'GET'),
+    },
     quizAttempts: { POST: learningHandler('quiz-attempts', 'POST') },
     studioSubmit: { POST: learningHandler('studio-submission', 'POST') },
     pintaSubmit: { POST: learningHandler('pinta-submission', 'POST') },
     moldaSubmit: { POST: learningHandler('molda-submission', 'POST') },
+    pensaSubmit: { POST: learningHandler('pensa-submission', 'POST') },
+    pensaSubmissionGet: {
+      GET: async (
+        req: Request,
+        ctx: { params: Promise<{ lessonId: string; blockId: string }> },
+      ) => {
+        const denied = await authorizeViewer(req, false)
+        if (denied) return denied
+        const { lessonId, blockId } = await ctx.params
+        if (!z.uuid().safeParse(lessonId).success || !z.uuid().safeParse(blockId).success)
+          return invalidInput()
+        const { status, body } = await gateway.gatewayFetch(
+          `/members/lessons/${encodeURIComponent(lessonId)}/blocks/${encodeURIComponent(blockId)}/pensa-submission`,
+          { method: 'GET' },
+        )
+        if (status === 200 && (!body || typeof body !== 'object' || !('board' in body)))
+          return NextResponse.json(
+            {
+              error: {
+                code: 'INVALID_UPSTREAM_RESPONSE',
+                message: 'Não foi possível conferir seu envio.',
+              },
+            },
+            { status: 502 },
+          )
+        return NextResponse.json(body, {
+          status,
+          headers: { 'Cache-Control': 'private, no-store' },
+        })
+      },
+    },
   }
 }

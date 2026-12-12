@@ -1,0 +1,64 @@
+{
+  "version": 5,
+  "courseSlug": "ensinar-matematica-olimpica",
+  "lessonSlug": "ensinar-matematica-olimpica-03-desenhar-uma-experiencia-que-ensina",
+  "title": "Desenhar uma experiência que ensina",
+  "blocks": [
+    {
+      "key": "video-3-ideia",
+      "plannedVideo": "Título: Desenhar uma experiência que ensina\n\nFala integral e direção visual no roteiro 03-desenhar-uma-experiencia-que-ensina.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-3-caso",
+      "plannedVideo": "Título: Uma situação para analisar\n\nFala integral e direção visual no roteiro 03-desenhar-uma-experiencia-que-ensina.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-3-aplicar",
+      "plannedVideo": "Título: Leve a ideia para sua prática\n\nFala integral e direção visual no roteiro 03-desenhar-uma-experiencia-que-ensina.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Desenhar uma experiência que ensina",
+      "objective": "Cada interação tem função no objetivo e há alternativa de acesso.",
+      "intent": "explanation",
+      "blockKeys": ["video-3-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3-ideia"]
+      }
+    },
+    {
+      "key": "caso",
+      "title": "Uma situação para analisar",
+      "objective": "Cada interação tem função no objetivo e há alternativa de acesso.",
+      "intent": "explanation",
+      "blockKeys": ["video-3-caso"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3-caso"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Leve a ideia para sua prática",
+      "objective": "Cada interação tem função no objetivo e há alternativa de acesso.",
+      "intent": "explanation",
+      "blockKeys": ["video-3-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3-aplicar"]
+      }
+    }
+  ]
+}

@@ -11,26 +11,39 @@ import {
   lerDiario,
   numerosDoDiario,
 } from '@/lib/diario-de-testes'
+import { diarioDaCrianca } from '@/lib/diario-na-conta'
 import { savePlatformPreference } from '@/lib/save-platform-preference'
 import { quandoFoi } from '../construtor/construtor-acervo'
 
 /**
- * O Meu espaço do Inventor (proposta visual de 11/12/2026, prancha P13): o diário de testes deste
- * aparelho (os números e as últimas investigações com o estado de cada hipótese) e "Como prefiro
+ * O Meu espaço do Inventor (proposta visual de 11/12/2026, prancha P13): o diário de testes da
+ * conta (os números e as últimas investigações com o estado de cada hipótese) e "Como prefiro
  * receber ajuda", que fica nas preferências da plataforma. O guia: conversar sobre formas de
  * receber ajuda e manter uma via privada para pedir ajuda.
  */
 export function MeuDiario({ viewerId }: { viewerId: string | null }) {
   const [diario, setDiario] = useState<EntradaDoDiario[] | null>(null)
+  const [totais, setTotais] = useState<{ testes: number; confirmadas: number } | null>(null)
   useEffect(() => {
     try {
       setDiario(lerDiario(window.localStorage, chaveDoDiario(viewerId)))
     } catch {
       setDiario([])
     }
+    // O diário da conta (com o que este aparelho ainda não subiu); sem a conta, o do aparelho.
+    let vivo = true
+    if (viewerId)
+      void diarioDaCrianca(viewerId).then((lido) => {
+        if (!vivo) return
+        setDiario(lido.diario)
+        setTotais(lido.totais)
+      })
+    return () => {
+      vivo = false
+    }
   }, [viewerId])
   if (diario === null) return null
-  const { testes, confirmadas } = numerosDoDiario(diario)
+  const { testes, confirmadas } = totais ?? numerosDoDiario(diario)
   return (
     <section aria-labelledby="meu-diario" className="fx-carta flex flex-col gap-3 p-5 md:p-6">
       <div className="flex flex-wrap items-center gap-3">

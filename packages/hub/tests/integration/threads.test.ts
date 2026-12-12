@@ -175,7 +175,8 @@ describe('tópicos e comentários', () => {
   })
 
   test('primeiroComentario=1: cada post traz o primeiro comentário visível, numa leitura só', async () => {
-    const ctx = buildApp({ fixturePersonalBand: 'construtor' })
+    let now = Date.now()
+    const ctx = buildApp({ fixturePersonalBand: 'construtor', clock: () => new Date(now) })
     const { channelId } = await seedChannel(ctx)
     const user = randomUUID()
     const criar = async (title: string) =>
@@ -197,14 +198,9 @@ describe('tópicos e comentários', () => {
         }),
       )
     expect((await comentar('**Gostei** da porta! Uma ideia: um som.')).status).toBe(201)
+    // Instantes distintos: no empate, a ordem persistida é pelo UUID, não pela inserção.
+    now += 1000
     expect((await comentar('Segundo comentário')).status).toBe(201)
-    // Os dois comentários podem cair no mesmo milissegundo, e aí o desempate é o id (aleatório):
-    // o segundo passa a ser claramente posterior, como na vida real.
-    const [comentarioA, comentarioB] = ctx.threadRepo.comments.filter(
-      (c) => c.threadId === comentado.id,
-    )
-    if (!comentarioA || !comentarioB) throw new Error('os dois comentários deviam existir')
-    comentarioB.createdAt = new Date(comentarioA.createdAt.getTime() + 60_000)
 
     let leituras = 0
     const ler = ctx.threadRepo.firstVisibleComments.bind(ctx.threadRepo)

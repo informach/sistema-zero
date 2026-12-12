@@ -59,7 +59,12 @@ function fixture(school?: ReturnType<typeof schoolExecutionRequestFixture>) {
       updatedAt: clock(),
     },
     lessonId = randomUUID(),
-    ids: [string, string, string] = [randomUUID(), randomUUID(), randomUUID()],
+    ids: [string, string, string, string] = [
+      randomUUID(),
+      randomUUID(),
+      randomUUID(),
+      randomUUID(),
+    ],
     lesson: LessonWithContent = {
       id: lessonId,
       courseId: course.id,
@@ -94,6 +99,14 @@ function fixture(school?: ReturnType<typeof schoolExecutionRequestFixture>) {
           sortOrder: 2,
           contentRevision: 'molda-rev',
           content: { kind: 'molda', start: { kind: 'empty' }, modelName: 'modelo' },
+        },
+        {
+          id: ids[3],
+          lessonId,
+          kind: 'pensa',
+          sortOrder: 3,
+          contentRevision: 'pensa-rev',
+          content: { kind: 'pensa', initialBoard: null },
         },
       ],
     },
@@ -221,9 +234,14 @@ function fixture(school?: ReturnType<typeof schoolExecutionRequestFixture>) {
   }
 }
 
-test('três ferramentas conservam P/A/B/C/geração e capacidade exclusiva, sem licença FREE ou escrita', async () => {
+test('quatro ferramentas conservam P/A/B/C/geração e capacidade exclusiva, sem licença FREE ou escrita', async () => {
   const f = fixture()
-  for (const [index, tool] of ['lesson-studio', 'lesson-pinta', 'lesson-molda'].entries()) {
+  for (const [index, tool] of [
+    'lesson-studio',
+    'lesson-pinta',
+    'lesson-molda',
+    'lesson-pensa',
+  ].entries()) {
     const result = await f.service.authorize(
       f.request('reserve', tool, requiredFixtureItem(f.ids, index)),
     )
@@ -236,7 +254,7 @@ test('três ferramentas conservam P/A/B/C/geração e capacidade exclusiva, sem 
     expect(() => result.creationContext('remove_own')).toThrow(AccessDeniedError)
     expect(JSON.stringify(result)).toBe('{}')
   }
-  expect(f.calls()).toEqual({ writes: 0, lessons: 3, resolutions: 3 })
+  expect(f.calls()).toEqual({ writes: 0, lessons: 4, resolutions: 4 })
 })
 
 test('recuperação própria não exige aula publicada/existente e não vira reserva; Pinta confirm mantém gate curricular', async () => {

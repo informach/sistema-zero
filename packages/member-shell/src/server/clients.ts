@@ -978,6 +978,20 @@ export function createMembersClient(
       )
     },
     /**
+     * Marco B (B5): o baú no fim de uma unidade da trilha (o members confere a unidade feita, abre
+     * os baús dos módulos dos cursos dela e o ledger dedupa). Na "Unidade 1" implícita, `unitId`
+     * é o id da trilha.
+     */
+    claimTrackUnitChest(
+      trackId: string,
+      unitId: string,
+    ): Promise<GatewayResponse<GamificationDelta | null>> {
+      return gw.gatewayFetch(
+        `/members/band-tracks/${enc(trackId)}/units/${enc(unitId)}/chest/claim`,
+        { method: 'POST' },
+      )
+    },
+    /**
      * Registra o REMIX de um jogo do Mural ("Fazer a minha versão") — marco da missão
      * gated por estudio-completo. O members valida posse + playId no hub + não-self.
      */

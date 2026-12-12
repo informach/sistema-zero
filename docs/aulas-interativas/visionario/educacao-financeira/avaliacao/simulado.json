@@ -1,0 +1,355 @@
+{
+  "key": "olitef-visionario-simulado-autoral",
+  "publicName": "Simulado de educação financeira",
+  "internalLevel": "Nível3",
+  "ageBand": "visionario",
+  "state": "autoria-local-nao-publicada",
+  "durationMinutes": 100,
+  "questions": [
+    {
+      "prompt": "Um município quer comparar trocas e registrar preços na mesma unidade. Que função do dinheiro está em uso?",
+      "options": [
+        "Garantia de que todo preço será fixo.",
+        "Garantia de que qualquer pessoa tem a mesma renda.",
+        "Criação automática de recursos por cartão.",
+        "Substituição de todo planejamento.",
+        "Unidade de conta, além de facilitar pagamentos."
+      ],
+      "correctAnswer": "Unidade de conta, além de facilitar pagamentos.",
+      "explanation": "Uma unidade comum permite expressar e comparar valores.",
+      "responseType": "choice",
+      "key": "olitef-visionario-simulado-autoral-q01",
+      "family": "avaliacao-reservada-visionario-1",
+      "reservedForAssessment": true,
+      "macro": "MA01",
+      "targetDifficulty": "fácil",
+      "points": 3
+    },
+    {
+      "prompt": "Uma pessoa quer contratar seguro e outra quer intermediar compra de investimentos. Qual correspondência é adequada?",
+      "options": [
+        "As instituições têm todas exatamente a mesma função.",
+        "Seguradora e corretora de valores, respectivamente.",
+        "Índice de inflação e salário.",
+        "Somente uma loja de bens de consumo.",
+        "Cartão de crédito e moeda."
+      ],
+      "correctAnswer": "Seguradora e corretora de valores, respectivamente.",
+      "explanation": "Os serviços são diferentes; é necessário reconhecer a função institucional.",
+      "responseType": "choice",
+      "key": "olitef-visionario-simulado-autoral-q02",
+      "family": "avaliacao-reservada-visionario-2",
+      "reservedForAssessment": true,
+      "macro": "MA01",
+      "targetDifficulty": "fácil",
+      "points": 3
+    },
+    {
+      "prompt": "No período entram 750 reais. Saem 280,170 e 140. Quanto permanece?",
+      "options": ["R$ 160,00", "R$ 170,00", "R$ 140,00", "R$ 750,00", "R$ 590,00"],
+      "correctAnswer": "R$ 160,00",
+      "explanation": "Saídas de 590; saldo de 750−590=160.",
+      "responseType": "choice",
+      "key": "olitef-visionario-simulado-autoral-q03",
+      "family": "avaliacao-reservada-visionario-3",
+      "reservedForAssessment": true,
+      "macro": "MA01",
+      "targetDifficulty": "fácil",
+      "points": 3
+    },
+    {
+      "prompt": "Um anúncio usa urgência e um brinde para antecipar uma compra fora do plano. Qual verificação é pertinente?",
+      "options": [
+        "Somente o tamanho do brinde.",
+        "Comprar antes de conhecer o total.",
+        "Utilidade, custo completo e efeito sobre os outros compromissos.",
+        "Somar limite do cartão à renda.",
+        "Ignorar as demais despesas."
+      ],
+      "correctAnswer": "Utilidade, custo completo e efeito sobre os outros compromissos.",
+      "explanation": "O anúncio não demonstra adequação ao orçamento ou ao objetivo.",
+      "responseType": "choice",
+      "key": "olitef-visionario-simulado-autoral-q04",
+      "family": "avaliacao-reservada-visionario-4",
+      "reservedForAssessment": true,
+      "macro": "MA01",
+      "targetDifficulty": "fácil",
+      "points": 3
+    },
+    {
+      "prompt": "A meta da Selic é diferente do IPCA porque:",
+      "options": [
+        "IPCA é o órgão que decide a Selic.",
+        "A primeira é referência de juros decidida pelo Copom; o segundo é índice de inflação.",
+        "As duas expressões são sinônimos de PIB.",
+        "As duas medem exclusivamente o lucro das empresas.",
+        "Selic é uma taxa máxima que toda loja cobra."
+      ],
+      "correctAnswer": "A primeira é referência de juros decidida pelo Copom; o segundo é índice de inflação.",
+      "explanation": "Identifique as variáveis antes de relacionar efeitos.",
+      "responseType": "choice",
+      "key": "olitef-visionario-simulado-autoral-q05",
+      "family": "avaliacao-reservada-visionario-5",
+      "reservedForAssessment": true,
+      "macro": "MA01",
+      "targetDifficulty": "fácil",
+      "points": 3
+    },
+    {
+      "prompt": "Um preço de 200 reais aumenta 20% e depois recebe 25% de desconto sobre o novo preço. Quanto fica?",
+      "options": ["R$ 200,00", "R$ 180,00", "R$ 190,00", "R$ 240,00", "R$ 150,00"],
+      "correctAnswer": "R$ 180,00",
+      "explanation": "200 × 1,20=240;240 × 0,75=180. A segunda base é 240.",
+      "responseType": "choice",
+      "key": "olitef-visionario-simulado-autoral-q06",
+      "family": "avaliacao-reservada-visionario-6",
+      "reservedForAssessment": true,
+      "macro": "MA01",
+      "targetDifficulty": "médio",
+      "points": 4
+    },
+    {
+      "prompt": "Uma dívida chegou a 363 reais após 2 períodos de 10% compostos, sem pagamentos intermediários. Qual era o capital?",
+      "options": ["R$ 360,00", "R$ 290,40", "R$ 300,00", "R$ 330,00", "R$ 326,70"],
+      "correctAnswer": "R$ 300,00",
+      "explanation": "O fator é 1,10²=1,21.363 ÷ 1,21=300.",
+      "responseType": "choice",
+      "key": "olitef-visionario-simulado-autoral-q07",
+      "family": "avaliacao-reservada-visionario-7",
+      "reservedForAssessment": true,
+      "macro": "MA01",
+      "targetDifficulty": "médio",
+      "points": 4
+    },
+    {
+      "prompt": "O PIB cresceu. Podemos afirmar, só com isso, que a renda de todas as famílias cresceu na mesma proporção?",
+      "options": [
+        "Sim; PIB é o extrato individual de cada pessoa.",
+        "Sim; crescimento elimina qualquer desigualdade.",
+        "Sim; toda família recebe a mesma fração do PIB.",
+        "Não; o indicador não mostra sozinho a distribuição.",
+        "A produção de serviços nunca entra no PIB."
+      ],
+      "correctAnswer": "Não; o indicador não mostra sozinho a distribuição.",
+      "explanation": "Produção agregada e distribuição são informações diferentes.",
+      "responseType": "choice",
+      "key": "olitef-visionario-simulado-autoral-q08",
+      "family": "avaliacao-reservada-visionario-8",
+      "reservedForAssessment": true,
+      "macro": "MA01",
+      "targetDifficulty": "médio",
+      "points": 4
+    },
+    {
+      "prompt": "Aportes no fim de 3 períodos serão 100,120 e 140 reais, sem rendimento. Já existem 50, e o objetivo passou de 400 para 450. Quanto ainda falta após os 3 aportes?",
+      "options": ["R$ 50,00", "R$ 40,00", "R$ 90,00", "R$ 0,00", "R$ 20,00"],
+      "correctAnswer": "R$ 40,00",
+      "explanation": "Os aportes somam 360; com 50 iniciais,410. A nova meta 450 deixa 40 a completar.",
+      "responseType": "choice",
+      "key": "olitef-visionario-simulado-autoral-q09",
+      "family": "avaliacao-reservada-visionario-9",
+      "reservedForAssessment": true,
+      "macro": "MA01",
+      "targetDifficulty": "difícil",
+      "points": 5
+    },
+    {
+      "prompt": "Uma pessoa dispõe de 1000 reais hoje. Duas obrigações de 330 e 440 vencem após 1 e 2 períodos. Sob taxa hipotética de 10% por período e sem custos, qual é a soma dos valores presentes dessas obrigações?",
+      "options": ["R$ 600,00", "R$ 770,00", "R$ 700,00", "R$ 630,00", "R$ 663,64"],
+      "correctAnswer": "R$ 663,64",
+      "explanation": "Cada fluxo volta à data de hoje:330 ÷ 1,10+440 ÷ 1,10²≈663,64. As hipóteses são de modelo, não previsão.",
+      "responseType": "choice",
+      "key": "olitef-visionario-simulado-autoral-q10",
+      "family": "avaliacao-reservada-visionario-10",
+      "reservedForAssessment": true,
+      "macro": "MA01",
+      "targetDifficulty": "difícil",
+      "points": 5
+    },
+    {
+      "prompt": "Um título paga 100% do CDI, cujo valor futuro não foi informado. O que já é conhecido?",
+      "options": [
+        "O preço futuro de todas as ações.",
+        "A regra de remuneração, mas não necessariamente o valor nominal futuro.",
+        "A ausência de qualquer regra.",
+        "Um ganho certo de 100% sobre o capital.",
+        "Uma taxa de inflação obrigatoriamente igual ao CDI."
+      ],
+      "correctAnswer": "A regra de remuneração, mas não necessariamente o valor nominal futuro.",
+      "explanation": "Conhecer a regra não é conhecer o valor que a referência ainda terá.",
+      "responseType": "choice",
+      "key": "olitef-visionario-simulado-autoral-q11",
+      "family": "avaliacao-reservada-visionario-11",
+      "reservedForAssessment": true,
+      "macro": "MA02",
+      "targetDifficulty": "fácil",
+      "points": 3
+    },
+    {
+      "prompt": "O recurso precisa estar disponível em 10 dias. Uma aplicação só libera em 180 dias. Qual condição impede sua adequação?",
+      "options": [
+        "Uma mudança da meta Selic, que não foi informada.",
+        "Uma rentabilidade abaixo da inflação, que não foi informada.",
+        "A existência de taxa anual.",
+        "A preferência pessoal pelo número 180.",
+        "A restrição de liquidez diante do prazo necessário."
+      ],
+      "correctAnswer": "A restrição de liquidez diante do prazo necessário.",
+      "explanation": "O prazo de acesso não atende à necessidade.",
+      "responseType": "choice",
+      "key": "olitef-visionario-simulado-autoral-q12",
+      "family": "avaliacao-reservada-visionario-12",
+      "reservedForAssessment": true,
+      "macro": "MA02",
+      "targetDifficulty": "fácil",
+      "points": 3
+    },
+    {
+      "prompt": "Qual desenho de compromisso corresponde ao Tesouro Educa+?",
+      "options": [
+        "Retorno definido pela nota do aluno.",
+        "Dividendo fixo perpétuo de uma empresa.",
+        "Garantia de vaga universitária.",
+        "Pagamentos mensais por 5 anos a partir de uma data, conforme as regras do produto.",
+        "Um CDB de cooperativa, obrigatoriamente."
+      ],
+      "correctAnswer": "Pagamentos mensais por 5 anos a partir de uma data, conforme as regras do produto.",
+      "explanation": "É um título público com fluxo próprio; o nome não garante vaga ou uso obrigatório numa instituição.",
+      "responseType": "choice",
+      "key": "olitef-visionario-simulado-autoral-q13",
+      "family": "avaliacao-reservada-visionario-13",
+      "reservedForAssessment": true,
+      "macro": "MA02",
+      "targetDifficulty": "fácil",
+      "points": 3
+    },
+    {
+      "prompt": "Uma debênture foi comprada num aplicativo de banco. Isso a torna coberta pela garantia ordinária do FGC?",
+      "options": [
+        "Sim; toda dívida de empresa é depósito bancário.",
+        "A garantia ordinária cobre qualquer perda de preço.",
+        "Sim; a taxa define o direito à cobertura.",
+        "Sim; qualquer ativo no aplicativo recebe a garantia.",
+        "Não; o produto não recebe essa cobertura por causa do canal de venda."
+      ],
+      "correctAnswer": "Não; o produto não recebe essa cobertura por causa do canal de venda.",
+      "explanation": "A elegibilidade depende de produto, emissor e regras, não do aplicativo.",
+      "responseType": "choice",
+      "key": "olitef-visionario-simulado-autoral-q14",
+      "family": "avaliacao-reservada-visionario-14",
+      "reservedForAssessment": true,
+      "macro": "MA02",
+      "targetDifficulty": "médio",
+      "points": 4
+    },
+    {
+      "prompt": "Uma empresa quer recursos por dívida e outra por participação societária. Qual par corresponde?",
+      "options": [
+        "IPCA e TR.",
+        "Saldo e limite de cartão.",
+        "Ações e CDB emitido pela empresa não financeira.",
+        "Pix e orçamento.",
+        "Debêntures e ações, respectivamente."
+      ],
+      "correctAnswer": "Debêntures e ações, respectivamente.",
+      "explanation": "Dívida cria compromisso de pagamento; participação tem outra relação de risco e resultado.",
+      "responseType": "choice",
+      "key": "olitef-visionario-simulado-autoral-q15",
+      "family": "avaliacao-reservada-visionario-15",
+      "reservedForAssessment": true,
+      "macro": "MA02",
+      "targetDifficulty": "médio",
+      "points": 4
+    },
+    {
+      "prompt": "Um material afirma que poder sacar a poupança em qualquer dia significa receber o rendimento completo de um ciclo ainda não encerrado. Qual é o erro?",
+      "options": [
+        "Não é erro: sacar sempre garante o ciclo integral.",
+        "Confundir PIB com produção industrial apenas.",
+        "Confundir liquidez com o momento e a regra de crédito de rendimento.",
+        "Tratar o limite de crédito como prazo.",
+        "Não chamar toda aplicação de ação."
+      ],
+      "correctAnswer": "Confundir liquidez com o momento e a regra de crédito de rendimento.",
+      "explanation": "A regra da poupança usa período, menor saldo e aniversário; o acesso é uma questão diferente.",
+      "responseType": "choice",
+      "key": "olitef-visionario-simulado-autoral-q16",
+      "family": "avaliacao-reservada-visionario-16",
+      "reservedForAssessment": true,
+      "macro": "MA02",
+      "targetDifficulty": "médio",
+      "points": 4
+    },
+    {
+      "prompt": "Num modelo anual sem custos, a inflação é 4% e a taxa real é 5%. Qual é o rendimento nominal exato?",
+      "options": [
+        "5 porcentagem",
+        "20 porcentagem",
+        "4 porcentagem",
+        "9 porcentagem",
+        "9.2 porcentagem"
+      ],
+      "correctAnswer": "9.2 porcentagem",
+      "explanation": "1,04 × 1,05−1=0,092. Somar taxas produz apenas aproximação.",
+      "responseType": "choice",
+      "key": "olitef-visionario-simulado-autoral-q17",
+      "family": "avaliacao-reservada-visionario-17",
+      "reservedForAssessment": true,
+      "macro": "MA02",
+      "targetDifficulty": "difícil",
+      "points": 5
+    },
+    {
+      "prompt": "Uma garantia cobre crédito elegível, mas o título pode oscilar antes do vencimento. Qual conclusão está correta?",
+      "options": [
+        "Não é preciso conhecer o devedor.",
+        "A garantia de crédito não elimina automaticamente o risco de mercado ou de liquidez.",
+        "Oscilação é sempre a mesma coisa que inadimplência.",
+        "Toda garantia fixa o preço de qualquer venda.",
+        "Cobertura significa resgate instantâneo de qualquer produto."
+      ],
+      "correctAnswer": "A garantia de crédito não elimina automaticamente o risco de mercado ou de liquidez.",
+      "explanation": "As fontes de risco e as proteções devem ser analisadas separadamente.",
+      "responseType": "choice",
+      "key": "olitef-visionario-simulado-autoral-q18",
+      "family": "avaliacao-reservada-visionario-18",
+      "reservedForAssessment": true,
+      "macro": "MA02",
+      "targetDifficulty": "difícil",
+      "points": 5
+    },
+    {
+      "prompt": "Qual correspondência de produto e característica é adequada?",
+      "options": [
+        "FII é uma taxa de inflação.",
+        "Fiagro investe exclusivamente em ações de bancos.",
+        "Todo ETF investe somente em uma ação.",
+        "BDR é o nome de uma conta corrente nacional.",
+        "ETF busca acompanhar um índice; FII se liga a ativos imobiliários."
+      ],
+      "correctAnswer": "ETF busca acompanhar um índice; FII se liga a ativos imobiliários.",
+      "explanation": "A classificação depende da estrutura e dos ativos; não garante rendimento fixo.",
+      "responseType": "choice",
+      "key": "olitef-visionario-simulado-autoral-q19",
+      "family": "avaliacao-reservada-visionario-19",
+      "reservedForAssessment": true,
+      "macro": "MA03",
+      "targetDifficulty": "fácil",
+      "points": 3
+    },
+    {
+      "prompt": "Uma participação custou 80 reais, distribuiu 7 e foi vendida por 76. Sem custos, qual foi o resultado bruto?",
+      "options": ["R$ 7,00", "R$ -4,00", "R$ 3,00", "R$ 11,00", "R$ 4,00"],
+      "correctAnswer": "R$ 3,00",
+      "explanation": "76+7−80=3. Considerar só a venda deixaria a distribuição de fora.",
+      "responseType": "choice",
+      "key": "olitef-visionario-simulado-autoral-q20",
+      "family": "avaliacao-reservada-visionario-20",
+      "reservedForAssessment": true,
+      "macro": "MA03",
+      "targetDifficulty": "fácil",
+      "points": 3
+    }
+  ],
+  "maximumPoints": 74
+}

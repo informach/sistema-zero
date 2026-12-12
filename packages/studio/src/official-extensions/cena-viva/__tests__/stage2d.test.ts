@@ -69,7 +69,9 @@ describe('palco 2D da Cena Viva', () => {
     boot()
     expect(byLabel('Rodar')).not.toBeNull()
     expect(byLabel('Parar')).not.toBeNull()
-    expect(document.body.textContent).toContain('Cena Viva · palco 2D')
+    // Sem o título "Cena Viva · palco 2D" (C4): o canvas se chama só "Palco".
+    expect(document.body.textContent).not.toContain('Cena Viva · palco')
+    expect(byLabel('Palco')?.tagName).toBe('CANVAS')
     await wait(50)
     // O "começar" ganhou uma estrela: o placar acende uma das três.
     expect(byLabel('Placar: 1 de 3 estrelas')).not.toBeNull()

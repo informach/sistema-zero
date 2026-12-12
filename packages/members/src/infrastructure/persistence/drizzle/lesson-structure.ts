@@ -42,7 +42,10 @@ export async function syncLessonStructure(tx: Transaction, lessonId: string, reo
   const ids = new Set(blocks.map((b) => b.id))
   const workspaces = new Set(
     blocks
-      .filter((b) => b.kind === 'studio' || b.kind === 'pinta' || b.kind === 'molda')
+      .filter(
+        (b) =>
+          b.kind === 'studio' || b.kind === 'pinta' || b.kind === 'molda' || b.kind === 'pensa',
+      )
       .map((b) => b.id),
   )
   const sections = current?.sections.map((s) => ({

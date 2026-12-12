@@ -1,0 +1,62 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-realizador-responsaveis",
+  "lessonSlug": "educacao-financeira-realizador-responsaveis-aula-16",
+  "title": "Dinheiro sem vergonha ou obrigação / Explicar uma conta sem pular a ideia",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Dinheiro sem vergonha ou obrigação\n\nUsar situações fictícias sem transferir responsabilidades adultas.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-responsaveis-a02-p01"
+    },
+    {
+      "key": "ponte-1",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+      }
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Explicar uma conta sem pular a ideia\n\nMostrar base, movimento e resultado antes de pedir rapidez.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-responsaveis-a02-p02"
+    },
+    {
+      "key": "ponte-2",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Dinheiro sem vergonha ou obrigação",
+      "objective": "Usar situações fictícias sem transferir responsabilidades adultas.",
+      "intent": "explanation",
+      "blockKeys": ["video-1", "ponte-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Explicar uma conta sem pular a ideia",
+      "objective": "Mostrar base, movimento e resultado antes de pedir rapidez.",
+      "intent": "explanation",
+      "blockKeys": ["video-2", "ponte-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    }
+  ]
+}

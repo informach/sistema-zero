@@ -1,0 +1,46 @@
+[
+  {
+    "id": "canguru-j",
+    "titulo": "Canguru J · 1º–2º EM",
+    "band": "visionario",
+    "questoes": 30,
+    "minutos": 100,
+    "discursivo": false,
+    "nota": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+    "regra": "Canguru: cada erro desconta 25% dos pontos da questão; branco vale zero; acrescentam-se 24 pontos (P/E) ou 30 (demais).",
+    "atividadeNativa": "exam.mo.canguru-j"
+  },
+  {
+    "id": "canguru-s",
+    "titulo": "Canguru S · 3º EM",
+    "band": "visionario",
+    "questoes": 30,
+    "minutos": 100,
+    "discursivo": false,
+    "nota": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+    "regra": "Canguru: cada erro desconta 25% dos pontos da questão; branco vale zero; acrescentam-se 24 pontos (P/E) ou 30 (demais).",
+    "atividadeNativa": "exam.mo.canguru-s"
+  },
+  {
+    "id": "obmep-3-fase-1",
+    "titulo": "OBMEP 3 · 1ª fase",
+    "band": "visionario",
+    "questoes": 20,
+    "minutos": 150,
+    "discursivo": false,
+    "nota": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+    "regra": "Cada questão objetiva vale um ponto.",
+    "atividadeNativa": "exam.mo.obmep-3-fase-1"
+  },
+  {
+    "id": "obmep-3-fase-2",
+    "titulo": "OBMEP 3 · 2ª fase",
+    "band": "visionario",
+    "questoes": 6,
+    "minutos": 180,
+    "discursivo": true,
+    "nota": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+    "regra": "Seis questões de até 20 pontos; a=4, b=6, c=10 na rubrica deste simulado. Métodos alternativos corretos são aceitos.",
+    "atividadeNativa": "exam.mo.obmep-3-fase-2"
+  }
+]

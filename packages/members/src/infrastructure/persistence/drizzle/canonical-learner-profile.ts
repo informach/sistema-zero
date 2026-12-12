@@ -8,6 +8,7 @@ import { lockCanonicalSubject } from './canonical-subject-lock'
 import { creationProfileOrigins } from './creation-profile-origin.schema'
 import type { Database } from './db'
 import { institutionalProfileProvenance } from './institutional-profile-provenance'
+import { hasLearnerProfileErasureFence } from './learner-profile-erasure-state'
 import { canonicalLearnerProfiles, kidsJourneyEarned } from './schema'
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
@@ -22,6 +23,11 @@ async function lockCanonicalLearnerState(
   options: { allowDeleted?: boolean } = {},
 ) {
   await lockCanonicalSubject(tx, { kind: 'learner_profile', ...input }, beforeSql)
+  if (
+    !options.allowDeleted &&
+    (await hasLearnerProfileErasureFence(tx, input.profileId, beforeSql))
+  )
+    throw new LearnerProfileConflictError()
   const institutional =
     input.creatorAccountSnapshotId === null
       ? institutionalProfileProvenance(

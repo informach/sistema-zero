@@ -2,6 +2,8 @@ import assert from 'node:assert/strict'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { waitForContainerImage } from './container-rollout.ts'
+import { pythonReleaseConfigurationTransition } from './runtime-python-release-config.mjs'
+import { runtimeBindingPlan, verifyRuntimeBindings } from './runtime-release-bindings.mjs'
 
 // Operational entry point: only the main-only GitHub workflow supplies credentials.
 const root = fileURLToPath(new URL('../', import.meta.url))
@@ -60,6 +62,49 @@ const variables = (info) =>
   Object.fromEntries(
     info.resources.bindings.filter((x) => x.type === 'plain_text').map((x) => [x.name, x.text]),
   )
+async function reviewedPythonTransition(before, desired, selected) {
+  const current = variables(before)
+  const selector = 'STUDIO_PYTHON_DISTRIBUTIONS_SHA256'
+  if (current[selector] === desired[selector]) return {}
+  // A changed selector requires pinned source metadata AND the remotely stored
+  // complete marker. No configuration-only shortcut may expose missing SDK bytes.
+  const descriptor = JSON.parse(
+    await readFile(`${root}../../scripts/release/objectives-python-${target}.json`, 'utf8'),
+  )
+  const bucket = selected.r2_buckets.find((item) => item.binding === 'PYTHON_INPUTS')?.bucket_name
+  assert.equal(
+    bucket,
+    target === 'staging' ? 'sistemazero-studio-artifacts-staging' : 'sistemazero-studio-artifacts',
+  )
+  async function object(key, filename) {
+    const file = `${imageDirectory}/${filename}`
+    await wrangler(['r2', 'object', 'get', `${bucket}/${key}`, '--file', file, '--remote'])
+    const bytes = await readFile(file)
+    assert(bytes.length <= 2_000_000)
+    return bytes
+  }
+  const beforeBytes = await object(
+    `runtime-configs/${descriptor.beforeSha256}.json`,
+    'python-before.json',
+  )
+  const afterBytes = await object(
+    `runtime-configs/${descriptor.afterSha256}.json`,
+    'python-after.json',
+  )
+  const markerBytes = await object(
+    `runtimes/${descriptor.runtimeManifestSha256}/complete.json`,
+    'python-complete.json',
+  )
+  return pythonReleaseConfigurationTransition(
+    before.resources.bindings,
+    desired,
+    descriptor,
+    beforeBytes,
+    afterBytes,
+    markerBytes,
+    target,
+  )
+}
 const applicationNames = (env) =>
   env === 'staging'
     ? [
@@ -116,8 +161,23 @@ try {
   const expectedVars = target === 'staging' ? config.env.staging.vars : config.vars
   assert.equal(await latest(target), previous, 'Worker changed before deployment')
   const before = await version(target, previous)
+  const selected = target === 'staging' ? config.env.staging : config
+  const plainTextChanges = await reviewedPythonTransition(before, expectedVars, selected)
+  const bindingPlan = runtimeBindingPlan(
+    before.resources.bindings,
+    selected,
+    config.migrations,
+    plainTextChanges,
+  )
+  receipt.plannedBindingAdditions = bindingPlan.additions
+  receipt.reviewedSettingChanges = plainTextChanges
   assert(
-    canonical(variables(before)) === canonical(expectedVars),
+    canonical({
+      ...variables(before),
+      ...Object.fromEntries(
+        Object.entries(plainTextChanges).map(([name, value]) => [name, value.after]),
+      ),
+    }) === canonical(expectedVars),
     'Active runtime configuration differs from reviewed source',
   )
   if (target === 'production')
@@ -144,7 +204,6 @@ try {
   if (target === 'production') await applications('staging', imageRef, false)
   assert.equal(await latest(target), previous, 'Worker changed during the image push')
   if (target === 'production') assert.equal(await latest('staging'), previousStage)
-  const selected = target === 'staging' ? config.env.staging : config
   for (const container of selected.containers) container.image = imageRef
   config.keep_vars = true
   const temporary = `${root}.runtime-release.wrangler.jsonc`
@@ -162,10 +221,7 @@ try {
   await applications(target, imageRef, true)
   const after = await version(target, receipt.workerVersion)
   assert(canonical(variables(after)) === canonical(expectedVars), 'Runtime variables changed')
-  assert.deepEqual(
-    after.resources.bindings.toSorted((a, b) => a.name.localeCompare(b.name)),
-    before.resources.bindings.toSorted((a, b) => a.name.localeCompare(b.name)),
-  )
+  receipt.bindingAdditions = verifyRuntimeBindings(bindingPlan, after.resources.bindings)
   const url =
     target === 'staging'
       ? 'https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev'

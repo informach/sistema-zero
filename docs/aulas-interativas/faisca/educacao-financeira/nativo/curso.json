@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "courseSlug": "educacao-financeira-faisca",
+  "learner": "child",
+  "lessonFiles": [
+    "aula-1.manifesto.json",
+    "aula-2.manifesto.json",
+    "aula-3.manifesto.json",
+    "aula-4.manifesto.json",
+    "aula-5.manifesto.json",
+    "aula-6.manifesto.json"
+  ]
+}

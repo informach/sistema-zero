@@ -39,6 +39,16 @@ const FORMATO_DA_FERRAMENTA: Record<CreativeToolId, string> = {
   pensa: 'Quadro do Pensa',
 }
 
+/**
+ * O tamanho guardado da criação, do jeito que se lê (o Inventor compara formatos e tamanhos):
+ * "800 B", "120 KB", "1,4 MB". O Pensa não manda tamanho, e aí nada aparece.
+ */
+export function tamanhoLegivel(bytes: number): string {
+  if (bytes < 1000) return `${bytes} B`
+  if (bytes < 1_000_000) return `${Math.round(bytes / 1000)} KB`
+  return `${(bytes / 1_000_000).toFixed(1).replace('.', ',')} MB`
+}
+
 /** "ontem às 19h40": o dia como no Construtor e a hora, para achar a versão certa (Inventor). */
 export function quandoComHora(iso: string, agora = new Date()): string {
   const dia = quandoFoi(iso, agora)
@@ -145,7 +155,7 @@ export function ConstrutorAcervo({
                   <b className="truncate font-black">{criacao.title}</b>
                   <span className="font-bold text-(--sz-ink-muted) text-sm">
                     {inventor && criacao.tool
-                      ? `${FORMATO_DA_FERRAMENTA[criacao.tool]} · editável`
+                      ? `${FORMATO_DA_FERRAMENTA[criacao.tool]} · editável${criacao.bytes ? ` · ${tamanhoLegivel(criacao.bytes)}` : ''}`
                       : (ferramenta?.nome ?? 'Criação')}
                     {quando ? ` · ${quando}` : ''}
                   </span>

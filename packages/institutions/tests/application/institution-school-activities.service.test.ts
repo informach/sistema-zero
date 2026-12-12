@@ -1002,6 +1002,59 @@ describe('os recados por atividade (E4, P8 e K4)', () => {
     )
   })
 
+  test('Marco B: em casa, a criança lê todas as abertas (também as só de sala), com prazo, professora e recado não lido', async () => {
+    const { service, gateway, quinto, ana } = montar()
+    const { activity: casa } = await service.create(
+      A,
+      {
+        classId: quinto,
+        content: jornada,
+        dueOn: '2027-03-16',
+        mayContinueAtHome: true,
+        open: true,
+      },
+      paula,
+    )
+    const { activity: sala } = await service.create(
+      A,
+      { classId: quinto, content: biblioteca, open: true },
+      paula,
+    )
+    const { activity: fechada } = await service.create(
+      A,
+      { classId: quinto, content: biblioteca, open: true },
+      paula,
+    )
+    await service.close(A, fechada.id, paula)
+    // O rascunho não aparece.
+    await service.create(A, { classId: quinto, content: jornada }, paula)
+    await service.sendMessage(A, casa.id, ana, { body: 'Não esqueça do placar.' }, paula)
+
+    gateway.owners.set(perfil(1), FAMILIA)
+    const lidas = await service.learnerHomeActivities(FAMILIA, perfil(1))
+    expect(lidas.map((item) => item.activityId)).toEqual([casa.id, sala.id])
+    expect(lidas[0]).toMatchObject({
+      className: '5º A',
+      kind: 'jornada_aula',
+      title: 'A luz do farol',
+      dueOn: '2027-03-16',
+      mayContinueAtHome: true,
+      teacherName: 'Paula',
+      unreadMessages: 1,
+    })
+    expect(lidas[1]).toMatchObject({ mayContinueAtHome: false, dueOn: null, unreadMessages: 0 })
+    // Ler em casa não marca o recado como lido.
+    expect((await service.learnerHomeActivities(FAMILIA, perfil(1)))[0]?.unreadMessages).toBe(1)
+    // O perfil de outra conta: 404 sem dizer se existe; o auth fora: 502.
+    expect(await falha(() => service.learnerHomeActivities(MARCOS, perfil(1)))).toBeInstanceOf(
+      SchoolNotFoundError,
+    )
+    gateway.down = true
+    expect(await falha(() => service.learnerHomeActivities(FAMILIA, perfil(1)))).toBeInstanceOf(
+      UpstreamUnavailableError,
+    )
+  })
+
   test('revisão: o teto das atividades do aluno vale depois do filtro de quem recebeu', async () => {
     const { service, quinto, bia } = montar()
     // A mais velha vai para a turma toda (a Ana recebe); as 50 mais novas, só para a Bia.

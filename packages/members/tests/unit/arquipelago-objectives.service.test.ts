@@ -27,6 +27,7 @@ import {
   InMemoryStudioSubmissionRepository,
 } from '../fakes/in-memory'
 import { InMemoryLearningRepository } from '../fakes/learning-in-memory'
+import { studioObjectiveRequestAuthority } from '../fakes/studio-objective-request-authority'
 
 /**
  * Os objetivos dos desafios do Arquipélago passam pelo MESMO verificador das aulas
@@ -133,13 +134,16 @@ const analisar = (
   servico: ArquipelagoObjectivesService,
   over: Partial<Parameters<ArquipelagoObjectivesService['analisar']>[0]> = {},
 ) =>
-  servico.analisar({
-    audience: 'kids',
-    projetoInicial: inicial,
-    gabarito: gabaritoCompleto,
-    objetivos: [usaRepetir, anda, extra],
-    ...over,
-  })
+  servico.analisar(
+    {
+      audience: 'kids',
+      projetoInicial: inicial,
+      gabarito: gabaritoCompleto,
+      objetivos: [usaRepetir, anda, extra],
+      ...over,
+    },
+    studioObjectiveRequestAuthority(),
+  )
 
 const codigos = (analise: { problemas: { codigo: string }[] }) =>
   analise.problemas.map((p) => p.codigo)
@@ -425,18 +429,69 @@ describe('analisar', () => {
 })
 
 describe('verificar', () => {
+  test('referência privada aceita memória coerente renomeada e remete o símbolo real ao executor', async () => {
+    const source = (code: string) => ({
+      formatVersion: 2,
+      name: 'Memória',
+      files: { 'index.html': '', 'style.css': '', 'script.js': code },
+    })
+    const { executor, chamadas } = executorFalso(() => true)
+    const response = await criar(executor).verificar(
+      {
+        requester: '7a1f3c4e-2b8d-4c6a-9e1f-0d2c3b4a5e6f',
+        accountId: null,
+        mission: { id: '7a1f3c4e-2b8d-4c6a-9e1f-0d2c3b4a5e6f', revision: 1 },
+        audience: 'kids',
+        projetoInicial: source(''),
+        gabarito: source('let temRegador = false;'),
+        projeto: source('let minhaAgua = false;'),
+        objetivos: [
+          {
+            id: 'memoria',
+            label: 'Guarde uma memória',
+            rule: { type: 'declaresVariable', name: 'temRegador' },
+          },
+          {
+            id: 'valor',
+            label: 'Comece sem água',
+            rule: {
+              type: 'behavior',
+              steps: [],
+              expect: {
+                target: { kind: 'value', path: 'temRegador' },
+                compare: 'equals',
+                value: false,
+              },
+            },
+          },
+        ],
+      },
+      studioObjectiveRequestAuthority(),
+    )
+    expect(response.passou).toBe(true)
+    expect(chamadas[0]?.objectives[0]?.rule).toMatchObject({
+      expect: { target: { kind: 'value', path: 'minhaAgua' } },
+    })
+  })
+
   const verificar = (
     servico: ArquipelagoObjectivesService,
     over: Partial<Parameters<ArquipelagoObjectivesService['verificar']>[0]> = {},
   ) =>
-    servico.verificar({
-      requester: '7a1f3c4e-2b8d-4c6a-9e1f-0d2c3b4a5e6f',
-      audience: 'kids',
-      objetivos: [usaRepetir, anda, extra],
-      projetoInicial: inicial,
-      projeto: gabarito,
-      ...over,
-    })
+    servico.verificar(
+      {
+        requester: '7a1f3c4e-2b8d-4c6a-9e1f-0d2c3b4a5e6f',
+        accountId: '7a1f3c4e-2b8d-4c6a-9e1f-0d2c3b4a5e6f',
+        mission: { id: '7a1f3c4e-2b8d-4c6a-9e1f-0d2c3b4a5e6f', revision: 1 },
+        audience: 'kids',
+        objetivos: [usaRepetir, anda, extra],
+        projetoInicial: inicial,
+        gabarito: gabaritoCompleto,
+        projeto: gabarito,
+        ...over,
+      },
+      studioObjectiveRequestAuthority(),
+    )
 
   test('passa com os obrigatórios; o extra não tranca; o limite do executor é de quem joga', async () => {
     const { executor, chamadas } = executorFalso(() => true)

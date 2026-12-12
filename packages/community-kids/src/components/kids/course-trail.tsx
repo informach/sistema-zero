@@ -4,7 +4,6 @@ import Link from 'next/link'
 import { cn } from '@/lib/cn'
 import type { CourseDetailView } from '@/lib/types'
 import { KidsMascot } from './mascot'
-import { TrailChest } from './trail-chest'
 import { balloonLabel, buildTrail, type TrailArtSide, type TrailNode } from './trail-layout'
 import { TrailUnitBody } from './trail-unit-body'
 import { UNIT_THEME_CLASS } from './unit-theme'
@@ -165,18 +164,8 @@ export function CourseTrail({ course }: { course: CourseDetailView }) {
                   )
                 })}
 
-                <li className="relative" style={{ height: 'var(--trail-row)' }}>
-                  <TrailChest
-                    courseSlug={course.slug}
-                    moduleId={unit.module.id}
-                    unitNumber={unitIndex + 1}
-                    // Sem `chest` do servidor (curso adulto, ou resposta de um
-                    // deploy anterior) o baú fica DECORATIVO: prometer "ganhe 0 XP"
-                    // num botão seria pior que não ter botão.
-                    chest={unit.module.chest}
-                    offset={unit.chest.offset}
-                  />
-                </li>
+                {/* Marco B (B4): o baú saiu da página do curso em todas as faixas. Os baús das
+                    unidades continuam pagáveis pela trilha (o baú da etapa abre todos de uma vez). */}
               </ol>
             </TrailUnitBody>
           </section>

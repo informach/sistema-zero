@@ -1,0 +1,5 @@
+[engaging, energetic, conversational voice] A raiz quadrada principal é não negativa. Por isso, a raiz de x ao quadrado é |x|. Produtos de potências de mesma base somam expoentes; potências de potências multiplicam expoentes. Essas regras não distribuem raízes sobre somas: a raiz de 9 mais 16 é 5, não 7. Uma dízima periódica pode virar fração ao multiplicar por uma potência de dez e subtrair a repetição. Se x é igual a 0,272727…, 100x menos x é igual a 27, então x é igual a 27 dividido por 99 é igual a 3 dividido por 11. Aproximar uma raiz por quadrados vizinhos fornece um intervalo e ajuda a avaliar a plausibilidade.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Identifique as condições e a pergunta antes de decidir. Calcule a raiz quadrada principal de 144. Pause para preparar sua ideia. Depois continue para conferir. 12 ao quadrado é igual a 144; a raiz principal é não negativa. Compare o raciocínio com o modelo. Apoio de leitura continua disponível. Quando terminar, clique em Concluir aula.

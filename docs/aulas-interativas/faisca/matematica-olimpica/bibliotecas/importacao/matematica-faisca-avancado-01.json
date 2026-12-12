@@ -1,0 +1,4075 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "sistemazero.matematica.olimpica",
+  "key": "matematica-faisca-avancado",
+  "contentVersion": 1,
+  "library": {
+    "slug": "matematica-faisca-avancado",
+    "title": "Matemática · Faísca · Avançado",
+    "description": "Composição editorial de matemática por faixa e dificuldade. Importar como rascunho e conferir identidades e vínculos na prévia.",
+    "curriculumFramework": null
+  },
+  "activities": [
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.faisca.f-contar.advanced.1",
+      "contentVersion": 1,
+      "content": {
+        "title": "Avançado · Desafio 01",
+        "description": "Resolver, conferir e explicar uma relação de contar.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Ouça a pergunta. Mostre sua ideia. Depois confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Explorar uma coleção ou peça familiar. Observar quantidade, compreensão oral e modo de apontar antes de usar o registro numérico.",
+          "Demonstrar uma ação e deixar o efeito visível. Relacionar a palavra falada ao objeto; não exigir que leia o comando.",
+          "A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.",
+          "Repetir com uma pequena mudança, mantendo o modelo visível se necessário. A ajuda operacional continua disponível.",
+          "Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 12,
+            "prerequisites": [],
+            "supports": [
+              "Fala, gesto, objetos grandes e apontamento. Uma relação por vez; leitura pelo adulto. A manipulação faz parte da explicação."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Monte dois grupos com 3 peças cada, um em fila e outro espalhado. Mostre como conferir que são iguais, sem confiar no comprimento da fila.",
+                    "hints": [
+                      "Faça pares com as peças.",
+                      "Compare sua ideia com as peças ou o desenho."
+                    ],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Mostre ou explique sua ideia",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "Formar 3 pares, um objeto de cada grupo, sem sobrar peças.",
+                      "rubric": [
+                        "Faz correspondência um a um.",
+                        "Mostra que não sobrou objeto.",
+                        "Mantém a quantidade ao mudar a disposição."
+                      ],
+                      "explanation": "Formar 3 pares, um objeto de cada grupo, sem sobrar peças."
+                    },
+                    "representationTools": "math-board",
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe e mostre sua ideia",
+                      "description": "Um grupo forma uma fila única. O outro está espalhado, com a mesma quantidade de peças, para comparar por pares.",
+                      "width": 800,
+                      "height": 440,
+                      "elements": [
+                        {
+                          "shape": "circle",
+                          "center": [55, 125],
+                          "radius": 17,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [107, 125],
+                          "radius": 17,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [159, 125],
+                          "radius": 17,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [445, 110],
+                          "radius": 23,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [670, 295],
+                          "radius": 23,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [560, 205],
+                          "radius": 23,
+                          "color": "amber",
+                          "outline": false
+                        }
+                      ]
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-contar",
+                  "problemFamilyKey": "mo:f-contar:advanced",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.f-contar.advanced.1"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-contagem-numeracao",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Contar",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Exige justificar uma relação geral, limite, construção ou contraexemplo.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Fala, gesto, objetos grandes e apontamento. Uma relação por vez; leitura pelo adulto. A manipulação faz parte da explicação."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.faisca.f-contar.advanced.1",
+          "sourceKind": "deep-challenge",
+          "skillKeys": ["f-contar"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "challenge",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.faisca.f-contar.advanced.2",
+      "contentVersion": 1,
+      "content": {
+        "title": "Avançado · Desafio 02",
+        "description": "Resolver, conferir e explicar uma relação de contar.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Ouça a pergunta. Mostre sua ideia. Depois confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Explorar uma coleção ou peça familiar. Observar quantidade, compreensão oral e modo de apontar antes de usar o registro numérico.",
+          "Demonstrar uma ação e deixar o efeito visível. Relacionar a palavra falada ao objeto; não exigir que leia o comando.",
+          "A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.",
+          "Repetir com uma pequena mudança, mantendo o modelo visível se necessário. A ajuda operacional continua disponível.",
+          "Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 12,
+            "prerequisites": [],
+            "supports": [
+              "Fala, gesto, objetos grandes e apontamento. Uma relação por vez; leitura pelo adulto. A manipulação faz parte da explicação."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Monte dois grupos com 4 peças cada, um em fila e outro espalhado. Mostre como conferir que são iguais, sem confiar no comprimento da fila.",
+                    "hints": [
+                      "Faça pares com as peças.",
+                      "Compare sua ideia com as peças ou o desenho."
+                    ],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Mostre ou explique sua ideia",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "Formar 4 pares, um objeto de cada grupo, sem sobrar peças.",
+                      "rubric": [
+                        "Faz correspondência um a um.",
+                        "Mostra que não sobrou objeto.",
+                        "Mantém a quantidade ao mudar a disposição."
+                      ],
+                      "explanation": "Formar 4 pares, um objeto de cada grupo, sem sobrar peças."
+                    },
+                    "representationTools": "math-board",
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe e mostre sua ideia",
+                      "description": "Um grupo forma uma fila única. O outro está espalhado, com a mesma quantidade de peças, para comparar por pares.",
+                      "width": 800,
+                      "height": 440,
+                      "elements": [
+                        {
+                          "shape": "circle",
+                          "center": [55, 125],
+                          "radius": 17,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [107, 125],
+                          "radius": 17,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [159, 125],
+                          "radius": 17,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [211, 125],
+                          "radius": 17,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [445, 110],
+                          "radius": 23,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [670, 295],
+                          "radius": 23,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [560, 205],
+                          "radius": 23,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [715, 125],
+                          "radius": 23,
+                          "color": "amber",
+                          "outline": false
+                        }
+                      ]
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-contar",
+                  "problemFamilyKey": "mo:f-contar:advanced",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.f-contar.advanced.2"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-contagem-numeracao",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Contar",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Exige justificar uma relação geral, limite, construção ou contraexemplo.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Fala, gesto, objetos grandes e apontamento. Uma relação por vez; leitura pelo adulto. A manipulação faz parte da explicação."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.faisca.f-contar.advanced.2",
+          "sourceKind": "deep-challenge",
+          "skillKeys": ["f-contar"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "challenge",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.faisca.f-contar.advanced.3",
+      "contentVersion": 1,
+      "content": {
+        "title": "Avançado · Desafio 03",
+        "description": "Resolver, conferir e explicar uma relação de contar.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Ouça a pergunta. Mostre sua ideia. Depois confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Explorar uma coleção ou peça familiar. Observar quantidade, compreensão oral e modo de apontar antes de usar o registro numérico.",
+          "Demonstrar uma ação e deixar o efeito visível. Relacionar a palavra falada ao objeto; não exigir que leia o comando.",
+          "A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.",
+          "Repetir com uma pequena mudança, mantendo o modelo visível se necessário. A ajuda operacional continua disponível.",
+          "Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 12,
+            "prerequisites": [],
+            "supports": [
+              "Fala, gesto, objetos grandes e apontamento. Uma relação por vez; leitura pelo adulto. A manipulação faz parte da explicação."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Monte dois grupos com 5 peças cada, um em fila e outro espalhado. Mostre como conferir que são iguais, sem confiar no comprimento da fila.",
+                    "hints": [
+                      "Faça pares com as peças.",
+                      "Compare sua ideia com as peças ou o desenho."
+                    ],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Mostre ou explique sua ideia",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "Formar 5 pares, um objeto de cada grupo, sem sobrar peças.",
+                      "rubric": [
+                        "Faz correspondência um a um.",
+                        "Mostra que não sobrou objeto.",
+                        "Mantém a quantidade ao mudar a disposição."
+                      ],
+                      "explanation": "Formar 5 pares, um objeto de cada grupo, sem sobrar peças."
+                    },
+                    "representationTools": "math-board",
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe e mostre sua ideia",
+                      "description": "Um grupo forma uma fila única. O outro está espalhado, com a mesma quantidade de peças, para comparar por pares.",
+                      "width": 800,
+                      "height": 440,
+                      "elements": [
+                        {
+                          "shape": "circle",
+                          "center": [55, 125],
+                          "radius": 17,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [107, 125],
+                          "radius": 17,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [159, 125],
+                          "radius": 17,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [211, 125],
+                          "radius": 17,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [263, 125],
+                          "radius": 17,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [445, 110],
+                          "radius": 23,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [670, 295],
+                          "radius": 23,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [560, 205],
+                          "radius": 23,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [715, 125],
+                          "radius": 23,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [450, 325],
+                          "radius": 23,
+                          "color": "amber",
+                          "outline": false
+                        }
+                      ]
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-contar",
+                  "problemFamilyKey": "mo:f-contar:advanced",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.f-contar.advanced.3"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-contagem-numeracao",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Contar",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Exige justificar uma relação geral, limite, construção ou contraexemplo.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Fala, gesto, objetos grandes e apontamento. Uma relação por vez; leitura pelo adulto. A manipulação faz parte da explicação."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.faisca.f-contar.advanced.3",
+          "sourceKind": "deep-challenge",
+          "skillKeys": ["f-contar"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "challenge",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.faisca.f-contar.advanced.4",
+      "contentVersion": 1,
+      "content": {
+        "title": "Avançado · Desafio 04",
+        "description": "Resolver, conferir e explicar uma relação de contar.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Ouça a pergunta. Mostre sua ideia. Depois confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Explorar uma coleção ou peça familiar. Observar quantidade, compreensão oral e modo de apontar antes de usar o registro numérico.",
+          "Demonstrar uma ação e deixar o efeito visível. Relacionar a palavra falada ao objeto; não exigir que leia o comando.",
+          "A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.",
+          "Repetir com uma pequena mudança, mantendo o modelo visível se necessário. A ajuda operacional continua disponível.",
+          "Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 12,
+            "prerequisites": [],
+            "supports": [
+              "Fala, gesto, objetos grandes e apontamento. Uma relação por vez; leitura pelo adulto. A manipulação faz parte da explicação."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Monte dois grupos com 6 peças cada, um em fila e outro espalhado. Mostre como conferir que são iguais, sem confiar no comprimento da fila.",
+                    "hints": [
+                      "Faça pares com as peças.",
+                      "Compare sua ideia com as peças ou o desenho."
+                    ],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Mostre ou explique sua ideia",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "Formar 6 pares, um objeto de cada grupo, sem sobrar peças.",
+                      "rubric": [
+                        "Faz correspondência um a um.",
+                        "Mostra que não sobrou objeto.",
+                        "Mantém a quantidade ao mudar a disposição."
+                      ],
+                      "explanation": "Formar 6 pares, um objeto de cada grupo, sem sobrar peças."
+                    },
+                    "representationTools": "math-board",
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe e mostre sua ideia",
+                      "description": "Um grupo forma uma fila única. O outro está espalhado, com a mesma quantidade de peças, para comparar por pares.",
+                      "width": 800,
+                      "height": 440,
+                      "elements": [
+                        {
+                          "shape": "circle",
+                          "center": [55, 125],
+                          "radius": 17,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [107, 125],
+                          "radius": 17,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [159, 125],
+                          "radius": 17,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [211, 125],
+                          "radius": 17,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [263, 125],
+                          "radius": 17,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [315, 125],
+                          "radius": 17,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [445, 110],
+                          "radius": 23,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [670, 295],
+                          "radius": 23,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [560, 205],
+                          "radius": 23,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [715, 125],
+                          "radius": 23,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [450, 325],
+                          "radius": 23,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [650, 205],
+                          "radius": 23,
+                          "color": "amber",
+                          "outline": false
+                        }
+                      ]
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-contar",
+                  "problemFamilyKey": "mo:f-contar:advanced",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.f-contar.advanced.4"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-contagem-numeracao",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Contar",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Exige justificar uma relação geral, limite, construção ou contraexemplo.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Fala, gesto, objetos grandes e apontamento. Uma relação por vez; leitura pelo adulto. A manipulação faz parte da explicação."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.faisca.f-contar.advanced.4",
+          "sourceKind": "deep-challenge",
+          "skillKeys": ["f-contar"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "challenge",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.faisca.f-operar.advanced.1",
+      "contentVersion": 1,
+      "content": {
+        "title": "Avançado · Desafio 05",
+        "description": "Resolver, conferir e explicar uma relação de operar.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Ouça a pergunta. Mostre sua ideia. Depois confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Explorar uma coleção ou peça familiar. Observar quantidade, compreensão oral e modo de apontar antes de usar o registro numérico.",
+          "Demonstrar uma ação e deixar o efeito visível. Relacionar a palavra falada ao objeto; não exigir que leia o comando.",
+          "A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.",
+          "Repetir com uma pequena mudança, mantendo o modelo visível se necessário. A ajuda operacional continua disponível.",
+          "Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 12,
+            "prerequisites": [],
+            "supports": [
+              "Fala, gesto, objetos grandes e apontamento. Uma relação por vez; leitura pelo adulto. A manipulação faz parte da explicação."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Há 5 peças em um grupo e 3 em outro. Você pode transferir peças. Deixe os grupos iguais e mostre por que funciona.",
+                    "hints": [
+                      "Mostre o que chegou ou saiu.",
+                      "Compare sua ideia com as peças ou o desenho."
+                    ],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Mostre ou explique sua ideia",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "Transferir uma peça: ambos ficam com 4. O grupo maior perde uma e o menor ganha uma.",
+                      "rubric": [
+                        "Mostra uma transferência.",
+                        "Confere as duas quantidades.",
+                        "Explica as duas mudanças."
+                      ],
+                      "explanation": "Transferir uma peça: ambos ficam com 4. O grupo maior perde uma e o menor ganha uma."
+                    },
+                    "representationTools": "math-board",
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe e mostre sua ideia",
+                      "description": "Há 5 peças em um grupo e 3 em outro. Você pode transferir peças. Deixe os grupos iguais e mostre por que funciona.",
+                      "width": 800,
+                      "height": 440,
+                      "elements": [
+                        {
+                          "shape": "circle",
+                          "center": [105, 140],
+                          "radius": 20,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [170, 140],
+                          "radius": 20,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [235, 140],
+                          "radius": 20,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [300, 140],
+                          "radius": 20,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [105, 205],
+                          "radius": 20,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [475, 140],
+                          "radius": 20,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [540, 140],
+                          "radius": 20,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [605, 140],
+                          "radius": 20,
+                          "color": "amber",
+                          "outline": false
+                        }
+                      ]
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-operar",
+                  "problemFamilyKey": "mo:f-operar:advanced",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.f-operar.advanced.1"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-operacoes-calculo",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Operar",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Exige justificar uma relação geral, limite, construção ou contraexemplo.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Fala, gesto, objetos grandes e apontamento. Uma relação por vez; leitura pelo adulto. A manipulação faz parte da explicação."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.faisca.f-operar.advanced.1",
+          "sourceKind": "deep-challenge",
+          "skillKeys": ["f-operar"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "challenge",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.faisca.f-operar.advanced.2",
+      "contentVersion": 1,
+      "content": {
+        "title": "Avançado · Desafio 06",
+        "description": "Resolver, conferir e explicar uma relação de operar.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Ouça a pergunta. Mostre sua ideia. Depois confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Explorar uma coleção ou peça familiar. Observar quantidade, compreensão oral e modo de apontar antes de usar o registro numérico.",
+          "Demonstrar uma ação e deixar o efeito visível. Relacionar a palavra falada ao objeto; não exigir que leia o comando.",
+          "A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.",
+          "Repetir com uma pequena mudança, mantendo o modelo visível se necessário. A ajuda operacional continua disponível.",
+          "Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 12,
+            "prerequisites": [],
+            "supports": [
+              "Fala, gesto, objetos grandes e apontamento. Uma relação por vez; leitura pelo adulto. A manipulação faz parte da explicação."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Há 6 peças em um grupo e 4 em outro. Você pode transferir peças. Deixe os grupos iguais e mostre por que funciona.",
+                    "hints": [
+                      "Mostre o que chegou ou saiu.",
+                      "Compare sua ideia com as peças ou o desenho."
+                    ],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Mostre ou explique sua ideia",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "Transferir uma peça: ambos ficam com 5. O grupo maior perde uma e o menor ganha uma.",
+                      "rubric": [
+                        "Mostra uma transferência.",
+                        "Confere as duas quantidades.",
+                        "Explica as duas mudanças."
+                      ],
+                      "explanation": "Transferir uma peça: ambos ficam com 5. O grupo maior perde uma e o menor ganha uma."
+                    },
+                    "representationTools": "math-board",
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe e mostre sua ideia",
+                      "description": "Há 6 peças em um grupo e 4 em outro. Você pode transferir peças. Deixe os grupos iguais e mostre por que funciona.",
+                      "width": 800,
+                      "height": 440,
+                      "elements": [
+                        {
+                          "shape": "circle",
+                          "center": [105, 140],
+                          "radius": 20,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [170, 140],
+                          "radius": 20,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [235, 140],
+                          "radius": 20,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [300, 140],
+                          "radius": 20,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [105, 205],
+                          "radius": 20,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [170, 205],
+                          "radius": 20,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [475, 140],
+                          "radius": 20,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [540, 140],
+                          "radius": 20,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [605, 140],
+                          "radius": 20,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [670, 140],
+                          "radius": 20,
+                          "color": "amber",
+                          "outline": false
+                        }
+                      ]
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-operar",
+                  "problemFamilyKey": "mo:f-operar:advanced",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.f-operar.advanced.2"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-operacoes-calculo",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Operar",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Exige justificar uma relação geral, limite, construção ou contraexemplo.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Fala, gesto, objetos grandes e apontamento. Uma relação por vez; leitura pelo adulto. A manipulação faz parte da explicação."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.faisca.f-operar.advanced.2",
+          "sourceKind": "deep-challenge",
+          "skillKeys": ["f-operar"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "challenge",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.faisca.f-operar.advanced.3",
+      "contentVersion": 1,
+      "content": {
+        "title": "Avançado · Desafio 07",
+        "description": "Resolver, conferir e explicar uma relação de operar.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Ouça a pergunta. Mostre sua ideia. Depois confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Explorar uma coleção ou peça familiar. Observar quantidade, compreensão oral e modo de apontar antes de usar o registro numérico.",
+          "Demonstrar uma ação e deixar o efeito visível. Relacionar a palavra falada ao objeto; não exigir que leia o comando.",
+          "A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.",
+          "Repetir com uma pequena mudança, mantendo o modelo visível se necessário. A ajuda operacional continua disponível.",
+          "Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 12,
+            "prerequisites": [],
+            "supports": [
+              "Fala, gesto, objetos grandes e apontamento. Uma relação por vez; leitura pelo adulto. A manipulação faz parte da explicação."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Há 7 peças em um grupo e 5 em outro. Você pode transferir peças. Deixe os grupos iguais e mostre por que funciona.",
+                    "hints": [
+                      "Mostre o que chegou ou saiu.",
+                      "Compare sua ideia com as peças ou o desenho."
+                    ],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Mostre ou explique sua ideia",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "Transferir uma peça: ambos ficam com 6. O grupo maior perde uma e o menor ganha uma.",
+                      "rubric": [
+                        "Mostra uma transferência.",
+                        "Confere as duas quantidades.",
+                        "Explica as duas mudanças."
+                      ],
+                      "explanation": "Transferir uma peça: ambos ficam com 6. O grupo maior perde uma e o menor ganha uma."
+                    },
+                    "representationTools": "math-board",
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe e mostre sua ideia",
+                      "description": "Há 7 peças em um grupo e 5 em outro. Você pode transferir peças. Deixe os grupos iguais e mostre por que funciona.",
+                      "width": 800,
+                      "height": 440,
+                      "elements": [
+                        {
+                          "shape": "circle",
+                          "center": [105, 140],
+                          "radius": 20,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [170, 140],
+                          "radius": 20,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [235, 140],
+                          "radius": 20,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [300, 140],
+                          "radius": 20,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [105, 205],
+                          "radius": 20,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [170, 205],
+                          "radius": 20,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [235, 205],
+                          "radius": 20,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [475, 140],
+                          "radius": 20,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [540, 140],
+                          "radius": 20,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [605, 140],
+                          "radius": 20,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [670, 140],
+                          "radius": 20,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [475, 205],
+                          "radius": 20,
+                          "color": "amber",
+                          "outline": false
+                        }
+                      ]
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-operar",
+                  "problemFamilyKey": "mo:f-operar:advanced",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.f-operar.advanced.3"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-operacoes-calculo",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Operar",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Exige justificar uma relação geral, limite, construção ou contraexemplo.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Fala, gesto, objetos grandes e apontamento. Uma relação por vez; leitura pelo adulto. A manipulação faz parte da explicação."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.faisca.f-operar.advanced.3",
+          "sourceKind": "deep-challenge",
+          "skillKeys": ["f-operar"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "challenge",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.faisca.f-operar.advanced.4",
+      "contentVersion": 1,
+      "content": {
+        "title": "Avançado · Desafio 08",
+        "description": "Resolver, conferir e explicar uma relação de operar.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Ouça a pergunta. Mostre sua ideia. Depois confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Explorar uma coleção ou peça familiar. Observar quantidade, compreensão oral e modo de apontar antes de usar o registro numérico.",
+          "Demonstrar uma ação e deixar o efeito visível. Relacionar a palavra falada ao objeto; não exigir que leia o comando.",
+          "A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.",
+          "Repetir com uma pequena mudança, mantendo o modelo visível se necessário. A ajuda operacional continua disponível.",
+          "Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 12,
+            "prerequisites": [],
+            "supports": [
+              "Fala, gesto, objetos grandes e apontamento. Uma relação por vez; leitura pelo adulto. A manipulação faz parte da explicação."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Há 8 peças em um grupo e 6 em outro. Você pode transferir peças. Deixe os grupos iguais e mostre por que funciona.",
+                    "hints": [
+                      "Mostre o que chegou ou saiu.",
+                      "Compare sua ideia com as peças ou o desenho."
+                    ],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Mostre ou explique sua ideia",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "Transferir uma peça: ambos ficam com 7. O grupo maior perde uma e o menor ganha uma.",
+                      "rubric": [
+                        "Mostra uma transferência.",
+                        "Confere as duas quantidades.",
+                        "Explica as duas mudanças."
+                      ],
+                      "explanation": "Transferir uma peça: ambos ficam com 7. O grupo maior perde uma e o menor ganha uma."
+                    },
+                    "representationTools": "math-board",
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe e mostre sua ideia",
+                      "description": "Há 8 peças em um grupo e 6 em outro. Você pode transferir peças. Deixe os grupos iguais e mostre por que funciona.",
+                      "width": 800,
+                      "height": 440,
+                      "elements": [
+                        {
+                          "shape": "circle",
+                          "center": [105, 140],
+                          "radius": 20,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [170, 140],
+                          "radius": 20,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [235, 140],
+                          "radius": 20,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [300, 140],
+                          "radius": 20,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [105, 205],
+                          "radius": 20,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [170, 205],
+                          "radius": 20,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [235, 205],
+                          "radius": 20,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [300, 205],
+                          "radius": 20,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [475, 140],
+                          "radius": 20,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [540, 140],
+                          "radius": 20,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [605, 140],
+                          "radius": 20,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [670, 140],
+                          "radius": 20,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [475, 205],
+                          "radius": 20,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [540, 205],
+                          "radius": 20,
+                          "color": "amber",
+                          "outline": false
+                        }
+                      ]
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-operar",
+                  "problemFamilyKey": "mo:f-operar:advanced",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.f-operar.advanced.4"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-operacoes-calculo",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Operar",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Exige justificar uma relação geral, limite, construção ou contraexemplo.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Fala, gesto, objetos grandes e apontamento. Uma relação por vez; leitura pelo adulto. A manipulação faz parte da explicação."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.faisca.f-operar.advanced.4",
+          "sourceKind": "deep-challenge",
+          "skillKeys": ["f-operar"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "challenge",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.faisca.f-padrao.advanced.1",
+      "contentVersion": 1,
+      "content": {
+        "title": "Avançado · Desafio 09",
+        "description": "Resolver, conferir e explicar uma relação de padrao.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Ouça a pergunta. Mostre sua ideia. Depois confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Explorar uma coleção ou peça familiar. Observar quantidade, compreensão oral e modo de apontar antes de usar o registro numérico.",
+          "Demonstrar uma ação e deixar o efeito visível. Relacionar a palavra falada ao objeto; não exigir que leia o comando.",
+          "A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.",
+          "Repetir com uma pequena mudança, mantendo o modelo visível se necessário. A ajuda operacional continua disponível.",
+          "Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 12,
+            "prerequisites": [],
+            "supports": [
+              "Fala, gesto, objetos grandes e apontamento. Uma relação por vez; leitura pelo adulto. A manipulação faz parte da explicação."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Crie um bloco com três posições e dois tipos de figura. Repita-o três vezes e esconda uma figura do meio. Mostre como a regra permite descobri-la.",
+                    "hints": [
+                      "Mostre a parte que recomeça.",
+                      "Compare sua ideia com as peças ou o desenho."
+                    ],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Mostre ou explique sua ideia",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "Por exemplo, sol, lua, lua; três repetições mantêm o bloco. A figura escondida deve coincidir com a posição correspondente do bloco.",
+                      "rubric": [
+                        "Define bloco de três posições.",
+                        "Repete sem mudar a regra.",
+                        "Justifica a figura escondida pela posição."
+                      ],
+                      "explanation": "Por exemplo, sol, lua, lua; três repetições mantêm o bloco. A figura escondida deve coincidir com a posição correspondente do bloco."
+                    },
+                    "representationTools": "math-board",
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe e mostre sua ideia",
+                      "description": "Crie um bloco com três posições e dois tipos de figura. Repita-o três vezes e esconda uma figura do meio. Mostre como a regra permite descobri-la.",
+                      "width": 800,
+                      "height": 440,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [130, 140],
+                          "width": 140,
+                          "height": 140,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [178, 230],
+                          "text": "?",
+                          "size": 45,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [320, 140],
+                          "width": 140,
+                          "height": 140,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [368, 230],
+                          "text": "?",
+                          "size": 45,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [510, 140],
+                          "width": 140,
+                          "height": 140,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [558, 230],
+                          "text": "?",
+                          "size": 45,
+                          "color": "ink"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-padrao",
+                  "problemFamilyKey": "mo:f-padrao:advanced",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.f-padrao.advanced.1"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-padroes-igualdade",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Padrao",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Exige justificar uma relação geral, limite, construção ou contraexemplo.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Fala, gesto, objetos grandes e apontamento. Uma relação por vez; leitura pelo adulto. A manipulação faz parte da explicação."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.faisca.f-padrao.advanced.1",
+          "sourceKind": "deep-challenge",
+          "skillKeys": ["f-padrao"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "challenge",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.faisca.f-forma.advanced.1",
+      "contentVersion": 1,
+      "content": {
+        "title": "Avançado · Desafio 10",
+        "description": "Resolver, conferir e explicar uma relação de forma.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Ouça a pergunta. Mostre sua ideia. Depois confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Explorar uma coleção ou peça familiar. Observar quantidade, compreensão oral e modo de apontar antes de usar o registro numérico.",
+          "Demonstrar uma ação e deixar o efeito visível. Relacionar a palavra falada ao objeto; não exigir que leia o comando.",
+          "A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.",
+          "Repetir com uma pequena mudança, mantendo o modelo visível se necessário. A ajuda operacional continua disponível.",
+          "Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 12,
+            "prerequisites": [],
+            "supports": [
+              "Fala, gesto, objetos grandes e apontamento. Uma relação por vez; leitura pelo adulto. A manipulação faz parte da explicação."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um colega diz que um quadrado deixa de ser quadrado quando uma ponta fica para baixo. Mostre uma maneira de conferir a ideia.",
+                    "hints": [
+                      "Passe o dedo pelo contorno.",
+                      "Compare sua ideia com as peças ou o desenho."
+                    ],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Mostre ou explique sua ideia",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "Girar uma peça quadrada e comparar seus lados e cantos; eles permanecem os mesmos.",
+                      "rubric": [
+                        "Usa a mesma peça antes e depois.",
+                        "Compara lados ou cantos.",
+                        "Distingue forma de posição."
+                      ],
+                      "explanation": "Girar uma peça quadrada e comparar seus lados e cantos; eles permanecem os mesmos."
+                    },
+                    "representationTools": "math-board",
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "A posição muda. A forma continua.",
+                      "description": "Dois quadrados iguais, um apoiado numa base e outro girado; os quatro lados permanecem iguais. Ao lado, um triângulo e um círculo para comparar.",
+                      "width": 800,
+                      "height": 440,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [110, 100],
+                          "width": 110,
+                          "height": 110,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[430, 80], [510, 160], [430, 240], [350, 160]],
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[120, 360], [200, 270], [280, 360]],
+                          "color": "amber",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [570, 315],
+                          "radius": 55,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [100, 50],
+                          "text": "Olhe os lados.",
+                          "size": 32,
+                          "color": "ink"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-forma",
+                  "problemFamilyKey": "mo:f-forma:advanced",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.f-forma.advanced.1"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-formas-transformacoes",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Forma",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Exige justificar uma relação geral, limite, construção ou contraexemplo.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Fala, gesto, objetos grandes e apontamento. Uma relação por vez; leitura pelo adulto. A manipulação faz parte da explicação."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.faisca.f-forma.advanced.1",
+          "sourceKind": "deep-challenge",
+          "skillKeys": ["f-forma"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "challenge",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.faisca.f-caminho.advanced.1",
+      "contentVersion": 1,
+      "content": {
+        "title": "Avançado · Desafio 11",
+        "description": "Resolver, conferir e explicar uma relação de caminho.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Ouça a pergunta. Mostre sua ideia. Depois confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Explorar uma coleção ou peça familiar. Observar quantidade, compreensão oral e modo de apontar antes de usar o registro numérico.",
+          "Demonstrar uma ação e deixar o efeito visível. Relacionar a palavra falada ao objeto; não exigir que leia o comando.",
+          "A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.",
+          "Repetir com uma pequena mudança, mantendo o modelo visível se necessário. A ajuda operacional continua disponível.",
+          "Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 12,
+            "prerequisites": [],
+            "supports": [
+              "Fala, gesto, objetos grandes e apontamento. Uma relação por vez; leitura pelo adulto. A manipulação faz parte da explicação."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Crie dois caminhos diferentes para a mesma peça chegar ao mesmo destino numa malha pequena. Mostre o começo e o fim.",
+                    "hints": [
+                      "Marque o começo do caminho.",
+                      "Compare sua ideia com as peças ou o desenho."
+                    ],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Mostre ou explique sua ideia",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "Por exemplo: direita e cima; ou cima e direita. Ambos chegam à casa diagonalmente vizinha.",
+                      "rubric": [
+                        "Marca a mesma partida.",
+                        "Mostra duas ordens diferentes de passos.",
+                        "Confere o mesmo destino."
+                      ],
+                      "explanation": "Por exemplo: direita e cima; ou cima e direita. Ambos chegam à casa diagonalmente vizinha."
+                    },
+                    "representationTools": "math-board",
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Do começo ao destino",
+                      "description": "Uma malha de quatro colunas e três linhas. O começo fica no canto inferior esquerdo e o destino no superior direito. Dois caminhos de sete passos seguem ordens diferentes, usando apenas direita e cima.",
+                      "width": 800,
+                      "height": 440,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [150, 110],
+                          "width": 70,
+                          "height": 70,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [220, 110],
+                          "width": 70,
+                          "height": 70,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [290, 110],
+                          "width": 70,
+                          "height": 70,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [360, 110],
+                          "width": 70,
+                          "height": 70,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [150, 180],
+                          "width": 70,
+                          "height": 70,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [220, 180],
+                          "width": 70,
+                          "height": 70,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [290, 180],
+                          "width": 70,
+                          "height": 70,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [360, 180],
+                          "width": 70,
+                          "height": 70,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [150, 250],
+                          "width": 70,
+                          "height": 70,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [220, 250],
+                          "width": 70,
+                          "height": 70,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [290, 250],
+                          "width": 70,
+                          "height": 70,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [360, 250],
+                          "width": 70,
+                          "height": 70,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[150, 320], [430, 320], [430, 110]],
+                          "color": "blue",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[150, 320], [150, 110], [430, 110]],
+                          "color": "amber",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [150, 320],
+                          "radius": 12,
+                          "color": "green",
+                          "outline": false
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [
+                            [430.0, 92.0],
+                            [434.66, 103.59],
+                            [447.12, 104.44],
+                            [437.53, 112.45],
+                            [440.58, 124.56],
+                            [430.0, 117.92],
+                            [419.42, 124.56],
+                            [422.47, 112.45],
+                            [412.88, 104.44],
+                            [425.34, 103.59]
+                          ],
+                          "color": "red",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [75, 380],
+                          "text": "Mude a ordem. Confira o destino.",
+                          "size": 32,
+                          "color": "ink"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-caminho",
+                  "problemFamilyKey": "mo:f-caminho:advanced",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.f-caminho.advanced.1"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-localizacao-caminhos",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Caminho",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Exige justificar uma relação geral, limite, construção ou contraexemplo.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Fala, gesto, objetos grandes e apontamento. Uma relação por vez; leitura pelo adulto. A manipulação faz parte da explicação."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.faisca.f-caminho.advanced.1",
+          "sourceKind": "deep-challenge",
+          "skillKeys": ["f-caminho"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "challenge",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.faisca.f-medida.advanced.1",
+      "contentVersion": 1,
+      "content": {
+        "title": "Avançado · Desafio 12",
+        "description": "Resolver, conferir e explicar uma relação de medida.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Ouça a pergunta. Mostre sua ideia. Depois confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Explorar uma coleção ou peça familiar. Observar quantidade, compreensão oral e modo de apontar antes de usar o registro numérico.",
+          "Demonstrar uma ação e deixar o efeito visível. Relacionar a palavra falada ao objeto; não exigir que leia o comando.",
+          "A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.",
+          "Repetir com uma pequena mudança, mantendo o modelo visível se necessário. A ajuda operacional continua disponível.",
+          "Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 12,
+            "prerequisites": [],
+            "supports": [
+              "Fala, gesto, objetos grandes e apontamento. Uma relação por vez; leitura pelo adulto. A manipulação faz parte da explicação."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Duas fitas parecem diferentes porque uma começa mais à frente. Como conferir qual é mais comprida?",
+                    "hints": [
+                      "Compare usando a mesma unidade.",
+                      "Compare sua ideia com as peças ou o desenho."
+                    ],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Mostre ou explique sua ideia",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "Alinhar os começos e comparar as pontas, ou medir ambas com a mesma unidade.",
+                      "rubric": [
+                        "Alinha o início ou escolhe a mesma unidade.",
+                        "Não compara só a posição final.",
+                        "Mostra uma conferência."
+                      ],
+                      "explanation": "Alinhar os começos e comparar as pontas, ou medir ambas com a mesma unidade."
+                    },
+                    "representationTools": "math-board",
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe e mostre sua ideia",
+                      "description": "Duas fitas parecem diferentes porque uma começa mais à frente. Como conferir qual é mais comprida?",
+                      "width": 800,
+                      "height": 440,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [80, 110],
+                          "width": 430,
+                          "height": 65,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [250, 270],
+                          "width": 380,
+                          "height": 65,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [100, 410],
+                          "text": "Como você pode conferir?",
+                          "size": 30,
+                          "color": "ink"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-medida",
+                  "problemFamilyKey": "mo:f-medida:advanced",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.f-medida.advanced.1"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-medidas",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Medida",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Exige justificar uma relação geral, limite, construção ou contraexemplo.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Fala, gesto, objetos grandes e apontamento. Uma relação por vez; leitura pelo adulto. A manipulação faz parte da explicação."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.faisca.f-medida.advanced.1",
+          "sourceKind": "deep-challenge",
+          "skillKeys": ["f-medida"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "challenge",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.faisca.f-pistas.advanced.1",
+      "contentVersion": 1,
+      "content": {
+        "title": "Avançado · Desafio 13",
+        "description": "Resolver, conferir e explicar uma relação de pistas.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Ouça a pergunta. Mostre sua ideia. Depois confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Explorar uma coleção ou peça familiar. Observar quantidade, compreensão oral e modo de apontar antes de usar o registro numérico.",
+          "Demonstrar uma ação e deixar o efeito visível. Relacionar a palavra falada ao objeto; não exigir que leia o comando.",
+          "A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.",
+          "Repetir com uma pequena mudança, mantendo o modelo visível se necessário. A ajuda operacional continua disponível.",
+          "Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 12,
+            "prerequisites": [],
+            "supports": [
+              "Fala, gesto, objetos grandes e apontamento. Uma relação por vez; leitura pelo adulto. A manipulação faz parte da explicação."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A pista diz somente: a peça tem quatro lados. Há um quadrado e um retângulo de lados diferentes. Mostre se dá para escolher uma única peça.",
+                    "hints": [
+                      "Confira uma pista de cada vez.",
+                      "Compare sua ideia com as peças ou o desenho."
+                    ],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Mostre ou explique sua ideia",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "Não. As duas respeitam a pista; falta uma informação para decidir.",
+                      "rubric": [
+                        "Apresenta as duas possibilidades.",
+                        "Verifica a pista em ambas.",
+                        "Reconhece que os dados não garantem unicidade."
+                      ],
+                      "explanation": "Não. As duas respeitam a pista; falta uma informação para decidir."
+                    },
+                    "representationTools": "math-board",
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe e mostre sua ideia",
+                      "description": "A pista diz somente: a peça tem quatro lados. Há um quadrado e um retângulo de lados diferentes. Mostre se dá para escolher uma única peça.",
+                      "width": 800,
+                      "height": 440,
+                      "elements": [
+                        {
+                          "shape": "polygon",
+                          "points": [[75, 270], [145, 120], [215, 270]],
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [300, 125],
+                          "width": 140,
+                          "height": 140,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [600, 195],
+                          "radius": 70,
+                          "color": "amber",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [340, 330],
+                          "width": 240,
+                          "height": 70,
+                          "color": "violet",
+                          "outline": true
+                        }
+                      ]
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-pistas",
+                  "problemFamilyKey": "mo:f-pistas:advanced",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.f-pistas.advanced.1"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Pistas",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Exige justificar uma relação geral, limite, construção ou contraexemplo.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Fala, gesto, objetos grandes e apontamento. Uma relação por vez; leitura pelo adulto. A manipulação faz parte da explicação."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.faisca.f-pistas.advanced.1",
+          "sourceKind": "deep-challenge",
+          "skillKeys": ["f-pistas"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "challenge",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.faisca.f-chance.advanced.1",
+      "contentVersion": 1,
+      "content": {
+        "title": "Avançado · Desafio 14",
+        "description": "Resolver, conferir e explicar uma relação de chance.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Ouça a pergunta. Mostre sua ideia. Depois confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Explorar uma coleção ou peça familiar. Observar quantidade, compreensão oral e modo de apontar antes de usar o registro numérico.",
+          "Demonstrar uma ação e deixar o efeito visível. Relacionar a palavra falada ao objeto; não exigir que leia o comando.",
+          "A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.",
+          "Repetir com uma pequena mudança, mantendo o modelo visível se necessário. A ajuda operacional continua disponível.",
+          "Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 12,
+            "prerequisites": [],
+            "supports": [
+              "Fala, gesto, objetos grandes e apontamento. Uma relação por vez; leitura pelo adulto. A manipulação faz parte da explicação."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Monte duas caixas: em uma, sair estrela deve ser certo; na outra, deve ser possível, mas não certo. Mostre como conferir.",
+                    "hints": [
+                      "Olhe todas as peças da caixa.",
+                      "Compare sua ideia com as peças ou o desenho."
+                    ],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Mostre ou explique sua ideia",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "Primeira caixa só com estrelas; segunda com estrela e pelo menos um outro símbolo.",
+                      "rubric": [
+                        "Constrói uma situação de certeza.",
+                        "Constrói uma de possibilidade sem certeza.",
+                        "Explica a diferença usando os conteúdos."
+                      ],
+                      "explanation": "Primeira caixa só com estrelas; segunda com estrela e pelo menos um outro símbolo."
+                    },
+                    "representationTools": "math-board",
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe e mostre sua ideia",
+                      "description": "Monte duas caixas: em uma, sair estrela deve ser certo; na outra, deve ser possível, mas não certo. Mostre como conferir.",
+                      "width": 800,
+                      "height": 440,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [70, 90],
+                          "width": 290,
+                          "height": 250,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [440, 90],
+                          "width": 290,
+                          "height": 250,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [105, 385],
+                          "text": "Sua escolha",
+                          "size": 30,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [475, 385],
+                          "text": "Sua escolha",
+                          "size": 30,
+                          "color": "ink"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-chance",
+                  "problemFamilyKey": "mo:f-chance:advanced",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.f-chance.advanced.1"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-acaso-chances",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Chance",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Exige justificar uma relação geral, limite, construção ou contraexemplo.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Fala, gesto, objetos grandes e apontamento. Uma relação por vez; leitura pelo adulto. A manipulação faz parte da explicação."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.faisca.f-chance.advanced.1",
+          "sourceKind": "deep-challenge",
+          "skillKeys": ["f-chance"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "challenge",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.faisca.f-tempo.advanced.1",
+      "contentVersion": 1,
+      "content": {
+        "title": "Avançado · Desafio 15",
+        "description": "Resolver, conferir e explicar uma relação de tempo.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Ouça a pergunta. Mostre sua ideia. Depois confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Explorar uma coleção ou peça familiar. Observar quantidade, compreensão oral e modo de apontar antes de usar o registro numérico.",
+          "Demonstrar uma ação e deixar o efeito visível. Relacionar a palavra falada ao objeto; não exigir que leia o comando.",
+          "A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.",
+          "Repetir com uma pequena mudança, mantendo o modelo visível se necessário. A ajuda operacional continua disponível.",
+          "Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 12,
+            "prerequisites": [],
+            "supports": [
+              "Fala, gesto, objetos grandes e apontamento. Uma relação por vez; leitura pelo adulto. A manipulação faz parte da explicação."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma planta está maior em uma imagem. Só isso conta quantos dias passaram? Mostre o que falta saber.",
+                    "hints": [
+                      "Mostre o que mudou de uma imagem para outra.",
+                      "Compare sua ideia com as peças ou o desenho."
+                    ],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Mostre ou explique sua ideia",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "Não. As imagens mostram uma ordem de crescimento, mas não medem quantos dias decorreram. Faltam datas ou um registro de passagem do tempo.",
+                      "rubric": [
+                        "Distingue ordem e duração.",
+                        "Aponta um dado que ajudaria a medir o intervalo."
+                      ],
+                      "explanation": "Não. As imagens mostram uma ordem de crescimento, mas não medem quantos dias decorreram. Faltam datas ou um registro de passagem do tempo."
+                    },
+                    "representationTools": "math-board",
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Primeiro, depois, por último",
+                      "description": "Três etapas de uma planta: uma semente no vaso, um broto e uma planta com caule e folhas. A ordem representa o crescimento ao longo do tempo.",
+                      "width": 800,
+                      "height": 440,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [90, 270],
+                          "width": 140,
+                          "height": 95,
+                          "color": "amber",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [160, 300],
+                          "radius": 14,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [70, 80],
+                          "text": "Primeiro",
+                          "size": 29,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [340, 270],
+                          "width": 140,
+                          "height": 95,
+                          "color": "amber",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [410, 300],
+                          "radius": 14,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [320, 80],
+                          "text": "Depois",
+                          "size": 29,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[410, 280], [410, 210]],
+                          "color": "green",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[410, 230], [360, 205], [380, 250]],
+                          "color": "green",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [590, 270],
+                          "width": 140,
+                          "height": 95,
+                          "color": "amber",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [660, 300],
+                          "radius": 14,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [570, 80],
+                          "text": "Por último",
+                          "size": 29,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[660, 280], [660, 160]],
+                          "color": "green",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[660, 230], [610, 205], [630, 250]],
+                          "color": "green",
+                          "outline": false
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[660, 195], [715, 165], [690, 215]],
+                          "color": "green",
+                          "outline": false
+                        }
+                      ]
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-tempo",
+                  "problemFamilyKey": "mo:f-tempo:advanced",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.f-tempo.advanced.1"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Tempo",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Exige justificar uma relação geral, limite, construção ou contraexemplo.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Fala, gesto, objetos grandes e apontamento. Uma relação por vez; leitura pelo adulto. A manipulação faz parte da explicação."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.faisca.f-tempo.advanced.1",
+          "sourceKind": "deep-challenge",
+          "skillKeys": ["f-tempo"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "challenge",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.faisca.f-montagem.advanced.1",
+      "contentVersion": 1,
+      "content": {
+        "title": "Avançado · Desafio 16",
+        "description": "Resolver, conferir e explicar uma relação de montagem.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Ouça a pergunta. Mostre sua ideia. Depois confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Explorar uma coleção ou peça familiar. Observar quantidade, compreensão oral e modo de apontar antes de usar o registro numérico.",
+          "Demonstrar uma ação e deixar o efeito visível. Relacionar a palavra falada ao objeto; não exigir que leia o comando.",
+          "A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.",
+          "Repetir com uma pequena mudança, mantendo o modelo visível se necessário. A ajuda operacional continua disponível.",
+          "Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 12,
+            "prerequisites": [],
+            "supports": [
+              "Fala, gesto, objetos grandes e apontamento. Uma relação por vez; leitura pelo adulto. A manipulação faz parte da explicação."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Use quatro quadradinhos. Faça duas montagens com contornos diferentes. Mostre o que ficou igual.",
+                    "hints": [
+                      "Olhe a borda e o espaço de dentro.",
+                      "Compare sua ideia com as peças ou o desenho."
+                    ],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Mostre ou explique sua ideia",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "Um quadrado dois por dois e uma fila com quatro quadradinhos têm a mesma quantidade de unidades e contornos diferentes.",
+                      "rubric": [
+                        "Mantém quatro unidades.",
+                        "Constrói contornos diferentes.",
+                        "Mostra a quantidade conservada."
+                      ],
+                      "explanation": "Um quadrado dois por dois e uma fila com quatro quadradinhos têm a mesma quantidade de unidades e contornos diferentes."
+                    },
+                    "representationTools": "math-board",
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Como as peças se juntam?",
+                      "description": "Duas peças formadas por dois quadradinhos cada estão separadas. O alvo é um quadrado formado por quatro quadradinhos. É preciso juntar as duas peças sem sobrepor nem deixar buracos.",
+                      "width": 800,
+                      "height": 440,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [80, 120],
+                          "width": 80,
+                          "height": 80,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [160, 120],
+                          "width": 80,
+                          "height": 80,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [80, 270],
+                          "width": 80,
+                          "height": 80,
+                          "color": "amber",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [160, 270],
+                          "width": 80,
+                          "height": 80,
+                          "color": "amber",
+                          "outline": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[300, 225], [390, 225], [365, 205]],
+                          "color": "violet",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [470, 145],
+                          "width": 95,
+                          "height": 95,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [565, 145],
+                          "width": 95,
+                          "height": 95,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [470, 240],
+                          "width": 95,
+                          "height": 95,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [565, 240],
+                          "width": 95,
+                          "height": 95,
+                          "color": "blue",
+                          "outline": true
+                        }
+                      ]
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-montagem",
+                  "problemFamilyKey": "mo:f-montagem:advanced",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.f-montagem.advanced.1"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-formas-transformacoes",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Montagem",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Exige justificar uma relação geral, limite, construção ou contraexemplo.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Fala, gesto, objetos grandes e apontamento. Uma relação por vez; leitura pelo adulto. A manipulação faz parte da explicação."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.faisca.f-montagem.advanced.1",
+          "sourceKind": "deep-challenge",
+          "skillKeys": ["f-montagem"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "challenge",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.faisca.oficina-pecas.advanced",
+      "contentVersion": 1,
+      "content": {
+        "title": "Oficina de peças · Avançado",
+        "description": "Prever, construir uma montagem própria, conferir em vistas diferentes e transferir para um caso novo.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta", "montagem", "transferir"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "montagem",
+            "statement": "Preencher o alvo com todas as peças e sem sobreposição.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "transferir",
+            "statement": "Aplicar a relação em um caso diferente e justificar por fala, desenho ou escrita.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Ouça a pergunta. Mostre sua ideia. Depois confira.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia e ajude a operar sem escolher o encaixe.",
+          "Pergunte o que a tentativa mostrou e deixe a pessoa decidir a próxima mudança."
+        ],
+        "professionalGuidance": [
+          "Explorar uma coleção ou peça familiar. Observar quantidade, compreensão oral e modo de apontar antes de usar o registro numérico.",
+          "Demonstrar uma ação e deixar o efeito visível. Relacionar a palavra falada ao objeto; não exigir que leia o comando.",
+          "A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.",
+          "Repetir com uma pequena mudança, mantendo o modelo visível se necessário. A ajuda operacional continua disponível.",
+          "Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 25,
+            "prerequisites": [],
+            "supports": [
+              "Fala, gesto, objetos grandes e apontamento. Uma relação por vez; leitura pelo adulto. A manipulação faz parte da explicação."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Antes de montar: sua previsão",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "As peças têm 1, 4, 1 quadradinhos. Quantos há ao todo?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
+                    },
+                    "solution": {
+                      "value": 6.0,
+                      "tolerance": 0,
+                      "misreads": [],
+                      "explanation": "Some as células de cada peça. O alvo completo tem 3×2×1=6 unidades."
+                    },
+                    "representationTools": "math-board",
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "As unidades de cada peça",
+                      "description": "Cada quadradinho desenhado representa uma unidade. As peças estão separadas para contar sem repetir nenhuma.",
+                      "width": 800,
+                      "height": 440,
+                      "elements": [
+                        {
+                          "shape": "text",
+                          "origin": [35, 65],
+                          "text": "Peça 1",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [35, 85],
+                          "width": 25,
+                          "height": 25,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [290, 65],
+                          "text": "Peça 2",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [290, 85],
+                          "width": 25,
+                          "height": 25,
+                          "color": "amber",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [318, 85],
+                          "width": 25,
+                          "height": 25,
+                          "color": "amber",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [346, 85],
+                          "width": 25,
+                          "height": 25,
+                          "color": "amber",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [374, 85],
+                          "width": 25,
+                          "height": 25,
+                          "color": "amber",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [545, 65],
+                          "text": "Peça 3",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [545, 85],
+                          "width": 25,
+                          "height": 25,
+                          "color": "blue",
+                          "outline": true
+                        }
+                      ]
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "area",
+                  "problemFamilyKey": "mo:area:advanced",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.oficina-pecas.advanced"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              },
+              {
+                "key": "montar",
+                "title": "Construa e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "pieces",
+                    "prompt": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+                    "hints": [
+                      "Procure os cantos e as bordas do alvo.",
+                      "Compare a peça escolhida em outra orientação.",
+                      "Nos sólidos, confira também uma vista diferente antes de concluir."
+                    ],
+                    "config": {
+                      "challenge": {
+                        "id": "mo-faisca-2",
+                        "nome": "Montagem 3×2×1",
+                        "conhecidoComo": "Oficina de peças do Sistema Zero",
+                        "faixa": "a",
+                        "objetivo": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+                        "tipo": "malha-plano",
+                        "pecas": [
+                          {
+                            "id": "p1",
+                            "nome": "Peça 1",
+                            "cor": "#0b6b74",
+                            "celulas": [[0, 0, 0]]
+                          },
+                          {
+                            "id": "p2",
+                            "nome": "Peça 2",
+                            "cor": "#1b5cf3",
+                            "celulas": [[0, 1, 0], [1, 1, 0], [2, 0, 0], [2, 1, 0]]
+                          },
+                          {
+                            "id": "p3",
+                            "nome": "Peça 3",
+                            "cor": "#a34a00",
+                            "celulas": [[0, 0, 0]]
+                          }
+                        ],
+                        "alvo": [[0, 0, 0], [1, 0, 0], [2, 0, 0], [0, 1, 0], [1, 1, 0], [2, 1, 0]]
+                      },
+                      "initialArrangement": {
+                        "tipo": "malha",
+                        "poses": {
+                          "p1": {
+                            "x": 0,
+                            "y": -5,
+                            "z": 0,
+                            "o": 0
+                          },
+                          "p2": {
+                            "x": 5,
+                            "y": -5,
+                            "z": 0,
+                            "o": 0
+                          },
+                          "p3": {
+                            "x": 10,
+                            "y": -5,
+                            "z": 0,
+                            "o": 0
+                          }
+                        }
+                      }
+                    },
+                    "solution": {
+                      "engineVersion": "pieces-v1",
+                      "explanation": "A referência é uma solução possível. Qualquer montagem que preencha o alvo, com todas as peças dentro e sem sobreposição, é geometricamente válida.",
+                      "referenceArrangement": {
+                        "tipo": "malha",
+                        "poses": {
+                          "p1": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "o": 0
+                          },
+                          "p2": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "o": 0
+                          },
+                          "p3": {
+                            "x": 1,
+                            "y": 0,
+                            "z": 0,
+                            "o": 0
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "area",
+                  "problemFamilyKey": "mo:pecas:faisca:advanced",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.oficina-pecas.advanced:montar"
+                },
+                "criterionKeys": ["montagem"],
+                "assets": []
+              },
+              {
+                "key": "novo-caso",
+                "title": "Use a ideia em outro caso",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Duas montagens com a mesma quantidade de quadradinhos precisam ter o mesmo contorno? Mostre dois exemplos.",
+                    "hints": [
+                      "Teste um caso pequeno e registre sua estratégia.",
+                      "Explique por que a ideia funciona para todos os casos permitidos."
+                    ],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Mostre ou explique sua ideia",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "Não. Seis quadradinhos em fila formam perímetro 14; um retângulo 2×3 tem perímetro 10. Para os menores, comparar as bordas por apontamento ou peças é suficiente.",
+                      "rubric": [
+                        "Mantém a quantidade de quadrados.",
+                        "Mostra contornos diferentes.",
+                        "Confere sem confundir superfície e borda."
+                      ],
+                      "explanation": "Não. Seis quadradinhos em fila formam perímetro 14; um retângulo 2×3 tem perímetro 10. Para os menores, comparar as bordas por apontamento ou peças é suficiente."
+                    },
+                    "representationTools": "math-board"
+                  }
+                },
+                "learning": {
+                  "skillKey": "area",
+                  "problemFamilyKey": "mo:area:advanced",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.oficina-pecas.advanced:transferir"
+                },
+                "criterionKeys": ["transferir"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-medidas",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Area",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Exige justificar uma relação geral, limite, construção ou contraexemplo.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Fala, gesto, objetos grandes e apontamento. Uma relação por vez; leitura pelo adulto. A manipulação faz parte da explicação."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.faisca.oficina-pecas.advanced",
+          "sourceKind": "pieces",
+          "skillKeys": ["composicao-de-figuras", "medidas"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "challenge",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    }
+  ]
+}

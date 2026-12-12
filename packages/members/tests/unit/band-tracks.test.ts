@@ -63,6 +63,9 @@ class MemoryTracks implements BandTrackRepository {
   async itemsWithoutTrack() {
     return []
   }
+  async activitiesWithoutTrack() {
+    return []
+  }
   async get(id: string) {
     return this.tracks.get(id) ?? null
   }
@@ -109,15 +112,20 @@ class MemoryTracks implements BandTrackRepository {
       ...record,
       goals: [...record.goals],
       sortOrder: 0,
+      units: (record.units ?? []).map((unit, position) => ({ ...unit, position })),
       version,
       updatedAt: new Date().toISOString(),
       items: record.items.map((item, position) => ({
         ...item,
         title: 'Item',
         state: 'live' as const,
-        ageBand: this.refs.get(item.id)?.ageBand ?? null,
+        ageBand: (() => {
+          const ref = this.refs.get(item.id)
+          return ref && ref.kind !== 'library' ? ref.ageBand : null
+        })(),
         allAges: false,
         position,
+        unitId: item.unit ?? null,
       })),
     }
     this.tracks.set(id, { ...view, record })
@@ -143,7 +151,7 @@ function montar() {
     tracks,
     areas: { findArea: async (slug) => AREAS.get(slug) ?? null },
   })
-  const add = (ref: Ref) => {
+  const add = <T extends Ref>(ref: T): T => {
     tracks.refs.set(ref.id, ref)
     return ref
   }
@@ -170,6 +178,84 @@ const trilha = (extra: Record<string, unknown> = {}) => ({
 })
 
 describe('a autoria das trilhas por faixa (T6)', () => {
+  test('planeja biblioteca em rascunho e revalida publicação mesmo sem trocar os itens', async () => {
+    const { service, add, tracks } = montar()
+    const library = add({ kind: 'library', id: randomUUID(), published: false, liveBands: [] })
+    const draft = await service.create(
+      ADMIN,
+      trilha({
+        items: [{ kind: 'library', id: library.id, challenge: false }],
+      }),
+    )
+    expect(draft.status).toBe('draft')
+    expect(
+      await recusa(() =>
+        service.update(ADMIN, draft.id, {
+          version: draft.version,
+          status: 'published',
+        }),
+      ),
+    ).toContain('Publique a biblioteca')
+    tracks.refs.set(library.id, { ...library, published: true, liveBands: ['inventor'] })
+    expect(
+      await recusa(() =>
+        service.update(ADMIN, draft.id, {
+          version: draft.version,
+          status: 'published',
+        }),
+      ),
+    ).toContain('nesta faixa')
+    tracks.refs.set(library.id, { ...library, published: true, liveBands: ['construtor'] })
+    const published = await service.update(ADMIN, draft.id, {
+      version: draft.version,
+      status: 'published',
+    })
+    expect(published.status).toBe('published')
+  })
+
+  test('planejamento adulto não habilita execução infantil nem publicação da biblioteca no adulto', async () => {
+    const { service, add } = montar()
+    const library = add({ kind: 'library', id: randomUUID(), published: false, liveBands: [] })
+    const draft = await service.create(
+      ADMIN,
+      trilha({
+        audience: 'adult',
+        areaSlug: null,
+        ageBand: null,
+        items: [{ kind: 'library', id: library.id, challenge: false }],
+      }),
+    )
+    expect(draft.status).toBe('draft')
+    expect(
+      await recusa(() =>
+        service.update(ADMIN, draft.id, {
+          version: draft.version,
+          status: 'published',
+        }),
+      ),
+    ).toContain('não entram na trilha dos adultos')
+  })
+
+  test('o rascunho também recusa biblioteca publicada de outra faixa', async () => {
+    const { service, add } = montar()
+    const library = add({
+      kind: 'library',
+      id: randomUUID(),
+      published: true,
+      liveBands: ['inventor'],
+    })
+    expect(
+      await recusa(() =>
+        service.create(
+          ADMIN,
+          trilha({
+            items: [{ kind: 'library', id: library.id, challenge: false }],
+          }),
+        ),
+      ),
+    ).toContain('nesta faixa')
+  })
+
   test('cria em rascunho, com itens da faixa, metas e desafio; só a administração', async () => {
     const { service, add } = montar()
     const nave = add(curso('construtor'))
@@ -322,7 +408,7 @@ describe('a autoria das trilhas por faixa (T6)', () => {
       trilha({ items: [{ kind: 'course', id: nave.id, challenge: false }] }),
     )
     // O curso mudou de faixa depois (pela marcação): a trilha ainda arquiva e muda de nome.
-    tracks.refs.set(nave.id, { ...nave, ageBand: 'inventor' })
+    tracks.refs.set(nave.id, { ...curso('inventor'), id: nave.id })
     const renomeada = await service.update(ADMIN, track.id, {
       version: track.version,
       name: 'Outra trilha',
@@ -416,4 +502,94 @@ test('Realizador Kids conserva público, atividades e a separação da trilha se
     (await service.create(ADMIN, trilha({ ageBand: 'visionario', nextTrackId: kids.id })))
       .nextTrackId,
   ).toBe(kids.id)
+})
+
+test('a biblioteca inteira como etapa: planejamento em rascunho; publicação no Kids com atividade no ar da faixa', async () => {
+  const { service, add } = montar()
+  const regras = add({
+    kind: 'library',
+    id: randomUUID(),
+    published: true,
+    liveBands: ['construtor', 'inventor'],
+  })
+  const outra = add({ kind: 'library', id: randomUUID(), published: true, liveBands: ['faisca'] })
+  const rascunho = add({ kind: 'library', id: randomUUID(), published: false, liveBands: [] })
+  const track = await service.create(
+    ADMIN,
+    trilha({ items: [{ kind: 'library', id: regras.id, challenge: false }] }),
+  )
+  expect(track.items.map((item) => item.kind)).toEqual(['library'])
+  expect(
+    await recusa(() =>
+      service.create(
+        ADMIN,
+        trilha({ items: [{ kind: 'library', id: outra.id, challenge: false }] }),
+      ),
+    ),
+  ).toContain('não tem atividade no ar nesta faixa')
+  const adult = await service.create(
+    ADMIN,
+    trilha({
+      audience: 'adult',
+      ageBand: 'realizador',
+      items: [{ kind: 'library', id: regras.id, challenge: false }],
+    }),
+  )
+  expect(
+    await recusa(() =>
+      service.update(ADMIN, adult.id, {
+        version: adult.version,
+        status: 'published',
+      }),
+    ),
+  ).toContain('não entram na trilha dos adultos')
+  // A trilha livre aceita a biblioteca ainda sem atividade no ar (a criança só a vê depois).
+  const livre = await service.create(
+    ADMIN,
+    trilha({
+      areaSlug: null,
+      ageBand: null,
+      items: [{ kind: 'library', id: rascunho.id, challenge: false }],
+    }),
+  )
+  expect(livre.items).toHaveLength(1)
+  const matriz = await service.matrix()
+  expect(matriz.activitiesWithoutTrack).toEqual([])
+})
+
+test('as unidades da trilha (Marco B, B5): itens nas unidades; mudar sem mandar as unidades as mantém', async () => {
+  const { service, add } = montar()
+  const nave = add(curso('construtor'))
+  const placar = add({ kind: 'activity', id: randomUUID(), ageBand: 'construtor' })
+  const u1 = randomUUID()
+  const u2 = randomUUID()
+  const track = await service.create(
+    ADMIN,
+    trilha({
+      units: [
+        { id: u1, title: 'Primeiros passos', chest: null },
+        { id: u2, title: 'Placar', chest: { xp: 90, coins: 40 } },
+      ],
+      items: [
+        { kind: 'course', id: nave.id, challenge: false, unit: u1 },
+        { kind: 'activity', id: placar.id, challenge: false, unit: u2 },
+      ],
+    }),
+  )
+  expect(track.units?.map((unit) => [unit.title, unit.position])).toEqual([
+    ['Primeiros passos', 0],
+    ['Placar', 1],
+  ])
+  const renamed = await service.update(ADMIN, track.id, { version: 1, name: 'Outro nome bom' })
+  expect(renamed.units?.map((unit) => unit.id)).toEqual([u1, u2])
+  expect(renamed.items.map((item) => item.unitId)).toEqual([u1, u2])
+  // Tirar a unidade sem mover o item dela recusa.
+  expect(
+    await recusa(() =>
+      service.update(ADMIN, track.id, {
+        version: 2,
+        units: [{ id: u1, title: 'Primeiros passos', chest: null }],
+      }),
+    ),
+  ).toContain('unidade que não existe')
 })

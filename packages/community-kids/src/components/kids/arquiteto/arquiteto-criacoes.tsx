@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useState } from 'react'
 import { cn } from '@/lib/cn'
 import type { HomeCreation } from '@/lib/home-model'
+import { ToolArt } from '../tool-art'
 import { ARQ_FERRAMENTA } from './ferramentas'
 
 const ORDEM: CreativeToolId[] = ['estudio-completo', 'pinta', 'molda', 'pensa']
@@ -95,7 +96,7 @@ export function ArquitetoCriacoes({
                       />
                     ) : (
                       <span className="grid size-full place-items-center bg-(--chao-alt)">
-                        <Icone className="size-12" style={{ color: cor }} aria-hidden />
+                        <ToolArt tool={criacao.tool ?? 'estudio-completo'} className="size-16" />
                       </span>
                     )}
                     <span

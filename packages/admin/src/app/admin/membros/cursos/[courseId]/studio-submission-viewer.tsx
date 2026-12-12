@@ -41,9 +41,11 @@ import { PintaEmbed } from '@/components/pinta/pinta-embed'
 import { PintaSubmissionDocument } from '@/components/pinta/pinta-submission-document'
 import { GallerySubmissionViewer } from '@/components/professor/gallery-submission-viewer'
 import { MoldaSubmissionCard } from '@/components/professor/molda-submission-card'
+import { PensaSubmissionCard } from '@/components/professor/pensa-submission-card'
 import { StudioEmbed } from '@/components/studio/studio-embed'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
 import { isMoldaSceneLike, prepareMoldaDownload } from '@/lib/molda-submission'
+import { downloadPensaBoard, isPensaBoardLike } from '@/lib/pensa-submission'
 import { preparePintaDownload } from '@/lib/pinta-download'
 import type { StudioSubmissionDetailView, StudioSubmissionPreviousView } from '@/lib/types'
 import { TeacherThreadPanel } from './teacher-thread-panel'
@@ -212,6 +214,7 @@ function StudioSubmissionContent({
         const recognized =
           isGallerySubmission(raw) ||
           isMoldaSceneLike(raw) ||
+          isPensaBoardLike(raw) ||
           isPintaLessonDelivery(raw) ||
           isPintaAssetLike(raw) ||
           (raw && typeof raw === 'object' && 'kind' in raw && raw.kind === 'pinta-lesson-delivery')
@@ -288,6 +291,7 @@ function StudioSubmissionContent({
       if (isPintaLessonDelivery(prev.project)) setPreviousPinta(prev.project)
       else if (isGallerySubmission(prev.project)) setPreviousGallery(prev.project)
       else if (isPintaAssetLike(prev.project)) downloadPintaJson(prev.project)
+      else if (isPensaBoardLike(prev.project)) downloadPensaBoard(prev.project)
       else if (isMoldaSceneLike(prev.project)) downloadMoldaJson(prev.project)
       else downloadProjectJson(prev.project)
     } catch (err) {
@@ -396,6 +400,14 @@ function StudioSubmissionContent({
                   onClick={() => downloadPintaJson(detail.project)}
                 >
                   <Download className="size-4" /> Baixar o arquivo do desenho
+                </Button>
+              ) : isPensaBoardLike(detail.project) ? (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => downloadPensaBoard(detail.project)}
+                >
+                  <Download className="size-4" /> Baixar quadro (.json)
                 </Button>
               ) : isMoldaSceneLike(detail.project) ? (
                 <Button
@@ -514,6 +526,11 @@ function StudioSubmissionContent({
             <p role="alert">
               Atualize o painel para abrir esta versão do desenho. A cópia foi mantida.
             </p>
+          ) : isPensaBoardLike(detail.project) ? (
+            <PensaSubmissionCard
+              key={`${userId}:${blockId}:${detail.revision ?? detail.submittedAt}`}
+              project={detail.project}
+            />
           ) : isMoldaSceneLike(detail.project) ? (
             <MoldaSubmissionCard
               key={`${userId}:${blockId}:${detail.revision ?? detail.submittedAt}`}

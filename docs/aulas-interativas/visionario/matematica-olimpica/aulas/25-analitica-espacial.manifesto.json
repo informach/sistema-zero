@@ -1,0 +1,97 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-visionario",
+  "lessonSlug": "matematica-olimpica-visionario-25-analitica-espacial",
+  "title": "Retas, planos e distâncias em três dimensões",
+  "blocks": [
+    {
+      "key": "video-25-ideia",
+      "plannedVideo": "Título: Retas, planos e distâncias em três dimensões\n\nFala integral e direção visual no roteiro 25-analitica-espacial.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-25-aplicar",
+      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 25-analitica-espacial.roteiro.md, Parte 2."
+    },
+    {
+      "key": "verificacao",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 100,
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Na reta (x,y,z)=(0,0,0)+t(1,2,3), qual t produz um ponto no plano x+y+z=36?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "6.0"
+              },
+              {
+                "id": "b",
+                "label": "7.0"
+              },
+              {
+                "id": "c",
+                "label": "8.0"
+              },
+              {
+                "id": "d",
+                "label": "9.0"
+              },
+              {
+                "id": "e",
+                "label": "10.0"
+              }
+            ],
+            "correctChoiceIds": ["a"],
+            "explanation": "t+2t+3t=36; t=6."
+          }
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Retas, planos e distâncias em três dimensões",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "intent": "explanation",
+      "blockKeys": ["video-25-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-25-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Um exemplo para conferir",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "intent": "explanation",
+      "blockKeys": ["video-25-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-25-aplicar"]
+      }
+    },
+    {
+      "key": "revisao",
+      "title": "Uma resposta para conferir",
+      "objective": "Aplicar a ideia num caso novo.",
+      "intent": "explanation",
+      "blockKeys": ["verificacao"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": []
+      }
+    }
+  ]
+}

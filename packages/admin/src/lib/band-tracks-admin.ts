@@ -17,6 +17,7 @@ import {
   BAND_TRACK_MAX_GOALS,
   BAND_TRACK_MESSAGES,
   type BandTrackAudience,
+  type BandTrackChest,
   type BandTrackItemInput,
   type BandTrackItemView,
   type BandTrackPatch,
@@ -26,6 +27,7 @@ import {
   type BandTrackView,
 } from '@sistemazero/core/band-tracks'
 import { AGE_BAND_BNCC_YEARS, type BnccYear } from '@sistemazero/core/bncc'
+import type { ModuleAnimation } from '@sistemazero/core/course/module-animation'
 import {
   CREATOR_CAPABILITY_LABELS,
   type CreatorCapability,
@@ -355,7 +357,7 @@ export function tracksForItem(
 ): BandTrackSummary[] {
   if (item.ageBand === null) return []
   const audiences: readonly BandTrackAudience[] =
-    item.kind === 'activity'
+    item.kind === 'activity' || item.kind === 'library'
       ? ['kids']
       : (item.audiences ?? (item.ageBand === 'realizador' ? [] : ['kids']))
   return tracks.filter(
@@ -376,6 +378,21 @@ export interface TrackFormItem {
   readonly challenge: boolean
   /** Acrescentado agora sem a faixa conhecida (a atividade): o servidor confere ao salvar. */
   readonly bandUnknown?: boolean
+  /** Na etapa biblioteca inteira: quantas atividades dela estão no ar. */
+  readonly libraryActivities?: number
+  /** A unidade do item (Marco B, B5); `null` ou ausente = a primeira. */
+  readonly unit?: string | null
+}
+
+/** Uma unidade da trilha no editor (Marco B, B5). O id é gerado aqui e fica estável. */
+export interface TrackFormUnit {
+  readonly id: string
+  readonly title: string
+  /** O prêmio próprio do baú; `null` = o padrão. */
+  readonly chest: BandTrackChest | null
+  /** O resumo e a animação (Marco B, B6), como os do módulo do curso. */
+  readonly summary: string | null
+  readonly animation: ModuleAnimation | null
 }
 
 export interface TrackForm {
@@ -387,6 +404,8 @@ export interface TrackForm {
   nextTrackId: string | null
   goalsText: string
   items: TrackFormItem[]
+  /** As unidades em ordem (Marco B, B5); vazia ou ausente = a "Unidade 1" implícita. */
+  units?: TrackFormUnit[]
 }
 
 export function trackForm(track: BandTrackView): TrackForm {
@@ -398,17 +417,28 @@ export function trackForm(track: BandTrackView): TrackForm {
     ageBand: track.ageBand,
     nextTrackId: track.nextTrackId,
     goalsText: track.goals.join('\n'),
+    units: (track.units ?? []).map(({ id, title, chest, summary, animation }) => ({
+      id,
+      title,
+      chest,
+      summary: summary ?? null,
+      animation: animation ?? null,
+    })),
     items: [...track.items]
       .sort((a, b) => a.position - b.position)
-      .map(({ kind, id, title, state, ageBand, allAges, challenge }) => ({
-        kind,
-        id,
-        title,
-        state,
-        ageBand,
-        allAges,
-        challenge,
-      })),
+      .map(
+        ({ kind, id, title, state, ageBand, allAges, challenge, libraryActivities, unitId }) => ({
+          kind,
+          id,
+          title,
+          state,
+          ageBand,
+          allAges,
+          challenge,
+          ...(kind === 'library' ? { libraryActivities: libraryActivities ?? 0 } : {}),
+          unit: unitId ?? null,
+        }),
+      ),
   }
 }
 
@@ -471,7 +501,106 @@ export function trackFormIssue(form: TrackForm, areas: readonly LearningAreaView
 const itemKey = (item: Pick<TrackFormItem, 'kind' | 'id'>) => `${item.kind}:${item.id}`
 
 export function itemInputs(items: readonly TrackFormItem[]): BandTrackItemInput[] {
-  return items.map(({ kind, id, challenge }) => ({ kind, id, challenge }))
+  return items.map(({ kind, id, challenge, unit }) => ({
+    kind,
+    id,
+    challenge,
+    ...(unit ? { unit } : {}),
+  }))
+}
+
+// ── As unidades no editor (Marco B, B5) ─────────────────────────────────────────────────────
+
+/** Os grupos do editor: as unidades (ou a "Unidade 1" implícita) com os índices dos itens. */
+export function trackFormGroups(form: Pick<TrackForm, 'units' | 'items'>): {
+  unit: TrackFormUnit | null
+  title: string
+  indexes: number[]
+}[] {
+  const units = form.units ?? []
+  if (units.length === 0)
+    return [{ unit: null, title: 'Unidade 1', indexes: form.items.map((_, index) => index) }]
+  const groups = units.map((unit) => ({ unit, title: unit.title, indexes: [] as number[] }))
+  form.items.forEach((item, index) => {
+    const group = groups.find((entry) => entry.unit.id === item.unit) ?? groups[0]
+    group?.indexes.push(index)
+  })
+  return groups
+}
+
+/** Os itens na ordem das unidades (o que a criança vê), cada um com a unidade explícita. */
+export function normalizeUnitItems(form: Pick<TrackForm, 'units' | 'items'>): TrackFormItem[] {
+  const groups = trackFormGroups(form)
+  return groups.flatMap((group) =>
+    group.indexes.flatMap((index) => {
+      const item = form.items[index]
+      return item ? [{ ...item, unit: group.unit?.id ?? null }] : []
+    }),
+  )
+}
+
+/** Sobe ou desce um item dentro da unidade dele. */
+export function moveItemInUnit(
+  form: Pick<TrackForm, 'units' | 'items'>,
+  index: number,
+  delta: -1 | 1,
+): TrackFormItem[] {
+  const group = trackFormGroups(form).find((entry) => entry.indexes.includes(index))
+  if (!group) return [...form.items]
+  const at = group.indexes.indexOf(index)
+  const other = group.indexes[at + delta]
+  if (other === undefined) return [...form.items]
+  const next = [...form.items]
+  const a = next[index]
+  const b = next[other]
+  if (!a || !b) return next
+  next[index] = b
+  next[other] = a
+  return next
+}
+
+/** Uma unidade nova: sem prêmio próprio, sem resumo e sem animação. */
+const EMPTY_UNIT = { chest: null, summary: null, animation: null } as const
+
+/**
+ * "Nova unidade": a primeira vez transforma a "Unidade 1" implícita em unidade de verdade (com
+ * os itens de agora) e acrescenta a segunda; depois, acrescenta no fim.
+ */
+export function addUnit(
+  form: Pick<TrackForm, 'units' | 'items'>,
+  newId: () => string,
+): Pick<TrackForm, 'units' | 'items'> {
+  const units = form.units ?? []
+  if (units.length === 0) {
+    const first = { id: newId(), title: 'Unidade 1', ...EMPTY_UNIT }
+    return {
+      units: [first, { id: newId(), title: 'Unidade 2', ...EMPTY_UNIT }],
+      items: form.items.map((item) => ({ ...item, unit: first.id })),
+    }
+  }
+  return {
+    units: [...units, { id: newId(), title: `Unidade ${units.length + 1}`, ...EMPTY_UNIT }],
+    items: form.items,
+  }
+}
+
+/** Tira uma unidade: os itens dela vão para a anterior (ou para a primeira que sobra). */
+export function removeUnit(
+  form: Pick<TrackForm, 'units' | 'items'>,
+  unitId: string,
+): Pick<TrackForm, 'units' | 'items'> {
+  const units = form.units ?? []
+  const at = units.findIndex((unit) => unit.id === unitId)
+  const rest = units.filter((unit) => unit.id !== unitId)
+  const target = rest[Math.max(0, at - 1)] ?? null
+  return {
+    units: rest,
+    items: form.items.map((item) =>
+      item.unit === unitId || (at === 0 && !item.unit)
+        ? { ...item, unit: target?.id ?? null }
+        : item,
+    ),
+  }
 }
 
 /** O corpo de `POST /api/members/faixas/trilhas`. */
@@ -484,7 +613,8 @@ export function trackCreateBody(form: TrackForm) {
     ageBand: form.ageBand,
     nextTrackId: form.nextTrackId,
     goals: goalsFromText(form.goalsText),
-    items: itemInputs(form.items),
+    items: itemInputs(normalizeUnitItems(form)),
+    ...(form.units?.length ? { units: form.units } : {}),
   }
 }
 
@@ -508,13 +638,26 @@ export function trackPatchBody(
   if (form.nextTrackId !== before.nextTrackId) patch.nextTrackId = form.nextTrackId
   const goals = goalsFromText(form.goalsText)
   if (goals.join('\n') !== goalsFromText(before.goalsText).join('\n')) patch.goals = goals
+  const items = normalizeUnitItems(form)
+  const beforeItems = normalizeUnitItems(before)
   const sameItems =
-    form.items.length === before.items.length &&
-    form.items.every((item, index) => {
-      const other = before.items[index]
-      return other && itemKey(item) === itemKey(other) && item.challenge === other.challenge
+    items.length === beforeItems.length &&
+    items.every((item, index) => {
+      const other = beforeItems[index]
+      return (
+        other &&
+        itemKey(item) === itemKey(other) &&
+        item.challenge === other.challenge &&
+        (item.unit ?? null) === (other.unit ?? null)
+      )
     })
-  if (!sameItems) patch.items = itemInputs(form.items)
+  const sameUnits = JSON.stringify(form.units ?? []) === JSON.stringify(before.units ?? [])
+  // As unidades e os itens vão juntos (o servidor confere que cada item está numa unidade dela).
+  if (!sameItems || !sameUnits) {
+    patch.items = itemInputs(items)
+    if ((form.units ?? []).length > 0 || (before.units ?? []).length > 0)
+      patch.units = [...(form.units ?? [])]
+  }
   if (extra.status !== undefined && extra.status !== track.status) patch.status = extra.status
   if (extra.archived !== undefined && extra.archived !== track.archived)
     patch.archived = extra.archived
@@ -535,6 +678,13 @@ export function moveItem<T>(items: readonly T[], index: number, delta: -1 | 1): 
   return next
 }
 
+/** O nome de cada tipo de etapa (Marco B: a biblioteca inteira). */
+export const ITEM_KIND_LABELS: Record<TrackFormItem['kind'], string> = {
+  course: 'Curso',
+  activity: 'Atividade',
+  library: 'Biblioteca inteira',
+}
+
 export function hasItem(items: readonly TrackFormItem[], item: Pick<TrackFormItem, 'kind' | 'id'>) {
   return items.some((current) => itemKey(current) === itemKey(item))
 }
@@ -544,12 +694,25 @@ export function itemMeta(
   item: TrackFormItem,
   bands: readonly AgeBandSettingsView[] | null,
 ): string {
-  const parts = [item.kind === 'course' ? 'Curso' : 'Atividade']
+  const parts = [ITEM_KIND_LABELS[item.kind]]
+  if (item.kind === 'library' && item.libraryActivities !== undefined)
+    parts.push(
+      item.libraryActivities === 1
+        ? '1 atividade publicada'
+        : `${item.libraryActivities} atividades publicadas`,
+    )
   if (item.bandUnknown) parts.push('a faixa é conferida ao salvar')
   else if (item.ageBand) parts.push(`faixa ${bandName(bands, item.ageBand)}`)
   else if (item.allAges) parts.push('para todas as idades')
   else parts.push('sem faixa')
-  if (item.state === 'draft') parts.push(item.kind === 'course' ? 'rascunho' : 'sem revisão no ar')
+  if (item.state === 'draft')
+    parts.push(
+      item.kind === 'course'
+        ? 'rascunho'
+        : item.kind === 'library'
+          ? 'sem atividade no ar'
+          : 'sem revisão no ar',
+    )
   if (item.state === 'archived') parts.push('arquivado')
   return parts.join(' · ')
 }

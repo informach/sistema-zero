@@ -12,7 +12,7 @@ const UNAVAILABLE = {
   },
 }
 const Params = z.strictObject({
-  tool: z.enum(['lesson-studio', 'lesson-pinta', 'lesson-molda']),
+  tool: z.enum(['lesson-studio', 'lesson-pinta', 'lesson-molda', 'lesson-pensa']),
   blockId: z.uuid(),
 })
 /** Só a sessão do perfil do Kids (as claims que o BFF conferiu); conta e crachá não entram. */

@@ -2,12 +2,23 @@ import { createHash } from 'node:crypto'
 import { readdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { assertRuntimeImageModuleCoverage } from './runtime-image-files'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 /** Generate canonical contracts into the immutable trusted container image. */
 for (const [entry, output, label] of [
   ['../core/src/studio/portable-path.ts', 'portable-path.generated.mjs', 'caminhos portátil'],
   ['scripts/python-playtest-contract.ts', 'python-playtest.generated.mjs', 'playtest Python'],
+  [
+    'scripts/python-sdk-curation-contract.ts',
+    'python-sdk-curation.generated.mjs',
+    'curadoria privada do SDK Python',
+  ],
+  [
+    'scripts/python-source-analysis-contract.ts',
+    'python-source-analysis.generated.mjs',
+    'análise privada de fontes Python',
+  ],
   [
     '../core/src/learning/execution-observation.ts',
     'execution-observation.generated.mjs',
@@ -34,6 +45,12 @@ for (const [entry, output, label] of [
       throw new Error(`Contrato ${label} desatualizado. Gere o perfil e reconstrua a imagem.`)
   } else await writeFile(target, source)
 }
+// First materialize/compare every canonical generated module, then scan the full
+// COPY closure. A new generated module must not prevent its own first generation.
+await assertRuntimeImageModuleCoverage(
+  await readFile(path.join(root, 'Dockerfile'), 'utf8'),
+  (name) => readFile(path.join(root, 'runtime', name), 'utf8'),
+)
 const groups = ['runtime', 'src', '../core/src/studio']
 const files = [
   'Dockerfile',

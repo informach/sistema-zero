@@ -1,0 +1,2482 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "sistemazero.matematica.olimpica.avaliacoes",
+  "key": "avaliacao-canguru-p",
+  "contentVersion": 1,
+  "library": {
+    "slug": "avaliacao-canguru-p",
+    "title": "Avaliação reservada · Canguru P · 3º–4º anos",
+    "description": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+    "curriculumFramework": null
+  },
+  "activities": [
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "exam.mo.canguru-p",
+      "contentVersion": 1,
+      "content": {
+        "title": "Simulado · Canguru P · 3º–4º anos",
+        "description": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Registrar as respostas do simulado e revisar as relações matemáticas depois do encerramento.",
+            "criterionKeys": [
+              "questao-01",
+              "questao-02",
+              "questao-03",
+              "questao-04",
+              "questao-05",
+              "questao-06",
+              "questao-07",
+              "questao-08",
+              "questao-09",
+              "questao-10",
+              "questao-11",
+              "questao-12",
+              "questao-13",
+              "questao-14",
+              "questao-15",
+              "questao-16",
+              "questao-17",
+              "questao-18",
+              "questao-19",
+              "questao-20",
+              "questao-21",
+              "questao-22",
+              "questao-23",
+              "questao-24"
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "questao-01",
+            "statement": "Questão 1: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-02",
+            "statement": "Questão 2: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-03",
+            "statement": "Questão 3: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-04",
+            "statement": "Questão 4: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-05",
+            "statement": "Questão 5: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-06",
+            "statement": "Questão 6: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-07",
+            "statement": "Questão 7: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-08",
+            "statement": "Questão 8: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-09",
+            "statement": "Questão 9: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-10",
+            "statement": "Questão 10: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-11",
+            "statement": "Questão 11: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-12",
+            "statement": "Questão 12: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-13",
+            "statement": "Questão 13: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-14",
+            "statement": "Questão 14: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-15",
+            "statement": "Questão 15: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-16",
+            "statement": "Questão 16: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-17",
+            "statement": "Questão 17: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-18",
+            "statement": "Questão 18: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-19",
+            "statement": "Questão 19: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-20",
+            "statement": "Questão 20: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-21",
+            "statement": "Questão 21: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-22",
+            "statement": "Questão 22: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-23",
+            "statement": "Questão 23: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-24",
+            "statement": "Questão 24: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Tempo de referência: 100 minutos. Responda às questões nesta tentativa. Nas objetivas, você pode marcar Deixar esta questão em branco. A correção aparece somente depois de encerrar o simulado inteiro. O tempo é uma orientação de aplicação; não há encerramento automático pelo relógio.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Conferir a relação matemática e as condições do enunciado.",
+          "Usar a rubrica para justificativas; quantidade de texto não determina correção.",
+          "Canguru: cada erro desconta 25% dos pontos da questão; branco vale zero; acrescentam-se 24 pontos (P/E) ou 30 (demais).",
+          "A conclusão registra a entrega, não uma nota de aprovação. A pontuação ponderada Canguru deve ser calculada pela regra acima após encerrar; o player nativo não soma esses pesos automaticamente."
+        ],
+        "variants": [
+          {
+            "key": "prova",
+            "title": "Canguru P · 3º–4º anos",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 100,
+            "prerequisites": [],
+            "supports": [
+              "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "questao-01",
+                "title": "Questão 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um número tem 2 centenas, 3 dezenas e 2 unidades. Qual é ele?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "234"
+                        },
+                        {
+                          "id": "b",
+                          "label": "230"
+                        },
+                        {
+                          "id": "c",
+                          "label": "233"
+                        },
+                        {
+                          "id": "d",
+                          "label": "231"
+                        },
+                        {
+                          "id": "e",
+                          "label": "232"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "a": "2×100+3×10+2=232.",
+                        "b": "2×100+3×10+2=232.",
+                        "c": "2×100+3×10+2=232.",
+                        "d": "2×100+3×10+2=232.",
+                        "e": "2×100+3×10+2=232.",
+                        "blank": "Questão deixada em branco: zero ponto. 2×100+3×10+2=232."
+                      },
+                      "explanation": "2×100+3×10+2=232."
+                    },
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe e mostre sua ideia",
+                      "description": "Um número tem 2 centenas, 3 dezenas e 2 unidades. Qual é ele?",
+                      "width": 800,
+                      "height": 440,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [40, 80],
+                          "width": 95,
+                          "height": 65,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [44, 124],
+                          "text": "100",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [145, 80],
+                          "width": 95,
+                          "height": 65,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [149, 124],
+                          "text": "100",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [40, 210],
+                          "width": 95,
+                          "height": 65,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [48, 254],
+                          "text": "10",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [145, 210],
+                          "width": 95,
+                          "height": 65,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [153, 254],
+                          "text": "10",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [250, 210],
+                          "width": 95,
+                          "height": 65,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [258, 254],
+                          "text": "10",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [65, 355],
+                          "radius": 18,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [170, 355],
+                          "radius": 18,
+                          "color": "amber",
+                          "outline": false
+                        }
+                      ]
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "decimal",
+                  "problemFamilyKey": "mo:decimal:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-p.1"
+                },
+                "criterionKeys": ["questao-01"],
+                "assets": []
+              },
+              {
+                "key": "questao-02",
+                "title": "Questão 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "2+□=5. Qual é o número escondido?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "4"
+                        },
+                        {
+                          "id": "b",
+                          "label": "3"
+                        },
+                        {
+                          "id": "c",
+                          "label": "2"
+                        },
+                        {
+                          "id": "d",
+                          "label": "1"
+                        },
+                        {
+                          "id": "e",
+                          "label": "5"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "a": "5−2=3.",
+                        "b": "5−2=3.",
+                        "c": "5−2=3.",
+                        "d": "5−2=3.",
+                        "e": "5−2=3.",
+                        "blank": "Questão deixada em branco: zero ponto. 5−2=3."
+                      },
+                      "explanation": "5−2=3."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "igualdade",
+                  "problemFamilyKey": "mo:igualdade:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-p.2"
+                },
+                "criterionKeys": ["questao-02"],
+                "assets": []
+              },
+              {
+                "key": "questao-03",
+                "title": "Questão 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um sinal toca agora e depois a cada 4 minutos; outro toca agora e depois a cada 16 minutos. Quantas vezes tocarão juntos nos próximos 64 minutos, sem contar agora e incluindo o último instante?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "3"
+                        },
+                        {
+                          "id": "b",
+                          "label": "5"
+                        },
+                        {
+                          "id": "c",
+                          "label": "4"
+                        },
+                        {
+                          "id": "d",
+                          "label": "6"
+                        },
+                        {
+                          "id": "e",
+                          "label": "2"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "a": "Coincidem a cada 16 minutos. Os instantes são 16, 32, 48, 64. São 4 coincidências.",
+                        "b": "Coincidem a cada 16 minutos. Os instantes são 16, 32, 48, 64. São 4 coincidências.",
+                        "c": "Coincidem a cada 16 minutos. Os instantes são 16, 32, 48, 64. São 4 coincidências.",
+                        "d": "Coincidem a cada 16 minutos. Os instantes são 16, 32, 48, 64. São 4 coincidências.",
+                        "e": "Coincidem a cada 16 minutos. Os instantes são 16, 32, 48, 64. São 4 coincidências.",
+                        "blank": "Questão deixada em branco: zero ponto. Coincidem a cada 16 minutos. Os instantes são 16, 32, 48, 64. São 4 coincidências."
+                      },
+                      "explanation": "Coincidem a cada 16 minutos. Os instantes são 16, 32, 48, 64. São 4 coincidências."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ciclo",
+                  "problemFamilyKey": "mo:ciclo:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-p.3"
+                },
+                "criterionKeys": ["questao-03"],
+                "assets": []
+              },
+              {
+                "key": "questao-04",
+                "title": "Questão 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Três caixas têm juntas 14 peças. A segunda tem o dobro da primeira; a terceira tem 4 a mais que a segunda. Quantas peças há na terceira?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "8"
+                        },
+                        {
+                          "id": "b",
+                          "label": "7"
+                        },
+                        {
+                          "id": "c",
+                          "label": "10"
+                        },
+                        {
+                          "id": "d",
+                          "label": "9"
+                        },
+                        {
+                          "id": "e",
+                          "label": "6"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "a": "Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=2; a terceira tem 8.",
+                        "b": "Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=2; a terceira tem 8.",
+                        "c": "Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=2; a terceira tem 8.",
+                        "d": "Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=2; a terceira tem 8.",
+                        "e": "Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=2; a terceira tem 8.",
+                        "blank": "Questão deixada em branco: zero ponto. Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=2; a terceira tem 8."
+                      },
+                      "explanation": "Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=2; a terceira tem 8."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "fila",
+                  "problemFamilyKey": "mo:fila:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-p.4"
+                },
+                "criterionKeys": ["questao-04"],
+                "assets": []
+              },
+              {
+                "key": "questao-05",
+                "title": "Questão 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um sinal toca agora e depois a cada 5 minutos; outro toca agora e depois a cada 20 minutos. Quantas vezes tocarão juntos nos próximos 100 minutos, sem contar agora e incluindo o último instante?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "3"
+                        },
+                        {
+                          "id": "b",
+                          "label": "6"
+                        },
+                        {
+                          "id": "c",
+                          "label": "5"
+                        },
+                        {
+                          "id": "d",
+                          "label": "7"
+                        },
+                        {
+                          "id": "e",
+                          "label": "4"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "a": "Coincidem a cada 20 minutos. Os instantes são 20, 40, 60, 80, 100. São 5 coincidências.",
+                        "b": "Coincidem a cada 20 minutos. Os instantes são 20, 40, 60, 80, 100. São 5 coincidências.",
+                        "c": "Coincidem a cada 20 minutos. Os instantes são 20, 40, 60, 80, 100. São 5 coincidências.",
+                        "d": "Coincidem a cada 20 minutos. Os instantes são 20, 40, 60, 80, 100. São 5 coincidências.",
+                        "e": "Coincidem a cada 20 minutos. Os instantes são 20, 40, 60, 80, 100. São 5 coincidências.",
+                        "blank": "Questão deixada em branco: zero ponto. Coincidem a cada 20 minutos. Os instantes são 20, 40, 60, 80, 100. São 5 coincidências."
+                      },
+                      "explanation": "Coincidem a cada 20 minutos. Os instantes são 20, 40, 60, 80, 100. São 5 coincidências."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "relogio",
+                  "problemFamilyKey": "mo:relogio:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-p.5"
+                },
+                "criterionKeys": ["questao-05"],
+                "assets": []
+              },
+              {
+                "key": "questao-06",
+                "title": "Questão 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um sinal toca agora e depois a cada 6 minutos; outro toca agora e depois a cada 24 minutos. Quantas vezes tocarão juntos nos próximos 120 minutos, sem contar agora e incluindo o último instante?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "4"
+                        },
+                        {
+                          "id": "b",
+                          "label": "7"
+                        },
+                        {
+                          "id": "c",
+                          "label": "3"
+                        },
+                        {
+                          "id": "d",
+                          "label": "6"
+                        },
+                        {
+                          "id": "e",
+                          "label": "5"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "a": "Coincidem a cada 24 minutos. Os instantes são 24, 48, 72, 96, 120. São 5 coincidências.",
+                        "b": "Coincidem a cada 24 minutos. Os instantes são 24, 48, 72, 96, 120. São 5 coincidências.",
+                        "c": "Coincidem a cada 24 minutos. Os instantes são 24, 48, 72, 96, 120. São 5 coincidências.",
+                        "d": "Coincidem a cada 24 minutos. Os instantes são 24, 48, 72, 96, 120. São 5 coincidências.",
+                        "e": "Coincidem a cada 24 minutos. Os instantes são 24, 48, 72, 96, 120. São 5 coincidências.",
+                        "blank": "Questão deixada em branco: zero ponto. Coincidem a cada 24 minutos. Os instantes são 24, 48, 72, 96, 120. São 5 coincidências."
+                      },
+                      "explanation": "Coincidem a cada 24 minutos. Os instantes são 24, 48, 72, 96, 120. São 5 coincidências."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "regua",
+                  "problemFamilyKey": "mo:regua:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-p.6"
+                },
+                "criterionKeys": ["questao-06"],
+                "assets": []
+              },
+              {
+                "key": "questao-07",
+                "title": "Questão 7",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um retângulo tem 4 linhas e 6 colunas de quadradinhos unitários. Qual é a área?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "26"
+                        },
+                        {
+                          "id": "b",
+                          "label": "23"
+                        },
+                        {
+                          "id": "c",
+                          "label": "24"
+                        },
+                        {
+                          "id": "d",
+                          "label": "25"
+                        },
+                        {
+                          "id": "e",
+                          "label": "22"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "a": "4×6=24 unidades quadradas.",
+                        "b": "4×6=24 unidades quadradas.",
+                        "c": "4×6=24 unidades quadradas.",
+                        "d": "4×6=24 unidades quadradas.",
+                        "e": "4×6=24 unidades quadradas.",
+                        "blank": "Questão deixada em branco: zero ponto. 4×6=24 unidades quadradas."
+                      },
+                      "explanation": "4×6=24 unidades quadradas."
+                    },
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe e mostre sua ideia",
+                      "description": "Um retângulo tem 4 linhas e 6 colunas de quadradinhos unitários. Qual é a área?",
+                      "width": 800,
+                      "height": 440,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [100.0, 70.0],
+                          "width": 48.333333333333336,
+                          "height": 48.333333333333336,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [148.33333333333334, 70.0],
+                          "width": 48.333333333333336,
+                          "height": 48.333333333333336,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [196.66666666666669, 70.0],
+                          "width": 48.333333333333336,
+                          "height": 48.333333333333336,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [245.0, 70.0],
+                          "width": 48.333333333333336,
+                          "height": 48.333333333333336,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [293.33333333333337, 70.0],
+                          "width": 48.333333333333336,
+                          "height": 48.333333333333336,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [341.6666666666667, 70.0],
+                          "width": 48.333333333333336,
+                          "height": 48.333333333333336,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [100.0, 118.33333333333334],
+                          "width": 48.333333333333336,
+                          "height": 48.333333333333336,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [148.33333333333334, 118.33333333333334],
+                          "width": 48.333333333333336,
+                          "height": 48.333333333333336,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [196.66666666666669, 118.33333333333334],
+                          "width": 48.333333333333336,
+                          "height": 48.333333333333336,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [245.0, 118.33333333333334],
+                          "width": 48.333333333333336,
+                          "height": 48.333333333333336,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [293.33333333333337, 118.33333333333334],
+                          "width": 48.333333333333336,
+                          "height": 48.333333333333336,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [341.6666666666667, 118.33333333333334],
+                          "width": 48.333333333333336,
+                          "height": 48.333333333333336,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [100.0, 166.66666666666669],
+                          "width": 48.333333333333336,
+                          "height": 48.333333333333336,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [148.33333333333334, 166.66666666666669],
+                          "width": 48.333333333333336,
+                          "height": 48.333333333333336,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [196.66666666666669, 166.66666666666669],
+                          "width": 48.333333333333336,
+                          "height": 48.333333333333336,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [245.0, 166.66666666666669],
+                          "width": 48.333333333333336,
+                          "height": 48.333333333333336,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [293.33333333333337, 166.66666666666669],
+                          "width": 48.333333333333336,
+                          "height": 48.333333333333336,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [341.6666666666667, 166.66666666666669],
+                          "width": 48.333333333333336,
+                          "height": 48.333333333333336,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [100.0, 215.0],
+                          "width": 48.333333333333336,
+                          "height": 48.333333333333336,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [148.33333333333334, 215.0],
+                          "width": 48.333333333333336,
+                          "height": 48.333333333333336,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [196.66666666666669, 215.0],
+                          "width": 48.333333333333336,
+                          "height": 48.333333333333336,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [245.0, 215.0],
+                          "width": 48.333333333333336,
+                          "height": 48.333333333333336,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [293.33333333333337, 215.0],
+                          "width": 48.333333333333336,
+                          "height": 48.333333333333336,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [341.6666666666667, 215.0],
+                          "width": 48.333333333333336,
+                          "height": 48.333333333333336,
+                          "color": "teal",
+                          "outline": true
+                        }
+                      ]
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "area",
+                  "problemFamilyKey": "mo:area:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-p.7"
+                },
+                "criterionKeys": ["questao-07"],
+                "assets": []
+              },
+              {
+                "key": "questao-08",
+                "title": "Questão 8",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma construção tem duas camadas completas. Em cada camada há 8 fileiras de 2 cubinhos. Retiram-se dois cubinhos da camada de cima. Quantos ficam?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "32"
+                        },
+                        {
+                          "id": "b",
+                          "label": "28"
+                        },
+                        {
+                          "id": "c",
+                          "label": "31"
+                        },
+                        {
+                          "id": "d",
+                          "label": "29"
+                        },
+                        {
+                          "id": "e",
+                          "label": "30"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "a": "Cada camada contém 16 cubinhos. As duas têm 32; retirando dois, ficam 30.",
+                        "b": "Cada camada contém 16 cubinhos. As duas têm 32; retirando dois, ficam 30.",
+                        "c": "Cada camada contém 16 cubinhos. As duas têm 32; retirando dois, ficam 30.",
+                        "d": "Cada camada contém 16 cubinhos. As duas têm 32; retirando dois, ficam 30.",
+                        "e": "Cada camada contém 16 cubinhos. As duas têm 32; retirando dois, ficam 30.",
+                        "blank": "Questão deixada em branco: zero ponto. Cada camada contém 16 cubinhos. As duas têm 32; retirando dois, ficam 30."
+                      },
+                      "explanation": "Cada camada contém 16 cubinhos. As duas têm 32; retirando dois, ficam 30."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "cubos",
+                  "problemFamilyKey": "mo:cubos:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-p.8"
+                },
+                "criterionKeys": ["questao-08"],
+                "assets": []
+              },
+              {
+                "key": "questao-09",
+                "title": "Questão 9",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Há 4 símbolos e 6 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "21"
+                        },
+                        {
+                          "id": "b",
+                          "label": "25"
+                        },
+                        {
+                          "id": "c",
+                          "label": "23"
+                        },
+                        {
+                          "id": "d",
+                          "label": "24"
+                        },
+                        {
+                          "id": "e",
+                          "label": "22"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "a": "24 pares totais menos um proibido: 23.",
+                        "b": "24 pares totais menos um proibido: 23.",
+                        "c": "24 pares totais menos um proibido: 23.",
+                        "d": "24 pares totais menos um proibido: 23.",
+                        "e": "24 pares totais menos um proibido: 23.",
+                        "blank": "Questão deixada em branco: zero ponto. 24 pares totais menos um proibido: 23."
+                      },
+                      "explanation": "24 pares totais menos um proibido: 23."
+                    },
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe e mostre sua ideia",
+                      "description": "Há 4 símbolos e 6 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos?",
+                      "width": 800,
+                      "height": 440,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [170.0, 80.0],
+                          "width": 48.333333333333336,
+                          "height": 48.333333333333336,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [218.33333333333334, 80.0],
+                          "width": 48.333333333333336,
+                          "height": 48.333333333333336,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [266.6666666666667, 80.0],
+                          "width": 48.333333333333336,
+                          "height": 48.333333333333336,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [315.0, 80.0],
+                          "width": 48.333333333333336,
+                          "height": 48.333333333333336,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [363.33333333333337, 80.0],
+                          "width": 48.333333333333336,
+                          "height": 48.333333333333336,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [411.6666666666667, 80.0],
+                          "width": 48.333333333333336,
+                          "height": 48.333333333333336,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [170.0, 128.33333333333334],
+                          "width": 48.333333333333336,
+                          "height": 48.333333333333336,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [218.33333333333334, 128.33333333333334],
+                          "width": 48.333333333333336,
+                          "height": 48.333333333333336,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [266.6666666666667, 128.33333333333334],
+                          "width": 48.333333333333336,
+                          "height": 48.333333333333336,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [315.0, 128.33333333333334],
+                          "width": 48.333333333333336,
+                          "height": 48.333333333333336,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [363.33333333333337, 128.33333333333334],
+                          "width": 48.333333333333336,
+                          "height": 48.333333333333336,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [411.6666666666667, 128.33333333333334],
+                          "width": 48.333333333333336,
+                          "height": 48.333333333333336,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [170.0, 176.66666666666669],
+                          "width": 48.333333333333336,
+                          "height": 48.333333333333336,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [218.33333333333334, 176.66666666666669],
+                          "width": 48.333333333333336,
+                          "height": 48.333333333333336,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [266.6666666666667, 176.66666666666669],
+                          "width": 48.333333333333336,
+                          "height": 48.333333333333336,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [315.0, 176.66666666666669],
+                          "width": 48.333333333333336,
+                          "height": 48.333333333333336,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [363.33333333333337, 176.66666666666669],
+                          "width": 48.333333333333336,
+                          "height": 48.333333333333336,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [411.6666666666667, 176.66666666666669],
+                          "width": 48.333333333333336,
+                          "height": 48.333333333333336,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [170.0, 225.0],
+                          "width": 48.333333333333336,
+                          "height": 48.333333333333336,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [218.33333333333334, 225.0],
+                          "width": 48.333333333333336,
+                          "height": 48.333333333333336,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [266.6666666666667, 225.0],
+                          "width": 48.333333333333336,
+                          "height": 48.333333333333336,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [315.0, 225.0],
+                          "width": 48.333333333333336,
+                          "height": 48.333333333333336,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [363.33333333333337, 225.0],
+                          "width": 48.333333333333336,
+                          "height": 48.333333333333336,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [411.6666666666667, 225.0],
+                          "width": 48.333333333333336,
+                          "height": 48.333333333333336,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [100, 400],
+                          "text": "Uma possibilidade por casa. Confira as regras.",
+                          "size": 24,
+                          "color": "ink"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "contagem",
+                  "problemFamilyKey": "mo:contagem:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-p.9"
+                },
+                "criterionKeys": ["questao-09"],
+                "assets": []
+              },
+              {
+                "key": "questao-10",
+                "title": "Questão 10",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quantos caminhos de (0,0) a (3,3), só para a direita ou para cima, evitam o ponto (1,1)?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "8"
+                        },
+                        {
+                          "id": "b",
+                          "label": "10"
+                        },
+                        {
+                          "id": "c",
+                          "label": "9"
+                        },
+                        {
+                          "id": "d",
+                          "label": "6"
+                        },
+                        {
+                          "id": "e",
+                          "label": "7"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "a": "Total C(6,3)=20. Pelo ponto proibido: 2×C(4,2)=12. Subtraia os proibidos.",
+                        "b": "Total C(6,3)=20. Pelo ponto proibido: 2×C(4,2)=12. Subtraia os proibidos.",
+                        "c": "Total C(6,3)=20. Pelo ponto proibido: 2×C(4,2)=12. Subtraia os proibidos.",
+                        "d": "Total C(6,3)=20. Pelo ponto proibido: 2×C(4,2)=12. Subtraia os proibidos.",
+                        "e": "Total C(6,3)=20. Pelo ponto proibido: 2×C(4,2)=12. Subtraia os proibidos.",
+                        "blank": "Questão deixada em branco: zero ponto. Total C(6,3)=20. Pelo ponto proibido: 2×C(4,2)=12. Subtraia os proibidos."
+                      },
+                      "explanation": "Total C(6,3)=20. Pelo ponto proibido: 2×C(4,2)=12. Subtraia os proibidos."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "caminhos",
+                  "problemFamilyKey": "mo:caminhos:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-p.10"
+                },
+                "criterionKeys": ["questao-10"],
+                "assets": []
+              },
+              {
+                "key": "questao-11",
+                "title": "Questão 11",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Três caixas têm juntas 19 peças. A segunda tem o dobro da primeira; a terceira tem 4 a mais que a segunda. Quantas peças há na terceira?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "11"
+                        },
+                        {
+                          "id": "b",
+                          "label": "12"
+                        },
+                        {
+                          "id": "c",
+                          "label": "8"
+                        },
+                        {
+                          "id": "d",
+                          "label": "10"
+                        },
+                        {
+                          "id": "e",
+                          "label": "9"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "a": "Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=3; a terceira tem 10.",
+                        "b": "Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=3; a terceira tem 10.",
+                        "c": "Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=3; a terceira tem 10.",
+                        "d": "Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=3; a terceira tem 10.",
+                        "e": "Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=3; a terceira tem 10.",
+                        "blank": "Questão deixada em branco: zero ponto. Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=3; a terceira tem 10."
+                      },
+                      "explanation": "Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=3; a terceira tem 10."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "decimal",
+                  "problemFamilyKey": "mo:decimal:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-p.11"
+                },
+                "criterionKeys": ["questao-11"],
+                "assets": []
+              },
+              {
+                "key": "questao-12",
+                "title": "Questão 12",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Três caixas têm juntas 24 peças. A segunda tem o dobro da primeira; a terceira tem 4 a mais que a segunda. Quantas peças há na terceira?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "11"
+                        },
+                        {
+                          "id": "b",
+                          "label": "13"
+                        },
+                        {
+                          "id": "c",
+                          "label": "10"
+                        },
+                        {
+                          "id": "d",
+                          "label": "14"
+                        },
+                        {
+                          "id": "e",
+                          "label": "12"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "a": "Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=4; a terceira tem 12.",
+                        "b": "Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=4; a terceira tem 12.",
+                        "c": "Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=4; a terceira tem 12.",
+                        "d": "Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=4; a terceira tem 12.",
+                        "e": "Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=4; a terceira tem 12.",
+                        "blank": "Questão deixada em branco: zero ponto. Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=4; a terceira tem 12."
+                      },
+                      "explanation": "Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=4; a terceira tem 12."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "igualdade",
+                  "problemFamilyKey": "mo:igualdade:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-p.12"
+                },
+                "criterionKeys": ["questao-12"],
+                "assets": []
+              },
+              {
+                "key": "questao-13",
+                "title": "Questão 13",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um sinal toca agora e depois a cada 7 minutos; outro toca agora e depois a cada 28 minutos. Quantas vezes tocarão juntos nos próximos 140 minutos, sem contar agora e incluindo o último instante?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "3"
+                        },
+                        {
+                          "id": "b",
+                          "label": "5"
+                        },
+                        {
+                          "id": "c",
+                          "label": "4"
+                        },
+                        {
+                          "id": "d",
+                          "label": "7"
+                        },
+                        {
+                          "id": "e",
+                          "label": "6"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "a": "Coincidem a cada 28 minutos. Os instantes são 28, 56, 84, 112, 140. São 5 coincidências.",
+                        "b": "Coincidem a cada 28 minutos. Os instantes são 28, 56, 84, 112, 140. São 5 coincidências.",
+                        "c": "Coincidem a cada 28 minutos. Os instantes são 28, 56, 84, 112, 140. São 5 coincidências.",
+                        "d": "Coincidem a cada 28 minutos. Os instantes são 28, 56, 84, 112, 140. São 5 coincidências.",
+                        "e": "Coincidem a cada 28 minutos. Os instantes são 28, 56, 84, 112, 140. São 5 coincidências.",
+                        "blank": "Questão deixada em branco: zero ponto. Coincidem a cada 28 minutos. Os instantes são 28, 56, 84, 112, 140. São 5 coincidências."
+                      },
+                      "explanation": "Coincidem a cada 28 minutos. Os instantes são 28, 56, 84, 112, 140. São 5 coincidências."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ciclo",
+                  "problemFamilyKey": "mo:ciclo:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-p.13"
+                },
+                "criterionKeys": ["questao-13"],
+                "assets": []
+              },
+              {
+                "key": "questao-14",
+                "title": "Questão 14",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Três caixas têm juntas 29 peças. A segunda tem o dobro da primeira; a terceira tem 4 a mais que a segunda. Quantas peças há na terceira?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "13"
+                        },
+                        {
+                          "id": "b",
+                          "label": "15"
+                        },
+                        {
+                          "id": "c",
+                          "label": "12"
+                        },
+                        {
+                          "id": "d",
+                          "label": "14"
+                        },
+                        {
+                          "id": "e",
+                          "label": "16"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "a": "Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=5; a terceira tem 14.",
+                        "b": "Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=5; a terceira tem 14.",
+                        "c": "Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=5; a terceira tem 14.",
+                        "d": "Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=5; a terceira tem 14.",
+                        "e": "Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=5; a terceira tem 14.",
+                        "blank": "Questão deixada em branco: zero ponto. Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=5; a terceira tem 14."
+                      },
+                      "explanation": "Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=5; a terceira tem 14."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "fila",
+                  "problemFamilyKey": "mo:fila:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-p.14"
+                },
+                "criterionKeys": ["questao-14"],
+                "assets": []
+              },
+              {
+                "key": "questao-15",
+                "title": "Questão 15",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um sinal toca agora e depois a cada 8 minutos; outro toca agora e depois a cada 32 minutos. Quantas vezes tocarão juntos nos próximos 64 minutos, sem contar agora e incluindo o último instante?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "3"
+                        },
+                        {
+                          "id": "b",
+                          "label": "4"
+                        },
+                        {
+                          "id": "c",
+                          "label": "1"
+                        },
+                        {
+                          "id": "d",
+                          "label": "0"
+                        },
+                        {
+                          "id": "e",
+                          "label": "2"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "a": "Coincidem a cada 32 minutos. Os instantes são 32, 64. São 2 coincidências.",
+                        "b": "Coincidem a cada 32 minutos. Os instantes são 32, 64. São 2 coincidências.",
+                        "c": "Coincidem a cada 32 minutos. Os instantes são 32, 64. São 2 coincidências.",
+                        "d": "Coincidem a cada 32 minutos. Os instantes são 32, 64. São 2 coincidências.",
+                        "e": "Coincidem a cada 32 minutos. Os instantes são 32, 64. São 2 coincidências.",
+                        "blank": "Questão deixada em branco: zero ponto. Coincidem a cada 32 minutos. Os instantes são 32, 64. São 2 coincidências."
+                      },
+                      "explanation": "Coincidem a cada 32 minutos. Os instantes são 32, 64. São 2 coincidências."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "relogio",
+                  "problemFamilyKey": "mo:relogio:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-p.15"
+                },
+                "criterionKeys": ["questao-15"],
+                "assets": []
+              },
+              {
+                "key": "questao-16",
+                "title": "Questão 16",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um sinal toca agora e depois a cada 9 minutos; outro toca agora e depois a cada 36 minutos. Quantas vezes tocarão juntos nos próximos 72 minutos, sem contar agora e incluindo o último instante?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "0"
+                        },
+                        {
+                          "id": "b",
+                          "label": "3"
+                        },
+                        {
+                          "id": "c",
+                          "label": "4"
+                        },
+                        {
+                          "id": "d",
+                          "label": "2"
+                        },
+                        {
+                          "id": "e",
+                          "label": "1"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "a": "Coincidem a cada 36 minutos. Os instantes são 36, 72. São 2 coincidências.",
+                        "b": "Coincidem a cada 36 minutos. Os instantes são 36, 72. São 2 coincidências.",
+                        "c": "Coincidem a cada 36 minutos. Os instantes são 36, 72. São 2 coincidências.",
+                        "d": "Coincidem a cada 36 minutos. Os instantes são 36, 72. São 2 coincidências.",
+                        "e": "Coincidem a cada 36 minutos. Os instantes são 36, 72. São 2 coincidências.",
+                        "blank": "Questão deixada em branco: zero ponto. Coincidem a cada 36 minutos. Os instantes são 36, 72. São 2 coincidências."
+                      },
+                      "explanation": "Coincidem a cada 36 minutos. Os instantes são 36, 72. São 2 coincidências."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "regua",
+                  "problemFamilyKey": "mo:regua:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-p.16"
+                },
+                "criterionKeys": ["questao-16"],
+                "assets": []
+              },
+              {
+                "key": "questao-17",
+                "title": "Questão 17",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma montagem retangular tem 2 linhas com 2 quadradinhos em cada. Retiram-se dois quadradinhos de um canto. Quantos ficam?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "2"
+                        },
+                        {
+                          "id": "b",
+                          "label": "0"
+                        },
+                        {
+                          "id": "c",
+                          "label": "3"
+                        },
+                        {
+                          "id": "d",
+                          "label": "1"
+                        },
+                        {
+                          "id": "e",
+                          "label": "4"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "a": "Antes havia 2×2=4 quadradinhos. Depois da retirada, restam 2.",
+                        "b": "Antes havia 2×2=4 quadradinhos. Depois da retirada, restam 2.",
+                        "c": "Antes havia 2×2=4 quadradinhos. Depois da retirada, restam 2.",
+                        "d": "Antes havia 2×2=4 quadradinhos. Depois da retirada, restam 2.",
+                        "e": "Antes havia 2×2=4 quadradinhos. Depois da retirada, restam 2.",
+                        "blank": "Questão deixada em branco: zero ponto. Antes havia 2×2=4 quadradinhos. Depois da retirada, restam 2."
+                      },
+                      "explanation": "Antes havia 2×2=4 quadradinhos. Depois da retirada, restam 2."
+                    },
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe e mostre sua ideia",
+                      "description": "Uma montagem retangular tem 2 linhas com 2 quadradinhos em cada. Retiram-se dois quadradinhos de um canto. Quantos ficam?",
+                      "width": 800,
+                      "height": 440,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [100, 70],
+                          "width": 65,
+                          "height": 65,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [165, 70],
+                          "width": 65,
+                          "height": 65,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [100, 135],
+                          "width": 65,
+                          "height": 65,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [165, 135],
+                          "width": 65,
+                          "height": 65,
+                          "color": "teal",
+                          "outline": true
+                        }
+                      ]
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "area",
+                  "problemFamilyKey": "mo:area:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-p.17"
+                },
+                "criterionKeys": ["questao-17"],
+                "assets": []
+              },
+              {
+                "key": "questao-18",
+                "title": "Questão 18",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma construção tem duas camadas completas. Em cada camada há 2 fileiras de 2 cubinhos. Retiram-se dois cubinhos da camada de cima. Quantos ficam?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "5"
+                        },
+                        {
+                          "id": "b",
+                          "label": "6"
+                        },
+                        {
+                          "id": "c",
+                          "label": "4"
+                        },
+                        {
+                          "id": "d",
+                          "label": "7"
+                        },
+                        {
+                          "id": "e",
+                          "label": "8"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "a": "Cada camada contém 4 cubinhos. As duas têm 8; retirando dois, ficam 6.",
+                        "b": "Cada camada contém 4 cubinhos. As duas têm 8; retirando dois, ficam 6.",
+                        "c": "Cada camada contém 4 cubinhos. As duas têm 8; retirando dois, ficam 6.",
+                        "d": "Cada camada contém 4 cubinhos. As duas têm 8; retirando dois, ficam 6.",
+                        "e": "Cada camada contém 4 cubinhos. As duas têm 8; retirando dois, ficam 6.",
+                        "blank": "Questão deixada em branco: zero ponto. Cada camada contém 4 cubinhos. As duas têm 8; retirando dois, ficam 6."
+                      },
+                      "explanation": "Cada camada contém 4 cubinhos. As duas têm 8; retirando dois, ficam 6."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "cubos",
+                  "problemFamilyKey": "mo:cubos:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-p.18"
+                },
+                "criterionKeys": ["questao-18"],
+                "assets": []
+              },
+              {
+                "key": "questao-19",
+                "title": "Questão 19",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um tabuleiro tem 7 linhas de 2 casas. Uma linha inteira ficou bloqueada; as outras estão livres. Quantas casas livres há?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "14"
+                        },
+                        {
+                          "id": "b",
+                          "label": "11"
+                        },
+                        {
+                          "id": "c",
+                          "label": "12"
+                        },
+                        {
+                          "id": "d",
+                          "label": "13"
+                        },
+                        {
+                          "id": "e",
+                          "label": "10"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "a": "Restam 6 linhas de 2 casas: 12.",
+                        "b": "Restam 6 linhas de 2 casas: 12.",
+                        "c": "Restam 6 linhas de 2 casas: 12.",
+                        "d": "Restam 6 linhas de 2 casas: 12.",
+                        "e": "Restam 6 linhas de 2 casas: 12.",
+                        "blank": "Questão deixada em branco: zero ponto. Restam 6 linhas de 2 casas: 12."
+                      },
+                      "explanation": "Restam 6 linhas de 2 casas: 12."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "contagem",
+                  "problemFamilyKey": "mo:contagem:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-p.19"
+                },
+                "criterionKeys": ["questao-19"],
+                "assets": []
+              },
+              {
+                "key": "questao-20",
+                "title": "Questão 20",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quantos caminhos de (0,0) a (2,2), só para a direita ou para cima, evitam o ponto (1,1)?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "2"
+                        },
+                        {
+                          "id": "b",
+                          "label": "4"
+                        },
+                        {
+                          "id": "c",
+                          "label": "3"
+                        },
+                        {
+                          "id": "d",
+                          "label": "1"
+                        },
+                        {
+                          "id": "e",
+                          "label": "0"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "a": "Total C(4,2)=6. Pelo ponto proibido: 2×C(2,1)=4. Subtraia os proibidos.",
+                        "b": "Total C(4,2)=6. Pelo ponto proibido: 2×C(2,1)=4. Subtraia os proibidos.",
+                        "c": "Total C(4,2)=6. Pelo ponto proibido: 2×C(2,1)=4. Subtraia os proibidos.",
+                        "d": "Total C(4,2)=6. Pelo ponto proibido: 2×C(2,1)=4. Subtraia os proibidos.",
+                        "e": "Total C(4,2)=6. Pelo ponto proibido: 2×C(2,1)=4. Subtraia os proibidos.",
+                        "blank": "Questão deixada em branco: zero ponto. Total C(4,2)=6. Pelo ponto proibido: 2×C(2,1)=4. Subtraia os proibidos."
+                      },
+                      "explanation": "Total C(4,2)=6. Pelo ponto proibido: 2×C(2,1)=4. Subtraia os proibidos."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "caminhos",
+                  "problemFamilyKey": "mo:caminhos:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-p.20"
+                },
+                "criterionKeys": ["questao-20"],
+                "assets": []
+              },
+              {
+                "key": "questao-21",
+                "title": "Questão 21",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Três caixas têm juntas 34 peças. A segunda tem o dobro da primeira; a terceira tem 4 a mais que a segunda. Quantas peças há na terceira?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "17"
+                        },
+                        {
+                          "id": "b",
+                          "label": "14"
+                        },
+                        {
+                          "id": "c",
+                          "label": "15"
+                        },
+                        {
+                          "id": "d",
+                          "label": "16"
+                        },
+                        {
+                          "id": "e",
+                          "label": "18"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "a": "Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=6; a terceira tem 16.",
+                        "b": "Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=6; a terceira tem 16.",
+                        "c": "Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=6; a terceira tem 16.",
+                        "d": "Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=6; a terceira tem 16.",
+                        "e": "Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=6; a terceira tem 16.",
+                        "blank": "Questão deixada em branco: zero ponto. Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=6; a terceira tem 16."
+                      },
+                      "explanation": "Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=6; a terceira tem 16."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "decimal",
+                  "problemFamilyKey": "mo:decimal:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-p.21"
+                },
+                "criterionKeys": ["questao-21"],
+                "assets": []
+              },
+              {
+                "key": "questao-22",
+                "title": "Questão 22",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Três caixas têm juntas 39 peças. A segunda tem o dobro da primeira; a terceira tem 4 a mais que a segunda. Quantas peças há na terceira?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "18"
+                        },
+                        {
+                          "id": "b",
+                          "label": "19"
+                        },
+                        {
+                          "id": "c",
+                          "label": "16"
+                        },
+                        {
+                          "id": "d",
+                          "label": "20"
+                        },
+                        {
+                          "id": "e",
+                          "label": "17"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "a": "Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=7; a terceira tem 18.",
+                        "b": "Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=7; a terceira tem 18.",
+                        "c": "Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=7; a terceira tem 18.",
+                        "d": "Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=7; a terceira tem 18.",
+                        "e": "Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=7; a terceira tem 18.",
+                        "blank": "Questão deixada em branco: zero ponto. Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=7; a terceira tem 18."
+                      },
+                      "explanation": "Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=7; a terceira tem 18."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "igualdade",
+                  "problemFamilyKey": "mo:igualdade:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-p.22"
+                },
+                "criterionKeys": ["questao-22"],
+                "assets": []
+              },
+              {
+                "key": "questao-23",
+                "title": "Questão 23",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um sinal toca agora e depois a cada 10 minutos; outro toca agora e depois a cada 40 minutos. Quantas vezes tocarão juntos nos próximos 80 minutos, sem contar agora e incluindo o último instante?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "3"
+                        },
+                        {
+                          "id": "b",
+                          "label": "0"
+                        },
+                        {
+                          "id": "c",
+                          "label": "2"
+                        },
+                        {
+                          "id": "d",
+                          "label": "4"
+                        },
+                        {
+                          "id": "e",
+                          "label": "1"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "a": "Coincidem a cada 40 minutos. Os instantes são 40, 80. São 2 coincidências.",
+                        "b": "Coincidem a cada 40 minutos. Os instantes são 40, 80. São 2 coincidências.",
+                        "c": "Coincidem a cada 40 minutos. Os instantes são 40, 80. São 2 coincidências.",
+                        "d": "Coincidem a cada 40 minutos. Os instantes são 40, 80. São 2 coincidências.",
+                        "e": "Coincidem a cada 40 minutos. Os instantes são 40, 80. São 2 coincidências.",
+                        "blank": "Questão deixada em branco: zero ponto. Coincidem a cada 40 minutos. Os instantes são 40, 80. São 2 coincidências."
+                      },
+                      "explanation": "Coincidem a cada 40 minutos. Os instantes são 40, 80. São 2 coincidências."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ciclo",
+                  "problemFamilyKey": "mo:ciclo:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-p.23"
+                },
+                "criterionKeys": ["questao-23"],
+                "assets": []
+              },
+              {
+                "key": "questao-24",
+                "title": "Questão 24",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Três caixas têm juntas 44 peças. A segunda tem o dobro da primeira; a terceira tem 4 a mais que a segunda. Quantas peças há na terceira?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "19"
+                        },
+                        {
+                          "id": "b",
+                          "label": "21"
+                        },
+                        {
+                          "id": "c",
+                          "label": "20"
+                        },
+                        {
+                          "id": "d",
+                          "label": "22"
+                        },
+                        {
+                          "id": "e",
+                          "label": "18"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "a": "Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=8; a terceira tem 20.",
+                        "b": "Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=8; a terceira tem 20.",
+                        "c": "Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=8; a terceira tem 20.",
+                        "d": "Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=8; a terceira tem 20.",
+                        "e": "Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=8; a terceira tem 20.",
+                        "blank": "Questão deixada em branco: zero ponto. Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=8; a terceira tem 20."
+                      },
+                      "explanation": "Se a primeira tem x, o total é x+2x+(2x+4)=5x+4. Logo x=8; a terceira tem 20."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "fila",
+                  "problemFamilyKey": "mo:fila:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-p.24"
+                },
+                "criterionKeys": ["questao-24"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 4,
+            "to": 5
+          },
+          "suggestedAges": {
+            "from": 9,
+            "to": 10
+          },
+          "primaryArea": "ma-contagem-numeracao",
+          "secondaryAreas": [],
+          "ageBand": "construtor",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Decimal",
+              "difficulty": {
+                "from": "basic",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Simulado autoral com itens de demandas variadas; classificação editorial sem calibração com alunos.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "exam.mo.canguru-p",
+          "sourceKind": "assessment-bank",
+          "skillKeys": [
+            "decimal",
+            "igualdade",
+            "ciclo",
+            "fila",
+            "relogio",
+            "regua",
+            "area",
+            "cubos",
+            "contagem",
+            "caminhos"
+          ],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "assessment",
+          "gradeRange": {
+            "from": 4,
+            "to": 5
+          }
+        }
+      }
+    }
+  ]
+}

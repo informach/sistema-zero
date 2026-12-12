@@ -1,0 +1,59 @@
+# Aula 10 · O que as pistas deixam escolher
+
+**Objetivo observável:** Mostrar a relação por uma escolha, construção ou previsão.
+
+**Pré-requisitos e apoio:** Observar o repertório antes de apresentar números, formas e instruções novos. Fala, gesto, objetos grandes e apontamento. Uma relação por vez; leitura pelo adulto. A manipulação faz parte da explicação.
+
+**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.
+
+**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.
+
+## Como ensinar nesta faixa
+
+**Entrada:** Explorar uma coleção ou peça familiar. Observar quantidade, compreensão oral e modo de apontar antes de usar o registro numérico.
+
+**Modelo:** Demonstrar uma ação e deixar o efeito visível. Relacionar a palavra falada ao objeto; não exigir que leia o comando.
+
+**Participacao:** A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.
+
+**Retirada:** Repetir com uma pequena mudança, mantendo o modelo visível se necessário. A ajuda operacional continua disponível.
+
+**Evidencia:** Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal.
+
+**Formaderegistro:** Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente.
+
+## Parte 1 · Uma descoberta para observar
+
+**Clipe:** `video-10-ideia`
+
+**Na tela:** No "Uma pista pode nos ajudar a escolher", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+
+**Fala para ElevenLabs:**
+
+```text
+[engaging, energetic, conversational voice] Uma pista pode nos ajudar a escolher. Se a peça está dentro da caixa e tem três lados, a gente procura uma peça que respeite as duas informações. Primeiro confira uma pista e depois a outra, mantendo ambas à vista. Uma peça pode respeitar só uma delas e ainda não servir. Você pode explicar mostrando o lado que contou ou a posição que observou. Se faltarem informações, mais de uma peça pode servir. Nesse caso, a resposta pode ser mostrar as possibilidades.
+```
+
+## Parte 2 · Veja uma possibilidade
+
+**Clipe:** `video-10-exemplo`
+
+**Na tela:** No "Entre círculo, quadrado e triângulo, a pista tem três lados escolhe o triângulo", apresentar a relação desta parte [na edição: Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.].
+
+**Fala para ElevenLabs:**
+
+```text
+[engaging, energetic, conversational voice] Entre círculo, quadrado e triângulo, a pista tem três lados escolhe o triângulo. Confira esta pista. Agora confira a outra. A peça precisa combinar com as duas. Você pode mostrar sua ideia com peças, desenho ou apontamento. Quando terminar, clique em Próxima parte.
+```
+
+## Verificação formativa
+
+Entre círculo, quadrado e triângulo, escolha uma figura com três lados retos.
+
+**Referência para quem acompanha:** Triângulo.
+
+## Experiência ou aplicação breve
+
+Manipulação breve com peças e representação grande; o adulto lê sem escolher a resposta.
+
+**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.

@@ -1,0 +1,71 @@
+name: Objetivos — peso da biblioteca no navegador
+on:
+  push:
+    branches: [feat/objectives-complete-20261206]
+    paths:
+      - .github/workflows/objectives-bundle.yml
+      - scripts/ci/measure-objective-check-bundle.mjs
+      - scripts/ci/check-objective-authoring-boundary.mjs
+      - packages/admin/src/lib/objective*.ts
+      - packages/admin/src/components/editor/section-completion-editor.tsx
+      - packages/admin/src/components/editor/project-rule-editor.tsx
+      - packages/studio/src/blockly/codeIdeas.ts
+      - packages/studio/src/check/**
+      - packages/studio/src/blockly/projectCheckAuthoring.ts
+      - packages/studio/src/blockly/projectCheckModel.ts
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: objectives-bundle-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  bundle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          sparse-checkout: |
+            packages
+            patches
+            scripts
+            docs
+            experiments
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - name: Preparar a staging conciliada com instalação independente
+        shell: bash
+        run: |
+          set -euo pipefail
+          baseline_dir="$RUNNER_TEMP/sz-objectives-bundle-reference"
+          git -c gc.auto=0 -c maintenance.auto=false worktree add --no-checkout --detach "$baseline_dir" 407bd1de5b1ad4d5d95e83808164ef6998403b5d
+          git -C "$baseline_dir" sparse-checkout set packages patches docs scripts experiments
+          git -C "$baseline_dir" checkout
+          (cd "$baseline_dir" && bun install --frozen-lockfile --ignore-scripts)
+      - name: Medir os dois bundles com o mesmo compilador e compressão
+        run: bun --no-env-file scripts/ci/measure-objective-check-bundle.mjs "$RUNNER_TEMP/sz-objectives-bundle-reference" "$GITHUB_WORKSPACE" output/objectives-bundle.json
+      - name: Provar a fronteira no componente real e o controle anterior
+        shell: bash
+        run: |
+          set -euo pipefail
+          if bun --no-env-file scripts/ci/check-objective-authoring-boundary.mjs "$RUNNER_TEMP/sz-objectives-bundle-reference" output/objectives-authoring-reference.json > "$RUNNER_TEMP/objectives-boundary-negative.log" 2>&1; then
+            echo 'A fonte anterior deveria expor o verificador no carregamento inicial.'
+            exit 1
+          fi
+          if ! grep -Fq 'Objective evaluator is reachable before testing:' "$RUNNER_TEMP/objectives-boundary-negative.log"; then
+            cat "$RUNNER_TEMP/objectives-boundary-negative.log"
+            exit 1
+          fi
+          bun --no-env-file scripts/ci/check-objective-authoring-boundary.mjs "$GITHUB_WORKSPACE" output/objectives-authoring-boundary.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: objectives-browser-library-size
+          path: output/objectives-*.json

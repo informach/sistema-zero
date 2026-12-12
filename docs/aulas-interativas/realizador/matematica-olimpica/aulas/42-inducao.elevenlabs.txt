@@ -1,0 +1,25 @@
+[engaging, energetic, conversational voice] Calcular casos pequenos pode sugerir uma conjectura, mas não a demonstra para todos. Na indução matemática, prove primeiro um caso inicial. Depois suponha a afirmação para um inteiro k admissível e, usando essa hipótese, prove o caso k mais um. A base inicia a cadeia e o passo garante que ela continua. Para somas, escreva a soma até k mais o termo novo, substitua apenas a parte autorizada pela hipótese e simplifique até a expressão desejada. Se o passo depende de dois casos anteriores, é necessário garantir as bases correspondentes ou usar indução forte. Identifique sempre a variável e o domínio da afirmação. Verificar mil exemplos sem o passo geral continua sendo teste; executar o passo sem base pode provar uma cadeia que nunca começou.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Comece dizendo o que esta situação pede. Escolha desenho, tabela ou conta para acompanhá-la. Identifique os dados, a condição e a pergunta antes de decidir. Calcule a soma dos primeiros 7 números ímpares, sabendo que ela é n ao quadrado. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 7 ao quadrado é igual a 49. Este cálculo aplica a fórmula; não é uma prova por indução. Se alguma operação ou palavra for nova, retome-a com o exemplo antes de avançar.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Identifique os dados, a condição e a pergunta antes de decidir. Calcule a soma dos primeiros 8 números ímpares, sabendo que ela é n ao quadrado. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 8 ao quadrado é igual a 64. Este cálculo aplica a fórmula; não é uma prova por indução. Compare o raciocínio com o modelo. Apoio de leitura continua disponível.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Resolva este caso em etapas e mantenha um registro que permita retomar depois. Identifique os dados, a condição e a pergunta antes de decidir. Prove o passo de indução da soma dos primeiros n ímpares: suponha que a soma até k é k ao quadrado e mostre a soma até k mais 1. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. O termo novo é 2k mais 1. A soma fica k ao quadrado mais 2k mais 1 é igual a (k mais 1) ao quadrado. Confira a unidade e as condições; você pode explicar por fala ou esquema antes da escrita.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Observe uma mudança na pergunta e decida quais partes do método permanecem úteis. Identifique os dados, a condição e a pergunta antes de decidir. Prove o passo de indução da soma dos primeiros n ímpares: suponha que a soma até k é k ao quadrado e mostre a soma até k mais 1. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. O termo novo é 2k mais 1. A soma fica k ao quadrado mais 2k mais 1 é igual a (k mais 1) ao quadrado. Diga por que a resposta atende à situação, além de conferir a conta.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Prepare uma justificativa para este novo caso, com o apoio necessário. Identifique os dados, a condição e a pergunta antes de decidir. Prove por indução que 1 mais 2 mais ... mais n é igual a n(n mais 1)/2 para todo inteiro n maior ou igual a 1. Explicite base, hipótese e passo. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Base n é igual a 1: 1 é igual a 1·2 dividido por 2. Hipótese até k. Para k mais 1: k(k mais 1)/2 mais (k mais 1) é igual a (k mais 1)(k mais 2)/2. A indução conclui para todo n maior ou igual a 1. Combine uma retomada em outro contexto e observe se consegue escolher o método. A experiência anterior não dispensa essa verificação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Usar a conclusão para k mais 1 como premissa, omitir a base ou chamar substituição numa fórmula pronta de demonstração por indução. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.

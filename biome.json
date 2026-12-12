@@ -24,6 +24,8 @@
       "!packages/studio/playground/moldaDemoAssets.json",
       "!packages/studio-runtime/runtime/portable-path.generated.mjs",
       "!packages/studio-runtime/runtime/python-playtest.generated.mjs",
+      "!packages/studio-runtime/runtime/python-sdk-curation.generated.mjs",
+      "!packages/studio-runtime/runtime/python-source-analysis.generated.mjs",
       "!packages/studio-runtime/runtime/execution-observation.generated.mjs",
       "!packages/studio-runtime/runtime/click-target.generated.mjs",
       "!packages/studio-runtime/runtime/scene3d-pro.generated.mjs",

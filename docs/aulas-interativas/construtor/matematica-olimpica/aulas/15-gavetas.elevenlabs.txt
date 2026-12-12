@@ -1,0 +1,25 @@
+[engaging, energetic, conversational voice] Você quer ter certeza de pegar uma peça com estrela sem olhar. Antes de pensar na sorte, imagine o que pode acontecer se todas as outras peças saírem primeiro. Se há quatro bolas sem estrela, você pode tirar quatro e ainda não conseguir. A próxima precisa ser estrela, se só restaram estrelas. Isso explica por que a garantia pede cinco retiradas. Conseguir na primeira tentativa é possível, mas não é uma certeza. Vamos montar o caso mais difícil e conferir. Quando houver várias caixas, experimente colocar o máximo permitido em cada uma antes de passar do limite.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Vou mostrar como uma informação do enunciado aparece na representação. Identifique os dados, a condição e a pergunta antes de decidir. Você distribui 6 peças em 5 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Se cada caixa tivesse no máximo uma, só caberiam 5 peças. Confira a unidade e ligue cada passo à situação. Compare outro caso: Cinco marcadores são guardados em quatro caixas. Qual afirmação é garantida? Pause para tentar. Ao continuar, confira: Se cada caixa tivesse no máximo um, caberiam só quatro marcadores. O quinto força uma repetição.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Observe uma condição de cada vez. Depois vamos usá-las juntas. Identifique os dados, a condição e a pergunta antes de decidir. Você distribui 7 peças em 6 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Se cada caixa tivesse no máximo uma, só caberiam 6 peças. Mostre onde as duas condições foram respeitadas. Compare outro caso: Cartões de 1 a 8 formam quatro pares cuja soma é 9. Qual é o menor número de cartões distintos suficiente para garantir um par de soma 9? Pause para tentar. Ao continuar, confira: Os pares são (1,8), (2,7), (3,6), (4,5). Quatro escolhas podem pegar só um de cada par; cinco forçam um par completo.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Complete um registro parcial antes de conferir a resolução. Identifique os dados, a condição e a pergunta antes de decidir. Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 2 caixas? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Sem quatro, cabem no máximo três por caixa: 6; mais uma garante quatro. Compare o passo completado e explique a relação usada. Compare outro caso: 13 cartões são distribuídos em 12 caixas. Qual é o menor valor possível para a quantidade de cartões na caixa mais cheia? Pause para tentar. Ao continuar, confira: Dividimos e arredondamos para cima: alguma caixa atinge pelo menos o teto da média.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Neste caso, escolha uma representação. Faça uma previsão antes da conta. Identifique os dados, a condição e a pergunta antes de decidir. Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 3 caixas? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Sem quatro, cabem no máximo três por caixa: 9; mais uma garante quatro. Confira o resultado por outra leitura do modelo ou pela operação inversa. Compare outro caso: 25 cartões são distribuídos em 8 caixas. Qual é o menor valor possível para a quantidade de cartões na caixa mais cheia? Pause para tentar. Ao continuar, confira: Dividimos e arredondamos para cima: alguma caixa atinge pelo menos o teto da média.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Resolva com uma etapa a menos de apoio. As convenções podem continuar visíveis. Identifique os dados, a condição e a pergunta antes de decidir. Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 4 caixas? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Sem quatro, cabem no máximo três por caixa: 12; mais uma garante quatro. Diga o que você precisou retomar e mostre como usaria a ideia em outro caso. Compare outro caso: 37 cartões são distribuídos em 9 caixas. Qual é o menor valor possível para a quantidade de cartões na caixa mais cheia? Pause para tentar. Ao continuar, confira: Dividimos e arredondamos para cima: alguma caixa atinge pelo menos o teto da média.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Usar a média como se todos recebessem a mesma quantidade ou confundir possibilidade com certeza. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.

@@ -22,7 +22,7 @@ export const SchoolOriginLessonCreationTargetSchema = z
       (actor) => actor.kind === 'learner_profile',
       'Somente a sessão do perfil.',
     ),
-    tool: z.enum(['lesson-studio', 'lesson-pinta', 'lesson-molda']),
+    tool: z.enum(['lesson-studio', 'lesson-pinta', 'lesson-molda', 'lesson-pensa']),
     blockId: z.uuid(),
     lessonId: z.uuid(),
   })

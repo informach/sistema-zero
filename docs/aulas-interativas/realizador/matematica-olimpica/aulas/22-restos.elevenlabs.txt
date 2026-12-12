@@ -1,0 +1,25 @@
+[engaging, energetic, conversational voice] Dividir um inteiro por um inteiro positivo produz quociente e resto: dividendo igual a divisor vezes quociente mais resto, com resto entre zero e divisor menos um. Essa condição faz o resto ser único. Agrupamentos e calendários dão sentido à relação. Dois números com o mesmo resto têm diferença divisível pelo divisor. Nas somas e produtos, podemos substituir números pelos restos e reduzir novamente. Critérios de divisibilidade economizam contas, mas precisam ser entendidos: na base dez, dez deixa resto um na divisão por nove, por isso a soma dos algarismos tem o mesmo resto que o número. Para ciclos, liste as primeiras posições até identificar uma repetição completa; cuidado com o índice inicial e com o resto zero.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Comece dizendo o que esta situação pede. Escolha desenho, tabela ou conta para acompanhá-la. Identifique os dados, a condição e a pergunta antes de decidir. Dividindo 16 por 3, qual é o resto? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 16 é igual a 3 vezes 5 mais 1; 1 é menor que 3. Se alguma operação ou palavra for nova, retome-a com o exemplo antes de avançar.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Identifique os dados, a condição e a pergunta antes de decidir. Dividindo 25 por 4, qual é o resto? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 25 é igual a 4 vezes 6 mais 1; 1 é menor que 4. Compare o raciocínio com o modelo. Apoio de leitura continua disponível.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Resolva este caso em etapas e mantenha um registro que permita retomar depois. Identifique os dados, a condição e a pergunta antes de decidir. Um número deixa resto 2 na divisão por 5. Qual resto seu triplo mais 1 deixa por 5? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 3 vezes 2 mais 1 é igual a 7, cujo resto por 5 é 2. Confira a unidade e as condições; você pode explicar por fala ou esquema antes da escrita.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Observe uma mudança na pergunta e decida quais partes do método permanecem úteis. Identifique os dados, a condição e a pergunta antes de decidir. Um número deixa resto 2 na divisão por 5. Qual resto seu triplo mais 1 deixa por 5? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 3 vezes 2 mais 1 é igual a 7, cujo resto por 5 é 2. Diga por que a resposta atende à situação, além de conferir a conta.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Prepare uma justificativa para este novo caso, com o apoio necessário. Identifique os dados, a condição e a pergunta antes de decidir. Prove que a soma de três inteiros consecutivos é divisível por três. Depois diga se o produto deles também é divisível por três e por quê. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. A soma é n mais (n mais 1) mais (n mais 2) é igual a 3(n mais 1). Entre três consecutivos há um múltiplo de três, então o produto também é divisível por três. Combine uma retomada em outro contexto e observe se consegue escolher o método. A experiência anterior não dispensa essa verificação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Aceitar resto igual ou maior que o divisor, ou trocar a posição no ciclo sem considerar onde ele começa. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.

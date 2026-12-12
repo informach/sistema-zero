@@ -1,0 +1,64 @@
+{
+  "version": 5,
+  "courseSlug": "ensinar-matematica-olimpica",
+  "lessonSlug": "ensinar-matematica-olimpica-09-revisar-matematica-tecnologia-e-aparencia",
+  "title": "Revisar matemática, tecnologia e aparência",
+  "blocks": [
+    {
+      "key": "video-9-ideia",
+      "plannedVideo": "Título: Revisar matemática, tecnologia e aparência\n\nFala integral e direção visual no roteiro 09-revisar-matematica-tecnologia-e-aparencia.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-9-caso",
+      "plannedVideo": "Título: Uma situação para analisar\n\nFala integral e direção visual no roteiro 09-revisar-matematica-tecnologia-e-aparencia.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-9-aplicar",
+      "plannedVideo": "Título: Leve a ideia para sua prática\n\nFala integral e direção visual no roteiro 09-revisar-matematica-tecnologia-e-aparencia.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Revisar matemática, tecnologia e aparência",
+      "objective": "O parecer distingue correção matemática, funcionamento, acesso e evidência pedagógica.",
+      "intent": "explanation",
+      "blockKeys": ["video-9-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-9-ideia"]
+      }
+    },
+    {
+      "key": "caso",
+      "title": "Uma situação para analisar",
+      "objective": "O parecer distingue correção matemática, funcionamento, acesso e evidência pedagógica.",
+      "intent": "explanation",
+      "blockKeys": ["video-9-caso"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-9-caso"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Leve a ideia para sua prática",
+      "objective": "O parecer distingue correção matemática, funcionamento, acesso e evidência pedagógica.",
+      "intent": "explanation",
+      "blockKeys": ["video-9-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-9-aplicar"]
+      }
+    }
+  ]
+}

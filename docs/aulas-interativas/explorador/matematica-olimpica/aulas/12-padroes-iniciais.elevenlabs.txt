@@ -1,0 +1,25 @@
+[engaging, energetic, conversational voice] A figura está crescendo. O que ficou igual e o que chegou? Eu separo a parte antiga da parte nova. Depois faço uma tabela com dois registros: a posição e a quantidade de peças. Eles não são a mesma coisa. Para uma figura distante, procure uma maneira de contar sem desenhar tudo. Mostre como sua ideia acompanha a regra que foi combinada.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Eu mostro uma maneira de começar. Acompanhe as marcas do desenho. Marque o bloco declarado e relacione a posição ao lugar dentro dele. A sequência começa em 5 e aumenta sempre de 3 em 3. Qual é o quarto termo? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Existem três saltos: 5 mais 3 vezes 3 é igual a 14. Agora a conta precisa combinar com o que aconteceu com as peças.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Vamos completar uma parte juntos. Antes de ouvir a resposta, mostre o próximo passo. Marque o bloco declarado e relacione a posição ao lugar dentro dele. A sequência começa em 6 e aumenta sempre de 3 em 3. Qual é o quarto termo? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Existem três saltos: 6 mais 3 vezes 3 é igual a 15. Compare esse passo com a sua escolha. Mostre o que ele representa.
+
+[long pause]
+
+[engaging, energetic, conversational voice] A pergunta mudou. Diga o que ficou igual e escolha onde começar. Marque o bloco declarado e relacione a posição ao lugar dentro dele. A sequência começa em 2 e aumenta sempre de 3 em 3. Qual é o quarto termo? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Existem três saltos: 2 mais 3 vezes 3 é igual a 11. Volte à pergunta e confira se a resposta fala da quantidade pedida.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Use o modelo se precisar. Faça uma previsão e teste sua ideia antes de continuar. Marque o bloco declarado e relacione a posição ao lugar dentro dele. A sequência começa em 3 e aumenta sempre de 3 em 3. Qual é o quarto termo? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Existem três saltos: 3 mais 3 vezes 3 é igual a 12. Se sua ideia foi diferente, compare as duas com as mesmas peças ou marcas.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Tente mostrar sua estratégia neste novo caso. Você pode falar, desenhar ou apontar. Marque o bloco declarado e relacione a posição ao lugar dentro dele. A sequência começa em 4 e aumenta sempre de 3 em 3. Qual é o quarto termo? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Existem três saltos: 4 mais 3 vezes 3 é igual a 13. Explique o que ajudou a decidir. Depois tente outro caso na biblioteca.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Contar n saltos do primeiro ao enésimo termo, quando existem n menos 1, ou usar resto zero como primeira posição. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.

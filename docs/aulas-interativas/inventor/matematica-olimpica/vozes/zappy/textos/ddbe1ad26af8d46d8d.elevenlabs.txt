@@ -1,0 +1,1 @@
+[engaging, conversational voice] (a mais b) ao quadrado é igual a a ao quadrado mais 2ab mais b ao quadrado, e 2ab>0 para estes a,b positivos. Logo a raiz de a ao quadrado mais b ao quadrado é menor que a mais b.

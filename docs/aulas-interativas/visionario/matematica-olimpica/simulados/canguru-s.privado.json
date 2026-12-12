@@ -1,0 +1,1242 @@
+{
+  "id": "canguru-s",
+  "titulo": "Canguru S · 3º EM",
+  "band": "visionario",
+  "questoes": 30,
+  "minutos": 100,
+  "discursivo": false,
+  "items": [
+    {
+      "topic": "espacial",
+      "prompt": "Um cubo 10×10×10 é pintado em todas as faces e dividido em cubinhos unitários. Quantos cubinhos têm exatamente duas faces pintadas?",
+      "answer": "96",
+      "value": 96.0,
+      "kind": "numeric",
+      "solution": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 8 posições cada. Total 96.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "94"
+        },
+        {
+          "id": "B",
+          "label": "97"
+        },
+        {
+          "id": "C",
+          "label": "96"
+        },
+        {
+          "id": "D",
+          "label": "98"
+        },
+        {
+          "id": "E",
+          "label": "95"
+        }
+      ],
+      "correctChoice": "C",
+      "id": "exam.mo.canguru-s.1",
+      "number": 1,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 3
+    },
+    {
+      "topic": "analitica3d",
+      "prompt": "Um cubo 11×11×11 é pintado em todas as faces e dividido em cubinhos unitários. Quantos cubinhos têm exatamente duas faces pintadas?",
+      "answer": "108",
+      "value": 108.0,
+      "kind": "numeric",
+      "solution": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 9 posições cada. Total 108.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "108"
+        },
+        {
+          "id": "B",
+          "label": "106"
+        },
+        {
+          "id": "C",
+          "label": "109"
+        },
+        {
+          "id": "D",
+          "label": "110"
+        },
+        {
+          "id": "E",
+          "label": "107"
+        }
+      ],
+      "correctChoice": "A",
+      "id": "exam.mo.canguru-s.2",
+      "number": 2,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 3
+    },
+    {
+      "topic": "trigonometria",
+      "prompt": "Dois lados de um triângulo medem 14 e 4 e formam ângulo de 30°. Um triângulo semelhante tem lados correspondentes três vezes maiores. Qual é a área do maior?",
+      "answer": "126",
+      "value": 126.0,
+      "kind": "numeric",
+      "solution": "Área menor=(14)(4)sen30°/2=14. Fator de área=3²=9; área maior=126.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "126"
+        },
+        {
+          "id": "B",
+          "label": "127"
+        },
+        {
+          "id": "C",
+          "label": "128"
+        },
+        {
+          "id": "D",
+          "label": "125"
+        },
+        {
+          "id": "E",
+          "label": "124"
+        }
+      ],
+      "correctChoice": "A",
+      "id": "exam.mo.canguru-s.3",
+      "number": 3,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 3
+    },
+    {
+      "topic": "combinatoria",
+      "prompt": "Entre 13 pessoas, formam-se comissões de três. Duas pessoas específicas não podem participar juntas. Quantas comissões são permitidas?",
+      "answer": "275",
+      "value": 275.0,
+      "kind": "numeric",
+      "solution": "Total C(13,3)=286. Proibidas: as duas fixas e uma das outras 11. Restam 275.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "273"
+        },
+        {
+          "id": "B",
+          "label": "274"
+        },
+        {
+          "id": "C",
+          "label": "275"
+        },
+        {
+          "id": "D",
+          "label": "276"
+        },
+        {
+          "id": "E",
+          "label": "277"
+        }
+      ],
+      "correctChoice": "C",
+      "id": "exam.mo.canguru-s.4",
+      "number": 4,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 3
+    },
+    {
+      "topic": "condicional",
+      "prompt": "Uma urna tem 8 peças A e 2 peças B, todas igualmente prováveis em cada retirada. Duas são retiradas sem reposição. Qual é a chance de sair uma de cada tipo, em qualquer ordem?",
+      "answer": "16/45",
+      "value": 0.35555555555555557,
+      "kind": "numeric",
+      "solution": "AB tem chance 8/10×2/9; BA tem a mesma chance. Some os casos disjuntos.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "797/2115"
+        },
+        {
+          "id": "B",
+          "label": "707/2115"
+        },
+        {
+          "id": "C",
+          "label": "662/2115"
+        },
+        {
+          "id": "D",
+          "label": "16/45"
+        },
+        {
+          "id": "E",
+          "label": "842/2115"
+        }
+      ],
+      "correctChoice": "D",
+      "id": "exam.mo.canguru-s.5",
+      "number": 5,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 3
+    },
+    {
+      "topic": "funcao",
+      "prompt": "Se f(x)=2x+5, quanto vale f(3)?",
+      "answer": "11",
+      "value": 11.0,
+      "kind": "numeric",
+      "solution": "Substituindo x=3: 2×3+5=11.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "11"
+        },
+        {
+          "id": "B",
+          "label": "9"
+        },
+        {
+          "id": "C",
+          "label": "10"
+        },
+        {
+          "id": "D",
+          "label": "12"
+        },
+        {
+          "id": "E",
+          "label": "13"
+        }
+      ],
+      "correctChoice": "A",
+      "id": "exam.mo.canguru-s.6",
+      "number": 6,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 3
+    },
+    {
+      "topic": "polinomio",
+      "prompt": "Para x real, qual é o menor valor de x²−20x+102?",
+      "answer": "2",
+      "value": 2.0,
+      "kind": "numeric",
+      "solution": "Complete o quadrado: (x−10)²+2. O quadrado é não negativo e zera em x=10; mínimo 2.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "1"
+        },
+        {
+          "id": "B",
+          "label": "2"
+        },
+        {
+          "id": "C",
+          "label": "0"
+        },
+        {
+          "id": "D",
+          "label": "4"
+        },
+        {
+          "id": "E",
+          "label": "3"
+        }
+      ],
+      "correctChoice": "B",
+      "id": "exam.mo.canguru-s.7",
+      "number": 7,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 3
+    },
+    {
+      "topic": "recorrencia",
+      "prompt": "Uma sequência tem a1=2 e a(n+1)=2a(n)+1. Qual é o valor de a8?",
+      "answer": "383",
+      "value": 383.0,
+      "kind": "numeric",
+      "solution": "Faça bn=an+1. Então b(n+1)=2bn e b1=3. Logo an=3·2^(n−1)−1; para n=8, vale 383.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "381"
+        },
+        {
+          "id": "B",
+          "label": "384"
+        },
+        {
+          "id": "C",
+          "label": "382"
+        },
+        {
+          "id": "D",
+          "label": "383"
+        },
+        {
+          "id": "E",
+          "label": "385"
+        }
+      ],
+      "correctChoice": "D",
+      "id": "exam.mo.canguru-s.8",
+      "number": 8,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 3
+    },
+    {
+      "topic": "gavetas",
+      "prompt": "Uma urna contém 11 peças A, 13 peças B e 15 peças C. Sem olhar, qual é o menor número de retiradas que garante pelo menos uma peça de cada tipo?",
+      "answer": "29",
+      "value": 29.0,
+      "kind": "numeric",
+      "solution": "Para evitar A, podem sair todas as B e C: 28. A retirada seguinte garante A e, por consequência, os três tipos. Com 28, ainda é possível faltar A.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "31"
+        },
+        {
+          "id": "B",
+          "label": "27"
+        },
+        {
+          "id": "C",
+          "label": "29"
+        },
+        {
+          "id": "D",
+          "label": "28"
+        },
+        {
+          "id": "E",
+          "label": "30"
+        }
+      ],
+      "correctChoice": "C",
+      "id": "exam.mo.canguru-s.9",
+      "number": 9,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 3
+    },
+    {
+      "topic": "divisibilidade",
+      "prompt": "Quantos inteiros positivos menores que 121 deixam resto 1 por 3 e resto 2 por 5?",
+      "answer": "8",
+      "value": 8.0,
+      "kind": "numeric",
+      "solution": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "6"
+        },
+        {
+          "id": "B",
+          "label": "7"
+        },
+        {
+          "id": "C",
+          "label": "9"
+        },
+        {
+          "id": "D",
+          "label": "8"
+        },
+        {
+          "id": "E",
+          "label": "10"
+        }
+      ],
+      "correctChoice": "D",
+      "id": "exam.mo.canguru-s.10",
+      "number": 10,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 3
+    },
+    {
+      "topic": "espacial",
+      "prompt": "Um cubo 12×12×12 é pintado em todas as faces e dividido em cubinhos unitários. Quantos cubinhos têm exatamente duas faces pintadas?",
+      "answer": "120",
+      "value": 120.0,
+      "kind": "numeric",
+      "solution": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 10 posições cada. Total 120.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "118"
+        },
+        {
+          "id": "B",
+          "label": "121"
+        },
+        {
+          "id": "C",
+          "label": "122"
+        },
+        {
+          "id": "D",
+          "label": "119"
+        },
+        {
+          "id": "E",
+          "label": "120"
+        }
+      ],
+      "correctChoice": "E",
+      "id": "exam.mo.canguru-s.11",
+      "number": 11,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 4
+    },
+    {
+      "topic": "analitica3d",
+      "prompt": "Um cubo 13×13×13 é pintado em todas as faces e dividido em cubinhos unitários. Quantos cubinhos têm exatamente duas faces pintadas?",
+      "answer": "132",
+      "value": 132.0,
+      "kind": "numeric",
+      "solution": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 11 posições cada. Total 132.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "133"
+        },
+        {
+          "id": "B",
+          "label": "132"
+        },
+        {
+          "id": "C",
+          "label": "130"
+        },
+        {
+          "id": "D",
+          "label": "134"
+        },
+        {
+          "id": "E",
+          "label": "131"
+        }
+      ],
+      "correctChoice": "B",
+      "id": "exam.mo.canguru-s.12",
+      "number": 12,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 4
+    },
+    {
+      "topic": "trigonometria",
+      "prompt": "Um triângulo tem lados 4 e 12 formando ângulo de 30°. Qual é a área?",
+      "answer": "12",
+      "value": 12.0,
+      "kind": "numeric",
+      "solution": "A=ab·senθ/2; aqui (4)×(12)×(1/2)/2=12.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "11"
+        },
+        {
+          "id": "B",
+          "label": "14"
+        },
+        {
+          "id": "C",
+          "label": "10"
+        },
+        {
+          "id": "D",
+          "label": "13"
+        },
+        {
+          "id": "E",
+          "label": "12"
+        }
+      ],
+      "correctChoice": "E",
+      "id": "exam.mo.canguru-s.13",
+      "number": 13,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 4
+    },
+    {
+      "topic": "combinatoria",
+      "prompt": "Entre 14 pessoas, formam-se comissões de três. Duas pessoas específicas não podem participar juntas. Quantas comissões são permitidas?",
+      "answer": "352",
+      "value": 352.0,
+      "kind": "numeric",
+      "solution": "Total C(14,3)=364. Proibidas: as duas fixas e uma das outras 12. Restam 352.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "352"
+        },
+        {
+          "id": "B",
+          "label": "350"
+        },
+        {
+          "id": "C",
+          "label": "354"
+        },
+        {
+          "id": "D",
+          "label": "353"
+        },
+        {
+          "id": "E",
+          "label": "351"
+        }
+      ],
+      "correctChoice": "A",
+      "id": "exam.mo.canguru-s.14",
+      "number": 14,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 4
+    },
+    {
+      "topic": "condicional",
+      "prompt": "Uma urna tem 9 peças A e 2 peças B, todas igualmente prováveis em cada retirada. Duas são retiradas sem reposição. Qual é a chance de sair uma de cada tipo, em qualquer ordem?",
+      "answer": "18/55",
+      "value": 0.32727272727272727,
+      "kind": "numeric",
+      "solution": "AB tem chance 9/11×2/10; BA tem a mesma chance. Some os casos disjuntos.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "1081/3135"
+        },
+        {
+          "id": "B",
+          "label": "916/3135"
+        },
+        {
+          "id": "C",
+          "label": "1136/3135"
+        },
+        {
+          "id": "D",
+          "label": "18/55"
+        },
+        {
+          "id": "E",
+          "label": "971/3135"
+        }
+      ],
+      "correctChoice": "D",
+      "id": "exam.mo.canguru-s.15",
+      "number": 15,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 4
+    },
+    {
+      "topic": "funcao",
+      "prompt": "As regras f(x)=2x+2 e g(x)=x+5 têm a mesma saída para qual x?",
+      "answer": "3",
+      "value": 3.0,
+      "kind": "numeric",
+      "solution": "2x+2=x+5; x=3.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "4"
+        },
+        {
+          "id": "B",
+          "label": "5"
+        },
+        {
+          "id": "C",
+          "label": "2"
+        },
+        {
+          "id": "D",
+          "label": "1"
+        },
+        {
+          "id": "E",
+          "label": "3"
+        }
+      ],
+      "correctChoice": "E",
+      "id": "exam.mo.canguru-s.16",
+      "number": 16,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 4
+    },
+    {
+      "topic": "polinomio",
+      "prompt": "Qual é o resto de x³+3x+4 na divisão por x−2?",
+      "answer": "18",
+      "value": 18.0,
+      "kind": "numeric",
+      "solution": "Pelo teorema do resto, P(2)=8+6+4=18.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "17"
+        },
+        {
+          "id": "B",
+          "label": "18"
+        },
+        {
+          "id": "C",
+          "label": "16"
+        },
+        {
+          "id": "D",
+          "label": "20"
+        },
+        {
+          "id": "E",
+          "label": "19"
+        }
+      ],
+      "correctChoice": "B",
+      "id": "exam.mo.canguru-s.17",
+      "number": 17,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 4
+    },
+    {
+      "topic": "recorrencia",
+      "prompt": "Uma sequência tem a1=2 e a(n+1)=2a(n)+1. Qual é o valor de a9?",
+      "answer": "767",
+      "value": 767.0,
+      "kind": "numeric",
+      "solution": "Faça bn=an+1. Então b(n+1)=2bn e b1=3. Logo an=3·2^(n−1)−1; para n=9, vale 767.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "766"
+        },
+        {
+          "id": "B",
+          "label": "765"
+        },
+        {
+          "id": "C",
+          "label": "769"
+        },
+        {
+          "id": "D",
+          "label": "768"
+        },
+        {
+          "id": "E",
+          "label": "767"
+        }
+      ],
+      "correctChoice": "E",
+      "id": "exam.mo.canguru-s.18",
+      "number": 18,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 4
+    },
+    {
+      "topic": "gavetas",
+      "prompt": "Uma urna contém 12 peças A, 14 peças B e 16 peças C. Sem olhar, qual é o menor número de retiradas que garante pelo menos uma peça de cada tipo?",
+      "answer": "31",
+      "value": 31.0,
+      "kind": "numeric",
+      "solution": "Para evitar A, podem sair todas as B e C: 30. A retirada seguinte garante A e, por consequência, os três tipos. Com 30, ainda é possível faltar A.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "29"
+        },
+        {
+          "id": "B",
+          "label": "33"
+        },
+        {
+          "id": "C",
+          "label": "32"
+        },
+        {
+          "id": "D",
+          "label": "30"
+        },
+        {
+          "id": "E",
+          "label": "31"
+        }
+      ],
+      "correctChoice": "E",
+      "id": "exam.mo.canguru-s.19",
+      "number": 19,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 4
+    },
+    {
+      "topic": "divisibilidade",
+      "prompt": "Quantos inteiros positivos menores que 122 deixam resto 1 por 3 e resto 2 por 5?",
+      "answer": "8",
+      "value": 8.0,
+      "kind": "numeric",
+      "solution": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "6"
+        },
+        {
+          "id": "B",
+          "label": "10"
+        },
+        {
+          "id": "C",
+          "label": "9"
+        },
+        {
+          "id": "D",
+          "label": "8"
+        },
+        {
+          "id": "E",
+          "label": "7"
+        }
+      ],
+      "correctChoice": "D",
+      "id": "exam.mo.canguru-s.20",
+      "number": 20,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 4
+    },
+    {
+      "topic": "espacial",
+      "prompt": "Um cubo 5×5×5 é pintado em todas as faces e dividido em cubinhos unitários. Quantos cubinhos têm exatamente duas faces pintadas?",
+      "answer": "36",
+      "value": 36.0,
+      "kind": "numeric",
+      "solution": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 3 posições cada. Total 36.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "36"
+        },
+        {
+          "id": "B",
+          "label": "34"
+        },
+        {
+          "id": "C",
+          "label": "38"
+        },
+        {
+          "id": "D",
+          "label": "35"
+        },
+        {
+          "id": "E",
+          "label": "37"
+        }
+      ],
+      "correctChoice": "A",
+      "id": "exam.mo.canguru-s.21",
+      "number": 21,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 5
+    },
+    {
+      "topic": "analitica3d",
+      "prompt": "Um cubo 6×6×6 é pintado em todas as faces e dividido em cubinhos unitários. Quantos cubinhos têm exatamente duas faces pintadas?",
+      "answer": "48",
+      "value": 48.0,
+      "kind": "numeric",
+      "solution": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 4 posições cada. Total 48.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "47"
+        },
+        {
+          "id": "B",
+          "label": "49"
+        },
+        {
+          "id": "C",
+          "label": "46"
+        },
+        {
+          "id": "D",
+          "label": "50"
+        },
+        {
+          "id": "E",
+          "label": "48"
+        }
+      ],
+      "correctChoice": "E",
+      "id": "exam.mo.canguru-s.22",
+      "number": 22,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 5
+    },
+    {
+      "topic": "trigonometria",
+      "prompt": "Dois lados de um triângulo medem 6 e 4 e formam ângulo de 30°. Um triângulo semelhante tem lados correspondentes três vezes maiores. Qual é a área do maior?",
+      "answer": "54",
+      "value": 54.0,
+      "kind": "numeric",
+      "solution": "Área menor=(6)(4)sen30°/2=6. Fator de área=3²=9; área maior=54.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "52"
+        },
+        {
+          "id": "B",
+          "label": "53"
+        },
+        {
+          "id": "C",
+          "label": "54"
+        },
+        {
+          "id": "D",
+          "label": "56"
+        },
+        {
+          "id": "E",
+          "label": "55"
+        }
+      ],
+      "correctChoice": "C",
+      "id": "exam.mo.canguru-s.23",
+      "number": 23,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 5
+    },
+    {
+      "topic": "combinatoria",
+      "prompt": "Entre 8 pessoas, formam-se comissões de três. Duas pessoas específicas não podem participar juntas. Quantas comissões são permitidas?",
+      "answer": "50",
+      "value": 50.0,
+      "kind": "numeric",
+      "solution": "Total C(8,3)=56. Proibidas: as duas fixas e uma das outras 6. Restam 50.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "52"
+        },
+        {
+          "id": "B",
+          "label": "48"
+        },
+        {
+          "id": "C",
+          "label": "50"
+        },
+        {
+          "id": "D",
+          "label": "49"
+        },
+        {
+          "id": "E",
+          "label": "51"
+        }
+      ],
+      "correctChoice": "C",
+      "id": "exam.mo.canguru-s.24",
+      "number": 24,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 5
+    },
+    {
+      "topic": "condicional",
+      "prompt": "Uma urna tem 4 peças A e 2 peças B, todas igualmente prováveis em cada retirada. Duas são retiradas sem reposição. Qual é a chance de sair uma de cada tipo, em qualquer ordem?",
+      "answer": "8/15",
+      "value": 0.5333333333333333,
+      "kind": "numeric",
+      "solution": "AB tem chance 4/6×2/5; BA tem a mesma chance. Some os casos disjuntos.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "166/255"
+        },
+        {
+          "id": "B",
+          "label": "121/255"
+        },
+        {
+          "id": "C",
+          "label": "8/15"
+        },
+        {
+          "id": "D",
+          "label": "151/255"
+        },
+        {
+          "id": "E",
+          "label": "106/255"
+        }
+      ],
+      "correctChoice": "C",
+      "id": "exam.mo.canguru-s.25",
+      "number": 25,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 5
+    },
+    {
+      "topic": "funcao",
+      "prompt": "Para x real, qual é o menor valor de x²−22x+123?",
+      "answer": "2",
+      "value": 2.0,
+      "kind": "numeric",
+      "solution": "Complete o quadrado: (x−11)²+2. O quadrado é não negativo e zera em x=11; mínimo 2.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "4"
+        },
+        {
+          "id": "B",
+          "label": "0"
+        },
+        {
+          "id": "C",
+          "label": "3"
+        },
+        {
+          "id": "D",
+          "label": "2"
+        },
+        {
+          "id": "E",
+          "label": "1"
+        }
+      ],
+      "correctChoice": "D",
+      "id": "exam.mo.canguru-s.26",
+      "number": 26,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 5
+    },
+    {
+      "topic": "polinomio",
+      "prompt": "Para x real, qual é o menor valor de x²−24x+146?",
+      "answer": "2",
+      "value": 2.0,
+      "kind": "numeric",
+      "solution": "Complete o quadrado: (x−12)²+2. O quadrado é não negativo e zera em x=12; mínimo 2.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "4"
+        },
+        {
+          "id": "B",
+          "label": "0"
+        },
+        {
+          "id": "C",
+          "label": "2"
+        },
+        {
+          "id": "D",
+          "label": "3"
+        },
+        {
+          "id": "E",
+          "label": "1"
+        }
+      ],
+      "correctChoice": "C",
+      "id": "exam.mo.canguru-s.27",
+      "number": 27,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 5
+    },
+    {
+      "topic": "recorrencia",
+      "prompt": "Uma sequência tem a1=2 e a(n+1)=2a(n)+1. Qual é o valor de a10?",
+      "answer": "1535",
+      "value": 1535.0,
+      "kind": "numeric",
+      "solution": "Faça bn=an+1. Então b(n+1)=2bn e b1=3. Logo an=3·2^(n−1)−1; para n=10, vale 1535.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "1535"
+        },
+        {
+          "id": "B",
+          "label": "1536"
+        },
+        {
+          "id": "C",
+          "label": "1533"
+        },
+        {
+          "id": "D",
+          "label": "1537"
+        },
+        {
+          "id": "E",
+          "label": "1534"
+        }
+      ],
+      "correctChoice": "A",
+      "id": "exam.mo.canguru-s.28",
+      "number": 28,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 5
+    },
+    {
+      "topic": "gavetas",
+      "prompt": "Uma urna contém 5 peças A, 7 peças B e 9 peças C. Sem olhar, qual é o menor número de retiradas que garante pelo menos uma peça de cada tipo?",
+      "answer": "17",
+      "value": 17.0,
+      "kind": "numeric",
+      "solution": "Para evitar A, podem sair todas as B e C: 16. A retirada seguinte garante A e, por consequência, os três tipos. Com 16, ainda é possível faltar A.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "19"
+        },
+        {
+          "id": "B",
+          "label": "16"
+        },
+        {
+          "id": "C",
+          "label": "17"
+        },
+        {
+          "id": "D",
+          "label": "18"
+        },
+        {
+          "id": "E",
+          "label": "15"
+        }
+      ],
+      "correctChoice": "C",
+      "id": "exam.mo.canguru-s.29",
+      "number": 29,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 5
+    },
+    {
+      "topic": "divisibilidade",
+      "prompt": "Quantos inteiros positivos menores que 123 deixam resto 1 por 3 e resto 2 por 5?",
+      "answer": "8",
+      "value": 8.0,
+      "kind": "numeric",
+      "solution": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "10"
+        },
+        {
+          "id": "B",
+          "label": "6"
+        },
+        {
+          "id": "C",
+          "label": "8"
+        },
+        {
+          "id": "D",
+          "label": "9"
+        },
+        {
+          "id": "E",
+          "label": "7"
+        }
+      ],
+      "correctChoice": "C",
+      "id": "exam.mo.canguru-s.30",
+      "number": 30,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 5
+    }
+  ],
+  "nota": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+  "regra": "Canguru: cada erro desconta 25% dos pontos da questão; branco vale zero; acrescentam-se 24 pontos (P/E) ou 30 (demais)."
+}

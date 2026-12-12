@@ -1,0 +1,1 @@
+[engaging, conversational voice] Uma vista de frente mostra alturas 2 e 2; uma vista de lado também mostra 2 e 2. O alvo é uma base 2 vezes 2, sem cubos suspensos. As vistas obrigam a existência de oito cubos? Dê duas montagens e justifique.

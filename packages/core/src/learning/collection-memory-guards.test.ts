@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { type CollectionMemoryRule, evaluatesCollectionMemory } from './collection-memory'
+import { ProjectStructureAnalysisLimitError } from './project-analysis-limit'
 
 const se = (cond: unknown, yes: unknown[], no: unknown[] = []) => ({
   type: 'if',
@@ -95,13 +96,17 @@ for (const dimension of ['2d', '3d'] as const)
         ),
       ).toBe(false)
     })
-    test('recusa outro objeto e recusa profundidade excessiva', () => {
+    test('recusa reação em outro objeto', () => {
       const wrong =
         dimension === '2d' ? { ...reaction, spriteVar: 'outro' } : { ...reaction, objVar: 'outro' }
       expect(evaluatesCollectionMemory(rule, project([guard([wrong])]))).toBe(false)
+    })
+    test('profundidade excessiva fica inconclusiva sem reprovar a reação', () => {
       let body: unknown[] = [reaction]
       for (let i = 0; i < 6; i++) body = [se(bool(true), body)]
-      expect(evaluatesCollectionMemory(rule, project(body))).toBe(false)
+      expect(() => evaluatesCollectionMemory(rule, project(body))).toThrow(
+        ProjectStructureAnalysisLimitError,
+      )
     })
     test('comparação da memória consigo mesma poda o ramo morto nos dois caminhos', () => {
       const impossible = {

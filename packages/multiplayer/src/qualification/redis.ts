@@ -1,23 +1,14 @@
 import { randomBytes } from 'node:crypto'
+import { qualificationDocker as docker, prepareQualificationImage } from './docker'
 
 const REDIS_IMAGE = 'redis@sha256:7aec734b2bb298a1d769fd8729f13b8514a41bf90fcdd1f38ec52267fbaa8ee6'
-
-async function docker(args: string[]): Promise<string> {
-  const child = Bun.spawn(['docker', ...args], { stdout: 'pipe', stderr: 'pipe', timeout: 15_000 })
-  const [code, stdout, stderr] = await Promise.all([
-    child.exited,
-    new Response(child.stdout).text(),
-    new Response(child.stderr).text(),
-  ])
-  if (code !== 0) throw new Error(`Docker de qualificação: ${stderr.trim()}`)
-  return stdout.trim()
-}
 
 export async function createQualificationRedis(): Promise<{
   url: string
   namespace: string
   dispose(): Promise<void>
 }> {
+  await prepareQualificationImage(REDIS_IMAGE)
   const namespace = `mp_test_${randomBytes(12).toString('hex')}`
   const id = await docker([
     'run',

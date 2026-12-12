@@ -54,6 +54,7 @@
     "./ilha-farol-scene": "./src/arte/ilha-farol-scene.generated.ts",
     "./controls": "./src/controls/projectControls.ts",
     "./server-project-checks": "./src/blockly/projectCheckAuthoring.ts",
+    "./project-check-model": "./src/blockly/projectCheckModel.ts",
     "./server-check": "./src/check/serverCheck.ts",
     "./server-python-snapshot": "./src/runtime/python/snapshot.ts",
     "./server-catalog": "./src/blockly/blockCatalog.ts",

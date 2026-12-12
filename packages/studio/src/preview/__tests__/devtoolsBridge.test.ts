@@ -250,7 +250,9 @@ describe('quem escuta as fatias, no editor', () => {
 })
 
 describe('a ponte da aba Investigar', () => {
-  function runInvestigation(options: { paused?: boolean; frame?: number; noGame?: boolean } = {}) {
+  function runInvestigation(
+    options: { paused?: boolean; frame?: number; noGame?: boolean; game3d?: boolean } = {},
+  ) {
     const posted: Posted[] = []
     const listeners: Record<string, ((event: unknown) => void)[]> = {}
     // A fila do navegador: tudo o que foi pedido até o quadro roda nele, na ordem do pedido.
@@ -258,6 +260,7 @@ describe('a ponte da aba Investigar', () => {
     let paused = options.paused ?? false
     let frame = options.frame ?? 41
     const calls: string[] = []
+    let deCima = false
     const parent = {
       postMessage(message: Record<string, unknown>, origin: string) {
         posted.push({ message, origin })
@@ -290,9 +293,27 @@ describe('a ponte da aba Investigar', () => {
       addEventListener(type: string, listener: (event: unknown) => void) {
         listeners[type] = [...(listeners[type] ?? []), listener]
       },
-      __SZSTUDIO_RUNTIME_INSPECTORS: {
-        'game-2d:observation': () => ({ lifecycle: () => ({ frame, paused, drawn: 2 }) }),
-      },
+      __SZSTUDIO_RUNTIME_INSPECTORS: options.game3d
+        ? {
+            // O inspetor da variante investigar do Jogo 3D, com a vista de cima.
+            'game-3d:investigar': () => ({
+              frame,
+              paused,
+              canPause: true,
+              drawn: null,
+              topView: deCima,
+              setTopView: (ligada: boolean) => {
+                calls.push(ligada ? 'de-cima' : 'normal')
+                deCima = ligada
+              },
+              pause: () => {},
+              resume: () => {},
+              step: () => {},
+            }),
+          }
+        : {
+            'game-2d:observation': () => ({ lifecycle: () => ({ frame, paused, drawn: 2 }) }),
+          },
       __SZ_USER_JS_TAIL: 'QUJD',
       __szReportCaughtError: () => {
         calls.push('interceptor')
@@ -412,6 +433,22 @@ describe('a ponte da aba Investigar', () => {
     const game = runInvestigation({ noGame: true })
     game.command('pause')
     expect(game.states()[0]).toMatchObject({ canPause: false, pauseLater: false, paused: false })
+  })
+
+  it('a vista de cima vai ao motor 3D e volta no estado; no 2D ela é nula e nada acontece', () => {
+    const jogo3d = runInvestigation({ game3d: true, noGame: true })
+    jogo3d.command('look')
+    expect(jogo3d.states().at(-1)?.topView).toBe(false)
+    jogo3d.command('top-view')
+    expect(jogo3d.calls).toEqual(['de-cima'])
+    expect(jogo3d.states().at(-1)?.topView).toBe(true)
+    expect(isDevtoolsStateMessage(jogo3d.states().at(-1))).toBe(true)
+    jogo3d.command('normal-view')
+    expect(jogo3d.states().at(-1)?.topView).toBe(false)
+    const jogo2d = runInvestigation()
+    jogo2d.command('top-view')
+    expect(jogo2d.calls).toEqual([])
+    expect(jogo2d.states().at(-1)?.topView).toBe(null)
   })
 
   it('com o jogo rodando, os valores chegam sozinhos; pausado, ficam parados', () => {

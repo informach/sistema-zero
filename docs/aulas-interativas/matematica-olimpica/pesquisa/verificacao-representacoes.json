@@ -1,0 +1,12 @@
+{
+  "checks": [
+    "cinco peças em uma fila única, sem quebra de linha",
+    "um movimento sobre outra peça é recusado sem esconder a coleção",
+    "mover, girar e desfazer preservam a coleção",
+    "arrasto e teclado funcionam como alternativas",
+    "rascunho retomado no mesmo aparelho e descrição incluída no registro",
+    "falha de armazenamento mantém a interação e informa que o rascunho não foi salvo"
+  ],
+  "errors": [],
+  "limite": "Teste funcional isolado do mesmo componente usado no player. A representação auxiliar fica no aparelho; a resposta e a montagem nativa seguem o fluxo da plataforma."
+}

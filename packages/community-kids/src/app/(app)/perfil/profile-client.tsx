@@ -3,7 +3,7 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { AgeBandsCatalog } from '@sistemazero/core/band-authoring'
 import { Dialog } from '@sistemazero/ui/dialog'
-import { Sparkles } from 'lucide-react'
+import { Pencil, Sparkles } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
@@ -126,11 +126,38 @@ export function ProfileClient({
   )
 }
 
+/**
+ * Marco C (C6): o "Editar perfil" sozinho, para o cabeçalho do Meu espaço da Faísca (junto do "Meu
+ * personagem" e do "Meu quarto", no mesmo desenho de botão). Abre o mesmo modal do cartão.
+ */
+export function EditarPerfilBotao({
+  profileId,
+  className,
+}: {
+  profileId: string
+  className?: string
+}) {
+  const [editing, setEditing] = useState(false)
+  return (
+    <>
+      <button type="button" onClick={() => setEditing(true)} className={className}>
+        <Pencil className="size-7" aria-hidden />
+        <span className="min-w-0 break-words">Editar perfil</span>
+      </button>
+      <Dialog open={editing} onClose={() => setEditing(false)} title="Editar perfil">
+        <LearnerProfileForm profileId={profileId} onDone={() => setEditing(false)} />
+      </Dialog>
+    </>
+  )
+}
+
 const PILULA =
   'inline-flex min-h-8 items-center rounded-full bg-background px-3 py-1 font-extrabold text-sm'
+/** A cor do texto da pílula: escura sobre o fundo claro (também no topo colorido da Faísca). */
+const TINTA = 'text-(--sz-ink)'
 
 /** A pílula da posição no ranking do mês, ou o porquê de não haver posição. */
-function RankingPill({
+export function RankingPill({
   ranking,
   rankingOff,
 }: {
@@ -139,7 +166,7 @@ function RankingPill({
 }) {
   if (ranking)
     return (
-      <Link href="/ranking" className={`${PILULA} hover:underline`}>
+      <Link href="/ranking" className={`${PILULA} ${TINTA} hover:underline`}>
         {ranking.position}º no ranking do mês
       </Link>
     )
@@ -147,13 +174,13 @@ function RankingPill({
     return <span className={`${PILULA} text-muted-foreground`}>Posição indisponível agora</span>
   // Fora do acesso desta conta (lote 12): o convite a praticar mentiria.
   if (rankingOff === 'not-in-plan')
-    return <span className={PILULA}>O ranking geral não faz parte deste espaço</span>
+    return <span className={`${PILULA} ${TINTA}`}>O ranking geral não faz parte deste espaço</span>
   // Desligado (a escolha dos pais ou o padrão da faixa): idem.
   if (rankingOff === 'hidden-by-parent')
-    return <span className={PILULA}>O ranking está desligado para você agora</span>
+    return <span className={`${PILULA} ${TINTA}`}>O ranking está desligado para você agora</span>
   // Sem colocação ainda (sem XP no mês) → convite, não vazio.
   return (
-    <Link href="/ranking" className={`${PILULA} hover:underline`}>
+    <Link href="/ranking" className={`${PILULA} ${TINTA} hover:underline`}>
       Continue praticando para entrar no ranking!
     </Link>
   )

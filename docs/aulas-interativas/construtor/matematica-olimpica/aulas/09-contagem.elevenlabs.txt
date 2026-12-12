@@ -1,0 +1,25 @@
+[engaging, energetic, conversational voice] Contar possibilidades exige duas garantias: nenhuma foi esquecida e nenhuma foi contada duas vezes. Uma lista sistemática fixa uma escolha antes de variar a próxima. Se casos são disjuntos, some suas quantidades. Se a tarefa tem etapas e cada escolha inicial permite a mesma quantidade de continuações, multiplique. Quando isso não acontece, separe em casos. Às vezes é mais fácil contar todas as possibilidades e subtrair as proibidas. Uma árvore mostra decisões sucessivas; uma tabela organiza pares. Se a ordem não importa, duas ordens diferentes podem representar o mesmo resultado e precisam ser reunidas. Explique o significado de cada fator, soma ou subtração antes de aplicar uma fórmula. Teste o método num caso pequeno que possa ser listado por completo.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Vou mostrar como uma informação do enunciado aparece na representação. Defina o que distingue dois resultados e organize os casos sem repetição. Há 5 símbolos e 3 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Para cada símbolo há 3 molduras; 5 vezes 3 é igual a 15. Confira a unidade e ligue cada passo à situação. Compare outro caso: Há 3 cores de capa e 2 tipos de fecho para um caderno. Quantas combinações de uma capa e um fecho existem? Pause para tentar. Ao continuar, confira: Para cada uma das 3 capas há 2 fechos: 3 vezes 2 é igual a 6 combinações.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Observe uma condição de cada vez. Depois vamos usá-las juntas. Defina o que distingue dois resultados e organize os casos sem repetição. Há 6 símbolos e 4 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Para cada símbolo há 4 molduras; 6 vezes 4 é igual a 24. Mostre onde as duas condições foram respeitadas. Compare outro caso: Com A, B e C, formamos códigos de duas letras, permitindo repetição. Quantos têm letras diferentes? Pause para tentar. Ao continuar, confira: Há 9 códigos no total. Retirando AA, BB e CC, ficam 6 com letras diferentes.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Complete um registro parcial antes de conferir a resolução. Defina o que distingue dois resultados e organize os casos sem repetição. Há 2 símbolos e 5 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 10 pares totais menos um proibido: 9. Compare o passo completado e explique a relação usada. Compare outro caso: Há 3 opções de entrada e 4 oficinas. Escolhendo uma entrada e uma oficina, quantas combinações existem? Pause para tentar. Ao continuar, confira: Para cada escolha da primeira etapa, todas as opções da segunda continuam possíveis.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Neste caso, escolha uma representação. Faça uma previsão antes da conta. Defina o que distingue dois resultados e organize os casos sem repetição. Há 3 símbolos e 6 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 18 pares totais menos um proibido: 17. Confira o resultado por outra leitura do modelo ou pela operação inversa. Compare outro caso: Há 4 opções de entrada e 5 oficinas. Escolhendo uma entrada e uma oficina, quantas combinações existem? Pause para tentar. Ao continuar, confira: Para cada escolha da primeira etapa, todas as opções da segunda continuam possíveis.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Resolva com uma etapa a menos de apoio. As convenções podem continuar visíveis. Defina o que distingue dois resultados e organize os casos sem repetição. Há 4 símbolos e 3 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 12 pares totais menos um proibido: 11. Diga o que você precisou retomar e mostre como usaria a ideia em outro caso. Compare outro caso: Há 5 opções de entrada e 6 oficinas. Escolhendo uma entrada e uma oficina, quantas combinações existem? Pause para tentar. Ao continuar, confira: Para cada escolha da primeira etapa, todas as opções da segunda continuam possíveis.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Multiplicar quantidades que dependem da escolha anterior sem separar os casos, ou contar AB e BA como escolhas diferentes sem que a ordem importe. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.

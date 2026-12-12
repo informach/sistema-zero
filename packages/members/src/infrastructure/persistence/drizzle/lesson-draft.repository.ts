@@ -41,6 +41,7 @@ import { publishedLessonRevisions } from '../../../domain/learning/published-les
 import type {
   LessonDraftModelAdmission,
   LessonDraftRepository,
+  StudioDraftObjectiveReferenceScope,
   StudioDraftRuntimeContext,
 } from '../../../domain/ports/lesson-draft-repository.port'
 import { stableJson } from '../../../domain/shared/stable-json'
@@ -63,6 +64,7 @@ import {
   modules,
   quizAttempts,
 } from './schema'
+import { studioObjectiveExamplesProjection } from './studio-objective-examples-projection'
 import { studioCurationProjection, studioEnvironmentProjection } from './studio-runtime-projection'
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
@@ -246,6 +248,48 @@ export class DrizzleLessonDraftRepository implements LessonDraftRepository {
       .from(lessonDrafts)
       .where(eq(lessonDrafts.lessonId, lessonId))
     return context ?? null
+  }
+
+  private objectiveReferenceContext(scope: StudioDraftObjectiveReferenceScope) {
+    const content = sql`(
+      select block->'content'
+      from jsonb_array_elements(${lessonDrafts.document}->'blocks') as block
+      where block->>'id' = ${scope.blockId} limit 1
+    )`
+    const where = and(
+      eq(lessonDrafts.lessonId, scope.lessonId),
+      eq(lessonDrafts.revision, scope.draftRevision),
+      sql`(${content}->>'kind') = 'studio'`,
+      sql`exists (
+        select 1 from jsonb_array_elements(${lessonDrafts.document}->'sections') as section
+        where section->>'id' = ${scope.sectionId}
+          and section->>'workspaceBlockId' = ${scope.blockId}
+      )`,
+    )
+    return { content, where }
+  }
+
+  async readStudioObjectiveReferences(scope: StudioDraftObjectiveReferenceScope) {
+    const { content, where } = this.objectiveReferenceContext(scope)
+    const [row] = await this.db
+      .select({
+        initialProject: sql<unknown>`(${content}->'initialProject')`,
+        registry: studioObjectiveExamplesProjection(content, scope.sectionId),
+      })
+      .from(lessonDrafts)
+      .where(where)
+      .limit(1)
+    return row ? { initialProject: row.initialProject, registry: row.registry ?? undefined } : null
+  }
+
+  async isStudioObjectiveReferencesCurrent(scope: StudioDraftObjectiveReferenceScope) {
+    const { where } = this.objectiveReferenceContext(scope)
+    const [row] = await this.db
+      .select({ lessonId: lessonDrafts.lessonId })
+      .from(lessonDrafts)
+      .where(where)
+      .limit(1)
+    return row !== undefined
   }
 
   private async write(

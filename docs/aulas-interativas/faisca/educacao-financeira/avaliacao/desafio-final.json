@@ -1,0 +1,72 @@
+{
+  "publicName": "Desafio das pequenas escolhas",
+  "state": "autoria-local-nao-publicada",
+  "kind": "desafio-de-compreensao-sem-nota",
+  "notFormalExam": true,
+  "questions": [
+    {
+      "responseType": "choice",
+      "prompt": "Chegaram 8 fichas e 3 saíram. Quantas ficaram?",
+      "options": ["5.", "8.", "3."],
+      "correctAnswer": "5.",
+      "explanation": "Separe as 3 usadas e conte as 5 que ficaram.",
+      "family": "encerramento-faisca-orcamento",
+      "key": "faisca-desafio-q1",
+      "access": "Adulto pode ler e operar segundo a decisão da criança. Usar fichas, cartões e comunicação habitual; sem limite de tempo ou nota."
+    },
+    {
+      "responseType": "choice",
+      "prompt": "O mesmo item custa 3 fichas em A e 4 em B. Onde são usadas menos fichas?",
+      "options": ["Em B.", "É igual.", "Em A."],
+      "correctAnswer": "Em A.",
+      "explanation": "A quantidade e o item são iguais;3 é menor que 4.",
+      "family": "encerramento-faisca-precos",
+      "key": "faisca-desafio-q2",
+      "access": "Adulto pode ler e operar segundo a decisão da criança. Usar fichas, cartões e comunicação habitual; sem limite de tempo ou nota."
+    },
+    {
+      "responseType": "choice",
+      "prompt": "A meta tem 6 espaços. Já foram preenchidos 2. Quantos faltam?",
+      "options": ["4.", "6.", "2."],
+      "correctAnswer": "4.",
+      "explanation": "Compare o que já está preenchido com o total de 6.",
+      "family": "encerramento-faisca-metas",
+      "key": "faisca-desafio-q3",
+      "access": "Adulto pode ler e operar segundo a decisão da criança. Usar fichas, cartões e comunicação habitual; sem limite de tempo ou nota."
+    },
+    {
+      "responseType": "choice",
+      "prompt": "A personagem precisa da ficha amanhã. A caixa A abre hoje; B só depois de muitas rodadas. Qual atende ao prazo?",
+      "options": ["A.", "B.", "A quantidade desenhada na tampa dispensa conferir o prazo."],
+      "correctAnswer": "A.",
+      "explanation": "É preciso conseguir usar a ficha no momento necessário.",
+      "family": "encerramento-faisca-risco",
+      "key": "faisca-desafio-q4",
+      "access": "Adulto pode ler e operar segundo a decisão da criança. Usar fichas, cartões e comunicação habitual; sem limite de tempo ou nota."
+    },
+    {
+      "responseType": "choice",
+      "prompt": "O cartão da participação valia 5 e depois vale 4. O valor aumentou ou diminuiu?",
+      "options": ["Aumentou.", "Ficou sempre 5.", "Diminuiu."],
+      "correctAnswer": "Diminuiu.",
+      "explanation": "A nova imagem mostra uma ficha a menos.",
+      "family": "encerramento-faisca-acoes",
+      "key": "faisca-desafio-q5",
+      "access": "Adulto pode ler e operar segundo a decisão da criança. Usar fichas, cartões e comunicação habitual; sem limite de tempo ou nota."
+    },
+    {
+      "responseType": "choice",
+      "prompt": "Um cartão mostra a participação negociada. Outro mostra o lugar organizado de negociação. Eles têm a mesma função?",
+      "options": [
+        "Sim; o lugar é sempre o objeto.",
+        "Sim; o lugar promete que todo valor subirá.",
+        "Não; um é o que se negocia, outro é onde se organiza a negociação."
+      ],
+      "correctAnswer": "Não; um é o que se negocia, outro é onde se organiza a negociação.",
+      "explanation": "Distinguir objeto e ambiente ajuda a compreender a situação.",
+      "family": "encerramento-faisca-bolsa",
+      "key": "faisca-desafio-q6",
+      "access": "Adulto pode ler e operar segundo a decisão da criança. Usar fichas, cartões e comunicação habitual; sem limite de tempo ou nota."
+    }
+  ]
+}

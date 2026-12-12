@@ -1,9 +1,15 @@
 'use client'
 
+import {
+  type LessonLearnerNote,
+  type LessonLearnerNoteKind,
+  LessonLearnerNoteSavedSchema,
+} from '@sistemazero/core/learning/lesson-learner-notes'
 import type { ProjectCheckOutcome } from '@sistemazero/member-shell/components/lesson-player-context'
 import { VoiceInputButton } from '@sistemazero/member-shell/components/voice-input/voice-input-button'
 import { Check, FlaskConical, NotebookPen, Plus } from 'lucide-react'
 import { type ReactNode, useEffect, useId, useMemo, useRef, useState } from 'react'
+import { apiSend } from '@/lib/api'
 import { cn } from '@/lib/cn'
 import {
   CAMPO_MAX,
@@ -16,6 +22,8 @@ import {
   ROTULOS,
   type Rotulo,
 } from '@/lib/diario-de-testes'
+import { sincronizarDiario } from '@/lib/diario-na-conta'
+import { type DestinoDoTexto, RecadoDoTexto, useTextoDaCrianca } from '../texto-da-crianca'
 
 /**
  * A aula do Inventor (11–12 anos, proposta visual de 11/12/2026, pranchas P5 a P7). No lugar do
@@ -31,45 +39,6 @@ import {
  * aparelho (`lib/diario-de-testes.ts`) com o resultado: confirmada quando todos os casos batem,
  * "ainda não" quando algum falha. O Início mostra a hipótese em aberto.
  */
-
-/**
- * Um texto da criança guardado NESTE aparelho (o "aprendi" do Inventor), pela chave do perfil e
- * da aula. O Construtor passou a gravar o dele na conta; o do Inventor fica aqui até ganhar os
- * tipos próprios na conta (ver o README da implantação).
- */
-function useTextoNoAparelho(chave: string | null) {
-  const [texto, setTexto] = useState('')
-  const [guardado, setGuardado] = useState(false)
-  useEffect(() => {
-    setGuardado(false)
-    if (!chave) return setTexto('')
-    try {
-      const salvo = window.localStorage.getItem(chave) ?? ''
-      setTexto(salvo)
-      setGuardado(salvo.length > 0)
-    } catch {
-      setTexto('')
-    }
-  }, [chave])
-  return {
-    texto,
-    guardado,
-    mudar(valor: string) {
-      setTexto(valor.slice(0, CAMPO_MAX))
-      setGuardado(false)
-    },
-    guardar() {
-      if (!chave) return
-      try {
-        if (texto.trim()) window.localStorage.setItem(chave, texto.trim())
-        else window.localStorage.removeItem(chave)
-        setGuardado(texto.trim().length > 0)
-      } catch {
-        setGuardado(false)
-      }
-    },
-  }
-}
 
 /** O prefixo das entradas de uma parte da aula no diário. */
 export function idDaInvestigacao(lessonId: string, sectionId: string | null | undefined) {
@@ -189,6 +158,8 @@ export function InventorInvestigacao({
     setId(nova.id)
     try {
       gravarNoDiario(window.localStorage, chave, nova)
+      // O diário vai para a conta (sem esperar: a tela segue com o do aparelho).
+      void sincronizarDiario(viewerId)
       setGuardada(true)
       setSemMudanca(false)
       aoMarcarMudanca?.()
@@ -214,6 +185,7 @@ export function InventorInvestigacao({
     const feita = entrada({ estado, resultado: texto })
     try {
       gravarNoDiario(window.localStorage, chave, feita)
+      void sincronizarDiario(viewerId)
     } catch {
       // Sem espaço no aparelho: a entrada aparece na tela mesmo assim.
     }
@@ -539,31 +511,46 @@ export function InventorAprendi({
   lessonId,
   contexto,
   voz,
+  textoDe,
+  aoGuardar,
 }: {
   viewerId: string | null
   lessonId: string
   contexto: string
   voz: boolean
+  /** O texto já guardado na conta de cada parte (lido ao abrir a aula). */
+  textoDe: (kind: LessonLearnerNoteKind, sectionId: string | null) => string
+  aoGuardar: (nota: LessonLearnerNote) => void
 }) {
   const base = viewerId ? `sz:aprendi:${viewerId}:${lessonId}` : null
-  const partes = [
-    { rotulo: 'sei' as const, titulo: 'Sei', chave: base && `${base}:sei` },
-    { rotulo: 'suponho' as const, titulo: 'Suponho', chave: base && `${base}:suponho` },
-    {
-      rotulo: 'vou-verificar' as const,
-      titulo: 'Vou verificar',
-      chave: base && `${base}:verificar`,
-    },
-  ]
-  if (!base) return null
+  const [pronto, setPronto] = useState(false)
+  // A subida do aparelho (ela decidiu, 11/12/2026): o que a criança escreveu antes, quando o
+  // "aprendi" ficava só no aparelho, vai para a conta na primeira abertura. A chave antiga vira a
+  // reserva do campo: some quando a conta confirma; se falhar, o campo diz que ficou no aparelho.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a subida roda uma vez por aula e perfil
+  useEffect(() => {
+    setPronto(false)
+    if (!base || !viewerId) return
+    let vivo = true
+    void subirAprendiDoAparelho({ viewerId, lessonId, base, textoDe, aoGuardar }).finally(() => {
+      if (vivo) setPronto(true)
+    })
+    return () => {
+      vivo = false
+    }
+  }, [base, viewerId, lessonId])
+  if (!base || !pronto) return null
   return (
     <section className="fx-carta flex w-full max-w-4xl flex-col gap-3 p-5">
       <h3 className="font-black text-lg">Conte o que você aprendeu</h3>
       <div className="grid gap-3 md:grid-cols-3">
-        {partes.map((parte) => (
+        {PARTES_DO_APRENDI.map((parte) => (
           <CampoAprendi
             key={parte.rotulo}
-            chave={parte.chave}
+            reserva={`${base}:${parte.chave}`}
+            destino={{ lessonId, sectionId: null, kind: parte.kind }}
+            inicial={textoDe(parte.kind, null)}
+            aoGuardar={aoGuardar}
             rotulo={parte.rotulo}
             titulo={parte.titulo}
             viewerId={viewerId}
@@ -573,21 +560,87 @@ export function InventorAprendi({
         ))}
       </div>
       <p className="font-bold text-(--sz-ink-muted) text-sm">
-        Pode escrever ou falar. Fica guardado neste aparelho.
+        Pode escrever ou falar. Fica guardado na sua conta.
       </p>
     </section>
   )
 }
 
+/** As três partes do "aprendi" do Inventor: o rótulo, o tipo na conta e a chave antiga do aparelho. */
+const PARTES_DO_APRENDI = [
+  { rotulo: 'sei', titulo: 'Sei', kind: 'aprendi_sei', chave: 'sei' },
+  { rotulo: 'suponho', titulo: 'Suponho', kind: 'aprendi_suponho', chave: 'suponho' },
+  {
+    rotulo: 'vou-verificar',
+    titulo: 'Vou verificar',
+    kind: 'aprendi_verificar',
+    chave: 'verificar',
+  },
+] as const satisfies readonly {
+  rotulo: Rotulo
+  titulo: string
+  kind: LessonLearnerNoteKind
+  chave: string
+}[]
+
+/**
+ * Sobe para a conta o "aprendi" que estava só no aparelho (a parte que ainda não tem texto na conta).
+ * A chave do aparelho sai quando a conta confirma; falhou, fica para a próxima abertura.
+ */
+export async function subirAprendiDoAparelho({
+  viewerId,
+  lessonId,
+  base,
+  textoDe,
+  aoGuardar,
+}: {
+  viewerId: string
+  lessonId: string
+  base: string
+  textoDe: (kind: LessonLearnerNoteKind, sectionId: string | null) => string
+  aoGuardar: (nota: LessonLearnerNote) => void
+}) {
+  for (const parte of PARTES_DO_APRENDI) {
+    const chave = `${base}:${parte.chave}`
+    let texto = ''
+    try {
+      texto = (window.localStorage.getItem(chave) ?? '').trim().slice(0, CAMPO_MAX)
+    } catch {
+      return
+    }
+    if (!texto || textoDe(parte.kind, null)) continue
+    try {
+      const body = await apiSend<unknown>(
+        `/api/members/lessons/${encodeURIComponent(lessonId)}/learner-notes`,
+        'PUT',
+        { kind: parte.kind, sectionId: null, text: texto, spoken: false },
+        { 'x-sz-viewer': viewerId },
+      )
+      const salvo = LessonLearnerNoteSavedSchema.safeParse(body)
+      if (!salvo.success) return
+      window.localStorage.removeItem(chave)
+      aoGuardar(salvo.data.note)
+    } catch {
+      return
+    }
+  }
+}
+
 function CampoAprendi({
-  chave,
+  reserva,
+  destino,
+  inicial,
+  aoGuardar,
   rotulo,
   titulo,
   viewerId,
   contexto,
   voz,
 }: {
-  chave: string | null
+  reserva: string
+  destino: DestinoDoTexto
+  inicial: string
+  aoGuardar: (nota: LessonLearnerNote) => void
   rotulo: Rotulo
   titulo: string
   viewerId: string | null
@@ -595,7 +648,7 @@ function CampoAprendi({
   voz: boolean
 }) {
   const id = useId()
-  const texto = useTextoNoAparelho(chave)
+  const texto = useTextoDaCrianca({ destino, viewerId, inicial, reserva, aoGuardar })
   const [ocupado, setOcupado] = useState(false)
   const { cor, fundo } = COR_DO_ROTULO[rotulo]
   return (
@@ -613,10 +666,9 @@ function CampoAprendi({
         maxLength={CAMPO_MAX}
         rows={2}
         onChange={(event) => texto.mudar(event.target.value)}
-        onBlur={texto.guardar}
         className="w-full resize-none rounded-xl bg-white px-3 py-2 font-bold outline-none focus-visible:shadow-[inset_0_0_0_3px_#6b3fd1]"
       />
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         {voz ? (
           <VoiceInputButton
             viewerId={viewerId}
@@ -624,19 +676,20 @@ function CampoAprendi({
             value={texto.texto}
             maxLength={CAMPO_MAX}
             onChange={texto.mudar}
-            onSpoken={() => {}}
+            onSpoken={texto.falou}
             onBusyChange={setOcupado}
             textareaId={`${id}-texto`}
           />
         ) : null}
+        <RecadoDoTexto estado={texto.estado} guardadoTexto="Guardado na sua conta." />
         <button
           type="button"
-          disabled={ocupado || !texto.texto.trim()}
-          onClick={texto.guardar}
+          disabled={ocupado || !texto.texto.trim() || texto.estado === 'guardando'}
+          onClick={() => void texto.guardar()}
           className="ml-auto min-h-10 rounded-xl bg-white px-3 font-black text-sm disabled:opacity-55"
           style={{ color: cor }}
         >
-          {texto.guardado ? 'Guardado' : 'Guardar'}
+          {texto.estado === 'guardado' ? 'Guardado' : 'Guardar'}
         </button>
       </div>
     </div>

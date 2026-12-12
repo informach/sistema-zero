@@ -9,10 +9,12 @@ import {
   hipoteseEmAberto,
   lerDiario,
 } from '@/lib/diario-de-testes'
+import { diarioDaCrianca } from '@/lib/diario-na-conta'
 
 /**
  * A hipótese em aberto na retomada do Início do Inventor (prancha P1): a última investigação que a
- * criança começou e ainda não testou, lida do diário DESTE aparelho. Sem diário, nada aparece.
+ * criança começou e ainda não testou, lida da conta (com o que este aparelho ainda não subiu).
+ * Sem diário, nada aparece.
  */
 export function HipoteseEmAberto({ viewerId }: { viewerId: string | null }) {
   const [aberta, setAberta] = useState<EntradaDoDiario | null>(null)
@@ -26,12 +28,21 @@ export function HipoteseEmAberto({ viewerId }: { viewerId: string | null }) {
       }
     }
     ler()
+    // A conta: o que subiu de outro aparelho também aparece (e o deste sobe, se faltava).
+    let vivo = true
+    if (viewerId)
+      void diarioDaCrianca(viewerId).then(({ diario }) => {
+        if (vivo) setAberta(hipoteseEmAberto(diario))
+      })
     // Outra aba gravou no diário (a aula aberta ao lado): o Início acompanha.
     const aoMudar = (evento: StorageEvent) => {
       if (evento.key === chave) ler()
     }
     window.addEventListener('storage', aoMudar)
-    return () => window.removeEventListener('storage', aoMudar)
+    return () => {
+      vivo = false
+      window.removeEventListener('storage', aoMudar)
+    }
   }, [viewerId])
   if (!aberta) return null
   const conteudo = (

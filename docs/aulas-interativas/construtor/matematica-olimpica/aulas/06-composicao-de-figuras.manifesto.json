@@ -1,0 +1,187 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-construtor",
+  "lessonSlug": "matematica-olimpica-construtor-06-composicao-de-figuras",
+  "title": "Compor sem perder a geometria",
+  "blocks": [
+    {
+      "key": "video-6-ideia",
+      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 06-composicao-de-figuras.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-6-ideia-1",
+      "plannedVideo": "Título: Peças que formam figuras\n\nFala integral e direção visual no roteiro 06-composicao-de-figuras.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-6-ideia-2",
+      "plannedVideo": "Título: O contorno da figura\n\nFala integral e direção visual no roteiro 06-composicao-de-figuras.roteiro.md, Parte 3."
+    },
+    {
+      "key": "video-6-ideia-3",
+      "plannedVideo": "Título: Dobrar, cortar e abrir\n\nFala integral e direção visual no roteiro 06-composicao-de-figuras.roteiro.md, Parte 4."
+    },
+    {
+      "key": "video-6-ideia-4",
+      "plannedVideo": "Título: Cobrir sem deixar buracos\n\nFala integral e direção visual no roteiro 06-composicao-de-figuras.roteiro.md, Parte 5."
+    },
+    {
+      "key": "video-6-ideia-5",
+      "plannedVideo": "Título: Mover sem mudar\n\nFala integral e direção visual no roteiro 06-composicao-de-figuras.roteiro.md, Parte 6."
+    },
+    {
+      "key": "video-6-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 06-composicao-de-figuras.roteiro.md, Parte 7."
+    },
+    {
+      "key": "verificacao",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 100,
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "De um retângulo 7 por 6, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "37.0"
+              },
+              {
+                "id": "b",
+                "label": "38.0"
+              },
+              {
+                "id": "c",
+                "label": "39.0"
+              },
+              {
+                "id": "d",
+                "label": "40.0"
+              },
+              {
+                "id": "e",
+                "label": "36.0"
+              }
+            ],
+            "correctChoiceIds": ["e"],
+            "explanation": "Área total 42, menos 6: 36."
+          }
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A ideia que organiza a solução",
+      "objective": "Explicar e aplicar compor sem perder a geometria, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-6-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-6-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Peças que formam figuras",
+      "objective": "Explicar e aplicar compor sem perder a geometria, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-6-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-6-ideia-1"]
+      }
+    },
+    {
+      "key": "ideia-2",
+      "title": "O contorno da figura",
+      "objective": "Explicar e aplicar compor sem perder a geometria, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-6-ideia-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-6-ideia-2"]
+      }
+    },
+    {
+      "key": "ideia-3",
+      "title": "Dobrar, cortar e abrir",
+      "objective": "Explicar e aplicar compor sem perder a geometria, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-6-ideia-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-6-ideia-3"]
+      }
+    },
+    {
+      "key": "ideia-4",
+      "title": "Cobrir sem deixar buracos",
+      "objective": "Explicar e aplicar compor sem perder a geometria, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-6-ideia-4"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-6-ideia-4"]
+      }
+    },
+    {
+      "key": "ideia-5",
+      "title": "Mover sem mudar",
+      "objective": "Explicar e aplicar compor sem perder a geometria, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-6-ideia-5"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-6-ideia-5"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Uma escolha sua",
+      "objective": "Explicar e aplicar compor sem perder a geometria, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-6-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-6-conferir"]
+      }
+    },
+    {
+      "key": "revisao",
+      "title": "Uma resposta para conferir",
+      "objective": "Aplicar a ideia num caso novo.",
+      "intent": "explanation",
+      "blockKeys": ["verificacao"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": []
+      }
+    }
+  ]
+}

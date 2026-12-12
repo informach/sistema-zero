@@ -14,6 +14,7 @@ import {
   isPdfAttachment,
   moldaLessonBlockIssue,
   newArtSlotCourseIssues,
+  pensaLessonBlockIssue,
   pintaArtSlotIssue,
   readStudioProjectExamples,
   studioArtSlotsIssue,
@@ -85,6 +86,10 @@ import {
   type EditorialPublicationGate,
   NO_EDITORIAL_GATE,
 } from '../../domain/ports/editorial-repository.port'
+import {
+  isStagingPublicationEnvironment,
+  type StagingPublicationEnvironment,
+} from '../../domain/shared/staging-publication-environment'
 import type { StudioAuthoringPolicy } from '../../domain/studio/authoring-policy'
 import { studioChainCandidate } from '../../domain/studio/chain-environment'
 import type { LearningService } from '../learning/learning.service'
@@ -128,6 +133,7 @@ export class CourseAdminService {
     private readonly courses: CourseRepository,
     /** Trava da Publicação: curso com item na esteira só publica qualificado. */
     private readonly editorial: EditorialPublicationGate = NO_EDITORIAL_GATE,
+    private readonly publicationEnvironment: StagingPublicationEnvironment = {},
   ) {}
 
   async list(
@@ -187,7 +193,11 @@ export class CourseAdminService {
     fields = structuredClone(fields)
     assertPythonCourseUnlocks(fields.studioUnlockBlocks)
     // Curso novo nasce sem aulas → nunca pode nascer `published`.
-    if (fields.status === 'published') throw new NoPublishedLessonError()
+    if (
+      fields.status === 'published' &&
+      !isStagingPublicationEnvironment(this.publicationEnvironment)
+    )
+      throw new NoPublishedLessonError()
     // Audiência ausente → `adult`; trava sequencial ausente → `true` (padrão LIGADO).
     const normalized = {
       ...fields,
@@ -226,7 +236,11 @@ export class CourseAdminService {
       throw new CourseConflictError()
     }
     // Guard: curso `published` exige ≥1 aula publicada (visível ao aluno).
-    if (fields.status === 'published' && (await this.content.countPublishedLessons(id)) === 0) {
+    if (
+      fields.status === 'published' &&
+      !isStagingPublicationEnvironment(this.publicationEnvironment) &&
+      (await this.content.countPublishedLessons(id)) === 0
+    ) {
       throw new NoPublishedLessonError()
     }
     // `salesPageUrl` vive em `metadata` (jsonb): atualiza SÓ essa chave,
@@ -718,6 +732,11 @@ export function assertBlockCoherent(
   }
   // Molda (29/11/2026): a régua inteira é a do core (forma, modelo pronto, faixa, teto, vaga com
   // entrega). O DTO só confere o envelope; o manifesto portátil passa pela mesma função.
+  if (content.kind === 'pensa') {
+    const issue = pensaLessonBlockIssue(content)
+    if (issue) throw new InvalidContentCommandError(issue)
+    return
+  }
   if (content.kind === 'molda') {
     const issue = moldaLessonBlockIssue(content)
     if (issue) throw new InvalidContentCommandError(issue)

@@ -615,7 +615,7 @@ async function initialize(event: MessageEvent<unknown>) {
             mission: true as const,
             onMissionResult(requestId, observation) {
               const pose =
-                observation.type === 'sprite' &&
+                (observation.type === 'sprite' || observation.type === 'projectSprite') &&
                 observation.observed.found &&
                 observation.observed.objectId !== undefined
                   ? renderer && 'missionPose' in renderer
@@ -627,7 +627,9 @@ async function initialize(event: MessageEvent<unknown>) {
                 requestId,
                 result: {
                   observation,
-                  ...(observation.type === 'sprite' ? { pose: pose ?? null } : {}),
+                  ...(observation.type === 'sprite' || observation.type === 'projectSprite'
+                    ? { pose: pose ?? null }
+                    : {}),
                 },
               })
             },

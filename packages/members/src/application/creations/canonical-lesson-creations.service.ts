@@ -19,7 +19,7 @@ import type { NativeLessonCreationsService } from './native-lesson-creations.ser
 export const CanonicalLessonCreationTargetSchema = z
   .strictObject({
     actor: LearningDeliveryActorSchema,
-    tool: z.enum(['lesson-studio', 'lesson-pinta', 'lesson-molda']),
+    tool: z.enum(['lesson-studio', 'lesson-pinta', 'lesson-molda', 'lesson-pensa']),
     blockId: z.uuid(),
     lessonId: z.uuid(),
   })

@@ -1,0 +1,4356 @@
+[
+  {
+    "id": "resolucoes-p0001",
+    "title": "A prática principal é interativa",
+    "kicker": "Apoio opcional · Consulte ou imprima",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/explorador/matematica-olimpica/materiais/ilustracoes/01-contar-e-comparar.png",
+        "height": 346.65625
+      },
+      {
+        "kind": "text",
+        "text": "Abra a biblioteca da sua faixa no computador e escolha o desafio identificado neste caderno. As atividades digitais oferecem os recursos de exploração e resposta. Este PDF é um apoio opcional: você pode consultar ou imprimir para uma prática adicional.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nConsulte as resoluções depois de tentar. A resposta comentada ajuda a rever o raciocínio; as justificativas abertas precisam de leitura da rubrica.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0002",
+    "title": "Básico · Resoluções",
+    "kicker": "Explorador · Questões 1 a 2 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 01",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Um número tem 5 centenas, 3 dezenas e 2 unidades. Qual é ele?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n5×100+3×10+2=532.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 02",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Um número tem 6 centenas, 4 dezenas e 2 unidades. Qual é ele?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n6×100+4×10+2=642.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0003",
+    "title": "Básico · Resoluções",
+    "kicker": "Explorador · Questões 3 a 4 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 03",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Um número tem 2 centenas, 5 dezenas e 2 unidades. Qual é ele?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n2×100+5×10+2=252.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 04",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Um número tem 3 centenas, 6 dezenas e 2 unidades. Qual é ele?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n3×100+6×10+2=362.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0004",
+    "title": "Básico · Resoluções",
+    "kicker": "Explorador · Questões 5 a 6 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 05",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "5+□=8. Qual é o número escondido?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n8−5=3.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 06",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "6+□=10. Qual é o número escondido?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n10−6=4.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0005",
+    "title": "Básico · Resoluções",
+    "kicker": "Explorador · Questões 7 a 8 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 07",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "2+□=7. Qual é o número escondido?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n7−2=5.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 08",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "3+□=9. Qual é o número escondido?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n9−3=6.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0006",
+    "title": "Básico · Resoluções",
+    "kicker": "Explorador · Questões 9 a 10 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 09",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A sequência começa em 5 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nExistem três saltos: 5+3×3=14.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 10",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A sequência começa em 6 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nExistem três saltos: 6+3×3=15.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0007",
+    "title": "Básico · Resoluções",
+    "kicker": "Explorador · Questões 11 a 12 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 11",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A sequência começa em 2 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nExistem três saltos: 2+3×3=11.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 12",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A sequência começa em 3 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nExistem três saltos: 3+3×3=12.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0008",
+    "title": "Básico · Resoluções",
+    "kicker": "Explorador · Questões 13 a 14 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 13",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Há 15 pessoas em fila. Uma está em terceiro lugar da esquerda. Quantas estão antes dela?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAntes da terceira posição existem duas posições.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 14",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Há 16 pessoas em fila. Uma está em terceiro lugar da esquerda. Quantas estão antes dela?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAntes da terceira posição existem duas posições.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0009",
+    "title": "Básico · Resoluções",
+    "kicker": "Explorador · Questões 15 a 16 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 15",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Há 12 pessoas em fila. Uma está em terceiro lugar da esquerda. Quantas estão antes dela?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAntes da terceira posição existem duas posições.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 16",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Há 13 pessoas em fila. Uma está em terceiro lugar da esquerda. Quantas estão antes dela?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAntes da terceira posição existem duas posições.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0010",
+    "title": "Básico · Resoluções",
+    "kicker": "Explorador · Questões 17 a 18 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 17",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma tarefa começa às 9h e dura 35 minutos. Quantos minutos depois das 9h ela termina?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nTermina às 9h35; o intervalo é 35 minutos.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 18",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma tarefa começa às 9h e dura 40 minutos. Quantos minutos depois das 9h ela termina?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nTermina às 9h40; o intervalo é 40 minutos.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0011",
+    "title": "Básico · Resoluções",
+    "kicker": "Explorador · Questões 19 a 20 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 19",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma tarefa começa às 9h e dura 20 minutos. Quantos minutos depois das 9h ela termina?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nTermina às 9h20; o intervalo é 20 minutos.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 20",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma tarefa começa às 9h e dura 25 minutos. Quantos minutos depois das 9h ela termina?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nTermina às 9h25; o intervalo é 25 minutos.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0012",
+    "title": "Básico · Resoluções",
+    "kicker": "Explorador · Questões 21 a 22 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 21",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma fita começa na marca 5 e termina na marca 8 de uma régua em centímetros. Quanto mede?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n8−5=3 cm.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 22",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma fita começa na marca 6 e termina na marca 10 de uma régua em centímetros. Quanto mede?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n10−6=4 cm.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0013",
+    "title": "Básico · Resoluções",
+    "kicker": "Explorador · Questões 23 a 24 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 23",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma fita começa na marca 2 e termina na marca 7 de uma régua em centímetros. Quanto mede?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n7−2=5 cm.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 24",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma fita começa na marca 3 e termina na marca 9 de uma régua em centímetros. Quanto mede?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n9−3=6 cm.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0014",
+    "title": "Básico · Resoluções",
+    "kicker": "Explorador · Questões 25 a 26 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 25",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Há 5 símbolos e 3 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nPara cada símbolo há 3 molduras; 5×3=15.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 26",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Há 6 símbolos e 4 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nPara cada símbolo há 4 molduras; 6×4=24.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0015",
+    "title": "Básico · Resoluções",
+    "kicker": "Explorador · Questões 27 a 28 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 27",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Há 2 símbolos e 5 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nPara cada símbolo há 5 molduras; 2×5=10.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 28",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Há 3 símbolos e 6 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nPara cada símbolo há 6 molduras; 3×6=18.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0016",
+    "title": "Básico · Resoluções",
+    "kicker": "Explorador · Questões 29 a 30 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 29",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Um trajeto tem 4 passos para a direita e 2 para cima, sem voltas. Quantos passos tem?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n4+2=6.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 30",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Um trajeto tem 2 passos para a direita e 2 para cima, sem voltas. Quantos passos tem?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n2+2=4.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0017",
+    "title": "Básico · Resoluções",
+    "kicker": "Explorador · Questões 31 a 32 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 31",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Um trajeto tem 3 passos para a direita e 2 para cima, sem voltas. Quantos passos tem?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n3+2=5.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 32",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma seta aponta para cima. Quantos quartos de volta no mesmo sentido a trazem à direção inicial?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nQuatro quartos de volta completam uma volta.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0018",
+    "title": "Básico · Resoluções",
+    "kicker": "Explorador · Questões 33 a 34 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 33",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Um bloco tem 5 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nSão duas camadas com 10 cubos: 20.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 34",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Um bloco tem 6 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nSão duas camadas com 12 cubos: 24.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0019",
+    "title": "Básico · Resoluções",
+    "kicker": "Explorador · Questões 35 a 36 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 35",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Um bloco tem 2 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nSão duas camadas com 4 cubos: 8.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 36",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Um bloco tem 3 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nSão duas camadas com 6 cubos: 12.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0020",
+    "title": "Básico · Resoluções",
+    "kicker": "Explorador · Questões 37 a 38 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 37",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Todos os cartões triangulares são listrados. Um cartão é triangular. O que se pode concluir?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nEle é listrado.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Aplica a implicação na direção dada.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 38",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma tabela tem frequências 5, 3 e 3 em categorias exclusivas. Qual é o total?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nSomando as três frequências: 11.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0021",
+    "title": "Básico · Resoluções",
+    "kicker": "Explorador · Questões 39 a 40 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 39",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma tabela tem frequências 6, 4 e 3 em categorias exclusivas. Qual é o total?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nSomando as três frequências: 13.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 40",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma tabela tem frequências 2, 5 e 3 em categorias exclusivas. Qual é o total?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nSomando as três frequências: 10.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0022",
+    "title": "Básico · Resoluções",
+    "kicker": "Explorador · Questões 41 a 42 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 41",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma tabela tem frequências 3, 6 e 3 em categorias exclusivas. Qual é o total?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nSomando as três frequências: 12.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 42",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Há 5 caixas com 3 peças em cada. Quantas peças há ao todo?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n5 grupos de 3: 5×3=15.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0023",
+    "title": "Básico · Resoluções",
+    "kicker": "Explorador · Questões 43 a 44 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 43",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Há 6 caixas com 4 peças em cada. Quantas peças há ao todo?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n6 grupos de 4: 6×4=24.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 44",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Há 2 caixas com 5 peças em cada. Quantas peças há ao todo?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n2 grupos de 5: 2×5=10.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0024",
+    "title": "Básico · Resoluções",
+    "kicker": "Explorador · Questões 45 a 46 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 45",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Há 3 caixas com 6 peças em cada. Quantas peças há ao todo?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n3 grupos de 6: 3×6=18.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 46",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "5 metros correspondem a quantos centímetros?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nCada metro tem 100 cm: 5×100=500.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0025",
+    "title": "Básico · Resoluções",
+    "kicker": "Explorador · Questões 47 a 48 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 47",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "6 metros correspondem a quantos centímetros?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nCada metro tem 100 cm: 6×100=600.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 48",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "2 metros correspondem a quantos centímetros?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nCada metro tem 100 cm: 2×100=200.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0026",
+    "title": "Básico · Resoluções",
+    "kicker": "Explorador · Questões 49 a 50 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 49",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "3 metros correspondem a quantos centímetros?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nCada metro tem 100 cm: 3×100=300.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 50",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Hoje é segunda-feira. Daqui a 35 dias, quantos dias terão passado depois da última segunda-feira?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n35 dias são 5 semanas completas. O dia da semana é novamente segunda-feira.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0027",
+    "title": "Básico · Resoluções",
+    "kicker": "Explorador · Questões 51 a 52 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 51",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Hoje é segunda-feira. Daqui a 42 dias, quantos dias terão passado depois da última segunda-feira?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n42 dias são 6 semanas completas. O dia da semana é novamente segunda-feira.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 52",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Hoje é segunda-feira. Daqui a 14 dias, quantos dias terão passado depois da última segunda-feira?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n14 dias são 2 semanas completas. O dia da semana é novamente segunda-feira.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0028",
+    "title": "Básico · Resoluções",
+    "kicker": "Explorador · Questões 53 a 54 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 53",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Hoje é segunda-feira. Daqui a 21 dias, quantos dias terão passado depois da última segunda-feira?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n21 dias são 3 semanas completas. O dia da semana é novamente segunda-feira.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 54",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Qual é o maior número de três algarismos formado usando 0, 5 e 6 uma única vez?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nA centena recebe 6, a dezena 5 e a unidade zero.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0029",
+    "title": "Básico · Resoluções",
+    "kicker": "Explorador · Questões 55 a 56 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 55",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Qual é o maior número de três algarismos formado usando 0, 6 e 7 uma única vez?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nA centena recebe 7, a dezena 6 e a unidade zero.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 56",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Qual é o maior número de três algarismos formado usando 0, 2 e 3 uma única vez?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nA centena recebe 3, a dezena 2 e a unidade zero.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0030",
+    "title": "Básico · Resoluções",
+    "kicker": "Explorador · Questões 57 a 58 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 57",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Qual é o maior número de três algarismos formado usando 0, 3 e 4 uma única vez?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nA centena recebe 4, a dezena 3 e a unidade zero.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 58",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Um retângulo tem 5 linhas e 3 colunas de quadradinhos unitários. Qual é a área?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n5×3=15 unidades quadradas.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0031",
+    "title": "Básico · Resoluções",
+    "kicker": "Explorador · Questões 59 a 60 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 59",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Um retângulo tem 6 linhas e 4 colunas de quadradinhos unitários. Qual é a área?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n6×4=24 unidades quadradas.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 60",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Um retângulo tem 2 linhas e 5 colunas de quadradinhos unitários. Qual é a área?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n2×5=10 unidades quadradas.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0032",
+    "title": "Básico · Resoluções",
+    "kicker": "Explorador · Questões 61 a 62 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 61",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Um retângulo tem 3 linhas e 6 colunas de quadradinhos unitários. Qual é a área?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n3×6=18 unidades quadradas.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 62",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Você distribui 6 peças em 5 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nSe cada caixa tivesse no máximo uma, só caberiam 5 peças.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0033",
+    "title": "Básico · Resoluções",
+    "kicker": "Explorador · Questões 63 a 64 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 63",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Você distribui 7 peças em 6 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nSe cada caixa tivesse no máximo uma, só caberiam 6 peças.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 64",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Você distribui 3 peças em 2 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nSe cada caixa tivesse no máximo uma, só caberiam 2 peças.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0034",
+    "title": "Básico · Resoluções",
+    "kicker": "Explorador · Questões 65 a 65 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 65",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Você distribui 4 peças em 3 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nSe cada caixa tivesse no máximo uma, só caberiam 3 peças.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0035",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Explorador · Questões 1 a 2 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 01",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Forme o maior número de três algarismos usando uma vez cada um: 0, 5, 6.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nA maior ordem recebe 6, depois 5; zero fica na unidade.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 02",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Forme o maior número de três algarismos usando uma vez cada um: 0, 6, 7.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nA maior ordem recebe 7, depois 6; zero fica na unidade.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0036",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Explorador · Questões 3 a 4 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 03",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Forme o maior número de três algarismos usando uma vez cada um: 0, 2, 3.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nA maior ordem recebe 3, depois 2; zero fica na unidade.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 04",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Forme o maior número de três algarismos usando uma vez cada um: 0, 3, 4.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nA maior ordem recebe 4, depois 3; zero fica na unidade.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0037",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Explorador · Questões 5 a 6 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 05",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Duas peças iguais e mais 5 unidades somam 11. Quanto vale cada peça?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nRetire 5: sobram 6; divida por duas peças: 3.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 06",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Duas peças iguais e mais 6 unidades somam 14. Quanto vale cada peça?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nRetire 6: sobram 8; divida por duas peças: 4.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0038",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Explorador · Questões 7 a 8 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 07",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Duas peças iguais e mais 2 unidades somam 12. Quanto vale cada peça?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nRetire 2: sobram 10; divida por duas peças: 5.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 08",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Duas peças iguais e mais 3 unidades somam 15. Quanto vale cada peça?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nRetire 3: sobram 12; divida por duas peças: 6.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0039",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Explorador · Questões 9 a 10 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 09",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 21? Explique.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nquadrado; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Identifica o bloco de três.; Relaciona resto e posição corretamente.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0039-continuacao",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Explorador · Questões 9 a 10 · intermediate · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 10",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 22? Explique.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nestrela; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Identifica o bloco de três.; Relaciona resto e posição corretamente.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0040",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Explorador · Questões 11 a 12 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 11",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 23? Explique.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\ncírculo; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Identifica o bloco de três.; Relaciona resto e posição corretamente.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0040-continuacao",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Explorador · Questões 11 a 12 · intermediate · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 12",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 24? Explique.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nquadrado; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Identifica o bloco de três.; Relaciona resto e posição corretamente.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0041",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Explorador · Questões 13 a 14 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 13",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Numa fila de 15 pessoas, A está na posição 3 da esquerda e B na posição 4 da direita. Quantas pessoas há entre elas?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nB está na posição 12 da esquerda. Entre eles: 12−3−1=8.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 14",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Numa fila de 16 pessoas, A está na posição 3 da esquerda e B na posição 4 da direita. Quantas pessoas há entre elas?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nB está na posição 13 da esquerda. Entre eles: 13−3−1=9.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0042",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Explorador · Questões 15 a 16 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 15",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Numa fila de 12 pessoas, A está na posição 3 da esquerda e B na posição 4 da direita. Quantas pessoas há entre elas?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nB está na posição 9 da esquerda. Entre eles: 9−3−1=5.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 16",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Numa fila de 13 pessoas, A está na posição 3 da esquerda e B na posição 4 da direita. Quantas pessoas há entre elas?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nB está na posição 10 da esquerda. Entre eles: 10−3−1=6.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0043",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Explorador · Questões 17 a 18 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 17",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma sessão começa às 8h35 e termina às 10h10. Quantos minutos dura?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nDas 8h35 às 9h são 25 minutos; mais 70 até 10h10: 95.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 18",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma sessão começa às 8h40 e termina às 10h10. Quantos minutos dura?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nDas 8h40 às 9h são 20 minutos; mais 70 até 10h10: 90.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0044",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Explorador · Questões 19 a 20 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 19",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma sessão começa às 8h20 e termina às 10h10. Quantos minutos dura?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nDas 8h20 às 9h são 40 minutos; mais 70 até 10h10: 110.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 20",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma sessão começa às 8h25 e termina às 10h10. Quantos minutos dura?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nDas 8h25 às 9h são 35 minutos; mais 70 até 10h10: 105.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0045",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Explorador · Questões 21 a 22 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 21",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma fita mede 5 metros e outra mede 535 centímetros. Qual é a diferença, em centímetros?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n5 m=500 cm; a diferença é 35 cm.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 22",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma fita mede 6 metros e outra mede 635 centímetros. Qual é a diferença, em centímetros?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n6 m=600 cm; a diferença é 35 cm.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0046",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Explorador · Questões 23 a 24 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 23",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma fita mede 2 metros e outra mede 235 centímetros. Qual é a diferença, em centímetros?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n2 m=200 cm; a diferença é 35 cm.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 24",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma fita mede 3 metros e outra mede 335 centímetros. Qual é a diferença, em centímetros?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n3 m=300 cm; a diferença é 35 cm.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0047",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Explorador · Questões 25 a 26 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 25",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Há 5 símbolos e 3 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n15 pares totais menos um proibido: 14.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 26",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Há 6 símbolos e 4 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n24 pares totais menos um proibido: 23.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0048",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Explorador · Questões 27 a 28 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 27",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Há 2 símbolos e 5 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n10 pares totais menos um proibido: 9.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 28",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Há 3 símbolos e 6 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n18 pares totais menos um proibido: 17.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0049",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Explorador · Questões 29 a 30 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 29",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Numa malha sem obstáculos, quantos caminhos usam exatamente 4 passos para a direita e 2 para cima, em qualquer ordem?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nEscolha as 2 posições dos passos para cima entre 6: C(6,2)=15.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 30",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Numa malha sem obstáculos, quantos caminhos usam exatamente 2 passos para a direita e 2 para cima, em qualquer ordem?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nEscolha as 2 posições dos passos para cima entre 4: C(4,2)=6.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0050",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Explorador · Questões 31 a 32 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 31",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Numa malha sem obstáculos, quantos caminhos usam exatamente 3 passos para a direita e 2 para cima, em qualquer ordem?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nEscolha as 2 posições dos passos para cima entre 5: C(5,2)=10.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 32",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma roda avança um quarto de volta horário a cada passo. Após 15 passos, quantos quartos horários desde a posição inicial descrevem a posição final?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nReduza 15 módulo quatro: resto 3.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0051",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Explorador · Questões 33 a 34 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 33",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma roda avança um quarto de volta horário a cada passo. Após 16 passos, quantos quartos horários desde a posição inicial descrevem a posição final?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nReduza 16 módulo quatro: resto 0.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 34",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma roda avança um quarto de volta horário a cada passo. Após 12 passos, quantos quartos horários desde a posição inicial descrevem a posição final?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nReduza 12 módulo quatro: resto 0.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0052",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Explorador · Questões 35 a 36 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 35",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma roda avança um quarto de volta horário a cada passo. Após 13 passos, quantos quartos horários desde a posição inicial descrevem a posição final?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nReduza 13 módulo quatro: resto 1.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 36",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma construção tem três colunas de alturas 5, 6 e 7, todas apoiadas na mesa e completas. Quantos cubinhos há?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nSomando as alturas: 5+6+7=18.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0053",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Explorador · Questões 37 a 38 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 37",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma construção tem três colunas de alturas 6, 7 e 8, todas apoiadas na mesa e completas. Quantos cubinhos há?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nSomando as alturas: 6+7+8=21.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 38",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma construção tem três colunas de alturas 2, 3 e 4, todas apoiadas na mesa e completas. Quantos cubinhos há?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nSomando as alturas: 2+3+4=9.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0054",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Explorador · Questões 39 a 40 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 39",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma construção tem três colunas de alturas 3, 4 e 5, todas apoiadas na mesa e completas. Quantos cubinhos há?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nSomando as alturas: 3+4+5=12.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 40",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Todos os cartões triangulares são listrados. Um cartão é listrado. Ele precisa ser triangular? Dê uma justificativa.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nNão. Pode existir cartão quadrado listrado; isso respeita a regra sobre os triângulos.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Não inverte a implicação.; Constrói um contraexemplo permitido.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0055",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Explorador · Questões 41 a 42 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 41",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "As medidas são 5, 7 e 12. Qual é a mediana?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nOs valores estão em ordem; a mediana é o central.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 42",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "As medidas são 6, 8 e 13. Qual é a mediana?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nOs valores estão em ordem; a mediana é o central.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0056",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Explorador · Questões 43 a 44 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 43",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "As medidas são 2, 4 e 9. Qual é a mediana?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nOs valores estão em ordem; a mediana é o central.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 44",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "As medidas são 3, 5 e 10. Qual é a mediana?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nOs valores estão em ordem; a mediana é o central.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0057",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Explorador · Questões 45 a 46 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 45",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Guarde 16 peças em caixas que comportam no máximo 3. Qual é a menor quantidade de caixas para guardar todas?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n5 caixas guardam 15, mas sobra uma peça. É necessária a caixa 6.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 46",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Guarde 25 peças em caixas que comportam no máximo 4. Qual é a menor quantidade de caixas para guardar todas?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n6 caixas guardam 24, mas sobra uma peça. É necessária a caixa 7.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0058",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Explorador · Questões 47 a 48 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 47",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Guarde 11 peças em caixas que comportam no máximo 5. Qual é a menor quantidade de caixas para guardar todas?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n2 caixas guardam 10, mas sobra uma peça. É necessária a caixa 3.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 48",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Guarde 19 peças em caixas que comportam no máximo 6. Qual é a menor quantidade de caixas para guardar todas?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n3 caixas guardam 18, mas sobra uma peça. É necessária a caixa 4.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0059",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Explorador · Questões 49 a 50 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 49",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma caixa suporta 5 kg. Já contém 4650 g. Quantos gramas ainda pode receber?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nO limite é 5000 g; subtraindo a massa presente, sobram 350 g.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 50",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma caixa suporta 6 kg. Já contém 5650 g. Quantos gramas ainda pode receber?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nO limite é 6000 g; subtraindo a massa presente, sobram 350 g.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0060",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Explorador · Questões 51 a 52 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 51",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma caixa suporta 2 kg. Já contém 1650 g. Quantos gramas ainda pode receber?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nO limite é 2000 g; subtraindo a massa presente, sobram 350 g.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 52",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma caixa suporta 3 kg. Já contém 2650 g. Quantos gramas ainda pode receber?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nO limite é 3000 g; subtraindo a massa presente, sobram 350 g.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0061",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Explorador · Questões 53 a 54 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 53",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Um evento começa às 9h45 e dura 85 minutos. Em quantos minutos passa das 10h?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nFaltam 15 minutos para as dez. Restam 85−15=70 minutos.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 54",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Um evento começa às 9h45 e dura 90 minutos. Em quantos minutos passa das 10h?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nFaltam 15 minutos para as dez. Restam 90−15=75 minutos.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0062",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Explorador · Questões 55 a 56 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 55",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Um evento começa às 9h45 e dura 70 minutos. Em quantos minutos passa das 10h?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nFaltam 15 minutos para as dez. Restam 70−15=55 minutos.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 56",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Um evento começa às 9h45 e dura 75 minutos. Em quantos minutos passa das 10h?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nFaltam 15 minutos para as dez. Restam 75−15=60 minutos.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0063",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Explorador · Questões 57 a 58 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 57",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Com 12 quadradinhos, forme um retângulo com lados inteiros. Qual é o menor perímetro?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nOs pares de lados são 1×12, 2×6 e 3×4, com perímetros 26, 16 e 14.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 58",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "De um retângulo 8 por 5, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nÁrea total 40, menos 6: 34.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0064",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Explorador · Questões 59 a 60 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 59",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "De um retângulo 9 por 6, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nÁrea total 54, menos 6: 48.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 60",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "De um retângulo 5 por 7, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nÁrea total 35, menos 6: 29.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0065",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Explorador · Questões 61 a 62 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 61",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "De um retângulo 6 por 8, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nÁrea total 48, menos 6: 42.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 62",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 5 caixas?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nSem quatro, cabem no máximo três por caixa: 15; mais uma garante quatro.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0066",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Explorador · Questões 63 a 64 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 63",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 6 caixas?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nSem quatro, cabem no máximo três por caixa: 18; mais uma garante quatro.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 64",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 2 caixas?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nSem quatro, cabem no máximo três por caixa: 6; mais uma garante quatro.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0067",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Explorador · Questões 65 a 65 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 65",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 3 caixas?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nSem quatro, cabem no máximo três por caixa: 9; mais uma garante quatro.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0068",
+    "title": "Avançado · Resoluções",
+    "kicker": "Explorador · Questões 1 a 2 · advanced",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 01",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Com 0, 5 e 6, forme todos os números de três algarismos sem repetição. Quantos existem? Explique por que não falta nenhum.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nExistem quatro: a primeira posição tem duas escolhas não nulas e a segunda tem duas escolhas; a última fica determinada.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Exclui zero na centena.; Organiza as duas primeiras escolhas.; Justifica 2×2=4 e a ausência de repetição.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0068-continuacao",
+    "title": "Avançado · Resoluções",
+    "kicker": "Explorador · Questões 1 a 2 · advanced · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 02",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Com 0, 6 e 7, forme todos os números de três algarismos sem repetição. Quantos existem? Explique por que não falta nenhum.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nExistem quatro: a primeira posição tem duas escolhas não nulas e a segunda tem duas escolhas; a última fica determinada.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Exclui zero na centena.; Organiza as duas primeiras escolhas.; Justifica 2×2=4 e a ausência de repetição.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0069",
+    "title": "Avançado · Resoluções",
+    "kicker": "Explorador · Questões 3 a 4 · advanced",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 03",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Com 0, 2 e 3, forme todos os números de três algarismos sem repetição. Quantos existem? Explique por que não falta nenhum.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nExistem quatro: a primeira posição tem duas escolhas não nulas e a segunda tem duas escolhas; a última fica determinada.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Exclui zero na centena.; Organiza as duas primeiras escolhas.; Justifica 2×2=4 e a ausência de repetição.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0069-continuacao",
+    "title": "Avançado · Resoluções",
+    "kicker": "Explorador · Questões 3 a 4 · advanced · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 04",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Com 0, 3 e 4, forme todos os números de três algarismos sem repetição. Quantos existem? Explique por que não falta nenhum.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nExistem quatro: a primeira posição tem duas escolhas não nulas e a segunda tem duas escolhas; a última fica determinada.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Exclui zero na centena.; Organiza as duas primeiras escolhas.; Justifica 2×2=4 e a ausência de repetição.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0070",
+    "title": "Avançado · Resoluções",
+    "kicker": "Explorador · Questões 5 a 6 · advanced",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 05",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma coleção tem o triplo de outra. Ao transferir 5 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nNa menor havia 5; na maior, 15. Se a menor é x, 3x−5=x+5, então x=5.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Representa a razão inicial.; Considera perda e ganho na transferência.; Confere os dois totais finais.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0070-continuacao",
+    "title": "Avançado · Resoluções",
+    "kicker": "Explorador · Questões 5 a 6 · advanced · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 06",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma coleção tem o triplo de outra. Ao transferir 6 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nNa menor havia 6; na maior, 18. Se a menor é x, 3x−6=x+6, então x=6.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Representa a razão inicial.; Considera perda e ganho na transferência.; Confere os dois totais finais.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0071",
+    "title": "Avançado · Resoluções",
+    "kicker": "Explorador · Questões 7 a 8 · advanced",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 07",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma coleção tem o triplo de outra. Ao transferir 2 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nNa menor havia 2; na maior, 6. Se a menor é x, 3x−2=x+2, então x=2.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Representa a razão inicial.; Considera perda e ganho na transferência.; Confere os dois totais finais.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0071-continuacao",
+    "title": "Avançado · Resoluções",
+    "kicker": "Explorador · Questões 7 a 8 · advanced · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 08",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma coleção tem o triplo de outra. Ao transferir 3 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nNa menor havia 3; na maior, 9. Se a menor é x, 3x−3=x+3, então x=3.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Representa a razão inicial.; Considera perda e ganho na transferência.; Confere os dois totais finais.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0072",
+    "title": "Avançado · Resoluções",
+    "kicker": "Explorador · Questões 9 a 10 · advanced",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 09",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A posição 21 de um padrão está no símbolo quadrado. O bloco declarado é estrela, círculo, quadrado. Em quais das posições 21, 22, 23, 24, 25, 26 aparece o mesmo símbolo? Justifique sem desenhar tudo.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nNas posições 21 e 24. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Usa o período declarado.; Identifica as duas posições.; Justifica pela diferença ou pelos restos.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0072-continuacao",
+    "title": "Avançado · Resoluções",
+    "kicker": "Explorador · Questões 9 a 10 · advanced · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 10",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A posição 22 de um padrão está no símbolo estrela. O bloco declarado é estrela, círculo, quadrado. Em quais das posições 22, 23, 24, 25, 26, 27 aparece o mesmo símbolo? Justifique sem desenhar tudo.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nNas posições 22 e 25. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Usa o período declarado.; Identifica as duas posições.; Justifica pela diferença ou pelos restos.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0073",
+    "title": "Avançado · Resoluções",
+    "kicker": "Explorador · Questões 11 a 12 · advanced",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 11",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A posição 23 de um padrão está no símbolo círculo. O bloco declarado é estrela, círculo, quadrado. Em quais das posições 23, 24, 25, 26, 27, 28 aparece o mesmo símbolo? Justifique sem desenhar tudo.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nNas posições 23 e 26. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Usa o período declarado.; Identifica as duas posições.; Justifica pela diferença ou pelos restos.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0073-continuacao",
+    "title": "Avançado · Resoluções",
+    "kicker": "Explorador · Questões 11 a 12 · advanced · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 12",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A posição 24 de um padrão está no símbolo quadrado. O bloco declarado é estrela, círculo, quadrado. Em quais das posições 24, 25, 26, 27, 28, 29 aparece o mesmo símbolo? Justifique sem desenhar tudo.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nNas posições 24 e 27. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Usa o período declarado.; Identifica as duas posições.; Justifica pela diferença ou pelos restos.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0074",
+    "title": "Avançado · Resoluções",
+    "kicker": "Explorador · Questões 13 a 14 · advanced",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 13",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma pessoa é a quinta da esquerda e a sétima da direita na mesma fila. Quantas pessoas há? Explique por que não se somam simplesmente as duas posições.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nHá 11: 5+7−1. A pessoa foi contada nas duas posições, então deve ser retirada uma contagem.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Interpreta as duas posições.; Retira a dupla contagem.; Confere com uma representação.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0074-continuacao",
+    "title": "Avançado · Resoluções",
+    "kicker": "Explorador · Questões 13 a 14 · advanced · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 14",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Um sinal toca 7 vezes, com intervalos iguais de 3 segundos. Quanto tempo passa do primeiro ao último toque? Justifique.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nPassam 18 segundos. Entre 7 toques há 6 intervalos, cada um com 3 segundos.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Distingue toques e intervalos.; Conta um intervalo a menos.; Multiplica e informa a unidade.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0075",
+    "title": "Avançado · Resoluções",
+    "kicker": "Explorador · Questões 15 a 16 · advanced",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 15",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Um sinal toca 8 vezes, com intervalos iguais de 4 segundos. Quanto tempo passa do primeiro ao último toque? Justifique.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nPassam 28 segundos. Entre 8 toques há 7 intervalos, cada um com 4 segundos.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Distingue toques e intervalos.; Conta um intervalo a menos.; Multiplica e informa a unidade.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0075-continuacao",
+    "title": "Avançado · Resoluções",
+    "kicker": "Explorador · Questões 15 a 16 · advanced · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 16",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Um sinal toca 4 vezes, com intervalos iguais de 5 segundos. Quanto tempo passa do primeiro ao último toque? Justifique.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nPassam 15 segundos. Entre 4 toques há 3 intervalos, cada um com 5 segundos.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Distingue toques e intervalos.; Conta um intervalo a menos.; Multiplica e informa a unidade.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0076",
+    "title": "Avançado · Resoluções",
+    "kicker": "Explorador · Questões 17 a 18 · advanced",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 17",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Um sinal toca 5 vezes, com intervalos iguais de 6 segundos. Quanto tempo passa do primeiro ao último toque? Justifique.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nPassam 24 segundos. Entre 5 toques há 4 intervalos, cada um com 6 segundos.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Distingue toques e intervalos.; Conta um intervalo a menos.; Multiplica e informa a unidade.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0076-continuacao",
+    "title": "Avançado · Resoluções",
+    "kicker": "Explorador · Questões 17 a 18 · advanced · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 18",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Dois colegas medem a mesma mesa. Um usa uma peça de 10 cm e conta 12; outro usa uma de 15 cm e conta 8. Sem espaços nem sobreposição, as duas medidas podem estar corretas?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nSim: 12×10=120 cm e 8×15=120 cm. A quantidade de unidades depende do tamanho da unidade.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Converte ambas para a mesma unidade.; Confere os dois produtos.; Explica a diferença nas contagens.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0077",
+    "title": "Avançado · Resoluções",
+    "kicker": "Explorador · Questões 19 a 20 · advanced",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 19",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Forme códigos de duas letras distintas usando 7 letras. Trocar a ordem muda o código. Depois explique como a resposta muda se a ordem deixar de importar.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nCom ordem: 42. Sem ordem: 21. Cada par não ordenado aparece em duas ordens, e as letras são distintas.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Distingue com e sem ordem.; Conta sem repetição.; Justifica a divisão por dois.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0077-continuacao",
+    "title": "Avançado · Resoluções",
+    "kicker": "Explorador · Questões 19 a 20 · advanced · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 20",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Forme códigos de duas letras distintas usando 8 letras. Trocar a ordem muda o código. Depois explique como a resposta muda se a ordem deixar de importar.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nCom ordem: 56. Sem ordem: 28. Cada par não ordenado aparece em duas ordens, e as letras são distintas.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Distingue com e sem ordem.; Conta sem repetição.; Justifica a divisão por dois.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0078",
+    "title": "Avançado · Resoluções",
+    "kicker": "Explorador · Questões 21 a 22 · advanced",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 21",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Forme códigos de duas letras distintas usando 4 letras. Trocar a ordem muda o código. Depois explique como a resposta muda se a ordem deixar de importar.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nCom ordem: 12. Sem ordem: 6. Cada par não ordenado aparece em duas ordens, e as letras são distintas.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Distingue com e sem ordem.; Conta sem repetição.; Justifica a divisão por dois.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0078-continuacao",
+    "title": "Avançado · Resoluções",
+    "kicker": "Explorador · Questões 21 a 22 · advanced · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 22",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Forme códigos de duas letras distintas usando 5 letras. Trocar a ordem muda o código. Depois explique como a resposta muda se a ordem deixar de importar.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nCom ordem: 20. Sem ordem: 10. Cada par não ordenado aparece em duas ordens, e as letras são distintas.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Distingue com e sem ordem.; Conta sem repetição.; Justifica a divisão por dois.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0079",
+    "title": "Avançado · Resoluções",
+    "kicker": "Explorador · Questões 23 a 24 · advanced",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 23",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Na malha sem obstáculos, parta de (0,0) e chegue a (4,2), só para a direita ou para cima. Quantos caminhos passam por (3,1)? Quantos evitam esse ponto? Justifique.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nPassam 8: C(4,1) até o ponto e duas ordens depois. Totais C(6,2)=15. Evitam 7.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Divide o caminho no ponto obrigatório.; Combina as duas partes sem repetição.; Usa o complementar para evitar o ponto.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0079-continuacao",
+    "title": "Avançado · Resoluções",
+    "kicker": "Explorador · Questões 23 a 24 · advanced · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 24",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Na malha sem obstáculos, parta de (0,0) e chegue a (2,2), só para a direita ou para cima. Quantos caminhos passam por (1,1)? Quantos evitam esse ponto? Justifique.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nPassam 4: C(2,1) até o ponto e duas ordens depois. Totais C(4,2)=6. Evitam 2.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Divide o caminho no ponto obrigatório.; Combina as duas partes sem repetição.; Usa o complementar para evitar o ponto.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0080",
+    "title": "Avançado · Resoluções",
+    "kicker": "Explorador · Questões 25 a 26 · advanced",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 25",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Na malha sem obstáculos, parta de (0,0) e chegue a (3,2), só para a direita ou para cima. Quantos caminhos passam por (2,1)? Quantos evitam esse ponto? Justifique.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nPassam 6: C(3,1) até o ponto e duas ordens depois. Totais C(5,2)=10. Evitam 4.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Divide o caminho no ponto obrigatório.; Combina as duas partes sem repetição.; Usa o complementar para evitar o ponto.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0080-continuacao",
+    "title": "Avançado · Resoluções",
+    "kicker": "Explorador · Questões 25 a 26 · advanced · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 26",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Girar uma peça e depois refleti-la no mesmo espelho sempre dá o mesmo resultado que refletir primeiro e depois girar? Mostre um contraexemplo com uma marca assimétrica.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nNão. Use uma seta para a direita, giro horário de 90° e espelho vertical. Girar e refletir deixa seta para baixo; refletir e girar deixa seta para cima.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Especifica giro e eixo.; Acompanha a mesma peça.; Mostra resultados diferentes.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0081",
+    "title": "Avançado · Resoluções",
+    "kicker": "Explorador · Questões 27 a 28 · advanced",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 27",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma vista de frente mostra alturas 2 e 2; uma vista de lado também mostra 2 e 2. O alvo é uma base 2×2, sem cubos suspensos. As vistas obrigam a existência de oito cubos? Dê duas montagens e justifique.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nNão. Quatro colunas de altura 2 usam oito cubos. Duas colunas de altura 2 em cantos diagonais e as outras vazias usam quatro e produzem as mesmas alturas máximas em cada vista.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Constrói duas montagens sem cubos suspensos.; Confere as duas projeções.; Distingue informação de vista e contagem total.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0081-continuacao",
+    "title": "Avançado · Resoluções",
+    "kicker": "Explorador · Questões 27 a 28 · advanced · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 28",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Neste conjunto há cartões triangulares. Negue corretamente: todo cartão triangular é listrado. Depois explique por que nenhum cartão triangular é listrado é uma afirmação mais forte que a negação.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nNegação: existe ao menos um cartão triangular que não é listrado. Isso permite outros triângulos listrados; nenhum excluiria todos.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Troca todo por existe um contraexemplo.; Nega a propriedade corretamente.; Distingue um contraexemplo da exclusão de todos.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0082",
+    "title": "Avançado · Resoluções",
+    "kicker": "Explorador · Questões 29 a 30 · advanced",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 29",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "As medidas são 5, 7 e 12. Acrescenta-se 105. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nMédia inicial=8.0; final=32.25. Mediana inicial=7; final=9.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Calcula os centros antes e depois.; Compara mudanças absolutas.; Relaciona o efeito ao valor extremo.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0082-continuacao",
+    "title": "Avançado · Resoluções",
+    "kicker": "Explorador · Questões 29 a 30 · advanced · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 30",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "As medidas são 6, 8 e 13. Acrescenta-se 106. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nMédia inicial=9.0; final=33.25. Mediana inicial=8; final=10.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Calcula os centros antes e depois.; Compara mudanças absolutas.; Relaciona o efeito ao valor extremo.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0083",
+    "title": "Avançado · Resoluções",
+    "kicker": "Explorador · Questões 31 a 32 · advanced",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 31",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "As medidas são 2, 4 e 9. Acrescenta-se 102. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nMédia inicial=5.0; final=29.25. Mediana inicial=4; final=6.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Calcula os centros antes e depois.; Compara mudanças absolutas.; Relaciona o efeito ao valor extremo.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0083-continuacao",
+    "title": "Avançado · Resoluções",
+    "kicker": "Explorador · Questões 31 a 32 · advanced · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 32",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "As medidas são 3, 5 e 10. Acrescenta-se 103. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nMédia inicial=6.0; final=30.25. Mediana inicial=5; final=7.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Calcula os centros antes e depois.; Compara mudanças absolutas.; Relaciona o efeito ao valor extremo.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0084",
+    "title": "Avançado · Resoluções",
+    "kicker": "Explorador · Questões 33 a 34 · advanced",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 33",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma divisão de um número natural por 3 deixou resto 3. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nNão. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Relaciona resto e divisor.; Corrige o quociente.; Confere a identidade da divisão.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0084-continuacao",
+    "title": "Avançado · Resoluções",
+    "kicker": "Explorador · Questões 33 a 34 · advanced · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 34",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma divisão de um número natural por 4 deixou resto 4. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nNão. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Relaciona resto e divisor.; Corrige o quociente.; Confere a identidade da divisão.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0085",
+    "title": "Avançado · Resoluções",
+    "kicker": "Explorador · Questões 35 a 36 · advanced",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 35",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma divisão de um número natural por 5 deixou resto 5. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nNão. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Relaciona resto e divisor.; Corrige o quociente.; Confere a identidade da divisão.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0085-continuacao",
+    "title": "Avançado · Resoluções",
+    "kicker": "Explorador · Questões 35 a 36 · advanced · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 36",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma divisão de um número natural por 6 deixou resto 6. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nNão. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Relaciona resto e divisor.; Corrige o quociente.; Confere a identidade da divisão.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0086",
+    "title": "Avançado · Resoluções",
+    "kicker": "Explorador · Questões 37 a 38 · advanced",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 37",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Uma fita medida em blocos pequenos tem medida 12. A mesma fita mede 6 blocos grandes. O que se pode concluir sobre as unidades, se não há espaços nem sobreposição?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nUm bloco grande equivale a dois pequenos. O comprimento é o mesmo; a quantidade de unidades varia inversamente com o tamanho de cada unidade.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Mantém a mesma fita.; Relaciona as duas contagens.; Distingue grandeza e unidade.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0086-continuacao",
+    "title": "Avançado · Resoluções",
+    "kicker": "Explorador · Questões 37 a 38 · advanced · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 38",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "De 28 de abril a 3 de maio passaram cinco dias, mas alguém contou seis datas. Como as duas contagens podem ser explicadas?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nHá cinco intervalos de um dia. Contando ambas as datas extremas, aparecem seis datas. A duração não conta a partida como um dia já transcorrido.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Lista ou representa as datas.; Distingue intervalos de pontos.; Responde à duração solicitada.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0087",
+    "title": "Avançado · Resoluções",
+    "kicker": "Explorador · Questões 39 a 40 · advanced",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 39",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Encontrar uma montagem de perímetro 14 com doze quadradinhos prova que 14 é o menor perímetro de um retângulo de lados inteiros? O que falta conferir?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nÉ preciso examinar todos os pares de fatores de doze ou provar um limite. Os pares 1×12, 2×6, 3×4 esgotam os retângulos, com perímetros 26,16,14.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Distingue exemplo de prova do mínimo.; Esgota os pares ou prova limite.; Mantém o domínio de lados inteiros.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0087-continuacao",
+    "title": "Avançado · Resoluções",
+    "kicker": "Explorador · Questões 39 a 40 · advanced · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 40",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Um triângulo e um retângulo têm a mesma base e a mesma altura perpendicular. Compare suas áreas e explique usando uma composição.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nO triângulo tem metade da área do retângulo. Duas cópias congruentes do triângulo formam um paralelogramo com essa base e altura; a área total é base×altura.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Usa altura perpendicular.; Apresenta composição ou decomposição válida.; Conclui a razão de metade.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0088",
+    "title": "Avançado · Resoluções",
+    "kicker": "Explorador · Questões 41 a 42 · advanced",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 41",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Qual é a menor quantidade de peças que garante pelo menos 3 numa das 5 caixas? Prove que sua quantidade garante e que uma a menos não garante.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n11. Sem 3, cada caixa comporta no máximo 2, total 10. Essa distribuição é possível; acrescentar uma força o objetivo.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Calcula o limite do pior caso.; Prova a garantia.; Constrói distribuição que falha com uma peça a menos.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0088-continuacao",
+    "title": "Avançado · Resoluções",
+    "kicker": "Explorador · Questões 41 a 42 · advanced · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 42",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Qual é a menor quantidade de peças que garante pelo menos 4 numa das 6 caixas? Prove que sua quantidade garante e que uma a menos não garante.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n19. Sem 4, cada caixa comporta no máximo 3, total 18. Essa distribuição é possível; acrescentar uma força o objetivo.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Calcula o limite do pior caso.; Prova a garantia.; Constrói distribuição que falha com uma peça a menos.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0089",
+    "title": "Avançado · Resoluções",
+    "kicker": "Explorador · Questões 43 a 44 · advanced",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 43",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Qual é a menor quantidade de peças que garante pelo menos 5 numa das 2 caixas? Prove que sua quantidade garante e que uma a menos não garante.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n9. Sem 5, cada caixa comporta no máximo 4, total 8. Essa distribuição é possível; acrescentar uma força o objetivo.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Calcula o limite do pior caso.; Prova a garantia.; Constrói distribuição que falha com uma peça a menos.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0089-continuacao",
+    "title": "Avançado · Resoluções",
+    "kicker": "Explorador · Questões 43 a 44 · advanced · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 44",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Qual é a menor quantidade de peças que garante pelo menos 6 numa das 3 caixas? Prove que sua quantidade garante e que uma a menos não garante.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n16. Sem 6, cada caixa comporta no máximo 5, total 15. Essa distribuição é possível; acrescentar uma força o objetivo.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Calcula o limite do pior caso.; Prova a garantia.; Constrói distribuição que falha com uma peça a menos.",
+        "path": null,
+        "height": null
+      }
+    ]
+  }
+]

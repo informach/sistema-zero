@@ -1,0 +1,126 @@
+{
+  "kind": "illustration",
+  "title": "O mesmo inteiro, partes diferentes",
+  "description": "Três barras com o mesmo comprimento. A primeira está dividida em dois meios, a segunda em seis sextos e a terceira em quatro quartos. Uma metade, três sextos e dois quartos estão destacados, representando a mesma quantidade.",
+  "width": 800,
+  "height": 440,
+  "elements": [
+    {
+      "shape": "rect",
+      "origin": [150.0, 90],
+      "width": 220.0,
+      "height": 65,
+      "color": "teal",
+      "outline": false
+    },
+    {
+      "shape": "rect",
+      "origin": [370.0, 90],
+      "width": 220.0,
+      "height": 65,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [640, 133],
+      "text": "1/2",
+      "size": 32,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [150.0, 205],
+      "width": 73.33333333333333,
+      "height": 65,
+      "color": "teal",
+      "outline": false
+    },
+    {
+      "shape": "rect",
+      "origin": [223.33333333333331, 205],
+      "width": 73.33333333333333,
+      "height": 65,
+      "color": "teal",
+      "outline": false
+    },
+    {
+      "shape": "rect",
+      "origin": [296.66666666666663, 205],
+      "width": 73.33333333333333,
+      "height": 65,
+      "color": "teal",
+      "outline": false
+    },
+    {
+      "shape": "rect",
+      "origin": [370.0, 205],
+      "width": 73.33333333333333,
+      "height": 65,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [443.3333333333333, 205],
+      "width": 73.33333333333333,
+      "height": 65,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [516.6666666666667, 205],
+      "width": 73.33333333333333,
+      "height": 65,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [640, 248],
+      "text": "3/6",
+      "size": 32,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [150.0, 320],
+      "width": 110.0,
+      "height": 65,
+      "color": "teal",
+      "outline": false
+    },
+    {
+      "shape": "rect",
+      "origin": [260.0, 320],
+      "width": 110.0,
+      "height": 65,
+      "color": "teal",
+      "outline": false
+    },
+    {
+      "shape": "rect",
+      "origin": [370.0, 320],
+      "width": 110.0,
+      "height": 65,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [480.0, 320],
+      "width": 110.0,
+      "height": 65,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [640, 363],
+      "text": "2/4",
+      "size": 32,
+      "color": "ink"
+    }
+  ]
+}

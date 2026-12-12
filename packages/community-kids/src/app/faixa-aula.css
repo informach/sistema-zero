@@ -142,14 +142,15 @@ html[data-sz-faixa-plataforma] [data-sz-pagina] .kids-carta {
     0 5px 0 2px var(--sz-card-step);
 }
 html[data-sz-faixa-plataforma] [data-sz-pagina] .sz-btn-gradient:not(.sz-btn-contorno) {
-  min-height: 3.25rem;
+  /* O toque da faixa (`faixa-tokens.css`): sobe um degrau com "Botões maiores". */
+  min-height: max(var(--fx-toque, 3.25rem), 3.25rem);
   border-radius: 1.125rem;
   background: var(--sz-action);
   box-shadow: 0 4px 0 var(--sz-action-step);
   font-weight: 900;
 }
 html[data-sz-faixa-plataforma] [data-sz-pagina] .sz-btn-contorno {
-  min-height: 3.25rem;
+  min-height: max(var(--fx-toque, 3.25rem), 3.25rem);
   border-radius: 1.125rem;
   background: #fff;
   color: var(--sz-ink);
@@ -174,7 +175,7 @@ html[data-sz-faixa-plataforma] [data-sz-pagina] .kids-tabs > button[aria-pressed
   box-shadow: 0 3px 0 var(--sz-line);
 }
 html[data-sz-faixa-plataforma="faisca"] [data-sz-pagina] .sz-btn-gradient {
-  min-height: 4rem;
+  min-height: max(var(--fx-toque, 4rem), 4rem);
   border-radius: 1.25rem;
   font-size: 1.25rem;
 }

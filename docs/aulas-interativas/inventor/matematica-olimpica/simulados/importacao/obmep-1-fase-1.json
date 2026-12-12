@@ -1,0 +1,1665 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "sistemazero.matematica.olimpica.avaliacoes",
+  "key": "avaliacao-obmep-1-fase-1",
+  "contentVersion": 1,
+  "library": {
+    "slug": "avaliacao-obmep-1-fase-1",
+    "title": "Avaliação reservada · OBMEP 1 · 1ª fase",
+    "description": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+    "curriculumFramework": null
+  },
+  "activities": [
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "exam.mo.obmep-1-fase-1",
+      "contentVersion": 1,
+      "content": {
+        "title": "Simulado · OBMEP 1 · 1ª fase",
+        "description": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Registrar as respostas do simulado e revisar as relações matemáticas depois do encerramento.",
+            "criterionKeys": [
+              "questao-01",
+              "questao-02",
+              "questao-03",
+              "questao-04",
+              "questao-05",
+              "questao-06",
+              "questao-07",
+              "questao-08",
+              "questao-09",
+              "questao-10",
+              "questao-11",
+              "questao-12",
+              "questao-13",
+              "questao-14",
+              "questao-15",
+              "questao-16",
+              "questao-17",
+              "questao-18",
+              "questao-19",
+              "questao-20"
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "questao-01",
+            "statement": "Questão 1: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-02",
+            "statement": "Questão 2: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-03",
+            "statement": "Questão 3: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-04",
+            "statement": "Questão 4: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-05",
+            "statement": "Questão 5: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-06",
+            "statement": "Questão 6: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-07",
+            "statement": "Questão 7: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-08",
+            "statement": "Questão 8: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-09",
+            "statement": "Questão 9: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-10",
+            "statement": "Questão 10: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-11",
+            "statement": "Questão 11: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-12",
+            "statement": "Questão 12: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-13",
+            "statement": "Questão 13: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-14",
+            "statement": "Questão 14: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-15",
+            "statement": "Questão 15: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-16",
+            "statement": "Questão 16: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-17",
+            "statement": "Questão 17: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-18",
+            "statement": "Questão 18: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-19",
+            "statement": "Questão 19: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-20",
+            "statement": "Questão 20: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Tempo de referência: 150 minutos. Responda às questões nesta tentativa. Nas objetivas, você pode marcar Deixar esta questão em branco. A correção aparece somente depois de encerrar o simulado inteiro. O tempo é uma orientação de aplicação; não há encerramento automático pelo relógio.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Conferir a relação matemática e as condições do enunciado.",
+          "Usar a rubrica para justificativas; quantidade de texto não determina correção.",
+          "Cada questão objetiva vale um ponto.",
+          "A conclusão registra a entrega, não uma nota de aprovação. A pontuação ponderada Canguru deve ser calculada pela regra acima após encerrar; o player nativo não soma esses pesos automaticamente."
+        ],
+        "variants": [
+          {
+            "key": "prova",
+            "title": "OBMEP 1 · 1ª fase",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 150,
+            "prerequisites": [],
+            "supports": [
+              "Exemplos numéricos antes da generalização. Diagrama, tabela e expressão conectados explicitamente. Planejar em etapas."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "questao-01",
+                "title": "Questão 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma coleção perde um quarto das peças. Depois recebe 42 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "503"
+                        },
+                        {
+                          "id": "b",
+                          "label": "506"
+                        },
+                        {
+                          "id": "c",
+                          "label": "504"
+                        },
+                        {
+                          "id": "d",
+                          "label": "505"
+                        },
+                        {
+                          "id": "e",
+                          "label": "502"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "a": "Se N é o inicial, 3N/4+42=5N/6. A diferença é N/12=42; N=504.",
+                        "b": "Se N é o inicial, 3N/4+42=5N/6. A diferença é N/12=42; N=504.",
+                        "c": "Se N é o inicial, 3N/4+42=5N/6. A diferença é N/12=42; N=504.",
+                        "d": "Se N é o inicial, 3N/4+42=5N/6. A diferença é N/12=42; N=504.",
+                        "e": "Se N é o inicial, 3N/4+42=5N/6. A diferença é N/12=42; N=504.",
+                        "blank": "Questão deixada em branco: zero ponto. Se N é o inicial, 3N/4+42=5N/6. A diferença é N/12=42; N=504."
+                      },
+                      "explanation": "Se N é o inicial, 3N/4+42=5N/6. A diferença é N/12=42; N=504."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "fracoes",
+                  "problemFamilyKey": "mo:fracoes:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-1.1"
+                },
+                "criterionKeys": ["questao-01"],
+                "assets": []
+              },
+              {
+                "key": "questao-02",
+                "title": "Questão 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma coleção perde um quarto das peças. Depois recebe 45 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "539"
+                        },
+                        {
+                          "id": "b",
+                          "label": "540"
+                        },
+                        {
+                          "id": "c",
+                          "label": "542"
+                        },
+                        {
+                          "id": "d",
+                          "label": "541"
+                        },
+                        {
+                          "id": "e",
+                          "label": "538"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "a": "Se N é o inicial, 3N/4+45=5N/6. A diferença é N/12=45; N=540.",
+                        "b": "Se N é o inicial, 3N/4+45=5N/6. A diferença é N/12=45; N=540.",
+                        "c": "Se N é o inicial, 3N/4+45=5N/6. A diferença é N/12=45; N=540.",
+                        "d": "Se N é o inicial, 3N/4+45=5N/6. A diferença é N/12=45; N=540.",
+                        "e": "Se N é o inicial, 3N/4+45=5N/6. A diferença é N/12=45; N=540.",
+                        "blank": "Questão deixada em branco: zero ponto. Se N é o inicial, 3N/4+45=5N/6. A diferença é N/12=45; N=540."
+                      },
+                      "explanation": "Se N é o inicial, 3N/4+45=5N/6. A diferença é N/12=45; N=540."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "porcentagem",
+                  "problemFamilyKey": "mo:porcentagem:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-1.2"
+                },
+                "criterionKeys": ["questao-02"],
+                "assets": []
+              },
+              {
+                "key": "questao-03",
+                "title": "Questão 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma coleção perde um quarto das peças. Depois recebe 48 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "576"
+                        },
+                        {
+                          "id": "b",
+                          "label": "574"
+                        },
+                        {
+                          "id": "c",
+                          "label": "578"
+                        },
+                        {
+                          "id": "d",
+                          "label": "575"
+                        },
+                        {
+                          "id": "e",
+                          "label": "577"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "a": "Se N é o inicial, 3N/4+48=5N/6. A diferença é N/12=48; N=576.",
+                        "b": "Se N é o inicial, 3N/4+48=5N/6. A diferença é N/12=48; N=576.",
+                        "c": "Se N é o inicial, 3N/4+48=5N/6. A diferença é N/12=48; N=576.",
+                        "d": "Se N é o inicial, 3N/4+48=5N/6. A diferença é N/12=48; N=576.",
+                        "e": "Se N é o inicial, 3N/4+48=5N/6. A diferença é N/12=48; N=576.",
+                        "blank": "Questão deixada em branco: zero ponto. Se N é o inicial, 3N/4+48=5N/6. A diferença é N/12=48; N=576."
+                      },
+                      "explanation": "Se N é o inicial, 3N/4+48=5N/6. A diferença é N/12=48; N=576."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "proporcao",
+                  "problemFamilyKey": "mo:proporcao:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-1.3"
+                },
+                "criterionKeys": ["questao-03"],
+                "assets": []
+              },
+              {
+                "key": "questao-04",
+                "title": "Questão 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quantos inteiros positivos menores que 124 deixam resto 1 por 3 e resto 2 por 5?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "9"
+                        },
+                        {
+                          "id": "b",
+                          "label": "7"
+                        },
+                        {
+                          "id": "c",
+                          "label": "6"
+                        },
+                        {
+                          "id": "d",
+                          "label": "10"
+                        },
+                        {
+                          "id": "e",
+                          "label": "8"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "a": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+                        "b": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+                        "c": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+                        "d": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+                        "e": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+                        "blank": "Questão deixada em branco: zero ponto. Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8."
+                      },
+                      "explanation": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "divisibilidade",
+                  "problemFamilyKey": "mo:divisibilidade:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-1.4"
+                },
+                "criterionKeys": ["questao-04"],
+                "assets": []
+              },
+              {
+                "key": "questao-05",
+                "title": "Questão 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quantos inteiros positivos menores que 125 deixam resto 1 por 3 e resto 2 por 5?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "7"
+                        },
+                        {
+                          "id": "b",
+                          "label": "10"
+                        },
+                        {
+                          "id": "c",
+                          "label": "8"
+                        },
+                        {
+                          "id": "d",
+                          "label": "6"
+                        },
+                        {
+                          "id": "e",
+                          "label": "9"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "a": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+                        "b": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+                        "c": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+                        "d": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+                        "e": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+                        "blank": "Questão deixada em branco: zero ponto. Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8."
+                      },
+                      "explanation": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "paridade",
+                  "problemFamilyKey": "mo:paridade:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-1.5"
+                },
+                "criterionKeys": ["questao-05"],
+                "assets": []
+              },
+              {
+                "key": "questao-06",
+                "title": "Questão 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Resolva 3x+4=22.",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "8"
+                        },
+                        {
+                          "id": "b",
+                          "label": "5"
+                        },
+                        {
+                          "id": "c",
+                          "label": "7"
+                        },
+                        {
+                          "id": "d",
+                          "label": "6"
+                        },
+                        {
+                          "id": "e",
+                          "label": "4"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "a": "3x=18; x=6. Conferir na equação inicial.",
+                        "b": "3x=18; x=6. Conferir na equação inicial.",
+                        "c": "3x=18; x=6. Conferir na equação inicial.",
+                        "d": "3x=18; x=6. Conferir na equação inicial.",
+                        "e": "3x=18; x=6. Conferir na equação inicial.",
+                        "blank": "Questão deixada em branco: zero ponto. 3x=18; x=6. Conferir na equação inicial."
+                      },
+                      "explanation": "3x=18; x=6. Conferir na equação inicial."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "equacao",
+                  "problemFamilyKey": "mo:equacao:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-1.6"
+                },
+                "criterionKeys": ["questao-06"],
+                "assets": []
+              },
+              {
+                "key": "questao-07",
+                "title": "Questão 7",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "De um retângulo 7 por 8, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "51"
+                        },
+                        {
+                          "id": "b",
+                          "label": "52"
+                        },
+                        {
+                          "id": "c",
+                          "label": "49"
+                        },
+                        {
+                          "id": "d",
+                          "label": "48"
+                        },
+                        {
+                          "id": "e",
+                          "label": "50"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "a": "Área total 56, menos 6: 50.",
+                        "b": "Área total 56, menos 6: 50.",
+                        "c": "Área total 56, menos 6: 50.",
+                        "d": "Área total 56, menos 6: 50.",
+                        "e": "Área total 56, menos 6: 50.",
+                        "blank": "Questão deixada em branco: zero ponto. Área total 56, menos 6: 50."
+                      },
+                      "explanation": "Área total 56, menos 6: 50."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "area",
+                  "problemFamilyKey": "mo:area:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-1.7"
+                },
+                "criterionKeys": ["questao-07"],
+                "assets": []
+              },
+              {
+                "key": "questao-08",
+                "title": "Questão 8",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um cubo 14×14×14 é pintado em todas as faces e dividido em cubinhos unitários. Quantos cubinhos têm exatamente duas faces pintadas?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "145"
+                        },
+                        {
+                          "id": "b",
+                          "label": "142"
+                        },
+                        {
+                          "id": "c",
+                          "label": "144"
+                        },
+                        {
+                          "id": "d",
+                          "label": "143"
+                        },
+                        {
+                          "id": "e",
+                          "label": "146"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "a": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 12 posições cada. Total 144.",
+                        "b": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 12 posições cada. Total 144.",
+                        "c": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 12 posições cada. Total 144.",
+                        "d": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 12 posições cada. Total 144.",
+                        "e": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 12 posições cada. Total 144.",
+                        "blank": "Questão deixada em branco: zero ponto. Precisam estar nas arestas, excluindo vértices: 12 arestas com 12 posições cada. Total 144."
+                      },
+                      "explanation": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 12 posições cada. Total 144."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "cubos",
+                  "problemFamilyKey": "mo:cubos:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-1.8"
+                },
+                "criterionKeys": ["questao-08"],
+                "assets": []
+              },
+              {
+                "key": "questao-09",
+                "title": "Questão 9",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Num grupo de 41 pessoas, 20 usam A e 29 usam B. Exatamente quatro não usam nenhum. Quantas usam ambos?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "14"
+                        },
+                        {
+                          "id": "b",
+                          "label": "11"
+                        },
+                        {
+                          "id": "c",
+                          "label": "12"
+                        },
+                        {
+                          "id": "d",
+                          "label": "10"
+                        },
+                        {
+                          "id": "e",
+                          "label": "13"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "a": "A união tem 37. Interseção=20+29−37=12.",
+                        "b": "A união tem 37. Interseção=20+29−37=12.",
+                        "c": "A união tem 37. Interseção=20+29−37=12.",
+                        "d": "A união tem 37. Interseção=20+29−37=12.",
+                        "e": "A união tem 37. Interseção=20+29−37=12.",
+                        "blank": "Questão deixada em branco: zero ponto. A união tem 37. Interseção=20+29−37=12."
+                      },
+                      "explanation": "A união tem 37. Interseção=20+29−37=12."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "contagem",
+                  "problemFamilyKey": "mo:contagem:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-1.9"
+                },
+                "criterionKeys": ["questao-09"],
+                "assets": []
+              },
+              {
+                "key": "questao-10",
+                "title": "Questão 10",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma urna tem 10 peças A e 2 peças B, todas igualmente prováveis em cada retirada. Duas são retiradas sem reposição. Qual é a chance de sair uma de cada tipo, em qualquer ordem?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "10/33"
+                        },
+                        {
+                          "id": "b",
+                          "label": "317/1155"
+                        },
+                        {
+                          "id": "c",
+                          "label": "383/1155"
+                        },
+                        {
+                          "id": "d",
+                          "label": "284/1155"
+                        },
+                        {
+                          "id": "e",
+                          "label": "416/1155"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "a": "AB tem chance 10/12×2/11; BA tem a mesma chance. Some os casos disjuntos.",
+                        "b": "AB tem chance 10/12×2/11; BA tem a mesma chance. Some os casos disjuntos.",
+                        "c": "AB tem chance 10/12×2/11; BA tem a mesma chance. Some os casos disjuntos.",
+                        "d": "AB tem chance 10/12×2/11; BA tem a mesma chance. Some os casos disjuntos.",
+                        "e": "AB tem chance 10/12×2/11; BA tem a mesma chance. Some os casos disjuntos.",
+                        "blank": "Questão deixada em branco: zero ponto. AB tem chance 10/12×2/11; BA tem a mesma chance. Some os casos disjuntos."
+                      },
+                      "explanation": "AB tem chance 10/12×2/11; BA tem a mesma chance. Some os casos disjuntos."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "probabilidade",
+                  "problemFamilyKey": "mo:probabilidade:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-1.10"
+                },
+                "criterionKeys": ["questao-10"],
+                "assets": []
+              },
+              {
+                "key": "questao-11",
+                "title": "Questão 11",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma coleção perde um quarto das peças. Depois recebe 51 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "613"
+                        },
+                        {
+                          "id": "b",
+                          "label": "614"
+                        },
+                        {
+                          "id": "c",
+                          "label": "610"
+                        },
+                        {
+                          "id": "d",
+                          "label": "611"
+                        },
+                        {
+                          "id": "e",
+                          "label": "612"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "a": "Se N é o inicial, 3N/4+51=5N/6. A diferença é N/12=51; N=612.",
+                        "b": "Se N é o inicial, 3N/4+51=5N/6. A diferença é N/12=51; N=612.",
+                        "c": "Se N é o inicial, 3N/4+51=5N/6. A diferença é N/12=51; N=612.",
+                        "d": "Se N é o inicial, 3N/4+51=5N/6. A diferença é N/12=51; N=612.",
+                        "e": "Se N é o inicial, 3N/4+51=5N/6. A diferença é N/12=51; N=612.",
+                        "blank": "Questão deixada em branco: zero ponto. Se N é o inicial, 3N/4+51=5N/6. A diferença é N/12=51; N=612."
+                      },
+                      "explanation": "Se N é o inicial, 3N/4+51=5N/6. A diferença é N/12=51; N=612."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "fracoes",
+                  "problemFamilyKey": "mo:fracoes:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-1.11"
+                },
+                "criterionKeys": ["questao-11"],
+                "assets": []
+              },
+              {
+                "key": "questao-12",
+                "title": "Questão 12",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma coleção perde um quarto das peças. Depois recebe 54 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "646"
+                        },
+                        {
+                          "id": "b",
+                          "label": "649"
+                        },
+                        {
+                          "id": "c",
+                          "label": "648"
+                        },
+                        {
+                          "id": "d",
+                          "label": "650"
+                        },
+                        {
+                          "id": "e",
+                          "label": "647"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "a": "Se N é o inicial, 3N/4+54=5N/6. A diferença é N/12=54; N=648.",
+                        "b": "Se N é o inicial, 3N/4+54=5N/6. A diferença é N/12=54; N=648.",
+                        "c": "Se N é o inicial, 3N/4+54=5N/6. A diferença é N/12=54; N=648.",
+                        "d": "Se N é o inicial, 3N/4+54=5N/6. A diferença é N/12=54; N=648.",
+                        "e": "Se N é o inicial, 3N/4+54=5N/6. A diferença é N/12=54; N=648.",
+                        "blank": "Questão deixada em branco: zero ponto. Se N é o inicial, 3N/4+54=5N/6. A diferença é N/12=54; N=648."
+                      },
+                      "explanation": "Se N é o inicial, 3N/4+54=5N/6. A diferença é N/12=54; N=648."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "porcentagem",
+                  "problemFamilyKey": "mo:porcentagem:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-1.12"
+                },
+                "criterionKeys": ["questao-12"],
+                "assets": []
+              },
+              {
+                "key": "questao-13",
+                "title": "Questão 13",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma coleção perde um quarto das peças. Depois recebe 57 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "686"
+                        },
+                        {
+                          "id": "b",
+                          "label": "683"
+                        },
+                        {
+                          "id": "c",
+                          "label": "684"
+                        },
+                        {
+                          "id": "d",
+                          "label": "685"
+                        },
+                        {
+                          "id": "e",
+                          "label": "682"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "a": "Se N é o inicial, 3N/4+57=5N/6. A diferença é N/12=57; N=684.",
+                        "b": "Se N é o inicial, 3N/4+57=5N/6. A diferença é N/12=57; N=684.",
+                        "c": "Se N é o inicial, 3N/4+57=5N/6. A diferença é N/12=57; N=684.",
+                        "d": "Se N é o inicial, 3N/4+57=5N/6. A diferença é N/12=57; N=684.",
+                        "e": "Se N é o inicial, 3N/4+57=5N/6. A diferença é N/12=57; N=684.",
+                        "blank": "Questão deixada em branco: zero ponto. Se N é o inicial, 3N/4+57=5N/6. A diferença é N/12=57; N=684."
+                      },
+                      "explanation": "Se N é o inicial, 3N/4+57=5N/6. A diferença é N/12=57; N=684."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "proporcao",
+                  "problemFamilyKey": "mo:proporcao:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-1.13"
+                },
+                "criterionKeys": ["questao-13"],
+                "assets": []
+              },
+              {
+                "key": "questao-14",
+                "title": "Questão 14",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quantos inteiros positivos menores que 126 deixam resto 1 por 3 e resto 2 por 5?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "9"
+                        },
+                        {
+                          "id": "b",
+                          "label": "7"
+                        },
+                        {
+                          "id": "c",
+                          "label": "8"
+                        },
+                        {
+                          "id": "d",
+                          "label": "6"
+                        },
+                        {
+                          "id": "e",
+                          "label": "10"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "a": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+                        "b": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+                        "c": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+                        "d": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+                        "e": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+                        "blank": "Questão deixada em branco: zero ponto. Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8."
+                      },
+                      "explanation": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "divisibilidade",
+                  "problemFamilyKey": "mo:divisibilidade:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-1.14"
+                },
+                "criterionKeys": ["questao-14"],
+                "assets": []
+              },
+              {
+                "key": "questao-15",
+                "title": "Questão 15",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quantos inteiros positivos menores que 127 deixam resto 1 por 3 e resto 2 por 5?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "9"
+                        },
+                        {
+                          "id": "b",
+                          "label": "6"
+                        },
+                        {
+                          "id": "c",
+                          "label": "8"
+                        },
+                        {
+                          "id": "d",
+                          "label": "10"
+                        },
+                        {
+                          "id": "e",
+                          "label": "7"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "a": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+                        "b": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+                        "c": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+                        "d": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+                        "e": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+                        "blank": "Questão deixada em branco: zero ponto. Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8."
+                      },
+                      "explanation": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "paridade",
+                  "problemFamilyKey": "mo:paridade:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-1.15"
+                },
+                "criterionKeys": ["questao-15"],
+                "assets": []
+              },
+              {
+                "key": "questao-16",
+                "title": "Questão 16",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Para x real, qual é o menor valor de x²−26x+171?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "1"
+                        },
+                        {
+                          "id": "b",
+                          "label": "2"
+                        },
+                        {
+                          "id": "c",
+                          "label": "3"
+                        },
+                        {
+                          "id": "d",
+                          "label": "0"
+                        },
+                        {
+                          "id": "e",
+                          "label": "4"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "a": "Complete o quadrado: (x−13)²+2. O quadrado é não negativo e zera em x=13; mínimo 2.",
+                        "b": "Complete o quadrado: (x−13)²+2. O quadrado é não negativo e zera em x=13; mínimo 2.",
+                        "c": "Complete o quadrado: (x−13)²+2. O quadrado é não negativo e zera em x=13; mínimo 2.",
+                        "d": "Complete o quadrado: (x−13)²+2. O quadrado é não negativo e zera em x=13; mínimo 2.",
+                        "e": "Complete o quadrado: (x−13)²+2. O quadrado é não negativo e zera em x=13; mínimo 2.",
+                        "blank": "Questão deixada em branco: zero ponto. Complete o quadrado: (x−13)²+2. O quadrado é não negativo e zera em x=13; mínimo 2."
+                      },
+                      "explanation": "Complete o quadrado: (x−13)²+2. O quadrado é não negativo e zera em x=13; mínimo 2."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "equacao",
+                  "problemFamilyKey": "mo:equacao:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-1.16"
+                },
+                "criterionKeys": ["questao-16"],
+                "assets": []
+              },
+              {
+                "key": "questao-17",
+                "title": "Questão 17",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um retângulo tem perímetro 82 cm. Seu comprimento é 15 cm maior que a largura. Qual é sua área?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "366"
+                        },
+                        {
+                          "id": "b",
+                          "label": "365"
+                        },
+                        {
+                          "id": "c",
+                          "label": "364"
+                        },
+                        {
+                          "id": "d",
+                          "label": "363"
+                        },
+                        {
+                          "id": "e",
+                          "label": "362"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "a": "Soma dos lados=41. Com diferença 15, a largura é 13, o comprimento 28; área=364.",
+                        "b": "Soma dos lados=41. Com diferença 15, a largura é 13, o comprimento 28; área=364.",
+                        "c": "Soma dos lados=41. Com diferença 15, a largura é 13, o comprimento 28; área=364.",
+                        "d": "Soma dos lados=41. Com diferença 15, a largura é 13, o comprimento 28; área=364.",
+                        "e": "Soma dos lados=41. Com diferença 15, a largura é 13, o comprimento 28; área=364.",
+                        "blank": "Questão deixada em branco: zero ponto. Soma dos lados=41. Com diferença 15, a largura é 13, o comprimento 28; área=364."
+                      },
+                      "explanation": "Soma dos lados=41. Com diferença 15, a largura é 13, o comprimento 28; área=364."
+                    },
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe e mostre sua ideia",
+                      "description": "Um retângulo tem perímetro 82 cm. Seu comprimento é 15 cm maior que a largura. Qual é sua área?",
+                      "width": 800,
+                      "height": 440,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [170, 100],
+                          "width": 420,
+                          "height": 210,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [140, 365],
+                          "text": "Perímetro: 82 cm",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [100, 410],
+                          "text": "Comprimento = largura + 15 cm",
+                          "size": 27,
+                          "color": "ink"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "area",
+                  "problemFamilyKey": "mo:area:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-1.17"
+                },
+                "criterionKeys": ["questao-17"],
+                "assets": []
+              },
+              {
+                "key": "questao-18",
+                "title": "Questão 18",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um cubo 15×15×15 é pintado em todas as faces e dividido em cubinhos unitários. Quantos cubinhos têm exatamente duas faces pintadas?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "155"
+                        },
+                        {
+                          "id": "b",
+                          "label": "158"
+                        },
+                        {
+                          "id": "c",
+                          "label": "156"
+                        },
+                        {
+                          "id": "d",
+                          "label": "154"
+                        },
+                        {
+                          "id": "e",
+                          "label": "157"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "a": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 13 posições cada. Total 156.",
+                        "b": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 13 posições cada. Total 156.",
+                        "c": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 13 posições cada. Total 156.",
+                        "d": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 13 posições cada. Total 156.",
+                        "e": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 13 posições cada. Total 156.",
+                        "blank": "Questão deixada em branco: zero ponto. Precisam estar nas arestas, excluindo vértices: 12 arestas com 13 posições cada. Total 156."
+                      },
+                      "explanation": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 13 posições cada. Total 156."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "cubos",
+                  "problemFamilyKey": "mo:cubos:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-1.18"
+                },
+                "criterionKeys": ["questao-18"],
+                "assets": []
+              },
+              {
+                "key": "questao-19",
+                "title": "Questão 19",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Num grupo de 42 pessoas, 20 usam A e 30 usam B. Exatamente quatro não usam nenhum. Quantas usam ambos?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "13"
+                        },
+                        {
+                          "id": "b",
+                          "label": "12"
+                        },
+                        {
+                          "id": "c",
+                          "label": "14"
+                        },
+                        {
+                          "id": "d",
+                          "label": "10"
+                        },
+                        {
+                          "id": "e",
+                          "label": "11"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "a": "A união tem 38. Interseção=20+30−38=12.",
+                        "b": "A união tem 38. Interseção=20+30−38=12.",
+                        "c": "A união tem 38. Interseção=20+30−38=12.",
+                        "d": "A união tem 38. Interseção=20+30−38=12.",
+                        "e": "A união tem 38. Interseção=20+30−38=12.",
+                        "blank": "Questão deixada em branco: zero ponto. A união tem 38. Interseção=20+30−38=12."
+                      },
+                      "explanation": "A união tem 38. Interseção=20+30−38=12."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "contagem",
+                  "problemFamilyKey": "mo:contagem:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-1.19"
+                },
+                "criterionKeys": ["questao-19"],
+                "assets": []
+              },
+              {
+                "key": "questao-20",
+                "title": "Questão 20",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma urna tem 5 peças A e 2 peças B, todas igualmente prováveis em cada retirada. Duas são retiradas sem reposição. Qual é a chance de sair uma de cada tipo, em qualquer ordem?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "10/21"
+                        },
+                        {
+                          "id": "b",
+                          "label": "188/483"
+                        },
+                        {
+                          "id": "c",
+                          "label": "251/483"
+                        },
+                        {
+                          "id": "d",
+                          "label": "272/483"
+                        },
+                        {
+                          "id": "e",
+                          "label": "209/483"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "a": "AB tem chance 5/7×2/6; BA tem a mesma chance. Some os casos disjuntos.",
+                        "b": "AB tem chance 5/7×2/6; BA tem a mesma chance. Some os casos disjuntos.",
+                        "c": "AB tem chance 5/7×2/6; BA tem a mesma chance. Some os casos disjuntos.",
+                        "d": "AB tem chance 5/7×2/6; BA tem a mesma chance. Some os casos disjuntos.",
+                        "e": "AB tem chance 5/7×2/6; BA tem a mesma chance. Some os casos disjuntos.",
+                        "blank": "Questão deixada em branco: zero ponto. AB tem chance 5/7×2/6; BA tem a mesma chance. Some os casos disjuntos."
+                      },
+                      "explanation": "AB tem chance 5/7×2/6; BA tem a mesma chance. Some os casos disjuntos."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "probabilidade",
+                  "problemFamilyKey": "mo:probabilidade:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-1.20"
+                },
+                "criterionKeys": ["questao-20"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 6,
+            "to": 7
+          },
+          "suggestedAges": {
+            "from": 11,
+            "to": 12
+          },
+          "primaryArea": "ma-fracoes-decimais",
+          "secondaryAreas": [],
+          "ageBand": "inventor",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Fracoes",
+              "difficulty": {
+                "from": "basic",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Simulado autoral com itens de demandas variadas; classificação editorial sem calibração com alunos.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Exemplos numéricos antes da generalização. Diagrama, tabela e expressão conectados explicitamente. Planejar em etapas."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "exam.mo.obmep-1-fase-1",
+          "sourceKind": "assessment-bank",
+          "skillKeys": [
+            "fracoes",
+            "porcentagem",
+            "proporcao",
+            "divisibilidade",
+            "paridade",
+            "equacao",
+            "area",
+            "cubos",
+            "contagem",
+            "probabilidade"
+          ],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "assessment",
+          "gradeRange": {
+            "from": 6,
+            "to": 7
+          }
+        }
+      }
+    }
+  ]
+}

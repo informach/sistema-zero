@@ -24,13 +24,18 @@ export function activityLibraryFixture(
   repo: DrizzleActivityLibraryRepository,
   { author, reviewer }: ActivityLibraryActors,
 ) {
-  async function material(audience: ActivityMaterialAudience) {
-    const sha256 = sha256Hex(randomUUID())
+  const materialObjects = new Map<string, Uint8Array>()
+  async function material(audience: ActivityMaterialAudience, project?: unknown) {
+    const text = project === undefined ? null : JSON.stringify(project)
+    const sha256 = sha256Hex(text ?? randomUUID())
+    const bytes = text === null ? 1024 : Buffer.byteLength(text)
+    const mime = text === null ? 'application/pdf' : 'application/json'
+    if (text !== null) materialObjects.set(sha256, new TextEncoder().encode(text))
     const reserved = await repo.reserveMaterial(author, {
       requestId: randomUUID(),
       sha256,
-      mime: 'application/pdf',
-      bytes: 1024,
+      mime,
+      bytes,
       audience,
       title: `Material ${audience}`,
       licenseRef: 'CC-BY-4.0',
@@ -39,20 +44,29 @@ export function activityLibraryFixture(
     await repo.confirmMaterial({
       materialId: reserved.id,
       sha256,
-      mime: 'application/pdf',
-      bytes: 1024,
+      mime,
+      bytes,
     })
     return { materialId: reserved.id, sha256 }
   }
 
   async function variant(audience: 'home' | 'professional', criterionId: string) {
+    const project = (blocks: unknown[]) => ({
+      formatVersion: 2,
+      name: randomUUID(),
+      files: { 'index.html': '', 'style.css': '', 'script.js': '' },
+      blocksState: { blocks: { blocks } },
+    })
     const baseline = {
       kind: 'project',
       tool: 'studio',
-      ...(await material('learner')),
-      formatVersion: 'p110',
+      ...(await material('learner', project([]))),
+      formatVersion: '2',
     }
-    const solution = { ...baseline, ...(await material('reviewer')) }
+    const solution = {
+      ...baseline,
+      ...(await material('reviewer', project([{ type: 'sz_frame_start' }]))),
+    }
     const projectStepId = randomUUID()
     return {
       id: randomUUID(),
@@ -198,8 +212,8 @@ export function activityLibraryFixture(
     return { publication, draft, preview, review }
   }
 
-  async function publishApproved(lib: ActivityLibraryView) {
-    const approved = await approvedPreview(lib)
+  async function publishApproved(lib: ActivityLibraryView, body?: ActivityPublicationContent) {
+    const approved = await approvedPreview(lib, body)
     const revision = await repo.publish(author, {
       requestId: randomUUID(),
       draftId: approved.draft.id,
@@ -213,9 +227,9 @@ export function activityLibraryFixture(
   }
 
   /** Biblioteca publicada com uma atividade vigente: o que a venda exige para entregar. */
-  async function publishedLibrary() {
+  async function publishedLibrary(body?: ActivityPublicationContent) {
     const lib = await library()
-    const activity = await publishApproved(lib)
+    const activity = await publishApproved(lib, body)
     const published = await repo.changeLibraryState(author, {
       requestId: randomUUID(),
       libraryId: lib.id,
@@ -226,6 +240,7 @@ export function activityLibraryFixture(
   }
 
   return {
+    materialObjects,
     material,
     variant,
     content,

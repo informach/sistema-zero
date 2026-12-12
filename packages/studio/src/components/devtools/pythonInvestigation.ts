@@ -71,7 +71,9 @@ export type PythonInvestigationController = Pick<
 >
 
 /** Quem manda os botões da aba (o mesmo canal do JavaScript, `setDevtoolsSender`). */
-export type PythonInvestigationSender = (command: 'pause' | 'resume' | 'step' | 'look') => void
+export type PythonInvestigationSender = (
+  command: 'pause' | 'resume' | 'step' | 'look' | 'top-view' | 'normal-view',
+) => void
 
 /**
  * A aba Investigar com o programa rodando (lotes 7 e 11 dos painéis aprovados). Lê os valores a
@@ -122,7 +124,8 @@ export function runPythonInvestigation(options: {
       })
   }
   const sender: PythonInvestigationSender = (command) => {
-    if (command === 'look' || gone) return
+    // A vista de cima é só dos motores 3D: no Python ela não faz nada (e não continua o programa).
+    if (command === 'look' || command === 'top-view' || command === 'normal-view' || gone) return
     const action = command === 'step' ? controller.step() : controller.pause(command === 'pause')
     void action
       .then(async (result) => {

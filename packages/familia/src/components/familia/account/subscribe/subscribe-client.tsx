@@ -71,7 +71,12 @@ const EXTRA_COUNTS = Array.from({ length: board.extraChildren.max + 1 }, (_, cou
 type QuoteState =
   | { kind: 'loading' }
   | { kind: 'error'; message: string }
-  | { kind: 'ready'; quote: FamilyAccountSubscribeQuoteView }
+  | {
+      kind: 'ready'
+      quote: FamilyAccountSubscribeQuoteView
+      plan: FamilyPackagePlan
+      extras: number
+    }
 
 const PLANS: { plan: FamilyPackagePlan; name: string; price: string; note: string }[] = [
   {
@@ -136,7 +141,10 @@ function AccountSubscribeClient({
   })
   const { pending, message, setMessage, orderId, send, restart } = checkout
 
-  const quote = quoteState.kind === 'ready' ? quoteState.quote : null
+  const quote =
+    quoteState.kind === 'ready' && quoteState.plan === plan && quoteState.extras === extras
+      ? quoteState.quote
+      : null
   const accepted = quote !== null && acceptedQuoteId === quote.quoteId
   const credit = quote?.courseCredits.find((item) => item.sourcePaymentId === creditId) ?? null
   const methods = quote?.paymentMethods ?? []
@@ -157,7 +165,7 @@ function AccountSubscribeClient({
           { 'x-sz-viewer': viewerId },
         )
         if (!current() || seq !== quoteSeq.current) return
-        setQuoteState({ kind: 'ready', quote: view })
+        setQuoteState({ kind: 'ready', quote: view, plan: nextPlan, extras: nextExtras })
         setCreditId((current) =>
           view.courseCredits.some(
             (item) => item.sourcePaymentId === current && isUsableCredit(item),
@@ -294,7 +302,9 @@ function AccountSubscribeClient({
       </Section>
 
       <Section title="Resumo">
-        {quoteState.kind === 'loading' ? <p aria-live="polite">Calculando os valores…</p> : null}
+        {quoteState.kind === 'loading' || (quoteState.kind === 'ready' && quote === null) ? (
+          <p aria-live="polite">Calculando os valores…</p>
+        ) : null}
         {quoteState.kind === 'error' ? (
           <div className="flex flex-col gap-3">
             <p role="alert">{quoteState.message}</p>

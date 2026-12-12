@@ -14,12 +14,18 @@ import { isActivityLabAnswered } from '@sistemazero/core/activity-labs'
 import { isActivityPiecesAnswered } from '@sistemazero/core/activity-pieces'
 import { Button } from '@sistemazero/ui/button'
 import { CheckCircle2, Lightbulb, Save } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { ZappyStill } from '../lesson-ui/mascot'
 import { VoiceInputButton } from '../voice-input/voice-input-button'
 import { ZappyOuvirButton } from '../zappy-ouvir-button'
 import { ActivityInteractionFields } from './activity-interaction-fields'
 import { type ActivityPlayerApi, ActivityRequestError } from './activity-player-api'
+
+const MathRepresentationBoard = lazy(() =>
+  import('./math-representation-board').then((module) => ({
+    default: module.MathRepresentationBoard,
+  })),
+)
 
 /** Estado local preservado numa falha; o mesmo comando repete o mesmo id até receber resposta. */
 export function ActivityInteractiveWorkspace({
@@ -235,6 +241,30 @@ export function ActivityInteractiveWorkspace({
         </p>
         <ZappyOuvirButton textos={instructionsToRead} rotulo="Ouvir as instruções" />
       </div>
+      {!delayedFeedback && interaction.representationTools === 'math-board' ? (
+        <Suspense fallback={<p role="status">Preparando as peças…</p>}>
+          <MathRepresentationBoard
+            key={`${attemptId}:${stepId}`}
+            draftKey={`${attemptId}:${stepId}`}
+            disabled={disabled}
+            onRecord={
+              state.kind === 'justification' && interaction.kind === 'justification'
+                ? (text) => {
+                    const answer = `${state.answer.trim() ? `${state.answer}\n\n` : ''}${text}`
+                    if (answer.length > interaction.config.maxLength) {
+                      setError(
+                        'Seu registro já está longo. Revise a resposta antes de acrescentar a representação.',
+                      )
+                      return
+                    }
+                    setState({ ...state, answer })
+                    markDirty()
+                  }
+                : undefined
+            }
+          />
+        </Suspense>
+      ) : null}
       <ActivityInteractionFields
         id={stepId}
         interaction={interaction}

@@ -21,6 +21,7 @@ import {
 } from 'react'
 import { registerLessonMedia, requestLessonMediaFocus } from '../lib/lesson-media-focus'
 import { SONS } from '../lib/scene-sons'
+import { useMenosMovimento } from '../lib/use-menos-movimento'
 import { ALTURA_NA_CENA, ArteSvg, FundoDoCenario, larguraNaCena } from './scene-arte'
 import { SceneCanvas } from './scene-canvas'
 import {
@@ -845,18 +846,4 @@ export function SetaDeSegurar({ pedida, aoSegurar }: { pedida: boolean; aoSegura
       </p>
     </div>
   )
-}
-
-/** Menos movimento: o relógio da velocidade de verdade anda em passos maiores, como no player. */
-function useMenosMovimento() {
-  const [reduced, setReduced] = useState(false)
-  useEffect(() => {
-    const media = window.matchMedia?.('(prefers-reduced-motion: reduce)')
-    if (!media) return
-    setReduced(media.matches)
-    const muda = () => setReduced(media.matches)
-    media.addEventListener?.('change', muda)
-    return () => media.removeEventListener?.('change', muda)
-  }, [])
-  return reduced
 }

@@ -87,6 +87,8 @@ jobs:
         run: node packages/familia/tests/help-routing-browser.mjs
       - name: Player de atividades (Kids)
         run: node packages/community-kids/tests/activity-player-browser.mjs
+      - name: Conheça integrado aos controles reais do player em telas pequenas
+        run: node packages/community-kids/tests/conheca-player-browser.mjs
       - name: Dupla de irmãos na Minha família (Família)
         run: node packages/familia/tests/pairs-browser.mjs
       - name: Entrega do aparelho à criança com duas abas abertas (Família)

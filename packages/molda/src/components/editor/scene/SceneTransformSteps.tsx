@@ -1,4 +1,6 @@
-import { useState } from 'react'
+import { Interruptor } from '@sistemazero/ui/band-controls'
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
+import { useId, useState } from 'react'
 import type { Vec3 } from '../../../core/model'
 import { SCENE_SHELL_COPY } from '../../../core/sceneShellCopy'
 import { transformSceneNodes } from '../../../scene/commands'
@@ -59,6 +61,10 @@ export function SceneTransformSteps({
   const tool = toolOverride ?? workshop.tool
   const [stretch, setStretch] = useState(false)
   const [keepBase, setKeepBase] = useState(false)
+  // As duas opções do Tamanho são o Interruptor da faixa (C4, 12/12/2026), sem caixa de marcar.
+  const band = useCreatorPresentation()?.band
+  const stretchId = useId()
+  const keepBaseId = useId()
   const disabled = !selected.length
   if (tool !== 'move' && tool !== 'rotate' && tool !== 'scale') return null
   const axes = ['Lado · X', 'Altura · Y', 'Frente e fundo · Z']
@@ -157,25 +163,22 @@ export function SceneTransformSteps({
               Maior
             </Button>
           </div>
-          <label className={`flex min-h-11 items-center gap-2 text-sm ${simples ? 'hidden' : ''}`}>
-            <input
-              type="checkbox"
-              name="stretch"
-              checked={stretch}
-              onChange={(e) => setStretch(e.target.checked)}
-            />
-            Esticar em uma direção
-          </label>
+          <div
+            className={`mld-interruptor-linha flex min-h-11 items-center justify-between gap-2 text-sm ${simples ? 'hidden' : ''}`}
+          >
+            <span id={stretchId}>Esticar em uma direção</span>
+            <Interruptor ligado={stretch} onMudar={setStretch} rotuloId={stretchId} faixa={band} />
+          </div>
           {workshop.mode === 'model' && (
-            <label className="flex min-h-11 items-center gap-2 text-sm">
-              <input
-                type="checkbox"
-                name="keep-base"
-                checked={keepBase}
-                onChange={(e) => setKeepBase(e.target.checked)}
+            <div className="mld-interruptor-linha flex min-h-11 items-center justify-between gap-2 text-sm">
+              <span id={keepBaseId}>Manter a base no lugar</span>
+              <Interruptor
+                ligado={keepBase}
+                onMudar={setKeepBase}
+                rotuloId={keepBaseId}
+                faixa={band}
               />
-              Manter a base no lugar
-            </label>
+            </div>
           )}
         </>
       )}

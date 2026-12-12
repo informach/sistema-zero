@@ -1,0 +1,1 @@
+[engaging, conversational voice] Média inicial é igual a 8.0; final é igual a 32.25. Mediana inicial é igual a 7; final é igual a 9.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.

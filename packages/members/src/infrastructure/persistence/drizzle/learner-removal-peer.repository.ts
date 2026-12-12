@@ -72,7 +72,7 @@ import {
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
 type Budget = () => Promise<void>
 /** A versão da regra do que este par apaga. Mudou a lista, muda a versão. */
-export const MEMBERS_LEARNER_POLICY = 'members-learner-v11'
+export const MEMBERS_LEARNER_POLICY = 'members-learner-v12'
 
 type Step = { key: string; table: PgTable; where: (profileId: string) => SQL | undefined }
 const kids = (user: AnyPgColumn, audience: AnyPgColumn) => (p: string) =>
@@ -213,6 +213,8 @@ const MORE_DELETE_STEPS: { key: string; where: (p: string) => SQL }[] = [
   { key: 'lesson_learner_drawings', where: byProfile },
   // O último resultado dos casos de teste de cada projeto (11/12/2026; a regra passou a `members-learner-v11`).
   { key: 'studio_student_test_runs', where: bySubject },
+  // O diário de testes do Inventor (11/12/2026; a regra passou a `members-learner-v12`).
+  { key: 'lesson_learner_investigations', where: byProfile },
   // O áudio fica em `creations/<perfil>/voice/`, que o apagamento das criações agenda (pasta
   // inteira); na pasta estreita, a operação vai à revisão (`shared_creation_folder`).
   { key: 'private_narrations', where: byProfile },

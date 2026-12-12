@@ -341,6 +341,8 @@ export const AvatarsBatchQuery = t.Object({
 export const MissionSlugParams = t.Object({ slug: AVATAR_SLUG })
 /** Baú de fim de unidade: o curso pelo slug, a unidade pelo id do módulo. */
 export const UnitChestParams = t.Object({ slug: SLUG, moduleId: UUID })
+/** Marco B (B5): o baú no fim de uma unidade da trilha. */
+export const TrackUnitChestParams = t.Object({ id: UUID, unitId: UUID })
 
 const ISO_DATE = t.String({ minLength: 10, maxLength: 10, pattern: '^\\d{4}-\\d{2}-\\d{2}$' })
 /** Corpo de `PUT /members/gamification/vacation` — janela (ou null/null p/ limpar). */
@@ -1422,6 +1424,12 @@ const PintaBlockSchema = t.Object({
  * documento autorado: só como começa, o nome do modelo e a curadoria. A régua inteira (chaves
  * desconhecidas, vaga com exploração) é o `moldaLessonBlockIssue` do core, no `assertBlockCoherent`.
  */
+const PensaBlockSchema = t.Object({
+  kind: t.Literal('pensa'),
+  initialBoard: t.Union([t.Object({}, { additionalProperties: true }), t.Null()]),
+  purpose: t.Optional(t.Union([t.Literal('experiment'), t.Literal('submission')])),
+})
+
 const MoldaBlockSchema = t.Object({
   kind: t.Literal('molda'),
   start: t.Union([
@@ -1586,6 +1594,7 @@ export const LessonBlockContentSchema = t.Union([
   StudioBlockSchema,
   PintaBlockSchema,
   MoldaBlockSchema,
+  PensaBlockSchema,
   ConhecaBlockSchema,
   CertificateBlockSchema,
   ComingSoonBlockSchema,
@@ -1658,6 +1667,15 @@ export const PintaSubmissionBody = t.Object({
  * modelo 3D da geração 2 (`sceneToJson` de `@sistemazero/molda/scene-document`): forma OPACA aqui,
  * validada inteira pelo leitor do Molda no service (o TypeBox só confere o envelope).
  */
+export const PensaSubmissionBody = t.Object({
+  operationId: UUID,
+  revision: t.String({ minLength: 1, maxLength: 256 }),
+  board: t.Object({}, { additionalProperties: true }),
+  message: t.Optional(t.String({ maxLength: MAX_SUBMISSION_MESSAGE_CHARS })),
+  messageSpoken: t.Optional(t.Boolean()),
+  fingerprint: t.Optional(t.String({ pattern: '^v1:[a-f0-9]{64}$' })),
+})
+
 export const MoldaSubmissionBody = t.Object({
   operationId: UUID,
   revision: t.String({ minLength: 1, maxLength: 256 }),
@@ -1820,6 +1838,7 @@ const LESSON_CREATION_TOOL = t.Union([
   t.Literal('lesson-studio'),
   t.Literal('lesson-pinta'),
   t.Literal('lesson-molda'),
+  t.Literal('lesson-pensa'),
 ])
 export const CREATION_TOOL = t.Union([PRODUCT_CREATION_TOOL, LESSON_CREATION_TOOL])
 export const CreationToolParams = t.Object({ tool: CREATION_TOOL })

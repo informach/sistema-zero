@@ -1,0 +1,674 @@
+{
+  "schemaVersion": 1,
+  "key": "olitef-inventor-intermediario",
+  "title": "Educação financeira • Inventor • Intermediário",
+  "internalAlignment": "OLITEF2027",
+  "state": "proposta-editorial-sem-publicacao",
+  "ageBand": "inventor",
+  "difficultyWithinBand": "intermediate",
+  "examLevelDeterminedBy": "matricula-escolar",
+  "existingActivityReferences": [
+    {
+      "key": "porcentagem-1",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Cem partes, uma referência",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-inventor-01.json",
+      "sourceLibrary": "missao-saber-acervo-inventor",
+      "skills": ["porcentagem"],
+      "classification": {
+        "ageBand": "inventor",
+        "topic": "Porcentagens e bases de comparação",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Alterna parte, porcentagem, valor final e base desconhecida; precisa decidir qual quantidade corresponde ao inteiro em cada caso.",
+        "objective": "Localize a quantidade sobre a qual a porcentagem atua.",
+        "prerequisites": [
+          "Relacionar fração, razão e porcentagem e identificar a quantidade usada como base."
+        ],
+        "supports": [
+          "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+          "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+          "Salvar, fazer pausas e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": [],
+      "band": "inventor",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "porcentagem-2",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Quando a base muda",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-inventor-01.json",
+      "sourceLibrary": "missao-saber-acervo-inventor",
+      "skills": ["porcentagem"],
+      "classification": {
+        "ageBand": "inventor",
+        "topic": "Porcentagens e bases de comparação",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Coordena bases que mudam em duas etapas, compara desconto absoluto e relativo e recupera o preço inicial.",
+        "objective": "Aplique cada porcentagem à quantidade daquele momento.",
+        "prerequisites": [
+          "Relacionar fração, razão e porcentagem e identificar a quantidade usada como base."
+        ],
+        "supports": [
+          "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+          "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+          "Salvar, fazer pausas e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["porcentagem-1"],
+      "band": "inventor",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "porcentagem-3",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "A base da porcentagem",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-inventor-01.json",
+      "sourceLibrary": "missao-saber-acervo-inventor",
+      "skills": ["porcentagem"],
+      "classification": {
+        "ageBand": "inventor",
+        "topic": "Porcentagens e bases de comparação",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Coordena parte, base, taxa e valor após mudanças; explica a necessidade de uma referência definida para cada porcentagem.",
+        "objective": "Interpretar porcentagem como uma razão sobre uma base.",
+        "prerequisites": [
+          "Relacionar fração, razão e porcentagem e identificar a quantidade usada como base."
+        ],
+        "supports": [
+          "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+          "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+          "Salvar, fazer pausas e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["porcentagem-2"],
+      "band": "inventor",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "precos-1",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "O preço de cada unidade",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-inventor-01.json",
+      "sourceLibrary": "missao-saber-acervo-inventor",
+      "skills": ["precos"],
+      "classification": {
+        "ageBand": "inventor",
+        "topic": "Comparação de preços e custo de uso",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Transforma ofertas para uma mesma unidade e considera quantidade mínima e frete, coordenando comparação e restrições.",
+        "objective": "Compare ofertas usando uma mesma unidade.",
+        "prerequisites": [
+          "Operar com valores monetários e distinguir quantidade, unidade e custo total."
+        ],
+        "supports": [
+          "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+          "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+          "Salvar, fazer pausas e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": [],
+      "band": "inventor",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "precos-2",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Uma oferta que faz sentido",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-inventor-01.json",
+      "sourceLibrary": "missao-saber-acervo-inventor",
+      "skills": ["precos"],
+      "classification": {
+        "ageBand": "inventor",
+        "topic": "Comparação de preços e custo de uso",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Compara pacotes, necessidade real, unidades indivisíveis e compra mínima para um desconto; o menor preço anunciado não basta.",
+        "objective": "Considere quantidades, sobras e custo total antes de decidir.",
+        "prerequisites": [
+          "Operar com valores monetários e distinguir quantidade, unidade e custo total."
+        ],
+        "supports": [
+          "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+          "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+          "Salvar, fazer pausas e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["precos-1"],
+      "band": "inventor",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "precos-3",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Preços na mesma medida",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-inventor-01.json",
+      "sourceLibrary": "missao-saber-acervo-inventor",
+      "skills": ["precos"],
+      "classification": {
+        "ageBand": "inventor",
+        "topic": "Comparação de preços e custo de uso",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Coordena preço por unidade, frete, perdas e parcelamento e explica por que a etiqueta isolada não define a melhor oferta.",
+        "objective": "Comparar ofertas por uma unidade comum.",
+        "prerequisites": [
+          "Operar com valores monetários e distinguir quantidade, unidade e custo total."
+        ],
+        "supports": [
+          "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+          "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+          "Salvar, fazer pausas e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["precos-2"],
+      "band": "inventor",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "precos-4",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "O custo que fica escondido",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-inventor-01.json",
+      "sourceLibrary": "missao-saber-acervo-inventor",
+      "skills": ["precos"],
+      "classification": {
+        "ageBand": "inventor",
+        "topic": "Comparação de preços e custo de uso",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Combina custos obrigatórios e quantidade útil, justificando o que precisa entrar na comparação; os dados mudam, mas a estrutura permanece.",
+        "objective": "Incluir frete, perdas e condições no custo total.",
+        "prerequisites": [
+          "Operar com valores monetários e distinguir quantidade, unidade e custo total."
+        ],
+        "supports": [
+          "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+          "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+          "Salvar, fazer pausas e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["precos-3"],
+      "band": "inventor",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "precos-5",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Escolhas pelo custo de uso",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-inventor-01.json",
+      "sourceLibrary": "missao-saber-acervo-inventor",
+      "skills": ["precos"],
+      "classification": {
+        "ageBand": "inventor",
+        "topic": "Comparação de preços e custo de uso",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Relaciona preço de compra, quantidade útil e frequência de uso para avaliar o custo efetivo; explica a adequação do critério, sem formular um modelo novo.",
+        "objective": "Relacionar custo, quantidade útil e frequência de uso.",
+        "prerequisites": [
+          "Operar com valores monetários e distinguir quantidade, unidade e custo total."
+        ],
+        "supports": [
+          "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+          "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+          "Salvar, fazer pausas e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["precos-4"],
+      "band": "inventor",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "orcamento-1",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Planejar é fazer escolhas",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-inventor-01.json",
+      "sourceLibrary": "missao-saber-acervo-inventor",
+      "skills": ["orcamento"],
+      "classification": {
+        "ageBand": "inventor",
+        "topic": "Orçamento, metas e restrições",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Coordena saldo, reserva e limite e resolve uma meta em prazo; interpreta a função dos valores antes de combinar operações.",
+        "objective": "Registre entradas e saídas antes de decidir o que sobra.",
+        "prerequisites": [
+          "Distinguir entradas, despesas, reservas e períodos; registrar valores sem duplicá-los."
+        ],
+        "supports": [
+          "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+          "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+          "Salvar, fazer pausas e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": [],
+      "band": "inventor",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "orcamento-2",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Comparar no tempo",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-inventor-01.json",
+      "sourceLibrary": "missao-saber-acervo-inventor",
+      "skills": ["orcamento"],
+      "classification": {
+        "ageBand": "inventor",
+        "topic": "Orçamento, metas e restrições",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Compara pagamentos no mesmo período, calcula rendimento simples e verifica uma reserva mínima antes de decidir.",
+        "objective": "Compare valores totais no mesmo período e explicite as condições.",
+        "prerequisites": [
+          "Distinguir entradas, despesas, reservas e períodos; registrar valores sem duplicá-los."
+        ],
+        "supports": [
+          "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+          "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+          "Salvar, fazer pausas e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["orcamento-1"],
+      "band": "inventor",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "orcamento-3",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Entradas, saídas e saldo",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-inventor-01.json",
+      "sourceLibrary": "missao-saber-acervo-inventor",
+      "skills": ["orcamento"],
+      "classification": {
+        "ageBand": "inventor",
+        "topic": "Orçamento, metas e restrições",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Coordena entradas, valores reservados, limite de categoria e margem percentual, distinguindo recebido de disponível.",
+        "objective": "Organizar receitas, despesas e saldo sem duplicar valores.",
+        "prerequisites": [
+          "Distinguir entradas, despesas, reservas e períodos; registrar valores sem duplicá-los."
+        ],
+        "supports": [
+          "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+          "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+          "Salvar, fazer pausas e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["orcamento-2"],
+      "band": "inventor",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "orcamento-4",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Metas com restrições",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-inventor-01.json",
+      "sourceLibrary": "missao-saber-acervo-inventor",
+      "skills": ["orcamento"],
+      "classification": {
+        "ageBand": "inventor",
+        "topic": "Orçamento, metas e restrições",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Combina meta, contribuição possível e prazo e justifica essa relação, preservando restrições explícitas de gastos.",
+        "objective": "Transformar uma meta em valor, prazo e contribuição possível.",
+        "prerequisites": [
+          "Distinguir entradas, despesas, reservas e períodos; registrar valores sem duplicá-los."
+        ],
+        "supports": [
+          "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+          "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+          "Salvar, fazer pausas e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["orcamento-3"],
+      "band": "inventor",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "orcamento-5",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Planos que suportam imprevistos",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-inventor-01.json",
+      "sourceLibrary": "missao-saber-acervo-inventor",
+      "skills": ["orcamento"],
+      "classification": {
+        "ageBand": "inventor",
+        "topic": "Orçamento, metas e restrições",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Recalcula saldo e margem e avalia ajustes diante de imprevistos; permanece uma aplicação contextualizada a dados e alternativas fornecidos.",
+        "objective": "Replanejar categorias e margens quando as condições mudam.",
+        "prerequisites": [
+          "Distinguir entradas, despesas, reservas e períodos; registrar valores sem duplicá-los."
+        ],
+        "supports": [
+          "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+          "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+          "Salvar, fazer pausas e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["orcamento-4"],
+      "band": "inventor",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "porcentagem-recuperacao-1",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Porcentagem: novo encontro 1",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-inventor-02.json",
+      "sourceLibrary": "missao-saber-acervo-inventor",
+      "skills": ["porcentagem"],
+      "classification": {
+        "ageBand": "inventor",
+        "topic": "Porcentagens e bases de comparação",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Alterna cálculo direto, recuperação do valor anterior a uma mudança e determinação da taxa, escolhendo a base correta em cada caso.",
+        "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+        "prerequisites": [
+          "Relacionar fração, razão e porcentagem e identificar a quantidade usada como base."
+        ],
+        "supports": [
+          "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+          "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+          "Salvar, fazer pausas e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "recovery",
+      "prerequisites": [],
+      "band": "inventor",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "porcentagem-recuperacao-2",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Porcentagem: novo encontro 2",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-inventor-02.json",
+      "sourceLibrary": "missao-saber-acervo-inventor",
+      "skills": ["porcentagem"],
+      "classification": {
+        "ageBand": "inventor",
+        "topic": "Porcentagens e bases de comparação",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Alterna cálculo direto, recuperação do valor anterior a uma mudança e determinação da taxa, escolhendo a base correta em cada caso.",
+        "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+        "prerequisites": [
+          "Relacionar fração, razão e porcentagem e identificar a quantidade usada como base."
+        ],
+        "supports": [
+          "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+          "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+          "Salvar, fazer pausas e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "recovery",
+      "prerequisites": [],
+      "band": "inventor",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "precos-recuperacao-1",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Comparação de preços: novo encontro 1",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-inventor-02.json",
+      "sourceLibrary": "missao-saber-acervo-inventor",
+      "skills": ["precos"],
+      "classification": {
+        "ageBand": "inventor",
+        "topic": "Comparação de preços e custo de uso",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Relaciona preço total e unitário e compara ofertas incluindo taxas; precisa distinguir cobrança por item de cobrança única.",
+        "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+        "prerequisites": [
+          "Operar com valores monetários e distinguir quantidade, unidade e custo total."
+        ],
+        "supports": [
+          "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+          "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+          "Salvar, fazer pausas e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "recovery",
+      "prerequisites": [],
+      "band": "inventor",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "precos-recuperacao-2",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Comparação de preços: novo encontro 2",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-inventor-02.json",
+      "sourceLibrary": "missao-saber-acervo-inventor",
+      "skills": ["precos"],
+      "classification": {
+        "ageBand": "inventor",
+        "topic": "Comparação de preços e custo de uso",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Relaciona preço total e unitário e compara ofertas incluindo taxas; precisa distinguir cobrança por item de cobrança única.",
+        "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+        "prerequisites": [
+          "Operar com valores monetários e distinguir quantidade, unidade e custo total."
+        ],
+        "supports": [
+          "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+          "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+          "Salvar, fazer pausas e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "recovery",
+      "prerequisites": [],
+      "band": "inventor",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "orcamento-recuperacao-1",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Planejamento financeiro: novo encontro 1",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-inventor-02.json",
+      "sourceLibrary": "missao-saber-acervo-inventor",
+      "skills": ["orcamento"],
+      "classification": {
+        "ageBand": "inventor",
+        "topic": "Orçamento, metas e restrições",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Combina entradas e saídas, relaciona meta e contribuição periódica e respeita o número inteiro de itens que cabe no saldo.",
+        "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+        "prerequisites": [
+          "Distinguir entradas, despesas, reservas e períodos; registrar valores sem duplicá-los."
+        ],
+        "supports": [
+          "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+          "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+          "Salvar, fazer pausas e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "recovery",
+      "prerequisites": [],
+      "band": "inventor",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "orcamento-recuperacao-2",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Planejamento financeiro: novo encontro 2",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-inventor-02.json",
+      "sourceLibrary": "missao-saber-acervo-inventor",
+      "skills": ["orcamento"],
+      "classification": {
+        "ageBand": "inventor",
+        "topic": "Orçamento, metas e restrições",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Combina entradas e saídas, relaciona meta e contribuição periódica e respeita o número inteiro de itens que cabe no saldo.",
+        "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+        "prerequisites": [
+          "Distinguir entradas, despesas, reservas e períodos; registrar valores sem duplicá-los."
+        ],
+        "supports": [
+          "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+          "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+          "Salvar, fazer pausas e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "recovery",
+      "prerequisites": [],
+      "band": "inventor",
+      "from": "intermediate",
+      "to": "intermediate"
+    }
+  ],
+  "coverageTopics": [
+    "dinheiro",
+    "pagamentos",
+    "necessidades",
+    "orcamento",
+    "precos",
+    "metas",
+    "porcentagem",
+    "descontos",
+    "juros-simples",
+    "juros-compostos",
+    "credito",
+    "inflacao",
+    "selic",
+    "pib",
+    "poupar",
+    "risco",
+    "renda-fixa",
+    "indexadores",
+    "poupanca",
+    "titulos-publicos",
+    "cdb",
+    "garantias",
+    "acoes",
+    "bolsa",
+    "digital",
+    "prova"
+  ],
+  "gapsNeedAuthoring": [
+    "dinheiro e sistema financeiro",
+    "Selic e PIB",
+    "produtos e garantias em profundidade própria da faixa"
+  ],
+  "note": "A presença na curadoria não confirma disponibilidade publicada nem cobertura integral. Revisar os itens e sua relação com o curso antes de importar; fontes com soluções não são conteúdo público.",
+  "authoringState": "reaproveitamento-parcial-e-complementacao"
+}

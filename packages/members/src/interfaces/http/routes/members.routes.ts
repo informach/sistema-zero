@@ -115,6 +115,7 @@ import {
   ParentChildParams,
   ParentControlsBody,
   ParentReportPrefsBody,
+  PensaSubmissionBody,
   PintaSubmissionBody,
   PublicProfileParams,
   parseAccessRefs,
@@ -133,6 +134,7 @@ import {
   StudioSubmissionBody,
   StudioSubmissionParams,
   splitRequestedRefs,
+  TrackUnitChestParams,
   UnitChestParams,
   UsageHeartbeatBody,
   VacationBody,
@@ -860,6 +862,22 @@ export function membersRoutes(deps: MembersRoutesDeps) {
         },
         { params: UnitChestParams },
       )
+      // Marco B (B5): o baú no fim de uma unidade da trilha (só a criança; todos os itens da
+      // unidade feitos; abre os baús dos módulos dos cursos dela e grava um por unidade e perfil).
+      // Na trilha sem unidades, a "Unidade 1" implícita tem o id da trilha.
+      .post(
+        '/band-tracks/:id/units/:unitId/chest/claim',
+        async ({ headers, params, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          return ownGamification().trackUnitChest(
+            gamificationActor(headers, 'kids'),
+            resolveCourseSession(headers),
+            params.id,
+            params.unitId,
+          )
+        },
+        { params: TrackUnitChestParams },
+      )
       // Registra o REMIX de um jogo do Mural ("Fazer a minha versão") — marco de missão
       // gated por estudio-completo. O service valida posse + playId no hub + não-self.
       // Best-effort do lado do cliente: SELF_REMIX é 200 inerte; hub fora → 503.
@@ -1510,6 +1528,29 @@ export function membersRoutes(deps: MembersRoutesDeps) {
           )
           // `scene`, como no corpo do POST: o front do bloco 3D não traduz nome de ida e volta.
           return { scene: project }
+        },
+        { params: StudioSubmissionParams },
+      )
+      .post(
+        '/lessons/:lessonId/blocks/:blockId/pensa-submission',
+        ({ headers, params, body, request }) =>
+          deps.execution.submit(
+            learningRequest(headers),
+            { ...body, ...params, kind: 'pensa', project: body.board },
+            { signal: request.signal },
+          ),
+        { body: PensaSubmissionBody, params: StudioSubmissionParams },
+      )
+      .get(
+        '/lessons/:lessonId/blocks/:blockId/pensa-submission',
+        async ({ headers, params }) => {
+          const { project } = await deps.execution.ownSubmission(
+            learningRequest(headers),
+            params.lessonId,
+            params.blockId,
+            'pensa',
+          )
+          return { board: project }
         },
         { params: StudioSubmissionParams },
       )

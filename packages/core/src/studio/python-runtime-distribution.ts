@@ -9,6 +9,7 @@ import {
   PYTHON_PINTA_REGIONS_FEATURE,
   PYTHON_PINTA_SCENE_MODULE_MAX_BYTES,
   PYTHON_PINTA_SCENE_MODULE_PATHS,
+  PYTHON_SOURCE_ANALYSIS_FEATURE,
   StudioPythonRuntimeFeaturesSchema,
 } from './python-runtime-features'
 import {
@@ -75,6 +76,13 @@ export const StudioPythonDistributionSchema = z
       })
     const paths = new Set(value.files.map((file) => file.path))
     const files = new Map(value.files.map((file) => [file.path, file]))
+    if (
+      value.features.includes(PYTHON_SOURCE_ANALYSIS_FEATURE) !== paths.has('source-analysis.mjs')
+    )
+      context.addIssue({
+        code: 'custom',
+        message: 'A análise de fontes não corresponde aos artefatos do SDK.',
+      })
     const hasPintaScenes = value.features.includes(PYTHON_PINTA_REGIONS_FEATURE)
     for (const path of Object.values(PYTHON_PINTA_SCENE_MODULE_PATHS)) {
       const file = files.get(path)

@@ -1,14 +1,24 @@
 import { describe, expect, test } from 'bun:test'
 import { join } from 'node:path'
+import { AGE_BANDS } from '@sistemazero/core/age-bands'
+import { creatorGalleryLook } from '@sistemazero/core/creator-tools/band-visual'
 import { renderToStaticMarkup } from 'react-dom/server'
 import {
   CREATOR_GALLERY_BAND_COPY,
+  CREATOR_GALLERY_EMPTY,
   CreatorGalleryBandIntro,
   CreatorGalleryBlock,
+  CreatorGalleryEmpty,
+  CreatorGalleryMeta,
   CreatorGalleryRow,
+  CreatorGalleryTable,
+  creatorGalleryHasNewCard,
+  creatorGalleryLayout,
+  creatorGalleryListClass,
   creatorGalleryWhen,
   sortCreatorGallery,
 } from '../src/components/ui/creator-gallery-band'
+import { CreatorGalleryOrderChoice } from '../src/components/ui/creator-gallery-order'
 
 const css = await Bun.file(join(import.meta.dir, '../src/styles/tool-chrome.css')).text()
 
@@ -116,5 +126,93 @@ describe('a tela inicial das ferramentas por faixa', () => {
     expect(bloco('.sz-tool-band-start {')).toContain('min-height: 3.5rem')
     expect(bloco('.sz-tool-band-start--faisca {')).toContain('min-height: 5rem')
     expect(bloco('.sz-tool-row__thumb {')).toContain('height: 4.5rem')
+    // As ações dos cartões (C3): o ícone com o nome embaixo, no alvo da ferramenta (o toque da
+    // faixa; nunca menos de 44px com o dedo), e o secundário com o contorno e o degrau da faixa.
+    expect(bloco('.sz-tool-act {')).toContain('min-height: var(--sz-tool-hit)')
+    expect(css).toContain('[data-band] .sz-tool-bands :is(.sz-tool-band-more, .sz-tool-act)')
+    // Rótulos dos filtros sem caixa-alta nas faixas.
+    expect(bloco('[data-band] .sz-tool-chips > legend {')).toContain('text-transform: none')
+  })
+
+  test('as 7 faixas: bloco, tabela, portfólio e um só começo (o cartão "Novo" só sem faixa)', () => {
+    const looks = AGE_BANDS.map((band) => creatorGalleryLook(band))
+    expect(looks.map(creatorGalleryLayout)).toEqual([
+      'block',
+      'card',
+      'row',
+      'row',
+      'card',
+      'card',
+      'row',
+    ])
+    expect(creatorGalleryListClass('visionario')).toContain('sz-tool-grid--portfolio')
+    expect(creatorGalleryListClass('realizador')).toContain('sz-tool-table--tipo')
+    for (const look of looks) expect(creatorGalleryHasNewCard(look)).toBe(false)
+    expect(creatorGalleryHasNewCard(null)).toBe(true)
+  })
+
+  test('o estado vazio: o Zappy até o Inventor e só o texto do Arquiteto em diante', () => {
+    const faisca = renderToStaticMarkup(<CreatorGalleryEmpty tool="pinta" look="faisca" />)
+    expect(faisca).toContain('<img')
+    expect(faisca).toContain('Toque em Desenhar e faça o primeiro!')
+    const inventor = renderToStaticMarkup(
+      <CreatorGalleryEmpty tool="pinta" look={creatorGalleryLook('inventor') ?? 'faisca'} />,
+    )
+    expect(inventor).toContain('<img')
+    for (const look of ['arquiteto', 'visionario', 'realizador'] as const) {
+      const html = renderToStaticMarkup(<CreatorGalleryEmpty tool="molda" look={look} />)
+      expect(html).not.toContain('<img')
+      expect(html).toContain('Criar novo')
+    }
+    // Cada frase cita o botão de começar daquela faixa.
+    for (const tool of ['estudio', 'pinta', 'molda', 'pensa'] as const) {
+      for (const look of ['faisca', 'explorador', 'construtor'] as const) {
+        expect(CREATOR_GALLERY_EMPTY[tool][look][1]).toContain(
+          CREATOR_GALLERY_BAND_COPY[tool][look].start,
+        )
+      }
+    }
+  })
+
+  test('versões e "Publicado" só quando o dado existe', () => {
+    expect(renderToStaticMarkup(<CreatorGalleryMeta />)).toBe('')
+    expect(renderToStaticMarkup(<CreatorGalleryMeta versions={0} published={false} />)).toBe('')
+    const html = renderToStaticMarkup(<CreatorGalleryMeta versions={3} />)
+    expect(html).toContain('3 versões')
+    expect(html).not.toContain('Publicado')
+    expect(renderToStaticMarkup(<CreatorGalleryMeta versions={1} published />)).toContain(
+      'Publicado',
+    )
+  })
+
+  test('o "Ordenar" é a Escolha (botões com aria-pressed), sem lista nativa', () => {
+    const html = renderToStaticMarkup(
+      <CreatorGalleryOrderChoice value="nome" onChange={() => {}} />,
+    )
+    expect(html).not.toContain('<select')
+    expect(html).toContain('Ordenar')
+    expect(html).toContain('aria-pressed="true"')
+    expect(html.match(/aria-pressed=/g)).toHaveLength(3)
+  })
+
+  test('a tabela do Realizador tem a coluna Tipo', () => {
+    const html = renderToStaticMarkup(
+      <CreatorGalleryTable label="Meus quadros" tipo>
+        {null}
+      </CreatorGalleryTable>,
+    )
+    expect(html).toContain('sz-tool-table--tipo')
+    expect(html).toContain('>Tipo<')
+    expect(
+      renderToStaticMarkup(<CreatorGalleryTable label="x">{null}</CreatorGalleryTable>),
+    ).not.toContain('Tipo')
+  })
+
+  test('na Faísca com a galeria vazia, o Zappy sai da abertura (fala o do estado vazio)', () => {
+    const html = renderToStaticMarkup(
+      <CreatorGalleryBandIntro tool="estudio" visual="faisca" zappy={false} onStart={() => {}} />,
+    )
+    expect(html).not.toContain('<img')
+    expect(html).toContain('Criar um jogo')
   })
 })

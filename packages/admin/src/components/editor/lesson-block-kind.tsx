@@ -31,6 +31,7 @@ const kinds: Record<LessonBlockContent['kind'], { label: string; icon: LucideIco
   studio: { label: 'Estúdio', icon: Code2 },
   pinta: { label: 'Pinta', icon: Brush },
   molda: { label: 'Molda', icon: Box },
+  pensa: { label: 'Pensa', icon: MessageCircle },
   conheca: { label: 'Conheça a aula', icon: Compass },
   quiz: { label: 'Quiz', icon: ListChecks },
   ebook: { label: 'Livro 3D / PDF', icon: BookOpen },

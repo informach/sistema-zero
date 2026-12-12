@@ -7,6 +7,7 @@ export const SCHOOL_LESSON_CREATION_TOOLS = [
   'lesson-studio',
   'lesson-pinta',
   'lesson-molda',
+  'lesson-pensa',
 ] as const
 /** As operações do transporte privado, com o teto do corpo de cada uma. */
 export const SCHOOL_LESSON_CREATION_OPERATIONS = {

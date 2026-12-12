@@ -5,6 +5,7 @@ import {
   sha256Hex,
 } from '@sistemazero/core/creations'
 import { PINTA_LESSON_STORAGE_PROTOCOL } from '@sistemazero/core/creations/pinta-lesson-storage'
+import { PensaBoardDocumentSchema } from '@sistemazero/core/pensa'
 import { hasRegionalPintaReference } from '@sistemazero/core/studio/pinta-regional-reference'
 import { studioProjectIndexName } from '@sistemazero/core/studio/project-index-name'
 import type { CloudPart, FetchLike } from './creations-cloud'
@@ -48,9 +49,19 @@ import {
  * - Falha de rede espera e tenta de novo; recusa do servidor vira o estado do bloco, sem laço.
  */
 
-type Ferramenta = 'studio' | 'pinta' | 'molda'
-const TOOL = { studio: 'lesson-studio', pinta: 'lesson-pinta', molda: 'lesson-molda' } as const
-const IDLE_MS: Readonly<Record<Ferramenta, number>> = { studio: 2000, pinta: 1500, molda: 1500 }
+type Ferramenta = 'studio' | 'pinta' | 'molda' | 'pensa'
+const TOOL = {
+  studio: 'lesson-studio',
+  pinta: 'lesson-pinta',
+  molda: 'lesson-molda',
+  pensa: 'lesson-pensa',
+} as const
+const IDLE_MS: Readonly<Record<Ferramenta, number>> = {
+  studio: 2000,
+  pinta: 1500,
+  molda: 1500,
+  pensa: 1500,
+}
 const RETRY_MS = [2000, 5000, 15000] as const
 /** Base vencida: no máximo 2 novas subidas por salvamento, cada uma sobre a revisão da conta. */
 const MAX_CONFLICT_RETRIES = 2
@@ -402,6 +413,7 @@ function canalEscola(
           return item.formatVersion === 8 || !options.transport.pintaLegacyFormats
             ? text
             : (JSON.parse(text) as unknown)
+        if (ferramenta === 'pensa') return PensaBoardDocumentSchema.parse(JSON.parse(text))
         if (ferramenta === 'molda') return JSON.parse(text) as unknown
         const raw = JSON.parse(text) as Record<string, unknown> | null
         // Lote V6: o que não é o envelope v2 deste transporte (o projeto inteiro ou o manifesto v1,
@@ -499,6 +511,7 @@ function canalEscola(
     // editor mais novo só abre na página nova.
     if (ferramenta === 'molda' && (item.formatVersion ?? 1) > LESSON_MOLDA_FORMAT_VERSION)
       throw new LessonDraftOutdatedError()
+    if (ferramenta === 'pensa' && item.formatVersion !== 1) throw new LessonDraftOutdatedError()
     const date = Date.parse(response.headers.get('date') ?? '')
     return remote(
       item,
@@ -533,6 +546,15 @@ function canalEscola(
         throw new SchoolDraftHttpError(409, LESSON_DRAFT_OUTDATED)
       encoding = { kind: 'pinta_lesson_document', envelopeVersion: 1, nativeVersion: 8, rootId }
       formatVersion = 8
+    } else if (ferramenta === 'pensa') {
+      const board = PensaBoardDocumentSchema.parse(
+        subida.documentJson ? JSON.parse(subida.documentJson) : subida.document,
+      )
+      json = canonicalJson(board)
+      name = board.title
+      kind = 'board'
+      encoding = { kind: 'pensa_board_document' }
+      formatVersion = 1
     } else {
       json = subida.documentJson ?? JSON.stringify(subida.document)
       encoding = { kind: 'molda_document' }
@@ -939,21 +961,34 @@ function createLessonDraftCloudOver(
     })
   const studio = channel('studio'),
     pinta = channel('pinta'),
-    molda = channel('molda')
+    molda = channel('molda'),
+    pensa = channel('pensa')
   return {
     studio,
     pinta,
     molda,
-    ...createLessonDraftCoordinator({ studio, pinta, molda }),
+    pensa,
+    ...createLessonDraftCoordinator({ studio, pinta, molda, pensa }),
     async flushAll(timeoutMs) {
-      await Promise.all([studio.flush(timeoutMs), pinta.flush(timeoutMs), molda.flush(timeoutMs)])
+      await Promise.all([
+        studio.flush(timeoutMs),
+        pinta.flush(timeoutMs),
+        molda.flush(timeoutMs),
+        pensa.flush(timeoutMs),
+      ])
     },
-    unsaved: () => studio.unsaved() || pinta.unsaved() || molda.unsaved(),
+    unsaved: () => studio.unsaved() || pinta.unsaved() || molda.unsaved() || pensa.unsaved(),
     async dispose() {
-      await Promise.all([studio.flush(5000), pinta.flush(5000), molda.flush(5000)]).catch(() => {})
+      await Promise.all([
+        studio.flush(5000),
+        pinta.flush(5000),
+        molda.flush(5000),
+        pensa.flush(5000),
+      ]).catch(() => {})
       studio.dispose()
       pinta.dispose()
       molda.dispose()
+      pensa.dispose()
     },
   }
 }

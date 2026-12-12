@@ -1,0 +1,97 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-explorador",
+  "lessonSlug": "matematica-olimpica-explorador-17-calendario",
+  "title": "Semanas, meses e intervalos de tempo",
+  "blocks": [
+    {
+      "key": "video-17-ideia",
+      "plannedVideo": "Título: Semanas, meses e intervalos de tempo\n\nFala integral e direção visual no roteiro 17-calendario.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-17-aplicar",
+      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 17-calendario.roteiro.md, Parte 2."
+    },
+    {
+      "key": "verificacao",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 100,
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Um evento começa às 9h45 e dura 90 minutos. Em quantos minutos passa das 10h?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "77.0"
+              },
+              {
+                "id": "b",
+                "label": "78.0"
+              },
+              {
+                "id": "c",
+                "label": "79.0"
+              },
+              {
+                "id": "d",
+                "label": "75.0"
+              },
+              {
+                "id": "e",
+                "label": "76.0"
+              }
+            ],
+            "correctChoiceIds": ["d"],
+            "explanation": "Faltam 15 minutos para as dez. Restam 90−15=75 minutos."
+          }
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Semanas, meses e intervalos de tempo",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "intent": "explanation",
+      "blockKeys": ["video-17-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-17-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Um exemplo para conferir",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "intent": "explanation",
+      "blockKeys": ["video-17-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-17-aplicar"]
+      }
+    },
+    {
+      "key": "revisao",
+      "title": "Uma resposta para conferir",
+      "objective": "Aplicar a ideia num caso novo.",
+      "intent": "explanation",
+      "blockKeys": ["verificacao"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": []
+      }
+    }
+  ]
+}

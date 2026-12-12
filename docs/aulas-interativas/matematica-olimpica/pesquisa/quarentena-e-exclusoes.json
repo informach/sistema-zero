@@ -1,0 +1,1406 @@
+[
+  {
+    "identidade": ["informach.missao-saber", "missao-saber-construtor-conferir-regra"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber", "missao-saber-construtor-figuras-crescem"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber", "missao-saber-construtor-tentar-voltar"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber", "missao-saber-explorador-bloco-repete"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber", "missao-saber-explorador-de-as-instrucoes"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber", "missao-saber-explorador-explicar-caminho"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber", "missao-saber-inventor-desvie-bloqueio"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber", "missao-saber-inventor-maquina-instrucoes"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber", "missao-saber-inventor-passos-independentes"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "argumentacao-em-5"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "Na etapa 6, escolher o triângulo 3, 4, 5 é inadequado para provar uma afirmação sobre todos os triângulos retângulos; explicitar esse alvo universal evita tratar a hipótese específica como inválida em qualquer contexto."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "balancas-1"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "A etapa 8 parte de uma balança desequilibrada e conserva uma desigualdade; ela não é evidência de EF04MA14, que trata da preservação de uma igualdade já existente."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "bank.diagnostic.canguru-b"],
+    "motivo": "Banco reservado, separado da prática."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "bank.diagnostic.canguru-c"],
+    "motivo": "Banco reservado, separado da prática."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "bank.diagnostic.canguru-e"],
+    "motivo": "Banco reservado, separado da prática."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "bank.diagnostic.canguru-j"],
+    "motivo": "Banco reservado, separado da prática."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "bank.diagnostic.canguru-p"],
+    "motivo": "Banco reservado, separado da prática."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "bank.diagnostic.canguru-s"],
+    "motivo": "Banco reservado, separado da prática."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "bank.diagnostic.mirim-1"],
+    "motivo": "Banco reservado, separado da prática."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "bank.diagnostic.mirim-2"],
+    "motivo": "Banco reservado, separado da prática."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "bank.diagnostic.obmep-n1"],
+    "motivo": "Banco reservado, separado da prática."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "bank.diagnostic.obmep-n2"],
+    "motivo": "Banco reservado, separado da prática."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "bank.diagnostic.obmep-n3"],
+    "motivo": "Banco reservado, separado da prática."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "bank.diagnostic.olitef-n1"],
+    "motivo": "Banco reservado, separado da prática."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "bank.diagnostic.olitef-n2"],
+    "motivo": "Banco reservado, separado da prática."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "bank.diagnostic.olitef-n3"],
+    "motivo": "Banco reservado, separado da prática."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "bank.exam.canguru-b"],
+    "motivo": "Banco reservado, separado da prática."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "bank.exam.canguru-c"],
+    "motivo": "Banco reservado, separado da prática."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "bank.exam.canguru-e"],
+    "motivo": "Banco reservado, separado da prática."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "bank.exam.canguru-j"],
+    "motivo": "Banco reservado, separado da prática."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "bank.exam.canguru-p"],
+    "motivo": "Banco reservado, separado da prática."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "bank.exam.canguru-s"],
+    "motivo": "Banco reservado, separado da prática."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "bank.exam.mirim-1"],
+    "motivo": "Banco reservado, separado da prática."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "bank.exam.mirim-2"],
+    "motivo": "Banco reservado, separado da prática."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "bank.exam.obmep-n1"],
+    "motivo": "Banco reservado, separado da prática."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "bank.exam.obmep-n2"],
+    "motivo": "Banco reservado, separado da prática."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "bank.exam.obmep-n3"],
+    "motivo": "Banco reservado, separado da prática."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "bank.exam.olitef-n1"],
+    "motivo": "Banco reservado, separado da prática."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "bank.exam.olitef-n2"],
+    "motivo": "Banco reservado, separado da prática."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "bank.exam.olitef-n3"],
+    "motivo": "Banco reservado, separado da prática."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "cenarios-1"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "cenarios-2"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "cenarios-3"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "cenarios-4"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "cenarios-5"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "cenarios-recuperacao-1"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "cenarios-recuperacao-2"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "composicao-de-figuras-1"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "No item 8, especificar hexágono regular e triângulos equiláteros; a quantidade seis depende da configuração central descrita."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "contagem-inicial-4"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "A etapa contagem-inicial-4-2 trata de faces visíveis do dado observado de um canto. Ela não exige reconhecer vistas ortogonais nem construir perspectiva a partir delas, por isso não é usada como evidência de EF09MA17.",
+      "A etapa contagem-inicial-4-3 soma grupos de 3, 2 e 1 cubos. Não é usada como evidência de multiplicação em EF04MA06, que permanece associado às etapas contagem-inicial-4-7 e contagem-inicial-4-8."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "contar-e-comparar-5"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "No item 6, a plausibilidade da idade da avó é uma estimativa contextual, não uma regra sobre famílias; substituir a generalização do feedback por explicação das alternativas apresentadas."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "coordenadas-em-2"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "O produto de inclinações igual a −1 exige que ambas as inclinações estejam definidas; a etapa 8 permite reconhecer separadamente uma reta vertical."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "coordenadas-em-4"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "A equação da circunferência e completar quadrados são aprofundamentos; os códigos registram as relações de distância e cálculo algébrico utilizadas, não equivalência curricular integral."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "coordenadas-em-5"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "Usar letras permite expressar casos gerais quando as hipóteses e restrições são preservadas; a presença de letras, por si só, não torna qualquer argumento uma prova.",
+      "A etapa 4 calcula a coordenada do baricentro de três vértices, sem determinar um ponto médio ou uma distância entre dois pontos; não é usada como evidência de EF09MA16. A etapa 5 usa o pé da perpendicular para minimizar uma distância, sem mobilizar mediatriz ou bissetriz como lugar geométrico; não é usada como evidência de EF08MA17."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "equacoes-em-1"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "As equações de grau quatro são tratadas por redução a quadráticas, aprofundamento que não equivale ao recorte integral da habilidade de segundo grau."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "equacoes-em-3"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "Módulo, equações irracionais e controle de soluções estranhas ampliam os objetos curriculares específicos dos códigos; os vínculos cobrem resolução e conferência efetivamente praticadas."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "equacoes-em-5"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "Inequações com quocientes e separação por sinal são aprofundamentos; a ligação ao modelo quadrático e ao cálculo algébrico é parcial, sem código exclusivo para todos esses objetos."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "equivalencia-temporal-1"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "equivalencia-temporal-2"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "equivalencia-temporal-3"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "equivalencia-temporal-4"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "equivalencia-temporal-5"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "equivalencia-temporal-recuperacao-1"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "equivalencia-temporal-recuperacao-2"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "espaco-1"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "As etapas sobre poliedros convexos gerais, existência e cubo truncado ampliam o recorte de prismas e pirâmides. A etapa espaco-1-6 não é evidência de EF06MA17: o sólido após o corte não é prisma nem pirâmide."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "espaco-4"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "Uma comparação experimental com recipientes ilustra a razão de volumes; uma prova geral exigiria justificar a validade para todos os cones considerados.",
+      "As etapas espaco-4-1, espaco-4-2 e espaco-4-6 tratam de seções produzidas por cortes, que não são vistas ortogonais. Elas não são usadas como evidência de EF09MA17."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "espaco-5"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "A etapa 5 fixa todas as caixas na mesma orientação; a resposta não afirma otimização com orientações misturadas. A comparação de material idealiza espessura, fechamento, perdas e resistência iguais."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "espaco-recuperacao-1"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "A etapa espaco-recuperacao-1-1 aplica Euler a um poliedro convexo sem identificar prisma ou pirâmide. Não recebe EF06MA17, cujo objeto se restringe a essas classes."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "estruturas-numericas-2"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "A solução de referência usa fatoração em parte dos cálculos; isso não demonstra por si só o desenvolvimento de estratégias sem algoritmos previsto em EF07MA01."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "estruturas-numericas-3"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "Congruência modular formal é aprofundamento; não se atribui uma habilidade BNCC exclusiva a esse tópico."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "estruturas-numericas-5"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "O aprofundamento em demonstrações de teoria dos números não equivale à cobertura integral de uma habilidade específica da BNCC."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "formas-e-posicoes-5"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "O item 2 deve especificar triângulos retângulos isósceles obtidos do mesmo quadrado: dois triângulos congruentes arbitrários não garantem um quadrado."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "funcoes-4"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "A relação entre vértice e ponto médio das raízes pressupõe raízes reais; explicitar essa condição ao discutir a etapa 10."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "inducao-2"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "Indução matemática é um aprofundamento sem código específico equivalente; os vínculos registram cálculo, divisibilidade e avaliação argumentativa realmente mobilizados."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "inflacao-1"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "inflacao-2"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "inflacao-3"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "inflacao-4"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "inflacao-5"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "inflacao-recuperacao-1"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "inflacao-recuperacao-2"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "invariantes-3"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "Princípio extremal e princípio das gavetas são aprofundamentos; os vínculos explicitam somente cálculos, relações e coberturas trabalhados nas etapas."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "investigacao.argumentacao-em"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "O objeto matemático é escolhido pelo aprendiz; não há base para atribuir antecipadamente um código específico de paridade, divisibilidade ou geometria a todas as realizações desta proposta."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "investigacao.cenarios"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "investigacao.coordenadas-em"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "O circuncentro exige três pontos não colineares; distâncias em linha reta no mapa não equivalem necessariamente ao percurso por ruas."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "investigacao.equivalencia-temporal"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "investigacao.espaco"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "Comparar três embalagens escolhidas não demonstra uma solução ótima entre todas as dimensões possíveis; custos reais também dependem de perdas, fechamento e propriedades do material."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "investigacao.formas-e-posicoes"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "Distinguir o sólido do contorno visto: uma moeda pode ter contorno circular sem ser uma figura plana, e cilindros não têm somente faces poligonais."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "investigacao.funcoes"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "Tarifas de água e energia podem ter faixas, impostos e bandeiras; duas contas não garantem uma única função afim global."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "investigacao.inducao"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "Uma tentativa sem prova concluída é um resultado legítimo da proposta; testar o sexto caso preserva ou refuta a conjectura nesse caso, sem demonstrá-la para todos."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "investigacao.inflacao"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "investigacao.invariantes"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "A BNCC não fornece um código exclusivo para prova por invariante; os vínculos se limitam à simulação de regras e às relações entre quantidades exigidas."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "investigacao.investimentos"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "investigacao.juros"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "investigacao.logica-em"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "A avaliação deve considerar o sentido e o contexto da fala original, evitando atribuir uma falácia apenas por uma paráfrase que altere o argumento."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "investigacao.modelos-financeiros"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "investigacao.orcamento"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "investigacao.orcamento-n2"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "investigacao.padroes"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "Apesar de o título mencionar fórmula, as etapas pedem descrição verbal e previsão; não se declara elaboração de expressão algébrica sem que ela seja efetivamente solicitada."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "investigacao.paridade"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "O título não garante que o resto seja invariável: isso depende do incremento e do divisor. Distinguir resto constante de um ciclo de restos ao discutir o padrão encontrado."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "investigacao.pitagoras"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "O enunciado pede 12 nós igualmente espaçados; ao mediar, esclarecer como fechar o laço e contar os 12 intervalos para preservar as medidas 3, 4 e 5."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "investigacao.precos"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "investigacao.probabilidade-em"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "Realizar como simulação educativa com dados, moedas ou cartas, sem necessidade de aposta ou gasto de dinheiro."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "investigacao.renda-fixa"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "investigacao.renda-variavel"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "investigacao.restos"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "A regra de deslocamento depende de o intervalo entre aniversários incluir 29 de fevereiro; não basta olhar isoladamente se o ano nomeado é bissexto. Esse ponto merece explicitação editorial."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "investigacao.trigonometria"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "Ao calcular a altura total, considerar a altura do instrumento em relação ao solo e a diferença de nível entre pontos; esses dados não estão explicitados nas etapas."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "investimentos-1"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "investimentos-2"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "investimentos-3"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "investimentos-4"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "investimentos-5"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "investimentos-recuperacao-1"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "investimentos-recuperacao-2"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "juros-1"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "juros-2"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "juros-3"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "juros-4"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "juros-5"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "juros-recuperacao-1"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "juros-recuperacao-2"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "logica-em-3"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "Uma hipótese descartada não reduz necessariamente as possibilidades pela metade, como sugere o retorno da etapa 9; o número de estados eliminados depende das restrições."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "logica-n2-3"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "Implicação, quantificadores e prova universal aprofundam o currículo; EF15CO03 cobre as operações lógicas efetivamente mobilizadas, sem equivalência integral a toda a dedução formal."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "medidas-5"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "A justificativa de escala da etapa 10 não fixa a forma geométrica. EF06MA29 exige analisar a ampliação ou redução de um quadrado; esse recorte não é atribuído antecipadamente a uma explicação que pode usar outra figura."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "medir-e-comparar-5"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "As estimativas de altura infantil e capacidade de uma garrafa precisam ser apresentadas como plausibilidade das alternativas, sem transformá-las em padrão corporal ou regra universal."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "modelos-financeiros-1"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "modelos-financeiros-2"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "modelos-financeiros-3"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "modelos-financeiros-4"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "modelos-financeiros-5"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "modelos-financeiros-recuperacao-1"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "modelos-financeiros-recuperacao-2"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "orcamento-1"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "orcamento-2"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "orcamento-3"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "orcamento-4"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "orcamento-5"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "orcamento-n2-1"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "orcamento-n2-2"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "orcamento-n2-3"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "orcamento-n2-4"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "orcamento-n2-5"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "orcamento-n2-recuperacao-1"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "orcamento-n2-recuperacao-2"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "orcamento-recuperacao-1"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "orcamento-recuperacao-2"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "orientacao-espacial-4"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "No item 3, o feedback deve explicar a reflexão em relação ao plano do espelho, evitando afirmar que todo espelho troca exclusivamente esquerda e direita."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "padroes-3"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "No item 5, explicitar a hipótese de diferenças sucessivas adotada: uma sequência finita admite outras continuações."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "padroes-4"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "No item 5, explicitar a hipótese de diferenças sucessivas adotada: uma sequência finita admite outras continuações.",
+      "Na etapa 10, testar algumas posições não prova uma fórmula para todas; pedir uma justificativa estrutural e usar os testes somente como conferência."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "padroes-5"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "No item 5, explicitar a hipótese de diferenças sucessivas adotada: uma sequência finita admite outras continuações."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "padroes-iniciais-1"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "Declarar a hipótese da regularidade escolhida nos enunciados de sequências finitas, sobretudo no item 5."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "padroes-iniciais-2"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "No item 4, explicitar que se pretende a regra dos quadrados entre as alternativas; os termos exibidos sozinhos não determinam uma única sequência."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "padroes-iniciais-5"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "Nos itens 6 e 10, declarar a intenção de usar duplicação; a frase de que somente um próximo termo é possível não se sustenta para uma sequência finita."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "polinomios-1"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "Grau e coeficientes de polinômios de grau superior a dois ampliam o recorte curricular; o código registra cálculo algébrico, não uma equivalência integral ao estudo formal de polinômios."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "polinomios-2"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "Teorema de raízes racionais e polinômios cúbicos ou quárticos são aprofundamentos; os códigos cobrem somente a fatoração e os cálculos mobilizados."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "polinomios-3"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "Teorema do resto e divisão polinomial não possuem equivalência integral nos códigos registrados; a associação é aos cálculos e às duas condições lineares efetivamente usados."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "porcentagem-3"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "O feedback da etapa 8 cita três fatores possíveis (125%, 120% ou 110%); personalizar a explicação para o aumento específico do enunciado."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "porcentagem-4"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "O feedback da etapa 8 cita três fatores possíveis (125%, 120% ou 110%); personalizar a explicação para o aumento específico do enunciado."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "porcentagem-5"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "O feedback da etapa 8 cita três fatores possíveis (125%, 120% ou 110%); personalizar a explicação para o aumento específico do enunciado."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "precos-1"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "precos-2"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "precos-3"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "precos-4"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "precos-5"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "precos-recuperacao-1"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "precos-recuperacao-2"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "probabilidade-em-4"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "A questão dos dois filhos pressupõe independência, equiprobabilidade e a informação obtida apenas pelo evento pelo menos um menino; outro modo de amostragem pode alterar o resultado."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "probabilidade-em-5"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "Valor esperado é útil também em decisões únicas, mas não resume gravidade, dispersão, preferências e consequências; a etapa 8 oferece uma explicação simplificada."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "recorrencias-4"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "A afirmação de ultrapassagem pressupõe valor inicial positivo e acréscimo fixo finito; sem essas condições não vale universalmente."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "renda-fixa-1"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "renda-fixa-2"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "renda-fixa-3"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "renda-fixa-4"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "renda-fixa-5"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "renda-fixa-recuperacao-1"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "renda-fixa-recuperacao-2"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "renda-variavel-1"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "renda-variavel-2"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "renda-variavel-3"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "renda-variavel-4"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "renda-variavel-5"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "renda-variavel-recuperacao-1"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "renda-variavel-recuperacao-2"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "restos-3"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "A aritmética modular e suas provas são aprofundamento; os códigos indicam as operações e relações numéricas efetivamente mobilizadas, não uma equivalência integral ao tema."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "restos-5"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "As provas por invariantes ultrapassam a formulação específica dos códigos; o vínculo cobre paridade e relações operatórias, não uma habilidade BNCC intitulada invariantes."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "semelhanca-4"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "O vínculo EF06MA29 fica restrito ao quadrado da etapa 1. A figura da etapa 5 não é especificada e a foto da etapa 7 é retangular; comparar as áreas dessa foto mobiliza EF08MA19, sem transformar o objeto exigido por EF06MA29 em qualquer figura plana."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "sequencias-iniciais-1"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "No item 5, explicitar a unidade que deve se repetir ou mostrar a continuação: uma lista finita isolada não determina uma única continuação."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "sequencias-iniciais-3"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "Nos itens 1, 6, 8 e 10, explicitar a hipótese de acréscimo constante; poucos termos não tornam outra continuação matematicamente impossível."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "sequencias-iniciais-5"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "Em questões com sequência finita, declarar que se procura a continuação pelo padrão de passo constante considerado no módulo."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "simetria-5"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "No item 1, explicitar a orientação do losango ou apresentar sua figura: um losango arbitrariamente girado não tem necessariamente um eixo vertical."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "tabelas-3"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "A maioria dos gráficos está descrita em palavras; o vínculo cobre interpretação desses dados, sem comprovar leitura autônoma de eixos em um gráfico visual."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "trigonometria-2"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "Apesar de a descrição mencionar dedução geométrica, as etapas cobram sobretudo reconhecimento e aplicação; a classificação acompanha o que é solicitado nas etapas."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.acervo", "trigonometria-5"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "Os cálculos de altura que partem do chão idealizam a altura de observação como zero; em aplicação real é preciso considerar a altura dos olhos e o relevo."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l04.conversoes"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l04.problemas-medidas"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "A proposta Explorador admite conversões como 250 cm para 2,5 m. Conferir a representação dos decimais e o apoio de medida disponível."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l08.trocas-equivalentes"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "Na faixa Explorador, o roteiro admite quantidade fracionária de caixas; as medidas iniciais 4 e 6 produzem 1,5 caixa. Conferir a linguagem e a preparação para essa relação, sem confundir referência curricular com dificuldade."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l09.ciclos"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "O texto auxiliar de resposta menciona decimais ou frações, embora o caso peça o nome de uma figura. Ajustar esse apoio editorial; a classificação considera a tarefa de padrão efetivamente pedida."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l09.figuras-crescentes"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "Na faixa Explorador, o roteiro combina n por n, parcela fixa e comparação de diferenças. A classificação avançada registra essa demanda; convém conferir a preparação e a mediação antes do uso.",
+      "Os casos iniciais usam multiplicações 6×6 e 7×7. O vínculo é EF04MA06; EF03MA07 limita o recorte a multiplicações por 2, 3, 4, 5 e 10 e não cobre esses casos."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l09.maquina-de-instrucoes"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "Trocar a ordem de somar e multiplicar muda a regra da máquina e pode mudar a saída. Não foi atribuído EF07MA05: comparar essas duas regras não é resolver um mesmo problema por algoritmos equivalentes."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l09.padrao-repetido"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "O texto auxiliar de resposta menciona decimais ou frações, embora o caso peça o nome de uma figura. Ajustar esse apoio editorial; a classificação considera a tarefa de padrão efetivamente pedida."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l09.posicao-distante"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "O texto auxiliar de resposta menciona decimais ou frações, embora o caso peça o nome de uma figura. Ajustar esse apoio editorial; a classificação considera a tarefa de padrão efetivamente pedida."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l14.graficos"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l15.processo-diferenca"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "As pilhas começam com quantidades diferentes (7 e 4; depois 9 e 5). Retirar uma ficha de cada uma preserva a diferença, mas não demonstra a preservação de uma igualdade inicial exigida por EF04MA14."
+    ]
+  },
+  {
+    "identidade": [
+      "informach.missao-saber.laboratorios",
+      "laboratorio.l16.categorias-sem-duplicar"
+    ],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l16.custo-oportunidade"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l16.custo-por-uso"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": [
+      "informach.missao-saber.laboratorios",
+      "laboratorio.l16.economia-por-quantidade"
+    ],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l16.entradas-e-saidas"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": [
+      "informach.missao-saber.laboratorios",
+      "laboratorio.l16.frete-perdas-e-condicoes"
+    ],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l16.imprevistos-e-margem"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": [
+      "informach.missao-saber.laboratorios",
+      "laboratorio.l16.justificar-replanejamento"
+    ],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l16.limites-e-prioridades"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": [
+      "informach.missao-saber.laboratorios",
+      "laboratorio.l16.meta-prazo-contribuicao"
+    ],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l16.metas-e-imprevistos"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l16.pacotes-sobras-e-total"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l16.passe-ou-avulso"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l16.periodos-e-condicoes"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l16.preco-unitario"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": [
+      "informach.missao-saber.laboratorios",
+      "laboratorio.l16.quantidade-util-e-frequencia"
+    ],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": [
+      "informach.missao-saber.laboratorios",
+      "laboratorio.l16.receitas-despesas-saldo"
+    ],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l16.unidade-comum"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l17.analisar-afirmacoes"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l17.antecipacao-atraso"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l17.cenarios-carteira"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l17.cesta-e-poder-compra"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l17.comparar-creditos"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l17.comparar-objetivos"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l17.comparar-premissas"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l17.conclusao-condicional"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l17.credito-garantias"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l17.crescimento-e-aportes"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": [
+      "informach.missao-saber.laboratorios",
+      "laboratorio.l17.dados-premissas-faltantes"
+    ],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l17.diversificacao"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l17.divida-versus-poupar"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l17.entrada-e-parcelas"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l17.fluxos-em-datas"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l17.impostos-taxas-liquido"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l17.indice-ponderado"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l17.juros-compostos"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l17.juros-simples"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l17.linear-exponencial"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l17.medias-e-passado"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l17.modelar-premissas"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l17.multiplos-criterios"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l17.nominal-real"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": [
+      "informach.missao-saber.laboratorios",
+      "laboratorio.l17.objetivos-custos-cenarios"
+    ],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l17.oscilacao-perdas"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l17.parametros-graficos"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l17.pesos-carteira"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l17.ponto-equilibrio"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": [
+      "informach.missao-saber.laboratorios",
+      "laboratorio.l17.prazo-carencia-liquidez"
+    ],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l17.preco-retorno"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": [
+      "informach.missao-saber.laboratorios",
+      "laboratorio.l17.prefixado-posfixado-inflacao"
+    ],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l17.presente-futuro"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l17.rendimento-e-premissas"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l17.risco-liquidez-prazo"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l17.sensibilidade"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l17.taxas-equivalentes"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l17.tres-cenarios"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": [
+      "informach.missao-saber.laboratorios",
+      "laboratorio.l17.valor-presente-parcelas"
+    ],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.laboratorios", "laboratorio.l17.valores-no-tempo"],
+    "motivo": "Tema fora do recorte matemático desta frente."
+  },
+  {
+    "identidade": ["informach.missao-saber.pecas", "pecas.cruz-de-pentominos"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "A conclusão registra uma montagem válida. Não comprova verbalização de conceitos nem domínio integral das habilidades associadas."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.pecas", "pecas.cruz-grega"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "A conclusão registra uma montagem válida. Não comprova verbalização de conceitos nem domínio integral das habilidades associadas."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.pecas", "pecas.cubo-2"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "A conclusão registra uma montagem válida. Não comprova verbalização de conceitos nem domínio integral das habilidades associadas."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.pecas", "pecas.katamino-5x3"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "A conclusão registra uma montagem válida. Não comprova verbalização de conceitos nem domínio integral das habilidades associadas."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.pecas", "pecas.katamino-5x4"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "A conclusão registra uma montagem válida. Não comprova verbalização de conceitos nem domínio integral das habilidades associadas."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.pecas", "pecas.katamino-5x6"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "A conclusão registra uma montagem válida. Não comprova verbalização de conceitos nem domínio integral das habilidades associadas."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.pecas", "pecas.pentominos-6x10"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "A conclusão registra uma montagem válida. Não comprova verbalização de conceitos nem domínio integral das habilidades associadas."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.pecas", "pecas.pentominos-8x8"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "A conclusão registra uma montagem válida. Não comprova verbalização de conceitos nem domínio integral das habilidades associadas."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.pecas", "pecas.piramide-de-duas"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "A conclusão registra uma montagem válida. Não comprova verbalização de conceitos nem domínio integral das habilidades associadas."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.pecas", "pecas.quatro-ts-na-caixa"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "A conclusão registra uma montagem válida. Não comprova verbalização de conceitos nem domínio integral das habilidades associadas."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.pecas", "pecas.quatro-ts-quadrado"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "A conclusão registra uma montagem válida. Não comprova verbalização de conceitos nem domínio integral das habilidades associadas."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.pecas", "pecas.slothouber"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "A conclusão registra uma montagem válida. Não comprova verbalização de conceitos nem domínio integral das habilidades associadas."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.pecas", "pecas.soma"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "A conclusão registra uma montagem válida. Não comprova verbalização de conceitos nem domínio integral das habilidades associadas."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.pecas", "pecas.t-de-quatro"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "A conclusão registra uma montagem válida. Não comprova verbalização de conceitos nem domínio integral das habilidades associadas."
+    ]
+  },
+  {
+    "identidade": ["informach.missao-saber.pecas", "pecas.tangram"],
+    "motivo": "Observação editorial na versão existente; não usar automaticamente.",
+    "observacoes": [
+      "A conclusão registra uma montagem válida. Não comprova verbalização de conceitos nem domínio integral das habilidades associadas."
+    ]
+  }
+]

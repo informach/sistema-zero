@@ -1,0 +1,382 @@
+[
+  {
+    "faixa": "construtor",
+    "aula": "contar-e-comparar",
+    "origem": "acervo-local:contar-e-comparar-5:contar-e-comparar-5-1"
+  },
+  {
+    "faixa": "construtor",
+    "aula": "padroes-iniciais",
+    "origem": "acervo-local:padroes-iniciais-1:padroes-iniciais-1-1"
+  },
+  {
+    "faixa": "construtor",
+    "aula": "padroes-iniciais",
+    "origem": "acervo-local:padroes-iniciais-2:padroes-iniciais-2-1"
+  },
+  {
+    "faixa": "construtor",
+    "aula": "padroes-iniciais",
+    "origem": "acervo-local:padroes-iniciais-5:padroes-iniciais-5-1"
+  },
+  {
+    "faixa": "construtor",
+    "aula": "balancas",
+    "origem": "acervo-local:balancas-1:balancas-1-1"
+  },
+  {
+    "faixa": "construtor",
+    "aula": "composicao-de-figuras",
+    "origem": "acervo-local:composicao-de-figuras-1:composicao-de-figuras-1-1"
+  },
+  {
+    "faixa": "construtor",
+    "aula": "simetria",
+    "origem": "acervo-local:simetria-5:simetria-5-3"
+  },
+  {
+    "faixa": "construtor",
+    "aula": "medidas",
+    "origem": "acervo-local:medidas-5:medidas-5-1"
+  },
+  {
+    "faixa": "construtor",
+    "aula": "tabelas",
+    "origem": "acervo-local:tabelas-3:tabelas-3-6"
+  },
+  {
+    "faixa": "construtor",
+    "aula": "porcentagem",
+    "origem": "acervo-local:porcentagem-3:porcentagem-3-1"
+  },
+  {
+    "faixa": "construtor",
+    "aula": "porcentagem",
+    "origem": "acervo-local:porcentagem-4:porcentagem-4-1"
+  },
+  {
+    "faixa": "construtor",
+    "aula": "porcentagem",
+    "origem": "acervo-local:porcentagem-5:porcentagem-5-1"
+  },
+  {
+    "faixa": "inventor",
+    "aula": "contar-e-comparar",
+    "origem": "acervo-local:contar-e-comparar-5:contar-e-comparar-5-1"
+  },
+  {
+    "faixa": "inventor",
+    "aula": "porcentagem",
+    "origem": "acervo-local:porcentagem-3:porcentagem-3-1"
+  },
+  {
+    "faixa": "inventor",
+    "aula": "porcentagem",
+    "origem": "acervo-local:porcentagem-4:porcentagem-4-1"
+  },
+  {
+    "faixa": "inventor",
+    "aula": "porcentagem",
+    "origem": "acervo-local:porcentagem-5:porcentagem-5-1"
+  },
+  {
+    "faixa": "inventor",
+    "aula": "restos",
+    "origem": "acervo-local:restos-3:restos-3-1"
+  },
+  {
+    "faixa": "inventor",
+    "aula": "restos",
+    "origem": "acervo-local:restos-5:restos-5-1"
+  },
+  {
+    "faixa": "inventor",
+    "aula": "estruturas-numericas",
+    "origem": "acervo-local:estruturas-numericas-2:estruturas-numericas-2-1"
+  },
+  {
+    "faixa": "inventor",
+    "aula": "estruturas-numericas",
+    "origem": "acervo-local:estruturas-numericas-3:estruturas-numericas-3-1"
+  },
+  {
+    "faixa": "inventor",
+    "aula": "estruturas-numericas",
+    "origem": "acervo-local:estruturas-numericas-5:estruturas-numericas-5-1"
+  },
+  {
+    "faixa": "inventor",
+    "aula": "padroes",
+    "origem": "acervo-local:padroes-3:padroes-3-1"
+  },
+  {
+    "faixa": "inventor",
+    "aula": "padroes",
+    "origem": "acervo-local:padroes-4:padroes-4-1"
+  },
+  {
+    "faixa": "inventor",
+    "aula": "padroes",
+    "origem": "acervo-local:padroes-5:padroes-5-1"
+  },
+  {
+    "faixa": "inventor",
+    "aula": "medidas",
+    "origem": "acervo-local:medidas-5:medidas-5-1"
+  },
+  {
+    "faixa": "inventor",
+    "aula": "espaco",
+    "origem": "acervo-local:espaco-1:espaco-1-1"
+  },
+  {
+    "faixa": "inventor",
+    "aula": "espaco",
+    "origem": "acervo-local:espaco-4:espaco-4-1"
+  },
+  {
+    "faixa": "inventor",
+    "aula": "espaco",
+    "origem": "acervo-local:espaco-5:espaco-5-1"
+  },
+  {
+    "faixa": "inventor",
+    "aula": "invariantes",
+    "origem": "acervo-local:invariantes-3:invariantes-3-1"
+  },
+  {
+    "faixa": "arquiteto",
+    "aula": "contar-e-comparar",
+    "origem": "acervo-local:contar-e-comparar-5:contar-e-comparar-5-1"
+  },
+  {
+    "faixa": "arquiteto",
+    "aula": "padroes",
+    "origem": "acervo-local:padroes-3:padroes-3-1"
+  },
+  {
+    "faixa": "arquiteto",
+    "aula": "padroes",
+    "origem": "acervo-local:padroes-4:padroes-4-1"
+  },
+  {
+    "faixa": "arquiteto",
+    "aula": "padroes",
+    "origem": "acervo-local:padroes-5:padroes-5-1"
+  },
+  {
+    "faixa": "arquiteto",
+    "aula": "estruturas-numericas",
+    "origem": "acervo-local:estruturas-numericas-2:estruturas-numericas-2-1"
+  },
+  {
+    "faixa": "arquiteto",
+    "aula": "estruturas-numericas",
+    "origem": "acervo-local:estruturas-numericas-3:estruturas-numericas-3-1"
+  },
+  {
+    "faixa": "arquiteto",
+    "aula": "estruturas-numericas",
+    "origem": "acervo-local:estruturas-numericas-5:estruturas-numericas-5-1"
+  },
+  {
+    "faixa": "arquiteto",
+    "aula": "restos",
+    "origem": "acervo-local:restos-3:restos-3-1"
+  },
+  {
+    "faixa": "arquiteto",
+    "aula": "restos",
+    "origem": "acervo-local:restos-5:restos-5-1"
+  },
+  {
+    "faixa": "arquiteto",
+    "aula": "equacoes-em",
+    "origem": "acervo-local:equacoes-em-1:equacoes-em-1-1"
+  },
+  {
+    "faixa": "arquiteto",
+    "aula": "equacoes-em",
+    "origem": "acervo-local:equacoes-em-3:equacoes-em-3-1"
+  },
+  {
+    "faixa": "arquiteto",
+    "aula": "equacoes-em",
+    "origem": "acervo-local:equacoes-em-5:equacoes-em-5-1"
+  },
+  {
+    "faixa": "arquiteto",
+    "aula": "semelhanca",
+    "origem": "acervo-local:semelhanca-4:semelhanca-4-1"
+  },
+  {
+    "faixa": "arquiteto",
+    "aula": "espaco",
+    "origem": "acervo-local:espaco-1:espaco-1-1"
+  },
+  {
+    "faixa": "arquiteto",
+    "aula": "espaco",
+    "origem": "acervo-local:espaco-4:espaco-4-1"
+  },
+  {
+    "faixa": "arquiteto",
+    "aula": "espaco",
+    "origem": "acervo-local:espaco-5:espaco-5-1"
+  },
+  {
+    "faixa": "arquiteto",
+    "aula": "logica-n2",
+    "origem": "acervo-local:logica-n2-3:logica-n2-3-1"
+  },
+  {
+    "faixa": "arquiteto",
+    "aula": "invariantes",
+    "origem": "acervo-local:invariantes-3:invariantes-3-1"
+  },
+  {
+    "faixa": "visionario",
+    "aula": "contar-e-comparar",
+    "origem": "acervo-local:contar-e-comparar-5:contar-e-comparar-5-1"
+  },
+  {
+    "faixa": "visionario",
+    "aula": "padroes",
+    "origem": "acervo-local:padroes-3:padroes-3-1"
+  },
+  {
+    "faixa": "visionario",
+    "aula": "padroes",
+    "origem": "acervo-local:padroes-4:padroes-4-1"
+  },
+  {
+    "faixa": "visionario",
+    "aula": "padroes",
+    "origem": "acervo-local:padroes-5:padroes-5-1"
+  },
+  {
+    "faixa": "visionario",
+    "aula": "estruturas-numericas",
+    "origem": "acervo-local:estruturas-numericas-2:estruturas-numericas-2-1"
+  },
+  {
+    "faixa": "visionario",
+    "aula": "estruturas-numericas",
+    "origem": "acervo-local:estruturas-numericas-3:estruturas-numericas-3-1"
+  },
+  {
+    "faixa": "visionario",
+    "aula": "estruturas-numericas",
+    "origem": "acervo-local:estruturas-numericas-5:estruturas-numericas-5-1"
+  },
+  {
+    "faixa": "visionario",
+    "aula": "equacoes-em",
+    "origem": "acervo-local:equacoes-em-1:equacoes-em-1-1"
+  },
+  {
+    "faixa": "visionario",
+    "aula": "equacoes-em",
+    "origem": "acervo-local:equacoes-em-3:equacoes-em-3-1"
+  },
+  {
+    "faixa": "visionario",
+    "aula": "equacoes-em",
+    "origem": "acervo-local:equacoes-em-5:equacoes-em-5-1"
+  },
+  {
+    "faixa": "visionario",
+    "aula": "polinomios",
+    "origem": "acervo-local:polinomios-1:polinomios-1-1"
+  },
+  {
+    "faixa": "visionario",
+    "aula": "polinomios",
+    "origem": "acervo-local:polinomios-2:polinomios-2-1"
+  },
+  {
+    "faixa": "visionario",
+    "aula": "polinomios",
+    "origem": "acervo-local:polinomios-3:polinomios-3-1"
+  },
+  {
+    "faixa": "visionario",
+    "aula": "recorrencias",
+    "origem": "acervo-local:recorrencias-4:recorrencias-4-1"
+  },
+  {
+    "faixa": "visionario",
+    "aula": "inducao",
+    "origem": "acervo-local:inducao-2:inducao-2-1"
+  },
+  {
+    "faixa": "visionario",
+    "aula": "semelhanca",
+    "origem": "acervo-local:semelhanca-4:semelhanca-4-1"
+  },
+  {
+    "faixa": "visionario",
+    "aula": "coordenadas-em",
+    "origem": "acervo-local:coordenadas-em-2:coordenadas-em-2-1"
+  },
+  {
+    "faixa": "visionario",
+    "aula": "coordenadas-em",
+    "origem": "acervo-local:coordenadas-em-4:coordenadas-em-4-1"
+  },
+  {
+    "faixa": "visionario",
+    "aula": "coordenadas-em",
+    "origem": "acervo-local:coordenadas-em-5:coordenadas-em-5-1"
+  },
+  {
+    "faixa": "visionario",
+    "aula": "espaco",
+    "origem": "acervo-local:espaco-1:espaco-1-1"
+  },
+  {
+    "faixa": "visionario",
+    "aula": "espaco",
+    "origem": "acervo-local:espaco-4:espaco-4-1"
+  },
+  {
+    "faixa": "visionario",
+    "aula": "espaco",
+    "origem": "acervo-local:espaco-5:espaco-5-1"
+  },
+  {
+    "faixa": "visionario",
+    "aula": "trigonometria",
+    "origem": "acervo-local:trigonometria-2:trigonometria-2-1"
+  },
+  {
+    "faixa": "visionario",
+    "aula": "trigonometria",
+    "origem": "acervo-local:trigonometria-5:trigonometria-5-1"
+  },
+  {
+    "faixa": "visionario",
+    "aula": "probabilidade-em",
+    "origem": "acervo-local:probabilidade-em-4:probabilidade-em-4-1"
+  },
+  {
+    "faixa": "visionario",
+    "aula": "probabilidade-em",
+    "origem": "acervo-local:probabilidade-em-5:probabilidade-em-5-1"
+  },
+  {
+    "faixa": "visionario",
+    "aula": "logica-em",
+    "origem": "acervo-local:logica-em-3:logica-em-3-1"
+  },
+  {
+    "faixa": "visionario",
+    "aula": "invariantes",
+    "origem": "acervo-local:invariantes-3:invariantes-3-1"
+  },
+  {
+    "faixa": "visionario",
+    "aula": "argumentacao-em",
+    "origem": "acervo-local:argumentacao-em-5:argumentacao-em-5-1"
+  }
+]

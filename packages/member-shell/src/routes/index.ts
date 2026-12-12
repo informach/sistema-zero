@@ -10,6 +10,7 @@ import { captureCourseDownloadRead } from '../server/course-download-read'
 import { createFamilyLearnerList } from '../server/family-learner-list'
 import { createAvatarFileRoutes } from './avatar-files'
 import { createGalleryDeliveryRoutes } from './gallery-delivery'
+import { createGamificationLeagueRoutes } from './gamification-league'
 import { createLearningRoutes } from './learning'
 import { createLessonDrawingRoutes } from './lesson-drawing'
 import { createMoradaFileRoutes } from './morada-files'
@@ -1173,17 +1174,7 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
    * A divisão e a posição na liga da semana (a festa do fim da aula no Arquiteto). Só o que a
    * tela mostra: sem a lista dos colegas.
    */
-  const gamificationLeague = {
-    GET: async () => {
-      const { status, body } = await members.getLeague()
-      if (status !== 200 || !body)
-        return NextResponse.json({ league: null }, { status: status === 401 ? 401 : 200 })
-      return NextResponse.json(
-        { league: { tier: body.tier, position: body.myPosition } },
-        { status: 200 },
-      )
-    },
-  }
+  const gamificationLeague = createGamificationLeagueRoutes({ session, gateway })
 
   /** Ranking geral acumulado — paginação validada no BFF, identidade já redigida no members. */
   const gamificationRanking = {
@@ -1401,6 +1392,21 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
       if (readonly) return readonly
       const { slug, moduleId } = await ctx.params
       const { status, body } = await members.claimUnitChest(slug, moduleId)
+      return NextResponse.json(body ?? { ok: status === 200 }, { status })
+    },
+  }
+
+  /**
+   * Marco B (B5): o baú no fim de uma unidade da trilha (abre junto os baús dos módulos dos
+   * cursos da unidade). Escrita: a sessão em leitura é recusada.
+   */
+  const trackUnitChestClaim = {
+    POST: async (_req: Request, ctx: { params: Promise<{ id: string; unitId: string }> }) => {
+      const readonly = await requireWritableSession()
+      if (readonly) return readonly
+      const { id, unitId } = await ctx.params
+      if (!UUID_RE.test(id) || !UUID_RE.test(unitId)) return invalidInput()
+      const { status, body } = await members.claimTrackUnitChest(id, unitId)
       return NextResponse.json(body ?? { ok: status === 200 }, { status })
     },
   }
@@ -1679,10 +1685,15 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     learningProjectCheckWarm,
     learningActionCheck,
     learningNotes,
+    learningInvestigations,
+    learningInvestigation,
+    learnerInvestigationsRecent,
     quizAttempts,
     studioSubmit,
     pintaSubmit,
     moldaSubmit,
+    pensaSubmit,
+    pensaSubmissionGet,
   } = createLearningRoutes({ session, gateway })
   // O desenho como resposta no fim da aula do Explorador (o PNG refeito no bucket privado).
   const { learningDrawing } = createLessonDrawingRoutes({ session, gateway })
@@ -2223,6 +2234,7 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     missionsGet,
     missionClaim,
     unitChestClaim,
+    trackUnitChestClaim,
     studioRemix,
     studioActivityDay,
     vacationSet,
@@ -2242,6 +2254,10 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     learningActionCheck,
     learningNotes,
     learningDrawing,
+    // O diário de testes do Inventor: os testes da aula, um teste e os recentes do perfil.
+    learningInvestigations,
+    learningInvestigation,
+    learnerInvestigationsRecent,
     learningProgress,
     profilePreferences: createProfilePreferencesRoutes(session, gateway, paletteCookie),
     schoolProfilePreferences: createSchoolProfilePreferencesRoutes(deps.schoolTablet),
@@ -2268,6 +2284,8 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     pintaCarryover,
     pintaModel: createPintaLessonModelReadRoute(session, members),
     moldaSubmit,
+    pensaSubmit,
+    pensaSubmissionGet,
     moldaSubmissionGet,
 
     artSlots,

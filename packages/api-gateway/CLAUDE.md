@@ -1,5 +1,14 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## Observação dos circuitos em staging (12/12/2026)
+
+O JSON de `/metrics`, com a mesma proteção `METRICS_TOKEN`, inclui `circuits` por destino
+configurado. `StoreCircuitBreaker.inspect` lê o store e a cópia local, informa relógio/cooldown
+e presença de tentativa, sem expor seu token, adquirir slot ou encerrar tentativa. Estado
+malformado e store indisponível aparecem explicitamente. A leitura não atualiza o cache local
+do breaker. As respostas de métricas levam `private, no-store`; Prometheus conserva o formato.
+Prova: `tests/unit/circuit-inspection.test.ts`, com store real em memória e entrada HTTP real.
+
 ## L0: preferências do perfil na sessão de crachá (08/12/2026)
 
 O ramo escolar de `kidsMayAccess` permite apenas GET/PUT de `/members/preferences`, na rota JWT

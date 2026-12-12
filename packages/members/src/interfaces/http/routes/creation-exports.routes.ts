@@ -6,11 +6,13 @@ import {
 import { UnauthorizedError } from '@sistemazero/core/http'
 import { Elysia, t } from 'elysia'
 import type { CreationExportsService } from '../../../application/creations/creation-exports.service'
+import type { ResolveLearnerExecutionService } from '../../../application/learning/resolve-learner-execution.service'
 import {
   ExportacaoSoDaCriancaError,
   ExportacoesIndisponiveisError,
 } from '../../../domain/creations/creation-export.errors'
 import { assertInternalCaller, resolveAccountId, resolveUserId } from '../auth'
+import { createLearningStorageRequest } from '../learning-storage-request'
 
 /**
  * O perfil da criança na própria sessão (`x-auth-kids-context: student`): nem a conta adulta, nem o
@@ -45,11 +47,26 @@ const ExportacaoBody = t.Object(
  */
 export function creationExportsRoutes(deps: {
   service: Pick<CreationExportsService, 'registrar' | 'listar'> | undefined
+  learner?: Pick<ResolveLearnerExecutionService, 'resolve'>
+  clock?: () => Date
   internalToken: string | undefined
 }) {
   const servico = () => {
     if (!deps.service) throw new ExportacoesIndisponiveisError()
     return deps.service
+  }
+  const context = async (headers: Record<string, string | undefined>) => {
+    const child = criancaDaExportacao(headers)
+    if (!deps.learner) throw new ExportacoesIndisponiveisError()
+    const scope = await createLearningStorageRequest({
+      headers,
+      internalToken: deps.internalToken,
+      learner: deps.learner,
+      clock: deps.clock,
+    }).resolve()
+    if (scope.kind !== 'learner_profile' || scope.scope.identity.profileId !== child.profileId)
+      throw new ExportacaoSoDaCriancaError()
+    return scope
   }
   return new Elysia()
     .onRequest(({ set }) => {
@@ -62,12 +79,12 @@ export function creationExportsRoutes(deps: {
     })
     .get(
       '/members/creation-exports',
-      ({ headers, query }) => servico().listar(criancaDaExportacao(headers), query.ferramenta),
+      async ({ headers, query }) => servico().listar(await context(headers), query.ferramenta),
       { query: t.Object({ ferramenta: Ferramenta }, { additionalProperties: false }) },
     )
     .post(
       '/members/creation-exports',
-      ({ headers, body }) => servico().registrar(criancaDaExportacao(headers), body),
+      async ({ headers, body }) => servico().registrar(await context(headers), body),
       { body: ExportacaoBody },
     )
 }

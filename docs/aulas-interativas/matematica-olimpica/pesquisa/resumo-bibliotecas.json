@@ -1,0 +1,170 @@
+[
+  {
+    "faixa": "faisca",
+    "dificuldade": "basic",
+    "existentes": 0,
+    "novas": 23,
+    "total": 23,
+    "oficinas": 1
+  },
+  {
+    "faixa": "faisca",
+    "dificuldade": "intermediate",
+    "existentes": 0,
+    "novas": 20,
+    "total": 20,
+    "oficinas": 1
+  },
+  {
+    "faixa": "faisca",
+    "dificuldade": "advanced",
+    "existentes": 0,
+    "novas": 17,
+    "total": 17,
+    "oficinas": 1
+  },
+  {
+    "faixa": "explorador",
+    "dificuldade": "basic",
+    "existentes": 16,
+    "novas": 66,
+    "total": 82,
+    "oficinas": 1
+  },
+  {
+    "faixa": "explorador",
+    "dificuldade": "intermediate",
+    "existentes": 32,
+    "novas": 66,
+    "total": 98,
+    "oficinas": 1
+  },
+  {
+    "faixa": "explorador",
+    "dificuldade": "advanced",
+    "existentes": 4,
+    "novas": 45,
+    "total": 49,
+    "oficinas": 1
+  },
+  {
+    "faixa": "construtor",
+    "dificuldade": "basic",
+    "existentes": 18,
+    "novas": 102,
+    "total": 120,
+    "oficinas": 1
+  },
+  {
+    "faixa": "construtor",
+    "dificuldade": "intermediate",
+    "existentes": 60,
+    "novas": 102,
+    "total": 162,
+    "oficinas": 1
+  },
+  {
+    "faixa": "construtor",
+    "dificuldade": "advanced",
+    "existentes": 14,
+    "novas": 63,
+    "total": 77,
+    "oficinas": 1
+  },
+  {
+    "faixa": "inventor",
+    "dificuldade": "basic",
+    "existentes": 21,
+    "novas": 142,
+    "total": 163,
+    "oficinas": 1
+  },
+  {
+    "faixa": "inventor",
+    "dificuldade": "intermediate",
+    "existentes": 86,
+    "novas": 130,
+    "total": 216,
+    "oficinas": 1
+  },
+  {
+    "faixa": "inventor",
+    "dificuldade": "advanced",
+    "existentes": 36,
+    "novas": 79,
+    "total": 115,
+    "oficinas": 1
+  },
+  {
+    "faixa": "arquiteto",
+    "dificuldade": "basic",
+    "existentes": 17,
+    "novas": 162,
+    "total": 179,
+    "oficinas": 1
+  },
+  {
+    "faixa": "arquiteto",
+    "dificuldade": "intermediate",
+    "existentes": 91,
+    "novas": 150,
+    "total": 241,
+    "oficinas": 1
+  },
+  {
+    "faixa": "arquiteto",
+    "dificuldade": "advanced",
+    "existentes": 48,
+    "novas": 90,
+    "total": 138,
+    "oficinas": 1
+  },
+  {
+    "faixa": "visionario",
+    "dificuldade": "basic",
+    "existentes": 21,
+    "novas": 173,
+    "total": 194,
+    "oficinas": 1
+  },
+  {
+    "faixa": "visionario",
+    "dificuldade": "intermediate",
+    "existentes": 103,
+    "novas": 167,
+    "total": 270,
+    "oficinas": 1
+  },
+  {
+    "faixa": "visionario",
+    "dificuldade": "advanced",
+    "existentes": 55,
+    "novas": 95,
+    "total": 150,
+    "oficinas": 1
+  },
+  {
+    "faixa": "realizador",
+    "dificuldade": "basic",
+    "existentes": 0,
+    "novas": 198,
+    "total": 198,
+    "oficinas": 1
+  },
+  {
+    "faixa": "realizador",
+    "dificuldade": "intermediate",
+    "existentes": 0,
+    "novas": 192,
+    "total": 192,
+    "oficinas": 1
+  },
+  {
+    "faixa": "realizador",
+    "dificuldade": "advanced",
+    "existentes": 0,
+    "novas": 108,
+    "total": 108,
+    "oficinas": 1
+  }
+]

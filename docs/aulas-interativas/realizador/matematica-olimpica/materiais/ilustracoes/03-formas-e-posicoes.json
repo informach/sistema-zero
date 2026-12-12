@@ -1,0 +1,43 @@
+{
+  "kind": "illustration",
+  "title": "A posição muda. A forma continua.",
+  "description": "Dois quadrados iguais, um apoiado numa base e outro girado; os quatro lados permanecem iguais. Ao lado, um triângulo e um círculo para comparar.",
+  "width": 800,
+  "height": 440,
+  "elements": [
+    {
+      "shape": "rect",
+      "origin": [110, 100],
+      "width": 110,
+      "height": 110,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "polygon",
+      "points": [[430, 80], [510, 160], [430, 240], [350, 160]],
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "polygon",
+      "points": [[120, 360], [200, 270], [280, 360]],
+      "color": "amber",
+      "outline": true
+    },
+    {
+      "shape": "circle",
+      "center": [570, 315],
+      "radius": 55,
+      "color": "violet",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [100, 50],
+      "text": "Olhe os lados.",
+      "size": 25,
+      "color": "ink"
+    }
+  ]
+}

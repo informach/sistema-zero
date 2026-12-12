@@ -1,0 +1,1 @@
+ALTER TABLE "members"."pensa_boards" ADD COLUMN "thumb" text;

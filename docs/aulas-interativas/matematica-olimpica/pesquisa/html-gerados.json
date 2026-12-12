@@ -1,0 +1,233 @@
+[
+  {
+    "band": "faisca",
+    "stem": "apostila",
+    "html": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/apostila.html",
+    "conteudo": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/apostila.conteudo.json",
+    "output": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/apostila.pdf"
+  },
+  {
+    "band": "faisca",
+    "stem": "atividades",
+    "html": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/atividades.html",
+    "conteudo": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/atividades.conteudo.json",
+    "output": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/atividades.pdf"
+  },
+  {
+    "band": "faisca",
+    "stem": "resolucoes",
+    "html": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/resolucoes.html",
+    "conteudo": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/resolucoes.conteudo.json",
+    "output": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/resolucoes.pdf"
+  },
+  {
+    "band": "explorador",
+    "stem": "apostila",
+    "html": "docs/aulas-interativas/explorador/matematica-olimpica/materiais/apostila.html",
+    "conteudo": "docs/aulas-interativas/explorador/matematica-olimpica/materiais/apostila.conteudo.json",
+    "output": "docs/aulas-interativas/explorador/matematica-olimpica/materiais/apostila.pdf"
+  },
+  {
+    "band": "explorador",
+    "stem": "atividades",
+    "html": "docs/aulas-interativas/explorador/matematica-olimpica/materiais/atividades.html",
+    "conteudo": "docs/aulas-interativas/explorador/matematica-olimpica/materiais/atividades.conteudo.json",
+    "output": "docs/aulas-interativas/explorador/matematica-olimpica/materiais/atividades.pdf"
+  },
+  {
+    "band": "explorador",
+    "stem": "resolucoes",
+    "html": "docs/aulas-interativas/explorador/matematica-olimpica/materiais/resolucoes.html",
+    "conteudo": "docs/aulas-interativas/explorador/matematica-olimpica/materiais/resolucoes.conteudo.json",
+    "output": "docs/aulas-interativas/explorador/matematica-olimpica/materiais/resolucoes.pdf"
+  },
+  {
+    "band": "explorador",
+    "stem": "cadernos-de-prova",
+    "html": "docs/aulas-interativas/explorador/matematica-olimpica/simulados/cadernos-de-prova.html",
+    "conteudo": "docs/aulas-interativas/explorador/matematica-olimpica/simulados/cadernos-de-prova.conteudo.json",
+    "output": "docs/aulas-interativas/explorador/matematica-olimpica/simulados/cadernos-de-prova.pdf"
+  },
+  {
+    "band": "explorador",
+    "stem": "correcao-comentada",
+    "html": "docs/aulas-interativas/explorador/matematica-olimpica/simulados/correcao-comentada.html",
+    "conteudo": "docs/aulas-interativas/explorador/matematica-olimpica/simulados/correcao-comentada.conteudo.json",
+    "output": "docs/aulas-interativas/explorador/matematica-olimpica/simulados/correcao-comentada.pdf"
+  },
+  {
+    "band": "construtor",
+    "stem": "apostila",
+    "html": "docs/aulas-interativas/construtor/matematica-olimpica/materiais/apostila.html",
+    "conteudo": "docs/aulas-interativas/construtor/matematica-olimpica/materiais/apostila.conteudo.json",
+    "output": "docs/aulas-interativas/construtor/matematica-olimpica/materiais/apostila.pdf"
+  },
+  {
+    "band": "construtor",
+    "stem": "atividades",
+    "html": "docs/aulas-interativas/construtor/matematica-olimpica/materiais/atividades.html",
+    "conteudo": "docs/aulas-interativas/construtor/matematica-olimpica/materiais/atividades.conteudo.json",
+    "output": "docs/aulas-interativas/construtor/matematica-olimpica/materiais/atividades.pdf"
+  },
+  {
+    "band": "construtor",
+    "stem": "resolucoes",
+    "html": "docs/aulas-interativas/construtor/matematica-olimpica/materiais/resolucoes.html",
+    "conteudo": "docs/aulas-interativas/construtor/matematica-olimpica/materiais/resolucoes.conteudo.json",
+    "output": "docs/aulas-interativas/construtor/matematica-olimpica/materiais/resolucoes.pdf"
+  },
+  {
+    "band": "construtor",
+    "stem": "cadernos-de-prova",
+    "html": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/cadernos-de-prova.html",
+    "conteudo": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/cadernos-de-prova.conteudo.json",
+    "output": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/cadernos-de-prova.pdf"
+  },
+  {
+    "band": "construtor",
+    "stem": "correcao-comentada",
+    "html": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/correcao-comentada.html",
+    "conteudo": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/correcao-comentada.conteudo.json",
+    "output": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/correcao-comentada.pdf"
+  },
+  {
+    "band": "inventor",
+    "stem": "apostila",
+    "html": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/apostila.html",
+    "conteudo": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/apostila.conteudo.json",
+    "output": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/apostila.pdf"
+  },
+  {
+    "band": "inventor",
+    "stem": "atividades",
+    "html": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/atividades.html",
+    "conteudo": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/atividades.conteudo.json",
+    "output": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/atividades.pdf"
+  },
+  {
+    "band": "inventor",
+    "stem": "resolucoes",
+    "html": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/resolucoes.html",
+    "conteudo": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/resolucoes.conteudo.json",
+    "output": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/resolucoes.pdf"
+  },
+  {
+    "band": "inventor",
+    "stem": "cadernos-de-prova",
+    "html": "docs/aulas-interativas/inventor/matematica-olimpica/simulados/cadernos-de-prova.html",
+    "conteudo": "docs/aulas-interativas/inventor/matematica-olimpica/simulados/cadernos-de-prova.conteudo.json",
+    "output": "docs/aulas-interativas/inventor/matematica-olimpica/simulados/cadernos-de-prova.pdf"
+  },
+  {
+    "band": "inventor",
+    "stem": "correcao-comentada",
+    "html": "docs/aulas-interativas/inventor/matematica-olimpica/simulados/correcao-comentada.html",
+    "conteudo": "docs/aulas-interativas/inventor/matematica-olimpica/simulados/correcao-comentada.conteudo.json",
+    "output": "docs/aulas-interativas/inventor/matematica-olimpica/simulados/correcao-comentada.pdf"
+  },
+  {
+    "band": "arquiteto",
+    "stem": "apostila",
+    "html": "docs/aulas-interativas/arquiteto/matematica-olimpica/materiais/apostila.html",
+    "conteudo": "docs/aulas-interativas/arquiteto/matematica-olimpica/materiais/apostila.conteudo.json",
+    "output": "docs/aulas-interativas/arquiteto/matematica-olimpica/materiais/apostila.pdf"
+  },
+  {
+    "band": "arquiteto",
+    "stem": "atividades",
+    "html": "docs/aulas-interativas/arquiteto/matematica-olimpica/materiais/atividades.html",
+    "conteudo": "docs/aulas-interativas/arquiteto/matematica-olimpica/materiais/atividades.conteudo.json",
+    "output": "docs/aulas-interativas/arquiteto/matematica-olimpica/materiais/atividades.pdf"
+  },
+  {
+    "band": "arquiteto",
+    "stem": "resolucoes",
+    "html": "docs/aulas-interativas/arquiteto/matematica-olimpica/materiais/resolucoes.html",
+    "conteudo": "docs/aulas-interativas/arquiteto/matematica-olimpica/materiais/resolucoes.conteudo.json",
+    "output": "docs/aulas-interativas/arquiteto/matematica-olimpica/materiais/resolucoes.pdf"
+  },
+  {
+    "band": "arquiteto",
+    "stem": "cadernos-de-prova",
+    "html": "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/cadernos-de-prova.html",
+    "conteudo": "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/cadernos-de-prova.conteudo.json",
+    "output": "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/cadernos-de-prova.pdf"
+  },
+  {
+    "band": "arquiteto",
+    "stem": "correcao-comentada",
+    "html": "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/correcao-comentada.html",
+    "conteudo": "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/correcao-comentada.conteudo.json",
+    "output": "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/correcao-comentada.pdf"
+  },
+  {
+    "band": "visionario",
+    "stem": "apostila",
+    "html": "docs/aulas-interativas/visionario/matematica-olimpica/materiais/apostila.html",
+    "conteudo": "docs/aulas-interativas/visionario/matematica-olimpica/materiais/apostila.conteudo.json",
+    "output": "docs/aulas-interativas/visionario/matematica-olimpica/materiais/apostila.pdf"
+  },
+  {
+    "band": "visionario",
+    "stem": "atividades",
+    "html": "docs/aulas-interativas/visionario/matematica-olimpica/materiais/atividades.html",
+    "conteudo": "docs/aulas-interativas/visionario/matematica-olimpica/materiais/atividades.conteudo.json",
+    "output": "docs/aulas-interativas/visionario/matematica-olimpica/materiais/atividades.pdf"
+  },
+  {
+    "band": "visionario",
+    "stem": "resolucoes",
+    "html": "docs/aulas-interativas/visionario/matematica-olimpica/materiais/resolucoes.html",
+    "conteudo": "docs/aulas-interativas/visionario/matematica-olimpica/materiais/resolucoes.conteudo.json",
+    "output": "docs/aulas-interativas/visionario/matematica-olimpica/materiais/resolucoes.pdf"
+  },
+  {
+    "band": "visionario",
+    "stem": "cadernos-de-prova",
+    "html": "docs/aulas-interativas/visionario/matematica-olimpica/simulados/cadernos-de-prova.html",
+    "conteudo": "docs/aulas-interativas/visionario/matematica-olimpica/simulados/cadernos-de-prova.conteudo.json",
+    "output": "docs/aulas-interativas/visionario/matematica-olimpica/simulados/cadernos-de-prova.pdf"
+  },
+  {
+    "band": "visionario",
+    "stem": "correcao-comentada",
+    "html": "docs/aulas-interativas/visionario/matematica-olimpica/simulados/correcao-comentada.html",
+    "conteudo": "docs/aulas-interativas/visionario/matematica-olimpica/simulados/correcao-comentada.conteudo.json",
+    "output": "docs/aulas-interativas/visionario/matematica-olimpica/simulados/correcao-comentada.pdf"
+  },
+  {
+    "band": "realizador",
+    "stem": "apostila",
+    "html": "docs/aulas-interativas/realizador/matematica-olimpica/materiais/apostila.html",
+    "conteudo": "docs/aulas-interativas/realizador/matematica-olimpica/materiais/apostila.conteudo.json",
+    "output": "docs/aulas-interativas/realizador/matematica-olimpica/materiais/apostila.pdf"
+  },
+  {
+    "band": "realizador",
+    "stem": "atividades",
+    "html": "docs/aulas-interativas/realizador/matematica-olimpica/materiais/atividades.html",
+    "conteudo": "docs/aulas-interativas/realizador/matematica-olimpica/materiais/atividades.conteudo.json",
+    "output": "docs/aulas-interativas/realizador/matematica-olimpica/materiais/atividades.pdf"
+  },
+  {
+    "band": "realizador",
+    "stem": "resolucoes",
+    "html": "docs/aulas-interativas/realizador/matematica-olimpica/materiais/resolucoes.html",
+    "conteudo": "docs/aulas-interativas/realizador/matematica-olimpica/materiais/resolucoes.conteudo.json",
+    "output": "docs/aulas-interativas/realizador/matematica-olimpica/materiais/resolucoes.pdf"
+  },
+  {
+    "band": "pais",
+    "stem": "apostila",
+    "html": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/materiais/apostila.html",
+    "conteudo": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/materiais/apostila.conteudo.json",
+    "output": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/materiais/apostila.pdf"
+  },
+  {
+    "band": "professores",
+    "stem": "apostila",
+    "html": "docs/aulas-interativas/professores/ensinar-matematica-olimpica/materiais/apostila.html",
+    "conteudo": "docs/aulas-interativas/professores/ensinar-matematica-olimpica/materiais/apostila.conteudo.json",
+    "output": "docs/aulas-interativas/professores/ensinar-matematica-olimpica/materiais/apostila.pdf"
+  }
+]

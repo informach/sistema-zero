@@ -1,0 +1,25 @@
+[engaging, energetic, conversational voice] Uma tabela cruza informações. Primeiro leia o título, depois o significado das linhas, colunas, legendas e unidades. Uma célula pode representar o encontro entre uma categoria e um horário, não um total. Some somente quantidades comparáveis. Para descobrir um valor ausente, use o total e retire os valores conhecidos, conferindo se as categorias não se sobrepõem. Em gráficos, observe onde a escala começa e o valor de cada intervalo. Barras desenhadas com larguras diferentes podem enganar; a quantidade deve ser lida no eixo combinado. Uma conclusão precisa responder à pergunta usando apenas os dados disponíveis. Ter mais observações numa categoria não explica, sozinho, a causa dessa diferença. Mostre o cálculo e diga o que ele permite concluir.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Comece dizendo o que esta situação pede. Escolha desenho, tabela ou conta para acompanhá-la. Leia categorias, unidade e escala antes de comparar números. Uma tabela tem frequências 5, 3 e 3 em categorias exclusivas. Qual é o total? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Somando as três frequências: 11. Se alguma operação ou palavra for nova, retome-a com o exemplo antes de avançar.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Leia categorias, unidade e escala antes de comparar números. Uma tabela tem frequências 6, 4 e 3 em categorias exclusivas. Qual é o total? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Somando as três frequências: 13. Compare o raciocínio com o modelo. Apoio de leitura continua disponível.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Resolva este caso em etapas e mantenha um registro que permita retomar depois. Leia categorias, unidade e escala antes de comparar números. As medidas são 2, 4 e 9. Qual é a mediana? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Os valores estão em ordem; a mediana é o central. Confira a unidade e as condições; você pode explicar por fala ou esquema antes da escrita.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Observe uma mudança na pergunta e decida quais partes do método permanecem úteis. Leia categorias, unidade e escala antes de comparar números. As medidas são 3, 5 e 10. Qual é a mediana? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Os valores estão em ordem; a mediana é o central. Diga por que a resposta atende à situação, além de conferir a conta.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Prepare uma justificativa para este novo caso, com o apoio necessário. Leia categorias, unidade e escala antes de comparar números. As medidas são 4, 6 e 11. Acrescenta-se 104. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Média inicial é igual a 7.0; final é igual a 31.25. Mediana inicial é igual a 6; final é igual a 8.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média. Combine uma retomada em outro contexto e observe se consegue escolher o método. A experiência anterior não dispensa essa verificação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Somar subtotais com seus próprios componentes ou ler a altura da barra sem conferir a escala. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.

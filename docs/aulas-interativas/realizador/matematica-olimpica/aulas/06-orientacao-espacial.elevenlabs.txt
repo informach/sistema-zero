@@ -1,0 +1,25 @@
+[engaging, energetic, conversational voice] Uma orientação só funciona com uma referência clara. Na malha, uma instrução pode dizer andar duas casas para a direita da página; outra pode dizer virar à direita de quem caminha. Elas podem produzir movimentos diferentes. Marque a posição inicial e a direção para a qual o personagem olha. Transladar é deslizar sem virar; girar é mudar a orientação em torno de um ponto; refletir é produzir a imagem em um espelho. Ao olhar uma construção por trás, a ordem aparente pode se inverter. Use uma peça marcada para acompanhar a transformação. Não conclua que duas figuras são iguais apenas pela cor: compare posições relativas, medidas e orientação. Antes de executar uma sequência, acompanhe-a com o dedo ou com uma peça física.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Comece dizendo o que esta situação pede. Escolha desenho, tabela ou conta para acompanhá-la. Marque partida, destino e movimentos permitidos antes de contar. Um trajeto tem 4 passos para a direita e 2 para cima, sem voltas. Quantos passos tem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 4 mais 2 é igual a 6. Se alguma operação ou palavra for nova, retome-a com o exemplo antes de avançar.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Identifique os dados, a condição e a pergunta antes de decidir. Uma seta aponta para cima. Quantos quartos de volta no mesmo sentido a trazem à direção inicial? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Quatro quartos de volta completam uma volta. Compare o raciocínio com o modelo. Apoio de leitura continua disponível.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Resolva este caso em etapas e mantenha um registro que permita retomar depois. Marque partida, destino e movimentos permitidos antes de contar. Numa malha sem obstáculos, quantos caminhos usam exatamente 3 passos para a direita e 2 para cima, em qualquer ordem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Escolha as 2 posições dos passos para cima entre 5: C(5,2) é igual a 10. Confira a unidade e as condições; você pode explicar por fala ou esquema antes da escrita.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Observe uma mudança na pergunta e decida quais partes do método permanecem úteis. Identifique os dados, a condição e a pergunta antes de decidir. Uma roda avança um quarto de volta horário a cada passo. Após 13 passos, quantos quartos horários desde a posição inicial descrevem a posição final? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Reduza 13 módulo quatro: resto 1. Diga por que a resposta atende à situação, além de conferir a conta.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Prepare uma justificativa para este novo caso, com o apoio necessário. Marque partida, destino e movimentos permitidos antes de contar. Na malha sem obstáculos, parta de (0,0) e chegue a (2,2), só para a direita ou para cima. Quantos caminhos passam por (1,1)? Quantos evitam esse ponto? Justifique. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Passam 4: C(2,1) até o ponto e duas ordens depois. Totais C(4,2) é igual a 6. Evitam 2. Combine uma retomada em outro contexto e observe se consegue escolher o método. A experiência anterior não dispensa essa verificação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Trocar direita da página por direita do personagem ou confundir um espelho com um giro. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.

@@ -1,0 +1,118 @@
+{
+  "kind": "illustration",
+  "title": "Uma regra, vários valores",
+  "description": "Gráfico da regra y=x+1 nos pontos de x igual a zero, um, dois e três. A tabela relaciona cada entrada à saída correspondente.",
+  "width": 800,
+  "height": 440,
+  "elements": [
+    {
+      "shape": "line",
+      "points": [[100, 340], [470, 340]],
+      "color": "ink",
+      "dashed": false
+    },
+    {
+      "shape": "line",
+      "points": [[100, 340], [100, 70]],
+      "color": "ink",
+      "dashed": false
+    },
+    {
+      "shape": "line",
+      "points": [[100, 285], [190, 230], [280, 175], [370, 120]],
+      "color": "blue",
+      "dashed": false
+    },
+    {
+      "shape": "circle",
+      "center": [100, 285],
+      "radius": 7,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "text",
+      "origin": [92, 373],
+      "text": "0",
+      "size": 20,
+      "color": "ink"
+    },
+    {
+      "shape": "circle",
+      "center": [190, 230],
+      "radius": 7,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "text",
+      "origin": [182, 373],
+      "text": "1",
+      "size": 20,
+      "color": "ink"
+    },
+    {
+      "shape": "circle",
+      "center": [280, 175],
+      "radius": 7,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "text",
+      "origin": [272, 373],
+      "text": "2",
+      "size": 20,
+      "color": "ink"
+    },
+    {
+      "shape": "circle",
+      "center": [370, 120],
+      "radius": 7,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "text",
+      "origin": [362, 373],
+      "text": "3",
+      "size": 20,
+      "color": "ink"
+    },
+    {
+      "shape": "text",
+      "origin": [540, 100],
+      "text": "x     y",
+      "size": 27,
+      "color": "ink"
+    },
+    {
+      "shape": "text",
+      "origin": [540, 155],
+      "text": "0     1",
+      "size": 27,
+      "color": "ink"
+    },
+    {
+      "shape": "text",
+      "origin": [540, 210],
+      "text": "1     2",
+      "size": 27,
+      "color": "ink"
+    },
+    {
+      "shape": "text",
+      "origin": [540, 265],
+      "text": "2     3",
+      "size": 27,
+      "color": "ink"
+    },
+    {
+      "shape": "text",
+      "origin": [540, 320],
+      "text": "3     4",
+      "size": 27,
+      "color": "ink"
+    }
+  ]
+}

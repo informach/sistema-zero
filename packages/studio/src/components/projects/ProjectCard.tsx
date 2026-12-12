@@ -1,4 +1,5 @@
-import { creatorGalleryWhen } from '@sistemazero/ui/creator-gallery-band'
+import { CreatorGalleryMeta, creatorGalleryWhen } from '@sistemazero/ui/creator-gallery-band'
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import type { JSX, KeyboardEvent as ReactKeyboardEvent } from 'react'
 import { memo, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -34,6 +35,11 @@ export interface ProjectCardProps {
    * de sempre. O menu, renomear, duplicar, exportar e apagar são os mesmos nos três.
    */
   layout?: 'card' | 'block' | 'row'
+  /**
+   * O portfólio do Visionário e a tabela do Realizador (C3, 12/12/2026): o número de versões dos
+   * blocos, SÓ quando o projeto tem versões (nunca um número de exemplo).
+   */
+  meta?: boolean
 }
 
 // Um formatador por módulo: `toLocaleString` com objeto de opções criava um `Intl.DateTimeFormat`
@@ -82,8 +88,11 @@ export const ProjectCard = memo(function ProjectCard({
   takenNames,
   originName,
   layout = 'card',
+  meta = false,
 }: ProjectCardProps): JSX.Element {
   const t = useSharedT()
+  // Nas faixas a única cor da galeria é o botão de começar: o "Abrir" do cartão é o secundário.
+  const inBand = Boolean(useCreatorPresentation()?.band)
   const [editing, setEditing] = useState(false)
   const [opening, setOpening] = useState(false)
   const [draft, setDraft] = useState(summary.name)
@@ -499,6 +508,7 @@ export const ProjectCard = memo(function ProjectCard({
             )}
           </p>
         ) : null}
+        {meta && !editing ? <CreatorGalleryMeta versions={summary.blockVersionCount} /> : null}
 
         {!editing && (
           // Capa capturada ao sair do editor. `pointer-events-none` deixa o clique
@@ -580,10 +590,11 @@ export const ProjectCard = memo(function ProjectCard({
             </span>
           )}
           {/* A pílula azul chapada de largura inteira, com a pasta aberta (a imagem-modelo). O
-              nome acessível segue "Abrir" (o e2e usa) — o ícone é decorativo. */}
+              nome acessível segue "Abrir" (o e2e usa) — o ícone é decorativo. Nas faixas (C3,
+              12/12/2026) é o secundário da faixa: a única cor da galeria é o botão de começar. */}
           <button
             type="button"
-            className={`sz-project-card__foot-item sz-project-card__open sz-tool-pill sz-tool-pill--primary w-full ${layout === 'block' ? 'min-h-14 text-lg' : ''}`}
+            className={`sz-project-card__foot-item sz-project-card__open sz-tool-pill ${inBand ? '' : 'sz-tool-pill--primary'} w-full ${layout === 'block' ? 'min-h-14 text-lg' : ''}`}
             disabled={opening}
             onPointerDown={prefetch}
             onClick={(e) => {

@@ -57,6 +57,8 @@ function fixture(
     licenseOffline?: boolean
     auditOffline?: boolean
     auditAdvanceMs?: number
+    waitAt?: 'identity' | 'policy' | 'grants' | 'audit'
+    identityAdvanceMs?: number
   } = {},
 ) {
   const calls: string[] = [],
@@ -78,6 +80,8 @@ function fixture(
     identity: {
       async scope(receivedActor, receivedSelection) {
         calls.push('identity')
+        if (options.waitAt === 'identity') await Bun.sleep(2_100)
+        elapsed += options.identityAdvanceMs ?? 0
         expect(receivedActor.sessionId).toBe(actor.sessionId)
         expect(receivedSelection).toEqual(selection)
         if (options.identity === 'offline') throw new Error('secret-dependency-context')
@@ -91,6 +95,7 @@ function fixture(
     policy: {
       async policy() {
         calls.push('policy')
+        if (options.waitAt === 'policy') await Bun.sleep(2_100)
         if (options.policy === 'offline') throw new Error('secret-dependency-context')
         return {
           state: 'available',
@@ -102,11 +107,13 @@ function fixture(
     rights: {
       async evidence() {
         calls.push('grants')
+        if (options.waitAt === 'grants') await Bun.sleep(2_100)
         if (options.licenseOffline) throw new Error('secret-dependency-context')
         return [evidence]
       },
       async recordDecision(input) {
         calls.push('audit')
+        if (options.waitAt === 'audit') await Bun.sleep(2_100)
         if (options.auditOffline) throw new Error('secret-dependency-context')
         audits.push(input.decision)
         elapsed += options.auditAdvanceMs ?? 0
@@ -172,6 +179,26 @@ describe('orquestração da decisão com dependências atuais', () => {
     })
     expect(f.audits).toHaveLength(1)
     expect(f.errors).toEqual(['access.decision.expired_before_delivery'])
+  })
+  for (const waitAt of ['identity', 'policy', 'grants', 'audit'] as const) {
+    test(`janela original não se renova com relógio civil parado: ${waitAt}`, async () => {
+      const f = fixture({ waitAt })
+      expect((await f.service.decide(actor, selection)).status).toBe('temporarily_unavailable')
+      expect(f.calls).toEqual(
+        waitAt === 'identity'
+          ? ['identity', 'audit']
+          : waitAt === 'policy'
+            ? ['identity', 'policy', 'audit']
+            : ['identity', 'policy', 'grants', 'audit'],
+      )
+      expect(f.audits).toHaveLength(1)
+      if (waitAt !== 'audit') expect(f.audits[0]?.status).toBe('temporarily_unavailable')
+    })
+  }
+  test('recuo civil durante a identidade não abre outra janela de política e licença', async () => {
+    const f = fixture({ identityAdvanceMs: -1 })
+    expect((await f.service.decide(actor, selection)).status).toBe('temporarily_unavailable')
+    expect(f.calls).toEqual(['identity', 'audit'])
   })
   test('auditoria obrigatória fora do ar impede autorização sem registro', async () => {
     const f = fixture({ auditOffline: true })

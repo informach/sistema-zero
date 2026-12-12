@@ -478,3 +478,232 @@ describe('o aquecimento do contêiner ao abrir a parte (23/11/2026)', () => {
     expect(fake.warmed).toEqual([])
   })
 })
+
+test.each([
+  'kids',
+  'adult',
+] as const)('an unresolved model role returns a technical response for %s without progress or rewards', async (audience) => {
+  const model = classico()
+  const initial = {
+    ...model,
+    ir: {
+      ...model.ir,
+      behavior: {
+        ...model.ir.behavior,
+        start: [
+          { type: 'var', __id: 'actor', name: 'heroi', value: { type: 'bool', value: false } },
+        ],
+      },
+    },
+  }
+  const fake = fakeExecutor(() => true)
+  const ctx = setup(fake.executor, initial, audience)
+  const response = await ctx.check(COM_LACO)
+  expect(response.status).toBe(424)
+  expect(await response.json()).toMatchObject({
+    error: { code: 'PROJECT_CHECK_SYMBOL_UNRESOLVED' },
+  })
+  expect(fake.calls).toHaveLength(0)
+  expect((await ctx.read()).sectionProgress.sections[0]?.objectives).toBeUndefined()
+  expect(ctx.gamification.events).toHaveLength(0)
+})
+
+test.each([
+  ['kids', false],
+  ['adult', false],
+  ['kids', true],
+  ['adult', true],
+] as const)('learner-created roles use only this section private examples for %s; private update=%s', async (audience, privateUpdate) => {
+  const observed: string[] = []
+  let mutateReference = () => {}
+  const executor: ProjectExecutionChecker = {
+    async check(input) {
+      return {
+        results: input.objectives.map((objective) => {
+          const rule = objective.rule
+          if (rule.type !== 'behavior' || rule.expect.target.kind !== 'value')
+            throw new Error('Wrong test criterion')
+          observed.push(rule.expect.target.path)
+          const captured = input.project
+          if (
+            typeof captured !== 'object' ||
+            captured === null ||
+            !('files' in captured) ||
+            typeof captured.files !== 'object' ||
+            captured.files === null ||
+            !('script.js' in captured.files) ||
+            typeof captured.files['script.js'] !== 'string'
+          )
+            throw new Error('Missing captured source')
+          const passed = new Function(
+            `${captured.files['script.js']}\ntry { return ${rule.expect.target.path} === false } catch { return false }`,
+          )()
+          mutateReference()
+          return { id: objective.id, passed }
+        }),
+      }
+    },
+  }
+  const ctx = setup(executor, classico(), audience)
+  const structure = ctx.learningRepository.structures.get(ctx.lessonId)
+  const section = structure?.sections[0]
+  const workspace = ctx.courses.blocks.find(
+    (block) => block.lessonId === ctx.lessonId && block.kind === 'studio',
+  )
+  if (!structure || !section || !workspace || workspace.content.kind !== 'studio')
+    throw new Error('Missing fixture workspace')
+  const author = (name: string, id: string) => ({
+    formatVersion: 2 as const,
+    name: 'Referência privada',
+    installedExtensions: [],
+    files: { 'index.html': '', 'style.css': '', 'script.js': `let ${name} = false;` },
+    ir: {
+      version: 2,
+      html: [],
+      css: [],
+      extensions: [],
+      behavior: {
+        molds: [],
+        loops: [],
+        events: [],
+        start: [{ type: 'var', __id: id, name, value: { type: 'bool', value: false } }],
+      },
+    },
+  })
+  const solutionId = randomUUID(),
+    otherId = randomUUID(),
+    otherSection = randomUUID()
+  workspace.content.projectExamples = {
+    version: 1,
+    examples: {
+      [solutionId]: author('temChave', 'author-memory'),
+      [otherId]: author('outroPapel', 'other-memory'),
+    },
+    sections: {
+      [section.id]: { solutionExampleId: solutionId },
+      [otherSection]: { solutionExampleId: otherId },
+    },
+  }
+  structure.sections.push({
+    ...defaultLessonSection(otherSection, 'Outra parte', []),
+    workspaceBlockId: workspace.id,
+  })
+  section.completion = {
+    version: 1,
+    blockIds: [],
+    projectChecks: [
+      {
+        id: 'memory',
+        label: 'Crie a lembrança',
+        rule: {
+          type: 'behavior',
+          steps: [],
+          expect: { target: { kind: 'value', path: 'temChave' }, compare: 'equals', value: false },
+        },
+      },
+    ],
+  }
+  const publicRevision = workspace.contentRevision
+  if (privateUpdate)
+    mutateReference = () => {
+      if (workspace.content.kind !== 'studio') throw new Error('Missing workspace')
+      delete workspace.content.projectExamples
+    }
+  const response = await ctx.check(author('possoAbrir', 'learner-memory'))
+  if (privateUpdate) {
+    expect(workspace.contentRevision).toBe(publicRevision)
+    expect(response.status).toBe(409)
+    expect((await ctx.read()).sectionProgress.sections[0]?.objectives).toBeUndefined()
+    expect(ctx.gamification.events).toHaveLength(0)
+    return
+  }
+  expect(response.status).toBe(200)
+  const body = await response.json()
+  expect(body.passed).toBe(true)
+  expect(observed).toEqual(['possoAbrir'])
+  expect(JSON.stringify(body)).not.toContain('temChave')
+  expect(JSON.stringify(body)).not.toContain('outroPapel')
+})
+
+test('admin execution tests bind private section references without granting learner progress', async () => {
+  const executor: ProjectExecutionChecker = {
+    async check(input) {
+      const captured = input.project as { files: { 'script.js': string } }
+      return {
+        results: input.objectives.map(({ id, rule }) => {
+          if (rule.type !== 'behavior' || rule.expect.target.kind !== 'value')
+            throw new Error('Wrong criterion')
+          return {
+            id,
+            passed:
+              new Function(
+                `${captured.files['script.js']}\nreturn ${rule.expect.target.path} === false`,
+              )() === true,
+          }
+        }),
+      }
+    },
+  }
+  const ctx = setup(executor)
+  const memory = (name: string, value: boolean) => ({
+    formatVersion: 2,
+    name: 'Referência privada',
+    installedExtensions: [],
+    files: { 'index.html': '', 'style.css': '', 'script.js': `let ${name} = ${value};` },
+    ir: {
+      version: 2,
+      html: [],
+      css: [],
+      extensions: [],
+      behavior: {
+        molds: [],
+        events: [],
+        loops: [],
+        start: [{ type: 'var', name, value: { type: 'bool', value } }],
+      },
+    },
+  })
+  const reference = memory('temChave', false)
+  const body = {
+    initialProject: classico(),
+    referenceProjects: [reference],
+    project: memory('possoAbrir', false),
+    checks: [
+      {
+        id: 'memory',
+        rule: {
+          type: 'behavior',
+          steps: [],
+          expect: { target: { kind: 'value', path: 'temChave' }, compare: 'equals', value: false },
+        },
+      },
+    ],
+  }
+  const admin = { 'x-auth-user-role': 'admin', 'x-auth-user-status': 'active' }
+  const response = await ctx.request('/admin/project-checks/test', 'POST', body, admin)
+  expect(response.status).toBe(200)
+  const result = await response.json()
+  expect(result.passed).toBe(true)
+  expect(JSON.stringify(result)).not.toContain('temChave')
+  const wrong = await ctx.request(
+    '/admin/project-checks/test',
+    'POST',
+    { ...body, project: memory('possoAbrir', true) },
+    admin,
+  )
+  expect((await wrong.json()).passed).toBe(false)
+  for (const referenceProjects of [[{}], [reference, reference, reference]]) {
+    const invalid = await ctx.request(
+      '/admin/project-checks/test',
+      'POST',
+      { ...body, referenceProjects },
+      admin,
+    )
+    expect([400, 422]).toContain(invalid.status)
+  }
+  expect([401, 403]).toContain(
+    (await ctx.request('/admin/project-checks/test', 'POST', body)).status,
+  )
+  expect(ctx.learningRepository.sectionProgress.size).toBe(0)
+  expect(ctx.gamification.events).toHaveLength(0)
+})

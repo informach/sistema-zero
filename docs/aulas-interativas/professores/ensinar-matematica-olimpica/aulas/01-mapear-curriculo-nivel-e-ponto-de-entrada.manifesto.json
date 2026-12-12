@@ -1,0 +1,64 @@
+{
+  "version": 5,
+  "courseSlug": "ensinar-matematica-olimpica",
+  "lessonSlug": "ensinar-matematica-olimpica-01-mapear-curriculo-nivel-e-ponto-de-entrada",
+  "title": "Mapear currículo, nível e ponto de entrada",
+  "blocks": [
+    {
+      "key": "video-1-ideia",
+      "plannedVideo": "Título: Mapear currículo, nível e ponto de entrada\n\nFala integral e direção visual no roteiro 01-mapear-curriculo-nivel-e-ponto-de-entrada.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-1-caso",
+      "plannedVideo": "Título: Uma situação para analisar\n\nFala integral e direção visual no roteiro 01-mapear-curriculo-nivel-e-ponto-de-entrada.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-1-aplicar",
+      "plannedVideo": "Título: Leve a ideia para sua prática\n\nFala integral e direção visual no roteiro 01-mapear-curriculo-nivel-e-ponto-de-entrada.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Mapear currículo, nível e ponto de entrada",
+      "objective": "Todas as decisões têm uma evidência observável e um objetivo matemático explícito.",
+      "intent": "explanation",
+      "blockKeys": ["video-1-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1-ideia"]
+      }
+    },
+    {
+      "key": "caso",
+      "title": "Uma situação para analisar",
+      "objective": "Todas as decisões têm uma evidência observável e um objetivo matemático explícito.",
+      "intent": "explanation",
+      "blockKeys": ["video-1-caso"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1-caso"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Leve a ideia para sua prática",
+      "objective": "Todas as decisões têm uma evidência observável e um objetivo matemático explícito.",
+      "intent": "explanation",
+      "blockKeys": ["video-1-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1-aplicar"]
+      }
+    }
+  ]
+}

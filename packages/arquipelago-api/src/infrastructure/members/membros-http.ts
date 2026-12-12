@@ -170,10 +170,11 @@ export class MembrosHttp implements PortaDosMembros, LeitorDoDireito {
 
   async verificarObjetivos(
     pedido: Parameters<PortaDosMembros['verificarObjetivos']>[0],
+    signal?: AbortSignal,
   ): Promise<VerificacaoDosMembros> {
     return validar(
       VerificacaoDosMembrosSchema,
-      await this.ler('/members/internal/arquipelago/objetivos/verificar', undefined, {
+      await this.ler('/members/internal/arquipelago/objetivos/verificar', signal, {
         corpo: pedido,
         tempo: TEMPO_DA_CONFERENCIA_MS,
         conferencia: true,

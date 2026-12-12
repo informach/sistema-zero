@@ -7,9 +7,8 @@ import { ArqFaixa } from '@/components/kids/arquiteto/arquiteto-parts'
 import { ArquitetoTrilha } from '@/components/kids/arquiteto/arquiteto-trilha'
 import { TrackExplorer } from '@/components/kids/band-tracks/track-explorer'
 import { BandChip, TrackProgressBar } from '@/components/kids/band-tracks/track-parts'
-import { ConstrutorTopo } from '@/components/kids/explorador/explorador-parts'
 import { FaiscaApoios } from '@/components/kids/faisca/faisca-apoios'
-import { corDa, FaiscaCabecalho } from '@/components/kids/faisca/faisca-parts'
+import { corDa } from '@/components/kids/faisca/faisca-parts'
 import { FaiscaTrilha } from '@/components/kids/faisca/faisca-trilha'
 import { KidsBand } from '@/components/kids/kids-band'
 import { LearningOrientation } from '@/components/kids/learning-orientation'
@@ -174,22 +173,21 @@ export default async function TrilhaPage({ params }: { params: Promise<{ id: str
   if (visual)
     return (
       <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
-        <Link
-          href="/trilhas"
-          prefetch={false}
-          className="fx-botao fx-botao--branco w-fit min-h-14 px-5 text-lg"
-        >
-          ‹ Aprender
-        </Link>
-        {jeitoDeProjeto(visual) ? (
-          <ConstrutorTopo titulo={track.name} />
-        ) : (
-          <FaiscaCabecalho
-            titulo={track.name}
-            fala={[track.name, track.objective]}
-            extra={visual === 'faisca' ? <FaiscaApoios /> : null}
-          />
-        )}
+        {/* O nome da trilha mora só no cartão de baixo (o título da página); aqui, voltar e Apoios. */}
+        <div className="flex flex-wrap items-center gap-4">
+          <Link
+            href="/trilhas"
+            prefetch={false}
+            className="fx-botao fx-botao--branco w-fit min-h-14 px-5 text-lg"
+          >
+            ‹ Aprender
+          </Link>
+          {visual === 'faisca' ? (
+            <div className="ml-auto flex items-center gap-3">
+              <FaiscaApoios />
+            </div>
+          ) : null}
+        </div>
         <FaiscaTrilha
           key={`${session.id}:${track.id}`}
           track={track}
@@ -247,38 +245,75 @@ export default async function TrilhaPage({ params }: { params: Promise<{ id: str
         ) : null}
       </KidsBand>
     )
+  // Marco C (C5, pranchas VI-3 e RE-3): o Visionário e o Realizador têm o topo das páginas da faixa
+  // (voltar ao Aprender, o nome e o objetivo), o andamento em "etapas concluídas" e, sem o selo
+  // da faixa nem o "Como aprender" (que mora no Aprender), as etapas logo abaixo.
+  const tema = bandTheme(platform.presentationBand)
   return (
     <KidsBand tone="creme" innerClassName="flex flex-col gap-6">
-      <header className="flex flex-wrap items-start justify-between gap-4">
-        <div className="flex min-w-0 flex-col gap-2">
-          <Link href="/trilhas" className="font-bold text-muted-foreground text-sm">
-            ‹ Aprender
+      {tema ? (
+        <header className="flex flex-col gap-2">
+          <Link
+            href="/trilhas"
+            prefetch={false}
+            className="inline-flex min-h-11 w-fit items-center gap-2 font-extrabold text-(--sz-action)"
+          >
+            <ArrowLeft className="size-5" aria-hidden />
+            Aprender
           </Link>
-          <h1 className="sz-display text-[2.5rem] leading-none">{track.name}</h1>
-          <p className="m-0 text-[1.1875rem] text-muted-foreground">
-            {track.ageBand ? `Faixa ${bandName(track.ageBand, catalog)} · ` : ''}
-            {track.total} {track.total === 1 ? 'aventura' : 'aventuras'}. Siga a ordem ou comece
-            pela que quiser.
-          </p>
-        </div>
-        {track.ageBand ? <BandChip band={track.ageBand} catalog={catalog} large /> : null}
-      </header>
+          <h1 className="sz-display text-[2.375rem] leading-tight">{track.name}</h1>
+          {track.objective ? (
+            <p className="m-0 font-bold text-(--sz-ink-muted) text-[1.0625rem]">
+              {track.objective}
+            </p>
+          ) : null}
+        </header>
+      ) : (
+        <header className="flex flex-wrap items-start justify-between gap-4">
+          <div className="flex min-w-0 flex-col gap-2">
+            <Link href="/trilhas" className="font-bold text-muted-foreground text-sm">
+              ‹ Aprender
+            </Link>
+            <h1 className="sz-display text-[2.5rem] leading-none">{track.name}</h1>
+            <p className="m-0 text-[1.1875rem] text-muted-foreground">
+              {track.ageBand ? `Faixa ${bandName(track.ageBand, catalog)} · ` : ''}
+              {track.total} {track.total === 1 ? 'aventura' : 'aventuras'}. Siga a ordem ou comece
+              pela que quiser.
+            </p>
+          </div>
+          {track.ageBand ? <BandChip band={track.ageBand} catalog={catalog} large /> : null}
+        </header>
+      )}
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="flex min-w-0 flex-col gap-6">
-          <div className="kids-carta flex flex-col gap-3 p-6">
-            <div className="flex items-center justify-between gap-3">
-              <span className="font-extrabold text-lg">
-                {track.done > 0
-                  ? `Você já fez ${track.done} de ${track.total}`
-                  : 'Seu percurso está disponível'}
-              </span>
-              {track.done > 0 ? (
-                <span className="font-extrabold text-[#0b7a3e]">{percent}%</span>
-              ) : null}
+          {tema ? (
+            <div className="kids-carta flex flex-wrap items-center gap-5 p-5">
+              <div className="flex flex-col">
+                <b className="font-black text-2xl">
+                  {track.done} de {track.total}
+                </b>
+                <span className="font-bold text-(--sz-ink-muted) text-sm">
+                  {track.total === 1 ? 'etapa concluída' : 'etapas concluídas'}
+                </span>
+              </div>
+              <TrackProgressBar done={track.done} total={track.total} className="min-w-40 flex-1" />
             </div>
-            {track.done > 0 ? <TrackProgressBar done={track.done} total={track.total} /> : null}
-          </div>
-          <LearningOrientation band={platform.presentationBand} />
+          ) : (
+            <div className="kids-carta flex flex-col gap-3 p-6">
+              <div className="flex items-center justify-between gap-3">
+                <span className="font-extrabold text-lg">
+                  {track.done > 0
+                    ? `Você já fez ${track.done} de ${track.total}`
+                    : 'Seu percurso está disponível'}
+                </span>
+                {track.done > 0 ? (
+                  <span className="font-extrabold text-[#0b7a3e]">{percent}%</span>
+                ) : null}
+              </div>
+              {track.done > 0 ? <TrackProgressBar done={track.done} total={track.total} /> : null}
+            </div>
+          )}
+          {tema ? null : <LearningOrientation band={platform.presentationBand} />}
           <TrackExplorer
             key={`${session.id}:${track.id}`}
             viewerId={session.id}

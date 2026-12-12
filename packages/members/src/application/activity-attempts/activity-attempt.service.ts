@@ -45,6 +45,7 @@ import { toLearnerActivityContent } from '@sistemazero/core/activity-library'
 import { ValidationError } from '@sistemazero/core/errors'
 import type { SectionObjectiveRule } from '@sistemazero/core/learning'
 import type { Logger } from '@sistemazero/core/logging'
+import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
 import { CurrentActivityLearner } from '../../domain/activity-attempts/activity-operation-context'
 import {
   attemptErrors,
@@ -135,16 +136,26 @@ export interface ActivityRuleSource {
     input: Readonly<{
       revisionId: string
       variantId: string
-      criterionId: string
-      ruleRef: string
+      criteria: readonly Readonly<{ criterionId: string; ruleRef: string }>[]
     }>,
-  ): Promise<readonly ActivityRuleCheck[] | null>
+    signal: AbortSignal,
+  ): Promise<Readonly<{
+    criteria: readonly Readonly<{
+      criterionId: string
+      checks: readonly ActivityRuleCheck[] | null
+    }>[]
+    initialProject: unknown
+    referenceProjects: readonly unknown[]
+  }> | null>
 }
 /** Avaliador real do Estúdio (estrutura no Members, execução no studio-runtime). */
 export interface ActivityObjectiveEvaluator {
   evaluateObjectives(input: {
     checks: readonly ActivityRuleCheck[]
     project: unknown
+    initialProject?: unknown
+    referenceProjects?: readonly unknown[]
+    signal?: AbortSignal
     requester: string
     screenshots: boolean
   }): Promise<{ results: readonly { id: string; passed: boolean }[]; passed: boolean }>
@@ -163,7 +174,7 @@ export type ActivityLearnerInput = Readonly<{
 }>
 export type ActivityLearner = CurrentActivityLearner
 
-export const ACTIVITY_EVALUATOR_RELEASE = 'members-section-objectives-v1'
+export const ACTIVITY_EVALUATOR_RELEASE = 'members-semantic-section-objectives-v2'
 
 const iso = (value: Date | null) => (value ? value.toISOString() : null)
 
@@ -887,8 +898,19 @@ export class ActivityAttemptService {
    * recente (mesmo hash). O avaliador real roda fora da transação; queda vira
    * `technical_unavailable` (nunca aprovado) e pode ser repetida com outra operação.
    */
-  async verify(input: ActivityLearnerInput, attemptId: string, raw: unknown) {
+  async verify(
+    input: ActivityLearnerInput,
+    attemptId: string,
+    raw: unknown,
+    requestSignal?: AbortSignal,
+  ) {
     const command = parse(VerifyAttemptCommandSchema, raw)
+    const project = copyStudioProjectJson(command.project)
+    const signal = AbortSignal.any([
+      AbortSignal.timeout(155_000),
+      ...(requestSignal ? [requestSignal] : []),
+    ])
+    signal.throwIfAborted()
     let learner = await this.learner(input)
     const attempt = await this.own(learner, attemptId)
     this.projectStep(attempt, command.stepId)
@@ -898,25 +920,18 @@ export class ActivityAttemptService {
       await this.deps.repository.revisions(this.ownerOf(attempt)),
       command.stepId,
     )
-    const sha256 = sha256Hex(JSON.stringify(command.project))
+    const sha256 = sha256Hex(JSON.stringify(project))
     if (!latest || latest.revision !== command.revision || latest.sha256 !== sha256)
       throw attemptErrors.projectMismatch()
-    const project: unknown = command.project
     const criteria = new Map<string, string>()
     for (const requirement of attempt.policy.requirements)
       if (requirement.kind === 'system_check' && requirement.projectStepId === command.stepId)
         criteria.set(requirement.criterionId, requirement.ruleRef)
-    const results: {
-      criterionId: string
-      result: 'passed' | 'not_yet' | 'technical_unavailable'
-    }[] = []
-    for (const [criterionId, ruleRef] of criteria)
-      results.push({
-        criterionId,
-        result: await this.evaluate(attempt, learner, criterionId, ruleRef, project),
-      })
+    const results = await this.evaluate(attempt, learner, criteria, project, signal)
+    signal.throwIfAborted()
     learner = await learner.requalifyAfterEvaluation()
     await this.allowed(learner, attempt.libraryId, 'execute', attempt.id)
+    signal.throwIfAborted()
     const now = this.deps.clock()
     await this.deps.repository.inLearnerOperation(
       learner,
@@ -970,36 +985,65 @@ export class ActivityAttemptService {
   private async evaluate(
     attempt: AttemptRecord,
     learner: ActivityLearner,
-    criterionId: string,
-    ruleRef: string,
+    criteria: ReadonlyMap<string, string>,
     project: unknown,
-  ): Promise<'passed' | 'not_yet' | 'technical_unavailable'> {
-    let checks: readonly ActivityRuleCheck[] | null
-    try {
-      checks = await this.deps.rules.resolve({
-        revisionId: attempt.revisionId,
-        variantId: attempt.variantId,
+    signal: AbortSignal,
+  ): Promise<{ criterionId: string; result: 'passed' | 'not_yet' | 'technical_unavailable' }[]> {
+    const unavailable = () =>
+      [...criteria.keys()].map((criterionId) => ({
         criterionId,
-        ruleRef,
-      })
-    } catch {
-      checks = null
-    }
-    if (!checks?.length || !this.deps.evaluator) return 'technical_unavailable'
+        result: 'technical_unavailable' as const,
+      }))
+    if (!criteria.size) return []
+    if (!this.deps.evaluator) return unavailable()
     try {
+      const resolved = await this.deps.rules.resolve(
+        {
+          revisionId: attempt.revisionId,
+          variantId: attempt.variantId,
+          criteria: [...criteria].map(([criterionId, ruleRef]) => ({ criterionId, ruleRef })),
+        },
+        signal,
+      )
+      signal.throwIfAborted()
+      if (!resolved) return unavailable()
+      const byCriterion = new Map(resolved.criteria.map((item) => [item.criterionId, item.checks]))
+      const checks = [
+        ...new Map(
+          resolved.criteria.flatMap((item) => item.checks ?? []).map((check) => [check.id, check]),
+        ).values(),
+      ]
+      if (!checks.length) return unavailable()
       const evaluation = await this.deps.evaluator.evaluateObjectives({
         checks,
         project,
+        initialProject: resolved.initialProject,
+        referenceProjects: resolved.referenceProjects,
+        signal,
         requester: learner.profileId,
         screenshots: false,
       })
-      return evaluation.passed ? 'passed' : 'not_yet'
+      signal.throwIfAborted()
+      const verdicts = new Map(evaluation.results.map((item) => [item.id, item.passed]))
+      return [...criteria.keys()].map((criterionId) => {
+        const checks = byCriterion.get(criterionId)
+        return {
+          criterionId,
+          result:
+            !checks?.length || checks.some((check) => !verdicts.has(check.id))
+              ? 'technical_unavailable'
+              : checks.every((check) => verdicts.get(check.id) === true)
+                ? 'passed'
+                : 'not_yet',
+        }
+      })
     } catch (error) {
+      signal.throwIfAborted()
       this.deps.logger.warn('activity_attempt.verification_unavailable', {
         attemptId: attempt.id,
         error: error instanceof Error ? error.name : 'unknown',
       })
-      return 'technical_unavailable'
+      return unavailable()
     }
   }
 

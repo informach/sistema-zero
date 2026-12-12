@@ -7,3 +7,14 @@ export class LessonLearnerNotesUnavailableError extends DomainError {
     super('Não foi possível guardar o que você contou agora. Tente de novo.')
   }
 }
+
+/**
+ * O id do teste do diário do Inventor já é de outro perfil ou de outra aula: a gravação não troca
+ * a linha de outro dono (o id vem da tela).
+ */
+export class LessonInvestigationTakenError extends DomainError {
+  readonly code = 'LESSON_INVESTIGATION_TAKEN'
+  constructor() {
+    super('Este teste não é desta aula. Comece um teste novo.')
+  }
+}

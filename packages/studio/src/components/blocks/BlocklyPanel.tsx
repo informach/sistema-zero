@@ -61,6 +61,7 @@ import {
   WORKSPACE_SEARCH_MIN_BLOCKS,
 } from '../../blockly/offscreenThreshold'
 import { blockFontSpec, waitForOpeningFonts } from '../../blockly/openingRender'
+import { acenderPilhas, pilhaEscolhida } from '../../blockly/pilhaDaParte'
 import {
   revealBlockInWorkspace,
   runtimeErrorBlockId,
@@ -85,6 +86,7 @@ import {
   faiscaToolbox,
 } from '../../official-extensions/cena-viva/faisca'
 import { applyCenaStageRequestToWorkspace } from '../../official-extensions/cena-viva/stageWorkspace'
+import { scriptDoTeste } from '../../preview/trialRun'
 import { blockGenerationInput } from '../../state/blockGenerationInput'
 import { getDisplayedSourceMap, primeCanonicalSourceMap } from '../../state/canonicalSourceMap'
 import { cssSourceCompatible } from '../../state/cssSourceCompatibility'
@@ -1004,6 +1006,8 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
   // Cena Viva: as falas gravadas (a escolha dos pais, ao vivo). Com a autorização, o bloco "falar"
   // oferece "gravar uma fala", que abre o gravador; sem ela, a opção nem existe.
   const uiStoreApi = useUIStoreApi()
+  // Lido pela montagem do Blockly (que roda uma vez): o teste da parte do Inventor é registrado nele.
+  const uiStoreRef = useRef(uiStoreApi)
   useEffect(() => {
     if (!workspace) return
     const target = workspace as unknown as {
@@ -1684,6 +1688,12 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
       inventorRef.current && window.matchMedia?.('(pointer: coarse)').matches
         ? attachTapToPlace(injected)
         : () => {}
+    // O teste da parte do Inventor: as peças ficam no uiStore para a prévia e as partes usarem sem
+    // pôr o gerador na abertura do modo Blocos (este painel já o carrega).
+    if (inventorRef.current)
+      uiStoreRef.current.setState({
+        testeDaParte: { script: scriptDoTeste, pilhaEscolhida, acender: acenderPilhas },
+      })
     let prevAssets = javaScriptProject(projectStoreApi.getState().project)?.assets
     const unsubscribeAssetsWatch = projectStoreApi.subscribe((state) => {
       const assets = javaScriptProject(state.project)?.assets
@@ -1767,6 +1777,7 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
       detachLockIcons()
       detachZappyMarks()
       detachTapToPlace()
+      if (inventorRef.current) uiStoreRef.current.setState({ testeDaParte: null, trialRun: null })
       detachAnimNames()
       detachSpriteThumbs()
       unregisterPasteTarget(injected)

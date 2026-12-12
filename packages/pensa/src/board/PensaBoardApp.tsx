@@ -2,6 +2,7 @@ import {
   type CreatorPedagogicalPresentation,
   creatorBandVisual,
 } from '@sistemazero/core/creator-tools'
+import { creatorGalleryLook } from '@sistemazero/core/creator-tools/band-visual'
 import {
   type PensaBoardDocument,
   PensaBoardDocumentSchema,
@@ -12,15 +13,18 @@ import {
   pensaBoardNode,
 } from '@sistemazero/core/pensa'
 import {
+  CREATOR_GALLERY_HEADER_START,
   CreatorGalleryBandIntro,
   CreatorGalleryBlock,
+  CreatorGalleryEmpty,
+  CreatorGalleryMeta,
   type CreatorGalleryOrder,
-  CreatorGalleryOrderSelect,
   CreatorGalleryRow,
   CreatorGalleryTable,
   sortCreatorGallery,
 } from '@sistemazero/ui/creator-gallery-band'
-import { useEffect, useRef, useState } from 'react'
+import { CreatorGalleryOrderChoice } from '@sistemazero/ui/creator-gallery-order'
+import { type Ref, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { ConfirmDialog } from '../components/ConfirmDialog'
 import {
   CardIcon,
@@ -33,6 +37,7 @@ import {
 } from '../components/icons'
 import { ScreenHeader } from '../components/screens/ScreenHeader'
 import type { PensaHostAdapter } from '../core/types'
+import type { PensaLessonHandle } from '../lesson/types'
 import { BoardCanvas } from './BoardCanvas'
 import { construtorStarterBoard } from './construtorStarterBoard'
 import { DuvidasAbertas } from './DuvidasAbertas'
@@ -46,6 +51,9 @@ export function PensaBoardApp(props: {
   adapter: PensaHostAdapter
   presentation: CreatorPedagogicalPresentation
   aiAllowed: boolean
+  lesson?: boolean
+  lessonHandle?: Ref<PensaLessonHandle>
+  onDirtyChange?(dirty: boolean): void
   initialBoardId?: string | null
   onOpenPlanner?(): void
   onWorkspaceChange?(open: boolean): void
@@ -57,17 +65,23 @@ function BoardWorkspace({
   presentation,
   aiAllowed,
   initialBoardId,
+  lesson = false,
+  lessonHandle,
+  onDirtyChange,
   onOpenPlanner,
   onWorkspaceChange,
 }: {
   adapter: PensaHostAdapter
   presentation: CreatorPedagogicalPresentation
   aiAllowed: boolean
+  lesson?: boolean
+  lessonHandle?: Ref<PensaLessonHandle>
+  onDirtyChange?(dirty: boolean): void
   initialBoardId?: string | null
   onOpenPlanner?(): void
   onWorkspaceChange?(open: boolean): void
 }) {
-  const state = usePensaBoard(adapter.transport, adapter.readOnly === true, initialBoardId)
+  const state = usePensaBoard(adapter.transport, adapter.readOnly === true, initialBoardId, lesson)
   const [focusNewId, setFocusNewId] = useState<string | null>(null)
   const [selection, setSelection] = useState<string | null>(null),
     [drawing, setDrawing] = useState(false),
@@ -83,6 +97,11 @@ function BoardWorkspace({
   // enorme, Explorador com a frase e o "Nova ideia", Construtor na tabela de projetos. `null` (sem
   // faixa, Inventor em diante) = a galeria de sempre. O botão grande é o MESMO "Nova ideia".
   const bandVisual = creatorBandVisual(presentation.band)
+  // As 7 faixas (C3, 12/12/2026): do Arquiteto em diante o cartão "Nova ideia" vira o ÚNICO botão
+  // de começar ("+ Nova ideia"), o Visionário vê o portfólio e o Realizador a tabela. A versão
+  // que aparece é a revisão guardada do quadro (dado real da lista), nunca um número de exemplo.
+  const look = creatorGalleryLook(presentation.band)
+  const lookTardio = look === 'arquiteto' || look === 'visionario' || look === 'realizador'
   const [order, setOrder] = useState<CreatorGalleryOrder>('recentes')
   useEffect(() => {
     if (editing) setDrawing(false)
@@ -100,6 +119,14 @@ function BoardWorkspace({
       revision: number
     } | null>(null),
     [asking, setAsking] = useState(false)
+  useImperativeHandle(
+    lessonHandle,
+    () => ({ flush: () => (editing ? Promise.resolve(null) : state.flush()) }),
+    [editing, state.flush],
+  )
+  useEffect(() => {
+    onDirtyChange?.(editing || state.dirty)
+  }, [editing, state.dirty, onDirtyChange])
   const boardFile = useRef<HTMLInputElement>(null)
   const file = useRef<HTMLInputElement>(null),
     alive = useRef(true)
@@ -313,20 +340,25 @@ function BoardWorkspace({
               ? inventorStarterBoard()
               : undefined,
     )
-  // Nas faixas, as últimas ideias primeiro; no Construtor, a ordem que a criança escolher.
-  const galleryItems = bandVisual
-    ? sortCreatorGallery(state.items, bandVisual === 'construtor' ? order : 'recentes', (item) => ({
+  // Nas faixas, as últimas ideias primeiro; nas tabelas (Construtor, Inventor e Realizador), a
+  // ordem que a criança escolher.
+  const tabela = bandVisual === 'construtor' || look === 'realizador'
+  const galleryItems = look
+    ? sortCreatorGallery(state.items, tabela ? order : 'recentes', (item) => ({
         name: item.title,
         updatedAt: Date.parse(item.updatedAt),
       }))
     : state.items
+  const galeriaVazia = !state.loading && state.items.length === 0
   return (
     <div
       className={`pensa-planner pensa-theme-${adapter.theme ?? 'light'} pz-board`}
       data-large-controls={presentation.supports.largeControls}
       data-reduced-motion={presentation.supports.reducedMotion}
     >
-      <div className="pz-screen">
+      {/* A galeria na casca comum das outras três ferramentas (`sz-tool-bands`, C3): os botões e
+          os cartões no relevo da faixa. Com o quadro aberto e na aula, a tela de sempre. */}
+      <div className={!doc && !lesson ? 'pz-screen sz-tool-bands' : 'pz-screen'}>
         <input
           ref={boardFile}
           type="file"
@@ -353,10 +385,10 @@ function BoardWorkspace({
           }}
         />
         <ScreenHeader
-          title={state.board ? 'Minhas ideias' : 'Pensa'}
-          hostBack={!state.board}
+          title={lesson ? 'Quadro da aula' : state.board ? 'Minhas ideias' : 'Pensa'}
+          hostBack={!lesson && !state.board}
           back={
-            state.board
+            state.board && !lesson
               ? {
                   label: 'Voltar aos quadros',
                   onClick: state.back,
@@ -374,12 +406,18 @@ function BoardWorkspace({
                       ? 'Guardando…'
                       : state.dirty
                         ? 'Edição nesta janela'
-                        : adapter.boardStorage === 'temporary'
-                          ? 'Guardado nesta prévia'
-                          : 'Guardado na conta'
+                        : lesson
+                          ? adapter.readOnly
+                            ? 'Visualização do quadro'
+                            : adapter.boardStorage === 'temporary'
+                              ? 'Guardado nesta prévia'
+                              : 'Guardado neste aparelho'
+                          : adapter.boardStorage === 'temporary'
+                            ? 'Guardado nesta prévia'
+                            : 'Guardado na conta'
                   : 'Um lugar para suas ideias'}
               </span>
-              {onOpenPlanner ? (
+              {onOpenPlanner && !lesson ? (
                 <button
                   type="button"
                   className="pz-btn pz-btn--card"
@@ -395,7 +433,9 @@ function BoardWorkspace({
         <p className="pz-muted">{presentation.help}</p>
         {adapter.readOnly ? (
           <p role="status" className="pz-note">
-            A sessão de suporte permite somente consultar.
+            {lesson
+              ? 'Este quadro está em modo de visualização.'
+              : 'A sessão de suporte permite somente consultar.'}
           </p>
         ) : null}
         {state.error ? (
@@ -408,7 +448,9 @@ function BoardWorkspace({
               onClick={() =>
                 void (state.board
                   ? state.save()
-                  : state.refresh().catch(() => setNotice('Não foi possível atualizar a lista.')))
+                  : lesson && initialBoardId
+                    ? state.open(initialBoardId)
+                    : state.refresh().catch(() => setNotice('Não foi possível atualizar a lista.')))
               }
             >
               Tentar novamente
@@ -475,6 +517,8 @@ function BoardWorkspace({
         ) : null}
         {state.loading ? (
           <p role="status">Abrindo seus quadros…</p>
+        ) : !doc && lesson ? (
+          <p role="status">Não foi possível abrir o quadro desta aula.</p>
         ) : !doc && bandVisual ? (
           <>
             <CreatorGalleryBandIntro
@@ -482,6 +526,7 @@ function BoardWorkspace({
               visual={bandVisual}
               disabled={adapter.readOnly}
               onStart={createBoard}
+              zappy={!galeriaVazia}
               {...(adapter.mascotImages?.happy ? { zappySrc: adapter.mascotImages.happy } : {})}
             />
             <div className="pz-row pz-board__band-tools">
@@ -494,9 +539,20 @@ function BoardWorkspace({
                 Abrir cópia de um quadro
               </button>
               {bandVisual === 'construtor' && state.items.length > 0 ? (
-                <CreatorGalleryOrderSelect value={order} onChange={setOrder} />
+                <CreatorGalleryOrderChoice value={order} onChange={setOrder} />
               ) : null}
             </div>
+            {galeriaVazia ? (
+              <CreatorGalleryEmpty
+                tool="pensa"
+                look={bandVisual}
+                {...(adapter.mascotImages?.speaking
+                  ? { zappySrc: adapter.mascotImages.speaking }
+                  : adapter.mascotImages?.happy
+                    ? { zappySrc: adapter.mascotImages.happy }
+                    : {})}
+              />
+            ) : null}
             {bandVisual === 'construtor' ? (
               galleryItems.length > 0 ? (
                 <CreatorGalleryTable label="Meus quadros">
@@ -507,7 +563,7 @@ function BoardWorkspace({
                       updatedAt={Date.parse(item.updatedAt)}
                       openLabel={`Abrir quadro ${item.title}`}
                       onOpen={() => void state.open(item.id)}
-                      thumb={<CardIcon size={32} />}
+                      thumb={<MiniaturaDoQuadro thumb={item.thumb} linha size={32} />}
                       actions={
                         <button
                           type="button"
@@ -535,12 +591,18 @@ function BoardWorkspace({
                       actions={[]}
                     >
                       <span className="sz-tool-cover pz-board__thumb">
-                        <CardIcon size={56} />
+                        <MiniaturaDoQuadro thumb={item.thumb} size={56} />
                       </span>
                     </CreatorGalleryBlock>
                   ) : (
                     <article key={item.id} className="pz-card pz-board__cover">
-                      <CardIcon size={32} />
+                      {item.thumb ? (
+                        <span className="sz-tool-cover pz-board__thumb">
+                          <MiniaturaDoQuadro thumb={item.thumb} size={32} />
+                        </span>
+                      ) : (
+                        <CardIcon size={32} />
+                      )}
                       <h2 className="pz-title">{item.title}</h2>
                       <p className="pz-muted">
                         {new Date(item.updatedAt).toLocaleDateString('pt-BR')}
@@ -555,6 +617,94 @@ function BoardWorkspace({
                     </article>
                   ),
                 )}
+              </div>
+            )}
+          </>
+        ) : !doc && lookTardio ? (
+          <>
+            {/* Do Arquiteto em diante: um só começo ("+ Nova ideia", a ação principal) e o
+                "Abrir cópia de um quadro" ao lado, no secundário. */}
+            <div className="pz-row pz-board__band-tools">
+              <button
+                type="button"
+                className="sz-tool-pill sz-tool-pill--primary pz-board__start"
+                disabled={adapter.readOnly}
+                onClick={createBoard}
+              >
+                <PlusIcon size={20} />
+                {CREATOR_GALLERY_HEADER_START.pensa}
+              </button>
+              <button
+                type="button"
+                className="pz-btn pz-btn--card"
+                disabled={adapter.readOnly}
+                onClick={() => boardFile.current?.click()}
+              >
+                Abrir cópia de um quadro
+              </button>
+              {look === 'realizador' && state.items.length > 0 ? (
+                <CreatorGalleryOrderChoice value={order} onChange={setOrder} />
+              ) : null}
+            </div>
+            {galeriaVazia ? <CreatorGalleryEmpty tool="pensa" look={look} /> : null}
+            {look === 'realizador' ? (
+              galleryItems.length > 0 ? (
+                <CreatorGalleryTable label="Meus quadros">
+                  {galleryItems.map((item) => (
+                    <CreatorGalleryRow
+                      key={item.id}
+                      name={item.title}
+                      detail={<CreatorGalleryMeta versions={item.revision} />}
+                      updatedAt={Date.parse(item.updatedAt)}
+                      openLabel={`Abrir quadro ${item.title}`}
+                      onOpen={() => void state.open(item.id)}
+                      thumb={<MiniaturaDoQuadro thumb={item.thumb} linha size={24} />}
+                      actions={
+                        <button
+                          type="button"
+                          className="pz-btn pz-btn--card"
+                          onClick={() => void state.open(item.id)}
+                        >
+                          Abrir quadro
+                        </button>
+                      }
+                    />
+                  ))}
+                </CreatorGalleryTable>
+              ) : null
+            ) : (
+              <div
+                className={`pz-board__gallery${look === 'visionario' ? ' sz-tool-grid--portfolio' : ''}`}
+              >
+                {galleryItems.map((item) => (
+                  <article key={item.id} className="pz-card pz-board__cover">
+                    {look === 'visionario' || item.thumb ? (
+                      <span className="sz-tool-cover pz-board__thumb">
+                        <MiniaturaDoQuadro thumb={item.thumb} size={56} />
+                      </span>
+                    ) : (
+                      <CardIcon size={32} />
+                    )}
+                    <h2 className="pz-title">{item.title}</h2>
+                    <p className="pz-muted">
+                      {new Date(item.updatedAt).toLocaleDateString('pt-BR')}
+                    </p>
+                    {look === 'visionario' ? <CreatorGalleryMeta versions={item.revision} /> : null}
+                    <button
+                      type="button"
+                      className="pz-btn pz-btn--card"
+                      onClick={() => void state.open(item.id)}
+                    >
+                      Abrir quadro
+                    </button>
+                  </article>
+                ))}
+                {presentation.band === 'arquiteto' ? (
+                  <DuvidasAbertas
+                    transport={adapter.transport}
+                    onOpen={(id) => void state.open(id)}
+                  />
+                ) : null}
               </div>
             )}
           </>
@@ -662,15 +812,17 @@ function BoardWorkspace({
                 <button type="button" className="pz-btn pz-btn--card" onClick={() => download(doc)}>
                   Baixar quadro
                 </button>
-                <button
-                  type="button"
-                  className="pz-btn pz-btn--card"
-                  disabled={blocked || editing || state.dirty}
-                  onClick={() => setDeleting(true)}
-                >
-                  <TrashIcon />
-                  Apagar quadro
-                </button>
+                {!lesson ? (
+                  <button
+                    type="button"
+                    className="pz-btn pz-btn--card"
+                    disabled={blocked || editing || state.dirty}
+                    onClick={() => setDeleting(true)}
+                  >
+                    <TrashIcon />
+                    Apagar quadro
+                  </button>
+                ) : null}
               </div>
             ) : null}
             <div className="pz-board__workspace">
@@ -743,7 +895,7 @@ function BoardWorkspace({
                       state.change({ ...doc, links: doc.links.filter((link) => link.id !== id) })
                     }
                   />
-                  {aiAllowed ? (
+                  {aiAllowed && !lesson ? (
                     <details className="pz-board__help">
                       <summary>
                         <SparkleIcon />
@@ -898,4 +1050,30 @@ function download(document: PensaBoardDocument) {
   anchor.download = 'minhas-ideias.pensa.json'
   anchor.click()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
+
+/**
+ * Marco C (C3b): a miniatura desenhada do quadro (os blocos nas posições das ideias e as ligações,
+ * gerada pelo Members ao salvar). O quadro salvo antes dela mostra o ícone, como antes.
+ */
+function MiniaturaDoQuadro({
+  thumb,
+  size,
+  linha = false,
+}: {
+  thumb: string | null | undefined
+  size: number
+  /** A miniatura pequena das linhas da tabela. */
+  linha?: boolean
+}) {
+  return thumb?.startsWith('data:image/') ? (
+    <img
+      src={thumb}
+      alt=""
+      className={linha ? 'pz-board__thumb-linha' : 'pz-board__thumb-img'}
+      data-miniatura-do-quadro
+    />
+  ) : (
+    <CardIcon size={size} />
+  )
 }

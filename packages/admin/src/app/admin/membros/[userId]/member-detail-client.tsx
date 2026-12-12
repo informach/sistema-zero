@@ -1045,6 +1045,7 @@ const ACTIVITY_LABELS: Record<MemberActivityItemView['kind'], string> = {
   quiz_attempt: 'Respondeu o quiz',
   studio_submission: 'Enviou um projeto do Estúdio',
   pinta_submission: 'Enviou um desenho do Pinta',
+  pensa_submission: 'Enviou um quadro de ideias do Pensa',
   molda_submission: 'Enviou um modelo 3D do Molda',
 }
 

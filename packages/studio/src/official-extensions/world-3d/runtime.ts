@@ -8598,6 +8598,7 @@ const world3DRuntimeSource = `import * as THREE from 'three';
     _eSpent = false;
     // Chão mexido neste quadro (eventos/laços): UMA reconstrução, antes de desenhar.
     rebuildDirtyTerrain();
+    /*__SZ_3D_INVESTIGAR_VISTA__*/
     if (importedScene) {
       importedScene.atualizar(hostRun ? dt : 0);
       importedScene.quadro(camera, _look);
@@ -10057,6 +10058,7 @@ const WORLD_3D_INVESTIGATION: ThreeInvestigationEngine = {
   frameRenderer: 'renderer',
   renderer: 'renderer',
   scene: 'scene',
+  camera: 'camera',
 }
 
 /**

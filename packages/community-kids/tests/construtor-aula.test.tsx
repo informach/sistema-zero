@@ -190,14 +190,56 @@ test('"Aconteceu" mostra o que o jogo mostrou quando a verificação leu; senão
 
 test('a faixa: "Quase! 1 de 2 casos batem." com a dica, e "Isso!" quando tudo bate', () => {
   const quase = render(
-    <ConstrutorRespostaFaixa resposta={verificacao(false)} onFechar={() => {}} />,
+    <ConstrutorRespostaFaixa
+      resposta={verificacao(false)}
+      onFechar={() => {}}
+      continuationAction={null}
+    />,
   )
   expect(quase.getByText('Quase! 1 de 2 casos batem.')).toBeTruthy()
   expect(quase.getByRole('button', { name: 'Testar de novo' })).toBeTruthy()
   cleanup()
-  const isso = render(<ConstrutorRespostaFaixa resposta={verificacao(true)} onFechar={() => {}} />)
+  const isso = render(
+    <ConstrutorRespostaFaixa
+      resposta={verificacao(true)}
+      onFechar={() => {}}
+      continuationAction={<button type="button">Continuar</button>}
+    />,
+  )
   expect(isso.getByText('Isso! 2 de 2 casos batem.')).toBeTruthy()
   expect(isso.getByRole('button', { name: 'Continuar' })).toBeTruthy()
+})
+test('continuar no Construtor preserva a ação real, suas travas e o resultado enquanto o envio falha', () => {
+  let advanced = 0,
+    closed = 0
+  const feedback = (disabled: boolean) => (
+    <ConstrutorRespostaFaixa
+      resposta={verificacao(true)}
+      onFechar={() => {
+        closed++
+      }}
+      continuationAction={
+        <button
+          type="button"
+          disabled={disabled}
+          onClick={() => {
+            advanced++
+          }}
+        >
+          Concluir pela ação real
+        </button>
+      }
+    />
+  )
+  const view = render(feedback(true))
+  fireEvent.click(view.getByRole('button', { name: 'Concluir pela ação real' }))
+  expect(advanced).toBe(0)
+  expect(closed).toBe(0)
+  view.rerender(feedback(false))
+  fireEvent.click(view.getByRole('button', { name: 'Concluir pela ação real' }))
+  expect(advanced).toBe(1)
+  expect(closed).toBe(0)
+  expect(view.getByRole('status').textContent).toContain('Isso!')
 })
 
 test('o topo do Construtor tem o nome da aula; sem o pedido de ajuda na tela, leva ao Como fazer', () => {

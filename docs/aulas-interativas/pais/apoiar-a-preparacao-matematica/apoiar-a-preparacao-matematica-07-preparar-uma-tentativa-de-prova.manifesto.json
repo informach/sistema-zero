@@ -1,0 +1,64 @@
+{
+  "version": 5,
+  "courseSlug": "apoiar-a-preparacao-matematica",
+  "lessonSlug": "apoiar-a-preparacao-matematica-07-preparar-uma-tentativa-de-prova",
+  "title": "Preparar uma tentativa de prova",
+  "blocks": [
+    {
+      "key": "video-7-ideia",
+      "plannedVideo": "Título: Preparar uma tentativa de prova\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-07-preparar-uma-tentativa-de-prova.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-7-caso",
+      "plannedVideo": "Título: Uma situação para analisar\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-07-preparar-uma-tentativa-de-prova.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-7-aplicar",
+      "plannedVideo": "Título: Leve a ideia para sua prática\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-07-preparar-uma-tentativa-de-prova.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Preparar uma tentativa de prova",
+      "objective": "Diferencia prática apoiada de avaliação independente e não transfere regras de uma olimpíada para outra.",
+      "intent": "explanation",
+      "blockKeys": ["video-7-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-7-ideia"]
+      }
+    },
+    {
+      "key": "caso",
+      "title": "Uma situação para analisar",
+      "objective": "Diferencia prática apoiada de avaliação independente e não transfere regras de uma olimpíada para outra.",
+      "intent": "explanation",
+      "blockKeys": ["video-7-caso"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-7-caso"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Leve a ideia para sua prática",
+      "objective": "Diferencia prática apoiada de avaliação independente e não transfere regras de uma olimpíada para outra.",
+      "intent": "explanation",
+      "blockKeys": ["video-7-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-7-aplicar"]
+      }
+    }
+  ]
+}

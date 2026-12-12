@@ -1,0 +1,626 @@
+{
+  "nome": "Faísca",
+  "idade": "5–6 anos",
+  "cor": "#a34a00",
+  "curso": "Um mundo de descobertas matemáticas",
+  "anos": "Educação Infantil e 1º ano",
+  "provas": "Formação de base; sem prova oficial correspondente por escolaridade usual.",
+  "apoio": "Fala, gesto, objetos grandes e apontamento. Uma relação por vez; leitura pelo adulto. A manipulação faz parte da explicação.",
+  "evidencia": "Mostrar, construir, comparar ou prever, sem exigir escrita convencional nem rapidez.",
+  "band": "faisca",
+  "slug": "matematica-olimpica-faisca",
+  "estado": "autoria-local",
+  "pasta": "docs/aulas-interativas/faisca/matematica-olimpica",
+  "apresentador": "A definir pela direção: Helena ou Júlio. Avatar em vídeo; nenhuma voz foi atribuída.",
+  "aulas": [
+    {
+      "id": "um-a-um",
+      "numero": 1,
+      "titulo": "Um lugar para cada peça",
+      "assunto": "Contar e comparar",
+      "teoria": "Coloque uma peça em cada lugar. Encostar uma peça em outra ajuda a descobrir se os dois grupos têm a mesma quantidade, mesmo quando estão espalhados. Eu separo o que já contei para não contar de novo. O último número que falo diz quantas peças há. Se eu só mudar os objetos de lugar, sem colocar nem tirar nenhum, a quantidade continua a mesma. Você pode mostrar sua resposta com os dedos, com peças ou apontando.",
+      "erro": "Contar o mesmo objeto duas vezes ou achar que uma fileira comprida tem mais peças.",
+      "partes": [
+        {
+          "key": "ideia",
+          "titulo": "Uma descoberta para observar",
+          "fala": "Coloque uma peça em cada lugar. Encostar uma peça em outra ajuda a descobrir se os dois grupos têm a mesma quantidade, mesmo quando estão espalhados. Eu separo o que já contei para não contar de novo. O último número que falo diz quantas peças há. Se eu só mudar os objetos de lugar, sem colocar nem tirar nenhum, a quantidade continua a mesma. Você pode mostrar sua resposta com os dedos, com peças ou apontando.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "exemplo",
+          "titulo": "Veja uma possibilidade",
+          "fala": "Monte quatro lugares e três peças. Falta uma peça para que cada lugar receba uma. Depois espalhe as três peças e confira que continuam sendo três. Já contei esta peça. Vou separar para não contar de novo. Espalhar as peças não coloca nenhuma peça nova. Você pode mostrar sua ideia com peças, desenho ou apontamento. Quando terminar, clique em Próxima parte.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        }
+      ],
+      "experiencia": "Manipulação breve com peças e representação grande; o adulto lê sem escolher a resposta.",
+      "verificacao": {
+        "topic": "f-contar",
+        "prompt": "Coloque 5 peças em fila e conte uma por vez. Quantas peças há?",
+        "answer": "5",
+        "value": 5.0,
+        "kind": "numeric",
+        "solution": "Cada peça é contada uma vez; o último número é 5.",
+        "hints": [
+          "Represente as quantidades e identifique a pergunta.",
+          "Procure a relação que permanece ou organize os casos."
+        ],
+        "unit": null
+      },
+      "objetivo": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "prerequisitos": "Observar o repertório antes de apresentar números, formas e instruções novos.",
+      "planoDidatico": {
+        "perfil": "faisca",
+        "entrada": "Explorar uma coleção ou peça familiar. Observar quantidade, compreensão oral e modo de apontar antes de usar o registro numérico.",
+        "modelo": "Demonstrar uma ação e deixar o efeito visível. Relacionar a palavra falada ao objeto; não exigir que leia o comando.",
+        "participacao": "A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.",
+        "retirada": "Repetir com uma pequena mudança, mantendo o modelo visível se necessário. A ajuda operacional continua disponível.",
+        "evidencia": "Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal.",
+        "objetivoDaAula": "Mostrar a relação por uma escolha, construção ou previsão.",
+        "formaDeRegistro": "Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente."
+      },
+      "ilustracao": "materiais/ilustracoes/01-um-a-um.png",
+      "descricaoIlustracao": "À esquerda, seis círculos; à direita, seis estrelas. As linhas relacionam uma peça de cada coleção, sem sobras."
+    },
+    {
+      "id": "juntar-retirar",
+      "numero": 2,
+      "titulo": "O que chegou e o que saiu",
+      "assunto": "Contar e comparar",
+      "teoria": "Uma coleção pode mudar. Juntar traz peças para ela; retirar leva peças embora. Eu deixo as peças que chegaram separadas por um instante para você ver a mudança. Depois junto tudo e conto. Para conferir uma retirada, posso recolocar as peças e reconstruir a coleção inicial. A história ajuda a escolher a ação: quantos ficaram é diferente de quantos chegaram. Antes de contar, mostre com a mão ou com uma peça o que aconteceu.",
+      "erro": "Somar todos os números da história sem mostrar o que cada ação faz.",
+      "partes": [
+        {
+          "key": "ideia",
+          "titulo": "Uma descoberta para observar",
+          "fala": "Uma coleção pode mudar. Juntar traz peças para ela; retirar leva peças embora. Eu deixo as peças que chegaram separadas por um instante para você ver a mudança. Depois junto tudo e conto. Para conferir uma retirada, posso recolocar as peças e reconstruir a coleção inicial. A história ajuda a escolher a ação: quantos ficaram é diferente de quantos chegaram. Antes de contar, mostre com a mão ou com uma peça o que aconteceu.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "exemplo",
+          "titulo": "Veja uma possibilidade",
+          "fala": "Havia quatro pedras e chegaram duas: agora são seis. Se saírem duas, voltamos a quatro. Primeiro mostre o que chegou. Depois mostre o que saiu. Agora confira as peças que ficaram. Você pode mostrar sua ideia com peças, desenho ou apontamento. Quando terminar, clique em Próxima parte.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        }
+      ],
+      "experiencia": "Manipulação breve com peças e representação grande; o adulto lê sem escolher a resposta.",
+      "verificacao": {
+        "topic": "f-operar",
+        "prompt": "Há 5 peças. Chegam mais 2. Quantas ficam?",
+        "answer": "7",
+        "value": 7.0,
+        "kind": "numeric",
+        "solution": "5+2=7. Mostre as duas peças novas.",
+        "hints": [
+          "Represente as quantidades e identifique a pergunta.",
+          "Procure a relação que permanece ou organize os casos."
+        ],
+        "unit": null
+      },
+      "objetivo": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "prerequisitos": "Observar o repertório antes de apresentar números, formas e instruções novos.",
+      "planoDidatico": {
+        "perfil": "faisca",
+        "entrada": "Explorar uma coleção ou peça familiar. Observar quantidade, compreensão oral e modo de apontar antes de usar o registro numérico.",
+        "modelo": "Demonstrar uma ação e deixar o efeito visível. Relacionar a palavra falada ao objeto; não exigir que leia o comando.",
+        "participacao": "A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.",
+        "retirada": "Repetir com uma pequena mudança, mantendo o modelo visível se necessário. A ajuda operacional continua disponível.",
+        "evidencia": "Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal.",
+        "objetivoDaAula": "Mostrar a relação por uma escolha, construção ou previsão.",
+        "formaDeRegistro": "Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente."
+      },
+      "ilustracao": "materiais/ilustracoes/02-juntar-retirar.png",
+      "descricaoIlustracao": "Quatro peças em uma coleção e duas peças novas se juntam. A coleção final contém seis peças. As duas peças novas mantêm uma marca visual diferente para acompanhar a transformação."
+    },
+    {
+      "id": "igual-diferente",
+      "numero": 3,
+      "titulo": "Como deixar os grupos iguais",
+      "assunto": "Contar e comparar",
+      "teoria": "Compare duas coleções fazendo pares, com uma peça de cada lado. Quando um lado fica com uma peça sem par, ele tem uma a mais. Para igualar, você pode acrescentar no lado menor ou retirar no maior. Mudar uma peça de um grupo para outro faz duas mudanças: um perde e o outro ganha. Vamos acompanhar isso com as peças, sem precisar guardar tudo na cabeça. Você pode explicar apontando para os pares e para o que sobrou.",
+      "erro": "Retirar duas do maior e acrescentar duas ao menor quando bastava transferir uma.",
+      "partes": [
+        {
+          "key": "ideia",
+          "titulo": "Uma descoberta para observar",
+          "fala": "Compare duas coleções fazendo pares, com uma peça de cada lado. Quando um lado fica com uma peça sem par, ele tem uma a mais. Para igualar, você pode acrescentar no lado menor ou retirar no maior. Mudar uma peça de um grupo para outro faz duas mudanças: um perde e o outro ganha. Vamos acompanhar isso com as peças, sem precisar guardar tudo na cabeça. Você pode explicar apontando para os pares e para o que sobrou.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "exemplo",
+          "titulo": "Veja uma possibilidade",
+          "fala": "Um grupo tem cinco peças e outro tem três. Passar uma do grupo maior para o menor deixa quatro em cada grupo. Uma peça saiu daqui e chegou ali. Vamos conferir os dois grupos de novo, fazendo pares. Você pode mostrar sua ideia com peças, desenho ou apontamento. Quando terminar, clique em Próxima parte.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        }
+      ],
+      "experiencia": "Manipulação breve com peças e representação grande; o adulto lê sem escolher a resposta.",
+      "verificacao": {
+        "topic": "f-operar",
+        "prompt": "Há 7 peças em um grupo e 5 em outro. Você pode transferir peças. Deixe os grupos iguais e mostre por que funciona.",
+        "answer": "Transferir uma peça: ambos ficam com 6. O grupo maior perde uma e o menor ganha uma.",
+        "kind": "justification",
+        "solution": "Transferir uma peça: ambos ficam com 6. O grupo maior perde uma e o menor ganha uma.",
+        "rubric": [
+          "Mostra uma transferência.",
+          "Confere as duas quantidades.",
+          "Explica as duas mudanças."
+        ],
+        "hints": [
+          "Teste um caso pequeno e registre sua estratégia.",
+          "Explique por que a ideia funciona para todos os casos permitidos."
+        ]
+      },
+      "objetivo": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "prerequisitos": "Observar o repertório antes de apresentar números, formas e instruções novos.",
+      "planoDidatico": {
+        "perfil": "faisca",
+        "entrada": "Explorar uma coleção ou peça familiar. Observar quantidade, compreensão oral e modo de apontar antes de usar o registro numérico.",
+        "modelo": "Demonstrar uma ação e deixar o efeito visível. Relacionar a palavra falada ao objeto; não exigir que leia o comando.",
+        "participacao": "A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.",
+        "retirada": "Repetir com uma pequena mudança, mantendo o modelo visível se necessário. A ajuda operacional continua disponível.",
+        "evidencia": "Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal.",
+        "objetivoDaAula": "Mostrar a relação por uma escolha, construção ou previsão.",
+        "formaDeRegistro": "Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente."
+      },
+      "ilustracao": "materiais/ilustracoes/03-igual-diferente.png",
+      "descricaoIlustracao": "Um grupo tem cinco peças e outro três. A seta mostra a transferência de uma peça do grupo maior para o menor; ambos passam a ter quatro."
+    },
+    {
+      "id": "bloco",
+      "numero": 4,
+      "titulo": "A parte que recomeça",
+      "assunto": "Padrões",
+      "teoria": "Uma sequência pode ter uma parte que se repete. Olhe: bola, cubo, bola, cubo. A parte que recomeça tem uma bola e um cubo. Eu separo cada par com um espaço para a regra ficar visível. Depois escondo uma peça, mas deixo as vizinhas aparecerem. Você pode descobrir a que falta acompanhando o bloco desde o começo. Também pode inventar sua sequência e mostrar qual parte se repete. A regra precisa estar combinada; só algumas figuras não dizem tudo que pode acontecer depois.",
+      "erro": "Trocar a regra no meio ou procurar uma resposta única sem combinar a regra.",
+      "partes": [
+        {
+          "key": "ideia",
+          "titulo": "Uma descoberta para observar",
+          "fala": "Uma sequência pode ter uma parte que se repete. Olhe: bola, cubo, bola, cubo. A parte que recomeça tem uma bola e um cubo. Eu separo cada par com um espaço para a regra ficar visível. Depois escondo uma peça, mas deixo as vizinhas aparecerem. Você pode descobrir a que falta acompanhando o bloco desde o começo. Também pode inventar sua sequência e mostrar qual parte se repete. A regra precisa estar combinada; só algumas figuras não dizem tudo que pode acontecer depois.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "exemplo",
+          "titulo": "Veja uma possibilidade",
+          "fala": "Repita palma, toque na mesa, palma, toque na mesa. O quinto gesto, mantendo essa regra, é palma. Vamos manter o combinado: palma, toque, palma, toque. Mostre a parte que recomeça. Você pode mostrar sua ideia com peças, desenho ou apontamento. Quando terminar, clique em Próxima parte.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        }
+      ],
+      "experiencia": "Manipulação breve com peças e representação grande; o adulto lê sem escolher a resposta.",
+      "verificacao": {
+        "topic": "f-padrao",
+        "prompt": "A regra é repetir sol, lua. Quantas posições tem o bloco que se repete?",
+        "answer": "2",
+        "value": 2.0,
+        "kind": "numeric",
+        "solution": "O bloco tem sol e lua: duas posições.",
+        "hints": [
+          "Represente as quantidades e identifique a pergunta.",
+          "Procure a relação que permanece ou organize os casos."
+        ],
+        "unit": null
+      },
+      "objetivo": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "prerequisitos": "Observar o repertório antes de apresentar números, formas e instruções novos.",
+      "planoDidatico": {
+        "perfil": "faisca",
+        "entrada": "Explorar uma coleção ou peça familiar. Observar quantidade, compreensão oral e modo de apontar antes de usar o registro numérico.",
+        "modelo": "Demonstrar uma ação e deixar o efeito visível. Relacionar a palavra falada ao objeto; não exigir que leia o comando.",
+        "participacao": "A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.",
+        "retirada": "Repetir com uma pequena mudança, mantendo o modelo visível se necessário. A ajuda operacional continua disponível.",
+        "evidencia": "Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal.",
+        "objetivoDaAula": "Mostrar a relação por uma escolha, construção ou previsão.",
+        "formaDeRegistro": "Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente."
+      },
+      "ilustracao": "materiais/ilustracoes/04-bloco.png",
+      "descricaoIlustracao": "A regra repete bola e cubo. Três pares aparecem separados por molduras. Falta a última peça do terceiro par."
+    },
+    {
+      "id": "formas",
+      "numero": 5,
+      "titulo": "A forma continua quando gira",
+      "assunto": "Formas e posições",
+      "teoria": "Pegue um triângulo e vire a ponta para outro lado. Ele continua com três lados retos e três cantos. A posição mudou, mas a forma continua. Compare quadrado, triângulo, retângulo e círculo usando seus contornos. Você pode passar o dedo, montar com peças ou escolher a figura que combina. Um quadrado tem quatro lados iguais e quatro cantos retos; um retângulo também tem quatro cantos retos. Não é preciso decorar essas palavras para começar: a gente mostra e compara.",
+      "erro": "Chamar um quadrado girado de outra figura só porque ele ficou com uma ponta para baixo.",
+      "partes": [
+        {
+          "key": "ideia",
+          "titulo": "Uma descoberta para observar",
+          "fala": "Pegue um triângulo e vire a ponta para outro lado. Ele continua com três lados retos e três cantos. A posição mudou, mas a forma continua. Compare quadrado, triângulo, retângulo e círculo usando seus contornos. Você pode passar o dedo, montar com peças ou escolher a figura que combina. Um quadrado tem quatro lados iguais e quatro cantos retos; um retângulo também tem quatro cantos retos. Não é preciso decorar essas palavras para começar: a gente mostra e compara.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "exemplo",
+          "titulo": "Veja uma possibilidade",
+          "fala": "Gire um quadrado. Confira que os quatro lados continuam com o mesmo tamanho. A ponta mudou de lugar. Passe o dedo pelos quatro lados: eles continuam iguais. Você pode mostrar sua ideia com peças, desenho ou apontamento. Quando terminar, clique em Próxima parte.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        }
+      ],
+      "experiencia": "Manipulação breve com peças e representação grande; o adulto lê sem escolher a resposta.",
+      "verificacao": {
+        "topic": "f-forma",
+        "prompt": "Quantos lados retos tem um triângulo?",
+        "answer": "3",
+        "value": 3.0,
+        "kind": "numeric",
+        "solution": "Um triângulo é formado por três lados retos.",
+        "hints": [
+          "Represente as quantidades e identifique a pergunta.",
+          "Procure a relação que permanece ou organize os casos."
+        ],
+        "unit": null
+      },
+      "objetivo": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "prerequisitos": "Observar o repertório antes de apresentar números, formas e instruções novos.",
+      "planoDidatico": {
+        "perfil": "faisca",
+        "entrada": "Explorar uma coleção ou peça familiar. Observar quantidade, compreensão oral e modo de apontar antes de usar o registro numérico.",
+        "modelo": "Demonstrar uma ação e deixar o efeito visível. Relacionar a palavra falada ao objeto; não exigir que leia o comando.",
+        "participacao": "A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.",
+        "retirada": "Repetir com uma pequena mudança, mantendo o modelo visível se necessário. A ajuda operacional continua disponível.",
+        "evidencia": "Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal.",
+        "objetivoDaAula": "Mostrar a relação por uma escolha, construção ou previsão.",
+        "formaDeRegistro": "Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente."
+      },
+      "ilustracao": "materiais/ilustracoes/05-formas.png",
+      "descricaoIlustracao": "Dois quadrados iguais, um apoiado numa base e outro girado; os quatro lados permanecem iguais. Ao lado, um triângulo e um círculo para comparar."
+    },
+    {
+      "id": "caminho",
+      "numero": 6,
+      "titulo": "Do começo até o destino",
+      "assunto": "Localização",
+      "teoria": "Um caminho precisa de um começo, um destino e referências. Eu coloco uma marca no ponto de partida. Depois mostro um passo de cada vez: ir até a árvore, virar e seguir até a casa. Perto da árvore é uma referência que você pode ver. Direita e esquerda precisam de alguém ou de uma posição como referência; a gente aprende experimentando no corpo antes de usar na tela. Primeiro você pode mostrar o caminho com o dedo. Depois mova a peça e confira onde chegou.",
+      "erro": "Contar o lugar inicial como um passo dado.",
+      "partes": [
+        {
+          "key": "ideia",
+          "titulo": "Uma descoberta para observar",
+          "fala": "Um caminho precisa de um começo, um destino e referências. Eu coloco uma marca no ponto de partida. Depois mostro um passo de cada vez: ir até a árvore, virar e seguir até a casa. Perto da árvore é uma referência que você pode ver. Direita e esquerda precisam de alguém ou de uma posição como referência; a gente aprende experimentando no corpo antes de usar na tela. Primeiro você pode mostrar o caminho com o dedo. Depois mova a peça e confira onde chegou.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "exemplo",
+          "titulo": "Veja uma possibilidade",
+          "fala": "Em uma fileira, comece no primeiro lugar e avance dois espaços. Você chega ao terceiro lugar. Este é o começo. Ainda não dei nenhum passo. Agora vou ao lugar vizinho: dei um passo. Você pode mostrar sua ideia com peças, desenho ou apontamento. Quando terminar, clique em Próxima parte.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        }
+      ],
+      "experiencia": "Manipulação breve com peças e representação grande; o adulto lê sem escolher a resposta.",
+      "verificacao": {
+        "topic": "f-caminho",
+        "prompt": "Uma peça começa no lugar 1 de uma fila. Avança 5 espaços. Em que lugar chega?",
+        "answer": "6",
+        "value": 6.0,
+        "kind": "numeric",
+        "solution": "A partida é o lugar 1; depois de 5 movimentos, chega a 6.",
+        "hints": [
+          "Represente as quantidades e identifique a pergunta.",
+          "Procure a relação que permanece ou organize os casos."
+        ],
+        "unit": null
+      },
+      "objetivo": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "prerequisitos": "Observar o repertório antes de apresentar números, formas e instruções novos.",
+      "planoDidatico": {
+        "perfil": "faisca",
+        "entrada": "Explorar uma coleção ou peça familiar. Observar quantidade, compreensão oral e modo de apontar antes de usar o registro numérico.",
+        "modelo": "Demonstrar uma ação e deixar o efeito visível. Relacionar a palavra falada ao objeto; não exigir que leia o comando.",
+        "participacao": "A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.",
+        "retirada": "Repetir com uma pequena mudança, mantendo o modelo visível se necessário. A ajuda operacional continua disponível.",
+        "evidencia": "Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal.",
+        "objetivoDaAula": "Mostrar a relação por uma escolha, construção ou previsão.",
+        "formaDeRegistro": "Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente."
+      },
+      "ilustracao": "materiais/ilustracoes/06-caminho.png",
+      "descricaoIlustracao": "Uma malha de quatro colunas e três linhas. O começo fica no canto inferior esquerdo e o destino no superior direito. Dois caminhos de sete passos seguem ordens diferentes, usando apenas direita e cima."
+    },
+    {
+      "id": "montagem",
+      "numero": 7,
+      "titulo": "Peças que formam outra figura",
+      "assunto": "Composição de figuras",
+      "teoria": "Duas peças podem se juntar para cobrir uma forma maior. Para conferir, olhe se alguma parte ficou vazia, se uma peça saiu da borda ou se duas ficaram uma em cima da outra. Você pode girar uma peça e testar novamente. Uma tentativa mostra alguma coisa: talvez aquele canto precise de outra ponta. Guarde essa descoberta e experimente uma mudança. Eu posso ajudar a segurar ou mover a peça, mas a escolha do encaixe continua sua.",
+      "erro": "Olhar só a borda e deixar um buraco ou uma sobreposição escondida.",
+      "partes": [
+        {
+          "key": "ideia",
+          "titulo": "Uma descoberta para observar",
+          "fala": "Duas peças podem se juntar para cobrir uma forma maior. Para conferir, olhe se alguma parte ficou vazia, se uma peça saiu da borda ou se duas ficaram uma em cima da outra. Você pode girar uma peça e testar novamente. Uma tentativa mostra alguma coisa: talvez aquele canto precise de outra ponta. Guarde essa descoberta e experimente uma mudança. Eu posso ajudar a segurar ou mover a peça, mas a escolha do encaixe continua sua.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "exemplo",
+          "titulo": "Veja uma possibilidade",
+          "fala": "Duas peças retangulares iguais lado a lado podem formar um retângulo maior sem buracos. Vamos olhar por dentro também. Ficou algum buraco? Uma peça ficou em cima de outra? Você pode mostrar sua ideia com peças, desenho ou apontamento. Quando terminar, clique em Próxima parte.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        }
+      ],
+      "experiencia": "Manipulação breve com peças e representação grande; o adulto lê sem escolher a resposta.",
+      "verificacao": {
+        "topic": "f-montagem",
+        "prompt": "Junte as duas peças para cobrir o quadrado. Ficou algum buraco?",
+        "answer": "Duas peças retangulares de dois quadradinhos cobrem o quadrado de quatro quadradinhos, sem sobreposição.",
+        "kind": "justification",
+        "solution": "Duas peças retangulares de dois quadradinhos cobrem o quadrado de quatro quadradinhos, sem sobreposição.",
+        "rubric": ["Usa as duas peças.", "Confere buracos e sobreposições."],
+        "hints": [
+          "Teste um caso pequeno e registre sua estratégia.",
+          "Explique por que a ideia funciona para todos os casos permitidos."
+        ]
+      },
+      "objetivo": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "prerequisitos": "Observar o repertório antes de apresentar números, formas e instruções novos.",
+      "planoDidatico": {
+        "perfil": "faisca",
+        "entrada": "Explorar uma coleção ou peça familiar. Observar quantidade, compreensão oral e modo de apontar antes de usar o registro numérico.",
+        "modelo": "Demonstrar uma ação e deixar o efeito visível. Relacionar a palavra falada ao objeto; não exigir que leia o comando.",
+        "participacao": "A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.",
+        "retirada": "Repetir com uma pequena mudança, mantendo o modelo visível se necessário. A ajuda operacional continua disponível.",
+        "evidencia": "Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal.",
+        "objetivoDaAula": "Mostrar a relação por uma escolha, construção ou previsão.",
+        "formaDeRegistro": "Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente."
+      },
+      "ilustracao": "materiais/ilustracoes/07-montagem.png",
+      "descricaoIlustracao": "Duas peças formadas por dois quadradinhos cada estão separadas. O alvo é um quadrado formado por quatro quadradinhos. É preciso juntar as duas peças sem sobrepor nem deixar buracos."
+    },
+    {
+      "id": "comprimento",
+      "numero": 8,
+      "titulo": "Comparar com o mesmo começo",
+      "assunto": "Medidas",
+      "teoria": "Vamos descobrir qual fita é mais comprida. Coloque as duas começando na mesma linha. Agora compare até onde cada uma chega. Se uma fita estiver mais para a frente, ela pode parecer maior sem ser. Também podemos medir com blocos iguais, colocando um depois do outro sem espaços e sem sobrepor. A unidade precisa ser a mesma para comparar as contagens. Medir com a mão de pessoas diferentes pode produzir números diferentes para a mesma mesa.",
+      "erro": "Comparar fitas com começos desalinhados ou unidades diferentes.",
+      "partes": [
+        {
+          "key": "ideia",
+          "titulo": "Uma descoberta para observar",
+          "fala": "Vamos descobrir qual fita é mais comprida. Coloque as duas começando na mesma linha. Agora compare até onde cada uma chega. Se uma fita estiver mais para a frente, ela pode parecer maior sem ser. Também podemos medir com blocos iguais, colocando um depois do outro sem espaços e sem sobrepor. A unidade precisa ser a mesma para comparar as contagens. Medir com a mão de pessoas diferentes pode produzir números diferentes para a mesma mesa.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "exemplo",
+          "titulo": "Veja uma possibilidade",
+          "fala": "Uma fita cobre quatro blocos iguais e outra cobre seis: a segunda é mais comprida. Vou alinhar os começos. As duas fitas serão medidas com blocos do mesmo tamanho. Você pode mostrar sua ideia com peças, desenho ou apontamento. Quando terminar, clique em Próxima parte.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        }
+      ],
+      "experiencia": "Manipulação breve com peças e representação grande; o adulto lê sem escolher a resposta.",
+      "verificacao": {
+        "topic": "f-medida",
+        "prompt": "Uma fita cobre 5 blocos iguais e outra cobre 7. Quantos blocos a segunda cobre a mais?",
+        "answer": "2",
+        "value": 2.0,
+        "kind": "numeric",
+        "solution": "7−5=2, usando a mesma unidade.",
+        "hints": [
+          "Represente as quantidades e identifique a pergunta.",
+          "Procure a relação que permanece ou organize os casos."
+        ],
+        "unit": null
+      },
+      "objetivo": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "prerequisitos": "Observar o repertório antes de apresentar números, formas e instruções novos.",
+      "planoDidatico": {
+        "perfil": "faisca",
+        "entrada": "Explorar uma coleção ou peça familiar. Observar quantidade, compreensão oral e modo de apontar antes de usar o registro numérico.",
+        "modelo": "Demonstrar uma ação e deixar o efeito visível. Relacionar a palavra falada ao objeto; não exigir que leia o comando.",
+        "participacao": "A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.",
+        "retirada": "Repetir com uma pequena mudança, mantendo o modelo visível se necessário. A ajuda operacional continua disponível.",
+        "evidencia": "Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal.",
+        "objetivoDaAula": "Mostrar a relação por uma escolha, construção ou previsão.",
+        "formaDeRegistro": "Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente."
+      },
+      "ilustracao": "materiais/ilustracoes/08-comprimento.png",
+      "descricaoIlustracao": "Duas fitas começam na mesma marca. A primeira cobre quatro unidades; a segunda, seis. A régua usa intervalos iguais."
+    },
+    {
+      "id": "tempo",
+      "numero": 9,
+      "titulo": "Antes, depois e o que se repete no dia",
+      "assunto": "Tempo",
+      "teoria": "Acontecimentos podem ser colocados em ordem. Primeiro preparamos as peças, depois montamos e ao final guardamos. Uma imagem pode ajudar a lembrar cada etapa. O calendário organiza dias que se repetem em semanas. Vamos procurar um dia conhecido e acompanhar o que vem depois, sem exigir que você leia os nomes sozinho. Para comparar a duração de duas ações, combinamos um começo e um fim. Sentir que algo demorou mais é uma previsão; observar um marcador ajuda a conferir.",
+      "erro": "Tratar uma preferência, como gostar mais de uma tarefa, como medida da duração.",
+      "partes": [
+        {
+          "key": "ideia",
+          "titulo": "Uma descoberta para observar",
+          "fala": "Acontecimentos podem ser colocados em ordem. Primeiro preparamos as peças, depois montamos e ao final guardamos. Uma imagem pode ajudar a lembrar cada etapa. O calendário organiza dias que se repetem em semanas. Vamos procurar um dia conhecido e acompanhar o que vem depois, sem exigir que você leia os nomes sozinho. Para comparar a duração de duas ações, combinamos um começo e um fim. Sentir que algo demorou mais é uma previsão; observar um marcador ajuda a conferir.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "exemplo",
+          "titulo": "Veja uma possibilidade",
+          "fala": "Ordene as imagens de uma semente sendo plantada, regada e germinando. A ordem precisa respeitar o acontecimento. Qual imagem mostra o que aconteceu antes? Para saber quantos dias passaram, precisamos marcar os dias. Você pode mostrar sua ideia com peças, desenho ou apontamento. Quando terminar, clique em Próxima parte.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        }
+      ],
+      "experiencia": "Manipulação breve com peças e representação grande; o adulto lê sem escolher a resposta.",
+      "verificacao": {
+        "topic": "f-tempo",
+        "prompt": "Mostre: primeiro a semente, depois o broto, por último a planta. O que ajuda a ordenar?",
+        "answer": "Ordenar os três estados pelo crescimento observado e apontar uma mudança.",
+        "kind": "justification",
+        "solution": "Ordenar os três estados pelo crescimento observado e apontar uma mudança.",
+        "rubric": ["Ordena os estados.", "Mostra uma mudança."],
+        "hints": [
+          "Teste um caso pequeno e registre sua estratégia.",
+          "Explique por que a ideia funciona para todos os casos permitidos."
+        ]
+      },
+      "objetivo": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "prerequisitos": "Observar o repertório antes de apresentar números, formas e instruções novos.",
+      "planoDidatico": {
+        "perfil": "faisca",
+        "entrada": "Explorar uma coleção ou peça familiar. Observar quantidade, compreensão oral e modo de apontar antes de usar o registro numérico.",
+        "modelo": "Demonstrar uma ação e deixar o efeito visível. Relacionar a palavra falada ao objeto; não exigir que leia o comando.",
+        "participacao": "A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.",
+        "retirada": "Repetir com uma pequena mudança, mantendo o modelo visível se necessário. A ajuda operacional continua disponível.",
+        "evidencia": "Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal.",
+        "objetivoDaAula": "Mostrar a relação por uma escolha, construção ou previsão.",
+        "formaDeRegistro": "Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente."
+      },
+      "ilustracao": "materiais/ilustracoes/09-tempo.png",
+      "descricaoIlustracao": "Três etapas de uma planta: uma semente no vaso, um broto e uma planta com caule e folhas. A ordem representa o crescimento ao longo do tempo."
+    },
+    {
+      "id": "pistas",
+      "numero": 10,
+      "titulo": "O que as pistas deixam escolher",
+      "assunto": "Lógica",
+      "teoria": "Uma pista pode nos ajudar a escolher. Se a peça está dentro da caixa e tem três lados, a gente procura uma peça que respeite as duas informações. Primeiro confira uma pista e depois a outra, mantendo ambas à vista. Uma peça pode respeitar só uma delas e ainda não servir. Você pode explicar mostrando o lado que contou ou a posição que observou. Se faltarem informações, mais de uma peça pode servir. Nesse caso, a resposta pode ser mostrar as possibilidades.",
+      "erro": "Usar só a primeira pista e esquecer a segunda.",
+      "partes": [
+        {
+          "key": "ideia",
+          "titulo": "Uma descoberta para observar",
+          "fala": "Uma pista pode nos ajudar a escolher. Se a peça está dentro da caixa e tem três lados, a gente procura uma peça que respeite as duas informações. Primeiro confira uma pista e depois a outra, mantendo ambas à vista. Uma peça pode respeitar só uma delas e ainda não servir. Você pode explicar mostrando o lado que contou ou a posição que observou. Se faltarem informações, mais de uma peça pode servir. Nesse caso, a resposta pode ser mostrar as possibilidades.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "exemplo",
+          "titulo": "Veja uma possibilidade",
+          "fala": "Entre círculo, quadrado e triângulo, a pista tem três lados escolhe o triângulo. Confira esta pista. Agora confira a outra. A peça precisa combinar com as duas. Você pode mostrar sua ideia com peças, desenho ou apontamento. Quando terminar, clique em Próxima parte.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        }
+      ],
+      "experiencia": "Manipulação breve com peças e representação grande; o adulto lê sem escolher a resposta.",
+      "verificacao": {
+        "topic": "f-pistas",
+        "prompt": "Entre círculo, quadrado e triângulo, escolha uma figura com três lados retos.",
+        "answer": "Triângulo.",
+        "kind": "justification",
+        "solution": "Triângulo.",
+        "rubric": ["Identifica três lados retos."],
+        "hints": [
+          "Teste um caso pequeno e registre sua estratégia.",
+          "Explique por que a ideia funciona para todos os casos permitidos."
+        ]
+      },
+      "objetivo": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "prerequisitos": "Observar o repertório antes de apresentar números, formas e instruções novos.",
+      "planoDidatico": {
+        "perfil": "faisca",
+        "entrada": "Explorar uma coleção ou peça familiar. Observar quantidade, compreensão oral e modo de apontar antes de usar o registro numérico.",
+        "modelo": "Demonstrar uma ação e deixar o efeito visível. Relacionar a palavra falada ao objeto; não exigir que leia o comando.",
+        "participacao": "A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.",
+        "retirada": "Repetir com uma pequena mudança, mantendo o modelo visível se necessário. A ajuda operacional continua disponível.",
+        "evidencia": "Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal.",
+        "objetivoDaAula": "Mostrar a relação por uma escolha, construção ou previsão.",
+        "formaDeRegistro": "Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente."
+      },
+      "ilustracao": "materiais/ilustracoes/10-pistas.png",
+      "descricaoIlustracao": "Três cartões: um triângulo listrado, um quadrado listrado e um círculo sem listras. A pista todos os triângulos são listrados não impede um quadrado de ser listrado."
+    },
+    {
+      "id": "chance",
+      "numero": 11,
+      "titulo": "Pode, não pode, vai acontecer",
+      "assunto": "Possibilidades",
+      "teoria": "Uma previsão pode ser certa, possível ou impossível. Em uma caixa que só tem peças redondas, tirar uma peça redonda é certo. Tirar uma peça quadrada dali é impossível. Se a caixa tem redondas e quadradas, tirar uma redonda é possível, mas não garantido. A gente compara situações pequenas que dá para ver por completo. Depois faz uma retirada e observa. Acontecer uma vez não quer dizer que acontecerá sempre. Você pode apontar, falar ou escolher uma imagem para registrar a previsão.",
+      "erro": "Confundir o que aconteceu uma vez com o que sempre vai acontecer.",
+      "partes": [
+        {
+          "key": "ideia",
+          "titulo": "Uma descoberta para observar",
+          "fala": "Uma previsão pode ser certa, possível ou impossível. Em uma caixa que só tem peças redondas, tirar uma peça redonda é certo. Tirar uma peça quadrada dali é impossível. Se a caixa tem redondas e quadradas, tirar uma redonda é possível, mas não garantido. A gente compara situações pequenas que dá para ver por completo. Depois faz uma retirada e observa. Acontecer uma vez não quer dizer que acontecerá sempre. Você pode apontar, falar ou escolher uma imagem para registrar a previsão.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "exemplo",
+          "titulo": "Veja uma possibilidade",
+          "fala": "Uma sacola transparente tem três peças com estrela e nenhuma com lua. Sair uma lua é impossível nessa situação. Vamos olhar tudo o que pode sair. Tirar uma estrela uma vez não mostra que sempre vai sair estrela. Você pode mostrar sua ideia com peças, desenho ou apontamento. Quando terminar, clique em Próxima parte.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        }
+      ],
+      "experiencia": "Manipulação breve com peças e representação grande; o adulto lê sem escolher a resposta.",
+      "verificacao": {
+        "topic": "f-chance",
+        "prompt": "Uma caixa tem somente três peças com estrela. Tirar uma peça com lua é certo, possível ou impossível?",
+        "answer": "Impossível, pois nenhuma peça tem lua.",
+        "kind": "justification",
+        "solution": "Impossível, pois nenhuma peça tem lua.",
+        "rubric": ["Relaciona a conclusão ao conteúdo da caixa."],
+        "hints": [
+          "Teste um caso pequeno e registre sua estratégia.",
+          "Explique por que a ideia funciona para todos os casos permitidos."
+        ]
+      },
+      "objetivo": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "prerequisitos": "Observar o repertório antes de apresentar números, formas e instruções novos.",
+      "planoDidatico": {
+        "perfil": "faisca",
+        "entrada": "Explorar uma coleção ou peça familiar. Observar quantidade, compreensão oral e modo de apontar antes de usar o registro numérico.",
+        "modelo": "Demonstrar uma ação e deixar o efeito visível. Relacionar a palavra falada ao objeto; não exigir que leia o comando.",
+        "participacao": "A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.",
+        "retirada": "Repetir com uma pequena mudança, mantendo o modelo visível se necessário. A ajuda operacional continua disponível.",
+        "evidencia": "Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal.",
+        "objetivoDaAula": "Mostrar a relação por uma escolha, construção ou previsão.",
+        "formaDeRegistro": "Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente."
+      },
+      "ilustracao": "materiais/ilustracoes/11-chance.png",
+      "descricaoIlustracao": "Na caixa da esquerda há três estrelas. Na caixa da direita há uma estrela e dois círculos. Somente na segunda é possível tirar um círculo."
+    },
+    {
+      "id": "mostrar",
+      "numero": 12,
+      "titulo": "Mostre como você descobriu",
+      "assunto": "Explicar e conferir",
+      "teoria": "Uma resposta pode aparecer em uma fala, um gesto, um desenho ou uma montagem. Eu vou pedir que você mostre o que ajudou a decidir. Podemos voltar às peças, conferir um par ou repetir um caminho. Se a primeira ideia não funcionou, ela pode ajudar a descobrir o que mudar. A gente vai testar outro caso parecido e observar se você consegue usar a mesma ideia. Você pode pedir ajuda para ouvir a pergunta ou mover uma peça. Esse apoio não tira de você a descoberta.",
+      "erro": "Julgar compreensão pela rapidez, pela escrita ou por ficar quieto.",
+      "partes": [
+        {
+          "key": "ideia",
+          "titulo": "Uma descoberta para observar",
+          "fala": "Uma resposta pode aparecer em uma fala, um gesto, um desenho ou uma montagem. Eu vou pedir que você mostre o que ajudou a decidir. Podemos voltar às peças, conferir um par ou repetir um caminho. Se a primeira ideia não funcionou, ela pode ajudar a descobrir o que mudar. A gente vai testar outro caso parecido e observar se você consegue usar a mesma ideia. Você pode pedir ajuda para ouvir a pergunta ou mover uma peça. Esse apoio não tira de você a descoberta.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "exemplo",
+          "titulo": "Veja uma possibilidade",
+          "fala": "Monte dois grupos iguais de maneiras diferentes e mostre os pares para conferir. Mostre a peça ou o caminho que ajudou você. Pode apontar: eu acompanho sua ideia. Você pode mostrar sua ideia com peças, desenho ou apontamento. Quando terminar, clique em Próxima parte.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        }
+      ],
+      "experiencia": "Manipulação breve com peças e representação grande; o adulto lê sem escolher a resposta.",
+      "verificacao": {
+        "topic": "f-contar",
+        "prompt": "Monte dois grupos com 5 peças cada, um em fila e outro espalhado. Mostre como conferir que são iguais, sem confiar no comprimento da fila.",
+        "answer": "Formar 5 pares, um objeto de cada grupo, sem sobrar peças.",
+        "kind": "justification",
+        "solution": "Formar 5 pares, um objeto de cada grupo, sem sobrar peças.",
+        "rubric": [
+          "Faz correspondência um a um.",
+          "Mostra que não sobrou objeto.",
+          "Mantém a quantidade ao mudar a disposição."
+        ],
+        "hints": [
+          "Teste um caso pequeno e registre sua estratégia.",
+          "Explique por que a ideia funciona para todos os casos permitidos."
+        ]
+      },
+      "objetivo": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "prerequisitos": "Observar o repertório antes de apresentar números, formas e instruções novos.",
+      "planoDidatico": {
+        "perfil": "faisca",
+        "entrada": "Explorar uma coleção ou peça familiar. Observar quantidade, compreensão oral e modo de apontar antes de usar o registro numérico.",
+        "modelo": "Demonstrar uma ação e deixar o efeito visível. Relacionar a palavra falada ao objeto; não exigir que leia o comando.",
+        "participacao": "A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.",
+        "retirada": "Repetir com uma pequena mudança, mantendo o modelo visível se necessário. A ajuda operacional continua disponível.",
+        "evidencia": "Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal.",
+        "objetivoDaAula": "Mostrar a relação por uma escolha, construção ou previsão.",
+        "formaDeRegistro": "Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente."
+      },
+      "ilustracao": "materiais/ilustracoes/12-mostrar.png",
+      "descricaoIlustracao": "Três cartões: um triângulo listrado, um quadrado listrado e um círculo sem listras. A pista todos os triângulos são listrados não impede um quadrado de ser listrado."
+    }
+  ],
+  "didaticaDoPerfil": {
+    "entrada": "Explorar uma coleção ou peça familiar. Observar quantidade, compreensão oral e modo de apontar antes de usar o registro numérico.",
+    "modelo": "Demonstrar uma ação e deixar o efeito visível. Relacionar a palavra falada ao objeto; não exigir que leia o comando.",
+    "participacao": "A criança escolhe, monta, aponta ou fala. O adulto pode operar o aparelho enquanto ela toma a decisão.",
+    "retirada": "Repetir com uma pequena mudança, mantendo o modelo visível se necessário. A ajuda operacional continua disponível.",
+    "evidencia": "Mostrar a relação e aplicá-la em outro caso pequeno. Não exigir escrita, rapidez, arrasto fino ou explicação formal."
+  }
+}

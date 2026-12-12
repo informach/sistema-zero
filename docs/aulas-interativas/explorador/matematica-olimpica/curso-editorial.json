@@ -1,0 +1,2448 @@
+{
+  "nome": "Explorador",
+  "idade": "7–8 anos",
+  "cor": "#0b6b74",
+  "curso": "Detetives dos números e das formas",
+  "anos": "2º–3º anos",
+  "provas": "Mirim 1; Canguru P somente para matrícula no 3º ano.",
+  "apoio": "Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo.",
+  "evidencia": "Escolher uma estratégia, mostrar a contagem e explicar com fala, desenho ou apontamento.",
+  "band": "explorador",
+  "slug": "matematica-olimpica-explorador",
+  "estado": "autoria-local",
+  "pasta": "docs/aulas-interativas/explorador/matematica-olimpica",
+  "apresentador": "A definir pela direção: Helena ou Júlio. Avatar em vídeo; nenhuma voz foi atribuída.",
+  "aulas": [
+    {
+      "id": "contar-e-comparar",
+      "numero": 1,
+      "titulo": "Contar, comparar e transformar quantidades",
+      "assunto": "contar-e-comparar",
+      "teoria": "As peças ficaram espalhadas. Qual grupo tem mais? Eu vou fazer um par de cada vez, pegando uma peça de cada grupo. O que sobrou mostra a diferença. Para contar, separo as peças que já contei. Se eu mudar tudo de lugar, sem colocar nem tirar nada, a quantidade continua igual. Dez peças juntas formam uma dezena. Três grupos de dez e duas soltas são trinta e duas. Antes da conta, mostre o que aconteceu: chegaram peças, saíram peças ou queremos comparar os grupos?",
+      "erro": "Somar os números escritos sem descobrir o que cada número representa. Compare também a pergunta: ela pede o total, a sobra ou a diferença?",
+      "partes": [
+        {
+          "key": "ideia",
+          "titulo": "A ideia que organiza a solução",
+          "fala": "As peças ficaram espalhadas. Qual grupo tem mais? Eu vou fazer um par de cada vez, pegando uma peça de cada grupo. O que sobrou mostra a diferença. Para contar, separo as peças que já contei. Se eu mudar tudo de lugar, sem colocar nem tirar nada, a quantidade continua igual. Dez peças juntas formam uma dezena. Três grupos de dez e duas soltas são trinta e duas. Antes da conta, mostre o que aconteceu: chegaram peças, saíram peças ou queremos comparar os grupos?",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "ideia-1",
+          "titulo": "Quantos são?",
+          "fala": "Eu mostro uma maneira de começar. Acompanhe as marcas do desenho. Relacione cada algarismo ao valor da posição que ocupa. Um número tem 5 centenas, 3 dezenas e 2 unidades. Qual é ele? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 5 vezes 100 mais 3 vezes 10 mais 2 é igual a 532. Agora a conta precisa combinar com o que aconteceu com as peças.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: Um número tem 5 centenas, 3 dezenas e 2 unidades. Qual é ele? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Relacione cada algarismo ao valor da posição que ocupa."
+        },
+        {
+          "key": "ideia-2",
+          "titulo": "Mais ou menos?",
+          "fala": "Vamos completar uma parte juntos. Antes de ouvir a resposta, mostre o próximo passo. Mostre o que os dois lados representam e preserve a equivalência. 6 mais um número escondido é igual a 10. Qual é o número escondido? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 10 menos 6 é igual a 4. Compare esse passo com a sua escolha. Mostre o que ele representa.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: 6+□=10. Qual é o número escondido? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Mostre o que os dois lados representam e preserve a equivalência."
+        },
+        {
+          "key": "ideia-3",
+          "titulo": "Juntar e separar",
+          "fala": "A pergunta mudou. Diga o que ficou igual e escolha onde começar. Identifique os dados, a condição e a pergunta antes de decidir. Há 12 pessoas em fila. Uma está em terceiro lugar da esquerda. Quantas estão antes dela? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Antes da terceira posição existem duas posições. Volte à pergunta e confira se a resposta fala da quantidade pedida.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: Há 12 pessoas em fila. Uma está em terceiro lugar da esquerda. Quantas estão antes dela? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir."
+        },
+        {
+          "key": "ideia-4",
+          "titulo": "Dobro, metade e grupos",
+          "fala": "Use o modelo se precisar. Faça uma previsão e teste sua ideia antes de continuar. Relacione cada algarismo ao valor da posição que ocupa. Um número tem 3 centenas, 6 dezenas e 2 unidades. Qual é ele? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 3 vezes 100 mais 6 vezes 10 mais 2 é igual a 362. Se sua ideia foi diferente, compare as duas com as mesmas peças ou marcas.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: Um número tem 3 centenas, 6 dezenas e 2 unidades. Qual é ele? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Relacione cada algarismo ao valor da posição que ocupa."
+        },
+        {
+          "key": "ideia-5",
+          "titulo": "Pensar antes de contar",
+          "fala": "Tente mostrar sua estratégia neste novo caso. Você pode falar, desenhar ou apontar. Mostre o que os dois lados representam e preserve a equivalência. 4 mais um número escondido é igual a 7. Qual é o número escondido? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 7 menos 4 é igual a 3. Explique o que ajudou a decidir. Depois tente outro caso na biblioteca.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: 4+□=7. Qual é o número escondido? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Mostre o que os dois lados representam e preserve a equivalência."
+        },
+        {
+          "key": "conferir",
+          "titulo": "Uma escolha sua",
+          "fala": "Somar os números escritos sem descobrir o que cada número representa. Compare também a pergunta: ela pede o total, a sobra ou a diferença? Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        }
+      ],
+      "unidades": [
+        {
+          "titulo": "Quantos são?",
+          "explicacao": "Para contar muitas coisas, junte de 10 em 10. Cada grupo de 10 é uma dezena. As que sobram são as unidades. 3 dezenas e 4 unidades são 34.",
+          "exemplo": {
+            "pergunta": "Um número tem 5 centenas, 3 dezenas e 2 unidades. Qual é ele?",
+            "resolucao": "5×100+3×10+2=532.",
+            "origem": "autoral-novo",
+            "topic": "decimal"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/contar-e-comparar.json#contar-e-comparar-1",
+          "mediacao": {
+            "antes": "Eu mostro uma maneira de começar. Acompanhe as marcas do desenho.",
+            "foco": "Relacione cada algarismo ao valor da posição que ocupa.",
+            "depois": "Agora a conta precisa combinar com o que aconteceu com as peças."
+          }
+        },
+        {
+          "titulo": "Mais ou menos?",
+          "explicacao": "Para comparar dois números, olhe primeiro as dezenas: 41 tem mais dezenas que 38, então 41 é maior. Para saber quantos a mais, conte do menor até o maior.",
+          "exemplo": {
+            "pergunta": "6+□=10. Qual é o número escondido?",
+            "resolucao": "10−6=4.",
+            "origem": "autoral-novo",
+            "topic": "igualdade"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/contar-e-comparar.json#contar-e-comparar-2",
+          "mediacao": {
+            "antes": "Vamos completar uma parte juntos. Antes de ouvir a resposta, mostre o próximo passo.",
+            "foco": "Mostre o que os dois lados representam e preserve a equivalência.",
+            "depois": "Compare esse passo com a sua escolha. Mostre o que ele representa."
+          }
+        },
+        {
+          "titulo": "Juntar e separar",
+          "explicacao": "Juntar e acrescentar aumentam: usamos a conta de mais. Tirar, perder e dar diminuem: usamos a conta de menos. Pense no que aconteceu com as coisas antes de escolher a conta.",
+          "exemplo": {
+            "pergunta": "Há 12 pessoas em fila. Uma está em terceiro lugar da esquerda. Quantas estão antes dela?",
+            "resolucao": "Antes da terceira posição existem duas posições.",
+            "origem": "autoral-novo",
+            "topic": "fila"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/contar-e-comparar.json#contar-e-comparar-3",
+          "mediacao": {
+            "antes": "A pergunta mudou. Diga o que ficou igual e escolha onde começar.",
+            "foco": "Identifique os dados, a condição e a pergunta antes de decidir.",
+            "depois": "Volte à pergunta e confira se a resposta fala da quantidade pedida."
+          }
+        },
+        {
+          "titulo": "Dobro, metade e grupos",
+          "explicacao": "O dobro é duas vezes a quantidade: o dobro de 6 é 12. A metade é dividir em duas partes iguais: a metade de 10 é 5. Grupos iguais podem ser contados de 2 em 2, de 5 em 5 ou de 10 em 10.",
+          "exemplo": {
+            "pergunta": "Um número tem 3 centenas, 6 dezenas e 2 unidades. Qual é ele?",
+            "resolucao": "3×100+6×10+2=362.",
+            "origem": "autoral-novo",
+            "topic": "decimal"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/contar-e-comparar.json#contar-e-comparar-4",
+          "mediacao": {
+            "antes": "Use o modelo se precisar. Faça uma previsão e teste sua ideia antes de continuar.",
+            "foco": "Relacione cada algarismo ao valor da posição que ocupa.",
+            "depois": "Se sua ideia foi diferente, compare as duas com as mesmas peças ou marcas."
+          }
+        },
+        {
+          "titulo": "Pensar antes de contar",
+          "explicacao": "Antes de fazer a conta, pense se a quantidade vai aumentar ou diminuir. Depois de resolver, confira se a resposta faz sentido com a história.",
+          "exemplo": {
+            "pergunta": "4+□=7. Qual é o número escondido?",
+            "resolucao": "7−4=3.",
+            "origem": "autoral-novo",
+            "topic": "igualdade"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/contar-e-comparar.json#contar-e-comparar-5",
+          "mediacao": {
+            "antes": "Tente mostrar sua estratégia neste novo caso. Você pode falar, desenhar ou apontar.",
+            "foco": "Mostre o que os dois lados representam e preserve a equivalência.",
+            "depois": "Explique o que ajudou a decidir. Depois tente outro caso na biblioteca."
+          }
+        }
+      ],
+      "experiencia": "Coleções movíveis e agrupamentos: prever a quantidade, rearranjar sem acrescentar peças e explicar o que permaneceu igual.",
+      "verificacao": {
+        "topic": "decimal",
+        "prompt": "Forme o maior número de três algarismos usando uma vez cada um: 0, 4, 5.",
+        "answer": "540",
+        "value": 540.0,
+        "kind": "numeric",
+        "solution": "A maior ordem recebe 5, depois 4; zero fica na unidade.",
+        "hints": [
+          "Represente as quantidades e identifique a pergunta.",
+          "Procure a relação que permanece ou organize os casos."
+        ],
+        "unit": null
+      },
+      "objetivo": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado.",
+      "prerequisitos": "Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade.",
+      "planoDidatico": {
+        "perfil": "explorador",
+        "entrada": "Verificar leitura dos rótulos, contagem e compreensão da ação usada. Demonstrar o gesto de interface separadamente.",
+        "modelo": "Objeto ou desenho primeiro; explicar cada marca antes do símbolo. Mostrar uma resolução e perguntar o que cada passo representa.",
+        "participacao": "Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.",
+        "retirada": "Mudar um dado ou uma condição e convidar a escolher o próximo passo. Retirar pistas matemáticas gradualmente, mantendo apoio de acesso.",
+        "evidencia": "Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática.",
+        "objetivoDaAula": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado.",
+        "formaDeRegistro": "Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente."
+      },
+      "ilustracao": "materiais/ilustracoes/01-contar-e-comparar.png",
+      "descricaoIlustracao": "À esquerda, seis círculos; à direita, seis estrelas. As linhas relacionam uma peça de cada coleção, sem sobras."
+    },
+    {
+      "id": "sequencias-iniciais",
+      "numero": 2,
+      "titulo": "Blocos repetidos e sequências que crescem",
+      "assunto": "sequencias-iniciais",
+      "teoria": "Olhe para a parte que recomeça: estrela, bola, bola. Depois vem outra estrela e mais duas bolas. Eu marco cada grupo para acompanhar a regra. Três lugares não significam três figuras diferentes: aqui há dois tipos de figura. Para descobrir uma figura escondida, acompanhe sua posição no grupo. Se a sequência cresce, mostre quais peças chegaram de uma figura para a seguinte. A regra precisa estar combinada para a gente saber o que procurar.",
+      "erro": "Confundir a quantidade de figuras diferentes com o comprimento do bloco ou tratar uma continuação possível como obrigatória.",
+      "partes": [
+        {
+          "key": "ideia",
+          "titulo": "A ideia que organiza a solução",
+          "fala": "Olhe para a parte que recomeça: estrela, bola, bola. Depois vem outra estrela e mais duas bolas. Eu marco cada grupo para acompanhar a regra. Três lugares não significam três figuras diferentes: aqui há dois tipos de figura. Para descobrir uma figura escondida, acompanhe sua posição no grupo. Se a sequência cresce, mostre quais peças chegaram de uma figura para a seguinte. A regra precisa estar combinada para a gente saber o que procurar.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "ideia-1",
+          "titulo": "O que se repete",
+          "fala": "Eu mostro uma maneira de começar. Acompanhe as marcas do desenho. Marque o bloco declarado e relacione a posição ao lugar dentro dele. A sequência começa em 5 e aumenta sempre de 3 em 3. Qual é o quarto termo? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Existem três saltos: 5 mais 3 vezes 3 é igual a 14. Agora a conta precisa combinar com o que aconteceu com as peças.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: A sequência começa em 5 e aumenta sempre de 3 em 3. Qual é o quarto termo? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque o bloco declarado e relacione a posição ao lugar dentro dele."
+        },
+        {
+          "key": "ideia-2",
+          "titulo": "De 2 em 2, de 5 em 5",
+          "fala": "Vamos completar uma parte juntos. Antes de ouvir a resposta, mostre o próximo passo. Marque o bloco declarado e relacione a posição ao lugar dentro dele. A sequência começa em 6 e aumenta sempre de 3 em 3. Qual é o quarto termo? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Existem três saltos: 6 mais 3 vezes 3 é igual a 15. Compare esse passo com a sua escolha. Mostre o que ele representa.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: A sequência começa em 6 e aumenta sempre de 3 em 3. Qual é o quarto termo? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque o bloco declarado e relacione a posição ao lugar dentro dele."
+        },
+        {
+          "key": "ideia-3",
+          "titulo": "Sequências que crescem",
+          "fala": "A pergunta mudou. Diga o que ficou igual e escolha onde começar. Marque o bloco declarado e relacione a posição ao lugar dentro dele. A sequência começa em 2 e aumenta sempre de 3 em 3. Qual é o quarto termo? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Existem três saltos: 2 mais 3 vezes 3 é igual a 11. Volte à pergunta e confira se a resposta fala da quantidade pedida.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: A sequência começa em 2 e aumenta sempre de 3 em 3. Qual é o quarto termo? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque o bloco declarado e relacione a posição ao lugar dentro dele."
+        },
+        {
+          "key": "ideia-4",
+          "titulo": "Figuras que crescem",
+          "fala": "Use o modelo se precisar. Faça uma previsão e teste sua ideia antes de continuar. Marque o bloco declarado e relacione a posição ao lugar dentro dele. A sequência começa em 3 e aumenta sempre de 3 em 3. Qual é o quarto termo? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Existem três saltos: 3 mais 3 vezes 3 é igual a 12. Se sua ideia foi diferente, compare as duas com as mesmas peças ou marcas.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: A sequência começa em 3 e aumenta sempre de 3 em 3. Qual é o quarto termo? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque o bloco declarado e relacione a posição ao lugar dentro dele."
+        },
+        {
+          "key": "ideia-5",
+          "titulo": "Achar o que falta",
+          "fala": "Tente mostrar sua estratégia neste novo caso. Você pode falar, desenhar ou apontar. Marque o bloco declarado e relacione a posição ao lugar dentro dele. A sequência começa em 4 e aumenta sempre de 3 em 3. Qual é o quarto termo? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Existem três saltos: 4 mais 3 vezes 3 é igual a 13. Explique o que ajudou a decidir. Depois tente outro caso na biblioteca.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: A sequência começa em 4 e aumenta sempre de 3 em 3. Qual é o quarto termo? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque o bloco declarado e relacione a posição ao lugar dentro dele."
+        },
+        {
+          "key": "conferir",
+          "titulo": "Uma escolha sua",
+          "fala": "Confundir a quantidade de figuras diferentes com o comprimento do bloco ou tratar uma continuação possível como obrigatória. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        }
+      ],
+      "unidades": [
+        {
+          "titulo": "O que se repete",
+          "explicacao": "Num padrão, um pedaço se repete sempre igual: bola, quadrado, bola, quadrado. Descobrir esse pedaço ajuda a saber o que vem depois.",
+          "exemplo": {
+            "pergunta": "A sequência começa em 5 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
+            "resolucao": "Existem três saltos: 5+3×3=14.",
+            "origem": "autoral-novo",
+            "topic": "ciclo"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/sequencias-iniciais.json#sequencias-iniciais-1",
+          "mediacao": {
+            "antes": "Eu mostro uma maneira de começar. Acompanhe as marcas do desenho.",
+            "foco": "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
+            "depois": "Agora a conta precisa combinar com o que aconteceu com as peças."
+          }
+        },
+        {
+          "titulo": "De 2 em 2, de 5 em 5",
+          "explicacao": "Contar pulando é mais rápido: de 2 em 2 (2, 4, 6), de 5 em 5 (5, 10, 15), de 10 em 10 (10, 20, 30). Também dá para pular para trás: 20, 18, 16.",
+          "exemplo": {
+            "pergunta": "A sequência começa em 6 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
+            "resolucao": "Existem três saltos: 6+3×3=15.",
+            "origem": "autoral-novo",
+            "topic": "ciclo"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/sequencias-iniciais.json#sequencias-iniciais-2",
+          "mediacao": {
+            "antes": "Vamos completar uma parte juntos. Antes de ouvir a resposta, mostre o próximo passo.",
+            "foco": "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
+            "depois": "Compare esse passo com a sua escolha. Mostre o que ele representa."
+          }
+        },
+        {
+          "titulo": "Sequências que crescem",
+          "explicacao": "Algumas sequências crescem sempre o mesmo tanto: 3, 6, 9, 12 cresce de 3 em 3. Para descobrir, veja quanto se soma de um número para o outro.",
+          "exemplo": {
+            "pergunta": "A sequência começa em 2 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
+            "resolucao": "Existem três saltos: 2+3×3=11.",
+            "origem": "autoral-novo",
+            "topic": "ciclo"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/sequencias-iniciais.json#sequencias-iniciais-3",
+          "mediacao": {
+            "antes": "A pergunta mudou. Diga o que ficou igual e escolha onde começar.",
+            "foco": "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
+            "depois": "Volte à pergunta e confira se a resposta fala da quantidade pedida."
+          }
+        },
+        {
+          "titulo": "Figuras que crescem",
+          "explicacao": "Algumas figuras crescem: cada passo ganha mais peças. Conte as peças de cada passo e veja quantas foram acrescentadas; assim dá para prever o próximo.",
+          "exemplo": {
+            "pergunta": "A sequência começa em 3 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
+            "resolucao": "Existem três saltos: 3+3×3=12.",
+            "origem": "autoral-novo",
+            "topic": "ciclo"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/sequencias-iniciais.json#sequencias-iniciais-4",
+          "mediacao": {
+            "antes": "Use o modelo se precisar. Faça uma previsão e teste sua ideia antes de continuar.",
+            "foco": "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
+            "depois": "Se sua ideia foi diferente, compare as duas com as mesmas peças ou marcas."
+          }
+        },
+        {
+          "titulo": "Achar o que falta",
+          "explicacao": "Quando falta um pedaço numa sequência, descubra a regra olhando os vizinhos. Depois confira: a regra funciona para todos os números?",
+          "exemplo": {
+            "pergunta": "A sequência começa em 4 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
+            "resolucao": "Existem três saltos: 4+3×3=13.",
+            "origem": "autoral-novo",
+            "topic": "ciclo"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/sequencias-iniciais.json#sequencias-iniciais-5",
+          "mediacao": {
+            "antes": "Tente mostrar sua estratégia neste novo caso. Você pode falar, desenhar ou apontar.",
+            "foco": "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
+            "depois": "Explique o que ajudou a decidir. Depois tente outro caso na biblioteca."
+          }
+        }
+      ],
+      "experiencia": "Padrões com cartões: ocultar uma posição, registrar previsão e revelar; mudar o bloco e pedir outra previsão.",
+      "verificacao": {
+        "topic": "ciclo",
+        "prompt": "Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 30? Explique.",
+        "answer": "quadrado; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
+        "kind": "justification",
+        "solution": "quadrado; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
+        "rubric": ["Identifica o bloco de três.", "Relaciona resto e posição corretamente."],
+        "hints": [
+          "Teste um caso pequeno e registre sua estratégia.",
+          "Explique por que a ideia funciona para todos os casos permitidos."
+        ]
+      },
+      "objetivo": "Explicar e aplicar blocos repetidos e sequências que crescem, conferindo condições e resultado.",
+      "prerequisitos": "Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade.",
+      "planoDidatico": {
+        "perfil": "explorador",
+        "entrada": "Verificar leitura dos rótulos, contagem e compreensão da ação usada. Demonstrar o gesto de interface separadamente.",
+        "modelo": "Objeto ou desenho primeiro; explicar cada marca antes do símbolo. Mostrar uma resolução e perguntar o que cada passo representa.",
+        "participacao": "Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.",
+        "retirada": "Mudar um dado ou uma condição e convidar a escolher o próximo passo. Retirar pistas matemáticas gradualmente, mantendo apoio de acesso.",
+        "evidencia": "Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática.",
+        "objetivoDaAula": "Explicar e aplicar blocos repetidos e sequências que crescem, conferindo condições e resultado.",
+        "formaDeRegistro": "Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente."
+      },
+      "ilustracao": "materiais/ilustracoes/02-sequencias-iniciais.png",
+      "descricaoIlustracao": "A regra declarada é repetir estrela, círculo, círculo. São mostrados três blocos de três posições; o terceiro contém uma posição a descobrir."
+    },
+    {
+      "id": "formas-e-posicoes",
+      "numero": 3,
+      "titulo": "Reconhecer formas em qualquer posição",
+      "assunto": "formas-e-posicoes",
+      "teoria": "Eu girei este quadrado. A ponta ficou para baixo, mas ele continua com os mesmos lados e cantos. Para reconhecer uma forma, olhe suas partes, não só sua posição. Um desenho pode mostrar apenas a frente de uma construção. Quando olhamos de cima ou do lado, aparecem outras informações. Primeiro faça uma previsão. Depois compare as vistas e mostre o que descobriu. Você pode apontar, desenhar ou montar com peças.",
+      "erro": "Contar somente o que aparece como se fosse o sólido inteiro ou identificar quadrado apenas quando a base está horizontal.",
+      "partes": [
+        {
+          "key": "ideia",
+          "titulo": "A ideia que organiza a solução",
+          "fala": "Eu girei este quadrado. A ponta ficou para baixo, mas ele continua com os mesmos lados e cantos. Para reconhecer uma forma, olhe suas partes, não só sua posição. Um desenho pode mostrar apenas a frente de uma construção. Quando olhamos de cima ou do lado, aparecem outras informações. Primeiro faça uma previsão. Depois compare as vistas e mostre o que descobriu. Você pode apontar, desenhar ou montar com peças.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "ideia-1",
+          "titulo": "Lados e cantos",
+          "fala": "Eu mostro uma maneira de começar. Acompanhe as marcas do desenho. Diferencie cubos, faces e vistas; confira o que pode ficar escondido. Um bloco tem 5 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. São duas camadas com 10 cubos: 20. Agora a conta precisa combinar com o que aconteceu com as peças.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: Um bloco tem 5 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Diferencie cubos, faces e vistas; confira o que pode ficar escondido."
+        },
+        {
+          "key": "ideia-2",
+          "titulo": "Sólidos à nossa volta",
+          "fala": "Vamos completar uma parte juntos. Antes de ouvir a resposta, mostre o próximo passo. Identifique os dados, a condição e a pergunta antes de decidir. Uma seta aponta para cima. Quantos quartos de volta no mesmo sentido a trazem à direção inicial? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Quatro quartos de volta completam uma volta. Compare esse passo com a sua escolha. Mostre o que ele representa.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: Uma seta aponta para cima. Quantos quartos de volta no mesmo sentido a trazem à direção inicial? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir."
+        },
+        {
+          "key": "ideia-3",
+          "titulo": "Direita, esquerda e entre",
+          "fala": "A pergunta mudou. Diga o que ficou igual e escolha onde começar. Diferencie cubos, faces e vistas; confira o que pode ficar escondido. Um bloco tem 2 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. São duas camadas com 4 cubos: 8. Volte à pergunta e confira se a resposta fala da quantidade pedida.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: Um bloco tem 2 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Diferencie cubos, faces e vistas; confira o que pode ficar escondido."
+        },
+        {
+          "key": "ideia-4",
+          "titulo": "Caminhos na malha",
+          "fala": "Use o modelo se precisar. Faça uma previsão e teste sua ideia antes de continuar. Identifique os dados, a condição e a pergunta antes de decidir. Uma seta aponta para cima. Quantos quartos de volta no mesmo sentido a trazem à direção inicial? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Quatro quartos de volta completam uma volta. Se sua ideia foi diferente, compare as duas com as mesmas peças ou marcas.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: Uma seta aponta para cima. Quantos quartos de volta no mesmo sentido a trazem à direção inicial? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir."
+        },
+        {
+          "key": "ideia-5",
+          "titulo": "Montar e ver",
+          "fala": "Tente mostrar sua estratégia neste novo caso. Você pode falar, desenhar ou apontar. Diferencie cubos, faces e vistas; confira o que pode ficar escondido. Um bloco tem 4 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. São duas camadas com 8 cubos: 16. Explique o que ajudou a decidir. Depois tente outro caso na biblioteca.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: Um bloco tem 4 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Diferencie cubos, faces e vistas; confira o que pode ficar escondido."
+        },
+        {
+          "key": "conferir",
+          "titulo": "Uma escolha sua",
+          "fala": "Contar somente o que aparece como se fosse o sólido inteiro ou identificar quadrado apenas quando a base está horizontal. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        }
+      ],
+      "unidades": [
+        {
+          "titulo": "Lados e cantos",
+          "explicacao": "Para reconhecer uma figura, conte os lados e os cantos. O triângulo tem 3 lados e 3 cantos. O retângulo tem 4 lados e 4 cantos retos, como o canto de uma folha; no quadrado, os 4 lados são iguais. O círculo é redondo e não tem lados retos nem cantos.",
+          "exemplo": {
+            "pergunta": "Um bloco tem 5 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
+            "resolucao": "São duas camadas com 10 cubos: 20.",
+            "origem": "autoral-novo",
+            "topic": "cubos"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/formas-e-posicoes.json#formas-e-posicoes-1",
+          "mediacao": {
+            "antes": "Eu mostro uma maneira de começar. Acompanhe as marcas do desenho.",
+            "foco": "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
+            "depois": "Agora a conta precisa combinar com o que aconteceu com as peças."
+          }
+        },
+        {
+          "titulo": "Sólidos à nossa volta",
+          "explicacao": "O dado é um cubo, a bola é uma esfera, a lata é um cilindro e o chapéu de festa é um cone. Esses sólidos ocupam espaço. Os que têm partes redondas podem rolar; os que só têm partes planas não rolam.",
+          "exemplo": {
+            "pergunta": "Uma seta aponta para cima. Quantos quartos de volta no mesmo sentido a trazem à direção inicial?",
+            "resolucao": "Quatro quartos de volta completam uma volta.",
+            "origem": "autoral-novo",
+            "topic": "transformacoes"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/formas-e-posicoes.json#formas-e-posicoes-2",
+          "mediacao": {
+            "antes": "Vamos completar uma parte juntos. Antes de ouvir a resposta, mostre o próximo passo.",
+            "foco": "Identifique os dados, a condição e a pergunta antes de decidir.",
+            "depois": "Compare esse passo com a sua escolha. Mostre o que ele representa."
+          }
+        },
+        {
+          "titulo": "Direita, esquerda e entre",
+          "explicacao": "Para dizer onde uma coisa está, usamos palavras como em cima, embaixo, à esquerda, à direita, entre, na frente e atrás. A esquerda e a direita dependem de para onde a gente está olhando.",
+          "exemplo": {
+            "pergunta": "Um bloco tem 2 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
+            "resolucao": "São duas camadas com 4 cubos: 8.",
+            "origem": "autoral-novo",
+            "topic": "cubos"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/formas-e-posicoes.json#formas-e-posicoes-3",
+          "mediacao": {
+            "antes": "A pergunta mudou. Diga o que ficou igual e escolha onde começar.",
+            "foco": "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
+            "depois": "Volte à pergunta e confira se a resposta fala da quantidade pedida."
+          }
+        },
+        {
+          "titulo": "Caminhos na malha",
+          "explicacao": "Numa malha de quadradinhos, um caminho é uma lista de passos: 2 para a direita, 1 para cima. Conte os passos com o dedo para não se perder.",
+          "exemplo": {
+            "pergunta": "Uma seta aponta para cima. Quantos quartos de volta no mesmo sentido a trazem à direção inicial?",
+            "resolucao": "Quatro quartos de volta completam uma volta.",
+            "origem": "autoral-novo",
+            "topic": "transformacoes"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/formas-e-posicoes.json#formas-e-posicoes-4",
+          "mediacao": {
+            "antes": "Use o modelo se precisar. Faça uma previsão e teste sua ideia antes de continuar.",
+            "foco": "Identifique os dados, a condição e a pergunta antes de decidir.",
+            "depois": "Se sua ideia foi diferente, compare as duas com as mesmas peças ou marcas."
+          }
+        },
+        {
+          "titulo": "Montar e ver",
+          "explicacao": "Com peças podemos montar figuras novas. Dois triângulos iguais, como os de um quadrado cortado de um canto ao outro, formam um quadrado; quatro quadradinhos formam um quadrado maior. Olhando de cima ou de lado, as coisas parecem diferentes.",
+          "exemplo": {
+            "pergunta": "Um bloco tem 4 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
+            "resolucao": "São duas camadas com 8 cubos: 16.",
+            "origem": "autoral-novo",
+            "topic": "cubos"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/formas-e-posicoes.json#formas-e-posicoes-5",
+          "mediacao": {
+            "antes": "Tente mostrar sua estratégia neste novo caso. Você pode falar, desenhar ou apontar.",
+            "foco": "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
+            "depois": "Explique o que ajudou a decidir. Depois tente outro caso na biblioteca."
+          }
+        }
+      ],
+      "experiencia": "Vistas fixas de cima, frente e lado; alternar depois de prever. Oferecer botões, sem exigir câmera livre ou arrasto preciso.",
+      "verificacao": {
+        "topic": "cubos",
+        "prompt": "Uma construção tem três colunas de alturas 4, 5 e 6, todas apoiadas na mesa e completas. Quantos cubinhos há?",
+        "answer": "15",
+        "value": 15.0,
+        "kind": "numeric",
+        "solution": "Somando as alturas: 4+5+6=15.",
+        "hints": [
+          "Represente as quantidades e identifique a pergunta.",
+          "Procure a relação que permanece ou organize os casos."
+        ],
+        "unit": null
+      },
+      "objetivo": "Explicar e aplicar reconhecer formas em qualquer posição, conferindo condições e resultado.",
+      "prerequisitos": "Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade.",
+      "planoDidatico": {
+        "perfil": "explorador",
+        "entrada": "Verificar leitura dos rótulos, contagem e compreensão da ação usada. Demonstrar o gesto de interface separadamente.",
+        "modelo": "Objeto ou desenho primeiro; explicar cada marca antes do símbolo. Mostrar uma resolução e perguntar o que cada passo representa.",
+        "participacao": "Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.",
+        "retirada": "Mudar um dado ou uma condição e convidar a escolher o próximo passo. Retirar pistas matemáticas gradualmente, mantendo apoio de acesso.",
+        "evidencia": "Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática.",
+        "objetivoDaAula": "Explicar e aplicar reconhecer formas em qualquer posição, conferindo condições e resultado.",
+        "formaDeRegistro": "Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente."
+      },
+      "ilustracao": "materiais/ilustracoes/03-formas-e-posicoes.png",
+      "descricaoIlustracao": "Dois quadrados iguais, um apoiado numa base e outro girado; os quatro lados permanecem iguais. Ao lado, um triângulo e um círculo para comparar."
+    },
+    {
+      "id": "problemas-com-desenho",
+      "numero": 4,
+      "titulo": "Desenhar a relação que importa",
+      "assunto": "problemas-com-desenho",
+      "teoria": "A pergunta trouxe várias informações. Vamos desenhar só o que ajuda a entender. Uma marca pode valer uma peça; uma barra pode mostrar uma quantidade. Eu digo o que cada marca representa antes de usar o desenho. Se uma pessoa tem três peças a mais, deixo as barras alinhadas para ver a parte que sobra. Depois da conta, volto à história: essa resposta respeita tudo que foi contado?",
+      "erro": "Fazer um desenho decorativo que não representa a relação ou desfazer as operações na mesma ordem em que aconteceram.",
+      "partes": [
+        {
+          "key": "ideia",
+          "titulo": "A ideia que organiza a solução",
+          "fala": "A pergunta trouxe várias informações. Vamos desenhar só o que ajuda a entender. Uma marca pode valer uma peça; uma barra pode mostrar uma quantidade. Eu digo o que cada marca representa antes de usar o desenho. Se uma pessoa tem três peças a mais, deixo as barras alinhadas para ver a parte que sobra. Depois da conta, volto à história: essa resposta respeita tudo que foi contado?",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "ideia-1",
+          "titulo": "Desenhar para entender",
+          "fala": "Eu mostro uma maneira de começar. Acompanhe as marcas do desenho. Mostre o que os dois lados representam e preserve a equivalência. 5 mais um número escondido é igual a 8. Qual é o número escondido? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 8 menos 5 é igual a 3. Agora a conta precisa combinar com o que aconteceu com as peças.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: 5+□=8. Qual é o número escondido? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Mostre o que os dois lados representam e preserve a equivalência."
+        },
+        {
+          "key": "ideia-2",
+          "titulo": "Repartir igualmente",
+          "fala": "Vamos completar uma parte juntos. Antes de ouvir a resposta, mostre o próximo passo. Confira cada pista sem trocar possível por necessário. Todos os cartões triangulares são listrados. Um cartão é triangular. O que se pode concluir? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Ele é listrado. Compare esse passo com a sua escolha. Mostre o que ele representa.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: Todos os cartões triangulares são listrados. Um cartão é triangular. O que se pode concluir? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Confira cada pista sem trocar possível por necessário."
+        },
+        {
+          "key": "ideia-3",
+          "titulo": "Quem é maior? Quem vem antes?",
+          "fala": "A pergunta mudou. Diga o que ficou igual e escolha onde começar. Mostre o que os dois lados representam e preserve a equivalência. 2 mais um número escondido é igual a 7. Qual é o número escondido? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 7 menos 2 é igual a 5. Volte à pergunta e confira se a resposta fala da quantidade pedida.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: 2+□=7. Qual é o número escondido? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Mostre o que os dois lados representam e preserve a equivalência."
+        },
+        {
+          "key": "ideia-4",
+          "titulo": "Tentar e conferir",
+          "fala": "Use o modelo se precisar. Faça uma previsão e teste sua ideia antes de continuar. Confira cada pista sem trocar possível por necessário. Todos os cartões triangulares são listrados. Um cartão é triangular. O que se pode concluir? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Ele é listrado. Se sua ideia foi diferente, compare as duas com as mesmas peças ou marcas.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: Todos os cartões triangulares são listrados. Um cartão é triangular. O que se pode concluir? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Confira cada pista sem trocar possível por necessário."
+        },
+        {
+          "key": "ideia-5",
+          "titulo": "Explicar a resposta",
+          "fala": "Tente mostrar sua estratégia neste novo caso. Você pode falar, desenhar ou apontar. Mostre o que os dois lados representam e preserve a equivalência. 4 mais um número escondido é igual a 7. Qual é o número escondido? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 7 menos 4 é igual a 3. Explique o que ajudou a decidir. Depois tente outro caso na biblioteca.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: 4+□=7. Qual é o número escondido? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Mostre o que os dois lados representam e preserve a equivalência."
+        },
+        {
+          "key": "conferir",
+          "titulo": "Uma escolha sua",
+          "fala": "Fazer um desenho decorativo que não representa a relação ou desfazer as operações na mesma ordem em que aconteceram. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        }
+      ],
+      "unidades": [
+        {
+          "titulo": "Desenhar para entender",
+          "explicacao": "Quando um problema parece difícil, desenhe: uma bolinha para cada coisa, um tracinho para cada pessoa. O desenho mostra o que está acontecendo, e a resposta fica mais fácil de ver.",
+          "exemplo": {
+            "pergunta": "5+□=8. Qual é o número escondido?",
+            "resolucao": "8−5=3.",
+            "origem": "autoral-novo",
+            "topic": "igualdade"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/problemas-com-desenho.json#problemas-com-desenho-1",
+          "mediacao": {
+            "antes": "Eu mostro uma maneira de começar. Acompanhe as marcas do desenho.",
+            "foco": "Mostre o que os dois lados representam e preserve a equivalência.",
+            "depois": "Agora a conta precisa combinar com o que aconteceu com as peças."
+          }
+        },
+        {
+          "titulo": "Repartir igualmente",
+          "explicacao": "Para repartir igualmente, distribua uma coisa para cada um, depois outra para cada um, até acabar. Se sobrar alguma que não dá para dar a todos, ela é a sobra.",
+          "exemplo": {
+            "pergunta": "Todos os cartões triangulares são listrados. Um cartão é triangular. O que se pode concluir?",
+            "resolucao": "Ele é listrado.",
+            "origem": "autoral-novo",
+            "topic": "logica"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/problemas-com-desenho.json#problemas-com-desenho-2",
+          "mediacao": {
+            "antes": "Vamos completar uma parte juntos. Antes de ouvir a resposta, mostre o próximo passo.",
+            "foco": "Confira cada pista sem trocar possível por necessário.",
+            "depois": "Compare esse passo com a sua escolha. Mostre o que ele representa."
+          }
+        },
+        {
+          "titulo": "Quem é maior? Quem vem antes?",
+          "explicacao": "Quando o problema compara pessoas (mais alto, mais velho, chegou antes), desenhe uma fila e coloque cada um no lugar certo, uma pista de cada vez.",
+          "exemplo": {
+            "pergunta": "2+□=7. Qual é o número escondido?",
+            "resolucao": "7−2=5.",
+            "origem": "autoral-novo",
+            "topic": "igualdade"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/problemas-com-desenho.json#problemas-com-desenho-3",
+          "mediacao": {
+            "antes": "A pergunta mudou. Diga o que ficou igual e escolha onde começar.",
+            "foco": "Mostre o que os dois lados representam e preserve a equivalência.",
+            "depois": "Volte à pergunta e confira se a resposta fala da quantidade pedida."
+          }
+        },
+        {
+          "titulo": "Tentar e conferir",
+          "explicacao": "Alguns problemas se resolvem tentando: escolha um número, veja se funciona e, se não funcionar, tente outro. Anote as tentativas para não repetir.",
+          "exemplo": {
+            "pergunta": "Todos os cartões triangulares são listrados. Um cartão é triangular. O que se pode concluir?",
+            "resolucao": "Ele é listrado.",
+            "origem": "autoral-novo",
+            "topic": "logica"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/problemas-com-desenho.json#problemas-com-desenho-4",
+          "mediacao": {
+            "antes": "Use o modelo se precisar. Faça uma previsão e teste sua ideia antes de continuar.",
+            "foco": "Confira cada pista sem trocar possível por necessário.",
+            "depois": "Se sua ideia foi diferente, compare as duas com as mesmas peças ou marcas."
+          }
+        },
+        {
+          "titulo": "Explicar a resposta",
+          "explicacao": "Alguns problemas têm dois passos: primeiro descobrir uma coisa, depois outra. Desenhe cada passo e, no final, explique com uma frase o que você fez.",
+          "exemplo": {
+            "pergunta": "4+□=7. Qual é o número escondido?",
+            "resolucao": "7−4=3.",
+            "origem": "autoral-novo",
+            "topic": "igualdade"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/problemas-com-desenho.json#problemas-com-desenho-5",
+          "mediacao": {
+            "antes": "Tente mostrar sua estratégia neste novo caso. Você pode falar, desenhar ou apontar.",
+            "foco": "Mostre o que os dois lados representam e preserve a equivalência.",
+            "depois": "Explique o que ajudou a decidir. Depois tente outro caso na biblioteca."
+          }
+        }
+      ],
+      "experiencia": "Barras e malha: registrar um esquema antes da conta e comparar dois esquemas que representam a mesma situação.",
+      "verificacao": {
+        "topic": "igualdade",
+        "prompt": "Duas peças iguais e mais 4 unidades somam 12. Quanto vale cada peça?",
+        "answer": "4",
+        "value": 4.0,
+        "kind": "numeric",
+        "solution": "Retire 4: sobram 8; divida por duas peças: 4.",
+        "hints": [
+          "Represente as quantidades e identifique a pergunta.",
+          "Procure a relação que permanece ou organize os casos."
+        ],
+        "unit": null
+      },
+      "objetivo": "Explicar e aplicar desenhar a relação que importa, conferindo condições e resultado.",
+      "prerequisitos": "Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade.",
+      "planoDidatico": {
+        "perfil": "explorador",
+        "entrada": "Verificar leitura dos rótulos, contagem e compreensão da ação usada. Demonstrar o gesto de interface separadamente.",
+        "modelo": "Objeto ou desenho primeiro; explicar cada marca antes do símbolo. Mostrar uma resolução e perguntar o que cada passo representa.",
+        "participacao": "Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.",
+        "retirada": "Mudar um dado ou uma condição e convidar a escolher o próximo passo. Retirar pistas matemáticas gradualmente, mantendo apoio de acesso.",
+        "evidencia": "Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática.",
+        "objetivoDaAula": "Explicar e aplicar desenhar a relação que importa, conferindo condições e resultado.",
+        "formaDeRegistro": "Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente."
+      },
+      "ilustracao": "materiais/ilustracoes/04-problemas-com-desenho.png",
+      "descricaoIlustracao": "Um grupo tem cinco peças e outro três. A seta mostra a transferência de uma peça do grupo maior para o menor; ambos passam a ter quatro."
+    },
+    {
+      "id": "medir-e-comparar",
+      "numero": 5,
+      "titulo": "O que uma medida realmente conta",
+      "assunto": "medir-e-comparar",
+      "teoria": "Uma fita parece maior porque começa mais à frente. Vamos alinhar os começos e conferir. Para medir com peças, elas precisam ser iguais, sem espaços e sem ficar uma sobre a outra. Uma peça maior pode cobrir a fita com menos repetições. Isso não significa que a fita encolheu. Mudou a unidade usada para medir. Na régua, observe onde o objeto começa e onde termina; contar só a marca final pode enganar.",
+      "erro": "Ler só a marca final da régua ou comparar números de medidas feitas com unidades diferentes.",
+      "partes": [
+        {
+          "key": "ideia",
+          "titulo": "A ideia que organiza a solução",
+          "fala": "Uma fita parece maior porque começa mais à frente. Vamos alinhar os começos e conferir. Para medir com peças, elas precisam ser iguais, sem espaços e sem ficar uma sobre a outra. Uma peça maior pode cobrir a fita com menos repetições. Isso não significa que a fita encolheu. Mudou a unidade usada para medir. Na régua, observe onde o objeto começa e onde termina; contar só a marca final pode enganar.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "ideia-1",
+          "titulo": "Maior, menor, mais comprido",
+          "fala": "Eu mostro uma maneira de começar. Acompanhe as marcas do desenho. Use a mesma unidade e observe a diferença entre início e fim. Uma fita começa na marca 5 e termina na marca 8 de uma régua em centímetros. Quanto mede? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 8 menos 5 é igual a 3 cm. Agora a conta precisa combinar com o que aconteceu com as peças.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: Uma fita começa na marca 5 e termina na marca 8 de uma régua em centímetros. Quanto mede? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Use a mesma unidade e observe a diferença entre início e fim."
+        },
+        {
+          "key": "ideia-2",
+          "titulo": "Pesado e leve, cheio e vazio",
+          "fala": "Vamos completar uma parte juntos. Antes de ouvir a resposta, mostre o próximo passo. Identifique os dados, a condição e a pergunta antes de decidir. Uma tarefa começa às 9h e dura 40 minutos. Quantos minutos depois das 9h ela termina? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Termina às 9h40; o intervalo é 40 minutos. Compare esse passo com a sua escolha. Mostre o que ele representa.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: Uma tarefa começa às 9h e dura 40 minutos. Quantos minutos depois das 9h ela termina? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir."
+        },
+        {
+          "key": "ideia-3",
+          "titulo": "Horas e dias",
+          "fala": "A pergunta mudou. Diga o que ficou igual e escolha onde começar. Use a mesma unidade e observe a diferença entre início e fim. Uma fita começa na marca 2 e termina na marca 7 de uma régua em centímetros. Quanto mede? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 7 menos 2 é igual a 5 cm. Volte à pergunta e confira se a resposta fala da quantidade pedida.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: Uma fita começa na marca 2 e termina na marca 7 de uma régua em centímetros. Quanto mede? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Use a mesma unidade e observe a diferença entre início e fim."
+        },
+        {
+          "key": "ideia-4",
+          "titulo": "Dinheiro de brincadeira",
+          "fala": "Use o modelo se precisar. Faça uma previsão e teste sua ideia antes de continuar. Identifique os dados, a condição e a pergunta antes de decidir. Uma tarefa começa às 9h e dura 25 minutos. Quantos minutos depois das 9h ela termina? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Termina às 9h25; o intervalo é 25 minutos. Se sua ideia foi diferente, compare as duas com as mesmas peças ou marcas.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: Uma tarefa começa às 9h e dura 25 minutos. Quantos minutos depois das 9h ela termina? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir."
+        },
+        {
+          "key": "ideia-5",
+          "titulo": "Qual medida usar?",
+          "fala": "Tente mostrar sua estratégia neste novo caso. Você pode falar, desenhar ou apontar. Use a mesma unidade e observe a diferença entre início e fim. Uma fita começa na marca 4 e termina na marca 7 de uma régua em centímetros. Quanto mede? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 7 menos 4 é igual a 3 cm. Explique o que ajudou a decidir. Depois tente outro caso na biblioteca.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: Uma fita começa na marca 4 e termina na marca 7 de uma régua em centímetros. Quanto mede? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Use a mesma unidade e observe a diferença entre início e fim."
+        },
+        {
+          "key": "conferir",
+          "titulo": "Uma escolha sua",
+          "fala": "Ler só a marca final da régua ou comparar números de medidas feitas com unidades diferentes. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        }
+      ],
+      "unidades": [
+        {
+          "titulo": "Maior, menor, mais comprido",
+          "explicacao": "Para medir, usamos algo que se repete: palmos, clipes ou centímetros da régua. Quanto mais vezes cabe, mais comprido é o objeto. Para comparar, use sempre a mesma unidade.",
+          "exemplo": {
+            "pergunta": "Uma fita começa na marca 5 e termina na marca 8 de uma régua em centímetros. Quanto mede?",
+            "resolucao": "8−5=3 cm.",
+            "origem": "autoral-novo",
+            "topic": "regua"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/medir-e-comparar.json#medir-e-comparar-1",
+          "mediacao": {
+            "antes": "Eu mostro uma maneira de começar. Acompanhe as marcas do desenho.",
+            "foco": "Use a mesma unidade e observe a diferença entre início e fim.",
+            "depois": "Agora a conta precisa combinar com o que aconteceu com as peças."
+          }
+        },
+        {
+          "titulo": "Pesado e leve, cheio e vazio",
+          "explicacao": "Na balança de pratos, o lado mais pesado desce. Para saber o que cabe mais, enchemos um recipiente e despejamos no outro. Uma caixa de leite tem 1 litro.",
+          "exemplo": {
+            "pergunta": "Uma tarefa começa às 9h e dura 40 minutos. Quantos minutos depois das 9h ela termina?",
+            "resolucao": "Termina às 9h40; o intervalo é 40 minutos.",
+            "origem": "autoral-novo",
+            "topic": "relogio"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/medir-e-comparar.json#medir-e-comparar-2",
+          "mediacao": {
+            "antes": "Vamos completar uma parte juntos. Antes de ouvir a resposta, mostre o próximo passo.",
+            "foco": "Identifique os dados, a condição e a pergunta antes de decidir.",
+            "depois": "Compare esse passo com a sua escolha. Mostre o que ele representa."
+          }
+        },
+        {
+          "titulo": "Horas e dias",
+          "explicacao": "Uma hora tem 60 minutos e meia hora tem 30. A semana tem 7 dias: domingo, segunda, terça, quarta, quinta, sexta e sábado. O ano tem 12 meses.",
+          "exemplo": {
+            "pergunta": "Uma fita começa na marca 2 e termina na marca 7 de uma régua em centímetros. Quanto mede?",
+            "resolucao": "7−2=5 cm.",
+            "origem": "autoral-novo",
+            "topic": "regua"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/medir-e-comparar.json#medir-e-comparar-3",
+          "mediacao": {
+            "antes": "A pergunta mudou. Diga o que ficou igual e escolha onde começar.",
+            "foco": "Use a mesma unidade e observe a diferença entre início e fim.",
+            "depois": "Volte à pergunta e confira se a resposta fala da quantidade pedida."
+          }
+        },
+        {
+          "titulo": "Dinheiro de brincadeira",
+          "explicacao": "Moedas e notas têm valores diferentes: duas moedas de 1 real valem o mesmo que uma nota de 2 reais. Para saber o troco, conte do preço até o valor que foi pago.",
+          "exemplo": {
+            "pergunta": "Uma tarefa começa às 9h e dura 25 minutos. Quantos minutos depois das 9h ela termina?",
+            "resolucao": "Termina às 9h25; o intervalo é 25 minutos.",
+            "origem": "autoral-novo",
+            "topic": "relogio"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/medir-e-comparar.json#medir-e-comparar-4",
+          "mediacao": {
+            "antes": "Use o modelo se precisar. Faça uma previsão e teste sua ideia antes de continuar.",
+            "foco": "Identifique os dados, a condição e a pergunta antes de decidir.",
+            "depois": "Se sua ideia foi diferente, compare as duas com as mesmas peças ou marcas."
+          }
+        },
+        {
+          "titulo": "Qual medida usar?",
+          "explicacao": "Antes de responder, pense no que está sendo medido: comprimento, peso, quanto cabe, tempo ou dinheiro. Depois escolha a conta e confira se a resposta faz sentido.",
+          "exemplo": {
+            "pergunta": "Uma fita começa na marca 4 e termina na marca 7 de uma régua em centímetros. Quanto mede?",
+            "resolucao": "7−4=3 cm.",
+            "origem": "autoral-novo",
+            "topic": "regua"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/medir-e-comparar.json#medir-e-comparar-5",
+          "mediacao": {
+            "antes": "Tente mostrar sua estratégia neste novo caso. Você pode falar, desenhar ou apontar.",
+            "foco": "Use a mesma unidade e observe a diferença entre início e fim.",
+            "depois": "Explique o que ajudou a decidir. Depois tente outro caso na biblioteca."
+          }
+        }
+      ],
+      "experiencia": "Régua com origem deslocada, recipientes comparáveis e relógio manipulável; a criança prevê antes de medir.",
+      "verificacao": {
+        "topic": "regua",
+        "prompt": "Uma fita mede 4 metros e outra mede 435 centímetros. Qual é a diferença, em centímetros?",
+        "answer": "35",
+        "value": 35.0,
+        "kind": "numeric",
+        "solution": "4 m=400 cm; a diferença é 35 cm.",
+        "hints": [
+          "Represente as quantidades e identifique a pergunta.",
+          "Procure a relação que permanece ou organize os casos."
+        ],
+        "unit": "cm"
+      },
+      "objetivo": "Explicar e aplicar o que uma medida realmente conta, conferindo condições e resultado.",
+      "prerequisitos": "Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade.",
+      "planoDidatico": {
+        "perfil": "explorador",
+        "entrada": "Verificar leitura dos rótulos, contagem e compreensão da ação usada. Demonstrar o gesto de interface separadamente.",
+        "modelo": "Objeto ou desenho primeiro; explicar cada marca antes do símbolo. Mostrar uma resolução e perguntar o que cada passo representa.",
+        "participacao": "Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.",
+        "retirada": "Mudar um dado ou uma condição e convidar a escolher o próximo passo. Retirar pistas matemáticas gradualmente, mantendo apoio de acesso.",
+        "evidencia": "Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática.",
+        "objetivoDaAula": "Explicar e aplicar o que uma medida realmente conta, conferindo condições e resultado.",
+        "formaDeRegistro": "Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente."
+      },
+      "ilustracao": "materiais/ilustracoes/05-medir-e-comparar.png",
+      "descricaoIlustracao": "Duas fitas começam na mesma marca. A primeira cobre quatro unidades; a segunda, seis. A régua usa intervalos iguais."
+    },
+    {
+      "id": "orientacao-espacial",
+      "numero": 6,
+      "titulo": "Localizar, girar e mudar de perspectiva",
+      "assunto": "orientacao-espacial",
+      "teoria": "A peça precisa chegar à estrela. Eu marco onde ela começa. Agora mostro um passo de cada vez. Direita da página pode ser diferente da direita de quem está andando: precisamos combinar a referência. Antes de mover, você pode acompanhar com o dedo. Virar uma peça é diferente de mostrá-la no espelho. Vamos comparar uma parte marcada para descobrir o que muda em cada movimento.",
+      "erro": "Trocar direita da página por direita do personagem ou confundir um espelho com um giro.",
+      "partes": [
+        {
+          "key": "ideia",
+          "titulo": "A ideia que organiza a solução",
+          "fala": "A peça precisa chegar à estrela. Eu marco onde ela começa. Agora mostro um passo de cada vez. Direita da página pode ser diferente da direita de quem está andando: precisamos combinar a referência. Antes de mover, você pode acompanhar com o dedo. Virar uma peça é diferente de mostrá-la no espelho. Vamos comparar uma parte marcada para descobrir o que muda em cada movimento.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "ideia-1",
+          "titulo": "Onde está?",
+          "fala": "Eu mostro uma maneira de começar. Acompanhe as marcas do desenho. Marque partida, destino e movimentos permitidos antes de contar. Um trajeto tem 4 passos para a direita e 2 para cima, sem voltas. Quantos passos tem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 4 mais 2 é igual a 6. Agora a conta precisa combinar com o que aconteceu com as peças.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: Um trajeto tem 4 passos para a direita e 2 para cima, sem voltas. Quantos passos tem? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque partida, destino e movimentos permitidos antes de contar."
+        },
+        {
+          "key": "ideia-2",
+          "titulo": "Passos na malha",
+          "fala": "Vamos completar uma parte juntos. Antes de ouvir a resposta, mostre o próximo passo. Identifique os dados, a condição e a pergunta antes de decidir. Uma seta aponta para cima. Quantos quartos de volta no mesmo sentido a trazem à direção inicial? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Quatro quartos de volta completam uma volta. Compare esse passo com a sua escolha. Mostre o que ele representa.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: Uma seta aponta para cima. Quantos quartos de volta no mesmo sentido a trazem à direção inicial? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir."
+        },
+        {
+          "key": "ideia-3",
+          "titulo": "Giros e voltas",
+          "fala": "A pergunta mudou. Diga o que ficou igual e escolha onde começar. Marque partida, destino e movimentos permitidos antes de contar. Um trajeto tem 3 passos para a direita e 2 para cima, sem voltas. Quantos passos tem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 3 mais 2 é igual a 5. Volte à pergunta e confira se a resposta fala da quantidade pedida.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: Um trajeto tem 3 passos para a direita e 2 para cima, sem voltas. Quantos passos tem? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque partida, destino e movimentos permitidos antes de contar."
+        },
+        {
+          "key": "ideia-4",
+          "titulo": "De que lado se vê",
+          "fala": "Use o modelo se precisar. Faça uma previsão e teste sua ideia antes de continuar. Identifique os dados, a condição e a pergunta antes de decidir. Uma seta aponta para cima. Quantos quartos de volta no mesmo sentido a trazem à direção inicial? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Quatro quartos de volta completam uma volta. Se sua ideia foi diferente, compare as duas com as mesmas peças ou marcas.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: Uma seta aponta para cima. Quantos quartos de volta no mesmo sentido a trazem à direção inicial? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir."
+        },
+        {
+          "key": "ideia-5",
+          "titulo": "Mapas e instruções",
+          "fala": "Tente mostrar sua estratégia neste novo caso. Você pode falar, desenhar ou apontar. Marque partida, destino e movimentos permitidos antes de contar. Um trajeto tem 2 passos para a direita e 2 para cima, sem voltas. Quantos passos tem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 2 mais 2 é igual a 4. Explique o que ajudou a decidir. Depois tente outro caso na biblioteca.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: Um trajeto tem 2 passos para a direita e 2 para cima, sem voltas. Quantos passos tem? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque partida, destino e movimentos permitidos antes de contar."
+        },
+        {
+          "key": "conferir",
+          "titulo": "Uma escolha sua",
+          "fala": "Trocar direita da página por direita do personagem ou confundir um espelho com um giro. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        }
+      ],
+      "unidades": [
+        {
+          "titulo": "Onde está?",
+          "explicacao": "Para dizer onde algo está, usamos palavras de posição: à esquerda, à direita, em cima, embaixo, entre. A posição depende de quem olha e de onde está o objeto.",
+          "exemplo": {
+            "pergunta": "Um trajeto tem 4 passos para a direita e 2 para cima, sem voltas. Quantos passos tem?",
+            "resolucao": "4+2=6.",
+            "origem": "autoral-novo",
+            "topic": "caminhos"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/orientacao-espacial.json#orientacao-espacial-1",
+          "mediacao": {
+            "antes": "Eu mostro uma maneira de começar. Acompanhe as marcas do desenho.",
+            "foco": "Marque partida, destino e movimentos permitidos antes de contar.",
+            "depois": "Agora a conta precisa combinar com o que aconteceu com as peças."
+          }
+        },
+        {
+          "titulo": "Passos na malha",
+          "explicacao": "Numa malha, cada casa tem uma coluna (letra) e uma linha (número). Um caminho é uma lista de passos: 2 para a direita, 1 para cima. Contar os passos com cuidado leva à casa certa.",
+          "exemplo": {
+            "pergunta": "Uma seta aponta para cima. Quantos quartos de volta no mesmo sentido a trazem à direção inicial?",
+            "resolucao": "Quatro quartos de volta completam uma volta.",
+            "origem": "autoral-novo",
+            "topic": "transformacoes"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/orientacao-espacial.json#orientacao-espacial-2",
+          "mediacao": {
+            "antes": "Vamos completar uma parte juntos. Antes de ouvir a resposta, mostre o próximo passo.",
+            "foco": "Identifique os dados, a condição e a pergunta antes de decidir.",
+            "depois": "Compare esse passo com a sua escolha. Mostre o que ele representa."
+          }
+        },
+        {
+          "titulo": "Giros e voltas",
+          "explicacao": "Um giro muda para onde se olha. Um quarto de volta para a direita, olhando para o norte, faz olhar para o leste. Meia volta faz olhar para trás. Uma volta inteira volta ao começo.",
+          "exemplo": {
+            "pergunta": "Um trajeto tem 3 passos para a direita e 2 para cima, sem voltas. Quantos passos tem?",
+            "resolucao": "3+2=5.",
+            "origem": "autoral-novo",
+            "topic": "caminhos"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/orientacao-espacial.json#orientacao-espacial-3",
+          "mediacao": {
+            "antes": "A pergunta mudou. Diga o que ficou igual e escolha onde começar.",
+            "foco": "Marque partida, destino e movimentos permitidos antes de contar.",
+            "depois": "Volte à pergunta e confira se a resposta fala da quantidade pedida."
+          }
+        },
+        {
+          "titulo": "De que lado se vê",
+          "explicacao": "A mesma coisa parece diferente de lugares diferentes. Vista de cima, uma pilha mostra só o topo; no espelho, esquerda e direita trocam de lugar.",
+          "exemplo": {
+            "pergunta": "Uma seta aponta para cima. Quantos quartos de volta no mesmo sentido a trazem à direção inicial?",
+            "resolucao": "Quatro quartos de volta completam uma volta.",
+            "origem": "autoral-novo",
+            "topic": "transformacoes"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/orientacao-espacial.json#orientacao-espacial-4",
+          "mediacao": {
+            "antes": "Use o modelo se precisar. Faça uma previsão e teste sua ideia antes de continuar.",
+            "foco": "Identifique os dados, a condição e a pergunta antes de decidir.",
+            "depois": "Se sua ideia foi diferente, compare as duas com as mesmas peças ou marcas."
+          }
+        },
+        {
+          "titulo": "Mapas e instruções",
+          "explicacao": "Um mapa é a cena vista de cima. Para dar um caminho, dizemos quantos quarteirões andar e para que lado virar. Quem segue as instruções precisa saber para onde está olhando.",
+          "exemplo": {
+            "pergunta": "Um trajeto tem 2 passos para a direita e 2 para cima, sem voltas. Quantos passos tem?",
+            "resolucao": "2+2=4.",
+            "origem": "autoral-novo",
+            "topic": "caminhos"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/orientacao-espacial.json#orientacao-espacial-5",
+          "mediacao": {
+            "antes": "Tente mostrar sua estratégia neste novo caso. Você pode falar, desenhar ou apontar.",
+            "foco": "Marque partida, destino e movimentos permitidos antes de contar.",
+            "depois": "Explique o que ajudou a decidir. Depois tente outro caso na biblioteca."
+          }
+        }
+      ],
+      "experiencia": "Malha com passos e referências estáveis; vistas discretas em 3D e comparação entre estado inicial e final.",
+      "verificacao": {
+        "topic": "caminhos",
+        "prompt": "Numa malha sem obstáculos, quantos caminhos usam exatamente 4 passos para a direita e 2 para cima, em qualquer ordem?",
+        "answer": "15",
+        "value": 15.0,
+        "kind": "numeric",
+        "solution": "Escolha as 2 posições dos passos para cima entre 6: C(6,2)=15.",
+        "hints": [
+          "Represente as quantidades e identifique a pergunta.",
+          "Procure a relação que permanece ou organize os casos."
+        ],
+        "unit": null
+      },
+      "objetivo": "Explicar e aplicar localizar, girar e mudar de perspectiva, conferindo condições e resultado.",
+      "prerequisitos": "Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade.",
+      "planoDidatico": {
+        "perfil": "explorador",
+        "entrada": "Verificar leitura dos rótulos, contagem e compreensão da ação usada. Demonstrar o gesto de interface separadamente.",
+        "modelo": "Objeto ou desenho primeiro; explicar cada marca antes do símbolo. Mostrar uma resolução e perguntar o que cada passo representa.",
+        "participacao": "Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.",
+        "retirada": "Mudar um dado ou uma condição e convidar a escolher o próximo passo. Retirar pistas matemáticas gradualmente, mantendo apoio de acesso.",
+        "evidencia": "Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática.",
+        "objetivoDaAula": "Explicar e aplicar localizar, girar e mudar de perspectiva, conferindo condições e resultado.",
+        "formaDeRegistro": "Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente."
+      },
+      "ilustracao": "materiais/ilustracoes/06-orientacao-espacial.png",
+      "descricaoIlustracao": "Uma malha de quatro colunas e três linhas. O começo fica no canto inferior esquerdo e o destino no superior direito. Dois caminhos de sete passos seguem ordens diferentes, usando apenas direita e cima."
+    },
+    {
+      "id": "contagem-inicial",
+      "numero": 7,
+      "titulo": "Contar com organização",
+      "assunto": "contagem-inicial",
+      "teoria": "Você tem dois símbolos e três molduras. Como descobrir todas as combinações sem esquecer nenhuma? Eu escolho um símbolo e testo cada moldura. Só depois troco o símbolo. Uma tabela ajuda a guardar o que já apareceu. Se uma combinação não pode ser usada, marque qual é e retire só ela. Ao contar construções, olhe também as partes escondidas. A resposta precisa combinar com as regras da pergunta.",
+      "erro": "Multiplicar automaticamente sem conferir se todas as combinações são permitidas.",
+      "partes": [
+        {
+          "key": "ideia",
+          "titulo": "A ideia que organiza a solução",
+          "fala": "Você tem dois símbolos e três molduras. Como descobrir todas as combinações sem esquecer nenhuma? Eu escolho um símbolo e testo cada moldura. Só depois troco o símbolo. Uma tabela ajuda a guardar o que já apareceu. Se uma combinação não pode ser usada, marque qual é e retire só ela. Ao contar construções, olhe também as partes escondidas. A resposta precisa combinar com as regras da pergunta.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "ideia-1",
+          "titulo": "Contar sem esquecer e sem repetir",
+          "fala": "Eu mostro uma maneira de começar. Acompanhe as marcas do desenho. Defina o que distingue dois resultados e organize os casos sem repetição. Há 5 símbolos e 3 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Para cada símbolo há 3 molduras; 5 vezes 3 é igual a 15. Agora a conta precisa combinar com o que aconteceu com as peças.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: Há 5 símbolos e 3 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Defina o que distingue dois resultados e organize os casos sem repetição."
+        },
+        {
+          "key": "ideia-2",
+          "titulo": "Grupos e sobras",
+          "fala": "Vamos completar uma parte juntos. Antes de ouvir a resposta, mostre o próximo passo. Defina o que distingue dois resultados e organize os casos sem repetição. Há 6 símbolos e 4 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Para cada símbolo há 4 molduras; 6 vezes 4 é igual a 24. Compare esse passo com a sua escolha. Mostre o que ele representa.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: Há 6 símbolos e 4 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Defina o que distingue dois resultados e organize os casos sem repetição."
+        },
+        {
+          "key": "ideia-3",
+          "titulo": "De quantas maneiras?",
+          "fala": "A pergunta mudou. Diga o que ficou igual e escolha onde começar. Defina o que distingue dois resultados e organize os casos sem repetição. Há 2 símbolos e 5 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Para cada símbolo há 5 molduras; 2 vezes 5 é igual a 10. Volte à pergunta e confira se a resposta fala da quantidade pedida.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: Há 2 símbolos e 5 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Defina o que distingue dois resultados e organize os casos sem repetição."
+        },
+        {
+          "key": "ideia-4",
+          "titulo": "Contar o que a figura esconde",
+          "fala": "Use o modelo se precisar. Faça uma previsão e teste sua ideia antes de continuar. Defina o que distingue dois resultados e organize os casos sem repetição. Há 3 símbolos e 6 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Para cada símbolo há 6 molduras; 3 vezes 6 é igual a 18. Se sua ideia foi diferente, compare as duas com as mesmas peças ou marcas.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: Há 3 símbolos e 6 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Defina o que distingue dois resultados e organize os casos sem repetição."
+        },
+        {
+          "key": "ideia-5",
+          "titulo": "Contar para decidir",
+          "fala": "Tente mostrar sua estratégia neste novo caso. Você pode falar, desenhar ou apontar. Defina o que distingue dois resultados e organize os casos sem repetição. Há 4 símbolos e 3 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Para cada símbolo há 3 molduras; 4 vezes 3 é igual a 12. Explique o que ajudou a decidir. Depois tente outro caso na biblioteca.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: Há 4 símbolos e 3 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Defina o que distingue dois resultados e organize os casos sem repetição."
+        },
+        {
+          "key": "conferir",
+          "titulo": "Uma escolha sua",
+          "fala": "Multiplicar automaticamente sem conferir se todas as combinações são permitidas. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        }
+      ],
+      "unidades": [
+        {
+          "titulo": "Contar sem esquecer e sem repetir",
+          "explicacao": "Para não errar a contagem, escolha uma ordem e siga sempre ela. Contar em grupos de 2, 5 ou 10 é mais rápido do que contar de 1 em 1.",
+          "exemplo": {
+            "pergunta": "Há 5 símbolos e 3 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+            "resolucao": "Para cada símbolo há 3 molduras; 5×3=15.",
+            "origem": "autoral-novo",
+            "topic": "contagem"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/contagem-inicial.json#contagem-inicial-1",
+          "mediacao": {
+            "antes": "Eu mostro uma maneira de começar. Acompanhe as marcas do desenho.",
+            "foco": "Defina o que distingue dois resultados e organize os casos sem repetição.",
+            "depois": "Agora a conta precisa combinar com o que aconteceu com as peças."
+          }
+        },
+        {
+          "titulo": "Grupos e sobras",
+          "explicacao": "Repartir é fazer grupos do mesmo tamanho. Às vezes sobra alguma coisa que não completa um grupo. A sobra é sempre menor que o tamanho do grupo.",
+          "exemplo": {
+            "pergunta": "Há 6 símbolos e 4 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+            "resolucao": "Para cada símbolo há 4 molduras; 6×4=24.",
+            "origem": "autoral-novo",
+            "topic": "contagem"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/contagem-inicial.json#contagem-inicial-2",
+          "mediacao": {
+            "antes": "Vamos completar uma parte juntos. Antes de ouvir a resposta, mostre o próximo passo.",
+            "foco": "Defina o que distingue dois resultados e organize os casos sem repetição.",
+            "depois": "Compare esse passo com a sua escolha. Mostre o que ele representa."
+          }
+        },
+        {
+          "titulo": "De quantas maneiras?",
+          "explicacao": "Para saber de quantas maneiras dá para combinar duas escolhas, junte cada opção de uma com todas as opções da outra. Uma tabela ajuda a não esquecer nenhuma.",
+          "exemplo": {
+            "pergunta": "Há 2 símbolos e 5 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+            "resolucao": "Para cada símbolo há 5 molduras; 2×5=10.",
+            "origem": "autoral-novo",
+            "topic": "contagem"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/contagem-inicial.json#contagem-inicial-3",
+          "mediacao": {
+            "antes": "A pergunta mudou. Diga o que ficou igual e escolha onde começar.",
+            "foco": "Defina o que distingue dois resultados e organize os casos sem repetição.",
+            "depois": "Volte à pergunta e confira se a resposta fala da quantidade pedida."
+          }
+        },
+        {
+          "titulo": "Contar o que a figura esconde",
+          "explicacao": "Algumas coisas não aparecem à primeira vista: o lado de trás de uma pilha, os quadrados maiores dentro de uma malha, as faces que ficam escondidas. Contar por partes ajuda a não esquecer nada.",
+          "exemplo": {
+            "pergunta": "Há 3 símbolos e 6 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+            "resolucao": "Para cada símbolo há 6 molduras; 3×6=18.",
+            "origem": "autoral-novo",
+            "topic": "contagem"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/contagem-inicial.json#contagem-inicial-4",
+          "mediacao": {
+            "antes": "Use o modelo se precisar. Faça uma previsão e teste sua ideia antes de continuar.",
+            "foco": "Defina o que distingue dois resultados e organize os casos sem repetição.",
+            "depois": "Se sua ideia foi diferente, compare as duas com as mesmas peças ou marcas."
+          }
+        },
+        {
+          "titulo": "Contar para decidir",
+          "explicacao": "Em um problema de verdade, primeiro é preciso decidir o que contar: pessoas, grupos, espaços, maneiras. Depois vem a conta. Conferir com um desenho evita erro.",
+          "exemplo": {
+            "pergunta": "Há 4 símbolos e 3 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+            "resolucao": "Para cada símbolo há 3 molduras; 4×3=12.",
+            "origem": "autoral-novo",
+            "topic": "contagem"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/contagem-inicial.json#contagem-inicial-5",
+          "mediacao": {
+            "antes": "Tente mostrar sua estratégia neste novo caso. Você pode falar, desenhar ou apontar.",
+            "foco": "Defina o que distingue dois resultados e organize os casos sem repetição.",
+            "depois": "Explique o que ajudou a decidir. Depois tente outro caso na biblioteca."
+          }
+        }
+      ],
+      "experiencia": "Tabela de possibilidades com marcação de casos visitados; montagem por camadas e comparação de vistas.",
+      "verificacao": {
+        "topic": "contagem",
+        "prompt": "Há 4 símbolos e 4 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos?",
+        "answer": "15",
+        "value": 15.0,
+        "kind": "numeric",
+        "solution": "16 pares totais menos um proibido: 15.",
+        "hints": [
+          "Represente as quantidades e identifique a pergunta.",
+          "Procure a relação que permanece ou organize os casos."
+        ],
+        "unit": null
+      },
+      "objetivo": "Explicar e aplicar contar com organização, conferindo condições e resultado.",
+      "prerequisitos": "Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade.",
+      "planoDidatico": {
+        "perfil": "explorador",
+        "entrada": "Verificar leitura dos rótulos, contagem e compreensão da ação usada. Demonstrar o gesto de interface separadamente.",
+        "modelo": "Objeto ou desenho primeiro; explicar cada marca antes do símbolo. Mostrar uma resolução e perguntar o que cada passo representa.",
+        "participacao": "Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.",
+        "retirada": "Mudar um dado ou uma condição e convidar a escolher o próximo passo. Retirar pistas matemáticas gradualmente, mantendo apoio de acesso.",
+        "evidencia": "Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática.",
+        "objetivoDaAula": "Explicar e aplicar contar com organização, conferindo condições e resultado.",
+        "formaDeRegistro": "Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente."
+      },
+      "ilustracao": "materiais/ilustracoes/07-contagem-inicial.png",
+      "descricaoIlustracao": "À esquerda, seis círculos; à direita, seis estrelas. As linhas relacionam uma peça de cada coleção, sem sobras."
+    },
+    {
+      "id": "tabelas",
+      "numero": 8,
+      "titulo": "Ler dados antes de calcular",
+      "assunto": "tabelas",
+      "teoria": "Esta tabela guarda informações em linhas e colunas. Eu leio o nome de cada uma para saber o que estou contando. A casa onde elas se encontram tem uma informação. Para descobrir um total, somo os grupos que não foram contados antes. No gráfico, cada marca pode valer mais de uma unidade. Confira a escala antes de comparar as barras. Depois mostre qual dado ajudou a responder.",
+      "erro": "Somar subtotais com seus próprios componentes ou ler a altura da barra sem conferir a escala.",
+      "partes": [
+        {
+          "key": "ideia",
+          "titulo": "A ideia que organiza a solução",
+          "fala": "Esta tabela guarda informações em linhas e colunas. Eu leio o nome de cada uma para saber o que estou contando. A casa onde elas se encontram tem uma informação. Para descobrir um total, somo os grupos que não foram contados antes. No gráfico, cada marca pode valer mais de uma unidade. Confira a escala antes de comparar as barras. Depois mostre qual dado ajudou a responder.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "ideia-1",
+          "titulo": "Linhas e colunas",
+          "fala": "Eu mostro uma maneira de começar. Acompanhe as marcas do desenho. Leia categorias, unidade e escala antes de comparar números. Uma tabela tem frequências 5, 3 e 3 em categorias exclusivas. Qual é o total? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Somando as três frequências: 11. Agora a conta precisa combinar com o que aconteceu com as peças.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: Uma tabela tem frequências 5, 3 e 3 em categorias exclusivas. Qual é o total? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Leia categorias, unidade e escala antes de comparar números."
+        },
+        {
+          "key": "ideia-2",
+          "titulo": "Totais e diferenças",
+          "fala": "Vamos completar uma parte juntos. Antes de ouvir a resposta, mostre o próximo passo. Leia categorias, unidade e escala antes de comparar números. Uma tabela tem frequências 6, 4 e 3 em categorias exclusivas. Qual é o total? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Somando as três frequências: 13. Compare esse passo com a sua escolha. Mostre o que ele representa.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: Uma tabela tem frequências 6, 4 e 3 em categorias exclusivas. Qual é o total? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Leia categorias, unidade e escala antes de comparar números."
+        },
+        {
+          "key": "ideia-3",
+          "titulo": "Barras que contam",
+          "fala": "A pergunta mudou. Diga o que ficou igual e escolha onde começar. Leia categorias, unidade e escala antes de comparar números. Uma tabela tem frequências 2, 5 e 3 em categorias exclusivas. Qual é o total? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Somando as três frequências: 10. Volte à pergunta e confira se a resposta fala da quantidade pedida.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: Uma tabela tem frequências 2, 5 e 3 em categorias exclusivas. Qual é o total? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Leia categorias, unidade e escala antes de comparar números."
+        },
+        {
+          "key": "ideia-4",
+          "titulo": "Completar a tabela",
+          "fala": "Use o modelo se precisar. Faça uma previsão e teste sua ideia antes de continuar. Leia categorias, unidade e escala antes de comparar números. Uma tabela tem frequências 3, 6 e 3 em categorias exclusivas. Qual é o total? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Somando as três frequências: 12. Se sua ideia foi diferente, compare as duas com as mesmas peças ou marcas.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: Uma tabela tem frequências 3, 6 e 3 em categorias exclusivas. Qual é o total? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Leia categorias, unidade e escala antes de comparar números."
+        },
+        {
+          "key": "ideia-5",
+          "titulo": "Perguntas para a tabela",
+          "fala": "Tente mostrar sua estratégia neste novo caso. Você pode falar, desenhar ou apontar. Leia categorias, unidade e escala antes de comparar números. Uma tabela tem frequências 4, 3 e 3 em categorias exclusivas. Qual é o total? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Somando as três frequências: 10. Explique o que ajudou a decidir. Depois tente outro caso na biblioteca.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: Uma tabela tem frequências 4, 3 e 3 em categorias exclusivas. Qual é o total? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Leia categorias, unidade e escala antes de comparar números."
+        },
+        {
+          "key": "conferir",
+          "titulo": "Uma escolha sua",
+          "fala": "Somar subtotais com seus próprios componentes ou ler a altura da barra sem conferir a escala. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        }
+      ],
+      "unidades": [
+        {
+          "titulo": "Linhas e colunas",
+          "explicacao": "Uma tabela organiza informações em linhas (deitadas) e colunas (em pé). Para achar um valor, encontre a linha certa e a coluna certa e veja onde elas se cruzam.",
+          "exemplo": {
+            "pergunta": "Uma tabela tem frequências 5, 3 e 3 em categorias exclusivas. Qual é o total?",
+            "resolucao": "Somando as três frequências: 11.",
+            "origem": "autoral-novo",
+            "topic": "dados"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/tabelas.json#tabelas-1",
+          "mediacao": {
+            "antes": "Eu mostro uma maneira de começar. Acompanhe as marcas do desenho.",
+            "foco": "Leia categorias, unidade e escala antes de comparar números.",
+            "depois": "Agora a conta precisa combinar com o que aconteceu com as peças."
+          }
+        },
+        {
+          "titulo": "Totais e diferenças",
+          "explicacao": "Somar uma linha diz o total daquele item; somar uma coluna diz o total daquela categoria. Comparar totais responde 'quem teve mais' e a diferença diz 'quanto a mais'.",
+          "exemplo": {
+            "pergunta": "Uma tabela tem frequências 6, 4 e 3 em categorias exclusivas. Qual é o total?",
+            "resolucao": "Somando as três frequências: 13.",
+            "origem": "autoral-novo",
+            "topic": "dados"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/tabelas.json#tabelas-2",
+          "mediacao": {
+            "antes": "Vamos completar uma parte juntos. Antes de ouvir a resposta, mostre o próximo passo.",
+            "foco": "Leia categorias, unidade e escala antes de comparar números.",
+            "depois": "Compare esse passo com a sua escolha. Mostre o que ele representa."
+          }
+        },
+        {
+          "titulo": "Barras que contam",
+          "explicacao": "Um gráfico de barras mostra a tabela em desenho: cada barra é uma linha da tabela e a altura é o valor. Barras mais altas significam mais; a diferença de altura é a diferença de valor.",
+          "exemplo": {
+            "pergunta": "Uma tabela tem frequências 2, 5 e 3 em categorias exclusivas. Qual é o total?",
+            "resolucao": "Somando as três frequências: 10.",
+            "origem": "autoral-novo",
+            "topic": "dados"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/tabelas.json#tabelas-3",
+          "mediacao": {
+            "antes": "A pergunta mudou. Diga o que ficou igual e escolha onde começar.",
+            "foco": "Leia categorias, unidade e escala antes de comparar números.",
+            "depois": "Volte à pergunta e confira se a resposta fala da quantidade pedida."
+          }
+        },
+        {
+          "titulo": "Completar a tabela",
+          "explicacao": "Quando falta um número na tabela, os totais ajudam: o que falta é o total menos o que já está lá. Uma tabela com regra (como preço por quantidade) se completa seguindo a regra.",
+          "exemplo": {
+            "pergunta": "Uma tabela tem frequências 3, 6 e 3 em categorias exclusivas. Qual é o total?",
+            "resolucao": "Somando as três frequências: 12.",
+            "origem": "autoral-novo",
+            "topic": "dados"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/tabelas.json#tabelas-4",
+          "mediacao": {
+            "antes": "Use o modelo se precisar. Faça uma previsão e teste sua ideia antes de continuar.",
+            "foco": "Leia categorias, unidade e escala antes de comparar números.",
+            "depois": "Se sua ideia foi diferente, compare as duas com as mesmas peças ou marcas."
+          }
+        },
+        {
+          "titulo": "Perguntas para a tabela",
+          "explicacao": "Algumas perguntas precisam de mais de um número da tabela: comparar dois totais, achar quem cresceu mais, decidir se uma frase está certa. Ler a pergunta com calma diz quais números buscar.",
+          "exemplo": {
+            "pergunta": "Uma tabela tem frequências 4, 3 e 3 em categorias exclusivas. Qual é o total?",
+            "resolucao": "Somando as três frequências: 10.",
+            "origem": "autoral-novo",
+            "topic": "dados"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/tabelas.json#tabelas-5",
+          "mediacao": {
+            "antes": "Tente mostrar sua estratégia neste novo caso. Você pode falar, desenhar ou apontar.",
+            "foco": "Leia categorias, unidade e escala antes de comparar números.",
+            "depois": "Explique o que ajudou a decidir. Depois tente outro caso na biblioteca."
+          }
+        }
+      ],
+      "experiencia": "Tabela e gráfico ligados: alterar um dado, prever qual barra muda e conferir sem alterar as demais.",
+      "verificacao": {
+        "topic": "dados",
+        "prompt": "As medidas são 4, 6 e 11. Qual é a mediana?",
+        "answer": "6",
+        "value": 6.0,
+        "kind": "numeric",
+        "solution": "Os valores estão em ordem; a mediana é o central.",
+        "hints": [
+          "Represente as quantidades e identifique a pergunta.",
+          "Procure a relação que permanece ou organize os casos."
+        ],
+        "unit": null
+      },
+      "objetivo": "Explicar e aplicar ler dados antes de calcular, conferindo condições e resultado.",
+      "prerequisitos": "Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade.",
+      "planoDidatico": {
+        "perfil": "explorador",
+        "entrada": "Verificar leitura dos rótulos, contagem e compreensão da ação usada. Demonstrar o gesto de interface separadamente.",
+        "modelo": "Objeto ou desenho primeiro; explicar cada marca antes do símbolo. Mostrar uma resolução e perguntar o que cada passo representa.",
+        "participacao": "Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.",
+        "retirada": "Mudar um dado ou uma condição e convidar a escolher o próximo passo. Retirar pistas matemáticas gradualmente, mantendo apoio de acesso.",
+        "evidencia": "Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática.",
+        "objetivoDaAula": "Explicar e aplicar ler dados antes de calcular, conferindo condições e resultado.",
+        "formaDeRegistro": "Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente."
+      },
+      "ilustracao": "materiais/ilustracoes/08-tabelas.png",
+      "descricaoIlustracao": "Gráfico de colunas com três categorias A, B e C, de frequências 3, 5 e 8. A escala vertical começa em zero e avança de uma em uma unidade."
+    },
+    {
+      "id": "balancas",
+      "numero": 9,
+      "titulo": "Igualdades que se mantêm",
+      "assunto": "balancas",
+      "teoria": "Os dois lados têm o mesmo peso. Se eu retiro uma peça igual de cada lado, eles continuam iguais. Duas peças grandes podem valer seis pequenas; nesse caso, cada grande vale três pequenas. Vamos fazer a troca com as peças e conferir. Mais objetos não significa sempre mais peso: depende de cada objeto. No fim, recoloque os valores descobertos para ver se as comparações continuam funcionando.",
+      "erro": "Transformar um prato inclinado em igualdade ou trocar objetos diferentes como se tivessem o mesmo peso.",
+      "partes": [
+        {
+          "key": "ideia",
+          "titulo": "A ideia que organiza a solução",
+          "fala": "Os dois lados têm o mesmo peso. Se eu retiro uma peça igual de cada lado, eles continuam iguais. Duas peças grandes podem valer seis pequenas; nesse caso, cada grande vale três pequenas. Vamos fazer a troca com as peças e conferir. Mais objetos não significa sempre mais peso: depende de cada objeto. No fim, recoloque os valores descobertos para ver se as comparações continuam funcionando.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "ideia-1",
+          "titulo": "Pratos em equilíbrio",
+          "fala": "Eu mostro uma maneira de começar. Acompanhe as marcas do desenho. Mostre o que os dois lados representam e preserve a equivalência. 5 mais um número escondido é igual a 8. Qual é o número escondido? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 8 menos 5 é igual a 3. Agora a conta precisa combinar com o que aconteceu com as peças.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: 5+□=8. Qual é o número escondido? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Mostre o que os dois lados representam e preserve a equivalência."
+        },
+        {
+          "key": "ideia-2",
+          "titulo": "Trocas justas",
+          "fala": "Vamos completar uma parte juntos. Antes de ouvir a resposta, mostre o próximo passo. Mostre o que os dois lados representam e preserve a equivalência. 6 mais um número escondido é igual a 10. Qual é o número escondido? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 10 menos 6 é igual a 4. Compare esse passo com a sua escolha. Mostre o que ele representa.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: 6+□=10. Qual é o número escondido? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Mostre o que os dois lados representam e preserve a equivalência."
+        },
+        {
+          "key": "ideia-3",
+          "titulo": "Quem é mais pesado?",
+          "fala": "A pergunta mudou. Diga o que ficou igual e escolha onde começar. Mostre o que os dois lados representam e preserve a equivalência. 2 mais um número escondido é igual a 7. Qual é o número escondido? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 7 menos 2 é igual a 5. Volte à pergunta e confira se a resposta fala da quantidade pedida.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: 2+□=7. Qual é o número escondido? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Mostre o que os dois lados representam e preserve a equivalência."
+        },
+        {
+          "key": "ideia-4",
+          "titulo": "O peso escondido",
+          "fala": "Use o modelo se precisar. Faça uma previsão e teste sua ideia antes de continuar. Mostre o que os dois lados representam e preserve a equivalência. 3 mais um número escondido é igual a 9. Qual é o número escondido? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 9 menos 3 é igual a 6. Se sua ideia foi diferente, compare as duas com as mesmas peças ou marcas.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: 3+□=9. Qual é o número escondido? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Mostre o que os dois lados representam e preserve a equivalência."
+        },
+        {
+          "key": "ideia-5",
+          "titulo": "Balanças com números",
+          "fala": "Tente mostrar sua estratégia neste novo caso. Você pode falar, desenhar ou apontar. Mostre o que os dois lados representam e preserve a equivalência. 4 mais um número escondido é igual a 7. Qual é o número escondido? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 7 menos 4 é igual a 3. Explique o que ajudou a decidir. Depois tente outro caso na biblioteca.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: 4+□=7. Qual é o número escondido? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Mostre o que os dois lados representam e preserve a equivalência."
+        },
+        {
+          "key": "conferir",
+          "titulo": "Uma escolha sua",
+          "fala": "Transformar um prato inclinado em igualdade ou trocar objetos diferentes como se tivessem o mesmo peso. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        }
+      ],
+      "unidades": [
+        {
+          "titulo": "Pratos em equilíbrio",
+          "explicacao": "Numa balança de dois pratos, o prato que desce é o mais pesado. Se os pratos ficam na mesma altura, os dois lados pesam o mesmo. Tirar ou pôr a mesma coisa dos dois lados não muda o equilíbrio.",
+          "exemplo": {
+            "pergunta": "5+□=8. Qual é o número escondido?",
+            "resolucao": "8−5=3.",
+            "origem": "autoral-novo",
+            "topic": "igualdade"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/balancas.json#balancas-1",
+          "mediacao": {
+            "antes": "Eu mostro uma maneira de começar. Acompanhe as marcas do desenho.",
+            "foco": "Mostre o que os dois lados representam e preserve a equivalência.",
+            "depois": "Agora a conta precisa combinar com o que aconteceu com as peças."
+          }
+        },
+        {
+          "titulo": "Trocas justas",
+          "explicacao": "Se 1 pera pesa o mesmo que 2 ameixas, podemos trocar uma pela outra em qualquer balança sem mudar nada. Encadear trocas leva a descobrir pesos que não aparecem direto.",
+          "exemplo": {
+            "pergunta": "6+□=10. Qual é o número escondido?",
+            "resolucao": "10−6=4.",
+            "origem": "autoral-novo",
+            "topic": "igualdade"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/balancas.json#balancas-2",
+          "mediacao": {
+            "antes": "Vamos completar uma parte juntos. Antes de ouvir a resposta, mostre o próximo passo.",
+            "foco": "Mostre o que os dois lados representam e preserve a equivalência.",
+            "depois": "Compare esse passo com a sua escolha. Mostre o que ele representa."
+          }
+        },
+        {
+          "titulo": "Quem é mais pesado?",
+          "explicacao": "Com várias comparações de dois em dois, dá para colocar tudo em ordem. Se A é mais pesado que B, e B é mais pesado que C, então A é mais pesado que C, mesmo sem pesar A com C.",
+          "exemplo": {
+            "pergunta": "2+□=7. Qual é o número escondido?",
+            "resolucao": "7−2=5.",
+            "origem": "autoral-novo",
+            "topic": "igualdade"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/balancas.json#balancas-3",
+          "mediacao": {
+            "antes": "A pergunta mudou. Diga o que ficou igual e escolha onde começar.",
+            "foco": "Mostre o que os dois lados representam e preserve a equivalência.",
+            "depois": "Volte à pergunta e confira se a resposta fala da quantidade pedida."
+          }
+        },
+        {
+          "titulo": "O peso escondido",
+          "explicacao": "Quando um objeto desconhecido aparece com pesos conhecidos, tire dos dois lados o que é igual até sobrar o objeto sozinho de um lado. O que ficar do outro lado é o peso dele.",
+          "exemplo": {
+            "pergunta": "3+□=9. Qual é o número escondido?",
+            "resolucao": "9−3=6.",
+            "origem": "autoral-novo",
+            "topic": "igualdade"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/balancas.json#balancas-4",
+          "mediacao": {
+            "antes": "Use o modelo se precisar. Faça uma previsão e teste sua ideia antes de continuar.",
+            "foco": "Mostre o que os dois lados representam e preserve a equivalência.",
+            "depois": "Se sua ideia foi diferente, compare as duas com as mesmas peças ou marcas."
+          }
+        },
+        {
+          "titulo": "Balanças com números",
+          "explicacao": "Uma igualdade é como uma balança: os dois lados valem o mesmo. Um número escondido se descobre tirando ou dividindo igual dos dois lados, como se faz com os pesos.",
+          "exemplo": {
+            "pergunta": "4+□=7. Qual é o número escondido?",
+            "resolucao": "7−4=3.",
+            "origem": "autoral-novo",
+            "topic": "igualdade"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/balancas.json#balancas-5",
+          "mediacao": {
+            "antes": "Tente mostrar sua estratégia neste novo caso. Você pode falar, desenhar ou apontar.",
+            "foco": "Mostre o que os dois lados representam e preserve a equivalência.",
+            "depois": "Explique o que ajudou a decidir. Depois tente outro caso na biblioteca."
+          }
+        }
+      ],
+      "experiencia": "Balanças com peças equivalentes, registro das trocas e segundo caso com outra quantidade, sem mostrar a solução antecipadamente.",
+      "verificacao": {
+        "topic": "igualdade",
+        "prompt": "Duas peças iguais e mais 4 unidades somam 12. Quanto vale cada peça?",
+        "answer": "4",
+        "value": 4.0,
+        "kind": "numeric",
+        "solution": "Retire 4: sobram 8; divida por duas peças: 4.",
+        "hints": [
+          "Represente as quantidades e identifique a pergunta.",
+          "Procure a relação que permanece ou organize os casos."
+        ],
+        "unit": null
+      },
+      "objetivo": "Explicar e aplicar igualdades que se mantêm, conferindo condições e resultado.",
+      "prerequisitos": "Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade.",
+      "planoDidatico": {
+        "perfil": "explorador",
+        "entrada": "Verificar leitura dos rótulos, contagem e compreensão da ação usada. Demonstrar o gesto de interface separadamente.",
+        "modelo": "Objeto ou desenho primeiro; explicar cada marca antes do símbolo. Mostrar uma resolução e perguntar o que cada passo representa.",
+        "participacao": "Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.",
+        "retirada": "Mudar um dado ou uma condição e convidar a escolher o próximo passo. Retirar pistas matemáticas gradualmente, mantendo apoio de acesso.",
+        "evidencia": "Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática.",
+        "objetivoDaAula": "Explicar e aplicar igualdades que se mantêm, conferindo condições e resultado.",
+        "formaDeRegistro": "Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente."
+      },
+      "ilustracao": "materiais/ilustracoes/09-balancas.png",
+      "descricaoIlustracao": "Dois lados de uma igualdade: duas peças X e quatro unidades equivalem a dezoito unidades. Retirar quatro unidades de cada lado conserva a igualdade."
+    },
+    {
+      "id": "caminhos",
+      "numero": 10,
+      "titulo": "Caminhos possíveis, curtos e permitidos",
+      "assunto": "caminhos",
+      "teoria": "Há mais de um caminho até o destino. Primeiro confira quais passos são permitidos. Um caminho curto pode ter curvas; o que importa é a distância combinada na pergunta. Para não esquecer uma possibilidade, marque os caminhos já testados. Se uma casa estiver bloqueada, aquela passagem não pode ser usada. Antes de mover, acompanhe o trajeto com o dedo. Depois explique por que ele respeita a regra.",
+      "erro": "Confundir distância com número de curvas ou usar uma fórmula para rotas que têm obstáculos ignorados.",
+      "partes": [
+        {
+          "key": "ideia",
+          "titulo": "A ideia que organiza a solução",
+          "fala": "Há mais de um caminho até o destino. Primeiro confira quais passos são permitidos. Um caminho curto pode ter curvas; o que importa é a distância combinada na pergunta. Para não esquecer uma possibilidade, marque os caminhos já testados. Se uma casa estiver bloqueada, aquela passagem não pode ser usada. Antes de mover, acompanhe o trajeto com o dedo. Depois explique por que ele respeita a regra.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "ideia-1",
+          "titulo": "Quantos caminhos?",
+          "fala": "Eu mostro uma maneira de começar. Acompanhe as marcas do desenho. Marque partida, destino e movimentos permitidos antes de contar. Um trajeto tem 4 passos para a direita e 2 para cima, sem voltas. Quantos passos tem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 4 mais 2 é igual a 6. Agora a conta precisa combinar com o que aconteceu com as peças.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: Um trajeto tem 4 passos para a direita e 2 para cima, sem voltas. Quantos passos tem? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque partida, destino e movimentos permitidos antes de contar."
+        },
+        {
+          "key": "ideia-2",
+          "titulo": "O caminho mais curto",
+          "fala": "Vamos completar uma parte juntos. Antes de ouvir a resposta, mostre o próximo passo. Marque partida, destino e movimentos permitidos antes de contar. Um trajeto tem 2 passos para a direita e 2 para cima, sem voltas. Quantos passos tem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 2 mais 2 é igual a 4. Compare esse passo com a sua escolha. Mostre o que ele representa.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: Um trajeto tem 2 passos para a direita e 2 para cima, sem voltas. Quantos passos tem? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque partida, destino e movimentos permitidos antes de contar."
+        },
+        {
+          "key": "ideia-3",
+          "titulo": "Caminhos com regras",
+          "fala": "A pergunta mudou. Diga o que ficou igual e escolha onde começar. Marque partida, destino e movimentos permitidos antes de contar. Um trajeto tem 3 passos para a direita e 2 para cima, sem voltas. Quantos passos tem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 3 mais 2 é igual a 5. Volte à pergunta e confira se a resposta fala da quantidade pedida.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: Um trajeto tem 3 passos para a direita e 2 para cima, sem voltas. Quantos passos tem? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque partida, destino e movimentos permitidos antes de contar."
+        },
+        {
+          "key": "ideia-4",
+          "titulo": "Labirintos e becos",
+          "fala": "Use o modelo se precisar. Faça uma previsão e teste sua ideia antes de continuar. Marque partida, destino e movimentos permitidos antes de contar. Um trajeto tem 4 passos para a direita e 2 para cima, sem voltas. Quantos passos tem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 4 mais 2 é igual a 6. Se sua ideia foi diferente, compare as duas com as mesmas peças ou marcas.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: Um trajeto tem 4 passos para a direita e 2 para cima, sem voltas. Quantos passos tem? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque partida, destino e movimentos permitidos antes de contar."
+        },
+        {
+          "key": "ideia-5",
+          "titulo": "Escolher o caminho",
+          "fala": "Tente mostrar sua estratégia neste novo caso. Você pode falar, desenhar ou apontar. Marque partida, destino e movimentos permitidos antes de contar. Um trajeto tem 2 passos para a direita e 2 para cima, sem voltas. Quantos passos tem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 2 mais 2 é igual a 4. Explique o que ajudou a decidir. Depois tente outro caso na biblioteca.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: Um trajeto tem 2 passos para a direita e 2 para cima, sem voltas. Quantos passos tem? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque partida, destino e movimentos permitidos antes de contar."
+        },
+        {
+          "key": "conferir",
+          "titulo": "Uma escolha sua",
+          "fala": "Confundir distância com número de curvas ou usar uma fórmula para rotas que têm obstáculos ignorados. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        }
+      ],
+      "unidades": [
+        {
+          "titulo": "Quantos caminhos?",
+          "explicacao": "Quando há mais de um jeito de ir de um lugar a outro, cada escolha em cada trecho conta. Se do ponto A ao B há 2 caminhos e do B ao C há 3, de A a C passando por B há 2 × 3 = 6 caminhos.",
+          "exemplo": {
+            "pergunta": "Um trajeto tem 4 passos para a direita e 2 para cima, sem voltas. Quantos passos tem?",
+            "resolucao": "4+2=6.",
+            "origem": "autoral-novo",
+            "topic": "caminhos"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/caminhos.json#caminhos-1",
+          "mediacao": {
+            "antes": "Eu mostro uma maneira de começar. Acompanhe as marcas do desenho.",
+            "foco": "Marque partida, destino e movimentos permitidos antes de contar.",
+            "depois": "Agora a conta precisa combinar com o que aconteceu com as peças."
+          }
+        },
+        {
+          "titulo": "O caminho mais curto",
+          "explicacao": "Para achar o caminho mais curto, some os trechos de cada caminho possível e compare. Um caminho com mais curvas pode ser mais curto se os trechos forem pequenos.",
+          "exemplo": {
+            "pergunta": "Um trajeto tem 2 passos para a direita e 2 para cima, sem voltas. Quantos passos tem?",
+            "resolucao": "2+2=4.",
+            "origem": "autoral-novo",
+            "topic": "caminhos"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/caminhos.json#caminhos-2",
+          "mediacao": {
+            "antes": "Vamos completar uma parte juntos. Antes de ouvir a resposta, mostre o próximo passo.",
+            "foco": "Marque partida, destino e movimentos permitidos antes de contar.",
+            "depois": "Compare esse passo com a sua escolha. Mostre o que ele representa."
+          }
+        },
+        {
+          "titulo": "Caminhos com regras",
+          "explicacao": "Às vezes o caminho tem regras: não pode passar por um lugar, ou precisa passar por outro. Aí contamos só os caminhos que obedecem, e uma lista organizada ajuda.",
+          "exemplo": {
+            "pergunta": "Um trajeto tem 3 passos para a direita e 2 para cima, sem voltas. Quantos passos tem?",
+            "resolucao": "3+2=5.",
+            "origem": "autoral-novo",
+            "topic": "caminhos"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/caminhos.json#caminhos-3",
+          "mediacao": {
+            "antes": "A pergunta mudou. Diga o que ficou igual e escolha onde começar.",
+            "foco": "Marque partida, destino e movimentos permitidos antes de contar.",
+            "depois": "Volte à pergunta e confira se a resposta fala da quantidade pedida."
+          }
+        },
+        {
+          "titulo": "Labirintos e becos",
+          "explicacao": "Num labirinto, alguns caminhos terminam em beco. A estratégia é tentar, e, se fechar, voltar até a última bifurcação (o lugar onde o caminho se divide) e tentar outra saída. Marcar por onde já passou evita rodar em círculos.",
+          "exemplo": {
+            "pergunta": "Um trajeto tem 4 passos para a direita e 2 para cima, sem voltas. Quantos passos tem?",
+            "resolucao": "4+2=6.",
+            "origem": "autoral-novo",
+            "topic": "caminhos"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/caminhos.json#caminhos-4",
+          "mediacao": {
+            "antes": "Use o modelo se precisar. Faça uma previsão e teste sua ideia antes de continuar.",
+            "foco": "Marque partida, destino e movimentos permitidos antes de contar.",
+            "depois": "Se sua ideia foi diferente, compare as duas com as mesmas peças ou marcas."
+          }
+        },
+        {
+          "titulo": "Escolher o caminho",
+          "explicacao": "O melhor caminho depende do que se quer: o mais curto, o mais rápido, o que passa por um lugar. Antes de escolher, é preciso saber o critério; depois, comparar só o que importa.",
+          "exemplo": {
+            "pergunta": "Um trajeto tem 2 passos para a direita e 2 para cima, sem voltas. Quantos passos tem?",
+            "resolucao": "2+2=4.",
+            "origem": "autoral-novo",
+            "topic": "caminhos"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/caminhos.json#caminhos-5",
+          "mediacao": {
+            "antes": "Tente mostrar sua estratégia neste novo caso. Você pode falar, desenhar ou apontar.",
+            "foco": "Marque partida, destino e movimentos permitidos antes de contar.",
+            "depois": "Explique o que ajudou a decidir. Depois tente outro caso na biblioteca."
+          }
+        }
+      ],
+      "experiencia": "Malha com passos executáveis, histórico visível e possibilidade de desfazer. Previsão antes da execução.",
+      "verificacao": {
+        "topic": "caminhos",
+        "prompt": "Numa malha sem obstáculos, quantos caminhos usam exatamente 4 passos para a direita e 2 para cima, em qualquer ordem?",
+        "answer": "15",
+        "value": 15.0,
+        "kind": "numeric",
+        "solution": "Escolha as 2 posições dos passos para cima entre 6: C(6,2)=15.",
+        "hints": [
+          "Represente as quantidades e identifique a pergunta.",
+          "Procure a relação que permanece ou organize os casos."
+        ],
+        "unit": null
+      },
+      "objetivo": "Explicar e aplicar caminhos possíveis, curtos e permitidos, conferindo condições e resultado.",
+      "prerequisitos": "Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade.",
+      "planoDidatico": {
+        "perfil": "explorador",
+        "entrada": "Verificar leitura dos rótulos, contagem e compreensão da ação usada. Demonstrar o gesto de interface separadamente.",
+        "modelo": "Objeto ou desenho primeiro; explicar cada marca antes do símbolo. Mostrar uma resolução e perguntar o que cada passo representa.",
+        "participacao": "Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.",
+        "retirada": "Mudar um dado ou uma condição e convidar a escolher o próximo passo. Retirar pistas matemáticas gradualmente, mantendo apoio de acesso.",
+        "evidencia": "Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática.",
+        "objetivoDaAula": "Explicar e aplicar caminhos possíveis, curtos e permitidos, conferindo condições e resultado.",
+        "formaDeRegistro": "Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente."
+      },
+      "ilustracao": "materiais/ilustracoes/10-caminhos.png",
+      "descricaoIlustracao": "Uma malha de quatro colunas e três linhas. O começo fica no canto inferior esquerdo e o destino no superior direito. Dois caminhos de sete passos seguem ordens diferentes, usando apenas direita e cima."
+    },
+    {
+      "id": "composicao-de-figuras",
+      "numero": 11,
+      "titulo": "Compor sem perder a geometria",
+      "assunto": "composicao-de-figuras",
+      "teoria": "Estas peças precisam cobrir uma forma maior. Eu procuro primeiro os cantos e as bordas. Você pode girar a peça para testar outro encaixe. Depois confira: ficou algum buraco? Uma peça passou da borda? Duas peças ficaram no mesmo lugar? Nas construções, olhar por outro lado ajuda a encontrar um espaço escondido. Uma tentativa que não encaixou também ensina: mostre o que você mudaria.",
+      "erro": "Achar que áreas iguais garantem encaixe ou aceitar uma montagem espacial olhando somente uma projeção.",
+      "partes": [
+        {
+          "key": "ideia",
+          "titulo": "A ideia que organiza a solução",
+          "fala": "Estas peças precisam cobrir uma forma maior. Eu procuro primeiro os cantos e as bordas. Você pode girar a peça para testar outro encaixe. Depois confira: ficou algum buraco? Uma peça passou da borda? Duas peças ficaram no mesmo lugar? Nas construções, olhar por outro lado ajuda a encontrar um espaço escondido. Uma tentativa que não encaixou também ensina: mostre o que você mudaria.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "ideia-1",
+          "titulo": "Peças que formam figuras",
+          "fala": "Eu mostro uma maneira de começar. Acompanhe as marcas do desenho. Marque a superfície contada e explique a unidade quadrada. Um retângulo tem 5 linhas e 3 colunas de quadradinhos unitários. Qual é a área? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 5 vezes 3 é igual a 15 unidades quadradas. Agora a conta precisa combinar com o que aconteceu com as peças.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: Um retângulo tem 5 linhas e 3 colunas de quadradinhos unitários. Qual é a área? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque a superfície contada e explique a unidade quadrada."
+        },
+        {
+          "key": "ideia-2",
+          "titulo": "O contorno da figura",
+          "fala": "Vamos completar uma parte juntos. Antes de ouvir a resposta, mostre o próximo passo. Diferencie cubos, faces e vistas; confira o que pode ficar escondido. Um bloco tem 6 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. São duas camadas com 12 cubos: 24. Compare esse passo com a sua escolha. Mostre o que ele representa.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: Um bloco tem 6 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Diferencie cubos, faces e vistas; confira o que pode ficar escondido."
+        },
+        {
+          "key": "ideia-3",
+          "titulo": "Dobrar, cortar e abrir",
+          "fala": "A pergunta mudou. Diga o que ficou igual e escolha onde começar. Marque a superfície contada e explique a unidade quadrada. Um retângulo tem 2 linhas e 5 colunas de quadradinhos unitários. Qual é a área? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 2 vezes 5 é igual a 10 unidades quadradas. Volte à pergunta e confira se a resposta fala da quantidade pedida.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: Um retângulo tem 2 linhas e 5 colunas de quadradinhos unitários. Qual é a área? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque a superfície contada e explique a unidade quadrada."
+        },
+        {
+          "key": "ideia-4",
+          "titulo": "Cobrir sem deixar buracos",
+          "fala": "Use o modelo se precisar. Faça uma previsão e teste sua ideia antes de continuar. Diferencie cubos, faces e vistas; confira o que pode ficar escondido. Um bloco tem 3 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. São duas camadas com 6 cubos: 12. Se sua ideia foi diferente, compare as duas com as mesmas peças ou marcas.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: Um bloco tem 3 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Diferencie cubos, faces e vistas; confira o que pode ficar escondido."
+        },
+        {
+          "key": "ideia-5",
+          "titulo": "Mover sem mudar",
+          "fala": "Tente mostrar sua estratégia neste novo caso. Você pode falar, desenhar ou apontar. Marque a superfície contada e explique a unidade quadrada. Um retângulo tem 4 linhas e 3 colunas de quadradinhos unitários. Qual é a área? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 4 vezes 3 é igual a 12 unidades quadradas. Explique o que ajudou a decidir. Depois tente outro caso na biblioteca.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: Um retângulo tem 4 linhas e 3 colunas de quadradinhos unitários. Qual é a área? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque a superfície contada e explique a unidade quadrada."
+        },
+        {
+          "key": "conferir",
+          "titulo": "Uma escolha sua",
+          "fala": "Achar que áreas iguais garantem encaixe ou aceitar uma montagem espacial olhando somente uma projeção. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        }
+      ],
+      "unidades": [
+        {
+          "titulo": "Peças que formam figuras",
+          "explicacao": "Figuras podem ser montadas com peças menores, como um quebra-cabeça. Dois triângulos iguais podem formar um quadrado; quatro quadradinhos formam um quadrado maior.",
+          "exemplo": {
+            "pergunta": "Um retângulo tem 5 linhas e 3 colunas de quadradinhos unitários. Qual é a área?",
+            "resolucao": "5×3=15 unidades quadradas.",
+            "origem": "autoral-novo",
+            "topic": "area"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/composicao-de-figuras.json#composicao-de-figuras-1",
+          "mediacao": {
+            "antes": "Eu mostro uma maneira de começar. Acompanhe as marcas do desenho.",
+            "foco": "Marque a superfície contada e explique a unidade quadrada.",
+            "depois": "Agora a conta precisa combinar com o que aconteceu com as peças."
+          }
+        },
+        {
+          "titulo": "O contorno da figura",
+          "explicacao": "O contorno é a linha que dá a volta na figura. Quando dois quadradinhos se encostam, os lados encostados somem do contorno. Por isso figuras com a mesma quantidade de peças podem ter contornos diferentes.",
+          "exemplo": {
+            "pergunta": "Um bloco tem 6 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
+            "resolucao": "São duas camadas com 12 cubos: 24.",
+            "origem": "autoral-novo",
+            "topic": "cubos"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/composicao-de-figuras.json#composicao-de-figuras-2",
+          "mediacao": {
+            "antes": "Vamos completar uma parte juntos. Antes de ouvir a resposta, mostre o próximo passo.",
+            "foco": "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
+            "depois": "Compare esse passo com a sua escolha. Mostre o que ele representa."
+          }
+        },
+        {
+          "titulo": "Dobrar, cortar e abrir",
+          "explicacao": "Quando um papel é dobrado e furado longe das dobras e das bordas, o furo aparece em cada camada. Depois de uma dobra ao meio, aparecem dois furos separados, um de cada lado da dobra. Um recorte na própria dobra pode abrir um único buraco ao desdobrar.",
+          "exemplo": {
+            "pergunta": "Um retângulo tem 2 linhas e 5 colunas de quadradinhos unitários. Qual é a área?",
+            "resolucao": "2×5=10 unidades quadradas.",
+            "origem": "autoral-novo",
+            "topic": "area"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/composicao-de-figuras.json#composicao-de-figuras-3",
+          "mediacao": {
+            "antes": "A pergunta mudou. Diga o que ficou igual e escolha onde começar.",
+            "foco": "Marque a superfície contada e explique a unidade quadrada.",
+            "depois": "Volte à pergunta e confira se a resposta fala da quantidade pedida."
+          }
+        },
+        {
+          "titulo": "Cobrir sem deixar buracos",
+          "explicacao": "Cobrir uma região é encaixar peças sem sobrepor e sem deixar buracos. Contar os quadradinhos da região e os de cada peça já diz se a conta fecha; depois é preciso ver se o encaixe é possível.",
+          "exemplo": {
+            "pergunta": "Um bloco tem 3 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
+            "resolucao": "São duas camadas com 6 cubos: 12.",
+            "origem": "autoral-novo",
+            "topic": "cubos"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/composicao-de-figuras.json#composicao-de-figuras-4",
+          "mediacao": {
+            "antes": "Use o modelo se precisar. Faça uma previsão e teste sua ideia antes de continuar.",
+            "foco": "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
+            "depois": "Se sua ideia foi diferente, compare as duas com as mesmas peças ou marcas."
+          }
+        },
+        {
+          "titulo": "Mover sem mudar",
+          "explicacao": "Girar ou virar uma peça não muda a peça: ela continua com os mesmos quadradinhos e o mesmo contorno. Duas figuras que parecem diferentes podem ser a mesma peça em outra posição.",
+          "exemplo": {
+            "pergunta": "Um retângulo tem 4 linhas e 3 colunas de quadradinhos unitários. Qual é a área?",
+            "resolucao": "4×3=12 unidades quadradas.",
+            "origem": "autoral-novo",
+            "topic": "area"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/composicao-de-figuras.json#composicao-de-figuras-5",
+          "mediacao": {
+            "antes": "Tente mostrar sua estratégia neste novo caso. Você pode falar, desenhar ou apontar.",
+            "foco": "Marque a superfície contada e explique a unidade quadrada.",
+            "depois": "Explique o que ajudou a decidir. Depois tente outro caso na biblioteca."
+          }
+        }
+      ],
+      "experiencia": "Motor nativo de peças 2D/3D, botões de giro e vistas fixas; aceitar qualquer montagem geometricamente válida.",
+      "verificacao": {
+        "topic": "area",
+        "prompt": "De um retângulo 7 por 6, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?",
+        "answer": "36",
+        "value": 36.0,
+        "kind": "numeric",
+        "solution": "Área total 42, menos 6: 36.",
+        "hints": [
+          "Represente as quantidades e identifique a pergunta.",
+          "Procure a relação que permanece ou organize os casos."
+        ],
+        "unit": null
+      },
+      "objetivo": "Explicar e aplicar compor sem perder a geometria, conferindo condições e resultado.",
+      "prerequisitos": "Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade.",
+      "planoDidatico": {
+        "perfil": "explorador",
+        "entrada": "Verificar leitura dos rótulos, contagem e compreensão da ação usada. Demonstrar o gesto de interface separadamente.",
+        "modelo": "Objeto ou desenho primeiro; explicar cada marca antes do símbolo. Mostrar uma resolução e perguntar o que cada passo representa.",
+        "participacao": "Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.",
+        "retirada": "Mudar um dado ou uma condição e convidar a escolher o próximo passo. Retirar pistas matemáticas gradualmente, mantendo apoio de acesso.",
+        "evidencia": "Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática.",
+        "objetivoDaAula": "Explicar e aplicar compor sem perder a geometria, conferindo condições e resultado.",
+        "formaDeRegistro": "Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente."
+      },
+      "ilustracao": "materiais/ilustracoes/11-composicao-de-figuras.png",
+      "descricaoIlustracao": "Um retângulo de quatro colunas e três linhas tem doze quadradinhos unitários. O contorno externo está destacado. Ao lado, as mesmas doze unidades formam um retângulo de seis por dois."
+    },
+    {
+      "id": "padroes-iniciais",
+      "numero": 12,
+      "titulo": "Padrões em números, tabelas e desenhos",
+      "assunto": "padroes-iniciais",
+      "teoria": "A figura está crescendo. O que ficou igual e o que chegou? Eu separo a parte antiga da parte nova. Depois faço uma tabela com dois registros: a posição e a quantidade de peças. Eles não são a mesma coisa. Para uma figura distante, procure uma maneira de contar sem desenhar tudo. Mostre como sua ideia acompanha a regra que foi combinada.",
+      "erro": "Contar n saltos do primeiro ao enésimo termo, quando existem n−1, ou usar resto zero como primeira posição.",
+      "partes": [
+        {
+          "key": "ideia",
+          "titulo": "A ideia que organiza a solução",
+          "fala": "A figura está crescendo. O que ficou igual e o que chegou? Eu separo a parte antiga da parte nova. Depois faço uma tabela com dois registros: a posição e a quantidade de peças. Eles não são a mesma coisa. Para uma figura distante, procure uma maneira de contar sem desenhar tudo. Mostre como sua ideia acompanha a regra que foi combinada.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "ideia-1",
+          "titulo": "O que vem depois?",
+          "fala": "Eu mostro uma maneira de começar. Acompanhe as marcas do desenho. Marque o bloco declarado e relacione a posição ao lugar dentro dele. A sequência começa em 5 e aumenta sempre de 3 em 3. Qual é o quarto termo? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Existem três saltos: 5 mais 3 vezes 3 é igual a 14. Agora a conta precisa combinar com o que aconteceu com as peças.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: A sequência começa em 5 e aumenta sempre de 3 em 3. Qual é o quarto termo? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque o bloco declarado e relacione a posição ao lugar dentro dele."
+        },
+        {
+          "key": "ideia-2",
+          "titulo": "Qual é a regra?",
+          "fala": "Vamos completar uma parte juntos. Antes de ouvir a resposta, mostre o próximo passo. Marque o bloco declarado e relacione a posição ao lugar dentro dele. A sequência começa em 6 e aumenta sempre de 3 em 3. Qual é o quarto termo? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Existem três saltos: 6 mais 3 vezes 3 é igual a 15. Compare esse passo com a sua escolha. Mostre o que ele representa.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: A sequência começa em 6 e aumenta sempre de 3 em 3. Qual é o quarto termo? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque o bloco declarado e relacione a posição ao lugar dentro dele."
+        },
+        {
+          "key": "ideia-3",
+          "titulo": "Padrões que dão voltas",
+          "fala": "A pergunta mudou. Diga o que ficou igual e escolha onde começar. Marque o bloco declarado e relacione a posição ao lugar dentro dele. A sequência começa em 2 e aumenta sempre de 3 em 3. Qual é o quarto termo? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Existem três saltos: 2 mais 3 vezes 3 é igual a 11. Volte à pergunta e confira se a resposta fala da quantidade pedida.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: A sequência começa em 2 e aumenta sempre de 3 em 3. Qual é o quarto termo? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque o bloco declarado e relacione a posição ao lugar dentro dele."
+        },
+        {
+          "key": "ideia-4",
+          "titulo": "Padrões em tabelas e figuras",
+          "fala": "Use o modelo se precisar. Faça uma previsão e teste sua ideia antes de continuar. Marque o bloco declarado e relacione a posição ao lugar dentro dele. A sequência começa em 3 e aumenta sempre de 3 em 3. Qual é o quarto termo? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Existem três saltos: 3 mais 3 vezes 3 é igual a 12. Se sua ideia foi diferente, compare as duas com as mesmas peças ou marcas.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: A sequência começa em 3 e aumenta sempre de 3 em 3. Qual é o quarto termo? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque o bloco declarado e relacione a posição ao lugar dentro dele."
+        },
+        {
+          "key": "ideia-5",
+          "titulo": "Padrões para resolver problemas",
+          "fala": "Tente mostrar sua estratégia neste novo caso. Você pode falar, desenhar ou apontar. Marque o bloco declarado e relacione a posição ao lugar dentro dele. A sequência começa em 4 e aumenta sempre de 3 em 3. Qual é o quarto termo? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Existem três saltos: 4 mais 3 vezes 3 é igual a 13. Explique o que ajudou a decidir. Depois tente outro caso na biblioteca.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: A sequência começa em 4 e aumenta sempre de 3 em 3. Qual é o quarto termo? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Marque o bloco declarado e relacione a posição ao lugar dentro dele."
+        },
+        {
+          "key": "conferir",
+          "titulo": "Uma escolha sua",
+          "fala": "Contar n saltos do primeiro ao enésimo termo, quando existem n menos 1, ou usar resto zero como primeira posição. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        }
+      ],
+      "unidades": [
+        {
+          "titulo": "O que vem depois?",
+          "explicacao": "Um padrão é uma regra que se repete. Em alguns, um pedaço volta sempre igual: bola, estrela, bola, estrela. Em outros, cada número cresce a mesma quantidade: 3, 6, 9, 12.",
+          "exemplo": {
+            "pergunta": "A sequência começa em 5 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
+            "resolucao": "Existem três saltos: 5+3×3=14.",
+            "origem": "autoral-novo",
+            "topic": "ciclo"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/padroes-iniciais.json#padroes-iniciais-1",
+          "mediacao": {
+            "antes": "Eu mostro uma maneira de começar. Acompanhe as marcas do desenho.",
+            "foco": "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
+            "depois": "Agora a conta precisa combinar com o que aconteceu com as peças."
+          }
+        },
+        {
+          "titulo": "Qual é a regra?",
+          "explicacao": "Para achar um termo distante, não é preciso escrever todos. Descubra a regra, veja quantos passos faltam e calcule.",
+          "exemplo": {
+            "pergunta": "A sequência começa em 6 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
+            "resolucao": "Existem três saltos: 6+3×3=15.",
+            "origem": "autoral-novo",
+            "topic": "ciclo"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/padroes-iniciais.json#padroes-iniciais-2",
+          "mediacao": {
+            "antes": "Vamos completar uma parte juntos. Antes de ouvir a resposta, mostre o próximo passo.",
+            "foco": "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
+            "depois": "Compare esse passo com a sua escolha. Mostre o que ele representa."
+          }
+        },
+        {
+          "titulo": "Padrões que dão voltas",
+          "explicacao": "Quando um padrão se repete em ciclos, basta saber o tamanho do ciclo. Dividir a posição pelo tamanho do ciclo mostra onde ela cai: o resto diz a resposta.",
+          "exemplo": {
+            "pergunta": "A sequência começa em 2 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
+            "resolucao": "Existem três saltos: 2+3×3=11.",
+            "origem": "autoral-novo",
+            "topic": "ciclo"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/padroes-iniciais.json#padroes-iniciais-3",
+          "mediacao": {
+            "antes": "A pergunta mudou. Diga o que ficou igual e escolha onde começar.",
+            "foco": "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
+            "depois": "Volte à pergunta e confira se a resposta fala da quantidade pedida."
+          }
+        },
+        {
+          "titulo": "Padrões em tabelas e figuras",
+          "explicacao": "Padrões também aparecem em tabelas de números e em figuras que crescem. Em uma tabela, olhe linhas e colunas; em figuras, veja o que muda de uma etapa para a outra.",
+          "exemplo": {
+            "pergunta": "A sequência começa em 3 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
+            "resolucao": "Existem três saltos: 3+3×3=12.",
+            "origem": "autoral-novo",
+            "topic": "ciclo"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/padroes-iniciais.json#padroes-iniciais-4",
+          "mediacao": {
+            "antes": "Use o modelo se precisar. Faça uma previsão e teste sua ideia antes de continuar.",
+            "foco": "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
+            "depois": "Se sua ideia foi diferente, compare as duas com as mesmas peças ou marcas."
+          }
+        },
+        {
+          "titulo": "Padrões para resolver problemas",
+          "explicacao": "Muitos problemas ficam fáceis quando se descobre o padrão: montar uma tabela pequena, ver a regra e aplicar. Depois vale conferir com um caso que já se conhece.",
+          "exemplo": {
+            "pergunta": "A sequência começa em 4 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
+            "resolucao": "Existem três saltos: 4+3×3=13.",
+            "origem": "autoral-novo",
+            "topic": "ciclo"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/padroes-iniciais.json#padroes-iniciais-5",
+          "mediacao": {
+            "antes": "Tente mostrar sua estratégia neste novo caso. Você pode falar, desenhar ou apontar.",
+            "foco": "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
+            "depois": "Explique o que ajudou a decidir. Depois tente outro caso na biblioteca."
+          }
+        }
+      ],
+      "experiencia": "Padrões com termo oculto e controle do tamanho do bloco. Registrar a regra antes de revelar o novo caso.",
+      "verificacao": {
+        "topic": "ciclo",
+        "prompt": "Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 30? Explique.",
+        "answer": "quadrado; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
+        "kind": "justification",
+        "solution": "quadrado; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
+        "rubric": ["Identifica o bloco de três.", "Relaciona resto e posição corretamente."],
+        "hints": [
+          "Teste um caso pequeno e registre sua estratégia.",
+          "Explique por que a ideia funciona para todos os casos permitidos."
+        ]
+      },
+      "objetivo": "Explicar e aplicar padrões em números, tabelas e desenhos, conferindo condições e resultado.",
+      "prerequisitos": "Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade.",
+      "planoDidatico": {
+        "perfil": "explorador",
+        "entrada": "Verificar leitura dos rótulos, contagem e compreensão da ação usada. Demonstrar o gesto de interface separadamente.",
+        "modelo": "Objeto ou desenho primeiro; explicar cada marca antes do símbolo. Mostrar uma resolução e perguntar o que cada passo representa.",
+        "participacao": "Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.",
+        "retirada": "Mudar um dado ou uma condição e convidar a escolher o próximo passo. Retirar pistas matemáticas gradualmente, mantendo apoio de acesso.",
+        "evidencia": "Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática.",
+        "objetivoDaAula": "Explicar e aplicar padrões em números, tabelas e desenhos, conferindo condições e resultado.",
+        "formaDeRegistro": "Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente."
+      },
+      "ilustracao": "materiais/ilustracoes/12-padroes-iniciais.png",
+      "descricaoIlustracao": "A regra declarada é repetir estrela, círculo, círculo. São mostrados três blocos de três posições; o terceiro contém uma posição a descobrir."
+    },
+    {
+      "id": "gavetas",
+      "numero": 13,
+      "titulo": "Garantir exige olhar o pior caso",
+      "assunto": "gavetas",
+      "teoria": "Você quer ter certeza de pegar uma peça com estrela sem olhar. Antes de pensar na sorte, imagine o que pode acontecer se todas as outras peças saírem primeiro. Se há quatro bolas sem estrela, você pode tirar quatro e ainda não conseguir. A próxima precisa ser estrela, se só restaram estrelas. Isso explica por que a garantia pede cinco retiradas. Conseguir na primeira tentativa é possível, mas não é uma certeza. Vamos montar o caso mais difícil e conferir.",
+      "erro": "Usar a média como se todos recebessem a mesma quantidade ou confundir possibilidade com certeza.",
+      "partes": [
+        {
+          "key": "ideia",
+          "titulo": "A ideia que organiza a solução",
+          "fala": "Você quer ter certeza de pegar uma peça com estrela sem olhar. Antes de pensar na sorte, imagine o que pode acontecer se todas as outras peças saírem primeiro. Se há quatro bolas sem estrela, você pode tirar quatro e ainda não conseguir. A próxima precisa ser estrela, se só restaram estrelas. Isso explica por que a garantia pede cinco retiradas. Conseguir na primeira tentativa é possível, mas não é uma certeza. Vamos montar o caso mais difícil e conferir.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "ideia-1",
+          "titulo": "Quando uma repetição é certa",
+          "fala": "Eu mostro uma maneira de começar. Acompanhe as marcas do desenho. Identifique os dados, a condição e a pergunta antes de decidir. Você distribui 6 peças em 5 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Se cada caixa tivesse no máximo uma, só caberiam 5 peças. Agora a conta precisa combinar com o que aconteceu com as peças.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: Você distribui 6 peças em 5 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir."
+        },
+        {
+          "key": "ideia-2",
+          "titulo": "Inventar os grupos certos",
+          "fala": "Vamos completar uma parte juntos. Antes de ouvir a resposta, mostre o próximo passo. Identifique os dados, a condição e a pergunta antes de decidir. Você distribui 7 peças em 6 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Se cada caixa tivesse no máximo uma, só caberiam 6 peças. Compare esse passo com a sua escolha. Mostre o que ele representa.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: Você distribui 7 peças em 6 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir."
+        },
+        {
+          "key": "ideia-3",
+          "titulo": "Quando repetir é inevitável",
+          "fala": "A pergunta mudou. Diga o que ficou igual e escolha onde começar. Identifique os dados, a condição e a pergunta antes de decidir. Você distribui 3 peças em 2 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Se cada caixa tivesse no máximo uma, só caberiam 2 peças. Volte à pergunta e confira se a resposta fala da quantidade pedida.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: Você distribui 3 peças em 2 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir."
+        },
+        {
+          "key": "ideia-4",
+          "titulo": "Garantias no pior caso",
+          "fala": "Use o modelo se precisar. Faça uma previsão e teste sua ideia antes de continuar. Identifique os dados, a condição e a pergunta antes de decidir. Você distribui 4 peças em 3 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Se cada caixa tivesse no máximo uma, só caberiam 3 peças. Se sua ideia foi diferente, compare as duas com as mesmas peças ou marcas.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: Você distribui 4 peças em 3 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir."
+        },
+        {
+          "key": "ideia-5",
+          "titulo": "Distribuições e limites",
+          "fala": "Tente mostrar sua estratégia neste novo caso. Você pode falar, desenhar ou apontar. Identifique os dados, a condição e a pergunta antes de decidir. Você distribui 5 peças em 4 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Se cada caixa tivesse no máximo uma, só caberiam 4 peças. Explique o que ajudou a decidir. Depois tente outro caso na biblioteca.",
+          "naTela": "Mostrar o enunciado por etapas, usando exatamente estes dados: Você distribui 5 peças em 4 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais? Relacionar cada ação narrada à representação; reservar a solução para a retomada após a pausa. Identifique os dados, a condição e a pergunta antes de decidir."
+        },
+        {
+          "key": "conferir",
+          "titulo": "Uma escolha sua",
+          "fala": "Usar a média como se todos recebessem a mesma quantidade ou confundir possibilidade com certeza. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        }
+      ],
+      "unidades": [
+        {
+          "titulo": "Quando uma repetição é certa",
+          "explicacao": "Se há mais objetos que grupos, algum grupo recebe pelo menos dois. Para provar o mínimo, construa primeiro uma distribuição que ainda evita o resultado e acrescente um objeto.",
+          "exemplo": {
+            "pergunta": "Você distribui 6 peças em 5 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+            "resolucao": "Se cada caixa tivesse no máximo uma, só caberiam 5 peças.",
+            "origem": "autoral-novo",
+            "topic": "gavetas"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/gavetas.json#gavetas-1",
+          "mediacao": {
+            "antes": "Eu mostro uma maneira de começar. Acompanhe as marcas do desenho.",
+            "foco": "Identifique os dados, a condição e a pergunta antes de decidir.",
+            "depois": "Agora a conta precisa combinar com o que aconteceu com as peças."
+          }
+        },
+        {
+          "titulo": "Inventar os grupos certos",
+          "explicacao": "Os grupos nem sempre vêm prontos. Pares de soma fixa, restos de divisão ou intervalos podem funcionar como caixas. Justifique tanto a garantia quanto o exemplo que mostra que menos não basta.",
+          "exemplo": {
+            "pergunta": "Você distribui 7 peças em 6 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+            "resolucao": "Se cada caixa tivesse no máximo uma, só caberiam 6 peças.",
+            "origem": "autoral-novo",
+            "topic": "gavetas"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/gavetas.json#gavetas-2",
+          "mediacao": {
+            "antes": "Vamos completar uma parte juntos. Antes de ouvir a resposta, mostre o próximo passo.",
+            "foco": "Identifique os dados, a condição e a pergunta antes de decidir.",
+            "depois": "Compare esse passo com a sua escolha. Mostre o que ele representa."
+          }
+        },
+        {
+          "titulo": "Quando repetir é inevitável",
+          "explicacao": "A repetição fica garantida quando há mais objetos do que categorias disponíveis.",
+          "exemplo": {
+            "pergunta": "Você distribui 3 peças em 2 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+            "resolucao": "Se cada caixa tivesse no máximo uma, só caberiam 2 peças.",
+            "origem": "autoral-novo",
+            "topic": "gavetas"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/gavetas.json#gavetas-3",
+          "mediacao": {
+            "antes": "A pergunta mudou. Diga o que ficou igual e escolha onde começar.",
+            "foco": "Identifique os dados, a condição e a pergunta antes de decidir.",
+            "depois": "Volte à pergunta e confira se a resposta fala da quantidade pedida."
+          }
+        },
+        {
+          "titulo": "Garantias no pior caso",
+          "explicacao": "Para provar o mínimo, monte a distribuição que adia a repetição pelo maior tempo possível.",
+          "exemplo": {
+            "pergunta": "Você distribui 4 peças em 3 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+            "resolucao": "Se cada caixa tivesse no máximo uma, só caberiam 3 peças.",
+            "origem": "autoral-novo",
+            "topic": "gavetas"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/gavetas.json#gavetas-4",
+          "mediacao": {
+            "antes": "Use o modelo se precisar. Faça uma previsão e teste sua ideia antes de continuar.",
+            "foco": "Identifique os dados, a condição e a pergunta antes de decidir.",
+            "depois": "Se sua ideia foi diferente, compare as duas com as mesmas peças ou marcas."
+          }
+        },
+        {
+          "titulo": "Distribuições e limites",
+          "explicacao": "O teto da média fornece uma garantia; um exemplo extremo mostra por que um número menor não basta.",
+          "exemplo": {
+            "pergunta": "Você distribui 5 peças em 4 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+            "resolucao": "Se cada caixa tivesse no máximo uma, só caberiam 4 peças.",
+            "origem": "autoral-novo",
+            "topic": "gavetas"
+          },
+          "segundoExemplo": null,
+          "referenciaLocal": "packages/core/src/missao-saber/snapshot/teaching/gavetas.json#gavetas-5",
+          "mediacao": {
+            "antes": "Tente mostrar sua estratégia neste novo caso. Você pode falar, desenhar ou apontar.",
+            "foco": "Identifique os dados, a condição e a pergunta antes de decidir.",
+            "depois": "Explique o que ajudou a decidir. Depois tente outro caso na biblioteca."
+          }
+        }
+      ],
+      "experiencia": "Distribuição em caixas com limite ajustável; pedir um contraexemplo abaixo do limite e uma justificativa acima dele.",
+      "verificacao": {
+        "topic": "gavetas",
+        "prompt": "Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 4 caixas?",
+        "answer": "13",
+        "value": 13.0,
+        "kind": "numeric",
+        "solution": "Sem quatro, cabem no máximo três por caixa: 12; mais uma garante quatro.",
+        "hints": [
+          "Represente as quantidades e identifique a pergunta.",
+          "Procure a relação que permanece ou organize os casos."
+        ],
+        "unit": null
+      },
+      "objetivo": "Explicar e aplicar garantir exige olhar o pior caso, conferindo condições e resultado.",
+      "prerequisitos": "Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade.",
+      "planoDidatico": {
+        "perfil": "explorador",
+        "entrada": "Verificar leitura dos rótulos, contagem e compreensão da ação usada. Demonstrar o gesto de interface separadamente.",
+        "modelo": "Objeto ou desenho primeiro; explicar cada marca antes do símbolo. Mostrar uma resolução e perguntar o que cada passo representa.",
+        "participacao": "Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.",
+        "retirada": "Mudar um dado ou uma condição e convidar a escolher o próximo passo. Retirar pistas matemáticas gradualmente, mantendo apoio de acesso.",
+        "evidencia": "Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática.",
+        "objetivoDaAula": "Explicar e aplicar garantir exige olhar o pior caso, conferindo condições e resultado.",
+        "formaDeRegistro": "Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente."
+      },
+      "ilustracao": "materiais/ilustracoes/13-gavetas.png",
+      "descricaoIlustracao": "Sete peças estão distribuídas em três caixas. As contagens são três, duas e duas: se cada caixa tivesse no máximo duas, só haveria seis peças."
+    },
+    {
+      "id": "codigos",
+      "numero": 14,
+      "titulo": "Códigos e números escondidos",
+      "assunto": "codigos",
+      "teoria": "Estrela mais estrela vale catorze. Cada estrela vale sete. Como conferir? Junte dois grupos com sete peças: eles formam catorze. Agora estrela mais lua vale onze. Se a estrela vale sete, precisamos de mais quatro para chegar a onze. A lua vale quatro. Confira as duas pistas com as peças. Um símbolo precisa manter o mesmo valor em todas as pistas. Você pode desenhar e fazer trocas antes de usar números. Se a pergunta não trouxer pistas suficientes, mostre o que ainda falta descobrir.",
+      "erro": "Conferir domínio, unidade, condições e a validade da transformação usada.",
+      "partes": [
+        {
+          "key": "ideia",
+          "titulo": "Códigos e números escondidos",
+          "fala": "Estrela mais estrela vale catorze. Cada estrela vale sete. Como conferir? Junte dois grupos com sete peças: eles formam catorze. Agora estrela mais lua vale onze. Se a estrela vale sete, precisamos de mais quatro para chegar a onze. A lua vale quatro. Confira as duas pistas com as peças. Um símbolo precisa manter o mesmo valor em todas as pistas. Você pode desenhar e fazer trocas antes de usar números. Se a pergunta não trouxer pistas suficientes, mostre o que ainda falta descobrir.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "aplicar",
+          "titulo": "Um exemplo para conferir",
+          "fala": "Vamos completar uma parte juntos. Antes de ouvir a resposta, mostre o próximo passo. Mostre o que os dois lados representam e preserve a equivalência. Duas peças iguais e mais 6 unidades somam 16. Quanto vale cada peça? Pause para preparar sua ideia. Depois continue para conferir. Retire 6: sobram 10; divida por duas peças: 5. Compare esse passo com a sua escolha. Mostre o que ele representa. Quando terminar, clique em Concluir aula.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        }
+      ],
+      "unidades": [],
+      "experiencia": "Trocas e balanças com símbolos identificáveis por forma e rótulo; registrar a regra antes de revelar um valor.",
+      "verificacao": {
+        "topic": "igualdade",
+        "prompt": "Duas peças iguais e mais 6 unidades somam 16. Quanto vale cada peça?",
+        "answer": "5",
+        "value": 5.0,
+        "kind": "numeric",
+        "solution": "Retire 6: sobram 10; divida por duas peças: 5.",
+        "hints": [
+          "Represente as quantidades e identifique a pergunta.",
+          "Procure a relação que permanece ou organize os casos."
+        ],
+        "unit": null
+      },
+      "objetivo": "Aplicar e justificar a relação apresentada no complemento.",
+      "prerequisitos": "Conferir o domínio dos fundamentos indicados no mapa do curso.",
+      "planoDidatico": {
+        "perfil": "explorador",
+        "entrada": "Verificar leitura dos rótulos, contagem e compreensão da ação usada. Demonstrar o gesto de interface separadamente.",
+        "modelo": "Objeto ou desenho primeiro; explicar cada marca antes do símbolo. Mostrar uma resolução e perguntar o que cada passo representa.",
+        "participacao": "Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.",
+        "retirada": "Mudar um dado ou uma condição e convidar a escolher o próximo passo. Retirar pistas matemáticas gradualmente, mantendo apoio de acesso.",
+        "evidencia": "Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática.",
+        "objetivoDaAula": "Aplicar e justificar a relação apresentada no complemento.",
+        "formaDeRegistro": "Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente."
+      },
+      "ilustracao": "materiais/ilustracoes/14-codigos.png",
+      "descricaoIlustracao": "Dois lados de uma igualdade: duas peças X e quatro unidades equivalem a dezoito unidades. Retirar quatro unidades de cada lado conserva a igualdade."
+    },
+    {
+      "id": "operacoes",
+      "numero": 15,
+      "titulo": "Escolher e conferir as quatro operações",
+      "assunto": "operacoes",
+      "teoria": "Quatro bandejas têm seis peças em cada. Vou contar uma bandeja de cada vez: seis, doze, dezoito, vinte e quatro. Multiplicar quatro por seis conta esses quatro grupos iguais. Agora reparta as vinte e quatro peças entre quatro bandejas: cada uma recebe seis. Se houver vinte e três peças e cada bandeja comportar quatro, cabem cinco bandejas completas e sobram três peças. Para guardar todas, precisamos de mais uma bandeja. Mostre o que o resto significa antes de escolher a resposta. Você pode conferir contando os grupos e juntando a sobra.",
+      "erro": "Conferir domínio, unidade, condições e a validade da transformação usada.",
+      "partes": [
+        {
+          "key": "ideia",
+          "titulo": "Escolher e conferir as quatro operações",
+          "fala": "Quatro bandejas têm seis peças em cada. Vou contar uma bandeja de cada vez: seis, doze, dezoito, vinte e quatro. Multiplicar quatro por seis conta esses quatro grupos iguais. Agora reparta as vinte e quatro peças entre quatro bandejas: cada uma recebe seis. Se houver vinte e três peças e cada bandeja comportar quatro, cabem cinco bandejas completas e sobram três peças. Para guardar todas, precisamos de mais uma bandeja. Mostre o que o resto significa antes de escolher a resposta. Você pode conferir contando os grupos e juntando a sobra.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "aplicar",
+          "titulo": "Um exemplo para conferir",
+          "fala": "Vamos completar uma parte juntos. Antes de ouvir a resposta, mostre o próximo passo. Identifique as condições e a pergunta antes de decidir. Guarde 31 peças em caixas que comportam no máximo 5. Qual é a menor quantidade de caixas para guardar todas? Pause para preparar sua ideia. Depois continue para conferir. 6 caixas guardam 30, mas sobra uma peça. É necessária a caixa 7. Compare esse passo com a sua escolha. Mostre o que ele representa. Quando terminar, clique em Concluir aula.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        }
+      ],
+      "unidades": [],
+      "experiencia": "Bandejas e peças agrupáveis: alternar repartir e medir, registrando a unidade da resposta.",
+      "verificacao": {
+        "topic": "operacoes",
+        "prompt": "Guarde 31 peças em caixas que comportam no máximo 5. Qual é a menor quantidade de caixas para guardar todas?",
+        "answer": "7",
+        "value": 7.0,
+        "kind": "numeric",
+        "solution": "6 caixas guardam 30, mas sobra uma peça. É necessária a caixa 7.",
+        "hints": [
+          "Represente as quantidades e identifique a pergunta.",
+          "Procure a relação que permanece ou organize os casos."
+        ],
+        "unit": null
+      },
+      "objetivo": "Aplicar e justificar a relação apresentada no complemento.",
+      "prerequisitos": "Conferir o domínio dos fundamentos indicados no mapa do curso.",
+      "planoDidatico": {
+        "perfil": "explorador",
+        "entrada": "Verificar leitura dos rótulos, contagem e compreensão da ação usada. Demonstrar o gesto de interface separadamente.",
+        "modelo": "Objeto ou desenho primeiro; explicar cada marca antes do símbolo. Mostrar uma resolução e perguntar o que cada passo representa.",
+        "participacao": "Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.",
+        "retirada": "Mudar um dado ou uma condição e convidar a escolher o próximo passo. Retirar pistas matemáticas gradualmente, mantendo apoio de acesso.",
+        "evidencia": "Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática.",
+        "objetivoDaAula": "Aplicar e justificar a relação apresentada no complemento.",
+        "formaDeRegistro": "Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente."
+      },
+      "ilustracao": "materiais/ilustracoes/15-operacoes.png",
+      "descricaoIlustracao": "Quatro bandejas com seis peças em cada. A mesma coleção pode ser contada por grupos ou repartida entre as quatro bandejas."
+    },
+    {
+      "id": "medidas-unidades",
+      "numero": 16,
+      "titulo": "Comprimento, massa e capacidade: a unidade importa",
+      "assunto": "medidas-unidades",
+      "teoria": "Estas duas fitas começam no mesmo lugar. Uma tem um metro, que corresponde a cem centímetros. A outra tem noventa centímetros. Qual passa mais longe? Primeiro compare usando a mesma unidade. Na balança, um quilograma corresponde a mil gramas. Dois pacotes de quinhentos gramas juntos têm um quilograma. Não escolha só pelo número maior: confira o que foi usado para medir. Para saber quanto cabe, use um copo sempre do mesmo tamanho. Um recipiente mais alto nem sempre guarda mais. Vamos fazer uma previsão e conferir.",
+      "erro": "Conferir domínio, unidade, condições e a validade da transformação usada.",
+      "partes": [
+        {
+          "key": "ideia",
+          "titulo": "Comprimento, massa e capacidade: a unidade importa",
+          "fala": "Estas duas fitas começam no mesmo lugar. Uma tem um metro, que corresponde a cem centímetros. A outra tem noventa centímetros. Qual passa mais longe? Primeiro compare usando a mesma unidade. Na balança, um quilograma corresponde a mil gramas. Dois pacotes de quinhentos gramas juntos têm um quilograma. Não escolha só pelo número maior: confira o que foi usado para medir. Para saber quanto cabe, use um copo sempre do mesmo tamanho. Um recipiente mais alto nem sempre guarda mais. Vamos fazer uma previsão e conferir.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "aplicar",
+          "titulo": "Um exemplo para conferir",
+          "fala": "Vamos completar uma parte juntos. Antes de ouvir a resposta, mostre o próximo passo. Identifique as condições e a pergunta antes de decidir. Uma caixa suporta 6 kg. Já contém 5650 g. Quantos gramas ainda pode receber? Pause para preparar sua ideia. Depois continue para conferir. O limite é 6000 g; subtraindo a massa presente, sobram 350 g. Compare esse passo com a sua escolha. Mostre o que ele representa. Quando terminar, clique em Concluir aula.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        }
+      ],
+      "unidades": [],
+      "experiencia": "Régua, balança e recipientes com unidade identificada; prever antes de medir.",
+      "verificacao": {
+        "topic": "medidas-unidades",
+        "prompt": "Uma caixa suporta 6 kg. Já contém 5650 g. Quantos gramas ainda pode receber?",
+        "answer": "350",
+        "value": 350.0,
+        "kind": "numeric",
+        "solution": "O limite é 6000 g; subtraindo a massa presente, sobram 350 g.",
+        "hints": [
+          "Represente as quantidades e identifique a pergunta.",
+          "Procure a relação que permanece ou organize os casos."
+        ],
+        "unit": "g"
+      },
+      "objetivo": "Aplicar e justificar a relação apresentada no complemento.",
+      "prerequisitos": "Conferir o domínio dos fundamentos indicados no mapa do curso.",
+      "planoDidatico": {
+        "perfil": "explorador",
+        "entrada": "Verificar leitura dos rótulos, contagem e compreensão da ação usada. Demonstrar o gesto de interface separadamente.",
+        "modelo": "Objeto ou desenho primeiro; explicar cada marca antes do símbolo. Mostrar uma resolução e perguntar o que cada passo representa.",
+        "participacao": "Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.",
+        "retirada": "Mudar um dado ou uma condição e convidar a escolher o próximo passo. Retirar pistas matemáticas gradualmente, mantendo apoio de acesso.",
+        "evidencia": "Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática.",
+        "objetivoDaAula": "Aplicar e justificar a relação apresentada no complemento.",
+        "formaDeRegistro": "Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente."
+      },
+      "ilustracao": "materiais/ilustracoes/16-medidas-unidades.png",
+      "descricaoIlustracao": "A mesma fita de seis unidades pequenas corresponde a três unidades grandes, cada uma com o dobro do comprimento. Os começos estão alinhados."
+    },
+    {
+      "id": "calendario",
+      "numero": 17,
+      "titulo": "Semanas, meses e intervalos de tempo",
+      "assunto": "calendario",
+      "teoria": "Hoje é terça-feira. Vamos andar no calendário uma casa por dia. Depois de sete movimentos, chegamos à terça outra vez. Não conte a casa de partida como um movimento. Uma semana tem sete dias. Um mês pode ter trinta ou trinta e um dias; fevereiro é diferente. Confira o calendário que acompanha a pergunta. No relógio, uma hora tem sessenta minutos. De nove e meia até dez horas passa meia hora, ou trinta minutos. Mostre o começo e o fim numa linha e acompanhe o intervalo com o dedo.",
+      "erro": "Conferir domínio, unidade, condições e a validade da transformação usada.",
+      "partes": [
+        {
+          "key": "ideia",
+          "titulo": "Semanas, meses e intervalos de tempo",
+          "fala": "Hoje é terça-feira. Vamos andar no calendário uma casa por dia. Depois de sete movimentos, chegamos à terça outra vez. Não conte a casa de partida como um movimento. Uma semana tem sete dias. Um mês pode ter trinta ou trinta e um dias; fevereiro é diferente. Confira o calendário que acompanha a pergunta. No relógio, uma hora tem sessenta minutos. De nove e meia até dez horas passa meia hora, ou trinta minutos. Mostre o começo e o fim numa linha e acompanhe o intervalo com o dedo.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "aplicar",
+          "titulo": "Um exemplo para conferir",
+          "fala": "Vamos completar uma parte juntos. Antes de ouvir a resposta, mostre o próximo passo. Identifique as condições e a pergunta antes de decidir. Um evento começa às 9h45 e dura 90 minutos. Em quantos minutos passa das 10h? Pause para preparar sua ideia. Depois continue para conferir. Faltam 15 minutos para as dez. Restam 90 menos 15 é igual a 75 minutos. Compare esse passo com a sua escolha. Mostre o que ele representa. Quando terminar, clique em Concluir aula.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        }
+      ],
+      "unidades": [],
+      "experiencia": "Calendário e linha do tempo: mover o marcador um dia por ação e comparar contagem de datas e duração.",
+      "verificacao": {
+        "topic": "calendario",
+        "prompt": "Um evento começa às 9h45 e dura 90 minutos. Em quantos minutos passa das 10h?",
+        "answer": "75",
+        "value": 75.0,
+        "kind": "numeric",
+        "solution": "Faltam 15 minutos para as dez. Restam 90−15=75 minutos.",
+        "hints": [
+          "Represente as quantidades e identifique a pergunta.",
+          "Procure a relação que permanece ou organize os casos."
+        ],
+        "unit": "min"
+      },
+      "objetivo": "Aplicar e justificar a relação apresentada no complemento.",
+      "prerequisitos": "Conferir o domínio dos fundamentos indicados no mapa do curso.",
+      "planoDidatico": {
+        "perfil": "explorador",
+        "entrada": "Verificar leitura dos rótulos, contagem e compreensão da ação usada. Demonstrar o gesto de interface separadamente.",
+        "modelo": "Objeto ou desenho primeiro; explicar cada marca antes do símbolo. Mostrar uma resolução e perguntar o que cada passo representa.",
+        "participacao": "Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.",
+        "retirada": "Mudar um dado ou uma condição e convidar a escolher o próximo passo. Retirar pistas matemáticas gradualmente, mantendo apoio de acesso.",
+        "evidencia": "Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática.",
+        "objetivoDaAula": "Aplicar e justificar a relação apresentada no complemento.",
+        "formaDeRegistro": "Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente."
+      },
+      "ilustracao": "materiais/ilustracoes/17-calendario.png",
+      "descricaoIlustracao": "Uma semana com sete dias, de segunda a domingo; a seta mostra que depois de domingo vem outra segunda. Marcar o dia inicial não conta como um dia transcorrido."
+    },
+    {
+      "id": "extremos",
+      "numero": 18,
+      "titulo": "Como saber que não existe uma escolha melhor",
+      "assunto": "extremos",
+      "teoria": "Qual escolha deixa o maior número? Com quatro, sete e zero, sem repetir, coloque o sete primeiro. Assim temos sete centenas. Depois vem o quatro e, por último, o zero: setecentos e quarenta. Trocar o primeiro algarismo por um menor perde centenas que os outros lugares não conseguem devolver. Em uma montagem, você pode comparar todas as escolhas pequenas e guardar o resultado numa tabela. Uma escolha que funcionou pode ser boa, mas ainda precisamos conferir se existe outra melhor. Mostre como você organizou as possibilidades.",
+      "erro": "Conferir domínio, unidade, condições e a validade da transformação usada.",
+      "partes": [
+        {
+          "key": "ideia",
+          "titulo": "Como saber que não existe uma escolha melhor",
+          "fala": "Qual escolha deixa o maior número? Com quatro, sete e zero, sem repetir, coloque o sete primeiro. Assim temos sete centenas. Depois vem o quatro e, por último, o zero: setecentos e quarenta. Trocar o primeiro algarismo por um menor perde centenas que os outros lugares não conseguem devolver. Em uma montagem, você pode comparar todas as escolhas pequenas e guardar o resultado numa tabela. Uma escolha que funcionou pode ser boa, mas ainda precisamos conferir se existe outra melhor. Mostre como você organizou as possibilidades.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "aplicar",
+          "titulo": "Um exemplo para conferir",
+          "fala": "Vamos completar uma parte juntos. Antes de ouvir a resposta, mostre o próximo passo. Identifique as condições e a pergunta antes de decidir. Com 12 quadradinhos, forme um retângulo com lados inteiros. Qual é o menor perímetro? Pause para preparar sua ideia. Depois continue para conferir. Os pares de lados são 1 vezes 12, 2 vezes 6 e 3 vezes 4, com perímetros 26, 16 e 14. Compare esse passo com a sua escolha. Mostre o que ele representa. Quando terminar, clique em Concluir aula.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        }
+      ],
+      "unidades": [],
+      "experiencia": "Lista organizada de candidatos e contador de contorno; limite separado da construção que o atinge.",
+      "verificacao": {
+        "topic": "extremos",
+        "prompt": "Com 12 quadradinhos, forme um retângulo com lados inteiros. Qual é o menor perímetro?",
+        "answer": "14",
+        "value": 14.0,
+        "kind": "numeric",
+        "solution": "Os pares de lados são 1×12, 2×6 e 3×4, com perímetros 26, 16 e 14.",
+        "hints": [
+          "Represente as quantidades e identifique a pergunta.",
+          "Procure a relação que permanece ou organize os casos."
+        ],
+        "unit": null
+      },
+      "objetivo": "Aplicar e justificar a relação apresentada no complemento.",
+      "prerequisitos": "Conferir o domínio dos fundamentos indicados no mapa do curso.",
+      "planoDidatico": {
+        "perfil": "explorador",
+        "entrada": "Verificar leitura dos rótulos, contagem e compreensão da ação usada. Demonstrar o gesto de interface separadamente.",
+        "modelo": "Objeto ou desenho primeiro; explicar cada marca antes do símbolo. Mostrar uma resolução e perguntar o que cada passo representa.",
+        "participacao": "Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.",
+        "retirada": "Mudar um dado ou uma condição e convidar a escolher o próximo passo. Retirar pistas matemáticas gradualmente, mantendo apoio de acesso.",
+        "evidencia": "Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática.",
+        "objetivoDaAula": "Aplicar e justificar a relação apresentada no complemento.",
+        "formaDeRegistro": "Fala, desenho, apontamento ou escrita conforme o objetivo; acesso e pista registrados separadamente."
+      },
+      "ilustracao": "materiais/ilustracoes/18-extremos.png",
+      "descricaoIlustracao": "Três retângulos de área doze: um por doze, dois por seis e três por quatro. As áreas são iguais e os contornos diferem."
+    }
+  ],
+  "didaticaDoPerfil": {
+    "entrada": "Verificar leitura dos rótulos, contagem e compreensão da ação usada. Demonstrar o gesto de interface separadamente.",
+    "modelo": "Objeto ou desenho primeiro; explicar cada marca antes do símbolo. Mostrar uma resolução e perguntar o que cada passo representa.",
+    "participacao": "Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.",
+    "retirada": "Mudar um dado ou uma condição e convidar a escolher o próximo passo. Retirar pistas matemáticas gradualmente, mantendo apoio de acesso.",
+    "evidencia": "Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática."
+  }
+}

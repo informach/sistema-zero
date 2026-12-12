@@ -1,0 +1,97 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-visionario",
+  "lessonSlug": "matematica-olimpica-visionario-24-funcoes-funcionais",
+  "title": "Equações funcionais: escolhas que revelam a regra",
+  "blocks": [
+    {
+      "key": "video-24-ideia",
+      "plannedVideo": "Título: Equações funcionais: escolhas que revelam a regra\n\nFala integral e direção visual no roteiro 24-funcoes-funcionais.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-24-aplicar",
+      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 24-funcoes-funcionais.roteiro.md, Parte 2."
+    },
+    {
+      "key": "verificacao",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 100,
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "f é definida nos inteiros, satisfaz f(x+y)=f(x)+f(y) e f(1)=6. Quanto vale f(5)?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "34.0"
+              },
+              {
+                "id": "b",
+                "label": "30.0"
+              },
+              {
+                "id": "c",
+                "label": "31.0"
+              },
+              {
+                "id": "d",
+                "label": "32.0"
+              },
+              {
+                "id": "e",
+                "label": "33.0"
+              }
+            ],
+            "correctChoiceIds": ["b"],
+            "explanation": "Somar 1 a si mesmo 5 vezes dá f(5)=5f(1)=30."
+          }
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Equações funcionais: escolhas que revelam a regra",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "intent": "explanation",
+      "blockKeys": ["video-24-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-24-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Um exemplo para conferir",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "intent": "explanation",
+      "blockKeys": ["video-24-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-24-aplicar"]
+      }
+    },
+    {
+      "key": "revisao",
+      "title": "Uma resposta para conferir",
+      "objective": "Aplicar a ideia num caso novo.",
+      "intent": "explanation",
+      "blockKeys": ["verificacao"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": []
+      }
+    }
+  ]
+}
