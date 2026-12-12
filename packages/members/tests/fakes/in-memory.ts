@@ -769,7 +769,8 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
       if (
         block.content.kind !== 'studio' &&
         block.content.kind !== 'pinta' &&
-        block.content.kind !== 'molda'
+        block.content.kind !== 'molda' &&
+        block.content.kind !== 'pensa'
       )
         continue
       const lesson = this.lessons.find((l) => l.id === block.lessonId)
@@ -2172,7 +2173,8 @@ export class InMemoryStudioSubmissionRepository implements StudioSubmissionRepos
       .slice(0, limit)
       .map((s) => ({
         blockId: s.blockId,
-        blockKind: ((kind) => (kind === 'pinta' || kind === 'molda' ? kind : 'studio'))(
+        blockKind: ((kind) =>
+          kind === 'pinta' || kind === 'molda' || kind === 'pensa' ? kind : 'studio')(
           this.courses?.blocks.find((block) => block.id === s.blockId)?.kind,
         ),
         lessonId: s.lessonId,

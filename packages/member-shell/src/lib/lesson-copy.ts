@@ -298,6 +298,8 @@ function itemPendente(item: SectionPendingItem): string {
       return 'Envie o seu projeto'
     case 'PINTA_GATE_NOT_SUBMITTED':
       return 'Envie o seu desenho'
+    case 'PENSA_GATE_NOT_SUBMITTED':
+      return 'Envie o seu quadro de ideias'
     case 'MOLDA_GATE_NOT_SUBMITTED':
       return 'Envie o seu modelo 3D'
     // "Envio em dia": o rótulo do botão no Kids é "Enviar de novo" (Estúdio, Pinta e Molda).
@@ -338,6 +340,7 @@ const ERRO_DO_SERVIDOR: Record<string, string> = {
   STUDIO_GATE_NOT_SUBMITTED: 'Envie o seu projeto para concluir a aula.',
   PINTA_GATE_NOT_SUBMITTED: 'Envie o seu desenho para concluir a aula.',
   MOLDA_GATE_NOT_SUBMITTED: 'Envie o seu modelo 3D para concluir a aula.',
+  PENSA_GATE_NOT_SUBMITTED: 'Envie o seu quadro de ideias para concluir a aula.',
   CERTIFICATE_GATE_NOT_ISSUED: 'Baixe o seu certificado para concluir a aula.',
   LESSON_COMING_SOON: 'Esta aula ainda está sendo preparada.',
   LESSON_LOCKED: 'Esta aula abre quando a anterior for concluída.',

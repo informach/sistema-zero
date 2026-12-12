@@ -49,11 +49,11 @@ export const LESSON_BLOCK_KINDS = [
 export type LessonBlockKind = (typeof LESSON_BLOCK_KINDS)[number]
 
 /** Kinds que compartilham o fluxo e a persistência de entrega de projeto. */
-export type SubmissionBlockKind = Extract<LessonBlockKind, 'studio' | 'pinta' | 'molda'>
+export type SubmissionBlockKind = Extract<LessonBlockKind, 'studio' | 'pinta' | 'molda' | 'pensa'>
 
 /** O kind é de um bloco com entrega ao professor (Estúdio, Pinta ou Molda)? */
 export function isSubmissionBlockKind(kind: string): kind is SubmissionBlockKind {
-  return kind === 'studio' || kind === 'pinta' || kind === 'molda'
+  return kind === 'studio' || kind === 'pinta' || kind === 'molda' || kind === 'pensa'
 }
 
 /**
@@ -735,7 +735,12 @@ export type LessonBlockContent =
  * obrigatório em seção anterior, e a primeira emissão confere a progressão no servidor.
  */
 export function isCompletionGatingBlock(content: LessonBlockContent): boolean {
-  if (content.kind === 'studio' || content.kind === 'pinta' || content.kind === 'molda')
+  if (
+    content.kind === 'studio' ||
+    content.kind === 'pinta' ||
+    content.kind === 'molda' ||
+    content.kind === 'pensa'
+  )
     return content.purpose !== 'experiment'
   if (content.kind === 'interactive') return content.required
   if (content.kind === 'coming_soon') return true

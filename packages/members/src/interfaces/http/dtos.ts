@@ -1665,6 +1665,15 @@ export const PintaSubmissionBody = t.Object({
  * modelo 3D da geração 2 (`sceneToJson` de `@sistemazero/molda/scene-document`): forma OPACA aqui,
  * validada inteira pelo leitor do Molda no service (o TypeBox só confere o envelope).
  */
+export const PensaSubmissionBody = t.Object({
+  operationId: UUID,
+  revision: t.String({ minLength: 1, maxLength: 256 }),
+  board: t.Object({}, { additionalProperties: true }),
+  message: t.Optional(t.String({ maxLength: MAX_SUBMISSION_MESSAGE_CHARS })),
+  messageSpoken: t.Optional(t.Boolean()),
+  fingerprint: t.Optional(t.String({ pattern: '^v1:[a-f0-9]{64}$' })),
+})
+
 export const MoldaSubmissionBody = t.Object({
   operationId: UUID,
   revision: t.String({ minLength: 1, maxLength: 256 }),

@@ -395,7 +395,9 @@ function BoardWorkspace({
                         : lesson
                           ? adapter.readOnly
                             ? 'Visualização do quadro'
-                            : 'Guardado neste aparelho'
+                            : adapter.boardStorage === 'temporary'
+                              ? 'Guardado nesta prévia'
+                              : 'Guardado neste aparelho'
                           : adapter.boardStorage === 'temporary'
                             ? 'Guardado nesta prévia'
                             : 'Guardado na conta'

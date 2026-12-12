@@ -11,6 +11,7 @@ import {
   type MoldaLessonTemplateId,
   type MoldaLessonToolTier,
   moldaLessonBlockIssue,
+  pensaLessonBlockIssue,
 } from '@sistemazero/core/learning'
 import {
   falasDoQuiz,
@@ -181,6 +182,7 @@ export interface BlockForm {
   /** Pinta: a imagem do jogo que o desenho substitui (referência e modo "trocar"). */
   pintaArtSlotReplaces: string
   /** Molda: como o modelo começa (vazio ou um modelo pronto). */
+  pensaInitialBoard: import('@sistemazero/core/pensa').PensaBoardDocument | null
   moldaStart: MoldaStartChoice
   /** Molda: o nome do modelo (o mesmo que o Estúdio usa para achar o modelo nos materiais). */
   moldaModelName: string
@@ -265,6 +267,7 @@ export const EMPTY_BLOCK: BlockForm = {
   pintaChain: '',
   pintaArtSlotName: '',
   pintaArtSlotReplaces: '',
+  pensaInitialBoard: null,
   moldaStart: 'empty',
   moldaModelName: 'meu-modelo',
   moldaToolTier: '',
@@ -532,6 +535,8 @@ export function buildContent(
             }
           : {}),
       }
+    case 'pensa':
+      return { kind: 'pensa', initialBoard: f.pensaInitialBoard, purpose: f.toolPurpose }
     case 'molda':
       return buildMoldaContent(f)
     case 'conheca':
@@ -648,6 +653,12 @@ export function validateBlock(f: LessonFormSnapshot<BlockForm>): string | null {
         return 'A imagem do jogo que o desenho substitui precisa ser um nome de imagem do jogo.'
       return null
     }
+    case 'pensa':
+      return pensaLessonBlockIssue({
+        kind: 'pensa',
+        initialBoard: f.pensaInitialBoard,
+        purpose: f.toolPurpose,
+      })
     case 'molda': {
       if (!f.moldaModelName.trim()) return 'Dê um nome ao modelo.'
       if (!isArtSlotName(f.moldaModelName.trim()))

@@ -4079,6 +4079,28 @@ const config: GatewayConfigInput = {
       transforms: membersInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
+    {
+      id: 'members-pensa-submission',
+      methods: ['POST'],
+      pathPattern: '/members/lessons/:lessonId/blocks/:blockId/pensa-submission',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      maxBodyBytes: LESSON_ART_SUBMISSION_BODY_BYTES,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+    },
+    // GET do MESMO path: o quadro que a criança já enviou (retomar num navegador novo).
+    {
+      id: 'members-pensa-submission-get',
+      methods: ['GET'],
+      pathPattern: '/members/lessons/:lessonId/blocks/:blockId/pensa-submission',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
     // Carrega o projeto da aula contínua anterior (mesma cadeia) p/ semear o editor —
     // GET lazy chamado SÓ na 1ª abertura sem rascunho local; a resposta pode trazer o
     // projeto inteiro (cabe na resposta em streaming, sem teto de corpo de requisição).

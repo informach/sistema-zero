@@ -81,6 +81,7 @@ import { LessonMoreMenu } from '@/components/editor/lesson-more-menu'
 import { LessonPublishedCompare } from '@/components/editor/lesson-published-compare'
 import { LessonStructureEditor } from '@/components/editor/lesson-structure-editor'
 import { LiveBroadcastCard } from '@/components/editor/live-broadcast-card'
+import { PensaInitialBoardEditor } from '@/components/editor/pensa-initial-board-editor'
 import { RichTextEditor } from '@/components/editor/rich-text-editor'
 import { useLessonDraft } from '@/components/editor/use-lesson-draft'
 import { VozZappyButton } from '@/components/editor/voz-zappy-button'
@@ -589,7 +590,10 @@ function LessonEditorSession({
       galleryMax: c.kind === 'studio' || c.kind === 'pinta' ? (c.gallery?.maxItems ?? 6) : 6,
       interactive: c.kind === 'interactive' ? c : EMPTY_LEARNING,
       toolPurpose:
-        c.kind === 'studio' || c.kind === 'pinta' ? (c.purpose ?? 'submission') : 'submission',
+        c.kind === 'studio' || c.kind === 'pinta' || c.kind === 'pensa'
+          ? (c.purpose ?? 'submission')
+          : 'submission',
+      pensaInitialBoard: c.kind === 'pensa' ? c.initialBoard : null,
       conhecaTema: c.kind === 'conheca' ? c.tema : 'video',
       dialoguePose: c.kind === 'dialogue' ? (c.pose ?? 'speaking') : 'speaking',
       dialogueText: c.kind === 'dialogue' ? c.text : '',
@@ -1124,11 +1128,15 @@ function LessonEditorSession({
       const existing = current.document.blocks.find((b) => b.id === options.workspaceBlockId)
       if (
         options.project === 'existing' &&
-        (!existing || !['studio', 'pinta', 'molda'].includes(existing.content.kind))
+        (!existing || !['studio', 'pinta', 'molda', 'pensa'].includes(existing.content.kind))
       )
         return
       // Molda não tem galeria nem ferramenta completa fora da aula: só começa um projeto NOVO.
-      if (options.tool === 'molda' && options.project !== 'new' && options.project !== 'existing')
+      if (
+        (options.tool === 'molda' || options.tool === 'pensa') &&
+        options.project !== 'new' &&
+        options.project !== 'existing'
+      )
         return
       add(
         seed(
@@ -1142,7 +1150,11 @@ function LessonEditorSession({
       )
       if (intent === 'application') {
         if (options.project === 'existing') section.workspaceBlockId = options.workspaceBlockId
-        else if (options.project === 'external' && options.tool !== 'molda')
+        else if (
+          options.project === 'external' &&
+          options.tool !== 'molda' &&
+          options.tool !== 'pensa'
+        )
           section.externalTool = options.tool === 'studio' ? 'estudio' : 'pinta'
         else section.workspaceBlockId = add(seed(options.tool))
       } else if (
@@ -1150,7 +1162,8 @@ function LessonEditorSession({
         existing &&
         (existing.content.kind === 'studio' ||
           existing.content.kind === 'pinta' ||
-          existing.content.kind === 'molda')
+          existing.content.kind === 'molda' ||
+          existing.content.kind === 'pensa')
       ) {
         // Delivery moves the existing block; all references to that workspace stay intact.
         created.push({ id: existing.id, content: { ...existing.content, purpose: 'submission' } })
@@ -1166,7 +1179,11 @@ function LessonEditorSession({
               }
             : {}),
         }))
-      } else if (options.tool !== 'molda') add(seed(options.tool, true))
+      } else if (options.tool === 'pensa' || options.tool === 'molda') {
+        const content = seed(options.tool)
+        if (content.kind === 'pensa' || content.kind === 'molda')
+          add({ ...content, purpose: 'submission' })
+      } else add(seed(options.tool, true))
     } else if (intent === 'exploration') {
       add({
         ...EMPTY_LEARNING,
@@ -1965,7 +1982,8 @@ function LessonEditorSession({
                 )}
                 {(blockForm.kind === 'studio' ||
                   blockForm.kind === 'pinta' ||
-                  blockForm.kind === 'molda') &&
+                  blockForm.kind === 'molda' ||
+                  blockForm.kind === 'pensa') &&
                   !blockForm.galleryEnabled && (
                     <Field label="Papel desta ferramenta" htmlFor="tool-purpose">
                       <Select
@@ -2598,6 +2616,12 @@ function LessonEditorSession({
                   </div>
                 ) : null}
 
+                {blockForm.kind === 'pensa' ? (
+                  <PensaInitialBoardEditor
+                    value={blockForm.pensaInitialBoard}
+                    onChange={(value) => setBlockForm((f) => ({ ...f, pensaInitialBoard: value }))}
+                  />
+                ) : null}
                 {blockForm.kind === 'molda' ? (
                   <div className="flex flex-col gap-4">
                     {/* Sem editor embutido de propósito: o bloco não guarda modelo. A criança abre a

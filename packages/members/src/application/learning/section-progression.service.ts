@@ -366,7 +366,7 @@ export class SectionProgressionService {
   /** Impressão e hora do rascunho guardado de cada espaço de trabalho das partes marcadas. */
   private async draftStates(
     userId: string,
-    workspaces: ReadonlyArray<{ blockId: string; kind: 'studio' | 'pinta' | 'molda' }>,
+    workspaces: ReadonlyArray<{ blockId: string; kind: 'studio' | 'pinta' | 'molda' | 'pensa' }>,
     audience: CourseAudience,
   ): Promise<Map<string, CreationDraftState>> {
     const states = new Map<string, CreationDraftState>()
@@ -374,10 +374,12 @@ export class SectionProgressionService {
     const studio = workspaces.filter((w) => w.kind === 'studio').map((w) => w.blockId)
     const pinta = workspaces.filter((w) => w.kind === 'pinta').map((w) => w.blockId)
     const molda = workspaces.filter((w) => w.kind === 'molda').map((w) => w.blockId)
+    const pensa = workspaces.filter((w) => w.kind === 'pensa').map((w) => w.blockId)
     const found = await Promise.all([
       studio.length ? this.drafts.getDraftStates(userId, 'lesson-studio', studio, audience) : [],
       pinta.length ? this.drafts.getDraftStates(userId, 'lesson-pinta', pinta, audience) : [],
       molda.length ? this.drafts.getDraftStates(userId, 'lesson-molda', molda, audience) : [],
+      pensa.length ? this.drafts.getDraftStates(userId, 'lesson-pensa', pensa, audience) : [],
     ])
     for (const state of found.flat()) states.set(state.itemId, state)
     return states

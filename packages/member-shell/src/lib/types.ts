@@ -1740,6 +1740,7 @@ export interface LessonBlockView {
   pintaState?: PintaStateView | null
   /** Presente só em blocos de Molda (mesma forma; campo separado). */
   moldaState?: MoldaStateView | null
+  pensaState?: PensaStateView | null
   /**
    * Presente só em blocos de certificado de aula SEM progresso por seção (equipe, layout antigo):
    * os requisitos são recalculados aqui bloco a bloco e o certificado pego libera a conclusão.

@@ -13,7 +13,7 @@
 
 Worktree `C:/Users/tocha/projects/sistema-zero-pensa-aula-20261211`, branch `qa/pensa-aula-20261211`, base `417c2611c4`.
 
-**Plano em execução. Lote 1 implementado e revisado; qualificação integrada de tipos/SQL pendente. Lote 2 implementado e revisado. Lote 3 em andamento. Sem integração ou deploy em staging.**
+**Plano em execução. Lote 1 implementado e revisado; qualificação integrada de tipos/SQL pendente. Lote 2 implementado e revisado. Lote 3 implementado e revisado; lote 4 em andamento. Sem integração ou deploy em staging.**
 
 Fundação implementada: `PensaLessonBlockSchema`, validação do modelo inicial, impressão digital do quadro e entrada `@sistemazero/pensa/lesson`. O componente reutiliza o editor manual com o contexto pedagógico, abre somente o quadro indicado, não lista a conta, não oferece apagar o quadro ou navegar à galeria e não aciona IA. Mantém suporte somente leitura. Testes cobrem sete faixas e faixa desconhecida, mudança de faixa sem reinicialização, troca de aluno e erro ao abrir.
 
@@ -36,3 +36,5 @@ Resultado local deste checkpoint: Core 27 testes passaram; Pensa 18 testes passa
 Revisão do lote 1: `docs/qa/pensa-aula/lote-1.md`. Migração 0327 gerada pelo Drizzle; verificar conflito de numeração com outras frentes antes da integração. Não editar SQL/snapshot gerados à mão.
 
 Revisão do lote 2: `docs/qa/pensa-aula/lote-2.md`. Tipos de Members passaram após correção do parser canônico; versão de TypeScript usa heap de 8 GB e cache incremental local.
+
+Revisão do lote 3: `docs/qa/pensa-aula/lote-3.md`. Qualificação SQL e tipos globais seguem para o CI remoto antes de integrar staging.

@@ -48,6 +48,17 @@ export const learningSchemas = {
       .regex(/^v1:[a-f0-9]{64}$/)
       .optional(),
   }),
+  'pensa-submission': z.strictObject({
+    operationId: z.uuid(),
+    revision: z.string().min(1).max(256),
+    board: z.unknown(),
+    message: z.string().max(1000).optional(),
+    messageSpoken: z.boolean().optional(),
+    fingerprint: z
+      .string()
+      .regex(/^v1:[a-f0-9]{64}$/)
+      .optional(),
+  }),
   'molda-submission': z.strictObject({
     operationId: z.uuid(),
     revision: z.string().min(1).max(256),
@@ -310,5 +321,36 @@ export function createLearningRoutes({
     studioSubmit: { POST: learningHandler('studio-submission', 'POST') },
     pintaSubmit: { POST: learningHandler('pinta-submission', 'POST') },
     moldaSubmit: { POST: learningHandler('molda-submission', 'POST') },
+    pensaSubmit: { POST: learningHandler('pensa-submission', 'POST') },
+    pensaSubmissionGet: {
+      GET: async (
+        req: Request,
+        ctx: { params: Promise<{ lessonId: string; blockId: string }> },
+      ) => {
+        const denied = await authorizeViewer(req, false)
+        if (denied) return denied
+        const { lessonId, blockId } = await ctx.params
+        if (!z.uuid().safeParse(lessonId).success || !z.uuid().safeParse(blockId).success)
+          return invalidInput()
+        const { status, body } = await gateway.gatewayFetch(
+          `/members/lessons/${encodeURIComponent(lessonId)}/blocks/${encodeURIComponent(blockId)}/pensa-submission`,
+          { method: 'GET' },
+        )
+        if (status === 200 && (!body || typeof body !== 'object' || !('board' in body)))
+          return NextResponse.json(
+            {
+              error: {
+                code: 'INVALID_UPSTREAM_RESPONSE',
+                message: 'Não foi possível conferir seu envio.',
+              },
+            },
+            { status: 502 },
+          )
+        return NextResponse.json(body, {
+          status,
+          headers: { 'Cache-Control': 'private, no-store' },
+        })
+      },
+    },
   }
 }

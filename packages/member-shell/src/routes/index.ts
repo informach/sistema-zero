@@ -1683,6 +1683,8 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     studioSubmit,
     pintaSubmit,
     moldaSubmit,
+    pensaSubmit,
+    pensaSubmissionGet,
   } = createLearningRoutes({ session, gateway })
   // O desenho como resposta no fim da aula do Explorador (o PNG refeito no bucket privado).
   const { learningDrawing } = createLessonDrawingRoutes({ session, gateway })
@@ -2268,6 +2270,8 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     pintaCarryover,
     pintaModel: createPintaLessonModelReadRoute(session, members),
     moldaSubmit,
+    pensaSubmit,
+    pensaSubmissionGet,
     moldaSubmissionGet,
 
     artSlots,

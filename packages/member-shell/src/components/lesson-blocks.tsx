@@ -2,6 +2,7 @@
 
 import { CommerceBlockSchema } from '@sistemazero/core/commerce'
 import { conhecaBlockIssue } from '@sistemazero/core/learning'
+import { PensaLessonBlockSchema } from '@sistemazero/core/learning/pensa-block'
 import { renderMarkdown } from '../lib/markdown'
 import type {
   AudioBlock,
@@ -35,6 +36,7 @@ import { useLessonPlayer } from './lesson-player-context'
 import { LessonVideo } from './lesson-video'
 import { MaterialsBlockView } from './materials-block'
 import { MoldaBlockView } from './molda/molda-block'
+import { PensaBlockView } from './pensa/pensa-block'
 import { PintaBlockView } from './pinta/pinta-block'
 import { QuizBlockView } from './quiz-block'
 import { StudioBlockView } from './studio/studio-block'
@@ -157,6 +159,17 @@ function BlockRenderer({
           moldaState={(block.moldaState as MoldaStateView | null | undefined) ?? null}
         />
       )
+    case 'pensa': {
+      const parsed = PensaLessonBlockSchema.safeParse(content)
+      return parsed.success ? (
+        <PensaBlockView
+          blockId={block.id}
+          blockRevision={block.blockRevision}
+          content={parsed.data}
+          pensaState={block.pensaState ?? null}
+        />
+      ) : null
+    }
     case 'coming_soon':
       return <ComingSoon content={content as unknown as ComingSoonBlock} />
     case 'conheca':
