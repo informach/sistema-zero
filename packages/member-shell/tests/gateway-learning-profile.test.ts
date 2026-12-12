@@ -122,7 +122,7 @@ test('profile, support, school and switched document sessions cannot be promoted
       user.app = 'escola'
     },
     (user) => {
-      user.act = { sub: randomUUID(), mode: 'read' }
+      user.act = { sub: randomUUID(), mode: 'readonly' }
     },
     (user) => {
       user.activeProfile = { accountId: randomUUID() }
