@@ -196,9 +196,14 @@ test('local variables cannot impersonate a native game role', () => {
       reference,
     ]),
   ).toBe(false)
-  expect(() => grade(current, reference, valueRule('memoria', false))).toThrow(
-    ProjectSymbolResolutionError,
+  const prepared = prepareStudioSectionObjectives(
+    [{ id: 'one', rule: valueRule('memoria', false) }],
+    current,
+    empty,
+    [reference],
   )
+  expect(prepared.executionChecks).toHaveLength(0)
+  expect(prepared.finish(new Map([['one', true]])).passed).toBe(false)
 })
 
 test('indistinguishable native memories stay technical even when one uses the author name', () => {
