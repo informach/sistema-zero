@@ -1,0 +1,46 @@
+name: Objetivos — prova hospedada do executor
+on:
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        required: true
+      target:
+        type: choice
+        options: [staging, production]
+        required: true
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+jobs:
+  hosted:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      EXPECTED_SHA: ${{ inputs.expected_sha }}
+      RUNTIME_TARGET: ${{ inputs.target }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Conferir a origem aprovada antes de acessar credenciais
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/ci/production-release.mjs source "$EXPECTED_SHA"
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
+      - name: Conferir nomes livres, resposta incorreta, isolamento e encerramento no Worker real
+        env:
+          SZ_OBJECTIVES_RUNTIME_TOKEN: ${{ secrets.SZ_OBJECTIVES_RUNTIME_TOKEN }}
+        run: bun --no-env-file packages/studio-runtime/tests/python-objectives-hosted.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hosted-objectives-${{ inputs.target }}-${{ github.run_id }}
+          path: output/hosted-objectives/*.json
+          if-no-files-found: ignore
+          retention-days: 14
