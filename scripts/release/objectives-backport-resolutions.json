@@ -144,5 +144,32 @@
       }
     ],
     "reason": "Liga somente referências privadas. Mantém os imports e a ação de progressão de produção; a fábrica de storage usa a mesma ação existente. Estreita portas aos métodos realmente consumidos, sem trazer o corte Família nem suas tabelas."
+  },
+  {
+    "files": [
+      {
+        "sourceKind": "conflict",
+        "substitutions": [
+          {
+            "after": "  sectionCompletionIssues,\n  sectionProgressView,\n  STUDIO_PROJECT_EXAMPLE_LIMITS,",
+            "before": "<<<<<<< HEAD\n  sectionCompletionIssues,\n  sectionProgressView,\n=======\n  STUDIO_PROJECT_EXAMPLE_LIMITS,\n>>>>>>> feb8ddff1 (fix(objectives): admit bounded private references in authoring tests)"
+          }
+        ],
+        "sourceBlob": "bc91d51e86cb44abf67235c0eee75e2875fd2dfb",
+        "path": "packages/members/src/application/learning/section-progression.service.ts"
+      },
+      {
+        "substitutions": [
+          {
+            "after": "                ...(body.referenceProjects === undefined\n                  ? {}\n                  : { referenceProjects: body.referenceProjects }),\n                requester: `admin-${resolveUserId(headers)}`,",
+            "before": "                requester: `admin-${resolveUserId(headers)}`,"
+          }
+        ],
+        "sourceBlob": "69ca01cf120b2125a64547253b9ec1bf674be56b",
+        "path": "packages/members/src/interfaces/http/routes/learning.routes.ts"
+      }
+    ],
+    "reason": "Mantém o roteamento e os controles de acesso atuais. Acrescenta somente o encaminhamento de referências privadas no teste autorizado de autoria; os imports de progressão existentes continuam disponíveis.",
+    "commit": "feb8ddff1ded056e345931438f24e362818d541e"
   }
 ]
