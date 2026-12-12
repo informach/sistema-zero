@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict'
-import { randomUUID } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
-import { sha256Hex } from '@sistemazero/core/creations'
+import { canonicalJson, sha256Hex } from '@sistemazero/core/creations'
 import type { SectionPythonProjectCheck } from '@sistemazero/core/learning'
 import { checkStudioPythonRevision } from '@sistemazero/core/studio/python-runtime-client'
 import {
   studioPythonDeploymentRoute,
+  studioPythonRuntimeRoute,
   verifyStudioPythonDeployment,
 } from '@sistemazero/core/studio/python-runtime-distribution'
 import { PythonObjectiveNamespaceService } from '../../members/src/application/studio/python-objective-namespace.service'
@@ -54,6 +55,32 @@ async function main() {
   const deployment = await verifyStudioPythonDeployment(await response.json())
   assert.equal(deployment.release.manifestSha256, selection.manifestSha256)
   assert.equal(deployment.distributionSha256, descriptor.distributionSha256)
+  const baseline = JSON.parse(
+    await readFile(`scripts/release/objectives-python-baselines/${environment}.json`, 'utf8'),
+  )
+  let previousSdksVerified = 0
+  for (const original of baseline.worker.deployments) {
+    const hash = original.deployment.release.manifestSha256
+    const metadataResponse = await fetch(new URL(studioPythonDeploymentRoute(hash), runtimeUrl), {
+      signal: AbortSignal.timeout(15000),
+    })
+    assert(metadataResponse.ok)
+    const metadata = await metadataResponse.json()
+    assert.equal(canonicalJson(metadata), canonicalJson(original.deployment))
+    const frame = original.deployment.distribution.files.find(
+      (file: { path: string }) => file.path === 'frame.html',
+    )
+    assert(frame && frame.bytes <= 64000)
+    const entry = await fetch(new URL(`${studioPythonRuntimeRoute(hash)}frame.html`, runtimeUrl), {
+      signal: AbortSignal.timeout(15000),
+    })
+    assert.equal(entry.status, 200)
+    assert.equal(entry.headers.get('Cross-Origin-Embedder-Policy'), 'require-corp')
+    const bytes = new Uint8Array(await entry.arrayBuffer())
+    assert.equal(bytes.length, frame.bytes)
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), frame.sha256)
+    previousSdksVerified += 1
+  }
   const hosts = configuration.catalog.releases
     .filter((release) => release.manifest.programmingLanguage === 'python')
     .map((release) => ({
@@ -191,6 +218,7 @@ async function main() {
     learnerDataRead: false,
     databaseWrites: false,
     observedExecutions,
+    previousSdksVerified,
     stopped: true,
     cleanupFailures,
     outcomes,

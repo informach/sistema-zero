@@ -17,6 +17,10 @@ on:
       qualification_sha:
         type: string
         default: ''
+      release_tools_only:
+        description: Conferir somente ferramentas operacionais; não qualifica a aplicação inteira
+        type: boolean
+        default: false
 permissions:
   contents: read
   actions: read
@@ -39,6 +43,7 @@ jobs:
           node-version: '24'
       - run: node --test packages/studio-runtime/scripts/runtime-python-release-config.test.mjs packages/studio-runtime/scripts/runtime-release-bindings.test.mjs
   module-initialization:
+    if: inputs.release_tools_only != true
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -48,6 +53,7 @@ jobs:
           python-version: '3.14.2'
       - run: python3 -I -B packages/studio/scripts/tests/python_module_registry_test.py
   type-diagnostics:
+    if: inputs.release_tools_only != true
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
@@ -67,6 +73,7 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: bun run --cwd packages/${{ matrix.package }} typecheck
   private-reference-database:
+    if: inputs.release_tools_only != true
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     services:
@@ -119,6 +126,7 @@ jobs:
           }
           console.log("Pinned policies checked when prepared; no connection or activation");'
   generation:
+    if: inputs.release_tools_only != true
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -148,6 +156,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
   release-contracts:
+    if: inputs.release_tools_only != true
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:

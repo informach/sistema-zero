@@ -1,8 +1,11 @@
 {
   "extends": "./tsconfig.test.json",
+  "compilerOptions": {
+    "types": ["bun", "node"]
+  },
   "include": [
     "scripts/publish-objectives-python-runtime.ts",
     "../../scripts/release/prepare-objectives-python-runtime.ts",
-    "tests/python-objectives-hosted.ts"
+    "scripts/qualify-objectives-hosted.ts"
   ]
 }
