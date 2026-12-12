@@ -150,7 +150,9 @@ async function setup(
     throw new Error('Missing Python fixture')
   const source =
     options.output === undefined
-      ? 'while False:\n    pass\n'
+      ? options.loop === false
+        ? 'pass\n'
+        : 'while False:\n    pass\n'
       : `print(${JSON.stringify(options.output)})\n`
   project.tree = {
     'main.py': { kind: 'file', content: source },
@@ -168,7 +170,7 @@ async function setup(
       for (const file of input.files) {
         const structure = file.structure
         if (!structure) throw new Error('Controlled compiler facts required')
-        structure.usesLoop = input.id === 'learner' ? (options.loop ?? true) : true
+        structure.usesLoop = input.id === 'solution' || (options.loop ?? true)
         structure.bindings.namespace = {
           version: 1,
           all: null,
@@ -506,6 +508,21 @@ test('lesson Python grading reads only this section private solution and never e
   expect(env.privateTransport.sdkRequests).toHaveLength(0)
   expect(env.inspected()).toBe(1)
   expect(await env.saved()).toMatchObject([{ projectPassed: true }])
+})
+
+test('a private solution loop cannot supply a missing learner loop or release its reward', async () => {
+  const env = await setup({ loop: false })
+  associatePrivateSolution(env)
+  const response = await env.verify()
+  expect(response.status).toBe(200)
+  expect(await response.json()).toMatchObject({
+    passed: false,
+    results: [{ id: 'loop', passed: false }],
+    gamification: null,
+  })
+  expect(env.inspected()).toBe(1)
+  expect(await env.saved()).toMatchObject([{ projectPassed: false }])
+  expect(env.privateTransport.calls.filter((path) => path.endsWith('/remove'))).toHaveLength(1)
 })
 
 test('invalid private lesson examples cannot fall back to nominal Python grading', async () => {

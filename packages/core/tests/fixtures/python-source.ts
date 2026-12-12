@@ -156,7 +156,7 @@ export function pythonSourceTestReport(batch: StudioPythonSourceBatchRequest) {
           sha256: file.sha256,
           status: 'passed' as const,
           diagnostics: [],
-          structure,
+          structure: structuredClone(structure),
         })),
     })),
     compilation: { uniqueSources: 1, cacheHits: batch.inputs.length - 1 },
