@@ -49,7 +49,7 @@ jobs:
           import assert from 'node:assert/strict'
           import { readFileSync, mkdirSync, writeFileSync } from 'node:fs'
           const hash = readFileSync('qualified/python-distribution-sha.txt', 'utf8').trim()
-          assert.equal(hash, 'e79c0df28d51a191d0409e1c405845677dcca5fccc6b5b684d258f926f455a84')
+          assert.equal(hash, 'a85f29329ddcabbfe707fc0c1374801cedd82db0d0692263b9d44d934491a92c')
           const distribution = JSON.parse(readFileSync(`qualified/python/${hash}/distribution.json`, 'utf8'))
           mkdirSync('metadata')
           writeFileSync('metadata/distribution.json', JSON.stringify(distribution, null, 2))

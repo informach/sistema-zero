@@ -12,6 +12,12 @@ import {
   verifyStudioPythonDeployment,
 } from '@sistemazero/core/studio/python-runtime-distribution'
 import {
+  PYTHON_BINDING_EVIDENCE_FEATURE,
+  PYTHON_BOUND_MEMBER_EVIDENCE_FEATURE,
+  PYTHON_PUBLIC_NAMESPACE_FEATURE,
+  PYTHON_SOURCE_ANALYSIS_FEATURE,
+} from '@sistemazero/core/studio/python-runtime-features'
+import {
   createStudioRuntimeRelease,
   StudioRuntimeReleaseSchema,
 } from '@sistemazero/core/studio/runtime-catalog'
@@ -88,6 +94,8 @@ const configurationSchema = z.strictObject({
 export const PythonPromotionInputSchema = z
   .strictObject({
     version: z.literal(1),
+    /** A private compiler is executable infrastructure, never a learner authoring offer. */
+    purpose: z.literal('source-analysis').optional(),
     environment: z.enum(['staging', 'production']),
     target: z.strictObject({
       accountId: z.string().regex(/^[a-f0-9]{32}$/),
@@ -103,18 +111,24 @@ export const PythonPromotionInputSchema = z
         .array(
           z.enum(['edit', 'execute', 'pause', 'publish', 'export-source', 'python-repl', 'assist']),
         )
-        .min(3)
+        .min(1)
         .max(7)
-        .refine(
-          (values) =>
-            new Set(values).size === values.length &&
-            ['edit', 'execute', 'export-source'].every((value) =>
-              values.some((item) => item === value),
-            ),
-        ),
+        .refine((values) => new Set(values).size === values.length),
     }),
     baseline: configurationSchema,
   })
+  .refine(
+    ({ purpose, release }) =>
+      purpose === 'source-analysis'
+        ? release.capabilities.length === 1 && release.capabilities[0] === 'execute'
+        : ['edit', 'execute', 'export-source'].every((value) =>
+            release.capabilities.some((item) => item === value),
+          ),
+    {
+      path: ['release', 'capabilities'],
+      message: 'Direitos incompatíveis com o propósito da promoção.',
+    },
+  )
   .refine(
     ({ environment, target }) =>
       target.bucketName ===
@@ -178,6 +192,16 @@ async function validateConfiguration(
 /** Entirely offline. Reads a prebuilt artifact; never builds, downloads, uploads or activates. */
 export async function preparePythonPromotion(raw: unknown, baseDirectory = process.cwd()) {
   const input = PythonPromotionInputSchema.parse(raw)
+  const privateCompiler = input.purpose === 'source-analysis'
+  if (
+    privateCompiler &&
+    input.baseline.members?.catalog.releases.some(
+      (release) =>
+        release.profileId === input.release.profileId &&
+        release.manifest.capabilities.includes('edit'),
+    )
+  )
+    throw new Error('O compilador privado não pode substituir um perfil de autoria.')
   input.distribution.directory = resolve(baseDirectory, input.distribution.directory)
   if (input.target.parentOrigins.includes(input.target.runtimeOrigin))
     throw new Error('O runtime deve ter uma origem distinta dos aplicativos.')
@@ -188,6 +212,16 @@ export async function preparePythonPromotion(raw: unknown, baseDirectory = proce
     input.distribution.directory,
     input.distribution.sha256,
   )
+  if (
+    privateCompiler &&
+    [
+      PYTHON_SOURCE_ANALYSIS_FEATURE,
+      PYTHON_BINDING_EVIDENCE_FEATURE,
+      PYTHON_BOUND_MEMBER_EVIDENCE_FEATURE,
+      PYTHON_PUBLIC_NAMESPACE_FEATURE,
+    ].some((feature) => !distribution.features.includes(feature))
+  )
+    throw new Error('A distribuição não contém todos os recursos de análise privada.')
   const distributedPaths = new Set(distribution.files.map(({ path }) => path))
   for (const path of PYGAME_MODULE_FILES)
     if (!distributedPaths.has(`pygame/${path}`))
@@ -283,11 +317,11 @@ export async function preparePythonPromotion(raw: unknown, baseDirectory = proce
       distribution.features.includes(feature),
     ),
   )
-  const catalog = describePythonCatalog(codecs)
+  const catalog = privateCompiler ? [] : describePythonCatalog(codecs)
   const policy = {
     runtime,
     status,
-    proTemplateIds: ['python-blank'],
+    proTemplateIds: privateCompiler ? [] : ['python-blank'],
     blockIds: catalog.map(({ id }) => id).sort(),
     categoryIds: [...new Set(catalog.flatMap(({ path }) => path.slice(1)))].sort(),
   }

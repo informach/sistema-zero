@@ -186,9 +186,8 @@ test('private compiler promotion preserves the learner SDK and exposes no author
     legacyJavaScript: true,
     catalog: browser.configuration.members,
   })
-  expect(studioAuthoringChoices(options, { kind: 'pro', mode: 'code' })).toEqual(
-    studioAuthoringChoices(baseline, { kind: 'pro', mode: 'code' }),
-  )
+  for (const kind of ['classic', 'pro'] as const)
+    expect(studioAuthoringChoices(options, kind)).toEqual(studioAuthoringChoices(baseline, kind))
   expect(plan.deployment.release.manifest.capabilities).toEqual(['execute'])
 })
 

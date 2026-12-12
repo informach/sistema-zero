@@ -259,5 +259,37 @@
       }
     ],
     "reason": "Mantém a identidade de progresso atual de produção e adiciona apenas o sinal de cancelamento usado pela contraprova nova. subjectKind veio da integração Família e não é requisito deste teste."
+  },
+  {
+    "files": [
+      {
+        "path": "packages/members/src/interfaces/http/routes/learning.routes.ts",
+        "substitutions": [
+          {
+            "before": "import { StudioAuthoringRuntimeRequestSchema } from '@sistemazero/core/studio/runtime-authorization'",
+            "after": "import { StudioProjectDocumentSchema } from '@sistemazero/core/studio/project-document'\nimport { StudioAuthoringRuntimeRequestSchema } from '@sistemazero/core/studio/runtime-authorization'\nimport { studioRuntimeSubject } from '@sistemazero/core/studio/runtime-subject'"
+          },
+          {
+            "before": "import type { LessonDraftRepository } from '../../../domain/ports/lesson-draft-repository.port'",
+            "after": "import { captureAuthoringPythonObjectiveReferences } from '../../../application/studio/python-authoring-objective-references'\nimport type { LessonDraftRepository } from '../../../domain/ports/lesson-draft-repository.port'"
+          },
+          {
+            "before": "            '/python-project-checks/test',\n            ({ headers, body, request, set }) => {",
+            "after": "            '/python-project-checks/test',\n            async ({ headers, body, request, set }) => {"
+          },
+          {
+            "before": "              return deps.learning.sections.testPythonObjectives({\n                ...body,",
+            "after": "              const context = structuredClone(body.context)\n              if (context.blockId === null)\n                throw new ValidationError('Salve a parte e seu espaço de Estúdio antes de testar.')\n              const subject = studioRuntimeSubject(StudioProjectDocumentSchema.parse(body.project))\n              const references = await captureAuthoringPythonObjectiveReferences({\n                userId: currentActor.userId,\n                accountId: currentActor.accountId,\n                reader: deps.drafts,\n                scope: {\n                  lessonId: context.lessonId,\n                  blockId: context.blockId,\n                  sectionId: body.sectionId,\n                  draftRevision: context.draftRevision,\n                },\n                signal: request.signal,\n                async assertContext(signal) {\n                  signal.throwIfAborted()\n                  await deps.authorizeStudioRuntime.authorizeContext(currentActor, {\n                    context,\n                    subject,\n                    operation: 'execute',\n                  })\n                  signal.throwIfAborted()\n                },\n              })\n              return deps.learning.sections.testPythonObjectives({\n                ...body,\n                references,"
+          },
+          {
+            "before": "                    context: body.context,",
+            "after": "                    context,"
+          }
+        ],
+        "sourceBlob": "985aebeae1771c0430ecc4919ce4e1dc9c327050"
+      }
+    ],
+    "commit": "bf226ef7d98498c3aa1162b188e08431550bbb01",
+    "reason": "Aplica os hunks do teste Python autorizado à rota de produção: captura referências do rascunho fixado e revalida o contexto. Conserva preferências, entregas e autenticação da main, sem copiar a reorganização Família."
   }
 ]
