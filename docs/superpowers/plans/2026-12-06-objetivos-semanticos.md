@@ -15,27 +15,72 @@ com limites explícitos de análise e indisponibilidade distinguível de erro do
 **Tecnologias:** Core TypeScript puro, IR/Blockly e AST JavaScript/Python, Members, Admin,
 studio-runtime e execução isolada; QA e medições no GitHub/serviços remotos.
 
-## Estado atual — 12/12, aulas/autoria qualificadas; missões em implementação
+## Estado atual — 12/12, consumidores completos e qualificação da integração
 
-**Ainda não integrar nem promover o motor completo.** A branch de implementação continua
-`feat/objectives-complete-20261206`, no worktree `D:/sz-jornada-hotfix-20261206`. A correção de
-acesso da Jornada já está nas stagings; estes lotes semânticos continuam isolados.
+### Proteções e provas acrescentadas na conciliação final
 
-**Resumo vigente:** a composição privada dos conceitos Python está ligada ao
-grader canônico e foi qualificada no SDK de execução real em 48907720295, fonte
-`8145782ad2`: oito fluxos privados, 51 missões, 252 observações e seis curadorias.
-Nomes/arquivos e aliases diferentes passam; operação errada reprova somente seu
-conceito, preservando os outros dez critérios. Revogação/sintaxe não devolvem
-veredito. A recusa indevida de `range()` foi reproduzida e corrigida em `8b9f8cb714`,
-sem ignorar chamadas desconhecidas. Nativa 48907374401 e focal 48907374455 APROVADAS.
-Matriz 48907681277 APROVADA nos nove jobs: 1291 funcionais, banco, inventário,
-observador e tipos. Perfil atual `cf3aa1f2…`, gerado/conferido no GitHub e importado.
+- **Revisão privada:** a projeção SQL retorna `xmin` como versão opaca. Leitores JS
+  e leases Python conferem essa versão novamente antes do resultado/progresso.
+  Atualizar só o gabarito não reinicia o trabalho da criança. Contraprovas SQL e
+  HTTP Kids/Adultos recusam a avaliação anterior, sem gravação ou recompensa.
+- **Catálogo real:** leitura somente de conteúdo editorial: staging 304 cursos,
+  produção 297. Nenhum gabarito global legado nos blocos consultados. Produção tem
+  506 critérios com associação; staging tem 658, dos quais 152 ainda sem associação
+  nas edições cadastradas de Nave/Corre, Dino. Não se republica a edição reautorada
+  por cima delas. O plano privado cobre oito blocos e oito rascunhos, 80 associações;
+  backup, versão da tupla, revisão da estrutura e hash do documento impedem
+  sobrescrita concorrente. Publicação, mídia, critérios, iniciais e progresso ficam
+  fora da operação. A revisão do rascunho muda para invalidar a autoria aberta.
+- **Qualificação editorial:** os 13 manifestos de Corre, Dino recebem exemplos
+  privados por aula. A edição Nave já cadastrada usa os programas editoriais
+  correspondentes; o treino inicial tem seu próprio checkpoint (estrelas com
+  velocidade 6). A preparação exige que as soluções cumpram os critérios
+  estruturais reais. Ausência ou incompatibilidade bloqueia a atualização.
+- **Regressão de material:** o CI completo capturou Pinta → Estúdio com 424 ao
+  trocar a imagem da chave. O round trip transforma números abreviados em nós
+  literais da IR e recria IDs. O resolvedor normaliza somente literais equivalentes
+  e considera declarações de todos os snapshots privados da parte. Associações
+  repetidas não viram papéis duplicados; ambiguidade continua recusada. O fixture
+  preserva o caso sintético real, sem dados de alunos nem binários.
+- **Desempenho:** ensaio 48966973934 usa a mesma imagem dos SDKs reais. Os quatro
+  controles passaram (três amostras cada); a série correta de 20 ainda está em
+  andamento neste registro. O diagnóstico anterior válido mediu aproximadamente
+  36 s no container para cinco objetivos 3D, contra aproximadamente 38 s da
+  referência. Uma amostra não comprova ganho; o alvo de 15 s não foi atingido.
+  Falhas técnicas não são aceitas como reprovação pedagógica. Não há promessa de
+  equivalência universal de programas nem de latência hospedada já comprovada.
+- **Publicação:** o runtime de staging pode sair de candidata interna cujo SHA
+  inclui a staging remota atual e cuja mesma tentativa completa de CI passou.
+  Cada amostra é ligada ao ID da imagem qualificada. Produção conserva a guarda
+  main/PR/plano. Não há reconstrução de imagem nem atualização de variáveis no
+  deploy. Antes de publicar, conferir novamente a versão ativa do Worker e a
+  ausência de deriva de outras frentes.
 
-**Pendências de entrega:** papéis locais necessários aos critérios, consumidores
-concretos de todos os destinos/status, migração protegida, compatibilidade de
-SDK/abas e latência integral. Depois dos aceites, reconciliar a staging atual e
-fazer o corte público único. As aulas já usam o novo contexto nesta branch isolada;
-nenhum serviço publicado recebeu este lote.
+Todos os testes, builds, geração Blockly e execuções de navegadores/containers
+continuam no GitHub. Nesta máquina ficam operações leves de Git, leitura de
+metadados, formatação pontual e transporte operacional; imagens de runtime não
+são baixadas nem executadas localmente.
+
+**Integração e deploy de staging autorizados até concluir, sem parada entre lotes.**
+Branch `feat/objectives-complete-20261206`, worktree `D:/sz-jornada-hotfix-20261206`.
+A candidata já inclui a staging `407bd1de5b`; a publicação depende da qualificação
+final e da ordem executor → produtor de missões → Members/Auth → aplicativos.
+Nenhuma autorização para sobrescrever o trabalho de outra frente é inferida disso.
+
+**Resumo vigente:** aulas, autoria, missões e bibliotecas usam referências privadas
+fixadas ao contexto autorizado. O grader Python nominal foi removido: há um único
+caminho público. Matriz 48964433760 APROVADA nos nove jobs, incluindo a proteção
+contra mudança privada sem alterar a revisão pública. Imagem conciliada
+48962284911 APROVADA, fonte `be7ad3dde5`, com SDKs, missões, namespace, observações
+e retirada real. Perfil atual `dcca23be27aad602412be2564433337f5b76604a6a9bb80a7f11341653428ca3`.
+Os registros antigos abaixo permanecem como histórico de evidência de cada fonte.
+
+**Fechamento em execução:** qualificar o conserto de reconhecimento de objetos após
+troca de material/round trip do Blockly, aplicar a migração privada com backup/CAS,
+concluir a matriz geral do monorepo e implantar/verificar o conjunto. O CI completo
+48965436921 encontrou esse caso real no Pinta → Estúdio e fixtures antigas do Admin
+e do BFF Python; não é um aceite. Correções e regressões correspondentes estão na
+candidata. Ainda não houve deploy deste motor nem alteração de dados de alunos.
 Os registros abaixo documentam os incrementos anteriores; as pendências descritas
 em cada baseline se referem àquela fonte. A evidência mais recente está no fim.
 
@@ -52,8 +97,8 @@ namespace para os testes HTTP das aulas; manter snapshots, políticas, comprovan
 grader e controle de progresso reais. Acrescentar associação correta, ausência de
 vazamento, troca da referência durante execução, cancelamento e autoria inválida.
 Rodar regressões/tipos/banco exclusivamente no GitHub e atualizar este plano.
-Missões/bibliotecas, migração, compatibilidade e desempenho integral
-continuam pendentes. Este trabalho permanece na branch isolada, sem deploy.
+Os lotes seguintes de missões e bibliotecas foram implementados e qualificados;
+migração, aceite hospedado e implantação permanecem no fechamento descrito acima.
 
 **Execução contínua autorizada em 12/12:** a Helena determinou seguir até concluir
 toda a implementação, integração nas stagings local/remota e publicação, sem
