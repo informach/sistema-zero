@@ -17,6 +17,7 @@ import type { AccessIdentityAuthority } from './domain/ports/access-scope.port'
 import type { LearnerStorageAuthority } from './domain/ports/learner-storage-authority.port'
 import {
   createCurrentAccessRights,
+  createCurrentFamilyDependency,
   createFamilyDependencyAdmission,
   createFamilyDependencyReconciliation,
 } from './family-dependency.composition'
@@ -95,7 +96,11 @@ export function createAccessRights(input: {
     allocate: allocations.allocate.bind(allocations),
     release: rights.release.bind(rights),
   }
-  const operations = new DrizzleAccessRightsOperationsRepository(db)
+  const operations = new DrizzleAccessRightsOperationsRepository(
+    db,
+    clock,
+    createCurrentFamilyDependency(input),
+  )
   const ownership = new DrizzleWorkOwnership(db)
   const id = () => randomUUID()
   const decisions = new AccessDecisionService({

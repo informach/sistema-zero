@@ -76,6 +76,12 @@ export class FamilyDependencySnapshot {
     return this.records.get(profileId)
   }
 
+  /** Prepared source records for one batched SQL projection, under the same physical window. */
+  knownFacts() {
+    this.window.current()
+    return [...this.records.values()].filter((record) => record.state === 'known')
+  }
+
   license(profileId: string, minimumAgeVersion = 0): FamilyDependencyLicense {
     if (!Number.isSafeInteger(minimumAgeVersion) || minimumAgeVersion < 0)
       throw new FamilyDependencyUnavailableError()

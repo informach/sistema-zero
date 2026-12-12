@@ -230,6 +230,7 @@ export function projectWorkContinuity(
     }
   }
   return {
+    ...(candidate.authorization ? { authorization: candidate.authorization } : {}),
     receiptId,
     workStartId: candidate.workStartId,
     grantId: grant.id,

@@ -153,10 +153,12 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         sources: new DrizzleFamilyDependencySourceReader(db()),
         facts,
       })
+      const reader = new CurrentFamilyDependencyService({ facts, clock })
       return {
         dependency,
+        reader,
         currentRights: new DrizzleAccessRightsRepository(db(), {
-          reader: new CurrentFamilyDependencyService({ facts, clock }),
+          reader,
           clock,
         }),
         calls: () => calls,
@@ -420,7 +422,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       })
       const work = { kind: 'activity_attempt' as const, attemptId: randomUUID() },
         licensedResource = { kind: 'course' as const, courseId: randomUUID() },
-        operations = new DrizzleAccessRightsOperationsRepository(db()),
+        operations = new DrizzleAccessRightsOperationsRepository(db(), clock, current.reader),
         continuity = new WorkContinuityService({
           clock,
           rights: current.currentRights,
@@ -434,12 +436,12 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect(
         licenseCoverage(selection, await current.currentRights.evidence(selection), clock()).state,
       ).not.toBe('covered')
-      const segments = await DrizzleAccessRightsOperationsRepository.workCoverageSegments(db(), {
-        now: clock(),
-        profileId,
-        work,
-        limit: 10,
-      })
+      const segments = await DrizzleAccessRightsOperationsRepository.workCoverageSegments(
+        db(),
+        { now: clock(), profileId, work, limit: 10 },
+        undefined,
+        await current.reader.prepare([profileId]),
+      )
       expect(segments).toHaveLength(1)
       expect(segments[0]?.segmentEndMs).toBe(cut)
       expect((await allocation(allocationId))?.state).toBe('active')
@@ -483,7 +485,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         })
         const work = { kind: 'activity_attempt' as const, attemptId: randomUUID() },
           licensedResource = { kind: 'course' as const, courseId: randomUUID() },
-          operations = new DrizzleAccessRightsOperationsRepository(db()),
+          operations = new DrizzleAccessRightsOperationsRepository(db(), clock, current.reader),
           continuity = new WorkContinuityService({
             clock,
             rights: current.currentRights,
@@ -494,11 +496,12 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         await continuity.recordStart({ profileId, work, licensedResource })
         currentCut = correctedCut
         now = base + 50 * DAY
-        const segments = await DrizzleAccessRightsOperationsRepository.workCoverageSegments(db(), {
-          profileId,
-          work,
-          limit: 10,
-        })
+        const segments = await DrizzleAccessRightsOperationsRepository.workCoverageSegments(
+          db(),
+          { profileId, work, limit: 10 },
+          undefined,
+          await current.reader.prepare([profileId]),
+        )
         expect(segments).toHaveLength(1)
         expect(segments[0]?.segmentEndMs).toBe(correctedCut)
         expect((await allocation(allocationId))?.familyDependentUntil?.getTime()).toBe(originalCut)

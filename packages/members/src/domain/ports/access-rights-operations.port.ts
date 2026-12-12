@@ -1,5 +1,6 @@
 import type { AccessAction, AccessGrant, ResourceRef } from '@sistemazero/core/access-rights'
 import type { ResolvedStaffAccessRightsAuthorization } from '@sistemazero/core/staff'
+import type { WorkContinuityAuthorization } from '../access-rights/work-continuity-authorization'
 import type { AccessWriteReceipt } from './access-rights-repository.port'
 
 export type ManualGrantCommand = Readonly<{
@@ -38,6 +39,7 @@ export type WorkStartRow = Readonly<{
 
 /** Linha candidata à continuidade: o início coberto e a última concessão da sua fonte. */
 export type ContinuityCandidate = Readonly<{
+  authorization?: WorkContinuityAuthorization
   workStartId: string
   profileId: string
   work: ResourceRef
@@ -77,6 +79,7 @@ export type ContinuityCandidate = Readonly<{
 }>
 
 export type ContinuityIssue = Readonly<{
+  authorization?: WorkContinuityAuthorization
   receiptId: string
   workStartId: string
   grantId: string

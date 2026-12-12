@@ -4,27 +4,39 @@ import {
   type ResourceRef,
   ResourceRefSchema,
 } from '@sistemazero/core/access-rights'
+import { createAuthorityWindow } from '@sistemazero/core/contracts'
 import { ValidationError } from '@sistemazero/core/errors'
+import { FAMILY_DEPENDENCY_FACTS_MAX } from '@sistemazero/core/family-continuity'
 import { sha256Hex } from '@sistemazero/core/security'
 import { and, desc, eq, inArray, lt, or, sql } from 'drizzle-orm'
+import { FamilyDependencyUnavailableError } from '../../../domain/access-rights/family-dependency.errors'
+import type { FamilyDependencySnapshot } from '../../../domain/access-rights/family-dependency-snapshot'
 import { stableAccessId } from '../../../domain/access-rights/stable-id'
+import { WorkContinuityAuthorization } from '../../../domain/access-rights/work-continuity-authorization'
 import { ContentNotFoundError } from '../../../domain/course/course.errors'
 import { EntitlementConflictError } from '../../../domain/entitlement/entitlement.errors'
 import type {
   AccessRightsOperations,
   ContinuityCandidate,
+  ContinuityIssue,
   FamilyAccessSources,
   ManualGrantCommand,
   ManualRevokeCommand,
   ProfileAccessState,
   WorkStartRow,
 } from '../../../domain/ports/access-rights-operations.port'
+import type { CurrentFamilyDependencyReader } from '../../../domain/ports/current-family-dependency.port'
 import { accessResourceCoverageSql } from './access-resource-coverage'
 import { applyAccessSourceInTransaction } from './access-rights.repository'
 import { withAccessRightsAdminContext } from './access-rights-admin-context'
 import { finish, lockAccessOperations, lockSource, replay } from './access-source-ledger'
+import { accessSqlBudget } from './access-sql-budget'
 import { assertAdultNamespaceOpen } from './adult-namespace-lifecycle'
 import type { Database } from './db'
+import {
+  familyDependencyRevisionFloorSql,
+  familyDependentSourcePredicate,
+} from './family-dependency-state'
 import { legacySourceCurrentPredicate, lockCurrentLegacySource } from './legacy-access-source-state'
 import {
   accessDecisionAudit,
@@ -53,6 +65,7 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
   constructor(
     private readonly db: Database,
     private readonly clock: () => Date = () => new Date(),
+    private readonly currentDependency?: CurrentFamilyDependencyReader,
   ) {}
 
   async grantManual(command: ManualGrantCommand, now: Date) {
@@ -486,20 +499,109 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
    * trecho que tem sucessor contínuo da mesma fonte (renovação sem lacuna) e o que já tem recibo.
    */
   async continuityCandidates(now: Date, limit: number): Promise<ContinuityCandidate[]> {
-    return DrizzleAccessRightsOperationsRepository.workCoverageSegments(this.db, { now, limit })
+    const window = createAuthorityWindow({
+      clock: this.clock,
+      unavailable: () => new FamilyDependencyUnavailableError(),
+    })
+    const authority = {
+      assertCurrent: () => window.current(),
+      remainingMs: () => window.remainingMs(),
+    }
+    let dependency: FamilyDependencySnapshot | undefined
+    if (this.currentDependency) {
+      // Cached dates nominate bounded profiles only. No right is derived from this discovery.
+      const profiles = await this.db.transaction(
+        async (tx) => {
+          const budget = accessSqlBudget(tx, authority)
+          await budget()
+          const rows = await tx.execute<{ profileId: string }>(sql`
+          select distinct ws.profile_id as "profileId"
+          from ${accessWorkStarts} ws
+          join ${profileAllocations} a on a.profile_id = ws.profile_id
+            and a.source_kind = ws.source_kind and a.source_id = ws.source_id
+            and a.state = 'active' and a.source_kind = 'purchase' and a.beneficiary_kind = 'family'
+          join ${accessGrantSources} s on s.kind = a.source_kind and s.id = a.source_id
+          join ${accessGrants} g on g.source_kind = s.kind and g.source_id = s.id
+            and ${accessResourceCoverageSql(sql`g.resource`, sql`ws.licensed_resource`)}
+          where ${familyDependentSourcePredicate({
+            kind: sql`s.kind`,
+            id: sql`s.id`,
+            version: sql`s.version`,
+            beneficiaryKind: sql`s.beneficiary_kind`,
+          })}
+            and least(g.ends_at, g.revoked_at, a.ends_at, a.family_dependent_until) <= ${now.toISOString()}::timestamptz
+            and not exists (select 1 from ${accessWorkContinuity} c
+              where c.work_start_id = ws.id and c.grant_id = g.id and c.allocation_id = a.id)
+          order by ws.profile_id
+          limit ${Math.min(limit, FAMILY_DEPENDENCY_FACTS_MAX)}
+        `)
+          window.current()
+          return [...rows].map((row) => row.profileId)
+        },
+        { isolationLevel: 'repeatable read', accessMode: 'read only' },
+      )
+      window.current()
+      if (profiles.length) {
+        try {
+          dependency = await this.currentDependency.prepare(profiles, window)
+        } catch (cause) {
+          if (!(cause instanceof FamilyDependencyUnavailableError)) throw cause
+          window.current()
+        }
+      }
+    }
+    const candidates = await this.db.transaction(
+      async (tx) =>
+        DrizzleAccessRightsOperationsRepository.workCoverageSegments(
+          tx,
+          { now, limit },
+          accessSqlBudget(tx, authority),
+          dependency,
+        ),
+      { isolationLevel: 'repeatable read', accessMode: 'read only' },
+    )
+    window.current()
+    return candidates.map((candidate) => ({
+      ...candidate,
+      authorization: new WorkContinuityAuthorization(window, dependency, candidate),
+    }))
   }
 
   /** Same source/renewal/allocation projection for work reads and retention, inside their RR. */
   static async workCoverageSegments(
     executor: Pick<Database, 'execute'>,
-    query: { now?: Date; limit: number; work?: ResourceRef; profileId?: string },
+    query: {
+      now?: Date
+      limit: number
+      work?: ResourceRef
+      profileId?: string
+      candidate?: Pick<ContinuityIssue, 'workStartId' | 'grantId' | 'allocationId'>
+    },
     beforeSql: () => Promise<void> = async () => {},
+    dependency?: FamilyDependencySnapshot,
   ): Promise<ContinuityCandidate[]> {
     const at = query.now?.toISOString()
     const demo = query.work?.kind === 'activity_demo'
+    const financial = familyDependentSourcePredicate({
+      kind: sql`s.kind`,
+      id: sql`s.id`,
+      version: sql`s.version`,
+      beneficiaryKind: sql`s.beneficiary_kind`,
+    })
+    const facts =
+      dependency?.knownFacts().map((fact) => ({
+        profile_id: fact.profileId,
+        family_id: fact.familyId,
+        age_version: fact.profileAgeVersion,
+        dependent_until: fact.dependentUntil,
+      })) ?? []
     await beforeSql()
+    dependency?.assertCurrent()
     const rows = await executor.execute<Record<string, unknown>>(sql`
-      with base as (
+      with dependency_facts as (
+        select * from jsonb_to_recordset(${JSON.stringify(facts)}::jsonb)
+          as f(profile_id uuid, family_id uuid, age_version bigint, dependent_until timestamptz)
+      ), base as (
         select ws.id as ws_id, ws.profile_id, ws.work, ws.licensed_resource, ws.started_at,
           ws.allowed_actions, g.source_kind, g.source_id, s.state as s_state,
           g.id as g_id, g.resource as g_resource, g.source_version, g.beneficiary_kind, g.beneficiary_id, g.actions as g_actions,
@@ -507,7 +609,10 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
           coalesce(g.revoked_at, case when g.status = 'revoked' then coalesce(e.ended_at, s.updated_at) end) as g_revoked,
           a.id as a_id, a.version as a_version, a.state as a_state, a.beneficiary_kind as a_kind,
           a.beneficiary_id as a_owner, a.starts_at as a_starts,
-          least(a.ends_at, a.family_dependent_until) as a_ends,
+          case when ${financial} then
+            case when a.state = 'active' then least(a.ends_at, f.dependent_until)
+              else least(a.ends_at, a.family_dependent_until) end
+            else a.ends_at end as a_ends,
           e.cause as e_cause, e.ended_at as e_ended
         from ${accessWorkStarts} ws
         join ${accessGrants} g on ${demo ? sql`g.source_kind <> 'work_continuity'` : sql`g.source_kind = ws.source_kind and g.source_id = ws.source_id`}
@@ -516,8 +621,15 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
         join ${accessGrantSources} s on s.kind = g.source_kind and s.id = g.source_id
         left join ${profileAllocations} a on g.beneficiary_kind <> 'profile'
           and a.source_kind = g.source_kind and a.source_id = g.source_id and a.profile_id = ws.profile_id
+        left join dependency_facts f on f.profile_id = ws.profile_id
+          and f.family_id = a.beneficiary_id
+          and f.age_version >= ${familyDependencyRevisionFloorSql(sql`ws.profile_id`)}
         left join ${accessSourceEndings} e on e.source_kind = g.source_kind and e.source_id = g.source_id
         where (g.beneficiary_kind = 'profile' or a.id is not null)
+          and (not ${financial} or a.id is null or
+            (a.state = 'active' and f.dependent_until is not null) or
+            (a.state <> 'active' and a.ends_at is not null
+              and a.family_dependent_until is not null and a.family_dependency_age_version > 0))
           and ${query.work ? sql`ws.work = ${JSON.stringify(query.work)}::jsonb` : sql`true`}
           and ${query.profileId ? sql`ws.profile_id = ${query.profileId}::uuid` : sql`true`}
           and ${legacySourceCurrentPredicate({ kind: sql`s.kind`, id: sql`s.id`, legacyVersion: sql`s.legacy_entitlement_version` })}
@@ -549,6 +661,13 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
         ${ms(sql`x.seg_start`)} as "segmentStartMs", ${ms(sql`x.seg_end`)} as "segmentEndMs"
       from seg x
       where ${at ? sql`x.seg_end <= ${at}::timestamptz` : sql`true`}
+        and ${
+          query.candidate
+            ? sql`x.ws_id = ${query.candidate.workStartId}::uuid
+          and x.g_id = ${query.candidate.grantId}::uuid
+          and x.a_id is not distinct from ${query.candidate.allocationId}::uuid`
+            : sql`true`
+        }
         and x.seg_end > x.started_at
         and x.seg_start < x.seg_end
         and (${at ? sql`true` : sql`false`} is false or not exists (
@@ -564,6 +683,7 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
       order by x.seg_end, x.ws_id, x.g_id
       limit ${query.limit}
     `)
+    dependency?.assertCurrent()
     return [...rows].map((row) => ({
       workStartId: String(row.workStartId),
       profileId: String(row.profileId),
@@ -609,21 +729,24 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
   }
 
   /** Emite a continuidade e o recibo na mesma transação; o retry reencontra os mesmos ids. */
-  async issueContinuity(
-    input: Readonly<{
-      receiptId: string
-      workStartId: string
-      grantId: string
-      allocationId: string | null
-      cause: 'period_ended' | 'commercial_end' | 'security_revoked'
-      coveredFrom: Date
-      coveredUntil: Date
-      profileId: string
-      grants: readonly ReturnType<typeof AccessGrantSchema.parse>[]
-    }>,
-    now: Date,
-  ) {
+  async issueContinuity(input: ContinuityIssue, now: Date) {
+    const authorization = input.authorization
+    if (authorization) {
+      if (!(authorization instanceof WorkContinuityAuthorization))
+        throw new FamilyDependencyUnavailableError()
+      authorization.assertIssue(input)
+    }
+    const window = createAuthorityWindow({
+      clock: this.clock,
+      unavailable: () => new FamilyDependencyUnavailableError(),
+    })
+    const authority = authorization ?? {
+      assertCurrent: () => window.current(),
+      remainingMs: () => window.remainingMs(),
+    }
     await this.db.transaction(async (tx) => {
+      const budget = accessSqlBudget(tx, authority)
+      await budget()
       const [work] = await tx
         .select()
         .from(accessWorkStarts)
@@ -638,13 +761,18 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
         for (const key of [
           `members-account:${resource.accountId}`,
           `creation-quota:${resource.accountId}`,
-        ])
+        ]) {
+          await budget()
           await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${key},0))`)
+        }
+        await budget()
         await assertAdultNamespaceOpen(tx, resource.accountId)
+        await budget()
         const [current] = await tx
           .select()
           .from(accessWorkStarts)
           .where(eq(accessWorkStarts.id, work.id))
+        await budget()
         const [demo] = await tx
           .select()
           .from(activityGuardianDemos)
@@ -664,8 +792,21 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
       }
       // The candidate is a read snapshot, not permission to outrun a security revocation.
       // Both revocation and issuance serialize original source before derived source.
-      await lockSource(tx, { kind: work.sourceKind, id: work.sourceId })
+      await lockSource(tx, { kind: work.sourceKind, id: work.sourceId }, budget)
+      const [currentSegment] = await DrizzleAccessRightsOperationsRepository.workCoverageSegments(
+        tx,
+        { now, limit: 1, work: work.work, profileId: input.profileId, candidate: input },
+        budget,
+        authorization?.dependency,
+      )
+      if (!currentSegment) return
+      if (
+        currentSegment.segmentStartMs !== input.coveredFrom.getTime() ||
+        currentSegment.segmentEndMs !== input.coveredUntil.getTime()
+      )
+        throw new FamilyDependencyUnavailableError()
       if (work.sourceKind === 'legacy') {
+        await budget()
         const [original] = await tx
           .select()
           .from(accessGrantSources)
@@ -675,11 +816,13 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
               eq(accessGrantSources.id, work.sourceId),
             ),
           )
+        await budget()
         if (!original || !(await lockCurrentLegacySource(tx, original)))
           throw new EntitlementConflictError(
             'A origem legada da continuidade precisa de qualificação atual.',
           )
       }
+      await budget()
       const [ending] = await tx
         .select()
         .from(accessSourceEndings)
@@ -705,7 +848,9 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
             grants: [...grants],
           },
           now,
+          budget,
         )
+      await budget()
       await tx
         .insert(accessWorkContinuity)
         .values({
@@ -720,7 +865,9 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
           issuedAt: now,
         })
         .onConflictDoNothing()
+      authority.assertCurrent()
     })
+    authority.assertCurrent()
   }
 
   async recordShadow(

@@ -164,6 +164,7 @@ jobs:
           packages/core/tests/current-learning-actor-window.test.ts
           packages/core/src/contracts/authority-window.test.ts
           packages/members/tests/unit/activity-demo-continuity.test.ts
+          packages/members/tests/unit/work-continuity-authorization.test.ts
           packages/members/tests/work-continuity.test.ts
           packages/members/tests/guardian-coverage-deadline.test.ts
           packages/members/tests/access-decision-service.test.ts

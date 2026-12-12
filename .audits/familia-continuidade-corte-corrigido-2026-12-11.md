@@ -1,0 +1,34 @@
+# Continuidade e correções do marco financeiro
+
+As regressões de `ab058c1d63`, executadas no PostgreSQL remoto pelo job
+`150454296600` do workflow `48919312711`, reproduziram dois erros: o corte
+continuava no dia 40 após uma correção para o dia 10 ou para o dia 80.
+O fluxo de licença corrente já consultava o Auth; a projeção de continuidade
+ainda usava `family_dependent_until` da alocação ativa como autoridade.
+
+A projeção SQL passa a receber o snapshot financeiro preparado fora da
+transação. Alocações ativas exigem o mesmo perfil, família e versão pelo menos
+igual ao piso observado no banco. A data atual determina o término do trecho.
+Ausência ou desconhecimento não libera continuidade pela data armazenada.
+Alocações encerradas mantêm seu término registrado, sem reabertura histórica.
+Fontes independentes mantêm sua natureza e não passam a exigir fatos de idade.
+
+O worker faz descoberta limitada de perfis por datas armazenadas, que apenas
+selecionam o lote. A transação de descoberta termina antes do RPC Auth. Um único
+snapshot atende o lote, seguido por nova leitura SQL. A reconciliação de idade
+já precede a continuidade em cada ciclo. Cada candidato recebe uma autorização
+nominal com a janela original e o trecho exato; a emissão reconfere o trecho
+sob a trava da fonte e usa o orçamento original antes do SQL e após o commit.
+Não há RPC por candidato ou durante uma transação comercial.
+
+Provas locais leves: política de continuidade, licença financeira e início
+original passaram em 22 testes/62 asserções. A autorização nominal passou em
+dois testes adicionais, incluindo relógio civil congelado com prazo físico
+expirado. SQL e tipos desta alteração ainda precisam da qualificação remota.
+
+Continuação obrigatória antes de promover: alimentar os mesmos fatos nas
+demonstrações adultas, avisos e coleta privada; conferir recibos já emitidos
+antes de uma correção posterior do nascimento (identidade e vigência dos
+direitos derivados); medir descoberta e projeção com volume e verificar
+progresso dos lotes com dados desconhecidos. Esta alteração isolada não encerra
+o item F08 nem a revisão integral.
