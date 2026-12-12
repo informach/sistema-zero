@@ -620,8 +620,8 @@ describe('as unidades no editor (Marco B, B5)', () => {
 
   test('agrupar, subir dentro da unidade, apagar a unidade e a ordem que vai ao servidor', () => {
     const units = [
-      { id: 'x', title: 'Primeira', chest: null },
-      { id: 'y', title: 'Segunda', chest: null },
+      { id: 'x', title: 'Primeira', chest: null, summary: null, animation: null },
+      { id: 'y', title: 'Segunda', chest: null, summary: null, animation: null },
     ]
     const form = { units, items: [item('a', 'y'), item('b', 'x'), item('c', 'y')] }
     expect(trackFormGroups(form).map((group) => group.indexes)).toEqual([[1], [0, 2]])

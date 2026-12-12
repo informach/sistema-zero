@@ -19,6 +19,7 @@ import {
   previousAgeBand,
 } from '../age-bands'
 import { LearningAreaSlugSchema } from '../band-authoring/area-slug'
+import { type ModuleAnimation, ModuleAnimationSchema } from '../course/module-animation'
 import { IdentityUuidSchema } from '../identity'
 import {
   type LearnerPedagogicalClassification,
@@ -63,6 +64,7 @@ export const BAND_TRACK_MESSAGES = {
   units: 'Uma trilha tem no máximo 20 unidades.',
   unitDuplicate: 'A mesma unidade aparece duas vezes na trilha.',
   unitUnknown: 'Um dos itens está numa unidade que não existe nesta trilha.',
+  unitSummary: 'Escreva o resumo da unidade em até 200 letras.',
 } as const
 
 const TrackNameSchema = z
@@ -127,6 +129,8 @@ export function bandTrackChallengeIssue(
 
 /** O teto de unidades de uma trilha. */
 export const BAND_TRACK_MAX_UNITS = 20
+/** O teto do resumo da unidade (Marco B, B6). */
+export const BAND_TRACK_UNIT_SUMMARY_MAX = 200
 
 /** O teto do prêmio que a equipe pode pôr no baú de uma unidade. */
 export const BAND_TRACK_CHEST_MAX = { xp: 500, coins: 300 } as const
@@ -199,6 +203,15 @@ export const BandTrackUnitInputSchema = z.strictObject({
     .min(3, BAND_TRACK_MESSAGES.unitTitle)
     .max(80, BAND_TRACK_MESSAGES.unitTitle),
   chest: BandTrackChestSchema.nullable(),
+  /** O resumo curto da unidade (Marco B, B6), como o do módulo do curso; opcional. */
+  summary: z
+    .string()
+    .trim()
+    .max(BAND_TRACK_UNIT_SUMMARY_MAX, BAND_TRACK_MESSAGES.unitSummary)
+    .nullable()
+    .optional(),
+  /** A animação do ediSVG da unidade (Marco B, B6): o mesmo contrato da do módulo do curso. */
+  animation: ModuleAnimationSchema.nullable().optional(),
 })
 export type BandTrackUnitInput = z.infer<typeof BandTrackUnitInputSchema>
 
@@ -298,6 +311,9 @@ export interface BandTrackUnitView {
   readonly position: number
   /** O prêmio próprio do baú; `null` = o padrão. */
   readonly chest: BandTrackChest | null
+  /** O resumo e a animação da unidade (Marco B, B6); ausentes ou `null` = sem. */
+  readonly summary?: string | null
+  readonly animation?: ModuleAnimation | null
 }
 
 export interface BandTrackView {
@@ -479,6 +495,9 @@ export interface LearnerTrackUnitView {
   readonly count: number
   readonly done: number
   readonly chest: LearnerTrackChestView
+  /** O resumo e a animação da unidade (Marco B, B6), como no módulo do curso. */
+  readonly summary?: string | null
+  readonly animation?: ModuleAnimation | null
 }
 
 /** Uma atividade dentro da etapa biblioteca. */
@@ -588,6 +607,8 @@ export const LearnerTrackViewSchema = z.strictObject({
         count: z.number().int().min(0),
         done: z.number().int().min(0),
         chest: LearnerTrackChestViewSchema,
+        summary: z.string().nullable().optional(),
+        animation: ModuleAnimationSchema.nullable().optional(),
       }),
     )
     .optional(),

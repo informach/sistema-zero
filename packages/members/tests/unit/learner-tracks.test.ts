@@ -347,3 +347,56 @@ test('as unidades da trilha (Marco B, B5): itens agrupados, andamento e o baú d
   const adulto = await service.forLearner(ADULTO, FAMILIA)
   expect(adulto.official[0]?.units).toBeUndefined()
 })
+
+test('o resumo e a animação da unidade (Marco B, B6) chegam à criança; a implícita não tem', async () => {
+  const U1 = '00000000-0000-4000-8000-0000000000d1'
+  const sha = 'b'.repeat(64)
+  const animation = {
+    format: 'edi-animation' as const,
+    version: 1 as const,
+    url: 'https://media.example.com/admin/module-animation/u/animation.edi-animation.json',
+    title: 'Nave',
+    sha256: sha,
+    bytes: 900,
+    poster: {
+      url: 'https://media.example.com/admin/module-animation/u/poster.png',
+      width: 300,
+      height: 200,
+      sha256: sha,
+    },
+  }
+  const { service } = montar('faisca', {
+    async published() {
+      return [
+        {
+          ...trilha('faisca', 'faisca', [item('farol', { unitId: U1 })]),
+          units: [
+            {
+              id: U1,
+              title: 'Primeiros passos',
+              position: 0,
+              chest: null,
+              summary: 'Mover o herói.',
+              animation,
+            },
+          ],
+        },
+        trilha('livre', 'faisca', [item('cade')]),
+      ]
+    },
+    async courseUnitChests() {
+      return new Map()
+    },
+    async openedTrackChests() {
+      return new Set()
+    },
+  })
+  const view = await service.forLearner(CRIANCA, KIDS)
+  expect(view.official[0]?.units?.[0]).toMatchObject({ summary: 'Mover o herói.', animation })
+  const implicita = view.official[1]?.units?.[0]
+  expect([
+    implicita?.title,
+    'summary' in (implicita ?? {}),
+    'animation' in (implicita ?? {}),
+  ]).toEqual(['Unidade 1', false, false])
+})

@@ -19,6 +19,12 @@
   caminho vivo do baú do módulo é o da gamificação nativa.
 - Testes: `tests/unit/track-chests.test.ts`, `tests/unit/learner-tracks.test.ts`,
   `tests/unit/band-tracks.test.ts` e o caso B5 de `tests/db/band-track-library.test.ts` (opt-in).
+- **B6 (migration 0329):** `editorial_track_units.summary` (até 200, CHECK; vazio vira nulo) e
+  `animation` (jsonb, o `ModuleAnimation` do módulo do curso, conferido pelo contrato do core e lido
+  com `moduleAnimation`). Os dois vão para o Admin (`BandTrackUnitView`) e para a criança
+  (`LearnerTrackUnitView`, só quando existem); a "Unidade 1" implícita não tem. O patch sem
+  `units` conserva resumo e animação. ⚠️ As 0328/0329 deste ramo são regeradas na integração (a
+  staging tem a própria 0328).
 
 ## A biblioteca inteira como etapa da trilha (12/12/2026, Marco B, migration 0328 refeita no B5)
 

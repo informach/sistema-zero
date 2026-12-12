@@ -5,6 +5,7 @@ import type { AgeBandSettingsView, LearningAreaView } from '@sistemazero/core/ba
 import {
   BAND_TRACK_CHEST_MAX,
   BAND_TRACK_MAX_UNITS,
+  BAND_TRACK_UNIT_SUMMARY_MAX,
   type BandTrackChest,
   type BandTrackMatrixView,
   type BandTrackStartStats,
@@ -28,6 +29,7 @@ import { AdminHeader } from '@/components/admin/admin-header'
 import { LoadError } from '@/components/admin/empty-state'
 import { ReadOnlyNotice } from '@/components/admin/read-only-notice'
 import { useConfirm } from '@/components/admin/use-confirm'
+import { ModuleAnimationUploader } from '@/components/media/module-animation-uploader'
 import { apiGet, apiSend } from '@/lib/api'
 import {
   addUnit,
@@ -103,6 +105,7 @@ export function TrackEditor({
   )
   const [form, setForm] = useState<TrackForm | null>(null)
   const [busy, setBusy] = useState(false)
+  const [uploading, setUploading] = useState(0)
   const [error, setError] = useState<{ message: string; conflict: boolean } | null>(null)
   const [picking, setPicking] = useState<'course' | 'activity' | 'library' | null>(null)
   const appended = useRef(false)
@@ -303,8 +306,10 @@ export function TrackEditor({
       ].join(' · ')
     : 'Nova trilha: nasce como rascunho até você publicar.'
 
+  // O envio de uma animação em andamento segura a gravação (a referência ainda não chegou).
+  const blocked = busy || uploading > 0
   const actions = !canWrite ? null : saved?.archived ? (
-    <Button onClick={() => void save(undefined, false)} disabled={busy}>
+    <Button onClick={() => void save(undefined, false)} disabled={blocked}>
       Trazer de volta
     </Button>
   ) : (
@@ -313,7 +318,7 @@ export function TrackEditor({
         <>
           <Button
             variant="outline"
-            disabled={busy}
+            disabled={blocked}
             onClick={() =>
               confirm({
                 title: 'Tirar a trilha do ar?',
@@ -328,7 +333,7 @@ export function TrackEditor({
           </Button>
           <Button
             onClick={() => void save('published')}
-            disabled={busy || !dirty || issue !== null}
+            disabled={blocked || !dirty || issue !== null}
           >
             Publicar alterações
           </Button>
@@ -338,13 +343,13 @@ export function TrackEditor({
           <Button
             variant="outline"
             onClick={() => void save()}
-            disabled={busy || !dirty || issue !== null}
+            disabled={blocked || !dirty || issue !== null}
           >
             Salvar rascunho
           </Button>
           <Button
             onClick={() => void save('published')}
-            disabled={busy || issue !== null || form.items.length === 0}
+            disabled={blocked || issue !== null || form.items.length === 0}
           >
             Publicar
           </Button>
@@ -568,11 +573,11 @@ export function TrackEditor({
                         {unit ? (
                           <Field
                             label={`Unidade ${groupIndex + 1} de ${groups.length}`}
-                            htmlFor={`unidade-${unit.id}`}
+                            htmlFor={`unidade-titulo-${unit.id}`}
                             className="min-w-[14rem] flex-1"
                           >
                             <Input
-                              id={`unidade-${unit.id}`}
+                              id={`unidade-titulo-${unit.id}`}
                               value={unit.title}
                               maxLength={80}
                               disabled={!editable}
@@ -622,6 +627,60 @@ export function TrackEditor({
                           </div>
                         ) : null}
                       </div>
+                      {unit ? (
+                        // Marco B (B6): o resumo e a animação da unidade, como os do módulo.
+                        <div className="grid gap-3 md:grid-cols-2">
+                          <Field
+                            label="Resumo"
+                            htmlFor={`unidade-resumo-${unit.id}`}
+                            hint="Opcional. Uma frase curta que a criança vê no começo da unidade."
+                          >
+                            <Input
+                              id={`unidade-resumo-${unit.id}`}
+                              value={unit.summary ?? ''}
+                              maxLength={BAND_TRACK_UNIT_SUMMARY_MAX}
+                              disabled={!editable}
+                              onChange={(event) =>
+                                setUnits(
+                                  units.map((other) =>
+                                    other.id === unit.id
+                                      ? { ...other, summary: event.target.value || null }
+                                      : other,
+                                  ),
+                                )
+                              }
+                            />
+                          </Field>
+                          {form.audience === 'kids' ? (
+                            <Field
+                              label="Animação"
+                              htmlFor={`unidade-animacao-${unit.id}`}
+                              hint="Opcional. A animação do ediSVG aparece ao lado do caminho, no começo da unidade."
+                            >
+                              {editable ? (
+                                <ModuleAnimationUploader
+                                  inputId={`unidade-animacao-${unit.id}`}
+                                  value={unit.animation}
+                                  onChange={(animation) =>
+                                    setUnits(
+                                      (form.units ?? []).map((other) =>
+                                        other.id === unit.id ? { ...other, animation } : other,
+                                      ),
+                                    )
+                                  }
+                                  onUploadingChange={(on) =>
+                                    setUploading((count) => Math.max(0, count + (on ? 1 : -1)))
+                                  }
+                                />
+                              ) : (
+                                <p className="text-sm text-muted-foreground">
+                                  {unit.animation ? unit.animation.title : 'Sem animação.'}
+                                </p>
+                              )}
+                            </Field>
+                          ) : null}
+                        </div>
+                      ) : null}
                       {group.indexes.length === 0 ? (
                         <p className="text-sm text-muted-foreground">
                           Nenhum item nesta unidade. Mova um item para cá ou adicione uma etapa.

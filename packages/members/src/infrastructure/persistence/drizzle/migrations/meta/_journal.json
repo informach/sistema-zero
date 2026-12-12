@@ -2304,6 +2304,13 @@
       "when": 1797065279835,
       "tag": "0328_opposite_richard_fisk",
       "breakpoints": true
+    },
+    {
+      "idx": 329,
+      "version": "7",
+      "when": 1797066577072,
+      "tag": "0329_careful_smasher",
+      "breakpoints": true
     }
   ]
 }

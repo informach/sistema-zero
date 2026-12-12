@@ -27,6 +27,7 @@ import {
   type BandTrackView,
 } from '@sistemazero/core/band-tracks'
 import { AGE_BAND_BNCC_YEARS, type BnccYear } from '@sistemazero/core/bncc'
+import type { ModuleAnimation } from '@sistemazero/core/course/module-animation'
 import {
   CREATOR_CAPABILITY_LABELS,
   type CreatorCapability,
@@ -389,6 +390,9 @@ export interface TrackFormUnit {
   readonly title: string
   /** O prêmio próprio do baú; `null` = o padrão. */
   readonly chest: BandTrackChest | null
+  /** O resumo e a animação (Marco B, B6), como os do módulo do curso. */
+  readonly summary: string | null
+  readonly animation: ModuleAnimation | null
 }
 
 export interface TrackForm {
@@ -413,7 +417,13 @@ export function trackForm(track: BandTrackView): TrackForm {
     ageBand: track.ageBand,
     nextTrackId: track.nextTrackId,
     goalsText: track.goals.join('\n'),
-    units: (track.units ?? []).map(({ id, title, chest }) => ({ id, title, chest })),
+    units: (track.units ?? []).map(({ id, title, chest, summary, animation }) => ({
+      id,
+      title,
+      chest,
+      summary: summary ?? null,
+      animation: animation ?? null,
+    })),
     items: [...track.items]
       .sort((a, b) => a.position - b.position)
       .map(
@@ -549,6 +559,9 @@ export function moveItemInUnit(
   return next
 }
 
+/** Uma unidade nova: sem prêmio próprio, sem resumo e sem animação. */
+const EMPTY_UNIT = { chest: null, summary: null, animation: null } as const
+
 /**
  * "Nova unidade": a primeira vez transforma a "Unidade 1" implícita em unidade de verdade (com
  * os itens de agora) e acrescenta a segunda; depois, acrescenta no fim.
@@ -559,14 +572,14 @@ export function addUnit(
 ): Pick<TrackForm, 'units' | 'items'> {
   const units = form.units ?? []
   if (units.length === 0) {
-    const first = { id: newId(), title: 'Unidade 1', chest: null }
+    const first = { id: newId(), title: 'Unidade 1', ...EMPTY_UNIT }
     return {
-      units: [first, { id: newId(), title: 'Unidade 2', chest: null }],
+      units: [first, { id: newId(), title: 'Unidade 2', ...EMPTY_UNIT }],
       items: form.items.map((item) => ({ ...item, unit: first.id })),
     }
   }
   return {
-    units: [...units, { id: newId(), title: `Unidade ${units.length + 1}`, chest: null }],
+    units: [...units, { id: newId(), title: `Unidade ${units.length + 1}`, ...EMPTY_UNIT }],
     items: form.items,
   }
 }

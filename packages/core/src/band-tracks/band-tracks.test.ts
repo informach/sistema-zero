@@ -283,3 +283,42 @@ describe('as unidades da trilha e o baú da unidade (Marco B, B4 e B5)', () => {
     expect(bandTrackUnitLine(1, 4)).toBe('Unidade 2 de 4')
   })
 })
+
+describe('o resumo e a animação da unidade (Marco B, B6)', () => {
+  const U = '7a1b2c3d-4e5f-4a6b-8c7d-0e1f2a3b4c53'
+  const sha = 'a'.repeat(64)
+  const animation = {
+    format: 'edi-animation',
+    version: 1,
+    url: 'https://media.example.com/admin/module-animation/x/animation.edi-animation.json',
+    title: 'Nave',
+    sha256: sha,
+    bytes: 1000,
+    poster: {
+      url: 'https://media.example.com/admin/module-animation/x/poster.png',
+      width: 320,
+      height: 240,
+      sha256: sha,
+    },
+  }
+  const unit = { id: U, title: 'Primeiros passos', chest: null }
+  test('opcionais; a animação é a mesma do módulo do curso', () => {
+    expect(BandTrackCreateSchema.safeParse({ ...base, units: [unit] }).success).toBe(true)
+    expect(
+      BandTrackCreateSchema.safeParse({
+        ...base,
+        units: [{ ...unit, summary: 'Mover o herói e contar pontos.', animation }],
+      }).success,
+    ).toBe(true)
+    expect(
+      BandTrackCreateSchema.safeParse({ ...base, units: [{ ...unit, summary: 'x'.repeat(201) }] })
+        .success,
+    ).toBe(false)
+    expect(
+      BandTrackCreateSchema.safeParse({
+        ...base,
+        units: [{ ...unit, animation: { ...animation, url: 'javascript:alert(1)' } }],
+      }).success,
+    ).toBe(false)
+  })
+})

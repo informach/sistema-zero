@@ -13,6 +13,7 @@ import { cn } from '@/lib/cn'
 import { fromTrack } from '@/lib/course-return'
 import { savePlatformPreference } from '@/lib/save-platform-preference'
 import { TrackChestList } from '../band-tracks/track-chest'
+import { UnitAnimationThumb } from '../band-tracks/unit-animation'
 
 type Vista = 'path' | 'list'
 
@@ -83,12 +84,20 @@ export function ArquitetoTrilha({
                 return (
                   <Fragment key={`${item.kind}:${item.id}`}>
                     {comeca ? (
-                      <li className="flex flex-col pt-2">
-                        <span className="font-extrabold text-(--sz-ink-muted) text-xs uppercase tracking-[0.06em]">
-                          {bandTrackUnitLine(comeca.order, comeca.total)} · {comeca.unit.done} de{' '}
-                          {comeca.unit.count}
+                      <li className="flex items-center gap-3 pt-2">
+                        <span className="flex min-w-0 flex-1 flex-col">
+                          <span className="font-extrabold text-(--sz-ink-muted) text-xs uppercase tracking-[0.06em]">
+                            {bandTrackUnitLine(comeca.order, comeca.total)} · {comeca.unit.done} de{' '}
+                            {comeca.unit.count}
+                          </span>
+                          <span className="font-black">{comeca.unit.title}</span>
+                          {comeca.unit.summary ? (
+                            <span className="font-bold text-(--sz-ink-muted) text-sm">
+                              {comeca.unit.summary}
+                            </span>
+                          ) : null}
                         </span>
-                        <span className="font-black">{comeca.unit.title}</span>
+                        <UnitAnimationThumb animation={comeca.unit.animation} className="size-16" />
                       </li>
                     ) : null}
                     <LinhaDaEtapa

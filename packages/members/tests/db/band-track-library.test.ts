@@ -177,8 +177,8 @@ describe.skipIf(!accessRightsDatabaseUrl)('a biblioteca inteira na trilha (Postg
       featured: false,
       archived: false,
       units: [
-        { id: u1, title: 'Primeiros passos', chest: null },
-        { id: u2, title: 'Regras de jogo', chest: { xp: 120, coins: 70 } },
+        { id: u1, title: 'Primeiros passos', chest: null, summary: '  Mover o herói.  ' },
+        { id: u2, title: 'Regras de jogo', chest: { xp: 120, coins: 70 }, summary: '   ' },
       ],
     }
     const created = await tracks.create('kids', record, randomUUID(), new Date())
@@ -187,6 +187,11 @@ describe.skipIf(!accessRightsDatabaseUrl)('a biblioteca inteira na trilha (Postg
       [u2, 1, { xp: 120, coins: 70 }],
     ])
     expect(created.items[0]?.unitId).toBe(u2)
+    // Marco B (B6): o resumo gravado sem espaços; vazio vira nulo; sem animação = nulo.
+    expect(created.units?.map((unit) => [unit.summary, unit.animation])).toEqual([
+      ['Mover o herói.', null],
+      [null, null],
+    ])
     const [published] = await reader.byIds([created.id], 'kids')
     expect(published?.units?.map((unit) => unit.title)).toEqual([
       'Primeiros passos',

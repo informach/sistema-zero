@@ -19,6 +19,7 @@ import {
   type LearnerTrackView,
   learnerTrackSections,
 } from '@sistemazero/core/band-tracks'
+import type { ModuleAnimation } from '@sistemazero/core/course/module-animation'
 import { toLearnerPedagogicalClassifications } from '@sistemazero/core/learning-difficulty'
 import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
 import type { CurrentLearningActorContext } from '@sistemazero/core/learning-identity/current-actor'
@@ -72,6 +73,9 @@ export interface TrackUnitGroup {
   readonly title: string
   readonly chest: BandTrackChest | null
   readonly items: readonly OpenableTrackItem[]
+  /** O resumo e a animação da unidade (Marco B, B6); `null` na implícita. */
+  readonly summary: string | null
+  readonly animation: ModuleAnimation | null
 }
 
 /**
@@ -91,6 +95,8 @@ export function trackUnitGroups(
     id: unit.id.toLowerCase(),
     title: unit.title,
     chest: unit.chest,
+    summary: 'summary' in unit ? (unit.summary ?? null) : null,
+    animation: 'animation' in unit ? (unit.animation ?? null) : null,
     items: [] as OpenableTrackItem[],
   }))
   const first = groups[0]
@@ -377,6 +383,8 @@ export class LearnerTracksService {
             count: views.length,
             done,
             chest: unitChestView(plan, opened.has(group.id), done, views.length),
+            ...(group.summary ? { summary: group.summary } : {}),
+            ...(group.animation ? { animation: group.animation } : {}),
           }
           units.push(unit)
           plans.set(`${track.id}:${group.id}`, { plan, unit })

@@ -715,13 +715,13 @@ describe('as unidades da trilha (Marco B, B5)', () => {
     // Sem unidades, a "Unidade 1" implícita com os itens de antes.
     expect(text()).toContain('Unidade 1')
     await click(button('Nova unidade'))
-    const titulos = [...document.querySelectorAll<HTMLInputElement>('input[id^="unidade-"]')]
+    const titulos = [...document.querySelectorAll<HTMLInputElement>('input[id^="unidade-titulo-"]')]
     expect(titulos.map((el) => el.value)).toEqual(['Unidade 1', 'Unidade 2'])
     // Mover o segundo item para a Unidade 2.
     const mover = document.querySelector<HTMLSelectElement>(
       '[aria-label="Unidade de Patrulha Espacial"]',
     )
-    const segunda = titulos[1]?.id.replace('unidade-', '') ?? ''
+    const segunda = titulos[1]?.id.replace('unidade-titulo-', '') ?? ''
     await act(async () => {
       if (!mover) throw new Error('sem seletor')
       mover.value = segunda
@@ -743,6 +743,27 @@ describe('as unidades da trilha (Marco B, B5)', () => {
       ['Unidade 2', { xp: 60, coins: 35 }],
     ])
     expect(patch?.items?.map((item) => item.unit)).toEqual([patch?.units?.[0]?.id, segunda])
+    await act(async () => root.unmount())
+  })
+})
+
+describe('o resumo e a animação da unidade (Marco B, B6)', () => {
+  test('resumo vai no PATCH; o envio da animação fica em cada unidade', async () => {
+    const root = await mount(<TrackEditor trackId={TRACK} currentRole="admin" />)
+    await click(button('Nova unidade'))
+    const resumos = [...document.querySelectorAll<HTMLInputElement>('input[id^="unidade-resumo-"]')]
+    expect(resumos).toHaveLength(2)
+    expect(document.querySelectorAll('input[id^="unidade-animacao-"]')).toHaveLength(2)
+    await setValue(resumos[0] ?? null, 'Mover o herói e contar pontos.')
+    calls.length = 0
+    await click(button('Publicar alterações'))
+    const patch = calls.find((call) => call.method === 'PATCH')?.body as {
+      units?: { summary: string | null; animation: unknown }[]
+    }
+    expect(patch?.units?.map((unit) => [unit.summary, unit.animation])).toEqual([
+      ['Mover o herói e contar pontos.', null],
+      [null, null],
+    ])
     await act(async () => root.unmount())
   })
 })

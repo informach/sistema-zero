@@ -14,6 +14,7 @@ import type {
   BandTrackView,
 } from '@sistemazero/core/band-tracks'
 import type { CourseDestination, CourseOrigin } from '@sistemazero/core/course/distribution'
+import type { ModuleAnimation } from '@sistemazero/core/course/module-animation'
 import type { PedagogicalClassifications } from '@sistemazero/core/learning-difficulty'
 import { DomainError } from '../shared/errors'
 
@@ -180,6 +181,9 @@ export interface PublishedTrackUnit {
   readonly position: number
   /** O prêmio próprio do baú; `null` = o padrão. */
   readonly chest: BandTrackChest | null
+  /** O resumo e a animação da unidade (Marco B, B6). */
+  readonly summary?: string | null
+  readonly animation?: ModuleAnimation | null
 }
 
 export interface PublishedBandTrack {

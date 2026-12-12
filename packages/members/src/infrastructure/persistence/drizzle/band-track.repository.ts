@@ -14,6 +14,7 @@ import type {
 } from '@sistemazero/core/band-tracks'
 import { BAND_TRACK_MESSAGES } from '@sistemazero/core/band-tracks'
 import type { CourseOrigin } from '@sistemazero/core/course/distribution'
+import { moduleAnimation } from '@sistemazero/core/course/module-animation'
 import { and, asc, eq, inArray, sql } from 'drizzle-orm'
 import {
   type BandTrackBrief,
@@ -164,6 +165,8 @@ export class DrizzleBandTrackRepository implements BandTrackRepository {
             row.chestXp === null || row.chestCoins === null
               ? null
               : { xp: row.chestXp, coins: row.chestCoins },
+          summary: row.summary,
+          animation: moduleAnimation(row.animation),
         },
       ])
     return byTrack
@@ -543,6 +546,9 @@ export class DrizzleBandTrackRepository implements BandTrackRepository {
         position,
         chestXp: unit.chest?.xp ?? null,
         chestCoins: unit.chest?.coins ?? null,
+        // Marco B (B6): o resumo vazio vira nulo; a animação é a referência já conferida.
+        summary: unit.summary?.trim() ? unit.summary.trim() : null,
+        animation: unit.animation ?? null,
       }
       const saved = await executor
         .insert(editorialTrackUnits)

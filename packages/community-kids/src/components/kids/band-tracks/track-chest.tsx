@@ -14,6 +14,7 @@ import { toast } from 'sonner'
 import { cn } from '@/lib/cn'
 import { ChestClosedFallback, ChestIcon } from '../chest-icon'
 import { ChestReward } from '../chest-reward'
+import { UnitAnimationThumb } from './unit-animation'
 
 /**
  * O baú no fim de uma unidade da trilha (Marco B, B5). O da última unidade é o baú grande da
@@ -300,7 +301,15 @@ export function TrackChestList({
               <span className="font-black text-(--sz-ink-muted) text-xs uppercase tracking-[0.06em]">
                 {bandTrackUnitLine(index, units.length)} · {unit.done} de {unit.count} feitos
               </span>
-              <span className="font-black text-lg leading-tight">{unit.title}</span>
+              <span className="flex items-center gap-3">
+                <span className="flex min-w-0 flex-1 flex-col">
+                  <span className="font-black text-lg leading-tight">{unit.title}</span>
+                  {unit.summary ? (
+                    <span className="font-bold text-(--sz-ink-muted) text-sm">{unit.summary}</span>
+                  ) : null}
+                </span>
+                <UnitAnimationThumb animation={unit.animation} className="size-16" />
+              </span>
               {target ? (
                 <TrackChest
                   target={target}

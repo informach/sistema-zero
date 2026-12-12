@@ -186,7 +186,13 @@ export class BandTrackService {
       // Marco B (B5): as unidades de agora quando o patch não as manda (os ids ficam).
       units:
         patch.units ??
-        (current.units ?? []).map(({ id: unitId, title, chest }) => ({ id: unitId, title, chest })),
+        (current.units ?? []).map(({ id: unitId, title, chest, summary, animation }) => ({
+          id: unitId,
+          title,
+          chest,
+          summary: summary ?? null,
+          animation: animation ?? null,
+        })),
     }
     await this.assertRecord(id, current.audience, record, {
       band: record.ageBand !== current.ageBand,

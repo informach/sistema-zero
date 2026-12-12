@@ -1,6 +1,7 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { BandTrackAudience, BandTrackItemKind } from '@sistemazero/core/band-tracks'
 import type { CourseDestination, CourseOrigin } from '@sistemazero/core/course/distribution'
+import { moduleAnimation } from '@sistemazero/core/course/module-animation'
 import { coursePedagogicalClassifications } from '@sistemazero/core/learning-difficulty'
 import { and, eq, inArray, isNotNull, type SQL, sql } from 'drizzle-orm'
 import type {
@@ -150,8 +151,11 @@ export class DrizzleLearnerTrackReader implements LearnerTrackReader {
       position: number
       chest_xp: number | null
       chest_coins: number | null
+      summary: string | null
+      animation: unknown
     }>(sql`
-      select u.track_id, u.id, u.title, u.position, u.chest_xp, u.chest_coins
+      select u.track_id, u.id, u.title, u.position, u.chest_xp, u.chest_coins, u.summary,
+        u.animation
       from members.editorial_track_units u
       where u.track_id in (${ids})
       order by u.track_id, u.position`)
@@ -173,6 +177,8 @@ export class DrizzleLearnerTrackReader implements LearnerTrackReader {
             unit.chest_xp === null || unit.chest_coins === null
               ? null
               : { xp: Number(unit.chest_xp), coins: Number(unit.chest_coins) },
+          summary: unit.summary,
+          animation: moduleAnimation(unit.animation),
         })),
       items: [...items]
         .filter((row) => row.track_id === track.id)

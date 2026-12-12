@@ -8267,9 +8267,16 @@ export const editorialTrackUnits = members.table(
     position: integer('position').notNull(),
     chestXp: integer('chest_xp'),
     chestCoins: integer('chest_coins'),
+    // Marco B (B6): o resumo curto e a animação do ediSVG, como os do módulo do curso.
+    summary: text('summary'),
+    animation: jsonb('animation').$type<ModuleAnimation>(),
   },
   (t) => [
     index('editorial_track_units_track_idx').on(t.trackId, t.position),
+    check(
+      'editorial_track_units_summary_check',
+      sql`${t.summary} is null or char_length(${t.summary}) <= 200`,
+    ),
     check('editorial_track_units_title_check', sql`char_length(${t.title}) between 3 and 80`),
     check('editorial_track_units_position_check', sql`${t.position} >= 0`),
     check(

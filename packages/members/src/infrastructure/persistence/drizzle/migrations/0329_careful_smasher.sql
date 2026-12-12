@@ -1,0 +1,3 @@
+ALTER TABLE "members"."editorial_track_units" ADD COLUMN "summary" text;--> statement-breakpoint
+ALTER TABLE "members"."editorial_track_units" ADD COLUMN "animation" jsonb;--> statement-breakpoint
+ALTER TABLE "members"."editorial_track_units" ADD CONSTRAINT "editorial_track_units_summary_check" CHECK ("members"."editorial_track_units"."summary" is null or char_length("members"."editorial_track_units"."summary") <= 200);

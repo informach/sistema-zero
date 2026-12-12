@@ -11,6 +11,7 @@ import { fromTrack } from '@/lib/course-return'
 import { savePlatformPreference } from '@/lib/save-platform-preference'
 import { PedagogicalDifficultyBadges } from '../pedagogical-difficulty-badges'
 import { TrackChestList } from './track-chest'
+import { UnitAnimationThumb } from './unit-animation'
 
 export function TrackExplorer({
   track,
@@ -91,12 +92,18 @@ export function TrackExplorer({
           return (
             <Fragment key={`${item.kind}:${item.id}`}>
               {comeca ? (
-                <li className="flex flex-col pt-2">
-                  <span className="font-bold text-muted-foreground text-sm">
-                    {bandTrackUnitLine(comeca.order, comeca.total)} · {comeca.unit.done} de{' '}
-                    {comeca.unit.count}
+                <li className="flex items-center gap-4 pt-2">
+                  <span className="flex min-w-0 flex-1 flex-col">
+                    <span className="font-bold text-muted-foreground text-sm">
+                      {bandTrackUnitLine(comeca.order, comeca.total)} · {comeca.unit.done} de{' '}
+                      {comeca.unit.count}
+                    </span>
+                    <span className="sz-display text-lg">{comeca.unit.title}</span>
+                    {comeca.unit.summary ? (
+                      <span className="text-muted-foreground">{comeca.unit.summary}</span>
+                    ) : null}
                   </span>
-                  <span className="sz-display text-lg">{comeca.unit.title}</span>
+                  <UnitAnimationThumb animation={comeca.unit.animation} className="size-20" />
                 </li>
               ) : null}
               <li

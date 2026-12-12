@@ -273,3 +273,29 @@ XX-3 Trilha com biblioteca, XX-7 Baú aberto, ADM-1 e ADM-2.
   abrir); (2) se o prêmio próprio tiver 0 XP, as moedas não entram (a carteira só ganha com XP no
   motor de hoje); (3) o curso que a criança não acessa mais não segura o baú da unidade (os
   módulos dele ficam fora); (4) a trilha desafio (itens da faixa seguinte) não tem baú.
+
+### B6: a unidade da trilha igual ao módulo do curso
+
+- **Core:** a unidade ganhou `summary` (até 200 letras, opcional) e `animation` (o mesmo
+  `ModuleAnimationSchema` do módulo do curso: o `.edi-animation.json` do ediSVG, com o pôster), na
+  entrada do editor, na visão do Admin e na leitura da criança (`LearnerTrackUnitView`).
+- **Members:** migration gerada `0329_careful_smasher` (`editorial_track_units.summary` com CHECK
+  de 200 e `animation` jsonb). O resumo vazio vira nulo; a animação é a referência já conferida
+  pelo contrato (a mesma regra da do módulo). Leitura da criança e do Admin com os dois campos; a
+  "Unidade 1" implícita não tem nenhum. ⚠️ Na integração com a staging, as migrations 0328 e 0329
+  deste ramo saem e são geradas de novo de uma vez (a staging já tem uma 0328 própria).
+- **Envio da animação:** o mesmo da do módulo (`ModuleAnimationUploader` → `/api/media/module-animation`
+  no BFF do Admin, R2 público em `admin/module-animation/`). Nenhuma rota nova no gateway.
+- **Admin:** em cada unidade, título, resumo e o mesmo uploader dos módulos; gravar espera o envio
+  terminar.
+- **Kids:** da Faísca ao Inventor, o caminho virou um trecho por unidade, como o módulo da página do
+  curso: o cabeçalho (título, "Unidade 2 de 4 · 1 de 3", resumo) e o `TrailUnitBody` com a animação
+  ao lado do caminho, no lado alternado; o baú no fim. As figuras fixas (o Zappy e o gatinho) saíram
+  do caminho; a unidade sem animação fica só com o texto. A Lista, o Arquiteto e o Visionário/Realizador
+  mostram o título, o resumo e a animação pequena (`UnitAnimationThumb`) no cabeçalho da unidade. A
+  trilha sem unidades continua com o caminho de sempre, agora sem as figuras fixas.
+- **Movimento:** o `EdiAnimation` já mostra só o pôster com "reduzir movimento" do aparelho (e com
+  economia de dados). Ficou um `TODO(Marco A, integração)` em `faisca-trilha.tsx` e
+  `unit-animation.tsx` para seguir também o "Menos movimento" dos Apoios (`useMenosMovimento`).
+- **Decisão para a dona:** a trilha antiga sem unidades também perdeu o Zappy e o gatinho do caminho
+  (a regra pedia tirar as figuras fixas do mapa); para ganhar animação, basta criar as unidades.
