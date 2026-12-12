@@ -7,6 +7,7 @@ import {
   type SectionJavaScriptProjectCheck,
 } from '@sistemazero/core/learning'
 import { prepareStudioSectionObjectives } from '../projectCheckAuthoring'
+import naveFixture from './fixtures/art-slot-nave-roundtrip.json'
 import fixture from './fixtures/art-slot-role-roundtrip.json'
 
 function checks() {
@@ -16,6 +17,22 @@ function checks() {
     (check): check is SectionJavaScriptProjectCheck => check.programmingLanguage !== 'python',
   )
 }
+
+test('the actual Meu Jeito entry round trip can be checked before drawing the animated ship', () => {
+  const completion: unknown = { version: 1, blockIds: [], projectChecks: naveFixture.checks }
+  if (!isSectionCompletion(completion)) throw new Error('Invalid captured official criteria')
+  const checks = (completion.projectChecks ?? []).filter(
+    (check): check is SectionJavaScriptProjectCheck => check.programmingLanguage !== 'python',
+  )
+  const prepared = prepareStudioSectionObjectives(
+    checks,
+    naveFixture.candidate,
+    naveFixture.initial,
+    naveFixture.references,
+  )
+  expect(prepared.executionChecks).toHaveLength(6)
+  expect(prepared.finish().passed).toBe(false)
+})
 
 test('the real Pinta-to-Studio browser round trip keeps object roles after material and literal representation changes', () => {
   const prepared = prepareStudioSectionObjectives(

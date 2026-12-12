@@ -15,9 +15,9 @@ import { changeDraft, readDraft } from '../draft-authoring-helpers'
 import { buildApp, seedSampleCourse } from '../helpers'
 
 const actor = '11111111-1111-1111-1111-111111111111'
-function importedStudioContent(content: DraftBlockContent, lessonId: string): DraftBlockContent {
+function importedStudioContent(content: { kind: string }, lessonId: string): DraftBlockContent {
   if (typeof content !== 'object' || content === null || !('projectExamples' in content))
-    return content
+    return { ...content }
   const examples = readManifestStudioProjectExamples(content.projectExamples)
   if (examples.kind !== 'valid') throw new Error('Invalid source example registry')
   return {
