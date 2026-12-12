@@ -62,7 +62,7 @@ const generatedOutputs = new Set([
 ])
 // Historical integration notes must be rewritten for the actual production package,
 // retaining the production certificate/migration notes rather than unrelated Family chapters.
-const documentationOutputs = new Set(['packages/members/CLAUDE.md'])
+const documentationOutputs = new Set(['packages/core/CLAUDE.md', 'packages/members/CLAUDE.md'])
 const deferredGenerated = []
 const deferredDocumentation = []
 let conflict
