@@ -51,7 +51,7 @@ describe('o Resumo de quem ainda não tem criança na família', () => {
       />,
     )
     expect(
-      screen.getByRole('link', { name: 'Abrir os cursos para pais' }).getAttribute('href'),
+      screen.getByRole('link', { name: 'Abrir os cursos para você' }).getAttribute('href'),
     ).toBe('/aprender')
     expect(screen.getByText('Ainda não há nenhuma criança na sua família.')).toBeTruthy()
     expect(screen.queryByRole('link', { name: 'Ir para a área da criança' }) === null).toBe(true)

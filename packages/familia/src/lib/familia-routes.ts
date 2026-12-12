@@ -23,6 +23,9 @@ export const FAMILIA_ROUTES = {
   ingressoDeOficina: '/conta/oficina',
   conviteDeOficina: '/convite/oficina',
   ajuda: '/ajuda',
+  recados: '/recados',
+  // A aba Mais do celular (redesenho do Realizador, 12/12/2026).
+  mais: '/mais',
 } as const
 
 const segment = (value: string) => encodeURIComponent(value)

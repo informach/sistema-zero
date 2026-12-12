@@ -44,7 +44,7 @@ export function PersonAvatar({
 
 /**
  * O menu do perfil: nome e e-mail no cabeçalho, Seu progresso com o resumo da gamificação e os
- * lugares pessoais (`PROFILE_LINKS`: Recados com os não lidos, oficinas, Arquipélago, certificados,
+ * lugares pessoais (`PROFILE_LINKS`: oficinas, Arquipélago, certificados,
  * avatar, espaço 3D, compras) e Sair. No celular (`avatar`) ele também leva Conta e Ajuda, que no
  * computador ficam no pé do menu lateral (proposta Família: "Conta e Ajuda ficam sempre à mão").
  * É um painel que abre e fecha (botão com `aria-expanded`), não um `role="menu"`: sem as setas do
@@ -127,7 +127,7 @@ export function UserMenu({
           ref={trigger}
           type="button"
           onClick={() => setOpen((value) => !value)}
-          aria-label={`Menu do perfil de ${name}${unread > 0 ? `, ${unreadLabel(unread)}` : ''}`}
+          aria-label={`Menu do perfil de ${name}`}
           aria-expanded={open}
           aria-controls={panelId}
           className={cn(
@@ -140,7 +140,6 @@ export function UserMenu({
               user={user}
               className="size-[calc(2.4*var(--sz-community-rem,1rem))] text-[calc(0.85*var(--sz-community-rem,1rem))]"
             />
-            <UnreadDot count={unread} />
           </span>
           <span className="flex min-w-0 flex-1 flex-col">
             <strong className="truncate text-(--texto-claro) text-[calc(0.9*var(--sz-community-rem,1rem))]">

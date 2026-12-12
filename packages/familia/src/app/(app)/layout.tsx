@@ -9,6 +9,7 @@ import { AdultGamificationProvider } from '@/components/community/gamification-p
 import { BandNamesProvider } from '@/components/familia/band-names-provider'
 import { FamilyLockListener } from '@/components/familia/parents/family-lock-listener'
 import { actorLabel } from '@/lib/act'
+import { familyHasChildren } from '@/server/family-children'
 import { getAvatarReadonly } from '@/server/members'
 import { isOwnAdultAccountSession } from '@/server/own-account'
 import { readPublicIdentityReadonly } from '@/server/public-identity'
@@ -27,7 +28,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   // de cookie aqui LANÇA). Sem avatar, gateway fora ou access expirado → as iniciais.
   const ownAccount = isOwnAdultAccountSession(session)
   const parent = parentSessionOf(session)
-  const [avatar, gamification, acessoJogo, identity, bandCatalog] = await Promise.all([
+  const [avatar, gamification, acessoJogo, identity, bandCatalog, temCrianca] = await Promise.all([
     getAvatarReadonly().catch(() => null),
     shell.members.getGamificationReadonly({ withRanking: true }).catch(() => null),
     shell.gateway
@@ -38,6 +39,8 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     ownAccount ? readPublicIdentityReadonly() : null,
     // As faixas como a autoria editou (nome, cor, ferramentas): as telas dos filhos e do Aprender.
     shell.members.ageBandsReadonly().catch(() => null),
+    // Com ou sem perfil de criança: o menu mostra Minha família só para quem tem filho.
+    familyHasChildren(session).catch(() => true),
   ])
   if (identity && identity.nickname === null) redirect('/boas-vindas')
   const acesso = AcessoSchema.safeParse(acessoJogo?.status === 200 ? acessoJogo.body : null)
@@ -53,6 +56,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       <CommunityFrame
         user={user}
         arquipelagoLiberado={acesso.success && acesso.data.liberado}
+        temCrianca={temCrianca}
         banner={
           session.act ? (
             <ImpersonationBanner

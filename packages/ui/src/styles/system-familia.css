@@ -3,16 +3,20 @@
  *
  * Vale sob `data-sz-system="familia"` no <html> do app Família. Este arquivo NÃO tem cor: só diz
  * qual papel cada token da paleta (`--sz-community-*`, gerada em `packages/ui/src/tokens`) cumpre
- * no Família. A cor escolhida pela pessoa (`data-sz-palette`) continua valendo; a paleta azul é a
- * das telas da proposta (menu marinho, fundo claro, ação azul, chamada amarela).
+ * no Família. A cor escolhida pela pessoa (`data-sz-palette`) continua valendo.
+ *
+ * Redesenho pelo perfil Realizador (12/12/2026): o Família tem o visual do Realizador do Kids. O
+ * menu e os destaques são CLAROS (os papéis `dark` apontam para o cartão, a linha e a tinta) e a
+ * chamada principal é a cor de ação da paleta, sem o amarelo.
  *
  * Componentes compartilhados seguem lendo os tokens de sempre; nenhum decide cor por público.
  * Teste de contrato: `packages/ui/tests/system-familia.test.ts`.
  */
 [data-sz-system="familia"] {
   /* A bancada: a página clara, o cartão branco, a tinta e a ação. */
-  --sz-familia-page: var(--sz-community-surface-2);
-  --sz-familia-page-alt: var(--sz-community-ground);
+  /* A página é branca, como no Realizador do Kids; o cinza suave fica para os blocos internos. */
+  --sz-familia-page: var(--sz-community-card);
+  --sz-familia-page-alt: var(--sz-community-surface-2);
   --sz-familia-card: var(--sz-community-card);
   --sz-familia-card-step: var(--sz-community-card-step);
   --sz-familia-line: var(--sz-community-line);
@@ -26,20 +30,21 @@
   --sz-familia-on-action: var(--sz-community-on-action);
   --sz-familia-over-action: var(--sz-community-over-action);
 
-  /* O escuro: o menu lateral, as abas do celular e os destaques ("Continue assistindo"). */
-  --sz-familia-dark: var(--sz-community-menu);
-  --sz-familia-dark-2: var(--sz-community-menu-2);
-  --sz-familia-dark-line: var(--sz-community-menu-2);
-  --sz-familia-dark-ink: var(--sz-community-card);
-  --sz-familia-dark-ink-muted: var(--sz-community-menu-text);
-  --sz-familia-dark-icon: var(--sz-community-menu-icon);
-  --sz-familia-dark-glass: var(--sz-community-menu-glass);
+  /* O menu lateral, as abas do celular e os destaques: claros no Realizador (o nome `dark` ficou
+     por contrato; o papel agora é a moldura). */
+  --sz-familia-dark: var(--sz-community-card);
+  --sz-familia-dark-2: var(--sz-community-surface-2);
+  --sz-familia-dark-line: var(--sz-community-line);
+  --sz-familia-dark-ink: var(--sz-community-ink);
+  --sz-familia-dark-ink-muted: var(--sz-community-ink-muted);
+  --sz-familia-dark-icon: var(--sz-community-ink-muted);
+  --sz-familia-dark-glass: var(--sz-community-card);
 
-  /* A chamada principal: o amarelo com o degrau, a mesma em toda paleta (ninguém procura a ação). */
-  --sz-familia-cta: var(--sz-community-yellow);
-  --sz-familia-cta-step: var(--sz-community-amber);
-  --sz-familia-cta-ink: var(--sz-community-ink);
-  --sz-familia-cta-surface: var(--sz-community-yellow-surface);
+  /* A chamada principal: a cor de ação da paleta, chapada (o Realizador não tem degrau). */
+  --sz-familia-cta: var(--sz-community-action);
+  --sz-familia-cta-step: var(--sz-community-action-step);
+  --sz-familia-cta-ink: var(--sz-community-on-action);
+  --sz-familia-cta-surface: var(--sz-community-action-light);
 
   /* Estado: não segue a cor escolhida. */
   --sz-familia-success: var(--sz-community-green);

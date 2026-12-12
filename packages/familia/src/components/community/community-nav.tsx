@@ -12,7 +12,14 @@ import { type CSSProperties, useRef } from 'react'
 import { cn } from '@/lib/cn'
 import type { SessionUserWithAvatar } from '@/lib/types'
 import { useAdultGamification } from './gamification-provider'
-import { FOOTER_ITEMS, isNavItemActive, NAV_ITEMS, type NavItem } from './nav'
+import {
+  FOOTER_ITEMS,
+  isNavItemActive,
+  MOBILE_TABS,
+  NAV_ITEMS,
+  type NavItem,
+  navParaPessoa,
+} from './nav'
 import { unreadLabel } from './recados-badge'
 import { UserMenu } from './user-menu'
 
@@ -22,15 +29,16 @@ import { UserMenu } from './user-menu'
 
 /** O id do menu lateral (a alça aponta para ele) e a largura dele, que a alça acompanha. */
 export const COMMUNITY_SIDEBAR_ID = 'community-sidebar'
-export const COMMUNITY_SIDEBAR_WIDTH = '14.4rem'
+// O menu claro de 240 px do Realizador (redesenho de 12/12/2026).
+export const COMMUNITY_SIDEBAR_WIDTH = '15rem'
 export const communitySidebarWidth = (lesson: boolean) =>
-  lesson ? 'calc(14.4 * 1.125rem)' : COMMUNITY_SIDEBAR_WIDTH
+  lesson ? 'calc(15 * 1.125rem)' : COMMUNITY_SIDEBAR_WIDTH
 
 /**
- * O MENU LATERAL do Família (proposta de 03/12/2026), do `lg` para cima: a logo, os cinco destinos
- * com ícone E texto e, no pé, Conta, Ajuda e o cartão da pessoa (foto com o anel da etapa, nome e
- * etapa), que abre o menu do perfil (Recados com os não lidos, oficinas, avatar, espaço 3D e
- * compras). O item da página atual ganha o destaque e o `aria-current`.
+ * O MENU LATERAL do Família (redesenho pelo perfil Realizador, 12/12/2026), do `lg` para cima: o
+ * menu claro de 240 px com a logo, os destinos com ícone E texto (Minha família só com perfil de
+ * criança) e, no pé, Recados com os não lidos, Ajuda, Conta e o cartão da pessoa, que abre o menu
+ * do perfil. O item da página atual ganha o fundo suave da cor da paleta e o `aria-current`.
  *
  * `collapsed` (27/10/2026): nas telas de foco o menu recolhe (a alça mora no `CommunityFrame`). A
  * coluna encolhe até zero enquanto o conteúdo, de largura fixa, desliza junto para fora da tela:
@@ -42,12 +50,14 @@ export function CommunitySidebar({
   collapsed = false,
   lesson = false,
   arquipelagoLiberado = false,
+  temCrianca = true,
 }: {
   user: SessionUserWithAvatar
   unread: number
   collapsed?: boolean
   lesson?: boolean
   arquipelagoLiberado?: boolean
+  temCrianca?: boolean
 }) {
   const pathname = usePathname() ?? ''
 
@@ -82,20 +92,25 @@ export function CommunitySidebar({
         >
           <SystemLogo
             system="familia"
-            surface="escuro"
+            surface="claro"
             priority
             className="w-[calc(11*var(--sz-community-rem,1rem))]"
           />
         </Link>
         {/* Só a lista rola numa janela baixa: Conta, Ajuda e o cartão da pessoa ficam no pé. */}
         <nav aria-label="Principal" className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto">
-          {NAV_ITEMS.map((item) => (
+          {navParaPessoa(NAV_ITEMS, temCrianca).map((item) => (
             <SidebarLink key={item.href} item={item} active={isNavItemActive(item, pathname)} />
           ))}
         </nav>
-        <nav aria-label="Conta e ajuda" className="flex shrink-0 flex-col gap-1 pt-3">
+        <nav aria-label="Recados, ajuda e conta" className="flex shrink-0 flex-col gap-1 pt-3">
           {FOOTER_ITEMS.map((item) => (
-            <SidebarLink key={item.href} item={item} active={isNavItemActive(item, pathname)} />
+            <SidebarLink
+              key={item.href}
+              item={item}
+              active={isNavItemActive(item, pathname)}
+              badge={item.href === '/recados' ? unread : 0}
+            />
           ))}
         </nav>
         <div className="shrink-0 pt-3">
@@ -120,16 +135,34 @@ function sidebarItemClass(active: boolean) {
   )
 }
 
-function SidebarLink({ item, active }: { item: NavItem; active: boolean }) {
+function SidebarLink({
+  item,
+  active,
+  badge = 0,
+}: {
+  item: NavItem
+  active: boolean
+  /** Os não lidos de Recados: o número ao lado do nome. */
+  badge?: number
+}) {
   const Icon = item.icon
   return (
     <ArquipelagoNavLink
       href={item.href}
       aria-current={active ? 'page' : undefined}
+      aria-label={badge > 0 ? unreadLabel(badge) : undefined}
       className={sidebarItemClass(active)}
     >
       <Icon className="size-6 shrink-0" aria-hidden />
-      {item.label}
+      <span className="min-w-0 flex-1">{item.label}</span>
+      {badge > 0 ? (
+        <span
+          aria-hidden
+          className="inline-grid h-[calc(1.3*var(--sz-community-rem,1rem))] min-w-[calc(1.3*var(--sz-community-rem,1rem))] place-items-center rounded-full bg-(--cta) px-1 font-bold text-(--cta-tinta) text-[calc(0.8*var(--sz-community-rem,1rem))]"
+        >
+          {badge > 9 ? '9+' : badge}
+        </span>
+      ) : null}
     </ArquipelagoNavLink>
   )
 }
@@ -241,11 +274,17 @@ export function CommunityTopBar({
 }
 
 /**
- * As ABAS de baixo do celular (abaixo do `lg`): os cinco destinos (Início, Aprender, Comunidade,
- * Criar e Minha), com ícone E texto e 64 px de altura; o botão amarelo de cada tela fica ao alcance
- * do polegar. Conta, Ajuda e o resto moram no menu do perfil, na barra do topo.
+ * As ABAS de baixo do celular (abaixo do `lg`), claras como no Realizador: Início, Família (só com
+ * perfil de criança), Aprender, Criar e Mais, com ícone E texto. A página Mais junta Recados,
+ * Comunidade, progresso, oficinas, certificados, compras, Conta e Ajuda.
  */
-export function CommunityTabs({ lesson = false }: { lesson?: boolean }) {
+export function CommunityTabs({
+  lesson = false,
+  temCrianca = true,
+}: {
+  lesson?: boolean
+  temCrianca?: boolean
+}) {
   const pathname = usePathname() ?? ''
   const navigation = useRef<HTMLElement>(null)
 
@@ -271,7 +310,7 @@ export function CommunityTabs({ lesson = false }: { lesson?: boolean }) {
         lesson ? 'md:hidden' : 'lg:hidden',
       )}
     >
-      {NAV_ITEMS.map((item) => {
+      {navParaPessoa(MOBILE_TABS, temCrianca).map((item) => {
         const Icon = item.icon
         const current = isNavItemActive(item, pathname)
         return (

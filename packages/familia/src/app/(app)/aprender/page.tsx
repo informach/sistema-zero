@@ -106,7 +106,7 @@ export default async function CatalogPage() {
           </Link>
         }
       >
-        <LearnTabs current="cursos" />
+        <LearnTabs current="cursos" temCrianca={family.length > 0} />
       </PageBand>
       <PageBody>
         {!catalogAvailable ? (
@@ -125,7 +125,7 @@ export default async function CatalogPage() {
             role="status"
             className="sz-card flex flex-col items-center gap-3 px-6 py-8 text-center"
           >
-            <p className="text-muted-foreground">Cursos para pais indisponíveis agora.</p>
+            <p className="text-muted-foreground">Os cursos para você estão indisponíveis agora.</p>
             <a href="/aprender" className="sz-btn-outline">
               Tentar novamente
             </a>

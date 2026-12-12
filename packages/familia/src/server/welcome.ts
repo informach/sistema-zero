@@ -42,9 +42,10 @@ export const WelcomeBodySchema = z.strictObject({
   requestId: z.uuid(),
 })
 
-/** Para onde vai quem termina: com o filho agora, à página das crianças (cadastra ou encontra). */
+/** Para onde vai quem termina: quem marcou acompanhar uma criança vai cadastrá-la; os outros, ao
+ *  Início (que, sem perfil de criança, é todo da pessoa). */
 export function welcomeDestination(audience: AdultPublicIdentityView['welcomeAudience']): string {
-  return audience === 'me_and_child_now' ? '/minha-familia/criancas' : '/'
+  return audience === 'me_and_child_now' ? '/minha-familia/nova-crianca' : '/'
 }
 
 function refuse(code: string, status: number, message?: string) {

@@ -22,7 +22,9 @@ mock.module('next/navigation', () => ({
 }))
 
 const { CommunityFrame } = await import('../src/components/community/community-frame')
-const { FOOTER_ITEMS, isNavItemActive, NAV_ITEMS } = await import('../src/components/community/nav')
+const { FOOTER_ITEMS, isNavItemActive, MOBILE_TABS, NAV_ITEMS, PROFILE_LINKS } = await import(
+  '../src/components/community/nav'
+)
 
 const user = {
   id: 'conta-1',
@@ -33,10 +35,10 @@ const user = {
   avatarUrl: null,
 } as unknown as Parameters<typeof CommunityFrame>[0]['user']
 
-function render(path: string) {
+function render(path: string, temCrianca = true) {
   pathname = path
   return renderToStaticMarkup(
-    <CommunityFrame user={user} banner={null}>
+    <CommunityFrame user={user} banner={null} temCrianca={temCrianca}>
       <p>conteúdo</p>
     </CommunityFrame>,
   )
@@ -73,7 +75,7 @@ describe('o menu da esquerda recolhe, como no Kids', () => {
 
   test('a alça acompanha a largura real do menu', () => {
     const nav = source('src/components/community/community-nav.tsx')
-    expect(nav).toContain("COMMUNITY_SIDEBAR_WIDTH = '14.4rem'")
+    expect(nav).toContain("COMMUNITY_SIDEBAR_WIDTH = '15rem'")
     expect(source('src/components/community/community-frame.tsx')).toContain(
       'openOffset={menuWidth}',
     )
@@ -82,8 +84,8 @@ describe('o menu da esquerda recolhe, como no Kids', () => {
     )
     // A mesma medida veste a coluna e a alça, inclusive sob o tema da aula.
     for (const [path, width] of [
-      ['/quarto', '14.4rem'],
-      ['/cursos/curso/aulas/aula', 'calc(14.4 * 1.125rem)'],
+      ['/quarto', '15rem'],
+      ['/cursos/curso/aulas/aula', 'calc(15 * 1.125rem)'],
     ] as const) {
       const html = render(path)
       expect(html).toContain(`--sz-community-sidebar-width:${width}`)
@@ -117,18 +119,21 @@ describe('o Meu espaço 3D ocupa a tela, como o avatar', () => {
   })
 })
 
-describe('o menu do Família: cinco destinos, Conta e Ajuda (proposta Família, 03/12/2026)', () => {
-  test('os cinco destinos na ordem, Conta e Ajuda no pé e nenhuma porta para instituições', () => {
+describe('o menu do Família no Realizador (redesenho de 12/12/2026)', () => {
+  test('os destinos na ordem, Recados, Ajuda e Conta no pé e nenhuma porta para instituições', () => {
     const html = render('/aprender')
     expect(html).not.toContain('/instituicao')
     expect(html).not.toContain('Área da instituição')
     expect(NAV_ITEMS.map((item) => item.label)).toEqual([
       'Início',
-      'Aprender',
-      'Comunidade',
-      'Criar',
       'Minha família',
+      'Aprender',
+      'Criar',
+      'Comunidade',
     ])
+    expect(FOOTER_ITEMS.map((item) => item.label)).toEqual(['Recados', 'Ajuda', 'Conta'])
+    // Recados virou item fixo do menu: não mora mais no menu do perfil.
+    expect(PROFILE_LINKS.some((item) => item.href === '/recados')).toBe(false)
     const aside = html.slice(
       html.indexOf('<aside id="community-sidebar"'),
       html.indexOf('</aside>'),
@@ -146,12 +151,36 @@ describe('o menu do Família: cinco destinos, Conta e Ajuda (proposta Família, 
     )
   })
 
-  test('o celular tem as cinco abas, sem "Mais", com o nome inteiro para o leitor de tela', () => {
+  test('o celular tem Início, Família, Aprender, Criar e Mais', () => {
+    expect(MOBILE_TABS.map((item) => item.shortLabel ?? item.label)).toEqual([
+      'Início',
+      'Família',
+      'Aprender',
+      'Criar',
+      'Mais',
+    ])
     const html = render('/criar')
-    expect(html).not.toContain('>Mais<')
-    expect(html).toContain('>Criar<')
+    expect(html).toContain('>Mais<')
     expect(html).toContain('aria-label="Minha família"')
-    expect(html).toContain('>Minha<')
+    expect(html).toContain('>Família<')
+  })
+
+  test('sem perfil de criança, Minha família some do menu e das abas', () => {
+    const html = render('/aprender', false)
+    expect(html).not.toContain('href="/minha-familia"')
+    expect(html).not.toContain('>Família<')
+    expect(html).toContain('href="/mais"')
+    const comCrianca = render('/aprender', true)
+    expect(comCrianca).toContain('href="/minha-familia"')
+  })
+
+  test('a aba Mais acende em Recados, Comunidade, Conta e Ajuda', () => {
+    const mais = MOBILE_TABS.at(-1)
+    if (!mais) throw new Error('sem a aba Mais')
+    for (const path of ['/mais', '/recados', '/comunidade/mural', '/conta/compras', '/ajuda']) {
+      expect(isNavItemActive(mais, path)).toBe(true)
+    }
+    expect(isNavItemActive(mais, '/aprender')).toBe(false)
   })
 
   test('cada destino acende nas próprias páginas', () => {
@@ -165,6 +194,7 @@ describe('o menu do Família: cinco destinos, Conta e Ajuda (proposta Família, 
     // Trilhas por faixa (U2): o Mural é uma aba da Comunidade.
     expect(active('/comunidade/mural')).toEqual(['Comunidade'])
     expect(active('/criador/abc')).toEqual(['Comunidade'])
+    expect(active('/ranking')).toEqual(['Comunidade'])
     expect(active('/minha-familia')).toEqual(['Minha família'])
     expect(active('/conta/compras')).toEqual([])
   })

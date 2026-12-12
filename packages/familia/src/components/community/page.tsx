@@ -4,9 +4,8 @@ import type { ReactNode } from 'react'
 import { cn } from '@/lib/cn'
 
 /**
- * O cabeçalho de toda página do Família (`sz-band`, proposta de 03/12/2026): sobre o fundo claro da
- * página, o sobretítulo, o título na Baloo 2 e a frase de apoio. O escuro fica para os destaques
- * (`sz-palco`).
+ * O cabeçalho de toda página do Família (`sz-band`): sobre o fundo branco da página, o
+ * sobretítulo, o título em Nunito 800 e a frase de apoio (Realizador, 12/12/2026).
  */
 export function PageBand({
   kicker,
@@ -31,7 +30,7 @@ export function PageBand({
         className={cn(
           'sz-page flex flex-col gap-3',
           // A faixa é clara como a página: embaixo, só o respiro até o corpo (que tem o próprio).
-          compact ? 'pt-7 pb-2' : 'pt-10 pb-2 md:pt-12 md:pb-3',
+          compact ? 'pt-6 pb-1' : 'pt-8 pb-1 md:pt-10 md:pb-2',
         )}
       >
         {back ? <BackLink href={back.href} label={back.label} /> : null}
@@ -51,7 +50,7 @@ export function PageBand({
 
 /** O conteúdo da página, abaixo da faixa. */
 export function PageBody({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn('sz-page flex flex-col gap-12 pt-8 pb-16', className)}>{children}</div>
+  return <div className={cn('sz-page flex flex-col gap-10 pt-7 pb-16', className)}>{children}</div>
 }
 
 /** "Voltar a …" com a seta: texto sempre visível e alvo de 48 px. */
