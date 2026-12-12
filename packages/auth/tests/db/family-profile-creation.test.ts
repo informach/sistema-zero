@@ -43,6 +43,7 @@ import { FamilyProfileCreationService } from '../../src/application/profiles/fam
 import { FamilyProfileRequestService } from '../../src/application/profiles/family-profile-request.service'
 import type { LearnerMaterializationGateway } from '../../src/domain/ports/learner-materialization-gateway.port'
 import type { ProfileCapacityGateway } from '../../src/domain/ports/profile-capacity-gateway.port'
+import { DrizzleAccessIdentityRepository } from '../../src/infrastructure/persistence/drizzle/access-identity.repository'
 import { DrizzleAgeAssessmentRepository } from '../../src/infrastructure/persistence/drizzle/age-assessment.repository'
 import { DrizzleAssurancePolicyRepository } from '../../src/infrastructure/persistence/drizzle/assurance-policy.repository'
 import {
@@ -58,6 +59,7 @@ import { DrizzleFamilyProfileDirectory } from '../../src/infrastructure/persiste
 import { DrizzleFamilyProfileRequestRepository } from '../../src/infrastructure/persistence/drizzle/family-profile-request.repository'
 import { DrizzleGuardianInvitationRepository } from '../../src/infrastructure/persistence/drizzle/guardian-invitation.repository'
 import { DrizzleGuardianshipPolicyRepository } from '../../src/infrastructure/persistence/drizzle/guardianship-policy.repository'
+import { DrizzleLearnerLegacyAccessOriginV2Repository } from '../../src/infrastructure/persistence/drizzle/learner-legacy-access-origin-v2.repository'
 import { DrizzleLearnerRemovalRepository } from '../../src/infrastructure/persistence/drizzle/learner-removal.repository'
 import { DrizzleLearnerStorageRepository } from '../../src/infrastructure/persistence/drizzle/learner-storage.repository'
 import { DrizzleLegacyFamilyBridgeRepository } from '../../src/infrastructure/persistence/drizzle/legacy-family-bridge.repository'
@@ -1382,6 +1384,25 @@ describe.skipIf(!configuredUrl)('preparação familiar canônica no PostgreSQL r
     // B owns another financial family; the study context is the child's current custody.
     expect(h.recipient.actor.familyId).not.toBe(h.command.familyId)
     expect(h.storageActor.userId).not.toBe(h.actor.actorId)
+    const origin = await new DrizzleLearnerLegacyAccessOriginV2Repository(db().db, h.clock).read({
+      purpose: 'learner_legacy_access_origin_v2',
+      actor: h.storageActor,
+    })
+    expect(origin).toMatchObject({
+      state: 'resolved',
+      identity: { creatorAccountSnapshotId: h.actor.actorId },
+      financialOrigin: {
+        kind: 'profile_allocation',
+        accountId: null,
+        familyId: h.command.familyId,
+      },
+    })
+    expect(
+      await new DrizzleAccessIdentityRepository(db().db, h.storageRepository).commercialProfile(
+        h.prepared.profileId,
+        h.clock(),
+      ),
+    ).toMatchObject({ model: 'profile_allocation' })
     // Unusable creator login proves this reader's independence; physical removal V2 is separate.
     await db().db.update(users).set({ status: 'blocked' }).where(eq(users.id, h.actor.actorId))
     expect(await h.storageRepository.read(h.storageActor)).toMatchObject({
