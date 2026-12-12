@@ -146,6 +146,24 @@ export function licenseCoverage(
   at: Date,
 ): LicenseCoverage {
   const selection = AccessSelectionSchema.parse(input)
+  return evaluateGrantCoverage(
+    selection,
+    grants,
+    at,
+    (evidence, now) =>
+      allocatedToProfile(evidence.grant, evidence.allocation, selection.profileId, now),
+    selection.profileId,
+  )
+}
+
+/** Shared source/version/time union. Each licensing purpose supplies its real beneficiary rule. */
+export function evaluateGrantCoverage(
+  selection: Pick<AccessSelection, 'resource' | 'action'>,
+  grants: readonly GrantEvidence[] | null,
+  at: Date,
+  appliesToBeneficiary: (evidence: GrantEvidence, now: number) => boolean,
+  dependencyProfileId?: string,
+): LicenseCoverage {
   const now = at.getTime()
   if (!Number.isFinite(now)) throw new Error('Relógio de autorização inválido.')
   if (grants === null) return { state: 'unavailable' }
@@ -164,7 +182,7 @@ export function licenseCoverage(
     if (grant.source.kind === 'work_continuity' && !isContinuityAction(selection.action)) continue
     if (!grantResourceCovers(grant.resource, resource) || !grant.actions.includes(selection.action))
       continue
-    if (!allocatedToProfile(grant, evidence.allocation, selection.profileId, now)) continue
+    if (!appliesToBeneficiary(evidence, now)) continue
     if (grant.status === 'revoked') {
       revoked = true
       continue
@@ -196,10 +214,10 @@ export function licenseCoverage(
       const continuity = grant.source.kind === 'work_continuity'
       if (
         dependency.state === 'unavailable' ||
-        dependency.profileId !== selection.profileId ||
+        dependency.profileId !== dependencyProfileId ||
         (continuity
           ? grant.beneficiary.kind !== 'profile' ||
-            grant.beneficiary.profileId !== selection.profileId ||
+            grant.beneficiary.profileId !== dependencyProfileId ||
             evidence.allocation !== null
           : grant.beneficiary.kind !== 'family' ||
             dependency.familyId !== grant.beneficiary.familyId) ||

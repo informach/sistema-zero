@@ -51,14 +51,16 @@ export const FamilyDependencyLicenseSchema = z.discriminatedUnion('state', [
 ])
 export type FamilyDependencyLicense = z.infer<typeof FamilyDependencyLicenseSchema>
 
+export const CurrentGrantSourceSchema = GrantSourceSchema.extend({
+  state: z.enum(['confirmed', 'revoked', 'unknown', 'unavailable']),
+}).readonly()
+
 export const GrantEvidenceSchema = z
   .strictObject({
     grant: AccessGrantSchema,
     allocation: GrantAllocationSchema.nullable(),
     familyDependency: FamilyDependencyLicenseSchema.nullable(),
-    source: GrantSourceSchema.extend({
-      state: z.enum(['confirmed', 'revoked', 'unknown', 'unavailable']),
-    }).readonly(),
+    source: CurrentGrantSourceSchema,
   })
   .readonly()
 export type GrantEvidence = z.infer<typeof GrantEvidenceSchema>

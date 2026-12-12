@@ -1,0 +1,210 @@
+import { expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
+import {
+  CurrentAccountFamilyMembershipSchema,
+  FamilyAdultSourceEvidenceSchema,
+  familyAdultLicenseCoverage,
+} from '../../src/domain/access-rights/family-adult-license'
+
+const accountId = randomUUID(),
+  peerId = randomUUID(),
+  familyId = randomUUID(),
+  sourceId = randomUUID(),
+  at = new Date('2026-12-12T12:00:00.000Z'),
+  startsAt = '2026-12-01T00:00:00.000Z',
+  endsAt = '2027-01-01T00:00:00.000Z',
+  window = {
+    checkedAt: at.toISOString(),
+    validUntil: '2026-12-12T12:00:02.000Z',
+  }
+function membership(id = accountId) {
+  return CurrentAccountFamilyMembershipSchema.parse({
+    window,
+    facts: {
+      source: 'auth-family-adult-membership-v1',
+      accountId: id,
+      memberships: [{ familyId, familyVersion: 2, membershipVersion: 3, startsAt, endsAt: null }],
+    },
+  })
+}
+function source(id = sourceId) {
+  const origin = { kind: 'purchase', id, version: 1 }
+  return FamilyAdultSourceEvidenceSchema.parse({
+    source: { ...origin, state: 'confirmed' },
+    familyId,
+    profileCapacity: 2,
+    periodsRecorded: true,
+    currentPeriods: [{ startsAt, endsAt, baseSourceId: null, additionalProfiles: null }],
+    grants: [
+      { kind: 'digital_catalog', audience: 'family' },
+      { kind: 'free_tool', tool: 'molda' },
+    ].map((resource) => ({
+      id: randomUUID(),
+      source: origin,
+      resource,
+      beneficiary: { kind: 'family', familyId },
+      actions: ['start', 'read', 'continue', 'export'],
+      startsAt,
+      endsAt,
+      policyVersion: 'v1',
+      status: 'active',
+    })),
+  })
+}
+const selection = (id = accountId) => ({
+  accountId: id,
+  resource: { kind: 'free_tool' as const, tool: 'molda' as const },
+  action: 'start' as const,
+})
+
+test('os dois adultos usam concessões familiares reais sem fabricar perfil, vaga ou matrícula', () => {
+  const fact = source()
+  for (const id of [accountId, peerId]) {
+    const result = familyAdultLicenseCoverage(selection(id), membership(id), [fact], at)
+    expect(result.state).toBe('covered')
+    if (result.state !== 'covered') throw new Error('Fonte familiar não coberta.')
+    expect(result.sourceGrantIds).toEqual([fact.grants[1]?.id])
+    expect(
+      result.grants.every(
+        (entry) => entry.grant.beneficiary.kind === 'family' && entry.allocation === null,
+      ),
+    ).toBe(true)
+    expect(result.validUntil).toBe(Date.parse(window.validUntil))
+  }
+  expect(
+    familyAdultLicenseCoverage(
+      { accountId, resource: { kind: 'course', courseId: randomUUID() }, action: 'read' },
+      membership(),
+      [fact],
+      at,
+    ).state,
+  ).toBe('covered')
+})
+
+test('vínculo não pedido, conta trocada, ausência conhecida e fonte sem comprovação não concedem licença', () => {
+  const fact = source(),
+    member = membership()
+  expect(familyAdultLicenseCoverage(selection(), undefined, [fact], at).state).toBe('unavailable')
+  expect(familyAdultLicenseCoverage(selection(peerId), member, [fact], at).state).toBe(
+    'unavailable',
+  )
+  expect(
+    familyAdultLicenseCoverage(
+      selection(),
+      { ...member, facts: { ...member.facts, memberships: [] } },
+      [fact],
+      at,
+    ).state,
+  ).toBe('not_covered')
+  expect(familyAdultLicenseCoverage(selection(), member, null, at).state).toBe('unavailable')
+  expect(
+    familyAdultLicenseCoverage(selection(), member, [fact], new Date(window.validUntil)).state,
+  ).toBe('unavailable')
+})
+
+test('período base, recursos e ação continuam obrigatórios; extra de filho não vira licença adulta', () => {
+  const fact = source(),
+    member = membership()
+  expect(
+    familyAdultLicenseCoverage(
+      selection(),
+      member,
+      [
+        {
+          ...fact,
+          currentPeriods: [{ startsAt, endsAt, baseSourceId: randomUUID(), additionalProfiles: 1 }],
+        },
+      ],
+      at,
+    ).state,
+  ).toBe('not_covered')
+  expect(
+    familyAdultLicenseCoverage(selection(), member, [{ ...fact, currentPeriods: [] }], at).state,
+  ).toBe('not_covered')
+  expect(
+    familyAdultLicenseCoverage(
+      selection(),
+      member,
+      [{ ...fact, periodsRecorded: false, currentPeriods: [] }],
+      at,
+    ).state,
+  ).toBe('unavailable')
+  expect(
+    familyAdultLicenseCoverage(selection(), member, [{ ...fact, profileCapacity: null }], at).state,
+  ).toBe('not_covered')
+  expect(
+    familyAdultLicenseCoverage({ ...selection(), action: 'mediate' }, member, [fact], at).state,
+  ).toBe('not_covered')
+  expect(
+    familyAdultLicenseCoverage(
+      { ...selection(), resource: { kind: 'workshop_occurrence', occurrenceId: randomUUID() } },
+      member,
+      [fact],
+      at,
+    ).state,
+  ).toBe('not_covered')
+})
+
+test('avulso familiar conserva sua licença explícita e nunca concede biblioteca institucional', () => {
+  const fact = source(),
+    resource = {
+      kind: 'activity_library' as const,
+      libraryId: randomUUID(),
+      catalogAudience: 'family' as const,
+    },
+    first = fact.grants[0]
+  if (!first) throw new Error('Concessão sintética ausente.')
+  const standalone = {
+    ...fact,
+    periodsRecorded: false,
+    currentPeriods: [],
+    grants: [{ ...first, resource }],
+  }
+  expect(
+    familyAdultLicenseCoverage(
+      { accountId, resource, action: 'read' },
+      membership(),
+      [standalone],
+      at,
+    ).state,
+  ).toBe('covered')
+  const institutional = { ...resource, catalogAudience: 'institution' as const }
+  expect(
+    familyAdultLicenseCoverage(
+      { accountId, resource: institutional, action: 'read' },
+      membership(),
+      [{ ...standalone, grants: [{ ...first, resource: institutional }] }],
+      at,
+    ).state,
+  ).toBe('not_covered')
+})
+
+test('uma fonte revogada não corta outra válida; versão divergente e períodos sobrepostos são indisponíveis', () => {
+  const fact = source(),
+    other = source(randomUUID()),
+    member = membership(),
+    revoked = { ...fact, source: { ...fact.source, state: 'revoked' as const } }
+  expect(familyAdultLicenseCoverage(selection(), member, [revoked], at).state).toBe('revoked')
+  expect(familyAdultLicenseCoverage(selection(), member, [revoked, other], at).state).toBe(
+    'covered',
+  )
+  expect(
+    familyAdultLicenseCoverage(
+      selection(),
+      member,
+      [{ ...fact, source: { ...fact.source, version: 2 } }],
+      at,
+    ).state,
+  ).toBe('unavailable')
+  expect(
+    familyAdultLicenseCoverage(
+      selection(),
+      member,
+      [{ ...fact, currentPeriods: [...fact.currentPeriods, ...fact.currentPeriods] }],
+      at,
+    ).state,
+  ).toBe('unavailable')
+  expect(familyAdultLicenseCoverage(selection(), member, [fact, fact], at).state).toBe(
+    'unavailable',
+  )
+})
