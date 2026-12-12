@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
 import { execFileSync, spawnSync } from 'node:child_process'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 
-// Remote, disposable feasibility rehearsal. Never pushes, chooses conflict sides or contacts providers.
+// Disposable rehearsal: only explicit, reviewed, blob-pinned conflict resolutions are admitted.
 const inventory = JSON.parse(
   readFileSync('output/objectives-production-inventory/inventory.json', 'utf8'),
 )
@@ -38,6 +38,11 @@ const commits = git([
   .filter(Boolean)
 assert(commits.length > 0 && commits.length < 1500)
 const applied = []
+const resolutions = JSON.parse(
+  readFileSync('scripts/release/objectives-backport-resolutions.json', 'utf8'),
+)
+assert(Array.isArray(resolutions))
+const resolved = []
 let conflict
 for (const commit of commits) {
   assert(validSha.test(commit))
@@ -61,6 +66,39 @@ for (const commit of commits) {
     .filter(Boolean)
   if (result.status !== 1 || !files.length)
     throw new Error(`Backport probe Git failure ${result.status}, not a content conflict`)
+  const reviewed = resolutions.filter((item) => item.commit === commit)
+  assert(reviewed.length < 2, 'Duplicate resolution')
+  if (reviewed.length === 1) {
+    const resolution = reviewed[0]
+    assert.deepEqual(
+      resolution.files.map((file) => file.path).sort(),
+      [...files].sort(),
+      'Conflict set changed: review again',
+    )
+    for (const file of resolution.files) {
+      assert(
+        typeof file.path === 'string' &&
+          !file.path.startsWith('/') &&
+          !file.path.split('/').includes('..') &&
+          validSha.test(file.sourceBlob),
+      )
+      assert.equal(git(['rev-parse', `:2:${file.path}`], directory).trim(), file.sourceBlob)
+      let source = git(['show', `:2:${file.path}`], directory)
+      for (const substitution of file.substitutions) {
+        assert.equal(source.split(substitution.before).length, 2, 'Reviewed hunk must match once')
+        source = source.replace(substitution.before, substitution.after)
+      }
+      const destination = join(directory, file.path)
+      mkdirSync(dirname(destination), { recursive: true })
+      writeFileSync(destination, source)
+      git(['add', '--sparse', '--', file.path], directory)
+    }
+    assert.equal(git(['diff', '--name-only', '--diff-filter=U'], directory).trim(), '')
+    git(['cherry-pick', '--quit'], directory)
+    resolved.push({ commit, files, reason: resolution.reason })
+    applied.push(commit)
+    continue
+  }
   conflict = {
     commit,
     subject: git(['show', '-s', '--format=%s', commit]).trim(),
@@ -74,7 +112,8 @@ const report = {
   rehearsalOnly: true,
   productionMutated: false,
   remoteBranchesMutated: false,
-  conflictSideChosen: false,
+  unreviewedConflictSideChosen: false,
+  reviewedResolutions: resolved,
   production: inventory.production,
   candidate: inventory.candidate,
   featureBase: inventory.featureBase,

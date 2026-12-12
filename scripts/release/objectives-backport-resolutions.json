@@ -1,0 +1,36 @@
+[
+  {
+    "commit": "ac396ebc4a94c1a97a4429760929b7486071a739",
+    "reason": "Somente a exportação e o uso da gramática de identificadores pertencem ao commit. As exportações Família e o import de skills são contexto anterior da staging, ausente em produção.",
+    "files": [
+      {
+        "path": "packages/core/package.json",
+        "sourceBlob": "5f9d83b564557cab23e0722ee38198050aa7a9fa",
+        "substitutions": [
+          {
+            "before": "    \"./identity\": \"./src/identity/index.ts\",",
+            "after": "    \"./identity\": \"./src/identity/index.ts\",\n    \"./studio/javascript-identifiers\": \"./src/studio/javascript-identifiers.ts\","
+          }
+        ]
+      },
+      {
+        "path": "packages/core/src/learning/section-progression.ts",
+        "sourceBlob": "32aedfb2ddce396e7accdc1a709014442326fe08",
+        "substitutions": [
+          {
+            "before": "import { compareContentFingerprints } from '../creations/content-fingerprint'",
+            "after": "import { compareContentFingerprints } from '../creations/content-fingerprint'\nimport { isJavaScriptIdentifier } from '../studio/javascript-identifiers'"
+          },
+          {
+            "before": "typeof c.rule.object === 'string' &&\n            /^[A-Za-z_$][A-Za-z0-9_$]{0,99}$/.test(c.rule.object)",
+            "after": "isJavaScriptIdentifier(c.rule.object) &&\n            c.rule.object.length <= 100"
+          },
+          {
+            "before": "(v) => typeof v === 'string' && /^[A-Za-z_$][A-Za-z0-9_$]{0,99}$/.test(v)",
+            "after": "(v) => isJavaScriptIdentifier(v) && v.length <= 100"
+          }
+        ]
+      }
+    ]
+  }
+]

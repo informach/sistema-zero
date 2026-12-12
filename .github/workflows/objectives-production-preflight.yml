@@ -9,6 +9,7 @@ on:
       - scripts/ci/kids-journey-rollout.test.ts
       - scripts/ci/objectives-production-inventory.mjs
       - scripts/ci/objectives-production-backport-probe.mjs
+      - scripts/release/objectives-backport-resolutions.json
       - .github/workflows/objectives-production-preflight.yml
   workflow_dispatch:
 permissions:
