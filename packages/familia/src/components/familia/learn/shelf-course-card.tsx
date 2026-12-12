@@ -1,7 +1,7 @@
 'use client'
 
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { Check, Lock } from 'lucide-react'
-import Link from 'next/link'
 import { CourseCover, ProgressBar } from '@/components/community/courses/course-cover'
 import { lockedCourseLink } from '@/lib/continuity'
 import { courseKicker } from '@/lib/course-levels'

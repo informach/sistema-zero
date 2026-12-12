@@ -1,13 +1,13 @@
 'use client'
 
 import type { GuardedProfileSummary, ParentProfileDetails } from '@sistemazero/core/family-identity'
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import {
   StudyRequestError,
   studyErrorMessage,
   studyRequest,
 } from '@sistemazero/member-shell/lib/study-request'
 import { ArrowLeft } from 'lucide-react'
-import Link from 'next/link'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import {

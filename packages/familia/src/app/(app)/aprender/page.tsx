@@ -1,7 +1,7 @@
 import { CourseCollectionPreview } from '@sistemazero/member-shell/components/course-collection-preview'
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { requireStudyCourses, studyCoursesOf } from '@sistemazero/member-shell/lib/course-view'
 import { BookOpen } from 'lucide-react'
-import Link from 'next/link'
 import { PageBand, PageBody } from '@/components/community/page'
 import { type BandGuide, ChildrenBandGuides } from '@/components/familia/learn/children-band-cards'
 import { LearnCatalog } from '@/components/familia/learn/learn-catalog'

@@ -10,12 +10,12 @@ import { requestPersistentStorage } from '@sistemazero/member-shell/lib/persiste
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import type { StudioTier } from '@sistemazero/member-shell/lib/studio-tier'
 import { useIsDesktop } from '@sistemazero/member-shell/lib/use-is-desktop'
+import { useLearningRouter as useRouter } from '@sistemazero/member-shell/lib/use-learning-router'
 import {
   CreatorPresentationActionsProvider,
   CreatorPresentationProvider,
 } from '@sistemazero/ui/creator-presentation'
 import { RefreshCw } from 'lucide-react'
-import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { enderecoDoPro } from '../../lib/arquipelago-pro-mensagem'
 import { concluirStudio } from '../../lib/arquipelago-studio'

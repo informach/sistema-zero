@@ -9,8 +9,8 @@ import {
   cataloguePageQuery,
   useCataloguePage,
 } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { useLearningRequestInstance } from '@sistemazero/member-shell/lib/learning-request-instance'
-import Link from 'next/link'
 import { useCallback, useState } from 'react'
 import { demoHref, type LibraryChild } from '@/lib/activity-libraries'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'

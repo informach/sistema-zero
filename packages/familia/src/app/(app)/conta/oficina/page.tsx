@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { PageBand, PageBody } from '@/components/community/page'
 import { FamilySubscribeSetup } from '@/components/familia/account/subscribe/family-setup'
 import { WorkshopGroupPurchaseClient } from '@/components/familia/account/subscribe/workshop-group-purchase-client'

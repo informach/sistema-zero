@@ -1,5 +1,5 @@
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { Check } from 'lucide-react'
-import Link from 'next/link'
 import { CourseAccessNote } from '@/components/community/course-access-note'
 import { cn } from '@/lib/cn'
 import { isCourseDone } from '@/lib/course-levels'

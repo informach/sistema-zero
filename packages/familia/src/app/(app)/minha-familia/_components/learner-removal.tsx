@@ -5,9 +5,9 @@ import {
   LearnerRemovalListSchema,
   learnerRemovalCancelable,
 } from '@sistemazero/core/account-removal/learner-view'
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { useLearningRequestInstance } from '@sistemazero/member-shell/lib/learning-request-instance'
 import { Button } from '@sistemazero/ui/button'
-import Link from 'next/link'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AuthAlert, LiveMessage } from '@/components/community/auth/auth-fields'
 import { LearnerRemovalPanel } from '@/components/familia/removal/learner-removal-panel'

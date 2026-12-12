@@ -1,8 +1,8 @@
 'use client'
 
 import type { LearnerAgeBandView } from '@sistemazero/core/age-bands'
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { MoreHorizontal } from 'lucide-react'
-import Link from 'next/link'
 import { type ReactNode, useEffect, useId, useRef, useState } from 'react'
 import { useBandNames } from '@/components/familia/band-names-provider'
 import { bandFromClass } from '@/lib/child-band'

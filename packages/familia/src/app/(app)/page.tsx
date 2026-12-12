@@ -1,7 +1,7 @@
 import { CourseCollectionPreview } from '@sistemazero/member-shell/components/course-collection-preview'
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { requireStudyCourses, studyCourseOf } from '@sistemazero/member-shell/lib/course-view'
 import { BookOpen, Play, Search } from 'lucide-react'
-import Link from 'next/link'
 import { Suspense } from 'react'
 import { CourseCard } from '@/components/community/course-card'
 import { ContinueCard, CurrentModuleCard } from '@/components/community/home/continue-card'

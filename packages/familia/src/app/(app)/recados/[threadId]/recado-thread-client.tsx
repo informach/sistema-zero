@@ -1,11 +1,11 @@
 'use client'
 
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { TeacherLessonLink } from '@sistemazero/member-shell/components/teacher-lesson-link'
 import { renderMarkdown } from '@sistemazero/member-shell/lib/markdown'
 import { PendingLearningOperation } from '@sistemazero/member-shell/lib/pending-learning-operation'
 import { refreshTeacherUnread } from '@sistemazero/member-shell/lib/teacher-unread'
 import { Send } from 'lucide-react'
-import Link from 'next/link'
 import { useEffect, useId, useRef, useState } from 'react'
 import { BackLink } from '@/components/community/page'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'

@@ -1,7 +1,7 @@
 'use client'
 
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { Lock } from 'lucide-react'
-import Link from 'next/link'
 import { packageLockHref } from '@/lib/package-lock'
 import { CREATIVE_TOOLS, type CreativeToolKey, type ToolLock } from '@/lib/tool-lock'
 

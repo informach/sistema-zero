@@ -1,7 +1,7 @@
 'use client'
 
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { Check, CircleHelp, type LucideIcon, Mail, Sparkles } from 'lucide-react'
-import Link from 'next/link'
 import { useState } from 'react'
 import { apiGet } from '@/lib/api'
 import { cn } from '@/lib/cn'

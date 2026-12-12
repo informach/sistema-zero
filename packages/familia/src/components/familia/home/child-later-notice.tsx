@@ -1,7 +1,7 @@
 'use client'
 
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { Gamepad2, X } from 'lucide-react'
-import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { NEW_CHILD_HREF } from '@/app/(app)/minha-familia/parent-routes'
 

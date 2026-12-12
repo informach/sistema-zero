@@ -5,13 +5,13 @@ import {
   GuardianInvitationPreviewSchema,
 } from '@sistemazero/core/family-identity/guardian-management'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import {
   forgetGuardianInvitation,
   readGuardianInvitation,
 } from '@sistemazero/member-shell/lib/guardian-invitation-link'
 import { Button } from '@sistemazero/ui/button'
 import { Check, ShieldCheck } from 'lucide-react'
-import Link from 'next/link'
 import { useCallback, useEffect, useState } from 'react'
 import { z } from 'zod'
 import { apiSend } from '@/lib/api'

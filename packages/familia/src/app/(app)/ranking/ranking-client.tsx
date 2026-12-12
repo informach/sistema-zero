@@ -1,4 +1,5 @@
 'use client'
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { apiGet } from '@sistemazero/member-shell/lib/api'
 import type {
   LeagueMeView,
@@ -6,7 +7,6 @@ import type {
   RankingLeaderboardView,
 } from '@sistemazero/member-shell/lib/types'
 import { ArrowDown, ArrowUp, Medal } from 'lucide-react'
-import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { PageBand, PageBody } from '@/components/community/page'

@@ -1,5 +1,5 @@
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { Mail } from 'lucide-react'
-import Link from 'next/link'
 import { cn } from '@/lib/cn'
 import { plainPreview } from '@/lib/plain-preview'
 import type { TeacherThreadContext, TeacherThreadSummaryView } from '@/lib/types'

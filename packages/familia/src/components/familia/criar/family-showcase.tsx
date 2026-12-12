@@ -1,6 +1,6 @@
 import type { FamilyShowcaseItem } from '@sistemazero/core/family-membership'
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { Gamepad2, Lock } from 'lucide-react'
-import Link from 'next/link'
 import { cn } from '@/lib/cn'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import {

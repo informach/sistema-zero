@@ -1,7 +1,7 @@
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { LessonContentPreview } from '@sistemazero/member-shell/components/lesson-content-preview'
 import { movedCourseFromBody } from '@sistemazero/member-shell/lib/course-view'
 import { ArrowRight, Lock } from 'lucide-react'
-import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
 import { getEnv } from '@/lib/env'
 import type { LessonOutlineView } from '@/lib/types'

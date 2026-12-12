@@ -1,11 +1,11 @@
 'use client'
 
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import {
   type SemanaDaFamiliaParaOsPais,
   SemanaDaFamiliaParaOsPaisSchema,
 } from '@sistemazero/member-shell/lib/arquipelago-contracts'
 import { TreePalm } from 'lucide-react'
-import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { SemanaDasCriancas } from './arquipelago-familia'
 import { ler, ROTA_DA_SEMANA } from './arquipelago-limit-card'

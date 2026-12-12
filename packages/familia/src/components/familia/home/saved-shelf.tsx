@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { useState } from 'react'
 import { Shelf, ShelfItem } from '@/components/familia/learn/shelf'
 import { ShelfCourseCard } from '@/components/familia/learn/shelf-course-card'

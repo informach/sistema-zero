@@ -11,12 +11,11 @@ import {
   SubscriptionOperationNotice,
 } from '@sistemazero/member-shell/components/billing/subscription-card-update'
 import { useMySubscriptions } from '@sistemazero/member-shell/components/billing/use-my-subscriptions'
-
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { Button } from '@sistemazero/ui/button'
 import { Dialog } from '@sistemazero/ui/dialog'
 import { Skeleton } from '@sistemazero/ui/skeleton'
 import { Check, Receipt } from 'lucide-react'
-import Link from 'next/link'
 import { useCallback, useEffect, useState } from 'react'
 import { toast } from 'sonner'
 import { apiGet, apiSend } from '@/lib/api'

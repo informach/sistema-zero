@@ -5,9 +5,9 @@ import type {
   FamilyAccountLibraryQuoteView,
   FamilyAccountSubscribeOrderRequest,
 } from '@sistemazero/core/commerce/family-order'
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { Button } from '@sistemazero/ui/button'
 import { formatTelefone } from '@sistemazero/ui/phone'
-import Link from 'next/link'
 import {
   type FormEvent,
   useCallback,

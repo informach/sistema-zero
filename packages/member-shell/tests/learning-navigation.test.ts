@@ -16,6 +16,8 @@ test('learning links preserve profile while account, billing and parental routes
     '/pacote',
     '/kids',
     '/ajuda/entrar',
+    '/aprender/bibliotecas',
+    '/aprender/bibliotecas/experimentar',
   ]) {
     expect(learningNavigationTarget(`${path}?perfilDeEstudo=${profile}#fim`, profile)).toEqual({
       href: `${path}#fim`,

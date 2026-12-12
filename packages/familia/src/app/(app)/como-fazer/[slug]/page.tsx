@@ -1,7 +1,7 @@
 import { HelpTutorialView } from '@sistemazero/member-shell/components/help-tutorial-view'
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { resolveHelpReturn } from '@sistemazero/member-shell/lib/help-return'
 import { ArrowLeft, BookOpen, Info } from 'lucide-react'
-import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { PageBand, PageBody } from '@/components/community/page'
 import { getCreativeToolsState } from '@/server/creative-tools'

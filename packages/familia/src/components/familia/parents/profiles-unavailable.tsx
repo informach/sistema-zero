@@ -1,8 +1,8 @@
 'use client'
 
 import { comunidadeContinuarUrl } from '@sistemazero/member-shell/lib/kids-links'
+import { useLearningRouter as useRouter } from '@sistemazero/member-shell/lib/use-learning-router'
 import { RefreshCw } from 'lucide-react'
-import { useRouter } from 'next/navigation'
 import type { ReactNode } from 'react'
 
 /** O cartão de recado de "Minha família", dentro da moldura do app (menu, Conta e Ajuda à mão). */

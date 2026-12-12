@@ -1,5 +1,6 @@
 'use client'
 
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { comunidadeContinuarUrl } from '@sistemazero/member-shell/lib/kids-links'
 import {
   comunidadeRaisesLimit,
@@ -7,7 +8,6 @@ import {
 } from '@sistemazero/member-shell/lib/profile-allowance'
 import { Button } from '@sistemazero/ui/button'
 import { RefreshCw } from 'lucide-react'
-import Link from 'next/link'
 import { FAMILY_PLANS_HREF, PARENT_SUPPORT_HREF } from './parent-routes'
 
 /** O caminho para a Comunidade, com a origem `pais-limite-perfis` no UTM. */

@@ -1,7 +1,7 @@
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { UserAvatar } from '@sistemazero/member-shell/components/user-avatar'
 import type { StudyGrantView } from '@sistemazero/member-shell/lib/study-access'
 import { AlertTriangle } from 'lucide-react'
-import Link from 'next/link'
 import { childAccessSummary, formatAccessEnd } from '@/lib/study-access-view'
 import type { ProfileView } from '@/lib/types'
 import { childHref } from '../parent-routes'

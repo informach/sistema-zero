@@ -1,5 +1,5 @@
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { SystemLogo } from '@sistemazero/ui/system-logo'
-import Link from 'next/link'
 import type { ReactNode } from 'react'
 
 /**

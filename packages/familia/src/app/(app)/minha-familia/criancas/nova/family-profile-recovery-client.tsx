@@ -10,8 +10,8 @@ import {
   type FamilyProfileRequestResolution,
   FamilyProfileRequestResolutionSchema,
 } from '@sistemazero/core/profile-admission/requests'
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { Loader2 } from 'lucide-react'
-import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { apiGet, apiSend } from '@/lib/api'
 import { SECONDARY_ACTION } from '../../_components/parent-actions'

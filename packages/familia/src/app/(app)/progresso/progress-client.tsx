@@ -1,5 +1,6 @@
 'use client'
 
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { apiSend } from '@sistemazero/member-shell/lib/api'
 import type { GamificationMeView, MissionsMeView } from '@sistemazero/member-shell/lib/types'
 import { Input } from '@sistemazero/ui/input'
@@ -14,7 +15,6 @@ import {
   Trophy,
   UserRound,
 } from 'lucide-react'
-import Link from 'next/link'
 import { type FormEvent, type ReactNode, useState } from 'react'
 import { toast } from 'sonner'
 import { useAdultGamification } from '@/components/community/gamification-provider'

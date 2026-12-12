@@ -1,7 +1,7 @@
 'use client'
 
 import type { FamilyContinuityDirectoryPage } from '@sistemazero/core/family-continuity'
-import Link from 'next/link'
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { SECONDARY_ACTION } from '@/app/(app)/minha-familia/_components/parent-actions'
 import { AuthAlert } from '@/components/community/auth/auth-fields'
 import { ContinuityInvitation } from './continuity-invitation'

@@ -1,5 +1,5 @@
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { School } from 'lucide-react'
-import Link from 'next/link'
 import { type ChildrenSchoolAccessView, schoolChanges } from '@/lib/child-school-seat'
 
 /**

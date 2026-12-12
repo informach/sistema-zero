@@ -5,9 +5,9 @@ import {
   type AdultProfilePreferences,
   AdultProfilePreferencesSchema,
 } from '@sistemazero/core/profiles'
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { apiGet, apiSend } from '@sistemazero/member-shell/lib/api'
 import { Mic, MicOff, ShieldCheck } from 'lucide-react'
-import Link from 'next/link'
 import { useState } from 'react'
 import { toast } from 'sonner'
 import { AiCreditsPanel } from './profile/ai-credits-panel'

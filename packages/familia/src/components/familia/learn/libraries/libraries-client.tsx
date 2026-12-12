@@ -19,7 +19,7 @@ import {
   cataloguePageQuery,
   useCataloguePage,
 } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
-import Link from 'next/link'
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { useCallback, useLayoutEffect, useRef, useState } from 'react'
 import { useBandNames } from '@/components/familia/band-names-provider'
 import {

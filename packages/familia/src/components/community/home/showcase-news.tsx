@@ -1,4 +1,5 @@
 import { CREATOR_SHOWCASE_SLUGS } from '@sistemazero/core/creations'
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import {
   type AdultPublicIdentity,
   attachAdultPublicIdentities,
@@ -7,7 +8,6 @@ import {
 } from '@sistemazero/member-shell/lib/hub-redact'
 import { showcaseUpdatedLabel } from '@sistemazero/member-shell/lib/showcase-updated'
 import { Play } from 'lucide-react'
-import Link from 'next/link'
 import type { HubPage, HubThreadView } from '@/lib/types'
 import { shell } from '@/server/shell-context'
 import { CourseCover } from '../courses/course-cover'

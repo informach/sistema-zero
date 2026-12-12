@@ -4,6 +4,7 @@ import type {
   HelpCollectionView,
   HelpTutorialEntry,
 } from '@sistemazero/core/help'
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import {
   Blocks,
   BookOpen,
@@ -18,7 +19,6 @@ import {
   UserRound,
   Users,
 } from 'lucide-react'
-import Link from 'next/link'
 
 /**
  * A APRESENTAÇÃO das coleções do "Como fazer" no adulto. A coleção mora no banco com um `icon` e

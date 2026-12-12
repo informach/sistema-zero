@@ -1,5 +1,5 @@
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { Check, Lock, Play } from 'lucide-react'
-import Link from 'next/link'
 import { cn } from '@/lib/cn'
 import { lessonNumbers, moduleDoneCount, type NextLesson } from '@/lib/course-outline'
 import type { CourseDetailView } from '@/lib/types'

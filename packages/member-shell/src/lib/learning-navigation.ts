@@ -24,9 +24,13 @@ const learningRoots = [
   '/arquipelago',
 ]
 
+const accountRoots = ['/ajuda/entrar', '/aprender/bibliotecas']
+
 /** Account, billing and parental pages always open the account's own document. */
 export function isLearningProfilePath(pathname: string) {
-  if (pathname === '/ajuda/entrar' || pathname.startsWith('/ajuda/entrar/')) return false
+  // These pages manage account recovery and the parent's library selection/purchases.
+  if (accountRoots.some((root) => pathname === root || pathname.startsWith(`${root}/`)))
+    return false
   return (
     pathname === '/' ||
     learningRoots.some((root) => pathname === root || pathname.startsWith(`${root}/`))

@@ -1,5 +1,5 @@
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { Check, LayoutDashboard, Trophy } from 'lucide-react'
-import Link from 'next/link'
 import { challengeMonthName } from '@/components/community/community/challenge-month'
 import { BackLink, PageBand, PageBody } from '@/components/community/page'
 import { getCreativeToolsState } from '@/server/creative-tools'

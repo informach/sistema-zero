@@ -1,5 +1,6 @@
 'use client'
 
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { importCreatorRemix } from '@sistemazero/member-shell/lib/import-creator-remix'
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { showcaseUpdatedLabel } from '@sistemazero/member-shell/lib/showcase-updated'
@@ -9,9 +10,8 @@ import {
   studioRemixCovered,
 } from '@sistemazero/member-shell/lib/studio-tier'
 import type { HubThreadView } from '@sistemazero/member-shell/lib/types'
+import { useLearningRouter as useRouter } from '@sistemazero/member-shell/lib/use-learning-router'
 import { Gamepad2, Lock, MessageCircle, Play, RefreshCw, Repeat2, Trophy } from 'lucide-react'
-import Link from 'next/link'
-import { useRouter } from 'next/navigation'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { cn } from '@/lib/cn'

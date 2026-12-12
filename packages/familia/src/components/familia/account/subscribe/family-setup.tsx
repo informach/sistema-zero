@@ -1,7 +1,7 @@
 'use client'
 
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { Button } from '@sistemazero/ui/button'
-import Link from 'next/link'
 import { type ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { apiGet, apiSend } from '@/lib/api'
 import {

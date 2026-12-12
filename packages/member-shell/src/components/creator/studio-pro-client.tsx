@@ -5,7 +5,7 @@ import type { AiCreditsView } from '@sistemazero/core/ai-credits'
 // O CSS do Estúdio é gerado pelo `@import` no globals.css (pipeline Tailwind) — ver
 // o comentário no `studio-full-client.tsx`. Aqui só orquestramos o editor PRO.
 import { StudioProEditor } from '@sistemazero/member-shell/components/studio/studio-pro-editor'
-import { useRouter } from 'next/navigation'
+import { useLearningRouter as useRouter } from '@sistemazero/member-shell/lib/use-learning-router'
 import { useCallback, useEffect, useState } from 'react'
 import { avisarOJogo } from '../../lib/arquipelago-pro-mensagem'
 import {

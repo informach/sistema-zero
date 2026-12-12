@@ -30,12 +30,12 @@ import type {
   GamificationDelta,
   LessonCompleteResult,
 } from '@sistemazero/member-shell/lib/types'
+import { useLearningRouter as useRouter } from '@sistemazero/member-shell/lib/use-learning-router'
 import { useLessonRefresh } from '@sistemazero/member-shell/lib/use-lesson-refresh'
 import videoGateVoice from '@sistemazero/member-shell/lib/zappy-video-gate-voice.json'
 import { EdgePanelHandle } from '@sistemazero/ui/edge-panel-handle'
 import { Spinner } from '@sistemazero/ui/spinner'
 import { CheckCircle2, X } from 'lucide-react'
-import { useRouter } from 'next/navigation'
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import type { RatingViewer } from '@/components/community/course-rating-flow'

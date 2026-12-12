@@ -1,5 +1,5 @@
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { UserRound } from 'lucide-react'
-import Link from 'next/link'
 import { PersonAvatar } from '@/components/community/user-menu'
 import type { SessionUserWithAvatar } from '@/lib/types'
 

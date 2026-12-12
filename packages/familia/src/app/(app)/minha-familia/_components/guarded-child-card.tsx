@@ -2,10 +2,10 @@
 
 import type { GuardedProfileSummary } from '@sistemazero/core/family-identity'
 import type { SchoolFamilyEnrollmentView } from '@sistemazero/core/institutions'
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { UserAvatar } from '@sistemazero/member-shell/components/user-avatar'
 import type { StudyGrantView } from '@sistemazero/member-shell/lib/study-access'
 import { ChevronRight, Monitor } from 'lucide-react'
-import Link from 'next/link'
 import { SchoolBadge } from '@/components/familia/school/school-badge'
 import { cn } from '@/lib/cn'
 import { ChildAccessStatus } from '../child-access-status'

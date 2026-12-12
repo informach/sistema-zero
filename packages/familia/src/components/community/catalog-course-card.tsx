@@ -1,5 +1,5 @@
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { ArrowRight, Check, Lock } from 'lucide-react'
-import Link from 'next/link'
 import { CourseAccessNote } from '@/components/community/course-access-note'
 import type { LockedCourseLink } from '@/lib/continuity'
 import { courseKicker, isCourseDone } from '@/lib/course-levels'

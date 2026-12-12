@@ -2,6 +2,7 @@
 
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import { PINTA_MAX_READ_FORMAT_VERSION } from '@sistemazero/core/creations'
+import { useLearningRouter as useRouter } from '@sistemazero/member-shell/lib/use-learning-router'
 // O CSS do Molda (tokens + @theme que GERA as utilitárias mld-*) é carregado pelo
 // `@import` em `app/globals.css`, DENTRO do pipeline Tailwind — mesmo gotcha do
 // Estúdio/Pensa/Pinta: um JS-import aqui só traria os tokens, sem gerar as utilitárias.
@@ -14,7 +15,7 @@ import { MOLDA_MAX_READ_VERSION } from '@sistemazero/molda/assets'
 import type { MoldaToolAccess } from '@sistemazero/molda/tools'
 import { PensaMissionLayout } from '@sistemazero/ui/pensa-mission-panel'
 import { RefreshCw } from 'lucide-react'
-import { useRouter, useSearchParams } from 'next/navigation'
+import { useSearchParams } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { concluirMolda } from '../../lib/arquipelago-molda'
 import {

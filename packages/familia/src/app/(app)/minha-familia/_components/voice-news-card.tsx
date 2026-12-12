@@ -1,7 +1,7 @@
 'use client'
 
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { Mic } from 'lucide-react'
-import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import type { ProfileView } from '@/lib/types'
 import { childEditHref } from '../parent-routes'

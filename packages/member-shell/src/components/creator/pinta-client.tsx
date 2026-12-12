@@ -2,6 +2,7 @@
 
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import { PINTA_MAX_READ_FORMAT_VERSION } from '@sistemazero/core/creations'
+import { useLearningRouter as useRouter } from '@sistemazero/member-shell/lib/use-learning-router'
 // O CSS do Pinta (tokens + @theme que GERA as utilitárias pin-*) é carregado pelo
 // `@import` em `app/globals.css`, DENTRO do pipeline Tailwind — mesmo gotcha do
 // Estúdio/Pensa: um JS-import aqui só traria os tokens, sem gerar as utilitárias.
@@ -13,7 +14,7 @@ import type {
 } from '@sistemazero/pinta'
 import type { PintaWorkshopAsset } from '@sistemazero/pinta/assets'
 import { RefreshCw } from 'lucide-react'
-import { useRouter, useSearchParams } from 'next/navigation'
+import { useSearchParams } from 'next/navigation'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { concluirPinta } from '../../lib/arquipelago-pinta'
 import {

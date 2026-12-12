@@ -29,6 +29,19 @@ ao histórico. RED com rota anterior: dava200 e true para todas as referências;
 com a atual: preserva403/503, licença por ferramenta e false para referências externas.
 Testes focais:13casos/51asserts de serviço e rota;5casos/37asserts de cliente. A extensão
 da prova HTTP real desse produtor aguarda a próxima execução remota.
+QA49005503664/9a8 encontrou uma ligação incorreta no composition root, impedindo o boot
+do Members: a composição já tinha extraído httpDeps. A ligação foi corrigida em424e7d3f24.
+No QA49005923585, os dois grupos históricos PostgreSQL16/18 passaram, incluindo o produtor
+de acesso selecionado; alguns grupos de tipos e cadeia ainda estão abertos. Não houve deploy.
+A navegação contextual existente foi ligada aos87consumidores de Link da área autenticada
+e componentes Família e aos demais consumidores de roteador/editores compartilhados
+(98arquivos de consumo no total). A transição entre sujeitos usa documento novo; navegação
+no mesmo sujeito conserva Next. O catálogo parental de bibliotecas sai para a conta própria,
+com prova RED/GREEN. Os5casos/29asserts de navegação passaram, incluindo o DOM isolado com
+Next Link instalado. A seleção no layout principal permanece desligada.
+As páginas reais de coleção, curso e aula passaram nas fixtures SSR. A fixture de conclusão
+foi atualizada para fornecer o pathname na borda Next, agora consumida pelo roteador contextual;
+seus quatro cenários de ciclo de vida voltaram a passar no processo isolado.
 F08 ainda depende de concluir layout/navegação, acesso e editores livres, catálogo histórico
 e prova visual autenticada. F17 caiu de53 para16consultas na amostra factual de dez históricos,
 com projeção igual; medição em staging, RPCs restantes e budgetSQL ainda pendentes.

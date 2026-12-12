@@ -1,8 +1,8 @@
 'use client'
 import type { HelpCollectionView, HelpTutorialEntry } from '@sistemazero/core/help'
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
+import { useLearningRouter as useRouter } from '@sistemazero/member-shell/lib/use-learning-router'
 import { Search } from 'lucide-react'
-import Link from 'next/link'
-import { useRouter } from 'next/navigation'
 import { useId, useState } from 'react'
 import { HelpCollectionGrid, HelpTutorialRows } from './help/help-presentation'
 

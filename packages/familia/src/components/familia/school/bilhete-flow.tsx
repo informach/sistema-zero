@@ -1,9 +1,9 @@
 'use client'
 
 import type { ProfileMergeView } from '@sistemazero/core/profile-merge'
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { Check, Info } from 'lucide-react'
-import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { ConfirmIdentityForm } from '@/app/(app)/minha-familia/confirmar/confirm-form'
 import { AuthAlert, Field, inputClass, LiveMessage } from '@/components/community/auth/auth-fields'

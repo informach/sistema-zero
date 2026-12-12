@@ -6,9 +6,9 @@ import {
   FamilyAccountLibraryOffersViewSchema,
 } from '@sistemazero/core/commerce/family-order'
 import { useCataloguePage } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { useLearningRequestInstance } from '@sistemazero/member-shell/lib/learning-request-instance'
 import { pageSessionId } from '@sistemazero/member-shell/lib/session-fetch'
-import Link from 'next/link'
 import { useCallback, useState } from 'react'
 import { apiSend } from '@/lib/api'
 import { bibliotecaAvulsaHref } from '@/lib/familia-routes'

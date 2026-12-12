@@ -1,10 +1,10 @@
 'use client'
 
+import { useLearningRouter as useRouter } from '@sistemazero/member-shell/lib/use-learning-router'
 import { Input } from '@sistemazero/ui/input'
 import { PasswordInput } from '@sistemazero/ui/password-input'
 import { brLocalDigits, formatTelefone, phoneDigits } from '@sistemazero/ui/phone'
 import { Spinner } from '@sistemazero/ui/spinner'
-import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { toast } from 'sonner'
 import { z } from 'zod'

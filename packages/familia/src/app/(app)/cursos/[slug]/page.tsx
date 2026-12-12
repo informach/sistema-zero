@@ -1,10 +1,10 @@
 import { CourseContentPreview } from '@sistemazero/member-shell/components/course-content-preview'
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import {
   courseAccessPeriodText,
   movedCourseFromBody,
 } from '@sistemazero/member-shell/lib/course-view'
 import { Check, ChevronRight, Clock, FileText, Lock, Play } from 'lucide-react'
-import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
 import { CourseAccessNote } from '@/components/community/course-access-note'
 import { CourseRatingFlow } from '@/components/community/course-rating-flow'

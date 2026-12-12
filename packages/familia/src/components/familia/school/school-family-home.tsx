@@ -1,10 +1,10 @@
 'use client'
 
 import type { SchoolFamilyChildView } from '@sistemazero/core/institutions'
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { UserAvatar } from '@sistemazero/member-shell/components/user-avatar'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { Check } from 'lucide-react'
-import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import {
   statsFor,

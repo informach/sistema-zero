@@ -2,6 +2,7 @@
 
 import type { SchoolFamilyChildView } from '@sistemazero/core/institutions'
 import { saoPauloDayKey } from '@sistemazero/core/time'
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { UserAvatar } from '@sistemazero/member-shell/components/user-avatar'
 import { areaAdultaContinuarUrl } from '@sistemazero/member-shell/lib/kids-links'
 import {
@@ -15,7 +16,6 @@ import {
   Sparkles,
   TreePalm,
 } from 'lucide-react'
-import Link from 'next/link'
 import { type KeyboardEvent, useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { StudyDeviceManager } from '@/components/familia/parents/study-device-manager'

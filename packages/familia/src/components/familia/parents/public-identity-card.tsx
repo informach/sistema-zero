@@ -1,7 +1,7 @@
 import type { AdultPublicIdentityView } from '@sistemazero/core/family-membership'
 import { FAMILY_WELCOME_AUDIENCE_LABELS } from '@sistemazero/core/family-membership/nickname'
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { UserRound } from 'lucide-react'
-import Link from 'next/link'
 
 /**
  * "Você no Sistema Zero" (proposta Família, 1.8): o apelido público e a resposta das boas-vindas,

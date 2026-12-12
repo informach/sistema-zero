@@ -2,12 +2,12 @@
 
 import type { GuardedProfileSummary } from '@sistemazero/core/family-identity'
 import type { SchoolFamilyChildView } from '@sistemazero/core/institutions'
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import {
   canAddProfile,
   type ProfileAllowance,
 } from '@sistemazero/member-shell/lib/profile-allowance'
 import type { StudyGrantView } from '@sistemazero/member-shell/lib/study-access'
-import Link from 'next/link'
 import { mainEnrollment } from '@/lib/child-school'
 import type { ProfileView } from '@/lib/types'
 import { ArquipelagoLimitCard } from '../_components/arquipelago-limit-card'

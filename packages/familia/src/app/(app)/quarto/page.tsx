@@ -1,6 +1,6 @@
 import { AdultRoomBuilder } from '@sistemazero/member-shell/components/cosmetics/room/room-builder-adult'
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { ChevronLeft } from 'lucide-react'
-import Link from 'next/link'
 import { ADULT_TROPHY_HINTS } from '@/lib/adult-trophy-hints'
 import { getAvatarReadonly } from '@/server/members'
 

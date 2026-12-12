@@ -1,6 +1,6 @@
 import { RoomCanvas } from '@sistemazero/member-shell/components/cosmetics/room/room-canvas'
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { ArrowLeft, Eye, Gamepad2, Play, Trophy } from 'lucide-react'
-import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { PageBody, SectionHeader } from '@/components/community/page'
 import { adultBadgeInfo } from '@/lib/adult-badges'

@@ -1,13 +1,13 @@
 'use client'
 import type { GuardedProfileSummary } from '@sistemazero/core/family-identity'
 import type { AdultPublicIdentityView } from '@sistemazero/core/family-membership'
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import {
   canAddProfile,
   type ProfileAllowance,
 } from '@sistemazero/member-shell/lib/profile-allowance'
 import type { StudyGrantView } from '@sistemazero/member-shell/lib/study-access'
 import { BookOpen, ChevronRight, Info } from 'lucide-react'
-import Link from 'next/link'
 import { PublicIdentityCard } from '@/components/familia/parents/public-identity-card'
 import type { ProfileView } from '@/lib/types'
 import { AttentionList, attentionItems } from './_components/attention-list'

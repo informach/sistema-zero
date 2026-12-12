@@ -1,7 +1,7 @@
 'use client'
 
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { Spinner } from '@sistemazero/ui/spinner'
-import Link from 'next/link'
 import { useState } from 'react'
 import { toast } from 'sonner'
 import { apiSend } from '@/lib/api'

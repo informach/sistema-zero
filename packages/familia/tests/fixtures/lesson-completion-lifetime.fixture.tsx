@@ -16,7 +16,10 @@ mock.module('@sistemazero/member-shell/components/lesson-ui/blocks', () => ({
 mock.module('@sistemazero/member-shell/components/lesson-ui/celebration', () => ({
   LessonCelebration: () => createElement('p', null, 'Concluída'),
 }))
-mock.module('next/navigation', () => ({ useRouter: () => ({ refresh() {} }) }))
+mock.module('next/navigation', () => ({
+  useRouter: () => ({ refresh() {} }),
+  usePathname: () => `/cursos/${course.slug}/aulas/${originalLesson.id}`,
+}))
 mock.module('sonner', () => ({ toast: { error: (message: string) => errors.push(message) } }))
 mock.module('@/components/community/gamification-provider', () => ({
   useAdultGamification: () => ({ reward: (value: unknown) => rewards.push(value) }),

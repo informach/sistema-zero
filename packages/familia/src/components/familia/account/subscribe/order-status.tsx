@@ -1,9 +1,9 @@
 'use client'
 
 import type { FamilyAccountSubscribeOrderView } from '@sistemazero/core/commerce/family-order'
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { Button } from '@sistemazero/ui/button'
 import { Check, LoaderCircle } from 'lucide-react'
-import Link from 'next/link'
 import { useState } from 'react'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import {

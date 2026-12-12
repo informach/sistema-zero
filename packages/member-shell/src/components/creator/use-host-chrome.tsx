@@ -1,6 +1,7 @@
 'use client'
 
-import { usePathname, useRouter } from 'next/navigation'
+import { useLearningRouter as useRouter } from '@sistemazero/member-shell/lib/use-learning-router'
+import { usePathname } from 'next/navigation'
 import { useEffect, useMemo, useState } from 'react'
 import { CLOUD_ACCOUNT_COPY, cloudStatusView } from '../../lib/cloud-status'
 import type { CloudSyncState, CreationsCloud } from '../../lib/creations-cloud'

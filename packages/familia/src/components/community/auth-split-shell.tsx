@@ -1,6 +1,6 @@
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { SystemLogo } from '@sistemazero/ui/system-logo'
 import { CircleHelp, type LucideIcon } from 'lucide-react'
-import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/cn'
 

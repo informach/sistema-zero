@@ -1,7 +1,7 @@
 'use client'
 
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { Flame, Sparkles } from 'lucide-react'
-import Link from 'next/link'
 import { adultBadgeInfo } from '@/lib/adult-badges'
 import { useAdultGamification } from '../gamification-provider'
 

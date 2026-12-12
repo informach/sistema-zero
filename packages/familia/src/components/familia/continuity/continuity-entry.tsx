@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { useEffect, useState } from 'react'
 import { continuityInvitation } from '@/lib/continuity-invitation'
 import { CONTINUITY_CLAIM_PATH, loginHref, signupHref } from '@/lib/login-next'

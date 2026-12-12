@@ -1,7 +1,7 @@
 import type { LearnerTrackItemView } from '@sistemazero/core/band-tracks'
 import { CourseCollectionPreview } from '@sistemazero/member-shell/components/course-collection-preview'
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { Check, Info } from 'lucide-react'
-import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { PageBand, PageBody } from '@/components/community/page'
 import { ChildrenTrackCard } from '@/components/familia/learn/children-band-cards'

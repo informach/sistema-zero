@@ -12,8 +12,8 @@ import {
   ProfileCreationTermsSchema,
 } from '@sistemazero/core/profile-admission'
 import type { FamilyProfileCreationFamily } from '@sistemazero/core/profile-admission/families'
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { Loader2 } from 'lucide-react'
-import Link from 'next/link'
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { apiGet } from '@/lib/api'
 import { PRIMARY_ACTION, SECONDARY_ACTION } from '../../_components/parent-actions'

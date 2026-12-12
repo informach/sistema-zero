@@ -6,10 +6,10 @@ import {
   type LiveCatalogView,
   type LiveCohortOffer,
 } from '@sistemazero/core/live'
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { liveRequest } from '@sistemazero/member-shell/lib/live/client'
 import { PARENT_LIVE_ENROLLMENTS } from '@sistemazero/member-shell/lib/live/parent-endpoints'
 import { Button } from '@sistemazero/ui/button'
-import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { occurrenceText } from '@/components/familia/account/subscribe/workshop-purchase-client'
 import { ingressoDeOficinaHref, turmaInteiraHref } from '@/lib/familia-routes'

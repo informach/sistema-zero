@@ -3,6 +3,7 @@
 import type { GuardedProfileSummary } from '@sistemazero/core/family-identity'
 import type { SchoolFamilyChildView } from '@sistemazero/core/institutions'
 import { PERMISSION_LABELS } from '@sistemazero/member-shell/components/family/guardian-ui'
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { UserAvatar } from '@sistemazero/member-shell/components/user-avatar'
 import type { ParentDashboardRead } from '@sistemazero/member-shell/server/parent-dashboard'
 import {
@@ -15,7 +16,6 @@ import {
   TreePalm,
   UserRound,
 } from 'lucide-react'
-import Link from 'next/link'
 import { type KeyboardEvent, useRef, useState } from 'react'
 import { StudyDeviceManager } from '@/components/familia/parents/study-device-manager'
 import { ChildSchoolPanel } from '@/components/familia/school/child-school-panel'

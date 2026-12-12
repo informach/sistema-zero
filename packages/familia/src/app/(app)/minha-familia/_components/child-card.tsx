@@ -2,11 +2,11 @@
 
 import type { ParentDashboard } from '@sistemazero/core/family-identity/parent-dashboard'
 import type { SchoolFamilyEnrollmentView } from '@sistemazero/core/institutions'
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { UserAvatar } from '@sistemazero/member-shell/components/user-avatar'
 import type { StudyGrantView } from '@sistemazero/member-shell/lib/study-access'
 import { Skeleton } from '@sistemazero/ui/skeleton'
 import { ChevronRight, Flame, Medal, Monitor, Pencil, Plus, Star } from 'lucide-react'
-import Link from 'next/link'
 import { SchoolBadge } from '@/components/familia/school/school-badge'
 import type { ProfileView } from '@/lib/types'
 import { ChildAccessStatus } from '../child-access-status'

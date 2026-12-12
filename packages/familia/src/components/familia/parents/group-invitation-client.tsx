@@ -2,6 +2,7 @@
 
 import { parentDirectoryProfileId } from '@sistemazero/core/family-identity/parent-directory'
 import { isLiveDeliveryMode, LIVE_DELIVERY_MODE_LABELS } from '@sistemazero/core/live'
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { liveRequest } from '@sistemazero/member-shell/lib/live/client'
 import {
   PARENT_LEARNERS_PATH,
@@ -14,7 +15,6 @@ import {
 } from '@sistemazero/member-shell/lib/parent-learner-directory'
 import { studyErrorMessage, studyRequest } from '@sistemazero/member-shell/lib/study-request'
 import { Button } from '@sistemazero/ui/button'
-import Link from 'next/link'
 import { useEffect, useId, useState } from 'react'
 import { occurrenceText } from '@/components/familia/account/subscribe/workshop-purchase-client'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'

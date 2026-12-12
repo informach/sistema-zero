@@ -2,10 +2,10 @@
 
 import { isParentDailyLimit, type ParentControls } from '@sistemazero/core/parent-controls'
 import type { ChildUsageView } from '@sistemazero/core/usage-time'
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { UserAvatar } from '@sistemazero/member-shell/components/user-avatar'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { Check, ChevronRight } from 'lucide-react'
-import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import {
   type ChildrenStats,

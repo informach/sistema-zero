@@ -4,9 +4,9 @@ import {
   GuardedProfilePageSchema,
   type GuardedProfileSummary,
 } from '@sistemazero/core/family-identity'
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { Button } from '@sistemazero/ui/button'
 import { RefreshCw, ShieldCheck } from 'lucide-react'
-import Link from 'next/link'
 import { useCallback, useEffect, useId, useState } from 'react'
 import { apiGet } from '@/lib/api'
 import { ParentShell } from '../_components/parent-shell'

@@ -7,8 +7,8 @@ import {
   skillPracticeText,
   skillTimesLabel,
 } from '@sistemazero/core/skills'
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { ChevronRight } from 'lucide-react'
-import Link from 'next/link'
 import type { ProfileView } from '@/lib/types'
 import { parentCourseHref } from '../parent-routes'
 import { type ChildrenStats, statsFor } from './use-children-stats'

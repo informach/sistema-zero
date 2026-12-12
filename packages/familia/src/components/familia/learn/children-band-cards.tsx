@@ -1,7 +1,7 @@
 'use client'
 
 import { type AgeBand, nextAgeBand } from '@sistemazero/core/age-bands'
-import Link from 'next/link'
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { useChildrenStats } from '@/app/(app)/minha-familia/_components/use-children-stats'
 import { useBandNames } from '@/components/familia/band-names-provider'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'

@@ -1,6 +1,6 @@
 import { parentDirectoryProfileId } from '@sistemazero/core/family-identity/parent-directory'
 import { ActivityLearningPanel } from '@sistemazero/member-shell/components/activity-library/activity-learning-panel'
-import Link from 'next/link'
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { PageBand, PageBody } from '@/components/community/page'
 import { LearnTabs } from '@/components/familia/learn/learn-tabs'
 import { LibrariesClient } from '@/components/familia/learn/libraries/libraries-client'

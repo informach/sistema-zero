@@ -1,8 +1,8 @@
 import type { CommerceCatalogOffer } from '@sistemazero/core/commerce'
 import { FAMILY_PACKAGE_BOARD_TEXT } from '@sistemazero/core/family-commerce'
 import { CommercePurchaseButton } from '@sistemazero/member-shell/components/commerce/commerce-card'
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { ArrowRight, Check, Lock, Play } from 'lucide-react'
-import Link from 'next/link'
 import { PageBand, PageBody } from '@/components/community/page'
 import type { CourseBackLink } from '@/lib/package-lock'
 

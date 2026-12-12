@@ -8,7 +8,6 @@ import type {
   RotaDosCenarios,
 } from '@sistemazero/molda-cenarios/oficina'
 import { ArrowLeft, RefreshCw } from 'lucide-react'
-import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { useCallback, useEffect, useState } from 'react'
 import {
@@ -19,6 +18,7 @@ import {
 import { enderecoDaRota, idDoEndereco as id, rotaDoEndereco } from '../../lib/cenarios-endereco'
 import { criarFonteDeMoldes, criarFonteDeTexturas } from '../../lib/cenarios-moldes'
 import { sessionFetch } from '../../lib/session-fetch'
+import { LearningLink as Link } from '../learning-link'
 import { EMBEDDED_APP_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
 import { useFocusMode } from './focus-mode'
 

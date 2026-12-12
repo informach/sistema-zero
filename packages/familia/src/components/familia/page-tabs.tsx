@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { cn } from '@/lib/cn'
 
 export type PageTab<K extends string> = { key: K; href: string; label: string }

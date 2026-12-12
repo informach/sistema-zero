@@ -6,10 +6,10 @@ import {
   ProfileMergeConsentCommandSchema,
   type ProfileMergeView,
 } from '@sistemazero/core/profile-merge/contracts'
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { apiGet, apiSend } from '@sistemazero/member-shell/lib/api'
 import { useLearningRequestInstance } from '@sistemazero/member-shell/lib/learning-request-instance'
 import { Check, Circle, X } from 'lucide-react'
-import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ConfirmIdentityForm } from '@/app/(app)/minha-familia/confirmar/confirm-form'
 import { AuthAlert, LiveMessage } from '@/components/community/auth/auth-fields'

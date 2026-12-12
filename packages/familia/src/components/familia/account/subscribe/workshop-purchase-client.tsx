@@ -5,6 +5,7 @@ import type {
   FamilyAccountWorkshopQuoteView,
 } from '@sistemazero/core/commerce/family-order'
 import { parentDirectoryProfileId } from '@sistemazero/core/family-identity/parent-directory'
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { PARENT_LEARNERS_PATH } from '@sistemazero/member-shell/lib/live/parent-endpoints'
 import {
   collectParentLearnerDirectory,
@@ -13,7 +14,6 @@ import {
 import { studyErrorMessage, studyRequest } from '@sistemazero/member-shell/lib/study-request'
 import { Button } from '@sistemazero/ui/button'
 import { formatTelefone } from '@sistemazero/ui/phone'
-import Link from 'next/link'
 import {
   type FormEvent,
   useCallback,

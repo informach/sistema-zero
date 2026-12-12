@@ -1,5 +1,5 @@
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { CalendarDays, House, MessageCircle, UserPlus, Users } from 'lucide-react'
-import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { KidsHandoffButton } from '@/components/familia/parents/kids-handoff-button'
 import { cn } from '@/lib/cn'

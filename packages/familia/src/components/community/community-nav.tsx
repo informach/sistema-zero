@@ -1,12 +1,12 @@
 'use client'
 
 import { ArquipelagoNavLink } from '@sistemazero/member-shell/components/arquipelago-nav-link'
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { LessonMobileTopbar } from '@sistemazero/member-shell/components/lesson-ui/mobile-topbar'
 import { StreakWidget } from '@sistemazero/member-shell/components/lesson-ui/streak-widget'
 import { useLessonTabsHeight } from '@sistemazero/member-shell/lib/use-lesson-tabs-height'
 import { SystemLogo } from '@sistemazero/ui/system-logo'
 import { CircleHelp, Mail } from 'lucide-react'
-import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { type CSSProperties, useRef } from 'react'
 import { cn } from '@/lib/cn'

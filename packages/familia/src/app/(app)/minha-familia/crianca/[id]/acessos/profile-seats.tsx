@@ -9,7 +9,7 @@ import {
   type FamilyProfileSourceView,
 } from '@sistemazero/core/profile-admission'
 import type { FamilyProfileCreationFamily } from '@sistemazero/core/profile-admission/families'
-import Link from 'next/link'
+import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { useEffect, useId, useRef, useState } from 'react'
 import { apiGet, apiSend } from '@/lib/api'
 import { PRIMARY_ACTION, SECONDARY_ACTION } from '../../../_components/parent-actions'
