@@ -110,6 +110,30 @@ const kidHeaders = { session: SESSION, viewer: PROFILE },
   adultHeaders = { session: REGULAR, viewer: ACCOUNT }
 
 describe('virada, lote V5: o BFF dos rascunhos da aula de todo sujeito', () => {
+  test('a conta regular seleciona seu perfil físico sem usar a conta como sujeito do rascunho', async () => {
+    const h = harness(adult)
+    h.answer(() => ({ status: 200, body: { item: null } }))
+    const response = await h.routes.canonicalLessonDraft.GET(
+      new Request(`http://app.test/api/criacoes/aulas/${LESSON}/rascunhos/lesson-molda/${BLOCK}`, {
+        headers: {
+          'x-sz-session': REGULAR,
+          'x-sz-viewer': ACCOUNT,
+          'x-learning-profile-id': PROFILE,
+        },
+      }),
+      lessonCtx,
+    )
+    expect(response.status).toBe(200)
+    expect(h.calls[0]?.body).toMatchObject({
+      subjectId: PROFILE,
+      actor: {
+        kind: 'owned_learner_profile',
+        accountId: ACCOUNT,
+        profileId: PROFILE,
+        sessionId: REGULAR,
+      },
+    })
+  })
   test('o perfil da família e o adulto: só as claims conferidas e o `subjectId` da sessão', async () => {
     for (const [user, headers, subjectId, kind] of [
       [kid, kidHeaders, PROFILE, 'learner_profile'],

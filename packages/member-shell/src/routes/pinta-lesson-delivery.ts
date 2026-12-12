@@ -9,7 +9,7 @@ import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { isReadonlyImpersonation } from '../lib/act'
 import type { CallOpts, GatewayModule, GatewayResponse } from '../server/gateway'
-import { readLearningDeliverySession } from '../server/learning-delivery-session'
+import { readLearningDeliveryRequest } from '../server/learning-delivery-session'
 import { r2CopyObjectUgc, r2PresignGetUgc } from '../server/r2'
 import { RequestBodyTooLargeError, readJsonBodyWithLimit } from '../server/read-json-body'
 import type { SessionModule } from '../server/session'
@@ -42,7 +42,7 @@ export function createPintaLessonDeliveryRoutes(
       const lifetime = AbortSignal.any([request.signal, AbortSignal.timeout(50_000)])
       const owned = <T>(operation: () => Promise<T>) => awaitWithSignal(operation, lifetime)
       try {
-        const current = await owned(() => readLearningDeliverySession(session, gateway))
+        const current = await owned(() => readLearningDeliveryRequest(session, gateway, request))
         if (current.state !== 'resolved')
           return denied(current.status, current.code, current.message)
         const { user, actor } = current
@@ -71,9 +71,9 @@ export function createPintaLessonDeliveryRoutes(
             'VALIDATION_ERROR',
             'Confira o desenho salvo e escreva até 1.000 caracteres.',
           )
-        const path = '/lessons/' + lessonId + '/blocks/' + blockId
+        const path = `/lessons/${lessonId}/blocks/${blockId}`
         const prepared = await owned(() =>
-          gateway.gatewayFetch('/members' + path + '/pinta-document-prepare', {
+          gateway.gatewayFetch(`/members${path}/pinta-document-prepare`, {
             method: 'POST',
             body: input.data,
             signal: lifetime,
@@ -111,7 +111,7 @@ export function createPintaLessonDeliveryRoutes(
         await owned(() => storage.copy(copy.source, copy.destination))
         const url = await owned(() => storage.sign(snapshot.source.storageKey))
         const committed = await owned(() =>
-          gateway.gatewayFetchHmac('/members/internal' + path + '/pinta-document-commit', {
+          gateway.gatewayFetchHmac(`/members/internal${path}/pinta-document-commit`, {
             method: 'POST',
             signal: lifetime,
             body: {

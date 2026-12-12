@@ -14,8 +14,9 @@ import {
   StudioSealedHeadSchema,
 } from '@sistemazero/core/creations/studio-sealed-writer'
 import { awaitWithSignal } from '@sistemazero/core/http'
+import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
 import { z } from 'zod'
-import { learningDeliveryActor } from '../lib/learning-delivery-actor'
+import { matchLearningDeliveryActor } from '../lib/learning-delivery-actor'
 import type { SessionUser } from '../lib/types'
 import {
   creationSourceRetryAfterSeconds,
@@ -104,6 +105,7 @@ class PrivateFreeResponse<T> {
     return {
       raw: structuredClone(this.#raw),
       user: structuredClone(this.#user),
+      actor: structuredClone(this.#read.receipt.request.actor),
       started: this.#started,
       // Existing helpers recapture the original short source window for signing.
       // Accepted byte verification has its own ticket lifetime and fresh confirmation.
@@ -229,11 +231,11 @@ function checkScope(scope: Scope, receipt: FreeToolAccessReadReceipt, itemId: st
 export function createNativeFreeCreationsClient(
   gateway: Pick<GatewayModule, 'gatewayFetchHmac'>,
   user: SessionUser,
-  options: { signal?: AbortSignal; clock?: () => number } = {},
+  options: { signal?: AbortSignal; clock?: () => number; actor?: LearningDeliveryActor } = {},
 ) {
   const requestSignal = options.signal
   const capturedUser = structuredClone(user),
-    actor = learningDeliveryActor(capturedUser),
+    actor = matchLearningDeliveryActor(capturedUser, options.actor),
     clock = options.clock ?? Date.now
   if (!actor) throw new NativeFreeClientError(403, 'FREE_SESSION_REQUIRED')
   const namespace = actor.kind === 'learner_profile' ? 'learner' : 'adult',
@@ -313,6 +315,7 @@ export function createNativeFreeCreationsClient(
         selected,
         started,
         currentSession,
+        actor,
       )
       correlate(parsed.data)
       assertCurrent()

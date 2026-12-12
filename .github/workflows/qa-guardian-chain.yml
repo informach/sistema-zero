@@ -211,6 +211,17 @@ jobs:
           tests/db/legacy-entitlement-migration.test.ts
           tests/db/free-tool-access.test.ts tests/db/native-free-creations-application.test.ts
           tests/db/family-adult-license.test.ts
+      - name: Seleção do titular, provas privadas e arquivos na BFF
+        working-directory: packages/member-shell
+        run: >-
+          bun --no-env-file test ./tests/owned-learning-selection.test.ts
+          ./tests/learning-profile-selection.test.ts ./tests/session-fetch-lesson-api.test.ts
+          ./tests/free-tool-access-read.test.ts ./tests/course-download-read.test.ts
+          ./tests/native-free-creations-client.test.ts ./tests/native-creations-routes.test.ts
+          ./tests/canonical-pinta-causal-door.test.ts ./tests/native-creation-download.test.ts
+          ./tests/native-studio-upload.test.ts ./tests/native-studio-write-proof.test.ts
+          ./tests/native-numbered-creation-files.test.ts
+          ./tests/school-origin-lesson-creations-bff.test.ts
       - name: Autoridade parental original em leituras e conversas SQL
         working-directory: packages/members
         env:

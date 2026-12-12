@@ -3,7 +3,7 @@ import { awaitWithSignal } from '@sistemazero/core/http'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import type { CallOpts, GatewayModule, GatewayResponse } from '../server/gateway'
-import { readLearningDeliverySession } from '../server/learning-delivery-session'
+import { readLearningDeliveryRequest } from '../server/learning-delivery-session'
 import { createSchoolPintaDelivery } from '../server/school-pinta-delivery'
 import type { SessionModule } from '../server/session'
 
@@ -48,10 +48,10 @@ export function createSchoolOriginPintaDeliveryRoutes(deps: {
         const lessonId = z.uuid().safeParse(raw.lessonId),
           blockId = z.uuid().safeParse(raw.blockId)
         if (!lessonId.success || !blockId.success) return error(400, 'VALIDATION_ERROR')
-        let current: Awaited<ReturnType<typeof readLearningDeliverySession>>
+        let current: Awaited<ReturnType<typeof readLearningDeliveryRequest>>
         try {
           current = await awaitWithSignal(
-            () => readLearningDeliverySession(deps.session, deps.refresh),
+            () => readLearningDeliveryRequest(deps.session, deps.refresh, req, 'learner_profile'),
             req.signal,
           )
         } catch {

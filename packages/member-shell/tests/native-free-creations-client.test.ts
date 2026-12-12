@@ -15,6 +15,7 @@ import {
 import { canonicalHmacMessage, verifyHmacSignature } from '@sistemazero/core/security'
 import { STUDIO_PROJECT_FORMAT_VERSION } from '@sistemazero/core/studio/project-format'
 import { z } from 'zod'
+import { learningDeliveryActor } from '../src/lib/learning-delivery-actor'
 import type { SessionUser } from '../src/lib/types'
 import type { CallOpts, GatewayResponse } from '../src/server/gateway'
 
@@ -117,6 +118,7 @@ function reply(path: string, command: Command, now: number): unknown {
   const { actor, input } = command,
     selection = selected(path, input),
     subject = identity(actor),
+    subjectId = subject.kind === 'adult_account' ? subject.accountId : subject.profileId,
     audience = actor.kind === 'adult_account' ? 'adult' : 'kids'
   const readReceipt = FreeToolAccessReadReceiptSchema.parse({
     purpose: 'free_tool_access_read_v1',
@@ -142,7 +144,7 @@ function reply(path: string, command: Command, now: number): unknown {
   }
   const key = canonicalCreationObjectKey(
     subject,
-    creationStorageKey(id, 'molda', 'item', 2, audience),
+    creationStorageKey(subjectId, 'molda', 'item', 2, audience),
   )
   const head = (protocol: string) => ({
     protocol,
@@ -167,7 +169,7 @@ function reply(path: string, command: Command, now: number): unknown {
     nonce: operationId,
     expiresAt: new Date(now + 600_000).toISOString(),
     scope: {
-      userId: id,
+      userId: subjectId,
       accountId: actor.kind === 'adult_account' ? id : creator,
       audience,
       itemId: 'item',
@@ -311,6 +313,36 @@ async function failure(work: () => unknown | Promise<unknown>) {
     return error
   }
 }
+
+test('Owned conserva D/P distintos no HMAC e nos recibos privados sem criar sessão Kids', async () => {
+  const f = fixture('adult'),
+    profileId = randomUUID(),
+    actor = learningDeliveryActor(f.user, profileId)
+  if (actor?.kind !== 'owned_learner_profile') throw new Error('Ator declarado inválido.')
+  const client = createNativeFreeCreationsClient(f.transport, f.user, { actor, clock: f.now })
+  const inspected = await client.inspect({
+    resource: { kind: 'free_tool', tool: 'molda' },
+    operation: 'inspect',
+    catalogAudience: 'adult',
+  })
+  expect(inspected.privateRead()).toMatchObject({
+    actor,
+    user: { id: f.user.id },
+    raw: {
+      readReceipt: {
+        identity: { kind: 'learner_profile', profileId, creatorAccountSnapshotId: creator },
+      },
+    },
+  })
+  expect(f.calls[0]?.command.actor).toEqual(actor)
+  expect(f.calls[0]?.path).toBe('/members/internal/free-creations/adult/inspect')
+  expect(f.user.kids).toBeUndefined()
+  expect(() =>
+    createNativeFreeCreationsClient(f.transport, f.user, {
+      actor: { ...actor, accountId: randomUUID() },
+    }),
+  ).toThrow()
+})
 
 test('twelve literal methods use the real HMAC transport for both subjects; receipt is private and result is copied', async () => {
   for (const kind of ['learner', 'adult'] as const) {

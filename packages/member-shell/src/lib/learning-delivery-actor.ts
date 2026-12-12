@@ -1,5 +1,9 @@
+import { canonicalJson } from '@sistemazero/core/creations'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
-import { LearningDeliveryActorSchema } from '@sistemazero/core/learning-identity'
+import {
+  type LearningDeliveryActor,
+  LearningDeliveryActorSchema,
+} from '@sistemazero/core/learning-identity'
 import type { SessionUser } from './types'
 
 /** Nenhum SID é criado nesta ponte: só claims do documento verificado seguem ao Auth de novo. */
@@ -38,4 +42,13 @@ export function learningDeliveryActor(user: SessionUser, selectedProfileId: stri
         : null
   const parsed = LearningDeliveryActorSchema.safeParse(input)
   return parsed.success ? parsed.data : null
+}
+
+/** Match the exact captured intent and verified account session; ownership remains with Auth. */
+export function matchLearningDeliveryActor(user: SessionUser, expected?: LearningDeliveryActor) {
+  const actor = learningDeliveryActor(
+    user,
+    expected?.kind === 'owned_learner_profile' ? expected.profileId : null,
+  )
+  return actor && (!expected || canonicalJson(actor) === canonicalJson(expected)) ? actor : null
 }

@@ -7,6 +7,7 @@ import {
   StudioSealedReserveSchema,
   StudioSealedTicketSchema,
 } from '@sistemazero/core/creations/studio-sealed-writer'
+import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
 import { z } from 'zod'
 import type { SessionUser } from '../lib/types'
 import { CREATION_BLOB_CONTENT_TYPE } from './creation-download'
@@ -28,6 +29,7 @@ const source = z.strictObject({
 export async function signNativeStudioUpload(input: {
   raw: unknown
   user: SessionUser
+  actor?: LearningDeliveryActor
   expected: unknown
   catalogAudience: 'kids' | 'adult'
   started: number
@@ -47,6 +49,7 @@ export async function signNativeStudioUpload(input: {
       },
       input.started,
       clock,
+      input.actor,
     ),
     ticket = parsed.result.studioSealTicket,
     identity = read.receipt.identity,

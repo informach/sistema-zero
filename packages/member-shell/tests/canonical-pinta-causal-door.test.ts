@@ -50,16 +50,20 @@ const entry: PintaCausalEntry = {
   itemUpdatedAt: '2026-12-01T10:00:00.000Z',
   coverage: 'certified',
 }
-function receipt(operation: string) {
+function receipt(
+  operation: string,
+  actor = learningDeliveryActor(kid),
+  catalogAudience: 'kids' | 'adult' = 'kids',
+) {
   const now = Date.now()
   return {
     purpose: 'free_tool_access_read_v1',
     request: {
       purpose: 'free_tool_access_v1',
-      actor: learningDeliveryActor(kid),
+      actor,
       selection: {
         resource: { kind: 'free_tool', tool: 'pinta' },
-        catalogAudience: 'kids',
+        catalogAudience,
         operation,
       },
     },
@@ -127,6 +131,48 @@ const get = (path: string, extra: Record<string, string> = headers) =>
   new Request(`http://app.test/api/criacoes/livres/pinta/causal${path}`, { headers: extra })
 
 describe('virada, lote V6: a fila causal do Pinta pela porta canônica', () => {
+  test('titular na Família lê o mesmo objeto físico do Pinta com apresentação adulta', async () => {
+    const adult: SessionUser = {
+        id: OTHER,
+        email: '',
+        firstName: 'Titular',
+        lastName: '',
+        role: 'customer',
+        status: 'active',
+        app: 'familia',
+        regularSessionId: SESSION,
+        sessionExpiresAt: kid.sessionExpiresAt,
+      },
+      actor = learningDeliveryActor(adult, PROFILE)
+    if (!actor) throw new Error('Ator declarado inválido.')
+    const h = harness(adult),
+      logical = creationStorageKey(PROFILE, 'pinta', entry.itemId, entry.revision, 'kids').replace(
+        /[^/]+$/,
+        `units/${SESSION}/${entry.revision}.sealed.gz`,
+      ),
+      own = canonicalCreationObjectKey(identity, logical)
+    h.answer(() => ({
+      status: 200,
+      body: {
+        result: { entry, storageRef: own },
+        readReceipt: receipt('read_own', actor, 'adult'),
+      },
+    }))
+    const response = await h.routes.pintaCausalGraphItem.GET(
+      get(`/graph/items/${entry.itemId}?epoch=0&revision=1&reader=7`, {
+        'x-sz-session': SESSION,
+        'x-sz-viewer': OTHER,
+        'x-learning-profile-id': PROFILE,
+      }),
+      { params: Promise.resolve({ itemId: entry.itemId }) },
+    )
+    expect(response.status).toBe(200)
+    expect(h.gets).toEqual([own])
+    expect(h.calls[0]).toMatchObject({
+      path: '/members/internal/free-creations/adult/pinta/graph/item',
+      body: { actor, input: { catalogAudience: 'adult' } },
+    })
+  })
   test('o grafo vai ao caminho canônico do perfil, com o catálogo dentro do pedido', async () => {
     const h = harness()
     const page = { protocol: 1, epoch: '0', requiredFormat: 6, entries: [entry], nextCursor: null }

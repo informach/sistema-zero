@@ -1,5 +1,6 @@
 import { expect, mock, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { learningDeliveryActor } from '../src/lib/learning-delivery-actor'
 import type { SessionUser } from '../src/lib/types'
 
 mock.module('server-only', () => ({}))
@@ -42,6 +43,24 @@ function receipt() {
     validUntil: new Date(base + 1500).toISOString(),
   }
 }
+test('prova do perfil próprio exige a mesma seleção explícita, sem tomar o namespace da conta', () => {
+  const profileId = randomUUID(),
+    actor = learningDeliveryActor(user, profileId)
+  if (!actor) throw new Error('Ator declarado inválido.')
+  const original = receipt(),
+    owned = {
+      ...original,
+      request: { ...original.request, actor },
+      identity: { kind: 'learner_profile', profileId, creatorAccountSnapshotId: randomUUID() },
+    }
+  expect(() => captureFreeToolAccessRead(owned, user, selection, base, () => base)).toThrow()
+  expect(
+    captureFreeToolAccessRead(owned, user, selection, base, () => base, actor).receipt.identity,
+  ).toMatchObject({ kind: 'learner_profile', profileId })
+  const other = learningDeliveryActor(user, randomUUID())
+  if (!other) throw new Error('Outro ator declarado inválido.')
+  expect(() => captureFreeToolAccessRead(owned, user, selection, base, () => base, other)).toThrow()
+})
 test('recibo não amplia prazo original e não revive depois de expiry/recuo', () => {
   let now = base + 100
   const read = captureFreeToolAccessRead(receipt(), user, selection, base, () => now)

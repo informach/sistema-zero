@@ -2,6 +2,7 @@ import 'server-only'
 import { canonicalJson } from '@sistemazero/core/creations'
 import { FreeToolAccessReadReceiptSchema } from '@sistemazero/core/creations/free-tool-access'
 import { StudioSealedTicketResultSchema } from '@sistemazero/core/creations/studio-sealed-writer'
+import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
 import type { PedagogicalVerifiedContent } from '@sistemazero/core/pedagogical-events'
 import { z } from 'zod'
 import type { SessionUser } from '../lib/types'
@@ -22,6 +23,7 @@ export async function proveNativeStudioWrite(input: {
   onVerifiedContent?: (content: PedagogicalVerifiedContent) => void
   raw: unknown
   user: SessionUser
+  actor?: LearningDeliveryActor
   expected: { itemId: string; nonce: string; revision: number; catalogAudience: 'kids' | 'adult' }
   started: number
   storage: StudioSealedStorage
@@ -40,6 +42,7 @@ export async function proveNativeStudioWrite(input: {
       },
       input.started,
       input.clock,
+      input.actor,
     )
   if (parsed.result.committed)
     throw new Error('A intenção já tem recibo; não deve verificar os arquivos novamente.')

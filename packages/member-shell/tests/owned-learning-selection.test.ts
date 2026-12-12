@@ -2,10 +2,16 @@ import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { learningDeliveryActor } from '../src/lib/learning-delivery-actor'
 import type { SessionUser } from '../src/lib/types'
-import { readLearningCourseDeliverySession } from '../src/server/learning-course-delivery-session'
-import { readLearningDeliverySession } from '../src/server/learning-delivery-session'
+import {
+  readLearningCourseDeliveryRequest,
+  readLearningCourseDeliverySession,
+} from '../src/server/learning-course-delivery-session'
+import {
+  readLearningDeliveryRequest,
+  readLearningDeliverySession,
+} from '../src/server/learning-delivery-session'
 
-const account: SessionUser = {
+const account = {
   id: randomUUID(),
   email: '',
   firstName: 'Titular',
@@ -15,7 +21,7 @@ const account: SessionUser = {
   app: 'familia',
   regularSessionId: randomUUID(),
   sessionExpiresAt: new Date(Date.now() + 60_000).toISOString(),
-}
+} satisfies SessionUser
 const profileId = randomUUID()
 
 test('seleção pede a identidade própria do perfil sem alterar a conta ou criar sessão Kids', () => {
@@ -28,7 +34,7 @@ test('seleção pede a identidade própria do perfil sem alterar a conta ou cria
   })
   expect(learningDeliveryActor(account)?.kind).toBe('adult_account')
   expect(learningDeliveryActor(account, 'invalid')).toBeNull()
-  expect(account.kids).toBeUndefined()
+  expect('kids' in account).toBe(false)
   expect(account.id).not.toBe(profileId)
 })
 
@@ -93,4 +99,37 @@ test('a intenção não promove perfil de criança ou suporte a titular', () => 
   expect(
     learningDeliveryActor({ ...account, act: { sub: randomUUID(), mode: 'write' } }, profileId),
   ).toBeNull()
+})
+
+test.each([
+  readLearningDeliveryRequest,
+  readLearningCourseDeliveryRequest,
+])('requisição selecionada conserva perfil e exige a sessão documental para escrever: %p', async (read) => {
+  const session = {
+      getSession: async () => account,
+      verifyAccessToken: async () => ({ ok: false as const, expired: true }),
+    },
+    gateway = { refreshSession: async () => ({ state: 'invalid' as const }) },
+    request = (sid: string | null, method = 'POST', selected = profileId) =>
+      new Request('https://familia.test/api/test', {
+        method,
+        headers: { 'x-learning-profile-id': selected, ...(sid ? { 'x-sz-session': sid } : {}) },
+      })
+  expect(await read(session, gateway, request(account.regularSessionId ?? null))).toMatchObject({
+    state: 'resolved',
+    actor: { kind: 'owned_learner_profile', profileId, accountId: account.id },
+  })
+  for (const sid of [null, randomUUID()])
+    expect(await read(session, gateway, request(sid))).toMatchObject({
+      state: 'denied',
+      status: 409,
+      code: 'SESSION_CHANGED',
+    })
+  expect(await read(session, gateway, request(null, 'GET'))).toMatchObject({
+    state: 'resolved',
+    actor: { profileId },
+  })
+  expect(
+    await read(session, gateway, request(account.regularSessionId ?? null, 'POST', 'invalid')),
+  ).toMatchObject({ state: 'denied', status: 400 })
 })

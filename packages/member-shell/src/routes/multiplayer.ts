@@ -228,6 +228,7 @@ export function createMultiplayerRoutes(deps: MultiplayerRoutesDeps) {
     try {
       const downloaded = await createNativeFreeCreationsClient(deps.gateway, user, {
         signal,
+        actor,
       }).download(expected)
       const ticket = downloaded.value
       const signed = await signNativeCreationDownload({

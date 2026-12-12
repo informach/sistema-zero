@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { LeaguePositionReplySchema } from '../lib/league-position'
 import type { CallOpts, GatewayModule, GatewayResponse } from '../server/gateway'
-import { readLearningDeliverySession } from '../server/learning-delivery-session'
+import { readLearningDeliveryRequest } from '../server/learning-delivery-session'
 import type { SessionModule } from '../server/session'
 
 const source = z.object({
@@ -26,7 +26,7 @@ export function createGamificationLeagueRoutes(deps: {
     GET: async (req: Request) => {
       try {
         const current = await awaitWithSignal(
-          () => readLearningDeliverySession(deps.session, deps.gateway),
+          () => readLearningDeliveryRequest(deps.session, deps.gateway, req, 'learner_profile'),
           req.signal,
         )
         if (current.state === 'denied') return error(current.code, current.status)

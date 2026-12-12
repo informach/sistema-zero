@@ -38,7 +38,7 @@ import type { SessionUser } from '../lib/types'
 import { CREATION_BLOB_CONTENT_TYPE, signCreationDownload } from '../server/creation-download'
 import { captureFreeToolAccessRead } from '../server/free-tool-access-read'
 import type { GatewayModule } from '../server/gateway'
-import { readLearningDeliverySession } from '../server/learning-delivery-session'
+import { readLearningDeliveryRequest } from '../server/learning-delivery-session'
 import { signNativeCreationDownload } from '../server/native-creation-download'
 import {
   createNativeFreeCreationsClient,
@@ -132,6 +132,7 @@ function subjectOf(
       { resource: { kind: 'free_tool', tool }, operation, catalogAudience },
       read.started,
       read.clock,
+      read.actor,
     ),
     identity = capture.receipt.identity,
     prefix = `subject-creations/v1/${identity.kind}/`
@@ -203,16 +204,16 @@ export function createNativeCreationRoutes(deps: {
     ...(deps.clock ? { clock: deps.clock } : {}),
   })
 
-  /** A sessão de agora com a prova da página; o sujeito e o catálogo saem dela, nunca do pedido. */
+  /** Seleção documental; o Members comprova titularidade atual. O catálogo segue a sessão. */
   async function principal(
     req: Request,
   ): Promise<
     { user: SessionUser; actor: LearningDeliveryActor; catalogAudience: 'kids' | 'adult' } | Denied
   > {
-    let current: Awaited<ReturnType<typeof readLearningDeliverySession>>
+    let current: Awaited<ReturnType<typeof readLearningDeliveryRequest>>
     try {
       current = await awaitWithSignal(
-        () => readLearningDeliverySession(deps.session, deps.refresh),
+        () => readLearningDeliveryRequest(deps.session, deps.refresh, req),
         req.signal,
       )
     } catch {
@@ -222,11 +223,10 @@ export function createNativeCreationRoutes(deps: {
     if (current.state === 'denied') return { denied: error(current.status, current.code) }
     const actor = current.actor,
       sessionId = actor.kind === 'learner_profile' ? actor.actor.sessionId : actor.sessionId,
-      subjectId = actor.kind === 'learner_profile' ? actor.actor.profileId : actor.accountId
+      viewerId = current.user.id
     if (req.headers.get('x-sz-session') !== sessionId)
       return { denied: error(409, 'SESSION_CHANGED') }
-    if (req.headers.get('x-sz-viewer') !== subjectId)
-      return { denied: error(409, 'VIEWER_CHANGED') }
+    if (req.headers.get('x-sz-viewer') !== viewerId) return { denied: error(409, 'VIEWER_CHANGED') }
     return {
       user: current.user,
       actor,
@@ -283,13 +283,14 @@ export function createNativeCreationRoutes(deps: {
       }
     }
   }
-  const client = (req: Request, user: SessionUser) =>
-    createNativeFreeCreationsClient(deps.gateway, user, {
+  const client = (req: Request, who: Who) =>
+    createNativeFreeCreationsClient(deps.gateway, who.user, {
+      actor: who.actor,
       signal: req.signal,
       ...(deps.clock ? { clock: deps.clock } : {}),
     })
   const now = () => (deps.clock ?? Date.now)()
-  type Who = { user: SessionUser; catalogAudience: 'kids' | 'adult' }
+  type Who = { user: SessionUser; actor: LearningDeliveryActor; catalogAudience: 'kids' | 'adult' }
   // Declaração de função (não `const`): o TypeScript só estreita o fluxo depois de uma chamada
   // `never` declarada assim.
   function mismatch(): never {
@@ -302,7 +303,7 @@ export function createNativeCreationRoutes(deps: {
    */
   async function paletteHead(req: Request, who: Who) {
     try {
-      const read = await client(req, who.user).paletteHead({
+      const read = await client(req, who).paletteHead({
           catalogAudience: who.catalogAudience,
         }),
         subject = subjectOf(read, 'pinta', 'read_own', who.catalogAudience),
@@ -342,7 +343,7 @@ export function createNativeCreationRoutes(deps: {
     if (!body.success) return error(400, 'VALIDATION_ERROR')
     const command = body.data
     try {
-      const reserved = await client(req, who.user).reserve({
+      const reserved = await client(req, who).reserve({
           tool: 'pinta',
           itemId: PINTA_PALETTE_LIBRARY_ITEM_ID,
           catalogAudience: who.catalogAudience,
@@ -424,7 +425,7 @@ export function createNativeCreationRoutes(deps: {
     const { revision } = body.data,
       { nonce } = body.data.paletteWrite
     try {
-      const native = client(req, who.user),
+      const native = client(req, who),
         lookup = await native.paletteTicket({
           catalogAudience: who.catalogAudience,
           nonce,
@@ -477,7 +478,7 @@ export function createNativeCreationRoutes(deps: {
     const body = PaletteRemoveBody.safeParse(raw)
     if (!body.success) return error(400, 'VALIDATION_ERROR')
     try {
-      const removed = await client(req, who.user).remove({
+      const removed = await client(req, who).remove({
           tool: 'pinta',
           itemId: PINTA_PALETTE_LIBRARY_ITEM_ID,
           catalogAudience: who.catalogAudience,
@@ -509,7 +510,7 @@ export function createNativeCreationRoutes(deps: {
     if (!itemId.success || !operation.success) return error(404, 'NOT_FOUND')
     const who = await principal(req)
     if ('denied' in who) return who.denied
-    const native = client(req, who.user),
+    const native = client(req, who),
       selection = { catalogAudience: who.catalogAudience, itemId: itemId.data }
     try {
       if (operation.data === 'head') {
@@ -638,7 +639,7 @@ export function createNativeCreationRoutes(deps: {
         const who = await principal(req)
         if ('denied' in who) return who.denied
         try {
-          const listed = await client(req, who.user).list({
+          const listed = await client(req, who).list({
             tool: tool.data,
             catalogAudience: who.catalogAudience,
             limit: limit.data,
@@ -678,7 +679,7 @@ export function createNativeCreationRoutes(deps: {
           ...(reader.success ? { studioReader: reader.data } : {}),
         }
         try {
-          const downloaded = await client(req, who.user).download(expected)
+          const downloaded = await client(req, who).download(expected)
           return ok(
             await signNativeCreationDownload({
               ...downloaded.privateRead(),
@@ -706,7 +707,7 @@ export function createNativeCreationRoutes(deps: {
         const body = RemoveBody.safeParse(input.value)
         if (!body.success) return error(400, 'VALIDATION_ERROR')
         try {
-          const removed = await client(req, who.user).remove({
+          const removed = await client(req, who).remove({
             tool: tool.data,
             itemId: itemId.data,
             catalogAudience: who.catalogAudience,
@@ -750,7 +751,7 @@ export function createNativeCreationRoutes(deps: {
         )
           return error(400, 'VALIDATION_ERROR')
         try {
-          const reserved = await client(req, who.user).reserve({
+          const reserved = await client(req, who).reserve({
             ...(thumb !== undefined ? { thumb } : {}),
             tool: tool.data,
             itemId: itemId.data,
@@ -792,7 +793,7 @@ export function createNativeCreationRoutes(deps: {
         const body = ConfirmBody.safeParse(input.value)
         if (!body.success) return error(400, 'VALIDATION_ERROR')
         try {
-          const native = client(req, who.user),
+          const native = client(req, who),
             selection = {
               tool: tool.data,
               itemId: itemId.data,

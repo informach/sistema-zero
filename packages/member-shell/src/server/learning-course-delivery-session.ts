@@ -8,6 +8,11 @@ import { learningDeliveryActor } from '../lib/learning-delivery-actor'
 import { SessionUnavailableError } from '../lib/session-errors'
 import type { SessionUser } from '../lib/types'
 import type { GatewayModule } from './gateway'
+import {
+  type LearningDeliveryDenied as Denied,
+  learningDeliveryDocumentError,
+  learningDeliveryRequestSelection,
+} from './learning-delivery-request'
 import type { SessionModule } from './session'
 
 function actorOf(
@@ -34,7 +39,6 @@ export function learningCourseDeliveryContext(
   return user.app ? { app: user.app, institutions: [...(user.institutions ?? [])] } : undefined
 }
 
-type Denied = { state: 'denied'; status: number; code: string; message: string }
 export type LearningCourseDeliverySession =
   | Denied
   | {
@@ -43,6 +47,19 @@ export type LearningCourseDeliverySession =
       actor: LearningCourseDeliveryActor
       context?: LearningCourseDeliveryContext
     }
+
+export async function readLearningCourseDeliveryRequest(
+  session: Pick<SessionModule, 'getSession' | 'verifyAccessToken'>,
+  gateway: Pick<GatewayModule, 'refreshSession'>,
+  request: Request,
+): Promise<LearningCourseDeliverySession> {
+  const selection = learningDeliveryRequestSelection(request)
+  if (selection.state === 'denied') return selection
+  const current = await readLearningCourseDeliverySession(session, gateway, selection.profileId)
+  return current.state === 'resolved'
+    ? (learningDeliveryDocumentError(request, selection, current.actor) ?? current)
+    : current
+}
 
 /** O download de material aceita curso parental pela sessão própria; nunca promove responsável a aluno infantil. */
 export async function readLearningCourseDeliverySession(

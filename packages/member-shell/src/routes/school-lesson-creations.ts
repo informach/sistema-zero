@@ -5,7 +5,7 @@ import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { creationSourceRetryHeaders, upstreamRetryAfter } from '../server/creation-source-migrating'
 import type { CallOpts, GatewayModule, GatewayResponse } from '../server/gateway'
-import { readLearningDeliverySession } from '../server/learning-delivery-session'
+import { readLearningDeliveryRequest } from '../server/learning-delivery-session'
 import { r2CreateObjectUgc, r2GetObjectUgc, r2PresignGetUgc, r2PresignPutUgc } from '../server/r2'
 import { RequestBodyTooLargeError, readJsonBodyWithLimit } from '../server/read-json-body'
 import {
@@ -191,7 +191,12 @@ export function createSchoolOriginLessonCreationRoutes(
     path: '/members/internal/school-origin/lesson-creations',
     refusals: HOME_REFUSALS,
     async principal(req) {
-      const current = await readLearningDeliverySession(deps.session, deps.refresh)
+      const current = await readLearningDeliveryRequest(
+        deps.session,
+        deps.refresh,
+        req,
+        'learner_profile',
+      )
       if (current.state === 'denied') return { denied: error(current.status, current.code) }
       const actor = current.actor
       if (actor.kind !== 'learner_profile')
@@ -243,19 +248,24 @@ export function createCanonicalLessonCreationRoutes(
       subjectId: 'accountId' in subject ? subject.accountId : subject.profileId,
     }),
     async principal(req) {
-      const current = await readLearningDeliverySession(deps.session, deps.refresh)
+      const current = await readLearningDeliveryRequest(deps.session, deps.refresh, req)
       if (current.state === 'denied') return { denied: error(current.status, current.code) }
       const actor = current.actor
       const sessionId = actor.kind === 'learner_profile' ? actor.actor.sessionId : actor.sessionId,
-        subjectId = actor.kind === 'learner_profile' ? actor.actor.profileId : actor.accountId
+        subjectId =
+          actor.kind === 'learner_profile'
+            ? actor.actor.profileId
+            : actor.kind === 'owned_learner_profile'
+              ? actor.profileId
+              : actor.accountId
       if (req.headers.get('x-sz-session') !== sessionId)
         return { denied: error(409, 'SESSION_CHANGED') }
       // O sujeito que enfileirou a chamada (a aba de outro perfil ou conta não grava neste).
-      if (req.headers.get('x-sz-viewer') !== subjectId)
+      if (req.headers.get('x-sz-viewer') !== current.user.id)
         return { denied: error(409, 'VIEWER_CHANGED') }
       return {
         subject:
-          actor.kind === 'learner_profile' ? { profileId: subjectId } : { accountId: subjectId },
+          actor.kind === 'adult_account' ? { accountId: subjectId } : { profileId: subjectId },
         actor,
       }
     },

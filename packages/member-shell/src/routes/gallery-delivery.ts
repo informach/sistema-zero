@@ -11,7 +11,7 @@ import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { isReadonlyImpersonation } from '../lib/act'
 import type { CallOpts, GatewayModule, GatewayResponse } from '../server/gateway'
-import { readLearningDeliverySession } from '../server/learning-delivery-session'
+import { readLearningDeliveryRequest } from '../server/learning-delivery-session'
 import { r2CopyObjectUgc, r2PresignGetUgc, r2ReadCreationJson } from '../server/r2'
 import type { SessionModule } from '../server/session'
 
@@ -66,7 +66,7 @@ export function createGalleryDeliveryRoutes(
       const owned = <Value>(operation: () => Promise<Value>) =>
         awaitWithSignal(operation, request.signal)
       const execute = async () => {
-        const current = await owned(() => readLearningDeliverySession(session, gateway))
+        const current = await owned(() => readLearningDeliveryRequest(session, gateway, request))
         if (current.state !== 'resolved')
           return NextResponse.json(
             { error: { code: current.code, message: current.message } },

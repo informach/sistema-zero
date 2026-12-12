@@ -9,6 +9,7 @@ import {
   StudioSealedReceiptSchema,
   studioSealedBlobKey,
 } from '@sistemazero/core/creations/studio-sealed-storage'
+import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
 import { z } from 'zod'
 import type { SessionUser } from '../lib/types'
 import { signCreationDownload } from './creation-download'
@@ -66,6 +67,7 @@ export class NativeCreationReferenceError extends Error {
 export async function signNativeCreationDownload(input: {
   raw: unknown
   user: SessionUser
+  actor?: LearningDeliveryActor
   expected: {
     tool: z.infer<typeof tool>
     itemId: string
@@ -89,6 +91,7 @@ export async function signNativeCreationDownload(input: {
       },
       input.started,
       input.clock,
+      input.actor,
     ),
     ticket = parsed.result,
     identity = read.receipt.identity,

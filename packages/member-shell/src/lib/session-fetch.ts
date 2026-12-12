@@ -4,24 +4,31 @@ import { LEARNING_PROFILE_QUERY } from './learning-profile-selection'
 /** Fetch do navegador vinculado à sessão que ABRIU este documento.
  * Um cookie pode mudar em outra aba; esta prova continua sendo a original.
  * Não é credencial: o servidor compara com a sessão autenticada antes de salvar. */
-let documentSessionId: string | null | undefined
-let documentLearningProfileId: string | null | undefined
+let documentScope: { sessionId: string; profileId: string | null } | undefined
 export function pageSessionId(): string | null {
   if (typeof document === 'undefined') return null
-  if (documentSessionId === undefined) {
-    documentSessionId =
-      document.querySelector<HTMLMetaElement>('meta[name="sz-session"]')?.content ?? null
+  if (!documentScope) {
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="sz-session"]')
+    // One DOM node declares the complete scope, including streamed/late-mounted documents.
+    if (meta?.content)
+      documentScope = {
+        sessionId: meta.content,
+        profileId: meta.getAttribute('data-learning-profile'),
+      }
   }
-  return documentSessionId
+  return documentScope?.sessionId ?? null
 }
 
 /** Selection is fixed for this document. Switching the selected subject opens another document. */
 export function pageLearningProfileId(): string | null {
   if (typeof document === 'undefined') return null
-  if (documentLearningProfileId === undefined)
-    documentLearningProfileId =
-      document.querySelector<HTMLMetaElement>('meta[name="sz-learning-profile"]')?.content ?? null
-  return documentLearningProfileId
+  pageSessionId()
+  if (documentScope) return documentScope.profileId
+  return (
+    document
+      .querySelector<HTMLMetaElement>('meta[name="sz-session"]')
+      ?.getAttribute('data-learning-profile') ?? null
+  )
 }
 
 function changedDocument(): Response {
@@ -44,8 +51,7 @@ function changedDocument(): Response {
  * quebrava todo `sessionFetch` (run 47655861472). Volta ao estado de um documento recém-aberto.
  */
 export function resetPageSessionIdForTests(): void {
-  documentSessionId = undefined
-  documentLearningProfileId = undefined
+  documentScope = undefined
 }
 
 /** C2: o BFF do player comum no tablet da escola (a sessão do crachá). */
@@ -100,17 +106,14 @@ export async function sessionFetch(
     init?.headers ?? (input instanceof Request ? input.headers : undefined),
   )
   const explicitSession = headers.get('x-sz-session'),
-    currentSession =
+    currentMeta =
       typeof document === 'undefined'
         ? null
-        : (document.querySelector<HTMLMetaElement>('meta[name="sz-session"]')?.content ?? null),
+        : document.querySelector<HTMLMetaElement>('meta[name="sz-session"]'),
+    currentSession = currentMeta?.content ?? null,
     explicitProfile = headers.get(OWNED_LEARNING_PROFILE_HEADER),
     queryProfiles = url.searchParams.getAll(LEARNING_PROFILE_QUERY),
-    currentProfile =
-      typeof document === 'undefined'
-        ? null
-        : (document.querySelector<HTMLMetaElement>('meta[name="sz-learning-profile"]')?.content ??
-          null)
+    currentProfile = currentMeta?.getAttribute('data-learning-profile') ?? null
   if (
     currentSession !== sessionId ||
     (explicitSession !== null && explicitSession !== sessionId) ||

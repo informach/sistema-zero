@@ -16,7 +16,12 @@ Object.assign(globalThis, {
   document: {
     querySelector: (selector: string) => {
       const name = /meta\[name="([^"]+)"\]/.exec(selector)?.[1]
-      return name && metas.has(name) ? { content: metas.get(name) } : null
+      return name && metas.has(name)
+        ? {
+            content: metas.get(name),
+            getAttribute: (attribute: string) => metas.get(attribute) ?? null,
+          }
+        : null
     },
   },
   location: { href: 'http://kids.test/escola/aula/x', origin: 'http://kids.test' },
@@ -46,12 +51,25 @@ afterAll(() => {
 beforeEach(() => {
   sent.length = 0
   metas.delete('sz-lesson-api')
-  metas.delete('sz-learning-profile')
+  metas.delete('data-learning-profile')
   metas.set('sz-session', SESSION)
   resetPageSessionIdForTests()
 })
 
 describe('C2: o player do tablet fala com o BFF do crachá', () => {
+  test('uma leitura antes da meta existir não impede capturar o documento quando ele fica pronto', async () => {
+    metas.delete('sz-session')
+    await sessionFetch('/api/test')
+    metas.set('sz-session', SESSION)
+    await sessionFetch('/api/test', { method: 'POST' })
+    expect(sent[1]?.session).toBe(SESSION)
+  })
+  test('o documento da conta não adota uma seleção que apareceu depois da primeira chamada', async () => {
+    await sessionFetch('/api/test')
+    metas.set('data-learning-profile', '11111111-1111-4111-8111-111111111111')
+    expect((await sessionFetch('/api/test', { method: 'POST' })).status).toBe(409)
+    expect(sent).toHaveLength(1)
+  })
   test('uma sessão explícita ou documental divergente não é substituída pela sessão atual', async () => {
     expect(
       (
@@ -67,7 +85,7 @@ describe('C2: o player do tablet fala com o BFF do crachá', () => {
   })
   test('perfil selecionado fica preso ao documento; troca e cabeçalho divergente não enviam dados', async () => {
     const profile = '11111111-1111-4111-8111-111111111111'
-    metas.set('sz-learning-profile', profile)
+    metas.set('data-learning-profile', profile)
     await sessionFetch('/api/criacoes/livres/studio', { method: 'POST' })
     expect(sent[0]).toMatchObject({ session: SESSION, profile })
     const denied = await sessionFetch('/api/criacoes/livres/studio', {
@@ -75,13 +93,13 @@ describe('C2: o player do tablet fala com o BFF do crachá', () => {
       headers: { 'x-learning-profile-id': '22222222-2222-4222-8222-222222222222' },
     })
     expect(denied.status).toBe(409)
-    metas.set('sz-learning-profile', '22222222-2222-4222-8222-222222222222')
+    metas.set('data-learning-profile', '22222222-2222-4222-8222-222222222222')
     expect((await sessionFetch('/api/criacoes/livres/studio', { method: 'POST' })).status).toBe(409)
     expect(sent).toHaveLength(1)
   })
 
   test('destino externo não recebe perfil e URL divergente não troca o sujeito documental', async () => {
-    metas.set('sz-learning-profile', '11111111-1111-4111-8111-111111111111')
+    metas.set('data-learning-profile', '11111111-1111-4111-8111-111111111111')
     await sessionFetch('https://externo.test/api/test', { method: 'POST' })
     expect(sent[0]?.profile).toBeNull()
     expect(

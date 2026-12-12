@@ -4,7 +4,8 @@ import {
   FreeToolAccessReadReceiptSchema,
   FreeToolSelectionSchema,
 } from '@sistemazero/core/creations/free-tool-access'
-import { learningDeliveryActor } from '../lib/learning-delivery-actor'
+import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
+import { matchLearningDeliveryActor } from '../lib/learning-delivery-actor'
 import type { SessionUser } from '../lib/types'
 
 /** Só correlação privada. Não concede produto nem assina endereço ou envia recibo ao browser. */
@@ -14,10 +15,11 @@ export function captureFreeToolAccessRead(
   selectionInput: unknown,
   started: number,
   clock: () => number = Date.now,
+  expectedActor?: LearningDeliveryActor,
 ) {
   const receipt = FreeToolAccessReadReceiptSchema.parse(raw),
     selection = FreeToolSelectionSchema.parse(selectionInput),
-    actor = learningDeliveryActor(user)
+    actor = matchLearningDeliveryActor(user, expectedActor)
   if (
     !actor ||
     canonicalJson(receipt.request.actor) !== canonicalJson(actor) ||

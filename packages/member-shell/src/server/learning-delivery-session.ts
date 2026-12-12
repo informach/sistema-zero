@@ -6,11 +6,37 @@ import { learningDeliveryActor } from '../lib/learning-delivery-actor'
 import { SessionUnavailableError } from '../lib/session-errors'
 import type { SessionUser } from '../lib/types'
 import type { GatewayModule } from './gateway'
+import {
+  type LearningDeliveryDenied,
+  learningDeliveryDocumentError,
+  learningDeliveryRequestSelection,
+} from './learning-delivery-request'
 import type { SessionModule } from './session'
 
 export type LearningDeliverySession =
   | { state: 'resolved'; user: SessionUser; actor: LearningDeliveryActor }
-  | { state: 'denied'; status: number; code: string; message: string }
+  | LearningDeliveryDenied
+
+export async function readLearningDeliveryRequest(
+  session: Pick<SessionModule, 'getSession' | 'verifyAccessToken'>,
+  gateway: Pick<GatewayModule, 'refreshSession'>,
+  request: Request,
+  requiredKind?: LearningDeliveryActor['kind'],
+): Promise<LearningDeliverySession> {
+  const selection = learningDeliveryRequestSelection(request)
+  if (selection.state === 'denied') return selection
+  const current = await readLearningDeliverySession(session, gateway, selection.profileId)
+  if (current.state === 'resolved' && requiredKind && current.actor.kind !== requiredKind)
+    return {
+      state: 'denied',
+      status: 403,
+      code: 'FORBIDDEN',
+      message: 'Esta sessão não permite esta operação.',
+    }
+  return current.state === 'resolved'
+    ? (learningDeliveryDocumentError(request, selection, current.actor) ?? current)
+    : current
+}
 
 /** Renova uma vez o documento expirado para exibição; só claims estritamente verificadas podem acompanhar cópias S2S. */
 export async function readLearningDeliverySession(

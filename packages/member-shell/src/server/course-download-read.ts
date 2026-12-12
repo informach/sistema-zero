@@ -1,8 +1,13 @@
 import 'server-only'
+import { canonicalJson } from '@sistemazero/core/creations'
 import {
+  type LearningDeliveryActor,
   type LearningOwnReadReceipt,
   LearningOwnReadReceiptSchema,
+  learningDeliveryAccountActor,
+  learningDeliverySubject,
 } from '@sistemazero/core/learning-identity'
+import { matchLearningDeliveryActor } from '../lib/learning-delivery-actor'
 import type { SessionUser } from '../lib/types'
 import { capturePrivateReviewReadWindow } from './pinta-lesson-read-view'
 
@@ -12,23 +17,25 @@ export function captureCourseDownloadRead(
   user: SessionUser,
   started: number,
   clock: () => number = Date.now,
+  expectedActor?: LearningDeliveryActor,
 ) {
   const receipt = LearningOwnReadReceiptSchema.parse(raw),
     authority = receipt.authority,
-    child = user.kids?.kind === 'student' && !!user.activeProfile,
-    actorId = child ? user.activeProfile?.accountId : user.id,
-    sessionId = child ? user.kids?.sessionId : user.regularSessionId,
-    subjectId =
-      authority.subject.kind === 'learner_profile'
-        ? authority.subject.profileId
-        : authority.subject.accountId,
-    sessionKind = child ? 'study' : 'regular'
+    actor = matchLearningDeliveryActor(user, expectedActor),
+    principal = actor ? learningDeliveryAccountActor(actor) : null,
+    subject = actor ? learningDeliverySubject(actor) : null,
+    sessionKind =
+      actor?.kind === 'learner_profile'
+        ? 'study'
+        : actor?.kind === 'owned_learner_profile'
+          ? 'regular_profile'
+          : 'regular'
   if (
     !user.sessionExpiresAt ||
-    authority.actor.userId !== actorId ||
-    authority.actor.sessionId !== sessionId ||
-    subjectId !== user.id ||
-    (authority.subject.kind === 'learner_profile') !== child ||
+    !actor ||
+    authority.actor.userId !== principal?.userId ||
+    authority.actor.sessionId !== principal?.sessionId ||
+    canonicalJson(authority.subject) !== canonicalJson(subject) ||
     authority.sessionKind !== sessionKind ||
     Date.parse(authority.jwtExpiresAt) > Date.parse(user.sessionExpiresAt)
   )

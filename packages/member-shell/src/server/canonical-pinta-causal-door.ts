@@ -5,9 +5,10 @@ import {
   FreeToolAccessReadReceiptSchema,
   type FreeToolSelection,
 } from '@sistemazero/core/creations/free-tool-access'
-import type {
-  LearningDeliveryActor,
-  LearningStorageIdentity,
+import {
+  type LearningDeliveryActor,
+  type LearningStorageIdentity,
+  learningDeliverySubject,
 } from '@sistemazero/core/learning-identity'
 import { z } from 'zod'
 import { learningDeliveryActor } from '../lib/learning-delivery-actor'
@@ -16,7 +17,8 @@ import type { SessionUser } from '../lib/types'
 import type { PintaCausalDoor, PintaCausalStorageAccess } from '../routes/pinta-causal'
 import { captureFreeToolAccessRead } from './free-tool-access-read'
 import type { GatewayModule, GatewayResponse } from './gateway'
-import { readLearningDeliverySession } from './learning-delivery-session'
+import { learningDeliveryRequestSelection } from './learning-delivery-request'
+import { readLearningDeliveryRequest } from './learning-delivery-session'
 import { PintaCausalActorSchema } from './pinta-causal-protocol'
 import type { SessionModule } from './session'
 
@@ -86,6 +88,9 @@ export function createCanonicalPintaCausalDoor(deps: {
   const clock = deps.clock ?? Date.now
   return {
     async authorize(req, write) {
+      const selection = learningDeliveryRequestSelection(req)
+      if (selection.state === 'denied')
+        return { status: selection.status, reason: 'invalid-request' }
       // Revisão: como no V1, a sessão de suporte (`act`, só leitura) lê o grafo e nunca grava.
       let session: SessionUser | null
       try {
@@ -94,7 +99,8 @@ export function createCanonicalPintaCausalDoor(deps: {
         return { status: 503, reason: 'unavailable' }
       }
       const support = Boolean(session?.act)
-      if (support && write) return { status: 403, reason: 'impersonation-readonly' }
+      if (support && (write || selection.profileId !== null))
+        return { status: 403, reason: 'impersonation-readonly' }
       let user: SessionUser, delivery: LearningDeliveryActor
       if (support && session) {
         // A leitura do suporte usa a identidade do aluno da sessão (sem o `act`), como a porta V1.
@@ -104,38 +110,48 @@ export function createCanonicalPintaCausalDoor(deps: {
         user = learner
         delivery = actorOf
       } else {
-        let current: Awaited<ReturnType<typeof readLearningDeliverySession>>
+        let current: Awaited<ReturnType<typeof readLearningDeliveryRequest>>
         try {
-          current = await readLearningDeliverySession(deps.session, deps.refresh)
+          current = await readLearningDeliveryRequest(deps.session, deps.refresh, req)
         } catch {
           return { status: 503, reason: 'unavailable' }
         }
         if (current.state === 'denied')
           return {
             status: current.status,
-            reason: current.status === 401 ? 'unauthenticated' : 'forbidden',
+            reason:
+              current.status === 401
+                ? 'unauthenticated'
+                : current.status === 409
+                  ? 'viewer-mismatch'
+                  : current.status === 503
+                    ? 'unavailable'
+                    : current.status === 400
+                      ? 'invalid-request'
+                      : 'forbidden',
           }
         user = current.user
         delivery = current.actor
       }
       // Estreita pelo `kind` em cada leitura: um booleano guardado antes não estreita o `let`.
       const learner = delivery.kind === 'learner_profile',
+        physical = learningDeliverySubject(delivery),
         sessionId =
           delivery.kind === 'learner_profile' ? delivery.actor.sessionId : delivery.sessionId,
-        subjectId =
-          delivery.kind === 'learner_profile' ? delivery.actor.profileId : delivery.accountId,
+        subjectId = physical.kind === 'learner_profile' ? physical.profileId : physical.accountId,
         accountId =
           delivery.kind === 'learner_profile' ? delivery.actor.userId : delivery.accountId,
         catalogAudience = learner ? ('kids' as const) : ('adult' as const)
       if (
         req.headers.get('x-sz-session') !== sessionId ||
-        req.headers.get('x-sz-viewer') !== subjectId
+        req.headers.get('x-sz-viewer') !== user.id
       )
         return { status: 409, reason: 'viewer-mismatch' }
       const actor = PintaCausalActorSchema.safeParse({
         userId: subjectId,
         accountId,
-        audience: catalogAudience,
+        // Artifact coordinates remain physical; catalogAudience is the current presentation.
+        audience: physical.kind === 'learner_profile' ? 'kids' : 'adult',
         ...(isPrivilegedRole(user.role) ? { privileged: true } : {}),
       })
       if (!actor.success) return { status: 401, reason: 'unauthenticated' }
@@ -195,6 +211,7 @@ export function createCanonicalPintaCausalDoor(deps: {
           },
           started,
           clock,
+          delivery,
         )
         const identity = read.receipt.identity,
           owner = identity.kind === 'adult_account' ? identity.accountId : identity.profileId

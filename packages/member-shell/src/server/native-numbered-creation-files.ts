@@ -18,6 +18,7 @@ import {
   NumberedCreationTicketSchema,
 } from '@sistemazero/core/creations/numbered-intent'
 import { readVerifiedCreationGzip, UnverifiedGzipContent } from '@sistemazero/core/http/gzip-file'
+import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
 import type { PedagogicalVerifiedContent } from '@sistemazero/core/pedagogical-events'
 import { assetFromJson, assetToJson, MOLDA_LIMITS } from '@sistemazero/molda/assets'
 import { readSceneDocument, sceneToJson } from '@sistemazero/molda/scene-document'
@@ -105,7 +106,13 @@ function monolithic(ticket: NumberedCreationTicket) {
   )
     throw new NativeNumberedFileFormatError()
 }
-type Capture = { raw: unknown; user: SessionUser; started: number; clock?: () => number }
+type Capture = {
+  raw: unknown
+  user: SessionUser
+  actor?: LearningDeliveryActor
+  started: number
+  clock?: () => number
+}
 /** Capacidade somente em memória: ticket aceito e fonte privada correlacionados, nunca um receipt genérico. */
 class CapturedNativeNumberedCreation {
   #ticket: NumberedCreationTicket
@@ -161,6 +168,7 @@ class CapturedNativeNumberedCreation {
         },
         input.started,
         clock,
+        input.actor,
       ),
       identity = read.receipt.identity,
       id = identity.kind === 'adult_account' ? identity.accountId : identity.profileId,
@@ -475,6 +483,7 @@ export function readNativeNumberedConfirmation(
         },
         input.started,
         input.clock,
+        input.actor,
       )
     if (
       canonicalJson(current.receipt.identity) !== canonicalJson(ticket.identity) ||

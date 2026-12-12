@@ -28,6 +28,22 @@ Pontos concretos encontrados: `captureFreeToolAccessRead` ainda constrói soment
 confunde apresentação com audiência física. Corrigir esses contratos antes de liberar a seleção.
 O namespace do R2 só vem da identidade atestada pelo Members, nunca da seleção do navegador.
 
+Continuação: leitores HTTP agora correlacionam URL/header/SID, preservando as recusas de sessão
+e os caminhos restritos a Study. NativeFree captura o ator selecionado e o conserva na resposta
+privada até upload, download, confirmação e prova dos bytes. Os correlacionadores de ferramenta
+e material aceitam Owned somente quando a intenção exata acompanha a conta regular atual.
+A porta causal do Pinta separa catálogo adulto de coordenadas físicas infantis; o teste de leitura
+do objeto antigo passou sem mudar a chave, o criador ou a conta autenticada.
+
+QA de d15753597c encontrou ausência documental guardada como definitiva durante montagem tardia;
+reprodução unitária RED confirmou. A correção captura SID e seleção juntos em um único elemento:
+`meta[name="sz-session"][data-learning-profile]`. Ausência antes de a meta existir não vira fonte,
+e seleção nula de um documento capturado permanece nula. Mudança posterior encerra os envios.
+O tipo da fixture de sessão foi corrigido com `satisfies SessionUser`, preservando os campos
+concretos exigidos pela comparação estrita do teste, sem casts.
+Ainda não ativado no layout/gateway/navegação. Fluxos legados devem recusar seleção quando não
+atendem ao sujeito escolhido; não podem usar silenciosamente a conta D no lugar do perfil P.
+
 Qualificação obrigatória: conta própria/Owned/Kids/suporte separados, seleção malformada,
 troca de SID/perfil, refresh, outra aba, cancelamento e ACK tardio, acesso independente da licença,
 catálogo, aula, progresso, criações, rascunhos, download/exportação e histórico após o corte.
