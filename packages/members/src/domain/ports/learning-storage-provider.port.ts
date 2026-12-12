@@ -1,8 +1,10 @@
 import type { AccountSessionLearningStorageContext } from '@sistemazero/core/learning-identity'
+import type { CurrentLearningActorContext } from '@sistemazero/core/learning-identity/current-actor'
 
 /** Private captured source and physical clock; this envelope is never serialized to the BFF. */
 export interface CapturedLearningStorage {
   readonly context: AccountSessionLearningStorageContext
+  readonly currentActor?: CurrentLearningActorContext
   assertCurrent(): number
   remainingMs(): number
 }

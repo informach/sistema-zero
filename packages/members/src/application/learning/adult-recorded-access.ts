@@ -5,6 +5,7 @@ import { isSchoolCourse } from '../../domain/course/course-distribution'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import type { LearningCoursePeriod } from '../../domain/learning/learning-course-period'
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
+import type { CapturedLearningStorage } from '../../domain/ports/learning-storage-provider.port'
 import type { CheckAccessService } from '../access/check-access.service'
 import type { AccessView, CourseAccessReason } from '../mappers/views'
 import type { LearningAdultFamilyAccessService } from './learning-adult-family-access.service'
@@ -22,13 +23,14 @@ type Result = {
 export async function readAdultRecordedAccess(
   deps: {
     legacy: Pick<CheckAccessService, 'requireById'>
-    family?: Pick<LearningAdultFamilyAccessService, 'read'>
+    family?: Pick<LearningAdultFamilyAccessService, 'readCourse'>
   },
   actor: LearningExecutionActor,
   course: Course,
   context: Exclude<AccountSessionLearningStorageContext, { kind: 'learner_profile' }>,
   scope: Parameters<CheckAccessService['requireById']>[4],
   original: { assertCurrent(): number },
+  captured: CapturedLearningStorage,
 ): Promise<Result> {
   const accountId =
     context.kind === 'adult_account' ? context.accountId : context.scope.session.accountId
@@ -46,16 +48,17 @@ export async function readAdultRecordedAccess(
   } catch (error) {
     if (!(error instanceof AccessDeniedError) || !deps.family || isSchoolCourse(course)) throw error
     if (course.modality === 'live') throw error
-    const family = await deps.family.read(
-      actor,
-      context,
-      {
-        resource: { kind: 'course', courseId: course.id },
-        action: 'read',
-        catalogPublished: course.status === 'published',
+    const family = await deps.family.readCourse(actor, context, course, {
+      ...captured,
+      assertCurrent: () => {
+        original.assertCurrent()
+        return captured.assertCurrent()
       },
-      original,
-    )
+      remainingMs: () => {
+        original.assertCurrent()
+        return captured.remainingMs()
+      },
+    })
     original.assertCurrent()
     if (!family) throw error
     return {

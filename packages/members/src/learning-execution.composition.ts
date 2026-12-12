@@ -44,6 +44,7 @@ import { DrizzleLearningSectionProgressRepository } from './infrastructure/persi
 import { DrizzleLearningStudioBindingRepository } from './infrastructure/persistence/drizzle/learning-studio-binding.repository'
 import { DrizzleLearningSubmissionRepository } from './infrastructure/persistence/drizzle/learning-submission.repository'
 import { DrizzleLearningSubmissionDeliveryRepository } from './infrastructure/persistence/drizzle/learning-submission-delivery.repository'
+import { DrizzleOwnedProfileCourseLicenseReader } from './infrastructure/persistence/drizzle/owned-profile-course-license.reader'
 import { DrizzleSchoolOriginAdmissionReader } from './infrastructure/persistence/drizzle/school-origin-admission.reader'
 
 export function createLearningExecution(input: {
@@ -91,6 +92,7 @@ export function createLearningExecution(input: {
       adultFamily: new LearningAdultFamilyAccessService({
         regular: input.regular,
         licenses: new DrizzleFamilyAdultLicenseReader(db),
+        profiles: new DrizzleOwnedProfileCourseLicenseReader(db, clock),
       }),
       courses: input.courses,
       legacy: input.legacyAccess,

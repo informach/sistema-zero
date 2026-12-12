@@ -283,6 +283,7 @@ export class NativeOwnGamificationService {
                 privileged: isTeamRole(context.currentRole),
               },
         storage: {
+          capture: async () => context.captureAccountSession(),
           resolve: async () => {
             context.assertCurrent()
             return context.accountSessionStorage

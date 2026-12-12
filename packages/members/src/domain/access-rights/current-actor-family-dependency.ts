@@ -1,7 +1,7 @@
 import type { CurrentLearningActorContext } from '@sistemazero/core/learning-identity/current-actor'
 import { FamilyDependencySnapshot } from './family-dependency-snapshot'
 
-/** Reuse the captured Study facts and actor's elapsed clock; no recapture or network call. */
+/** Reuse captured profile financing facts and the actor's original clock; no new RPC or lease. */
 export function currentActorFamilyDependency(
   source: CurrentLearningActorContext,
   operation: {

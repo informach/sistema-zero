@@ -64,7 +64,7 @@ export class LearningLessonAuthorization {
       preview: StaffLearningPreviewAuthority
       clock: () => Date
       own: Pick<LearningOwnIdentityService, 'resolve'>
-      adultFamily?: Pick<LearningAdultFamilyAccessService, 'read'>
+      adultFamily?: Pick<LearningAdultFamilyAccessService, 'readCourse'>
     },
   ) {}
 
@@ -137,6 +137,7 @@ export class LearningLessonAuthorization {
                 return window.assertCurrent()
               },
             },
+            own.captured,
           )
           grantDeadline = licensed.validUntil ?? Infinity
           commerceAccessSource = licensed.commerceAccessSource

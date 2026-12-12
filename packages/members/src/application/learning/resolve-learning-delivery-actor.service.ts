@@ -169,6 +169,7 @@ export class ResolveLearningDeliveryActorService {
         assertCurrent()
         return {
           context,
+          ...(current ? { currentActor: current } : {}),
           assertCurrent,
           remainingMs: () => {
             assertCurrent()

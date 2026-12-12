@@ -14,6 +14,7 @@ import { z } from 'zod'
 import { currentActorFamilyDependency } from '../access-rights/current-actor-family-dependency'
 import { LearningIdentityUnavailableError } from '../learning/learning-identity.errors'
 import { SchoolLearningContext } from '../learning/school-learning-context'
+import type { CapturedLearningStorage } from '../ports/learning-storage-provider.port'
 
 /** Contexto privado nominal. O corpo HTTP não consegue reconstruir uma fonte Auth capturada. */
 export class LearningCreationContext {
@@ -25,6 +26,29 @@ export class LearningCreationContext {
   #restrictions: (() => number)[] = []
   #priorAdmission = false
   #canonicalSource = false
+  /** Retains the original nominal actor even if this creation context is refreshed later. */
+  captureAccountSession(): CapturedLearningStorage {
+    this.assertCurrent()
+    const source = this.#source,
+      context = this.accountSessionStorage
+    if (source instanceof SchoolLearningContext) throw new LearningIdentityUnavailableError()
+    const assertCurrent = () => {
+      source.assertCurrent()
+      return this.assertCurrent()
+    }
+    return {
+      context,
+      currentActor: source,
+      assertCurrent,
+      remainingMs: () => {
+        const at = assertCurrent()
+        return Math.min(
+          source.remainingMs,
+          Math.max(1, Math.floor(Date.parse(this.validUntil) - at)),
+        )
+      },
+    }
+  }
   private constructor(
     source: CurrentLearningActorContext | SchoolLearningContext,
     clock: () => Date,

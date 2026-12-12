@@ -1,5 +1,6 @@
 import { OwnRegularSessionScopeSchema } from '@sistemazero/core/account-session'
 import { createAuthorityWindow, InstantSchema } from '@sistemazero/core/contracts'
+import { canonicalJson } from '@sistemazero/core/creations'
 import { IdentityUuidSchema, type UserRole } from '@sistemazero/core/identity'
 import {
   AccountSessionLearningStorageContextSchema,
@@ -57,6 +58,15 @@ export class LearningOwnIdentityService {
         boundary,
       ),
       context = AccountSessionLearningStorageContextSchema.parse(original.context)
+    const nominal = captured?.currentActor
+    if (
+      context.kind === 'owned_learner_profile' &&
+      nominal &&
+      (nominal.kind !== 'owned_learner_profile' ||
+        nominal.frames.kind !== 'owned_learner_profile' ||
+        canonicalJson(nominal.frames.ownership) !== canonicalJson(context.scope))
+    )
+      throw new LearningIdentityUnavailableError()
     deadline = Math.min(deadline, original.deadline)
     assertCurrent()
     let sessionKind: 'regular' | 'study' | 'regular_profile',
@@ -115,6 +125,7 @@ export class LearningOwnIdentityService {
       }),
       capture: CapturedLearningStorage = {
         context: qualified,
+        ...(captured?.currentActor ? { currentActor: captured.currentActor } : {}),
         assertCurrent,
         remainingMs: () => {
           assertCurrent()

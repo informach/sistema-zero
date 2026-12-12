@@ -6,7 +6,9 @@ import { type Course, isCourseAccessible } from '../../domain/course/course'
 import { courseServesSession, isSchoolCourse } from '../../domain/course/course-distribution'
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
 import type { FamilyAdultLicenseReader } from '../../domain/ports/family-adult-license-reader.port'
+import type { CapturedLearningStorage } from '../../domain/ports/learning-storage-provider.port'
 import type { OwnRegularSessionAuthority } from '../../domain/ports/own-regular-session-authority.port'
+import type { OwnedProfileCourseLicenseReader } from '../../domain/ports/owned-profile-course-license-reader.port'
 import type { LearningExecutionActor } from './learning-lesson-authorization'
 
 /** Financial fallback only; the caller must first establish the current physical learner. */
@@ -15,8 +17,39 @@ export class LearningAdultFamilyAccessService {
     private readonly deps: {
       regular: OwnRegularSessionAuthority
       licenses: FamilyAdultLicenseReader
+      profiles?: OwnedProfileCourseLicenseReader
     },
   ) {}
+
+  async readCourse(
+    actor: LearningExecutionActor,
+    context: AccountSessionLearningStorageContext,
+    course: Course,
+    captured: CapturedLearningStorage,
+  ) {
+    captured.assertCurrent()
+    if (course.modality !== 'recorded' || isSchoolCourse(course)) return null
+    const profile =
+      context.kind === 'owned_learner_profile' && this.deps.profiles
+        ? await this.deps.profiles.read(captured, course)
+        : null
+    captured.assertCurrent()
+    if (profile?.state === 'covered')
+      return { period: profile.period, validUntil: profile.validUntil }
+    const family = await this.read(
+      actor,
+      context,
+      {
+        resource: { kind: 'course', courseId: course.id },
+        action: 'read',
+        catalogPublished: course.status === 'published',
+      },
+      captured,
+    )
+    if (family) return family
+    if (profile?.state === 'unavailable') throw new LearningIdentityUnavailableError()
+    return null
+  }
 
   private async current(
     actor: LearningExecutionActor,

@@ -7,6 +7,8 @@ aprovação do CI. O job `studio-e2e-chromium-2` (150557772270) começou às
 Seu log registra 201 testes com um worker; chegou ao teste 191 antes do
 cancelamento. Os shards 1 e 3 terminaram com sucesso, em aproximadamente
 26 e 32 minutos. O job `ci-estudio` também passou nessa execução.
+O check do GitHub registra explicitamente: `The job has exceeded the maximum
+execution time of 40m0s`.
 
 O ajuste distribui a mesma suíte Chromium entre quatro executores isolados.
 O número total da divisão fica na matriz e é usado no comando do Playwright.

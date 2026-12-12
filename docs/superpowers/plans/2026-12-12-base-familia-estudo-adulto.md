@@ -50,15 +50,15 @@ de matrícula ou alocação decorre de uma consulta.
 
 ## Execução e prova
 
-- [ ] Contratos opt-in de vínculo financeiro e casos negativos de correlação,
+- [x] Contratos opt-in de vínculo financeiro e casos negativos de correlação,
   duplicidade e prazo no Core.
-- [ ] Leitura Auth única e limitada, usada pela sessão própria e pelo perfil
+- [x] Leitura Auth única e limitada, usada pela sessão própria e pelo perfil
   histórico, com SQL real: adulto principal/segundo adulto, convite pendente,
   retirada, família encerrada, sessão revogada, fim do vínculo e orçamento.
-- [ ] Captura e selo originais; nenhum novo RPC para a família depois dos locks.
+- [x] Captura e selo originais; nenhum novo RPC para a família depois dos locks.
 - [ ] Cobertura nativa adulta por Base no Members, com fonte/período/ação reais;
   ferramentas, cursos, materiais e listagem usam a mesma decisão.
-- [ ] Provas SQL de licença real para os dois adultos, zero vagas infantis e
+- [x] Provas SQL de licença real para os dois adultos, zero vagas infantis e
   zero matrículas fictícias; perda do vínculo ou licença encerra acesso novo.
 - [ ] Manter recuperação do próprio histórico e continuidade paga separadas.
 - [ ] Compor com seleção explícita por contexto/aba no BFF; não usar cookie global

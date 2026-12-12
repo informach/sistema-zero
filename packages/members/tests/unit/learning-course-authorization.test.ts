@@ -391,13 +391,10 @@ test('adulto abre curso pela licença familiar sem matrícula e preserva as barr
   }
   let familyReads = 0
   h.deps.adultFamily = {
-    read: async (_actor, _context, selection) => {
+    readCourse: async (_actor, _context, selectedCourse) => {
       familyReads++
-      expect(selection).toEqual({
-        resource: { kind: 'course', courseId: h.course.id },
-        action: 'read',
-        catalogPublished: true,
-      })
+      expect(selectedCourse.id).toBe(h.course.id)
+      expect(selectedCourse.status).toBe('published')
       return {
         period: { startsAt: '2026-12-01T00:00:00.000Z', endsAt: '2027-01-08T00:00:00.000Z' },
         validUntil: h.base + 2000,

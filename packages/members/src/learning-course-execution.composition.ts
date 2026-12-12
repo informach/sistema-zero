@@ -36,6 +36,7 @@ import { DrizzleLearningCourseStateReader } from './infrastructure/persistence/d
 import { DrizzleLearningLiveLessonReader } from './infrastructure/persistence/drizzle/learning-live-lesson.reader'
 import { DrizzleLearningParentCatalogReader } from './infrastructure/persistence/drizzle/learning-parent-catalog.reader'
 import { DrizzleLearningSavedCourseRepository } from './infrastructure/persistence/drizzle/learning-saved-course.repository'
+import { DrizzleOwnedProfileCourseLicenseReader } from './infrastructure/persistence/drizzle/owned-profile-course-license.reader'
 
 export function createLearningCourseExecution(input: {
   schoolSeats?: SchoolSeatAuthority
@@ -60,6 +61,7 @@ export function createLearningCourseExecution(input: {
     adultFamily = new LearningAdultFamilyAccessService({
       regular: input.regular,
       licenses: new DrizzleFamilyAdultLicenseReader(db),
+      profiles: new DrizzleOwnedProfileCourseLicenseReader(db, clock),
     }),
     authorization = new LearningCourseAuthorization({
       courses: input.courses,

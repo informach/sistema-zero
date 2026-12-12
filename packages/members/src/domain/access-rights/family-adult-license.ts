@@ -11,15 +11,11 @@ import { AuthorityWindowSchema, InstantSchema } from '@sistemazero/core/contract
 import { familyGraceAccessEnd, isFamilyBaseResources } from '@sistemazero/core/family-commerce'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { z } from 'zod'
-import { evaluateGrantCoverage, type LicenseCoverage } from './access-decision'
+import type { LearningCourseLicenseCoverage } from '../learning/learning-course-period'
+import { evaluateGrantCoverage } from './access-decision'
 import { CurrentGrantSourceSchema, type GrantEvidence } from './access-facts'
 
-export type FamilyAdultLicenseCoverage =
-  | (Extract<LicenseCoverage, { state: 'covered' }> & {
-      /** Actual commercial interval, independent of the short factual lease. */
-      period: { startsAt: string; endsAt: string | null }
-    })
-  | Exclude<LicenseCoverage, { state: 'covered' }>
+export type FamilyAdultLicenseCoverage = LearningCourseLicenseCoverage
 
 export const FamilyAdultLicenseSelectionSchema = z
   .strictObject({

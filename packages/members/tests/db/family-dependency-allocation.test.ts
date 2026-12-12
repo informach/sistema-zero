@@ -13,6 +13,7 @@ import { WorkContinuityService } from '../../src/application/access-rights/work-
 import { FulfillPurchasedComponentsService } from '../../src/application/commerce/fulfill-purchased-components.service'
 import { FreeToolAccessService } from '../../src/application/creations/free-tool-access.service'
 import { ProfileCapacityService } from '../../src/application/kids-journey/profile-capacity.service'
+import { LearningAdultFamilyAccessService } from '../../src/application/learning/learning-adult-family-access.service'
 import { FamilyDependencyAdmission } from '../../src/application/profile-admission/family-dependency-admission'
 import { FamilyProfileAllocationsService } from '../../src/application/profile-admission/family-profile-allocations.service'
 import { licenseCoverage } from '../../src/domain/access-rights/access-decision'
@@ -30,7 +31,9 @@ import type { FamilyDependencyFactsReader } from '../../src/domain/ports/family-
 import { DrizzleAccessRightsRepository } from '../../src/infrastructure/persistence/drizzle/access-rights.repository'
 import { DrizzleAccessRightsOperationsRepository } from '../../src/infrastructure/persistence/drizzle/access-rights-operations.repository'
 import { DrizzleWorkOwnership } from '../../src/infrastructure/persistence/drizzle/access-work-ownership.repository'
+import { DrizzleCourseRepository } from '../../src/infrastructure/persistence/drizzle/course.repository'
 import { qualifyCreationSubjectGeneration } from '../../src/infrastructure/persistence/drizzle/creation-subject-generation'
+import { DrizzleFamilyAdultLicenseReader } from '../../src/infrastructure/persistence/drizzle/family-adult-license.repository'
 import { DrizzleFamilyDependencyChangesInbox } from '../../src/infrastructure/persistence/drizzle/family-dependency-changes.inbox'
 import { DrizzleFamilyDependencyReconciliationRepository } from '../../src/infrastructure/persistence/drizzle/family-dependency-reconciliation.repository'
 import { DrizzleFamilyDependencySourceReader } from '../../src/infrastructure/persistence/drizzle/family-dependency-source.reader'
@@ -39,11 +42,13 @@ import { DrizzleFamilyProfileSourcesReader } from '../../src/infrastructure/pers
 import { DrizzleFreeToolAccessReader } from '../../src/infrastructure/persistence/drizzle/free-tool-access.reader'
 import { assertFreeToolReservationOn } from '../../src/infrastructure/persistence/drizzle/free-tool-reservation-policy'
 import { withLearningStorageWrite } from '../../src/infrastructure/persistence/drizzle/learning-storage-context'
+import { DrizzleOwnedProfileCourseLicenseReader } from '../../src/infrastructure/persistence/drizzle/owned-profile-course-license.reader'
 import { DrizzleProfileCapacityRepository } from '../../src/infrastructure/persistence/drizzle/profile-capacity.repository'
 import { readProfileLicenseEvidenceOn } from '../../src/infrastructure/persistence/drizzle/profile-license-evidence'
 import { DrizzlePurchaseFulfillmentRepository } from '../../src/infrastructure/persistence/drizzle/purchase-fulfillment.repository'
 import {
   accessRightsOperations,
+  courses,
   familyDependencyDirtyProfiles,
   profileAllocations,
 } from '../../src/infrastructure/persistence/drizzle/schema'
@@ -1098,12 +1103,60 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       await withLearningStorageWrite(db(), accepted.storage, clock, (tx, _identity, _at, budget) =>
         assertFreeToolReservationOn(tx, accepted, currentAccess.request.selection, budget),
       )
+      const courseId = randomUUID()
+      await db().insert(courses).values({
+        id: courseId,
+        slug: courseId,
+        title: 'Curso financiado do titular autônomo',
+        status: 'published',
+        audience: 'adult',
+        createdAt: clock(),
+        updatedAt: clock(),
+      })
+      const course = await new DrizzleCourseRepository(db()).findCourseById(courseId)
+      if (!course) throw new Error('Curso declarado ausente.')
+      let financialReads = 0
+      const native = new LearningAdultFamilyAccessService({
+          regular: {
+            read: async (request) => {
+              financialReads++
+              return {
+                state: 'resolved',
+                request,
+                accountId: owner,
+                role: 'customer',
+                userVersion: 1,
+                familyMembership: {
+                  source: 'auth-family-adult-membership-v1',
+                  accountId: owner,
+                  memberships: [],
+                },
+                checkedAt: clock().toISOString(),
+                validUntil: new Date(now + 2000).toISOString(),
+              }
+            },
+          },
+          licenses: new DrizzleFamilyAdultLicenseReader(db()),
+          profiles: new DrizzleOwnedProfileCourseLicenseReader(db(), clock),
+        }),
+        courseAccess = async () => {
+          const current = LearningCreationContext.capture(capture(), clock).captureAccountSession()
+          return native.readCourse(
+            { userId: profileId, accountId: owner, regularSessionId: sessionId, privileged: false },
+            current.context,
+            course,
+            current,
+          )
+        }
+      expect((await courseAccess())?.period.endsAt).toBe(cutoff)
+      expect(financialReads).toBe(0)
       now = Date.parse(cutoff)
       const expiredAccess = access()
       expect((await expiredAccess.service.inspect(expiredAccess.request)).view.canReserve).toBe(
         false,
       )
       expect((await allocation(allocationId))?.state).toBe('active')
+      expect(await courseAccess()).toBeNull()
     })
 
     test('a licença nativa sob lock usa o fato Study atual mesmo com metadados legados nulos', async () => {

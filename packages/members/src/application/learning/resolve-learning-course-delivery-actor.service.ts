@@ -88,6 +88,7 @@ export class ResolveLearningCourseDeliveryActorService {
     if (context.executionWindow) boundary.narrowFrame(context.executionWindow)
     const capture = {
       context,
+      ...(ownedSource ? { currentActor: ownedSource } : {}),
       assertCurrent: () => {
         ownedSource?.assertCurrent()
         return boundary.current().getTime()

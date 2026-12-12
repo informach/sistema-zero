@@ -10,6 +10,11 @@ export interface LearningCoursePeriod {
   endsAt: string | null
 }
 
+/** Qualified grants and their commercial interval, separate from the factual operation lease. */
+export type LearningCourseLicenseCoverage =
+  | (Extract<LicenseCoverage, { state: 'covered' }> & { period: LearningCoursePeriod })
+  | Exclude<LicenseCoverage, { state: 'covered' }>
+
 /** Projeta somente as fontes positivas ainda correlacionadas com a decisão desta requisição. */
 export function learningCoursePeriod(
   selection: AccessSelection,

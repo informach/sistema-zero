@@ -8,6 +8,7 @@ import {
   OWNED_LEARNING_PROFILE_SOURCE,
   OwnedLearningProfileRequestSchema,
 } from '@sistemazero/core/learning-identity'
+import { currentLearningStorageContext } from '@sistemazero/core/learning-identity/current-actor'
 import { sha256Hex } from '@sistemazero/core/security'
 import { LearningOwnIdentityService } from '../../src/application/learning/learning-own-identity.service'
 import { ResolveLearningDeliveryActorService } from '../../src/application/learning/resolve-learning-delivery-actor.service'
@@ -223,4 +224,30 @@ test('refreshing storage cannot revive a previously captured own identity on a f
   await request.storage.resolve()
   expect(f.calls()).toBe(4)
   expect(() => own.assertCurrent()).toThrow(LearningIdentityUnavailableError)
+})
+
+test('an ownership DTO cannot borrow the nominal clock and proof of another profile', async () => {
+  const first = fixture(),
+    second = fixture(),
+    proof = await first.currentActors.resolve(first.actor),
+    other = await second.currentActors.resolve(second.actor)
+  if (other.frames.kind !== 'owned_learner_profile')
+    throw new Error('Titularidade declarada ausente.')
+  const captured = {
+    context: currentLearningStorageContext(other),
+    currentActor: proof,
+    assertCurrent: () => proof.assertCurrent(),
+    remainingMs: () => proof.remainingMs,
+  }
+  await expect(
+    new LearningOwnIdentityService({ regular: second.regular, clock: second.clock }).resolve({
+      actor: {
+        userId: second.profileId,
+        accountId: second.accountId,
+        regularSessionId: other.frames.ownership.request.actor.sessionId,
+        privileged: false,
+      },
+      storage: { resolve: async () => captured.context, capture: async () => captured },
+    }),
+  ).rejects.toBeInstanceOf(LearningIdentityUnavailableError)
 })

@@ -73,7 +73,7 @@ export class LearningCourseAuthorization {
       live: LearningLiveLessonReader
       preview: StaffLearningPreviewAuthority
       regular: OwnRegularSessionAuthority
-      adultFamily?: Pick<LearningAdultFamilyAccessService, 'read'>
+      adultFamily?: Pick<LearningAdultFamilyAccessService, 'readCourse'>
       clock: () => Date
     },
   ) {}
@@ -216,6 +216,7 @@ export class LearningCourseAuthorization {
           context,
           'course',
           { assertCurrent },
+          own.captured,
         )
         access = licensed.access
         period = licensed.period
