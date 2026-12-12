@@ -208,3 +208,36 @@ pasta). Atividades e trilhas ficam com a outra frente (backend de atividades, tr
 - Testes: `core/src/kids-platform/preferences.test.ts`, `community-kids/tests/apoios.test.tsx`,
   `member-shell/tests/fixtures/creator-tool-preferences.fixture.tsx` (pelo
   `creator-tool-preferences-client.test.ts`).
+
+### A4. Perfil (Meu espaço)
+
+- `components/kids/platform-preferences.tsx` ("Do seu jeito"): `LinhaInterruptor` para Botões
+  maiores e Menos movimento (os mesmos apoios do menu), `Escolha` para "Ao abrir o Início" (cartões
+  com ícone na Faísca e no Explorador: "Uma proposta" / "Minhas criações") e para as duas respostas
+  do Arquiteto (posição na liga; o que já criou). Cartão `fx-carta` nas faixas da proposta visual e
+  `kids-carta` nas demais. Sem caixa de marcar nem lista de escolha.
+- `components/kids/streak-protection.tsx`: a fila de `Dias` (os próximos 14, tocando no começo e no
+  fim, com o resumo "Modo férias: de 13 a 16 de março") no lugar das duas datas nativas; o chip
+  amarelo do protetor no título; os botões da faixa (`fx-botao` no tamanho da faixa ou
+  `sz-btn-gradient`). O PUT de férias é o mesmo (`from`/`to`).
+- `member-shell/src/components/palette-picker.tsx`: `aparencia="cartoes"` (amostras grandes em
+  cartões com o nome da paleta e a marca da escolhida, `.sz-amostra` em `band-controls.css`), usada
+  no Meu espaço do Kids em todas as faixas; sem a prop, as caixinhas de sempre (o Família não muda).
+  O cartão das cores se chama "As cores da plataforma" também no Arquiteto, no Visionário e no
+  Realizador (o quarto e o avatar ficam no menu "Meu espaço").
+- Testes: `community-kids/tests/perfil-faixa.test.tsx` (as 7 faixas), `platform-supports.test.tsx`
+  e o e2e `kids-platform-browser.mjs` passaram ao interruptor.
+- Conferência visual (fora do app, só os controles com os tokens): `ApoiosMenu`, `Escolha` e `Dias`
+  na Faísca, no Construtor, no Visionário e no Realizador, renderizados em HTML estático e
+  fotografados no Chromium. O app logado não foi aberto (sem sessão de QA nesta máquina).
+
+### Ainda falta do Marco A
+
+- "Palavras junto aos ícones" na plataforma: o atributo `data-sz-palavras` já vai para o `<html>`,
+  mas nenhuma tela da plataforma esconde/mostra rótulos por ele ainda (nas ferramentas o apoio já
+  funciona, pela apresentação).
+- "Botão para ouvir" LIGADO nas faixas que não têm Ouvir (Construtor em diante): ligar mostra o
+  Ouvir das ferramentas; na plataforma, ainda não aparece um Ouvir novo nos títulos (desligar já
+  esconde o que existe).
+- Conferência no app logado, nas 7 faixas, das pranchas XX-5-Perfil e XX-6-Apoios, e dos editores
+  da Faísca e do Explorador com o `--sz-tool-hit` no toque da faixa (68px e 58px).

@@ -27,7 +27,7 @@ import { OwnContinuationNotice } from '@/components/kids/platform-frame'
 import { PlatformPreferences } from '@/components/kids/platform-preferences'
 import { StreakProtection } from '@/components/kids/streak-protection'
 import { completedTracks } from '@/lib/band-tracks'
-import { bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
+import { bandTheme, bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
 import { PALETTE_COOKIE } from '@/lib/cookies'
 import { rankingShownFor } from '@/lib/gamification-label'
 import { canOpenFreeStudio } from '@/lib/studio-cta'
@@ -376,15 +376,19 @@ export default async function ProfilePage() {
           ) : null}
           <section
             aria-labelledby="meu-cantinho"
-            className={`${visual ? 'fx-carta-plana' : 'rounded-[1.75rem] bg-card'} p-5 md:p-7 ${gamification && showStreak ? '' : 'md:col-span-2'}`}
+            className={`${visual ? 'fx-carta-plana' : band ? 'kids-carta' : 'rounded-[1.75rem] bg-card'} p-5 md:p-7 ${gamification && showStreak ? '' : 'md:col-span-2'}`}
           >
             <h2
               id="meu-cantinho"
               className={visual ? 'sz-display text-2xl' : 'sz-display text-xl md:text-[1.375rem]'}
             >
-              {visual ? 'As cores da plataforma' : young ? 'Meu cantinho' : 'Personalização'}
+              {visual || bandTheme(band)
+                ? 'As cores da plataforma'
+                : young
+                  ? 'Meu cantinho'
+                  : 'Personalização'}
             </h2>
-            <ul className={visual ? 'hidden' : 'mt-4 grid gap-3'}>
+            <ul className={visual || bandTheme(band) ? 'hidden' : 'mt-4 grid gap-3'}>
               <li>
                 <CantinhoLink href="/quarto" title="Meu quarto" description="Arrume do seu jeito" />
               </li>
@@ -397,11 +401,14 @@ export default async function ProfilePage() {
               </li>
             </ul>
             {/* As caixinhas de cor: é aqui que a criança escolhe, e é o único lugar que grava. */}
+            {/* Nas 7 faixas, amostras grandes em cartões com o nome (proposta de 12/12/2026). */}
             <PalettePicker
               className="mt-4"
               viewerId={session.id}
               initial={paletteEscolhida}
               readOnly={readOnly}
+              aparencia={band ? 'cartoes' : 'bolinhas'}
+              faixa={band}
             />
           </section>
         </div>

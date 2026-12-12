@@ -485,6 +485,17 @@
     position: relative;
     display: inline-flex;
     flex: none;
+    align-items: flex-start;
+    align-self: center;
+  }
+  /* Na janela, o estado escrito da Faísca e do Explorador fica embaixo do trilho (prancha FA-6). */
+  .sz-apoios .sz-int[data-faixa] {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .sz-apoios .sz-int[data-faixa] .sz-int__estado {
+    order: 2;
+    min-width: 0;
   }
   .sz-apoios__botao {
     display: inline-flex;
@@ -636,6 +647,97 @@
   }
   .sz-apoios__aviso:empty {
     display: none;
+  }
+
+  /* ── As cores da plataforma: amostras grandes em cartões com o nome (Meu espaço) ── */
+  .sz-amostras {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .sz-amostra {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 0.625rem;
+    padding: 0.75rem;
+    border-radius: var(--fx-raio, 1rem);
+    background: #fff;
+    color: var(--sz-ink, #0f1a33);
+    font-weight: 900;
+    text-align: center;
+    cursor: pointer;
+    box-shadow:
+      0 0 0 var(--fx-contorno, 2px) var(--sz-line, #d6deea),
+      0 var(--fx-relevo, 4px) 0 var(--fx-contorno, 2px) var(--sz-card-step, #b9c6d9);
+  }
+  .sz-amostra[data-ativa="true"] {
+    box-shadow:
+      0 0 0 3px var(--sz-action, #1b5cf3),
+      0 var(--fx-relevo, 4px) 0 3px var(--sz-action-step, #1343b8);
+  }
+  .sz-amostra:has(:focus-visible) {
+    outline: 3px solid var(--sz-ink, #0f1a33);
+    outline-offset: 4px;
+  }
+  .sz-amostra__cor {
+    display: flex;
+    height: 4.25rem;
+    align-items: flex-end;
+    gap: 0.375rem;
+    padding: 0.5rem;
+    border-radius: calc(var(--fx-raio, 1rem) - 4px);
+    background: var(--sz-action, #1b5cf3);
+  }
+  .sz-amostra__cor > i {
+    display: block;
+    height: 0.75rem;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.75);
+  }
+  .sz-amostra__marca {
+    display: grid;
+    width: 1.625rem;
+    height: 1.625rem;
+    margin-left: auto;
+    place-items: center;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--sz-action, #1b5cf3);
+  }
+  .sz-amostra__nome {
+    font-size: 1rem;
+  }
+  .sz-amostras[data-faixa="faisca"] .sz-amostra__cor {
+    height: 5.75rem;
+  }
+  .sz-amostras[data-faixa="faisca"] .sz-amostra__nome {
+    font-size: 1.1875rem;
+  }
+  .sz-amostras[data-faixa="explorador"] .sz-amostra__cor {
+    height: 5rem;
+  }
+  :is(
+      .sz-amostras[data-faixa="arquiteto"],
+      .sz-amostras[data-faixa="visionario"],
+      .sz-amostras[data-faixa="realizador"]
+    )
+    .sz-amostra__cor {
+    height: 3.25rem;
+  }
+  :is(
+      .sz-amostras[data-faixa="arquiteto"],
+      .sz-amostras[data-faixa="visionario"],
+      .sz-amostras[data-faixa="realizador"]
+    )
+    .sz-amostra__nome {
+    font-size: 0.9375rem;
+  }
+  .sz-amostras[data-faixa="realizador"] .sz-amostra {
+    box-shadow: 0 0 0 1px var(--sz-line, #e3e7ef);
+  }
+  .sz-amostras[data-faixa="realizador"] .sz-amostra[data-ativa="true"] {
+    box-shadow: 0 0 0 2px var(--sz-action, #1b5cf3);
   }
 }
 
