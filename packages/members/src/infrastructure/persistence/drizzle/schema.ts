@@ -6428,6 +6428,7 @@ export const accessWorkStarts = members.table(
     ),
     uniqueIndex('access_work_starts_uq').on(t.profileId, t.work, t.sourceKind, t.sourceId),
     index('access_work_starts_source_idx').on(t.sourceKind, t.sourceId),
+    index('access_work_starts_work_profile_idx').on(t.work, t.profileId),
   ],
 )
 

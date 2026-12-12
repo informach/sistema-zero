@@ -222,6 +222,16 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           2,
         ),
       )
+      for (const plan of plans) {
+        for (const shape of [plan.custom, plan.generic]) {
+          expect(
+            shape.nodes.filter(
+              (node) =>
+                node['Relation Name'] === 'access_work_starts' && node['Node Type'] === 'Seq Scan',
+            ),
+          ).toEqual([])
+        }
+      }
     }, 60_000)
   },
 )
