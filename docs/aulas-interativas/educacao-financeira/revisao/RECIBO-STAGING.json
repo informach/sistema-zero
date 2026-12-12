@@ -1,7 +1,7 @@
 {
   "environment": "staging",
-  "checkedAt": "2026-12-12T16:48:08.296Z",
-  "membersServiceSha": "0c71fe7ff64049d02a7958e8dfd61db7965ac56e",
+  "checkedAt": "2026-12-12T18:38:48.345489+00:00",
+  "membersServiceSha": null,
   "courses": [
     {
       "profile": "faisca",
@@ -13,7 +13,8 @@
       "plannedVideos": 12,
       "readyVideos": 0,
       "hasCover": true,
-      "privateBooks": 1
+      "privateBooks": 1,
+      "privateBookSha256": "839326159f5d8e231a98c188751be074b181bdf065fad51407061979b720bc9b"
     },
     {
       "profile": "explorador",
@@ -25,7 +26,8 @@
       "plannedVideos": 26,
       "readyVideos": 0,
       "hasCover": true,
-      "privateBooks": 1
+      "privateBooks": 1,
+      "privateBookSha256": "b3b32a73019a3d6124aa4ce54d0edf26eaaf3ee1627e0cd6833c5d49b40551bc"
     },
     {
       "profile": "construtor",
@@ -37,7 +39,8 @@
       "plannedVideos": 26,
       "readyVideos": 0,
       "hasCover": true,
-      "privateBooks": 1
+      "privateBooks": 1,
+      "privateBookSha256": "1d9a9c67c292a73eeb16580437ade54e416077bead05f3dc427a3c3d31f67041"
     },
     {
       "profile": "inventor",
@@ -49,7 +52,8 @@
       "plannedVideos": 26,
       "readyVideos": 0,
       "hasCover": true,
-      "privateBooks": 1
+      "privateBooks": 1,
+      "privateBookSha256": "6df03f96bf03ac4178cd42e732853d4f0c8ba0298a2e25f3fa49e8fcf53598f5"
     },
     {
       "profile": "arquiteto",
@@ -61,7 +65,8 @@
       "plannedVideos": 28,
       "readyVideos": 0,
       "hasCover": true,
-      "privateBooks": 1
+      "privateBooks": 1,
+      "privateBookSha256": "fbf00c9a0d939c055285d0ee23ae057ae4305aa200c4f531ab37e006a09c4bd7"
     },
     {
       "profile": "visionario",
@@ -73,7 +78,8 @@
       "plannedVideos": 28,
       "readyVideos": 0,
       "hasCover": true,
-      "privateBooks": 1
+      "privateBooks": 1,
+      "privateBookSha256": "9dc0d90272fdbcdb1d196f838e645af428ea928614f672eb54a25c8c806821cf"
     },
     {
       "profile": "realizador",
@@ -85,7 +91,8 @@
       "plannedVideos": 28,
       "readyVideos": 0,
       "hasCover": true,
-      "privateBooks": 1
+      "privateBooks": 1,
+      "privateBookSha256": "f3dee55ab973463cc245d0263ab82e8145581bee06ee3f95fac3b233ae6b7a3a"
     },
     {
       "profile": "realizador-responsaveis",
@@ -97,7 +104,8 @@
       "plannedVideos": 40,
       "readyVideos": 0,
       "hasCover": true,
-      "privateBooks": 1
+      "privateBooks": 1,
+      "privateBookSha256": "d72cfb5b32106afdeb3fef859bb340be9fcdd2fdb37b00f67df42d9724268ab1"
     },
     {
       "profile": "realizador-educadores",
@@ -109,21 +117,1676 @@
       "plannedVideos": 40,
       "readyVideos": 0,
       "hasCover": true,
-      "privateBooks": 1
+      "privateBooks": 1,
+      "privateBookSha256": "b83f66f4269b1050a5edb56ef3ad5c18b6bcff85303901e33bcd2184b04b2215"
     }
   ],
-  "libraries": [],
-  "tracks": [],
+  "libraries": [
+    {
+      "profile": "faisca",
+      "tier": "basico",
+      "slug": "educacao-financeira-faisca-basico",
+      "id": "f7e581d9-7ee0-5531-b5a5-c6eb699735d2",
+      "importedBatches": 1,
+      "expectedBatches": 1,
+      "activities": 16,
+      "state": "drafts-await-editorial-review",
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/f7e581d9-7ee0-5531-b5a5-c6eb699735d2/testar"
+    },
+    {
+      "profile": "faisca",
+      "tier": "intermediario",
+      "slug": "educacao-financeira-faisca-intermediario",
+      "id": "3867f7ae-bc2e-53b8-aee8-b84aece89c9a",
+      "importedBatches": 1,
+      "expectedBatches": 1,
+      "activities": 16,
+      "state": "drafts-await-editorial-review",
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/3867f7ae-bc2e-53b8-aee8-b84aece89c9a/testar"
+    },
+    {
+      "profile": "faisca",
+      "tier": "avancado",
+      "slug": "educacao-financeira-faisca-avancado",
+      "id": "ff2e3a6f-b8ee-56d6-bc51-28c8dd4c2737",
+      "importedBatches": 1,
+      "expectedBatches": 1,
+      "activities": 16,
+      "state": "drafts-await-editorial-review",
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/ff2e3a6f-b8ee-56d6-bc51-28c8dd4c2737/testar"
+    },
+    {
+      "profile": "faisca",
+      "tier": "desafio",
+      "slug": "educacao-financeira-faisca-desafio",
+      "id": "1aa4acc2-a6c8-59ec-a4a0-14264c2f43a4",
+      "importedBatches": 1,
+      "expectedBatches": 1,
+      "activities": 1,
+      "state": "drafts-await-editorial-review",
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/1aa4acc2-a6c8-59ec-a4a0-14264c2f43a4/testar"
+    },
+    {
+      "profile": "explorador",
+      "tier": "basico",
+      "slug": "educacao-financeira-explorador-basico",
+      "id": "0e6f88bc-910e-58ab-912a-1c4ddb6ba9c4",
+      "importedBatches": 2,
+      "expectedBatches": 2,
+      "activities": 44,
+      "state": "drafts-await-editorial-review",
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/0e6f88bc-910e-58ab-912a-1c4ddb6ba9c4/testar"
+    },
+    {
+      "profile": "explorador",
+      "tier": "intermediario",
+      "slug": "educacao-financeira-explorador-intermediario",
+      "id": "22632f20-8a1e-5f85-808e-c0fafca7b9a1",
+      "importedBatches": 2,
+      "expectedBatches": 2,
+      "activities": 44,
+      "state": "drafts-await-editorial-review",
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/22632f20-8a1e-5f85-808e-c0fafca7b9a1/testar"
+    },
+    {
+      "profile": "explorador",
+      "tier": "avancado",
+      "slug": "educacao-financeira-explorador-avancado",
+      "id": "a6ec9fe8-3fe2-56e2-9331-97dd1ae0da3e",
+      "importedBatches": 2,
+      "expectedBatches": 2,
+      "activities": 44,
+      "state": "drafts-await-editorial-review",
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/a6ec9fe8-3fe2-56e2-9331-97dd1ae0da3e/testar"
+    },
+    {
+      "profile": "explorador",
+      "tier": "avaliacao",
+      "slug": "educacao-financeira-explorador-avaliacao",
+      "id": "2bfe10ef-ab1c-5d5f-862f-9794d7b22f9c",
+      "importedBatches": 1,
+      "expectedBatches": 1,
+      "activities": 1,
+      "state": "drafts-await-editorial-review",
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/2bfe10ef-ab1c-5d5f-862f-9794d7b22f9c/testar"
+    },
+    {
+      "profile": "construtor",
+      "tier": "basico",
+      "slug": "educacao-financeira-construtor-basico",
+      "id": "70750c2a-0396-5900-bab5-aac2b4c52d92",
+      "importedBatches": 2,
+      "expectedBatches": 2,
+      "activities": 44,
+      "state": "drafts-await-editorial-review",
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/70750c2a-0396-5900-bab5-aac2b4c52d92/testar"
+    },
+    {
+      "profile": "construtor",
+      "tier": "intermediario",
+      "slug": "educacao-financeira-construtor-intermediario",
+      "id": "0ce82831-2ea2-517b-8bfd-30d420d38c6b",
+      "importedBatches": 2,
+      "expectedBatches": 2,
+      "activities": 44,
+      "state": "drafts-await-editorial-review",
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/0ce82831-2ea2-517b-8bfd-30d420d38c6b/testar"
+    },
+    {
+      "profile": "construtor",
+      "tier": "avancado",
+      "slug": "educacao-financeira-construtor-avancado",
+      "id": "467d1af5-7556-5f11-82c4-fd8d93d04d96",
+      "importedBatches": 2,
+      "expectedBatches": 2,
+      "activities": 44,
+      "state": "drafts-await-editorial-review",
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/467d1af5-7556-5f11-82c4-fd8d93d04d96/testar"
+    },
+    {
+      "profile": "construtor",
+      "tier": "avaliacao",
+      "slug": "educacao-financeira-construtor-avaliacao",
+      "id": "056e1aae-00e1-5388-a0d3-945febb2ef7d",
+      "importedBatches": 1,
+      "expectedBatches": 1,
+      "activities": 1,
+      "state": "drafts-await-editorial-review",
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/056e1aae-00e1-5388-a0d3-945febb2ef7d/testar"
+    },
+    {
+      "profile": "inventor",
+      "tier": "basico",
+      "slug": "educacao-financeira-inventor-basico",
+      "id": "29107e2b-58db-50eb-8e05-ff0e06168641",
+      "importedBatches": 2,
+      "expectedBatches": 2,
+      "activities": 46,
+      "state": "drafts-await-editorial-review",
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/29107e2b-58db-50eb-8e05-ff0e06168641/testar"
+    },
+    {
+      "profile": "inventor",
+      "tier": "intermediario",
+      "slug": "educacao-financeira-inventor-intermediario",
+      "id": "e0cc8fcc-2ccf-535b-9786-12ea0e0ffb0d",
+      "importedBatches": 2,
+      "expectedBatches": 2,
+      "activities": 46,
+      "state": "drafts-await-editorial-review",
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/e0cc8fcc-2ccf-535b-9786-12ea0e0ffb0d/testar"
+    },
+    {
+      "profile": "inventor",
+      "tier": "avancado",
+      "slug": "educacao-financeira-inventor-avancado",
+      "id": "02ac1e06-11b1-58cf-89a6-307b97f9542a",
+      "importedBatches": 2,
+      "expectedBatches": 2,
+      "activities": 46,
+      "state": "drafts-await-editorial-review",
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/02ac1e06-11b1-58cf-89a6-307b97f9542a/testar"
+    },
+    {
+      "profile": "inventor",
+      "tier": "avaliacao",
+      "slug": "educacao-financeira-inventor-avaliacao",
+      "id": "4840e2d8-462e-596f-97eb-4f22216579d2",
+      "importedBatches": 1,
+      "expectedBatches": 1,
+      "activities": 1,
+      "state": "drafts-await-editorial-review",
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/4840e2d8-462e-596f-97eb-4f22216579d2/testar"
+    },
+    {
+      "profile": "arquiteto",
+      "tier": "basico",
+      "slug": "educacao-financeira-arquiteto-basico",
+      "id": "fcec3fe3-b27c-57b2-98ba-636b25a94e6c",
+      "importedBatches": 2,
+      "expectedBatches": 2,
+      "activities": 48,
+      "state": "drafts-await-editorial-review",
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/fcec3fe3-b27c-57b2-98ba-636b25a94e6c/testar"
+    },
+    {
+      "profile": "arquiteto",
+      "tier": "intermediario",
+      "slug": "educacao-financeira-arquiteto-intermediario",
+      "id": "6fcc8cbc-89d1-5f5a-9c78-a840824cd8d1",
+      "importedBatches": 2,
+      "expectedBatches": 2,
+      "activities": 48,
+      "state": "drafts-await-editorial-review",
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/6fcc8cbc-89d1-5f5a-9c78-a840824cd8d1/testar"
+    },
+    {
+      "profile": "arquiteto",
+      "tier": "avancado",
+      "slug": "educacao-financeira-arquiteto-avancado",
+      "id": "4635788e-e50f-532f-8402-90b903db7df0",
+      "importedBatches": 2,
+      "expectedBatches": 2,
+      "activities": 48,
+      "state": "drafts-await-editorial-review",
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/4635788e-e50f-532f-8402-90b903db7df0/testar"
+    },
+    {
+      "profile": "arquiteto",
+      "tier": "avaliacao",
+      "slug": "educacao-financeira-arquiteto-avaliacao",
+      "id": "f838e9b6-8c5e-5cb3-9a1a-8d4e413784e3",
+      "importedBatches": 1,
+      "expectedBatches": 1,
+      "activities": 1,
+      "state": "drafts-await-editorial-review",
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/f838e9b6-8c5e-5cb3-9a1a-8d4e413784e3/testar"
+    },
+    {
+      "profile": "visionario",
+      "tier": "basico",
+      "slug": "educacao-financeira-visionario-basico",
+      "id": "f8be9d54-f7d8-5035-936c-40294664ec5f",
+      "importedBatches": 2,
+      "expectedBatches": 2,
+      "activities": 48,
+      "state": "drafts-await-editorial-review",
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/f8be9d54-f7d8-5035-936c-40294664ec5f/testar"
+    },
+    {
+      "profile": "visionario",
+      "tier": "intermediario",
+      "slug": "educacao-financeira-visionario-intermediario",
+      "id": "3b0b0a88-14ec-5d7d-8226-39cdc0218a58",
+      "importedBatches": 2,
+      "expectedBatches": 2,
+      "activities": 48,
+      "state": "drafts-await-editorial-review",
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/3b0b0a88-14ec-5d7d-8226-39cdc0218a58/testar"
+    },
+    {
+      "profile": "visionario",
+      "tier": "avancado",
+      "slug": "educacao-financeira-visionario-avancado",
+      "id": "ac84130f-e49a-5c90-b67f-24542b5e1f14",
+      "importedBatches": 2,
+      "expectedBatches": 2,
+      "activities": 48,
+      "state": "drafts-await-editorial-review",
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/ac84130f-e49a-5c90-b67f-24542b5e1f14/testar"
+    },
+    {
+      "profile": "visionario",
+      "tier": "avaliacao",
+      "slug": "educacao-financeira-visionario-avaliacao",
+      "id": "d3d0eb50-b026-5e81-999b-92425a1e5e88",
+      "importedBatches": 1,
+      "expectedBatches": 1,
+      "activities": 1,
+      "state": "drafts-await-editorial-review",
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/d3d0eb50-b026-5e81-999b-92425a1e5e88/testar"
+    },
+    {
+      "profile": "realizador",
+      "tier": "basico",
+      "slug": "educacao-financeira-realizador-basico",
+      "id": "da212cf6-5f52-5dd0-8ad9-195c0b39e569",
+      "importedBatches": 2,
+      "expectedBatches": 2,
+      "activities": 48,
+      "state": "drafts-await-editorial-review",
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/da212cf6-5f52-5dd0-8ad9-195c0b39e569/testar"
+    },
+    {
+      "profile": "realizador",
+      "tier": "intermediario",
+      "slug": "educacao-financeira-realizador-intermediario",
+      "id": "72ab90b9-c4c2-5f3b-ac18-782daae7b496",
+      "importedBatches": 2,
+      "expectedBatches": 2,
+      "activities": 48,
+      "state": "drafts-await-editorial-review",
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/72ab90b9-c4c2-5f3b-ac18-782daae7b496/testar"
+    },
+    {
+      "profile": "realizador",
+      "tier": "avancado",
+      "slug": "educacao-financeira-realizador-avancado",
+      "id": "9d41b811-22e7-583e-96c3-fe31a00fadd2",
+      "importedBatches": 2,
+      "expectedBatches": 2,
+      "activities": 48,
+      "state": "drafts-await-editorial-review",
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/9d41b811-22e7-583e-96c3-fe31a00fadd2/testar"
+    },
+    {
+      "profile": "realizador",
+      "tier": "avaliacao",
+      "slug": "educacao-financeira-realizador-avaliacao",
+      "id": "8fca57cd-ad20-5f16-95f8-a8784be6b38e",
+      "importedBatches": 1,
+      "expectedBatches": 1,
+      "activities": 1,
+      "state": "drafts-await-editorial-review",
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/8fca57cd-ad20-5f16-95f8-a8784be6b38e/testar"
+    },
+    {
+      "profile": "realizador-responsaveis",
+      "tier": "basico",
+      "slug": "educacao-financeira-realizador-responsaveis-basico",
+      "id": "b3ca937a-12af-5c9b-ab16-70d3efa7aab2",
+      "importedBatches": 1,
+      "expectedBatches": 1,
+      "activities": 12,
+      "state": "drafts-await-editorial-review",
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/b3ca937a-12af-5c9b-ab16-70d3efa7aab2/testar"
+    },
+    {
+      "profile": "realizador-responsaveis",
+      "tier": "intermediario",
+      "slug": "educacao-financeira-realizador-responsaveis-intermediario",
+      "id": "6da2d4f4-7f83-54b3-93fa-9fc4fe3ede19",
+      "importedBatches": 1,
+      "expectedBatches": 1,
+      "activities": 12,
+      "state": "drafts-await-editorial-review",
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/6da2d4f4-7f83-54b3-93fa-9fc4fe3ede19/testar"
+    },
+    {
+      "profile": "realizador-responsaveis",
+      "tier": "avancado",
+      "slug": "educacao-financeira-realizador-responsaveis-avancado",
+      "id": "ae3bcd75-6179-56fc-8b45-4b24bf8ad6be",
+      "importedBatches": 1,
+      "expectedBatches": 1,
+      "activities": 12,
+      "state": "drafts-await-editorial-review",
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/ae3bcd75-6179-56fc-8b45-4b24bf8ad6be/testar"
+    },
+    {
+      "profile": "realizador-educadores",
+      "tier": "basico",
+      "slug": "educacao-financeira-realizador-educadores-basico",
+      "id": "430a1bab-8e53-535b-95b1-c74919e7e39b",
+      "importedBatches": 1,
+      "expectedBatches": 1,
+      "activities": 12,
+      "state": "drafts-await-editorial-review",
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/430a1bab-8e53-535b-95b1-c74919e7e39b/testar"
+    },
+    {
+      "profile": "realizador-educadores",
+      "tier": "intermediario",
+      "slug": "educacao-financeira-realizador-educadores-intermediario",
+      "id": "ac8e2009-4b55-528a-8dfb-67ed42dc0a7e",
+      "importedBatches": 1,
+      "expectedBatches": 1,
+      "activities": 12,
+      "state": "drafts-await-editorial-review",
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/ac8e2009-4b55-528a-8dfb-67ed42dc0a7e/testar"
+    },
+    {
+      "profile": "realizador-educadores",
+      "tier": "avancado",
+      "slug": "educacao-financeira-realizador-educadores-avancado",
+      "id": "ad7d2552-1774-58a0-b662-5bcde164cfb2",
+      "importedBatches": 1,
+      "expectedBatches": 1,
+      "activities": 12,
+      "state": "drafts-await-editorial-review",
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/ad7d2552-1774-58a0-b662-5bcde164cfb2/testar"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "b78dc15f-0c94-4ea9-b849-25a84e94c652",
+      "title": "Educação financeira • Arquiteto — Analisando dinheiro e investimentos",
+      "audience": "kids",
+      "ageBand": "arquiteto",
+      "status": "draft",
+      "items": 5
+    },
+    {
+      "id": "8cc764c5-4f97-46e6-98df-de4755250a8c",
+      "title": "Educação financeira • Construtor — Planejar, comparar e cuidar",
+      "audience": "kids",
+      "ageBand": "construtor",
+      "status": "draft",
+      "items": 5
+    },
+    {
+      "id": "a63a087f-0c15-48a2-893f-fa5c34d3d1fe",
+      "title": "Educação financeira • Explorador — Descobrindo o dinheiro",
+      "audience": "kids",
+      "ageBand": "explorador",
+      "status": "draft",
+      "items": 5
+    },
+    {
+      "id": "e05853d9-9ab0-4fce-aba1-506b2fdbc7b4",
+      "title": "Educação financeira • Faísca — Dinheiro nas pequenas escolhas",
+      "audience": "kids",
+      "ageBand": "faisca",
+      "status": "draft",
+      "items": 5
+    },
+    {
+      "id": "70c585a2-c32c-419e-aec6-bba09c92ff1e",
+      "title": "Educação financeira • Inventor — Entendendo as escolhas financeiras",
+      "audience": "kids",
+      "ageBand": "inventor",
+      "status": "draft",
+      "items": 5
+    },
+    {
+      "id": "002b88f3-89d9-4e27-bfe9-d7cbb5a907d0",
+      "title": "Educação financeira • Ensinar educação financeira",
+      "audience": "adult",
+      "ageBand": null,
+      "status": "draft",
+      "items": 4
+    },
+    {
+      "id": "87f4fcc8-3d01-4f07-a080-4be933daf755",
+      "title": "Educação financeira • Acompanhar a aprendizagem financeira",
+      "audience": "adult",
+      "ageBand": null,
+      "status": "draft",
+      "items": 4
+    },
+    {
+      "id": "8385e9b3-dbd7-41b3-88fa-8cdc003c09f8",
+      "title": "Educação financeira • Realizador — Estudar e resolver problemas financeiros",
+      "audience": "kids",
+      "ageBand": "realizador",
+      "status": "draft",
+      "items": 5
+    },
+    {
+      "id": "f838e417-b536-4309-8fe9-5214a97b4d44",
+      "title": "Educação financeira • Visionário — Decidir com números e contexto",
+      "audience": "kids",
+      "ageBand": "visionario",
+      "status": "draft",
+      "items": 5
+    }
+  ],
   "previews": {
-    "total": 0,
-    "schemaReady": 0,
+    "total": 961,
+    "schemaReady": 961,
     "issues": []
   },
-  "authenticatedBrowserTest": null,
+  "authenticatedBrowserTest": {
+    "checkedAt": "2026-12-12T18:34:35.631391+00:00",
+    "environment": "staging",
+    "coursePages": [
+      {
+        "profile": "arquiteto",
+        "courseId": "a5b2b98b-447e-4d40-867d-f106009c8791",
+        "lessonsShown": 14,
+        "authenticated": true,
+        "mobileHorizontalOverflow": false,
+        "pageErrors": []
+      },
+      {
+        "profile": "construtor",
+        "courseId": "a7720008-6d24-40f4-a35d-2428355590a0",
+        "lessonsShown": 13,
+        "authenticated": true,
+        "mobileHorizontalOverflow": false,
+        "pageErrors": []
+      },
+      {
+        "profile": "explorador",
+        "courseId": "ea44aac1-ed30-4e4c-93fb-a9beb9d53201",
+        "lessonsShown": 13,
+        "authenticated": true,
+        "mobileHorizontalOverflow": false,
+        "pageErrors": []
+      },
+      {
+        "profile": "faisca",
+        "courseId": "576c67a0-e92c-492d-acb3-8b9ead08a91c",
+        "lessonsShown": 6,
+        "authenticated": true,
+        "mobileHorizontalOverflow": false,
+        "pageErrors": []
+      },
+      {
+        "profile": "inventor",
+        "courseId": "6a6be9b9-a445-4341-8e92-1e4826824812",
+        "lessonsShown": 13,
+        "authenticated": true,
+        "mobileHorizontalOverflow": false,
+        "pageErrors": []
+      },
+      {
+        "profile": "realizador-educadores",
+        "courseId": "20a2f5ac-1890-4318-84c6-be995c866e3a",
+        "lessonsShown": 20,
+        "authenticated": true,
+        "mobileHorizontalOverflow": false,
+        "pageErrors": []
+      },
+      {
+        "profile": "realizador-responsaveis",
+        "courseId": "ca65b558-d700-4b92-a256-c8fd04b83d32",
+        "lessonsShown": 20,
+        "authenticated": true,
+        "mobileHorizontalOverflow": false,
+        "pageErrors": []
+      },
+      {
+        "profile": "realizador",
+        "courseId": "f7ce1dc5-2739-47e2-9a6d-693458eaf84e",
+        "lessonsShown": 14,
+        "authenticated": true,
+        "mobileHorizontalOverflow": false,
+        "pageErrors": []
+      },
+      {
+        "profile": "visionario",
+        "courseId": "87bb5df8-9234-4b78-9789-e9ae0609f240",
+        "lessonsShown": 14,
+        "authenticated": true,
+        "mobileHorizontalOverflow": false,
+        "pageErrors": []
+      }
+    ],
+    "scope": "Admin autenticado: estrutura dos nove cursos, contagem de aulas e apresentação em 1440 e 390 pixels. Não publica conteúdo nem simula progressão de aluno.",
+    "pending": ["Conferir as bibliotecas e trilhas depois da atualização do members."],
+    "passed": true,
+    "lessonPreviews": {
+      "checkedAt": "2026-12-12T17:49:16.057241+00:00",
+      "lessons": [
+        {
+          "profile": "arquiteto",
+          "authenticated": true,
+          "plannedVideoVisible": true,
+          "zappyBridgeVisible": true,
+          "bookAttachmentInEditor": true,
+          "studentDownloadDisabledInUnpublishedPreview": true,
+          "pageErrors": []
+        },
+        {
+          "profile": "construtor",
+          "authenticated": true,
+          "plannedVideoVisible": true,
+          "zappyBridgeVisible": true,
+          "bookAttachmentInEditor": true,
+          "studentDownloadDisabledInUnpublishedPreview": true,
+          "pageErrors": []
+        },
+        {
+          "profile": "explorador",
+          "authenticated": true,
+          "plannedVideoVisible": true,
+          "zappyBridgeVisible": true,
+          "bookAttachmentInEditor": true,
+          "studentDownloadDisabledInUnpublishedPreview": true,
+          "pageErrors": []
+        },
+        {
+          "profile": "faisca",
+          "authenticated": true,
+          "plannedVideoVisible": true,
+          "zappyBridgeVisible": true,
+          "bookAttachmentInEditor": true,
+          "studentDownloadDisabledInUnpublishedPreview": true,
+          "pageErrors": []
+        },
+        {
+          "profile": "inventor",
+          "authenticated": true,
+          "plannedVideoVisible": true,
+          "zappyBridgeVisible": true,
+          "bookAttachmentInEditor": true,
+          "studentDownloadDisabledInUnpublishedPreview": true,
+          "pageErrors": []
+        },
+        {
+          "profile": "realizador-educadores",
+          "authenticated": true,
+          "plannedVideoVisible": true,
+          "zappyBridgeVisible": true,
+          "bookAttachmentInEditor": true,
+          "studentDownloadDisabledInUnpublishedPreview": true,
+          "pageErrors": []
+        },
+        {
+          "profile": "realizador-responsaveis",
+          "authenticated": true,
+          "plannedVideoVisible": true,
+          "zappyBridgeVisible": true,
+          "bookAttachmentInEditor": true,
+          "studentDownloadDisabledInUnpublishedPreview": true,
+          "pageErrors": []
+        },
+        {
+          "profile": "realizador",
+          "authenticated": true,
+          "plannedVideoVisible": true,
+          "zappyBridgeVisible": true,
+          "bookAttachmentInEditor": true,
+          "studentDownloadDisabledInUnpublishedPreview": true,
+          "pageErrors": []
+        },
+        {
+          "profile": "visionario",
+          "authenticated": true,
+          "plannedVideoVisible": true,
+          "zappyBridgeVisible": true,
+          "bookAttachmentInEditor": true,
+          "studentDownloadDisabledInUnpublishedPreview": true,
+          "pageErrors": []
+        }
+      ]
+    },
+    "librariesAndTracks": {
+      "checkedAt": "2026-12-12T18:04:42.608850+00:00",
+      "libraries": [
+        {
+          "profile": "faisca",
+          "tier": "basico",
+          "activities": 16,
+          "draft": true,
+          "listed": true,
+          "editorOpened": true,
+          "publicationRequiresReview": true
+        },
+        {
+          "profile": "faisca",
+          "tier": "intermediario",
+          "activities": 16,
+          "draft": true,
+          "listed": true
+        },
+        {
+          "profile": "faisca",
+          "tier": "avancado",
+          "activities": 16,
+          "draft": true,
+          "listed": true
+        },
+        {
+          "profile": "faisca",
+          "tier": "desafio",
+          "activities": 1,
+          "draft": true,
+          "listed": true
+        },
+        {
+          "profile": "explorador",
+          "tier": "basico",
+          "activities": 44,
+          "draft": true,
+          "listed": true,
+          "editorOpened": true,
+          "publicationRequiresReview": true
+        },
+        {
+          "profile": "explorador",
+          "tier": "intermediario",
+          "activities": 44,
+          "draft": true,
+          "listed": true
+        },
+        {
+          "profile": "explorador",
+          "tier": "avancado",
+          "activities": 44,
+          "draft": true,
+          "listed": true
+        },
+        {
+          "profile": "explorador",
+          "tier": "avaliacao",
+          "activities": 1,
+          "draft": true,
+          "listed": true
+        },
+        {
+          "profile": "construtor",
+          "tier": "basico",
+          "activities": 44,
+          "draft": true,
+          "listed": true,
+          "editorOpened": true,
+          "publicationRequiresReview": true
+        },
+        {
+          "profile": "construtor",
+          "tier": "intermediario",
+          "activities": 44,
+          "draft": true,
+          "listed": true
+        },
+        {
+          "profile": "construtor",
+          "tier": "avancado",
+          "activities": 44,
+          "draft": true,
+          "listed": true
+        },
+        {
+          "profile": "construtor",
+          "tier": "avaliacao",
+          "activities": 1,
+          "draft": true,
+          "listed": true
+        },
+        {
+          "profile": "inventor",
+          "tier": "basico",
+          "activities": 46,
+          "draft": true,
+          "listed": true,
+          "editorOpened": true,
+          "publicationRequiresReview": true
+        },
+        {
+          "profile": "inventor",
+          "tier": "intermediario",
+          "activities": 46,
+          "draft": true,
+          "listed": true
+        },
+        {
+          "profile": "inventor",
+          "tier": "avancado",
+          "activities": 46,
+          "draft": true,
+          "listed": true
+        },
+        {
+          "profile": "inventor",
+          "tier": "avaliacao",
+          "activities": 1,
+          "draft": true,
+          "listed": true
+        },
+        {
+          "profile": "arquiteto",
+          "tier": "basico",
+          "activities": 48,
+          "draft": true,
+          "listed": true,
+          "editorOpened": true,
+          "publicationRequiresReview": true
+        },
+        {
+          "profile": "arquiteto",
+          "tier": "intermediario",
+          "activities": 48,
+          "draft": true,
+          "listed": true
+        },
+        {
+          "profile": "arquiteto",
+          "tier": "avancado",
+          "activities": 48,
+          "draft": true,
+          "listed": true
+        },
+        {
+          "profile": "arquiteto",
+          "tier": "avaliacao",
+          "activities": 1,
+          "draft": true,
+          "listed": true
+        },
+        {
+          "profile": "visionario",
+          "tier": "basico",
+          "activities": 48,
+          "draft": true,
+          "listed": true,
+          "editorOpened": true,
+          "publicationRequiresReview": true
+        },
+        {
+          "profile": "visionario",
+          "tier": "intermediario",
+          "activities": 48,
+          "draft": true,
+          "listed": true
+        },
+        {
+          "profile": "visionario",
+          "tier": "avancado",
+          "activities": 48,
+          "draft": true,
+          "listed": true
+        },
+        {
+          "profile": "visionario",
+          "tier": "avaliacao",
+          "activities": 1,
+          "draft": true,
+          "listed": true
+        },
+        {
+          "profile": "realizador",
+          "tier": "basico",
+          "activities": 48,
+          "draft": true,
+          "listed": true,
+          "editorOpened": true,
+          "publicationRequiresReview": true
+        },
+        {
+          "profile": "realizador",
+          "tier": "intermediario",
+          "activities": 48,
+          "draft": true,
+          "listed": true
+        },
+        {
+          "profile": "realizador",
+          "tier": "avancado",
+          "activities": 48,
+          "draft": true,
+          "listed": true
+        },
+        {
+          "profile": "realizador",
+          "tier": "avaliacao",
+          "activities": 1,
+          "draft": true,
+          "listed": true
+        },
+        {
+          "profile": "realizador-responsaveis",
+          "tier": "basico",
+          "activities": 12,
+          "draft": true,
+          "listed": true,
+          "editorOpened": true,
+          "publicationRequiresReview": true
+        },
+        {
+          "profile": "realizador-responsaveis",
+          "tier": "intermediario",
+          "activities": 12,
+          "draft": true,
+          "listed": true
+        },
+        {
+          "profile": "realizador-responsaveis",
+          "tier": "avancado",
+          "activities": 12,
+          "draft": true,
+          "listed": true
+        },
+        {
+          "profile": "realizador-educadores",
+          "tier": "basico",
+          "activities": 12,
+          "draft": true,
+          "listed": true,
+          "editorOpened": true,
+          "publicationRequiresReview": true
+        },
+        {
+          "profile": "realizador-educadores",
+          "tier": "intermediario",
+          "activities": 12,
+          "draft": true,
+          "listed": true
+        },
+        {
+          "profile": "realizador-educadores",
+          "tier": "avancado",
+          "activities": 12,
+          "draft": true,
+          "listed": true
+        }
+      ],
+      "tracks": [
+        {
+          "id": "b78dc15f-0c94-4ea9-b849-25a84e94c652",
+          "title": "Educação financeira • Arquiteto — Analisando dinheiro e investimentos",
+          "draft": true,
+          "items": 5,
+          "opened": true
+        },
+        {
+          "id": "8cc764c5-4f97-46e6-98df-de4755250a8c",
+          "title": "Educação financeira • Construtor — Planejar, comparar e cuidar",
+          "draft": true,
+          "items": 5,
+          "opened": true
+        },
+        {
+          "id": "a63a087f-0c15-48a2-893f-fa5c34d3d1fe",
+          "title": "Educação financeira • Explorador — Descobrindo o dinheiro",
+          "draft": true,
+          "items": 5,
+          "opened": true
+        },
+        {
+          "id": "e05853d9-9ab0-4fce-aba1-506b2fdbc7b4",
+          "title": "Educação financeira • Faísca — Dinheiro nas pequenas escolhas",
+          "draft": true,
+          "items": 5,
+          "opened": true
+        },
+        {
+          "id": "70c585a2-c32c-419e-aec6-bba09c92ff1e",
+          "title": "Educação financeira • Inventor — Entendendo as escolhas financeiras",
+          "draft": true,
+          "items": 5,
+          "opened": true
+        },
+        {
+          "id": "002b88f3-89d9-4e27-bfe9-d7cbb5a907d0",
+          "title": "Educação financeira • Ensinar educação financeira",
+          "draft": true,
+          "items": 4,
+          "opened": true
+        },
+        {
+          "id": "87f4fcc8-3d01-4f07-a080-4be933daf755",
+          "title": "Educação financeira • Acompanhar a aprendizagem financeira",
+          "draft": true,
+          "items": 4,
+          "opened": true
+        },
+        {
+          "id": "8385e9b3-dbd7-41b3-88fa-8cdc003c09f8",
+          "title": "Educação financeira • Realizador — Estudar e resolver problemas financeiros",
+          "draft": true,
+          "items": 5,
+          "opened": true
+        },
+        {
+          "id": "f838e417-b536-4309-8fe9-5214a97b4d44",
+          "title": "Educação financeira • Visionário — Decidir com números e contexto",
+          "draft": true,
+          "items": 5,
+          "opened": true
+        }
+      ],
+      "pageErrors": [],
+      "scope": "34 bibliotecas listadas com contagem real; editor de um rascunho básico por perfil; nove trilhas abertas. Nenhuma publicação ou aprovação editorial."
+    },
+    "activities": {
+      "checkedAt": "2026-12-12T18:52:25.656936+00:00",
+      "activities": [
+        {
+          "profile": "faisca",
+          "tier": "basico",
+          "activityKey": "olitef-faisca-basico-autoral-dinheiro",
+          "version": 1,
+          "stepsTested": ["choice", "justification"],
+          "variantSwitch": true,
+          "reset": true,
+          "solutionsNotExposed": true,
+          "mobileHorizontalOverflow": false
+        },
+        {
+          "profile": "explorador",
+          "tier": "basico",
+          "activityKey": "olitef-explorador-basico-autoral-dinheiro",
+          "version": 1,
+          "stepsTested": ["choice", "justification"],
+          "variantSwitch": true,
+          "reset": true,
+          "solutionsNotExposed": true,
+          "mobileHorizontalOverflow": false
+        },
+        {
+          "profile": "explorador",
+          "tier": "basico",
+          "activityKey": "olitef-explorador-basico-experiencia-juros",
+          "version": 3,
+          "stepsTested": ["choice", "choice"],
+          "variantSwitch": true,
+          "reset": true,
+          "solutionsNotExposed": true,
+          "mobileHorizontalOverflow": false
+        },
+        {
+          "profile": "explorador",
+          "tier": "intermediario",
+          "activityKey": "olitef-explorador-intermediario-experiencia-juros",
+          "version": 3,
+          "stepsTested": ["choice", "choice"],
+          "variantSwitch": true,
+          "reset": true,
+          "solutionsNotExposed": true,
+          "mobileHorizontalOverflow": false
+        },
+        {
+          "profile": "explorador",
+          "tier": "avancado",
+          "activityKey": "olitef-explorador-avancado-experiencia-juros",
+          "version": 3,
+          "stepsTested": ["choice", "choice"],
+          "variantSwitch": true,
+          "reset": true,
+          "solutionsNotExposed": true,
+          "mobileHorizontalOverflow": false
+        },
+        {
+          "profile": "construtor",
+          "tier": "basico",
+          "activityKey": "olitef-construtor-basico-autoral-dinheiro",
+          "version": 1,
+          "stepsTested": ["choice", "justification"],
+          "variantSwitch": true,
+          "reset": true,
+          "solutionsNotExposed": true,
+          "mobileHorizontalOverflow": false
+        },
+        {
+          "profile": "inventor",
+          "tier": "basico",
+          "activityKey": "olitef-inventor-basico-autoral-dinheiro",
+          "version": 1,
+          "stepsTested": ["choice", "justification"],
+          "variantSwitch": true,
+          "reset": true,
+          "solutionsNotExposed": true,
+          "mobileHorizontalOverflow": false
+        },
+        {
+          "profile": "arquiteto",
+          "tier": "basico",
+          "activityKey": "olitef-arquiteto-basico-autoral-dinheiro",
+          "version": 1,
+          "stepsTested": ["choice", "justification"],
+          "variantSwitch": true,
+          "reset": true,
+          "solutionsNotExposed": true,
+          "mobileHorizontalOverflow": false
+        },
+        {
+          "profile": "visionario",
+          "tier": "basico",
+          "activityKey": "olitef-visionario-basico-autoral-dinheiro",
+          "version": 1,
+          "stepsTested": ["choice", "justification"],
+          "variantSwitch": true,
+          "reset": true,
+          "solutionsNotExposed": true,
+          "mobileHorizontalOverflow": false
+        },
+        {
+          "profile": "realizador",
+          "tier": "basico",
+          "activityKey": "olitef-realizador-basico-autoral-dinheiro",
+          "version": 1,
+          "stepsTested": ["choice", "justification"],
+          "variantSwitch": true,
+          "reset": true,
+          "solutionsNotExposed": true,
+          "mobileHorizontalOverflow": false
+        },
+        {
+          "profile": "realizador-responsaveis",
+          "tier": "basico",
+          "activityKey": "realizador-responsaveis-basico-01",
+          "version": 1,
+          "stepsTested": ["justification"],
+          "variantSwitch": true,
+          "reset": true,
+          "solutionsNotExposed": true,
+          "mobileHorizontalOverflow": false
+        },
+        {
+          "profile": "realizador-educadores",
+          "tier": "basico",
+          "activityKey": "realizador-educadores-basico-01",
+          "version": 1,
+          "stepsTested": ["justification"],
+          "variantSwitch": true,
+          "reset": true,
+          "solutionsNotExposed": true,
+          "mobileHorizontalOverflow": false
+        },
+        {
+          "profile": "inventor",
+          "tier": "intermediario",
+          "activityKey": "olitef-inventor-intermediario-regra-poupanca",
+          "version": 1,
+          "stepsTested": ["numeric", "justification"],
+          "variantSwitch": true,
+          "reset": true,
+          "solutionsNotExposed": true,
+          "mobileHorizontalOverflow": false
+        }
+      ],
+      "pageErrors": [],
+      "scope": "Teste autenticado de respostas, feedback, troca de variante, reset e apresentação móvel, sem publicação ou gravação de progresso."
+    },
+    "labs": {
+      "checkedAt": "2026-12-12T18:52:45.215607+00:00",
+      "labs": [
+        {
+          "profile": "inventor",
+          "activityKey": "olitef-inventor-intermediario-experiencia-orcamento",
+          "controlChanged": true,
+          "undoRestores": true,
+          "resetRestores": true,
+          "stagesNavigated": 5,
+          "transferCaseShown": true,
+          "incompleteAttemptRejected": true,
+          "mobileHorizontalOverflow": false
+        },
+        {
+          "profile": "inventor",
+          "activityKey": "olitef-inventor-intermediario-experiencia-juros",
+          "controlChanged": true,
+          "undoRestores": true,
+          "resetRestores": true,
+          "stagesNavigated": 5,
+          "transferCaseShown": true,
+          "incompleteAttemptRejected": true,
+          "mobileHorizontalOverflow": false
+        },
+        {
+          "profile": "arquiteto",
+          "activityKey": "olitef-arquiteto-intermediario-experiencia-orcamento",
+          "controlChanged": true,
+          "undoRestores": true,
+          "resetRestores": true,
+          "stagesNavigated": 5,
+          "transferCaseShown": true,
+          "incompleteAttemptRejected": true,
+          "mobileHorizontalOverflow": false
+        },
+        {
+          "profile": "arquiteto",
+          "activityKey": "olitef-arquiteto-intermediario-experiencia-juros",
+          "controlChanged": true,
+          "undoRestores": true,
+          "resetRestores": true,
+          "stagesNavigated": 5,
+          "transferCaseShown": true,
+          "incompleteAttemptRejected": true,
+          "mobileHorizontalOverflow": false
+        },
+        {
+          "profile": "visionario",
+          "activityKey": "olitef-visionario-intermediario-experiencia-orcamento",
+          "controlChanged": true,
+          "undoRestores": true,
+          "resetRestores": true,
+          "stagesNavigated": 5,
+          "transferCaseShown": true,
+          "incompleteAttemptRejected": true,
+          "mobileHorizontalOverflow": false
+        },
+        {
+          "profile": "visionario",
+          "activityKey": "olitef-visionario-intermediario-experiencia-juros",
+          "controlChanged": true,
+          "undoRestores": true,
+          "resetRestores": true,
+          "stagesNavigated": 5,
+          "transferCaseShown": true,
+          "incompleteAttemptRejected": true,
+          "mobileHorizontalOverflow": false
+        },
+        {
+          "profile": "realizador",
+          "activityKey": "olitef-realizador-intermediario-experiencia-orcamento",
+          "controlChanged": true,
+          "undoRestores": true,
+          "resetRestores": true,
+          "stagesNavigated": 5,
+          "transferCaseShown": true,
+          "incompleteAttemptRejected": true,
+          "mobileHorizontalOverflow": false
+        },
+        {
+          "profile": "realizador",
+          "activityKey": "olitef-realizador-intermediario-experiencia-juros",
+          "controlChanged": true,
+          "undoRestores": true,
+          "resetRestores": true,
+          "stagesNavigated": 5,
+          "transferCaseShown": true,
+          "incompleteAttemptRejected": true,
+          "mobileHorizontalOverflow": false
+        }
+      ],
+      "pageErrors": [],
+      "scope": "Oito investigações nativas: controles, histórico, reinício, cinco momentos e novo caso. Tentativa incompleta recusada; não comprova aprendizagem ou todos os gabaritos."
+    },
+    "draftEditorsMobile": [
+      {
+        "profile": "faisca",
+        "mobileHorizontalOverflow": false,
+        "figurePreviews": 6
+      },
+      {
+        "profile": "explorador",
+        "mobileHorizontalOverflow": false,
+        "figurePreviews": 6
+      },
+      {
+        "profile": "construtor",
+        "mobileHorizontalOverflow": false,
+        "figurePreviews": 6
+      },
+      {
+        "profile": "inventor",
+        "mobileHorizontalOverflow": false,
+        "figurePreviews": 2
+      },
+      {
+        "profile": "arquiteto",
+        "mobileHorizontalOverflow": false,
+        "figurePreviews": 2
+      },
+      {
+        "profile": "visionario",
+        "mobileHorizontalOverflow": false,
+        "figurePreviews": 2
+      },
+      {
+        "profile": "realizador",
+        "mobileHorizontalOverflow": false,
+        "figurePreviews": 2
+      },
+      {
+        "profile": "realizador-responsaveis",
+        "mobileHorizontalOverflow": false,
+        "figurePreviews": 2
+      },
+      {
+        "profile": "realizador-educadores",
+        "mobileHorizontalOverflow": false,
+        "figurePreviews": 2
+      }
+    ]
+  },
   "production": {
     "presenterUndecided": true,
     "recordedVideos": 0,
     "editorialReviewByDifferentPersonRequired": true,
     "adultLibraryExecutionSupported": false
+  },
+  "catalogueReadback": {
+    "checkedAt": "2026-12-12T18:30:39.697597+00:00",
+    "libraries": [
+      {
+        "id": "f7e581d9-7ee0-5531-b5a5-c6eb699735d2",
+        "title": "Educação financeira • Faísca • Básico",
+        "state": "draft",
+        "activityCount": 16,
+        "publishedActivityCount": 0,
+        "version": 1
+      },
+      {
+        "id": "3867f7ae-bc2e-53b8-aee8-b84aece89c9a",
+        "title": "Educação financeira • Faísca • Intermediário",
+        "state": "draft",
+        "activityCount": 16,
+        "publishedActivityCount": 0,
+        "version": 1
+      },
+      {
+        "id": "ff2e3a6f-b8ee-56d6-bc51-28c8dd4c2737",
+        "title": "Educação financeira • Faísca • Avançado",
+        "state": "draft",
+        "activityCount": 16,
+        "publishedActivityCount": 0,
+        "version": 1
+      },
+      {
+        "id": "1aa4acc2-a6c8-59ec-a4a0-14264c2f43a4",
+        "title": "Educação financeira • Faísca • pequenas escolhas",
+        "state": "draft",
+        "activityCount": 1,
+        "publishedActivityCount": 0,
+        "version": 1
+      },
+      {
+        "id": "0e6f88bc-910e-58ab-912a-1c4ddb6ba9c4",
+        "title": "Educação financeira • Explorador • Básico",
+        "state": "draft",
+        "activityCount": 44,
+        "publishedActivityCount": 0,
+        "version": 1
+      },
+      {
+        "id": "22632f20-8a1e-5f85-808e-c0fafca7b9a1",
+        "title": "Educação financeira • Explorador • Intermediário",
+        "state": "draft",
+        "activityCount": 44,
+        "publishedActivityCount": 0,
+        "version": 1
+      },
+      {
+        "id": "a6ec9fe8-3fe2-56e2-9331-97dd1ae0da3e",
+        "title": "Educação financeira • Explorador • Avançado",
+        "state": "draft",
+        "activityCount": 44,
+        "publishedActivityCount": 0,
+        "version": 1
+      },
+      {
+        "id": "2bfe10ef-ab1c-5d5f-862f-9794d7b22f9c",
+        "title": "Educação financeira • explorador • revisão final",
+        "state": "draft",
+        "activityCount": 1,
+        "publishedActivityCount": 0,
+        "version": 1
+      },
+      {
+        "id": "70750c2a-0396-5900-bab5-aac2b4c52d92",
+        "title": "Educação financeira • Construtor • Básico",
+        "state": "draft",
+        "activityCount": 44,
+        "publishedActivityCount": 0,
+        "version": 1
+      },
+      {
+        "id": "0ce82831-2ea2-517b-8bfd-30d420d38c6b",
+        "title": "Educação financeira • Construtor • Intermediário",
+        "state": "draft",
+        "activityCount": 44,
+        "publishedActivityCount": 0,
+        "version": 1
+      },
+      {
+        "id": "467d1af5-7556-5f11-82c4-fd8d93d04d96",
+        "title": "Educação financeira • Construtor • Avançado",
+        "state": "draft",
+        "activityCount": 44,
+        "publishedActivityCount": 0,
+        "version": 1
+      },
+      {
+        "id": "056e1aae-00e1-5388-a0d3-945febb2ef7d",
+        "title": "Educação financeira • construtor • revisão final",
+        "state": "draft",
+        "activityCount": 1,
+        "publishedActivityCount": 0,
+        "version": 1
+      },
+      {
+        "id": "29107e2b-58db-50eb-8e05-ff0e06168641",
+        "title": "Educação financeira • Inventor • Básico",
+        "state": "draft",
+        "activityCount": 46,
+        "publishedActivityCount": 0,
+        "version": 1
+      },
+      {
+        "id": "e0cc8fcc-2ccf-535b-9786-12ea0e0ffb0d",
+        "title": "Educação financeira • Inventor • Intermediário",
+        "state": "draft",
+        "activityCount": 46,
+        "publishedActivityCount": 0,
+        "version": 1
+      },
+      {
+        "id": "02ac1e06-11b1-58cf-89a6-307b97f9542a",
+        "title": "Educação financeira • Inventor • Avançado",
+        "state": "draft",
+        "activityCount": 46,
+        "publishedActivityCount": 0,
+        "version": 1
+      },
+      {
+        "id": "4840e2d8-462e-596f-97eb-4f22216579d2",
+        "title": "Educação financeira • inventor • revisão final",
+        "state": "draft",
+        "activityCount": 1,
+        "publishedActivityCount": 0,
+        "version": 1
+      },
+      {
+        "id": "fcec3fe3-b27c-57b2-98ba-636b25a94e6c",
+        "title": "Educação financeira • Arquiteto • Básico",
+        "state": "draft",
+        "activityCount": 48,
+        "publishedActivityCount": 0,
+        "version": 1
+      },
+      {
+        "id": "6fcc8cbc-89d1-5f5a-9c78-a840824cd8d1",
+        "title": "Educação financeira • Arquiteto • Intermediário",
+        "state": "draft",
+        "activityCount": 48,
+        "publishedActivityCount": 0,
+        "version": 1
+      },
+      {
+        "id": "4635788e-e50f-532f-8402-90b903db7df0",
+        "title": "Educação financeira • Arquiteto • Avançado",
+        "state": "draft",
+        "activityCount": 48,
+        "publishedActivityCount": 0,
+        "version": 1
+      },
+      {
+        "id": "f838e9b6-8c5e-5cb3-9a1a-8d4e413784e3",
+        "title": "Educação financeira • arquiteto • revisão final",
+        "state": "draft",
+        "activityCount": 1,
+        "publishedActivityCount": 0,
+        "version": 1
+      },
+      {
+        "id": "f8be9d54-f7d8-5035-936c-40294664ec5f",
+        "title": "Educação financeira • Visionário • Básico",
+        "state": "draft",
+        "activityCount": 48,
+        "publishedActivityCount": 0,
+        "version": 1
+      },
+      {
+        "id": "3b0b0a88-14ec-5d7d-8226-39cdc0218a58",
+        "title": "Educação financeira • Visionário • Intermediário",
+        "state": "draft",
+        "activityCount": 48,
+        "publishedActivityCount": 0,
+        "version": 1
+      },
+      {
+        "id": "ac84130f-e49a-5c90-b67f-24542b5e1f14",
+        "title": "Educação financeira • Visionário • Avançado",
+        "state": "draft",
+        "activityCount": 48,
+        "publishedActivityCount": 0,
+        "version": 1
+      },
+      {
+        "id": "d3d0eb50-b026-5e81-999b-92425a1e5e88",
+        "title": "Educação financeira • visionario • revisão final",
+        "state": "draft",
+        "activityCount": 1,
+        "publishedActivityCount": 0,
+        "version": 1
+      },
+      {
+        "id": "da212cf6-5f52-5dd0-8ad9-195c0b39e569",
+        "title": "Educação financeira • Realizador • Básico",
+        "state": "draft",
+        "activityCount": 48,
+        "publishedActivityCount": 0,
+        "version": 1
+      },
+      {
+        "id": "72ab90b9-c4c2-5f3b-ac18-782daae7b496",
+        "title": "Educação financeira • Realizador • Intermediário",
+        "state": "draft",
+        "activityCount": 48,
+        "publishedActivityCount": 0,
+        "version": 1
+      },
+      {
+        "id": "9d41b811-22e7-583e-96c3-fe31a00fadd2",
+        "title": "Educação financeira • Realizador • Avançado",
+        "state": "draft",
+        "activityCount": 48,
+        "publishedActivityCount": 0,
+        "version": 1
+      },
+      {
+        "id": "8fca57cd-ad20-5f16-95f8-a8784be6b38e",
+        "title": "Educação financeira • realizador • revisão final",
+        "state": "draft",
+        "activityCount": 1,
+        "publishedActivityCount": 0,
+        "version": 1
+      },
+      {
+        "id": "b3ca937a-12af-5c9b-ab16-70d3efa7aab2",
+        "title": "Educação financeira • Pais • basico",
+        "state": "draft",
+        "activityCount": 12,
+        "publishedActivityCount": 0,
+        "version": 1
+      },
+      {
+        "id": "6da2d4f4-7f83-54b3-93fa-9fc4fe3ede19",
+        "title": "Educação financeira • Pais • intermediario",
+        "state": "draft",
+        "activityCount": 12,
+        "publishedActivityCount": 0,
+        "version": 1
+      },
+      {
+        "id": "ae3bcd75-6179-56fc-8b45-4b24bf8ad6be",
+        "title": "Educação financeira • Pais • avancado",
+        "state": "draft",
+        "activityCount": 12,
+        "publishedActivityCount": 0,
+        "version": 1
+      },
+      {
+        "id": "430a1bab-8e53-535b-95b1-c74919e7e39b",
+        "title": "Educação financeira • Educadores • basico",
+        "state": "draft",
+        "activityCount": 12,
+        "publishedActivityCount": 0,
+        "version": 1
+      },
+      {
+        "id": "ac8e2009-4b55-528a-8dfb-67ed42dc0a7e",
+        "title": "Educação financeira • Educadores • intermediario",
+        "state": "draft",
+        "activityCount": 12,
+        "publishedActivityCount": 0,
+        "version": 1
+      },
+      {
+        "id": "ad7d2552-1774-58a0-b662-5bcde164cfb2",
+        "title": "Educação financeira • Educadores • avancado",
+        "state": "draft",
+        "activityCount": 12,
+        "publishedActivityCount": 0,
+        "version": 1
+      }
+    ],
+    "tracks": [
+      {
+        "id": "b78dc15f-0c94-4ea9-b849-25a84e94c652",
+        "status": "draft",
+        "items": 5,
+        "version": 1
+      },
+      {
+        "id": "8cc764c5-4f97-46e6-98df-de4755250a8c",
+        "status": "draft",
+        "items": 5,
+        "version": 1
+      },
+      {
+        "id": "a63a087f-0c15-48a2-893f-fa5c34d3d1fe",
+        "status": "draft",
+        "items": 5,
+        "version": 1
+      },
+      {
+        "id": "e05853d9-9ab0-4fce-aba1-506b2fdbc7b4",
+        "status": "draft",
+        "items": 5,
+        "version": 1
+      },
+      {
+        "id": "70c585a2-c32c-419e-aec6-bba09c92ff1e",
+        "status": "draft",
+        "items": 5,
+        "version": 1
+      },
+      {
+        "id": "002b88f3-89d9-4e27-bfe9-d7cbb5a907d0",
+        "status": "draft",
+        "items": 4,
+        "version": 1
+      },
+      {
+        "id": "87f4fcc8-3d01-4f07-a080-4be933daf755",
+        "status": "draft",
+        "items": 4,
+        "version": 1
+      },
+      {
+        "id": "8385e9b3-dbd7-41b3-88fa-8cdc003c09f8",
+        "status": "draft",
+        "items": 5,
+        "version": 1
+      },
+      {
+        "id": "f838e417-b536-4309-8fe9-5214a97b4d44",
+        "status": "draft",
+        "items": 5,
+        "version": 1
+      }
+    ]
+  },
+  "downloadsHtmlTest": [
+    {
+      "profile": "faisca",
+      "pages": 18,
+      "imagesLoaded": true,
+      "stableAfterReload": true,
+      "footerErrors": [],
+      "pageErrors": []
+    },
+    {
+      "profile": "explorador",
+      "pages": 34,
+      "imagesLoaded": true,
+      "stableAfterReload": true,
+      "footerErrors": [],
+      "pageErrors": []
+    },
+    {
+      "profile": "construtor",
+      "pages": 32,
+      "imagesLoaded": true,
+      "stableAfterReload": true,
+      "footerErrors": [],
+      "pageErrors": []
+    },
+    {
+      "profile": "inventor",
+      "pages": 57,
+      "imagesLoaded": true,
+      "stableAfterReload": true,
+      "footerErrors": [],
+      "pageErrors": []
+    },
+    {
+      "profile": "arquiteto",
+      "pages": 60,
+      "imagesLoaded": true,
+      "stableAfterReload": true,
+      "footerErrors": [],
+      "pageErrors": []
+    },
+    {
+      "profile": "visionario",
+      "pages": 60,
+      "imagesLoaded": true,
+      "stableAfterReload": true,
+      "footerErrors": [],
+      "pageErrors": []
+    },
+    {
+      "profile": "realizador",
+      "pages": 60,
+      "imagesLoaded": true,
+      "stableAfterReload": true,
+      "footerErrors": [],
+      "pageErrors": []
+    },
+    {
+      "profile": "realizador-responsaveis",
+      "pages": 28,
+      "imagesLoaded": true,
+      "stableAfterReload": true,
+      "footerErrors": [],
+      "pageErrors": []
+    },
+    {
+      "profile": "realizador-educadores",
+      "pages": 28,
+      "imagesLoaded": true,
+      "stableAfterReload": true,
+      "footerErrors": [],
+      "pageErrors": []
+    }
+  ],
+  "zappyVoiceTest": {
+    "checkedAt": "2026-12-12T18:44:23.652593+00:00",
+    "provider": "ElevenLabs pelo adaptador oficial da voz do Zappy",
+    "environment": "staging",
+    "generated": 1,
+    "reused": 0,
+    "audioBytes": 42256,
+    "audioSha256": "83b9209bb9a9ba172f9be9cf986f9da89c98bf228be9e2f23b96c9a95294621e",
+    "httpStatus": 200,
+    "contentType": "audio/mpeg",
+    "scope": "Uma fala de atividade da Faísca gerada ou reaproveitada e arquivo MP3 relido. Não representa produção ou escuta de todas as falas.",
+    "url": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/aulas/voz/f6bb9961c1f683879773146d9bf503f9.mp3"
   }
 }

@@ -77,16 +77,20 @@ Use os fatores 1.1 e 0.9. As bases das duas mudanças são diferentes.
 **Situação 1:** A usou 100 como base; B usou o novo saldo 110.
 Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.
 
-**Situação 2:** A usou 100 como base; B usou o novo saldo 110.
+**Situação 2:** A usou 100 como base; B usou o novo saldo 110. Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.
 Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.
+
+**Observar:** Relacionar a decisão aos dados apresentados. Explicar a regra ou função que sustenta a escolha. Aceitar fala ou demonstração com apoio para registrar.
 
 ## Quando os juros entram na base
 
 **Situação 1:** A usou 100 como base; B usou o novo saldo 110.
 Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.
 
-**Situação 2:** A usou 100 como base; B usou o novo saldo 110.
+**Situação 2:** A usou 100 como base; B usou o novo saldo 110. Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.
 Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.
+
+**Observar:** Relacionar a decisão aos dados apresentados. Explicar a regra ou função que sustenta a escolha. Aceitar fala ou demonstração com apoio para registrar.
 
 ## Uma parcela faz parte de um compromisso
 
@@ -101,8 +105,10 @@ Total parcelado 240; subtraia 200. A conta não determina a taxa efetiva mensal.
 **Situação 1:** O poder de compra das 10 fichas diminuiu.
 As mesmas fichas compram menos itens equivalentes.
 
-**Situação 2:** O poder de compra das 10 fichas diminuiu.
+**Situação 2:** O poder de compra das 10 fichas diminuiu. As mesmas fichas compram menos itens equivalentes.
 As mesmas fichas compram menos itens equivalentes.
+
+**Observar:** Relacionar a decisão aos dados apresentados. Explicar a regra ou função que sustenta a escolha. Aceitar fala ou demonstração com apoio para registrar.
 
 ## A taxa de referência e o Copom
 

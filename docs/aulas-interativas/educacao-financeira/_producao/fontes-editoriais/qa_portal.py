@@ -39,6 +39,9 @@ with sync_playwright() as pw:
             check('Orçamento válido '+row['key'],'atende ao compromisso' in page.locator('#feedback').inner_text())
         elif row['f']=='juros':
             page.evaluate('step();step();check()');check('Mudança de base '+row['key'],page.locator('tbody tr').count()==3)
+            if row['p']=='explorador':
+                check('Explorador conta grupos em vez de porcentagem '+row['key'],'%' not in page.locator('#scene').inner_text() and 'Capital' not in page.locator('#scene').inner_text())
+                check('Explorador vê os seis grupos concretos '+row['key'],page.locator('#scene [aria-label$="fichas"]').evaluate_all('(xs)=>xs.map(x=>x.children.length)')==[2,2,4,4,6,8])
         elif row['f']=='cesta':page.evaluate('state.period=1;render();check()')
         elif row['f']=='liquidez':page.evaluate('choose(0);check()')
         elif row['f']=='ofertas':page.evaluate('state.period=1;render();choose(0);check()')

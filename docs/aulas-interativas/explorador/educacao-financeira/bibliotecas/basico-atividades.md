@@ -12,7 +12,7 @@ Pense nesta pergunta: Para que existe dinheiro? Escolha a explicação.
 - C. Só serve para ser guardado.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tratar o Pix ou o cartão como fontes de dinheiro que criam saldo.
+Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -26,7 +26,7 @@ Pense nesta pergunta: Dinheiro, conta, Pix e instituições? Escolha a explicaç
 - C. Um Pix é sempre um investimento.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Confundir banco comercial com Banco Central; confundir crédito com renda.
+Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -40,7 +40,7 @@ Pense nesta pergunta: O que importa nesta escolha? Escolha a explicação.
 - C. A necessidade depende da situação e da finalidade.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Classificar um objeto como desejo ou necessidade em qualquer contexto; avaliar caráter pelo gasto.
+Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -54,7 +54,7 @@ Pense nesta pergunta: Entradas, saídas e saldo? Escolha a explicação.
 - C. O saldo é sempre igual à receita.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Somar limite do cartão às receitas; misturar mês e ano; confundir crédito em conta com renda.
+Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -68,7 +68,7 @@ Pense nesta pergunta: Comparar o que realmente se compra? Escolha a explicação
 - C. Embalagens diferentes contêm sempre a mesma quantidade.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Comparar embalagens sem comparar quantidade; ignorar frete ou condição de promoção.
+Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -82,7 +82,7 @@ Pense nesta pergunta: Quanto falta e em quanto tempo? Escolha a explicação.
 - C. Uma meta é atingida só por estar planejada.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Desconsiderar o valor já guardado, contar meses em vez de aportes ou arredondar o prazo para baixo.
+Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -96,7 +96,7 @@ Pense nesta pergunta: Uma parte de qual total? Escolha a explicação.
 - C. Duas partes de tamanhos diferentes são duas metades.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tratar 20% como R$ 20 independentemente do total; confundir parte com valor final.
+Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -110,7 +110,7 @@ Pense nesta pergunta: Desconto, aumento e nova base? Escolha a explicação.
 - C. Todo desconto aumenta o preço da mesma etapa.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Somar percentuais sucessivos como se tivessem sempre a mesma base.
+Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -124,7 +124,7 @@ Pense nesta pergunta: O valor inicial como referência? Escolha a explicação.
 - C. No regime simples, a taxa incide sobre o capital inicial.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Responder apenas os juros quando foi pedido o total; usar 10 em vez de 0,10.
+Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -138,7 +138,7 @@ Pense nesta pergunta: Quando os juros entram na base? Escolha a explicação.
 - C. A base nunca muda nos juros compostos.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Calcular juros compostos sempre sobre o capital; confundir novos depósitos com rendimento.
+Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -152,7 +152,7 @@ Pense nesta pergunta: Uma parcela faz parte de um compromisso? Escolha a explica
 - C. A soma das parcelas ajuda a conhecer o custo nominal total.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Escolher só pela parcela; dividir o acréscimo total pelo número de meses e chamá-lo de taxa efetiva.
+Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -166,7 +166,7 @@ Pense nesta pergunta: O mesmo dinheiro compra a mesma coisa? Escolha a explicaç
 - C. Inflação é o lucro de uma empresa.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Definir inflação apenas pela alta de um item; comparar índices de períodos diferentes.
+Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -180,7 +180,7 @@ Pense nesta pergunta: A taxa de referência e o Copom? Escolha a explicação.
 - C. O Copom define a meta da Selic no Banco Central.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Chamar Selic de inflação ou taxa máxima dos empréstimos; confundir porcentagem e ponto percentual.
+Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -194,7 +194,7 @@ Pense nesta pergunta: Produção não conta toda a história? Escolha a explica�
 - C. O PIB é o saldo bancário de cada família.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Confundir PIB com estoque de riqueza, soma de vendas repetidas ou medida completa de bem-estar.
+Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -208,7 +208,7 @@ Pense nesta pergunta: Guardar, investir e ter um objetivo? Escolha a explicaçã
 - C. Guardar numa caixa cria juros automaticamente.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Atribuir aos juros um crescimento causado por depósitos; prometer ganho sem risco.
+Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -222,7 +222,7 @@ Pense nesta pergunta: Risco, retorno, prazo e liquidez? Escolha a explicação.
 - C. Liquidez é sempre o maior lucro.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tomar liquidez diária como ausência de oscilação ou garantia de retorno; usar só a rentabilidade.
+Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -236,7 +236,7 @@ Pense nesta pergunta: O que fica combinado na renda fixa? Escolha a explicação
 - C. Na renda fixa, o preço nunca pode oscilar.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Concluir que renda fixa não oscila ou que pós-fixado tem uma regra desconhecida.
+Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -250,7 +250,7 @@ Pense nesta pergunta: CDI, IPCA e comparações de rendimento? Escolha a explica
 - C. IPCA é o nome da bolsa de valores.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Ler 110% do CDI como rendimento de 110% sobre o capital; somar exatamente inflação e taxa real.
+Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -264,7 +264,7 @@ Pense nesta pergunta: Poupar é uma ação; poupança é um produto? Escolha a e
 - C. Poupar é uma ação; caderneta de poupança é um produto.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Afirmar que poupança sempre paga 70% da Selic ou que remunera diariamente como crédito ao cliente.
+Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -278,7 +278,7 @@ Pense nesta pergunta: Os títulos do Tesouro e seus objetivos? Escolha a explica
 - C. Em títulos públicos federais, o devedor é o Tesouro Nacional.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tratar Educa+ como garantia de matrícula; interpretar pagamentos mensais como renda eterna; prometer preço estável.
+Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -292,7 +292,7 @@ Pense nesta pergunta: Quem recebe o empréstimo? Escolha a explicação.
 - C. CDB é um índice de inflação.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Confundir CDB, RDC e RDB; dizer que quem compra debênture virou sócio.
+Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -306,7 +306,7 @@ Pense nesta pergunta: Proteção tem cobertura e limite? Escolha a explicação.
 - C. Cobertura depende de produto, instituição e regras.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Aplicar o limite por produto; atribuir FGC a ações, fundos, Tesouro ou a qualquer aplicação vendida por banco.
+Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -320,7 +320,7 @@ Pense nesta pergunta: Emprestar e ser sócio são papéis diferentes? Escolha a 
 - C. Uma ação é sempre uma dívida do Tesouro Nacional.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Prometer dividendos fixos; confundir uma distribuição com lucro total; afirmar que passado garante futuro.
+Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -334,7 +334,7 @@ Pense nesta pergunta: Bolsa, índices e diferentes fundos? Escolha a explicaçã
 - C. Ibovespa é um banco que emite CDB.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Dizer que Ibovespa é a bolsa; generalizar todo ETF e todo BDR como a mesma classe de ativos.
+Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -348,7 +348,7 @@ Pense nesta pergunta: Ofertas, pressão e proteção dos dados? Escolha a explic
 - C. A menor etiqueta basta para decidir qualquer compra virtual.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Pedir compra ou cadastro real como requisito; classificar pessoas pela resistência à publicidade.
+Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -362,7 +362,7 @@ Pense nesta pergunta: Como pensar e conferir suas respostas? Escolha a explicaç
 - C. Todo número do texto precisa entrar na conta.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Treinar só memorização de letras; usar número de acertos como único registro de aprendizagem.
+Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.
 
 Resposta por fala, desenho, demonstração ou escrita.
 

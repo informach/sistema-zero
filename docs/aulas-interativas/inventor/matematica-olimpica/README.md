@@ -1,5 +1,9 @@
 # Estratégias para problemas novos
 
+<!-- matematica-staging:start -->
+**Staging:** [Abrir trilha](https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/e1ba18ff-d01f-492d-a666-14d69009f202) · [Curso e aulas](https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/2b29fa49-4477-4396-94f8-dacf8d5f9828) · [Recibo do cadastro](publicacao-staging.json). Cadastro em rascunho para teste da equipe; vídeos finais em produção.
+<!-- matematica-staging:end -->
+
 Inventor · 11–12 anos
 
 OBMEP 1; Canguru E no 6º ano e B no 7º ano.

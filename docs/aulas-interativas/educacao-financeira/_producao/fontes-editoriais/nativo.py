@@ -43,13 +43,14 @@ def figure(topic,prompt,case=None,family=''):
         normalized=re.sub(r'\b('+'|'.join(words)+r')\b',lambda m:words[m[0].lower()],prompt,flags=re.I)
         numbers=[int(n) for n in re.findall(r'\b\d+\b',normalized)]
     if not case and topic in ['juros-simples','juros-compostos'] and progressions:
+        named_colors='Azul:' in prompt and 'Verde:' in prompt
         for row,values in enumerate(progressions[:2]):
             y=15+row*140 if len(progressions)>1 else 85
-            label(20,y+50,'Tabela '+('A' if row==0 else 'B') if len(progressions)>1 else 'Grupo',18)
+            label(20,y+50,('Azul' if row==0 else 'Verde') if named_colors else 'Tabela '+('A' if row==0 else 'B') if len(progressions)>1 else 'Grupo',18)
             for col,value in enumerate(values):
                 x=135+col*150;box(x,y,135,100)
                 if value<=12:
-                    for j in range(value):elements.append(dict(shape='circle',center=[x+25+(j%4)*24,y+25+(j//4)*20],radius=7,color='amber',outline=False))
+                    for j in range(value):elements.append(dict(shape='circle',center=[x+25+(j%4)*24,y+25+(j//4)*20],radius=7,color=('blue' if row==0 else 'teal') if named_colors else 'amber',outline=False))
                     label(x+16,y+90,str(value),18)
                 else:label(x+16,y+65,str(value),28)
     elif not case and family=='saldo-movimentos' and len(numbers)>=3:
@@ -125,6 +126,11 @@ def figure(topic,prompt,case=None,family=''):
         box(20,30,240,210);box(340,30,240,210);label(40,75,'Empréstimo');label(360,75,'Participação')
         label(40,142,'Regra de devolução');label(360,142,'Valor pode mudar')
     elif topic in ['precos','ofertas','inflacao','cesta','juros']:
+        if case and topic=='juros':
+            if case.get('concreteGroups'):
+                return figure('juros-compostos',prompt,family='grupos-contaveis')
+            facts([('Capital',case['principal']),('Taxa por rodada',str(case['rate'])+'%'),('Rodadas',case['periods'])])
+            return dict(kind='illustration',title='Dados do mesmo caso',description=prompt[:3900],width=600,height=280,elements=elements)
         box(20,30,240,210);box(340,30,240,210);label(40,75,'Situação A');label(360,75,'Situação B')
         if case:
             pairs=( [('Pacote',case['packA']),('Pacote',case['packB']),('Preço',case['priceA']),('Preço',case['priceB']),('Entrega',case['shippingA']),('Entrega',case['shippingB'])] if topic=='ofertas' else [('Saldo',case['cash']),('Saldo',case['newCash']),('Preço',case['price']),('Preço',case['newPrice'])] if topic=='cesta' else [('Capital',case['principal']),('Taxa por rodada',str(case['rate'])+'%'),('Rodadas',case['periods'])])
@@ -160,7 +166,11 @@ def givens(x,case):
     if f=='liquidez':return f"O recurso é necessário após {case['need']} rodadas. A abre após {case['options'][0]['release']}; B abre após {case['options'][1]['release']}."
     if f=='ofertas':return f"São necessários {case['need']} itens. A oferece {case['packA']} por {case['priceA']}, mais {case['shippingA']} de entrega. B oferece {case['packB']} por {case['priceB']}, mais {case['shippingB']} de entrega."
     if f=='contratos':return f"O cartão de participação vale {case['buy']}. Em trajetórias diferentes, pode valer {case['low']} ou {case['high']}."
-    if f=='juros':return f"O capital é {case['principal']}, a taxa hipotética por rodada é {case['rate']}% e são {case['periods']} rodadas, sem aportes."
+    if f=='juros':
+        if x['ageBand']=='explorador':
+            n=case['principal']
+            return f"Neste modelo de brincadeira, o azul recebe sempre mais {n} fichas por rodada; o verde dobra o grupo. Começam com {n}. Azul: {n}→{n*2}→{n*3}. Verde: {n}→{n*2}→{n*4}. Ninguém colocou fichas de fora."
+        return f"O capital é {case['principal']}, a taxa hipotética por rodada é {case['rate']}% e são {case['periods']} rodadas, sem aportes."
     if f=='cesta':return f"Antes havia {case['cash']} e cada item custava {case['price']}. Depois há {case['newCash']} e o mesmo item custa {case['newPrice']}."
     raise ValueError(f)
 
@@ -231,7 +241,8 @@ def generate():
                         steps=[]
                         for i,case in enumerate(x['cases']):
                             q=dict(responseType='choice',prompt=givens(x,case)+' '+case['exam']['prompt'],options=case['exam']['options'],correctAnswer=case['exam']['options'][case['exam']['correct']],explanation=case['exam']['explanation'])
-                            d=interaction(q,x['family'],band);d['figure']=figure(x['family'],q['prompt'],case);steps.append((x['key']+'-caso-'+str(i+1),d))
+                            case_figure=case|dict(concreteGroups=True) if band=='explorador' and x['family']=='juros' else case
+                            d=interaction(q,x['family'],band);d['figure']=figure(x['family'],q['prompt'],case_figure);steps.append((x['key']+'-caso-'+str(i+1),d))
                     entries.append(entry(x['key'],x['title'],x['objective'],band,tier,steps,x['prerequisiteVideoPart'],source_kind='lab'))
                 slug='educacao-financeira-'+band+'-'+tier
                 files=library(folder,slug,lib['name'],entries);catalog['libraries'].append(dict(profile=band,tier=tier,slug=slug,activities=len(entries),files=files))

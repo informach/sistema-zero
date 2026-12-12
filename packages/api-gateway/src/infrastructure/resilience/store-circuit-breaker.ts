@@ -4,6 +4,7 @@ import type {
   BreakerDecision,
   BreakerState,
   CircuitBreaker,
+  CircuitInspection,
 } from '../../domain/resilience/circuit-breaker.port'
 import type { CircuitBreakerConfig } from '../config/gateway-config.schema'
 
@@ -12,6 +13,29 @@ interface StoredState {
   openedAt: number
   /** Token único da tentativa de half-open em curso (correlaciona o `onResult`). */
   trialToken?: string
+}
+
+function describeState(raw: unknown): {
+  state: Exclude<CircuitInspection['localState'], null>
+  openedAtUnixMs: number | null
+  trialPending: boolean
+} {
+  if (raw === null) return { state: 'closed', openedAtUnixMs: null, trialPending: false }
+  if (
+    raw &&
+    typeof raw === 'object' &&
+    'state' in raw &&
+    'openedAt' in raw &&
+    (raw.state === 'closed' || raw.state === 'open' || raw.state === 'half-open') &&
+    typeof raw.openedAt === 'number' &&
+    Number.isFinite(raw.openedAt)
+  )
+    return {
+      state: raw.state,
+      openedAtUnixMs: raw.openedAt,
+      trialPending: 'trialToken' in raw && typeof raw.trialToken === 'string',
+    }
+  return { state: 'invalid', openedAtUnixMs: null, trialPending: false }
 }
 
 /**
@@ -40,6 +64,40 @@ export class StoreCircuitBreaker implements CircuitBreaker {
      */
     private readonly now: () => number = Date.now,
   ) {}
+
+  async inspect(serviceId: string, upstreamId: string): Promise<CircuitInspection> {
+    const key = this.stateKey(serviceId, upstreamId),
+      cfg = this.getConfig(serviceId)
+    const cached = this.cache.get(key)
+    let raw: unknown
+    let unavailable = false
+    try {
+      raw = await this.store.get<unknown>(key)
+    } catch {
+      unavailable = true
+    }
+    const now = this.now(),
+      stored = describeState(raw),
+      local = cached ? describeState(cached.st) : null,
+      openedAt = stored.openedAtUnixMs,
+      cooldown = cfg?.enabled ? cfg.cooldownMs : null
+    return {
+      serviceId,
+      upstreamId,
+      enabled: cfg?.enabled === true,
+      state: unavailable || !Number.isFinite(now) ? 'unavailable' : stored.state,
+      localState: local?.state ?? null,
+      observedAtUnixMs: Number.isFinite(now) ? now : null,
+      openedAtUnixMs: openedAt,
+      localCacheAgeMs: cached && Number.isFinite(now - cached.at) ? now - cached.at : null,
+      cooldownMs: cooldown,
+      cooldownRemainingMs:
+        Number.isFinite(now) && stored.state === 'open' && openedAt !== null && cooldown !== null
+          ? Math.max(0, openedAt + cooldown - now)
+          : null,
+      trialPending: !unavailable && stored.trialPending,
+    }
+  }
 
   async beforeCall(serviceId: string, upstreamId: string): Promise<BreakerDecision> {
     const cfg = this.getConfig(serviceId)

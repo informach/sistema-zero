@@ -1,5 +1,9 @@
 # Detetives dos números e das formas
 
+<!-- matematica-staging:start -->
+**Staging:** [Abrir trilha](https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/002cbc39-be52-4c73-8860-5cd159a3a668) · [Curso e aulas](https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/302488e0-c46c-4be5-861c-d6233734da4b) · [Recibo do cadastro](publicacao-staging.json). Cadastro em rascunho para teste da equipe; vídeos finais em produção.
+<!-- matematica-staging:end -->
+
 Explorador · 7–8 anos
 
 Mirim 1; Canguru P somente para matrícula no 3º ano.

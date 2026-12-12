@@ -76,7 +76,7 @@ A meta é de 8. Já existem 2. Em cada rodada serão guardados mais 2, sem juros
 Resposta: __________ rodadas
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Desconsiderar o valor já guardado, contar meses em vez de aportes ou arredondar o prazo para baixo.
+Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -102,43 +102,37 @@ Um preço cai de 10 para 8. Depois volta para 10. Qual grupo representa o que mu
 - C. A compra final custa 2.
 
 ### Situação 2
-Um preço cai de 10 para 8. Depois volta para 10. Qual grupo representa o que mudou?
+Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.
 
-- A. A compra final custa 2.
-- B. Na primeira mudança saíram 8; na segunda entraram 10.
-- C. Na primeira mudança saíram 2; na segunda entraram 2.
+Resposta por fala, desenho, demonstração ou escrita.
 
 ## O valor inicial como referência
 
 ### Situação 1
-A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?
+No combinado de brincadeira, a regra acrescenta sempre 1 ficha por rodada, sem novos depósitos. A tabela mostra 10→11→12. O que ficou igual?
 
-- A. As duas usaram sempre a mesma base.
-- B. A usou 100 como base; B usou o novo saldo 110.
-- C. B só mudou porque recebeu um depósito adicional informado.
+- A. Entraram 1 ficha em cada rodada.
+- B. O total de fichas ficou parado.
+- C. O segundo acréscimo dobrou em relação ao primeiro.
 
 ### Situação 2
-A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?
+Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.
 
-- A. B só mudou porque recebeu um depósito adicional informado.
-- B. As duas usaram sempre a mesma base.
-- C. A usou 100 como base; B usou o novo saldo 110.
+Resposta por fala, desenho, demonstração ou escrita.
 
 ## Quando os juros entram na base
 
 ### Situação 1
-A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?
+Em A entram sempre 2 fichas por rodada: 2→4→6. Em B o grupo dobra: 2→4→8. O que explica a diferença na segunda mudança?
 
-- A. As duas usaram sempre a mesma base.
-- B. A usou 100 como base; B usou o novo saldo 110.
-- C. B só mudou porque recebeu um depósito adicional informado.
+- A. A acrescenta 2; em B o acréscimo passa de 2 para 4.
+- B. Os dois acrescentam sempre 2.
+- C. A diferença prova um depósito extra que não foi informado.
 
 ### Situação 2
-A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?
+Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.
 
-- A. A usou 100 como base; B usou o novo saldo 110.
-- B. As duas usaram sempre a mesma base.
-- C. B só mudou porque recebeu um depósito adicional informado.
+Resposta por fala, desenho, demonstração ou escrita.
 
 ## Uma parcela faz parte de um compromisso
 
@@ -148,9 +142,9 @@ Um item custa 6 reais à vista ou 3 parcelas de 3. Qual é o custo adicional nom
 Resposta: __________ reais
 
 ### Situação 2
-Um item custa 6 reais à vista ou 3 parcelas de 3. Qual é o custo adicional nominal do parcelamento?
+Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.
 
-Resposta: __________ reais
+Resposta por fala, desenho, demonstração ou escrita.
 
 ## O mesmo dinheiro compra a mesma coisa?
 
@@ -162,11 +156,9 @@ Antes,10 fichas compravam 5 itens. Agora compram apenas 2 dos mesmos itens. O qu
 - C. A quantidade de fichas aumentou.
 
 ### Situação 2
-Antes,10 fichas compravam 5 itens. Agora compram apenas 2 dos mesmos itens. O que mudou nesta comparação?
+Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.
 
-- A. A quantidade de fichas aumentou.
-- B. O poder de compra das 10 fichas diminuiu.
-- C. A cesta ficou necessariamente mais barata.
+Resposta por fala, desenho, demonstração ou escrita.
 
 ## A taxa de referência e o Copom
 
@@ -318,11 +310,9 @@ O cartão de uma participação valia 5. Depois pode aparecer com 4 ou 6. Qual f
 - C. Na próxima vez sempre será maior.
 
 ### Situação 2
-O cartão de uma participação valia 5. Depois pode aparecer com 4 ou 6. Qual frase respeita as duas possibilidades?
+Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.
 
-- A. Na próxima vez sempre será maior.
-- B. É impossível que uma participação perca valor.
-- C. O valor pode diminuir ou aumentar.
+Resposta por fala, desenho, demonstração ou escrita.
 
 ## Bolsa, índices e diferentes fundos
 

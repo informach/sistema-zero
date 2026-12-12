@@ -21,7 +21,7 @@ import type { MetricsRegistry } from '../../infrastructure/observability/metrics
 import { socketRoutes } from '../ws/multiplayer.routes'
 import { buildGatewayErrorResponse } from './error-handler'
 import { healthRoutes } from './routes/health.routes'
-import { metricsRoutes } from './routes/metrics.routes'
+import { type MetricsRoutesDeps, metricsRoutes } from './routes/metrics.routes'
 
 export interface GatewayAppDeps {
   env: Env
@@ -32,6 +32,7 @@ export interface GatewayAppDeps {
   health: HealthRegistry
   store: GatewayStore
   metrics: MetricsRegistry
+  circuits?: MetricsRoutesDeps['circuits']
   targetIds: readonly string[]
   getDraining: () => boolean
   /** Maior timeout de upstream da config (ms) — dimensiona o idleTimeout do servidor. */
@@ -139,6 +140,7 @@ export function createGatewayApp(deps: GatewayAppDeps) {
           metrics: deps.metrics,
           health: deps.health,
           token: deps.env.METRICS_TOKEN,
+          circuits: deps.circuits,
         }),
       )
       // Antes do catch-all: o caminho de um socket nunca cai no proxy HTTP.

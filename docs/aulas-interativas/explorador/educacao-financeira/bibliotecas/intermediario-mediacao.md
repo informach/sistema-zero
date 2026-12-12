@@ -53,10 +53,10 @@ A custa 7; B custa 9. A diferença é 2.
 **Situação 1:** 3
 Faltam 6; 2 rodadas não bastam e 3 atingem a meta.
 
-**Situação 2:** 3
+**Situação 2:** 3 Faltam 6; 2 rodadas não bastam e 3 atingem a meta.
 Faltam 6; 2 rodadas não bastam e 3 atingem a meta.
 
-**Observar:** Relacionar os dados à regra usada, por fala, representação ou escrita. Explicar o erro indicado com um exemplo ou uma condição pertinente. Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada.
+**Observar:** Relacionar a decisão aos dados apresentados. Explicar a regra ou função que sustenta a escolha. Aceitar fala ou demonstração com apoio para registrar.
 
 ## Uma parte de qual total?
 
@@ -71,40 +71,50 @@ Duas partes de 6 formam o total 12.
 **Situação 1:** Na primeira mudança saíram 2; na segunda entraram 2.
 Compare cada etiqueta com a imediatamente anterior; o valor que muda não é o preço final.
 
-**Situação 2:** Na primeira mudança saíram 2; na segunda entraram 2.
+**Situação 2:** Na primeira mudança saíram 2; na segunda entraram 2. Compare cada etiqueta com a imediatamente anterior; o valor que muda não é o preço final.
 Compare cada etiqueta com a imediatamente anterior; o valor que muda não é o preço final.
+
+**Observar:** Relacionar a decisão aos dados apresentados. Explicar a regra ou função que sustenta a escolha. Aceitar fala ou demonstração com apoio para registrar.
 
 ## O valor inicial como referência
 
-**Situação 1:** A usou 100 como base; B usou o novo saldo 110.
-Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.
+**Situação 1:** Entraram 1 ficha em cada rodada.
+Compare os dois movimentos: a quantidade acrescentada se repete; o total aumenta.
 
-**Situação 2:** A usou 100 como base; B usou o novo saldo 110.
-Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.
+**Situação 2:** Entraram 1 ficha em cada rodada. Compare os dois movimentos: a quantidade acrescentada se repete; o total aumenta.
+Compare os dois movimentos: a quantidade acrescentada se repete; o total aumenta.
+
+**Observar:** Relacionar a decisão aos dados apresentados. Explicar a regra ou função que sustenta a escolha. Aceitar fala ou demonstração com apoio para registrar.
 
 ## Quando os juros entram na base
 
-**Situação 1:** A usou 100 como base; B usou o novo saldo 110.
-Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.
+**Situação 1:** A acrescenta 2; em B o acréscimo passa de 2 para 4.
+A regra de A mantém o acréscimo. B usa o grupo novo: depois de 4, acrescenta outras 4 para dobrar.
 
-**Situação 2:** A usou 100 como base; B usou o novo saldo 110.
-Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.
+**Situação 2:** A acrescenta 2; em B o acréscimo passa de 2 para 4. A regra de A mantém o acréscimo. B usa o grupo novo: depois de 4, acrescenta outras 4 para dobrar.
+A regra de A mantém o acréscimo. B usa o grupo novo: depois de 4, acrescenta outras 4 para dobrar.
+
+**Observar:** Relacionar a decisão aos dados apresentados. Explicar a regra ou função que sustenta a escolha. Aceitar fala ou demonstração com apoio para registrar.
 
 ## Uma parcela faz parte de um compromisso
 
 **Situação 1:** 3
 Total parcelado 9; subtraia 6. A conta não determina a taxa efetiva mensal.
 
-**Situação 2:** 3
+**Situação 2:** 3 Total parcelado 9; subtraia 6. A conta não determina a taxa efetiva mensal.
 Total parcelado 9; subtraia 6. A conta não determina a taxa efetiva mensal.
+
+**Observar:** Relacionar a decisão aos dados apresentados. Explicar a regra ou função que sustenta a escolha. Aceitar fala ou demonstração com apoio para registrar.
 
 ## O mesmo dinheiro compra a mesma coisa?
 
 **Situação 1:** O poder de compra das 10 fichas diminuiu.
 As mesmas fichas compram menos itens equivalentes.
 
-**Situação 2:** O poder de compra das 10 fichas diminuiu.
+**Situação 2:** O poder de compra das 10 fichas diminuiu. As mesmas fichas compram menos itens equivalentes.
 As mesmas fichas compram menos itens equivalentes.
+
+**Observar:** Relacionar a decisão aos dados apresentados. Explicar a regra ou função que sustenta a escolha. Aceitar fala ou demonstração com apoio para registrar.
 
 ## A taxa de referência e o Copom
 
@@ -211,8 +221,10 @@ O canal da compra não define a cobertura.
 **Situação 1:** O valor pode diminuir ou aumentar.
 As duas trajetórias são possíveis; nenhuma promete o próximo resultado.
 
-**Situação 2:** O valor pode diminuir ou aumentar.
+**Situação 2:** O valor pode diminuir ou aumentar. As duas trajetórias são possíveis; nenhuma promete o próximo resultado.
 As duas trajetórias são possíveis; nenhuma promete o próximo resultado.
+
+**Observar:** Relacionar a decisão aos dados apresentados. Explicar a regra ou função que sustenta a escolha. Aceitar fala ou demonstração com apoio para registrar.
 
 ## Bolsa, índices e diferentes fundos
 

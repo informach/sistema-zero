@@ -123,5 +123,8 @@ const report = {
     'Bibliotecas exigem revisão de outra pessoa antes da publicação.',
   ],
 }
-writeFileSync(resolve(import.meta.dir, 'verificacao-nativa.json'), JSON.stringify(report, null, 2))
+writeFileSync(
+  resolve(import.meta.dir, 'verificacao-nativa.json'),
+  JSON.stringify(report, null, 2) + '\n',
+)
 console.log(JSON.stringify(report))

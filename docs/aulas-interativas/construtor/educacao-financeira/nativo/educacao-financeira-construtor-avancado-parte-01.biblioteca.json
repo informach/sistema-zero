@@ -20914,60 +20914,103 @@
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
-                      "title": "Observe os dados",
+                      "title": "Dados do mesmo caso",
                       "description": "O capital é 100, a taxa hipotética por rodada é 10% e são 4 rodadas, sem aportes. No regime composto, o segundo acréscimo usa qual base?",
                       "width": 600,
                       "height": 280,
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [20, 30],
-                          "width": 240,
-                          "height": 210,
+                          "origin": [20.0, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [30.0, 65],
+                          "text": "Capital",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [30.0, 145],
+                          "text": "100",
+                          "size": 30,
+                          "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [340, 30],
-                          "width": 240,
-                          "height": 210,
+                          "origin": [206.66666666666666, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [40, 75],
-                          "text": "Situação A",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [360, 75],
-                          "text": "Situação B",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [40, 130],
-                          "text": "Capital: 100",
+                          "origin": [216.66666666666666, 65],
+                          "text": "Taxa por rodada",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [360, 130],
-                          "text": "Taxa por rodada: 10%",
+                          "origin": [216.66666666666666, 145],
+                          "text": "10%",
+                          "size": 30,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [393.3333333333333, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [403.3333333333333, 65],
+                          "text": "Rodadas",
                           "size": 18,
                           "color": "ink"
                         },
                         {
+                          "shape": "circle",
+                          "center": [421.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [451.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [481.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [421.3333333333333, 129],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
                           "shape": "text",
-                          "origin": [40, 180],
-                          "text": "Rodadas: 4",
-                          "size": 18,
+                          "origin": [403.3333333333333, 235],
+                          "text": "4",
+                          "size": 24,
                           "color": "ink"
                         }
                       ]
@@ -21032,60 +21075,103 @@
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
-                      "title": "Observe os dados",
+                      "title": "Dados do mesmo caso",
                       "description": "O capital é 200, a taxa hipotética por rodada é 5% e são 4 rodadas, sem aportes. No regime composto, o segundo acréscimo usa qual base?",
                       "width": 600,
                       "height": 280,
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [20, 30],
-                          "width": 240,
-                          "height": 210,
+                          "origin": [20.0, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [30.0, 65],
+                          "text": "Capital",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [30.0, 145],
+                          "text": "200",
+                          "size": 30,
+                          "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [340, 30],
-                          "width": 240,
-                          "height": 210,
+                          "origin": [206.66666666666666, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [40, 75],
-                          "text": "Situação A",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [360, 75],
-                          "text": "Situação B",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [40, 130],
-                          "text": "Capital: 200",
+                          "origin": [216.66666666666666, 65],
+                          "text": "Taxa por rodada",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [360, 130],
-                          "text": "Taxa por rodada: 5%",
+                          "origin": [216.66666666666666, 145],
+                          "text": "5%",
+                          "size": 30,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [393.3333333333333, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [403.3333333333333, 65],
+                          "text": "Rodadas",
                           "size": 18,
                           "color": "ink"
                         },
                         {
+                          "shape": "circle",
+                          "center": [421.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [451.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [481.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [421.3333333333333, 129],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
                           "shape": "text",
-                          "origin": [40, 180],
-                          "text": "Rodadas: 4",
-                          "size": 18,
+                          "origin": [403.3333333333333, 235],
+                          "text": "4",
+                          "size": 24,
                           "color": "ink"
                         }
                       ]
@@ -21176,60 +21262,103 @@
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
-                      "title": "Observe os dados",
+                      "title": "Dados do mesmo caso",
                       "description": "O capital é 100, a taxa hipotética por rodada é 10% e são 4 rodadas, sem aportes. No regime composto, o segundo acréscimo usa qual base?",
                       "width": 600,
                       "height": 280,
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [20, 30],
-                          "width": 240,
-                          "height": 210,
+                          "origin": [20.0, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [30.0, 65],
+                          "text": "Capital",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [30.0, 145],
+                          "text": "100",
+                          "size": 30,
+                          "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [340, 30],
-                          "width": 240,
-                          "height": 210,
+                          "origin": [206.66666666666666, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [40, 75],
-                          "text": "Situação A",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [360, 75],
-                          "text": "Situação B",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [40, 130],
-                          "text": "Capital: 100",
+                          "origin": [216.66666666666666, 65],
+                          "text": "Taxa por rodada",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [360, 130],
-                          "text": "Taxa por rodada: 10%",
+                          "origin": [216.66666666666666, 145],
+                          "text": "10%",
+                          "size": 30,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [393.3333333333333, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [403.3333333333333, 65],
+                          "text": "Rodadas",
                           "size": 18,
                           "color": "ink"
                         },
                         {
+                          "shape": "circle",
+                          "center": [421.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [451.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [481.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [421.3333333333333, 129],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
                           "shape": "text",
-                          "origin": [40, 180],
-                          "text": "Rodadas: 4",
-                          "size": 18,
+                          "origin": [403.3333333333333, 235],
+                          "text": "4",
+                          "size": 24,
                           "color": "ink"
                         }
                       ]
@@ -21294,60 +21423,103 @@
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
-                      "title": "Observe os dados",
+                      "title": "Dados do mesmo caso",
                       "description": "O capital é 200, a taxa hipotética por rodada é 5% e são 4 rodadas, sem aportes. No regime composto, o segundo acréscimo usa qual base?",
                       "width": 600,
                       "height": 280,
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [20, 30],
-                          "width": 240,
-                          "height": 210,
+                          "origin": [20.0, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [30.0, 65],
+                          "text": "Capital",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [30.0, 145],
+                          "text": "200",
+                          "size": 30,
+                          "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [340, 30],
-                          "width": 240,
-                          "height": 210,
+                          "origin": [206.66666666666666, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [40, 75],
-                          "text": "Situação A",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [360, 75],
-                          "text": "Situação B",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [40, 130],
-                          "text": "Capital: 200",
+                          "origin": [216.66666666666666, 65],
+                          "text": "Taxa por rodada",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [360, 130],
-                          "text": "Taxa por rodada: 5%",
+                          "origin": [216.66666666666666, 145],
+                          "text": "5%",
+                          "size": 30,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [393.3333333333333, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [403.3333333333333, 65],
+                          "text": "Rodadas",
                           "size": 18,
                           "color": "ink"
                         },
                         {
+                          "shape": "circle",
+                          "center": [421.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [451.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [481.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [421.3333333333333, 129],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
                           "shape": "text",
-                          "origin": [40, 180],
-                          "text": "Rodadas: 4",
-                          "size": 18,
+                          "origin": [403.3333333333333, 235],
+                          "text": "4",
+                          "size": 24,
                           "color": "ink"
                         }
                       ]
