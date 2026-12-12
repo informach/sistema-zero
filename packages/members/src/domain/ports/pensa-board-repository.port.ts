@@ -1,5 +1,7 @@
 import type {
   PensaBoardHistory,
+  PensaBoardPage,
+  PensaBoardPageRequest,
   PensaBoardSave,
   PensaBoardSaveResult,
   PensaBoardView,
@@ -8,6 +10,7 @@ import type {
 import type { LearningCreationContext } from '../creations/learning-creation-context'
 
 export interface PensaBoardRepository {
+  page(context: LearningCreationContext, request: PensaBoardPageRequest): Promise<PensaBoardPage>
   list(context: LearningCreationContext): Promise<
     Array<{
       id: string

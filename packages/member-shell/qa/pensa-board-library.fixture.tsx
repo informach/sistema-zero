@@ -34,10 +34,28 @@ test('titular lê e exporta o mesmo quadro; nenhuma edição ou IA; troca de doc
   globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
     const path = String(input)
     requests.push({ path, headers: new Headers(init?.headers), method: init?.method ?? 'GET' })
-    if (path === '/api/pensa/boards')
-      return Response.json([
-        { id, title: documentData.title, revision: 7, updatedAt: '2027-04-01T12:00:00.000Z' },
-      ])
+    if (path === '/api/pensa/boards?page=1&limit=24')
+      return Response.json({
+        items: [
+          { id, title: documentData.title, revision: 7, updatedAt: '2027-04-01T12:00:00.000Z' },
+        ],
+        nextCursor: { id, updatedAt: '2027-04-01T12:00:00.000123Z' },
+      })
+    if (
+      path.startsWith('/api/pensa/boards?') &&
+      new URL(path, location.origin).searchParams.has('after')
+    )
+      return Response.json({
+        items: [
+          {
+            id: crypto.randomUUID(),
+            title: 'Outra ideia preservada',
+            revision: 1,
+            updatedAt: '2027-03-30T12:00:00.000Z',
+          },
+        ],
+        nextCursor: null,
+      })
     if (path === `/api/pensa/boards/${id}`)
       return Response.json({
         id,
@@ -81,6 +99,13 @@ test('titular lê e exporta o mesmo quadro; nenhuma edição ou IA; troca de doc
       ),
     )
     expect(host.textContent).toContain('Ideias preservadas')
+    expect(requests).toHaveLength(1)
+    await act(async () => button('Ver mais quadros').click())
+    expect(host.textContent).toContain('Outra ideia preservada')
+    expect(requests).toHaveLength(2)
+    expect(
+      JSON.parse(new URL(requests[1]!.path, location.origin).searchParams.get('after')!),
+    ).toEqual({ id, updatedAt: '2027-04-01T12:00:00.000123Z' })
     expect(button('Nova ideia').disabled).toBe(true)
     expect(host.textContent).not.toContain('Meus planos de jogos')
     await act(async () => button('Abrir quadro Ideias preservadas').click())

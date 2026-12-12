@@ -22,6 +22,10 @@ test('titular usa apresentação adulta, mantém P/criador e lê o quadro sem li
     throw new Error('Porta não usada nesta prova.')
   }
   const store: PensaBoardRepository = {
+    page: async (context) => {
+      observe(context, 'page')
+      return { items: [], nextCursor: null }
+    },
     list: async (context) => {
       observe(context, 'list')
       return []
@@ -72,6 +76,10 @@ test('titular usa apresentação adulta, mantém P/criador e lê o quadro sem li
   const service = new PensaBoardService({ access, store }),
     id = randomUUID()
   await expect(service.list(source.actor, 'adult')).resolves.toEqual([])
+  await expect(service.page(source.actor, 'adult', {})).resolves.toEqual({
+    items: [],
+    nextCursor: null,
+  })
   const input = { requestId: randomUUID(), baseRevision: 0, document: emptyPensaBoard() }
   await expect(service.save(source.actor, 'adult', id, input)).resolves.toMatchObject({
     board: { id, revision: 1 },
@@ -83,5 +91,5 @@ test('titular usa apresentação adulta, mantém P/criador e lê o quadro sem li
   )
   await expect(service.delete(source.actor, 'adult', id)).resolves.toEqual({ deleted: true })
   await expect(service.list(source.actor, 'kids')).rejects.toBeInstanceOf(AccessDeniedError)
-  expect(operations).toEqual(['list', 'save', 'list', 'delete'])
+  expect(operations).toEqual(['list', 'page', 'save', 'list', 'delete'])
 })

@@ -40,7 +40,7 @@ function Library({
   const transport = useMemo<PensaTransport>(
     () => ({
       async request<T>(path: string, init?: Parameters<PensaTransport['request']>[1]): Promise<T> {
-        if ((init?.method ?? 'GET') !== 'GET' || !/^\/boards(?:\/[^?]*)?$/.test(path))
+        if ((init?.method ?? 'GET') !== 'GET' || !/^\/boards(?:\?[^#]*|\/[\w/-]+)?$/.test(path))
           throw new PensaApiError(
             'Este acervo permite somente consultar e baixar seus quadros.',
             403,
@@ -69,6 +69,7 @@ function Library({
   const presentation = useMemo(() => creatorPedagogicalPresentation('pensa', 'realizador'), [])
   return (
     <PensaBoardApp
+      paginated
       adapter={{
         transport,
         viewerId: accountId,

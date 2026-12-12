@@ -232,6 +232,8 @@ jobs:
           packages/members/tests/unit/track-chests.test.ts
           packages/members/tests/unit/learner-tracks.test.ts
           packages/members/tests/unit/owned-pensa-board.test.ts
+          packages/core/tests/pensa-board-pages.test.ts
+          packages/members/tests/pensa-board-routes.test.ts
           packages/members/tests/unit/kids-profile-admission.test.ts
           packages/members/tests/native-free-creations-routes.test.ts
           packages/hub/tests/unit/hub-actor-identity-http.gateway.test.ts
@@ -313,12 +315,16 @@ jobs:
           ./tests/creation-library-pages.test.ts
           ./tests/own-creation-library.test.ts
           ./tests/pensa-board-library.test.ts
+          ./tests/pensa-board.test.ts
       - name: Catálogo nativo e páginas SSR de estudo
         working-directory: packages/familia
         run: >-
           bun --no-env-file test tests/study-catalog.test.ts
           tests/learn-catalog-read.test.ts tests/parent-course-availability.test.ts
           tests/pairs-page.test.ts
+      - name: Paginação e regressões da interface real do Pensa
+        working-directory: packages/pensa
+        run: bun --no-env-file test src/board/usePensaBoard.test.tsx src/board/PensaBoardApp.gallery.test.tsx
       - name: Autoridade parental original em leituras e conversas SQL
         working-directory: packages/members
         env:
@@ -381,7 +387,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        package: [core, auth, api-gateway, member-shell, familia, admin, ui, members, community-kids, hub, helpdesk]
+        package: [core, auth, api-gateway, member-shell, familia, admin, ui, members, community-kids, hub, helpdesk, pensa]
     env:
       NODE_OPTIONS: --max-old-space-size=8192
     steps:

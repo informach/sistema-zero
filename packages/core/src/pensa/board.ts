@@ -101,6 +101,52 @@ export const PensaBoardListSchema = z
     }),
   )
   .max(100)
+/** Cursor is only a position; every page still proves the current subject and generation. */
+export const PensaBoardCursorSchema = z.strictObject({
+  updatedAt: z.iso.datetime({ precision: 6 }),
+  id: z.uuid(),
+})
+export type PensaBoardCursor = z.infer<typeof PensaBoardCursorSchema>
+export const PensaBoardPageRequestSchema = z.strictObject({
+  after: PensaBoardCursorSchema.optional(),
+  limit: z.number().int().min(1).max(100).default(24),
+})
+export type PensaBoardPageRequest = z.infer<typeof PensaBoardPageRequestSchema>
+export const PensaBoardPageSchema = z.strictObject({
+  items: PensaBoardListSchema.max(100),
+  nextCursor: PensaBoardCursorSchema.nullable(),
+})
+export type PensaBoardPage = z.infer<typeof PensaBoardPageSchema>
+/** Existing callers without page=1 retain the array response. */
+export const PensaBoardListQuerySchema = z
+  .strictObject({
+    page: z.literal('1').optional(),
+    limit: z.coerce.number().int().min(1).max(100).optional(),
+    // URLSearchParams supplies text; Elysia may already decode JSON query values.
+    // Both paths converge on the same strict cursor, without accepting arbitrary objects.
+    after: z
+      .union([
+        PensaBoardCursorSchema,
+        z
+          .string()
+          .max(512)
+          .transform((raw, ctx) => {
+            try {
+              return JSON.parse(raw) as unknown
+            } catch {
+              ctx.addIssue({ code: 'custom', message: 'Cursor do quadro inválido.' })
+              return z.NEVER
+            }
+          })
+          .pipe(PensaBoardCursorSchema),
+      ])
+      .optional(),
+  })
+  .superRefine((value, ctx) => {
+    if (!value.page && (value.limit !== undefined || value.after !== undefined))
+      ctx.addIssue({ code: 'custom', message: 'A posição exige uma consulta paginada.' })
+  })
+
 export const PensaBoardHistorySchema = z
   .array(
     z.strictObject({

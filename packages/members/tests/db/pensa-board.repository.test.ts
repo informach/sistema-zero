@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
+import type { PensaBoardCursor } from '@sistemazero/core/pensa'
 import { emptyPensaBoard, pensaBoardNode } from '@sistemazero/core/pensa'
-import { and, asc, eq, sql } from 'drizzle-orm'
+import { and, asc, eq, inArray, sql } from 'drizzle-orm'
 import { LearningCreationContext } from '../../src/domain/creations/learning-creation-context'
 import { backfillPensaPedagogicalEvents } from '../../src/infrastructure/persistence/drizzle/backfill-pedagogical-events'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
@@ -122,6 +123,62 @@ describe.skipIf(!url)('Pensa livre: SQL privado, revisões e concorrência', () 
         .where(eq(pensaBoardVersions.boardId, id))
         .orderBy(asc(pensaBoardVersions.revision)),
     ).toEqual(versionsBefore)
+  })
+  test('o acervo percorre 101 quadros com empate e microssegundos sem misturar geração, namespace ou apagados', async () => {
+    const profileId = crypto.randomUUID(),
+      creator = crypto.randomUUID()
+    const own = () =>
+      LearningCreationContext.capture(
+        freeToolActorFixture({
+          clock,
+          kind: 'owned_learner_profile',
+          adultSelf: true,
+          subjectId: profileId,
+          creator,
+          authorizer: profileId,
+        }),
+        clock,
+      )
+    const ids = Array.from({ length: 101 }, () => crypto.randomUUID())
+    const row = (id: string) => ({
+      id,
+      subjectKind: 'learner_profile',
+      subjectId: profileId,
+      subjectGeneration: '2020-01-01T00:00:00.123456Z',
+      title: id,
+      revision: 1,
+      requestId: crypto.randomUUID(),
+      document: emptyPensaBoard(),
+      updatedAt: now,
+    })
+    await connection.db
+      .insert(pensaBoards)
+      .values([
+        ...ids.map(row),
+        { ...row(crypto.randomUUID()), subjectGeneration: '2021-01-01T00:00:00.123456Z' },
+        { ...row(crypto.randomUUID()), subjectKind: 'adult_account' },
+        { ...row(crypto.randomUUID()), deletedAt: now },
+      ])
+    await connection.db
+      .update(pensaBoards)
+      .set({ updatedAt: sql`${pensaBoards.updatedAt}+interval '123456 microseconds'` })
+      .where(inArray(pensaBoards.id, ids))
+    const found: string[] = []
+    let after: PensaBoardCursor | undefined,
+      requests = 0
+    do {
+      const page = await repo.page(own(), { limit: 24, after })
+      expect(page.items.length).toBeLessThanOrEqual(24)
+      expect(page.items.every((item) => !('document' in item))).toBe(true)
+      found.push(...page.items.map((item) => item.id))
+      if (page.nextCursor) expect(page.nextCursor.updatedAt).toEndWith('.123456Z')
+      after = page.nextCursor ?? undefined
+      requests++
+      if (requests > 5) throw Error('O cursor não encerrou o acervo do ensaio.')
+    } while (after)
+    expect(requests).toBe(5)
+    expect(found).toEqual(ids.toSorted().reverse())
+    expect(new Set(found).size).toBe(101)
   })
   test('migração real: grava, repete intenção e rejeita alteração do mesmo pedido', async () => {
     const id = crypto.randomUUID(),

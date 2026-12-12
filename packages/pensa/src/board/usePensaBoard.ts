@@ -1,9 +1,11 @@
 import {
   emptyPensaBoard,
+  type PensaBoardCursor,
   type PensaBoardDocument,
   PensaBoardDocumentSchema,
   PensaBoardHistorySchema,
   PensaBoardListSchema,
+  PensaBoardPageSchema,
   type PensaBoardSave,
   PensaBoardSaveResultSchema,
   type PensaBoardView,
@@ -18,8 +20,13 @@ export function usePensaBoard(
   readOnly: boolean,
   initialId?: string | null,
   singleBoard = false,
+  paginated = false,
 ) {
   const [items, setItems] = useState<ReturnType<typeof PensaBoardListSchema.parse>>([])
+  const [nextCursor, setNextCursor] = useState<PensaBoardCursor | null>(null)
+  const [loadingMore, setLoadingMore] = useState(false)
+  const pageLock = useRef(false)
+  const seenPages = useRef(new Set<string>())
   const [board, setBoard] = useState<{
     id: string
     document: PensaBoardDocument
@@ -45,9 +52,45 @@ export function usePensaBoard(
   current.current = board
   const refresh = useCallback(async () => {
     if (singleBoard) return
-    const rows = PensaBoardListSchema.parse(await transport.request('/boards'))
-    if (active.current) setItems(rows)
-  }, [transport, singleBoard])
+    if (paginated) {
+      const page = PensaBoardPageSchema.parse(await transport.request('/boards?page=1&limit=24'))
+      if (active.current) {
+        seenPages.current = new Set(page.nextCursor ? [JSON.stringify(page.nextCursor)] : [])
+        setItems(page.items)
+        setNextCursor(page.nextCursor)
+      }
+    } else {
+      const rows = PensaBoardListSchema.parse(await transport.request('/boards'))
+      if (active.current) setItems(rows)
+    }
+  }, [transport, singleBoard, paginated])
+  async function loadMore() {
+    if (!paginated || !nextCursor || pageLock.current || !active.current) return
+    pageLock.current = true
+    setLoadingMore(true)
+    setError(null)
+    try {
+      const query = new URLSearchParams({
+        page: '1',
+        limit: '24',
+        after: JSON.stringify(nextCursor),
+      })
+      const page = PensaBoardPageSchema.parse(await transport.request(`/boards?${query}`))
+      if (!active.current) return
+      if (page.nextCursor && seenPages.current.has(JSON.stringify(page.nextCursor)))
+        throw Error('O acervo repetiu a posição da página.')
+      if (page.nextCursor) seenPages.current.add(JSON.stringify(page.nextCursor))
+      setItems((previous) => [
+        ...new Map([...previous, ...page.items].map((item) => [item.id, item])).values(),
+      ])
+      setNextCursor(page.nextCursor)
+    } catch {
+      if (active.current) setError('Não foi possível carregar outros quadros. Tente novamente.')
+    } finally {
+      pageLock.current = false
+      if (active.current) setLoadingMore(false)
+    }
+  }
   useEffect(() => {
     active.current = true
     let mounted = true
@@ -238,6 +281,9 @@ export function usePensaBoard(
   }
   return {
     items,
+    nextCursor,
+    loadingMore,
+    loadMore,
     board,
     dirty,
     busy,

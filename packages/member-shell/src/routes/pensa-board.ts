@@ -2,6 +2,7 @@ import 'server-only'
 import {
   PensaBoardHelpRequestSchema,
   PensaBoardHelpSchema,
+  PensaBoardListQuerySchema,
   PensaBoardSaveSchema,
 } from '@sistemazero/core/pensa'
 import { NextResponse } from 'next/server'
@@ -20,6 +21,22 @@ export async function pensaBoardRoute(
   complete: typeof completePensaJson = completePensaJson,
 ) {
   const [, id, action, revision] = path
+  if (request.method === 'GET' && !id) {
+    const params = new URL(request.url).searchParams
+    if (Array.from(params.keys()).some((key) => params.getAll(key).length !== 1))
+      return respond({ error: { message: 'Consulta do acervo inválida.' } }, 400)
+    const parsed = PensaBoardListQuerySchema.safeParse(Object.fromEntries(params))
+    if (!parsed.success) return respond({ error: { message: 'Consulta do acervo inválida.' } }, 400)
+    const query = parsed.data
+    const result = await members.pensaBoardRequest('', {
+      query: {
+        page: query.page,
+        limit: query.limit,
+        after: query.after ? JSON.stringify(query.after) : undefined,
+      },
+    })
+    return respond(result.body, result.status)
+  }
   // As dúvidas em aberto dos quadros (Arquiteto: "Dúvidas em aberto" na galeria do Pensa).
   if (request.method === 'GET' && id === 'open-questions' && path.length === 2) {
     const r = await members.pensaBoardRequest('/open-questions')

@@ -10,6 +10,55 @@ import type { PensaTransport } from '../core/types'
 import { usePensaBoard } from './usePensaBoard'
 
 afterEach(cleanup)
+test('páginas são solicitadas por ação, serializadas e repetição de cursor não apaga o acervo', async () => {
+  const first = {
+    id: crypto.randomUUID(),
+    title: 'Primeiro',
+    revision: 1,
+    updatedAt: '2027-01-01T00:00:00.000Z',
+  }
+  const second = { ...first, id: crypto.randomUUID(), title: 'Segundo' }
+  const cursor = { id: first.id, updatedAt: '2027-01-01T00:00:00.000123Z' }
+  const calls: string[] = []
+  let complete: ((value: unknown) => void) | undefined
+  const transport: PensaTransport = {
+    async request<T>(path: string) {
+      calls.push(path)
+      if (calls.length === 1) return { items: [first], nextCursor: cursor } as T
+      return (await new Promise((resolve) => {
+        complete = resolve
+      })) as T
+    },
+  }
+  const { result } = renderHook(() => usePensaBoard(transport, true, null, false, true))
+  await waitFor(() => expect(result.current.loading).toBe(false))
+  expect(calls).toEqual(['/boards?page=1&limit=24'])
+  let pending: Promise<void> | undefined
+  act(() => {
+    pending = result.current.loadMore()
+  })
+  await act(async () => {
+    await result.current.loadMore()
+  })
+  expect(calls).toHaveLength(2)
+  await act(async () => {
+    complete!({ items: [second], nextCursor: cursor })
+    await pending
+  })
+  expect(result.current.items).toEqual([first])
+  expect(result.current.error).not.toBeNull()
+  act(() => {
+    pending = result.current.loadMore()
+  })
+  await act(async () => {
+    complete!({ items: [second], nextCursor: null })
+    await pending
+  })
+  expect(result.current.items.map((item) => item.id)).toEqual([first.id, second.id])
+  expect(result.current.nextCursor).toBeNull()
+  expect(result.current.error).toBeNull()
+  expect(calls[2]).toBe(calls[1])
+})
 function fixture() {
   let head: PensaBoardView | null = null,
     fail = false

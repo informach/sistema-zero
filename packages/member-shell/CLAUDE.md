@@ -21,6 +21,9 @@ catálogo. `/members/catalog` continua sendo a leitura comercial dos consumidore
 em modo de visualização. O transporte só aceita GET de quadros, fixa D/SID/P do documento e
 não consulta a licença de edição nem monta IA ou o planejador de jogos legado. Não apresentar
 essa superfície como exportação de todos os planos do Pensa: estes têm armazenamento distinto.
+O acervo pede `page=1&limit=24` e avança somente por ação. Members usa cursor `(updated_at,id)`
+com microssegundos, escopo de identidade/geração e `limit+1`, sem carregar os documentos da
+galeria; o cliente retém a página e o cursor em falhas e recusa posições repetidas.
 
 `creator/own-creation-library` usa somente lista e download do transporte existente, sem montar
 editor ou reconciliar rascunhos locais. A conta e SID vêm do documento regular; o P selecionado

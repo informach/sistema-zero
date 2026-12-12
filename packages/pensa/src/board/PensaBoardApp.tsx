@@ -52,6 +52,7 @@ export function PensaBoardApp(props: {
   presentation: CreatorPedagogicalPresentation
   aiAllowed: boolean
   lesson?: boolean
+  paginated?: boolean
   lessonHandle?: Ref<PensaLessonHandle>
   onDirtyChange?(dirty: boolean): void
   initialBoardId?: string | null
@@ -66,6 +67,7 @@ function BoardWorkspace({
   aiAllowed,
   initialBoardId,
   lesson = false,
+  paginated = false,
   lessonHandle,
   onDirtyChange,
   onOpenPlanner,
@@ -75,13 +77,20 @@ function BoardWorkspace({
   presentation: CreatorPedagogicalPresentation
   aiAllowed: boolean
   lesson?: boolean
+  paginated?: boolean
   lessonHandle?: Ref<PensaLessonHandle>
   onDirtyChange?(dirty: boolean): void
   initialBoardId?: string | null
   onOpenPlanner?(): void
   onWorkspaceChange?(open: boolean): void
 }) {
-  const state = usePensaBoard(adapter.transport, adapter.readOnly === true, initialBoardId, lesson)
+  const state = usePensaBoard(
+    adapter.transport,
+    adapter.readOnly === true,
+    initialBoardId,
+    lesson,
+    paginated,
+  )
   const [focusNewId, setFocusNewId] = useState<string | null>(null)
   const [selection, setSelection] = useState<string | null>(null),
     [drawing, setDrawing] = useState(false),
@@ -448,7 +457,11 @@ function BoardWorkspace({
                   ? state.save()
                   : lesson && initialBoardId
                     ? state.open(initialBoardId)
-                    : state.refresh().catch(() => setNotice('Não foi possível atualizar a lista.')))
+                    : state.nextCursor
+                      ? state.loadMore()
+                      : state
+                          .refresh()
+                          .catch(() => setNotice('Não foi possível atualizar a lista.')))
               }
             >
               Tentar novamente
@@ -1023,6 +1036,16 @@ function BoardWorkspace({
           </>
         )}
       </div>
+      {!doc && state.nextCursor ? (
+        <button
+          type="button"
+          className="pz-btn pz-btn--card"
+          disabled={state.loadingMore}
+          onClick={() => void state.loadMore()}
+        >
+          {state.loadingMore ? 'Carregando quadros…' : 'Ver mais quadros'}
+        </button>
+      ) : null}
       <ConfirmDialog
         open={deleting}
         title="Apagar este quadro?"

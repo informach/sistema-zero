@@ -2,6 +2,8 @@ import { InvalidStateTransitionError, ValidationError } from '@sistemazero/core/
 import { pensaHasContent } from '@sistemazero/core/pedagogical-events'
 import {
   PensaBoardDocumentSchema,
+  type PensaBoardPageRequest,
+  PensaBoardPageRequestSchema,
   type PensaBoardSave,
   PensaBoardSaveSchema,
   type PensaBoardView,
@@ -46,7 +48,8 @@ export class DrizzlePensaBoardRepository implements PensaBoardRepository {
     private readonly db: Database,
     private readonly clock: () => Date,
   ) {}
-  list(context: LearningCreationContext) {
+  page(context: LearningCreationContext, input: PensaBoardPageRequest) {
+    const { after, limit } = PensaBoardPageRequestSchema.parse(input)
     return withLearningStorageRead(
       this.db,
       context.storage,
@@ -61,15 +64,36 @@ export class DrizzlePensaBoardRepository implements PensaBoardRepository {
             revision: pensaBoards.revision,
             updatedAt: pensaBoards.updatedAt,
             thumb: pensaBoards.thumb,
+            cursorUpdatedAt: sql<string>`to_char(${pensaBoards.updatedAt} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`,
           })
           .from(pensaBoards)
-          .where(and(scope(context), isNull(pensaBoards.deletedAt)))
-          .orderBy(desc(pensaBoards.updatedAt))
-          .limit(100)
+          .where(
+            and(
+              scope(context),
+              isNull(pensaBoards.deletedAt),
+              after
+                ? sql`(${pensaBoards.updatedAt},${pensaBoards.id}) < (${after.updatedAt}::timestamptz,${after.id}::uuid)`
+                : undefined,
+            ),
+          )
+          .orderBy(desc(pensaBoards.updatedAt), desc(pensaBoards.id))
+          .limit(limit + 1)
         context.assertCurrent()
-        return rows.map((row) => ({ ...row, updatedAt: row.updatedAt.toISOString() }))
+        const page = rows.slice(0, limit),
+          last = page.at(-1)
+        return {
+          items: page.map(({ cursorUpdatedAt: _cursor, ...row }) => ({
+            ...row,
+            updatedAt: row.updatedAt.toISOString(),
+          })),
+          nextCursor:
+            rows.length > limit && last ? { updatedAt: last.cursorUpdatedAt, id: last.id } : null,
+        }
       },
     )
+  }
+  list(context: LearningCreationContext) {
+    return this.page(context, { limit: 100 }).then((page) => page.items)
   }
   /**
    * As dúvidas em aberto: só os registros do tipo Dúvida saem do banco (jsonpath), dos 100

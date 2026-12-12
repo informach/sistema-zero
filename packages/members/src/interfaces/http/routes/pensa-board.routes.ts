@@ -1,5 +1,5 @@
 import { UnauthorizedError } from '@sistemazero/core/http'
-import { PensaBoardSaveSchema } from '@sistemazero/core/pensa'
+import { PensaBoardListQuerySchema, PensaBoardSaveSchema } from '@sistemazero/core/pensa'
 import { Elysia } from 'elysia'
 import { z } from 'zod'
 import type { PensaBoardService } from '../../../application/pensa/board.service'
@@ -10,7 +10,7 @@ export function pensaBoardRoutes(
   deps: {
     boards: Pick<
       PensaBoardService,
-      'list' | 'get' | 'history' | 'version' | 'save' | 'delete' | 'openQuestions'
+      'list' | 'page' | 'get' | 'history' | 'version' | 'save' | 'delete' | 'openQuestions'
     >
     internalToken?: string
   },
@@ -25,7 +25,17 @@ export function pensaBoardRoutes(
         assertInternalCaller(headers['x-internal-token'], deps.internalToken)
         set.headers['cache-control'] = 'private, no-store'
       })
-      .get('', ({ headers }) => deps.boards.list(ownPersonaReadActor(headers), audience))
+      .get(
+        '',
+        ({ headers, query }) =>
+          query.page
+            ? deps.boards.page(ownPersonaReadActor(headers), audience, {
+                after: query.after,
+                limit: query.limit,
+              })
+            : deps.boards.list(ownPersonaReadActor(headers), audience),
+        { query: PensaBoardListQuerySchema },
+      )
       // As dúvidas em aberto (Arquiteto: "Para retomar" e "Dúvidas em aberto"). Antes de `/:boardId`.
       .get('/open-questions', ({ headers }) =>
         deps.boards.openQuestions(ownPersonaReadActor(headers), audience),
