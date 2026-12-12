@@ -59,6 +59,48 @@ export async function run(p) {
     return j
   }
   const uuid = () => crypto.randomUUID()
+  if (p.action === 'update-language') {
+    const courses = []
+    const tracks = []
+    for (const ref of p.courses) {
+      const course = await call('/courses/' + ref.id)
+      if (
+        course.slug !== ref.slug ||
+        !course.slug.startsWith('educacao-financeira-') ||
+        ![ref.expectedTitle, ref.title].includes(course.title)
+      )
+        throw Error('Curso alterado fora desta revisão de linguagem')
+      const updated =
+        course.title === ref.title
+          ? course
+          : await call('/courses/' + course.id, 'PATCH', {
+              slug: course.slug,
+              title: ref.title,
+              status: course.status,
+              audience: course.audience,
+              learner: course.learner,
+              subtitle: course.subtitle,
+              description: course.description,
+              coverImageUrl: course.coverImageUrl,
+              version: course.version,
+            })
+      courses.push({ id: updated.id, title: updated.title, status: updated.status })
+    }
+    for (const ref of p.tracks) {
+      const track = await call('/band-tracks/' + ref.id)
+      if (![ref.expectedTitle, ref.title].includes(track.name))
+        throw Error('Trilha alterada fora desta revisão de linguagem')
+      const updated =
+        track.name === ref.title
+          ? track
+          : await call('/band-tracks/' + track.id, 'PATCH', {
+              version: track.version,
+              name: ref.title,
+            })
+      tracks.push({ id: updated.id, name: updated.name, status: updated.status })
+    }
+    return { courses, tracks }
+  }
   if (p.action === 'publish-activities') {
     if (process.env.RAILWAY_ENVIRONMENT_NAME !== 'staging')
       throw Error('Publicação exclusiva de homologação')
@@ -247,15 +289,19 @@ export async function run(p) {
       courses,
     }
   }
-  if (p.action === 'materials') {
+  if (p.action === 'materials' || p.action === 'refresh-materials') {
     const course = await call('/courses/' + p.courseId)
-    if (course.slug !== p.slug || course.status !== 'draft')
+    if (
+      course.slug !== p.slug ||
+      !['draft', 'published'].includes(course.status) ||
+      (course.status === 'published' && p.action !== 'refresh-materials')
+    )
       throw Error('Destino divergente ou publicado')
     if (course.coverImageUrl !== p.cover.url)
       await call('/courses/' + course.id, 'PATCH', {
         slug: course.slug,
         title: course.title,
-        status: 'draft',
+        status: course.status,
         audience: course.audience,
         learner: course.learner,
         subtitle: course.subtitle,
@@ -266,6 +312,8 @@ export async function run(p) {
     const lesson = course.modules
       .flatMap((m) => m.lessons)
       .find((l) => l.slug === p.slug + '-aula-1')
+    if (!lesson || lesson.isPublished)
+      throw Error('A atualização de consulta exige a primeira aula ainda em produção')
     let d = await call('/lessons/' + lesson.id + '/draft')
     const material = d.document.blocks.find(
       (b) => b.content.kind === 'materials' && b.content.title === 'Apostila do curso',
