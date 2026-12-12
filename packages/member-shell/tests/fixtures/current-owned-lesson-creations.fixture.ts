@@ -1011,10 +1011,16 @@ test.each([
         creatorAccountSnapshotId: profile.creatorAccountId,
       }
     if (mismatch === 'account-receipt') {
-      reply.receipt.authority = {
-        ...reply.receipt.authority,
-        subject: { kind: 'adult_account', accountId: f.user.id },
-        sessionKind: 'regular',
+      return {
+        ...reply,
+        receipt: {
+          ...reply.receipt,
+          authority: {
+            ...reply.receipt.authority,
+            subject: { kind: 'adult_account', accountId: f.user.id },
+            sessionKind: 'regular',
+          },
+        },
       }
     }
     if (mismatch === 'account-key' || mismatch === 'other-key') {
