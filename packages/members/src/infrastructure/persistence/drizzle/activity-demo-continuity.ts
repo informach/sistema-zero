@@ -64,24 +64,20 @@ export async function lockDemoWorkSources(
     .where(and(sql`${accessWorkStarts.work} = ${JSON.stringify(demoWork(demo))}::jsonb`))
     .limit(1001)
   if (starts.length > 1000) throw new ActivityAccessUnavailableError()
-  const facts: Awaited<ReturnType<typeof readAccessGrantEvidence>> = []
-  for (const id of [...new Set([profileId, ...starts.map((start) => start.profileId)])].sort()) {
-    const scoped = await readAccessGrantEvidence(
+  const facts: GrantEvidence[] = []
+  const ids = [...new Set([profileId, ...starts.map((start) => start.profileId)])].sort()
+  for (let i = 0; i < ids.length; i += ACCESS_EVIDENCE_PROFILE_BATCH_MAX) {
+    const batch = await readProfileGrantEvidenceBatchOn(
       tx,
-      {
-        profileId: id,
-        resource: {
-          kind: 'activity_library',
-          libraryId: demo.libraryId,
-          catalogAudience: 'family',
-        },
-        action: 'edit',
-      },
+      ids.slice(i, i + ACCESS_EVIDENCE_PROFILE_BATCH_MAX),
       beforeSql,
+      undefined,
+      { kind: 'activity_library', libraryId: demo.libraryId, catalogAudience: 'family' },
     )
-    if (scoped.length > 1000 || facts.length + scoped.length > 1000)
-      throw new ActivityAccessUnavailableError()
-    facts.push(...scoped)
+    for (const scoped of batch.values()) {
+      if (facts.length + scoped.length > 1000) throw new ActivityAccessUnavailableError()
+      facts.push(...scoped)
+    }
   }
   const sources = new Map(
     [...starts, ...facts.map((item) => item.source)].map((source) => [

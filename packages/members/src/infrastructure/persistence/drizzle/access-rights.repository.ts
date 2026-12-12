@@ -8,9 +8,11 @@ import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { sha256Hex } from '@sistemazero/core/security'
 import { and, eq, inArray, isNotNull, or, sql } from 'drizzle-orm'
 import { licenseCoverage } from '../../../domain/access-rights/access-decision'
+import { AccessEvidenceUnavailableError } from '../../../domain/access-rights/access-evidence.errors'
 import {
   type AccessSelection,
   AccessSelectionSchema,
+  type GrantEvidence,
   GrantEvidenceSchema,
 } from '../../../domain/access-rights/access-facts'
 import { FamilyDependencyUnavailableError } from '../../../domain/access-rights/family-dependency.errors'
@@ -429,18 +431,18 @@ export async function readProfileGrantEvidenceBatchOn(
   resource: AccessSelection['resource'] | null = null,
 ) {
   const ids = [...new Set(profileIds.map((id) => IdentityUuidSchema.parse(id)))]
-  if (ids.length > ACCESS_EVIDENCE_PROFILE_BATCH_MAX)
-    throw new Error('Lote de concessões excedido.')
+  if (ids.length > ACCESS_EVIDENCE_PROFILE_BATCH_MAX) throw new AccessEvidenceUnavailableError()
+  const result = new Map<string, GrantEvidence[]>()
+  if (!ids.length) return result
+  for (const id of ids) result.set(id, [])
   const rows = await readGrantEvidenceBatchRows(executor, ids, resource, beforeSql, dependency)
-  const result = new Map(
-    ids.map((id) => [
-      id,
-      [] as import('../../../domain/access-rights/access-facts').GrantEvidence[],
-    ]),
-  )
-  for (const row of rows) result.get(row.profileId)!.push(row.evidence)
+  for (const row of rows) {
+    const profile = result.get(row.profileId)
+    if (!profile) throw new AccessEvidenceUnavailableError()
+    profile.push(row.evidence)
+  }
   if (rows.length >= ids.length * 1001 || [...result.values()].some((items) => items.length > 1000))
-    throw new Error('Inventário de concessões incompleto.')
+    throw new AccessEvidenceUnavailableError()
   return result
 }
 async function readGrantEvidenceRows(

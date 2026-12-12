@@ -6,10 +6,14 @@ import { createAuthorityWindow } from '@sistemazero/core/contracts'
 import { drizzle } from 'drizzle-orm/postgres-js'
 import type { z } from 'zod'
 import { CurrentFamilyDependencyService } from '../../src/application/access-rights/current-family-dependency.service'
+import { AccessEvidenceUnavailableError } from '../../src/domain/access-rights/access-evidence.errors'
 import { FamilyDependencyUnavailableError } from '../../src/domain/access-rights/family-dependency.errors'
 import type { ActivityDemoRecord } from '../../src/domain/activity-demos/demo'
 import { PURCHASE_FULFILLMENT_POLICY } from '../../src/domain/commerce/purchase-delivery'
-import { DrizzleAccessRightsRepository } from '../../src/infrastructure/persistence/drizzle/access-rights.repository'
+import {
+  DrizzleAccessRightsRepository,
+  readProfileGrantEvidenceBatchOn,
+} from '../../src/infrastructure/persistence/drizzle/access-rights.repository'
 import { accessSqlBudget } from '../../src/infrastructure/persistence/drizzle/access-sql-budget'
 import {
   lockDemoWorkSources,
@@ -130,6 +134,16 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       )
       expect(lockedSources).toEqual([`access-source:purchase:${source.id}`])
       expect(evidenceReads).toBe(1)
+      expect(await readProfileGrantEvidenceBatchOn(db, [], async () => {})).toEqual(new Map())
+      await sql`insert into members.access_grants
+        (id,source_kind,source_id,source_version,beneficiary_kind,beneficiary_id,resource,actions,starts_at,ends_at,policy_version,status)
+        select gen_random_uuid(),g.source_kind,g.source_id,g.source_version,g.beneficiary_kind,g.beneficiary_id,
+          g.resource,g.actions,g.starts_at,g.ends_at,g.policy_version,g.status
+        from members.access_grants g cross join generate_series(1,1000)
+        where g.id=${grantId}::uuid`
+      await expect(
+        readProfileGrantEvidenceBatchOn(db, [profileId], async () => {}, undefined, resource),
+      ).rejects.toBeInstanceOf(AccessEvidenceUnavailableError)
     }, 60_000)
 
     test('one demo keeps its native financial coverage among twenty thousand unrelated works', async () => {
