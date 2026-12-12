@@ -334,5 +334,22 @@
     ],
     "commit": "a8eb0fe36ee2b4f00d2f141027c5dd381a7094eb",
     "reason": "União revisada de quatro regiões pequenas: preserva Jornada e preferências da main e acrescenta a autoridade privada do pedido de missão. As mudanças funcionais sem conflito do próprio commit continuam; nenhuma regra de acesso da integração Família é importada."
+  },
+  {
+    "commit": "eb91196465242982f7d8faeb42f897adc7a200c9",
+    "files": [
+      {
+        "sourceBlob": "71fe033271d2a97bcfba66586d33cd47ea1fb9ea",
+        "path": "packages/members/tests/unit/arquipelago-c02-pacotes.test.ts",
+        "substitutions": [
+          {
+            "after": "import { InMemoryProfilePreferencesRepository } from '../fakes/profile-preferences-in-memory'\nimport { studioObjectiveRequestAuthority } from '../fakes/studio-objective-request-authority'",
+            "before": "<<<<<<< HEAD\nimport { InMemoryProfilePreferencesRepository } from '../fakes/profile-preferences-in-memory'\n=======\nimport { studioObjectiveRequestAuthority } from '../fakes/studio-objective-request-authority'\n>>>>>>> eb9119646 (test(objectives): qualify native mission packages and typed reference fixtures)"
+          }
+        ],
+        "sourceKind": "conflict"
+      }
+    ],
+    "reason": "Concilia apenas os imports do teste nativo de missões: mantém o repositório de preferências da main e acrescenta a autoridade privada. Os cenários novos do próprio commit são preservados."
   }
 ]
