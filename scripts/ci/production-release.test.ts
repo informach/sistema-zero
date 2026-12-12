@@ -377,6 +377,28 @@ describe('one production owner and canonical V1 barrier', () => {
       'POST-arquipelago-api',
     ])
   })
+  test('producer elapsed time cannot give Auth a deadline beyond the whole production wave', async () => {
+    const fixture = wave()
+    let clock = 0
+    fixture.ports.now = () => clock
+    fixture.ports.backend.now = () => clock
+    const retire = fixture.ports.backend.waitRetired
+    fixture.ports.backend.waitRetired = async (service) => {
+      if (service === 'arquipelago-api') clock = 50 * 60_000
+      if (service === 'members') clock = 175 * 60_000
+      await retire(service)
+    }
+    await expect(
+      runProductionRelease(
+        { sha, services: 'members,auth,arquipelago-api,admin', plan },
+        fixture.ports,
+      ),
+    ).rejects.toThrow()
+    expect(fixture.order).toContain('REMOVED-old-arquipelago-api')
+    expect(fixture.order).toContain('REMOVED-old-members')
+    expect(fixture.order).not.toContain('POST-auth')
+    expect(fixture.order).not.toContain('POST-admin')
+  })
   test('commercial backends retire before Admin even when selected after it', async () => {
     const fixture = wave()
     const result = await runProductionRelease(

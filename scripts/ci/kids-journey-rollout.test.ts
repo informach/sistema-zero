@@ -74,6 +74,32 @@ describe('staging Auth/Members deployment barrier', () => {
     expect(f.calls).not.toContain('deploy:auth')
   })
 
+  test('the caller deadline cannot be widened by starting a new backend phase', async () => {
+    const f = fixture()
+    let elapsed = 0
+    f.ports.now = () => elapsed
+    const wait = f.ports.waitRetired
+    f.ports.waitRetired = async (service, id) => {
+      if (service === 'members') elapsed = 60 * 60_000
+      return wait(service, id)
+    }
+    await expect(
+      runKidsJourneyRollout({ sha, mode: 'deploy', deadline: 60 * 60_000 }, f.ports),
+    ).rejects.toThrow('limite')
+    expect(f.calls).not.toContain('deploy:auth')
+  })
+  test.each([
+    NaN,
+    Number.POSITIVE_INFINITY,
+    'soon',
+    null,
+  ])('an invalid caller deadline %j is refused before provider preflight', async (deadline) => {
+    const f = fixture()
+    await expect(
+      runKidsJourneyRollout({ sha, mode: 'deploy', deadline }, f.ports),
+    ).rejects.toThrow()
+    expect(f.calls).toEqual([])
+  })
   test('a preflight finishing at the shared deadline does not release apps', async () => {
     const f = fixture()
     let elapsed = 0
