@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { execFileSync, spawnSync } from 'node:child_process'
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 
 // Disposable rehearsal: only explicit, reviewed, blob-pinned conflict resolutions are admitted.
@@ -43,6 +43,32 @@ const resolutions = JSON.parse(
 )
 assert(Array.isArray(resolutions))
 const resolved = []
+const exclusions = JSON.parse(
+  readFileSync('scripts/release/objectives-production-exclusions.json', 'utf8'),
+)
+assert.equal(exclusions.production, inventory.production)
+assert.equal(exclusions.candidate, inventory.candidate)
+const excludedPaths = exclusions.files.map((file) => {
+  assert.equal(
+    git(['ls-tree', inventory.production, '--', file.path]).trim(),
+    '',
+    'Excluded integration already in production',
+  )
+  assert.equal(git(['rev-parse', `${inventory.candidate}:${file.path}`]).trim(), file.candidateBlob)
+  return file.path
+})
+const excludedTouches = new Set(
+  git([
+    'log',
+    '--format=%H',
+    `${inventory.featureBase}..${inventory.candidate}`,
+    '--',
+    ...excludedPaths,
+  ])
+    .trim()
+    .split('\n'),
+)
+const deferredAbsentIntegrations = []
 // Reviewed outputs of validation-profile.ts. The reconstructed source must regenerate
 // them on GitHub before any build/image qualification; an intermediate hash is no proof.
 const generatedOutputs = new Set([
@@ -103,6 +129,10 @@ for (const commit of commits) {
     },
   )
   if (result.error) throw result.error
+  if (excludedTouches.has(commit)) {
+    git(['rm', '--force', '--ignore-unmatch', '--sparse', '--', ...excludedPaths], directory)
+    deferredAbsentIntegrations.push(commit)
+  }
   if (result.status === 0) {
     applied.push(commit)
     continue
@@ -110,6 +140,11 @@ for (const commit of commits) {
   let files = git(['diff', '--name-only', '--diff-filter=U', '-z'], directory)
     .split('\0')
     .filter(Boolean)
+  if (result.status === 1 && !files.length && excludedTouches.has(commit)) {
+    git(['cherry-pick', '--quit'], directory)
+    applied.push(commit)
+    continue
+  }
   if (result.status !== 1 || !files.length)
     throw new Error(`Backport probe Git failure ${result.status}, not a content conflict`)
   const deferredFiles = files.filter(
@@ -188,8 +223,10 @@ for (const commit of commits) {
     files,
     details: files.map((path) => ({
       path,
-      oursBlob: git(['rev-parse', `:2:${path}`], directory).trim(),
-      conflictBlob: git(['hash-object', '--', path], directory).trim(),
+      indexEntries: git(['ls-files', '--unmerged', '--', path], directory).trim(),
+      conflictBlob: existsSync(join(directory, path))
+        ? git(['hash-object', '--', path], directory).trim()
+        : null,
     })),
   }
   break
@@ -202,6 +239,7 @@ const report = {
   reviewedResolutions: resolved,
   deferredGenerated,
   deferredDocumentation,
+  deferredAbsentIntegrations: { ...exclusions, commits: deferredAbsentIntegrations },
   requiresRemoteGenerationBeforeQualification: true,
   requiresDocumentationReconciliationBeforeRelease: true,
   production: inventory.production,

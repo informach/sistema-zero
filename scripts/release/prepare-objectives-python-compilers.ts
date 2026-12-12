@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
-import { canonicalJson, sha256Hex } from '@sistemazero/core/creations'
+import { canonicalJson, sha256Hex } from '../../packages/core/src/creations/content-fingerprint'
 import { preparePythonPromotion } from '../../packages/studio-runtime/scripts/python-promotion-plan'
 
 // Public, captured deployment metadata only. This command neither builds nor connects remotely.

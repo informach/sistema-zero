@@ -10,6 +10,7 @@ on:
       - scripts/ci/objectives-production-inventory.mjs
       - scripts/ci/objectives-production-backport-probe.mjs
       - scripts/release/objectives-backport-resolutions.json
+      - scripts/release/objectives-production-exclusions.json
       - packages/studio-runtime/scripts/python-promotion-plan.ts
       - packages/studio-runtime/tests/python-promotion.test.ts
       - packages/studio-runtime/tests/runtime-auth.test.ts

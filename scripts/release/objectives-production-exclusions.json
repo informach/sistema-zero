@@ -1,0 +1,47 @@
+{
+  "candidate": "1091ae23d942124b31c1780b61df9143743f91a6",
+  "files": [
+    {
+      "path": "packages/members/src/activity-player.composition.ts",
+      "candidateBlob": "37160b59afdc3a5dbe77e270b7c56041fc2d0d58"
+    },
+    {
+      "path": "packages/members/src/application/activity-attempts/activity-attempt.service.ts",
+      "candidateBlob": "637a2f60b0909e7893730233ecd4dddbf19dfb49"
+    },
+    {
+      "path": "packages/members/src/application/activity-attempts/studio-objective-rules.ts",
+      "candidateBlob": "1889f96b0ab510c514638e7af624b7ce88d78a4f"
+    },
+    {
+      "path": "packages/members/src/domain/ports/activity-objective-materials.port.ts",
+      "candidateBlob": "28a7808c8d97bb632bd4f7fa3122d8ae6eaa370d"
+    },
+    {
+      "path": "packages/members/src/infrastructure/gateways/r2-activity-objective-materials.ts",
+      "candidateBlob": "63806e07a4ccf443e70720a586ed4f372a2f8ee8"
+    },
+    {
+      "path": "packages/members/src/interfaces/http/routes/activity-player.routes.ts",
+      "candidateBlob": "a81f123bd96181b5dbc16ccfedb23d21adda7526"
+    },
+    {
+      "path": "packages/members/tests/db/activity-semantic-objectives.test.ts",
+      "candidateBlob": "df06cd86187a8c65da50568196916a5e236b522d"
+    },
+    {
+      "path": "packages/members/tests/support/activity-library-fixture.ts",
+      "candidateBlob": "5ab7545373c46525e0e99796208b34c4c0b0ebcf"
+    },
+    {
+      "path": "packages/members/tests/support/activity-player-harness.ts",
+      "candidateBlob": "9feaec7bc4637aebd75b1a07ccdd21ca14a26237"
+    },
+    {
+      "path": "packages/members/tests/unit/activity-studio-objective-rules.test.ts",
+      "candidateBlob": "b6ed8f1eff14aa1715efdb8c24cf9a908723c240"
+    }
+  ],
+  "reason": "Os dez arquivos pertencem exclusivamente à biblioteca/execução Família, ainda ausentes em produção. A promoção de objetivos não deve promover essa estrutura nem suas migrações; a integração semântica completa permanece na staging para a promoção própria da biblioteca.",
+  "production": "16a89d791394995343b71daf4e5e147369e3d9bf"
+}
