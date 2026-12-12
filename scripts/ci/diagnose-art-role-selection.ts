@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { isSectionCompletion } from '@sistemazero/core/learning'
+import { isSectionCompletion } from '../../packages/core/src/learning'
 import naveFixture from '../../packages/studio/src/blockly/__tests__/fixtures/art-slot-nave-roundtrip.json'
 import fixture from '../../packages/studio/src/blockly/__tests__/fixtures/art-slot-role-roundtrip.json'
 import { prepareStudioSectionObjectives } from '../../packages/studio/src/blockly/projectCheckAuthoring'
@@ -17,7 +17,7 @@ const naveBound = bindInitialProjectSymbolNames(
   naveFixture.references,
 )
 for (const node of naveFixture.initial.ir.behavior.start) {
-  const name = 'name' in node ? node.name : undefined
+  const name = 'varName' in node ? node.varName : 'name' in node ? node.name : undefined
   if (typeof name !== 'string') continue
   try {
     console.log(

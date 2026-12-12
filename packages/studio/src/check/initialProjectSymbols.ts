@@ -471,13 +471,13 @@ export function bindInitialProjectSymbolNames(
     ] as const)
       for (const item of items) {
         if (source ? matches.has(item) : claimed.has(item)) continue
-        if (item.kind !== 'variable' || item.type !== 'var') continue
+        if (item.kind !== 'variable') continue
         const counterparts = source ? candidates : unresolved
         if (
           !counterparts.some(
             (other) =>
               other.kind === 'variable' &&
-              other.type === 'var' &&
+              (nativeMode || other.type === item.type) &&
               (source ? !claimed.has(other) : !matches.has(other)),
           )
         )

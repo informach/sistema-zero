@@ -8,9 +8,9 @@ type Node = JavaScriptSyntaxNode
 const functionArgument = (value: unknown): value is Node =>
   javaScriptNode(value) && ['ArrowFunctionExpression', 'FunctionExpression'].includes(value.type)
 
-/** Incoming uses distinguish two equally initialized memories by the callbacks
- * that write them. Lexical identities exclude shadowing locals. Assigned values
- * and callback bodies are not selection evidence: the real grader checks those.
+/** Incoming uses distinguish equally initialized roles by callback writes and
+ * call headers that read them. Lexical identities exclude shadowing locals.
+ * Assigned values and callback bodies are not evidence of a correct solution.
  */
 export function sourceRoleConsumerSignatures(
   declaration: ProjectRoleDeclaration,
@@ -22,6 +22,7 @@ export function sourceRoleConsumerSignatures(
   const program = index.scopes.find((scope) => scope.node.type === 'Program')?.node
   if (!program) throw new ProjectSymbolResolutionError()
   const signatures = new Set<string>()
+  let readsTarget = false
   const canonical = (value: unknown, depth: number): unknown | undefined => {
     context.spend(depth)
     if (!javaScriptNode(value)) return undefined
@@ -29,6 +30,10 @@ export function sourceRoleConsumerSignatures(
       context.spend(depth, value.name)
       const identity = index.identifierBinding(value)
       if (!identity) return ['global', value.name]
+      if (identity === target.identity) {
+        readsTarget = true
+        return ['self']
+      }
       const role = context.role(index, identity)
       return role === undefined ? undefined : ['role', role]
     }
@@ -54,15 +59,17 @@ export function sourceRoleConsumerSignatures(
       value.async !== true &&
       value.generator !== true &&
       Array.isArray(value.params) &&
-      value.params.length === 0
+      value.params.every((param) => javaScriptNode(param) && param.type === 'Identifier')
     ) {
-      if (javaScriptNode(value.body) && value.body.type === 'BlockStatement') return ['callback']
+      if (javaScriptNode(value.body) && value.body.type === 'BlockStatement')
+        return ['callback', value.params.length]
       const body = canonical(value.body, depth + 1)
       return body === undefined ? undefined : ['read', body]
     }
     return undefined
   }
-  const callSignature = (call: Node) => {
+  const callSignature = (call: Node, kind: 'callback-write' | 'call-read' = 'callback-write') => {
+    readsTarget = false
     const callee = canonical(call.callee, 0)
     if (callee === undefined || !Array.isArray(call.arguments)) return undefined
     let argumentsToMatch = call.arguments
@@ -97,9 +104,9 @@ export function sourceRoleConsumerSignatures(
         argumentsToMatch = call.arguments.slice(0, slot)
     }
     const args = argumentsToMatch.map((argument) => canonical(argument, 0))
-    return args.some((argument) => argument === undefined)
+    return args.some((argument) => argument === undefined) || (kind === 'call-read' && !readsTarget)
       ? undefined
-      : JSON.stringify(['callback-write', callee, args])
+      : JSON.stringify([kind, callee, args])
   }
   const pending: { value: unknown; depth: number; callbacks: readonly Node[] }[] = [
     { value: program, depth: 0, callbacks: [] },
@@ -126,6 +133,8 @@ export function sourceRoleConsumerSignatures(
       }
     }
     if (node.type === 'CallExpression' && Array.isArray(node.arguments)) {
+      const signature = callSignature(node, 'call-read')
+      if (signature) signatures.add(signature)
       pending.push({ value: node.callee, depth: entry.depth + 1, callbacks: entry.callbacks })
       for (const argument of node.arguments)
         pending.push({

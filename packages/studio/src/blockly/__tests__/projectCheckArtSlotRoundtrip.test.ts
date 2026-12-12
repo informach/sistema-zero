@@ -30,7 +30,35 @@ test('the actual Meu Jeito entry round trip can be checked before drawing the an
     naveFixture.initial,
     naveFixture.references,
   )
-  expect(prepared.executionChecks).toHaveLength(6)
+  // The sheet is provably absent; the five other behaviors must still execute.
+  expect(prepared.executionChecks).toHaveLength(5)
+  expect(prepared.finish().passed).toBe(false)
+})
+
+test('two equal empty groups can be renamed according to their actual uses in the ship game', () => {
+  const completion: unknown = { version: 1, blockIds: [], projectChecks: naveFixture.checks }
+  if (!isSectionCompletion(completion)) throw new Error('Invalid captured official criteria')
+  const renamed: unknown = JSON.parse(
+    JSON.stringify(naveFixture.candidate)
+      .replaceAll('tiros', 'meusLasers')
+      .replaceAll('asteroides', 'minhasPedras'),
+  )
+  const prepared = prepareStudioSectionObjectives(
+    completion.projectChecks ?? [],
+    renamed,
+    naveFixture.initial,
+    naveFixture.references,
+  )
+  const paths = new Map(
+    prepared.executionChecks.map((check) => [
+      check.id,
+      check.rule.type === 'behavior' && check.rule.expect.target.kind === 'value'
+        ? check.rule.expect.target.path
+        : undefined,
+    ]),
+  )
+  expect(paths.get('um-tiro-por-toque')).toBe('meusLasers.items.length')
+  expect(paths.get('pedra-criada')).toBe('minhasPedras.items.length')
   expect(prepared.finish().passed).toBe(false)
 })
 
