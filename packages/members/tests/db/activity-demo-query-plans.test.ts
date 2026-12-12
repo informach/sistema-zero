@@ -11,7 +11,10 @@ import type { ActivityDemoRecord } from '../../src/domain/activity-demos/demo'
 import { PURCHASE_FULFILLMENT_POLICY } from '../../src/domain/commerce/purchase-delivery'
 import { DrizzleAccessRightsRepository } from '../../src/infrastructure/persistence/drizzle/access-rights.repository'
 import { accessSqlBudget } from '../../src/infrastructure/persistence/drizzle/access-sql-budget'
-import { readActivityDemoCapabilitiesOn } from '../../src/infrastructure/persistence/drizzle/activity-demo-continuity'
+import {
+  lockDemoWorkSources,
+  readActivityDemoCapabilitiesOn,
+} from '../../src/infrastructure/persistence/drizzle/activity-demo-continuity'
 import { DrizzleCurrentDemoDependencyReader } from '../../src/infrastructure/persistence/drizzle/current-demo-dependency.reader'
 import { schema } from '../../src/infrastructure/persistence/drizzle/schema'
 import { CapturedQuery, sequentialSamples, summarize } from '../support/query-plan-profiling'
@@ -27,6 +30,107 @@ describe.skipIf(!accessRightsDatabaseUrl)(
     afterAll(async () => {
       await database?.close()
     })
+
+    test('source fencing reads a shared demo inventory in a bounded batch', async () => {
+      const profiles = 32,
+        now = new Date(),
+        source = { kind: 'purchase' as const, id: randomUUID(), version: 1 },
+        familyId = randomUUID(),
+        grantId = randomUUID(),
+        profileId = randomUUID()
+      const demo: ActivityDemoRecord = {
+        id: randomUUID(),
+        accountId: randomUUID(),
+        libraryId: randomUUID(),
+        activityId: randomUUID(),
+        revisionId: randomUUID(),
+        variantId: randomUUID(),
+        operationId: randomUUID(),
+        createdAt: now,
+      }
+      const resource = {
+        kind: 'activity_library' as const,
+        libraryId: demo.libraryId,
+        catalogAudience: 'family' as const,
+      }
+      await new DrizzleAccessRightsRepository(database.connection.db).applySource(
+        {
+          operationId: randomUUID(),
+          expectedVersion: 0,
+          source,
+          beneficiary: { kind: 'family', familyId },
+          state: 'confirmed',
+          profileCapacity: profiles,
+          grants: [
+            {
+              id: grantId,
+              source,
+              beneficiary: { kind: 'family', familyId },
+              resource,
+              actions: ['read', 'edit'],
+              startsAt: now.toISOString(),
+              endsAt: null,
+              policyVersion: 'synthetic-demo-lock-profile-v1',
+              status: 'active',
+            },
+          ],
+        },
+        now,
+      )
+      const sql = database.connection.sql
+      await sql`insert into members.profile_allocations
+        (id,source_kind,source_id,beneficiary_kind,beneficiary_id,profile_id,version,state,starts_at)
+        select gen_random_uuid(),'purchase',${source.id}::uuid,'family',${familyId}::uuid,
+          case when n=1 then ${profileId}::uuid else gen_random_uuid() end,1,'active',${now.toISOString()}::timestamptz
+        from generate_series(1,${profiles}) n`
+      await sql`insert into members.access_work_starts
+        (id,profile_id,owner,work,licensed_resource,source_kind,source_id,first_grant_id,started_at,allowed_actions,created_at)
+        select gen_random_uuid(),a.profile_id,${JSON.stringify({ kind: 'adult_account', accountId: demo.accountId })}::jsonb,
+          ${JSON.stringify({ kind: 'activity_demo', demoId: demo.id, accountId: demo.accountId })}::jsonb,
+          ${JSON.stringify(resource)}::jsonb,'purchase',${source.id}::uuid,${grantId}::uuid,
+          ${now.toISOString()}::timestamptz,'["edit","read"]'::jsonb,${now.toISOString()}::timestamptz
+        from members.profile_allocations a where a.source_id=${source.id}::uuid`
+      let capture = true,
+        evidenceReads = 0
+      const lockedSources: string[] = []
+      const db = drizzle(sql, {
+        schema,
+        casing: 'snake_case',
+        logger: {
+          logQuery(query, params) {
+            if (!capture) return
+            if (/^\s*select\b/i.test(query) && query.includes('from "members"."access_grants"'))
+              evidenceReads++
+            if (query.includes('pg_advisory_xact_lock'))
+              for (const value of params) if (typeof value === 'string') lockedSources.push(value)
+          },
+        },
+      })
+      const read = () =>
+        db.transaction((tx) => lockDemoWorkSources(tx, demo, profileId, async () => {}))
+      await read()
+      capture = false
+      const samples = await sequentialSamples(read, () => {})
+      await mkdir('.cache', { recursive: true })
+      await Bun.write(
+        '.cache/familia-demo-lock-plans.json',
+        JSON.stringify(
+          {
+            sha: process.env.GITHUB_SHA ?? null,
+            profiles,
+            evidenceReads,
+            lockedSources,
+            samples: samples.length,
+            sequentialP50Ms: samples[4],
+            sequentialP95Ms: samples[9],
+          },
+          null,
+          2,
+        ),
+      )
+      expect(lockedSources).toEqual([`access-source:purchase:${source.id}`])
+      expect(evidenceReads).toBe(1)
+    }, 60_000)
 
     test('one demo keeps its native financial coverage among twenty thousand unrelated works', async () => {
       const volume = 20_000,

@@ -218,7 +218,7 @@ jobs:
         if: always()
         with:
           name: familia-demo-plans-${{ github.sha }}
-          path: packages/members/.cache/familia-demo-plans.json
+          path: packages/members/.cache/familia-demo*-plans.json
           include-hidden-files: true
           if-no-files-found: warn
   types:
