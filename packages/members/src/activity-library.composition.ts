@@ -7,6 +7,7 @@ import {
 } from './application/activity-library/activity-library-admin.service'
 import { ActivityManifestService } from './application/activity-library/activity-manifests.service'
 import { ActivityTrackImportService } from './application/activity-library/activity-track-import.service'
+import type { ActivityPublicationEnvironment } from './domain/activity-library/publication-environment'
 import { DrizzleActivityLibraryRepository } from './infrastructure/persistence/drizzle/activity-library.repository'
 import { DrizzleActivityManifestRepository } from './infrastructure/persistence/drizzle/activity-manifests.repository'
 import { DrizzleActivityTrackImportRepository } from './infrastructure/persistence/drizzle/activity-track-import.repository'
@@ -27,6 +28,7 @@ export function createActivityLibrary(input: {
   db: Database
   env: Readonly<{ INTERNAL_API_TOKEN?: string }>
   clock: () => Date
+  publicationEnvironment?: ActivityPublicationEnvironment
   access: { decide(input: LearnerAccessDecisionRequest): Promise<AccessDecision> }
   /** Trava da Publicação (melhoria do admin, Lote 8); ausente = nada muda. */
 }): {
@@ -38,7 +40,11 @@ export function createActivityLibrary(input: {
     activityTrackImport: Parameters<typeof activityTrackImportRoutes>[0]
   }
 } {
-  const repository = new DrizzleActivityLibraryRepository(input.db, input.clock)
+  const repository = new DrizzleActivityLibraryRepository(
+    input.db,
+    input.clock,
+    input.publicationEnvironment,
+  )
   const authoring = new ActivityAuthoringService(repository)
   const internalToken = input.env.INTERNAL_API_TOKEN
   return {

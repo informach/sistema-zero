@@ -1897,6 +1897,10 @@ export async function createApplication(env: Env): Promise<Application> {
     db,
     env,
     clock,
+    publicationEnvironment: {
+      id: process.env.RAILWAY_ENVIRONMENT_ID,
+      name: process.env.RAILWAY_ENVIRONMENT_NAME,
+    },
     access: accessRights.learner,
   })
   // P1-14: ajuda, recados e roteamento (módulo próprio; ver support-routing.composition.ts).

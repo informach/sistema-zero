@@ -47,6 +47,10 @@ import {
   ActivityPublicationRefusedError,
 } from '../../../domain/activity-library/errors'
 import { activityInteractionAuthoringIssues } from '../../../domain/activity-library/interaction-authoring'
+import {
+  type ActivityPublicationEnvironment,
+  allowsActivityAuthorApproval,
+} from '../../../domain/activity-library/publication-environment'
 import { canonicalJson } from '../../../domain/shared/stable-json'
 import { readCommercialActivityLibraries } from './activity-library-commercial-directory'
 import { searchCommercialActivityLibraries } from './activity-library-commercial-search'
@@ -166,6 +170,7 @@ export class DrizzleActivityLibraryRepository {
   constructor(
     private readonly db: Database,
     private readonly clock: () => Date,
+    private readonly publicationEnvironment: ActivityPublicationEnvironment = {},
   ) {}
 
   // ── Ledger ─────────────────────────────────────────────────────────────────────────────────
@@ -928,7 +933,7 @@ export class DrizzleActivityLibraryRepository {
           eq(activityDraftAuthors.actorId, reviewerId),
         ),
       )
-    if (author)
+    if (author && !allowsActivityAuthorApproval(this.publicationEnvironment))
       throw refused(
         'SELF_REVIEW',
         'Quem escreveu a atividade não pode aprová-la. Peça a outra pessoa da equipe.',
