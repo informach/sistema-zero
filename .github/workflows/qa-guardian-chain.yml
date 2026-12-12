@@ -173,6 +173,7 @@ jobs:
           tests/proposta/p1-02-hub-access.test.ts
           tests/proposta/p1-02-course-native.test.ts
           tests/proposta/p1-02-current-owned-lesson.test.ts
+          tests/proposta/p1-02-current-owned-free.test.ts
           tests/proposta/p1-02-hub-identity.test.ts
       - name: Arquivos históricos pela BFF com Auth e Members reais
         working-directory: packages/member-shell

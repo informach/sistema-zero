@@ -7,6 +7,7 @@ import {
 } from '@sistemazero/core/creations/studio-sealed-storage'
 import {
   StudioSealedReserveSchema,
+  type StudioSealedTicket,
   StudioSealedTicketSchema,
 } from '@sistemazero/core/creations/studio-sealed-writer'
 import { canonicalJson, sha256Hex } from '../src/lib/creations-cloud'
@@ -21,7 +22,7 @@ for (const ticketOwner of ['profile', 'account'] as const) {
       profileId = fixture.ticket.scope.userId
     const calls: string[] = []
     const staged = new Map<string, Uint8Array>()
-    let ticket = fixture.ticket
+    let ticket: StudioSealedTicket = fixture.ticket
     const hash = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex')
     const cloud = createStudioCloudTransport({
       viewerId: accountId,
