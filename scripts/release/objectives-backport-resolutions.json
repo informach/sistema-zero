@@ -43,5 +43,33 @@
         "replacementBlob": "efa5d42e56bf9ad30943a7e0167b1ddad5d39f96"
       }
     ]
+  },
+  {
+    "files": [
+      {
+        "sourceBlob": "65bc8016772175c5be9db8a582c8e1300e8cf442",
+        "substitutions": [
+          {
+            "after": "import type { BlockDefinition, BlockPlacement } from './blocks/types'\nimport { GROUP_DECL_BLOCKS, SPRITE_DECL_BLOCKS } from './fields/declaringBlocks'",
+            "before": "import type { BlockDefinition, BlockPlacement } from './blocks/types'"
+          },
+          {
+            "after": "    textual?: boolean\n    /** A code binding, as declared by the block's picker; literals/assets are excluded. */\n    identifierKind?: 'variable' | 'function'",
+            "before": "    textual?: boolean"
+          },
+          {
+            "after": "                numeric: data.type === 'field_number' || data.check === 'Number',\n                identifierKind: identifierKindOf(block.type, arg.name, data),",
+            "before": "                numeric: data.type === 'field_number' || data.check === 'Number',"
+          },
+          {
+            "after": "function identifierKindOf(\n  blockType: string,\n  name: string,\n  data: Record<string, unknown>,\n): 'variable' | 'function' | undefined {\n  if (data.identifierKind === 'variable' || data.identifierKind === 'function')\n    return data.identifierKind\n  if (data.type === 'field_sprite_picker') return 'variable'\n  if (data.type === 'field_name_picker') {\n    if (data.kind === 'function' || data.kind === 'optional-function') return 'function'\n    if (\n      data.kind === undefined ||\n      [\n        'variable',\n        'mutable-variable',\n        'group',\n        'g3d-object',\n        'g3d-world',\n        'object3d',\n        'scene3d',\n        'group3d',\n      ].includes(String(data.kind))\n    )\n      return 'variable'\n  }\n  if (\n    SPRITE_DECL_BLOCKS[blockType] &&\n    name === (SPRITE_DECL_BLOCKS[blockType]?.nameField ?? 'NAME')\n  )\n    return 'variable'\n  if (GROUP_DECL_BLOCKS[blockType]?.includes(name)) return 'variable'\n  return undefined\n}\n\nfunction connectionChecks(value: unknown): string[] | null {",
+            "before": "function connectionChecks(value: unknown): string[] | null {"
+          }
+        ],
+        "path": "packages/studio/src/blockly/blockCatalog.ts"
+      }
+    ],
+    "reason": "Apenas a tipagem dos campos que representam vínculos pertence ao commit. O import extensionAreas é contexto anterior de outra integração; a resolução conserva o catálogo de produção e acrescenta os quatro hunks do classificador.",
+    "commit": "42cd1373b13240339d039ebbe9cb44411588b86b"
   }
 ]
