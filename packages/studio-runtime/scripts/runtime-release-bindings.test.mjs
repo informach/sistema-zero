@@ -30,7 +30,10 @@ function fixture() {
       namespace_id: (index ? 'c' : 'b').repeat(32),
     })),
   ]
-  const config = { durable_objects: { bindings } }
+  const config = {
+    durable_objects: { bindings },
+    r2_buckets: [{ binding: 'PRO_ARTIFACTS', bucket_name: 'artifacts-staging' }],
+  }
   return { before, after, config, migrations }
 }
 
@@ -47,6 +50,25 @@ test('an already applied private migration preserves the same namespaces on the 
   const plan = runtimeBindingPlan(f.after, f.config, f.migrations)
   assert.equal(plan.additions.length, 0)
   assert.deepEqual(verifyRuntimeBindings(plan, f.after), [])
+})
+
+test('bucket drift, missing bindings and unreviewed R2 additions fail before publication', () => {
+  const f = fixture()
+  for (const r2_buckets of [
+    [{ binding: 'PRO_ARTIFACTS', bucket_name: 'artifacts-production' }],
+    [{ ...f.config.r2_buckets[0], jurisdiction: 'eu' }],
+    [],
+    [...f.config.r2_buckets, { binding: 'EXTRA', bucket_name: 'artifacts-staging' }],
+    [...f.config.r2_buckets, ...f.config.r2_buckets],
+  ])
+    assert.throws(() => runtimeBindingPlan(f.before, { ...f.config, r2_buckets }, f.migrations))
+  assert.throws(() =>
+    runtimeBindingPlan(
+      [...f.before, { name: 'EXTRA', type: 'r2_bucket', bucket_name: 'artifacts-production' }],
+      f.config,
+      f.migrations,
+    ),
+  )
 })
 
 test('removed or altered existing secrets, buckets and namespaces remain forbidden', () => {
@@ -68,6 +90,7 @@ test('unreviewed additions, duplicate names, namespace reuse and missing migrati
     runtimeBindingPlan(
       f.before,
       {
+        ...f.config,
         durable_objects: {
           bindings: [...f.config.durable_objects.bindings, { name: 'Other', class_name: 'Other' }],
         },
