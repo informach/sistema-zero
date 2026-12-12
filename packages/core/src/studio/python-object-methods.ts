@@ -182,9 +182,8 @@ export function prepareStudioPythonObjectAnalysis(input: ObjectAnalysisInput) {
       if (value.kind === 'declaration') return binding(value.file, value.binding, depth + 1)
       return unknown()
     }
-    const projected = (module: string, path: string[], depth: number): Value => {
-      spend(path.length + 1)
-      const result = namespaceLookup({ module, path })
+    const projectedValue = (result: StudioPythonNamespaceLookup, depth: number): Value => {
+      spend()
       if (
         result.context.revision !== sdk.projectRevision ||
         result.context.runtimeManifestSha256 !== sdk.runtimeManifestSha256
@@ -201,6 +200,10 @@ export function prepareStudioPythonObjectAnalysis(input: ObjectAnalysisInput) {
           ? binding(result.storage.file, result.storage.binding, depth + 1)
           : unknown()
       return { ...value, projection: result }
+    }
+    const projected = (module: string, path: string[], depth: number): Value => {
+      spend(path.length + 1)
+      return projectedValue(namespaceLookup({ module, path }), depth)
     }
     const follow = (value: Value, path: readonly string[], depth: number): Value => {
       let current = value
@@ -240,7 +243,7 @@ export function prepareStudioPythonObjectAnalysis(input: ObjectAnalysisInput) {
       if (!module || !data.get(file)?.facts.origins || file.endsWith('.pyi')) return unknown()
       const root =
         ref.binding === null
-          ? projected(module, [ref.name], depth + 1)
+          ? projectedValue(input.namespace.lookupGlobal({ module, name: ref.name }), depth + 1)
           : binding(file, ref.binding, depth + 1)
       return follow(root, ref.path, depth + 1)
     }

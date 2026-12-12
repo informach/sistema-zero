@@ -54,7 +54,7 @@ sdk.modules.push(
     kind: 'module',
     preloaded: true,
     starExports: 'public',
-    members: [{ name: 'range', module: null }],
+    members: ['range', 'eval'].map((name) => ({ name, module: null })),
   },
   {
     name: 'math',
@@ -89,6 +89,7 @@ sdk.builtins = ['range', 'steps'].map((name) => ({
   name,
   target: { module: 'builtins', member: 'range' },
 }))
+sdk.builtins.push({ name: 'run_code', target: { module: 'builtins', member: 'eval' } })
 const fixtures = z
   .array(
     z.strictObject({
@@ -426,6 +427,7 @@ assert.equal(concept('role-global-model', 'concept-loop', { type: 'usesLoop' }),
 for (const name of [
   'concept-builtin-wrong-operation',
   'concept-builtin-captured-alias',
+  'concept-builtin-local-alias',
   'concept-builtin-project-shadow',
 ])
   assert.equal(
@@ -509,7 +511,7 @@ assert.throws(
   ProjectSymbolResolutionError,
 )
 console.log(
-  'Native concepts: 17 presence/absence/refusal cases; renamed roles, SDK aliases, captured builtins, wrong receiver/owner, shadow and mutation; static facts only.',
+  'Native concepts: 18 presence/absence/refusal cases; renamed roles, SDK aliases, captured builtins, wrong receiver/owner, shadow and mutation; static facts only.',
 )
 const first = fixtures[0]
 assert.ok(first)

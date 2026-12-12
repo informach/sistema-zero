@@ -108,6 +108,71 @@ test('object member initializers stay opaque without discarding the module graph
   )
 })
 
+test('only bare global lookup uses the captured builtin table; module members stay exact', () => {
+  const raw = input()
+  raw.sdk.modules = [
+    {
+      name: 'builtins',
+      kind: 'module',
+      preloaded: true,
+      members: [{ name: 'range', module: null }],
+      starExports: 'public',
+    },
+  ]
+  raw.sdk.builtins = [{ name: 'steps', target: { module: 'builtins', member: 'range' } }]
+  const projected = prepareStudioPythonNamespace(raw)
+  expect(projected.lookup({ module: '__main__', path: ['steps'] }).status).toBe(
+    'missing-declaration',
+  )
+  const result = projected.lookupGlobal({ module: '__main__', name: 'steps' })
+  expect(result).toMatchObject({
+    status: 'candidate',
+    context: { revision, runtimeManifestSha256: pin },
+    value: { kind: 'external', module: 'builtins', name: 'range' },
+    storage: { module: '__main__', file: 'main.py', name: 'steps', binding: null, event: null },
+  })
+  if (result.status !== 'candidate') throw new Error('Captured builtin required')
+  result.storage.name = 'changed'
+  if (result.value.kind === 'external') result.value.name = 'changed'
+  expect(projected.lookupGlobal({ module: '__main__', name: 'steps' })).toMatchObject({
+    value: { kind: 'external', module: 'builtins', name: 'range' },
+    storage: { name: 'steps' },
+  })
+  expect(projected.lookupGlobal({ module: '__main__', name: 'not_captured' }).status).toBe(
+    'missing-declaration',
+  )
+  expect(projected.lookupGlobal({ module: 'builtins', name: 'steps' }).status).toBe(
+    'missing-declaration',
+  )
+})
+
+test('project global shadows, including opaque writes, never borrow the SDK builtin identity', () => {
+  for (const opaque of [false, true]) {
+    const raw = input()
+    const facts = graph('steps')
+    if (!facts.namespace) throw new Error('Namespace facts required')
+    if (opaque) facts.namespace.unstable = ['b0']
+    raw.files = [{ path: 'main.py', bindings: facts }]
+    raw.sdk.modules = [
+      {
+        name: 'builtins',
+        kind: 'module',
+        preloaded: true,
+        members: [{ name: 'range', module: null }],
+        starExports: 'public',
+      },
+    ]
+    raw.sdk.builtins = [{ name: 'steps', target: { module: 'builtins', member: 'range' } }]
+    expect(
+      prepareStudioPythonNamespace(raw).lookupGlobal({ module: '__main__', name: 'steps' }),
+    ).toMatchObject({
+      status: 'candidate',
+      value: { kind: opaque ? 'unknown' : 'declaration' },
+      storage: { binding: 'b0' },
+    })
+  }
+})
+
 test('absence of a declaration is not a runtime-absence or correctness verdict', () => {
   expect(
     prepareStudioPythonNamespace(input()).lookup({ module: '__main__', path: ['missing'] }),

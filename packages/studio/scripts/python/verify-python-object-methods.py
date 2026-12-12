@@ -111,9 +111,11 @@ case('concept-SDK-call-model', 'import math\nmath.sqrt(4)\n', 'math', ['sqrt'], 
 case('concept-SDK-call-alias', 'from math import sqrt as raiz\nraiz(4)\n', 'raiz', [], None)
 case('concept-builtin-wrong-operation', start + 'for passo in range(1):\n    caneta.back(5)\n', 'caneta', ['back'], 'back')
 case('concept-builtin-captured-alias', start + 'for passo in steps(1):\n    caneta.back(5)\n', 'caneta', ['back'], 'back')
+case('concept-builtin-local-alias', start + 'iterate = range\nfor passo in iterate(1):\n    caneta.back(5)\n', 'caneta', ['back'], 'back')
 case('concept-builtin-project-shadow', start + 'def range(n):\n    return [1]\nfor passo in range(1):\n    caneta.back(5)\n', 'caneta', ['back'], 'back')
 case('concept-builtin-opaque-shadow', start + 'range = provider\nfor passo in range(1):\n    caneta.back(5)\n', 'caneta', ['back'], 'back')
 case('concept-builtin-not-captured', start + 'for passo in absent_from_sdk(1):\n    caneta.back(5)\n', 'caneta', ['back'], 'back')
+case('concept-builtin-import-state', start + 'run_code("unsafe")\ncaneta.back(5)\n', 'caneta', ['back'], 'technical')
 
 Path('python-object-method-fixtures.json').write_text(json.dumps(cases, ensure_ascii=False), encoding='utf-8')
 print(f'Native object methods: {len(cases)} compiled-only projects; no constructor or fixture code executed.')

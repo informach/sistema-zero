@@ -715,13 +715,14 @@ function projectNamespace(input: StudioPythonNamespaceInput, includeDeferredImpo
   const access = (
     request: { module: string; path: readonly string[] },
     owners?: Module[],
+    global = false,
   ): StudioPythonNamespaceLookup => {
     spend()
     if (request.path.length < 1 || request.path.length > limits.bindingDepth)
       throw new ProjectStructureAnalysisLimitError()
     const path = request.path.map((name) => StudioPythonPublicNameSchema.parse(name))
     const owner = modules.get(request.module) ?? unresolved()
-    const slot = follow(owner, path, false, owners)
+    const slot = follow(owner, path, global && owner.source === 'project', owners)
     const context = { revision, runtimeManifestSha256 },
       location = { module: owner.id, path }
     if (!slot) return { status: 'missing-declaration', context, access: location }
@@ -761,6 +762,11 @@ function projectNamespace(input: StudioPythonNamespaceInput, includeDeferredImpo
       }))
     },
     lookup: (request: { module: string; path: readonly string[] }) => access(request),
+    // A bare unresolved lexical name consults project globals, then the exact
+    // captured builtin table. Member lookup must never inherit this fallback.
+    // Local shadows are resolved by native bindings before requesting a global.
+    lookupGlobal: (request: { module: string; name: string }) =>
+      access({ module: request.module, path: [request.name] }, undefined, true),
     trace: (request: { module: string; path: readonly string[] }) => {
       const owners: Module[] = []
       const lookup = access(request, owners)
