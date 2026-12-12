@@ -48,43 +48,34 @@ export function amplitudeDoCaminho(largura: number): number {
 }
 
 /**
- * O traçado do caminho entre os nós: de um lado para o outro, um "S" suave; entre dois nós do mesmo
- * lado, uma barriga para fora (como na referência). A faixa passa pelo centro de cada nó e sai dele
- * na vertical (um trecho reto do raio do nó, mais um pouco, embaixo e em cima): assim ela aparece
- * saindo do meio do nó, e não de um lado dele, mesmo onde a curva vira forte.
+ * O traçado do caminho entre os nós, passando pelo centro de cada um (o círculo cobre o trecho por
+ * baixo): de um lado para o outro, um "S" suave; entre dois nós do mesmo lado, um arco único para
+ * fora (como os nós 2 e 3 da referência), com o ponto mais de fora a meio caminho entre o nó e a
+ * borda. Cada trecho é uma cúbica cujo polígono de controle muda de direção na horizontal no máximo
+ * uma vez, então a faixa nunca faz "ondinha" entre dois nós.
  */
 export function curvaDoCaminho(
-  pontos: readonly { x: number; y: number; raio: number }[],
+  pontos: readonly { x: number; y: number }[],
   centro: number,
   amplitude: number,
 ): string {
-  const partes: string[] = []
-  pontos.forEach((p, index) => {
-    if (index === 0) {
-      partes.push(`M${p.x} ${p.y}`)
-      return
-    }
-    const antes = pontos[index - 1] ?? p
-    const saida = antes.y + antes.raio + 4
-    const chegada = p.y - p.raio - 4
-    const meio = (chegada - saida) / 2
-    partes.push(`L${antes.x} ${saida}`)
-    if (Math.abs(antes.x - p.x) < 1) {
-      // A barriga: sai e chega na vertical e passa pelo ponto mais de fora (0,4 da amplitude),
-      // com alças longas para a volta ficar redonda.
-      const fora = Math.sign(p.x - centro) || 1
-      const bx = p.x + fora * amplitude * 0.4
-      const by = saida + meio
-      partes.push(
-        `C${antes.x} ${saida + meio * 0.75}, ${bx} ${by - meio * 0.75}, ${bx} ${by}`,
-        `C${bx} ${by + meio * 0.75}, ${p.x} ${chegada - meio * 0.75}, ${p.x} ${chegada}`,
-      )
-    } else {
-      partes.push(`C${antes.x} ${saida + meio}, ${p.x} ${chegada - meio}, ${p.x} ${chegada}`)
-    }
-    partes.push(`L${p.x} ${p.y}`)
-  })
-  return partes.join(' ')
+  // Do nó até a borda do caminho, do lado de fora.
+  const margem = Math.max(0, centro - amplitude)
+  return pontos
+    .map((p, index) => {
+      if (index === 0) return `M${p.x} ${p.y}`
+      const antes = pontos[index - 1] ?? p
+      const altura = p.y - antes.y
+      if (Math.abs(antes.x - p.x) < 1) {
+        // Os dois pontos de controle na mesma vertical, para fora: o arco sai 3/4 do deslocamento
+        // deles, ou seja, a metade da margem.
+        const fora = Math.sign(p.x - centro) || 1
+        const cx = p.x + fora * ((margem / 2) * (4 / 3))
+        return `C${cx} ${antes.y + altura * 0.3}, ${cx} ${p.y - altura * 0.3}, ${p.x} ${p.y}`
+      }
+      return `C${antes.x} ${antes.y + altura * 0.5}, ${p.x} ${p.y - altura * 0.5}, ${p.x} ${p.y}`
+    })
+    .join(' ')
 }
 
 /**
@@ -461,10 +452,9 @@ function Trecho({
   const altura = topo + Math.max(0, paradas.length - 1) * linha + linha / 2
   const amplitude = amplitudeDoCaminho(largura)
   const pontos = largura
-    ? paradas.map((parada, index) => ({
+    ? paradas.map((_, index) => ({
         x: largura / 2 + ladoDaEtapa(index) * amplitude,
         y: topo + index * linha,
-        raio: raioDoNo(parada, indiceAtual, compacta, inventor),
       }))
     : []
   const curva = curvaDoCaminho(pontos, largura / 2, amplitude)
@@ -560,18 +550,6 @@ function Trecho({
       </ol>
     </div>
   )
-}
-
-/**
- * O raio do que se vê do nó (o círculo, ou o anel na etapa de agora), para a faixa sair dele na
- * vertical: na Faísca 56px (o de agora, 72px mais o anel de 16,5px); no compacto 48px (o de agora,
- * 56px mais 14px; no Inventor, 48px mais 14px). O baú tem o tamanho das etapas.
- */
-function raioDoNo(parada: Parada, indiceAtual: number, compacta: boolean, inventor: boolean) {
-  const agora = parada.tipo === 'etapa' && parada.indice === indiceAtual
-  if (!agora) return compacta ? 48 : 56
-  if (!compacta) return 72 + 16.5
-  return inventor ? 48 + 14 : 56 + 14
 }
 
 /**

@@ -73,7 +73,7 @@ describe('o anel da etapa atual', () => {
 
 describe('o caminho em curva', () => {
   for (const compacta of [false, true])
-    test(`${compacta ? 'compacta' : 'Faísca'}: o centro de cada nó é um ponto da curva, que sai dele na vertical`, () => {
+    test(`${compacta ? 'compacta' : 'Faísca'}: o centro de cada nó é um ponto da curva, sem ondinha entre dois nós`, () => {
       // O happy-dom não tem layout: a largura medida do trecho vira 600px.
       const original = HTMLElement.prototype.getBoundingClientRect
       HTMLElement.prototype.getBoundingClientRect = () =>
@@ -86,17 +86,39 @@ describe('o caminho em curva', () => {
         const d = lista?.parentElement?.querySelector(':scope > svg path')?.getAttribute('d') ?? ''
         const nos = [...(lista?.children ?? [])] as HTMLElement[]
         expect(nos).toHaveLength(3)
+        // Um trecho (cúbica) por par de nós, cada um terminando no centro do nó seguinte.
+        const trechos = d.split('C').slice(1)
+        expect(trechos).toHaveLength(nos.length - 1)
+        let inicio =
+          d
+            .match(/^M(\S+) (\S+)/)
+            ?.slice(1)
+            .map(Number) ?? []
+        for (const trecho of trechos) {
+          const n = trecho.split(/[ ,]+/).filter(Boolean).map(Number)
+          // O polígono de controle (início, os dois controles, fim) muda de direção na horizontal no
+          // máximo uma vez: o "S" vai sempre para o mesmo lado e a barriga é um arco só.
+          const xs = [inicio[0] ?? 0, n[0] ?? 0, n[2] ?? 0, n[4] ?? 0]
+          const sentidos = xs
+            .slice(1)
+            .map((x, i) => Math.sign(Math.round(x - (xs[i] ?? 0))))
+            .filter((sinal) => sinal !== 0)
+          const viradas = sentidos.filter((sinal, i) => i > 0 && sinal !== sentidos[i - 1]).length
+          expect(viradas <= 1).toBe(true)
+          inicio = [n[4] ?? 0, n[5] ?? 0]
+        }
         nos.forEach((li, index) => {
           const { left, top } = li.style
           const x = Number.parseFloat(left)
           const y = Number.parseFloat(top)
           // O nó vai para o ponto em pixels (não para uma conta em CSS que pode divergir da curva).
           expect(left.endsWith('px')).toBe(true)
-          const centro = `${index === 0 ? 'M' : 'L'}${x} ${y}`
-          expect(d.includes(centro)).toBe(true)
-          // Do centro, a faixa desce reta (mesmo x) até passar do nó, e só então faz a curva.
-          if (index < nos.length - 1)
-            expect(d.split(centro)[1]?.trimStart().startsWith(`L${x} `)).toBe(true)
+          const centro = index === 0 ? `M${x} ${y}` : `, ${x} ${y}`
+          expect(
+            index === 0
+              ? d.startsWith(centro)
+              : (trechos[index - 1] ?? '').trimEnd().endsWith(centro.slice(2)),
+          ).toBe(true)
         })
       } finally {
         HTMLElement.prototype.getBoundingClientRect = original
