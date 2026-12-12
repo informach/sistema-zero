@@ -16,6 +16,8 @@ on:
       - packages/studio-runtime/src/runtime-auth.ts
       - packages/studio-runtime/src/publications.ts
       - packages/studio-runtime/src/index.ts
+      - scripts/release/prepare-objectives-python-compilers.ts
+      - scripts/release/objectives-python-compiler-baselines/**
       - .github/workflows/objectives-production-preflight.yml
   workflow_dispatch:
 permissions:
@@ -40,6 +42,11 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -59,6 +66,8 @@ jobs:
           writeFileSync('metadata/distribution.json', JSON.stringify(distribution, null, 2))
           writeFileSync('metadata/receipt.json', JSON.stringify({ hash, features: distribution.features, files: distribution.files.length, pythonVersion: distribution.pythonVersion, qualifiedSource: readFileSync('qualified/source-sha.txt','utf8').trim() }, null, 2))
           NODE
+      - name: Preparar planos privados imutáveis sem ativar catálogo ou acessar credenciais
+        run: bun --no-env-file scripts/release/prepare-objectives-python-compilers.ts
       - uses: actions/upload-artifact@v4
         with:
           name: objectives-compiler-metadata-${{ github.sha }}
