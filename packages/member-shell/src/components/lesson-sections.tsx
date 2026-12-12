@@ -60,6 +60,7 @@ import {
 } from '../lib/video-gate'
 import { MaterialsBookPreview } from './ebook/materials-book-preview'
 import { InteractiveLessonBlock } from './learning-activity'
+import { useLearningDocumentScope } from './learning-document-provider'
 import { useLessonCopy } from './lesson-copy-context'
 import { LessonGalleryDelivery } from './lesson-gallery-delivery'
 import { LessonGalleryWorks } from './lesson-gallery-works'
@@ -110,7 +111,8 @@ function dialogueText(content: unknown): string | null {
 }
 
 export function useLessonLearning(lesson: LessonDetailView, viewerId: string | null) {
-  const scope = `${viewerId}:${lesson.id}`
+  const documentScope = useLearningDocumentScope()
+  const scope = JSON.stringify([documentScope?.key ?? viewerId, lesson.id])
   const activeScope = useRef(scope)
   activeScope.current = scope
   const [updates, setUpdates] = useState<{

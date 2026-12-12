@@ -3,6 +3,10 @@
 import { lessonCompletionRequirements } from '@sistemazero/core/learning'
 import { DialogueBlockView } from '@sistemazero/member-shell/components/dialogue-block'
 import {
+  useLearningDocumentScope,
+  useSelectedLearningProfile,
+} from '@sistemazero/member-shell/components/learning-document-provider'
+import {
   type LessonPlayerContextValue,
   LessonPlayerProvider,
 } from '@sistemazero/member-shell/components/lesson-player-context'
@@ -65,10 +69,20 @@ interface Props {
 
 export function LessonPlayer(props: Props) {
   const { viewerId, viewerSessionId, lessonDraftsEnabled } = props
+  const documentScope = useLearningDocumentScope()
+  const selectedProfileId = useSelectedLearningProfile(viewerId, 'adult')
+  if (selectedProfileId && documentScope?.sessionId !== viewerSessionId)
+    throw new TypeError('A sessão do histórico mudou. Abra esta aula novamente.')
   const lessonId = props.lesson.id
   // Virada, lote V6: a fonte que a leitura da aula disse (o servidor decide).
   const draftSource = creationSourceFromServer(props.lesson.lessonDraftSource)
-  const owner = `${viewerId}:${viewerSessionId}:${lessonId}:${draftSource}`
+  const owner = JSON.stringify([
+    viewerId,
+    viewerSessionId,
+    selectedProfileId,
+    lessonId,
+    draftSource,
+  ])
   const enabled = Boolean(lessonDraftsEnabled && viewerId && viewerSessionId)
   const [entry, setEntry] = useState<{
     owner: string
@@ -83,18 +97,27 @@ export function LessonPlayer(props: Props) {
     const scope = createAdultLessonDraftScope({
       viewerId,
       sessionId: viewerSessionId,
+      ...(selectedProfileId ? { selectedProfileId } : {}),
       lessonId,
       source: draftSource,
     })
     setEntry({
-      owner: `${viewerId}:${viewerSessionId}:${lessonId}:${draftSource}`,
+      owner,
       epoch: crypto.randomUUID(),
       scope,
     })
     return () => {
       void scope.close()
     }
-  }, [lessonDraftsEnabled, viewerId, viewerSessionId, lessonId, draftSource])
+  }, [
+    lessonDraftsEnabled,
+    viewerId,
+    viewerSessionId,
+    selectedProfileId,
+    lessonId,
+    draftSource,
+    owner,
+  ])
   // Não montar o editor sem sua fila para depois trocar a persistência que ele já semeou.
   if (enabled && (!entry || entry.owner !== owner)) return <Spinner />
   return (

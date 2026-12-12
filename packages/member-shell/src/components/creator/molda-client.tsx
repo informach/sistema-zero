@@ -23,7 +23,6 @@ import {
   type ServerCreationSource,
 } from '../../lib/canonical-creations-cloud'
 import type { CreationsCloud } from '../../lib/creations-cloud'
-import { creatorStorageNamespace } from '../../lib/creator-storage-namespace'
 import type { EmbeddedCreationControl } from '../../lib/embedded-creation-control'
 import {
   createCloudMirroredMoldaPersistence,
@@ -36,6 +35,7 @@ import { type MoldaGuidePersistence, MoldaMissionGuide } from './molda-mission-g
 import { PensaMissionBlocked } from './pensa-mission-blocked'
 import { usePintaAccount } from './pinta-account-scope'
 import { useCreatorPresentationState } from './use-creator-presentation-state'
+import { useCreatorStorageNamespace } from './use-creator-storage-namespace'
 import { HostChromeAnnouncer, useHostChrome } from './use-host-chrome'
 import {
   canOpenPensaMission,
@@ -95,7 +95,7 @@ export function MoldaClient({
     tool: 'molda',
     band: band ?? (audience === 'adult' ? 'realizador' : null),
   })
-  const localNamespace = creatorStorageNamespace(viewerId, audience)
+  const localNamespace = useCreatorStorageNamespace(viewerId, audience)
   const [mod, setMod] = useState<MoldaModule | null>(null)
   const [loadError, setLoadError] = useState(false)
   // "Guardado na sua conta": a fila da nuvem (uma por montagem, por perfil) e o

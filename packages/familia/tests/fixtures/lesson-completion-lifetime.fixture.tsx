@@ -1,4 +1,5 @@
 import { afterEach, expect, mock, test } from 'bun:test'
+import { LearningDocumentProvider } from '@sistemazero/member-shell/components/learning-document-provider'
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { createElement, type ReactNode, StrictMode } from 'react'
 import {
@@ -73,30 +74,43 @@ afterEach(() => {
   rewards.length = 0
 })
 
+function player(props: typeof original, profileId: string | null) {
+  return (
+    <StrictMode>
+      <LearningDocumentProvider
+        scope={{ accountId: props.viewerId, sessionId: props.viewerSessionId, profileId }}
+      >
+        <LessonPlayer {...props} />
+      </LearningDocumentProvider>
+    </StrictMode>
+  )
+}
+
 test.each([
   'new-account',
   'new-SID',
+  'new-profile',
   'unmount',
 ])('late failure stays with its original lesson lifetime: %s', async (change) => {
-  const view = render(
-    <StrictMode>
-      <LessonPlayer {...original} />
-    </StrictMode>,
-  )
+  const profileId = change === 'new-profile' ? '55555555-5555-4555-8555-555555555555' : null
+  const view = render(player(original, profileId))
   fireEvent.click(await screen.findByRole('button', { name: 'Concluir aula' }))
   await waitFor(() => expect(calls.length).toBe(1))
   if (change === 'unmount') view.unmount()
   else
     view.rerender(
-      <StrictMode>
-        <LessonPlayer
-          {...original}
-          viewerId={
-            change === 'new-account' ? '33333333-3333-4333-8333-333333333333' : original.viewerId
-          }
-          viewerSessionId="44444444-4444-4444-8444-444444444444"
-        />
-      </StrictMode>,
+      player(
+        {
+          ...original,
+          viewerId:
+            change === 'new-account' ? '33333333-3333-4333-8333-333333333333' : original.viewerId,
+          viewerSessionId:
+            change === 'new-profile'
+              ? original.viewerSessionId
+              : '44444444-4444-4444-8444-444444444444',
+        },
+        change === 'new-profile' ? '66666666-6666-4666-8666-666666666666' : profileId,
+      ),
     )
   await act(async () => {
     calls[0]!.reject(new Error('Erro do documento antigo'))

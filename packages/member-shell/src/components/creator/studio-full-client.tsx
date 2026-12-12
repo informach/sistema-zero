@@ -25,7 +25,6 @@ import {
 } from '../../lib/canonical-creations-cloud'
 import type { CreationsCloud } from '../../lib/creations-cloud'
 import { createStoredSyncedMarks } from '../../lib/creations-sync'
-import { creatorStorageNamespace } from '../../lib/creator-storage-namespace'
 import type { EmbeddedCreationControl } from '../../lib/embedded-creation-control'
 import { createMultiplayerOnlineAdapter } from '../../lib/multiplayer-online'
 import { editorExitPath, linkStudioMission } from '../../lib/pensa-mission-link'
@@ -52,6 +51,7 @@ import { EMBEDDED_STUDIO_FRAME, EmbeddedAppLoadingBody } from './embedded-app-lo
 import { PensaMissionBlocked } from './pensa-mission-blocked'
 import { StudioFullEditor } from './studio-full-editor'
 import { useCreatorPresentationState } from './use-creator-presentation-state'
+import { useCreatorStorageNamespace } from './use-creator-storage-namespace'
 import { HostChromeAnnouncer, useHostChrome } from './use-host-chrome'
 import {
   canOpenPensaMission,
@@ -167,7 +167,7 @@ export function StudioFullClient({
   /** Sessão de suporte em leitura: conserva a escolha, sem oferecer gravação. */
   preferencesReadOnly?: boolean
 }) {
-  const localNamespace = creatorStorageNamespace(viewerId, audience)
+  const localNamespace = useCreatorStorageNamespace(viewerId, audience)
   const router = useRouter()
   const curatedPresentation = tier.presentationPolicy?.catalog === 'earned'
   const {

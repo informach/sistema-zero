@@ -39,15 +39,23 @@ const { LearningDocumentProvider, useLearningDocumentScope } = await import(
 )
 const { LearningLink } = await import('../src/components/learning-link')
 const { useLearningRouter } = await import('../src/lib/use-learning-router')
+const { useCreatorStorageNamespace } = await import(
+  '../src/components/creator/use-creator-storage-namespace'
+)
 const scope = { accountId: randomUUID(), sessionId: randomUUID(), profileId: randomUUID() }
 let observed:
   | {
       router: ReturnType<typeof useLearningRouter>
       scope: ReturnType<typeof useLearningDocumentScope>
+      namespace: string
     }
   | undefined
 function Probe() {
-  observed = { router: useLearningRouter(), scope: useLearningDocumentScope() }
+  observed = {
+    router: useLearningRouter(),
+    scope: useLearningDocumentScope(),
+    namespace: useCreatorStorageNamespace(scope.accountId, 'adult'),
+  }
   return null
 }
 let host = document.createElement('div'),
@@ -88,6 +96,38 @@ async function click(anchor: HTMLAnchorElement, options: MouseEventInit = {}) {
     )
   })
 }
+
+test('creator storage follows the mounted profile and survives a new login for that profile', async () => {
+  await mount({ href: '/pinta' })
+  const first = observed?.namespace
+  expect(first).toBe(`adult:${scope.accountId}:profile:${scope.profileId}`)
+  const nextProfile = { ...scope, profileId: randomUUID() }
+  await act(async () =>
+    root.render(
+      <LearningDocumentProvider scope={nextProfile}>
+        <Probe />
+      </LearningDocumentProvider>,
+    ),
+  )
+  const second = observed?.namespace
+  expect(second).not.toBe(first)
+  await act(async () =>
+    root.render(
+      <LearningDocumentProvider scope={{ ...nextProfile, sessionId: randomUUID() }}>
+        <Probe />
+      </LearningDocumentProvider>,
+    ),
+  )
+  expect(observed?.namespace).toBe(second)
+  await act(async () =>
+    root.render(
+      <LearningDocumentProvider scope={{ ...scope, profileId: null }}>
+        <Probe />
+      </LearningDocumentProvider>,
+    ),
+  )
+  expect(observed?.namespace).toBe(`adult:${scope.accountId}`)
+})
 test('same-profile link preserves query and account transition uses a full document', async () => {
   const anchor = await mount({ href: '/conta' })
   await click(anchor)

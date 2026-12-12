@@ -22,7 +22,6 @@ import {
   type ServerCreationSource,
 } from '../../lib/canonical-creations-cloud'
 import type { CreationsCloud } from '../../lib/creations-cloud'
-import { creatorStorageNamespace } from '../../lib/creator-storage-namespace'
 import type { EmbeddedCreationControl } from '../../lib/embedded-creation-control'
 import { navigatePensaMission } from '../../lib/pensa-next-mission'
 import {
@@ -39,6 +38,7 @@ import { usePintaAccount } from './pinta-account-scope'
 import { savePintaStudioBundle } from './save-pinta-studio-bundle'
 import { sendPintaGameToStudio } from './send-pinta-game-to-studio'
 import { useCreatorPresentationState } from './use-creator-presentation-state'
+import { useCreatorStorageNamespace } from './use-creator-storage-namespace'
 import { HostChromeAnnouncer, useHostChrome } from './use-host-chrome'
 import {
   canOpenPensaMission,
@@ -124,7 +124,7 @@ export function PintaClient({
   })
   const account = usePintaAccount(viewerId, audience)
   const source = creationSourceFromServer(creationSource)
-  const localNamespace = creatorStorageNamespace(viewerId, audience)
+  const localNamespace = useCreatorStorageNamespace(viewerId, audience)
   const [attempt, setAttempt] = useState(0)
   const loadKey = JSON.stringify([viewerId, audience, attempt, account])
   // biome-ignore lint/correctness/useExhaustiveDependencies: retire pending work when the profile, access or workshop lifetime changes.

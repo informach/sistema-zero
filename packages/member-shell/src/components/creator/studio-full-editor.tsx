@@ -21,7 +21,6 @@ import type {
 import { useStudioRuntimeAuthority } from '@sistemazero/studio/runtime-authority'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { cenaVivaEditorSetup } from '../../lib/cena-viva-band'
-import { creatorStorageNamespace } from '../../lib/creator-storage-namespace'
 import {
   assertPensaJavaScriptProject,
   PensaProjectLanguageRefused,
@@ -31,6 +30,7 @@ import { reportStudioError } from '../../lib/studio-error'
 import { StudioRuntimeNotice } from '../studio/studio-runtime-notice'
 import { useFocusMode } from './focus-mode'
 import { openCreationInMolda, openDrawingInPinta } from './open-creation-tab'
+import { useCreatorStorageNamespace } from './use-creator-storage-namespace'
 import { useStudioActivity } from './use-studio-activity'
 
 type StudioModule = typeof import('@sistemazero/studio')
@@ -105,6 +105,7 @@ export function StudioFullEditor({
   /** Abre outro projeto da lista (a versão em blocos de um Pro convertido, proposta de 21/11). */
   onOpenProject?: (projectId: string) => void
 }) {
+  const localNamespace = useCreatorStorageNamespace(viewerId, audience)
   const reportTests = studentTestRunReporter({
     kind: 'free',
     viewerId,
@@ -128,7 +129,7 @@ export function StudioFullEditor({
         )
           throw new Error('O projeto mudou durante o salvamento')
         const snapshot = await mod.loadProjectSnapshotForCloud(projectId, {
-          namespace: creatorStorageNamespace(viewerId, audience),
+          namespace: localNamespace,
         })
         if (
           !snapshot ||
@@ -141,7 +142,7 @@ export function StudioFullEditor({
       },
     })
     return () => onCompletionControlChange(null)
-  }, [audience, mod, onCompletionControlChange, projectId, state, viewerId])
+  }, [localNamespace, mod, onCompletionControlChange, projectId, state])
   const runtime = useFreeStudioRuntime({
     project: state.status === 'ready' ? state.project : null,
     viewerId,

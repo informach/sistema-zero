@@ -26,10 +26,21 @@ export function LearningDocumentProvider({
     return Object.freeze({ ...captured, key: learningDocumentScopeKey(captured) })
   }, [accountId, sessionId, profileId])
   return (
-    <LearningDocumentContext.Provider value={value}>{children}</LearningDocumentContext.Provider>
+    <LearningDocumentContext.Provider key={value.key} value={value}>
+      {children}
+    </LearningDocumentContext.Provider>
   )
 }
 
 export function useLearningDocumentScope() {
   return useContext(LearningDocumentContext)
+}
+
+/** Selected history belongs to this account's adult document; never to a child/guest mount. */
+export function useSelectedLearningProfile(viewerId: string | null, audience: 'adult' | 'kids') {
+  const scope = useLearningDocumentScope()
+  if (!scope?.profileId) return null
+  if (audience !== 'adult' || scope.accountId !== viewerId)
+    throw new TypeError('O histórico selecionado não corresponde a este documento.')
+  return scope.profileId
 }

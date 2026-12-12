@@ -228,3 +228,21 @@ O apelido público e getMe/getMeReadonly são consumidores explicitamente da con
 a memoização por request. Nenhum endpoint de curso foi liberado por essa finalidade.
 RED: chamada explicitamente da conta era403; GREEN14testes81asserções na borda/seleção/proxy.
 A ativação no Família e o inventário de métodos nativos seguem pendentes; seleção continua OFF.
+
+## Montagem e armazenamento dos consumidores (ainda sem ativar o layout)
+O player de aula passa P ao escopo de rascunhos, cuja montagem agora inclui D/SID/P/aula/fonte.
+Uma prova real do componente com API controlada reproduziu erro tardio de P exibido após
+troca paraQ na mesma conta/sessão; esse quarto caso passou após a correção, com os anteriores.
+A resposta antiga não anuncia erro nem prêmio na nova aula; a ação atual continua utilizável.
+Não se altera viewerId para simular outro token ou outra pessoa.
+
+O provider remonta sua subárvore quando D/SID/P muda. Os cinco consumidores de armazenamento
+do Estúdio/Pinta/Molda agora usam a seleção validada do documento na chave local; viewer/audiência
+incompatíveis recusam. A chave permanece estável em novo login da mesma conta/P, conservando
+os rascunhos. Progresso local da aula também distingue o documento antes de aceitar callbacks.
+O teste React do provider/NextLink agora verifica P→Q, novo SID deQ e retorno à conta.
+12casos/37asserções passaram no wrapper de navegação, namespaces e escopo de rascunhos.
+
+Os produtores de acesso/unlocks legados e o contexto causal Pinta livre continuam precisando
+integração explícita. Nenhum método legado foi liberado em lote; nem a meta P nem o layout
+foram ativados. Isso não comprova abertura dos editores livres nem navegação autenticada real.

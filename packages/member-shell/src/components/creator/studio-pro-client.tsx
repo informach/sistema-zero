@@ -14,7 +14,6 @@ import {
 } from '../../lib/canonical-creations-cloud'
 import type { CreationsCloud } from '../../lib/creations-cloud'
 import { createStoredSyncedMarks } from '../../lib/creations-sync'
-import { creatorStorageNamespace } from '../../lib/creator-storage-namespace'
 import {
   clearPensaRestore,
   pensaRestoreRevision,
@@ -25,6 +24,7 @@ import { createStudioCloudTransport } from '../../lib/studio-cloud-transport'
 import { reportStudioError } from '../../lib/studio-error'
 import { EMBEDDED_STUDIO_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
 import { openCreationInMolda, openDrawingInPinta } from './open-creation-tab'
+import { useCreatorStorageNamespace } from './use-creator-storage-namespace'
 import { HostChromeAnnouncer, useHostChrome } from './use-host-chrome'
 import {
   canOpenPensaMission,
@@ -107,7 +107,7 @@ function StudioProClientSession({
   // CONSTANTE calculada por um hook. Trocar por literal é apagar código morto, não mudar
   // comportamento. Se o eixo claro/escuro voltar, ele volta com atributo e hook próprios.
   const theme: 'light' | 'dark' = 'light'
-  const localNamespace = creatorStorageNamespace(viewerId, audience)
+  const localNamespace = useCreatorStorageNamespace(viewerId, audience)
   const router = useRouter()
   const handoff = usePensaMissionHandoff(taskId, 'studio', viewerId)
   const boundHandoff =
