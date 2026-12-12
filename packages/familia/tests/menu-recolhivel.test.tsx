@@ -75,7 +75,7 @@ describe('o menu da esquerda recolhe, como no Kids', () => {
 
   test('a alça acompanha a largura real do menu', () => {
     const nav = source('src/components/community/community-nav.tsx')
-    expect(nav).toContain("COMMUNITY_SIDEBAR_WIDTH = '15rem'")
+    expect(nav).toContain("COMMUNITY_SIDEBAR_WIDTH = '240px'")
     expect(source('src/components/community/community-frame.tsx')).toContain(
       'openOffset={menuWidth}',
     )
@@ -84,8 +84,8 @@ describe('o menu da esquerda recolhe, como no Kids', () => {
     )
     // A mesma medida veste a coluna e a alça, inclusive sob o tema da aula.
     for (const [path, width] of [
-      ['/quarto', '15rem'],
-      ['/cursos/curso/aulas/aula', 'calc(15 * 1.125rem)'],
+      ['/quarto', '240px'],
+      ['/cursos/curso/aulas/aula', '240px'],
     ] as const) {
       const html = render(path)
       expect(html).toContain(`--sz-community-sidebar-width:${width}`)

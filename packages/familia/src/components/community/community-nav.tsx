@@ -29,10 +29,10 @@ import { UserMenu } from './user-menu'
 
 /** O id do menu lateral (a alça aponta para ele) e a largura dele, que a alça acompanha. */
 export const COMMUNITY_SIDEBAR_ID = 'community-sidebar'
-// O menu claro de 240 px do Realizador (redesenho de 12/12/2026).
-export const COMMUNITY_SIDEBAR_WIDTH = '15rem'
-export const communitySidebarWidth = (lesson: boolean) =>
-  lesson ? 'calc(15 * 1.125rem)' : COMMUNITY_SIDEBAR_WIDTH
+// O menu claro de 240 px do Realizador (redesenho de 12/12/2026). Em px de propósito: a letra-base
+// do Família (18 px) e a da aula (16 px) são diferentes, e o menu é o mesmo nas duas.
+export const COMMUNITY_SIDEBAR_WIDTH = '240px'
+export const communitySidebarWidth = (_lesson: boolean) => COMMUNITY_SIDEBAR_WIDTH
 
 /**
  * O MENU LATERAL do Família (redesenho pelo perfil Realizador, 12/12/2026), do `lg` para cima: o

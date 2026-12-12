@@ -90,7 +90,7 @@ export function PrecisaDeVoce({
               <span className="grid size-9 shrink-0 place-items-center rounded-[0.6rem] bg-muted">
                 <Tablet className="size-5" aria-hidden />
               </span>
-              <span className="min-w-0 flex-1">{item.title}</span>
+              <span className="min-w-0 flex-1 basis-56">{item.title}</span>
               <Link
                 href={childHref(item.profileId, 'aparelhos')}
                 prefetch={false}
@@ -108,7 +108,7 @@ export function PrecisaDeVoce({
               <span className="grid size-9 shrink-0 place-items-center rounded-[0.6rem] bg-muted">
                 <ImageIcon className="size-5" aria-hidden />
               </span>
-              <span className="min-w-0 flex-1">
+              <span className="min-w-0 flex-1 basis-56">
                 {pedido.name} pediu para mostrar <strong>{pedido.titulo}</strong> no Mural dos
                 Criadores.
               </span>
