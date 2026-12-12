@@ -139,7 +139,8 @@ def interaction(q,topic,band,previous=None):
     elif q['responseType']=='numeric':
         result.update(kind='numeric',config=dict(answerLabel='Qual é o resultado?',acceptedForms=['integer','decimal'],unit=dict(symbol=q.get('unit','reais'))),solution=dict(value=q['correctAnswer'],tolerance=.005,unitAliases=[],misreads=[],explanation=q['explanation']))
     else:
-        result.update(kind='justification',config=dict(answerLabel='Conte ou mostre sua ideia. Você pode ditar para alguém registrar.',maxLength=4000),solution=dict(sampleResponse=str(q['correctAnswer']),rubric=q.get('rubric',['Relacionar a conclusão aos dados ou à condição do caso.']),explanation=q['explanation']))
+        answer_label=('Conte ou mostre. Um adulto pode registrar o que você disser.' if band in ['faisca','explorador'] else 'Explique como pensou. Você pode falar ou escrever.' if band in ['construtor','inventor'] else 'Justifique com os dados e as condições do caso.' if band in ['arquiteto','visionario'] else 'Explique sua decisão e as condições consideradas.')
+        result.update(kind='justification',config=dict(answerLabel=answer_label,maxLength=4000),solution=dict(sampleResponse=str(q['correctAnswer']),rubric=q.get('rubric',['Relacionar a conclusão aos dados ou à condição do caso.']),explanation=q['explanation']))
     return result
 
 def givens(x,case):

@@ -186,7 +186,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -296,7 +296,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -500,7 +500,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -610,7 +610,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -814,7 +814,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -924,7 +924,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -3816,7 +3816,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -3926,7 +3926,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -4130,7 +4130,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -4240,7 +4240,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -4444,7 +4444,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -4554,7 +4554,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -4758,7 +4758,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -4868,7 +4868,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -5072,7 +5072,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -5182,7 +5182,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -5680,7 +5680,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -5790,7 +5790,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -5994,7 +5994,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -6104,7 +6104,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -6308,7 +6308,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -6418,7 +6418,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -6620,7 +6620,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -6730,7 +6730,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -7228,7 +7228,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -7338,7 +7338,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -7542,7 +7542,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -7652,7 +7652,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -7856,7 +7856,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -7966,7 +7966,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -8168,7 +8168,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -8278,7 +8278,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -8480,7 +8480,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -8590,7 +8590,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -8792,7 +8792,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -8902,7 +8902,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -9104,7 +9104,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -9214,7 +9214,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -9416,7 +9416,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -9526,7 +9526,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -9728,7 +9728,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -9838,7 +9838,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -10040,7 +10040,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -10150,7 +10150,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -10352,7 +10352,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -10462,7 +10462,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -10664,7 +10664,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -10774,7 +10774,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -10976,7 +10976,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -11086,7 +11086,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -11288,7 +11288,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -11398,7 +11398,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -11600,7 +11600,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -11710,7 +11710,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -11903,7 +11903,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -12001,7 +12001,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -12193,7 +12193,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -12291,7 +12291,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
