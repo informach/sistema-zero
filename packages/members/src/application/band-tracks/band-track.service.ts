@@ -5,6 +5,7 @@ import {
   learningAreaCoversBand,
 } from '@sistemazero/core/band-authoring'
 import {
+  BAND_TRACK_LOOSE_ACTIVITIES_LIMIT,
   BAND_TRACK_MESSAGES,
   type BandTrackAudience,
   BandTrackCreateSchema,
@@ -104,11 +105,12 @@ export class BandTrackService {
   }
 
   async matrix(): Promise<BandTrackMatrixView> {
-    const [tracks, itemsWithoutTrack] = await Promise.all([
+    const [tracks, itemsWithoutTrack, activitiesWithoutTrack] = await Promise.all([
       this.deps.tracks.summaries(),
       this.deps.tracks.itemsWithoutTrack(MATRIX_UNASSIGNED_LIMIT),
+      this.deps.tracks.activitiesWithoutTrack(BAND_TRACK_LOOSE_ACTIVITIES_LIMIT),
     ])
-    return { tracks, itemsWithoutTrack }
+    return { tracks, itemsWithoutTrack, activitiesWithoutTrack }
   }
 
   /** A cobertura da BNCC e das competências socioemocionais pelas trilhas publicadas da faixa. */
@@ -262,7 +264,14 @@ export class BandTrackService {
         throw bandTrackInvalid(
           'As atividades da biblioteca são jogadas no Kids: não entram na trilha dos adultos.',
         )
-      else if (checkBand && ref.ageBand !== band)
+      else if (ref.kind === 'library') {
+        // A etapa biblioteca inteira (Marco B): na trilha com faixa, a criança vê só as atividades
+        // da faixa da trilha; sem nenhuma no ar, a etapa ficaria vazia.
+        if (checkBand && !ref.liveBands.includes(band))
+          throw bandTrackInvalid(
+            'A biblioteca não tem atividade no ar nesta faixa: publique uma antes de pôr a biblioteca inteira.',
+          )
+      } else if (checkBand && ref.ageBand !== band)
         throw bandTrackInvalid('Uma das atividades é de outra faixa (ou não está no ar com faixa).')
     }
   }

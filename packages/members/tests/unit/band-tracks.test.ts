@@ -63,6 +63,9 @@ class MemoryTracks implements BandTrackRepository {
   async itemsWithoutTrack() {
     return []
   }
+  async activitiesWithoutTrack() {
+    return []
+  }
   async get(id: string) {
     return this.tracks.get(id) ?? null
   }
@@ -115,7 +118,10 @@ class MemoryTracks implements BandTrackRepository {
         ...item,
         title: 'Item',
         state: 'live' as const,
-        ageBand: this.refs.get(item.id)?.ageBand ?? null,
+        ageBand: (() => {
+          const ref = this.refs.get(item.id)
+          return ref && ref.kind !== 'library' ? ref.ageBand : null
+        })(),
         allAges: false,
         position,
       })),
@@ -416,4 +422,53 @@ test('Realizador Kids conserva público, atividades e a separação da trilha se
     (await service.create(ADMIN, trilha({ ageBand: 'visionario', nextTrackId: kids.id })))
       .nextTrackId,
   ).toBe(kids.id)
+})
+
+test('a biblioteca inteira como etapa (Marco B): só no Kids e, com faixa, com atividade no ar dela', async () => {
+  const { service, add } = montar()
+  const regras = add({
+    kind: 'library',
+    id: randomUUID(),
+    published: true,
+    liveBands: ['construtor', 'inventor'],
+  })
+  const outra = add({ kind: 'library', id: randomUUID(), published: true, liveBands: ['faisca'] })
+  const rascunho = add({ kind: 'library', id: randomUUID(), published: false, liveBands: [] })
+  const track = await service.create(
+    ADMIN,
+    trilha({ items: [{ kind: 'library', id: regras.id, challenge: false }] }),
+  )
+  expect(track.items.map((item) => item.kind)).toEqual(['library'])
+  expect(
+    await recusa(() =>
+      service.create(
+        ADMIN,
+        trilha({ items: [{ kind: 'library', id: outra.id, challenge: false }] }),
+      ),
+    ),
+  ).toContain('não tem atividade no ar nesta faixa')
+  expect(
+    await recusa(() =>
+      service.create(
+        ADMIN,
+        trilha({
+          audience: 'adult',
+          ageBand: 'realizador',
+          items: [{ kind: 'library', id: regras.id, challenge: false }],
+        }),
+      ),
+    ),
+  ).toContain('não entram na trilha dos adultos')
+  // A trilha livre aceita a biblioteca ainda sem atividade no ar (a criança só a vê depois).
+  const livre = await service.create(
+    ADMIN,
+    trilha({
+      areaSlug: null,
+      ageBand: null,
+      items: [{ kind: 'library', id: rascunho.id, challenge: false }],
+    }),
+  )
+  expect(livre.items).toHaveLength(1)
+  const matriz = await service.matrix()
+  expect(matriz.activitiesWithoutTrack).toEqual([])
 })

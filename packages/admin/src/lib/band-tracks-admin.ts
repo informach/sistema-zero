@@ -355,7 +355,7 @@ export function tracksForItem(
 ): BandTrackSummary[] {
   if (item.ageBand === null) return []
   const audiences: readonly BandTrackAudience[] =
-    item.kind === 'activity'
+    item.kind === 'activity' || item.kind === 'library'
       ? ['kids']
       : (item.audiences ?? (item.ageBand === 'realizador' ? [] : ['kids']))
   return tracks.filter(
@@ -376,6 +376,8 @@ export interface TrackFormItem {
   readonly challenge: boolean
   /** Acrescentado agora sem a faixa conhecida (a atividade): o servidor confere ao salvar. */
   readonly bandUnknown?: boolean
+  /** Na etapa biblioteca inteira: quantas atividades dela estão no ar. */
+  readonly libraryActivities?: number
 }
 
 export interface TrackForm {
@@ -400,7 +402,7 @@ export function trackForm(track: BandTrackView): TrackForm {
     goalsText: track.goals.join('\n'),
     items: [...track.items]
       .sort((a, b) => a.position - b.position)
-      .map(({ kind, id, title, state, ageBand, allAges, challenge }) => ({
+      .map(({ kind, id, title, state, ageBand, allAges, challenge, libraryActivities }) => ({
         kind,
         id,
         title,
@@ -408,6 +410,7 @@ export function trackForm(track: BandTrackView): TrackForm {
         ageBand,
         allAges,
         challenge,
+        ...(kind === 'library' ? { libraryActivities: libraryActivities ?? 0 } : {}),
       })),
   }
 }
@@ -535,6 +538,13 @@ export function moveItem<T>(items: readonly T[], index: number, delta: -1 | 1): 
   return next
 }
 
+/** O nome de cada tipo de etapa (Marco B: a biblioteca inteira). */
+export const ITEM_KIND_LABELS: Record<TrackFormItem['kind'], string> = {
+  course: 'Curso',
+  activity: 'Atividade',
+  library: 'Biblioteca inteira',
+}
+
 export function hasItem(items: readonly TrackFormItem[], item: Pick<TrackFormItem, 'kind' | 'id'>) {
   return items.some((current) => itemKey(current) === itemKey(item))
 }
@@ -544,12 +554,25 @@ export function itemMeta(
   item: TrackFormItem,
   bands: readonly AgeBandSettingsView[] | null,
 ): string {
-  const parts = [item.kind === 'course' ? 'Curso' : 'Atividade']
+  const parts = [ITEM_KIND_LABELS[item.kind]]
+  if (item.kind === 'library' && item.libraryActivities !== undefined)
+    parts.push(
+      item.libraryActivities === 1
+        ? '1 atividade publicada'
+        : `${item.libraryActivities} atividades publicadas`,
+    )
   if (item.bandUnknown) parts.push('a faixa é conferida ao salvar')
   else if (item.ageBand) parts.push(`faixa ${bandName(bands, item.ageBand)}`)
   else if (item.allAges) parts.push('para todas as idades')
   else parts.push('sem faixa')
-  if (item.state === 'draft') parts.push(item.kind === 'course' ? 'rascunho' : 'sem revisão no ar')
+  if (item.state === 'draft')
+    parts.push(
+      item.kind === 'course'
+        ? 'rascunho'
+        : item.kind === 'library'
+          ? 'sem atividade no ar'
+          : 'sem revisão no ar',
+    )
   if (item.state === 'archived') parts.push('arquivado')
   return parts.join(' · ')
 }

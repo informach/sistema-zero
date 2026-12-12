@@ -49,7 +49,12 @@ import {
 import { formatDate } from '@/lib/format'
 import { canWriteRole } from '@/lib/types'
 import { errorMessage, type Load, Loading, Panel, useRead } from '../faixas-shared'
-import { ActivityPickerDialog, CoursePickerDialog } from './track-pickers'
+import {
+  ActivityPickerDialog,
+  AddStepMenu,
+  CoursePickerDialog,
+  LibraryPickerDialog,
+} from './track-pickers'
 
 type Catalog = { bands: AgeBandSettingsView[]; areas: LearningAreaView[] }
 
@@ -90,7 +95,7 @@ export function TrackEditor({
   const [form, setForm] = useState<TrackForm | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<{ message: string; conflict: boolean } | null>(null)
-  const [picking, setPicking] = useState<'course' | 'activity' | null>(null)
+  const [picking, setPicking] = useState<'course' | 'activity' | 'library' | null>(null)
   const appended = useRef(false)
   const { confirm, confirmDialog } = useConfirm()
 
@@ -122,9 +127,11 @@ export function TrackEditor({
     if (track.load.state !== 'ready') return
     appended.current = true
     const [kind, id] = append.split(':')
-    const loose = matrix.load.data.itemsWithoutTrack.find(
-      (item) => item.kind === kind && item.id === id,
-    )
+    // Da matriz ("Itens ainda sem trilha") ou da lista "Atividades fora de trilha" (Marco B, que
+    // traz também a biblioteca inteira).
+    const loose =
+      matrix.load.data.itemsWithoutTrack.find((item) => item.kind === kind && item.id === id) ??
+      matrix.load.data.activitiesWithoutTrack?.find((item) => item.kind === kind && item.id === id)
     // Tira o pedido do endereço sem recarregar (um F5 não acrescenta de novo).
     window.history.replaceState(null, '', trackHref(trackId))
     if (!loose) {
@@ -144,6 +151,9 @@ export function TrackEditor({
           ageBand: loose.ageBand,
           allAges: false,
           challenge: false,
+          ...('activities' in loose && loose.kind === 'library'
+            ? { libraryActivities: loose.activities ?? 0 }
+            : {}),
         },
       ],
     })
@@ -520,20 +530,11 @@ export function TrackEditor({
             title="Itens em ordem"
             titleId="trilha-itens"
             action={
-              <div className="flex flex-wrap gap-2">
-                <Button variant="outline" disabled={!editable} onClick={() => setPicking('course')}>
-                  Acrescentar curso
-                </Button>
-                {form.audience === 'kids' ? (
-                  <Button
-                    variant="outline"
-                    disabled={!editable}
-                    onClick={() => setPicking('activity')}
-                  >
-                    Acrescentar atividade
-                  </Button>
-                ) : null}
-              </div>
+              <AddStepMenu
+                disabled={!editable}
+                withActivities={form.audience === 'kids'}
+                onChoose={setPicking}
+              />
             }
           >
             {form.items.length === 0 ? (
@@ -724,6 +725,19 @@ export function TrackEditor({
           bands={bands}
           exclude={
             new Set(form.items.filter((item) => item.kind === 'course').map((item) => item.id))
+          }
+          onClose={() => setPicking(null)}
+          onPick={(item) => {
+            setItems([...form.items, item])
+            setPicking(null)
+          }}
+        />
+      ) : null}
+      {picking === 'library' ? (
+        <LibraryPickerDialog
+          trackBand={form.ageBand}
+          exclude={
+            new Set(form.items.filter((item) => item.kind === 'library').map((item) => item.id))
           }
           onClose={() => setPicking(null)}
           onPick={(item) => {

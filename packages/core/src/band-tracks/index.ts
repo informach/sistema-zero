@@ -1,6 +1,6 @@
 /**
- * Trilhas por faixa (lote T6): a trilha é área × faixa, com itens em ordem (curso ou atividade da
- * biblioteca). Cada item pode valer como desafio para a faixa ANTERIOR; a trilha aponta para a
+ * Trilhas por faixa (lote T6): a trilha é área × faixa, com itens em ordem (curso, atividade da
+ * biblioteca ou a biblioteca inteira, Marco B). Cada item pode valer como desafio para a faixa ANTERIOR; a trilha aponta para a
  * trilha seguinte (mesma área, faixa seguinte), de onde saem os desafios da faixa dela.
  *
  * - Faixa nula = trilha livre ("Para todas as idades"): aparece em qualquer faixa.
@@ -29,8 +29,20 @@ export const BAND_TRACK_AUDIENCES = ['kids', 'adult'] as const
 export type BandTrackAudience = (typeof BAND_TRACK_AUDIENCES)[number]
 export const BAND_TRACK_STATUSES = ['draft', 'published'] as const
 export type BandTrackStatus = (typeof BAND_TRACK_STATUSES)[number]
-export const BAND_TRACK_ITEM_KINDS = ['course', 'activity'] as const
+/**
+ * O tipo de cada etapa. `library` (Marco B, 12/12/2026) é a biblioteca inteira numa etapa só: a
+ * criança abre a etapa e vê as atividades dela em ordem (as que estão no ar e, na trilha com faixa,
+ * as da faixa da trilha). O `id` do item é o da biblioteca.
+ */
+export const BAND_TRACK_ITEM_KINDS = ['course', 'activity', 'library'] as const
 export type BandTrackItemKind = (typeof BAND_TRACK_ITEM_KINDS)[number]
+
+/** "12 atividades · 3 feitas" (a linha da etapa biblioteca, na trilha e no Admin). */
+export function bandTrackLibraryProgress(done: number, total: number): string {
+  const atividades = total === 1 ? '1 atividade' : `${total} atividades`
+  if (done <= 0) return atividades
+  return `${atividades} · ${done === 1 ? '1 feita' : `${done} feitas`}`
+}
 
 /** O teto de itens (a trilha livre da Jornada passa de 30 cursos). */
 export const BAND_TRACK_MAX_ITEMS = 80
@@ -150,6 +162,8 @@ export interface BandTrackItemView {
   readonly allAges: boolean
   readonly challenge: boolean
   readonly position: number
+  /** Na etapa biblioteca: quantas atividades dela estão no ar (as outras etapas não trazem). */
+  readonly libraryActivities?: number
 }
 
 export interface BandTrackView {
@@ -196,6 +210,31 @@ export interface BandTrackMatrixView {
     /** Aplicativos em que o conteúdo pode entrar; a faixa Realizador não os determina. */
     readonly audiences?: readonly BandTrackAudience[]
   }[]
+  /**
+   * "Atividades fora de trilha" (Marco B): as atividades no ar que não estão em trilha nenhuma (nem
+   * sozinhas, nem pela biblioteca inteira) e as bibliotecas publicadas que não são etapa de trilha
+   * nenhuma. Até `BAND_TRACK_LOOSE_ACTIVITIES_LIMIT`, em ordem alfabética.
+   */
+  readonly activitiesWithoutTrack?: readonly BandTrackLooseActivity[]
+}
+
+/** O teto da lista "Atividades fora de trilha". */
+export const BAND_TRACK_LOOSE_ACTIVITIES_LIMIT = 200
+
+/** Uma atividade (ou biblioteca inteira) que a criança ainda não vê porque não está em trilha. */
+export interface BandTrackLooseActivity {
+  readonly kind: 'activity' | 'library'
+  readonly id: string
+  readonly title: string
+  /** A biblioteca da atividade (na biblioteca inteira, ela mesma). */
+  readonly libraryId: string
+  readonly libraryTitle: string
+  /** A faixa da revisão no ar; na biblioteca, a faixa quando as atividades no ar têm uma só. */
+  readonly ageBand: AgeBand | null
+  /** Quando foi publicada (a revisão no ar; na biblioteca, a publicação dela). */
+  readonly publishedAt: string | null
+  /** Na biblioteca inteira: quantas atividades dela estão no ar. */
+  readonly activities?: number
 }
 
 // ── Quem já começou a trilha (lote FE, veio da tela antiga de trilhas) ─────────────────────────
@@ -285,6 +324,27 @@ export interface LearnerTrackItemView {
   readonly lessons: { readonly done: number; readonly total: number } | null
   /** De onde a atividade abre: a biblioteca e a revisão no ar (`null` no curso). */
   readonly activity: { readonly libraryId: string; readonly revisionId: string } | null
+  /**
+   * A etapa biblioteca inteira (Marco B): as atividades dela em ordem, cada uma com o feito.
+   * Ausente ou `null` nas outras etapas. A etapa está feita quando todas estão feitas.
+   */
+  readonly library?: LearnerTrackLibraryView | null
+}
+
+/** Uma atividade dentro da etapa biblioteca. */
+export interface LearnerTrackLibraryActivityView {
+  readonly id: string
+  readonly title: string
+  /** A revisão no ar (de onde a atividade abre). */
+  readonly revisionId: string
+  readonly done: boolean
+}
+
+export interface LearnerTrackLibraryView {
+  readonly libraryId: string
+  readonly activities: readonly LearnerTrackLibraryActivityView[]
+  readonly done: number
+  readonly total: number
 }
 
 export interface LearnerTrackView {
@@ -339,6 +399,22 @@ const LearnerTrackItemViewSchema = z.strictObject({
     .strictObject({ done: z.number().int().min(0), total: z.number().int().min(0) })
     .nullable(),
   activity: z.strictObject({ libraryId: z.string(), revisionId: z.string() }).nullable(),
+  library: z
+    .strictObject({
+      libraryId: z.string(),
+      activities: z.array(
+        z.strictObject({
+          id: z.string(),
+          title: z.string(),
+          revisionId: z.string(),
+          done: z.boolean(),
+        }),
+      ),
+      done: z.number().int().min(0),
+      total: z.number().int().min(0),
+    })
+    .nullable()
+    .optional(),
 })
 
 export const LearnerTrackViewSchema = z.strictObject({

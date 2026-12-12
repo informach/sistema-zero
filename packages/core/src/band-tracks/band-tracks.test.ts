@@ -8,7 +8,9 @@ import {
   bandTrackAudienceIssue,
   bandTrackChallengeIssue,
   bandTrackCourseAudience,
+  bandTrackLibraryProgress,
   bandTrackStartStats,
+  LearnerTrackViewSchema,
   learnerTrackSections,
 } from './index'
 
@@ -162,5 +164,72 @@ describe('quem já começou a trilha (lote FE)', () => {
     expect(bandTrackCourseAudience({ audience: 'kids', learner: 'parents' })).toBe('adult')
     expect(bandTrackCourseAudience({ audience: 'kids', learner: 'child' })).toBe('kids')
     expect(bandTrackCourseAudience({ audience: 'adult' })).toBe('adult')
+  })
+})
+
+describe('a biblioteca inteira como etapa (Marco B)', () => {
+  const LIB = '9a1b2c3d-4e5f-4a6b-8c7d-0e1f2a3b4c5d'
+  test('a trilha aceita a etapa biblioteca, sem repetir a mesma biblioteca', () => {
+    const items = [
+      { kind: 'course', id: ID, challenge: false },
+      { kind: 'library', id: LIB, challenge: false },
+    ]
+    expect(BandTrackCreateSchema.safeParse({ ...base, items }).success).toBe(true)
+    expect(BandTrackCreateSchema.safeParse({ ...base, items: [...items, items[1]] }).success).toBe(
+      false,
+    )
+    // O mesmo id como atividade e como biblioteca são etapas diferentes.
+    expect(
+      BandTrackCreateSchema.safeParse({
+        ...base,
+        items: [...items, { kind: 'activity', id: LIB, challenge: false }],
+      }).success,
+    ).toBe(true)
+  })
+
+  test('"12 atividades · 3 feitas"', () => {
+    expect(bandTrackLibraryProgress(3, 12)).toBe('12 atividades · 3 feitas')
+    expect(bandTrackLibraryProgress(0, 12)).toBe('12 atividades')
+    expect(bandTrackLibraryProgress(1, 1)).toBe('1 atividade · 1 feita')
+  })
+
+  test('o contrato da trilha de quem aprende aceita a etapa biblioteca e o item sem o campo', () => {
+    const item = {
+      kind: 'library',
+      id: LIB,
+      slug: null,
+      title: 'Regras de jogo',
+      subtitle: null,
+      coverImageUrl: null,
+      ageBand: 'construtor',
+      done: false,
+      lessons: null,
+      activity: null,
+      library: {
+        libraryId: LIB,
+        activities: [{ id: ID, title: 'Contar moedas', revisionId: ID, done: true }],
+        done: 1,
+        total: 1,
+      },
+    }
+    const track = {
+      id: ID,
+      name: 'Criação de Jogos · Construtor',
+      objective: 'Fazer jogos com placar.',
+      areaSlug: 'criacao-de-jogos',
+      ageBand: 'construtor',
+      goals: [],
+      items: [item, { ...item, kind: 'course', library: undefined }],
+      done: 0,
+      total: 2,
+    }
+    const parsed = LearnerTrackViewSchema.safeParse(track)
+    expect(parsed.success).toBe(true)
+    expect(
+      LearnerTrackViewSchema.safeParse({
+        ...track,
+        items: [{ ...item, library: { ...item.library, extra: 1 } }],
+      }).success,
+    ).toBe(false)
   })
 })

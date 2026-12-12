@@ -8255,6 +8255,11 @@ export const editorialTrackItems = members.table(
     activityId: uuid('activity_id').references((): AnyPgColumn => activities.id, {
       onDelete: 'cascade',
     }),
+    // A biblioteca inteira como uma etapa (Marco B, 12/12/2026): a criança vê as atividades dela em
+    // ordem dentro da etapa.
+    libraryId: uuid('library_id').references((): AnyPgColumn => activityLibraries.id, {
+      onDelete: 'cascade',
+    }),
     position: integer('position').notNull(),
     challenge: boolean('challenge').notNull().default(false),
   },
@@ -8266,11 +8271,15 @@ export const editorialTrackItems = members.table(
     uniqueIndex('editorial_track_items_activity_uq')
       .on(t.trackId, t.activityId)
       .where(sql`${t.activityId} is not null`),
+    uniqueIndex('editorial_track_items_library_uq')
+      .on(t.trackId, t.libraryId)
+      .where(sql`${t.libraryId} is not null`),
     index('editorial_track_items_course_idx').on(t.courseId),
     index('editorial_track_items_activity_idx').on(t.activityId),
+    index('editorial_track_items_library_idx').on(t.libraryId),
     check(
       'editorial_track_items_kind_check',
-      sql`(${t.kind} = 'course' and ${t.courseId} is not null and ${t.activityId} is null) or (${t.kind} = 'activity' and ${t.activityId} is not null and ${t.courseId} is null)`,
+      sql`(${t.kind} = 'course' and ${t.courseId} is not null and ${t.activityId} is null and ${t.libraryId} is null) or (${t.kind} = 'activity' and ${t.activityId} is not null and ${t.courseId} is null and ${t.libraryId} is null) or (${t.kind} = 'library' and ${t.libraryId} is not null and ${t.courseId} is null and ${t.activityId} is null)`,
     ),
     check('editorial_track_items_position_check', sql`${t.position} >= 0`),
   ],

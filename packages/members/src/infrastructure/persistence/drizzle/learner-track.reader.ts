@@ -28,6 +28,23 @@ function activityOpenable(audience: BandTrackAudience): SQL {
     : sql`false`
 }
 
+/**
+ * A etapa biblioteca inteira (Marco B): a biblioteca publicada, só no Kids. As atividades dela vêm
+ * numa leitura à parte (`libraryActivities`); a etapa sem atividade no ar some.
+ */
+function libraryOpenable(audience: BandTrackAudience): SQL {
+  return audience === 'kids' ? sql`(lib.state = 'published')` : sql`false`
+}
+
+// Tipo (não interface): `db.execute<T>` exige um registro com índice.
+type LibraryActivityRow = {
+  track_id: string
+  library_id: string
+  id: string
+  title: string
+  revision_id: string
+}
+
 // Tipo (não interface): `db.execute<T>` exige um registro com índice.
 type ItemRow = {
   track_id: string
@@ -101,22 +118,28 @@ export class DrizzleLearnerTrackReader implements LearnerTrackReader {
       sql`, `,
     )
     const items = await this.db.execute<ItemRow>(sql`
-      select i.track_id, i.kind, coalesce(i.course_id, i.activity_id) as id,
-        c.origin, c.destination, c.audience::text as audience, c.learner, c.slug, coalesce(c.title, r.title, '') as title, c.subtitle, c.cover_image_url,
+      select i.track_id, i.kind, coalesce(i.course_id, i.activity_id, i.library_id) as id,
+        c.origin, c.destination, c.audience::text as audience, c.learner, c.slug, coalesce(c.title, r.title, lib.title, '') as title, c.subtitle, c.cover_image_url,
         coalesce(c.age_band, r.content -> 'record' ->> 'ageBand') as age_band, i.challenge,
         case when i.kind = 'course' then c.metadata -> 'pedagogicalClassifications'
-          else r.content -> 'record' -> 'pedagogicalClassifications' end as pedagogical_classifications,
-        a.library_id, r.id as revision_id
+          when i.kind = 'activity' then r.content -> 'record' -> 'pedagogicalClassifications' end as pedagogical_classifications,
+        coalesce(a.library_id, i.library_id) as library_id, r.id as revision_id
       from members.editorial_track_items i
       left join members.courses c on c.id = i.course_id
       left join members.activities a on a.id = i.activity_id
       left join members.activity_libraries l on l.id = a.library_id
       left join members.activity_revisions r on r.id = a.current_revision_id
       left join members.activity_revision_withdrawals w on w.revision_id = r.id
+      left join members.activity_libraries lib on lib.id = i.library_id
       where i.track_id in (${ids})
         and ((i.kind = 'course' and ${courseOpenable(viewer)})
-          or (i.kind = 'activity' and ${activityOpenable(viewer)}))
+          or (i.kind = 'activity' and ${activityOpenable(viewer)})
+          or (i.kind = 'library' and ${libraryOpenable(viewer)}))
       order by i.track_id, i.position`)
+    const libraries = await this.libraryActivities(
+      [...items].filter((row) => row.kind === 'library').map((row) => row.track_id),
+      viewer,
+    )
     return [...tracks].map((track) => ({
       id: track.id,
       name: track.name,
@@ -125,8 +148,54 @@ export class DrizzleLearnerTrackReader implements LearnerTrackReader {
       ageBand: track.age_band,
       nextTrackId: track.next_track_id,
       goals: track.goals,
-      items: [...items].filter((row) => row.track_id === track.id).map(item),
+      items: [...items]
+        .filter((row) => row.track_id === track.id)
+        .flatMap((row): OpenableTrackItem[] => {
+          if (row.kind !== 'library') return [item(row)]
+          const activities = libraries.get(`${row.track_id}:${row.id}`) ?? []
+          // A etapa biblioteca sem atividade no ar (da faixa da trilha) não aparece.
+          if (activities.length === 0) return []
+          return [
+            { ...item(row), ageBand: track.age_band, library: { libraryId: row.id, activities } },
+          ]
+        }),
     }))
+  }
+
+  /**
+   * As atividades no ar de cada etapa biblioteca das trilhas pedidas, na ordem da biblioteca (a do
+   * catálogo: criação e id). Na trilha com faixa, só as atividades da faixa da trilha.
+   */
+  private async libraryActivities(
+    trackIds: readonly string[],
+    viewer: BandTrackAudience,
+  ): Promise<Map<string, { id: string; title: string; revisionId: string }[]>> {
+    const byItem = new Map<string, { id: string; title: string; revisionId: string }[]>()
+    if (trackIds.length === 0 || viewer !== 'kids') return byItem
+    const ids = sql.join(
+      [...new Set(trackIds)].map((id) => sql`${id}::uuid`),
+      sql`, `,
+    )
+    const rows = await this.db.execute<LibraryActivityRow>(sql`
+      select i.track_id, i.library_id, a.id, r.title, r.id as revision_id
+      from members.editorial_track_items i
+      join members.editorial_tracks t on t.id = i.track_id
+      join members.activity_libraries l on l.id = i.library_id
+      join members.activities a on a.library_id = l.id
+      join members.activity_revisions r on r.id = a.current_revision_id
+      left join members.activity_revision_withdrawals w on w.revision_id = r.id
+      where i.track_id in (${ids}) and i.kind = 'library'
+        and ${activityOpenable(viewer)}
+        and (t.age_band is null or r.content -> 'record' ->> 'ageBand' = t.age_band)
+      order by i.track_id, i.position, a.created_at, a.id`)
+    for (const row of rows) {
+      const key = `${row.track_id}:${row.library_id}`
+      byItem.set(key, [
+        ...(byItem.get(key) ?? []),
+        { id: row.id, title: row.title, revisionId: row.revision_id },
+      ])
+    }
+    return byItem
   }
 
   published(audience: BandTrackAudience): Promise<PublishedBandTrack[]> {

@@ -26,6 +26,7 @@ Object.defineProperty(globalThis, 'IS_REACT_ACT_ENVIRONMENT', {
 })
 
 const replaced: string[] = []
+const pushed: string[] = []
 const nextNavigation = await import('next/navigation')
 mock.module('next/navigation', () => ({
   ...nextNavigation,
@@ -33,7 +34,7 @@ mock.module('next/navigation', () => ({
     back: () => {},
     forward: () => {},
     prefetch: () => {},
-    push: () => {},
+    push: (href: string) => pushed.push(href),
     refresh: () => {},
     replace: (href: string) => replaced.push(href),
   }),
@@ -47,6 +48,9 @@ const { MatrizClient } = await import('../src/app/admin/faixas/matriz/matriz-cli
 const { RecursosClient } = await import('../src/app/admin/faixas/recursos/recursos-client')
 const { CoberturaClient } = await import('../src/app/admin/faixas/cobertura/cobertura-client')
 const { TrackEditor } = await import('../src/app/admin/faixas/trilhas/track-editor')
+const { ForaDeTrilhaClient } = await import(
+  '../src/app/admin/faixas/fora-de-trilha/fora-de-trilha-client'
+)
 
 /** Faixas e trilhas no Admin (trilhas por faixa, U4: pranchas Adm-Faixas, Matriz, Trilha, Recursos e Cobertura). */
 
@@ -130,6 +134,36 @@ const matrix: BandTrackMatrixView = {
   itemsWithoutTrack: [
     { kind: 'course', id: LOOSE, title: 'Corrida Infinita', ageBand: 'construtor' },
     { kind: 'course', id: NOBAND, title: 'Escudo temporário', ageBand: null },
+  ],
+  activitiesWithoutTrack: [
+    {
+      kind: 'activity',
+      id: id(20),
+      title: 'Placar com vidas',
+      libraryId: id(30),
+      libraryTitle: 'Regras de jogo',
+      ageBand: 'construtor',
+      publishedAt: '2027-02-24T15:00:00.000Z',
+    },
+    {
+      kind: 'activity',
+      id: id(21),
+      title: 'Desenho com simetria',
+      libraryId: id(31),
+      libraryTitle: 'Arte com regras',
+      ageBand: null,
+      publishedAt: '2027-02-20T15:00:00.000Z',
+    },
+    {
+      kind: 'library',
+      id: id(30),
+      title: 'Regras de jogo',
+      libraryId: id(30),
+      libraryTitle: 'Regras de jogo',
+      ageBand: 'construtor',
+      publishedAt: '2027-02-01T15:00:00.000Z',
+      activities: 12,
+    },
   ],
 }
 
@@ -622,7 +656,55 @@ describe('Editar trilha', () => {
     expect(text()).toContain('Só leitura')
     expect(input('#trilha-nome')?.disabled).toBe(true)
     expect(button('Publicar alterações') === undefined).toBe(true)
-    expect(button('Acrescentar curso')?.disabled).toBe(true)
+    expect(button('Adicionar etapa')?.disabled).toBe(true)
+    await act(async () => root.unmount())
+  })
+})
+
+describe('Biblioteca inteira e atividades fora de trilha (Marco B)', () => {
+  test('"Adicionar etapa" tem Curso, Atividade e Biblioteca inteira', async () => {
+    const root = await mount(<TrackEditor trackId={TRACK} currentRole="admin" />)
+    await click(button('Adicionar etapa'))
+    const options = [...document.querySelectorAll('[aria-label="Tipo de etapa"] button')].map(
+      (el) => el.querySelector('span span')?.textContent,
+    )
+    expect(options).toEqual(['Curso', 'Atividade', 'Biblioteca inteira'])
+    await act(async () => root.unmount())
+  })
+
+  test('"Pôr numa trilha" da biblioteca inteira entra no fim com o número de atividades', async () => {
+    window.history.replaceState(
+      null,
+      '',
+      `/admin/faixas/trilhas/${TRACK}?acrescentar=library:${id(30)}`,
+    )
+    const root = await mount(
+      <TrackEditor trackId={TRACK} currentRole="admin" append={`library:${id(30)}`} />,
+    )
+    expect(text()).toContain('Regras de jogo')
+    expect(text()).toContain('Biblioteca inteira · 12 atividades publicadas')
+    await act(async () => root.unmount())
+  })
+
+  test('a lista: abas, filtros e o diálogo com as trilhas da faixa', async () => {
+    pushed.length = 0
+    const root = await mount(<ForaDeTrilhaClient currentRole="admin" />)
+    expect(text()).toContain('Atividades (2)')
+    expect(text()).toContain('Bibliotecas inteiras (1)')
+    expect(text()).toContain('Placar com vidas')
+    expect(text()).toContain('sem faixa ainda')
+    expect(text().includes('12 atividades')).toBe(false)
+    await click(
+      [...document.querySelectorAll('[role="tab"]')].find((el) =>
+        el.textContent?.startsWith('Bibliotecas'),
+      ) ?? null,
+    )
+    expect(text()).toContain('12 atividades')
+    expect(text().includes('Placar com vidas')).toBe(false)
+    await click(button('Pôr numa trilha'))
+    expect(text()).toContain('Pôr numa trilha: Regras de jogo')
+    await click(button('Escolher'))
+    expect(pushed).toEqual([`/admin/faixas/trilhas/${TRACK}?acrescentar=library%3A${id(30)}`])
     await act(async () => root.unmount())
   })
 })

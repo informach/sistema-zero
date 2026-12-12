@@ -126,3 +126,35 @@ cai na voz do navegador. Para a plataforma inteira:
 - Construtor: previsão e "o que aprendi" na conta, publicado e imagem no acervo, versões dentro do
   projeto, marca "veio do Zappy" no bloco, origem estruturada no post e primeiro comentário no
   cartão, valores reais na verificação.
+
+## Marco B: atividades só pela trilha, "Para fazer" e o baú na trilha (12/12/2026)
+
+Proposta "Atividades, perfil, apoios e ferramentas nas 7 faixas" (aprovada), seções Atividades,
+Aprender e missões e o baú. Branch `qa/faixas-7-atividades-20261212`. Pranchas: XX-2 Para fazer,
+XX-3 Trilha com biblioteca, XX-7 Baú aberto, ADM-1 e ADM-2.
+
+### B1: a biblioteca inteira como etapa da trilha
+
+- **Core** (`band-tracks`): `library` em `BAND_TRACK_ITEM_KINDS` (o `id` do item é o da biblioteca);
+  `LearnerTrackItemView.library` (as atividades em ordem, cada uma com `done`, e `done`/`total`;
+  opcional no contrato para conviver com o members de antes); `bandTrackLibraryProgress` ("12
+  atividades · 3 feitas"); `BandTrackItemView.libraryActivities`; a matriz ganhou
+  `activitiesWithoutTrack` (`BandTrackLooseActivity`, até 200).
+- **Members**: migration gerada `0328_spooky_carnage` (`editorial_track_items.library_id`, FK em
+  cascata, único por trilha, índice e o CHECK dos três tipos). Autoria: a biblioteca entra só no
+  Kids; numa trilha com faixa, precisa de atividade no ar daquela faixa. Leitura de quem aprende:
+  a etapa mostra as atividades no ar da biblioteca na ordem dela (criação, id) e, na trilha com
+  faixa, só as da faixa da trilha; sem nenhuma, a etapa some. A etapa está feita quando todas estão.
+  Os prêmios de trilha (`track-rewards.reader`) contam a etapa como as atividades dela. A cobertura
+  da BNCC conta as atividades da biblioteca. "Fora de trilha" = nem solta, nem pela biblioteca.
+- **Admin**: "Adicionar etapa" (Curso, Atividade, Biblioteca inteira) no editor; aba nova
+  "Atividades fora de trilha" (`/admin/faixas/fora-de-trilha`) com busca, filtros de biblioteca e
+  faixa, a aba "Bibliotecas inteiras" e o diálogo "Pôr numa trilha" (trilhas do Kids da faixa;
+  "Escolher" abre o editor com a etapa no fim, `?acrescentar=library:<id>`).
+- **Kids**: a etapa aparece nas trilhas das 7 faixas (FaiscaTrilha com o selo roxo do andamento,
+  ArquitetoTrilha e TrackExplorer pela linha "Biblioteca · …") e abre
+  `/trilhas/:id/biblioteca/:libraryId` (atividades em ordem: Feita, Começar, Ainda não). Cada
+  atividade abre com `?de=trilha-<id>`; a volta é para a trilha.
+- **Decisão para a dona:** a lista da etapa abre numa página própria (com "Fechar e voltar à
+  trilha"), não expandida no meio do caminho como na prancha: o caminho é desenhado com posições
+  fixas e expandir dentro dele quebraria o desenho nas 7 faixas.

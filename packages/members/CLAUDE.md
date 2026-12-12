@@ -1,5 +1,17 @@
 # CLAUDE.md — @sistemazero/members
 
+## A biblioteca inteira como etapa da trilha (12/12/2026, Marco B, migration 0328)
+
+- `editorial_track_items.library_id` (kind `library`, CHECK dos três tipos, único por trilha). A
+  autoria aceita a biblioteca só no Kids e, na trilha com faixa, só com atividade no ar da faixa
+  (`itemRefs` devolve `liveBands`). A leitura de quem aprende (`DrizzleLearnerTrackReader`) traz as
+  atividades no ar da biblioteca na ordem do catálogo (criação, id), só as da faixa da trilha; a
+  etapa sem nenhuma some. `LearnerTracksService`: feita = todas feitas. Os prêmios de trilha
+  expandem a etapa nas atividades (`track-rewards.reader`). `activitiesWithoutTrack` (até 200) vai
+  na matriz para a aba "Atividades fora de trilha" do Admin; "fora" = nem solta, nem pela
+  biblioteca. Testes: `tests/unit/band-tracks.test.ts`, `tests/unit/learner-tracks.test.ts`,
+  `tests/db/band-track-library.test.ts` (opt-in).
+
 ## Resultados dos casos de teste e encerramento do sujeito (11/12/2026)
 
 `StudentTestRunsService` resolve a autoridade atual no Auth para toda leitura e gravação.

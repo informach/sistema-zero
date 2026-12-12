@@ -1,7 +1,11 @@
 'use client'
 
-import type { LearnerTrackItemView, LearnerTrackView } from '@sistemazero/core/band-tracks'
-import { Check, Gift, List, Map as MapIcon, Play, Route, Users } from 'lucide-react'
+import {
+  bandTrackLibraryProgress,
+  type LearnerTrackItemView,
+  type LearnerTrackView,
+} from '@sistemazero/core/band-tracks'
+import { Check, Gift, LibraryBig, List, Map as MapIcon, Play, Route, Users } from 'lucide-react'
 import Link from 'next/link'
 import { type CSSProperties, type ReactNode, useState } from 'react'
 import { itemHref, itemStatus, nextItem } from '@/lib/band-tracks'
@@ -392,6 +396,7 @@ function Etapa({
       className={`mt-4 block max-w-56 rounded-full px-4 py-1.5 text-center font-black text-lg leading-tight ${item.done || agora ? 'bg-white text-(--sz-ink)' : 'text-[#5f6d89]'}`}
     >
       {item.title}
+      <LinhaDaBiblioteca item={item} />
     </span>
   )
   const conteudo = (
@@ -459,6 +464,7 @@ function EtapaCompacta({
       className={`absolute top-1/2 w-max max-w-52 -translate-y-1/2 font-black text-lg leading-tight ${nomeAEsquerda ? 'right-[calc(100%+1rem)] text-right' : 'left-[calc(100%+1rem)]'} ${item.done || agora ? 'text-(--sz-ink)' : 'text-[#5f6d89]'}`}
     >
       {numero}. {item.title}
+      <LinhaDaBiblioteca item={item} />
     </span>
   )
   const conteudo = (
@@ -545,6 +551,20 @@ function EtapaAgoraDoInventor({
   )
 }
 
+/**
+ * A etapa biblioteca inteira (Marco B): o selo roxo "12 atividades · 3 feitas" embaixo do nome. Ao
+ * abrir, a etapa mostra as atividades dela em ordem (`/trilhas/:id/biblioteca/:libraryId`).
+ */
+function LinhaDaBiblioteca({ item }: { item: LearnerTrackItemView }) {
+  if (item.kind !== 'library' || !item.library) return null
+  return (
+    <span className="mt-1 flex w-fit items-center gap-1.5 rounded-full bg-[#6b3fd1] px-3 py-0.5 font-extrabold text-sm text-white">
+      <LibraryBig className="size-4" aria-hidden />
+      {bandTrackLibraryProgress(item.library.done, item.library.total)}
+    </span>
+  )
+}
+
 /** O baú no fim do caminho do Inventor: fechado até a trilha acabar. */
 function BauDaTrilha({ aberto }: { aberto: boolean }) {
   return (
@@ -586,7 +606,10 @@ function Lista({ track, atual }: { track: LearnerTrackView; atual: LearnerTrackI
                 index + 1
               )}
             </span>
-            <span className="sz-display min-w-0 flex-1 text-2xl">{item.title}</span>
+            <span className="sz-display min-w-0 flex-1 text-2xl">
+              {item.title}
+              <LinhaDaBiblioteca item={item} />
+            </span>
             {href ? (
               <Link
                 href={href}

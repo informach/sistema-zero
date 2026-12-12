@@ -238,3 +238,53 @@ describe('o que quem aprende vê (T6b)', () => {
     expect(view.free[0]?.items.map((course) => course.id)).toEqual(['farol', 'cade'])
   })
 })
+
+test('a etapa biblioteca inteira (Marco B): as atividades em ordem com o feito; feita com todas', async () => {
+  const biblioteca = item('regras', {
+    kind: 'library',
+    slug: null,
+    ageBand: 'faisca',
+    library: {
+      libraryId: 'regras',
+      activities: [
+        { id: 'placar', title: 'Placar', revisionId: 'r1' },
+        { id: 'vidas', title: 'Vidas', revisionId: 'r2' },
+      ],
+    },
+  })
+  const { service } = montar('faisca', {
+    async published() {
+      return [trilha('faisca', 'faisca', [item('moedas'), biblioteca])]
+    },
+  })
+  const view = await service.forLearner(CRIANCA, KIDS)
+  const etapa = view.official[0]?.items[1]
+  expect(etapa).toMatchObject({
+    kind: 'library',
+    done: false,
+    lessons: null,
+    activity: null,
+    library: {
+      libraryId: 'regras',
+      activities: [
+        { id: 'placar', title: 'Placar', revisionId: 'r1', done: true },
+        { id: 'vidas', title: 'Vidas', revisionId: 'r2', done: false },
+      ],
+      done: 1,
+      total: 2,
+    },
+  })
+  expect([view.official[0]?.done, view.official[0]?.total]).toEqual([0, 2])
+  // O curso não traz o campo `library`.
+  expect('library' in (view.official[0]?.items[0] ?? {})).toBe(false)
+  const { service: tudo } = montar('faisca', {
+    async published() {
+      return [trilha('faisca', 'faisca', [biblioteca])]
+    },
+    async completedActivities() {
+      return new Set(['placar', 'vidas'])
+    },
+  })
+  const feita = await tudo.forLearner(CRIANCA, KIDS)
+  expect([feita.official[0]?.items[0]?.done, feita.official[0]?.done]).toEqual([true, 1])
+})

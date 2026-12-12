@@ -8,6 +8,7 @@ import {
   type BandTrackAudience,
   type LearnerChallengeItemView,
   type LearnerTrackItemView,
+  type LearnerTrackLibraryView,
   type LearnerTracksView,
   type LearnerTrackView,
   learnerTrackSections,
@@ -31,6 +32,30 @@ import type { LearnerBandService } from '../learner-band/learner-band.service'
 type TrackLearner =
   | { readonly kind: 'learner_profile'; readonly profileId: string }
   | { readonly kind: 'adult_account'; readonly accountId: string }
+
+/** A etapa biblioteca está feita quando todas as atividades dela (as visíveis) estão feitas. */
+function libraryDone(item: OpenableTrackItem, activities: ReadonlySet<string>): boolean {
+  const list = item.library?.activities ?? []
+  return list.length > 0 && list.every((activity) => activities.has(activity.id))
+}
+
+function libraryView(
+  library: NonNullable<OpenableTrackItem['library']>,
+  activityDone: (activityId: string) => boolean,
+): LearnerTrackLibraryView {
+  const activities = library.activities.map((activity) => ({
+    id: activity.id,
+    title: activity.title,
+    revisionId: activity.revisionId,
+    done: activityDone(activity.id),
+  }))
+  return {
+    libraryId: library.libraryId,
+    activities,
+    done: activities.filter((activity) => activity.done).length,
+    total: activities.length,
+  }
+}
 
 /** A folga entre o fim da leitura da faixa e o fim da janela da sessão. */
 const BAND_WINDOW_MARGIN_MS = 300
@@ -97,7 +122,18 @@ export class LearnerTracksService {
     items: readonly OpenableTrackItem[],
   ) {
     const courseIds = [...new Set(items.filter((i) => i.kind === 'course').map((i) => i.id))]
-    const activityIds = [...new Set(items.filter((i) => i.kind === 'activity').map((i) => i.id))]
+    // As atividades soltas e as de dentro das etapas biblioteca (Marco B).
+    const activityIds = [
+      ...new Set(
+        items.flatMap((i) =>
+          i.kind === 'activity'
+            ? [i.id]
+            : i.kind === 'library'
+              ? (i.library?.activities ?? []).map((a) => a.id)
+              : [],
+        ),
+      ),
+    ]
     const userId = learner.kind === 'learner_profile' ? learner.profileId : learner.accountId
     const [courses, activities, lessons] = await Promise.all([
       this.deps.reader.completedCourses(userId, audience, courseIds),
@@ -108,7 +144,12 @@ export class LearnerTracksService {
     ])
     return {
       isDone: (item: OpenableTrackItem) =>
-        item.kind === 'course' ? courses.has(item.id) : activities.has(item.id),
+        item.kind === 'course'
+          ? courses.has(item.id)
+          : item.kind === 'library'
+            ? libraryDone(item, activities)
+            : activities.has(item.id),
+      activityDone: (activityId: string) => activities.has(activityId),
       lessonsOf: (item: OpenableTrackItem) =>
         item.kind === 'course' ? (lessons.get(item.id) ?? { done: 0, total: 0 }) : null,
     }
@@ -175,7 +216,7 @@ export class LearnerTracksService {
       [...official, ...free, ...review].flatMap((track) => track.items.map((item) => item.id)),
     )
     const allAges = allAgesRaw.filter((course) => serves(course) && !shown.has(course.id))
-    const { isDone, lessonsOf } = await this.done(learner, audience, [
+    const { isDone, activityDone, lessonsOf } = await this.done(learner, audience, [
       ...[...official, ...free, ...review].flatMap((track) => track.items),
       ...challengeItems.map(({ item }) => item),
       ...allAges,
@@ -198,6 +239,9 @@ export class LearnerTracksService {
         done: isDone(item),
         lessons: lessonsOf(item),
         activity: item.activity,
+        ...(item.kind === 'library' && item.library
+          ? { library: libraryView(item.library, activityDone) }
+          : {}),
       }
     }
     const trackView = (track: PublishedBandTrack): LearnerTrackView => {

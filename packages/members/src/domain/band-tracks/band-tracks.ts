@@ -4,6 +4,7 @@ import type {
   BandTrackAudience,
   BandTrackItemInput,
   BandTrackItemKind,
+  BandTrackLooseActivity,
   BandTrackMatrixView,
   BandTrackStartCounts,
   BandTrackStatus,
@@ -56,6 +57,14 @@ export type BandTrackItemRef =
       /** A faixa da revisão no ar; `null` sem revisão no ar ou sem faixa na ficha. */
       readonly ageBand: AgeBand | null
     }
+  | {
+      /** A biblioteca inteira como etapa (Marco B). */
+      readonly kind: 'library'
+      readonly id: string
+      readonly published: boolean
+      /** As faixas das atividades no ar da biblioteca (`null` = atividade no ar sem faixa). */
+      readonly liveBands: readonly (AgeBand | null)[]
+    }
 
 export interface BandTrackBrief {
   readonly id: string
@@ -83,6 +92,8 @@ export interface BandTrackRecord {
 export interface BandTrackRepository {
   summaries(): Promise<BandTrackSummary[]>
   itemsWithoutTrack(limit: number): Promise<BandTrackMatrixView['itemsWithoutTrack']>
+  /** As atividades no ar e as bibliotecas publicadas que não estão em trilha nenhuma (Marco B). */
+  activitiesWithoutTrack(limit: number): Promise<BandTrackLooseActivity[]>
   get(id: string): Promise<BandTrackView | null>
   brief(id: string): Promise<BandTrackBrief | null>
   /** As trilhas que apontam para esta como trilha seguinte. */
@@ -139,6 +150,18 @@ export interface OpenableTrackItem {
   readonly challenge: boolean
   /** De onde a atividade abre (a biblioteca e a revisão no ar); `null` no curso. */
   readonly activity: { readonly libraryId: string; readonly revisionId: string } | null
+  /**
+   * A etapa biblioteca inteira (Marco B): as atividades no ar dela, na ordem da biblioteca (na
+   * trilha com faixa, só as da faixa da trilha). Ausente ou `null` nas outras etapas.
+   */
+  readonly library?: {
+    readonly libraryId: string
+    readonly activities: readonly {
+      readonly id: string
+      readonly title: string
+      readonly revisionId: string
+    }[]
+  } | null
 }
 
 export interface PublishedBandTrack {

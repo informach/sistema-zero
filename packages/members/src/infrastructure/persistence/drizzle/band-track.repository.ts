@@ -5,6 +5,7 @@ import type {
   BandTrackItemKind,
   BandTrackItemState,
   BandTrackItemView,
+  BandTrackLooseActivity,
   BandTrackMatrixView,
   BandTrackStartCounts,
   BandTrackSummary,
@@ -38,7 +39,7 @@ type Executor = Pick<Database, 'select' | 'update' | 'insert' | 'delete' | 'exec
  * vigente, não retirada, com a variante de casa, biblioteca publicada); senão, rascunho.
  */
 const ACTIVITY_FACTS = sql`
-  select a.id,
+  select a.id, a.library_id, l.title as library_title, r.published_at as published_at,
     coalesce(r.title, d.content ->> 'title', '') as title,
     case when l.state = 'published' and ${ACTIVITY_REVISION_ACTIVE} then 'live' else 'draft' end as state,
     r.content -> 'record' ->> 'ageBand' as age_band
@@ -47,6 +48,22 @@ const ACTIVITY_FACTS = sql`
   left join members.activity_revisions r on r.id = a.current_revision_id
   left join members.activity_revision_withdrawals w on w.revision_id = r.id
   left join members.activity_drafts d on d.activity_id = a.id`
+
+/**
+ * A etapa biblioteca inteira (Marco B): o título, o estado (no ar = publicada com alguma atividade no
+ * ar), a faixa (quando as atividades no ar têm uma faixa só) e quantas atividades estão no ar.
+ */
+const LIBRARY_FACTS = sql`
+  select l.id, l.title, l.published_at,
+    case when l.state = 'published' and count(f.id) > 0 then 'live'
+      when l.state = 'archived' then 'archived' else 'draft' end as state,
+    case when count(f.id) > 0 and count(distinct coalesce(f.age_band, '')) = 1
+      then min(f.age_band) end as age_band,
+    count(f.id)::int as activities,
+    coalesce(array_agg(distinct coalesce(f.age_band, '')) filter (where f.id is not null), '{}') as bands
+  from members.activity_libraries l
+  left join (${ACTIVITY_FACTS}) f on f.library_id = l.id and f.state = 'live'
+  group by l.id`
 
 const BRIEF = {
   id: editorialTracks.id,
@@ -80,18 +97,21 @@ export class DrizzleBandTrackRepository implements BandTrackRepository {
       all_ages: boolean
       challenge: boolean
       position: number
+      library_activities: number | null
     }>(sql`
-      select i.track_id, i.kind, coalesce(i.course_id, i.activity_id) as id,
-        coalesce(c.title, f.title, '') as title,
+      select i.track_id, i.kind, coalesce(i.course_id, i.activity_id, i.library_id) as id,
+        coalesce(c.title, f.title, lf.title, '') as title,
         case when i.kind = 'course' then
           case c.status::text when 'published' then 'live' else c.status::text end
+        when i.kind = 'library' then lf.state
         else f.state end as state,
-        coalesce(c.age_band, f.age_band) as age_band,
+        coalesce(c.age_band, f.age_band, lf.age_band) as age_band,
         coalesce(c.all_ages, false) as all_ages,
-        i.challenge, i.position
+        i.challenge, i.position, lf.activities as library_activities
       from members.editorial_track_items i
       left join members.courses c on c.id = i.course_id
       left join (${ACTIVITY_FACTS}) f on f.id = i.activity_id
+      left join (${LIBRARY_FACTS}) lf on lf.id = i.library_id
       where i.track_id in (${sql.join(
         trackIds.map((id) => sql`${id}::uuid`),
         sql`, `,
@@ -109,6 +129,9 @@ export class DrizzleBandTrackRepository implements BandTrackRepository {
         allAges: row.all_ages,
         challenge: row.challenge,
         position: Number(row.position),
+        ...(row.kind === 'library'
+          ? { libraryActivities: Number(row.library_activities ?? 0) }
+          : {}),
       })
       byTrack.set(row.track_id, list)
     }
@@ -193,7 +216,8 @@ export class DrizzleBandTrackRepository implements BandTrackRepository {
         select 'activity' as kind, f.id, f.title, f.age_band, array['kids']::text[] as audiences
         from (${ACTIVITY_FACTS}) f
         where f.state = 'live'
-          and not exists (select 1 from members.editorial_track_items i where i.activity_id = f.id)
+          and not exists (select 1 from members.editorial_track_items i
+            where i.activity_id = f.id or i.library_id = f.library_id)
       ) as items
       order by title, id
       limit ${limit}`)
@@ -203,6 +227,52 @@ export class DrizzleBandTrackRepository implements BandTrackRepository {
       title: row.title,
       ageBand: row.age_band,
       audiences: row.audiences,
+    }))
+  }
+
+  /**
+   * "Atividades fora de trilha" (Marco B): as atividades no ar fora de trilha (nem soltas, nem pela
+   * biblioteca inteira) e as bibliotecas publicadas que não são etapa de nenhuma trilha.
+   */
+  async activitiesWithoutTrack(limit: number): Promise<BandTrackLooseActivity[]> {
+    const rows = await this.db.execute<{
+      kind: 'activity' | 'library'
+      id: string
+      title: string
+      library_id: string
+      library_title: string
+      age_band: AgeBand | null
+      published_at: string | null
+      activities: number | null
+    }>(sql`
+      select * from (
+        select 'activity' as kind, f.id, f.title, f.library_id, f.library_title, f.age_band,
+          to_char(f.published_at at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"') as published_at,
+          null::int as activities
+        from (${ACTIVITY_FACTS}) f
+        where f.state = 'live'
+          and not exists (select 1 from members.editorial_track_items i
+            where i.activity_id = f.id or i.library_id = f.library_id)
+        union all
+        select 'library' as kind, lf.id, lf.title, lf.id as library_id, lf.title as library_title,
+          lf.age_band,
+          to_char(lf.published_at at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"') as published_at,
+          lf.activities
+        from (${LIBRARY_FACTS}) lf
+        where lf.state = 'live'
+          and not exists (select 1 from members.editorial_track_items i where i.library_id = lf.id)
+      ) as items
+      order by title, kind, id
+      limit ${limit}`)
+    return [...rows].map((row) => ({
+      kind: row.kind,
+      id: row.id,
+      title: row.title,
+      libraryId: row.library_id,
+      libraryTitle: row.library_title,
+      ageBand: row.age_band || null,
+      publishedAt: row.published_at,
+      ...(row.kind === 'library' ? { activities: Number(row.activities ?? 0) } : {}),
     }))
   }
 
@@ -241,6 +311,16 @@ export class DrizzleBandTrackRepository implements BandTrackRepository {
         from members.editorial_track_items i
         join members.editorial_tracks t on t.id = i.track_id
         where t.age_band = ${band} and t.status = 'published' and t.archived_at is null
+          and i.kind <> 'library'
+        union
+        -- A etapa biblioteca inteira conta as atividades dela (a régua de quem aprende: a da faixa).
+        select distinct 'activity', null::uuid, a.id
+        from members.editorial_track_items i
+        join members.editorial_tracks t on t.id = i.track_id
+        join members.activities a on a.library_id = i.library_id
+        join members.activity_revisions r on r.id = a.current_revision_id
+        where t.age_band = ${band} and t.status = 'published' and t.archived_at is null
+          and i.kind = 'library' and r.content -> 'record' ->> 'ageBand' = ${band}
       )
       select 'course' as kind, c.id, c.title,
         array(
@@ -332,7 +412,8 @@ export class DrizzleBandTrackRepository implements BandTrackRepository {
   ): Promise<BandTrackItemRef[]> {
     const courseIds = items.filter((item) => item.kind === 'course').map((item) => item.id)
     const activityIds = items.filter((item) => item.kind === 'activity').map((item) => item.id)
-    const [courseRows, activityRows] = await Promise.all([
+    const libraryIds = items.filter((item) => item.kind === 'library').map((item) => item.id)
+    const [courseRows, activityRows, libraryRows] = await Promise.all([
       courseIds.length === 0
         ? []
         : this.db
@@ -355,13 +436,36 @@ export class DrizzleBandTrackRepository implements BandTrackRepository {
               activityIds.map((id) => sql`${id}::uuid`),
               sql`, `,
             )})`),
+      libraryIds.length === 0
+        ? []
+        : this.db.execute<{ id: string; state: string; bands: string[] }>(sql`
+            select l.id, l.state, lf.bands from members.activity_libraries l
+            join (${LIBRARY_FACTS}) lf on lf.id = l.id
+            where l.id in (${sql.join(
+              libraryIds.map((id) => sql`${id}::uuid`),
+              sql`, `,
+            )})`),
     ])
     const courseBy = new Map(courseRows.map((row) => [row.id, row]))
     const activityBy = new Map([...activityRows].map((row) => [row.id, row]))
+    const libraryBy = new Map([...libraryRows].map((row) => [row.id, row]))
     return items.flatMap((item): BandTrackItemRef[] => {
       if (item.kind === 'course') {
         const row = courseBy.get(item.id)
         return row ? [{ kind: 'course', ...row, origin: row.origin as CourseOrigin }] : []
+      }
+      if (item.kind === 'library') {
+        const library = libraryBy.get(item.id)
+        return library
+          ? [
+              {
+                kind: 'library',
+                id: library.id,
+                published: library.state === 'published',
+                liveBands: (library.bands ?? []).map((band) => (band ? (band as AgeBand) : null)),
+              },
+            ]
+          : []
       }
       const row = activityBy.get(item.id)
       return row ? [{ kind: 'activity', id: row.id, ageBand: row.age_band }] : []
@@ -381,6 +485,7 @@ export class DrizzleBandTrackRepository implements BandTrackRepository {
           kind: item.kind,
           courseId: item.kind === 'course' ? item.id : null,
           activityId: item.kind === 'activity' ? item.id : null,
+          libraryId: item.kind === 'library' ? item.id : null,
           position,
           challenge: item.challenge,
         })),
