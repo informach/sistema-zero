@@ -12,6 +12,10 @@ on:
       - scripts/release/objectives-backport-resolutions.json
       - packages/studio-runtime/scripts/python-promotion-plan.ts
       - packages/studio-runtime/tests/python-promotion.test.ts
+      - packages/studio-runtime/tests/runtime-auth.test.ts
+      - packages/studio-runtime/src/runtime-auth.ts
+      - packages/studio-runtime/src/publications.ts
+      - packages/studio-runtime/src/index.ts
       - .github/workflows/objectives-production-preflight.yml
   workflow_dispatch:
 permissions:
@@ -31,7 +35,7 @@ jobs:
           bun-version: '1.3.11'
       - run: bun install --frozen-lockfile
       - name: Provar isolamento do compilador e preservação do SDK dos alunos
-        run: bun --no-env-file test packages/studio-runtime/tests/python-promotion.test.ts
+        run: bun --no-env-file test packages/studio-runtime/tests/python-promotion.test.ts packages/studio-runtime/tests/runtime-auth.test.ts packages/studio-runtime/tests/publications.test.ts
   compiler-inventory:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
