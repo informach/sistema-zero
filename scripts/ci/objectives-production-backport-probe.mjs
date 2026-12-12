@@ -62,7 +62,11 @@ const generatedOutputs = new Set([
 ])
 // Historical integration notes must be rewritten for the actual production package,
 // retaining the production certificate/migration notes rather than unrelated Family chapters.
-const documentationOutputs = new Set(['packages/core/CLAUDE.md', 'packages/members/CLAUDE.md'])
+const documentationOutputs = new Set([
+  'packages/core/CLAUDE.md',
+  'packages/members/CLAUDE.md',
+  'docs/superpowers/plans/2026-12-06-objetivos-semanticos.md',
+])
 const deferredGenerated = []
 const deferredDocumentation = []
 let conflict
@@ -103,26 +107,32 @@ for (const commit of commits) {
     applied.push(commit)
     continue
   }
-  const files = git(['diff', '--name-only', '--diff-filter=U', '-z'], directory)
+  let files = git(['diff', '--name-only', '--diff-filter=U', '-z'], directory)
     .split('\0')
     .filter(Boolean)
   if (result.status !== 1 || !files.length)
     throw new Error(`Backport probe Git failure ${result.status}, not a content conflict`)
-  if (files.every((file) => generatedOutputs.has(file) || documentationOutputs.has(file))) {
-    for (const file of files) {
+  const deferredFiles = files.filter(
+    (file) => generatedOutputs.has(file) || documentationOutputs.has(file),
+  )
+  if (deferredFiles.length) {
+    for (const file of deferredFiles) {
       const source = git(['show', `:2:${file}`], directory)
       const destination = join(directory, file)
       mkdirSync(dirname(destination), { recursive: true })
       writeFileSync(destination, source)
       git(['add', '--sparse', '--', file], directory)
     }
-    git(['cherry-pick', '--quit'], directory)
-    const generated = files.filter((file) => generatedOutputs.has(file))
-    const documentation = files.filter((file) => documentationOutputs.has(file))
+    const generated = deferredFiles.filter((file) => generatedOutputs.has(file))
+    const documentation = deferredFiles.filter((file) => documentationOutputs.has(file))
     if (generated.length) deferredGenerated.push({ commit, files: generated })
     if (documentation.length) deferredDocumentation.push({ commit, files: documentation })
-    applied.push(commit)
-    continue
+    files = files.filter((file) => !deferredFiles.includes(file))
+    if (!files.length) {
+      git(['cherry-pick', '--quit'], directory)
+      applied.push(commit)
+      continue
+    }
   }
   const reviewed = resolutions.filter((item) => item.commit === commit)
   assert(reviewed.length < 2, 'Duplicate resolution')

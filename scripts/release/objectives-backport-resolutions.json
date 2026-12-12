@@ -171,5 +171,21 @@
     ],
     "reason": "Mantém o roteamento e os controles de acesso atuais. Acrescenta somente o encaminhamento de referências privadas no teste autorizado de autoria; os imports de progressão existentes continuam disponíveis.",
     "commit": "feb8ddff1ded056e345931438f24e362818d541e"
+  },
+  {
+    "commit": "add6605827b6bfdc739011d5d672f10dc215bd6e",
+    "files": [
+      {
+        "path": "packages/studio/src/components/preview/PreviewIframe.tsx",
+        "substitutions": [],
+        "sourceBlob": "283aeaa797f212066b3bf264ff6fbc6be41d0c62"
+      },
+      {
+        "path": "packages/studio/src/runtime/python/session.test.ts",
+        "substitutions": [],
+        "sourceBlob": "fc215243fc550355a4d0470ced04718343d9be03"
+      }
+    ],
+    "reason": "Os dois deltas de código desse commit são apenas formatação de destructuring e ordem de imports. Conserva os arquivos já adaptados à produção; o contexto Multiplayer do merge de staging não é requisito dessas mudanças. Saídas geradas e histórico são reconciliados separadamente."
   }
 ]
