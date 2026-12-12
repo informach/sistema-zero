@@ -99,10 +99,17 @@ jobs:
       - name: Carregar o catálogo exato de produção com os contratos da candidata
         run: |
           bun --no-env-file -e '
+          import {existsSync,readFileSync} from "node:fs";
           import {loadStudioAuthoringPolicy} from "./packages/members/src/infrastructure/config/studio-authoring-policy";
-          const policy = await loadStudioAuthoringPolicy({STUDIO_AUTHORING_POLICY_SHA256:"639278c0c07d605122dd113598bb92acdaf3c016384f9ef2b72d1f62f025d3c9"});
-          if(policy.describe().releases.filter(r=>r.purpose==="source-analysis").length!==1) throw new Error("Private compiler missing");
-          console.log("Exact private compiler policy loaded; no connection or activation");'
+          for(const environment of ["production","staging"]){
+            const file=`scripts/release/objectives-python-${environment}.json`;
+            if(!existsSync(file)) continue;
+            const d=JSON.parse(readFileSync(file,"utf8"));
+            const policy=await loadStudioAuthoringPolicy({STUDIO_AUTHORING_POLICY_SHA256:d.afterPolicySha256});
+            const active=policy.describe().releases.filter(r=>r.status==="active"&&r.runtime.profileId==="python-browser");
+            if(active.length!==1||active[0].runtime.manifestSha256!==d.runtimeManifestSha256) throw Error("Public SDK differs");
+          }
+          console.log("Pinned policies checked when prepared; no connection or activation");'
   generation:
     runs-on: ubuntu-24.04
     timeout-minutes: 20

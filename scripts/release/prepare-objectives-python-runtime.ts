@@ -48,8 +48,38 @@ for (const environment of ['staging', 'production'] as const) {
   })
   const root = 'output/python-runtime-promotion'
   const beforeSha256 = await sha256Hex(canonicalJson(baseline.worker))
-  const afterPolicySha256 = await sha256Hex(canonicalJson(plan.configuration.members))
-  const beforePolicySha256 = await sha256Hex(canonicalJson(baseline.members))
+  // The Members selector hashes the exact formatted file, not its semantic JSON.
+  // Format before hashing, using the same locked Biome that CI requires.
+  const formatter = Bun.spawn(
+    [
+      'bun',
+      'node_modules/@biomejs/biome/bin/biome',
+      'format',
+      '--stdin-file-path=packages/members/src/infrastructure/config/studio-authoring-catalogs/release.json',
+    ],
+    {
+      stdin: new Blob([JSON.stringify(plan.configuration.members, null, 2)]),
+      stdout: 'pipe',
+      stderr: 'pipe',
+    },
+  )
+  const [policyBytes, formatCode] = await Promise.all([
+    new Response(formatter.stdout).text(),
+    formatter.exited,
+  ])
+  assert.equal(formatCode, 0, 'Policy formatting failed')
+  assert.equal(canonicalJson(JSON.parse(policyBytes)), canonicalJson(plan.configuration.members))
+  const afterPolicySha256 = await sha256Hex(policyBytes)
+  const beforePolicySha256 =
+    environment === 'production'
+      ? '1d2224e29fd44e80811c276ba597807017b43b3541d8763a74808719e839c38d'
+      : '293ffdef232ef5f3239d5ccf1ec918e79c386cd42ffbf181651d034ffc6e14ec'
+  const previousPolicy = await readFile(
+    `packages/members/src/infrastructure/config/studio-authoring-catalogs/${beforePolicySha256}.json`,
+    'utf8',
+  )
+  assert.equal(await sha256Hex(previousPolicy), beforePolicySha256)
+  assert.equal(canonicalJson(JSON.parse(previousPolicy)), canonicalJson(baseline.members))
   const descriptor = {
     version: 1,
     environment,
@@ -75,6 +105,6 @@ for (const environment of ['staging', 'production'] as const) {
     `${root}/${plan.workerCatalog.sha256}.json`,
     canonicalJson(plan.configuration.worker),
   )
-  await writeFile(`${root}/${afterPolicySha256}.json`, canonicalJson(plan.configuration.members))
+  await writeFile(`${root}/${afterPolicySha256}.json`, policyBytes)
   console.log(JSON.stringify(descriptor))
 }
