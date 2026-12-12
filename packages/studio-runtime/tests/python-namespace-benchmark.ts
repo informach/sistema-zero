@@ -182,7 +182,8 @@ if (conceptMode) {
   }
   project.tree['play.py'] = {
     kind: 'file',
-    content: 'import calculo as caixa\nprint("STUDENT_EXECUTED_ONCE")\n',
+    // This marker witnesses entrypoint start, before animated Turtle imports.
+    content: 'print("STUDENT_EXECUTED_ONCE")\nimport calculo as caixa\n',
   }
   project.tree['calculo.py'] = {
     kind: 'file',
@@ -623,6 +624,13 @@ if (missionMode) {
           (entry) => !entry.report.stdout.includes('MODEL_MUST_NOT_EXECUTE'),
         ),
       )
+      if (conceptMode)
+        assert(
+          executed.executions?.every(
+            (entry) => entry.report.stdout.split('STUDENT_EXECUTED_ONCE').length - 1 === 1,
+          ),
+          'Each isolated program must witness its own entrypoint exactly once',
+        )
       if (revokeMission) allowed = false
       return executed
     },
