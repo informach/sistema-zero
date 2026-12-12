@@ -27,6 +27,7 @@ def run(context):
         page.set_viewport_size({'width': 1440, 'height': 1000})
         page.goto(BASE + '/admin/membros/cursos/' + course['id'])
         page.get_by_role('link', name='Abrir aula', exact=True).first.wait_for(timeout=60000)
+        assert not any(chr(code) in page.get_by_role('heading', level=1).inner_text() for code in [0x2014,0x2013])
         assert 'Publicado' in page.locator('main').inner_text()
         assert page.get_by_role('link', name='Abrir aula', exact=True).count() == len(course['lessons'])
         page.set_viewport_size({'width': 390, 'height': 844})
@@ -53,6 +54,7 @@ def run(context):
     for track in catalogue['tracks']:
         page.goto(BASE + '/admin/faixas/trilhas/' + track['id'])
         page.get_by_label('Nome da trilha', exact=True).wait_for(timeout=30000)
+        assert not any(chr(code) in page.get_by_label('Nome da trilha', exact=True).input_value() for code in [0x2014,0x2013])
         text = page.locator('main').inner_text()
         assert ('No ar' if track['status'] == 'published' else 'Rascunho') in text
         tracks.append(dict(id=track['id'],status=track['status']))

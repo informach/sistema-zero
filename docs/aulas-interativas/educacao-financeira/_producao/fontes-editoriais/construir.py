@@ -22,7 +22,7 @@ def prepare():
     for f in (COMMON/'_producao/fontes').glob('*'):copy(f,BASE/'autoria/fontes'/f.name)
     for name in ['ilustracoes','pesquisa','planejamento-bibliotecas','experiencias']:
         for f in (COMMON/name).glob('*'):copy(f,BASE/name/f.name)
-    for f in (COMMON/'orientacoes').glob('0[0-8]-*.md'):copy(f,BASE/f.name)
+    for f in (COMMON/'orientacoes').glob('0[0-9]-*.md'):copy(f,BASE/f.name)
     copy(COMMON/'README.md',BASE/'README.md')
     courses=[]
     for band,folder in TARGETS.items():

@@ -1,6 +1,6 @@
-# Educação financeira • Inventor — Entendendo as escolhas financeiras
+# Educação financeira • Inventor: Entendendo as escolhas financeiras
 
-**Título do curso:** Educação financeira • Inventor — Entendendo as escolhas financeiras
+**Título do curso:** Educação financeira • Inventor: Entendendo as escolhas financeiras
 
 **Descrição curta:** Aprender educação financeira com explicações em vídeo e prática progressiva.
 

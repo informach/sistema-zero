@@ -29,6 +29,7 @@ import {
   aprenderTrilhas,
   areaName,
   bandName,
+  etapasFalada,
   etapasLine,
   itemHref,
   proximaEtapa,
@@ -349,7 +350,7 @@ function TrilhaCartao({
         </div>
         {p.ouvir ? (
           <ZappyOuvirButton
-            textos={[track.name, etapasLine(track.done, track.total), proxima ?? '']}
+            textos={[track.name, etapasFalada(track.done, track.total), proxima ?? '']}
             className="fx-ouvir shrink-0"
           />
         ) : null}
@@ -441,7 +442,7 @@ function TrilhaDestaque({
         </div>
         {p.ouvir ? (
           <ZappyOuvirButton
-            textos={[track.name, etapasLine(track.done, track.total), proxima ?? '']}
+            textos={[track.name, etapasFalada(track.done, track.total), proxima ?? '']}
             className="fx-ouvir shrink-0"
           />
         ) : null}

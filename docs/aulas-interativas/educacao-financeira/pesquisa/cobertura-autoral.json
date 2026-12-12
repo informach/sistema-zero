@@ -4,7 +4,7 @@
     "concept": "dinheiro",
     "title": "Dinheiro nas trocas",
     "videoPart": "olitef-faisca-fundamentos-a01-p01",
-    "source": "S13 p.28–30; S14 p.25–27; S15 p.33–35",
+    "source": "S13 p.28 a 30; S14 p.25 a 27; S15 p.33 a 35",
     "tiers": {
       "basico": {
         "activities": ["olitef-faisca-basico-autoral-dinheiro"],
@@ -28,7 +28,7 @@
     "concept": "pagamentos",
     "title": "Como um pagamento muda o saldo",
     "videoPart": "olitef-faisca-fundamentos-a01-p02",
-    "source": "S13 p.29–30; S21 p.18–20; prova 2025 N2 Q10",
+    "source": "S13 p.29 a 30; S21 p.18 a 20; prova 2025 N2 Q10",
     "tiers": {
       "basico": {
         "activities": ["olitef-faisca-basico-autoral-pagamentos"],
@@ -52,7 +52,7 @@
     "concept": "necessidades",
     "title": "O que a personagem precisa?",
     "videoPart": "olitef-faisca-fundamentos-a02-p01",
-    "source": "S13 parte1; S14 parte1; PDF complementar p.11–16,32–34,40–41",
+    "source": "S13 parte1; S14 parte1; PDF complementar p.11 a 16,32 a 34,40 a 41",
     "tiers": {
       "basico": {
         "activities": ["olitef-faisca-basico-autoral-necessidades"],
@@ -76,7 +76,7 @@
     "concept": "orcamento",
     "title": "O que saiu e o que ficou",
     "videoPart": "olitef-faisca-fundamentos-a02-p02",
-    "source": "S13 p.37–38; S14 p.34–35; PDF complementar p.26–31",
+    "source": "S13 p.37 a 38; S14 p.34 a 35; PDF complementar p.26 a 31",
     "tiers": {
       "basico": {
         "activities": ["olitef-faisca-basico-autoral-orcamento"],
@@ -100,7 +100,7 @@
     "concept": "precos",
     "title": "O mesmo item com dois preços",
     "videoPart": "olitef-faisca-fundamentos-a03-p01",
-    "source": "S13 p.30–32; simulado2025 N1 Q01; provas2025 N1 Q06 e N2 Q02",
+    "source": "S13 p.30 a 32; simulado2025 N1 Q01; provas2025 N1 Q06 e N2 Q02",
     "tiers": {
       "basico": {
         "activities": ["olitef-faisca-basico-autoral-precos"],
@@ -124,7 +124,7 @@
     "concept": "metas",
     "title": "Um pouco de cada vez",
     "videoPart": "olitef-faisca-fundamentos-a03-p02",
-    "source": "S13 p.37–38; S14 parte1; provas2024 N2 Q07 e2025 N1 Q08",
+    "source": "S13 p.37 a 38; S14 parte1; provas2024 N2 Q07 e2025 N1 Q08",
     "tiers": {
       "basico": {
         "activities": ["olitef-faisca-basico-autoral-metas"],
@@ -148,7 +148,7 @@
     "concept": "poupar",
     "title": "Guardar para depois",
     "videoPart": "olitef-faisca-fundamentos-a04-p01",
-    "source": "S13 p.21–22,39; PDF complementar p.21–25",
+    "source": "S13 p.21 a 22,39; PDF complementar p.21 a 25",
     "tiers": {
       "basico": {
         "activities": ["olitef-faisca-basico-autoral-poupar"],
@@ -172,7 +172,7 @@
     "concept": "risco",
     "title": "Quando vou precisar?",
     "videoPart": "olitef-faisca-fundamentos-a04-p02",
-    "source": "S13 p.41–43; prova2025 N1 Q18; simulado2025 N2 Q15",
+    "source": "S13 p.41 a 43; prova2025 N1 Q18; simulado2025 N2 Q15",
     "tiers": {
       "basico": {
         "activities": ["olitef-faisca-basico-autoral-risco"],
@@ -196,7 +196,7 @@
     "concept": "renda-fixa",
     "title": "Conhecer o combinado",
     "videoPart": "olitef-faisca-fundamentos-a05-p01",
-    "source": "S13 p.39–40; S14 p.36–37; prova2025 N1 Q15",
+    "source": "S13 p.39 a 40; S14 p.36 a 37; prova2025 N1 Q15",
     "tiers": {
       "basico": {
         "activities": ["olitef-faisca-basico-autoral-renda-fixa"],
@@ -220,7 +220,7 @@
     "concept": "titulos-publicos",
     "title": "Quem recebeu o empréstimo?",
     "videoPart": "olitef-faisca-fundamentos-a05-p02",
-    "source": "S13 p.43–44; S14 p.40–41; Tesouro Direto/Reserva, consulta12/12/2026",
+    "source": "S13 p.43 a 44; S14 p.40 a 41; Tesouro Direto/Reserva, consulta12/12/2026",
     "tiers": {
       "basico": {
         "activities": ["olitef-faisca-basico-autoral-titulos-publicos"],
@@ -244,7 +244,7 @@
     "concept": "acoes",
     "title": "Um valor que pode mudar",
     "videoPart": "olitef-faisca-fundamentos-a06-p01",
-    "source": "S13 p.46–49; S14 p.43–46; simulado2025 N1 Q20",
+    "source": "S13 p.46 a 49; S14 p.43 a 46; simulado2025 N1 Q20",
     "tiers": {
       "basico": {
         "activities": ["olitef-faisca-basico-autoral-acoes"],
@@ -268,7 +268,7 @@
     "concept": "bolsa",
     "title": "O lugar da negociação",
     "videoPart": "olitef-faisca-fundamentos-a06-p02",
-    "source": "S13 p.47–49; provas2025 N2 Q19–20; CVM Fundos de Índice",
+    "source": "S13 p.47 a 49; provas2025 N2 Q19 a 20; CVM Fundos de Índice",
     "tiers": {
       "basico": {
         "activities": ["olitef-faisca-basico-autoral-bolsa"],
@@ -292,7 +292,7 @@
     "concept": "dinheiro",
     "title": "Para que existe dinheiro?",
     "videoPart": "olitef-explorador-fundamentos-a01-p01",
-    "source": "S13 p.28–30; S14 p.25–27; S15 p.33–35",
+    "source": "S13 p.28 a 30; S14 p.25 a 27; S15 p.33 a 35",
     "tiers": {
       "basico": {
         "activities": ["olitef-explorador-basico-autoral-dinheiro"],
@@ -316,7 +316,7 @@
     "concept": "pagamentos",
     "title": "Dinheiro, conta, Pix e instituições",
     "videoPart": "olitef-explorador-fundamentos-a01-p02",
-    "source": "S13 p.29–30; S21 p.18–20; prova 2025 N2 Q10",
+    "source": "S13 p.29 a 30; S21 p.18 a 20; prova 2025 N2 Q10",
     "tiers": {
       "basico": {
         "activities": [
@@ -349,7 +349,7 @@
     "concept": "necessidades",
     "title": "O que importa nesta escolha?",
     "videoPart": "olitef-explorador-fundamentos-a02-p01",
-    "source": "S13 parte1; S14 parte1; PDF complementar p.11–16,32–34,40–41",
+    "source": "S13 parte1; S14 parte1; PDF complementar p.11 a 16,32 a 34,40 a 41",
     "tiers": {
       "basico": {
         "activities": ["olitef-explorador-basico-autoral-necessidades"],
@@ -373,7 +373,7 @@
     "concept": "orcamento",
     "title": "Entradas, saídas e saldo",
     "videoPart": "olitef-explorador-fundamentos-a02-p02",
-    "source": "S13 p.37–38; S14 p.34–35; PDF complementar p.26–31",
+    "source": "S13 p.37 a 38; S14 p.34 a 35; PDF complementar p.26 a 31",
     "tiers": {
       "basico": {
         "activities": ["olitef-explorador-basico-autoral-orcamento"],
@@ -397,7 +397,7 @@
     "concept": "precos",
     "title": "Comparar o que realmente se compra",
     "videoPart": "olitef-explorador-fundamentos-a03-p01",
-    "source": "S13 p.30–32; simulado2025 N1 Q01; provas2025 N1 Q06 e N2 Q02",
+    "source": "S13 p.30 a 32; simulado2025 N1 Q01; provas2025 N1 Q06 e N2 Q02",
     "tiers": {
       "basico": {
         "activities": ["olitef-explorador-basico-autoral-precos"],
@@ -421,7 +421,7 @@
     "concept": "metas",
     "title": "Quanto falta e em quanto tempo?",
     "videoPart": "olitef-explorador-fundamentos-a03-p02",
-    "source": "S13 p.37–38; S14 parte1; provas2024 N2 Q07 e2025 N1 Q08",
+    "source": "S13 p.37 a 38; S14 parte1; provas2024 N2 Q07 e2025 N1 Q08",
     "tiers": {
       "basico": {
         "activities": ["olitef-explorador-basico-autoral-metas"],
@@ -445,7 +445,7 @@
     "concept": "porcentagem",
     "title": "Uma parte de qual total?",
     "videoPart": "olitef-explorador-fundamentos-a04-p01",
-    "source": "S13 p.31–32; guia Construtor/Inventor Matemática",
+    "source": "S13 p.31 a 32; guia Construtor/Inventor Matemática",
     "tiers": {
       "basico": {
         "activities": ["olitef-explorador-basico-autoral-porcentagem"],
@@ -493,7 +493,7 @@
     "concept": "juros-simples",
     "title": "O valor inicial como referência",
     "videoPart": "olitef-explorador-fundamentos-a05-p01",
-    "source": "S13 p.33–35; S14 p.30–32; S15 p.38–40",
+    "source": "S13 p.33 a 35; S14 p.30 a 32; S15 p.38 a 40",
     "tiers": {
       "basico": {
         "activities": ["olitef-explorador-basico-autoral-juros-simples"],
@@ -517,7 +517,7 @@
     "concept": "juros-compostos",
     "title": "Quando os juros entram na base",
     "videoPart": "olitef-explorador-fundamentos-a05-p02",
-    "source": "S13 p.34–35; prova2024 N1 Q01; prova2025 N2 Q07",
+    "source": "S13 p.34 a 35; prova2024 N1 Q01; prova2025 N2 Q07",
     "tiers": {
       "basico": {
         "activities": ["olitef-explorador-basico-autoral-juros-compostos"],
@@ -541,7 +541,7 @@
     "concept": "credito",
     "title": "Uma parcela faz parte de um compromisso",
     "videoPart": "olitef-explorador-fundamentos-a06-p01",
-    "source": "S13 p.18–20,38; PDF complementar p.32–34; simulado2025 N1 Q06",
+    "source": "S13 p.18 a 20,38; PDF complementar p.32 a 34; simulado2025 N1 Q06",
     "tiers": {
       "basico": {
         "activities": ["olitef-explorador-basico-autoral-credito"],
@@ -613,7 +613,7 @@
     "concept": "pib",
     "title": "Produção não conta toda a história",
     "videoPart": "olitef-explorador-fundamentos-a07-p02",
-    "source": "S13 p.36–37; S14 p.33–34; prova2025 N3 Q07",
+    "source": "S13 p.36 a 37; S14 p.33 a 34; prova2025 N3 Q07",
     "tiers": {
       "basico": {
         "activities": ["olitef-explorador-basico-autoral-pib"],
@@ -637,7 +637,7 @@
     "concept": "poupar",
     "title": "Guardar, investir e ter um objetivo",
     "videoPart": "olitef-explorador-fundamentos-a08-p01",
-    "source": "S13 p.21–22,39; PDF complementar p.21–25",
+    "source": "S13 p.21 a 22,39; PDF complementar p.21 a 25",
     "tiers": {
       "basico": {
         "activities": ["olitef-explorador-basico-autoral-poupar"],
@@ -661,7 +661,7 @@
     "concept": "risco",
     "title": "Risco, retorno, prazo e liquidez",
     "videoPart": "olitef-explorador-fundamentos-a08-p02",
-    "source": "S13 p.41–43; prova2025 N1 Q18; simulado2025 N2 Q15",
+    "source": "S13 p.41 a 43; prova2025 N1 Q18; simulado2025 N2 Q15",
     "tiers": {
       "basico": {
         "activities": ["olitef-explorador-basico-autoral-risco"],
@@ -685,7 +685,7 @@
     "concept": "renda-fixa",
     "title": "O que fica combinado na renda fixa?",
     "videoPart": "olitef-explorador-fundamentos-a09-p01",
-    "source": "S13 p.39–40; S14 p.36–37; prova2025 N1 Q15",
+    "source": "S13 p.39 a 40; S14 p.36 a 37; prova2025 N1 Q15",
     "tiers": {
       "basico": {
         "activities": ["olitef-explorador-basico-autoral-renda-fixa"],
@@ -709,7 +709,7 @@
     "concept": "indexadores",
     "title": "CDI, IPCA e comparações de rendimento",
     "videoPart": "olitef-explorador-fundamentos-a09-p02",
-    "source": "S13 p.40–41; prova2025 N3 Q12,15,17; CVM/educação financeira",
+    "source": "S13 p.40 a 41; prova2025 N3 Q12,15,17; CVM/educação financeira",
     "tiers": {
       "basico": {
         "activities": [
@@ -742,7 +742,7 @@
     "concept": "poupanca",
     "title": "Poupar é uma ação; poupança é um produto",
     "videoPart": "olitef-explorador-fundamentos-a10-p01",
-    "source": "S13 p.42–43; Banco Central: Remuneração dos Depósitos de Poupança, consulta12/12/2026",
+    "source": "S13 p.42 a 43; Banco Central: Remuneração dos Depósitos de Poupança, consulta12/12/2026",
     "tiers": {
       "basico": {
         "activities": [
@@ -775,7 +775,7 @@
     "concept": "titulos-publicos",
     "title": "Os títulos do Tesouro e seus objetivos",
     "videoPart": "olitef-explorador-fundamentos-a10-p02",
-    "source": "S13 p.43–44; S14 p.40–41; Tesouro Direto/Reserva, consulta12/12/2026",
+    "source": "S13 p.43 a 44; S14 p.40 a 41; Tesouro Direto/Reserva, consulta12/12/2026",
     "tiers": {
       "basico": {
         "activities": [
@@ -814,7 +814,7 @@
     "concept": "cdb",
     "title": "Quem recebe o empréstimo?",
     "videoPart": "olitef-explorador-fundamentos-a11-p01",
-    "source": "S13 p.44–45; provas2024 N1 Q10,2025 N3 Q18",
+    "source": "S13 p.44 a 45; provas2024 N1 Q10,2025 N3 Q18",
     "tiers": {
       "basico": {
         "activities": [
@@ -850,7 +850,7 @@
     "concept": "garantias",
     "title": "Proteção tem cobertura e limite",
     "videoPart": "olitef-explorador-fundamentos-a11-p02",
-    "source": "S13 p.41–42; FGC Sobre Garantia, consulta12/12/2026",
+    "source": "S13 p.41 a 42; FGC Sobre Garantia, consulta12/12/2026",
     "tiers": {
       "basico": {
         "activities": [
@@ -883,7 +883,7 @@
     "concept": "acoes",
     "title": "Emprestar e ser sócio são papéis diferentes",
     "videoPart": "olitef-explorador-fundamentos-a12-p01",
-    "source": "S13 p.46–49; S14 p.43–46; simulado2025 N1 Q20",
+    "source": "S13 p.46 a 49; S14 p.43 a 46; simulado2025 N1 Q20",
     "tiers": {
       "basico": {
         "activities": [
@@ -916,7 +916,7 @@
     "concept": "bolsa",
     "title": "Bolsa, índices e diferentes fundos",
     "videoPart": "olitef-explorador-fundamentos-a12-p02",
-    "source": "S13 p.47–49; provas2025 N2 Q19–20; CVM Fundos de Índice",
+    "source": "S13 p.47 a 49; provas2025 N2 Q19 a 20; CVM Fundos de Índice",
     "tiers": {
       "basico": {
         "activities": [
@@ -952,7 +952,7 @@
     "concept": "digital",
     "title": "Ofertas, pressão e proteção dos dados",
     "videoPart": "olitef-explorador-fundamentos-a13-p01",
-    "source": "PDF complementar p.40–49; simulado2025 N2 Q12,14; adaptação ao contexto brasileiro",
+    "source": "PDF complementar p.40 a 49; simulado2025 N2 Q12,14; adaptação ao contexto brasileiro",
     "tiers": {
       "basico": {
         "activities": ["olitef-explorador-basico-autoral-digital"],
@@ -976,7 +976,7 @@
     "concept": "prova",
     "title": "Como pensar e conferir suas respostas",
     "videoPart": "olitef-explorador-fundamentos-a13-p02",
-    "source": "S01 seções6–7; análise das provas2024–2025 e simulados2025",
+    "source": "S01 seções6 a 7; análise das provas2024 a 2025 e simulados2025",
     "tiers": {
       "basico": {
         "activities": ["olitef-explorador-basico-autoral-prova"],
@@ -1000,7 +1000,7 @@
     "concept": "dinheiro",
     "title": "Para que existe dinheiro?",
     "videoPart": "olitef-construtor-fundamentos-a01-p01",
-    "source": "S13 p.28–30; S14 p.25–27; S15 p.33–35",
+    "source": "S13 p.28 a 30; S14 p.25 a 27; S15 p.33 a 35",
     "tiers": {
       "basico": {
         "activities": ["olitef-construtor-basico-autoral-dinheiro"],
@@ -1024,7 +1024,7 @@
     "concept": "pagamentos",
     "title": "Dinheiro, conta, Pix e instituições",
     "videoPart": "olitef-construtor-fundamentos-a01-p02",
-    "source": "S13 p.29–30; S21 p.18–20; prova 2025 N2 Q10",
+    "source": "S13 p.29 a 30; S21 p.18 a 20; prova 2025 N2 Q10",
     "tiers": {
       "basico": {
         "activities": [
@@ -1057,7 +1057,7 @@
     "concept": "necessidades",
     "title": "O que importa nesta escolha?",
     "videoPart": "olitef-construtor-fundamentos-a02-p01",
-    "source": "S13 parte1; S14 parte1; PDF complementar p.11–16,32–34,40–41",
+    "source": "S13 parte1; S14 parte1; PDF complementar p.11 a 16,32 a 34,40 a 41",
     "tiers": {
       "basico": {
         "activities": ["olitef-construtor-basico-autoral-necessidades"],
@@ -1081,7 +1081,7 @@
     "concept": "orcamento",
     "title": "Entradas, saídas e saldo",
     "videoPart": "olitef-construtor-fundamentos-a02-p02",
-    "source": "S13 p.37–38; S14 p.34–35; PDF complementar p.26–31",
+    "source": "S13 p.37 a 38; S14 p.34 a 35; PDF complementar p.26 a 31",
     "tiers": {
       "basico": {
         "activities": ["olitef-construtor-basico-autoral-orcamento"],
@@ -1105,7 +1105,7 @@
     "concept": "precos",
     "title": "Comparar o que realmente se compra",
     "videoPart": "olitef-construtor-fundamentos-a03-p01",
-    "source": "S13 p.30–32; simulado2025 N1 Q01; provas2025 N1 Q06 e N2 Q02",
+    "source": "S13 p.30 a 32; simulado2025 N1 Q01; provas2025 N1 Q06 e N2 Q02",
     "tiers": {
       "basico": {
         "activities": ["olitef-construtor-basico-autoral-precos"],
@@ -1129,7 +1129,7 @@
     "concept": "metas",
     "title": "Quanto falta e em quanto tempo?",
     "videoPart": "olitef-construtor-fundamentos-a03-p02",
-    "source": "S13 p.37–38; S14 parte1; provas2024 N2 Q07 e2025 N1 Q08",
+    "source": "S13 p.37 a 38; S14 parte1; provas2024 N2 Q07 e2025 N1 Q08",
     "tiers": {
       "basico": {
         "activities": ["olitef-construtor-basico-autoral-metas"],
@@ -1153,7 +1153,7 @@
     "concept": "porcentagem",
     "title": "Uma parte de qual total?",
     "videoPart": "olitef-construtor-fundamentos-a04-p01",
-    "source": "S13 p.31–32; guia Construtor/Inventor Matemática",
+    "source": "S13 p.31 a 32; guia Construtor/Inventor Matemática",
     "tiers": {
       "basico": {
         "activities": ["olitef-construtor-basico-autoral-porcentagem"],
@@ -1201,7 +1201,7 @@
     "concept": "juros-simples",
     "title": "O valor inicial como referência",
     "videoPart": "olitef-construtor-fundamentos-a05-p01",
-    "source": "S13 p.33–35; S14 p.30–32; S15 p.38–40",
+    "source": "S13 p.33 a 35; S14 p.30 a 32; S15 p.38 a 40",
     "tiers": {
       "basico": {
         "activities": ["olitef-construtor-basico-autoral-juros-simples"],
@@ -1225,7 +1225,7 @@
     "concept": "juros-compostos",
     "title": "Quando os juros entram na base",
     "videoPart": "olitef-construtor-fundamentos-a05-p02",
-    "source": "S13 p.34–35; prova2024 N1 Q01; prova2025 N2 Q07",
+    "source": "S13 p.34 a 35; prova2024 N1 Q01; prova2025 N2 Q07",
     "tiers": {
       "basico": {
         "activities": ["olitef-construtor-basico-autoral-juros-compostos"],
@@ -1249,7 +1249,7 @@
     "concept": "credito",
     "title": "Uma parcela faz parte de um compromisso",
     "videoPart": "olitef-construtor-fundamentos-a06-p01",
-    "source": "S13 p.18–20,38; PDF complementar p.32–34; simulado2025 N1 Q06",
+    "source": "S13 p.18 a 20,38; PDF complementar p.32 a 34; simulado2025 N1 Q06",
     "tiers": {
       "basico": {
         "activities": ["olitef-construtor-basico-autoral-credito"],
@@ -1321,7 +1321,7 @@
     "concept": "pib",
     "title": "Produção não conta toda a história",
     "videoPart": "olitef-construtor-fundamentos-a07-p02",
-    "source": "S13 p.36–37; S14 p.33–34; prova2025 N3 Q07",
+    "source": "S13 p.36 a 37; S14 p.33 a 34; prova2025 N3 Q07",
     "tiers": {
       "basico": {
         "activities": ["olitef-construtor-basico-autoral-pib"],
@@ -1345,7 +1345,7 @@
     "concept": "poupar",
     "title": "Guardar, investir e ter um objetivo",
     "videoPart": "olitef-construtor-fundamentos-a08-p01",
-    "source": "S13 p.21–22,39; PDF complementar p.21–25",
+    "source": "S13 p.21 a 22,39; PDF complementar p.21 a 25",
     "tiers": {
       "basico": {
         "activities": ["olitef-construtor-basico-autoral-poupar"],
@@ -1369,7 +1369,7 @@
     "concept": "risco",
     "title": "Risco, retorno, prazo e liquidez",
     "videoPart": "olitef-construtor-fundamentos-a08-p02",
-    "source": "S13 p.41–43; prova2025 N1 Q18; simulado2025 N2 Q15",
+    "source": "S13 p.41 a 43; prova2025 N1 Q18; simulado2025 N2 Q15",
     "tiers": {
       "basico": {
         "activities": ["olitef-construtor-basico-autoral-risco"],
@@ -1393,7 +1393,7 @@
     "concept": "renda-fixa",
     "title": "O que fica combinado na renda fixa?",
     "videoPart": "olitef-construtor-fundamentos-a09-p01",
-    "source": "S13 p.39–40; S14 p.36–37; prova2025 N1 Q15",
+    "source": "S13 p.39 a 40; S14 p.36 a 37; prova2025 N1 Q15",
     "tiers": {
       "basico": {
         "activities": ["olitef-construtor-basico-autoral-renda-fixa"],
@@ -1417,7 +1417,7 @@
     "concept": "indexadores",
     "title": "CDI, IPCA e comparações de rendimento",
     "videoPart": "olitef-construtor-fundamentos-a09-p02",
-    "source": "S13 p.40–41; prova2025 N3 Q12,15,17; CVM/educação financeira",
+    "source": "S13 p.40 a 41; prova2025 N3 Q12,15,17; CVM/educação financeira",
     "tiers": {
       "basico": {
         "activities": [
@@ -1450,7 +1450,7 @@
     "concept": "poupanca",
     "title": "Poupar é uma ação; poupança é um produto",
     "videoPart": "olitef-construtor-fundamentos-a10-p01",
-    "source": "S13 p.42–43; Banco Central: Remuneração dos Depósitos de Poupança, consulta12/12/2026",
+    "source": "S13 p.42 a 43; Banco Central: Remuneração dos Depósitos de Poupança, consulta12/12/2026",
     "tiers": {
       "basico": {
         "activities": [
@@ -1483,7 +1483,7 @@
     "concept": "titulos-publicos",
     "title": "Os títulos do Tesouro e seus objetivos",
     "videoPart": "olitef-construtor-fundamentos-a10-p02",
-    "source": "S13 p.43–44; S14 p.40–41; Tesouro Direto/Reserva, consulta12/12/2026",
+    "source": "S13 p.43 a 44; S14 p.40 a 41; Tesouro Direto/Reserva, consulta12/12/2026",
     "tiers": {
       "basico": {
         "activities": [
@@ -1522,7 +1522,7 @@
     "concept": "cdb",
     "title": "Quem recebe o empréstimo?",
     "videoPart": "olitef-construtor-fundamentos-a11-p01",
-    "source": "S13 p.44–45; provas2024 N1 Q10,2025 N3 Q18",
+    "source": "S13 p.44 a 45; provas2024 N1 Q10,2025 N3 Q18",
     "tiers": {
       "basico": {
         "activities": [
@@ -1558,7 +1558,7 @@
     "concept": "garantias",
     "title": "Proteção tem cobertura e limite",
     "videoPart": "olitef-construtor-fundamentos-a11-p02",
-    "source": "S13 p.41–42; FGC Sobre Garantia, consulta12/12/2026",
+    "source": "S13 p.41 a 42; FGC Sobre Garantia, consulta12/12/2026",
     "tiers": {
       "basico": {
         "activities": [
@@ -1591,7 +1591,7 @@
     "concept": "acoes",
     "title": "Emprestar e ser sócio são papéis diferentes",
     "videoPart": "olitef-construtor-fundamentos-a12-p01",
-    "source": "S13 p.46–49; S14 p.43–46; simulado2025 N1 Q20",
+    "source": "S13 p.46 a 49; S14 p.43 a 46; simulado2025 N1 Q20",
     "tiers": {
       "basico": {
         "activities": [
@@ -1624,7 +1624,7 @@
     "concept": "bolsa",
     "title": "Bolsa, índices e diferentes fundos",
     "videoPart": "olitef-construtor-fundamentos-a12-p02",
-    "source": "S13 p.47–49; provas2025 N2 Q19–20; CVM Fundos de Índice",
+    "source": "S13 p.47 a 49; provas2025 N2 Q19 a 20; CVM Fundos de Índice",
     "tiers": {
       "basico": {
         "activities": [
@@ -1660,7 +1660,7 @@
     "concept": "digital",
     "title": "Ofertas, pressão e proteção dos dados",
     "videoPart": "olitef-construtor-fundamentos-a13-p01",
-    "source": "PDF complementar p.40–49; simulado2025 N2 Q12,14; adaptação ao contexto brasileiro",
+    "source": "PDF complementar p.40 a 49; simulado2025 N2 Q12,14; adaptação ao contexto brasileiro",
     "tiers": {
       "basico": {
         "activities": ["olitef-construtor-basico-autoral-digital"],
@@ -1684,7 +1684,7 @@
     "concept": "prova",
     "title": "Como pensar e conferir suas respostas",
     "videoPart": "olitef-construtor-fundamentos-a13-p02",
-    "source": "S01 seções6–7; análise das provas2024–2025 e simulados2025",
+    "source": "S01 seções6 a 7; análise das provas2024 a 2025 e simulados2025",
     "tiers": {
       "basico": {
         "activities": ["olitef-construtor-basico-autoral-prova"],
@@ -1708,7 +1708,7 @@
     "concept": "dinheiro",
     "title": "Para que existe dinheiro?",
     "videoPart": "olitef-inventor-fundamentos-a01-p01",
-    "source": "S13 p.28–30; S14 p.25–27; S15 p.33–35",
+    "source": "S13 p.28 a 30; S14 p.25 a 27; S15 p.33 a 35",
     "tiers": {
       "basico": {
         "activities": ["olitef-inventor-basico-autoral-dinheiro"],
@@ -1732,7 +1732,7 @@
     "concept": "pagamentos",
     "title": "Dinheiro, conta, Pix e instituições",
     "videoPart": "olitef-inventor-fundamentos-a01-p02",
-    "source": "S13 p.29–30; S21 p.18–20; prova 2025 N2 Q10",
+    "source": "S13 p.29 a 30; S21 p.18 a 20; prova 2025 N2 Q10",
     "tiers": {
       "basico": {
         "activities": [
@@ -1765,7 +1765,7 @@
     "concept": "necessidades",
     "title": "O que importa nesta escolha?",
     "videoPart": "olitef-inventor-fundamentos-a02-p01",
-    "source": "S13 parte1; S14 parte1; PDF complementar p.11–16,32–34,40–41",
+    "source": "S13 parte1; S14 parte1; PDF complementar p.11 a 16,32 a 34,40 a 41",
     "tiers": {
       "basico": {
         "activities": ["olitef-inventor-basico-autoral-necessidades"],
@@ -1789,7 +1789,7 @@
     "concept": "orcamento",
     "title": "Entradas, saídas e saldo",
     "videoPart": "olitef-inventor-fundamentos-a02-p02",
-    "source": "S13 p.37–38; S14 p.34–35; PDF complementar p.26–31",
+    "source": "S13 p.37 a 38; S14 p.34 a 35; PDF complementar p.26 a 31",
     "tiers": {
       "basico": {
         "activities": ["olitef-inventor-basico-autoral-orcamento"],
@@ -1813,7 +1813,7 @@
     "concept": "precos",
     "title": "Comparar o que realmente se compra",
     "videoPart": "olitef-inventor-fundamentos-a03-p01",
-    "source": "S13 p.30–32; simulado2025 N1 Q01; provas2025 N1 Q06 e N2 Q02",
+    "source": "S13 p.30 a 32; simulado2025 N1 Q01; provas2025 N1 Q06 e N2 Q02",
     "tiers": {
       "basico": {
         "activities": ["olitef-inventor-basico-autoral-precos"],
@@ -1837,7 +1837,7 @@
     "concept": "metas",
     "title": "Quanto falta e em quanto tempo?",
     "videoPart": "olitef-inventor-fundamentos-a03-p02",
-    "source": "S13 p.37–38; S14 parte1; provas2024 N2 Q07 e2025 N1 Q08",
+    "source": "S13 p.37 a 38; S14 parte1; provas2024 N2 Q07 e2025 N1 Q08",
     "tiers": {
       "basico": {
         "activities": ["olitef-inventor-basico-autoral-metas"],
@@ -1861,7 +1861,7 @@
     "concept": "porcentagem",
     "title": "Uma parte de qual total?",
     "videoPart": "olitef-inventor-fundamentos-a04-p01",
-    "source": "S13 p.31–32; guia Construtor/Inventor Matemática",
+    "source": "S13 p.31 a 32; guia Construtor/Inventor Matemática",
     "tiers": {
       "basico": {
         "activities": ["olitef-inventor-basico-autoral-porcentagem"],
@@ -1909,7 +1909,7 @@
     "concept": "juros-simples",
     "title": "O valor inicial como referência",
     "videoPart": "olitef-inventor-fundamentos-a05-p01",
-    "source": "S13 p.33–35; S14 p.30–32; S15 p.38–40",
+    "source": "S13 p.33 a 35; S14 p.30 a 32; S15 p.38 a 40",
     "tiers": {
       "basico": {
         "activities": ["olitef-inventor-basico-autoral-juros-simples"],
@@ -1933,7 +1933,7 @@
     "concept": "juros-compostos",
     "title": "Quando os juros entram na base",
     "videoPart": "olitef-inventor-fundamentos-a05-p02",
-    "source": "S13 p.34–35; prova2024 N1 Q01; prova2025 N2 Q07",
+    "source": "S13 p.34 a 35; prova2024 N1 Q01; prova2025 N2 Q07",
     "tiers": {
       "basico": {
         "activities": ["olitef-inventor-basico-autoral-juros-compostos"],
@@ -1957,7 +1957,7 @@
     "concept": "credito",
     "title": "Uma parcela faz parte de um compromisso",
     "videoPart": "olitef-inventor-fundamentos-a06-p01",
-    "source": "S13 p.18–20,38; PDF complementar p.32–34; simulado2025 N1 Q06",
+    "source": "S13 p.18 a 20,38; PDF complementar p.32 a 34; simulado2025 N1 Q06",
     "tiers": {
       "basico": {
         "activities": ["olitef-inventor-basico-autoral-credito"],
@@ -2029,7 +2029,7 @@
     "concept": "pib",
     "title": "Produção não conta toda a história",
     "videoPart": "olitef-inventor-fundamentos-a07-p02",
-    "source": "S13 p.36–37; S14 p.33–34; prova2025 N3 Q07",
+    "source": "S13 p.36 a 37; S14 p.33 a 34; prova2025 N3 Q07",
     "tiers": {
       "basico": {
         "activities": ["olitef-inventor-basico-autoral-pib"],
@@ -2053,7 +2053,7 @@
     "concept": "poupar",
     "title": "Guardar, investir e ter um objetivo",
     "videoPart": "olitef-inventor-fundamentos-a08-p01",
-    "source": "S13 p.21–22,39; PDF complementar p.21–25",
+    "source": "S13 p.21 a 22,39; PDF complementar p.21 a 25",
     "tiers": {
       "basico": {
         "activities": ["olitef-inventor-basico-autoral-poupar"],
@@ -2077,7 +2077,7 @@
     "concept": "risco",
     "title": "Risco, retorno, prazo e liquidez",
     "videoPart": "olitef-inventor-fundamentos-a08-p02",
-    "source": "S13 p.41–43; prova2025 N1 Q18; simulado2025 N2 Q15",
+    "source": "S13 p.41 a 43; prova2025 N1 Q18; simulado2025 N2 Q15",
     "tiers": {
       "basico": {
         "activities": ["olitef-inventor-basico-autoral-risco"],
@@ -2101,7 +2101,7 @@
     "concept": "renda-fixa",
     "title": "O que fica combinado na renda fixa?",
     "videoPart": "olitef-inventor-fundamentos-a09-p01",
-    "source": "S13 p.39–40; S14 p.36–37; prova2025 N1 Q15",
+    "source": "S13 p.39 a 40; S14 p.36 a 37; prova2025 N1 Q15",
     "tiers": {
       "basico": {
         "activities": ["olitef-inventor-basico-autoral-renda-fixa"],
@@ -2125,7 +2125,7 @@
     "concept": "indexadores",
     "title": "CDI, IPCA e comparações de rendimento",
     "videoPart": "olitef-inventor-fundamentos-a09-p02",
-    "source": "S13 p.40–41; prova2025 N3 Q12,15,17; CVM/educação financeira",
+    "source": "S13 p.40 a 41; prova2025 N3 Q12,15,17; CVM/educação financeira",
     "tiers": {
       "basico": {
         "activities": [
@@ -2158,7 +2158,7 @@
     "concept": "poupanca",
     "title": "Poupar é uma ação; poupança é um produto",
     "videoPart": "olitef-inventor-fundamentos-a10-p01",
-    "source": "S13 p.42–43; Banco Central: Remuneração dos Depósitos de Poupança, consulta12/12/2026",
+    "source": "S13 p.42 a 43; Banco Central: Remuneração dos Depósitos de Poupança, consulta12/12/2026",
     "tiers": {
       "basico": {
         "activities": [
@@ -2191,7 +2191,7 @@
     "concept": "titulos-publicos",
     "title": "Os títulos do Tesouro e seus objetivos",
     "videoPart": "olitef-inventor-fundamentos-a10-p02",
-    "source": "S13 p.43–44; S14 p.40–41; Tesouro Direto/Reserva, consulta12/12/2026",
+    "source": "S13 p.43 a 44; S14 p.40 a 41; Tesouro Direto/Reserva, consulta12/12/2026",
     "tiers": {
       "basico": {
         "activities": [
@@ -2230,7 +2230,7 @@
     "concept": "cdb",
     "title": "Quem recebe o empréstimo?",
     "videoPart": "olitef-inventor-fundamentos-a11-p01",
-    "source": "S13 p.44–45; provas2024 N1 Q10,2025 N3 Q18",
+    "source": "S13 p.44 a 45; provas2024 N1 Q10,2025 N3 Q18",
     "tiers": {
       "basico": {
         "activities": [
@@ -2266,7 +2266,7 @@
     "concept": "garantias",
     "title": "Proteção tem cobertura e limite",
     "videoPart": "olitef-inventor-fundamentos-a11-p02",
-    "source": "S13 p.41–42; FGC Sobre Garantia, consulta12/12/2026",
+    "source": "S13 p.41 a 42; FGC Sobre Garantia, consulta12/12/2026",
     "tiers": {
       "basico": {
         "activities": [
@@ -2299,7 +2299,7 @@
     "concept": "acoes",
     "title": "Emprestar e ser sócio são papéis diferentes",
     "videoPart": "olitef-inventor-fundamentos-a12-p01",
-    "source": "S13 p.46–49; S14 p.43–46; simulado2025 N1 Q20",
+    "source": "S13 p.46 a 49; S14 p.43 a 46; simulado2025 N1 Q20",
     "tiers": {
       "basico": {
         "activities": [
@@ -2332,7 +2332,7 @@
     "concept": "bolsa",
     "title": "Bolsa, índices e diferentes fundos",
     "videoPart": "olitef-inventor-fundamentos-a12-p02",
-    "source": "S13 p.47–49; provas2025 N2 Q19–20; CVM Fundos de Índice",
+    "source": "S13 p.47 a 49; provas2025 N2 Q19 a 20; CVM Fundos de Índice",
     "tiers": {
       "basico": {
         "activities": [
@@ -2368,7 +2368,7 @@
     "concept": "digital",
     "title": "Ofertas, pressão e proteção dos dados",
     "videoPart": "olitef-inventor-fundamentos-a13-p01",
-    "source": "PDF complementar p.40–49; simulado2025 N2 Q12,14; adaptação ao contexto brasileiro",
+    "source": "PDF complementar p.40 a 49; simulado2025 N2 Q12,14; adaptação ao contexto brasileiro",
     "tiers": {
       "basico": {
         "activities": ["olitef-inventor-basico-autoral-digital"],
@@ -2392,7 +2392,7 @@
     "concept": "prova",
     "title": "Como pensar e conferir suas respostas",
     "videoPart": "olitef-inventor-fundamentos-a13-p02",
-    "source": "S01 seções6–7; análise das provas2024–2025 e simulados2025",
+    "source": "S01 seções6 a 7; análise das provas2024 a 2025 e simulados2025",
     "tiers": {
       "basico": {
         "activities": ["olitef-inventor-basico-autoral-prova"],
@@ -2416,7 +2416,7 @@
     "concept": "dinheiro",
     "title": "Para que existe dinheiro?",
     "videoPart": "olitef-arquiteto-fundamentos-a01-p01",
-    "source": "S13 p.28–30; S14 p.25–27; S15 p.33–35",
+    "source": "S13 p.28 a 30; S14 p.25 a 27; S15 p.33 a 35",
     "tiers": {
       "basico": {
         "activities": ["olitef-arquiteto-basico-autoral-dinheiro"],
@@ -2440,7 +2440,7 @@
     "concept": "pagamentos",
     "title": "Dinheiro, conta, Pix e instituições",
     "videoPart": "olitef-arquiteto-fundamentos-a01-p02",
-    "source": "S13 p.29–30; S21 p.18–20; prova 2025 N2 Q10",
+    "source": "S13 p.29 a 30; S21 p.18 a 20; prova 2025 N2 Q10",
     "tiers": {
       "basico": {
         "activities": [
@@ -2473,7 +2473,7 @@
     "concept": "necessidades",
     "title": "O que importa nesta escolha?",
     "videoPart": "olitef-arquiteto-fundamentos-a02-p01",
-    "source": "S13 parte1; S14 parte1; PDF complementar p.11–16,32–34,40–41",
+    "source": "S13 parte1; S14 parte1; PDF complementar p.11 a 16,32 a 34,40 a 41",
     "tiers": {
       "basico": {
         "activities": ["olitef-arquiteto-basico-autoral-necessidades"],
@@ -2497,7 +2497,7 @@
     "concept": "orcamento",
     "title": "Entradas, saídas e saldo",
     "videoPart": "olitef-arquiteto-fundamentos-a02-p02",
-    "source": "S13 p.37–38; S14 p.34–35; PDF complementar p.26–31",
+    "source": "S13 p.37 a 38; S14 p.34 a 35; PDF complementar p.26 a 31",
     "tiers": {
       "basico": {
         "activities": ["olitef-arquiteto-basico-autoral-orcamento"],
@@ -2521,7 +2521,7 @@
     "concept": "precos",
     "title": "Comparar o que realmente se compra",
     "videoPart": "olitef-arquiteto-fundamentos-a03-p01",
-    "source": "S13 p.30–32; simulado2025 N1 Q01; provas2025 N1 Q06 e N2 Q02",
+    "source": "S13 p.30 a 32; simulado2025 N1 Q01; provas2025 N1 Q06 e N2 Q02",
     "tiers": {
       "basico": {
         "activities": ["olitef-arquiteto-basico-autoral-precos"],
@@ -2545,7 +2545,7 @@
     "concept": "metas",
     "title": "Quanto falta e em quanto tempo?",
     "videoPart": "olitef-arquiteto-fundamentos-a03-p02",
-    "source": "S13 p.37–38; S14 parte1; provas2024 N2 Q07 e2025 N1 Q08",
+    "source": "S13 p.37 a 38; S14 parte1; provas2024 N2 Q07 e2025 N1 Q08",
     "tiers": {
       "basico": {
         "activities": ["olitef-arquiteto-basico-autoral-metas"],
@@ -2569,7 +2569,7 @@
     "concept": "porcentagem",
     "title": "Uma parte de qual total?",
     "videoPart": "olitef-arquiteto-fundamentos-a04-p01",
-    "source": "S13 p.31–32; guia Construtor/Inventor Matemática",
+    "source": "S13 p.31 a 32; guia Construtor/Inventor Matemática",
     "tiers": {
       "basico": {
         "activities": ["olitef-arquiteto-basico-autoral-porcentagem"],
@@ -2617,7 +2617,7 @@
     "concept": "juros-simples",
     "title": "O valor inicial como referência",
     "videoPart": "olitef-arquiteto-fundamentos-a05-p01",
-    "source": "S13 p.33–35; S14 p.30–32; S15 p.38–40",
+    "source": "S13 p.33 a 35; S14 p.30 a 32; S15 p.38 a 40",
     "tiers": {
       "basico": {
         "activities": ["olitef-arquiteto-basico-autoral-juros-simples"],
@@ -2641,7 +2641,7 @@
     "concept": "juros-compostos",
     "title": "Quando os juros entram na base",
     "videoPart": "olitef-arquiteto-fundamentos-a05-p02",
-    "source": "S13 p.34–35; prova2024 N1 Q01; prova2025 N2 Q07",
+    "source": "S13 p.34 a 35; prova2024 N1 Q01; prova2025 N2 Q07",
     "tiers": {
       "basico": {
         "activities": ["olitef-arquiteto-basico-autoral-juros-compostos"],
@@ -2665,7 +2665,7 @@
     "concept": "credito",
     "title": "Uma parcela faz parte de um compromisso",
     "videoPart": "olitef-arquiteto-fundamentos-a06-p01",
-    "source": "S13 p.18–20,38; PDF complementar p.32–34; simulado2025 N1 Q06",
+    "source": "S13 p.18 a 20,38; PDF complementar p.32 a 34; simulado2025 N1 Q06",
     "tiers": {
       "basico": {
         "activities": ["olitef-arquiteto-basico-autoral-credito"],
@@ -2737,7 +2737,7 @@
     "concept": "pib",
     "title": "Produção não conta toda a história",
     "videoPart": "olitef-arquiteto-fundamentos-a07-p02",
-    "source": "S13 p.36–37; S14 p.33–34; prova2025 N3 Q07",
+    "source": "S13 p.36 a 37; S14 p.33 a 34; prova2025 N3 Q07",
     "tiers": {
       "basico": {
         "activities": ["olitef-arquiteto-basico-autoral-pib"],
@@ -2761,7 +2761,7 @@
     "concept": "poupar",
     "title": "Guardar, investir e ter um objetivo",
     "videoPart": "olitef-arquiteto-fundamentos-a08-p01",
-    "source": "S13 p.21–22,39; PDF complementar p.21–25",
+    "source": "S13 p.21 a 22,39; PDF complementar p.21 a 25",
     "tiers": {
       "basico": {
         "activities": ["olitef-arquiteto-basico-autoral-poupar"],
@@ -2785,7 +2785,7 @@
     "concept": "risco",
     "title": "Risco, retorno, prazo e liquidez",
     "videoPart": "olitef-arquiteto-fundamentos-a08-p02",
-    "source": "S13 p.41–43; prova2025 N1 Q18; simulado2025 N2 Q15",
+    "source": "S13 p.41 a 43; prova2025 N1 Q18; simulado2025 N2 Q15",
     "tiers": {
       "basico": {
         "activities": ["olitef-arquiteto-basico-autoral-risco"],
@@ -2809,7 +2809,7 @@
     "concept": "renda-fixa",
     "title": "O que fica combinado na renda fixa?",
     "videoPart": "olitef-arquiteto-fundamentos-a09-p01",
-    "source": "S13 p.39–40; S14 p.36–37; prova2025 N1 Q15",
+    "source": "S13 p.39 a 40; S14 p.36 a 37; prova2025 N1 Q15",
     "tiers": {
       "basico": {
         "activities": ["olitef-arquiteto-basico-autoral-renda-fixa"],
@@ -2833,7 +2833,7 @@
     "concept": "indexadores",
     "title": "CDI, IPCA e comparações de rendimento",
     "videoPart": "olitef-arquiteto-fundamentos-a09-p02",
-    "source": "S13 p.40–41; prova2025 N3 Q12,15,17; CVM/educação financeira",
+    "source": "S13 p.40 a 41; prova2025 N3 Q12,15,17; CVM/educação financeira",
     "tiers": {
       "basico": {
         "activities": [
@@ -2866,7 +2866,7 @@
     "concept": "poupanca",
     "title": "Poupar é uma ação; poupança é um produto",
     "videoPart": "olitef-arquiteto-fundamentos-a10-p01",
-    "source": "S13 p.42–43; Banco Central: Remuneração dos Depósitos de Poupança, consulta12/12/2026",
+    "source": "S13 p.42 a 43; Banco Central: Remuneração dos Depósitos de Poupança, consulta12/12/2026",
     "tiers": {
       "basico": {
         "activities": [
@@ -2899,7 +2899,7 @@
     "concept": "titulos-publicos",
     "title": "Os títulos do Tesouro e seus objetivos",
     "videoPart": "olitef-arquiteto-fundamentos-a10-p02",
-    "source": "S13 p.43–44; S14 p.40–41; Tesouro Direto/Reserva, consulta12/12/2026",
+    "source": "S13 p.43 a 44; S14 p.40 a 41; Tesouro Direto/Reserva, consulta12/12/2026",
     "tiers": {
       "basico": {
         "activities": [
@@ -2938,7 +2938,7 @@
     "concept": "cdb",
     "title": "Quem recebe o empréstimo?",
     "videoPart": "olitef-arquiteto-fundamentos-a11-p01",
-    "source": "S13 p.44–45; provas2024 N1 Q10,2025 N3 Q18",
+    "source": "S13 p.44 a 45; provas2024 N1 Q10,2025 N3 Q18",
     "tiers": {
       "basico": {
         "activities": [
@@ -2974,7 +2974,7 @@
     "concept": "garantias",
     "title": "Proteção tem cobertura e limite",
     "videoPart": "olitef-arquiteto-fundamentos-a11-p02",
-    "source": "S13 p.41–42; FGC Sobre Garantia, consulta12/12/2026",
+    "source": "S13 p.41 a 42; FGC Sobre Garantia, consulta12/12/2026",
     "tiers": {
       "basico": {
         "activities": [
@@ -3007,7 +3007,7 @@
     "concept": "acoes",
     "title": "Emprestar e ser sócio são papéis diferentes",
     "videoPart": "olitef-arquiteto-fundamentos-a12-p01",
-    "source": "S13 p.46–49; S14 p.43–46; simulado2025 N1 Q20",
+    "source": "S13 p.46 a 49; S14 p.43 a 46; simulado2025 N1 Q20",
     "tiers": {
       "basico": {
         "activities": [
@@ -3040,7 +3040,7 @@
     "concept": "bolsa",
     "title": "Bolsa, índices e diferentes fundos",
     "videoPart": "olitef-arquiteto-fundamentos-a12-p02",
-    "source": "S13 p.47–49; provas2025 N2 Q19–20; CVM Fundos de Índice",
+    "source": "S13 p.47 a 49; provas2025 N2 Q19 a 20; CVM Fundos de Índice",
     "tiers": {
       "basico": {
         "activities": [
@@ -3124,7 +3124,7 @@
     "concept": "digital",
     "title": "Ofertas, pressão e proteção dos dados",
     "videoPart": "olitef-arquiteto-fundamentos-a14-p01",
-    "source": "PDF complementar p.40–49; simulado2025 N2 Q12,14; adaptação ao contexto brasileiro",
+    "source": "PDF complementar p.40 a 49; simulado2025 N2 Q12,14; adaptação ao contexto brasileiro",
     "tiers": {
       "basico": {
         "activities": ["olitef-arquiteto-basico-autoral-digital"],
@@ -3148,7 +3148,7 @@
     "concept": "prova",
     "title": "Como pensar e conferir suas respostas",
     "videoPart": "olitef-arquiteto-fundamentos-a14-p02",
-    "source": "S01 seções6–7; análise das provas2024–2025 e simulados2025",
+    "source": "S01 seções6 a 7; análise das provas2024 a 2025 e simulados2025",
     "tiers": {
       "basico": {
         "activities": ["olitef-arquiteto-basico-autoral-prova"],
@@ -3172,7 +3172,7 @@
     "concept": "dinheiro",
     "title": "Para que existe dinheiro?",
     "videoPart": "olitef-visionario-fundamentos-a01-p01",
-    "source": "S13 p.28–30; S14 p.25–27; S15 p.33–35",
+    "source": "S13 p.28 a 30; S14 p.25 a 27; S15 p.33 a 35",
     "tiers": {
       "basico": {
         "activities": ["olitef-visionario-basico-autoral-dinheiro"],
@@ -3196,7 +3196,7 @@
     "concept": "pagamentos",
     "title": "Dinheiro, conta, Pix e instituições",
     "videoPart": "olitef-visionario-fundamentos-a01-p02",
-    "source": "S13 p.29–30; S21 p.18–20; prova 2025 N2 Q10",
+    "source": "S13 p.29 a 30; S21 p.18 a 20; prova 2025 N2 Q10",
     "tiers": {
       "basico": {
         "activities": [
@@ -3229,7 +3229,7 @@
     "concept": "necessidades",
     "title": "O que importa nesta escolha?",
     "videoPart": "olitef-visionario-fundamentos-a02-p01",
-    "source": "S13 parte1; S14 parte1; PDF complementar p.11–16,32–34,40–41",
+    "source": "S13 parte1; S14 parte1; PDF complementar p.11 a 16,32 a 34,40 a 41",
     "tiers": {
       "basico": {
         "activities": ["olitef-visionario-basico-autoral-necessidades"],
@@ -3253,7 +3253,7 @@
     "concept": "orcamento",
     "title": "Entradas, saídas e saldo",
     "videoPart": "olitef-visionario-fundamentos-a02-p02",
-    "source": "S13 p.37–38; S14 p.34–35; PDF complementar p.26–31",
+    "source": "S13 p.37 a 38; S14 p.34 a 35; PDF complementar p.26 a 31",
     "tiers": {
       "basico": {
         "activities": ["olitef-visionario-basico-autoral-orcamento"],
@@ -3277,7 +3277,7 @@
     "concept": "precos",
     "title": "Comparar o que realmente se compra",
     "videoPart": "olitef-visionario-fundamentos-a03-p01",
-    "source": "S13 p.30–32; simulado2025 N1 Q01; provas2025 N1 Q06 e N2 Q02",
+    "source": "S13 p.30 a 32; simulado2025 N1 Q01; provas2025 N1 Q06 e N2 Q02",
     "tiers": {
       "basico": {
         "activities": ["olitef-visionario-basico-autoral-precos"],
@@ -3301,7 +3301,7 @@
     "concept": "metas",
     "title": "Quanto falta e em quanto tempo?",
     "videoPart": "olitef-visionario-fundamentos-a03-p02",
-    "source": "S13 p.37–38; S14 parte1; provas2024 N2 Q07 e2025 N1 Q08",
+    "source": "S13 p.37 a 38; S14 parte1; provas2024 N2 Q07 e2025 N1 Q08",
     "tiers": {
       "basico": {
         "activities": ["olitef-visionario-basico-autoral-metas"],
@@ -3325,7 +3325,7 @@
     "concept": "porcentagem",
     "title": "Uma parte de qual total?",
     "videoPart": "olitef-visionario-fundamentos-a04-p01",
-    "source": "S13 p.31–32; guia Construtor/Inventor Matemática",
+    "source": "S13 p.31 a 32; guia Construtor/Inventor Matemática",
     "tiers": {
       "basico": {
         "activities": ["olitef-visionario-basico-autoral-porcentagem"],
@@ -3373,7 +3373,7 @@
     "concept": "juros-simples",
     "title": "O valor inicial como referência",
     "videoPart": "olitef-visionario-fundamentos-a05-p01",
-    "source": "S13 p.33–35; S14 p.30–32; S15 p.38–40",
+    "source": "S13 p.33 a 35; S14 p.30 a 32; S15 p.38 a 40",
     "tiers": {
       "basico": {
         "activities": ["olitef-visionario-basico-autoral-juros-simples"],
@@ -3397,7 +3397,7 @@
     "concept": "juros-compostos",
     "title": "Quando os juros entram na base",
     "videoPart": "olitef-visionario-fundamentos-a05-p02",
-    "source": "S13 p.34–35; prova2024 N1 Q01; prova2025 N2 Q07",
+    "source": "S13 p.34 a 35; prova2024 N1 Q01; prova2025 N2 Q07",
     "tiers": {
       "basico": {
         "activities": ["olitef-visionario-basico-autoral-juros-compostos"],
@@ -3421,7 +3421,7 @@
     "concept": "credito",
     "title": "Uma parcela faz parte de um compromisso",
     "videoPart": "olitef-visionario-fundamentos-a06-p01",
-    "source": "S13 p.18–20,38; PDF complementar p.32–34; simulado2025 N1 Q06",
+    "source": "S13 p.18 a 20,38; PDF complementar p.32 a 34; simulado2025 N1 Q06",
     "tiers": {
       "basico": {
         "activities": ["olitef-visionario-basico-autoral-credito"],
@@ -3493,7 +3493,7 @@
     "concept": "pib",
     "title": "Produção não conta toda a história",
     "videoPart": "olitef-visionario-fundamentos-a07-p02",
-    "source": "S13 p.36–37; S14 p.33–34; prova2025 N3 Q07",
+    "source": "S13 p.36 a 37; S14 p.33 a 34; prova2025 N3 Q07",
     "tiers": {
       "basico": {
         "activities": ["olitef-visionario-basico-autoral-pib"],
@@ -3517,7 +3517,7 @@
     "concept": "poupar",
     "title": "Guardar, investir e ter um objetivo",
     "videoPart": "olitef-visionario-fundamentos-a08-p01",
-    "source": "S13 p.21–22,39; PDF complementar p.21–25",
+    "source": "S13 p.21 a 22,39; PDF complementar p.21 a 25",
     "tiers": {
       "basico": {
         "activities": ["olitef-visionario-basico-autoral-poupar"],
@@ -3541,7 +3541,7 @@
     "concept": "risco",
     "title": "Risco, retorno, prazo e liquidez",
     "videoPart": "olitef-visionario-fundamentos-a08-p02",
-    "source": "S13 p.41–43; prova2025 N1 Q18; simulado2025 N2 Q15",
+    "source": "S13 p.41 a 43; prova2025 N1 Q18; simulado2025 N2 Q15",
     "tiers": {
       "basico": {
         "activities": ["olitef-visionario-basico-autoral-risco"],
@@ -3565,7 +3565,7 @@
     "concept": "renda-fixa",
     "title": "O que fica combinado na renda fixa?",
     "videoPart": "olitef-visionario-fundamentos-a09-p01",
-    "source": "S13 p.39–40; S14 p.36–37; prova2025 N1 Q15",
+    "source": "S13 p.39 a 40; S14 p.36 a 37; prova2025 N1 Q15",
     "tiers": {
       "basico": {
         "activities": ["olitef-visionario-basico-autoral-renda-fixa"],
@@ -3589,7 +3589,7 @@
     "concept": "indexadores",
     "title": "CDI, IPCA e comparações de rendimento",
     "videoPart": "olitef-visionario-fundamentos-a09-p02",
-    "source": "S13 p.40–41; prova2025 N3 Q12,15,17; CVM/educação financeira",
+    "source": "S13 p.40 a 41; prova2025 N3 Q12,15,17; CVM/educação financeira",
     "tiers": {
       "basico": {
         "activities": [
@@ -3622,7 +3622,7 @@
     "concept": "poupanca",
     "title": "Poupar é uma ação; poupança é um produto",
     "videoPart": "olitef-visionario-fundamentos-a10-p01",
-    "source": "S13 p.42–43; Banco Central: Remuneração dos Depósitos de Poupança, consulta12/12/2026",
+    "source": "S13 p.42 a 43; Banco Central: Remuneração dos Depósitos de Poupança, consulta12/12/2026",
     "tiers": {
       "basico": {
         "activities": [
@@ -3655,7 +3655,7 @@
     "concept": "titulos-publicos",
     "title": "Os títulos do Tesouro e seus objetivos",
     "videoPart": "olitef-visionario-fundamentos-a10-p02",
-    "source": "S13 p.43–44; S14 p.40–41; Tesouro Direto/Reserva, consulta12/12/2026",
+    "source": "S13 p.43 a 44; S14 p.40 a 41; Tesouro Direto/Reserva, consulta12/12/2026",
     "tiers": {
       "basico": {
         "activities": [
@@ -3694,7 +3694,7 @@
     "concept": "cdb",
     "title": "Quem recebe o empréstimo?",
     "videoPart": "olitef-visionario-fundamentos-a11-p01",
-    "source": "S13 p.44–45; provas2024 N1 Q10,2025 N3 Q18",
+    "source": "S13 p.44 a 45; provas2024 N1 Q10,2025 N3 Q18",
     "tiers": {
       "basico": {
         "activities": [
@@ -3730,7 +3730,7 @@
     "concept": "garantias",
     "title": "Proteção tem cobertura e limite",
     "videoPart": "olitef-visionario-fundamentos-a11-p02",
-    "source": "S13 p.41–42; FGC Sobre Garantia, consulta12/12/2026",
+    "source": "S13 p.41 a 42; FGC Sobre Garantia, consulta12/12/2026",
     "tiers": {
       "basico": {
         "activities": [
@@ -3763,7 +3763,7 @@
     "concept": "acoes",
     "title": "Emprestar e ser sócio são papéis diferentes",
     "videoPart": "olitef-visionario-fundamentos-a12-p01",
-    "source": "S13 p.46–49; S14 p.43–46; simulado2025 N1 Q20",
+    "source": "S13 p.46 a 49; S14 p.43 a 46; simulado2025 N1 Q20",
     "tiers": {
       "basico": {
         "activities": [
@@ -3796,7 +3796,7 @@
     "concept": "bolsa",
     "title": "Bolsa, índices e diferentes fundos",
     "videoPart": "olitef-visionario-fundamentos-a12-p02",
-    "source": "S13 p.47–49; provas2025 N2 Q19–20; CVM Fundos de Índice",
+    "source": "S13 p.47 a 49; provas2025 N2 Q19 a 20; CVM Fundos de Índice",
     "tiers": {
       "basico": {
         "activities": [
@@ -3880,7 +3880,7 @@
     "concept": "digital",
     "title": "Ofertas, pressão e proteção dos dados",
     "videoPart": "olitef-visionario-fundamentos-a14-p01",
-    "source": "PDF complementar p.40–49; simulado2025 N2 Q12,14; adaptação ao contexto brasileiro",
+    "source": "PDF complementar p.40 a 49; simulado2025 N2 Q12,14; adaptação ao contexto brasileiro",
     "tiers": {
       "basico": {
         "activities": ["olitef-visionario-basico-autoral-digital"],
@@ -3904,7 +3904,7 @@
     "concept": "prova",
     "title": "Como pensar e conferir suas respostas",
     "videoPart": "olitef-visionario-fundamentos-a14-p02",
-    "source": "S01 seções6–7; análise das provas2024–2025 e simulados2025",
+    "source": "S01 seções6 a 7; análise das provas2024 a 2025 e simulados2025",
     "tiers": {
       "basico": {
         "activities": ["olitef-visionario-basico-autoral-prova"],
@@ -3928,7 +3928,7 @@
     "concept": "dinheiro",
     "title": "Para que existe dinheiro?",
     "videoPart": "olitef-realizador-fundamentos-a01-p01",
-    "source": "S13 p.28–30; S14 p.25–27; S15 p.33–35",
+    "source": "S13 p.28 a 30; S14 p.25 a 27; S15 p.33 a 35",
     "tiers": {
       "basico": {
         "activities": ["olitef-realizador-basico-autoral-dinheiro"],
@@ -3952,7 +3952,7 @@
     "concept": "pagamentos",
     "title": "Dinheiro, conta, Pix e instituições",
     "videoPart": "olitef-realizador-fundamentos-a01-p02",
-    "source": "S13 p.29–30; S21 p.18–20; prova 2025 N2 Q10",
+    "source": "S13 p.29 a 30; S21 p.18 a 20; prova 2025 N2 Q10",
     "tiers": {
       "basico": {
         "activities": [
@@ -3985,7 +3985,7 @@
     "concept": "necessidades",
     "title": "O que importa nesta escolha?",
     "videoPart": "olitef-realizador-fundamentos-a02-p01",
-    "source": "S13 parte1; S14 parte1; PDF complementar p.11–16,32–34,40–41",
+    "source": "S13 parte1; S14 parte1; PDF complementar p.11 a 16,32 a 34,40 a 41",
     "tiers": {
       "basico": {
         "activities": ["olitef-realizador-basico-autoral-necessidades"],
@@ -4009,7 +4009,7 @@
     "concept": "orcamento",
     "title": "Entradas, saídas e saldo",
     "videoPart": "olitef-realizador-fundamentos-a02-p02",
-    "source": "S13 p.37–38; S14 p.34–35; PDF complementar p.26–31",
+    "source": "S13 p.37 a 38; S14 p.34 a 35; PDF complementar p.26 a 31",
     "tiers": {
       "basico": {
         "activities": ["olitef-realizador-basico-autoral-orcamento"],
@@ -4033,7 +4033,7 @@
     "concept": "precos",
     "title": "Comparar o que realmente se compra",
     "videoPart": "olitef-realizador-fundamentos-a03-p01",
-    "source": "S13 p.30–32; simulado2025 N1 Q01; provas2025 N1 Q06 e N2 Q02",
+    "source": "S13 p.30 a 32; simulado2025 N1 Q01; provas2025 N1 Q06 e N2 Q02",
     "tiers": {
       "basico": {
         "activities": ["olitef-realizador-basico-autoral-precos"],
@@ -4057,7 +4057,7 @@
     "concept": "metas",
     "title": "Quanto falta e em quanto tempo?",
     "videoPart": "olitef-realizador-fundamentos-a03-p02",
-    "source": "S13 p.37–38; S14 parte1; provas2024 N2 Q07 e2025 N1 Q08",
+    "source": "S13 p.37 a 38; S14 parte1; provas2024 N2 Q07 e2025 N1 Q08",
     "tiers": {
       "basico": {
         "activities": ["olitef-realizador-basico-autoral-metas"],
@@ -4081,7 +4081,7 @@
     "concept": "porcentagem",
     "title": "Uma parte de qual total?",
     "videoPart": "olitef-realizador-fundamentos-a04-p01",
-    "source": "S13 p.31–32; guia Construtor/Inventor Matemática",
+    "source": "S13 p.31 a 32; guia Construtor/Inventor Matemática",
     "tiers": {
       "basico": {
         "activities": ["olitef-realizador-basico-autoral-porcentagem"],
@@ -4129,7 +4129,7 @@
     "concept": "juros-simples",
     "title": "O valor inicial como referência",
     "videoPart": "olitef-realizador-fundamentos-a05-p01",
-    "source": "S13 p.33–35; S14 p.30–32; S15 p.38–40",
+    "source": "S13 p.33 a 35; S14 p.30 a 32; S15 p.38 a 40",
     "tiers": {
       "basico": {
         "activities": ["olitef-realizador-basico-autoral-juros-simples"],
@@ -4153,7 +4153,7 @@
     "concept": "juros-compostos",
     "title": "Quando os juros entram na base",
     "videoPart": "olitef-realizador-fundamentos-a05-p02",
-    "source": "S13 p.34–35; prova2024 N1 Q01; prova2025 N2 Q07",
+    "source": "S13 p.34 a 35; prova2024 N1 Q01; prova2025 N2 Q07",
     "tiers": {
       "basico": {
         "activities": ["olitef-realizador-basico-autoral-juros-compostos"],
@@ -4177,7 +4177,7 @@
     "concept": "credito",
     "title": "Uma parcela faz parte de um compromisso",
     "videoPart": "olitef-realizador-fundamentos-a06-p01",
-    "source": "S13 p.18–20,38; PDF complementar p.32–34; simulado2025 N1 Q06",
+    "source": "S13 p.18 a 20,38; PDF complementar p.32 a 34; simulado2025 N1 Q06",
     "tiers": {
       "basico": {
         "activities": ["olitef-realizador-basico-autoral-credito"],
@@ -4249,7 +4249,7 @@
     "concept": "pib",
     "title": "Produção não conta toda a história",
     "videoPart": "olitef-realizador-fundamentos-a07-p02",
-    "source": "S13 p.36–37; S14 p.33–34; prova2025 N3 Q07",
+    "source": "S13 p.36 a 37; S14 p.33 a 34; prova2025 N3 Q07",
     "tiers": {
       "basico": {
         "activities": ["olitef-realizador-basico-autoral-pib"],
@@ -4273,7 +4273,7 @@
     "concept": "poupar",
     "title": "Guardar, investir e ter um objetivo",
     "videoPart": "olitef-realizador-fundamentos-a08-p01",
-    "source": "S13 p.21–22,39; PDF complementar p.21–25",
+    "source": "S13 p.21 a 22,39; PDF complementar p.21 a 25",
     "tiers": {
       "basico": {
         "activities": ["olitef-realizador-basico-autoral-poupar"],
@@ -4297,7 +4297,7 @@
     "concept": "risco",
     "title": "Risco, retorno, prazo e liquidez",
     "videoPart": "olitef-realizador-fundamentos-a08-p02",
-    "source": "S13 p.41–43; prova2025 N1 Q18; simulado2025 N2 Q15",
+    "source": "S13 p.41 a 43; prova2025 N1 Q18; simulado2025 N2 Q15",
     "tiers": {
       "basico": {
         "activities": ["olitef-realizador-basico-autoral-risco"],
@@ -4321,7 +4321,7 @@
     "concept": "renda-fixa",
     "title": "O que fica combinado na renda fixa?",
     "videoPart": "olitef-realizador-fundamentos-a09-p01",
-    "source": "S13 p.39–40; S14 p.36–37; prova2025 N1 Q15",
+    "source": "S13 p.39 a 40; S14 p.36 a 37; prova2025 N1 Q15",
     "tiers": {
       "basico": {
         "activities": ["olitef-realizador-basico-autoral-renda-fixa"],
@@ -4345,7 +4345,7 @@
     "concept": "indexadores",
     "title": "CDI, IPCA e comparações de rendimento",
     "videoPart": "olitef-realizador-fundamentos-a09-p02",
-    "source": "S13 p.40–41; prova2025 N3 Q12,15,17; CVM/educação financeira",
+    "source": "S13 p.40 a 41; prova2025 N3 Q12,15,17; CVM/educação financeira",
     "tiers": {
       "basico": {
         "activities": [
@@ -4378,7 +4378,7 @@
     "concept": "poupanca",
     "title": "Poupar é uma ação; poupança é um produto",
     "videoPart": "olitef-realizador-fundamentos-a10-p01",
-    "source": "S13 p.42–43; Banco Central: Remuneração dos Depósitos de Poupança, consulta12/12/2026",
+    "source": "S13 p.42 a 43; Banco Central: Remuneração dos Depósitos de Poupança, consulta12/12/2026",
     "tiers": {
       "basico": {
         "activities": [
@@ -4411,7 +4411,7 @@
     "concept": "titulos-publicos",
     "title": "Os títulos do Tesouro e seus objetivos",
     "videoPart": "olitef-realizador-fundamentos-a10-p02",
-    "source": "S13 p.43–44; S14 p.40–41; Tesouro Direto/Reserva, consulta12/12/2026",
+    "source": "S13 p.43 a 44; S14 p.40 a 41; Tesouro Direto/Reserva, consulta12/12/2026",
     "tiers": {
       "basico": {
         "activities": [
@@ -4450,7 +4450,7 @@
     "concept": "cdb",
     "title": "Quem recebe o empréstimo?",
     "videoPart": "olitef-realizador-fundamentos-a11-p01",
-    "source": "S13 p.44–45; provas2024 N1 Q10,2025 N3 Q18",
+    "source": "S13 p.44 a 45; provas2024 N1 Q10,2025 N3 Q18",
     "tiers": {
       "basico": {
         "activities": [
@@ -4486,7 +4486,7 @@
     "concept": "garantias",
     "title": "Proteção tem cobertura e limite",
     "videoPart": "olitef-realizador-fundamentos-a11-p02",
-    "source": "S13 p.41–42; FGC Sobre Garantia, consulta12/12/2026",
+    "source": "S13 p.41 a 42; FGC Sobre Garantia, consulta12/12/2026",
     "tiers": {
       "basico": {
         "activities": [
@@ -4519,7 +4519,7 @@
     "concept": "acoes",
     "title": "Emprestar e ser sócio são papéis diferentes",
     "videoPart": "olitef-realizador-fundamentos-a12-p01",
-    "source": "S13 p.46–49; S14 p.43–46; simulado2025 N1 Q20",
+    "source": "S13 p.46 a 49; S14 p.43 a 46; simulado2025 N1 Q20",
     "tiers": {
       "basico": {
         "activities": [
@@ -4552,7 +4552,7 @@
     "concept": "bolsa",
     "title": "Bolsa, índices e diferentes fundos",
     "videoPart": "olitef-realizador-fundamentos-a12-p02",
-    "source": "S13 p.47–49; provas2025 N2 Q19–20; CVM Fundos de Índice",
+    "source": "S13 p.47 a 49; provas2025 N2 Q19 a 20; CVM Fundos de Índice",
     "tiers": {
       "basico": {
         "activities": [
@@ -4636,7 +4636,7 @@
     "concept": "digital",
     "title": "Ofertas, pressão e proteção dos dados",
     "videoPart": "olitef-realizador-fundamentos-a14-p01",
-    "source": "PDF complementar p.40–49; simulado2025 N2 Q12,14; adaptação ao contexto brasileiro",
+    "source": "PDF complementar p.40 a 49; simulado2025 N2 Q12,14; adaptação ao contexto brasileiro",
     "tiers": {
       "basico": {
         "activities": ["olitef-realizador-basico-autoral-digital"],
@@ -4660,7 +4660,7 @@
     "concept": "prova",
     "title": "Como pensar e conferir suas respostas",
     "videoPart": "olitef-realizador-fundamentos-a14-p02",
-    "source": "S01 seções6–7; análise das provas2024–2025 e simulados2025",
+    "source": "S01 seções6 a 7; análise das provas2024 a 2025 e simulados2025",
     "tiers": {
       "basico": {
         "activities": ["olitef-realizador-basico-autoral-prova"],

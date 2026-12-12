@@ -1,4 +1,4 @@
-# Educação financeira • Arquiteto — Analisando dinheiro e investimentos
+# Educação financeira • Arquiteto: Analisando dinheiro e investimentos
 
 Curso em vídeo com apostila ilustrada opcional. Os roteiros são arquivos da equipe; não são aulas obrigatórias em texto.
 

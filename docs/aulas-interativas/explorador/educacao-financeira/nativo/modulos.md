@@ -1,6 +1,6 @@
-# Educação financeira • Explorador — Descobrindo o dinheiro
+# Educação financeira • Explorador: Descobrindo o dinheiro
 
-**Título do curso:** Educação financeira • Explorador — Descobrindo o dinheiro
+**Título do curso:** Educação financeira • Explorador: Descobrindo o dinheiro
 
 **Descrição curta:** Aprender educação financeira com explicações em vídeo e prática progressiva.
 

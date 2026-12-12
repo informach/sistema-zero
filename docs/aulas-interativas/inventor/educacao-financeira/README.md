@@ -1,4 +1,4 @@
-# Educação financeira • Inventor — Entendendo as escolhas financeiras
+# Educação financeira • Inventor: Entendendo as escolhas financeiras
 
 Curso em vídeo com apostila ilustrada opcional. Os roteiros são arquivos da equipe; não são aulas obrigatórias em texto.
 
