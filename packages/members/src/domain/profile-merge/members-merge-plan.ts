@@ -252,6 +252,8 @@ export const MEMBERS_MERGE_KEPT_TABLES: readonly MergeKeptTable[] = [
   { table: 'entitlements', owner: 'user_only' },
   { table: 'journey_executions', owner: 'profile' },
   { table: 'learner_band_snapshots', owner: 'profile' },
+  // A versão de idade é do perfil Auth de origem: uma dica nunca transfere autoridade ao destino.
+  { table: 'family_dependency_dirty_profiles', owner: 'profile' },
   { table: 'league_membership', owner: 'user_audience' },
   { table: 'parent_controls', owner: 'user_only' },
   { table: 'profile_preferences', owner: 'user_only' },

@@ -453,6 +453,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         [cut + 90 * DAY, 'export', false],
         [cut + 10 * DAY, 'start', false],
       ] as const) {
+        now = instant
         const query = { profileId, resource: work, action }
         expect(
           licenseCoverage(query, await current.currentRights.evidence(query), new Date(instant))
@@ -582,6 +583,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           [cut + 90 * DAY - 1, true],
           [cut + 90 * DAY, false],
         ] as const) {
+          now = instant
           expect(
             licenseCoverage(query, await current.currentRights.evidence(query), new Date(instant))
               .state === 'covered',

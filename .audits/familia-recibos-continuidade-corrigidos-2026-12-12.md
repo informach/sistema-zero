@@ -29,3 +29,16 @@ Validação local leve: 31 testes, 89 asserções, seis arquivos. Inclui recibo
 sem grafo nativo, fatos ausentes/antigos, intervalo alterado, histórico terminal
 e limite do fato sem recriar uma vaga. Biome e diff passaram. A qualificação
 SQL e de tipos desta alteração ainda precisa concluir; não foi implantada.
+
+O job `150471927489` de `938584b2d3` passou nos dois novos casos de recibo
+posterior à correção. Encontrou uma fixture antiga que avaliava datas de 30/90
+dias enquanto lia fatos financeiros com o relógio ainda parado no dia 10.
+Com a origem financeira agora vinculada à janela curta do Auth, essa avaliação
+deve ser recusada. A fixture passa a ler cada limite com o relógio da própria
+data; as expectativas e os prazos do produto permanecem.
+
+O CI completo de `946d3b023d`, job `150468732069`, apontou também a fila de
+idade ausente do plano de junção. Ela permanece com o perfil de origem: seus
+números de versão são específicos daquele perfil Auth e não podem ser
+transferidos ao destino como autoridade. O teste integral do plano e da
+cobertura de exclusão passou localmente em 130 testes/500 asserções.
