@@ -40,7 +40,6 @@ export {
   projectCheckInputs,
 } from './projectCheckModel'
 
-
 const valueBlockTypes = new Set(
   SERVER_BLOCK_CATALOG.filter((block) => block.connections.output !== undefined).map(
     (block) => block.type,
@@ -215,7 +214,6 @@ export function prepareStudioSectionObjectives(
 /** Perfis 3D usam o Three oficial empacotado no executor; não são sprites 2D. */
 const record = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value)
-
 
 export function studioSectionCompletionReview(
   sections: LessonSection[],

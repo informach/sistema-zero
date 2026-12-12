@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "environment": "staging",
+  "qualificationRun": "49027044042",
+  "qualifiedSource": "3b875a2120d4697605f5ea3748e974219120f4e9",
+  "beforeSha256": "791b5c533b7722660ef08566beb1966050fe31ed2270f258b5bdf25701738463",
+  "afterSha256": "eb602b98c022d2bfc354aba523f4cc37fdfa18a50ea00fdc469e83fac3b8193c",
+  "beforePolicySha256": "293ffdef232ef5f3239d5ccf1ec918e79c386cd42ffbf181651d034ffc6e14ec",
+  "afterPolicySha256": "ef6f028fe85bae8e86e5a0fa07d2414919f2cd97dc34f3a6e0187f1e42dbc9fb",
+  "previousRuntimeSha256": "cd2b449386dfcc7975b29faac0a378f8ce8c4daf222ce02e6de334e721a4a07e",
+  "runtimeManifestSha256": "9953da8f014c19df4dd430ef5605d9bba2f08eddd45bc128bd1669fd342e9f30",
+  "distributionSha256": "540986555ddb5849f6772a2269068173d9d9a0ebd19beb7426fb7ee993e40867",
+  "markerSha256": "36ad7c1bdd351ac7e47edea1eb1e324a9e96c2e4b5ce076d115ba7588242ba22",
+  "planSha256": "fbac1216dc03b5d7999bfe51ede75bc265ba760003e281e585027192278eb14b"
+}
