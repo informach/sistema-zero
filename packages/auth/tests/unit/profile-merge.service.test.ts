@@ -315,7 +315,7 @@ function service(
   log: string[],
   behavior: Partial<Record<ProfileMergePeer, PeerBehavior>> = {},
   allowed: (profileId: string) => boolean = () => true,
-  options: { previewWaitMs?: number } = {},
+  options: { previewWaitMs?: number; guardianAuthority?: GuardianAuthorizationRepository } = {},
 ) {
   const repository = fakeRepository(log)
   const guardianAuthority: GuardianAuthorizationRepository = {
@@ -341,6 +341,23 @@ function service(
 }
 
 describe('o passo seguinte', () => {
+  test('a decisão de outra sessão da mesma conta não autoriza iniciar uma junção', async () => {
+    const { merges, repository } = service([], {}, () => true, {
+      guardianAuthority: {
+        authorize: async (request) => ({
+          actor: { ...request.actor, sessionId: RUN },
+          profileId: request.profileId,
+          permission: request.permission,
+          allowed: true,
+          authorizationVersion: 1,
+          validUntil: new Date(Date.now() + 1500).toISOString(),
+        }),
+      },
+    })
+    await expect(merges.start(ACTOR, pair)).rejects.toBeInstanceOf(ProfileMergeNotAllowedError)
+    expect(repository.state.run).toBeNull()
+  })
+
   test('na aplicação, o primeiro não feito; na volta, o último feito', () => {
     expect(nextProfileMergeStep('running', {})).toBe('auth_fence')
     const done = (state: 'done' | 'reverted') => ({ state, at: now.toISOString() })

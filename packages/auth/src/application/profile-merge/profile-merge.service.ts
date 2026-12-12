@@ -132,6 +132,7 @@ export class ProfileMergeService {
     const validUntil = Date.parse(answer.validUntil)
     if (
       answer.actor.userId !== request.actor.userId ||
+      answer.actor.sessionId !== request.actor.sessionId ||
       answer.profileId !== request.profileId ||
       answer.permission !== request.permission ||
       validUntil > now.getTime() + 2_000

@@ -12,7 +12,7 @@ import {
   type PrepareProfileMergeStaffCase,
   profileMergeChoicesHash,
 } from '@sistemazero/core/profile-merge'
-import { and, eq } from 'drizzle-orm'
+import { eq } from 'drizzle-orm'
 import { SchoolAccessService } from '../../src/application/school-access/school-access.service'
 import {
   AccountRemovalRequiredError,
@@ -584,21 +584,16 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
     await nominateGuardian(student.provisionalId)
     const target = await familyChild()
     const second = await fixture.session()
+    const initiator = { actorId: second.userId, sessionId: second.sessionId }
     for (const profileId of [student.provisionalId, target]) {
-      await conn.db
-        .update(profileGuardians)
-        .set({ role: 'companion' })
-        .where(
-          and(eq(profileGuardians.profileId, profileId), eq(profileGuardians.userId, adult.id)),
-        )
       await fixture.guardian(
         profileId,
         second.userId,
         ['read_progress', 'organize_activities', 'manage_consents'],
-        'principal',
+        'companion',
       )
     }
-    const candidates = await merges.candidates(actor(), target, {
+    const candidates = await merges.candidates(initiator, target, {
       organizes: async (ids) => new Set(ids),
       hasWork: async () => true,
     })
@@ -611,7 +606,7 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
     const prove = (profileId: string) =>
       authority.authorize(
         {
-          actor: { userId: adult.id, sessionId: adultSessionId },
+          actor: { userId: initiator.actorId, sessionId: initiator.sessionId },
           profileId,
           permission: 'organize_activities',
         },
@@ -627,7 +622,7 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
       target: new Date(targetProof.validUntil),
       source: new Date(sourceProof.validUntil),
     }
-    expect(await merges.startFromProfiles(actor(), runId, pair, authorized)).toMatchObject({
+    expect(await merges.startFromProfiles(initiator, runId, pair, authorized)).toMatchObject({
       created: true,
     })
     await merges.storePreview(runId, {
@@ -642,25 +637,21 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
         previewedAt: new Date().toISOString(),
       })),
     })
-    const view = await merges.read(actor(), runId)
+    const view = await merges.read(initiator, runId)
     if (!view.preview) throw new Error('Prévia sintética ausente.')
     const command = {
       previewHash: view.preview.previewHash,
       choices: {},
       acknowledged: true as const,
     }
-    expect(await merges.consent(actor(), runId, command, authorized)).toMatchObject({
+    expect(await merges.consent(initiator, runId, command, authorized)).toMatchObject({
       state: 'preview',
       consent: { required: 2, confirmed: 1 },
     })
-    expect(
-      await merges.consent(
-        { actorId: second.userId, sessionId: second.sessionId },
-        runId,
-        command,
-        authorized,
-      ),
-    ).toMatchObject({ state: 'consented', consent: { required: 2, confirmed: 2 } })
+    expect(await merges.consent(actor(), runId, command, authorized)).toMatchObject({
+      state: 'consented',
+      consent: { required: 2, confirmed: 2 },
+    })
   })
 
   test('os candidatos da página do filho: o assumido aparece para o outro perfil da conta', async () => {

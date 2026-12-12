@@ -47,6 +47,7 @@ import {
 import { SchoolAccessUnavailableError } from '../../../domain/school-access/errors'
 import { readAuthSnapshot } from './auth-read-snapshot'
 import type { Database } from './db'
+import { readGuardian } from './family.repository'
 import {
   guardianActionRosterForProfiles,
   readGuardianActionProfilesOn,
@@ -65,7 +66,6 @@ import {
   learnerRemovalOperations,
   institutionLearnerProfiles as learners,
   profileAdmissions,
-  profileGuardians,
   profiles,
   profileMergeRuns as runs,
   institutionSchoolSessions as sessions,
@@ -280,37 +280,30 @@ function sameAccount(source: ProfileRow, target: ProfileRow): boolean {
 }
 
 /**
- * Quem junta o perfil assumido (coorte b) manda nele como dono: no perfil legado (sem custódia), a
- * conta dona; no perfil da família, a guarda principal ativa. Organizar as atividades não basta: a
- * junção arquiva S e leva o que é dele para F, o que pede o mesmo que arquivar o perfil.
+ * Origem compatível e permissão atual, sem hierarquia entre responsáveis. O consenso dos
+ * afetados é conferido separadamente antes de qualquer movimentação da junção.
  */
-async function ownsSource(db: Reader, actorId: string, source: ProfileRow): Promise<boolean> {
+async function canManageSource(
+  db: Reader,
+  actorId: string,
+  source: ProfileRow,
+  now: Date,
+): Promise<boolean> {
   if (source.custodyKind === null) return source.accountUserId === actorId
-  const [guardian] = await db
-    .select({ userId: profileGuardians.userId })
-    .from(profileGuardians)
-    .where(
-      and(
-        eq(profileGuardians.profileId, source.id),
-        eq(profileGuardians.userId, actorId),
-        eq(profileGuardians.role, 'principal'),
-        eq(profileGuardians.state, 'active'),
-      ),
-    )
-    .limit(1)
-  return Boolean(guardian)
+  return (await readGuardian(db, actorId, source.id, 'organize_activities', now, true)) !== null
 }
 
 const SOURCE_AUTHORITY_MESSAGE =
-  'Só o responsável principal pelo perfil que veio da escola pode juntar os dois perfis, e os dois precisam ser da mesma família.'
+  'Os perfis precisam ter uma origem compatível, e você precisa de permissão para organizá-los.'
 
 async function assertSourceAuthority(
   db: Reader,
   actorId: string,
   source: ProfileRow,
   target: ProfileRow,
+  now: Date,
 ) {
-  if (!sameAccount(source, target) || !(await ownsSource(db, actorId, source)))
+  if (!sameAccount(source, target) || !(await canManageSource(db, actorId, source, now)))
     throw new ProfileMergeNotAllowedError(SOURCE_AUTHORITY_MESSAGE)
 }
 
@@ -514,7 +507,7 @@ export class DrizzleProfileMergeRepository {
   /**
    * As coortes a e b. `authorized` traz até quando vale a guarda de agora do adulto (2 s) sobre
    * cada perfil que ele organiza; F sempre, S só na coorte b (S da coorte a não tem guarda). Na
-   * coorte b, S e F são da mesma conta e o adulto é o dono de S (conta dona ou guarda principal).
+   * coorte b, S e F preservam sua origem e o adulto tem permissão atual em ambos.
    */
   async startFromProfiles(
     actor: ProfileMergeActor,
@@ -541,7 +534,7 @@ export class DrizzleProfileMergeRepository {
       await assertNotMerged(tx, source.id)
       if (origin === 'taken_provisional') {
         if (!authorized.source) throw new ProfileMergeNotAllowedError()
-        await assertSourceAuthority(tx, actor.actorId, source, target)
+        await assertSourceAuthority(tx, actor.actorId, source, target, this.clock())
         await assertTargetFreeInSchool(tx, learner, target.id)
       }
       assertSameBirth(source, target)
@@ -959,7 +952,8 @@ export class DrizzleProfileMergeRepository {
       if (!organized.has(pair.target.id)) continue
       if (
         pair.origin === 'taken_provisional' &&
-        (!organized.has(pair.source.id) || !(await ownsSource(this.db, actor.actorId, pair.source)))
+        (!organized.has(pair.source.id) ||
+          !(await canManageSource(this.db, actor.actorId, pair.source, this.clock())))
       )
         continue
       const [last] = await this.db
@@ -1246,7 +1240,8 @@ export class DrizzleProfileMergeRepository {
     } else if (cohortOf(learner, source, target.id) !== row.origin) {
       throw new ProfileMergeConsentMismatchError()
     }
-    if (row.origin === 'taken_provisional') await assertSourceAuthority(tx, actorId, source, target)
+    if (row.origin === 'taken_provisional')
+      await assertSourceAuthority(tx, actorId, source, target, this.clock())
     assertSameBirth(source, target)
   }
 
