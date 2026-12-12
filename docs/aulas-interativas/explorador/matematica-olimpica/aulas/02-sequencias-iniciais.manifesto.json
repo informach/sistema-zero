@@ -1,0 +1,136 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-explorador",
+  "lessonSlug": "matematica-olimpica-explorador-02-sequencias-iniciais",
+  "title": "Blocos repetidos e sequências que crescem",
+  "blocks": [
+    {
+      "key": "video-2-ideia",
+      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 02-sequencias-iniciais.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-2-ideia-1",
+      "plannedVideo": "Título: O que se repete\n\nFala integral e direção visual no roteiro 02-sequencias-iniciais.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-2-ideia-2",
+      "plannedVideo": "Título: De 2 em 2, de 5 em 5\n\nFala integral e direção visual no roteiro 02-sequencias-iniciais.roteiro.md, Parte 3."
+    },
+    {
+      "key": "video-2-ideia-3",
+      "plannedVideo": "Título: Sequências que crescem\n\nFala integral e direção visual no roteiro 02-sequencias-iniciais.roteiro.md, Parte 4."
+    },
+    {
+      "key": "video-2-ideia-4",
+      "plannedVideo": "Título: Figuras que crescem\n\nFala integral e direção visual no roteiro 02-sequencias-iniciais.roteiro.md, Parte 5."
+    },
+    {
+      "key": "video-2-ideia-5",
+      "plannedVideo": "Título: Achar o que falta\n\nFala integral e direção visual no roteiro 02-sequencias-iniciais.roteiro.md, Parte 6."
+    },
+    {
+      "key": "video-2-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 02-sequencias-iniciais.roteiro.md, Parte 7."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A ideia que organiza a solução",
+      "objective": "Explicar e aplicar blocos repetidos e sequências que crescem, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-2-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "O que se repete",
+      "objective": "Explicar e aplicar blocos repetidos e sequências que crescem, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-2-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2-ideia-1"]
+      }
+    },
+    {
+      "key": "ideia-2",
+      "title": "De 2 em 2, de 5 em 5",
+      "objective": "Explicar e aplicar blocos repetidos e sequências que crescem, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-2-ideia-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2-ideia-2"]
+      }
+    },
+    {
+      "key": "ideia-3",
+      "title": "Sequências que crescem",
+      "objective": "Explicar e aplicar blocos repetidos e sequências que crescem, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-2-ideia-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2-ideia-3"]
+      }
+    },
+    {
+      "key": "ideia-4",
+      "title": "Figuras que crescem",
+      "objective": "Explicar e aplicar blocos repetidos e sequências que crescem, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-2-ideia-4"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2-ideia-4"]
+      }
+    },
+    {
+      "key": "ideia-5",
+      "title": "Achar o que falta",
+      "objective": "Explicar e aplicar blocos repetidos e sequências que crescem, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-2-ideia-5"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2-ideia-5"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Uma escolha sua",
+      "objective": "Explicar e aplicar blocos repetidos e sequências que crescem, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-2-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2-conferir"]
+      }
+    }
+  ]
+}

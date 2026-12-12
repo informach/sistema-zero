@@ -1,0 +1,25 @@
+[engaging, energetic, conversational voice] Um polinômio é uma soma de termos com expoentes inteiros não negativos da variável. Seu grau é o maior expoente de coeficiente não nulo; o polinômio zero precisa de tratamento separado. Avaliar em um substitui cada potência por um e fornece a soma dos coeficientes. Se a é raiz, x menos a é fator. Dividir por x menos a deixa resto igual ao valor do polinômio em a. Fatorar permite estudar raízes e sinais sem expandir tudo. Em uma quadrática, soma e produto das raízes se relacionam com os coeficientes, considerando multiplicidades. Uma identidade precisa valer para todos os valores admissíveis; coincidir em um único valor não basta. Ao cancelar fatores em uma expressão racional, conserve as restrições do denominador original.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Comece dizendo o que esta situação pede. Escolha desenho, tabela ou conta para acompanhá-la. Identifique os dados, a condição e a pergunta antes de decidir. P(x) é igual a x ao quadrado menos 5x mais 3. Calcule P(1). Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. P(1) é igual a 1 menos 5 mais 3 é igual a -1. Se alguma operação ou palavra for nova, retome-a com o exemplo antes de avançar.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Identifique os dados, a condição e a pergunta antes de decidir. P(x) é igual a x ao quadrado menos 6x mais 4. Calcule P(1). Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. P(1) é igual a 1 menos 6 mais 4 é igual a -1. Compare o raciocínio com o modelo. Apoio de leitura continua disponível.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Resolva este caso em etapas e mantenha um registro que permita retomar depois. Identifique os dados, a condição e a pergunta antes de decidir. Qual é o resto de x ao cubo mais 2x mais 5 na divisão por x menos 2? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Pelo teorema do resto, P(2) é igual a 8 mais 4 mais 5 é igual a 17. Confira a unidade e as condições; você pode explicar por fala ou esquema antes da escrita.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Observe uma mudança na pergunta e decida quais partes do método permanecem úteis. Identifique os dados, a condição e a pergunta antes de decidir. Qual é o resto de x ao cubo mais 3x mais 6 na divisão por x menos 2? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Pelo teorema do resto, P(2) é igual a 8 mais 6 mais 6 é igual a 20. Diga por que a resposta atende à situação, além de conferir a conta.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Prepare uma justificativa para este novo caso, com o apoio necessário. Identifique os dados, a condição e a pergunta antes de decidir. P(x) é igual a x ao quadrado menos 7x mais 12. Fatore, encontre as raízes e explique como soma e produto confirmam a fatoração. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. P(x) é igual a (x menos 4)(x menos 3); raízes 4 e 3, com multiplicidade se forem iguais. Soma é igual a 7, produto é igual a 12. Combine uma retomada em outro contexto e observe se consegue escolher o método. A experiência anterior não dispensa essa verificação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Confundir uma igualdade válida num ponto com identidade, ou cancelar parcelas em vez de fatores. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.

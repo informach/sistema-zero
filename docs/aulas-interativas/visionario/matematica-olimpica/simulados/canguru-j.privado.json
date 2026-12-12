@@ -1,0 +1,1242 @@
+{
+  "id": "canguru-j",
+  "titulo": "Canguru J · 1º–2º EM",
+  "band": "visionario",
+  "questoes": 30,
+  "minutos": 100,
+  "discursivo": false,
+  "items": [
+    {
+      "topic": "funcao",
+      "prompt": "Se f(x)=2x+4, quanto vale f(6)?",
+      "answer": "16",
+      "value": 16.0,
+      "kind": "numeric",
+      "solution": "Substituindo x=6: 2×6+4=16.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "16"
+        },
+        {
+          "id": "B",
+          "label": "18"
+        },
+        {
+          "id": "C",
+          "label": "15"
+        },
+        {
+          "id": "D",
+          "label": "17"
+        },
+        {
+          "id": "E",
+          "label": "14"
+        }
+      ],
+      "correctChoice": "A",
+      "id": "exam.mo.canguru-j.1",
+      "number": 1,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 3
+    },
+    {
+      "topic": "polinomio",
+      "prompt": "P(x)=x²−4x+6. Calcule P(1).",
+      "answer": "3",
+      "value": 3.0,
+      "kind": "numeric",
+      "solution": "P(1)=1−4+6=3.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "2"
+        },
+        {
+          "id": "B",
+          "label": "4"
+        },
+        {
+          "id": "C",
+          "label": "1"
+        },
+        {
+          "id": "D",
+          "label": "5"
+        },
+        {
+          "id": "E",
+          "label": "3"
+        }
+      ],
+      "correctChoice": "E",
+      "id": "exam.mo.canguru-j.2",
+      "number": 2,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 3
+    },
+    {
+      "topic": "recorrencia",
+      "prompt": "Uma sequência tem a1=2 e a(n+1)=2a(n)+1. Qual é o valor de a5?",
+      "answer": "47",
+      "value": 47.0,
+      "kind": "numeric",
+      "solution": "Faça bn=an+1. Então b(n+1)=2bn e b1=3. Logo an=3·2^(n−1)−1; para n=5, vale 47.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "46"
+        },
+        {
+          "id": "B",
+          "label": "45"
+        },
+        {
+          "id": "C",
+          "label": "49"
+        },
+        {
+          "id": "D",
+          "label": "47"
+        },
+        {
+          "id": "E",
+          "label": "48"
+        }
+      ],
+      "correctChoice": "D",
+      "id": "exam.mo.canguru-j.3",
+      "number": 3,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 3
+    },
+    {
+      "topic": "combinatoria",
+      "prompt": "Entre 11 pessoas, formam-se comissões de três. Duas pessoas específicas não podem participar juntas. Quantas comissões são permitidas?",
+      "answer": "156",
+      "value": 156.0,
+      "kind": "numeric",
+      "solution": "Total C(11,3)=165. Proibidas: as duas fixas e uma das outras 9. Restam 156.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "158"
+        },
+        {
+          "id": "B",
+          "label": "156"
+        },
+        {
+          "id": "C",
+          "label": "157"
+        },
+        {
+          "id": "D",
+          "label": "155"
+        },
+        {
+          "id": "E",
+          "label": "154"
+        }
+      ],
+      "correctChoice": "B",
+      "id": "exam.mo.canguru-j.4",
+      "number": 4,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 3
+    },
+    {
+      "topic": "gavetas",
+      "prompt": "Uma urna contém 9 peças A, 11 peças B e 13 peças C. Sem olhar, qual é o menor número de retiradas que garante pelo menos uma peça de cada tipo?",
+      "answer": "25",
+      "value": 25.0,
+      "kind": "numeric",
+      "solution": "Para evitar A, podem sair todas as B e C: 24. A retirada seguinte garante A e, por consequência, os três tipos. Com 24, ainda é possível faltar A.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "26"
+        },
+        {
+          "id": "B",
+          "label": "24"
+        },
+        {
+          "id": "C",
+          "label": "27"
+        },
+        {
+          "id": "D",
+          "label": "25"
+        },
+        {
+          "id": "E",
+          "label": "23"
+        }
+      ],
+      "correctChoice": "D",
+      "id": "exam.mo.canguru-j.5",
+      "number": 5,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 3
+    },
+    {
+      "topic": "angulos",
+      "prompt": "Um retângulo tem perímetro 70 cm. Seu comprimento é 13 cm maior que a largura. Qual é sua área?",
+      "answer": "264",
+      "value": 264.0,
+      "kind": "numeric",
+      "solution": "Soma dos lados=35. Com diferença 13, a largura é 11, o comprimento 24; área=264.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": "cm²",
+      "choices": [
+        {
+          "id": "A",
+          "label": "264"
+        },
+        {
+          "id": "B",
+          "label": "263"
+        },
+        {
+          "id": "C",
+          "label": "265"
+        },
+        {
+          "id": "D",
+          "label": "262"
+        },
+        {
+          "id": "E",
+          "label": "266"
+        }
+      ],
+      "correctChoice": "A",
+      "id": "exam.mo.canguru-j.6",
+      "number": 6,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 3
+    },
+    {
+      "topic": "coordenadas",
+      "prompt": "O ponto (5,4) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?",
+      "answer": "8",
+      "value": 8.0,
+      "kind": "numeric",
+      "solution": "Apenas x aumenta três: x=8.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "7"
+        },
+        {
+          "id": "B",
+          "label": "10"
+        },
+        {
+          "id": "C",
+          "label": "6"
+        },
+        {
+          "id": "D",
+          "label": "9"
+        },
+        {
+          "id": "E",
+          "label": "8"
+        }
+      ],
+      "correctChoice": "E",
+      "id": "exam.mo.canguru-j.7",
+      "number": 7,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 3
+    },
+    {
+      "topic": "probabilidade",
+      "prompt": "Uma urna tem 5 peças A e 4 peças B, todas com igual chance de retirada. Qual é a chance de A, como fração?",
+      "answer": "5/9",
+      "value": 0.5555555555555556,
+      "kind": "numeric",
+      "solution": "Casos favoráveis=5; possíveis=9; chance=5/9.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "5/9"
+        },
+        {
+          "id": "B",
+          "label": "46/99"
+        },
+        {
+          "id": "C",
+          "label": "37/99"
+        },
+        {
+          "id": "D",
+          "label": "73/99"
+        },
+        {
+          "id": "E",
+          "label": "64/99"
+        }
+      ],
+      "correctChoice": "A",
+      "id": "exam.mo.canguru-j.8",
+      "number": 8,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 3
+    },
+    {
+      "topic": "potencias",
+      "prompt": "Quantos inteiros positivos menores que 116 deixam resto 1 por 3 e resto 2 por 5?",
+      "answer": "8",
+      "value": 8.0,
+      "kind": "numeric",
+      "solution": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "7"
+        },
+        {
+          "id": "B",
+          "label": "10"
+        },
+        {
+          "id": "C",
+          "label": "6"
+        },
+        {
+          "id": "D",
+          "label": "9"
+        },
+        {
+          "id": "E",
+          "label": "8"
+        }
+      ],
+      "correctChoice": "E",
+      "id": "exam.mo.canguru-j.9",
+      "number": 9,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 3
+    },
+    {
+      "topic": "divisibilidade",
+      "prompt": "Dividindo 13 por 6, qual é o resto?",
+      "answer": "1",
+      "value": 1.0,
+      "kind": "numeric",
+      "solution": "13=6×2+1; 1 é menor que 6.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "0"
+        },
+        {
+          "id": "B",
+          "label": "2"
+        },
+        {
+          "id": "C",
+          "label": "3"
+        },
+        {
+          "id": "D",
+          "label": "1"
+        },
+        {
+          "id": "E",
+          "label": "4"
+        }
+      ],
+      "correctChoice": "D",
+      "id": "exam.mo.canguru-j.10",
+      "number": 10,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 3
+    },
+    {
+      "topic": "funcao",
+      "prompt": "Para x real, qual é o menor valor de x²−18x+83?",
+      "answer": "2",
+      "value": 2.0,
+      "kind": "numeric",
+      "solution": "Complete o quadrado: (x−9)²+2. O quadrado é não negativo e zera em x=9; mínimo 2.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "1"
+        },
+        {
+          "id": "B",
+          "label": "0"
+        },
+        {
+          "id": "C",
+          "label": "4"
+        },
+        {
+          "id": "D",
+          "label": "2"
+        },
+        {
+          "id": "E",
+          "label": "3"
+        }
+      ],
+      "correctChoice": "D",
+      "id": "exam.mo.canguru-j.11",
+      "number": 11,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 4
+    },
+    {
+      "topic": "polinomio",
+      "prompt": "Qual é o resto de x³+2x+3 na divisão por x−2?",
+      "answer": "15",
+      "value": 15.0,
+      "kind": "numeric",
+      "solution": "Pelo teorema do resto, P(2)=8+4+3=15.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "17"
+        },
+        {
+          "id": "B",
+          "label": "14"
+        },
+        {
+          "id": "C",
+          "label": "15"
+        },
+        {
+          "id": "D",
+          "label": "16"
+        },
+        {
+          "id": "E",
+          "label": "13"
+        }
+      ],
+      "correctChoice": "C",
+      "id": "exam.mo.canguru-j.12",
+      "number": 12,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 4
+    },
+    {
+      "topic": "recorrencia",
+      "prompt": "Uma sequência tem a1=2 e a(n+1)=2a(n)+1. Qual é o valor de a6?",
+      "answer": "95",
+      "value": 95.0,
+      "kind": "numeric",
+      "solution": "Faça bn=an+1. Então b(n+1)=2bn e b1=3. Logo an=3·2^(n−1)−1; para n=6, vale 95.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "94"
+        },
+        {
+          "id": "B",
+          "label": "93"
+        },
+        {
+          "id": "C",
+          "label": "95"
+        },
+        {
+          "id": "D",
+          "label": "96"
+        },
+        {
+          "id": "E",
+          "label": "97"
+        }
+      ],
+      "correctChoice": "C",
+      "id": "exam.mo.canguru-j.13",
+      "number": 13,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 4
+    },
+    {
+      "topic": "combinatoria",
+      "prompt": "Entre 12 pessoas, formam-se comissões de três. Duas pessoas específicas não podem participar juntas. Quantas comissões são permitidas?",
+      "answer": "210",
+      "value": 210.0,
+      "kind": "numeric",
+      "solution": "Total C(12,3)=220. Proibidas: as duas fixas e uma das outras 10. Restam 210.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "212"
+        },
+        {
+          "id": "B",
+          "label": "211"
+        },
+        {
+          "id": "C",
+          "label": "208"
+        },
+        {
+          "id": "D",
+          "label": "210"
+        },
+        {
+          "id": "E",
+          "label": "209"
+        }
+      ],
+      "correctChoice": "D",
+      "id": "exam.mo.canguru-j.14",
+      "number": 14,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 4
+    },
+    {
+      "topic": "gavetas",
+      "prompt": "Uma urna contém 10 peças A, 12 peças B e 14 peças C. Sem olhar, qual é o menor número de retiradas que garante pelo menos uma peça de cada tipo?",
+      "answer": "27",
+      "value": 27.0,
+      "kind": "numeric",
+      "solution": "Para evitar A, podem sair todas as B e C: 26. A retirada seguinte garante A e, por consequência, os três tipos. Com 26, ainda é possível faltar A.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "26"
+        },
+        {
+          "id": "B",
+          "label": "29"
+        },
+        {
+          "id": "C",
+          "label": "28"
+        },
+        {
+          "id": "D",
+          "label": "27"
+        },
+        {
+          "id": "E",
+          "label": "25"
+        }
+      ],
+      "correctChoice": "D",
+      "id": "exam.mo.canguru-j.15",
+      "number": 15,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 4
+    },
+    {
+      "topic": "angulos",
+      "prompt": "Um retângulo tem perímetro 76 cm. Seu comprimento é 14 cm maior que a largura. Qual é sua área?",
+      "answer": "312",
+      "value": 312.0,
+      "kind": "numeric",
+      "solution": "Soma dos lados=38. Com diferença 14, a largura é 12, o comprimento 26; área=312.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": "cm²",
+      "choices": [
+        {
+          "id": "A",
+          "label": "311"
+        },
+        {
+          "id": "B",
+          "label": "310"
+        },
+        {
+          "id": "C",
+          "label": "314"
+        },
+        {
+          "id": "D",
+          "label": "312"
+        },
+        {
+          "id": "E",
+          "label": "313"
+        }
+      ],
+      "correctChoice": "D",
+      "id": "exam.mo.canguru-j.16",
+      "number": 16,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 4
+    },
+    {
+      "topic": "coordenadas",
+      "prompt": "Um retângulo tem lados 27 e 36. Uma cópia semelhante tem diagonal 90. Qual é a área da cópia?",
+      "answer": "3888",
+      "value": 3888.0,
+      "kind": "numeric",
+      "solution": "A diagonal original é 45; o fator linear é dois. Área original=972; a cópia tem área quatro vezes maior: 3888.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "3889"
+        },
+        {
+          "id": "B",
+          "label": "3886"
+        },
+        {
+          "id": "C",
+          "label": "3888"
+        },
+        {
+          "id": "D",
+          "label": "3887"
+        },
+        {
+          "id": "E",
+          "label": "3890"
+        }
+      ],
+      "correctChoice": "C",
+      "id": "exam.mo.canguru-j.17",
+      "number": 17,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 4
+    },
+    {
+      "topic": "probabilidade",
+      "prompt": "Uma urna tem 7 peças A e 2 peças B, todas igualmente prováveis em cada retirada. Duas são retiradas sem reposição. Qual é a chance de sair uma de cada tipo, em qualquer ordem?",
+      "answer": "7/18",
+      "value": 0.3888888888888889,
+      "kind": "numeric",
+      "solution": "AB tem chance 7/9×2/8; BA tem a mesma chance. Some os casos disjuntos.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "13/45"
+        },
+        {
+          "id": "B",
+          "label": "79/180"
+        },
+        {
+          "id": "C",
+          "label": "61/180"
+        },
+        {
+          "id": "D",
+          "label": "22/45"
+        },
+        {
+          "id": "E",
+          "label": "7/18"
+        }
+      ],
+      "correctChoice": "E",
+      "id": "exam.mo.canguru-j.18",
+      "number": 18,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 4
+    },
+    {
+      "topic": "potencias",
+      "prompt": "Quantos inteiros positivos menores que 117 deixam resto 1 por 3 e resto 2 por 5?",
+      "answer": "8",
+      "value": 8.0,
+      "kind": "numeric",
+      "solution": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "7"
+        },
+        {
+          "id": "B",
+          "label": "6"
+        },
+        {
+          "id": "C",
+          "label": "8"
+        },
+        {
+          "id": "D",
+          "label": "10"
+        },
+        {
+          "id": "E",
+          "label": "9"
+        }
+      ],
+      "correctChoice": "C",
+      "id": "exam.mo.canguru-j.19",
+      "number": 19,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 4
+    },
+    {
+      "topic": "divisibilidade",
+      "prompt": "Quantos inteiros positivos menores que 118 deixam resto 1 por 3 e resto 2 por 5?",
+      "answer": "8",
+      "value": 8.0,
+      "kind": "numeric",
+      "solution": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "6"
+        },
+        {
+          "id": "B",
+          "label": "8"
+        },
+        {
+          "id": "C",
+          "label": "9"
+        },
+        {
+          "id": "D",
+          "label": "7"
+        },
+        {
+          "id": "E",
+          "label": "10"
+        }
+      ],
+      "correctChoice": "B",
+      "id": "exam.mo.canguru-j.20",
+      "number": 20,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 4
+    },
+    {
+      "topic": "funcao",
+      "prompt": "Para x real, qual é o menor valor de x²−10x+27?",
+      "answer": "2",
+      "value": 2.0,
+      "kind": "numeric",
+      "solution": "Complete o quadrado: (x−5)²+2. O quadrado é não negativo e zera em x=5; mínimo 2.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "3"
+        },
+        {
+          "id": "B",
+          "label": "2"
+        },
+        {
+          "id": "C",
+          "label": "4"
+        },
+        {
+          "id": "D",
+          "label": "0"
+        },
+        {
+          "id": "E",
+          "label": "1"
+        }
+      ],
+      "correctChoice": "B",
+      "id": "exam.mo.canguru-j.21",
+      "number": 21,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 5
+    },
+    {
+      "topic": "polinomio",
+      "prompt": "Para x real, qual é o menor valor de x²−12x+38?",
+      "answer": "2",
+      "value": 2.0,
+      "kind": "numeric",
+      "solution": "Complete o quadrado: (x−6)²+2. O quadrado é não negativo e zera em x=6; mínimo 2.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "4"
+        },
+        {
+          "id": "B",
+          "label": "0"
+        },
+        {
+          "id": "C",
+          "label": "3"
+        },
+        {
+          "id": "D",
+          "label": "1"
+        },
+        {
+          "id": "E",
+          "label": "2"
+        }
+      ],
+      "correctChoice": "E",
+      "id": "exam.mo.canguru-j.22",
+      "number": 22,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 5
+    },
+    {
+      "topic": "recorrencia",
+      "prompt": "Uma sequência tem a1=2 e a(n+1)=2a(n)+1. Qual é o valor de a7?",
+      "answer": "191",
+      "value": 191.0,
+      "kind": "numeric",
+      "solution": "Faça bn=an+1. Então b(n+1)=2bn e b1=3. Logo an=3·2^(n−1)−1; para n=7, vale 191.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "191"
+        },
+        {
+          "id": "B",
+          "label": "192"
+        },
+        {
+          "id": "C",
+          "label": "190"
+        },
+        {
+          "id": "D",
+          "label": "189"
+        },
+        {
+          "id": "E",
+          "label": "193"
+        }
+      ],
+      "correctChoice": "A",
+      "id": "exam.mo.canguru-j.23",
+      "number": 23,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 5
+    },
+    {
+      "topic": "combinatoria",
+      "prompt": "Entre 7 pessoas, formam-se comissões de três. Duas pessoas específicas não podem participar juntas. Quantas comissões são permitidas?",
+      "answer": "30",
+      "value": 30.0,
+      "kind": "numeric",
+      "solution": "Total C(7,3)=35. Proibidas: as duas fixas e uma das outras 5. Restam 30.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "30"
+        },
+        {
+          "id": "B",
+          "label": "31"
+        },
+        {
+          "id": "C",
+          "label": "29"
+        },
+        {
+          "id": "D",
+          "label": "28"
+        },
+        {
+          "id": "E",
+          "label": "32"
+        }
+      ],
+      "correctChoice": "A",
+      "id": "exam.mo.canguru-j.24",
+      "number": 24,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 5
+    },
+    {
+      "topic": "gavetas",
+      "prompt": "Uma urna contém 4 peças A, 6 peças B e 8 peças C. Sem olhar, qual é o menor número de retiradas que garante pelo menos uma peça de cada tipo?",
+      "answer": "15",
+      "value": 15.0,
+      "kind": "numeric",
+      "solution": "Para evitar A, podem sair todas as B e C: 14. A retirada seguinte garante A e, por consequência, os três tipos. Com 14, ainda é possível faltar A.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "14"
+        },
+        {
+          "id": "B",
+          "label": "16"
+        },
+        {
+          "id": "C",
+          "label": "13"
+        },
+        {
+          "id": "D",
+          "label": "17"
+        },
+        {
+          "id": "E",
+          "label": "15"
+        }
+      ],
+      "correctChoice": "E",
+      "id": "exam.mo.canguru-j.25",
+      "number": 25,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 5
+    },
+    {
+      "topic": "angulos",
+      "prompt": "Um retângulo tem perímetro 40 cm. Seu comprimento é 8 cm maior que a largura. Qual é sua área?",
+      "answer": "84",
+      "value": 84.0,
+      "kind": "numeric",
+      "solution": "Soma dos lados=20. Com diferença 8, a largura é 6, o comprimento 14; área=84.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": "cm²",
+      "choices": [
+        {
+          "id": "A",
+          "label": "82"
+        },
+        {
+          "id": "B",
+          "label": "83"
+        },
+        {
+          "id": "C",
+          "label": "85"
+        },
+        {
+          "id": "D",
+          "label": "86"
+        },
+        {
+          "id": "E",
+          "label": "84"
+        }
+      ],
+      "correctChoice": "E",
+      "id": "exam.mo.canguru-j.26",
+      "number": 26,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 5
+    },
+    {
+      "topic": "coordenadas",
+      "prompt": "Um retângulo tem lados 12 e 16. Uma cópia semelhante tem diagonal 40. Qual é a área da cópia?",
+      "answer": "768",
+      "value": 768.0,
+      "kind": "numeric",
+      "solution": "A diagonal original é 20; o fator linear é dois. Área original=192; a cópia tem área quatro vezes maior: 768.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "768"
+        },
+        {
+          "id": "B",
+          "label": "769"
+        },
+        {
+          "id": "C",
+          "label": "770"
+        },
+        {
+          "id": "D",
+          "label": "767"
+        },
+        {
+          "id": "E",
+          "label": "766"
+        }
+      ],
+      "correctChoice": "A",
+      "id": "exam.mo.canguru-j.27",
+      "number": 27,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 5
+    },
+    {
+      "topic": "probabilidade",
+      "prompt": "Uma urna tem 3 peças A e 2 peças B, todas igualmente prováveis em cada retirada. Duas são retiradas sem reposição. Qual é a chance de sair uma de cada tipo, em qualquer ordem?",
+      "answer": "3/5",
+      "value": 0.6,
+      "kind": "numeric",
+      "solution": "AB tem chance 3/5×2/4; BA tem a mesma chance. Some os casos disjuntos.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "26/35"
+        },
+        {
+          "id": "B",
+          "label": "31/35"
+        },
+        {
+          "id": "C",
+          "label": "16/35"
+        },
+        {
+          "id": "D",
+          "label": "3/5"
+        },
+        {
+          "id": "E",
+          "label": "11/35"
+        }
+      ],
+      "correctChoice": "D",
+      "id": "exam.mo.canguru-j.28",
+      "number": 28,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 5
+    },
+    {
+      "topic": "potencias",
+      "prompt": "Quantos inteiros positivos menores que 119 deixam resto 1 por 3 e resto 2 por 5?",
+      "answer": "8",
+      "value": 8.0,
+      "kind": "numeric",
+      "solution": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "6"
+        },
+        {
+          "id": "B",
+          "label": "9"
+        },
+        {
+          "id": "C",
+          "label": "10"
+        },
+        {
+          "id": "D",
+          "label": "8"
+        },
+        {
+          "id": "E",
+          "label": "7"
+        }
+      ],
+      "correctChoice": "D",
+      "id": "exam.mo.canguru-j.29",
+      "number": 29,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 5
+    },
+    {
+      "topic": "divisibilidade",
+      "prompt": "Quantos inteiros positivos menores que 120 deixam resto 1 por 3 e resto 2 por 5?",
+      "answer": "8",
+      "value": 8.0,
+      "kind": "numeric",
+      "solution": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "9"
+        },
+        {
+          "id": "B",
+          "label": "10"
+        },
+        {
+          "id": "C",
+          "label": "6"
+        },
+        {
+          "id": "D",
+          "label": "8"
+        },
+        {
+          "id": "E",
+          "label": "7"
+        }
+      ],
+      "correctChoice": "D",
+      "id": "exam.mo.canguru-j.30",
+      "number": 30,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 5
+    }
+  ],
+  "nota": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+  "regra": "Canguru: cada erro desconta 25% dos pontos da questão; branco vale zero; acrescentam-se 24 pontos (P/E) ou 30 (demais)."
+}

@@ -1,0 +1,25 @@
+[engaging, energetic, conversational voice] Pergunte se trocar a ordem altera o resultado e se um elemento pode ser repetido. Uma fila de pessoas distingue posições; uma comissão distingue apenas os escolhidos. Permutações de n elementos distintos têm n fatorial possibilidades. Se elementos iguais foram rotulados temporariamente, divida pelas permutações internas de cada grupo igual. Para escolher k entre n distintos sem ordem, cada conjunto foi contado k fatorial vezes nas escolhas ordenadas. Nas combinações com repetição, distribuir n objetos idênticos entre k caixas identificadas equivale a colocar k menos um separadores entre n objetos, admitindo caixas vazias; se todas precisarem receber, reserve um objeto por caixa primeiro. Restrições de vizinhança, início ou repetição exigem casos, blocos ou complementar. Não aplique uma fórmula sem definir o objeto contado.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Explicite domínio, dados e conclusão desejada antes de escolher um método. Confira ordem, repetição e restrições antes de escolher uma contagem. Entre 7 pessoas, quantos pares diferentes podem ser escolhidos, sem cargos? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. C(7,2) é igual a 7 vezes 6 dividido por 2 é igual a 21. Identifique quais transformações preservaram as condições do problema. Compare outro caso: Quantas senhas de 4 algarismos existem, permitindo repetição? Pause para tentar. Ao continuar, confira: 10 vezes 10 vezes 10 vezes 10 é igual a 10.000.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Escolha uma estratégia e justifique por que ela é adequada aos dados. Confira ordem, repetição e restrições antes de escolher uma contagem. Entre 8 pessoas, quantos pares diferentes podem ser escolhidos, sem cargos? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. C(8,2) é igual a 8 vezes 7 dividido por 2 é igual a 28. Compare com a resolução e examine o papel de cada hipótese. Compare outro caso: De quantas maneiras podemos escolher 3 alunos de uma turma de 10 para uma comissão? Pause para tentar. Ao continuar, confira: C(10, 3) é igual a 10 vezes 9 vezes 8 dividido por 6 é igual a 120.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Procure uma representação alternativa ou uma maneira de conferir o resultado. Confira ordem, repetição e restrições antes de escolher uma contagem. Distribua 2 objetos idênticos entre três caixas identificadas, permitindo caixas vazias. Quantas distribuições existem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Objetos e dois separadores: escolher duas posições em 4, total 6. Compare o alcance dos métodos; uma representação numérica ou gráfica não substitui toda demonstração. Compare outro caso: Quantas senhas de 3 algarismos têm pelo menos um algarismo 7? Pause para tentar. Ao continuar, confira: 1.000 menos 9 ao cubo é igual a 1.000 menos 729 é igual a 271.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Antes de conferir, teste uma fronteira ou uma hipótese que poderia deixar de valer. Confira ordem, repetição e restrições antes de escolher uma contagem. Distribua 3 objetos idênticos entre três caixas identificadas, permitindo caixas vazias. Quantas distribuições existem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Objetos e dois separadores: escolher duas posições em 5, total 10. Registre o limite da conclusão e o que precisaria ser provado para ampliá-la. Compare outro caso: Quantos anagramas tem a palavra BANANA? Pause para tentar. Ao continuar, confira: 6! dividido por (3! vezes 2!) é igual a 720 dividido por 12 é igual a 60.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Prepare uma demonstração ou uma refutação, de acordo com a pergunta. Confira ordem, repetição e restrições antes de escolher uma contagem. Quantos grupos de três podem ser escolhidos entre 8 pessoas se duas pessoas específicas não podem ficar juntas? Justifique pelo complementar. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Total C(8,3) é igual a 56. Proibidos: as duas fixas e uma entre 6, total 6. Permitidos é igual a 50. Confira o argumento completo, inclusive domínio e casos especiais, e selecione outro contexto para aplicar a ideia. Compare outro caso: Quantos números de 3 algarismos distintos, formados com 0 a 9, começam com algarismo ímpar e terminam com algarismo par? Pause para tentar. Ao continuar, confira: Primeiro: 5 ímpares; último: 5 pares; meio: 8 restantes. 5 vezes 5 vezes 8 é igual a 200.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Usar combinação numa fila, permitir repetição quando os objetos são únicos ou dividir por simetrias com órbitas de tamanhos diferentes. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.

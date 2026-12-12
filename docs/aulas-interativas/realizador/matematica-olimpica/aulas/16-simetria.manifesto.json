@@ -1,0 +1,187 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-realizador",
+  "lessonSlug": "matematica-olimpica-realizador-16-simetria",
+  "title": "O que muda e o que se conserva",
+  "blocks": [
+    {
+      "key": "video-16-ideia",
+      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 16-simetria.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-16-ideia-1",
+      "plannedVideo": "Título: O outro lado do espelho\n\nFala integral e direção visual no roteiro 16-simetria.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-16-ideia-2",
+      "plannedVideo": "Título: Transformar sem deformar\n\nFala integral e direção visual no roteiro 16-simetria.roteiro.md, Parte 3."
+    },
+    {
+      "key": "video-16-ideia-3",
+      "plannedVideo": "Título: Refletir sem deformar\n\nFala integral e direção visual no roteiro 16-simetria.roteiro.md, Parte 4."
+    },
+    {
+      "key": "video-16-ideia-4",
+      "plannedVideo": "Título: Girar e deslocar\n\nFala integral e direção visual no roteiro 16-simetria.roteiro.md, Parte 5."
+    },
+    {
+      "key": "video-16-ideia-5",
+      "plannedVideo": "Título: Compor transformações\n\nFala integral e direção visual no roteiro 16-simetria.roteiro.md, Parte 6."
+    },
+    {
+      "key": "video-16-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 16-simetria.roteiro.md, Parte 7."
+    },
+    {
+      "key": "verificacao",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 100,
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Uma roda avança um quarto de volta horário a cada passo. Após 14 passos, quantos quartos horários desde a posição inicial descrevem a posição final?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "3.0"
+              },
+              {
+                "id": "b",
+                "label": "4.0"
+              },
+              {
+                "id": "c",
+                "label": "5.0"
+              },
+              {
+                "id": "d",
+                "label": "6.0"
+              },
+              {
+                "id": "e",
+                "label": "2.0"
+              }
+            ],
+            "correctChoiceIds": ["e"],
+            "explanation": "Reduza 14 módulo quatro: resto 2."
+          }
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A ideia que organiza a solução",
+      "objective": "Explicar e aplicar o que muda e o que se conserva, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-16-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-16-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "O outro lado do espelho",
+      "objective": "Explicar e aplicar o que muda e o que se conserva, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-16-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-16-ideia-1"]
+      }
+    },
+    {
+      "key": "ideia-2",
+      "title": "Transformar sem deformar",
+      "objective": "Explicar e aplicar o que muda e o que se conserva, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-16-ideia-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-16-ideia-2"]
+      }
+    },
+    {
+      "key": "ideia-3",
+      "title": "Refletir sem deformar",
+      "objective": "Explicar e aplicar o que muda e o que se conserva, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-16-ideia-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-16-ideia-3"]
+      }
+    },
+    {
+      "key": "ideia-4",
+      "title": "Girar e deslocar",
+      "objective": "Explicar e aplicar o que muda e o que se conserva, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-16-ideia-4"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-16-ideia-4"]
+      }
+    },
+    {
+      "key": "ideia-5",
+      "title": "Compor transformações",
+      "objective": "Explicar e aplicar o que muda e o que se conserva, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-16-ideia-5"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-16-ideia-5"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Uma escolha sua",
+      "objective": "Explicar e aplicar o que muda e o que se conserva, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-16-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-16-conferir"]
+      }
+    },
+    {
+      "key": "revisao",
+      "title": "Uma resposta para conferir",
+      "objective": "Aplicar a ideia num caso novo.",
+      "intent": "explanation",
+      "blockKeys": ["verificacao"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": []
+      }
+    }
+  ]
+}

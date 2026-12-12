@@ -1,0 +1,9 @@
+[engaging, energetic, conversational voice] Uma revisão editorial precisa conferir enunciado, hipótese, unidade, resposta, solução, alternativas e condição de unicidade. Em geometria, teste representações que parecem válidas numa vista e falham em outra. Em probabilidade, explicite o espaço amostral. Em sequências, declare a regra ou aceite hipóteses compatíveis. Verifique se o recurso começa sem estar resolvido, aceita soluções alternativas corretas e conserva o histórico. Inspecione também a apresentação real em celular, tablet e desktop: legibilidade, controles, contraste e feedback. Testes automatizados conferem propriedades do programa; não demonstram que a explicação ensina. Faça ensaio com iniciantes e registre o que precisou ser explicado fora da atividade.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma montagem passou no teste de volume, mas as peças se sobrepõem. A correção precisa verificar contenção e interseção, além do total.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Use a lista de revisão em um problema fechado, um aberto e uma montagem. Confira sua proposta por este critério: O parecer distingue correção matemática, funcionamento, acesso e evidência pedagógica. Quando terminar, clique em Concluir aula.

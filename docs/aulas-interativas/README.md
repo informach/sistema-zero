@@ -2,6 +2,8 @@
 
 O preparatório de **educação financeira** tem [índice de revisão](educacao-financeira/index.html) e [projeto e materiais](educacao-financeira/README.md). Reúne cursos em vídeo por faixa, roteiros de gravação, apostilas ilustradas em HTML/PDF/Word, bibliotecas básica, intermediária e avançada, experiências e avaliações. O aluno de 18–24 anos fica em Realizador; pais e responsáveis e professores e educadores têm pastas próprias. OLITEF é a referência interna do preparatório. A autoria está pronta para revisão e produção; gravação, áudio definitivo, integração e publicação ainda não foram realizados.
 
+O preparatório de **matemática olímpica** reúne cursos, bibliotecas interativas e materiais de apoio por perfil. [Abrir a preparação Canguru, OBMEP e Mirim](matematica-olimpica/README.md).
+
 Uma fonte editorial para as comunidades adulta e infantojuvenil, organizada em **posto → curso → materiais**. Cada curso reúne aulas, manifestos, roteiros de produção, falas prontas para ElevenLabs v4 e o **Passo a passo do projeto**. A professora grava a fala integral; a edição kids pode substituir frases exatas por Dedé ou Debinha, conforme a tabela do roteiro.
 
 Os manifestos das **bibliotecas de atividades** ficam em [manifestos-bibliotecas/](manifestos-bibliotecas/README.md), com arquivos de bibliotecas completas e de atividades individuais para importar no Admin.

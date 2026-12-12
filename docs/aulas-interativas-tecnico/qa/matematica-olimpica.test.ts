@@ -1,0 +1,110 @@
+import { expect, test } from 'bun:test'
+import { createHash, randomUUID } from 'node:crypto'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { deriveCompletionPolicy } from '../../../packages/core/src/activity-attempts'
+import { ActivityPublicationContentSchema } from '../../../packages/core/src/activity-library/content'
+import { toLearnerActivityContent } from '../../../packages/core/src/activity-library/learner'
+import { materializeActivityManifestContent } from '../../../packages/core/src/activity-manifests/conversion'
+import { parseActivityManifestJson } from '../../../packages/core/src/activity-manifests/schemas'
+import { isLearningManifest } from '../../../packages/core/src/learning'
+
+const root = resolve(import.meta.dir, '../../..')
+const common = resolve(root, 'docs/aulas-interativas/matematica-olimpica')
+const read = (path: string) => JSON.parse(readFileSync(path, 'utf8'))
+const catalog = read(resolve(common, 'catalogo-cursos.json')) as {
+  band: string
+  pasta: string
+  aulas: number
+}[]
+
+test('matemática: todos os rascunhos portáteis também passam pelo contrato real de publicação', () => {
+  let files = 0
+  for (const course of catalog.filter((course) => !['pais', 'professores'].includes(course.band))) {
+    for (const folder of [
+      'bibliotecas/importacao',
+      'experiencias/nativas',
+      'simulados/importacao',
+    ]) {
+      if (folder === 'simulados/importacao' && ['faisca', 'realizador'].includes(course.band))
+        continue
+      const dir = resolve(root, course.pasta, folder)
+      for (const file of new Bun.Glob('*.json').scanSync({ cwd: dir })) {
+        const manifest = parseActivityManifestJson(readFileSync(resolve(dir, file), 'utf8'))
+        const entries = manifest.kind === 'library' ? manifest.activities : [manifest]
+        for (const entry of entries) {
+          const content = ActivityPublicationContentSchema.parse(
+            materializeActivityManifestContent(entry.content, () => randomUUID()),
+          )
+          expect(content.variants.length).toBeGreaterThan(0)
+        }
+        files++
+      }
+    }
+  }
+  expect(files).toBeGreaterThan(100)
+}, 20_000)
+
+test('matemática: cada simulado é uma tentativa completa, sem pistas ou solução na projeção do aluno', () => {
+  const exams = read(resolve(common, 'indice-simulados.json')) as {
+    band: string
+    id: string
+    questoes: number
+  }[]
+  expect(exams).toHaveLength(16)
+  for (const exam of exams) {
+    const path = resolve(
+      root,
+      'docs/aulas-interativas',
+      exam.band,
+      'matematica-olimpica/simulados/importacao',
+      `${exam.id}.json`,
+    )
+    const manifest = parseActivityManifestJson(readFileSync(path, 'utf8'))
+    if (manifest.kind !== 'library') throw new Error('Biblioteca de simulado ausente.')
+    expect(manifest.activities).toHaveLength(1)
+    const content = ActivityPublicationContentSchema.parse(
+      materializeActivityManifestContent(manifest.activities[0]!.content, () => randomUUID()),
+    )
+    const variant = content.variants[0]!
+    expect(variant.steps).toHaveLength(exam.questoes)
+    expect(deriveCompletionPolicy(content, variant.id)?.interactionMode).toBe('assessment')
+    const learner = toLearnerActivityContent(content, variant.id)
+    expect(learner).not.toBeNull()
+    for (const step of learner!.steps) {
+      if (step.workspace.kind !== 'interactive') throw new Error('Questão sem interação.')
+      const interaction = step.workspace.interaction
+      expect(interaction.hints).toEqual([])
+      expect('solution' in interaction).toBe(false)
+      expect(interaction.representationTools).toBeUndefined()
+      if (interaction.kind === 'choice')
+        expect(interaction.config.choices.some((choice) => choice.id === 'blank')).toBe(true)
+    }
+  }
+})
+
+test('matemática: a conferência independente corresponde aos bancos atuais', () => {
+  const report = read(resolve(common, 'pesquisa/verificacao-editorial.json'))
+  expect(report.errors).toEqual([])
+  expect(report.lacunasDaMatriz).toEqual([])
+  expect(report.verificadasPorReferenciaIndependente).toBe(report.fechadas)
+  expect(report.questoesDeSimuladoRecalculadas).toBe(report.alternativasVerificadas)
+  expect(report.arquivosVerificados).toHaveLength(23)
+  for (const file of report.arquivosVerificados) {
+    const hash = createHash('sha256')
+      .update(readFileSync(resolve(root, file.arquivo)))
+      .digest('hex')
+    expect(hash, file.arquivo).toBe(file.sha256)
+  }
+})
+
+test('matemática: os nove cursos têm todas as aulas em manifestos nativos', () => {
+  expect(catalog).toHaveLength(9)
+  for (const course of catalog) {
+    const dir = resolve(root, course.pasta, course.band === 'pais' ? '.' : 'aulas')
+    const manifests = [...new Bun.Glob('*.manifesto.json').scanSync({ cwd: dir })]
+    expect(manifests, course.band).toHaveLength(course.aulas)
+    for (const file of manifests)
+      expect(isLearningManifest(read(resolve(dir, file))), `${course.band}/${file}`).toBe(true)
+  }
+})

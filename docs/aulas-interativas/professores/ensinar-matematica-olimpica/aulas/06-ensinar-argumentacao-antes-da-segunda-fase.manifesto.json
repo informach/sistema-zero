@@ -1,0 +1,64 @@
+{
+  "version": 5,
+  "courseSlug": "ensinar-matematica-olimpica",
+  "lessonSlug": "ensinar-matematica-olimpica-06-ensinar-argumentacao-antes-da-segunda-fase",
+  "title": "Ensinar argumentação antes da segunda fase",
+  "blocks": [
+    {
+      "key": "video-6-ideia",
+      "plannedVideo": "Título: Ensinar argumentação antes da segunda fase\n\nFala integral e direção visual no roteiro 06-ensinar-argumentacao-antes-da-segunda-fase.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-6-caso",
+      "plannedVideo": "Título: Uma situação para analisar\n\nFala integral e direção visual no roteiro 06-ensinar-argumentacao-antes-da-segunda-fase.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-6-aplicar",
+      "plannedVideo": "Título: Leve a ideia para sua prática\n\nFala integral e direção visual no roteiro 06-ensinar-argumentacao-antes-da-segunda-fase.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Ensinar argumentação antes da segunda fase",
+      "objective": "A rubrica aceita métodos alternativos corretos e identifica a passagem decisiva.",
+      "intent": "explanation",
+      "blockKeys": ["video-6-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-6-ideia"]
+      }
+    },
+    {
+      "key": "caso",
+      "title": "Uma situação para analisar",
+      "objective": "A rubrica aceita métodos alternativos corretos e identifica a passagem decisiva.",
+      "intent": "explanation",
+      "blockKeys": ["video-6-caso"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-6-caso"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Leve a ideia para sua prática",
+      "objective": "A rubrica aceita métodos alternativos corretos e identifica a passagem decisiva.",
+      "intent": "explanation",
+      "blockKeys": ["video-6-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-6-aplicar"]
+      }
+    }
+  ]
+}

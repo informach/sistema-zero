@@ -1,0 +1,187 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-realizador",
+  "lessonSlug": "matematica-olimpica-realizador-33-equacoes-em",
+  "title": "Equações, restrições e soluções que precisam voltar ao início",
+  "blocks": [
+    {
+      "key": "video-33-ideia",
+      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 33-equacoes-em.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-33-ideia-1",
+      "plannedVideo": "Título: Segundo grau e além\n\nFala integral e direção visual no roteiro 33-equacoes-em.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-33-ideia-2",
+      "plannedVideo": "Título: Sistemas\n\nFala integral e direção visual no roteiro 33-equacoes-em.roteiro.md, Parte 3."
+    },
+    {
+      "key": "video-33-ideia-3",
+      "plannedVideo": "Título: Módulos e raízes\n\nFala integral e direção visual no roteiro 33-equacoes-em.roteiro.md, Parte 4."
+    },
+    {
+      "key": "video-33-ideia-4",
+      "plannedVideo": "Título: Exponenciais e logaritmos\n\nFala integral e direção visual no roteiro 33-equacoes-em.roteiro.md, Parte 5."
+    },
+    {
+      "key": "video-33-ideia-5",
+      "plannedVideo": "Título: Inequações e decisões\n\nFala integral e direção visual no roteiro 33-equacoes-em.roteiro.md, Parte 6."
+    },
+    {
+      "key": "video-33-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 33-equacoes-em.roteiro.md, Parte 7."
+    },
+    {
+      "key": "verificacao",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 100,
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Dois números somam 8; a diferença entre o maior e o menor é 0. Qual é o maior?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "7.0"
+              },
+              {
+                "id": "b",
+                "label": "8.0"
+              },
+              {
+                "id": "c",
+                "label": "4.0"
+              },
+              {
+                "id": "d",
+                "label": "5.0"
+              },
+              {
+                "id": "e",
+                "label": "6.0"
+              }
+            ],
+            "correctChoiceIds": ["c"],
+            "explanation": "Somando as equações, duas vezes o maior é 8; maior=4."
+          }
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A ideia que organiza a solução",
+      "objective": "Explicar e aplicar equações, restrições e soluções que precisam voltar ao início, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-33-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-33-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Segundo grau e além",
+      "objective": "Explicar e aplicar equações, restrições e soluções que precisam voltar ao início, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-33-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-33-ideia-1"]
+      }
+    },
+    {
+      "key": "ideia-2",
+      "title": "Sistemas",
+      "objective": "Explicar e aplicar equações, restrições e soluções que precisam voltar ao início, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-33-ideia-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-33-ideia-2"]
+      }
+    },
+    {
+      "key": "ideia-3",
+      "title": "Módulos e raízes",
+      "objective": "Explicar e aplicar equações, restrições e soluções que precisam voltar ao início, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-33-ideia-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-33-ideia-3"]
+      }
+    },
+    {
+      "key": "ideia-4",
+      "title": "Exponenciais e logaritmos",
+      "objective": "Explicar e aplicar equações, restrições e soluções que precisam voltar ao início, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-33-ideia-4"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-33-ideia-4"]
+      }
+    },
+    {
+      "key": "ideia-5",
+      "title": "Inequações e decisões",
+      "objective": "Explicar e aplicar equações, restrições e soluções que precisam voltar ao início, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-33-ideia-5"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-33-ideia-5"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Uma escolha sua",
+      "objective": "Explicar e aplicar equações, restrições e soluções que precisam voltar ao início, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-33-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-33-conferir"]
+      }
+    },
+    {
+      "key": "revisao",
+      "title": "Uma resposta para conferir",
+      "objective": "Aplicar a ideia num caso novo.",
+      "intent": "explanation",
+      "blockKeys": ["verificacao"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,432 @@
+{
+  "nome": "Professores e educadores",
+  "idade": "Formação adulta",
+  "cor": "#121a30",
+  "curso": "Como ensinar matemática para olimpíadas",
+  "band": "professores",
+  "slug": "ensinar-matematica-olimpica",
+  "estado": "autoria-local",
+  "pasta": "docs/aulas-interativas/professores/ensinar-matematica-olimpica",
+  "anos": "Formação de mediação",
+  "provas": "Acompanhamento da preparação; não é curso de aluno.",
+  "apoio": "Casos comentados, perguntas de reflexão e planos de ação.",
+  "evidencia": "Escolher e justificar intervenções adequadas ao objetivo, perfil e evidência do estudante.",
+  "aulas": [
+    {
+      "id": "mapear-curriculo-nivel-e-ponto-de-entrada",
+      "numero": 1,
+      "titulo": "Mapear currículo, nível e ponto de entrada",
+      "assunto": "professores",
+      "teoria": "Planeje com três referências distintas: o guia de perfis, o ano de matrícula e as evidências do estudante. O guia orienta condições de ensino; o regulamento define a prova; a observação mostra o que precisa ser ensinado. Construa uma matriz de conceitos, representações e estratégias, em vez de apenas uma lista de títulos. Um tópico só está coberto quando há ensino, exemplo, prática e avaliação coerentes. Pré-requisitos podem precisar de retomada em qualquer faixa. Diferencie cobertura editorial de currículo, participação em uma aula e domínio demonstrado. Use um diagnóstico curto e diversificado para decidir o percurso inicial, registrando o apoio de leitura e operação separadamente da pista matemática.",
+      "erro": "Não inferir capacidade, domínio ou causa de erro com uma observação isolada.",
+      "partes": [
+        {
+          "key": "ideia",
+          "titulo": "Mapear currículo, nível e ponto de entrada",
+          "fala": "Planeje com três referências distintas: o guia de perfis, o ano de matrícula e as evidências do estudante. O guia orienta condições de ensino; o regulamento define a prova; a observação mostra o que precisa ser ensinado. Construa uma matriz de conceitos, representações e estratégias, em vez de apenas uma lista de títulos. Um tópico só está coberto quando há ensino, exemplo, prática e avaliação coerentes. Pré-requisitos podem precisar de retomada em qualquer faixa. Diferencie cobertura editorial de currículo, participação em uma aula e domínio demonstrado. Use um diagnóstico curto e diversificado para decidir o percurso inicial, registrando o apoio de leitura e operação separadamente da pista matemática.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "caso",
+          "titulo": "Uma situação para analisar",
+          "fala": "Uma turma de 8º ano pode ter bom raciocínio espacial e dificuldades com frações. Preserve o desafio espacial e planeje a retomada numérica necessária.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "aplicar",
+          "titulo": "Leve a ideia para sua prática",
+          "fala": "Mapeie uma unidade: pré-requisito, conceito, exemplo, prática e evidência de transferência. Confira sua proposta por este critério: Todas as decisões têm uma evidência observável e um objetivo matemático explícito. Quando terminar, clique em Concluir aula.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        }
+      ],
+      "unidades": [],
+      "experiencia": "Mapeie uma unidade: pré-requisito, conceito, exemplo, prática e evidência de transferência.",
+      "verificacao": {
+        "kind": "justification",
+        "prompt": "Mapeie uma unidade: pré-requisito, conceito, exemplo, prática e evidência de transferência.",
+        "answer": "Todas as decisões têm uma evidência observável e um objetivo matemático explícito.",
+        "solution": "Todas as decisões têm uma evidência observável e um objetivo matemático explícito.",
+        "rubric": [
+          "Todas as decisões têm uma evidência observável e um objetivo matemático explícito."
+        ]
+      },
+      "objetivo": "Todas as decisões têm uma evidência observável e um objetivo matemático explícito.",
+      "prerequisitos": "Conhecer o papel de mediação e a faixa acompanhada; não exige formação matemática avançada.",
+      "ilustracao": "materiais/ilustracoes/01-mapear-curriculo-nivel-e-ponto-de-entrada.png",
+      "descricaoIlustracao": "Um percurso em cinco etapas: observar, compreender a dificuldade, apoiar uma decisão, propor um caso novo e acompanhar a retomada."
+    },
+    {
+      "id": "planejar-a-explicacao-concreto-representacao-e-simbolo",
+      "numero": 2,
+      "titulo": "Planejar a explicação: concreto, representação e símbolo",
+      "assunto": "professores",
+      "teoria": "Escolha uma relação central e uma situação que a torne necessária. Apresente o significado antes da notação, conecte objeto ou desenho à expressão e mostre um exemplo resolvido completo. Não suponha que o aluno transfere sozinho entre representações. Nomeie o que cada parte do esquema representa e retire elementos decorativos que competem com a informação. Depois do modelo, reduza o apoio progressivamente e ofereça um problema novo. Para os menores, a manipulação é parte do raciocínio; para adolescentes e adultos ela também pode revelar uma estrutura difícil. A escolha depende da tarefa, não de uma oposição entre concreto infantil e abstrato adulto.",
+      "erro": "Não inferir capacidade, domínio ou causa de erro com uma observação isolada.",
+      "partes": [
+        {
+          "key": "ideia",
+          "titulo": "Planejar a explicação: concreto, representação e símbolo",
+          "fala": "Escolha uma relação central e uma situação que a torne necessária. Apresente o significado antes da notação, conecte objeto ou desenho à expressão e mostre um exemplo resolvido completo. Não suponha que o aluno transfere sozinho entre representações. Nomeie o que cada parte do esquema representa e retire elementos decorativos que competem com a informação. Depois do modelo, reduza o apoio progressivamente e ofereça um problema novo. Para os menores, a manipulação é parte do raciocínio; para adolescentes e adultos ela também pode revelar uma estrutura difícil. A escolha depende da tarefa, não de uma oposição entre concreto infantil e abstrato adulto.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "caso",
+          "titulo": "Uma situação para analisar",
+          "fala": "Na soma de frações, explique a unidade comum numa barra antes de apresentar a regra algébrica.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "aplicar",
+          "titulo": "Leve a ideia para sua prática",
+          "fala": "Escreva uma explicação com representação, símbolo, exemplo e pergunta de previsão. Confira sua proposta por este critério: A passagem de representação para expressão é ensinada e pode ser conferida. Quando terminar, clique em Concluir aula.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        }
+      ],
+      "unidades": [],
+      "experiencia": "Escreva uma explicação com representação, símbolo, exemplo e pergunta de previsão.",
+      "verificacao": {
+        "kind": "justification",
+        "prompt": "Escreva uma explicação com representação, símbolo, exemplo e pergunta de previsão.",
+        "answer": "A passagem de representação para expressão é ensinada e pode ser conferida.",
+        "solution": "A passagem de representação para expressão é ensinada e pode ser conferida.",
+        "rubric": ["A passagem de representação para expressão é ensinada e pode ser conferida."]
+      },
+      "objetivo": "A passagem de representação para expressão é ensinada e pode ser conferida.",
+      "prerequisitos": "Conhecer o papel de mediação e a faixa acompanhada; não exige formação matemática avançada.",
+      "ilustracao": "materiais/ilustracoes/02-planejar-a-explicacao-concreto-representacao-e-simbolo.png",
+      "descricaoIlustracao": "Um percurso em cinco etapas: observar, compreender a dificuldade, apoiar uma decisão, propor um caso novo e acompanhar a retomada."
+    },
+    {
+      "id": "desenhar-uma-experiencia-que-ensina",
+      "numero": 3,
+      "titulo": "Desenhar uma experiência que ensina",
+      "assunto": "professores",
+      "teoria": "Comece pela pergunta matemática, não pelo efeito visual. Defina o que o aluno prevê, qual variável pode alterar, o que observará e qual explicação será solicitada. Mude um aspecto por vez na primeira investigação. Preserve estados para comparação e permita repetição. O sistema pode conferir uma montagem ou um número, mas não deve atribuir compreensão por cliques ou tamanho de texto. Uma experiência termina com outro caso que retire parte do apoio. Recursos tridimensionais precisam de vistas fixas, controles por botões e alternativas ao arrasto. Explique as condições do modelo: apoio obrigatório de cubos, ausência de sobreposição, unidade de medida e movimentos permitidos.",
+      "erro": "Não inferir capacidade, domínio ou causa de erro com uma observação isolada.",
+      "partes": [
+        {
+          "key": "ideia",
+          "titulo": "Desenhar uma experiência que ensina",
+          "fala": "Comece pela pergunta matemática, não pelo efeito visual. Defina o que o aluno prevê, qual variável pode alterar, o que observará e qual explicação será solicitada. Mude um aspecto por vez na primeira investigação. Preserve estados para comparação e permita repetição. O sistema pode conferir uma montagem ou um número, mas não deve atribuir compreensão por cliques ou tamanho de texto. Uma experiência termina com outro caso que retire parte do apoio. Recursos tridimensionais precisam de vistas fixas, controles por botões e alternativas ao arrasto. Explique as condições do modelo: apoio obrigatório de cubos, ausência de sobreposição, unidade de medida e movimentos permitidos.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "caso",
+          "titulo": "Uma situação para analisar",
+          "fala": "Uma torre giratória sem pergunta pode virar brinquedo exploratório. Com previsão de cubos ocultos, comparação de vistas e novo caso estático, trabalha uma estratégia observável.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "aplicar",
+          "titulo": "Leve a ideia para sua prática",
+          "fala": "Especifique previsão, manipulação, observação, explicação e transferência de uma experiência. Confira sua proposta por este critério: Cada interação tem função no objetivo e há alternativa de acesso. Quando terminar, clique em Concluir aula.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        }
+      ],
+      "unidades": [],
+      "experiencia": "Especifique previsão, manipulação, observação, explicação e transferência de uma experiência.",
+      "verificacao": {
+        "kind": "justification",
+        "prompt": "Especifique previsão, manipulação, observação, explicação e transferência de uma experiência.",
+        "answer": "Cada interação tem função no objetivo e há alternativa de acesso.",
+        "solution": "Cada interação tem função no objetivo e há alternativa de acesso.",
+        "rubric": ["Cada interação tem função no objetivo e há alternativa de acesso."]
+      },
+      "objetivo": "Cada interação tem função no objetivo e há alternativa de acesso.",
+      "prerequisitos": "Conhecer o papel de mediação e a faixa acompanhada; não exige formação matemática avançada.",
+      "ilustracao": "materiais/ilustracoes/03-desenhar-uma-experiencia-que-ensina.png",
+      "descricaoIlustracao": "Um percurso em cinco etapas: observar, compreender a dificuldade, apoiar uma decisão, propor um caso novo e acompanhar a retomada."
+    },
+    {
+      "id": "criar-problemas-realmente-basicos-intermediarios-e-avancados",
+      "numero": 4,
+      "titulo": "Criar problemas realmente básicos, intermediários e avançados",
+      "assunto": "professores",
+      "teoria": "Dificuldade depende da demanda, do repertório ensinado e das restrições. Básico pode aplicar uma relação explícita; intermediário pode combinar relações e organizar casos; avançado pode exigir escolha estratégica, generalização, prova ou construção de um limite. Não classifique pelo tamanho dos números, pela quantidade de peças ou pelo uso de 3D. Uma questão de indução que só substitui n em uma fórmula não avalia indução. Preserve um conjunto de casos variados e explique o critério de progressão. Variações paramétricas consolidam um procedimento, mas não equivalem a novas estratégias. Inclua problemas de aparência diferente que usem a mesma relação e problemas parecidos que exijam métodos diferentes.",
+      "erro": "Não inferir capacidade, domínio ou causa de erro com uma observação isolada.",
+      "partes": [
+        {
+          "key": "ideia",
+          "titulo": "Criar problemas realmente básicos, intermediários e avançados",
+          "fala": "Dificuldade depende da demanda, do repertório ensinado e das restrições. Básico pode aplicar uma relação explícita; intermediário pode combinar relações e organizar casos; avançado pode exigir escolha estratégica, generalização, prova ou construção de um limite. Não classifique pelo tamanho dos números, pela quantidade de peças ou pelo uso de 3D. Uma questão de indução que só substitui n em uma fórmula não avalia indução. Preserve um conjunto de casos variados e explique o critério de progressão. Variações paramétricas consolidam um procedimento, mas não equivalem a novas estratégias. Inclua problemas de aparência diferente que usem a mesma relação e problemas parecidos que exijam métodos diferentes.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "caso",
+          "titulo": "Uma situação para analisar",
+          "fala": "Na contagem: aplicar 3 vezes 4 é básico; contar com uma combinação proibida é intermediário; provar um limite e construir o caso que o atinge pode ser avançado.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "aplicar",
+          "titulo": "Leve a ideia para sua prática",
+          "fala": "Crie três problemas do mesmo tema com demandas distintas e justifique a diferença. Confira sua proposta por este critério: O avanço muda a decisão matemática e não apenas a extensão da conta. Quando terminar, clique em Concluir aula.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        }
+      ],
+      "unidades": [],
+      "experiencia": "Crie três problemas do mesmo tema com demandas distintas e justifique a diferença.",
+      "verificacao": {
+        "kind": "justification",
+        "prompt": "Crie três problemas do mesmo tema com demandas distintas e justifique a diferença.",
+        "answer": "O avanço muda a decisão matemática e não apenas a extensão da conta.",
+        "solution": "O avanço muda a decisão matemática e não apenas a extensão da conta.",
+        "rubric": ["O avanço muda a decisão matemática e não apenas a extensão da conta."]
+      },
+      "objetivo": "O avanço muda a decisão matemática e não apenas a extensão da conta.",
+      "prerequisitos": "Conhecer o papel de mediação e a faixa acompanhada; não exige formação matemática avançada.",
+      "ilustracao": "materiais/ilustracoes/04-criar-problemas-realmente-basicos-intermediarios-e-avancados.png",
+      "descricaoIlustracao": "Um percurso em cinco etapas: observar, compreender a dificuldade, apoiar uma decisão, propor um caso novo e acompanhar a retomada."
+    },
+    {
+      "id": "dar-pistas-graduais-e-diagnosticar-sem-adivinhar",
+      "numero": 5,
+      "titulo": "Dar pistas graduais e diagnosticar sem adivinhar",
+      "assunto": "professores",
+      "teoria": "Use primeiro uma pergunta sobre a tarefa, depois uma representação e só depois uma relação ou subobjetivo. A resolução completa deve aparecer após uma tentativa encerrada ou como estudo de outro exemplo. Registre que ajuda foi usada e ofereça um novo caso. O sistema pode reconhecer erros numéricos específicos, mas uma resposta isolada não identifica com certeza sua causa. Peça o raciocínio quando necessário. Diferencie apoio de acesso de pista de solução. A recomendação de retomada é uma hipótese pedagógica verificável e precisa poder ser ajustada pelo educador. Evite devolutivas genéricas que repetem tente novamente sem oferecer informação útil.",
+      "erro": "Não inferir capacidade, domínio ou causa de erro com uma observação isolada.",
+      "partes": [
+        {
+          "key": "ideia",
+          "titulo": "Dar pistas graduais e diagnosticar sem adivinhar",
+          "fala": "Use primeiro uma pergunta sobre a tarefa, depois uma representação e só depois uma relação ou subobjetivo. A resolução completa deve aparecer após uma tentativa encerrada ou como estudo de outro exemplo. Registre que ajuda foi usada e ofereça um novo caso. O sistema pode reconhecer erros numéricos específicos, mas uma resposta isolada não identifica com certeza sua causa. Peça o raciocínio quando necessário. Diferencie apoio de acesso de pista de solução. A recomendação de retomada é uma hipótese pedagógica verificável e precisa poder ser ajustada pelo educador. Evite devolutivas genéricas que repetem tente novamente sem oferecer informação útil.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "caso",
+          "titulo": "Uma situação para analisar",
+          "fala": "A resposta 7 para um total de quatro dezenas e três unidades sugere soma de 4 mais 3; confirme a interpretação com uma pergunta antes de concluir.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "aplicar",
+          "titulo": "Leve a ideia para sua prática",
+          "fala": "Escreva três pistas para um item e um caso de transferência que não repita sua resposta. Confira sua proposta por este critério: As pistas têm gradação real e a recomendação não rotula a pessoa. Quando terminar, clique em Concluir aula.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        }
+      ],
+      "unidades": [],
+      "experiencia": "Escreva três pistas para um item e um caso de transferência que não repita sua resposta.",
+      "verificacao": {
+        "kind": "justification",
+        "prompt": "Escreva três pistas para um item e um caso de transferência que não repita sua resposta.",
+        "answer": "As pistas têm gradação real e a recomendação não rotula a pessoa.",
+        "solution": "As pistas têm gradação real e a recomendação não rotula a pessoa.",
+        "rubric": ["As pistas têm gradação real e a recomendação não rotula a pessoa."]
+      },
+      "objetivo": "As pistas têm gradação real e a recomendação não rotula a pessoa.",
+      "prerequisitos": "Conhecer o papel de mediação e a faixa acompanhada; não exige formação matemática avançada.",
+      "ilustracao": "materiais/ilustracoes/05-dar-pistas-graduais-e-diagnosticar-sem-adivinhar.png",
+      "descricaoIlustracao": "Um percurso em cinco etapas: observar, compreender a dificuldade, apoiar uma decisão, propor um caso novo e acompanhar a retomada."
+    },
+    {
+      "id": "ensinar-argumentacao-antes-da-segunda-fase",
+      "numero": 6,
+      "titulo": "Ensinar argumentação antes da segunda fase",
+      "assunto": "professores",
+      "teoria": "Uma justificativa precisa tornar as relações verificáveis. Comece com fala, desenho ou manipulação e avance para registros escritos. Peça que o estudante explique por que os casos cobrem todas as possibilidades, por que uma propriedade é conservada ou por que um limite não pode ser ultrapassado. Use rubricas por evidência, não por extensão. Compare uma resposta numérica correta sem justificativa com uma solução que explicita o caminho. Em problemas de máximo ou mínimo, exija limite e construção. Em impossibilidade, exija uma propriedade geral. Um exemplo resolvido pode modelar a escrita, mas a avaliação precisa de outro problema.",
+      "erro": "Não inferir capacidade, domínio ou causa de erro com uma observação isolada.",
+      "partes": [
+        {
+          "key": "ideia",
+          "titulo": "Ensinar argumentação antes da segunda fase",
+          "fala": "Uma justificativa precisa tornar as relações verificáveis. Comece com fala, desenho ou manipulação e avance para registros escritos. Peça que o estudante explique por que os casos cobrem todas as possibilidades, por que uma propriedade é conservada ou por que um limite não pode ser ultrapassado. Use rubricas por evidência, não por extensão. Compare uma resposta numérica correta sem justificativa com uma solução que explicita o caminho. Em problemas de máximo ou mínimo, exija limite e construção. Em impossibilidade, exija uma propriedade geral. Um exemplo resolvido pode modelar a escrita, mas a avaliação precisa de outro problema.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "caso",
+          "titulo": "Uma situação para analisar",
+          "fala": "Uma soma máxima foi encontrada por tentativa. A justificativa precisa mostrar por que nenhuma distribuição permitida pode superá-la.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "aplicar",
+          "titulo": "Leve a ideia para sua prática",
+          "fala": "Prepare uma rubrica com três evidências e exemplos de atendimento parcial. Confira sua proposta por este critério: A rubrica aceita métodos alternativos corretos e identifica a passagem decisiva. Quando terminar, clique em Concluir aula.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        }
+      ],
+      "unidades": [],
+      "experiencia": "Prepare uma rubrica com três evidências e exemplos de atendimento parcial.",
+      "verificacao": {
+        "kind": "justification",
+        "prompt": "Prepare uma rubrica com três evidências e exemplos de atendimento parcial.",
+        "answer": "A rubrica aceita métodos alternativos corretos e identifica a passagem decisiva.",
+        "solution": "A rubrica aceita métodos alternativos corretos e identifica a passagem decisiva.",
+        "rubric": [
+          "A rubrica aceita métodos alternativos corretos e identifica a passagem decisiva."
+        ]
+      },
+      "objetivo": "A rubrica aceita métodos alternativos corretos e identifica a passagem decisiva.",
+      "prerequisitos": "Conhecer o papel de mediação e a faixa acompanhada; não exige formação matemática avançada.",
+      "ilustracao": "materiais/ilustracoes/06-ensinar-argumentacao-antes-da-segunda-fase.png",
+      "descricaoIlustracao": "Um percurso em cinco etapas: observar, compreender a dificuldade, apoiar uma decisão, propor um caso novo e acompanhar a retomada."
+    },
+    {
+      "id": "organizar-retomada-variacao-e-avaliacao-reservada",
+      "numero": 7,
+      "titulo": "Organizar retomada, variação e avaliação reservada",
+      "assunto": "professores",
+      "teoria": "Intercale conteúdos e faça retomadas espaçadas conforme as evidências. Uma questão repetida imediatamente verifica memória e familiaridade; não deve produzir uma nova primeira resposta independente. Reserve avaliações antes de iniciar a prática e impeça que gabaritos apareçam durante a tentativa. O histórico deve distinguir apoio, pista, revisão e primeira exposição. Agrupe atividades por faixa e dificuldade, mantendo os assuntos e a rota de retorno à aula. O aluno pode retornar aos fundamentos sem perder o acesso ao desafio. Uma decisão de avanço pode usar acertos inéditos e explicação, mas o limiar é uma regra editorial, não uma garantia científica de domínio.",
+      "erro": "Não inferir capacidade, domínio ou causa de erro com uma observação isolada.",
+      "partes": [
+        {
+          "key": "ideia",
+          "titulo": "Organizar retomada, variação e avaliação reservada",
+          "fala": "Intercale conteúdos e faça retomadas espaçadas conforme as evidências. Uma questão repetida imediatamente verifica memória e familiaridade; não deve produzir uma nova primeira resposta independente. Reserve avaliações antes de iniciar a prática e impeça que gabaritos apareçam durante a tentativa. O histórico deve distinguir apoio, pista, revisão e primeira exposição. Agrupe atividades por faixa e dificuldade, mantendo os assuntos e a rota de retorno à aula. O aluno pode retornar aos fundamentos sem perder o acesso ao desafio. Uma decisão de avanço pode usar acertos inéditos e explicação, mas o limiar é uma regra editorial, não uma garantia científica de domínio.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "caso",
+          "titulo": "Uma situação para analisar",
+          "fala": "Depois de aprender contagem por casos, o aluno reencontra a estratégia em caminhos, roupas e números, antes de um simulado inédito.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "aplicar",
+          "titulo": "Leve a ideia para sua prática",
+          "fala": "Monte uma sequência com ensino, prática variada, retomada posterior e avaliação reservada. Confira sua proposta por este critério: Nenhum item reservado foi usado para ensinar e há registro das ajudas. Quando terminar, clique em Concluir aula.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        }
+      ],
+      "unidades": [],
+      "experiencia": "Monte uma sequência com ensino, prática variada, retomada posterior e avaliação reservada.",
+      "verificacao": {
+        "kind": "justification",
+        "prompt": "Monte uma sequência com ensino, prática variada, retomada posterior e avaliação reservada.",
+        "answer": "Nenhum item reservado foi usado para ensinar e há registro das ajudas.",
+        "solution": "Nenhum item reservado foi usado para ensinar e há registro das ajudas.",
+        "rubric": ["Nenhum item reservado foi usado para ensinar e há registro das ajudas."]
+      },
+      "objetivo": "Nenhum item reservado foi usado para ensinar e há registro das ajudas.",
+      "prerequisitos": "Conhecer o papel de mediação e a faixa acompanhada; não exige formação matemática avançada.",
+      "ilustracao": "materiais/ilustracoes/07-organizar-retomada-variacao-e-avaliacao-reservada.png",
+      "descricaoIlustracao": "Um percurso em cinco etapas: observar, compreender a dificuldade, apoiar uma decisão, propor um caso novo e acompanhar a retomada."
+    },
+    {
+      "id": "acessibilidade-e-acompanhamento-por-perfil",
+      "numero": 8,
+      "titulo": "Acessibilidade e acompanhamento por perfil",
+      "assunto": "professores",
+      "teoria": "Separe leitura, comunicação, motricidade, notação e relação matemática. Ofereça enunciado oral quando o objetivo não for leitura, controle por teclado ou botões quando o arrasto não for o objetivo e registro por fala ou desenho quando a escrita impedir mostrar o raciocínio. Não use cor como único portador de informação. Ajuste densidade e tamanho dos elementos, preserve foco visível e reduza movimento quando solicitado. Apoiar acesso não reduz automaticamente a demanda matemática. Planeje com o estudante e com os recursos de comunicação que ele já utiliza. As condições de estudo não substituem as regras de atendimento da prova oficial.",
+      "erro": "Não inferir capacidade, domínio ou causa de erro com uma observação isolada.",
+      "partes": [
+        {
+          "key": "ideia",
+          "titulo": "Acessibilidade e acompanhamento por perfil",
+          "fala": "Separe leitura, comunicação, motricidade, notação e relação matemática. Ofereça enunciado oral quando o objetivo não for leitura, controle por teclado ou botões quando o arrasto não for o objetivo e registro por fala ou desenho quando a escrita impedir mostrar o raciocínio. Não use cor como único portador de informação. Ajuste densidade e tamanho dos elementos, preserve foco visível e reduza movimento quando solicitado. Apoiar acesso não reduz automaticamente a demanda matemática. Planeje com o estudante e com os recursos de comunicação que ele já utiliza. As condições de estudo não substituem as regras de atendimento da prova oficial.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "caso",
+          "titulo": "Uma situação para analisar",
+          "fala": "Um aluno decide corretamente onde girar a peça, mas precisa de ajuda para executar. Registre autoria da decisão e ajuda motora em separado.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "aplicar",
+          "titulo": "Leve a ideia para sua prática",
+          "fala": "Revise uma experiência em relação a visão, audição, leitura, motricidade e comunicação. Confira sua proposta por este critério: As alternativas mantêm uma decisão matemática significativa. Quando terminar, clique em Concluir aula.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        }
+      ],
+      "unidades": [],
+      "experiencia": "Revise uma experiência em relação a visão, audição, leitura, motricidade e comunicação.",
+      "verificacao": {
+        "kind": "justification",
+        "prompt": "Revise uma experiência em relação a visão, audição, leitura, motricidade e comunicação.",
+        "answer": "As alternativas mantêm uma decisão matemática significativa.",
+        "solution": "As alternativas mantêm uma decisão matemática significativa.",
+        "rubric": ["As alternativas mantêm uma decisão matemática significativa."]
+      },
+      "objetivo": "As alternativas mantêm uma decisão matemática significativa.",
+      "prerequisitos": "Conhecer o papel de mediação e a faixa acompanhada; não exige formação matemática avançada.",
+      "ilustracao": "materiais/ilustracoes/08-acessibilidade-e-acompanhamento-por-perfil.png",
+      "descricaoIlustracao": "Um percurso em cinco etapas: observar, compreender a dificuldade, apoiar uma decisão, propor um caso novo e acompanhar a retomada."
+    },
+    {
+      "id": "revisar-matematica-tecnologia-e-aparencia",
+      "numero": 9,
+      "titulo": "Revisar matemática, tecnologia e aparência",
+      "assunto": "professores",
+      "teoria": "Uma revisão editorial precisa conferir enunciado, hipótese, unidade, resposta, solução, alternativas e condição de unicidade. Em geometria, teste representações que parecem válidas numa vista e falham em outra. Em probabilidade, explicite o espaço amostral. Em sequências, declare a regra ou aceite hipóteses compatíveis. Verifique se o recurso começa sem estar resolvido, aceita soluções alternativas corretas e conserva o histórico. Inspecione também a apresentação real em celular, tablet e desktop: legibilidade, controles, contraste e feedback. Testes automatizados conferem propriedades do programa; não demonstram que a explicação ensina. Faça ensaio com iniciantes e registre o que precisou ser explicado fora da atividade.",
+      "erro": "Não inferir capacidade, domínio ou causa de erro com uma observação isolada.",
+      "partes": [
+        {
+          "key": "ideia",
+          "titulo": "Revisar matemática, tecnologia e aparência",
+          "fala": "Uma revisão editorial precisa conferir enunciado, hipótese, unidade, resposta, solução, alternativas e condição de unicidade. Em geometria, teste representações que parecem válidas numa vista e falham em outra. Em probabilidade, explicite o espaço amostral. Em sequências, declare a regra ou aceite hipóteses compatíveis. Verifique se o recurso começa sem estar resolvido, aceita soluções alternativas corretas e conserva o histórico. Inspecione também a apresentação real em celular, tablet e desktop: legibilidade, controles, contraste e feedback. Testes automatizados conferem propriedades do programa; não demonstram que a explicação ensina. Faça ensaio com iniciantes e registre o que precisou ser explicado fora da atividade.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "caso",
+          "titulo": "Uma situação para analisar",
+          "fala": "Uma montagem passou no teste de volume, mas as peças se sobrepõem. A correção precisa verificar contenção e interseção, além do total.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "aplicar",
+          "titulo": "Leve a ideia para sua prática",
+          "fala": "Use a lista de revisão em um problema fechado, um aberto e uma montagem. Confira sua proposta por este critério: O parecer distingue correção matemática, funcionamento, acesso e evidência pedagógica. Quando terminar, clique em Concluir aula.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        }
+      ],
+      "unidades": [],
+      "experiencia": "Use a lista de revisão em um problema fechado, um aberto e uma montagem.",
+      "verificacao": {
+        "kind": "justification",
+        "prompt": "Use a lista de revisão em um problema fechado, um aberto e uma montagem.",
+        "answer": "O parecer distingue correção matemática, funcionamento, acesso e evidência pedagógica.",
+        "solution": "O parecer distingue correção matemática, funcionamento, acesso e evidência pedagógica.",
+        "rubric": [
+          "O parecer distingue correção matemática, funcionamento, acesso e evidência pedagógica."
+        ]
+      },
+      "objetivo": "O parecer distingue correção matemática, funcionamento, acesso e evidência pedagógica.",
+      "prerequisitos": "Conhecer o papel de mediação e a faixa acompanhada; não exige formação matemática avançada.",
+      "ilustracao": "materiais/ilustracoes/09-revisar-matematica-tecnologia-e-aparencia.png",
+      "descricaoIlustracao": "Um percurso em cinco etapas: observar, compreender a dificuldade, apoiar uma decisão, propor um caso novo e acompanhar a retomada."
+    },
+    {
+      "id": "planejar-e-conduzir-uma-unidade-completa",
+      "numero": 10,
+      "titulo": "Planejar e conduzir uma unidade completa",
+      "assunto": "professores",
+      "teoria": "Escolha uma habilidade e um grupo real. Faça um diagnóstico de entrada, explique uma relação, modele um exemplo e ofereça tentativa com apoio graduado. Use uma experiência somente quando ela ajudar a observar uma estrutura. Proponha um novo caso sem o mesmo apoio e registre a evidência. Reúna os erros por ideia, faça a retomada e reavalie depois. Comunique às famílias o que foi observado e o próximo passo, sem previsões de medalha. No final da unidade, revise o próprio planejamento: qual explicação precisou de outra representação, qual pista entregou demais e qual recurso visual distraiu? Uma boa unidade inclui a aprendizagem do estudante e informações para melhorar o ensino.",
+      "erro": "Não inferir capacidade, domínio ou causa de erro com uma observação isolada.",
+      "partes": [
+        {
+          "key": "ideia",
+          "titulo": "Planejar e conduzir uma unidade completa",
+          "fala": "Escolha uma habilidade e um grupo real. Faça um diagnóstico de entrada, explique uma relação, modele um exemplo e ofereça tentativa com apoio graduado. Use uma experiência somente quando ela ajudar a observar uma estrutura. Proponha um novo caso sem o mesmo apoio e registre a evidência. Reúna os erros por ideia, faça a retomada e reavalie depois. Comunique às famílias o que foi observado e o próximo passo, sem previsões de medalha. No final da unidade, revise o próprio planejamento: qual explicação precisou de outra representação, qual pista entregou demais e qual recurso visual distraiu? Uma boa unidade inclui a aprendizagem do estudante e informações para melhorar o ensino.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "caso",
+          "titulo": "Uma situação para analisar",
+          "fala": "O grupo prevê uma contagem, explora uma árvore, explica uma restrição e resolve outro problema no computador. O registro mostra em qual transição ainda precisa de apoio.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "aplicar",
+          "titulo": "Leve a ideia para sua prática",
+          "fala": "Produza e execute um plano com diagnóstico, aula, prática, transferência, rubrica e retomada. Confira sua proposta por este critério: O plano é executável, respeita o perfil e inclui revisão das intervenções. Quando terminar, clique em Concluir aula.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        }
+      ],
+      "unidades": [],
+      "experiencia": "Produza e execute um plano com diagnóstico, aula, prática, transferência, rubrica e retomada.",
+      "verificacao": {
+        "kind": "justification",
+        "prompt": "Produza e execute um plano com diagnóstico, aula, prática, transferência, rubrica e retomada.",
+        "answer": "O plano é executável, respeita o perfil e inclui revisão das intervenções.",
+        "solution": "O plano é executável, respeita o perfil e inclui revisão das intervenções.",
+        "rubric": ["O plano é executável, respeita o perfil e inclui revisão das intervenções."]
+      },
+      "objetivo": "O plano é executável, respeita o perfil e inclui revisão das intervenções.",
+      "prerequisitos": "Conhecer o papel de mediação e a faixa acompanhada; não exige formação matemática avançada.",
+      "ilustracao": "materiais/ilustracoes/10-planejar-e-conduzir-uma-unidade-completa.png",
+      "descricaoIlustracao": "Um percurso em cinco etapas: observar, compreender a dificuldade, apoiar uma decisão, propor um caso novo e acompanhar a retomada."
+    }
+  ]
+}

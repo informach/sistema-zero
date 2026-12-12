@@ -1,0 +1,25 @@
+[engaging, energetic, conversational voice] Antes de procurar uma rota, defina quais movimentos são permitidos, onde começa e onde termina. Caminho mais curto pode significar menor distância, menos arestas ou menos tempo; essas medidas nem sempre coincidem. Em uma malha sem obstáculos, andar apenas para a direita e para cima impede voltas desnecessárias. Para contar esses caminhos, coloque um no ponto inicial e, em cada encontro, some as contagens das entradas possíveis. Com obstáculos, zere os pontos proibidos. Visitar cada sala uma vez é diferente de passar por cada porta uma vez. Marque salas já visitadas e explique por que uma decisão cria um beco sem saída. Se mudar uma regra, refaça a análise: uma rota válida antes pode deixar de ser permitida.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Comece dizendo o que esta situação pede. Escolha desenho, tabela ou conta para acompanhá-la. Marque partida, destino e movimentos permitidos antes de contar. Um trajeto tem 4 passos para a direita e 2 para cima, sem voltas. Quantos passos tem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 4 mais 2 é igual a 6. Se alguma operação ou palavra for nova, retome-a com o exemplo antes de avançar.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Marque partida, destino e movimentos permitidos antes de contar. Um trajeto tem 2 passos para a direita e 2 para cima, sem voltas. Quantos passos tem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 2 mais 2 é igual a 4. Compare o raciocínio com o modelo. Apoio de leitura continua disponível.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Resolva este caso em etapas e mantenha um registro que permita retomar depois. Marque partida, destino e movimentos permitidos antes de contar. Numa malha sem obstáculos, quantos caminhos usam exatamente 3 passos para a direita e 2 para cima, em qualquer ordem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Escolha as 2 posições dos passos para cima entre 5: C(5,2) é igual a 10. Confira a unidade e as condições; você pode explicar por fala ou esquema antes da escrita.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Observe uma mudança na pergunta e decida quais partes do método permanecem úteis. Marque partida, destino e movimentos permitidos antes de contar. Numa malha sem obstáculos, quantos caminhos usam exatamente 4 passos para a direita e 2 para cima, em qualquer ordem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Escolha as 2 posições dos passos para cima entre 6: C(6,2) é igual a 15. Diga por que a resposta atende à situação, além de conferir a conta.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Prepare uma justificativa para este novo caso, com o apoio necessário. Marque partida, destino e movimentos permitidos antes de contar. Na malha sem obstáculos, parta de (0,0) e chegue a (2,2), só para a direita ou para cima. Quantos caminhos passam por (1,1)? Quantos evitam esse ponto? Justifique. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Passam 4: C(2,1) até o ponto e duas ordens depois. Totais C(4,2) é igual a 6. Evitam 2. Combine uma retomada em outro contexto e observe se consegue escolher o método. A experiência anterior não dispensa essa verificação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Confundir distância com número de curvas ou usar uma fórmula para rotas que têm obstáculos ignorados. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.

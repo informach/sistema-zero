@@ -1,0 +1,187 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-arquiteto",
+  "lessonSlug": "matematica-olimpica-arquiteto-07-restos",
+  "title": "Divisibilidade e o que sobra",
+  "blocks": [
+    {
+      "key": "video-7-ideia",
+      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 07-restos.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-7-ideia-1",
+      "plannedVideo": "Título: O que o resto conta\n\nFala integral e direção visual no roteiro 07-restos.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-7-ideia-2",
+      "plannedVideo": "Título: Critérios que economizam contas\n\nFala integral e direção visual no roteiro 07-restos.roteiro.md, Parte 3."
+    },
+    {
+      "key": "video-7-ideia-3",
+      "plannedVideo": "Título: Restos que se somam e se multiplicam\n\nFala integral e direção visual no roteiro 07-restos.roteiro.md, Parte 4."
+    },
+    {
+      "key": "video-7-ideia-4",
+      "plannedVideo": "Título: Problemas que só o resto resolve\n\nFala integral e direção visual no roteiro 07-restos.roteiro.md, Parte 5."
+    },
+    {
+      "key": "video-7-ideia-5",
+      "plannedVideo": "Título: Restos para provar\n\nFala integral e direção visual no roteiro 07-restos.roteiro.md, Parte 6."
+    },
+    {
+      "key": "video-7-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 07-restos.roteiro.md, Parte 7."
+    },
+    {
+      "key": "verificacao",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 100,
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Um número deixa resto 2 na divisão por 5. Qual resto seu triplo mais 1 deixa por 5?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "4.0"
+              },
+              {
+                "id": "b",
+                "label": "5.0"
+              },
+              {
+                "id": "c",
+                "label": "6.0"
+              },
+              {
+                "id": "d",
+                "label": "2.0"
+              },
+              {
+                "id": "e",
+                "label": "3.0"
+              }
+            ],
+            "correctChoiceIds": ["d"],
+            "explanation": "3×2+1=7, cujo resto por 5 é 2."
+          }
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A ideia que organiza a solução",
+      "objective": "Explicar e aplicar divisibilidade e o que sobra, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-7-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-7-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "O que o resto conta",
+      "objective": "Explicar e aplicar divisibilidade e o que sobra, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-7-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-7-ideia-1"]
+      }
+    },
+    {
+      "key": "ideia-2",
+      "title": "Critérios que economizam contas",
+      "objective": "Explicar e aplicar divisibilidade e o que sobra, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-7-ideia-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-7-ideia-2"]
+      }
+    },
+    {
+      "key": "ideia-3",
+      "title": "Restos que se somam e se multiplicam",
+      "objective": "Explicar e aplicar divisibilidade e o que sobra, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-7-ideia-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-7-ideia-3"]
+      }
+    },
+    {
+      "key": "ideia-4",
+      "title": "Problemas que só o resto resolve",
+      "objective": "Explicar e aplicar divisibilidade e o que sobra, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-7-ideia-4"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-7-ideia-4"]
+      }
+    },
+    {
+      "key": "ideia-5",
+      "title": "Restos para provar",
+      "objective": "Explicar e aplicar divisibilidade e o que sobra, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-7-ideia-5"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-7-ideia-5"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Uma escolha sua",
+      "objective": "Explicar e aplicar divisibilidade e o que sobra, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-7-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-7-conferir"]
+      }
+    },
+    {
+      "key": "revisao",
+      "title": "Uma resposta para conferir",
+      "objective": "Aplicar a ideia num caso novo.",
+      "intent": "explanation",
+      "blockKeys": ["verificacao"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": []
+      }
+    }
+  ]
+}

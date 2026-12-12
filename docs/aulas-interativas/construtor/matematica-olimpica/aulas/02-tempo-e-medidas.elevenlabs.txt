@@ -1,0 +1,25 @@
+[engaging, energetic, conversational voice] Horas e minutos não formam um sistema de base cem: uma hora tem sessenta minutos. Para calcular uma duração, avance até a hora cheia, conte as horas e complete os minutos restantes, ou converta tudo para a mesma unidade. Em um calendário, intervalos de sete dias preservam o dia da semana. Distinga contar acontecimentos de contar intervalos: entre quatro toques consecutivos há três intervalos. Em comprimento, massa e capacidade, escreva a equivalência antes da conversão. Em áreas, cada fator de dez no comprimento produz um fator de cem; em volumes, mil. A medida é uma quantidade acompanhada de unidade. Uma resposta numérica sem essa referência pode trocar distância por área e tornar uma conta aparentemente correta sem sentido.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Vou mostrar como uma informação do enunciado aparece na representação. Identifique os dados, a condição e a pergunta antes de decidir. Uma tarefa começa às 9h e dura 35 minutos. Quantos minutos depois das 9h ela termina? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Termina às 9h35; o intervalo é 35 minutos. Confira a unidade e ligue cada passo à situação. Compare outro caso: A aula começa às 8 horas e termina às 9 horas e 30 minutos. Quantos minutos dura a aula? Pause para tentar. Ao continuar, confira: Das 8 às 9 são 60 minutos; mais 30: 90 minutos.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Observe uma condição de cada vez. Depois vamos usá-las juntas. Use a mesma unidade e observe a diferença entre início e fim. Uma fita começa na marca 6 e termina na marca 10 de uma régua em centímetros. Quanto mede? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 10 menos 6 é igual a 4 cm. Mostre onde as duas condições foram respeitadas. Compare outro caso: Hoje é dia 5. A festa é no dia 19 do mesmo mês. Quantos dias faltam? Pause para tentar. Ao continuar, confira: 19 menos 5 é igual a 14 dias: duas semanas.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Complete um registro parcial antes de conferir a resolução. Identifique os dados, a condição e a pergunta antes de decidir. Uma sessão começa às 8h20 e termina às 10h10. Quantos minutos dura? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Das 8h20 às 9h são 40 minutos; mais 70 até 10h10: 110. Compare o passo completado e explique a relação usada. Compare outro caso: Uma fita tem 2 metros. Cortam-se 60 centímetros. Quantos centímetros sobram? Pause para tentar. Ao continuar, confira: 2 metros é igual a 200 centímetros; 200 menos 60 é igual a 140.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Neste caso, escolha uma representação. Faça uma previsão antes da conta. Use a mesma unidade e observe a diferença entre início e fim. Uma fita mede 3 metros e outra mede 335 centímetros. Qual é a diferença, em centímetros? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 3 m é igual a 300 cm; a diferença é 35 cm. Confira o resultado por outra leitura do modelo ou pela operação inversa. Compare outro caso: Um pacote de arroz tem 1 quilo e um de feijão tem 500 gramas. Quantos gramas pesam os dois juntos? Pause para tentar. Ao continuar, confira: 1.000 mais 500 é igual a 1.500 gramas.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Resolva com uma etapa a menos de apoio. As convenções podem continuar visíveis. Identifique os dados, a condição e a pergunta antes de decidir. Uma sessão começa às 8h30 e termina às 10h10. Quantos minutos dura? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Das 8h30 às 9h são 30 minutos; mais 70 até 10h10: 100. Diga o que você precisou retomar e mostre como usaria a ideia em outro caso. Compare outro caso: Uma receita pede 250 gramas de farinha. O pacote tem 1 quilo. Quantas receitas dá para fazer com o pacote? Pause para tentar. Ao continuar, confira: 1.000 dividido por 250 é igual a 4.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Tratar 1h30 como 1,30 hora ou multiplicar medidas de área pelo mesmo fator usado para comprimentos. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.

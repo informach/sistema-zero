@@ -1,0 +1,2820 @@
+[
+  {
+    "id": "correcao-comentada-p0001",
+    "title": "Canguru B · 7º–8º anos",
+    "kicker": "Avaliação reservada",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "30 questões · duração de referência: 100 minutos.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Canguru: cada erro desconta 25% dos pontos da questão; branco vale zero; acrescentam-se 24 pontos (P/E) ou 30 (demais).",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Nome: __________________________________\n\nData: ___________________\n\nReserve esta tentativa para depois da prática. Ajuda na solução e correção somente após o encerramento. A escola deve conferir as condições de acessibilidade e regras da edição oficial.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0002",
+    "title": "Correção comentada",
+    "kicker": "Canguru B · 7º–8º anos",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "1. Uma coleção perde um quarto das peças. Depois recebe 21 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 254 B) 250 C) 251 D) 253 E) 252",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa E",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Se N é o inicial, 3N/4+21=5N/6. A diferença é N/12=21; N=252.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0002-continuacao",
+    "title": "Correção comentada",
+    "kicker": "Canguru B · 7º–8º anos · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "2. Uma coleção perde um quarto das peças. Depois recebe 24 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 290 B) 288 C) 289 D) 287 E) 286",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa B",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nSe N é o inicial, 3N/4+24=5N/6. A diferença é N/12=24; N=288.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0003",
+    "title": "Correção comentada",
+    "kicker": "Canguru B · 7º–8º anos",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "3. Dividindo 31 por 5, qual é o resto?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 1 B) 3 C) 0 D) 4 E) 2",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa A",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "31=5×6+1; 1 é menor que 5.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0003-continuacao",
+    "title": "Correção comentada",
+    "kicker": "Canguru B · 7º–8º anos · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "4. Quantos inteiros positivos menores que 107 deixam resto 1 por 3 e resto 2 por 5?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 8 B) 9 C) 6 D) 7 E) 5",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa D",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nOs números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97. Total 7.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0004",
+    "title": "Correção comentada",
+    "kicker": "Canguru B · 7º–8º anos",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "5. Uma urna contém 7 peças A, 9 peças B e 11 peças C. Sem olhar, qual é o menor número de retiradas que garante pelo menos uma peça de cada tipo?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 21 B) 20 C) 19 D) 23 E) 22",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa A",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Para evitar A, podem sair todas as B e C: 20. A retirada seguinte garante A e, por consequência, os três tipos. Com 20, ainda é possível faltar A.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0004-continuacao",
+    "title": "Correção comentada",
+    "kicker": "Canguru B · 7º–8º anos · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "6. Resolva 3x+2=11.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 2 B) 3 C) 4 D) 1 E) 5",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa B",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\n3x=9; x=3. Conferir na equação inicial.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0005",
+    "title": "Correção comentada",
+    "kicker": "Canguru B · 7º–8º anos",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "7. Quantos inteiros positivos menores que 108 deixam resto 1 por 3 e resto 2 por 5?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 6 B) 5 C) 8 D) 7 E) 9",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa D",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97. Total 7.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0005-continuacao",
+    "title": "Correção comentada",
+    "kicker": "Canguru B · 7º–8º anos · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "8. Um retângulo tem perímetro 46 cm. Seu comprimento é 9 cm maior que a largura. Qual é sua área?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 110 B) 112 C) 111 D) 114 E) 113",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa B",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nSoma dos lados=23. Com diferença 9, a largura é 7, o comprimento 16; área=112.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0006",
+    "title": "Correção comentada",
+    "kicker": "Canguru B · 7º–8º anos",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "9. Um cubo 8×8×8 é pintado em todas as faces e dividido em cubinhos unitários. Quantos cubinhos têm exatamente duas faces pintadas?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 70 B) 71 C) 74 D) 72 E) 73",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa D",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 6 posições cada. Total 72.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0006-continuacao",
+    "title": "Correção comentada",
+    "kicker": "Canguru B · 7º–8º anos · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "10. Há 3 símbolos e 4 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/ilustracoes/exam.mo.canguru-b.10.png",
+        "height": 180
+      },
+      {
+        "kind": "text",
+        "text": "A) 11 B) 12 C) 14 D) 10 E) 13",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa B",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nPara cada símbolo há 4 molduras; 3×4=12.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0007",
+    "title": "Correção comentada",
+    "kicker": "Canguru B · 7º–8º anos",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "11. Uma coleção perde um quarto das peças. Depois recebe 27 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 323 B) 324 C) 325 D) 326 E) 322",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa B",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Se N é o inicial, 3N/4+27=5N/6. A diferença é N/12=27; N=324.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0007-continuacao",
+    "title": "Correção comentada",
+    "kicker": "Canguru B · 7º–8º anos · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "12. Uma coleção perde um quarto das peças. Depois recebe 30 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 358 B) 362 C) 360 D) 361 E) 359",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa C",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nSe N é o inicial, 3N/4+30=5N/6. A diferença é N/12=30; N=360.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0008",
+    "title": "Correção comentada",
+    "kicker": "Canguru B · 7º–8º anos",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "13. Quantos inteiros positivos menores que 109 deixam resto 1 por 3 e resto 2 por 5?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 5 B) 6 C) 8 D) 9 E) 7",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa E",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97. Total 7.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0008-continuacao",
+    "title": "Correção comentada",
+    "kicker": "Canguru B · 7º–8º anos · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "14. Quantos inteiros positivos menores que 110 deixam resto 1 por 3 e resto 2 por 5?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 8 B) 7 C) 5 D) 9 E) 6",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa B",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nOs números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97. Total 7.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0009",
+    "title": "Correção comentada",
+    "kicker": "Canguru B · 7º–8º anos",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "15. Uma urna contém 8 peças A, 10 peças B e 12 peças C. Sem olhar, qual é o menor número de retiradas que garante pelo menos uma peça de cada tipo?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 22 B) 24 C) 23 D) 25 E) 21",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa C",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Para evitar A, podem sair todas as B e C: 22. A retirada seguinte garante A e, por consequência, os três tipos. Com 22, ainda é possível faltar A.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0009-continuacao",
+    "title": "Correção comentada",
+    "kicker": "Canguru B · 7º–8º anos · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "16. Para x real, qual é o menor valor de x²−14x+51?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 1 B) 3 C) 2 D) 4 E) 0",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa C",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nComplete o quadrado: (x−7)²+2. O quadrado é não negativo e zera em x=7; mínimo 2.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0010",
+    "title": "Correção comentada",
+    "kicker": "Canguru B · 7º–8º anos",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "17. Quantos inteiros positivos menores que 111 deixam resto 1 por 3 e resto 2 por 5?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 8 B) 6 C) 5 D) 7 E) 9",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa D",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97. Total 7.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0010-continuacao",
+    "title": "Correção comentada",
+    "kicker": "Canguru B · 7º–8º anos · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "18. Um retângulo tem perímetro 52 cm. Seu comprimento é 10 cm maior que a largura. Qual é sua área?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 142 B) 143 C) 145 D) 144 E) 146",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa D",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nSoma dos lados=26. Com diferença 10, a largura é 8, o comprimento 18; área=144.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0011",
+    "title": "Correção comentada",
+    "kicker": "Canguru B · 7º–8º anos",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "19. Um cubo 9×9×9 é pintado em todas as faces e dividido em cubinhos unitários. Quantos cubinhos têm exatamente duas faces pintadas?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 84 B) 86 C) 83 D) 85 E) 82",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa A",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 7 posições cada. Total 84.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0011-continuacao",
+    "title": "Correção comentada",
+    "kicker": "Canguru B · 7º–8º anos · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "20. Há 6 símbolos e 5 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/ilustracoes/exam.mo.canguru-b.20.png",
+        "height": 180
+      },
+      {
+        "kind": "text",
+        "text": "A) 31 B) 29 C) 28 D) 27 E) 30",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa B",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\n30 pares totais menos um proibido: 29.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0012",
+    "title": "Correção comentada",
+    "kicker": "Canguru B · 7º–8º anos",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "21. Uma coleção perde um quarto das peças. Depois recebe 9 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 108 B) 107 C) 110 D) 109 E) 106",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa A",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Se N é o inicial, 3N/4+9=5N/6. A diferença é N/12=9; N=108.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0012-continuacao",
+    "title": "Correção comentada",
+    "kicker": "Canguru B · 7º–8º anos · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "22. Uma coleção perde um quarto das peças. Depois recebe 12 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 143 B) 145 C) 144 D) 142 E) 146",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa C",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nSe N é o inicial, 3N/4+12=5N/6. A diferença é N/12=12; N=144.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0013",
+    "title": "Correção comentada",
+    "kicker": "Canguru B · 7º–8º anos",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "23. Quantos inteiros positivos menores que 103 deixam resto 1 por 3 e resto 2 por 5?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 8 B) 6 C) 9 D) 7 E) 5",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa D",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97. Total 7.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0013-continuacao",
+    "title": "Correção comentada",
+    "kicker": "Canguru B · 7º–8º anos · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "24. Quantos inteiros positivos menores que 104 deixam resto 1 por 3 e resto 2 por 5?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 9 B) 5 C) 8 D) 6 E) 7",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa E",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nOs números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97. Total 7.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0014",
+    "title": "Correção comentada",
+    "kicker": "Canguru B · 7º–8º anos",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "25. Uma urna contém 3 peças A, 5 peças B e 7 peças C. Sem olhar, qual é o menor número de retiradas que garante pelo menos uma peça de cada tipo?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 13 B) 15 C) 11 D) 12 E) 14",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa A",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Para evitar A, podem sair todas as B e C: 12. A retirada seguinte garante A e, por consequência, os três tipos. Com 12, ainda é possível faltar A.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0014-continuacao",
+    "title": "Correção comentada",
+    "kicker": "Canguru B · 7º–8º anos · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "26. Para x real, qual é o menor valor de x²−6x+11?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 1 B) 2 C) 4 D) 0 E) 3",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa B",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nComplete o quadrado: (x−3)²+2. O quadrado é não negativo e zera em x=3; mínimo 2.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0015",
+    "title": "Correção comentada",
+    "kicker": "Canguru B · 7º–8º anos",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "27. Quantos inteiros positivos menores que 105 deixam resto 1 por 3 e resto 2 por 5?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 9 B) 7 C) 8 D) 5 E) 6",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa B",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97. Total 7.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0015-continuacao",
+    "title": "Correção comentada",
+    "kicker": "Canguru B · 7º–8º anos · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "28. Um retângulo tem perímetro 28 cm. Seu comprimento é 6 cm maior que a largura. Qual é sua área?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 41 B) 40 C) 39 D) 38 E) 42",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa B",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nSoma dos lados=14. Com diferença 6, a largura é 4, o comprimento 10; área=40.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0016",
+    "title": "Correção comentada",
+    "kicker": "Canguru B · 7º–8º anos",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "29. Um cubo 4×4×4 é pintado em todas as faces e dividido em cubinhos unitários. Quantos cubinhos têm exatamente duas faces pintadas?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 22 B) 23 C) 24 D) 25 E) 26",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa C",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 2 posições cada. Total 24.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0016-continuacao",
+    "title": "Correção comentada",
+    "kicker": "Canguru B · 7º–8º anos · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "30. Num grupo de 35 pessoas, 20 usam A e 23 usam B. Exatamente quatro não usam nenhum. Quantas usam ambos?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 14 B) 13 C) 12 D) 10 E) 11",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa C",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA união tem 31. Interseção=20+23−31=12.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0017",
+    "title": "Canguru C · 9º ano",
+    "kicker": "Avaliação reservada",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "30 questões · duração de referência: 100 minutos.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Canguru: cada erro desconta 25% dos pontos da questão; branco vale zero; acrescentam-se 24 pontos (P/E) ou 30 (demais).",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Nome: __________________________________\n\nData: ___________________\n\nReserve esta tentativa para depois da prática. Ajuda na solução e correção somente após o encerramento. A escola deve conferir as condições de acessibilidade e regras da edição oficial.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0018",
+    "title": "Correção comentada",
+    "kicker": "Canguru C · 9º ano",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "1. Uma coleção perde um quarto das peças. Depois recebe 33 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 398 B) 394 C) 395 D) 396 E) 397",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa D",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Se N é o inicial, 3N/4+33=5N/6. A diferença é N/12=33; N=396.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0018-continuacao",
+    "title": "Correção comentada",
+    "kicker": "Canguru C · 9º ano · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "2. Para cada 5 peças claras há 4 escuras. Se há 10 claras, quantas escuras mantêm a razão?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 10 B) 9 C) 6 D) 8 E) 7",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa D",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nDobrar uma quantidade exige dobrar a outra para conservar a razão.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0019",
+    "title": "Correção comentada",
+    "kicker": "Canguru C · 9º ano",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "3. Dividindo 21 por 4, qual é o resto?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 2 B) 3 C) 1 D) 0 E) 4",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa C",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "21=4×5+1; 1 é menor que 4.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "4. Resolva 3x+5=17.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 5 B) 2 C) 6 D) 3 E) 4",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa E",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\n3x=12; x=4. Conferir na equação inicial.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0020",
+    "title": "Correção comentada",
+    "kicker": "Canguru C · 9º ano",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "5. Quantos inteiros positivos menores que 112 deixam resto 1 por 3 e resto 2 por 5?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 7 B) 5 C) 8 D) 6 E) 9",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa A",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97. Total 7.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0020-continuacao",
+    "title": "Correção comentada",
+    "kicker": "Canguru C · 9º ano · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "6. Um retângulo tem perímetro 58 cm. Seu comprimento é 11 cm maior que a largura. Qual é sua área?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 178 B) 180 C) 179 D) 181 E) 182",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa B",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nSoma dos lados=29. Com diferença 11, a largura é 9, o comprimento 20; área=180.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0021",
+    "title": "Correção comentada",
+    "kicker": "Canguru C · 9º ano",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "7. Um círculo tem raio 14. Retira-se dele um círculo interno de raio 7. Qual é a área restante dividida por π?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 147 B) 146 C) 149 D) 145 E) 148",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa A",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Área restante=π(14)²−π(7)²=147π.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0021-continuacao",
+    "title": "Correção comentada",
+    "kicker": "Canguru C · 9º ano · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "8. Um retângulo tem lados 21 e 28. Uma cópia semelhante tem diagonal 70. Qual é a área da cópia?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 2352 B) 2353 C) 2354 D) 2350 E) 2351",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa A",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA diagonal original é 35; o fator linear é dois. Área original=588; a cópia tem área quatro vezes maior: 2352.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0022",
+    "title": "Correção comentada",
+    "kicker": "Canguru C · 9º ano",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "9. Há 2 símbolos e 3 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/ilustracoes/exam.mo.canguru-c.9.png",
+        "height": 180
+      },
+      {
+        "kind": "text",
+        "text": "A) 5 B) 4 C) 8 D) 6 E) 7",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa D",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Para cada símbolo há 3 molduras; 2×3=6.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0022-continuacao",
+    "title": "Correção comentada",
+    "kicker": "Canguru C · 9º ano · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "10. Uma tabela tem frequências 2, 3 e 3 em categorias exclusivas. Qual é o total?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 10 B) 9 C) 6 D) 7 E) 8",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa E",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nSomando as três frequências: 8.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0023",
+    "title": "Correção comentada",
+    "kicker": "Canguru C · 9º ano",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "11. Uma coleção perde um quarto das peças. Depois recebe 36 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 430 B) 431 C) 434 D) 432 E) 433",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa D",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Se N é o inicial, 3N/4+36=5N/6. A diferença é N/12=36; N=432.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0023-continuacao",
+    "title": "Correção comentada",
+    "kicker": "Canguru C · 9º ano · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "12. Uma coleção perde um quarto das peças. Depois recebe 39 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 466 B) 467 C) 470 D) 469 E) 468",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa E",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nSe N é o inicial, 3N/4+39=5N/6. A diferença é N/12=39; N=468.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0024",
+    "title": "Correção comentada",
+    "kicker": "Canguru C · 9º ano",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "13. Quantos inteiros positivos menores que 113 deixam resto 1 por 3 e resto 2 por 5?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 9 B) 8 C) 6 D) 7 E) 10",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa B",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0024-continuacao",
+    "title": "Correção comentada",
+    "kicker": "Canguru C · 9º ano · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "14. Para x real, qual é o menor valor de x²−16x+66?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 4 B) 3 C) 0 D) 1 E) 2",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa E",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nComplete o quadrado: (x−8)²+2. O quadrado é não negativo e zera em x=8; mínimo 2.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0025",
+    "title": "Correção comentada",
+    "kicker": "Canguru C · 9º ano",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "15. Quantos inteiros positivos menores que 114 deixam resto 1 por 3 e resto 2 por 5?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 10 B) 9 C) 6 D) 7 E) 8",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa E",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0025-continuacao",
+    "title": "Correção comentada",
+    "kicker": "Canguru C · 9º ano · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "16. Um retângulo tem perímetro 64 cm. Seu comprimento é 12 cm maior que a largura. Qual é sua área?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 222 B) 219 C) 221 D) 220 E) 218",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa D",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nSoma dos lados=32. Com diferença 12, a largura é 10, o comprimento 22; área=220.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0026",
+    "title": "Correção comentada",
+    "kicker": "Canguru C · 9º ano",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "17. Um círculo tem raio 16. Retira-se dele um círculo interno de raio 8. Qual é a área restante dividida por π?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 193 B) 194 C) 192 D) 191 E) 190",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa C",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Área restante=π(16)²−π(8)²=192π.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0026-continuacao",
+    "title": "Correção comentada",
+    "kicker": "Canguru C · 9º ano · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "18. Um retângulo tem lados 24 e 32. Uma cópia semelhante tem diagonal 80. Qual é a área da cópia?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 3070 B) 3071 C) 3073 D) 3072 E) 3074",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa D",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA diagonal original é 40; o fator linear é dois. Área original=768; a cópia tem área quatro vezes maior: 3072.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0027",
+    "title": "Correção comentada",
+    "kicker": "Canguru C · 9º ano",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "19. Num grupo de 38 pessoas, 20 usam A e 26 usam B. Exatamente quatro não usam nenhum. Quantas usam ambos?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 12 B) 13 C) 10 D) 14 E) 11",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa A",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A união tem 34. Interseção=20+26−34=12.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0027-continuacao",
+    "title": "Correção comentada",
+    "kicker": "Canguru C · 9º ano · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "20. Num grupo de 39 pessoas, 20 usam A e 27 usam B. Exatamente quatro não usam nenhum. Quantas usam ambos?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 12 B) 11 C) 13 D) 14 E) 10",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa A",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA união tem 35. Interseção=20+27−35=12.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0028",
+    "title": "Correção comentada",
+    "kicker": "Canguru C · 9º ano",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "21. Uma coleção perde um quarto das peças. Depois recebe 15 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 181 B) 182 C) 178 D) 179 E) 180",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa E",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Se N é o inicial, 3N/4+15=5N/6. A diferença é N/12=15; N=180.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0028-continuacao",
+    "title": "Correção comentada",
+    "kicker": "Canguru C · 9º ano · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "22. Uma coleção perde um quarto das peças. Depois recebe 18 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 214 B) 218 C) 217 D) 216 E) 215",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa D",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nSe N é o inicial, 3N/4+18=5N/6. A diferença é N/12=18; N=216.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0029",
+    "title": "Correção comentada",
+    "kicker": "Canguru C · 9º ano",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "23. Quantos inteiros positivos menores que 106 deixam resto 1 por 3 e resto 2 por 5?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 6 B) 9 C) 8 D) 7 E) 5",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa D",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97. Total 7.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0029-continuacao",
+    "title": "Correção comentada",
+    "kicker": "Canguru C · 9º ano · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "24. Para x real, qual é o menor valor de x²−8x+18?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 2 B) 4 C) 3 D) 0 E) 1",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa A",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nComplete o quadrado: (x−4)²+2. O quadrado é não negativo e zera em x=4; mínimo 2.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0030",
+    "title": "Correção comentada",
+    "kicker": "Canguru C · 9º ano",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "25. Quantos inteiros positivos menores que 115 deixam resto 1 por 3 e resto 2 por 5?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 7 B) 6 C) 10 D) 9 E) 8",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa E",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0030-continuacao",
+    "title": "Correção comentada",
+    "kicker": "Canguru C · 9º ano · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "26. Um retângulo tem perímetro 34 cm. Seu comprimento é 7 cm maior que a largura. Qual é sua área?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 62 B) 59 C) 61 D) 60 E) 58",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa D",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nSoma dos lados=17. Com diferença 7, a largura é 5, o comprimento 12; área=60.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0031",
+    "title": "Correção comentada",
+    "kicker": "Canguru C · 9º ano",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "27. Um círculo tem raio 6. Retira-se dele um círculo interno de raio 3. Qual é a área restante dividida por π?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 25 B) 26 C) 29 D) 28 E) 27",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa E",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Área restante=π(6)²−π(3)²=27π.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0031-continuacao",
+    "title": "Correção comentada",
+    "kicker": "Canguru C · 9º ano · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "28. Um retângulo tem lados 9 e 12. Uma cópia semelhante tem diagonal 30. Qual é a área da cópia?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 431 B) 432 C) 434 D) 433 E) 430",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa B",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA diagonal original é 15; o fator linear é dois. Área original=108; a cópia tem área quatro vezes maior: 432.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0032",
+    "title": "Correção comentada",
+    "kicker": "Canguru C · 9º ano",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "29. Num grupo de 36 pessoas, 20 usam A e 24 usam B. Exatamente quatro não usam nenhum. Quantas usam ambos?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 14 B) 12 C) 10 D) 13 E) 11",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa B",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A união tem 32. Interseção=20+24−32=12.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0032-continuacao",
+    "title": "Correção comentada",
+    "kicker": "Canguru C · 9º ano · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "30. Num grupo de 40 pessoas, 20 usam A e 28 usam B. Exatamente quatro não usam nenhum. Quantas usam ambos?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 14 B) 12 C) 11 D) 10 E) 13",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa B",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA união tem 36. Interseção=20+28−36=12.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0033",
+    "title": "OBMEP 2 · 1ª fase",
+    "kicker": "Avaliação reservada",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "20 questões · duração de referência: 150 minutos.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Cada questão objetiva vale um ponto.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Nome: __________________________________\n\nData: ___________________\n\nReserve esta tentativa para depois da prática. Ajuda na solução e correção somente após o encerramento. A escola deve conferir as condições de acessibilidade e regras da edição oficial.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0034",
+    "title": "Correção comentada",
+    "kicker": "OBMEP 2 · 1ª fase",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "1. Para x real, qual é o menor valor de x²−28x+198?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 4 B) 2 C) 3 D) 0 E) 1",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa B",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Complete o quadrado: (x−14)²+2. O quadrado é não negativo e zera em x=14; mínimo 2.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0034-continuacao",
+    "title": "Correção comentada",
+    "kicker": "OBMEP 2 · 1ª fase · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "2. Quantos inteiros positivos menores que 128 deixam resto 1 por 3 e resto 2 por 5?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 10 B) 8 C) 11 D) 7 E) 9",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa E",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nOs números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112, 127. Total 9.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0035",
+    "title": "Correção comentada",
+    "kicker": "OBMEP 2 · 1ª fase",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "3. Dividindo 7 por 3, qual é o resto?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 4 B) 0 C) 2 D) 1 E) 3",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa D",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "7=3×2+1; 1 é menor que 3.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0035-continuacao",
+    "title": "Correção comentada",
+    "kicker": "OBMEP 2 · 1ª fase · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "4. Um retângulo tem lados 30 e 40. Uma cópia semelhante tem diagonal 100. Qual é a área da cópia?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 4800 B) 4798 C) 4799 D) 4802 E) 4801",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa A",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA diagonal original é 50; o fator linear é dois. Área original=1200; a cópia tem área quatro vezes maior: 4800.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0036",
+    "title": "Correção comentada",
+    "kicker": "OBMEP 2 · 1ª fase",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "5. Um círculo tem raio 18. Retira-se dele um círculo interno de raio 9. Qual é a área restante dividida por π?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 242 B) 244 C) 245 D) 243 E) 241",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa D",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Área restante=π(18)²−π(9)²=243π.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0036-continuacao",
+    "title": "Correção comentada",
+    "kicker": "OBMEP 2 · 1ª fase · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "6. Um retângulo tem lados 33 e 44. Uma cópia semelhante tem diagonal 110. Qual é a área da cópia?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 5806 B) 5810 C) 5807 D) 5808 E) 5809",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa D",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA diagonal original é 55; o fator linear é dois. Área original=1452; a cópia tem área quatro vezes maior: 5808.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0037",
+    "title": "Correção comentada",
+    "kicker": "OBMEP 2 · 1ª fase",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "7. Num grupo de 43 pessoas, 20 usam A e 31 usam B. Exatamente quatro não usam nenhum. Quantas usam ambos?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 13 B) 12 C) 14 D) 11 E) 10",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa B",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A união tem 39. Interseção=20+31−39=12.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0037-continuacao",
+    "title": "Correção comentada",
+    "kicker": "OBMEP 2 · 1ª fase · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "8. Uma urna tem 4 peças A e 6 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 64/255 B) 19/255 C) 4/255 D) 49/255 E) 2/15",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa E",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nPrimeira A: 4/10. Segunda A, após A: 3/9. Multiplique.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0038",
+    "title": "Correção comentada",
+    "kicker": "OBMEP 2 · 1ª fase",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "9. Uma urna contém 13 peças A, 15 peças B e 17 peças C. Sem olhar, qual é o menor número de retiradas que garante pelo menos uma peça de cada tipo?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 33 B) 31 C) 34 D) 35 E) 32",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa A",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Para evitar A, podem sair todas as B e C: 32. A retirada seguinte garante A e, por consequência, os três tipos. Com 32, ainda é possível faltar A.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0038-continuacao",
+    "title": "Correção comentada",
+    "kicker": "OBMEP 2 · 1ª fase · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "10. Num grupo de 44 pessoas, 20 usam A e 32 usam B. Exatamente quatro não usam nenhum. Quantas usam ambos?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 12 B) 14 C) 10 D) 11 E) 13",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa A",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA união tem 40. Interseção=20+32−40=12.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0039",
+    "title": "Correção comentada",
+    "kicker": "OBMEP 2 · 1ª fase",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "11. Para x real, qual é o menor valor de x²−30x+227?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 0 B) 4 C) 2 D) 1 E) 3",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa C",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Complete o quadrado: (x−15)²+2. O quadrado é não negativo e zera em x=15; mínimo 2.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0039-continuacao",
+    "title": "Correção comentada",
+    "kicker": "OBMEP 2 · 1ª fase · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "12. Quantos inteiros positivos menores que 129 deixam resto 1 por 3 e resto 2 por 5?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 8 B) 9 C) 7 D) 10 E) 11",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa B",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nOs números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112, 127. Total 9.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0040",
+    "title": "Correção comentada",
+    "kicker": "OBMEP 2 · 1ª fase",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "13. Quantos inteiros positivos menores que 130 deixam resto 1 por 3 e resto 2 por 5?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 8 B) 7 C) 9 D) 11 E) 10",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa C",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112, 127. Total 9.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0040-continuacao",
+    "title": "Correção comentada",
+    "kicker": "OBMEP 2 · 1ª fase · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "14. Um retângulo tem lados 15 e 20. Uma cópia semelhante tem diagonal 50. Qual é a área da cópia?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 1202 B) 1198 C) 1199 D) 1200 E) 1201",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa D",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA diagonal original é 25; o fator linear é dois. Área original=300; a cópia tem área quatro vezes maior: 1200.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0041",
+    "title": "Correção comentada",
+    "kicker": "OBMEP 2 · 1ª fase",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "15. Um círculo tem raio 8. Retira-se dele um círculo interno de raio 4. Qual é a área restante dividida por π?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 47 B) 50 C) 46 D) 49 E) 48",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa E",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Área restante=π(8)²−π(4)²=48π.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0041-continuacao",
+    "title": "Correção comentada",
+    "kicker": "OBMEP 2 · 1ª fase · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "16. Um retângulo tem lados 18 e 24. Uma cópia semelhante tem diagonal 60. Qual é a área da cópia?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 1728 B) 1727 C) 1726 D) 1730 E) 1729",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa A",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA diagonal original é 30; o fator linear é dois. Área original=432; a cópia tem área quatro vezes maior: 1728.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0042",
+    "title": "Correção comentada",
+    "kicker": "OBMEP 2 · 1ª fase",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "17. Num grupo de 45 pessoas, 20 usam A e 33 usam B. Exatamente quatro não usam nenhum. Quantas usam ambos?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 13 B) 10 C) 14 D) 11 E) 12",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa E",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A união tem 41. Interseção=20+33−41=12.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0042-continuacao",
+    "title": "Correção comentada",
+    "kicker": "OBMEP 2 · 1ª fase · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "18. Uma urna tem 6 peças A e 2 peças B, todas igualmente prováveis em cada retirada. Duas são retiradas sem reposição. Qual é a chance de sair uma de cada tipo, em qualquer ordem?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 20/63 B) 3/7 C) 34/63 D) 13/63 E) 41/63",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa B",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nAB tem chance 6/8×2/7; BA tem a mesma chance. Some os casos disjuntos.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0043",
+    "title": "Correção comentada",
+    "kicker": "OBMEP 2 · 1ª fase",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "19. Uma urna contém 6 peças A, 8 peças B e 10 peças C. Sem olhar, qual é o menor número de retiradas que garante pelo menos uma peça de cada tipo?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 19 B) 18 C) 21 D) 20 E) 17",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa A",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Para evitar A, podem sair todas as B e C: 18. A retirada seguinte garante A e, por consequência, os três tipos. Com 18, ainda é possível faltar A.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0043-continuacao",
+    "title": "Correção comentada",
+    "kicker": "OBMEP 2 · 1ª fase · Continuação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "20. Num grupo de 46 pessoas, 20 usam A e 34 usam B. Exatamente quatro não usam nenhum. Quantas usam ambos?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 12 B) 14 C) 11 D) 13 E) 10",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlternativa A",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA união tem 42. Interseção=20+34−42=12.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0044",
+    "title": "OBMEP 2 · 2ª fase",
+    "kicker": "Avaliação reservada",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "6 questões · duração de referência: 180 minutos.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Seis questões de até 20 pontos; a=4, b=6, c=10 na rubrica deste simulado. Métodos alternativos corretos são aceitos.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Nome: __________________________________\n\nData: ___________________\n\nReserve esta tentativa para depois da prática. Ajuda na solução e correção somente após o encerramento. A escola deve conferir as condições de acessibilidade e regras da edição oficial.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0045",
+    "title": "Correção comentada",
+    "kicker": "OBMEP 2 · 2ª fase",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "1. Dois números reais não negativos x e y têm soma 12.\n\na) Encontre x e y quando x−y=6.\n\nb) Qual é o maior produto xy? Mostre um par que o atinge.\n\nc) Se a soma fosse S, com S>0, prove que o produto não poderia ultrapassar S²/4.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "a) Somando as equações, 2x=18; x=9 e y=3.\n\nb) O máximo é 36, em x=y=6. Como (x−y)²≥0, 144−4xy≥0.\n\nc) De (x−y)²=(x+y)²−4xy≥0 segue xy≤S²/4. A igualdade ocorre em x=y=S/2, um par admissível.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0046",
+    "title": "Correção comentada",
+    "kicker": "OBMEP 2 · 2ª fase",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "2. Um retângulo tem lados 6 cm e 8 cm. Uma segunda figura é um retângulo com lados 12 cm e 8 cm.\n\na) Calcule a diagonal do primeiro.\n\nb) Calcule a área e a diagonal do segundo.\n\nc) O segundo retângulo é semelhante ao primeiro? Justifique usando razões de lados correspondentes e explique por que dobrar apenas um lado não dobra necessariamente a diagonal.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "a) Pela relação de Pitágoras, a diagonal é 10 cm.\n\nb) Área 96 cm²; diagonal √208=4√13 cm.\n\nc) Não: as razões dos lados são 2 e 1. A diagonal depende da soma dos quadrados dos dois lados, e só um deles dobrou.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0047",
+    "title": "Correção comentada",
+    "kicker": "OBMEP 2 · 2ª fase",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "3. Um triângulo tem base 12 cm e altura perpendicular 8 cm. Um segmento paralelo à base une os pontos médios dos outros dois lados.\n\na) Calcule a área do triângulo inteiro.\n\nb) Calcule a área do triângulo menor e a da região entre o segmento e a base.\n\nc) Se o triângulo menor tivesse razão linear t em relação ao inteiro, com 0<t<1, qual seria sua razão de áreas? Explique a relação entre base e altura.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "a) 12×8/2=48 cm².\n\nb) A razão linear é 1/2; a área menor é 12 cm² e a região restante tem 36 cm².\n\nc) A razão é t²: base e altura perpendicular são ambas multiplicadas por t; a expressão base×altura/2 ganha o fator t².",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0048",
+    "title": "Correção comentada",
+    "kicker": "OBMEP 2 · 2ª fase",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "4. Numa malha, parta de (0,0) até (3,2), usando somente passos unitários para a direita ou para cima.\n\na) Quantos caminhos há ao todo?\n\nb) Quantos passam por (1,1)? Explique como juntar as partes do caminho.\n\nc) Quantos evitam (1,1)? Justifique por que sua subtração não perde nem repete caminhos.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "a) São C(5,2)=10: escolher as duas posições dos passos para cima.\n\nb) Há 2 maneiras de chegar a (1,1) e 3 de ir dali a (3,2). São 6 caminhos.\n\nc) São 10−6=4. Todo caminho ou passa pelo ponto ou o evita; as duas classes são disjuntas e esgotam os caminhos.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0049",
+    "title": "Correção comentada",
+    "kicker": "OBMEP 2 · 2ª fase",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "5. Uma urna tem duas peças vermelhas e três azuis. Cada peça tem a mesma chance em cada retirada. Retiram-se duas sem reposição.\n\na) Qual é a chance de a primeira ser vermelha?\n\nb) Qual é a chance de as duas serem vermelhas?\n\nc) Qual é a chance de sair uma de cada cor, em qualquer ordem? Mostre os dois casos disjuntos.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\na) 2/5.\n\nb) (2/5)×(1/4)=1/10.\n\nc) VA tem chance (2/5)×(3/4)=3/10; AV tem (3/5)×(2/4)=3/10. A soma é 3/5.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "correcao-comentada-p0050",
+    "title": "Correção comentada",
+    "kicker": "OBMEP 2 · 2ª fase",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "6. Há duas caixas com 4 e 10 peças. Uma jogada transfere uma peça de uma caixa não vazia para a outra. Caixas vazias são permitidas.\n\na) Mostre como obter 7 peças em cada caixa.\n\nb) É possível obter 8 em cada uma? Apresente uma razão que valha para qualquer quantidade de jogadas.\n\nc) Descreva todos os pares de quantidades alcançáveis e prove que cada par descrito pode ser obtido.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "a) Transfira três peças da segunda para a primeira.\n\nb) Não: toda jogada conserva a soma 14, mas 8+8=16.\n\nc) São (k,14−k), para inteiros 0≤k≤14. Para k≥4, transfira k−4 da segunda para a primeira; para k<4, transfira 4−k no sentido contrário. Há peças suficientes em cada caso.",
+        "path": null,
+        "height": null
+      }
+    ]
+  }
+]

@@ -1,0 +1,1 @@
+[engaging, conversational voice] Uma sequência tem a1 é igual a 1, a2 é igual a 5; depois cada termo é a soma dos dois anteriores. Qual é a5?

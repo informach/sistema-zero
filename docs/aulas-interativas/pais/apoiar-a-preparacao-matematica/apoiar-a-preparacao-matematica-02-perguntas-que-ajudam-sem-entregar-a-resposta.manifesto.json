@@ -1,0 +1,64 @@
+{
+  "version": 5,
+  "courseSlug": "apoiar-a-preparacao-matematica",
+  "lessonSlug": "apoiar-a-preparacao-matematica-02-perguntas-que-ajudam-sem-entregar-a-resposta",
+  "title": "Perguntas que ajudam sem entregar a resposta",
+  "blocks": [
+    {
+      "key": "video-2-ideia",
+      "plannedVideo": "Título: Perguntas que ajudam sem entregar a resposta\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-02-perguntas-que-ajudam-sem-entregar-a-resposta.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-2-caso",
+      "plannedVideo": "Título: Uma situação para analisar\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-02-perguntas-que-ajudam-sem-entregar-a-resposta.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-2-aplicar",
+      "plannedVideo": "Título: Leve a ideia para sua prática\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-02-perguntas-que-ajudam-sem-entregar-a-resposta.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Perguntas que ajudam sem entregar a resposta",
+      "objective": "As perguntas preservam a escolha do método e não contêm o cálculo final.",
+      "intent": "explanation",
+      "blockKeys": ["video-2-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2-ideia"]
+      }
+    },
+    {
+      "key": "caso",
+      "title": "Uma situação para analisar",
+      "objective": "As perguntas preservam a escolha do método e não contêm o cálculo final.",
+      "intent": "explanation",
+      "blockKeys": ["video-2-caso"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2-caso"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Leve a ideia para sua prática",
+      "objective": "As perguntas preservam a escolha do método e não contêm o cálculo final.",
+      "intent": "explanation",
+      "blockKeys": ["video-2-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2-aplicar"]
+      }
+    }
+  ]
+}

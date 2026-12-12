@@ -1,0 +1,5528 @@
+{
+  "version": 1,
+  "stem": "resolucoes",
+  "title": "Resoluções para quem acompanha",
+  "subtitle": "Construtor · Referência de correção",
+  "band": "realizador",
+  "booktype": "Resoluções",
+  "pages": [
+    {
+      "title": "A prática principal é interativa",
+      "kicker": "Apoio opcional · Consulte ou imprima",
+      "blocks": [
+        {
+          "type": "image",
+          "path": "docs/aulas-interativas/construtor/matematica-olimpica/materiais/ilustracoes/01-contar-e-comparar.png",
+          "height": 260,
+          "alt": ""
+        },
+        {
+          "type": "text",
+          "text": "Abra a biblioteca da sua faixa no computador e escolha o desafio identificado neste caderno. As atividades digitais oferecem os recursos de exploração e resposta. Este PDF é um apoio opcional: você pode consultar ou imprimir para uma prática adicional.",
+          "size": 13
+        },
+        {
+          "type": "text",
+          "text": "Consulte as resoluções depois de tentar. A resposta comentada ajuda a rever o raciocínio; as justificativas abertas precisam de leitura da rubrica.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0001"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 1 a 2 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 01",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um número tem 2 centenas, 6 dezenas e 2 unidades. Qual é ele?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 2×100+6×10+2=262.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 02",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um número tem 3 centenas, 3 dezenas e 2 unidades. Qual é ele?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 3×100+3×10+2=332.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0002"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 3 a 4 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 03",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um número tem 4 centenas, 4 dezenas e 2 unidades. Qual é ele?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 4×100+4×10+2=442.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 04",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um número tem 5 centenas, 5 dezenas e 2 unidades. Qual é ele?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 5×100+5×10+2=552.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0003"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 5 a 6 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 05",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "2+□=8. Qual é o número escondido?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 8−2=6.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 06",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "3+□=6. Qual é o número escondido?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 6−3=3.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0004"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 7 a 8 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 07",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "4+□=8. Qual é o número escondido?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 8−4=4.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 08",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "5+□=10. Qual é o número escondido?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 10−5=5.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0005"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 9 a 10 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 09",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A sequência começa em 2 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Existem três saltos: 2+3×3=11.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 10",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A sequência começa em 3 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Existem três saltos: 3+3×3=12.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0006"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 11 a 12 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 11",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A sequência começa em 4 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Existem três saltos: 4+3×3=13.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 12",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A sequência começa em 5 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Existem três saltos: 5+3×3=14.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0007"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 13 a 14 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 13",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Há 12 pessoas em fila. Uma está em terceiro lugar da esquerda. Quantas estão antes dela?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Antes da terceira posição existem duas posições.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 14",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Há 13 pessoas em fila. Uma está em terceiro lugar da esquerda. Quantas estão antes dela?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Antes da terceira posição existem duas posições.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0008"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 15 a 16 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 15",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Há 14 pessoas em fila. Uma está em terceiro lugar da esquerda. Quantas estão antes dela?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Antes da terceira posição existem duas posições.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 16",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Há 15 pessoas em fila. Uma está em terceiro lugar da esquerda. Quantas estão antes dela?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Antes da terceira posição existem duas posições.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0009"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 17 a 18 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 17",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma tarefa começa às 9h e dura 20 minutos. Quantos minutos depois das 9h ela termina?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Termina às 9h20; o intervalo é 20 minutos.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 18",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma tarefa começa às 9h e dura 25 minutos. Quantos minutos depois das 9h ela termina?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Termina às 9h25; o intervalo é 25 minutos.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0010"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 19 a 20 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 19",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma tarefa começa às 9h e dura 30 minutos. Quantos minutos depois das 9h ela termina?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Termina às 9h30; o intervalo é 30 minutos.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 20",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma tarefa começa às 9h e dura 35 minutos. Quantos minutos depois das 9h ela termina?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Termina às 9h35; o intervalo é 35 minutos.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0011"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 21 a 22 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 21",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma fita começa na marca 2 e termina na marca 8 de uma régua em centímetros. Quanto mede?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 8−2=6 cm.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 22",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma fita começa na marca 3 e termina na marca 6 de uma régua em centímetros. Quanto mede?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 6−3=3 cm.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0012"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 23 a 24 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 23",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma fita começa na marca 4 e termina na marca 8 de uma régua em centímetros. Quanto mede?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 8−4=4 cm.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 24",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma fita começa na marca 5 e termina na marca 10 de uma régua em centímetros. Quanto mede?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 10−5=5 cm.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0013"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 25 a 26 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 25",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma fita de 12 cm é repartida em seis partes iguais. Quanto mede cada parte?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 12÷6=2 cm.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 26",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma fita de 18 cm é repartida em seis partes iguais. Quanto mede cada parte?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 18÷6=3 cm.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0014"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 27 a 28 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 27",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma fita de 24 cm é repartida em seis partes iguais. Quanto mede cada parte?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 24÷6=4 cm.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 28",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma fita de 30 cm é repartida em seis partes iguais. Quanto mede cada parte?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 30÷6=5 cm.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0015"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 29 a 30 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 29",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Quanto é 25% de 40?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 25% é um quarto: 40÷4=10.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 30",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Quanto é 25% de 60?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 25% é um quarto: 60÷4=15.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0016"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 31 a 32 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 31",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Quanto é 25% de 80?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 25% é um quarto: 80÷4=20.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 32",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Quanto é 25% de 100?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 25% é um quarto: 100÷4=25.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0017"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 33 a 34 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 33",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Para cada 2 peças claras há 6 escuras. Se há 4 claras, quantas escuras mantêm a razão?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Dobrar uma quantidade exige dobrar a outra para conservar a razão.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 34",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Para cada 3 peças claras há 3 escuras. Se há 6 claras, quantas escuras mantêm a razão?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Dobrar uma quantidade exige dobrar a outra para conservar a razão.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0018"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 35 a 36 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 35",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Para cada 4 peças claras há 4 escuras. Se há 8 claras, quantas escuras mantêm a razão?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Dobrar uma quantidade exige dobrar a outra para conservar a razão.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 36",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Para cada 5 peças claras há 5 escuras. Se há 10 claras, quantas escuras mantêm a razão?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Dobrar uma quantidade exige dobrar a outra para conservar a razão.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0019"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 37 a 38 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 37",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um retângulo tem lados 2 cm e 6 cm. Qual é o perímetro?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 2+6+2+6=16 cm.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 38",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um retângulo tem lados 3 cm e 3 cm. Qual é o perímetro?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 3+3+3+3=12 cm.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0020"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 39 a 40 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 39",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um retângulo tem lados 4 cm e 4 cm. Qual é o perímetro?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 4+4+4+4=16 cm.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 40",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um retângulo tem lados 5 cm e 5 cm. Qual é o perímetro?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 5+5+5+5=20 cm.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0021"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 41 a 42 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 41",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um retângulo tem 2 linhas e 6 colunas de quadradinhos unitários. Qual é a área?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 2×6=12 unidades quadradas.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 42",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um retângulo tem 3 linhas e 3 colunas de quadradinhos unitários. Qual é a área?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 3×3=9 unidades quadradas.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0022"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 43 a 44 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 43",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um retângulo tem 4 linhas e 4 colunas de quadradinhos unitários. Qual é a área?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 4×4=16 unidades quadradas.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 44",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um retângulo tem 5 linhas e 5 colunas de quadradinhos unitários. Qual é a área?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 5×5=25 unidades quadradas.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0023"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 45 a 46 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 45",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um bloco tem 2 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: São duas camadas com 4 cubos: 8.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 46",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um bloco tem 3 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: São duas camadas com 6 cubos: 12.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0024"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 47 a 48 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 47",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um bloco tem 4 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: São duas camadas com 8 cubos: 16.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 48",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um bloco tem 5 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: São duas camadas com 10 cubos: 20.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0025"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 49 a 50 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 49",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma seta aponta para cima. Quantos quartos de volta no mesmo sentido a trazem à direção inicial?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Quatro quartos de volta completam uma volta.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 50",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um grupo tem 8 participantes; 2 usam somente A e os demais somente B. Quantos usam B?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 8−2=6.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0026"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 51 a 52 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 51",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um grupo tem 6 participantes; 3 usam somente A e os demais somente B. Quantos usam B?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 6−3=3.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 52",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um grupo tem 8 participantes; 4 usam somente A e os demais somente B. Quantos usam B?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 8−4=4.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0027"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 53 a 54 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 53",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um grupo tem 10 participantes; 5 usam somente A e os demais somente B. Quantos usam B?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 10−5=5.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 54",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Há 2 símbolos e 6 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Para cada símbolo há 6 molduras; 2×6=12.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0028"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 55 a 56 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 55",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Há 3 símbolos e 3 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Para cada símbolo há 3 molduras; 3×3=9.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 56",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Há 4 símbolos e 4 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Para cada símbolo há 4 molduras; 4×4=16.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0029"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 57 a 58 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 57",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Há 5 símbolos e 5 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Para cada símbolo há 5 molduras; 5×5=25.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 58",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um trajeto tem 2 passos para a direita e 2 para cima, sem voltas. Quantos passos tem?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 2+2=4.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0030"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 59 a 60 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 59",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um trajeto tem 3 passos para a direita e 2 para cima, sem voltas. Quantos passos tem?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 3+2=5.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 60",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um trajeto tem 4 passos para a direita e 2 para cima, sem voltas. Quantos passos tem?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 4+2=6.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0031"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 61 a 62 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 61",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Todos os cartões triangulares são listrados. Um cartão é triangular. O que se pode concluir?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Ele é listrado.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Aplica a implicação na direção dada.",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 62",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma tabela tem frequências 2, 6 e 3 em categorias exclusivas. Qual é o total?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Somando as três frequências: 11.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0032"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 63 a 64 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 63",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma tabela tem frequências 3, 3 e 3 em categorias exclusivas. Qual é o total?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Somando as três frequências: 9.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 64",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma tabela tem frequências 4, 4 e 3 em categorias exclusivas. Qual é o total?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Somando as três frequências: 11.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0033"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 65 a 66 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 65",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma tabela tem frequências 5, 5 e 3 em categorias exclusivas. Qual é o total?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Somando as três frequências: 13.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 66",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Há 2 caixas com 6 peças em cada. Quantas peças há ao todo?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 2 grupos de 6: 2×6=12.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0034"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 67 a 68 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 67",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Há 3 caixas com 3 peças em cada. Quantas peças há ao todo?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 3 grupos de 3: 3×3=9.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 68",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Há 4 caixas com 4 peças em cada. Quantas peças há ao todo?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 4 grupos de 4: 4×4=16.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0035"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 69 a 70 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 69",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Há 5 caixas com 5 peças em cada. Quantas peças há ao todo?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 5 grupos de 5: 5×5=25.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 70",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Calcule 1227+2368, mostrando as trocas entre ordens.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Unidades: 7+8=15, que se trocam por uma dezena e cinco unidades. Somando as ordens, o total é 3595.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0036"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 71 a 72 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 71",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Calcule 1237+2338, mostrando as trocas entre ordens.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Unidades: 7+8=15, que se trocam por uma dezena e cinco unidades. Somando as ordens, o total é 3575.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 72",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Calcule 1247+2348, mostrando as trocas entre ordens.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Unidades: 7+8=15, que se trocam por uma dezena e cinco unidades. Somando as ordens, o total é 3595.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0037"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 73 a 74 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 73",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Calcule 1257+2358, mostrando as trocas entre ordens.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Unidades: 7+8=15, que se trocam por uma dezena e cinco unidades. Somando as ordens, o total é 3615.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 74",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Calcule 22×16 decompondo o segundo fator em 10+6.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 22×10=220 e 22×6=132; total 352.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0038"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 75 a 76 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 75",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Calcule 23×13 decompondo o segundo fator em 10+3.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 23×10=230 e 23×3=69; total 299.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 76",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Calcule 24×14 decompondo o segundo fator em 10+4.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 24×10=240 e 24×4=96; total 336.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0039"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 77 a 78 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 77",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Calcule 25×15 decompondo o segundo fator em 10+5.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 25×10=250 e 25×5=125; total 375.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 78",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Qual é o quociente inteiro de 1046 dividido por 7?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 1046=7×149+3; o resto é menor que sete.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0040"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 79 a 80 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 79",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Qual é o quociente inteiro de 1063 dividido por 7?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 1063=7×151+6; o resto é menor que sete.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 80",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Qual é o quociente inteiro de 1084 dividido por 7?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 1084=7×154+6; o resto é menor que sete.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0041"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 81 a 82 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 81",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Qual é o quociente inteiro de 1105 dividido por 7?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 1105=7×157+6; o resto é menor que sete.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 82",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "2 metros correspondem a quantos centímetros?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Cada metro tem 100 cm: 2×100=200.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0042"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 83 a 84 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 83",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "3 metros correspondem a quantos centímetros?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Cada metro tem 100 cm: 3×100=300.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 84",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "4 metros correspondem a quantos centímetros?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Cada metro tem 100 cm: 4×100=400.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0043"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 85 a 86 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 85",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "5 metros correspondem a quantos centímetros?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Cada metro tem 100 cm: 5×100=500.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 86",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Hoje é segunda-feira. Daqui a 14 dias, quantos dias terão passado depois da última segunda-feira?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 14 dias são 2 semanas completas. O dia da semana é novamente segunda-feira.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0044"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 87 a 88 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 87",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Hoje é segunda-feira. Daqui a 21 dias, quantos dias terão passado depois da última segunda-feira?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 21 dias são 3 semanas completas. O dia da semana é novamente segunda-feira.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 88",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Hoje é segunda-feira. Daqui a 28 dias, quantos dias terão passado depois da última segunda-feira?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 28 dias são 4 semanas completas. O dia da semana é novamente segunda-feira.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0045"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 89 a 90 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 89",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Hoje é segunda-feira. Daqui a 35 dias, quantos dias terão passado depois da última segunda-feira?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 35 dias são 5 semanas completas. O dia da semana é novamente segunda-feira.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 90",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Qual é o maior número de três algarismos formado usando 0, 2 e 3 uma única vez?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: A centena recebe 3, a dezena 2 e a unidade zero.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0046"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 91 a 92 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 91",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Qual é o maior número de três algarismos formado usando 0, 3 e 4 uma única vez?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: A centena recebe 4, a dezena 3 e a unidade zero.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 92",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Qual é o maior número de três algarismos formado usando 0, 4 e 5 uma única vez?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: A centena recebe 5, a dezena 4 e a unidade zero.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0047"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 93 a 94 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 93",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Qual é o maior número de três algarismos formado usando 0, 5 e 6 uma única vez?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: A centena recebe 6, a dezena 5 e a unidade zero.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 94",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um polígono convexo tem 5 lados. Em quantos triângulos ele se divide ao traçar todas as diagonais a partir de um vértice?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: De um vértice, a divisão produz n−2: 5−2=3.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0048"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 95 a 96 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 95",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um polígono convexo tem 6 lados. Em quantos triângulos ele se divide ao traçar todas as diagonais a partir de um vértice?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: De um vértice, a divisão produz n−2: 6−2=4.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 96",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um polígono convexo tem 7 lados. Em quantos triângulos ele se divide ao traçar todas as diagonais a partir de um vértice?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: De um vértice, a divisão produz n−2: 7−2=5.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0049"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 97 a 98 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 97",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um polígono convexo tem 8 lados. Em quantos triângulos ele se divide ao traçar todas as diagonais a partir de um vértice?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: De um vértice, a divisão produz n−2: 8−2=6.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 98",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Você distribui 3 peças em 2 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Se cada caixa tivesse no máximo uma, só caberiam 2 peças.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0050"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 99 a 100 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 99",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Você distribui 4 peças em 3 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Se cada caixa tivesse no máximo uma, só caberiam 3 peças.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 100",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Você distribui 5 peças em 4 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Se cada caixa tivesse no máximo uma, só caberiam 4 peças.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0051"
+    },
+    {
+      "title": "Básico · Resoluções",
+      "kicker": "Construtor · Questões 101 a 101 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 101",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Você distribui 6 peças em 5 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Se cada caixa tivesse no máximo uma, só caberiam 5 peças.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0052"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 1 a 2 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 01",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Forme o maior número de três algarismos usando uma vez cada um: 0, 2, 3.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: A maior ordem recebe 3, depois 2; zero fica na unidade.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 02",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Forme o maior número de três algarismos usando uma vez cada um: 0, 3, 4.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: A maior ordem recebe 4, depois 3; zero fica na unidade.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0053"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 3 a 4 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 03",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Forme o maior número de três algarismos usando uma vez cada um: 0, 4, 5.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: A maior ordem recebe 5, depois 4; zero fica na unidade.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 04",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Forme o maior número de três algarismos usando uma vez cada um: 0, 5, 6.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: A maior ordem recebe 6, depois 5; zero fica na unidade.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0054"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 5 a 6 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 05",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Duas peças iguais e mais 2 unidades somam 14. Quanto vale cada peça?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Retire 2: sobram 12; divida por duas peças: 6.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 06",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Duas peças iguais e mais 3 unidades somam 9. Quanto vale cada peça?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Retire 3: sobram 6; divida por duas peças: 3.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0055"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 7 a 8 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 07",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Duas peças iguais e mais 4 unidades somam 12. Quanto vale cada peça?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Retire 4: sobram 8; divida por duas peças: 4.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 08",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Duas peças iguais e mais 5 unidades somam 15. Quanto vale cada peça?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Retire 5: sobram 10; divida por duas peças: 5.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0056"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 9 a 10 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 09",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 28? Explique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: estrela; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Identifica o bloco de três.; Relaciona resto e posição corretamente.",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 10",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 29? Explique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: círculo; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Identifica o bloco de três.; Relaciona resto e posição corretamente.",
+          "size": 10
+        }
+      ],
+      "id": "resolucoes-p0057"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 11 a 12 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 11",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 30? Explique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: quadrado; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Identifica o bloco de três.; Relaciona resto e posição corretamente.",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 12",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 31? Explique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: estrela; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Identifica o bloco de três.; Relaciona resto e posição corretamente.",
+          "size": 10
+        }
+      ],
+      "id": "resolucoes-p0058"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 13 a 14 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 13",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Numa fila de 12 pessoas, A está na posição 3 da esquerda e B na posição 4 da direita. Quantas pessoas há entre elas?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: B está na posição 9 da esquerda. Entre eles: 9−3−1=5.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 14",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Numa fila de 13 pessoas, A está na posição 3 da esquerda e B na posição 4 da direita. Quantas pessoas há entre elas?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: B está na posição 10 da esquerda. Entre eles: 10−3−1=6.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0059"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 15 a 16 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 15",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Numa fila de 14 pessoas, A está na posição 3 da esquerda e B na posição 4 da direita. Quantas pessoas há entre elas?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: B está na posição 11 da esquerda. Entre eles: 11−3−1=7.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 16",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Numa fila de 15 pessoas, A está na posição 3 da esquerda e B na posição 4 da direita. Quantas pessoas há entre elas?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: B está na posição 12 da esquerda. Entre eles: 12−3−1=8.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0060"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 17 a 18 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 17",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma sessão começa às 8h20 e termina às 10h10. Quantos minutos dura?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Das 8h20 às 9h são 40 minutos; mais 70 até 10h10: 110.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 18",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma sessão começa às 8h25 e termina às 10h10. Quantos minutos dura?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Das 8h25 às 9h são 35 minutos; mais 70 até 10h10: 105.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0061"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 19 a 20 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 19",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma sessão começa às 8h30 e termina às 10h10. Quantos minutos dura?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Das 8h30 às 9h são 30 minutos; mais 70 até 10h10: 100.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 20",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma sessão começa às 8h35 e termina às 10h10. Quantos minutos dura?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Das 8h35 às 9h são 25 minutos; mais 70 até 10h10: 95.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0062"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 21 a 22 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 21",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma fita mede 2 metros e outra mede 235 centímetros. Qual é a diferença, em centímetros?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 2 m=200 cm; a diferença é 35 cm.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 22",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma fita mede 3 metros e outra mede 335 centímetros. Qual é a diferença, em centímetros?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 3 m=300 cm; a diferença é 35 cm.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0063"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 23 a 24 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 23",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma fita mede 4 metros e outra mede 435 centímetros. Qual é a diferença, em centímetros?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 4 m=400 cm; a diferença é 35 cm.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 24",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma fita mede 5 metros e outra mede 535 centímetros. Qual é a diferença, em centímetros?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 5 m=500 cm; a diferença é 35 cm.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0064"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 25 a 26 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 25",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma coleção tem 12 peças. Usa-se metade dela e depois um terço do que restou. Quantas peças sobram?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Após usar metade, restam 6. Um terço dessas é 2; sobram 4.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 26",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma coleção tem 18 peças. Usa-se metade dela e depois um terço do que restou. Quantas peças sobram?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Após usar metade, restam 9. Um terço dessas é 3; sobram 6.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0065"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 27 a 28 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 27",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma coleção tem 24 peças. Usa-se metade dela e depois um terço do que restou. Quantas peças sobram?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Após usar metade, restam 12. Um terço dessas é 4; sobram 8.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 28",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma coleção tem 30 peças. Usa-se metade dela e depois um terço do que restou. Quantas peças sobram?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Após usar metade, restam 15. Um terço dessas é 5; sobram 10.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0066"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 29 a 30 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 29",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma quantidade de 200 aumenta 20% e depois diminui 25% do novo valor. Qual é o resultado?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 200×1,2×0,75=180.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 30",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma quantidade de 300 aumenta 20% e depois diminui 25% do novo valor. Qual é o resultado?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 300×1,2×0,75=270.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0067"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 31 a 32 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 31",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma quantidade de 400 aumenta 20% e depois diminui 25% do novo valor. Qual é o resultado?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 400×1,2×0,75=360.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 32",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma quantidade de 500 aumenta 20% e depois diminui 25% do novo valor. Qual é o resultado?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 500×1,2×0,75=450.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0068"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 33 a 34 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 33",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um mapa tem escala 1:2000. Um segmento de 3 cm representa quantos metros?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 3×2000 cm=6000 cm=60 m.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 34",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um mapa tem escala 1:3000. Um segmento de 3 cm representa quantos metros?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 3×3000 cm=9000 cm=90 m.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0069"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 35 a 36 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 35",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um mapa tem escala 1:4000. Um segmento de 3 cm representa quantos metros?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 3×4000 cm=12000 cm=120 m.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 36",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um mapa tem escala 1:5000. Um segmento de 3 cm representa quantos metros?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 3×5000 cm=15000 cm=150 m.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0070"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 37 a 38 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 37",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Dois quadrados de lado 2 cm são unidos por um lado inteiro. Qual é o perímetro externo?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: A soma dos perímetros é 16; o lado compartilhado foi contado duas vezes: 16−4=12.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 38",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Dois quadrados de lado 3 cm são unidos por um lado inteiro. Qual é o perímetro externo?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: A soma dos perímetros é 24; o lado compartilhado foi contado duas vezes: 24−6=18.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0071"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 39 a 40 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 39",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Dois quadrados de lado 4 cm são unidos por um lado inteiro. Qual é o perímetro externo?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: A soma dos perímetros é 32; o lado compartilhado foi contado duas vezes: 32−8=24.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 40",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Dois quadrados de lado 5 cm são unidos por um lado inteiro. Qual é o perímetro externo?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: A soma dos perímetros é 40; o lado compartilhado foi contado duas vezes: 40−10=30.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0072"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 41 a 42 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 41",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "De um retângulo 5 por 8, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Área total 40, menos 6: 34.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 42",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "De um retângulo 6 por 5, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Área total 30, menos 6: 24.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0073"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 43 a 44 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 43",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "De um retângulo 7 por 6, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Área total 42, menos 6: 36.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 44",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "De um retângulo 8 por 7, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Área total 56, menos 6: 50.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0074"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 45 a 46 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 45",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma construção tem três colunas de alturas 2, 3 e 4, todas apoiadas na mesa e completas. Quantos cubinhos há?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Somando as alturas: 2+3+4=9.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 46",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma construção tem três colunas de alturas 3, 4 e 5, todas apoiadas na mesa e completas. Quantos cubinhos há?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Somando as alturas: 3+4+5=12.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0075"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 47 a 48 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 47",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma construção tem três colunas de alturas 4, 5 e 6, todas apoiadas na mesa e completas. Quantos cubinhos há?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Somando as alturas: 4+5+6=15.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 48",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma construção tem três colunas de alturas 5, 6 e 7, todas apoiadas na mesa e completas. Quantos cubinhos há?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Somando as alturas: 5+6+7=18.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0076"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 49 a 50 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 49",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma roda avança um quarto de volta horário a cada passo. Após 12 passos, quantos quartos horários desde a posição inicial descrevem a posição final?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Reduza 12 módulo quatro: resto 0.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 50",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma roda avança um quarto de volta horário a cada passo. Após 13 passos, quantos quartos horários desde a posição inicial descrevem a posição final?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Reduza 13 módulo quatro: resto 1.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0077"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 51 a 52 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 51",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma roda avança um quarto de volta horário a cada passo. Após 14 passos, quantos quartos horários desde a posição inicial descrevem a posição final?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Reduza 14 módulo quatro: resto 2.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 52",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma roda avança um quarto de volta horário a cada passo. Após 15 passos, quantos quartos horários desde a posição inicial descrevem a posição final?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Reduza 15 módulo quatro: resto 3.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0078"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 53 a 54 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 53",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "9 pessoas usam A, 12 usam B e 3 usam ambos. Quantas usam pelo menos um?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Some e retire a interseção: 9+12−3=18.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 54",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "10 pessoas usam A, 9 usam B e 3 usam ambos. Quantas usam pelo menos um?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Some e retire a interseção: 10+9−3=16.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0079"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 55 a 56 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 55",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "11 pessoas usam A, 10 usam B e 3 usam ambos. Quantas usam pelo menos um?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Some e retire a interseção: 11+10−3=18.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 56",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "12 pessoas usam A, 11 usam B e 3 usam ambos. Quantas usam pelo menos um?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Some e retire a interseção: 12+11−3=20.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0080"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 57 a 58 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 57",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Há 2 símbolos e 6 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 12 pares totais menos um proibido: 11.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 58",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Há 3 símbolos e 3 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 9 pares totais menos um proibido: 8.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0081"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 59 a 60 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 59",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Há 4 símbolos e 4 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 16 pares totais menos um proibido: 15.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 60",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Há 5 símbolos e 5 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 25 pares totais menos um proibido: 24.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0082"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 61 a 62 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 61",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Numa malha sem obstáculos, quantos caminhos usam exatamente 2 passos para a direita e 2 para cima, em qualquer ordem?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Escolha as 2 posições dos passos para cima entre 4: C(4,2)=6.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 62",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Numa malha sem obstáculos, quantos caminhos usam exatamente 3 passos para a direita e 2 para cima, em qualquer ordem?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Escolha as 2 posições dos passos para cima entre 5: C(5,2)=10.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0083"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 63 a 64 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 63",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Numa malha sem obstáculos, quantos caminhos usam exatamente 4 passos para a direita e 2 para cima, em qualquer ordem?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Escolha as 2 posições dos passos para cima entre 6: C(6,2)=15.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 64",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Todos os cartões triangulares são listrados. Um cartão é listrado. Ele precisa ser triangular? Dê uma justificativa.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Não. Pode existir cartão quadrado listrado; isso respeita a regra sobre os triângulos.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Não inverte a implicação.; Constrói um contraexemplo permitido.",
+          "size": 10
+        }
+      ],
+      "id": "resolucoes-p0084"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 65 a 66 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 65",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "As medidas são 2, 4 e 9. Qual é a mediana?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Os valores estão em ordem; a mediana é o central.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 66",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "As medidas são 3, 5 e 10. Qual é a mediana?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Os valores estão em ordem; a mediana é o central.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0085"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 67 a 68 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 67",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "As medidas são 4, 6 e 11. Qual é a mediana?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Os valores estão em ordem; a mediana é o central.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 68",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "As medidas são 5, 7 e 12. Qual é a mediana?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Os valores estão em ordem; a mediana é o central.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0086"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 69 a 70 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 69",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Guarde 13 peças em caixas que comportam no máximo 6. Qual é a menor quantidade de caixas para guardar todas?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 2 caixas guardam 12, mas sobra uma peça. É necessária a caixa 3.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 70",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Guarde 10 peças em caixas que comportam no máximo 3. Qual é a menor quantidade de caixas para guardar todas?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 3 caixas guardam 9, mas sobra uma peça. É necessária a caixa 4.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0087"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 71 a 72 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 71",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Guarde 17 peças em caixas que comportam no máximo 4. Qual é a menor quantidade de caixas para guardar todas?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 4 caixas guardam 16, mas sobra uma peça. É necessária a caixa 5.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 72",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Guarde 26 peças em caixas que comportam no máximo 5. Qual é a menor quantidade de caixas para guardar todas?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 5 caixas guardam 25, mas sobra uma peça. É necessária a caixa 6.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0088"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 73 a 74 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 73",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Calcule 4002−1766 e confira pela operação inversa.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Reagrupe pelas ordens e subtraia. O resultado é 2236; somando o que foi retirado, reconstrói 4002.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 74",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Calcule 4003−1736 e confira pela operação inversa.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Reagrupe pelas ordens e subtraia. O resultado é 2267; somando o que foi retirado, reconstrói 4003.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0089"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 75 a 76 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 75",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Calcule 4004−1746 e confira pela operação inversa.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Reagrupe pelas ordens e subtraia. O resultado é 2258; somando o que foi retirado, reconstrói 4004.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 76",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Calcule 4005−1756 e confira pela operação inversa.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Reagrupe pelas ordens e subtraia. O resultado é 2249; somando o que foi retirado, reconstrói 4005.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0090"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 77 a 78 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 77",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um retângulo mede 22 por 16. Divida os dois lados em dezenas e unidades. Qual é a soma das quatro áreas?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: As parcelas são 200, 120, 20 e 12; a soma é 352.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 78",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um retângulo mede 23 por 13. Divida os dois lados em dezenas e unidades. Qual é a soma das quatro áreas?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: As parcelas são 200, 60, 30 e 9; a soma é 299.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0091"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 79 a 80 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 79",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um retângulo mede 24 por 14. Divida os dois lados em dezenas e unidades. Qual é a soma das quatro áreas?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: As parcelas são 200, 80, 40 e 16; a soma é 336.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 80",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um retângulo mede 25 por 15. Divida os dois lados em dezenas e unidades. Qual é a soma das quatro áreas?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: As parcelas são 200, 100, 50 e 25; a soma é 375.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0092"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 81 a 82 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 81",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Qual é o resto de 1046 dividido por 7?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 1046=7×149+3.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 82",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Qual é o resto de 1063 dividido por 7?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 1063=7×151+6.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0093"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 83 a 84 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 83",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Qual é o resto de 1084 dividido por 7?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 1084=7×154+6.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 84",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Qual é o resto de 1105 dividido por 7?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 1105=7×157+6.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0094"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 85 a 86 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 85",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma caixa suporta 2 kg. Já contém 1650 g. Quantos gramas ainda pode receber?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: O limite é 2000 g; subtraindo a massa presente, sobram 350 g.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 86",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma caixa suporta 3 kg. Já contém 2650 g. Quantos gramas ainda pode receber?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: O limite é 3000 g; subtraindo a massa presente, sobram 350 g.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0095"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 87 a 88 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 87",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma caixa suporta 4 kg. Já contém 3650 g. Quantos gramas ainda pode receber?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: O limite é 4000 g; subtraindo a massa presente, sobram 350 g.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 88",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma caixa suporta 5 kg. Já contém 4650 g. Quantos gramas ainda pode receber?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: O limite é 5000 g; subtraindo a massa presente, sobram 350 g.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0096"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 89 a 90 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 89",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um evento começa às 9h45 e dura 70 minutos. Em quantos minutos passa das 10h?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Faltam 15 minutos para as dez. Restam 70−15=55 minutos.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 90",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um evento começa às 9h45 e dura 75 minutos. Em quantos minutos passa das 10h?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Faltam 15 minutos para as dez. Restam 75−15=60 minutos.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0097"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 91 a 92 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 91",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um evento começa às 9h45 e dura 80 minutos. Em quantos minutos passa das 10h?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Faltam 15 minutos para as dez. Restam 80−15=65 minutos.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 92",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um evento começa às 9h45 e dura 85 minutos. Em quantos minutos passa das 10h?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Faltam 15 minutos para as dez. Restam 85−15=70 minutos.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0098"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 93 a 94 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 93",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Com 12 quadradinhos, forme um retângulo com lados inteiros. Qual é o menor perímetro?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Os pares de lados são 1×12, 2×6 e 3×4, com perímetros 26, 16 e 14.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 94",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Qual é a soma dos ângulos internos de um polígono convexo com 5 lados?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: São 3 triângulos de 180°: 540°.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0099"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 95 a 96 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 95",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Qual é a soma dos ângulos internos de um polígono convexo com 6 lados?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: São 4 triângulos de 180°: 720°.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 96",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Qual é a soma dos ângulos internos de um polígono convexo com 7 lados?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: São 5 triângulos de 180°: 900°.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0100"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 97 a 98 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 97",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Qual é a soma dos ângulos internos de um polígono convexo com 8 lados?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: São 6 triângulos de 180°: 1080°.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 98",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 2 caixas?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Sem quatro, cabem no máximo três por caixa: 6; mais uma garante quatro.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0101"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 99 a 100 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 99",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 3 caixas?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Sem quatro, cabem no máximo três por caixa: 9; mais uma garante quatro.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 100",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 4 caixas?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Sem quatro, cabem no máximo três por caixa: 12; mais uma garante quatro.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0102"
+    },
+    {
+      "title": "Intermediário · Resoluções",
+      "kicker": "Construtor · Questões 101 a 101 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 101",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 5 caixas?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Sem quatro, cabem no máximo três por caixa: 15; mais uma garante quatro.",
+          "size": 11
+        }
+      ],
+      "id": "resolucoes-p0103"
+    },
+    {
+      "title": "Avançado · Resoluções",
+      "kicker": "Construtor · Questões 1 a 2 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 01",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Com 0, 2 e 3, forme todos os números de três algarismos sem repetição. Quantos existem? Explique por que não falta nenhum.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Existem quatro: a primeira posição tem duas escolhas não nulas e a segunda tem duas escolhas; a última fica determinada.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Exclui zero na centena.; Organiza as duas primeiras escolhas.; Justifica 2×2=4 e a ausência de repetição.",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 02",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Com 0, 3 e 4, forme todos os números de três algarismos sem repetição. Quantos existem? Explique por que não falta nenhum.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Existem quatro: a primeira posição tem duas escolhas não nulas e a segunda tem duas escolhas; a última fica determinada.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Exclui zero na centena.; Organiza as duas primeiras escolhas.; Justifica 2×2=4 e a ausência de repetição.",
+          "size": 10
+        }
+      ],
+      "id": "resolucoes-p0104"
+    },
+    {
+      "title": "Avançado · Resoluções",
+      "kicker": "Construtor · Questões 3 a 4 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 03",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Com 0, 4 e 5, forme todos os números de três algarismos sem repetição. Quantos existem? Explique por que não falta nenhum.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Existem quatro: a primeira posição tem duas escolhas não nulas e a segunda tem duas escolhas; a última fica determinada.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Exclui zero na centena.; Organiza as duas primeiras escolhas.; Justifica 2×2=4 e a ausência de repetição.",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 04",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Com 0, 5 e 6, forme todos os números de três algarismos sem repetição. Quantos existem? Explique por que não falta nenhum.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Existem quatro: a primeira posição tem duas escolhas não nulas e a segunda tem duas escolhas; a última fica determinada.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Exclui zero na centena.; Organiza as duas primeiras escolhas.; Justifica 2×2=4 e a ausência de repetição.",
+          "size": 10
+        }
+      ],
+      "id": "resolucoes-p0105"
+    },
+    {
+      "title": "Avançado · Resoluções",
+      "kicker": "Construtor · Questões 5 a 6 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 05",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma coleção tem o triplo de outra. Ao transferir 2 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Na menor havia 2; na maior, 6. Se a menor é x, 3x−2=x+2, então x=2.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Representa a razão inicial.; Considera perda e ganho na transferência.; Confere os dois totais finais.",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 06",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma coleção tem o triplo de outra. Ao transferir 3 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Na menor havia 3; na maior, 9. Se a menor é x, 3x−3=x+3, então x=3.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Representa a razão inicial.; Considera perda e ganho na transferência.; Confere os dois totais finais.",
+          "size": 10
+        }
+      ],
+      "id": "resolucoes-p0106"
+    },
+    {
+      "title": "Avançado · Resoluções",
+      "kicker": "Construtor · Questões 7 a 8 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 07",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma coleção tem o triplo de outra. Ao transferir 4 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Na menor havia 4; na maior, 12. Se a menor é x, 3x−4=x+4, então x=4.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Representa a razão inicial.; Considera perda e ganho na transferência.; Confere os dois totais finais.",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 08",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma coleção tem o triplo de outra. Ao transferir 5 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Na menor havia 5; na maior, 15. Se a menor é x, 3x−5=x+5, então x=5.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Representa a razão inicial.; Considera perda e ganho na transferência.; Confere os dois totais finais.",
+          "size": 10
+        }
+      ],
+      "id": "resolucoes-p0107"
+    },
+    {
+      "title": "Avançado · Resoluções",
+      "kicker": "Construtor · Questões 9 a 10 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 09",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A posição 28 de um padrão está no símbolo estrela. O bloco declarado é estrela, círculo, quadrado. Em quais das posições 28, 29, 30, 31, 32, 33 aparece o mesmo símbolo? Justifique sem desenhar tudo.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Nas posições 28 e 31. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Usa o período declarado.; Identifica as duas posições.; Justifica pela diferença ou pelos restos.",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 10",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A posição 29 de um padrão está no símbolo círculo. O bloco declarado é estrela, círculo, quadrado. Em quais das posições 29, 30, 31, 32, 33, 34 aparece o mesmo símbolo? Justifique sem desenhar tudo.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Nas posições 29 e 32. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Usa o período declarado.; Identifica as duas posições.; Justifica pela diferença ou pelos restos.",
+          "size": 10
+        }
+      ],
+      "id": "resolucoes-p0108"
+    },
+    {
+      "title": "Avançado · Resoluções",
+      "kicker": "Construtor · Questões 11 a 12 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 11",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A posição 30 de um padrão está no símbolo quadrado. O bloco declarado é estrela, círculo, quadrado. Em quais das posições 30, 31, 32, 33, 34, 35 aparece o mesmo símbolo? Justifique sem desenhar tudo.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Nas posições 30 e 33. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Usa o período declarado.; Identifica as duas posições.; Justifica pela diferença ou pelos restos.",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 12",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A posição 31 de um padrão está no símbolo estrela. O bloco declarado é estrela, círculo, quadrado. Em quais das posições 31, 32, 33, 34, 35, 36 aparece o mesmo símbolo? Justifique sem desenhar tudo.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Nas posições 31 e 34. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Usa o período declarado.; Identifica as duas posições.; Justifica pela diferença ou pelos restos.",
+          "size": 10
+        }
+      ],
+      "id": "resolucoes-p0109"
+    },
+    {
+      "title": "Avançado · Resoluções",
+      "kicker": "Construtor · Questões 13 a 14 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 13",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma pessoa é a quinta da esquerda e a sétima da direita na mesma fila. Quantas pessoas há? Explique por que não se somam simplesmente as duas posições.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Há 11: 5+7−1. A pessoa foi contada nas duas posições, então deve ser retirada uma contagem.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Interpreta as duas posições.; Retira a dupla contagem.; Confere com uma representação.",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 14",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um sinal toca 4 vezes, com intervalos iguais de 6 segundos. Quanto tempo passa do primeiro ao último toque? Justifique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Passam 18 segundos. Entre 4 toques há 3 intervalos, cada um com 6 segundos.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Distingue toques e intervalos.; Conta um intervalo a menos.; Multiplica e informa a unidade.",
+          "size": 10
+        }
+      ],
+      "id": "resolucoes-p0110"
+    },
+    {
+      "title": "Avançado · Resoluções",
+      "kicker": "Construtor · Questões 15 a 16 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 15",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um sinal toca 5 vezes, com intervalos iguais de 3 segundos. Quanto tempo passa do primeiro ao último toque? Justifique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Passam 12 segundos. Entre 5 toques há 4 intervalos, cada um com 3 segundos.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Distingue toques e intervalos.; Conta um intervalo a menos.; Multiplica e informa a unidade.",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 16",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um sinal toca 6 vezes, com intervalos iguais de 4 segundos. Quanto tempo passa do primeiro ao último toque? Justifique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Passam 20 segundos. Entre 6 toques há 5 intervalos, cada um com 4 segundos.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Distingue toques e intervalos.; Conta um intervalo a menos.; Multiplica e informa a unidade.",
+          "size": 10
+        }
+      ],
+      "id": "resolucoes-p0111"
+    },
+    {
+      "title": "Avançado · Resoluções",
+      "kicker": "Construtor · Questões 17 a 18 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 17",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um sinal toca 7 vezes, com intervalos iguais de 5 segundos. Quanto tempo passa do primeiro ao último toque? Justifique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Passam 30 segundos. Entre 7 toques há 6 intervalos, cada um com 5 segundos.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Distingue toques e intervalos.; Conta um intervalo a menos.; Multiplica e informa a unidade.",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 18",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Dois colegas medem a mesma mesa. Um usa uma peça de 10 cm e conta 12; outro usa uma de 15 cm e conta 8. Sem espaços nem sobreposição, as duas medidas podem estar corretas?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Sim: 12×10=120 cm e 8×15=120 cm. A quantidade de unidades depende do tamanho da unidade.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Converte ambas para a mesma unidade.; Confere os dois produtos.; Explica a diferença nas contagens.",
+          "size": 10
+        }
+      ],
+      "id": "resolucoes-p0112"
+    },
+    {
+      "title": "Avançado · Resoluções",
+      "kicker": "Construtor · Questões 19 a 20 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 19",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Duas pessoas usam uma coleção de 24 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Ambas deixam 8. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Atualiza a base em cada etapa.; Calcula ou representa as duas sobras.; Explica por que os fatores produzem a mesma proporção.",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 20",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Duas pessoas usam uma coleção de 36 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Ambas deixam 12. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Atualiza a base em cada etapa.; Calcula ou representa as duas sobras.; Explica por que os fatores produzem a mesma proporção.",
+          "size": 10
+        }
+      ],
+      "id": "resolucoes-p0113"
+    },
+    {
+      "title": "Avançado · Resoluções",
+      "kicker": "Construtor · Questões 21 a 22 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 21",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Duas pessoas usam uma coleção de 48 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Ambas deixam 16. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Atualiza a base em cada etapa.; Calcula ou representa as duas sobras.; Explica por que os fatores produzem a mesma proporção.",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 22",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Duas pessoas usam uma coleção de 60 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Ambas deixam 20. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Atualiza a base em cada etapa.; Calcula ou representa as duas sobras.; Explica por que os fatores produzem a mesma proporção.",
+          "size": 10
+        }
+      ],
+      "id": "resolucoes-p0114"
+    },
+    {
+      "title": "Avançado · Resoluções",
+      "kicker": "Construtor · Questões 23 a 24 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 23",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma quantidade aumenta 20% e depois diminui 20%. Ela volta ao início? Prove com fatores e explique a diferença entre as bases.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Não. O fator é 1,2×0,8=0,96: fica 4% abaixo do início. O desconto usa a base já aumentada.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Usa bases sucessivas.; Calcula o fator 0,96.; Interpreta a redução de 4% sobre a base inicial.",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 24",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma figura é ampliada com todos os comprimentos dobrados. Um colega diz que a área também dobra. Mostre se isso é correto e explique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Não: a área quadruplica. Um retângulo de lados x,y passa a 2x,2y e sua área vira 4xy; a decomposição em unidades quadradas mostra o mesmo fator.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Distingue comprimento e área.; Apresenta uma demonstração ou decomposição.; Explica o fator quadrático.",
+          "size": 10
+        }
+      ],
+      "id": "resolucoes-p0115"
+    },
+    {
+      "title": "Avançado · Resoluções",
+      "kicker": "Construtor · Questões 25 a 26 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 25",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Usando 4 quadradinhos em um retângulo de duas linhas, compare seu perímetro com o de uma fila com os mesmos quadradinhos. Qual é maior e por quê?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: O retângulo 2×2 tem perímetro 8; a fila 1×4 tem perímetro 10. A fila tem mais bordas expostas.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Mantém a área de 2a unidades.; Compara dois retângulos válidos.; Relaciona o perímetro às bordas externas.",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 26",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Usando 6 quadradinhos em um retângulo de duas linhas, compare seu perímetro com o de uma fila com os mesmos quadradinhos. Qual é maior e por quê?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: O retângulo 2×3 tem perímetro 10; a fila 1×6 tem perímetro 14. A fila tem mais bordas expostas.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Mantém a área de 2a unidades.; Compara dois retângulos válidos.; Relaciona o perímetro às bordas externas.",
+          "size": 10
+        }
+      ],
+      "id": "resolucoes-p0116"
+    },
+    {
+      "title": "Avançado · Resoluções",
+      "kicker": "Construtor · Questões 27 a 28 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 27",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Usando 8 quadradinhos em um retângulo de duas linhas, compare seu perímetro com o de uma fila com os mesmos quadradinhos. Qual é maior e por quê?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: O retângulo 2×4 tem perímetro 12; a fila 1×8 tem perímetro 18. A fila tem mais bordas expostas.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Mantém a área de 2a unidades.; Compara dois retângulos válidos.; Relaciona o perímetro às bordas externas.",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 28",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Usando 10 quadradinhos em um retângulo de duas linhas, compare seu perímetro com o de uma fila com os mesmos quadradinhos. Qual é maior e por quê?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: O retângulo 2×5 tem perímetro 14; a fila 1×10 tem perímetro 22. A fila tem mais bordas expostas.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Mantém a área de 2a unidades.; Compara dois retângulos válidos.; Relaciona o perímetro às bordas externas.",
+          "size": 10
+        }
+      ],
+      "id": "resolucoes-p0117"
+    },
+    {
+      "title": "Avançado · Resoluções",
+      "kicker": "Construtor · Questões 29 a 30 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 29",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um triângulo e um retângulo têm a mesma base e a mesma altura perpendicular. Compare suas áreas e explique usando uma composição.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: O triângulo tem metade da área do retângulo. Duas cópias congruentes do triângulo formam um paralelogramo com essa base e altura; a área total é base×altura.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Usa altura perpendicular.; Apresenta composição ou decomposição válida.; Conclui a razão de metade.",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 30",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma vista de frente mostra alturas 2 e 2; uma vista de lado também mostra 2 e 2. O alvo é uma base 2×2, sem cubos suspensos. As vistas obrigam a existência de oito cubos? Dê duas montagens e justifique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Não. Quatro colunas de altura 2 usam oito cubos. Duas colunas de altura 2 em cantos diagonais e as outras vazias usam quatro e produzem as mesmas alturas máximas em cada vista.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Constrói duas montagens sem cubos suspensos.; Confere as duas projeções.; Distingue informação de vista e contagem total.",
+          "size": 10
+        }
+      ],
+      "id": "resolucoes-p0118"
+    },
+    {
+      "title": "Avançado · Resoluções",
+      "kicker": "Construtor · Questões 31 a 32 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 31",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Girar uma peça e depois refleti-la no mesmo espelho sempre dá o mesmo resultado que refletir primeiro e depois girar? Mostre um contraexemplo com uma marca assimétrica.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Não. Use uma seta para a direita, giro horário de 90° e espelho vertical. Girar e refletir deixa seta para baixo; refletir e girar deixa seta para cima.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Especifica giro e eixo.; Acompanha a mesma peça.; Mostra resultados diferentes.",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 32",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Em um grupo de 20, 9 usam A, 12 usam B e 3 usam ambos. Quantas não usam nenhum? Mostre uma divisão em regiões que confira o total.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: União: 18. Nenhum: 2. Só A=6; só B=9; ambos=3; nenhum=2.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Conta a interseção uma vez.; Determina o complemento.; Confere regiões disjuntas e total.",
+          "size": 10
+        }
+      ],
+      "id": "resolucoes-p0119"
+    },
+    {
+      "title": "Avançado · Resoluções",
+      "kicker": "Construtor · Questões 33 a 34 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 33",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Em um grupo de 18, 10 usam A, 9 usam B e 3 usam ambos. Quantas não usam nenhum? Mostre uma divisão em regiões que confira o total.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: União: 16. Nenhum: 2. Só A=7; só B=6; ambos=3; nenhum=2.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Conta a interseção uma vez.; Determina o complemento.; Confere regiões disjuntas e total.",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 34",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Em um grupo de 20, 11 usam A, 10 usam B e 3 usam ambos. Quantas não usam nenhum? Mostre uma divisão em regiões que confira o total.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: União: 18. Nenhum: 2. Só A=8; só B=7; ambos=3; nenhum=2.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Conta a interseção uma vez.; Determina o complemento.; Confere regiões disjuntas e total.",
+          "size": 10
+        }
+      ],
+      "id": "resolucoes-p0120"
+    },
+    {
+      "title": "Avançado · Resoluções",
+      "kicker": "Construtor · Questões 35 a 36 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 35",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Em um grupo de 22, 12 usam A, 11 usam B e 3 usam ambos. Quantas não usam nenhum? Mostre uma divisão em regiões que confira o total.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: União: 20. Nenhum: 2. Só A=9; só B=8; ambos=3; nenhum=2.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Conta a interseção uma vez.; Determina o complemento.; Confere regiões disjuntas e total.",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 36",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Forme códigos de duas letras distintas usando 4 letras. Trocar a ordem muda o código. Depois explique como a resposta muda se a ordem deixar de importar.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Com ordem: 12. Sem ordem: 6. Cada par não ordenado aparece em duas ordens, e as letras são distintas.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Distingue com e sem ordem.; Conta sem repetição.; Justifica a divisão por dois.",
+          "size": 10
+        }
+      ],
+      "id": "resolucoes-p0121"
+    },
+    {
+      "title": "Avançado · Resoluções",
+      "kicker": "Construtor · Questões 37 a 38 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 37",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Forme códigos de duas letras distintas usando 5 letras. Trocar a ordem muda o código. Depois explique como a resposta muda se a ordem deixar de importar.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Com ordem: 20. Sem ordem: 10. Cada par não ordenado aparece em duas ordens, e as letras são distintas.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Distingue com e sem ordem.; Conta sem repetição.; Justifica a divisão por dois.",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 38",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Forme códigos de duas letras distintas usando 6 letras. Trocar a ordem muda o código. Depois explique como a resposta muda se a ordem deixar de importar.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Com ordem: 30. Sem ordem: 15. Cada par não ordenado aparece em duas ordens, e as letras são distintas.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Distingue com e sem ordem.; Conta sem repetição.; Justifica a divisão por dois.",
+          "size": 10
+        }
+      ],
+      "id": "resolucoes-p0122"
+    },
+    {
+      "title": "Avançado · Resoluções",
+      "kicker": "Construtor · Questões 39 a 40 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 39",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Forme códigos de duas letras distintas usando 7 letras. Trocar a ordem muda o código. Depois explique como a resposta muda se a ordem deixar de importar.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Com ordem: 42. Sem ordem: 21. Cada par não ordenado aparece em duas ordens, e as letras são distintas.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Distingue com e sem ordem.; Conta sem repetição.; Justifica a divisão por dois.",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 40",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Na malha sem obstáculos, parta de (0,0) e chegue a (2,2), só para a direita ou para cima. Quantos caminhos passam por (1,1)? Quantos evitam esse ponto? Justifique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Passam 4: C(2,1) até o ponto e duas ordens depois. Totais C(4,2)=6. Evitam 2.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Divide o caminho no ponto obrigatório.; Combina as duas partes sem repetição.; Usa o complementar para evitar o ponto.",
+          "size": 10
+        }
+      ],
+      "id": "resolucoes-p0123"
+    },
+    {
+      "title": "Avançado · Resoluções",
+      "kicker": "Construtor · Questões 41 a 42 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 41",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Na malha sem obstáculos, parta de (0,0) e chegue a (3,2), só para a direita ou para cima. Quantos caminhos passam por (2,1)? Quantos evitam esse ponto? Justifique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Passam 6: C(3,1) até o ponto e duas ordens depois. Totais C(5,2)=10. Evitam 4.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Divide o caminho no ponto obrigatório.; Combina as duas partes sem repetição.; Usa o complementar para evitar o ponto.",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 42",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Na malha sem obstáculos, parta de (0,0) e chegue a (4,2), só para a direita ou para cima. Quantos caminhos passam por (3,1)? Quantos evitam esse ponto? Justifique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Passam 8: C(4,1) até o ponto e duas ordens depois. Totais C(6,2)=15. Evitam 7.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Divide o caminho no ponto obrigatório.; Combina as duas partes sem repetição.; Usa o complementar para evitar o ponto.",
+          "size": 10
+        }
+      ],
+      "id": "resolucoes-p0124"
+    },
+    {
+      "title": "Avançado · Resoluções",
+      "kicker": "Construtor · Questões 43 a 44 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 43",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Neste conjunto há cartões triangulares. Negue corretamente: todo cartão triangular é listrado. Depois explique por que nenhum cartão triangular é listrado é uma afirmação mais forte que a negação.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Negação: existe ao menos um cartão triangular que não é listrado. Isso permite outros triângulos listrados; nenhum excluiria todos.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Troca todo por existe um contraexemplo.; Nega a propriedade corretamente.; Distingue um contraexemplo da exclusão de todos.",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 44",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "As medidas são 2, 4 e 9. Acrescenta-se 102. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Média inicial=5.0; final=29.25. Mediana inicial=4; final=6.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Calcula os centros antes e depois.; Compara mudanças absolutas.; Relaciona o efeito ao valor extremo.",
+          "size": 10
+        }
+      ],
+      "id": "resolucoes-p0125"
+    },
+    {
+      "title": "Avançado · Resoluções",
+      "kicker": "Construtor · Questões 45 a 46 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 45",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "As medidas são 3, 5 e 10. Acrescenta-se 103. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Média inicial=6.0; final=30.25. Mediana inicial=5; final=7.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Calcula os centros antes e depois.; Compara mudanças absolutas.; Relaciona o efeito ao valor extremo.",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 46",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "As medidas são 4, 6 e 11. Acrescenta-se 104. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Média inicial=7.0; final=31.25. Mediana inicial=6; final=8.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Calcula os centros antes e depois.; Compara mudanças absolutas.; Relaciona o efeito ao valor extremo.",
+          "size": 10
+        }
+      ],
+      "id": "resolucoes-p0126"
+    },
+    {
+      "title": "Avançado · Resoluções",
+      "kicker": "Construtor · Questões 47 a 48 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 47",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "As medidas são 5, 7 e 12. Acrescenta-se 105. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Média inicial=8.0; final=32.25. Mediana inicial=7; final=9.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Calcula os centros antes e depois.; Compara mudanças absolutas.; Relaciona o efeito ao valor extremo.",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 48",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma divisão de um número natural por 6 deixou resto 6. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Relaciona resto e divisor.; Corrige o quociente.; Confere a identidade da divisão.",
+          "size": 10
+        }
+      ],
+      "id": "resolucoes-p0127"
+    },
+    {
+      "title": "Avançado · Resoluções",
+      "kicker": "Construtor · Questões 49 a 50 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 49",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma divisão de um número natural por 3 deixou resto 3. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Relaciona resto e divisor.; Corrige o quociente.; Confere a identidade da divisão.",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 50",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma divisão de um número natural por 4 deixou resto 4. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Relaciona resto e divisor.; Corrige o quociente.; Confere a identidade da divisão.",
+          "size": 10
+        }
+      ],
+      "id": "resolucoes-p0128"
+    },
+    {
+      "title": "Avançado · Resoluções",
+      "kicker": "Construtor · Questões 51 a 52 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 51",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma divisão de um número natural por 5 deixou resto 5. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Relaciona resto e divisor.; Corrige o quociente.; Confere a identidade da divisão.",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 52",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Ao trocar uma centena por dez dezenas durante uma subtração, o número muda de valor? Justifique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Não. Uma centena e dez dezenas representam cem unidades; a decomposição muda, mas o total é conservado.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Relaciona as unidades das duas ordens.; Mostra equivalência de cem unidades.; Distingue valor e forma de registrar.",
+          "size": 10
+        }
+      ],
+      "id": "resolucoes-p0129"
+    },
+    {
+      "title": "Avançado · Resoluções",
+      "kicker": "Construtor · Questões 53 a 54 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 53",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Explique por que 26×14 pode ser calculado como 26×10+26×4. Use grupos ou um desenho.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Os catorze grupos se separam em dez e quatro, sem faltar nem repetir grupo. A distributividade conserva o total: 260+104=364.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Decompõe catorze em dez e quatro.; Evita repetição ou omissão.; Relaciona a representação à conta.",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 54",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Há 1234 passageiros e cada veículo tem sete lugares. Por que usar o quociente inteiro da divisão não basta para decidir a quantidade de veículos?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 1234=7×176+2. Cento e setenta e seis veículos deixam duas pessoas sem lugar; são necessários 177 para transportar todos.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Obtém quociente e resto.; Interpreta o resto.; Justifica o veículo adicional.",
+          "size": 10
+        }
+      ],
+      "id": "resolucoes-p0130"
+    },
+    {
+      "title": "Avançado · Resoluções",
+      "kicker": "Construtor · Questões 55 a 56 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 55",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma fita medida em blocos pequenos tem medida 12. A mesma fita mede 6 blocos grandes. O que se pode concluir sobre as unidades, se não há espaços nem sobreposição?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Um bloco grande equivale a dois pequenos. O comprimento é o mesmo; a quantidade de unidades varia inversamente com o tamanho de cada unidade.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Mantém a mesma fita.; Relaciona as duas contagens.; Distingue grandeza e unidade.",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 56",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "De 28 de abril a 3 de maio passaram cinco dias, mas alguém contou seis datas. Como as duas contagens podem ser explicadas?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Há cinco intervalos de um dia. Contando ambas as datas extremas, aparecem seis datas. A duração não conta a partida como um dia já transcorrido.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Lista ou representa as datas.; Distingue intervalos de pontos.; Responde à duração solicitada.",
+          "size": 10
+        }
+      ],
+      "id": "resolucoes-p0131"
+    },
+    {
+      "title": "Avançado · Resoluções",
+      "kicker": "Construtor · Questões 57 a 58 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 57",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Encontrar uma montagem de perímetro 14 com doze quadradinhos prova que 14 é o menor perímetro de um retângulo de lados inteiros? O que falta conferir?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: É preciso examinar todos os pares de fatores de doze ou provar um limite. Os pares 1×12, 2×6, 3×4 esgotam os retângulos, com perímetros 26,16,14.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Distingue exemplo de prova do mínimo.; Esgota os pares ou prova limite.; Mantém o domínio de lados inteiros.",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 58",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um hexágono tem soma dos ângulos internos igual a 720°. Isso garante que cada ângulo mede 120°? Explique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: Não. A soma não garante igualdade dos ângulos. É preciso saber que todos são iguais; hexágonos convexos irregulares podem ter ângulos diferentes com a mesma soma.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Distingue soma e igualdade.; Indica a condição adicional.; Apresenta ou descreve um contraexemplo admissível.",
+          "size": 10
+        }
+      ],
+      "id": "resolucoes-p0132"
+    },
+    {
+      "title": "Avançado · Resoluções",
+      "kicker": "Construtor · Questões 59 a 60 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 59",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Qual é a menor quantidade de peças que garante pelo menos 6 numa das 2 caixas? Prove que sua quantidade garante e que uma a menos não garante.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 11. Sem 6, cada caixa comporta no máximo 5, total 10. Essa distribuição é possível; acrescentar uma força o objetivo.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Calcula o limite do pior caso.; Prova a garantia.; Constrói distribuição que falha com uma peça a menos.",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 60",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Qual é a menor quantidade de peças que garante pelo menos 3 numa das 3 caixas? Prove que sua quantidade garante e que uma a menos não garante.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 7. Sem 3, cada caixa comporta no máximo 2, total 6. Essa distribuição é possível; acrescentar uma força o objetivo.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Calcula o limite do pior caso.; Prova a garantia.; Constrói distribuição que falha com uma peça a menos.",
+          "size": 10
+        }
+      ],
+      "id": "resolucoes-p0133"
+    },
+    {
+      "title": "Avançado · Resoluções",
+      "kicker": "Construtor · Questões 61 a 62 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 61",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Qual é a menor quantidade de peças que garante pelo menos 4 numa das 4 caixas? Prove que sua quantidade garante e que uma a menos não garante.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 13. Sem 4, cada caixa comporta no máximo 3, total 12. Essa distribuição é possível; acrescentar uma força o objetivo.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Calcula o limite do pior caso.; Prova a garantia.; Constrói distribuição que falha com uma peça a menos.",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 62",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Qual é a menor quantidade de peças que garante pelo menos 5 numa das 5 caixas? Prove que sua quantidade garante e que uma a menos não garante.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Referência: 21. Sem 5, cada caixa comporta no máximo 4, total 20. Essa distribuição é possível; acrescentar uma força o objetivo.",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Observe: Calcula o limite do pior caso.; Prova a garantia.; Constrói distribuição que falha com uma peça a menos.",
+          "size": 10
+        }
+      ],
+      "id": "resolucoes-p0134"
+    }
+  ]
+}

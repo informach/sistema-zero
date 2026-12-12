@@ -1,0 +1,1536 @@
+[
+  {
+    "id": "cadernos-de-prova-p0001",
+    "title": "Canguru J · 1º–2º EM",
+    "kicker": "Avaliação reservada",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "30 questões · duração de referência: 100 minutos.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Canguru: cada erro desconta 25% dos pontos da questão; branco vale zero; acrescentam-se 24 pontos (P/E) ou 30 (demais).",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Nome: __________________________________\n\nData: ___________________\n\nReserve esta tentativa para depois da prática. Ajuda na solução e correção somente após o encerramento. A escola deve conferir as condições de acessibilidade e regras da edição oficial.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0002",
+    "title": "Sua tentativa",
+    "kicker": "Canguru J · 1º–2º EM",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "1. Se f(x)=2x+4, quanto vale f(6)?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 16 B) 18 C) 15 D) 17 E) 14",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "2. P(x)=x²−4x+6. Calcule P(1).",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 2 B) 4 C) 1 D) 5 E) 3",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0003",
+    "title": "Sua tentativa",
+    "kicker": "Canguru J · 1º–2º EM",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "3. Uma sequência tem a1=2 e a(n+1)=2a(n)+1. Qual é o valor de a5?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 46 B) 45 C) 49 D) 47 E) 48",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "4. Entre 11 pessoas, formam-se comissões de três. Duas pessoas específicas não podem participar juntas. Quantas comissões são permitidas?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 158 B) 156 C) 157 D) 155 E) 154",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0004",
+    "title": "Sua tentativa",
+    "kicker": "Canguru J · 1º–2º EM",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "5. Uma urna contém 9 peças A, 11 peças B e 13 peças C. Sem olhar, qual é o menor número de retiradas que garante pelo menos uma peça de cada tipo?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 26 B) 24 C) 27 D) 25 E) 23",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "6. Um retângulo tem perímetro 70 cm. Seu comprimento é 13 cm maior que a largura. Qual é sua área?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 264 B) 263 C) 265 D) 262 E) 266",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0005",
+    "title": "Sua tentativa",
+    "kicker": "Canguru J · 1º–2º EM",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "7. O ponto (5,4) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/visionario/matematica-olimpica/simulados/ilustracoes/exam.mo.canguru-j.7.png",
+        "height": 180
+      },
+      {
+        "kind": "text",
+        "text": "A) 7 B) 10 C) 6 D) 9 E) 8",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "8. Uma urna tem 5 peças A e 4 peças B, todas com igual chance de retirada. Qual é a chance de A, como fração?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 5/9 B) 46/99 C) 37/99 D) 73/99 E) 64/99",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0006",
+    "title": "Sua tentativa",
+    "kicker": "Canguru J · 1º–2º EM",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "9. Quantos inteiros positivos menores que 116 deixam resto 1 por 3 e resto 2 por 5?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 7 B) 10 C) 6 D) 9 E) 8",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "10. Dividindo 13 por 6, qual é o resto?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 0 B) 2 C) 3 D) 1 E) 4",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0007",
+    "title": "Sua tentativa",
+    "kicker": "Canguru J · 1º–2º EM",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "11. Para x real, qual é o menor valor de x²−18x+83?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 1 B) 0 C) 4 D) 2 E) 3",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "12. Qual é o resto de x³+2x+3 na divisão por x−2?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 17 B) 14 C) 15 D) 16 E) 13",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0008",
+    "title": "Sua tentativa",
+    "kicker": "Canguru J · 1º–2º EM",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "13. Uma sequência tem a1=2 e a(n+1)=2a(n)+1. Qual é o valor de a6?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 94 B) 93 C) 95 D) 96 E) 97",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "14. Entre 12 pessoas, formam-se comissões de três. Duas pessoas específicas não podem participar juntas. Quantas comissões são permitidas?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 212 B) 211 C) 208 D) 210 E) 209",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0009",
+    "title": "Sua tentativa",
+    "kicker": "Canguru J · 1º–2º EM",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "15. Uma urna contém 10 peças A, 12 peças B e 14 peças C. Sem olhar, qual é o menor número de retiradas que garante pelo menos uma peça de cada tipo?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 26 B) 29 C) 28 D) 27 E) 25",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "16. Um retângulo tem perímetro 76 cm. Seu comprimento é 14 cm maior que a largura. Qual é sua área?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 311 B) 310 C) 314 D) 312 E) 313",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0010",
+    "title": "Sua tentativa",
+    "kicker": "Canguru J · 1º–2º EM",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "17. Um retângulo tem lados 27 e 36. Uma cópia semelhante tem diagonal 90. Qual é a área da cópia?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 3889 B) 3886 C) 3888 D) 3887 E) 3890",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "18. Uma urna tem 7 peças A e 2 peças B, todas igualmente prováveis em cada retirada. Duas são retiradas sem reposição. Qual é a chance de sair uma de cada tipo, em qualquer ordem?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 13/45 B) 79/180 C) 61/180 D) 22/45 E) 7/18",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0011",
+    "title": "Sua tentativa",
+    "kicker": "Canguru J · 1º–2º EM",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "19. Quantos inteiros positivos menores que 117 deixam resto 1 por 3 e resto 2 por 5?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 7 B) 6 C) 8 D) 10 E) 9",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "20. Quantos inteiros positivos menores que 118 deixam resto 1 por 3 e resto 2 por 5?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 6 B) 8 C) 9 D) 7 E) 10",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0012",
+    "title": "Sua tentativa",
+    "kicker": "Canguru J · 1º–2º EM",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "21. Para x real, qual é o menor valor de x²−10x+27?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 3 B) 2 C) 4 D) 0 E) 1",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "22. Para x real, qual é o menor valor de x²−12x+38?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 4 B) 0 C) 3 D) 1 E) 2",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0013",
+    "title": "Sua tentativa",
+    "kicker": "Canguru J · 1º–2º EM",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "23. Uma sequência tem a1=2 e a(n+1)=2a(n)+1. Qual é o valor de a7?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 191 B) 192 C) 190 D) 189 E) 193",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "24. Entre 7 pessoas, formam-se comissões de três. Duas pessoas específicas não podem participar juntas. Quantas comissões são permitidas?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 30 B) 31 C) 29 D) 28 E) 32",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0014",
+    "title": "Sua tentativa",
+    "kicker": "Canguru J · 1º–2º EM",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "25. Uma urna contém 4 peças A, 6 peças B e 8 peças C. Sem olhar, qual é o menor número de retiradas que garante pelo menos uma peça de cada tipo?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 14 B) 16 C) 13 D) 17 E) 15",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "26. Um retângulo tem perímetro 40 cm. Seu comprimento é 8 cm maior que a largura. Qual é sua área?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 82 B) 83 C) 85 D) 86 E) 84",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0015",
+    "title": "Sua tentativa",
+    "kicker": "Canguru J · 1º–2º EM",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "27. Um retângulo tem lados 12 e 16. Uma cópia semelhante tem diagonal 40. Qual é a área da cópia?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 768 B) 769 C) 770 D) 767 E) 766",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "28. Uma urna tem 3 peças A e 2 peças B, todas igualmente prováveis em cada retirada. Duas são retiradas sem reposição. Qual é a chance de sair uma de cada tipo, em qualquer ordem?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 26/35 B) 31/35 C) 16/35 D) 3/5 E) 11/35",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0016",
+    "title": "Sua tentativa",
+    "kicker": "Canguru J · 1º–2º EM",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "29. Quantos inteiros positivos menores que 119 deixam resto 1 por 3 e resto 2 por 5?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 6 B) 9 C) 10 D) 8 E) 7",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "30. Quantos inteiros positivos menores que 120 deixam resto 1 por 3 e resto 2 por 5?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 9 B) 10 C) 6 D) 8 E) 7",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0017",
+    "title": "Canguru S · 3º EM",
+    "kicker": "Avaliação reservada",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "30 questões · duração de referência: 100 minutos.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Canguru: cada erro desconta 25% dos pontos da questão; branco vale zero; acrescentam-se 24 pontos (P/E) ou 30 (demais).",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Nome: __________________________________\n\nData: ___________________\n\nReserve esta tentativa para depois da prática. Ajuda na solução e correção somente após o encerramento. A escola deve conferir as condições de acessibilidade e regras da edição oficial.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0018",
+    "title": "Sua tentativa",
+    "kicker": "Canguru S · 3º EM",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "1. Um cubo 10×10×10 é pintado em todas as faces e dividido em cubinhos unitários. Quantos cubinhos têm exatamente duas faces pintadas?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 94 B) 97 C) 96 D) 98 E) 95",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "2. Um cubo 11×11×11 é pintado em todas as faces e dividido em cubinhos unitários. Quantos cubinhos têm exatamente duas faces pintadas?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 108 B) 106 C) 109 D) 110 E) 107",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0019",
+    "title": "Sua tentativa",
+    "kicker": "Canguru S · 3º EM",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "3. Dois lados de um triângulo medem 14 e 4 e formam ângulo de 30°. Um triângulo semelhante tem lados correspondentes três vezes maiores. Qual é a área do maior?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 126 B) 127 C) 128 D) 125 E) 124",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "4. Entre 13 pessoas, formam-se comissões de três. Duas pessoas específicas não podem participar juntas. Quantas comissões são permitidas?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 273 B) 274 C) 275 D) 276 E) 277",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0020",
+    "title": "Sua tentativa",
+    "kicker": "Canguru S · 3º EM",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "5. Uma urna tem 8 peças A e 2 peças B, todas igualmente prováveis em cada retirada. Duas são retiradas sem reposição. Qual é a chance de sair uma de cada tipo, em qualquer ordem?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 797/2115 B) 707/2115 C) 662/2115 D) 16/45 E) 842/2115",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "6. Se f(x)=2x+5, quanto vale f(3)?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 11 B) 9 C) 10 D) 12 E) 13",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0021",
+    "title": "Sua tentativa",
+    "kicker": "Canguru S · 3º EM",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "7. Para x real, qual é o menor valor de x²−20x+102?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 1 B) 2 C) 0 D) 4 E) 3",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "8. Uma sequência tem a1=2 e a(n+1)=2a(n)+1. Qual é o valor de a8?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 381 B) 384 C) 382 D) 383 E) 385",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0022",
+    "title": "Sua tentativa",
+    "kicker": "Canguru S · 3º EM",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "9. Uma urna contém 11 peças A, 13 peças B e 15 peças C. Sem olhar, qual é o menor número de retiradas que garante pelo menos uma peça de cada tipo?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 31 B) 27 C) 29 D) 28 E) 30",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "10. Quantos inteiros positivos menores que 121 deixam resto 1 por 3 e resto 2 por 5?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 6 B) 7 C) 9 D) 8 E) 10",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0023",
+    "title": "Sua tentativa",
+    "kicker": "Canguru S · 3º EM",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "11. Um cubo 12×12×12 é pintado em todas as faces e dividido em cubinhos unitários. Quantos cubinhos têm exatamente duas faces pintadas?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 118 B) 121 C) 122 D) 119 E) 120",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "12. Um cubo 13×13×13 é pintado em todas as faces e dividido em cubinhos unitários. Quantos cubinhos têm exatamente duas faces pintadas?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 133 B) 132 C) 130 D) 134 E) 131",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0024",
+    "title": "Sua tentativa",
+    "kicker": "Canguru S · 3º EM",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "13. Um triângulo tem lados 4 e 12 formando ângulo de 30°. Qual é a área?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 11 B) 14 C) 10 D) 13 E) 12",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "14. Entre 14 pessoas, formam-se comissões de três. Duas pessoas específicas não podem participar juntas. Quantas comissões são permitidas?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 352 B) 350 C) 354 D) 353 E) 351",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0025",
+    "title": "Sua tentativa",
+    "kicker": "Canguru S · 3º EM",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "15. Uma urna tem 9 peças A e 2 peças B, todas igualmente prováveis em cada retirada. Duas são retiradas sem reposição. Qual é a chance de sair uma de cada tipo, em qualquer ordem?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 1081/3135 B) 916/3135 C) 1136/3135 D) 18/55 E) 971/3135",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "16. As regras f(x)=2x+2 e g(x)=x+5 têm a mesma saída para qual x?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 4 B) 5 C) 2 D) 1 E) 3",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0026",
+    "title": "Sua tentativa",
+    "kicker": "Canguru S · 3º EM",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "17. Qual é o resto de x³+3x+4 na divisão por x−2?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 17 B) 18 C) 16 D) 20 E) 19",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "18. Uma sequência tem a1=2 e a(n+1)=2a(n)+1. Qual é o valor de a9?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 766 B) 765 C) 769 D) 768 E) 767",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0027",
+    "title": "Sua tentativa",
+    "kicker": "Canguru S · 3º EM",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "19. Uma urna contém 12 peças A, 14 peças B e 16 peças C. Sem olhar, qual é o menor número de retiradas que garante pelo menos uma peça de cada tipo?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 29 B) 33 C) 32 D) 30 E) 31",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "20. Quantos inteiros positivos menores que 122 deixam resto 1 por 3 e resto 2 por 5?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 6 B) 10 C) 9 D) 8 E) 7",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0028",
+    "title": "Sua tentativa",
+    "kicker": "Canguru S · 3º EM",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "21. Um cubo 5×5×5 é pintado em todas as faces e dividido em cubinhos unitários. Quantos cubinhos têm exatamente duas faces pintadas?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 36 B) 34 C) 38 D) 35 E) 37",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "22. Um cubo 6×6×6 é pintado em todas as faces e dividido em cubinhos unitários. Quantos cubinhos têm exatamente duas faces pintadas?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 47 B) 49 C) 46 D) 50 E) 48",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0029",
+    "title": "Sua tentativa",
+    "kicker": "Canguru S · 3º EM",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "23. Dois lados de um triângulo medem 6 e 4 e formam ângulo de 30°. Um triângulo semelhante tem lados correspondentes três vezes maiores. Qual é a área do maior?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 52 B) 53 C) 54 D) 56 E) 55",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "24. Entre 8 pessoas, formam-se comissões de três. Duas pessoas específicas não podem participar juntas. Quantas comissões são permitidas?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 52 B) 48 C) 50 D) 49 E) 51",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0030",
+    "title": "Sua tentativa",
+    "kicker": "Canguru S · 3º EM",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "25. Uma urna tem 4 peças A e 2 peças B, todas igualmente prováveis em cada retirada. Duas são retiradas sem reposição. Qual é a chance de sair uma de cada tipo, em qualquer ordem?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 166/255 B) 121/255 C) 8/15 D) 151/255 E) 106/255",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "26. Para x real, qual é o menor valor de x²−22x+123?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 4 B) 0 C) 3 D) 2 E) 1",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0031",
+    "title": "Sua tentativa",
+    "kicker": "Canguru S · 3º EM",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "27. Para x real, qual é o menor valor de x²−24x+146?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 4 B) 0 C) 2 D) 3 E) 1",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "28. Uma sequência tem a1=2 e a(n+1)=2a(n)+1. Qual é o valor de a10?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 1535 B) 1536 C) 1533 D) 1537 E) 1534",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0032",
+    "title": "Sua tentativa",
+    "kicker": "Canguru S · 3º EM",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "29. Uma urna contém 5 peças A, 7 peças B e 9 peças C. Sem olhar, qual é o menor número de retiradas que garante pelo menos uma peça de cada tipo?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 19 B) 16 C) 17 D) 18 E) 15",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "30. Quantos inteiros positivos menores que 123 deixam resto 1 por 3 e resto 2 por 5?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 10 B) 6 C) 8 D) 9 E) 7",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0033",
+    "title": "OBMEP 3 · 1ª fase",
+    "kicker": "Avaliação reservada",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "20 questões · duração de referência: 150 minutos.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Cada questão objetiva vale um ponto.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Nome: __________________________________\n\nData: ___________________\n\nReserve esta tentativa para depois da prática. Ajuda na solução e correção somente após o encerramento. A escola deve conferir as condições de acessibilidade e regras da edição oficial.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0034",
+    "title": "Sua tentativa",
+    "kicker": "OBMEP 3 · 1ª fase",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "1. Se f(x)=2x+6, quanto vale f(5)?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 17 B) 16 C) 14 D) 15 E) 18",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "2. P(x)=x²−2x+6. Calcule P(1).",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 6 B) 4 C) 5 D) 7 E) 3",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0035",
+    "title": "Sua tentativa",
+    "kicker": "OBMEP 3 · 1ª fase",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "3. Uma sequência tem a1=2 e a(n+1)=2a(n)+1. Qual é o valor de a11?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 3071 B) 3070 C) 3069 D) 3073 E) 3072",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "4. Entre 15 pessoas, formam-se comissões de três. Duas pessoas específicas não podem participar juntas. Quantas comissões são permitidas?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 442 B) 440 C) 444 D) 443 E) 441",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0036",
+    "title": "Sua tentativa",
+    "kicker": "OBMEP 3 · 1ª fase",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "5. Uma urna tem 2 peças A e 3 peças B, todas com igual chance de retirada. Qual é a chance de A, como fração?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 2/5 B) 24/35 C) 19/35 D) 4/35 E) 9/35",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "6. Uma urna tem 11 peças A e 2 peças B, todas igualmente prováveis em cada retirada. Duas são retiradas sem reposição. Qual é a chance de sair uma de cada tipo, em qualquer ordem?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 490/1599 B) 412/1599 C) 373/1599 D) 529/1599 E) 11/39",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0037",
+    "title": "Sua tentativa",
+    "kicker": "OBMEP 3 · 1ª fase",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "7. Um triângulo tem lados 4 e 6 formando ângulo de 30°. Qual é a área?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 4 B) 6 C) 8 D) 7 E) 5",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "8. Um cubo 16×16×16 é pintado em todas as faces e dividido em cubinhos unitários. Quantos cubinhos têm exatamente duas faces pintadas?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 166 B) 169 C) 168 D) 170 E) 167",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0038",
+    "title": "Sua tentativa",
+    "kicker": "OBMEP 3 · 1ª fase",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "9. Quantos inteiros positivos menores que 131 deixam resto 1 por 3 e resto 2 por 5?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 7 B) 9 C) 10 D) 8 E) 11",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "10. Uma urna contém 14 peças A, 16 peças B e 18 peças C. Sem olhar, qual é o menor número de retiradas que garante pelo menos uma peça de cada tipo?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 37 B) 35 C) 33 D) 36 E) 34",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0039",
+    "title": "Sua tentativa",
+    "kicker": "OBMEP 3 · 1ª fase",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "11. As regras f(x)=2x+4 e g(x)=x+10 têm a mesma saída para qual x?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 5 B) 8 C) 4 D) 6 E) 7",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "12. Qual é o resto de x³+4x+6 na divisão por x−2?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 24 B) 23 C) 22 D) 20 E) 21",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0040",
+    "title": "Sua tentativa",
+    "kicker": "OBMEP 3 · 1ª fase",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "13. Uma sequência tem a1=2 e a(n+1)=2a(n)+1. Qual é o valor de a12?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 6145 B) 6142 C) 6144 D) 6141 E) 6143",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "14. Entre 9 pessoas, formam-se comissões de três. Duas pessoas específicas não podem participar juntas. Quantas comissões são permitidas?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 79 B) 76 C) 77 D) 78 E) 75",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0041",
+    "title": "Sua tentativa",
+    "kicker": "OBMEP 3 · 1ª fase",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "15. Uma urna tem 12 peças A e 2 peças B, todas igualmente prováveis em cada retirada. Duas são retiradas sem reposição. Qual é a chance de sair uma de cada tipo, em qualquer ordem?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 2050/8463 B) 2323/8463 C) 2414/8463 D) 24/91 E) 2141/8463",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "16. Uma urna tem 13 peças A e 2 peças B, todas igualmente prováveis em cada retirada. Duas são retiradas sem reposição. Qual é a chance de sair uma de cada tipo, em qualquer ordem?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 2572/11235 B) 2992/11235 C) 26/105 D) 2887/11235 E) 2677/11235",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0042",
+    "title": "Sua tentativa",
+    "kicker": "OBMEP 3 · 1ª fase",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "17. Dois lados de um triângulo medem 8 e 4 e formam ângulo de 30°. Um triângulo semelhante tem lados correspondentes três vezes maiores. Qual é a área do maior?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 70 B) 71 C) 74 D) 73 E) 72",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "18. Um cubo 17×17×17 é pintado em todas as faces e dividido em cubinhos unitários. Quantos cubinhos têm exatamente duas faces pintadas?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 178 B) 182 C) 179 D) 181 E) 180",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0043",
+    "title": "Sua tentativa",
+    "kicker": "OBMEP 3 · 1ª fase",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "19. Quantos inteiros positivos menores que 132 deixam resto 1 por 3 e resto 2 por 5?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "A) 11 B) 10 C) 8 D) 9 E) 7",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "20. Uma urna contém 15 peças A, 17 peças B e 19 peças C. Sem olhar, qual é o menor número de retiradas que garante pelo menos uma peça de cada tipo?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nA) 36 B) 37 C) 38 D) 39 E) 35",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0044",
+    "title": "OBMEP 3 · 2ª fase",
+    "kicker": "Avaliação reservada",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "6 questões · duração de referência: 180 minutos.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Seis questões de até 20 pontos; a=4, b=6, c=10 na rubrica deste simulado. Métodos alternativos corretos são aceitos.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Nome: __________________________________\n\nData: ___________________\n\nReserve esta tentativa para depois da prática. Ajuda na solução e correção somente após o encerramento. A escola deve conferir as condições de acessibilidade e regras da edição oficial.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0045",
+    "title": "Sua tentativa",
+    "kicker": "OBMEP 3 · 2ª fase",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "1. Considere f(x)=x²−6x+13 para x real.\n\na) Calcule f(1).\n\nb) Determine o mínimo e todos os pontos em que ocorre.\n\nc) Determine todos os x para os quais f(x)≥5, justificando as fronteiras.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "→\nSeu registro\n\n__________________________________________________\n\n__________________________________________________\n\n__________________________________________________",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0046",
+    "title": "Sua tentativa",
+    "kicker": "OBMEP 3 · 2ª fase",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "2. Considere P(x)=x³−3x²−4x+12.\n\na) Mostre que 2 é raiz.\n\nb) Fatore P completamente nos reais e encontre todas as raízes.\n\nc) Qual é o resto na divisão por x−1? Explique por que a avaliação num ponto determina esse resto.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "→\nSeu registro\n\n__________________________________________________\n\n__________________________________________________\n\n__________________________________________________",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0047",
+    "title": "Sua tentativa",
+    "kicker": "OBMEP 3 · 2ª fase",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "3. Uma sequência começa com a1=1 e obedece a(n+1)=2a(n)+1 para n≥1.\n\na) Calcule a2, a3 e a4.\n\nb) Prove por indução que a(n)=2^n−1.\n\nc) Determine para quais n o termo a(n) é divisível por 3. Justifique o padrão para todos os índices.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "→\nSeu registro\n\n__________________________________________________\n\n__________________________________________________\n\n__________________________________________________",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0048",
+    "title": "Sua tentativa",
+    "kicker": "OBMEP 3 · 2ª fase",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "4. Distribuem-se seis peças idênticas em três caixas identificadas A, B e C. Só as quantidades finais distinguem distribuições.\n\na) Quantas distribuições há permitindo caixas vazias?\n\nb) Quantas deixam todas as caixas não vazias?\n\nc) Quantas deixam exatamente uma caixa vazia? Confira a contagem separando também as distribuições com duas caixas vazias.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "→\nSeu registro\n\n__________________________________________________\n\n__________________________________________________\n\n__________________________________________________",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0049",
+    "title": "Sua tentativa",
+    "kicker": "OBMEP 3 · 2ª fase",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "5. Um cartão é sorteado uniformemente entre os números de 1 a 12. A é o evento de sair número par; B, de sair múltiplo de 3.\n\na) Calcule P(A), P(B) e P(A∩B).\n\nb) Sabendo que ocorreu A, qual é a chance de B? Descreva o novo universo.\n\nc) A e B são independentes? São disjuntos? Justifique as duas respostas por critérios distintos.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "→\nSeu registro\n\n__________________________________________________\n\n__________________________________________________\n\n__________________________________________________",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "cadernos-de-prova-p0050",
+    "title": "Sua tentativa",
+    "kicker": "OBMEP 3 · 2ª fase",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "6. Seis pessoas podem ter conexões entre si. Cada conexão liga duas pessoas distintas, não tem direção e não se repete. O grau de uma pessoa é sua quantidade de conexões.\n\na) Pode haver ao mesmo tempo uma pessoa de grau 0 e outra de grau 5? Justifique.\n\nb) Prove que duas das seis pessoas têm o mesmo grau.\n\nc) Prove que a quantidade de pessoas de grau ímpar é par. O argumento deve contar o efeito de cada conexão.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "→\nSeu registro\n\n__________________________________________________\n\n__________________________________________________\n\n__________________________________________________",
+        "path": null,
+        "height": null
+      }
+    ]
+  }
+]

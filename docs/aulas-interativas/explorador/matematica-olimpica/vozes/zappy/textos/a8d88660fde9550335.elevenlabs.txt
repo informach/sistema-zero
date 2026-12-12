@@ -1,0 +1,1 @@
+[engaging, conversational voice] Com ordem: 20. Sem ordem: 10. Cada par não ordenado aparece em duas ordens, e as letras são distintas.

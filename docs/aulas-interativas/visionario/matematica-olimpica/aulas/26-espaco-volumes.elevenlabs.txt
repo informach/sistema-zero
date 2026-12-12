@@ -1,0 +1,5 @@
+[engaging, energetic, conversational voice] No cilindro, o volume é pi r ao quadradoh e a área lateral é 2 pi rh; as duas bases acrescentam 2 pi r ao quadrado. Um cone de mesma base e altura tem um terço do volume do cilindro. Na esfera, volume é 4 pi r ao cubo/3 e área é 4 pi r ao quadrado. O raio precisa ser distinguido do diâmetro. Ao dobrar dimensões de sólidos semelhantes, a área quadruplica e o volume multiplica por oito. Uma seção plana de uma esfera é um círculo, mas só a seção pelo centro tem o raio da esfera. Em problemas de material ou recipiente, especifique quais faces existem, se há tampa e se a espessura é desprezível.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Escolha uma estratégia e justifique por que ela é adequada aos dados. Identifique base, altura perpendicular e a grandeza pedida. Uma pirâmide tem área da base 90 e altura 2. Qual é seu volume? Pause para preparar sua ideia. Depois continue para conferir. V é igual a Ab vezes h/3 é igual a 90 vezes 2 dividido por 3 é igual a 60. Compare com a resolução e examine o papel de cada hipótese. Quando terminar, clique em Concluir aula.

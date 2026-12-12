@@ -1,0 +1,832 @@
+{
+  "id": "obmep-2-fase-1",
+  "titulo": "OBMEP 2 · 1ª fase",
+  "band": "arquiteto",
+  "questoes": 20,
+  "minutos": 150,
+  "discursivo": false,
+  "items": [
+    {
+      "topic": "equacao",
+      "prompt": "Para x real, qual é o menor valor de x²−28x+198?",
+      "answer": "2",
+      "value": 2.0,
+      "kind": "numeric",
+      "solution": "Complete o quadrado: (x−14)²+2. O quadrado é não negativo e zera em x=14; mínimo 2.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "4"
+        },
+        {
+          "id": "B",
+          "label": "2"
+        },
+        {
+          "id": "C",
+          "label": "3"
+        },
+        {
+          "id": "D",
+          "label": "0"
+        },
+        {
+          "id": "E",
+          "label": "1"
+        }
+      ],
+      "correctChoice": "B",
+      "id": "exam.mo.obmep-2-fase-1.1",
+      "number": 1,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "potencias",
+      "prompt": "Quantos inteiros positivos menores que 128 deixam resto 1 por 3 e resto 2 por 5?",
+      "answer": "9",
+      "value": 9.0,
+      "kind": "numeric",
+      "solution": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112, 127. Total 9.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "10"
+        },
+        {
+          "id": "B",
+          "label": "8"
+        },
+        {
+          "id": "C",
+          "label": "11"
+        },
+        {
+          "id": "D",
+          "label": "7"
+        },
+        {
+          "id": "E",
+          "label": "9"
+        }
+      ],
+      "correctChoice": "E",
+      "id": "exam.mo.obmep-2-fase-1.2",
+      "number": 2,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "divisibilidade",
+      "prompt": "Dividindo 7 por 3, qual é o resto?",
+      "answer": "1",
+      "value": 1.0,
+      "kind": "numeric",
+      "solution": "7=3×2+1; 1 é menor que 3.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "4"
+        },
+        {
+          "id": "B",
+          "label": "0"
+        },
+        {
+          "id": "C",
+          "label": "2"
+        },
+        {
+          "id": "D",
+          "label": "1"
+        },
+        {
+          "id": "E",
+          "label": "3"
+        }
+      ],
+      "correctChoice": "D",
+      "id": "exam.mo.obmep-2-fase-1.3",
+      "number": 3,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "pitagoras",
+      "prompt": "Um retângulo tem lados 30 e 40. Uma cópia semelhante tem diagonal 100. Qual é a área da cópia?",
+      "answer": "4800",
+      "value": 4800.0,
+      "kind": "numeric",
+      "solution": "A diagonal original é 50; o fator linear é dois. Área original=1200; a cópia tem área quatro vezes maior: 4800.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "4800"
+        },
+        {
+          "id": "B",
+          "label": "4798"
+        },
+        {
+          "id": "C",
+          "label": "4799"
+        },
+        {
+          "id": "D",
+          "label": "4802"
+        },
+        {
+          "id": "E",
+          "label": "4801"
+        }
+      ],
+      "correctChoice": "A",
+      "id": "exam.mo.obmep-2-fase-1.4",
+      "number": 4,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "circulo",
+      "prompt": "Um círculo tem raio 18. Retira-se dele um círculo interno de raio 9. Qual é a área restante dividida por π?",
+      "answer": "243",
+      "value": 243.0,
+      "kind": "numeric",
+      "solution": "Área restante=π(18)²−π(9)²=243π.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "242"
+        },
+        {
+          "id": "B",
+          "label": "244"
+        },
+        {
+          "id": "C",
+          "label": "245"
+        },
+        {
+          "id": "D",
+          "label": "243"
+        },
+        {
+          "id": "E",
+          "label": "241"
+        }
+      ],
+      "correctChoice": "D",
+      "id": "exam.mo.obmep-2-fase-1.5",
+      "number": 5,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "semelhanca",
+      "prompt": "Um retângulo tem lados 33 e 44. Uma cópia semelhante tem diagonal 110. Qual é a área da cópia?",
+      "answer": "5808",
+      "value": 5808.0,
+      "kind": "numeric",
+      "solution": "A diagonal original é 55; o fator linear é dois. Área original=1452; a cópia tem área quatro vezes maior: 5808.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "5806"
+        },
+        {
+          "id": "B",
+          "label": "5810"
+        },
+        {
+          "id": "C",
+          "label": "5807"
+        },
+        {
+          "id": "D",
+          "label": "5808"
+        },
+        {
+          "id": "E",
+          "label": "5809"
+        }
+      ],
+      "correctChoice": "D",
+      "id": "exam.mo.obmep-2-fase-1.6",
+      "number": 6,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "contagem",
+      "prompt": "Num grupo de 43 pessoas, 20 usam A e 31 usam B. Exatamente quatro não usam nenhum. Quantas usam ambos?",
+      "answer": "12",
+      "value": 12.0,
+      "kind": "numeric",
+      "solution": "A união tem 39. Interseção=20+31−39=12.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "13"
+        },
+        {
+          "id": "B",
+          "label": "12"
+        },
+        {
+          "id": "C",
+          "label": "14"
+        },
+        {
+          "id": "D",
+          "label": "11"
+        },
+        {
+          "id": "E",
+          "label": "10"
+        }
+      ],
+      "correctChoice": "B",
+      "id": "exam.mo.obmep-2-fase-1.7",
+      "number": 7,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "probabilidade",
+      "prompt": "Uma urna tem 4 peças A e 6 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?",
+      "answer": "2/15",
+      "value": 0.13333333333333333,
+      "kind": "numeric",
+      "solution": "Primeira A: 4/10. Segunda A, após A: 3/9. Multiplique.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "64/255"
+        },
+        {
+          "id": "B",
+          "label": "19/255"
+        },
+        {
+          "id": "C",
+          "label": "4/255"
+        },
+        {
+          "id": "D",
+          "label": "49/255"
+        },
+        {
+          "id": "E",
+          "label": "2/15"
+        }
+      ],
+      "correctChoice": "E",
+      "id": "exam.mo.obmep-2-fase-1.8",
+      "number": 8,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "gavetas",
+      "prompt": "Uma urna contém 13 peças A, 15 peças B e 17 peças C. Sem olhar, qual é o menor número de retiradas que garante pelo menos uma peça de cada tipo?",
+      "answer": "33",
+      "value": 33.0,
+      "kind": "numeric",
+      "solution": "Para evitar A, podem sair todas as B e C: 32. A retirada seguinte garante A e, por consequência, os três tipos. Com 32, ainda é possível faltar A.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "33"
+        },
+        {
+          "id": "B",
+          "label": "31"
+        },
+        {
+          "id": "C",
+          "label": "34"
+        },
+        {
+          "id": "D",
+          "label": "35"
+        },
+        {
+          "id": "E",
+          "label": "32"
+        }
+      ],
+      "correctChoice": "A",
+      "id": "exam.mo.obmep-2-fase-1.9",
+      "number": 9,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "dados",
+      "prompt": "Num grupo de 44 pessoas, 20 usam A e 32 usam B. Exatamente quatro não usam nenhum. Quantas usam ambos?",
+      "answer": "12",
+      "value": 12.0,
+      "kind": "numeric",
+      "solution": "A união tem 40. Interseção=20+32−40=12.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "12"
+        },
+        {
+          "id": "B",
+          "label": "14"
+        },
+        {
+          "id": "C",
+          "label": "10"
+        },
+        {
+          "id": "D",
+          "label": "11"
+        },
+        {
+          "id": "E",
+          "label": "13"
+        }
+      ],
+      "correctChoice": "A",
+      "id": "exam.mo.obmep-2-fase-1.10",
+      "number": 10,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "equacao",
+      "prompt": "Para x real, qual é o menor valor de x²−30x+227?",
+      "answer": "2",
+      "value": 2.0,
+      "kind": "numeric",
+      "solution": "Complete o quadrado: (x−15)²+2. O quadrado é não negativo e zera em x=15; mínimo 2.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "0"
+        },
+        {
+          "id": "B",
+          "label": "4"
+        },
+        {
+          "id": "C",
+          "label": "2"
+        },
+        {
+          "id": "D",
+          "label": "1"
+        },
+        {
+          "id": "E",
+          "label": "3"
+        }
+      ],
+      "correctChoice": "C",
+      "id": "exam.mo.obmep-2-fase-1.11",
+      "number": 11,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "potencias",
+      "prompt": "Quantos inteiros positivos menores que 129 deixam resto 1 por 3 e resto 2 por 5?",
+      "answer": "9",
+      "value": 9.0,
+      "kind": "numeric",
+      "solution": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112, 127. Total 9.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "8"
+        },
+        {
+          "id": "B",
+          "label": "9"
+        },
+        {
+          "id": "C",
+          "label": "7"
+        },
+        {
+          "id": "D",
+          "label": "10"
+        },
+        {
+          "id": "E",
+          "label": "11"
+        }
+      ],
+      "correctChoice": "B",
+      "id": "exam.mo.obmep-2-fase-1.12",
+      "number": 12,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "divisibilidade",
+      "prompt": "Quantos inteiros positivos menores que 130 deixam resto 1 por 3 e resto 2 por 5?",
+      "answer": "9",
+      "value": 9.0,
+      "kind": "numeric",
+      "solution": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112, 127. Total 9.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "8"
+        },
+        {
+          "id": "B",
+          "label": "7"
+        },
+        {
+          "id": "C",
+          "label": "9"
+        },
+        {
+          "id": "D",
+          "label": "11"
+        },
+        {
+          "id": "E",
+          "label": "10"
+        }
+      ],
+      "correctChoice": "C",
+      "id": "exam.mo.obmep-2-fase-1.13",
+      "number": 13,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "pitagoras",
+      "prompt": "Um retângulo tem lados 15 e 20. Uma cópia semelhante tem diagonal 50. Qual é a área da cópia?",
+      "answer": "1200",
+      "value": 1200.0,
+      "kind": "numeric",
+      "solution": "A diagonal original é 25; o fator linear é dois. Área original=300; a cópia tem área quatro vezes maior: 1200.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "1202"
+        },
+        {
+          "id": "B",
+          "label": "1198"
+        },
+        {
+          "id": "C",
+          "label": "1199"
+        },
+        {
+          "id": "D",
+          "label": "1200"
+        },
+        {
+          "id": "E",
+          "label": "1201"
+        }
+      ],
+      "correctChoice": "D",
+      "id": "exam.mo.obmep-2-fase-1.14",
+      "number": 14,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "circulo",
+      "prompt": "Um círculo tem raio 8. Retira-se dele um círculo interno de raio 4. Qual é a área restante dividida por π?",
+      "answer": "48",
+      "value": 48.0,
+      "kind": "numeric",
+      "solution": "Área restante=π(8)²−π(4)²=48π.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "47"
+        },
+        {
+          "id": "B",
+          "label": "50"
+        },
+        {
+          "id": "C",
+          "label": "46"
+        },
+        {
+          "id": "D",
+          "label": "49"
+        },
+        {
+          "id": "E",
+          "label": "48"
+        }
+      ],
+      "correctChoice": "E",
+      "id": "exam.mo.obmep-2-fase-1.15",
+      "number": 15,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "semelhanca",
+      "prompt": "Um retângulo tem lados 18 e 24. Uma cópia semelhante tem diagonal 60. Qual é a área da cópia?",
+      "answer": "1728",
+      "value": 1728.0,
+      "kind": "numeric",
+      "solution": "A diagonal original é 30; o fator linear é dois. Área original=432; a cópia tem área quatro vezes maior: 1728.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "1728"
+        },
+        {
+          "id": "B",
+          "label": "1727"
+        },
+        {
+          "id": "C",
+          "label": "1726"
+        },
+        {
+          "id": "D",
+          "label": "1730"
+        },
+        {
+          "id": "E",
+          "label": "1729"
+        }
+      ],
+      "correctChoice": "A",
+      "id": "exam.mo.obmep-2-fase-1.16",
+      "number": 16,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "contagem",
+      "prompt": "Num grupo de 45 pessoas, 20 usam A e 33 usam B. Exatamente quatro não usam nenhum. Quantas usam ambos?",
+      "answer": "12",
+      "value": 12.0,
+      "kind": "numeric",
+      "solution": "A união tem 41. Interseção=20+33−41=12.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "13"
+        },
+        {
+          "id": "B",
+          "label": "10"
+        },
+        {
+          "id": "C",
+          "label": "14"
+        },
+        {
+          "id": "D",
+          "label": "11"
+        },
+        {
+          "id": "E",
+          "label": "12"
+        }
+      ],
+      "correctChoice": "E",
+      "id": "exam.mo.obmep-2-fase-1.17",
+      "number": 17,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "probabilidade",
+      "prompt": "Uma urna tem 6 peças A e 2 peças B, todas igualmente prováveis em cada retirada. Duas são retiradas sem reposição. Qual é a chance de sair uma de cada tipo, em qualquer ordem?",
+      "answer": "3/7",
+      "value": 0.42857142857142855,
+      "kind": "numeric",
+      "solution": "AB tem chance 6/8×2/7; BA tem a mesma chance. Some os casos disjuntos.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "20/63"
+        },
+        {
+          "id": "B",
+          "label": "3/7"
+        },
+        {
+          "id": "C",
+          "label": "34/63"
+        },
+        {
+          "id": "D",
+          "label": "13/63"
+        },
+        {
+          "id": "E",
+          "label": "41/63"
+        }
+      ],
+      "correctChoice": "B",
+      "id": "exam.mo.obmep-2-fase-1.18",
+      "number": 18,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "gavetas",
+      "prompt": "Uma urna contém 6 peças A, 8 peças B e 10 peças C. Sem olhar, qual é o menor número de retiradas que garante pelo menos uma peça de cada tipo?",
+      "answer": "19",
+      "value": 19.0,
+      "kind": "numeric",
+      "solution": "Para evitar A, podem sair todas as B e C: 18. A retirada seguinte garante A e, por consequência, os três tipos. Com 18, ainda é possível faltar A.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "19"
+        },
+        {
+          "id": "B",
+          "label": "18"
+        },
+        {
+          "id": "C",
+          "label": "21"
+        },
+        {
+          "id": "D",
+          "label": "20"
+        },
+        {
+          "id": "E",
+          "label": "17"
+        }
+      ],
+      "correctChoice": "A",
+      "id": "exam.mo.obmep-2-fase-1.19",
+      "number": 19,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "dados",
+      "prompt": "Num grupo de 46 pessoas, 20 usam A e 34 usam B. Exatamente quatro não usam nenhum. Quantas usam ambos?",
+      "answer": "12",
+      "value": 12.0,
+      "kind": "numeric",
+      "solution": "A união tem 42. Interseção=20+34−42=12.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "12"
+        },
+        {
+          "id": "B",
+          "label": "14"
+        },
+        {
+          "id": "C",
+          "label": "11"
+        },
+        {
+          "id": "D",
+          "label": "13"
+        },
+        {
+          "id": "E",
+          "label": "10"
+        }
+      ],
+      "correctChoice": "A",
+      "id": "exam.mo.obmep-2-fase-1.20",
+      "number": 20,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 1
+    }
+  ],
+  "nota": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+  "regra": "Cada questão objetiva vale um ponto."
+}

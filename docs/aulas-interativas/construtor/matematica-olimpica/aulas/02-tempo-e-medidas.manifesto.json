@@ -1,0 +1,187 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-construtor",
+  "lessonSlug": "matematica-olimpica-construtor-02-tempo-e-medidas",
+  "title": "Tempo, unidades e escalas",
+  "blocks": [
+    {
+      "key": "video-2-ideia",
+      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 02-tempo-e-medidas.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-2-ideia-1",
+      "plannedVideo": "Título: Horas e minutos\n\nFala integral e direção visual no roteiro 02-tempo-e-medidas.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-2-ideia-2",
+      "plannedVideo": "Título: Dias, semanas e meses\n\nFala integral e direção visual no roteiro 02-tempo-e-medidas.roteiro.md, Parte 3."
+    },
+    {
+      "key": "video-2-ideia-3",
+      "plannedVideo": "Título: Comprimentos\n\nFala integral e direção visual no roteiro 02-tempo-e-medidas.roteiro.md, Parte 4."
+    },
+    {
+      "key": "video-2-ideia-4",
+      "plannedVideo": "Título: Peso e capacidade\n\nFala integral e direção visual no roteiro 02-tempo-e-medidas.roteiro.md, Parte 5."
+    },
+    {
+      "key": "video-2-ideia-5",
+      "plannedVideo": "Título: Medir para resolver\n\nFala integral e direção visual no roteiro 02-tempo-e-medidas.roteiro.md, Parte 6."
+    },
+    {
+      "key": "video-2-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 02-tempo-e-medidas.roteiro.md, Parte 7."
+    },
+    {
+      "key": "verificacao",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 100,
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Uma sessão começa às 8h30 e termina às 10h10. Quantos minutos dura?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "102.0"
+              },
+              {
+                "id": "b",
+                "label": "103.0"
+              },
+              {
+                "id": "c",
+                "label": "104.0"
+              },
+              {
+                "id": "d",
+                "label": "100.0"
+              },
+              {
+                "id": "e",
+                "label": "101.0"
+              }
+            ],
+            "correctChoiceIds": ["d"],
+            "explanation": "Das 8h30 às 9h são 30 minutos; mais 70 até 10h10: 100."
+          }
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A ideia que organiza a solução",
+      "objective": "Explicar e aplicar tempo, unidades e escalas, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-2-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Horas e minutos",
+      "objective": "Explicar e aplicar tempo, unidades e escalas, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-2-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2-ideia-1"]
+      }
+    },
+    {
+      "key": "ideia-2",
+      "title": "Dias, semanas e meses",
+      "objective": "Explicar e aplicar tempo, unidades e escalas, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-2-ideia-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2-ideia-2"]
+      }
+    },
+    {
+      "key": "ideia-3",
+      "title": "Comprimentos",
+      "objective": "Explicar e aplicar tempo, unidades e escalas, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-2-ideia-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2-ideia-3"]
+      }
+    },
+    {
+      "key": "ideia-4",
+      "title": "Peso e capacidade",
+      "objective": "Explicar e aplicar tempo, unidades e escalas, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-2-ideia-4"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2-ideia-4"]
+      }
+    },
+    {
+      "key": "ideia-5",
+      "title": "Medir para resolver",
+      "objective": "Explicar e aplicar tempo, unidades e escalas, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-2-ideia-5"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2-ideia-5"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Uma escolha sua",
+      "objective": "Explicar e aplicar tempo, unidades e escalas, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-2-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2-conferir"]
+      }
+    },
+    {
+      "key": "revisao",
+      "title": "Uma resposta para conferir",
+      "objective": "Aplicar a ideia num caso novo.",
+      "intent": "explanation",
+      "blockKeys": ["verificacao"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": []
+      }
+    }
+  ]
+}

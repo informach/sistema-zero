@@ -1,0 +1,64 @@
+{
+  "version": 5,
+  "courseSlug": "apoiar-a-preparacao-matematica",
+  "lessonSlug": "apoiar-a-preparacao-matematica-01-preparar-sem-transformar-a-casa-em-uma-prova",
+  "title": "Preparar sem transformar a casa em uma prova",
+  "blocks": [
+    {
+      "key": "video-1-ideia",
+      "plannedVideo": "Título: Preparar sem transformar a casa em uma prova\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-01-preparar-sem-transformar-a-casa-em-uma-prova.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-1-caso",
+      "plannedVideo": "Título: Uma situação para analisar\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-01-preparar-sem-transformar-a-casa-em-uma-prova.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-1-aplicar",
+      "plannedVideo": "Título: Leve a ideia para sua prática\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-01-preparar-sem-transformar-a-casa-em-uma-prova.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Preparar sem transformar a casa em uma prova",
+      "objective": "Distingue apoio de leitura de ajuda sobre a solução; descreve uma ação observada, sem um rótulo geral.",
+      "intent": "explanation",
+      "blockKeys": ["video-1-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1-ideia"]
+      }
+    },
+    {
+      "key": "caso",
+      "title": "Uma situação para analisar",
+      "objective": "Distingue apoio de leitura de ajuda sobre a solução; descreve uma ação observada, sem um rótulo geral.",
+      "intent": "explanation",
+      "blockKeys": ["video-1-caso"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1-caso"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Leve a ideia para sua prática",
+      "objective": "Distingue apoio de leitura de ajuda sobre a solução; descreve uma ação observada, sem um rótulo geral.",
+      "intent": "explanation",
+      "blockKeys": ["video-1-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1-aplicar"]
+      }
+    }
+  ]
+}

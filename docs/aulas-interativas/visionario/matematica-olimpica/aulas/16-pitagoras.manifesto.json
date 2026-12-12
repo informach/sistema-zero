@@ -1,0 +1,187 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-visionario",
+  "lessonSlug": "matematica-olimpica-visionario-16-pitagoras",
+  "title": "Distâncias com triângulos retângulos",
+  "blocks": [
+    {
+      "key": "video-16-ideia",
+      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 16-pitagoras.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-16-ideia-1",
+      "plannedVideo": "Título: O triângulo retângulo\n\nFala integral e direção visual no roteiro 16-pitagoras.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-16-ideia-2",
+      "plannedVideo": "Título: Achar um cateto\n\nFala integral e direção visual no roteiro 16-pitagoras.roteiro.md, Parte 3."
+    },
+    {
+      "key": "video-16-ideia-3",
+      "plannedVideo": "Título: Pitágoras nas figuras\n\nFala integral e direção visual no roteiro 16-pitagoras.roteiro.md, Parte 4."
+    },
+    {
+      "key": "video-16-ideia-4",
+      "plannedVideo": "Título: Áreas com Pitágoras\n\nFala integral e direção visual no roteiro 16-pitagoras.roteiro.md, Parte 5."
+    },
+    {
+      "key": "video-16-ideia-5",
+      "plannedVideo": "Título: Pitágoras para argumentar\n\nFala integral e direção visual no roteiro 16-pitagoras.roteiro.md, Parte 6."
+    },
+    {
+      "key": "video-16-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 16-pitagoras.roteiro.md, Parte 7."
+    },
+    {
+      "key": "verificacao",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 100,
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Um retângulo tem um lado 20 e diagonal 52. Qual é o outro lado?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "49.0"
+              },
+              {
+                "id": "b",
+                "label": "50.0"
+              },
+              {
+                "id": "c",
+                "label": "51.0"
+              },
+              {
+                "id": "d",
+                "label": "52.0"
+              },
+              {
+                "id": "e",
+                "label": "48.0"
+              }
+            ],
+            "correctChoiceIds": ["e"],
+            "explanation": "Outro lado²=(52)²−(20)²=2304; lado=48."
+          }
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A ideia que organiza a solução",
+      "objective": "Explicar e aplicar distâncias com triângulos retângulos, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-16-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-16-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "O triângulo retângulo",
+      "objective": "Explicar e aplicar distâncias com triângulos retângulos, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-16-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-16-ideia-1"]
+      }
+    },
+    {
+      "key": "ideia-2",
+      "title": "Achar um cateto",
+      "objective": "Explicar e aplicar distâncias com triângulos retângulos, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-16-ideia-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-16-ideia-2"]
+      }
+    },
+    {
+      "key": "ideia-3",
+      "title": "Pitágoras nas figuras",
+      "objective": "Explicar e aplicar distâncias com triângulos retângulos, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-16-ideia-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-16-ideia-3"]
+      }
+    },
+    {
+      "key": "ideia-4",
+      "title": "Áreas com Pitágoras",
+      "objective": "Explicar e aplicar distâncias com triângulos retângulos, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-16-ideia-4"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-16-ideia-4"]
+      }
+    },
+    {
+      "key": "ideia-5",
+      "title": "Pitágoras para argumentar",
+      "objective": "Explicar e aplicar distâncias com triângulos retângulos, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-16-ideia-5"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-16-ideia-5"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Uma escolha sua",
+      "objective": "Explicar e aplicar distâncias com triângulos retângulos, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-16-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-16-conferir"]
+      }
+    },
+    {
+      "key": "revisao",
+      "title": "Uma resposta para conferir",
+      "objective": "Aplicar a ideia num caso novo.",
+      "intent": "explanation",
+      "blockKeys": ["verificacao"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": []
+      }
+    }
+  ]
+}

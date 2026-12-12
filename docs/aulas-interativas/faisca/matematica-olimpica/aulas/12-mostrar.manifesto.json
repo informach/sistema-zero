@@ -1,0 +1,46 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-faisca",
+  "lessonSlug": "matematica-olimpica-faisca-12-mostrar",
+  "title": "Mostre como você descobriu",
+  "blocks": [
+    {
+      "key": "video-12-ideia",
+      "plannedVideo": "Título: Uma descoberta para observar\n\nFala integral e direção visual no roteiro 12-mostrar.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-12-exemplo",
+      "plannedVideo": "Título: Veja uma possibilidade\n\nFala integral e direção visual no roteiro 12-mostrar.roteiro.md, Parte 2."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Uma descoberta para observar",
+      "objective": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "intent": "explanation",
+      "blockKeys": ["video-12-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-12-ideia"]
+      }
+    },
+    {
+      "key": "exemplo",
+      "title": "Veja uma possibilidade",
+      "objective": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "intent": "explanation",
+      "blockKeys": ["video-12-exemplo"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-12-exemplo"]
+      }
+    }
+  ]
+}

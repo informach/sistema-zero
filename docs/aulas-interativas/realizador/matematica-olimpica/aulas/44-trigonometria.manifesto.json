@@ -1,0 +1,187 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-realizador",
+  "lessonSlug": "matematica-olimpica-realizador-44-trigonometria",
+  "title": "Relacionar ângulos e medidas",
+  "blocks": [
+    {
+      "key": "video-44-ideia",
+      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 44-trigonometria.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-44-ideia-1",
+      "plannedVideo": "Título: Razões no triângulo retângulo\n\nFala integral e direção visual no roteiro 44-trigonometria.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-44-ideia-2",
+      "plannedVideo": "Título: Ângulos notáveis\n\nFala integral e direção visual no roteiro 44-trigonometria.roteiro.md, Parte 3."
+    },
+    {
+      "key": "video-44-ideia-3",
+      "plannedVideo": "Título: Leis dos senos e dos cossenos\n\nFala integral e direção visual no roteiro 44-trigonometria.roteiro.md, Parte 4."
+    },
+    {
+      "key": "video-44-ideia-4",
+      "plannedVideo": "Título: Áreas com seno\n\nFala integral e direção visual no roteiro 44-trigonometria.roteiro.md, Parte 5."
+    },
+    {
+      "key": "video-44-ideia-5",
+      "plannedVideo": "Título: Medir sem alcançar\n\nFala integral e direção visual no roteiro 44-trigonometria.roteiro.md, Parte 6."
+    },
+    {
+      "key": "video-44-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 44-trigonometria.roteiro.md, Parte 7."
+    },
+    {
+      "key": "verificacao",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 100,
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Um triângulo tem lados 8 e 8 formando ângulo de 30°. Qual é a área?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "20.0"
+              },
+              {
+                "id": "b",
+                "label": "16.0"
+              },
+              {
+                "id": "c",
+                "label": "17.0"
+              },
+              {
+                "id": "d",
+                "label": "18.0"
+              },
+              {
+                "id": "e",
+                "label": "19.0"
+              }
+            ],
+            "correctChoiceIds": ["b"],
+            "explanation": "A=ab·senθ/2; aqui (8)×(8)×(1/2)/2=16."
+          }
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A ideia que organiza a solução",
+      "objective": "Explicar e aplicar relacionar ângulos e medidas, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-44-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-44-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Razões no triângulo retângulo",
+      "objective": "Explicar e aplicar relacionar ângulos e medidas, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-44-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-44-ideia-1"]
+      }
+    },
+    {
+      "key": "ideia-2",
+      "title": "Ângulos notáveis",
+      "objective": "Explicar e aplicar relacionar ângulos e medidas, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-44-ideia-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-44-ideia-2"]
+      }
+    },
+    {
+      "key": "ideia-3",
+      "title": "Leis dos senos e dos cossenos",
+      "objective": "Explicar e aplicar relacionar ângulos e medidas, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-44-ideia-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-44-ideia-3"]
+      }
+    },
+    {
+      "key": "ideia-4",
+      "title": "Áreas com seno",
+      "objective": "Explicar e aplicar relacionar ângulos e medidas, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-44-ideia-4"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-44-ideia-4"]
+      }
+    },
+    {
+      "key": "ideia-5",
+      "title": "Medir sem alcançar",
+      "objective": "Explicar e aplicar relacionar ângulos e medidas, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-44-ideia-5"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-44-ideia-5"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Uma escolha sua",
+      "objective": "Explicar e aplicar relacionar ângulos e medidas, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-44-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-44-conferir"]
+      }
+    },
+    {
+      "key": "revisao",
+      "title": "Uma resposta para conferir",
+      "objective": "Aplicar a ideia num caso novo.",
+      "intent": "explanation",
+      "blockKeys": ["verificacao"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": []
+      }
+    }
+  ]
+}

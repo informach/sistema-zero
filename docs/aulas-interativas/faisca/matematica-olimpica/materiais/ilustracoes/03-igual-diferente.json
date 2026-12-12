@@ -1,0 +1,141 @@
+{
+  "kind": "illustration",
+  "title": "Veja o que mudou",
+  "description": "Um grupo tem cinco peças e outro três. A seta mostra a transferência de uma peça do grupo maior para o menor; ambos passam a ter quatro.",
+  "width": 800,
+  "height": 440,
+  "elements": [
+    {
+      "shape": "circle",
+      "center": [135, 120],
+      "radius": 16,
+      "color": "teal",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [185, 120],
+      "radius": 16,
+      "color": "teal",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [235, 120],
+      "radius": 16,
+      "color": "teal",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [285, 120],
+      "radius": 16,
+      "color": "teal",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [335, 120],
+      "radius": 16,
+      "color": "teal",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [490, 120],
+      "radius": 16,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [540, 120],
+      "radius": 16,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [590, 120],
+      "radius": 16,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "line",
+      "points": [[335, 170], [450, 170], [430, 150]],
+      "color": "violet",
+      "dashed": false
+    },
+    {
+      "shape": "text",
+      "origin": [320, 215],
+      "text": "1 peça",
+      "size": 32,
+      "color": "ink"
+    },
+    {
+      "shape": "circle",
+      "center": [135, 290],
+      "radius": 16,
+      "color": "teal",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [185, 290],
+      "radius": 16,
+      "color": "teal",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [235, 290],
+      "radius": 16,
+      "color": "teal",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [285, 290],
+      "radius": 16,
+      "color": "teal",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [490, 290],
+      "radius": 16,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [540, 290],
+      "radius": 16,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [590, 290],
+      "radius": 16,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [640, 290],
+      "radius": 16,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "text",
+      "origin": [155, 380],
+      "text": "Compare de novo.",
+      "size": 32,
+      "color": "ink"
+    }
+  ]
+}

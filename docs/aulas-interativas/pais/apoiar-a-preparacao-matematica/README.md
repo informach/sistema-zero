@@ -1,0 +1,32 @@
+# Como acompanhar a preparação matemática
+
+Pais e responsáveis · Formação adulta
+
+Acompanhamento da preparação; não é curso de aluno.
+
+## Como ensinar
+
+Casos comentados, perguntas de reflexão e planos de ação.
+Escolher e justificar intervenções adequadas ao objetivo, perfil e evidência do estudante.
+
+## Aulas
+
+- 1. [Preparar sem transformar a casa em uma prova](apoiar-a-preparacao-matematica-01-preparar-sem-transformar-a-casa-em-uma-prova.roteiro.md)
+- 2. [Perguntas que ajudam sem entregar a resposta](apoiar-a-preparacao-matematica-02-perguntas-que-ajudam-sem-entregar-a-resposta.roteiro.md)
+- 3. [Usar a tecnologia para enxergar e depois dispensar o apoio](apoiar-a-preparacao-matematica-03-usar-a-tecnologia-para-enxergar-e-depois-dispensar-o-apoio.roteiro.md)
+- 4. [Erro como informação para o próximo ensino](apoiar-a-preparacao-matematica-04-erro-como-informacao-para-o-proximo-ensino.roteiro.md)
+- 5. [Organizar uma rotina que pode ser retomada](apoiar-a-preparacao-matematica-05-organizar-uma-rotina-que-pode-ser-retomada.roteiro.md)
+- 6. [Acompanhar frustração, comparação e pedido de ajuda](apoiar-a-preparacao-matematica-06-acompanhar-frustracao-comparacao-e-pedido-de-ajuda.roteiro.md)
+- 7. [Preparar uma tentativa de prova](apoiar-a-preparacao-matematica-07-preparar-uma-tentativa-de-prova.roteiro.md)
+- 8. [Ler o resultado e escolher a próxima etapa](apoiar-a-preparacao-matematica-08-ler-o-resultado-e-escolher-a-proxima-etapa.roteiro.md)
+
+## Materiais
+
+- [Apostila em Word](materiais/apostila.docx) · [PDF](materiais/apostila.pdf)
+- [Fonte editorial completa](curso-editorial.json)
+
+## Estado de produção
+
+Conteúdo e manifestos locais. Gravação de voz, vídeos, importação no Admin, ensaio com alunos e publicação não foram executados. As experiências executáveis e os desafios nativos estão no pacote; a matriz distingue cada formato.
+
+O certificado, a carga horária oficial e o ministrante não foram inventados. A duração de fala pode ser estimada pelo texto, mas precisa de ensaio na voz selecionada.

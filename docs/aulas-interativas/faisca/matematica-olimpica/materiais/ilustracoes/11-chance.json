@@ -1,0 +1,121 @@
+{
+  "kind": "illustration",
+  "title": "O que pode sair de cada caixa?",
+  "description": "Na caixa da esquerda há três estrelas. Na caixa da direita há uma estrela e dois círculos. Somente na segunda é possível tirar um círculo.",
+  "width": 800,
+  "height": 440,
+  "elements": [
+    {
+      "shape": "rect",
+      "origin": [70, 95],
+      "width": 290,
+      "height": 240,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [450, 95],
+      "width": 290,
+      "height": 240,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "polygon",
+      "points": [
+        [140.0, 148.0],
+        [148.28, 168.61],
+        [170.43, 170.11],
+        [153.39, 184.35],
+        [158.81, 205.89],
+        [140.0, 194.08],
+        [121.19, 205.89],
+        [126.61, 184.35],
+        [109.57, 170.11],
+        [131.72, 168.61]
+      ],
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "polygon",
+      "points": [
+        [235.0, 148.0],
+        [243.28, 168.61],
+        [265.43, 170.11],
+        [248.39, 184.35],
+        [253.81, 205.89],
+        [235.0, 194.08],
+        [216.19, 205.89],
+        [221.61, 184.35],
+        [204.57, 170.11],
+        [226.72, 168.61]
+      ],
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "polygon",
+      "points": [
+        [190.0, 238.0],
+        [198.28, 258.61],
+        [220.43, 260.11],
+        [203.39, 274.35],
+        [208.81, 295.89],
+        [190.0, 284.08],
+        [171.19, 295.89],
+        [176.61, 274.35],
+        [159.57, 260.11],
+        [181.72, 258.61]
+      ],
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "polygon",
+      "points": [
+        [520.0, 148.0],
+        [528.28, 168.61],
+        [550.43, 170.11],
+        [533.39, 184.35],
+        [538.81, 205.89],
+        [520.0, 194.08],
+        [501.19, 205.89],
+        [506.61, 184.35],
+        [489.57, 170.11],
+        [511.72, 168.61]
+      ],
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [630, 180],
+      "radius": 30,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [575, 270],
+      "radius": 30,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "text",
+      "origin": [100, 390],
+      "text": "Só estrelas",
+      "size": 30,
+      "color": "ink"
+    },
+    {
+      "shape": "text",
+      "origin": [460, 390],
+      "text": "Estrela e círculos",
+      "size": 30,
+      "color": "ink"
+    }
+  ]
+}

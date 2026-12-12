@@ -1,0 +1,45 @@
+{
+  "tipo": "plano-editorial-de-trilha",
+  "version": 1,
+  "faixa": "explorador",
+  "estado": "plano-local-sem-IDs-remotos",
+  "etapas": [
+    {
+      "ordem": 1,
+      "tipo": "curso",
+      "slug": "matematica-olimpica-explorador",
+      "referencia": "README.md",
+      "criterio": "Observar a compreensão nas verificações e retomar pré-requisitos quando necessário."
+    },
+    {
+      "ordem": 2,
+      "tipo": "biblioteca",
+      "slug": "matematica-explorador-basico",
+      "dificuldade": "basic",
+      "atividades": 82,
+      "criterio": "Acerto com apoio é registro de aprendizagem; conferir também outro caso sem pista, com apoios de acesso preservados."
+    },
+    {
+      "ordem": 3,
+      "tipo": "biblioteca",
+      "slug": "matematica-explorador-intermediario",
+      "dificuldade": "intermediate",
+      "atividades": 98,
+      "criterio": "Acerto com apoio é registro de aprendizagem; conferir também outro caso sem pista, com apoios de acesso preservados."
+    },
+    {
+      "ordem": 4,
+      "tipo": "biblioteca",
+      "slug": "matematica-explorador-avancado",
+      "dificuldade": "advanced",
+      "atividades": 49,
+      "criterio": "Acerto com apoio é registro de aprendizagem; conferir também outro caso sem pista, com apoios de acesso preservados."
+    },
+    {
+      "ordem": 5,
+      "tipo": "avaliacao",
+      "referencia": "simulados/percursos.json",
+      "criterio": "Selecionar prova pela matrícula; aplicar a tentativa reservada e revisar depois. No Faísca, observar transferência em brincadeira sem pressão competitiva."
+    }
+  ]
+}

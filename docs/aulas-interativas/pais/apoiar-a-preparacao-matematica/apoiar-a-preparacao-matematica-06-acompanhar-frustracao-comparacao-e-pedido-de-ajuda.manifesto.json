@@ -1,0 +1,64 @@
+{
+  "version": 5,
+  "courseSlug": "apoiar-a-preparacao-matematica",
+  "lessonSlug": "apoiar-a-preparacao-matematica-06-acompanhar-frustracao-comparacao-e-pedido-de-ajuda",
+  "title": "Acompanhar frustração, comparação e pedido de ajuda",
+  "blocks": [
+    {
+      "key": "video-6-ideia",
+      "plannedVideo": "Título: Acompanhar frustração, comparação e pedido de ajuda\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-06-acompanhar-frustracao-comparacao-e-pedido-de-ajuda.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-6-caso",
+      "plannedVideo": "Título: Uma situação para analisar\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-06-acompanhar-frustracao-comparacao-e-pedido-de-ajuda.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-6-aplicar",
+      "plannedVideo": "Título: Leve a ideia para sua prática\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-06-acompanhar-frustracao-comparacao-e-pedido-de-ajuda.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Acompanhar frustração, comparação e pedido de ajuda",
+      "objective": "A linguagem respeita o estudante e o apoio não toma a decisão matemática.",
+      "intent": "explanation",
+      "blockKeys": ["video-6-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-6-ideia"]
+      }
+    },
+    {
+      "key": "caso",
+      "title": "Uma situação para analisar",
+      "objective": "A linguagem respeita o estudante e o apoio não toma a decisão matemática.",
+      "intent": "explanation",
+      "blockKeys": ["video-6-caso"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-6-caso"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Leve a ideia para sua prática",
+      "objective": "A linguagem respeita o estudante e o apoio não toma a decisão matemática.",
+      "intent": "explanation",
+      "blockKeys": ["video-6-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-6-aplicar"]
+      }
+    }
+  ]
+}

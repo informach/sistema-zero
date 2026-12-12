@@ -1,0 +1,187 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-realizador",
+  "lessonSlug": "matematica-olimpica-realizador-10-caminhos",
+  "title": "Caminhos possíveis, curtos e permitidos",
+  "blocks": [
+    {
+      "key": "video-10-ideia",
+      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 10-caminhos.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-10-ideia-1",
+      "plannedVideo": "Título: Quantos caminhos?\n\nFala integral e direção visual no roteiro 10-caminhos.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-10-ideia-2",
+      "plannedVideo": "Título: O caminho mais curto\n\nFala integral e direção visual no roteiro 10-caminhos.roteiro.md, Parte 3."
+    },
+    {
+      "key": "video-10-ideia-3",
+      "plannedVideo": "Título: Caminhos com regras\n\nFala integral e direção visual no roteiro 10-caminhos.roteiro.md, Parte 4."
+    },
+    {
+      "key": "video-10-ideia-4",
+      "plannedVideo": "Título: Labirintos e becos\n\nFala integral e direção visual no roteiro 10-caminhos.roteiro.md, Parte 5."
+    },
+    {
+      "key": "video-10-ideia-5",
+      "plannedVideo": "Título: Escolher o caminho\n\nFala integral e direção visual no roteiro 10-caminhos.roteiro.md, Parte 6."
+    },
+    {
+      "key": "video-10-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 10-caminhos.roteiro.md, Parte 7."
+    },
+    {
+      "key": "verificacao",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 100,
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Numa malha sem obstáculos, quantos caminhos usam exatamente 4 passos para a direita e 2 para cima, em qualquer ordem?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "15.0"
+              },
+              {
+                "id": "b",
+                "label": "16.0"
+              },
+              {
+                "id": "c",
+                "label": "17.0"
+              },
+              {
+                "id": "d",
+                "label": "18.0"
+              },
+              {
+                "id": "e",
+                "label": "19.0"
+              }
+            ],
+            "correctChoiceIds": ["a"],
+            "explanation": "Escolha as 2 posições dos passos para cima entre 6: C(6,2)=15."
+          }
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A ideia que organiza a solução",
+      "objective": "Explicar e aplicar caminhos possíveis, curtos e permitidos, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-10-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-10-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Quantos caminhos?",
+      "objective": "Explicar e aplicar caminhos possíveis, curtos e permitidos, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-10-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-10-ideia-1"]
+      }
+    },
+    {
+      "key": "ideia-2",
+      "title": "O caminho mais curto",
+      "objective": "Explicar e aplicar caminhos possíveis, curtos e permitidos, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-10-ideia-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-10-ideia-2"]
+      }
+    },
+    {
+      "key": "ideia-3",
+      "title": "Caminhos com regras",
+      "objective": "Explicar e aplicar caminhos possíveis, curtos e permitidos, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-10-ideia-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-10-ideia-3"]
+      }
+    },
+    {
+      "key": "ideia-4",
+      "title": "Labirintos e becos",
+      "objective": "Explicar e aplicar caminhos possíveis, curtos e permitidos, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-10-ideia-4"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-10-ideia-4"]
+      }
+    },
+    {
+      "key": "ideia-5",
+      "title": "Escolher o caminho",
+      "objective": "Explicar e aplicar caminhos possíveis, curtos e permitidos, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-10-ideia-5"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-10-ideia-5"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Uma escolha sua",
+      "objective": "Explicar e aplicar caminhos possíveis, curtos e permitidos, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-10-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-10-conferir"]
+      }
+    },
+    {
+      "key": "revisao",
+      "title": "Uma resposta para conferir",
+      "objective": "Aplicar a ideia num caso novo.",
+      "intent": "explanation",
+      "blockKeys": ["verificacao"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": []
+      }
+    }
+  ]
+}
