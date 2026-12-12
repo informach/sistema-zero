@@ -10,10 +10,11 @@ import type {
   EditorialReviewView,
 } from '@sistemazero/core/activity-library'
 import { Badge } from '@sistemazero/ui/badge'
-import { Button } from '@sistemazero/ui/button'
+import { Button, buttonVariants } from '@sistemazero/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@sistemazero/ui/card'
 import { Spinner } from '@sistemazero/ui/spinner'
 import { ArrowLeft } from 'lucide-react'
+import Link from 'next/link'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { LoadError } from '@/components/admin/empty-state'
 import { useConfirm } from '@/components/admin/use-confirm'
@@ -302,6 +303,12 @@ export function DraftWorkspace({
       ) : null}
       <ErrorNote message={failure?.message ?? null} issues={failure?.issues} />
 
+      <Link
+        className={buttonVariants({ variant: 'outline' })}
+        href={`/admin/bibliotecas/testar/${loaded.draft.id}`}
+      >
+        Testar atividade salva
+      </Link>
       <ActivityManifestExport
         target={{ kind: 'activity', id: loaded.draft.activityId }}
         disabled={dirty || busy !== null}

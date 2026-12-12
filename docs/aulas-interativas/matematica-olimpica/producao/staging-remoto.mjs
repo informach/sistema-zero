@@ -48,6 +48,16 @@ export async function run(p) {
     }
     return value
   }
+  return perform(p, call)
+}
+
+/** O BFF público autentica e autoriza cada chamada com a sessão real do Admin. */
+export async function runUsingAdmin(p, call) {
+  if (p.environmentId !== 'f634cff6-aafb-4804-8b69-172fad4e946e') throw Error('Somente staging')
+  return perform(p, call)
+}
+
+async function perform(p, call) {
   const uuid = () => crypto.randomUUID()
   const ownCourse = async (id) => {
     const c = await call('/courses/' + id)
@@ -189,7 +199,7 @@ export async function run(p) {
       const draft = await call('/activity-drafts/' + item.draftId)
       if (!p.ownedLibraryIds.includes(draft.libraryId)) throw Error('Atividade de outra biblioteca')
       const preview = await call('/activity-drafts/' + draft.id + '/previews', 'POST', {
-        requestId: uuid(),
+        requestId: item.requestId ?? uuid(),
         draftId: draft.id,
         expectedVersion: draft.version,
       })

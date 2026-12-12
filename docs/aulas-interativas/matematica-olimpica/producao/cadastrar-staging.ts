@@ -5,6 +5,8 @@ import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { AMBIENTES, noServico, variaveis } from '../../../../scripts/cursos/lib/railway'
+import { createAdminTransport } from './staging-admin'
+import { runUsingAdmin } from './staging-remoto.mjs'
 
 const root = resolve(import.meta.dir, '../../../..')
 const cache = resolve(root, '.cache/matematica-staging')
@@ -18,15 +20,22 @@ const catalog = read(resolve(import.meta.dir, 'catalogo-staging.json'))
 const actor = read(resolve(cache, 'operador.json'))
 if (actor.environmentId !== AMBIENTES.staging) throw Error('Operador de outro ambiente')
 const code = readFileSync(resolve(import.meta.dir, 'staging-remoto.mjs'), 'utf8')
-const call = (data: Record<string, unknown>) =>
-  noServico<any>('staging', 'members', code, {
+const adminTransport = process.argv.includes('--admin')
+  ? createAdminTransport(resolve(cache, 'admin-session.private.json'))
+  : null
+const call = (data: Record<string, unknown>) => {
+  const request = {
     environmentId: AMBIENTES.staging,
     actorId: actor.actor.id,
     ownedCourseSlugs: catalog.courses.map((c: any) => c.slug),
     ownedLibrarySlugs: catalog.libraries.map((l: any) => l.slug),
     ownedTrackNames: catalog.tracks.map((t: any) => t.name),
     ...data,
-  })
+  }
+  return adminTransport
+    ? runUsingAdmin(request, adminTransport)
+    : noServico<any>('staging', 'members', code, request)
+}
 const receipt = (kind: string, key: string) => resolve(cache, kind, key + '.json')
 const importKey = (file: string) => createHash('sha256').update(file).digest('hex').slice(0, 20)
 const selected = process.argv.find((x) => x.startsWith('--only='))?.slice(7)
@@ -136,26 +145,38 @@ if (action === 'probe' || action === 'area') {
       }
     }
   }
-  save(receipt('operations', 'libraries-errors'), failures)
+  save(receipt('operations', 'libraries-errors' + (selected ? '-' + selected : '')), failures)
   if (failures.length) process.exitCode = 1
 } else if (action === 'tracks' || action === 'previews') {
   const imports = catalog.libraries
+    .filter((l: any) => action !== 'previews' || !selected || l.profile === selected)
     .flatMap((l: any) => l.files)
     .map((file: string) => {
       const path = receipt('imports', importKey(file))
-      if (!existsSync(path)) throw Error('Importação pendente: ' + file)
+      if (!existsSync(path)) {
+        if (action === 'previews') return null
+        throw Error('Importação pendente: ' + file)
+      }
       return read(path)
     })
+    .filter(Boolean)
   const ids = [...new Set(imports.map((r: any) => r.libraryId))]
   if (action === 'previews') {
     const items = [
       ...new Map(imports.flatMap((r: any) => r.items).map((i: any) => [i.draftId, i])).values(),
     ]
     for (let offset = 0; offset < items.length; offset += 25) {
-      const batch = items.slice(offset, offset + 25)
-      const path = receipt('previews', String(offset))
-      if (existsSync(path)) continue
-      save(path, await call({ action, items: batch, ownedLibraryIds: ids }))
+      const batch = items
+        .slice(offset, offset + 25)
+        .filter((item: any) => !existsSync(receipt('previews', item.draftId)))
+      if (batch.length === 0) continue
+      const requested = batch.map((item: any) => {
+        const path = receipt('preview-requests', item.draftId)
+        if (!existsSync(path)) save(path, { requestId: crypto.randomUUID() })
+        return { ...item, requestId: read(path).requestId }
+      })
+      const result = await call({ action, items: requested, ownedLibraryIds: ids })
+      for (const item of result) save(receipt('previews', item.draftId), item)
       console.log('Prévias: ' + Math.min(offset + 25, items.length) + '/' + items.length)
     }
   } else {
