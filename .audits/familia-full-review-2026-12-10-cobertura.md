@@ -4,8 +4,16 @@
 Os registros abaixo conservam o histórico e não descrevem um aceite da árvore atual.
 Integração pública mais recente conferida:8d1d398349; ramo privado com F08/F17/F47 ainda
 sem promoção. FULL48994576279/39c763630f passou integralmente antes dos novos lotes de conteúdo;
-QA48999525615/b16074d5dc passou19grupos, incluindo tipos e PostgreSQL16/18. O FULL seguinte
-75eb364eaf está em execução e já encontrou derivados de voz desatualizados, em correção oficial.
+QA48999525615/b16074d5dc passou19grupos, incluindo tipos e PostgreSQL16/18. Os oito derivados
+de edição ausentes foram gerados e conferidos pela ferramenta oficial, com execução remota
+49000867053 e patch de SHA256 conferido. FULL49001270088/79081c6 está em execução;
+ci-demais passou, demais grupos ainda não encerrados na leitura seguinte.
+QA49002247681/a0133336 encontrou um defeito no teste de paleta completa: no Bun1.3.11,
+toMatchObject com arrayContaining substitui a lista recebida por um matcher. A reprodução
+isolada confirmou a mutação; validação Zod e asserts simples preservam a lista. A resposta
+real já havia sido200, mas idempotência e revogação aguardam nova rodada PostgreSQL16/18.
+Leitura protegida em staging às17:14UTC confirmou criação canônica, versão2, sem alteração
+do ambiente. Isso permite concluir os consumidores nativos sem nova migração da fonte.
 F08 ainda depende de concluir layout/navegação, acesso e editores livres, catálogo histórico
 e prova visual autenticada. F17 caiu de53 para16consultas na amostra factual de dez históricos,
 com projeção igual; medição em staging, RPCs restantes e budgetSQL ainda pendentes.

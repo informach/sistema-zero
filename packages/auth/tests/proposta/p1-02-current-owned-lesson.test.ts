@@ -15,6 +15,7 @@ import {
 } from '@sistemazero/core/security'
 import { eq } from 'drizzle-orm'
 import { decodeJwt } from 'jose'
+import { z } from 'zod'
 import { LoginService } from '../../src/application/login/login.service'
 import { codeMatchesHash } from '../../src/application/otp/otp-code'
 import { AuthTokenService } from '../../src/application/tokens/auth-token.service'
@@ -360,20 +361,20 @@ describe.skipIf(!configured)('FAM115 real current regular session to legacy own 
     })
     const fullUnlocksPath = '/members/studio/unlocks?audience=adult',
       fullUnlocks = await s.membersRequest(fullUnlocksPath, { headers }),
-      fullBody = await fullUnlocks.json()
-    expect({ status: fullUnlocks.status, body: fullBody }).toMatchObject({
-      status: 200,
-      body: { blocks: expect.arrayContaining(['sz_g2d_create_ship', 'band-only-block']) },
-    })
+      fullRaw = await fullUnlocks.json()
+    expect(fullUnlocks.status, JSON.stringify(fullRaw)).toBe(200)
+    const fullBody = z.strictObject({ blocks: z.array(z.string()) }).parse(fullRaw)
+    expect(fullBody.blocks).toContain('sz_g2d_create_ship')
+    expect(fullBody.blocks).toContain('band-only-block')
     expect(fullBody.blocks).not.toContain('other-account-block')
     const bandGrants = await s.membersSql<
       { user_id: string; audience: string; source_band: string; write_version: string }[]
     >`
       select user_id,audience,source_band,xmin::text as write_version from members.studio_block_grants
       where user_id in (${profileId}::uuid,${f.actor.accountId}::uuid) and source_band='realizador'`
-    expect([...bandGrants]).toMatchObject([
-      { user_id: profileId, audience: 'kids', source_band: 'realizador' },
-    ])
+    expect(
+      bandGrants.map(({ user_id, audience, source_band }) => ({ user_id, audience, source_band })),
+    ).toEqual([{ user_id: profileId, audience: 'kids', source_band: 'realizador' }])
     const unchanged = await s.membersRequest(fullUnlocksPath, { headers })
     expect(unchanged.status).toBe(200)
     expect([
