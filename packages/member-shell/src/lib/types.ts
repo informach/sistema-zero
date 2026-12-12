@@ -868,6 +868,7 @@ export interface OwnPintaSubmissionView {
 }
 
 /** Entrega do bloco de MOLDA: a mesma forma do Estúdio e do Pinta, em campo próprio. */
+export type PensaStateView = StudioStateView
 export type MoldaStateView = StudioStateView
 
 /** `POST /members/lessons/:lessonId/blocks/:blockId/molda-submission`. */

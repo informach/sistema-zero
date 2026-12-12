@@ -1,10 +1,13 @@
 import { afterEach, expect, test } from 'bun:test'
 import { AGE_BANDS } from '@sistemazero/core/age-bands'
 import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
+import type { PensaBoardSave, PensaBoardView } from '@sistemazero/core/pensa'
 import { emptyPensaBoard } from '@sistemazero/core/pensa'
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { createRef } from 'react'
 import type { PensaHostAdapter } from '../core/types'
 import { PensaLesson } from './PensaLesson'
+import type { PensaLessonHandle } from './types'
 
 afterEach(cleanup)
 const boardId = '00000000-0000-4000-8000-000000000001'
@@ -126,4 +129,70 @@ test('mudar a faixa preserva o documento; trocar de aluno abre outro contexto', 
   expect(screen.queryByDisplayValue('aluno-a')).toBeNull()
   expect((screen.getByLabelText('Nome do quadro') as HTMLInputElement).disabled).toBe(true)
   expect(requests).toEqual(['aluno-a', 'aluno-b'])
+})
+
+test('flush não entrega texto sem aplicar e espera a gravação que já está em andamento', async () => {
+  const handle = createRef<PensaLessonHandle>()
+  let head: PensaBoardView = {
+    id: boardId,
+    document: emptyPensaBoard(),
+    revision: 1,
+    updatedAt: '2026-12-11T12:00:00.000Z',
+  }
+  let writes = 0
+  let release: () => void = () => {}
+  const gate = new Promise<void>((resolve) => {
+    release = resolve
+  })
+  const adapter: PensaHostAdapter = {
+    viewerId: 'aluno',
+    mode: 'kids',
+    onOpenGame() {},
+    onOpenMission() {},
+    transport: {
+      async request<T>(
+        path: string,
+        init?: Parameters<PensaHostAdapter['transport']['request']>[1],
+      ): Promise<T> {
+        if (path !== `/boards/${boardId}`) throw Error('Fora da atividade')
+        if (init?.method === 'PUT') {
+          writes++
+          const request = init.body as PensaBoardSave
+          await gate
+          head = { ...head, revision: head.revision + 1, document: request.document }
+          return { board: head, conflict: false } as T
+        }
+        return head as T
+      },
+    },
+  }
+  render(
+    <PensaLesson
+      boardId={boardId}
+      adapter={adapter}
+      presentation={creatorPedagogicalPresentation('pensa', 'construtor')}
+      handleRef={handle}
+    />,
+  )
+  await waitFor(() => expect(screen.getByLabelText('Nome do quadro')).toBeTruthy())
+  fireEvent.click(screen.getByRole('button', { name: 'Ideia' }))
+  fireEvent.change(screen.getByLabelText('O que você está pensando?'), {
+    target: { value: 'Quero construir uma ponte' },
+  })
+  expect(await handle.current!.flush()).toBeNull()
+  expect(writes).toBe(0)
+  await act(async () => {
+    fireEvent.click(screen.getByRole('button', { name: 'Aplicar' }))
+  })
+  let first: ReturnType<PensaLessonHandle['flush']> | undefined
+  let second: ReturnType<PensaLessonHandle['flush']> | undefined
+  await act(async () => {
+    first = handle.current!.flush()
+    second = handle.current!.flush()
+    release()
+    await Promise.all([first, second])
+  })
+  expect((await first)?.nodes[0]?.text).toBe('Quero construir uma ponte')
+  expect((await second)?.nodes[0]?.text).toBe('Quero construir uma ponte')
+  expect(writes).toBe(1)
 })

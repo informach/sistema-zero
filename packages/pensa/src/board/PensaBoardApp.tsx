@@ -20,7 +20,7 @@ import {
   CreatorGalleryTable,
   sortCreatorGallery,
 } from '@sistemazero/ui/creator-gallery-band'
-import { useEffect, useRef, useState } from 'react'
+import { type Ref, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { ConfirmDialog } from '../components/ConfirmDialog'
 import {
   CardIcon,
@@ -33,6 +33,7 @@ import {
 } from '../components/icons'
 import { ScreenHeader } from '../components/screens/ScreenHeader'
 import type { PensaHostAdapter } from '../core/types'
+import type { PensaLessonHandle } from '../lesson/types'
 import { BoardCanvas } from './BoardCanvas'
 import { construtorStarterBoard } from './construtorStarterBoard'
 import { DuvidasAbertas } from './DuvidasAbertas'
@@ -47,6 +48,8 @@ export function PensaBoardApp(props: {
   presentation: CreatorPedagogicalPresentation
   aiAllowed: boolean
   lesson?: boolean
+  lessonHandle?: Ref<PensaLessonHandle>
+  onDirtyChange?(dirty: boolean): void
   initialBoardId?: string | null
   onOpenPlanner?(): void
   onWorkspaceChange?(open: boolean): void
@@ -59,6 +62,8 @@ function BoardWorkspace({
   aiAllowed,
   initialBoardId,
   lesson = false,
+  lessonHandle,
+  onDirtyChange,
   onOpenPlanner,
   onWorkspaceChange,
 }: {
@@ -66,6 +71,8 @@ function BoardWorkspace({
   presentation: CreatorPedagogicalPresentation
   aiAllowed: boolean
   lesson?: boolean
+  lessonHandle?: Ref<PensaLessonHandle>
+  onDirtyChange?(dirty: boolean): void
   initialBoardId?: string | null
   onOpenPlanner?(): void
   onWorkspaceChange?(open: boolean): void
@@ -103,6 +110,14 @@ function BoardWorkspace({
       revision: number
     } | null>(null),
     [asking, setAsking] = useState(false)
+  useImperativeHandle(
+    lessonHandle,
+    () => ({ flush: () => (editing ? Promise.resolve(null) : state.flush()) }),
+    [editing, state.flush],
+  )
+  useEffect(() => {
+    onDirtyChange?.(editing || state.dirty)
+  }, [editing, state.dirty, onDirtyChange])
   const boardFile = useRef<HTMLInputElement>(null)
   const file = useRef<HTMLInputElement>(null),
     alive = useRef(true)
@@ -377,9 +392,13 @@ function BoardWorkspace({
                       ? 'Guardando…'
                       : state.dirty
                         ? 'Edição nesta janela'
-                        : adapter.boardStorage === 'temporary'
-                          ? 'Guardado nesta prévia'
-                          : 'Guardado na conta'
+                        : lesson
+                          ? adapter.readOnly
+                            ? 'Visualização do quadro'
+                            : 'Guardado neste aparelho'
+                          : adapter.boardStorage === 'temporary'
+                            ? 'Guardado nesta prévia'
+                            : 'Guardado na conta'
                   : 'Um lugar para suas ideias'}
               </span>
               {onOpenPlanner && !lesson ? (
