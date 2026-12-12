@@ -1428,8 +1428,15 @@ jobs:
         working-directory: packages/studio
         run: node -e "const p=require('playwright-core').chromium.executablePath();require('node:fs').appendFileSync(process.env.GITHUB_ENV,'SZ_CHECK_CHROMIUM='+p+'\n')"
 
+      - name: Compilar Estúdio antes da prontidão do navegador
+        working-directory: packages/studio
+        timeout-minutes: 5
+        run: node scripts/serve-e2e.ts --build-only
+
       - name: E2E Chromium completo (shard ${{ matrix.shard }}/${{ matrix.shardCount }})
         working-directory: packages/studio
+        env:
+          E2E_PREBUILT: '1'
         run: bunx playwright test --project=chromium --shard=${{ matrix.shard }}/${{ matrix.shardCount }}
 
       - name: Pinta e Studio — jogar, reabrir e atualizar a publicação
@@ -1491,8 +1498,15 @@ jobs:
         working-directory: packages/studio
         run: bunx playwright install --with-deps firefox
 
+      - name: Compilar Estúdio antes da prontidão do navegador
+        working-directory: packages/studio
+        timeout-minutes: 5
+        run: node scripts/serve-e2e.ts --build-only
+
       - name: E2E de segurança no Firefox (shard ${{ matrix.shard }}/2)
         working-directory: packages/studio
+        env:
+          E2E_PREBUILT: '1'
         run: bunx playwright test --project=firefox --grep-invert @webgl --shard=${{ matrix.shard }}/2
 
       - name: Publicar diagnóstico Playwright
@@ -1555,8 +1569,15 @@ jobs:
       - name: GL por software e tela virtual para o WebGL do Firefox
         run: sudo apt-get install -y --no-install-recommends libgl1 libegl1 libegl-mesa0 libglx-mesa0 libgl1-mesa-dri libgbm1 xvfb
 
+      - name: Compilar Estúdio antes da prontidão do navegador
+        working-directory: packages/studio
+        timeout-minutes: 5
+        run: node scripts/serve-e2e.ts --build-only
+
       - name: E2E com WebGL no Firefox (com janela, sob o xvfb)
         working-directory: packages/studio
+        env:
+          E2E_PREBUILT: '1'
         run: xvfb-run -a -s "-screen 0 1440x1000x24" bunx playwright test --project=firefox --grep @webgl --headed
 
       - name: Publicar diagnóstico Playwright
