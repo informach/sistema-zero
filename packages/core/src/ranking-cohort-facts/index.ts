@@ -3,6 +3,10 @@ import { AuthorityWindowSchema, InstantSchema, Sha256Schema } from '../contracts
 import { IdentityUuidSchema } from '../identity'
 import { LearningEventDeliveryLifecycleRecordSchema } from '../learning-identity/learning-event-delivery-lifecycle'
 import {
+  LearnerStorageIdentitySchema,
+  sameLearningStorageIdentity,
+} from '../learning-identity/storage-identity'
+import {
   SubjectFinancialFactsResultSchema,
   SubjectFinancialFactsTargetSchema,
   subjectFinancialFactsKey,
@@ -79,10 +83,16 @@ function rankingFactsMatch(
     return false
   const profile = lifecycle.profile
   return (
-    profile.creatorAccountSnapshotId === target.identity.creatorAccountSnapshotId &&
-    lifecycle.profileId === target.identity.profileId &&
+    sameLearningStorageIdentity(
+      LearnerStorageIdentitySchema.parse({
+        kind: 'learner_profile',
+        profileId: lifecycle.profileId,
+        creatorAccountSnapshotId: profile.creatorAccountSnapshotId,
+        ...(profile.provenance ? { provenance: profile.provenance } : {}),
+      }),
+      target.identity,
+    ) &&
     profile.createdAt === target.generationCreatedAt &&
-    JSON.stringify(profile.provenance) === JSON.stringify(target.identity.provenance) &&
     profile.registrationKind !== 'unproven' &&
     result.financialOrigin.familyId ===
       (profile.custody?.kind === 'family_account' ? profile.custody.familyId : null)
