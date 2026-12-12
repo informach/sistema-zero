@@ -1597,8 +1597,15 @@ jobs:
         working-directory: packages/studio
         run: bunx playwright install --with-deps webkit
 
+      - name: Compilar o playground de produção antes da prontidão do servidor
+        working-directory: packages/studio
+        timeout-minutes: 5
+        run: node scripts/serve-e2e.ts --build-only
+
       - name: E2E da gravação de saída no WebKit (shard ${{ matrix.shard }}/4)
         working-directory: packages/studio
+        env:
+          E2E_PREBUILT: '1'
         run: bunx playwright test --project=webkit --shard=${{ matrix.shard }}/4
 
       - name: Publicar diagnóstico Playwright
