@@ -208,5 +208,22 @@
       }
     ],
     "commit": "346731c25148d5da6cdbb95f324297b28d0fe8bc"
+  },
+  {
+    "reason": "Consome a identidade única já calculada pelo helper do commit. Para conta/perfil mantém exatamente o hash anterior; a análise privada e a execução recebem o mesmo dono, sem promover permissões escolares.",
+    "files": [
+      {
+        "sourceBlob": "cd05a1c6bf7c1e064bbf55729bb73aec84de82cd",
+        "substitutions": [
+          {
+            "before": "<<<<<<< HEAD\n      owner: createHash('sha256')\n        .update(canonicalJson([accountId, userId]))\n        .digest('hex'),\n=======\n      owner,\n>>>>>>> 502a359a9 (fix(objectives): share public Python owner identity across private analysis and school profiles)",
+            "after": "      owner,"
+          }
+        ],
+        "sourceKind": "conflict",
+        "path": "packages/members/src/application/studio/python-project-checker.service.ts"
+      }
+    ],
+    "commit": "502a359a9810284ef710e43dd93d1f5ebf528761"
   }
 ]
