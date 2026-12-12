@@ -42,6 +42,15 @@ async function renew() {
       throw new Error('Unexpected kernel memory geometry')
     // Only the memory allocator is exercised: do not call kernel functions after this write.
     new Uint8Array(memory.buffer).fill(1)
+    // Compare the loader's forbidden-growth check against the previous plain-allocation probe.
+    let fixed = false
+    try {
+      memory.grow(1)
+    } catch (error) {
+      if (!(error instanceof RangeError)) throw error
+      fixed = true
+    }
+    if (!fixed) throw new Error('The qualified memory unexpectedly grew')
     next.push(instance)
     created++
   }
@@ -71,6 +80,7 @@ try {
       runtime,
       mode,
       passed: true,
+      forbiddenGrowth: true,
       created,
       memory: process.memoryUsage(),
       native: native(),
