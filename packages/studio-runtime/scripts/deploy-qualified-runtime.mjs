@@ -1,8 +1,18 @@
 import assert from 'node:assert/strict'
+import { randomBytes } from 'node:crypto'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { waitForContainerImage } from './container-rollout.ts'
 import { pythonReleaseConfigurationTransition } from './runtime-python-release-config.mjs'
+import {
+  assertQualificationLive,
+  qualificationAccount,
+  qualificationApplications,
+  qualificationConfiguration,
+  qualificationIdentity,
+  verifyQualificationBindings,
+  verifyQualificationReceipt,
+} from './runtime-qualification.mjs'
 import { runtimeBindingPlan, verifyRuntimeBindings } from './runtime-release-bindings.mjs'
 
 // Operational entry point: only the main-only GitHub workflow supplies credentials.
@@ -14,17 +24,33 @@ const target = process.env.RUNTIME_TARGET
 const sha = process.env.EXPECTED_SHA
 const previous = process.env.EXPECTED_WORKER_VERSION
 const previousStage = process.env.EXPECTED_STAGING_VERSION
-assert(['staging', 'production'].includes(target))
+const candidatePath = process.env.RUNTIME_QUALIFICATION_RECEIPT
+const isolated = target === 'qualification'
+assert.equal(process.env.GITHUB_ACTIONS, 'true', 'Container operations run on GitHub only')
+assert(['staging', 'qualification', 'production'].includes(target))
 assert(/^[a-f0-9]{40}$/.test(sha))
-assert(/^[a-f0-9-]{36}$/.test(previous))
-if (target === 'production') assert(/^[a-f0-9-]{36}$/.test(previousStage))
+if (!isolated) assert(/^[a-f0-9-]{36}$/.test(previous))
+if (target === 'production') {
+  assert(Boolean(candidatePath) !== Boolean(previousStage), 'Choose one qualification authority')
+  if (!candidatePath) assert(/^[a-f0-9-]{36}$/.test(previousStage))
+}
 const imageDirectory = process.env.RUNTIME_IMAGE_DIRECTORY
 assert(imageDirectory)
 const receiptPath = `${imageDirectory}/release-${target}.json`
 const receipt = { source: sha, target, stage: 'READ_ONLY', previousWorkerVersion: previous }
 const save = () => writeFile(receiptPath, JSON.stringify(receipt, null, 2))
-async function execute(command, json = false, timeout = 30000) {
-  const child = Bun.spawn(command, { cwd: root, stdout: 'pipe', stderr: 'pipe' })
+async function execute(command, json = false, timeout = 30000, options = {}) {
+  const child = Bun.spawn(command, {
+    cwd: options.cwd ?? root,
+    env: { ...process.env, ...options.env },
+    stdin: options.input === undefined ? 'ignore' : 'pipe',
+    stdout: 'pipe',
+    stderr: 'pipe',
+  })
+  if (options.input !== undefined) {
+    child.stdin.write(options.input)
+    child.stdin.end()
+  }
   const timer = setTimeout(() => child.kill(), timeout)
   try {
     const [code, out] = await Promise.all([
@@ -46,8 +72,11 @@ const wrangler = (args, json = false, timeout = 30000) =>
   execute([node, cli, ...args], json, timeout)
 const envArgs = (env) => (env === 'staging' ? ['--env', 'staging'] : [])
 const canonical = (value) => JSON.stringify(value, Object.keys(value).sort())
-async function latest(env) {
-  const deployments = await wrangler(['deployments', 'list', ...envArgs(env), '--json'], true)
+async function latest(env, name) {
+  const deployments = await wrangler(
+    ['deployments', 'list', ...envArgs(env), ...(name ? ['--name', name] : []), '--json'],
+    true,
+  )
   const item = deployments.toSorted((a, b) => a.created_on.localeCompare(b.created_on)).at(-1)
   assert(
     item?.versions.length === 1 && item.versions[0].percentage === 100,
@@ -55,8 +84,11 @@ async function latest(env) {
   )
   return item.versions[0].version_id
 }
-async function version(env, id) {
-  return wrangler(['versions', 'view', id, ...envArgs(env), '--json'], true)
+async function version(env, id, name) {
+  return wrangler(
+    ['versions', 'view', id, ...envArgs(env), ...(name ? ['--name', name] : []), '--json'],
+    true,
+  )
 }
 const variables = (info) =>
   Object.fromEntries(
@@ -105,19 +137,21 @@ async function reviewedPythonTransition(before, desired, selected) {
     target,
   )
 }
-const applicationNames = (env) =>
-  env === 'staging'
-    ? [
-        'sistemazero-studio-runtime-staging-probuildsandbox-staging',
-        'sistemazero-studio-runtime-staging-threedchecksandbox-staging',
-      ]
-    : [
-        'sistemazero-studio-runtime-probuildsandbox',
-        'sistemazero-studio-runtime-threedchecksandbox',
-      ]
-async function applications(env, image, wait) {
+const applicationNames = (env, name) =>
+  env === 'qualification'
+    ? qualificationApplications(name)
+    : env === 'staging'
+      ? [
+          'sistemazero-studio-runtime-staging-probuildsandbox-staging',
+          'sistemazero-studio-runtime-staging-threedchecksandbox-staging',
+        ]
+      : [
+          'sistemazero-studio-runtime-probuildsandbox',
+          'sistemazero-studio-runtime-threedchecksandbox',
+        ]
+async function applications(env, image, wait, name) {
   const all = await wrangler(['containers', 'list', '--json'], true)
-  const ids = applicationNames(env).map((name) => {
+  const ids = applicationNames(env, name).map((name) => {
     const app = all.find((x) => x.name === name)
     assert(app?.id, `Missing ${name}`)
     return app.id
@@ -157,31 +191,98 @@ try {
     true,
   )
   assert.deepEqual(embedded, profile)
-  const config = JSON.parse(await readFile(`${root}wrangler.jsonc`, 'utf8'))
-  const expectedVars = target === 'staging' ? config.env.staging.vars : config.vars
-  assert.equal(await latest(target), previous, 'Worker changed before deployment')
-  const before = await version(target, previous)
+  const sourceConfig = JSON.parse(await readFile(`${root}wrangler.jsonc`, 'utf8'))
+  const identity = isolated
+    ? qualificationIdentity(process.env.GITHUB_RUN_ID, process.env.GITHUB_RUN_ATTEMPT, sha)
+    : undefined
+  const config = isolated
+    ? qualificationConfiguration(
+        sourceConfig,
+        process.env.GITHUB_RUN_ID,
+        process.env.GITHUB_RUN_ATTEMPT,
+        sha,
+      )
+    : sourceConfig
   const selected = target === 'staging' ? config.env.staging : config
-  const plainTextChanges = await reviewedPythonTransition(before, expectedVars, selected)
-  const bindingPlan = runtimeBindingPlan(
-    before.resources.bindings,
-    selected,
-    config.migrations,
-    plainTextChanges,
-  )
-  receipt.plannedBindingAdditions = bindingPlan.additions
-  receipt.reviewedSettingChanges = plainTextChanges
-  assert(
-    canonical({
-      ...variables(before),
-      ...Object.fromEntries(
-        Object.entries(plainTextChanges).map(([name, value]) => [name, value.after]),
-      ),
-    }) === canonical(expectedVars),
-    'Active runtime configuration differs from reviewed source',
-  )
-  if (target === 'production')
-    assert.equal(await latest('staging'), previousStage, 'Staging changed after qualification')
+  const expectedVars = selected.vars
+  let bindingPlan
+  if (!isolated) {
+    assert.equal(await latest(target), previous, 'Worker changed before deployment')
+    const before = await version(target, previous)
+    const plainTextChanges = await reviewedPythonTransition(before, expectedVars, selected)
+    bindingPlan = runtimeBindingPlan(
+      before.resources.bindings,
+      selected,
+      config.migrations,
+      plainTextChanges,
+    )
+    receipt.plannedBindingAdditions = bindingPlan.additions
+    receipt.reviewedSettingChanges = plainTextChanges
+    assert(
+      canonical({
+        ...variables(before),
+        ...Object.fromEntries(
+          Object.entries(plainTextChanges).map(([name, value]) => [name, value.after]),
+        ),
+      }) === canonical(expectedVars),
+      'Active runtime configuration differs from reviewed source',
+    )
+  } else {
+    Object.assign(receipt, {
+      workerName: identity.name,
+      workerURL: identity.url,
+      owner: identity.owner,
+      githubRun: process.env.GITHUB_RUN_ID,
+      githubAttempt: process.env.GITHUB_RUN_ATTEMPT,
+    })
+  }
+  async function assertFreshWorker() {
+    assert(identity)
+    assert(process.env.CLOUDFLARE_API_TOKEN)
+    const response = await fetch(
+      `https://api.cloudflare.com/client/v4/accounts/${qualificationAccount}/workers/scripts/${identity.name}/settings`,
+      {
+        headers: { Authorization: `Bearer ${process.env.CLOUDFLARE_API_TOKEN}` },
+        signal: AbortSignal.timeout(15000),
+      },
+    )
+    await response.body?.cancel()
+    assert.equal(response.status, 404, 'Never overwrite an existing qualification Worker')
+  }
+  let candidate
+  if (candidatePath) {
+    const bytes = await readFile(candidatePath)
+    assert(bytes.length < 64000)
+    candidate = JSON.parse(bytes.toString('utf8'))
+    assert.equal(candidate.githubRun, process.env.RUNTIME_QUALIFICATION_RUN)
+    verifyQualificationReceipt(candidate, { source: sha, imageId: image, profile })
+    receipt.qualification = {
+      run: candidate.githubRun,
+      workerName: candidate.workerName,
+      workerVersion: candidate.workerVersion,
+      imageRef: candidate.imageRef,
+      verifiedAt: candidate.verifiedAt,
+    }
+  }
+  async function assertQualification(imageRef) {
+    if (target !== 'production') return
+    if (candidate) {
+      await assertQualificationLive(
+        candidate,
+        { source: sha, imageId: image, profile },
+        {
+          imageRef,
+          version: (name) => latest('qualification', name),
+          applications: (name, ref) => applications('qualification', ref, false, name),
+        },
+      )
+    } else {
+      assert.equal(await latest('staging'), previousStage, 'Staging changed after qualification')
+      if (imageRef) await applications('staging', imageRef, false)
+    }
+  }
+  if (isolated) await assertFreshWorker()
+  await assertQualification()
   receipt.profile = profile
   receipt.imageId = image
   receipt.stage = 'BEFORE_IMAGE_PUSH'
@@ -201,9 +302,9 @@ try {
   receipt.imageRef = imageRef
   receipt.stage = 'IMAGE_PUSHED'
   await save()
-  if (target === 'production') await applications('staging', imageRef, false)
-  assert.equal(await latest(target), previous, 'Worker changed during the image push')
-  if (target === 'production') assert.equal(await latest('staging'), previousStage)
+  await assertQualification(imageRef)
+  if (isolated) await assertFreshWorker()
+  else assert.equal(await latest(target), previous, 'Worker changed during the image push')
   for (const container of selected.containers) container.image = imageRef
   config.keep_vars = true
   const temporary = `${root}.runtime-release.wrangler.jsonc`
@@ -215,20 +316,67 @@ try {
     false,
     600000,
   )
-  receipt.workerVersion = await latest(target)
+  receipt.workerVersion = await latest(target, identity?.name)
   receipt.stage = 'WORKER_PUBLISHED'
   await save()
-  await applications(target, imageRef, true)
-  const after = await version(target, receipt.workerVersion)
+  let qualificationToken
+  if (isolated) {
+    qualificationToken = randomBytes(32).toString('hex')
+    await execute(
+      [
+        node,
+        cli,
+        'secret',
+        'put',
+        'INTERNAL_TOKEN',
+        '--config',
+        temporary,
+        '--name',
+        identity.name,
+      ],
+      false,
+      60000,
+      { input: qualificationToken },
+    )
+    receipt.workerVersion = await latest(target, identity.name)
+    await save()
+  }
+  await applications(target, imageRef, true, identity?.name)
+  const after = await version(target, receipt.workerVersion, identity?.name)
   assert(canonical(variables(after)) === canonical(expectedVars), 'Runtime variables changed')
-  receipt.bindingAdditions = verifyRuntimeBindings(bindingPlan, after.resources.bindings)
-  const url =
-    target === 'staging'
+  if (isolated) receipt.namespaces = verifyQualificationBindings(after.resources.bindings, config)
+  else receipt.bindingAdditions = verifyRuntimeBindings(bindingPlan, after.resources.bindings)
+  const url = isolated
+    ? identity.url
+    : target === 'staging'
       ? 'https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev'
       : 'https://sistemazero-studio-runtime.helena-bcc.workers.dev'
   assert((await fetch(`${url}/healthz`, { signal: AbortSignal.timeout(15000) })).ok)
   receipt.stage = 'ROLLOUT_VERIFIED'
   await save()
+  if (isolated) {
+    await execute(
+      [process.execPath, '--no-env-file', `${root}scripts/qualify-objectives-hosted.ts`],
+      false,
+      600000,
+      {
+        cwd: `${root}../../`,
+        env: {
+          RUNTIME_TARGET: 'staging',
+          RUNTIME_QUALIFICATION_ORIGIN: identity.url,
+          SZ_OBJECTIVES_RUNTIME_TOKEN: qualificationToken,
+        },
+      },
+    )
+    receipt.hosted = JSON.parse(
+      await readFile(`${root}../../output/hosted-objectives/staging.json`, 'utf8'),
+    )
+    receipt.verifiedAt = new Date().toISOString()
+    receipt.stage = 'HOSTED_VERIFIED'
+    verifyQualificationReceipt(receipt, { source: sha, imageId: image, profile })
+    assert.equal(await latest(target, identity.name), receipt.workerVersion)
+    await save()
+  }
   console.log(JSON.stringify(receipt))
 } catch (error) {
   receipt.failed = true
