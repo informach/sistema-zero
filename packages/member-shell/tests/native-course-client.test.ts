@@ -39,7 +39,7 @@ test('a finalidade de histórico é explícita em produtores nativos, separada d
     'account',
     'account',
     'account',
-    undefined,
+    'current_subject',
     'current_subject',
     'current_subject',
   ])

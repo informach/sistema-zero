@@ -75,6 +75,86 @@ function setup(
   })
   return { service, source, request, requirements, calls: () => ({ reads, subjects, shadow }) }
 }
+
+test('quatro ferramentas usam uma única autoridade atual, sem transformar a consulta em capacidade', async () => {
+  const f = setup({ kind: 'adult_account', license: false })
+  const views = await f.service.inspectTools(f.source.actor, 'adult')
+  expect(views.map((view) => view.tool)).toEqual(['studio', 'pinta', 'molda', 'pensa'])
+  expect(views.every((view) => view.mode === 'editor' && view.blockedBy === 'license')).toBe(true)
+  expect(f.requirements).toEqual([{ includeFamilyMembership: true }])
+  expect(f.calls()).toEqual({ reads: 4, subjects: 0, shadow: 0 })
+  expect(views.some((view) => 'readReceipt' in view || 'identity' in view)).toBe(false)
+})
+
+test('um leitor lento não renova a janela da consulta das quatro ferramentas', async () => {
+  let now = base,
+    authorityReads = 0
+  const source = freeToolActorFixture({ clock: () => new Date(now), kind: 'adult_account' })
+  const entered = Promise.withResolvers<void>(),
+    release = Promise.withResolvers<void>()
+  const service = new FreeToolAccessService({
+    actors: {
+      resolve: async () => {
+        authorityReads++
+        return source
+      },
+    },
+    clock: () => new Date(now),
+    reader: {
+      read: async (_source, selection) => {
+        if (selection.resource.tool === 'pensa') {
+          entered.resolve()
+          await release.promise
+        }
+        return facts
+      },
+    },
+    subjects: {
+      assertSubject: async () => {
+        throw new Error('Não é leitura de biblioteca.')
+      },
+    },
+    shadow: { observeTools: () => {} },
+  })
+  const result = service.inspectTools(source.actor, 'adult')
+  await entered.promise
+  now += 2000
+  release.resolve()
+  expect(await failure(result)).toMatchObject({ code: 'CURRENT_LEARNING_ACTOR_UNAVAILABLE' })
+  expect(authorityReads).toBe(1)
+})
+
+test('licença que venceu durante outro leitor invalida o lote inteiro', async () => {
+  let now = base
+  const source = freeToolActorFixture({ clock: () => new Date(now), kind: 'adult_account' })
+  const entered = Promise.withResolvers<void>(),
+    release = Promise.withResolvers<void>()
+  const service = new FreeToolAccessService({
+    actors: { resolve: async () => source },
+    clock: () => new Date(now),
+    reader: {
+      read: async (_source, selection) => {
+        if (selection.resource.tool === 'pensa') {
+          entered.resolve()
+          await release.promise
+        }
+        return {
+          ...facts,
+          nextChangeAt:
+            selection.resource.tool === 'studio' ? new Date(base + 100).toISOString() : null,
+        }
+      },
+    },
+    subjects: { assertSubject: async () => {} },
+    shadow: { observeTools: () => {} },
+  })
+  const result = service.inspectTools(source.actor, 'adult')
+  await entered.promise
+  now += 100
+  release.resolve()
+  expect(await failure(result)).toBeInstanceOf(FreeToolAccessUnavailableError)
+})
+
 async function failure(work: Promise<unknown>) {
   try {
     await work

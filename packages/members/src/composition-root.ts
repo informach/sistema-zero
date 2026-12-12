@@ -2277,6 +2277,7 @@ export async function createApplication(env: Env): Promise<Application> {
     members: {
       // Virada, lote V6: a leitura de acesso das páginas de ferramenta diz a fonte fora do `legacy`.
       creationSource: new DrizzleCreationSourceGateReader(db),
+      freeTools: nativeFreeCreations.httpDeps.nativeFreeCreations.access,
       // Jornada única (J7): a cópia `-adulto` leva ao canônico depois da conversão do histórico.
       journeyCopies: new DrizzleCourseEquivalenceRepository(db),
       schoolLearningRequest,

@@ -19,7 +19,16 @@ O cliente FREE agora aceita a seleção canônica e os quatro editores a propaga
 autenticado permanece a conta adulta; o bilhete selado é correlacionado ao perfil físico.
 Prova RED/GREEN: antes, aceitava bilhete da conta e recusava o do perfil; depois, o inverso.
 Recusas para legacy permanecem recusas, sem troca de destino. Os51casos focais/286asserts
-passaram; tipos e integração da composição principal ainda aguardam qualificação remota.
+passaram. QA49004746395/4340d5726f passou todos os19grupos, incluindo tipos e o novo
+fluxo HTTP/SQL real de criações livres em PostgreSQL16/18. A composição principal segue
+sem seleção ativa. FULL49001270088/79081c6 concluiu integralmente com sucesso; FULL49004787508
+está solicitado para4340, ainda sem qualificação integral desse candidato.
+O produtor de acesso selecionado agora usa o serviço nativo, com uma única autoridade
+atual para quatro ferramentas e prazo compartilhado. O papel legado não concede acesso
+ao histórico. RED com rota anterior: dava200 e true para todas as referências; GREEN
+com a atual: preserva403/503, licença por ferramenta e false para referências externas.
+Testes focais:13casos/51asserts de serviço e rota;5casos/37asserts de cliente. A extensão
+da prova HTTP real desse produtor aguarda a próxima execução remota.
 F08 ainda depende de concluir layout/navegação, acesso e editores livres, catálogo histórico
 e prova visual autenticada. F17 caiu de53 para16consultas na amostra factual de dez históricos,
 com projeção igual; medição em staging, RPCs restantes e budgetSQL ainda pendentes.

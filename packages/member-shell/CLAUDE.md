@@ -6078,6 +6078,13 @@ Uma recusa canônica indicando `legacy` não muda esse transporte para a conta V
 acesso: cada chamada ainda depende do Auth/Members atual. A seleção no layout principal
 continua desligada até concluir os leitores de acesso e os demais consumidores.
 
+`/members/access` com seleção explícita lê agora as quatro ferramentas pelo mesmo
+`FreeToolAccessService`, com uma única observação atual do Auth e orçamento original
+compartilhado. O mapa `access` representa licença; `freeTools` preserva as decisões
+completas de edição e biblioteca. Referências fora das quatro recebem false. O header de
+papel da rota não substitui a titularidade atual nem permite cair na consulta antiga.
+Os clientes das ferramentas marcam `current_subject` somente após existir esse produtor.
+
 ## As crianças da família nos dois formatos (07/12/2026)
 
 - `server/family-learner-list.ts` (`createFamilyLearnerList({ session, gateway })`): a lista das

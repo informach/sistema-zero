@@ -216,6 +216,8 @@ jobs:
           packages/members/tests/unit/studio-unlocks.test.ts
           packages/members/tests/integration/studio-unlocks-route.test.ts
           packages/members/tests/integration/native-own-gamification.test.ts
+          packages/members/tests/integration/owned-creative-tools-access.test.ts
+          packages/members/tests/unit/free-tool-access.service.test.ts
           packages/members/tests/native-free-creations-routes.test.ts
           packages/hub/tests/unit/hub-actor-identity-http.gateway.test.ts
           packages/helpdesk/tests/unit/protected-hub-target-client.test.ts

@@ -256,6 +256,10 @@ export function buildApp(
     internalToken?: string
     /** Virada, lote V6: a fonte global que a lista e a baixa V1 dizem ao cliente. */
     creationSource?: import('../src/domain/ports/creation-source-mode.port').CreationSourceModeReader
+    freeToolsAccess?: Pick<
+      import('../src/application/creations/free-tool-access.service').FreeToolAccessService,
+      'inspectTools'
+    >
     /** Virada, lote V7a: a rota privada dos bytes da importação (sem ela, a rota não existe). */
     creationSourceCutObjects?: import('../src/interfaces/http/routes/creation-source-cut-objects.routes').CreationSourceCutObjectsRoutesDeps
     requireAdmin?: boolean
@@ -1247,6 +1251,7 @@ export function buildApp(
       : {}),
     members: {
       ...(opts.creationSource ? { creationSource: opts.creationSource } : {}),
+      ...(opts.freeToolsAccess ? { freeTools: opts.freeToolsAccess } : {}),
       journeyCopies: opts.journeyCopies,
       learnerSubject,
       schoolLearningRequest: opts.schoolLearningRequest,

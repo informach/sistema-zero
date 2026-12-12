@@ -4,6 +4,7 @@ import { ValidationError } from '@sistemazero/core/errors'
 import {
   LearningCourseDeliveryActorSchema,
   LearningOwnReadReceiptSchema,
+  OWNED_LEARNING_PROFILE_HEADER,
 } from '@sistemazero/core/learning-identity'
 import { MoradaHouseSchema } from '@sistemazero/core/morada'
 import { SESSION_EXPIRATION_HEADER } from '@sistemazero/core/security'
@@ -23,6 +24,7 @@ import type { GetAvatarService } from '../../../application/avatar/get-avatar.se
 import type { GetAvatarsByProfilesService } from '../../../application/avatar/get-avatars-by-profiles.service'
 import type { SetAvatarPhotoService } from '../../../application/avatar/set-avatar-photo.service'
 import type { GetGuardianChildrenStatsService } from '../../../application/children-stats/get-guardian-children-stats.service'
+import type { FreeToolAccessService } from '../../../application/creations/free-tool-access.service'
 import { assertAdultCreativeAccess } from '../../../application/creator-tools/adult-creative-access'
 import type { ClaimMissionService } from '../../../application/gamification/claim-mission.service'
 import type { ClaimUnitChestService } from '../../../application/gamification/claim-unit-chest.service'
@@ -70,6 +72,7 @@ import type { UsageTimeService } from '../../../application/usage-time/usage-tim
 import type { ZappyHistoryService } from '../../../application/zappy/zappy-history.service'
 import type { ZappyKnowledgeService } from '../../../application/zappy/zappy-knowledge.service'
 import { CourseMovedError } from '../../../domain/course/course.errors'
+import { FreeToolAccessUnavailableError } from '../../../domain/creations/authorized-free-tool-context'
 import type { AdultToolGate } from '../../../domain/creator-tools/tool-access'
 import { AccessDeniedError } from '../../../domain/entitlement/entitlement.errors'
 import { StreakFreezeRetiredError } from '../../../domain/gamification/gamification.errors'
@@ -155,6 +158,7 @@ import { resolveParentActor as parentActor } from '../parent-actor'
 import { withCreationSource } from './creations.routes'
 
 export interface MembersRoutesDeps {
+  freeTools?: Pick<FreeToolAccessService, 'inspectTools'>
   /**
    * Virada, lote V6: a fonte global das criações. A resposta de `/members/access` (a leitura que
    * toda página de ferramenta faz) leva `creationSource` fora do `legacy`; em `legacy`, a de sempre.
@@ -500,8 +504,34 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       // JWT p/ o app do aluno consumir num Server Component.
       .get(
         '/access',
-        async ({ headers, query }) =>
-          withCreationSource(
+        async ({ headers, query }) => {
+          if (headers[OWNED_LEARNING_PROFILE_HEADER] !== undefined) {
+            resolveUserId(headers)
+            const actor = ownPersonaActor(headers)
+            if (!deps.freeTools || !deps.creationSource) throw new FreeToolAccessUnavailableError()
+            // Read routing metadata before starting the bounded current authority observation.
+            const mode = await deps.creationSource.mode()
+            const freeTools = await deps.freeTools.inspectTools(actor, query.audience ?? 'kids')
+            const byRef = new Map<string, boolean>(
+              freeTools.map((view) => [
+                view.tool === 'studio' ? 'estudio-completo' : view.tool,
+                view.mode === 'editor' && view.blockedBy !== 'license',
+              ]),
+            )
+            const access = Object.fromEntries(
+              splitRequestedRefs(query.refs).map((ref) => [ref, byRef.get(ref) === true]),
+            )
+            return {
+              access,
+              freeTools,
+              ...(mode === 'canonical'
+                ? { creationSource: 'canonical_subject' as const }
+                : mode === 'frozen'
+                  ? { creationSource: 'migrating' as const }
+                  : {}),
+            }
+          }
+          return withCreationSource(
             deps.creationSource,
             (async (): Promise<{ access: Record<string, boolean> }> => {
               // TODA ref pedida volta no mapa: as de formato inválido (que não vão à query)
@@ -552,7 +582,8 @@ export function membersRoutes(deps: MembersRoutesDeps) {
               }
               return { access }
             })(),
-          ),
+          )
+        },
         { query: AccessQuery },
       )
       // Teto de PERFIS (kids) da CONTA — o app dos pais usa p/ travar o botão

@@ -568,6 +568,7 @@ export function createMembersClient(
   const studioAccessReadonlyCached = cache(
     (): Promise<GatewayResponse<ProductAccessView>> =>
       gw.gatewayFetchReadonly('/members/access', {
+        learningScope: 'current_subject',
         query: { refs: STUDIO_ACCESS_REF, audience },
       }),
   )
@@ -578,6 +579,7 @@ export function createMembersClient(
     (): Promise<GatewayResponse<ProductAccessView>> =>
       gw.gatewayFetchReadonly('/members/access', {
         ...homeReadOptions,
+        learningScope: 'current_subject',
         query: {
           refs: `${STUDIO_ACCESS_REF},${PINTA_ACCESS_REF},${MOLDA_ACCESS_REF},${PENSA_ACCESS_REF}`,
           audience,
@@ -589,6 +591,7 @@ export function createMembersClient(
   const moldaAccessReadonlyCached = cache(
     (): Promise<GatewayResponse<ProductAccessView>> =>
       gw.gatewayFetchReadonly('/members/access', {
+        learningScope: 'current_subject',
         query: { refs: `${MOLDA_ACCESS_REF},${STUDIO_ACCESS_REF}`, audience },
       }),
   )
@@ -736,6 +739,7 @@ export function createMembersClient(
     },
     checkStudioAccess(): Promise<GatewayResponse<ProductAccessView>> {
       return gw.gatewayFetch('/members/access', {
+        learningScope: 'current_subject',
         query: { refs: STUDIO_ACCESS_REF, audience },
       })
     },
@@ -1194,6 +1198,7 @@ export function createMembersClient(
      */
     checkPintaAccessReadonly(): Promise<GatewayResponse<ProductAccessView>> {
       return gw.gatewayFetchReadonly('/members/access', {
+        learningScope: 'current_subject',
         query: { refs: `${PINTA_ACCESS_REF},${STUDIO_ACCESS_REF}`, audience },
       })
     },

@@ -234,6 +234,8 @@ export interface CatalogCourseView {
  */
 export interface ProductAccessView {
   access: Record<string, boolean>
+  /** Current advisory decisions for an explicitly selected owned subject; no reusable capability. */
+  freeTools?: readonly import('@sistemazero/core/creations/free-tool-access').FreeToolAccessView[]
   /**
    * Virada, lote V6: onde as criações do sujeito moram, só fora do `legacy` (`migrating` na pausa,
    * `canonical_subject` depois da virada). A página passa ao editor, que escolhe a nuvem.

@@ -9,7 +9,9 @@ import { NumberedCreationTicketSchema } from '@sistemazero/core/creations/number
 import {
   type LearningDeliveryActor,
   LearningDeliveryActorSchema,
+  OWNED_LEARNING_PROFILE_HEADER,
 } from '@sistemazero/core/learning-identity'
+import { REGULAR_SESSION_HEADER, SESSION_EXPIRATION_HEADER } from '@sistemazero/core/security'
 import { drizzle } from 'drizzle-orm/postgres-js'
 import { z } from 'zod'
 import {
@@ -100,6 +102,25 @@ describe.skipIf(!configured)('titular adulto nas criações livres canônicas re
       return raw
     }
     const selection = { tool: 'molda' as const, catalogAudience: 'adult' as const }
+    const pageAccess = async (selected = profileId, status = 200) => {
+      const response = await s.membersRequest(
+        '/members/access?audience=adult&refs=estudio-completo,pinta,molda,pensa,other',
+        {
+          headers: {
+            'x-auth-user-id': owner.actor.accountId,
+            'x-auth-account-id': owner.actor.accountId,
+            'x-auth-user-role': 'admin',
+            'x-auth-user-status': 'active',
+            [REGULAR_SESSION_HEADER]: owner.actor.sessionId,
+            [SESSION_EXPIRATION_HEADER]: owner.actor.sessionExpiresAt,
+            [OWNED_LEARNING_PROFILE_HEADER]: selected,
+          },
+        },
+      )
+      const body: unknown = await response.json()
+      expect(response.status, JSON.stringify(body)).toBe(status)
+      return body
+    }
     const inspect = async () =>
       z.object({ view: FreeToolAccessViewSchema }).parse(
         await call('inspect', {
@@ -111,8 +132,25 @@ describe.skipIf(!configured)('titular adulto nas criações livres canônicas re
     await grant(home.principalId)
     await withCreationSourceMode({ sql: s.membersSql }, 'canonical', async () => {
       expect(await inspect()).toMatchObject({ canReserve: false, blockedBy: 'license' })
+      expect(await pageAccess()).toMatchObject({ access: { molda: false, other: false } })
       const ownLicense = await grant(owner.actor.accountId)
       expect(await inspect()).toMatchObject({ canReserve: true, blockedBy: null })
+      const page = z
+        .object({
+          access: z.record(z.string(), z.boolean()),
+          freeTools: z.array(FreeToolAccessViewSchema),
+          creationSource: z.literal('canonical_subject'),
+        })
+        .parse(await pageAccess())
+      expect(page.access).toEqual({
+        'estudio-completo': false,
+        pinta: false,
+        molda: true,
+        pensa: false,
+        other: false,
+      })
+      expect(page.freeTools).toHaveLength(4)
+      await pageAccess(randomUUID(), 403)
       const command = {
         ...selection,
         itemId: randomUUID(),
@@ -145,6 +183,7 @@ describe.skipIf(!configured)('titular adulto nas criações livres canônicas re
       )
       await s.membersSql`update members.entitlements set status='revoked',revoked_at=now(),updated_at=now() where id=${ownLicense}`
       expect(await inspect()).toMatchObject({ canReserve: false, blockedBy: 'license' })
+      expect(await pageAccess()).toMatchObject({ access: { molda: false } })
       await call(
         'reserve',
         { ...command, itemId: randomUUID(), numberedIntent: numberedAcceptanceFixture() },
@@ -192,6 +231,7 @@ describe.skipIf(!configured)('titular adulto nas criações livres canônicas re
       expect(removed.result.deleted).toBe(true)
       await s.sql`update auth.refresh_token_families set revoked_at=now() where id=${owner.actor.sessionId}`
       await call('list', selection, actor, 403)
+      await pageAccess(profileId, 403)
       await call('download', { ...selection, itemId: command.itemId }, actor, 403)
     })
   }, 60_000)
