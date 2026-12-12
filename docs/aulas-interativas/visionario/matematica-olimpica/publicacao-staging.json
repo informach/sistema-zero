@@ -1,0 +1,520 @@
+{
+  "environment": "staging",
+  "checkedAt": "2026-12-12T18:25:14.148096+00:00",
+  "state": "registered-draft-for-team-testing",
+  "courseId": "8e945645-046c-4a8e-957a-cf3567edcd22",
+  "courseSlug": "matematica-olimpica-visionario",
+  "courseUrl": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/8e945645-046c-4a8e-957a-cf3567edcd22",
+  "audience": "kids",
+  "learner": "child",
+  "profile": "visionario",
+  "trackId": "95eb0daf-c981-4721-8325-88e42fdce552",
+  "trackUrl": "https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/95eb0daf-c981-4721-8325-88e42fdce552",
+  "modules": [
+    {
+      "id": "cd74e95b-53e2-4d72-a5ba-6bf7beff3080",
+      "title": "Contar, comparar e transformar quantidades",
+      "lessons": 4
+    },
+    {
+      "id": "939f437e-37e5-45e5-a64a-cb5365ea2f02",
+      "title": "Fatores, primos, representações e relações",
+      "lessons": 4
+    },
+    {
+      "id": "cc4b6160-6403-41ba-8064-b3faf7349a5e",
+      "title": "Sequências definidas pelo próximo passo",
+      "lessons": 4
+    },
+    {
+      "id": "41d493d4-3a60-4735-a926-a845b29bcd9a",
+      "title": "Garantir exige olhar o pior caso",
+      "lessons": 4
+    },
+    {
+      "id": "832a2a84-b21f-4b9b-8d76-5bd9001f05eb",
+      "title": "Escolher coordenadas para revelar relações",
+      "lessons": 4
+    },
+    {
+      "id": "10134a0b-36fe-4c96-bedd-b4558f49bcf1",
+      "title": "Argumentos com quantificadores e conectivos",
+      "lessons": 4
+    },
+    {
+      "id": "4d5c8c4b-ea8c-4817-8209-d970ca984809",
+      "title": "Retas, planos e distâncias em três dimensões",
+      "lessons": 4
+    },
+    {
+      "id": "6045d8cd-b2e1-4db0-b71e-23251cff802b",
+      "title": "Sinais, frações e operações com significado",
+      "lessons": 4
+    },
+    {
+      "id": "57c23bd3-3272-412a-8970-cff03778d872",
+      "title": "Quando objetos iguais mudam a contagem",
+      "lessons": 4
+    },
+    {
+      "id": "522701d7-8dc5-4bb9-8630-00c7ab826ffd",
+      "title": "Semanas, meses e intervalos de tempo",
+      "lessons": 4
+    },
+    {
+      "id": "1b9dee10-f70b-4b60-9ec5-c8dc95c2cd3d",
+      "title": "Dividir em etapas e interpretar o resto",
+      "lessons": 2
+    }
+  ],
+  "lessons": [
+    {
+      "id": "17424f62-3539-442a-a1c7-d71136e48aa2",
+      "slug": "matematica-olimpica-visionario-01-contar-e-comparar",
+      "published": false,
+      "sections": 9,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": [
+        {
+          "id": "e4654a0f-2a60-4687-8dbc-63491375c38d",
+          "label": "Apostila ilustrada do curso",
+          "fileType": "application/pdf",
+          "sizeBytes": 10719537,
+          "private": true
+        },
+        {
+          "id": "43847a81-742a-411a-853d-ef12f444c42c",
+          "label": "Apostila editável do curso",
+          "fileType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+          "sizeBytes": 1462101,
+          "private": true
+        },
+        {
+          "id": "0789f6eb-6bda-45f5-9b54-30742ff4eaf2",
+          "label": "Atividades: apoio opcional para imprimir",
+          "fileType": "application/pdf",
+          "sizeBytes": 9975224,
+          "private": true
+        },
+        {
+          "id": "b12cdbfa-b42b-4d73-9c1a-ee35e022c117",
+          "label": "Atividades: apoio opcional editável",
+          "fileType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+          "sizeBytes": 786017,
+          "private": true
+        }
+      ]
+    },
+    {
+      "id": "b1cb24ae-7353-460f-a8e0-dc734ac3861b",
+      "slug": "matematica-olimpica-visionario-02-fracoes",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "c6b7d244-e5bb-4a65-ac12-d88d288159db",
+      "slug": "matematica-olimpica-visionario-03-padroes",
+      "published": false,
+      "sections": 7,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "e0e78ccc-d710-42f1-8bde-359b749ea146",
+      "slug": "matematica-olimpica-visionario-04-proporcao",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "f30b349c-bff7-4f95-ba83-e11ba184ac30",
+      "slug": "matematica-olimpica-visionario-05-estruturas-numericas",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "e50d78af-4832-4c45-b90e-324ddd2ab0d8",
+      "slug": "matematica-olimpica-visionario-06-equacoes-em",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "6b11ccf9-9fb2-49b8-99f5-07c0a77d0a86",
+      "slug": "matematica-olimpica-visionario-07-funcoes",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "79f012b8-7c57-4302-85d4-02b41660691c",
+      "slug": "matematica-olimpica-visionario-08-polinomios",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "f5b6de5d-e69d-4513-9a78-ed18a6f9d385",
+      "slug": "matematica-olimpica-visionario-09-recorrencias",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "6074ab8a-1a6b-4213-a982-e00b19a957fa",
+      "slug": "matematica-olimpica-visionario-10-inducao",
+      "published": false,
+      "sections": 7,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "96a984e8-8300-4a6a-bf05-ef731ba4df70",
+      "slug": "matematica-olimpica-visionario-11-combinacoes",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "fe34980c-e23d-4cc0-8f8b-af7f4baffe7c",
+      "slug": "matematica-olimpica-visionario-12-contagem-casos",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "87c23e35-d957-41ea-8a51-86e21ea24164",
+      "slug": "matematica-olimpica-visionario-13-gavetas",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "abcc7934-9dd5-41a9-9c15-64c850e722f3",
+      "slug": "matematica-olimpica-visionario-14-geometria-plana",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "1f2b54f0-22f9-411e-a772-4236fba31b02",
+      "slug": "matematica-olimpica-visionario-15-semelhanca",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "e8d1f526-57b7-4d7f-b6ce-6623d8f19d9f",
+      "slug": "matematica-olimpica-visionario-16-pitagoras",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "a8d8a3e8-5157-4be3-9d53-0c96d0798150",
+      "slug": "matematica-olimpica-visionario-17-coordenadas-em",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "a630f52c-2565-43cc-a287-1f7bc7cd2c95",
+      "slug": "matematica-olimpica-visionario-18-espaco",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "6f703d42-6083-43a1-b3a6-4237011bb07d",
+      "slug": "matematica-olimpica-visionario-19-trigonometria",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "6eb4484c-6252-47e5-951a-478901f637fe",
+      "slug": "matematica-olimpica-visionario-20-probabilidade-em",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "983709e9-f8e2-46a9-a84b-7c3ee370cc00",
+      "slug": "matematica-olimpica-visionario-21-logica-em",
+      "published": false,
+      "sections": 7,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "46c5b7f0-02f0-4359-b68e-0d9053963d7b",
+      "slug": "matematica-olimpica-visionario-22-invariantes",
+      "published": false,
+      "sections": 7,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "c09c5b4c-5ad2-42ef-97f6-8fa6610ce5e4",
+      "slug": "matematica-olimpica-visionario-23-argumentacao-em",
+      "published": false,
+      "sections": 7,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "dbc11f8d-5e64-4c2f-a9a8-494203e24a71",
+      "slug": "matematica-olimpica-visionario-24-funcoes-funcionais",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "562824bf-a616-4845-bad6-05fbe8c8a7f1",
+      "slug": "matematica-olimpica-visionario-25-analitica-espacial",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "56a96880-e38d-4427-8d15-c1f74fe191c5",
+      "slug": "matematica-olimpica-visionario-26-espaco-volumes",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "b7047b93-a502-4f8e-a798-3c2296098383",
+      "slug": "matematica-olimpica-visionario-27-codigos",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "6f53eeee-382a-4c4f-b009-ce34344ef110",
+      "slug": "matematica-olimpica-visionario-28-estatistica",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "a1fd1f64-5b57-4ff9-88b9-8ffae440f642",
+      "slug": "matematica-olimpica-visionario-29-inteiros-racionais",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "a6e205e5-eb58-4dec-97b4-62519e1f44f7",
+      "slug": "matematica-olimpica-visionario-30-conjuntos",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "c96a405a-a698-4b56-82f9-f3b22f9f959c",
+      "slug": "matematica-olimpica-visionario-31-sistemas",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "639d1f1e-4d4d-4439-b13d-0f3608f13d49",
+      "slug": "matematica-olimpica-visionario-32-algoritmos",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "f97739e2-05ae-4f19-a505-5cdd1ee2e914",
+      "slug": "matematica-olimpica-visionario-33-repeticao-combinatoria",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "ee357fb0-d11d-44ab-a69b-4397a7742ccb",
+      "slug": "matematica-olimpica-visionario-34-radicais",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "3f25e30b-9ab9-434a-b0d3-ab2dc69c5603",
+      "slug": "matematica-olimpica-visionario-35-operacoes",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "96dab4f2-50c7-4880-896b-a18256f30f34",
+      "slug": "matematica-olimpica-visionario-36-medidas-unidades",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "a561228d-b51b-470e-a671-a3cd1cc00a0e",
+      "slug": "matematica-olimpica-visionario-37-calendario",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "1c0328b9-6a48-4889-b04d-18fb4a283ac7",
+      "slug": "matematica-olimpica-visionario-38-extremos",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "94374019-2a3a-4b0b-8b24-775ab11a4bed",
+      "slug": "matematica-olimpica-visionario-39-trocas-posicionais",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "10da63c6-dc49-4346-9b7c-5d495bbe3b81",
+      "slug": "matematica-olimpica-visionario-40-multiplicar-decompor",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "2adb5811-4349-438d-b95d-6335bbc15839",
+      "slug": "matematica-olimpica-visionario-41-divisao-euclidiana",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "1c940696-71a4-480d-9ea1-c676b76186e7",
+      "slug": "matematica-olimpica-visionario-42-quadrados-magicos",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    }
+  ],
+  "materials": {
+    "courseId": "8e945645-046c-4a8e-957a-cf3567edcd22",
+    "lessonId": "17424f62-3539-442a-a1c7-d71136e48aa2",
+    "attachments": [
+      {
+        "id": "e4654a0f-2a60-4687-8dbc-63491375c38d",
+        "label": "Apostila ilustrada do curso",
+        "bytes": 10719537,
+        "private": true
+      },
+      {
+        "id": "43847a81-742a-411a-853d-ef12f444c42c",
+        "label": "Apostila editável do curso",
+        "bytes": 1462101,
+        "private": true
+      },
+      {
+        "id": "0789f6eb-6bda-45f5-9b54-30742ff4eaf2",
+        "label": "Atividades: apoio opcional para imprimir",
+        "bytes": 9975224,
+        "private": true
+      },
+      {
+        "id": "b12cdbfa-b42b-4d73-9c1a-ee35e022c117",
+        "label": "Atividades: apoio opcional editável",
+        "bytes": 786017,
+        "private": true
+      }
+    ],
+    "cover": {
+      "url": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/cursos/matematica-olimpica/staging/visionario/0528371988a42d22aa67d600e29619e8d180ee68646afc2d09618e4f11706f1f/capa.png",
+      "sha256": "0528371988a42d22aa67d600e29619e8d180ee68646afc2d09618e4f11706f1f",
+      "bytes": 714635
+    }
+  },
+  "pending": [
+    "Escolher o avatar docente.",
+    "Produzir os vídeos finais e associar às partes planejadas.",
+    "Produzir e revisar a voz definitiva do Zappy.",
+    "Revisão editorial por outra pessoa antes de publicar para alunos."
+  ]
+}

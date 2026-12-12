@@ -1,0 +1,479 @@
+{
+  "environment": "staging",
+  "checkedAt": "2026-12-12T18:25:14.148096+00:00",
+  "state": "registered-draft-for-team-testing",
+  "courseId": "3d58726d-348b-4726-afbc-7e63090221e9",
+  "courseSlug": "matematica-olimpica-arquiteto",
+  "courseUrl": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/3d58726d-348b-4726-afbc-7e63090221e9",
+  "audience": "kids",
+  "learner": "child",
+  "profile": "arquiteto",
+  "trackId": "30a351fc-d608-4b3b-8824-2cadc8274a1c",
+  "trackUrl": "https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/30a351fc-d608-4b3b-8824-2cadc8274a1c",
+  "modules": [
+    {
+      "id": "7be9388f-d705-4576-ab88-4787ca7bfd42",
+      "title": "Contar, comparar e transformar quantidades",
+      "lessons": 4
+    },
+    {
+      "id": "1fd994f6-5229-4d15-a034-840ef2ece96b",
+      "title": "Garantir exige olhar o pior caso",
+      "lessons": 4
+    },
+    {
+      "id": "f481a474-f64e-4ebc-a655-86d2a3f60961",
+      "title": "Transformar relações em equações",
+      "lessons": 4
+    },
+    {
+      "id": "fe982f3c-7325-4041-ba24-76bb283519aa",
+      "title": "Ligar tabelas, expressões e gráficos",
+      "lessons": 4
+    },
+    {
+      "id": "f20f2c94-20c3-4c78-9775-847dcb137ec1",
+      "title": "Relações geométricas que explicam a figura",
+      "lessons": 4
+    },
+    {
+      "id": "83c700e6-7e10-49cb-ac27-40305a3f25d8",
+      "title": "Dedução em cadeia e análise de procedimentos",
+      "lessons": 4
+    },
+    {
+      "id": "5f016347-5611-4815-8781-05a83b0547d6",
+      "title": "Média, mediana e conclusões sustentadas pelos dados",
+      "lessons": 4
+    },
+    {
+      "id": "58159be0-b530-4f6f-835b-9a9a3e36c275",
+      "title": "Seguir, desfazer e explicar um procedimento",
+      "lessons": 4
+    },
+    {
+      "id": "f104e416-98bb-4687-87f3-32a8614d6326",
+      "title": "Comprimento, massa e capacidade: a unidade importa",
+      "lessons": 4
+    },
+    {
+      "id": "0d4d0405-c368-4e6f-860e-a2b8a4027e89",
+      "title": "Multiplicação pela decomposição dos fatores",
+      "lessons": 2
+    }
+  ],
+  "lessons": [
+    {
+      "id": "d39e742a-72a6-4ec4-b474-15972360dce4",
+      "slug": "matematica-olimpica-arquiteto-01-contar-e-comparar",
+      "published": false,
+      "sections": 9,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": [
+        {
+          "id": "84097af3-96f1-4c46-afe1-a9357c57f598",
+          "label": "Apostila ilustrada do curso",
+          "fileType": "application/pdf",
+          "sizeBytes": 9720127,
+          "private": true
+        },
+        {
+          "id": "f78af13f-b322-4307-b49d-7f2fe1c24bc5",
+          "label": "Apostila editável do curso",
+          "fileType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+          "sizeBytes": 1447674,
+          "private": true
+        },
+        {
+          "id": "c0a07a37-5a63-4d4e-a6ee-4bdd2a03f6b3",
+          "label": "Atividades: apoio opcional para imprimir",
+          "fileType": "application/pdf",
+          "sizeBytes": 9460461,
+          "private": true
+        },
+        {
+          "id": "1df2a07a-b79c-4b43-8bd4-b0c46f86fcbc",
+          "label": "Atividades: apoio opcional editável",
+          "fileType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+          "sizeBytes": 783021,
+          "private": true
+        }
+      ]
+    },
+    {
+      "id": "27b902ee-3495-4bd7-ac10-c30c92dd8daf",
+      "slug": "matematica-olimpica-arquiteto-02-fracoes",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "49386dd4-e7b3-4a11-ac69-ea0ef11cb3af",
+      "slug": "matematica-olimpica-arquiteto-03-padroes",
+      "published": false,
+      "sections": 7,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "a511f4f4-ecd1-46a7-b9f0-0bd5ba0da120",
+      "slug": "matematica-olimpica-arquiteto-04-contagem-casos",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "35fc311d-1e57-4521-88e1-3548e32b7d14",
+      "slug": "matematica-olimpica-arquiteto-05-gavetas",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "8316d016-8a46-4c78-8b37-d387c9de7002",
+      "slug": "matematica-olimpica-arquiteto-06-estruturas-numericas",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "8a4ea0bc-ed1b-45c9-bc32-ea06bad460fb",
+      "slug": "matematica-olimpica-arquiteto-07-restos",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "17c12fd1-362d-4526-b528-c731ceb70941",
+      "slug": "matematica-olimpica-arquiteto-08-paridade",
+      "published": false,
+      "sections": 7,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "efa5313f-abbf-41b4-806d-62137966c683",
+      "slug": "matematica-olimpica-arquiteto-09-equacoes",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "68ef8e06-3a37-4cad-8c70-97a2f210e190",
+      "slug": "matematica-olimpica-arquiteto-10-equacoes-em",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "391bf92c-5d02-40be-9fcf-41a9e81e2012",
+      "slug": "matematica-olimpica-arquiteto-11-porcentagem-n2",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "452e82d0-cfe1-4567-87c6-46088d88aa8c",
+      "slug": "matematica-olimpica-arquiteto-12-proporcao",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "65b46787-6564-4e29-9388-6d1ba1281b5d",
+      "slug": "matematica-olimpica-arquiteto-13-funcoes",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "876a2a32-75b5-4104-81ff-a98ffeb129fb",
+      "slug": "matematica-olimpica-arquiteto-14-coordenadas",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "77735b56-9998-4791-a78c-4a50bbffabd6",
+      "slug": "matematica-olimpica-arquiteto-15-semelhanca",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "805ace6a-0547-4cbb-b75c-2fd387dccb68",
+      "slug": "matematica-olimpica-arquiteto-16-pitagoras",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "0d02b8c6-83c2-4d44-a481-988727bf32b1",
+      "slug": "matematica-olimpica-arquiteto-17-geometria-plana",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "b6fa5dc4-e6bf-4dd3-b0d6-accb2f76f28b",
+      "slug": "matematica-olimpica-arquiteto-18-espaco",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "4fbfa3eb-16ac-4639-86df-f3cf9766eebc",
+      "slug": "matematica-olimpica-arquiteto-19-combinacoes",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "2b58a049-5832-48b1-a016-879024e505d1",
+      "slug": "matematica-olimpica-arquiteto-20-probabilidade",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "b6e6b665-74de-4942-9c95-77389475472b",
+      "slug": "matematica-olimpica-arquiteto-21-logica-n2",
+      "published": false,
+      "sections": 7,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "940bcd00-16fb-4e19-8b71-a714b37fc289",
+      "slug": "matematica-olimpica-arquiteto-22-invariantes",
+      "published": false,
+      "sections": 7,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "917839e3-f607-4ff1-ba85-14f03a2f5413",
+      "slug": "matematica-olimpica-arquiteto-23-reais-potencias",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "04ac448d-38b5-481b-b15f-a16fe89fcb9e",
+      "slug": "matematica-olimpica-arquiteto-24-codigos",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "9c501339-035b-4284-b760-bb9d9bfc1ec5",
+      "slug": "matematica-olimpica-arquiteto-25-estatistica",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "1a17cb4c-2baf-48f4-aca3-9ee959dee8f9",
+      "slug": "matematica-olimpica-arquiteto-26-inteiros-racionais",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "6c7d83f3-665f-442d-a64c-d04d651e7b31",
+      "slug": "matematica-olimpica-arquiteto-27-conjuntos",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "27a27d5e-b651-49c2-944d-de0cf53060d8",
+      "slug": "matematica-olimpica-arquiteto-28-sistemas",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "451a6302-b28e-47b1-b3e2-202752449f10",
+      "slug": "matematica-olimpica-arquiteto-29-algoritmos",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "50cefdff-274a-4305-b4f4-7437ca610b29",
+      "slug": "matematica-olimpica-arquiteto-30-quadrados-magicos",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "c7ba285d-0c44-4a2f-8221-783ed17b4794",
+      "slug": "matematica-olimpica-arquiteto-31-poligonos",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "6f3aeeb0-c3d3-4ab3-a70b-af5966567c3e",
+      "slug": "matematica-olimpica-arquiteto-32-operacoes",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "df71ac6e-6b78-4c15-b2ee-61172581e304",
+      "slug": "matematica-olimpica-arquiteto-33-medidas-unidades",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "7817ae85-718c-46e7-9a9c-b3cef7179992",
+      "slug": "matematica-olimpica-arquiteto-34-calendario",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "d28bc696-f752-413e-867d-3bd006c3561b",
+      "slug": "matematica-olimpica-arquiteto-35-extremos",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "dd0a4925-02ce-4684-9f17-7acf7aa3d8a0",
+      "slug": "matematica-olimpica-arquiteto-36-trocas-posicionais",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "2931b17c-8aca-4b8e-89f3-0d5cf165c6f4",
+      "slug": "matematica-olimpica-arquiteto-37-multiplicar-decompor",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "ac9f2de6-efbc-4669-abe5-f5fa731ec83d",
+      "slug": "matematica-olimpica-arquiteto-38-divisao-euclidiana",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    }
+  ],
+  "materials": {
+    "courseId": "3d58726d-348b-4726-afbc-7e63090221e9",
+    "lessonId": "d39e742a-72a6-4ec4-b474-15972360dce4",
+    "attachments": [
+      {
+        "id": "84097af3-96f1-4c46-afe1-a9357c57f598",
+        "label": "Apostila ilustrada do curso",
+        "bytes": 9720127,
+        "private": true
+      },
+      {
+        "id": "f78af13f-b322-4307-b49d-7f2fe1c24bc5",
+        "label": "Apostila editável do curso",
+        "bytes": 1447674,
+        "private": true
+      },
+      {
+        "id": "c0a07a37-5a63-4d4e-a6ee-4bdd2a03f6b3",
+        "label": "Atividades: apoio opcional para imprimir",
+        "bytes": 9460461,
+        "private": true
+      },
+      {
+        "id": "1df2a07a-b79c-4b43-8bd4-b0c46f86fcbc",
+        "label": "Atividades: apoio opcional editável",
+        "bytes": 783021,
+        "private": true
+      }
+    ],
+    "cover": {
+      "url": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/cursos/matematica-olimpica/staging/arquiteto/cb03cf455709acd0b67b1c9d4bce0f3cc5e705706a83370fb54ffb6e3d3b22d5/capa.png",
+      "sha256": "cb03cf455709acd0b67b1c9d4bce0f3cc5e705706a83370fb54ffb6e3d3b22d5",
+      "bytes": 714217
+    }
+  },
+  "pending": [
+    "Escolher o avatar docente.",
+    "Produzir os vídeos finais e associar às partes planejadas.",
+    "Produzir e revisar a voz definitiva do Zappy.",
+    "Revisão editorial por outra pessoa antes de publicar para alunos."
+  ]
+}

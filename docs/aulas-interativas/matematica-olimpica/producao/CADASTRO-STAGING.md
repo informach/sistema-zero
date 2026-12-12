@@ -25,8 +25,12 @@ Executar, a partir da raiz, `bun docs/aulas-interativas/matematica-olimpica/prod
 
 `--only=faisca` (ou outra faixa) limita os lotes das ações compatíveis. Recibos e operações ficam em `.cache/matematica-staging/`. Um lote já confirmado não é reaplicado; divergência de hash ou alteração editorial exige conferência, sem substituição silenciosa. Conflitos interrompem o item e ficam registrados para retomada.
 
+O transporte padrão usa a CLI Railway. A opção `--admin` usa as rotas públicas do Admin com o estado autenticado salvo somente em `.cache/matematica-staging/admin-session.private.json`; a sessão, suas permissões e a proteção de origem continuam sendo conferidas pelo BFF. Não colocar esse arquivo no Git. Os limites das rotas continuam valendo. Depois da auditoria, `python docs/aulas-interativas/matematica-olimpica/producao/registrar-cadastro.py` emite recibos sem copiar a sessão ou a identidade do operador.
+
 O curso dos pais usa `learner: parents` no catálogo Kids, conforme o contrato da plataforma; sua trilha de mediação é adulta e separada das sete trilhas de alunos. Professores/educadores têm curso e trilha próprios. Os sete cursos dos alunos, incluindo Realizador, usam o catálogo de aprendizagem Kids que atualmente acolhe as sete faixas.
 
 ## Revisão pela plataforma
 
-Abrir a [matriz de trilhas](https://admin-staging-f8fe.up.railway.app/admin/faixas/matriz), linha Matemática. Os cadastros são rascunhos para revisão da equipe; entrar nos cursos para conferir as partes e os apoios e nas bibliotecas para abrir as prévias interativas. Vídeos finais, escolha de avatar e voz ElevenLabs definitiva continuam como produção de mídia pendente.
+Abrir a [matriz de trilhas](https://admin-staging-f8fe.up.railway.app/admin/faixas/matriz), linha Matemática. Nos itens, usar **Abrir curso e aulas** ou **Testar atividades da biblioteca**. No teste, escolher variante/etapa, usar as peças, laboratórios ou respostas e clicar em **Conferir esta etapa**. A conferência privada lê a versão salva; não aceita um gabarito no pedido. O modo de teste não cria tentativa, progresso ou pontuação de aluno, nem substitui a revisão de outra pessoa para publicar. Vídeos finais, escolha de avatar e voz ElevenLabs definitiva continuam como produção de mídia pendente.
+
+A prova de navegador real é `python docs/aulas-interativas/matematica-olimpica/producao/conferir-cadastro-staging.py`, com Chrome autenticado no Admin e CDP em `localhost:9229`. Ela navega pela matriz, pelos nove cursos e pelas atividades de teste. Escreve evidências somente no cache; não publica nem altera conteúdos.

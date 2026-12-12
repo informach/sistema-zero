@@ -65,7 +65,9 @@ Além do schema de importação, a validação agora materializa cada atividade 
 
 Na trilha, usar a ordem curso → básica → intermediária → avançada → avaliação, com retomadas definidas por evidência. `trilha.json` é um plano editorial local, sem IDs remotos inventados. A escola confirma matrícula/equivalência para selecionar a prova. O Realizador é o curso do aluno de 18–24 anos; pais e educadores têm pastas e formações próprias.
 
-O avatar docente continua entre Helena e Júlio. As falas completas dos vídeos estão nos arquivos `.roteiro.md` e `.elevenlabs.txt`. O Zappy orienta a prática; seus textos derivam dos manifestos em `vozes/zappy/catalogo.json`. Gerar com a voz do Zap, ouvir, ajustar pronúncia, associar os MP3s ao dicionário nativo e conferir foco de mídia são etapas pendentes. A prévia usa a síntese disponível no navegador. Não houve gravação dos vídeos, geração ElevenLabs, importação remota, ensaio com alunos ou publicação.
+O avatar docente continua entre Helena e Júlio. As falas completas dos vídeos estão nos arquivos `.roteiro.md` e `.elevenlabs.txt`. O Zappy orienta a prática; seus textos derivam dos manifestos em `vozes/zappy/catalogo.json`. Gerar com a voz do Zap, ouvir, ajustar pronúncia, associar os MP3s ao dicionário nativo e conferir foco de mídia são etapas pendentes. A prévia usa a síntese disponível no navegador. Não houve gravação dos vídeos, geração ElevenLabs, ensaio com alunos ou publicação para alunos.
+
+O cadastro remoto em staging foi executado em 12/12/2026: nove cursos, 253 aulas, 37 bibliotecas, 2812 atividades de prática e 16 provas completas, com suas prévias editoriais. As sete trilhas de alunos aparecem na área Matemática; responsáveis e educadores têm trilhas próprias. Capas e 32 anexos de apoio foram associados aos cursos; resoluções reservadas não foram colocadas como consulta pública. IDs reais estão no `publicacao-staging.json` de cada curso e no [recibo geral](pesquisa/cadastro-staging.json). O modo de teste do Admin usa os controles do player e a conferência do servidor, sem escrever progresso ou aprovação editorial.
 
 ## Evidências de verificação
 

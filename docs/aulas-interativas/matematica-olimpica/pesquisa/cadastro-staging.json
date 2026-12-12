@@ -1,0 +1,133 @@
+{
+  "environment": "staging",
+  "checkedAt": "2026-12-12T18:25:14.148096+00:00",
+  "matrixUrl": "https://admin-staging-f8fe.up.railway.app/admin/faixas/matriz",
+  "courses": [
+    {
+      "profile": "faisca",
+      "courseId": "48c71547-8572-463f-a22e-f02e856d232d",
+      "courseSlug": "matematica-olimpica-faisca",
+      "courseUrl": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/48c71547-8572-463f-a22e-f02e856d232d",
+      "trackId": "12db53a6-418b-4c4c-8176-1b65d19618ba",
+      "trackUrl": "https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/12db53a6-418b-4c4c-8176-1b65d19618ba"
+    },
+    {
+      "profile": "explorador",
+      "courseId": "302488e0-c46c-4be5-861c-d6233734da4b",
+      "courseSlug": "matematica-olimpica-explorador",
+      "courseUrl": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/302488e0-c46c-4be5-861c-d6233734da4b",
+      "trackId": "002cbc39-be52-4c73-8860-5cd159a3a668",
+      "trackUrl": "https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/002cbc39-be52-4c73-8860-5cd159a3a668"
+    },
+    {
+      "profile": "construtor",
+      "courseId": "fb95f0d8-9f94-469f-afb3-a19f02a06900",
+      "courseSlug": "matematica-olimpica-construtor",
+      "courseUrl": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/fb95f0d8-9f94-469f-afb3-a19f02a06900",
+      "trackId": "59497e28-667a-431b-b101-56876b25aba6",
+      "trackUrl": "https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/59497e28-667a-431b-b101-56876b25aba6"
+    },
+    {
+      "profile": "inventor",
+      "courseId": "2b29fa49-4477-4396-94f8-dacf8d5f9828",
+      "courseSlug": "matematica-olimpica-inventor",
+      "courseUrl": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/2b29fa49-4477-4396-94f8-dacf8d5f9828",
+      "trackId": "e1ba18ff-d01f-492d-a666-14d69009f202",
+      "trackUrl": "https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/e1ba18ff-d01f-492d-a666-14d69009f202"
+    },
+    {
+      "profile": "arquiteto",
+      "courseId": "3d58726d-348b-4726-afbc-7e63090221e9",
+      "courseSlug": "matematica-olimpica-arquiteto",
+      "courseUrl": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/3d58726d-348b-4726-afbc-7e63090221e9",
+      "trackId": "30a351fc-d608-4b3b-8824-2cadc8274a1c",
+      "trackUrl": "https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/30a351fc-d608-4b3b-8824-2cadc8274a1c"
+    },
+    {
+      "profile": "visionario",
+      "courseId": "8e945645-046c-4a8e-957a-cf3567edcd22",
+      "courseSlug": "matematica-olimpica-visionario",
+      "courseUrl": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/8e945645-046c-4a8e-957a-cf3567edcd22",
+      "trackId": "95eb0daf-c981-4721-8325-88e42fdce552",
+      "trackUrl": "https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/95eb0daf-c981-4721-8325-88e42fdce552"
+    },
+    {
+      "profile": "realizador",
+      "courseId": "399d70d8-31f7-4c59-a0fa-d56b49d91d8b",
+      "courseSlug": "matematica-olimpica-realizador",
+      "courseUrl": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/399d70d8-31f7-4c59-a0fa-d56b49d91d8b",
+      "trackId": "cb6070a2-8578-48ef-a692-f631c02dc9cc",
+      "trackUrl": "https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/cb6070a2-8578-48ef-a692-f631c02dc9cc"
+    },
+    {
+      "profile": "pais",
+      "courseId": "343c1b56-8923-4138-9353-c31387294f9f",
+      "courseSlug": "apoiar-a-preparacao-matematica",
+      "courseUrl": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/343c1b56-8923-4138-9353-c31387294f9f",
+      "trackId": "b6c9a951-c863-4fcc-8dc1-d40beecaad61",
+      "trackUrl": "https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/b6c9a951-c863-4fcc-8dc1-d40beecaad61"
+    },
+    {
+      "profile": "professores",
+      "courseId": "67339587-ff45-4a14-bce8-a5c3a5491144",
+      "courseSlug": "ensinar-matematica-olimpica",
+      "courseUrl": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/67339587-ff45-4a14-bce8-a5c3a5491144",
+      "trackId": "c0919514-7053-4e4c-94b6-a460c916da58",
+      "trackUrl": "https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/c0919514-7053-4e4c-94b6-a460c916da58"
+    }
+  ],
+  "counts": {
+    "courses": 9,
+    "lessons": 253,
+    "plannedVideoParts": 1214,
+    "finalVideoParts": 0,
+    "courseAttachments": 32,
+    "libraries": 37,
+    "practiceLibraries": 21,
+    "assessmentLibraries": 16,
+    "practiceActivities": 2812,
+    "assessments": 16,
+    "readyEditorialPreviews": 2828,
+    "studentTracks": 7,
+    "mediationTracks": 2
+  },
+  "manualBackend": {
+    "sha": "d12435b886e6dafbce33063e56cc891ac08095f9",
+    "environmentId": "f634cff6-aafb-4804-8b69-172fad4e946e",
+    "approvedByUser": true,
+    "result": {
+      "status": "deployed"
+    }
+  },
+  "manualFrontends": {
+    "sha": "d12435b886e6dafbce33063e56cc891ac08095f9",
+    "environmentId": "f634cff6-aafb-4804-8b69-172fad4e946e",
+    "approvedByUser": true,
+    "deployments": [
+      {
+        "service": "admin",
+        "serviceId": "e00eca0b-5323-4424-9b58-fdb073cfce82",
+        "id": "077848e7-0ed8-415c-b7d0-83e3f5f863c9"
+      },
+      {
+        "service": "community-kids",
+        "serviceId": "fc8a1b29-ac14-4dc9-a7b3-03d497b8bf4f",
+        "id": "79a1c052-4e8c-4672-b359-4a20941be210"
+      },
+      {
+        "service": "community",
+        "serviceId": "9df1b493-4cea-4b36-bec8-7299f054c17d",
+        "id": "d3202eca-e8fc-48d5-a7b0-582fb22afec7"
+      }
+    ]
+  },
+  "adminTestDeployment": {
+    "sha": "7c18cd954b1c11dbc6f8b1e8e7d29d27db7c1359",
+    "environmentId": "f634cff6-aafb-4804-8b69-172fad4e946e",
+    "service": "admin",
+    "serviceId": "e00eca0b-5323-4424-9b58-fdb073cfce82",
+    "id": "046da00a-411c-47b8-a1f2-1625db29db00",
+    "approvedByUser": true
+  },
+  "scope": "Cadastro em rascunho para revisão/teste da equipe; sem publicação, matrícula ou progresso de alunos."
+}

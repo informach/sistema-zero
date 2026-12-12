@@ -1,6 +1,8 @@
 # Matemática olímpica do Sistema Zero
 
-Pacote editorial local para preparação Canguru, OBMEP e Mirim, organizado por perfil pedagógico. A jornada é curso teórico → prática básica → intermediária → avançada → avaliação.
+Preparação Canguru, OBMEP e Mirim, organizada por perfil pedagógico e cadastrada em rascunho no staging. A jornada é curso teórico → prática básica → intermediária → avançada → avaliação.
+
+Na [matriz de trilhas do staging](https://admin-staging-f8fe.up.railway.app/admin/faixas/matriz), abrir a linha Matemática e escolher a faixa. Os itens dão acesso ao curso e ao teste das bibliotecas. Pais e educadores têm formações separadas. [Recibos do cadastro](pesquisa/cadastro-staging.json) e [procedimento de cadastro](producao/CADASTRO-STAGING.md). Vídeos e voz definitiva continuam em produção; o cadastro não publica conteúdo para alunos.
 
 O conteúdo completo de ensino foi escrito para os vídeos. A prática principal acontece no computador, nas bibliotecas interativas. Apostilas e cadernos PDF/Word são apoios opcionais de consulta e impressão; a trilha não exige papel.
 

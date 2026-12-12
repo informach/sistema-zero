@@ -1,0 +1,166 @@
+{
+  "environment": "staging",
+  "checkedAt": "2026-12-12T18:25:14.148096+00:00",
+  "state": "registered-draft-for-team-testing",
+  "courseId": "67339587-ff45-4a14-bce8-a5c3a5491144",
+  "courseSlug": "ensinar-matematica-olimpica",
+  "courseUrl": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/67339587-ff45-4a14-bce8-a5c3a5491144",
+  "audience": "adult",
+  "learner": "child",
+  "profile": "professores",
+  "trackId": "c0919514-7053-4e4c-94b6-a460c916da58",
+  "trackUrl": "https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/c0919514-7053-4e4c-94b6-a460c916da58",
+  "modules": [
+    {
+      "id": "e4cc5579-5918-4f4a-b442-04becd61dd4f",
+      "title": "Mapear currículo, nível e ponto de entrada",
+      "lessons": 4
+    },
+    {
+      "id": "6da81dcb-0ec7-4357-8ee3-d12d88d65801",
+      "title": "Dar pistas graduais e diagnosticar sem adivinhar",
+      "lessons": 4
+    },
+    {
+      "id": "9dddf980-ee04-4acd-bb7a-d8bf6467a2ba",
+      "title": "Revisar matemática, tecnologia e aparência",
+      "lessons": 2
+    }
+  ],
+  "lessons": [
+    {
+      "id": "18018f5b-2b87-409c-aa21-0ff8d5b3f5f4",
+      "slug": "ensinar-matematica-olimpica-01-mapear-curriculo-nivel-e-ponto-de-entrada",
+      "published": false,
+      "sections": 4,
+      "plannedVideos": 3,
+      "readyVideos": 0,
+      "attachments": [
+        {
+          "id": "bfa725dc-cb65-4277-8116-be511a8470c5",
+          "label": "Apostila ilustrada do curso",
+          "fileType": "application/pdf",
+          "sizeBytes": 6463358,
+          "private": true
+        },
+        {
+          "id": "8fe10453-e94a-461c-8390-57d021a226c7",
+          "label": "Apostila editável do curso",
+          "fileType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+          "sizeBytes": 1101738,
+          "private": true
+        }
+      ]
+    },
+    {
+      "id": "7fe6d400-e1e6-4ef5-b28b-1d8b56cc39a7",
+      "slug": "ensinar-matematica-olimpica-02-planejar-a-explicacao-concreto-representacao-e-simbolo",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 3,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "712fd96f-0ce9-4fc4-a796-16a3c6c0ee23",
+      "slug": "ensinar-matematica-olimpica-03-desenhar-uma-experiencia-que-ensina",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 3,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "8545bfcc-7e84-4b0d-8e04-66bbdeaa0f07",
+      "slug": "ensinar-matematica-olimpica-04-criar-problemas-realmente-basicos-intermediarios-e-avancados",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 3,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "79e813af-cb66-4514-b083-63fda0975cef",
+      "slug": "ensinar-matematica-olimpica-05-dar-pistas-graduais-e-diagnosticar-sem-adivinhar",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 3,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "11d1b6cb-8377-4eb6-b68f-8be2f90787dc",
+      "slug": "ensinar-matematica-olimpica-06-ensinar-argumentacao-antes-da-segunda-fase",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 3,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "32b6496c-358d-4e19-b963-2290bd60e718",
+      "slug": "ensinar-matematica-olimpica-07-organizar-retomada-variacao-e-avaliacao-reservada",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 3,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "b943f8cf-4e1a-47ee-a7de-8a46824a9b57",
+      "slug": "ensinar-matematica-olimpica-08-acessibilidade-e-acompanhamento-por-perfil",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 3,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "f210d052-09cd-4a2d-88f1-6c29b995c124",
+      "slug": "ensinar-matematica-olimpica-09-revisar-matematica-tecnologia-e-aparencia",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 3,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "cd7ba603-fed8-4db1-a783-62e0bdb08331",
+      "slug": "ensinar-matematica-olimpica-10-planejar-e-conduzir-uma-unidade-completa",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 3,
+      "readyVideos": 0,
+      "attachments": []
+    }
+  ],
+  "materials": {
+    "courseId": "67339587-ff45-4a14-bce8-a5c3a5491144",
+    "lessonId": "18018f5b-2b87-409c-aa21-0ff8d5b3f5f4",
+    "attachments": [
+      {
+        "id": "bfa725dc-cb65-4277-8116-be511a8470c5",
+        "label": "Apostila ilustrada do curso",
+        "bytes": 6463358,
+        "private": true
+      },
+      {
+        "id": "8fe10453-e94a-461c-8390-57d021a226c7",
+        "label": "Apostila editável do curso",
+        "bytes": 1101738,
+        "private": true
+      }
+    ],
+    "cover": {
+      "url": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/cursos/matematica-olimpica/staging/professores/28ed38d32931edcb2a87ef12295aa1e9105e2243bd58ecd88b4232120df80742/capa.png",
+      "sha256": "28ed38d32931edcb2a87ef12295aa1e9105e2243bd58ecd88b4232120df80742",
+      "bytes": 737497
+    }
+  },
+  "pending": [
+    "Escolher o avatar docente.",
+    "Produzir os vídeos finais e associar às partes planejadas.",
+    "Produzir e revisar a voz definitiva do Zappy.",
+    "Revisão editorial por outra pessoa antes de publicar para alunos."
+  ]
+}

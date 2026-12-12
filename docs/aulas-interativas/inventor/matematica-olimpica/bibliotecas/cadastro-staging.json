@@ -1,0 +1,3633 @@
+{
+  "environment": "staging",
+  "checkedAt": "2026-12-12T18:25:14.148096+00:00",
+  "libraries": [
+    {
+      "id": "8a146580-0c4e-51b4-afeb-b75257ae8dab",
+      "slug": "matematica-inventor-avancado",
+      "title": "Matemática · Inventor · Avançado",
+      "profile": "inventor",
+      "kind": "bibliotecas",
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/8a146580-0c4e-51b4-afeb-b75257ae8dab/testar",
+      "files": [
+        {
+          "path": "docs/aulas-interativas/inventor/matematica-olimpica/bibliotecas/importacao/matematica-inventor-avancado-01.json",
+          "sourceInputHash": "ca18e273b14275051ebc6305cf2bfb042c15f1c253e3d066ec57cb7b0ca5d8bc"
+        },
+        {
+          "path": "docs/aulas-interativas/inventor/matematica-olimpica/bibliotecas/importacao/matematica-inventor-avancado-02.json",
+          "sourceInputHash": "3c9971662d82707daf002e1e834f1d344dd99b726b1acdd1bf2505b7302d7b85"
+        },
+        {
+          "path": "docs/aulas-interativas/inventor/matematica-olimpica/bibliotecas/importacao/matematica-inventor-avancado-03.json",
+          "sourceInputHash": "f0eec0155054e6f7cfd97ee6ff7f81fa9df75166c0cbee4d27d85304e43a3e88"
+        },
+        {
+          "path": "docs/aulas-interativas/inventor/matematica-olimpica/bibliotecas/importacao/matematica-inventor-avancado-04.json",
+          "sourceInputHash": "f584b4e1b9b3d69341a804fae748f4b339c008355e0bc7cad903d537056c966d"
+        }
+      ],
+      "items": [
+        {
+          "key": "contagem-4",
+          "activityId": "02cda2b7-ff9c-5ab3-9473-5ad14368f59d",
+          "draftId": "022f497b-544f-5545-857a-fb25ad9648d5",
+          "previewId": "9d8af1d1-fdf6-4a8b-8fe2-526e18a6d012",
+          "draftVersion": 1
+        },
+        {
+          "key": "contagem-5",
+          "activityId": "056a85b2-4228-57f2-a30f-83d562b21b82",
+          "draftId": "d4e73cbc-ca9a-5779-ba3c-ddc52185cd43",
+          "previewId": "4c9787d7-17d5-4856-9feb-9d6a76ec63dc",
+          "draftVersion": 1
+        },
+        {
+          "key": "fracoes-5",
+          "activityId": "3bdbdb5e-8b31-5606-8b54-cf59d32c4e10",
+          "draftId": "365b9082-936b-5ec1-acac-5538204fcc00",
+          "previewId": "2833e92c-ab97-4e0b-aff1-ae088eb9b0cd",
+          "draftVersion": 1
+        },
+        {
+          "key": "gavetas-2",
+          "activityId": "6b3071f0-142c-5e1b-9862-a84a9a8c27fa",
+          "draftId": "8e68cfe3-490e-538e-8d2b-06a6dc3bd05b",
+          "previewId": "666bc7d1-6dfa-4d3f-82a8-6fcef75b7b68",
+          "draftVersion": 1
+        },
+        {
+          "key": "gavetas-3",
+          "activityId": "b5105d56-099c-537a-a1e5-11ee590b8968",
+          "draftId": "573f4e15-265c-550f-a6d0-c807b80cf855",
+          "previewId": "5d853e04-a97e-4934-a7ea-43511efd72b5",
+          "draftVersion": 1
+        },
+        {
+          "key": "gavetas-4",
+          "activityId": "a6ea7b66-b363-51d9-9deb-019a58efe8e4",
+          "draftId": "f211a572-2692-5ddb-8f87-6de7fe9a4803",
+          "previewId": "a28c11c3-084c-41df-81a6-bd4cfb6ba816",
+          "draftVersion": 1
+        },
+        {
+          "key": "gavetas-5",
+          "activityId": "9e51ab83-3b13-56f1-ab52-3f6a458d059b",
+          "draftId": "7da18915-4f01-5402-8126-b2a46621bee0",
+          "previewId": "466c2553-1af3-45c4-bdbc-07a917c2b638",
+          "draftVersion": 1
+        },
+        {
+          "key": "investigacao.contagem",
+          "activityId": "06ee7dfb-c1f1-5343-a299-e8bf3afb7b4a",
+          "draftId": "8f558f02-eb3d-5cfa-b77e-ed3122a228fb",
+          "previewId": "ca613453-4894-4e28-8653-fad7a996b382",
+          "draftVersion": 1
+        },
+        {
+          "key": "investigacao.gavetas",
+          "activityId": "cdbf439b-786d-5bd0-83e2-e1557c492b85",
+          "draftId": "0d1ee4d1-33a6-5ea0-94fe-93a41e7f1fce",
+          "previewId": "1c9a913d-90bb-4a45-adcc-0ea5a1c1053f",
+          "draftVersion": 1
+        },
+        {
+          "key": "investigacao.logica",
+          "activityId": "6147ffa0-d174-5a09-ae12-6159612c93d5",
+          "draftId": "bd5a37b1-a21f-5d90-8655-88dd0b2acdf3",
+          "previewId": "e4189777-8e75-4fe3-ba46-55f0d4a1dde2",
+          "draftVersion": 1
+        },
+        {
+          "key": "investigacao.medidas",
+          "activityId": "bbe3c5ef-192e-55dd-a62b-0067e148b08e",
+          "draftId": "e6bbbabc-001e-597d-91a8-64442e75122f",
+          "previewId": "d6da823e-d1f2-44ca-bace-f8a17c280716",
+          "draftVersion": 1
+        },
+        {
+          "key": "investigacao.porcentagem",
+          "activityId": "d947435a-58d4-59c4-ae91-178e8d45be7b",
+          "draftId": "a0fcd2e8-76b7-52ca-8663-59ad520e7d9b",
+          "previewId": "2203587d-7eb7-47be-a3c3-14138f6cda9f",
+          "draftVersion": 1
+        },
+        {
+          "key": "investigacao.probabilidade",
+          "activityId": "d707410f-b8b9-5911-9bde-5bd72e584f78",
+          "draftId": "fcc5b1b0-545d-51e6-861b-0bdb3bb9a81b",
+          "previewId": "67241985-aead-44ce-b8b8-6fb40fc543ae",
+          "draftVersion": 1
+        },
+        {
+          "key": "investigacao.simetria",
+          "activityId": "a8ed00eb-9bbb-50af-a565-e7cc410e6843",
+          "draftId": "3764c666-55fa-5c35-97a1-98a5cfdbd712",
+          "previewId": "f52927da-770e-4685-9581-25f0bbe7365c",
+          "draftVersion": 1
+        },
+        {
+          "key": "logica-2",
+          "activityId": "5defc787-9ab0-58ff-ad85-37faf61c73e9",
+          "draftId": "dc4a9ad7-58d6-5c12-ac2a-84a193ba23f5",
+          "previewId": "45a84795-8080-4226-b91d-2b7727f8eb12",
+          "draftVersion": 1
+        },
+        {
+          "key": "logica-4",
+          "activityId": "e7500969-5abd-5718-81b4-3a0d1bf3bb60",
+          "draftId": "23c8b5ee-4e04-5fa6-aa8f-19c1f5edd693",
+          "previewId": "2be90f56-fcbe-4de7-a243-451ca020eb8b",
+          "draftVersion": 1
+        },
+        {
+          "key": "logica-5",
+          "activityId": "1e0a17e2-92f4-56b2-98ed-720ec6ca7079",
+          "draftId": "a0043c4b-503f-5a0e-947e-63de91e9095a",
+          "previewId": "b4ffdadb-1668-46ab-bd29-8094fa8553a0",
+          "draftVersion": 1
+        },
+        {
+          "key": "medidas-2",
+          "activityId": "0fd090b0-c164-59d6-bae8-f8731a1b8242",
+          "draftId": "23342f85-9361-5721-b84e-a0ea76585687",
+          "previewId": "63b24917-d32f-4073-a947-2faf96df4128",
+          "draftVersion": 1
+        },
+        {
+          "key": "paridade-2",
+          "activityId": "f546235d-1b06-527c-be1f-48ba7858750e",
+          "draftId": "8c19cffd-e796-5e5b-ab07-64a60e3d36a6",
+          "previewId": "5fcac7c4-a55f-4f09-9a8c-560cd285c5c7",
+          "draftVersion": 1
+        },
+        {
+          "key": "paridade-3",
+          "activityId": "e4e9a02c-44a8-5abe-856e-02234825bf07",
+          "draftId": "a832cc6e-8bf1-51f6-b32a-dd15da70df31",
+          "previewId": "ec50f823-4f36-4743-b120-f08e4fec28a0",
+          "draftVersion": 1
+        },
+        {
+          "key": "paridade-4",
+          "activityId": "961d26f6-b6ff-5508-a096-7a205313fbad",
+          "draftId": "3cf2782e-5cbe-55b3-ba47-153c0de7d84b",
+          "previewId": "2ecb57b8-85cb-425f-a878-3409442b61cf",
+          "draftVersion": 1
+        },
+        {
+          "key": "paridade-5",
+          "activityId": "b9775808-f4ff-5bd7-bad8-9714e30f3f78",
+          "draftId": "4fefb7b7-274b-5794-9fea-ec289b61a34a",
+          "previewId": "cbbfb4ad-207f-4791-a7f3-1e1bc6ee9832",
+          "draftVersion": 1
+        },
+        {
+          "key": "probabilidade-3",
+          "activityId": "9d5eb398-b204-550c-949d-1228af31a7f9",
+          "draftId": "ccdf72e0-f6f3-5964-a716-33bcc1cf3be7",
+          "previewId": "1292c912-1b5b-42ad-bb15-8746d1e66269",
+          "draftVersion": 1
+        },
+        {
+          "key": "probabilidade-5",
+          "activityId": "fdb807a1-8066-5b41-a05e-8915409c377f",
+          "draftId": "04e36abc-769c-5979-b666-98761a833026",
+          "previewId": "ba4a09e7-c177-4741-ab5a-e3e6b69ce684",
+          "draftVersion": 1
+        },
+        {
+          "key": "simetria-4",
+          "activityId": "c7cefeb1-2124-5a4f-a16f-607495cf4fda",
+          "draftId": "b4f75a7d-16ef-5d04-9fe8-96f9765b2aec",
+          "previewId": "c052a88a-3a84-4ac9-8142-5b51ebe8be6c",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l02.argumentar-referencias",
+          "activityId": "cb82d794-48e6-527b-9f93-5166220cb078",
+          "draftId": "1b76aaa6-dc5f-586c-9c5a-40e13dca09ea",
+          "previewId": "0b38d05b-28d4-481c-8480-b58fd346d139",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l03.parte-parte-e-todo",
+          "activityId": "7a6b9268-12cd-5bd9-a89e-f2356179bff6",
+          "draftId": "ea6a7fab-c875-56ba-b349-98a795036bc4",
+          "previewId": "b017fd71-ce00-4153-a09c-b22e2210c598",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l06.compor-transformacoes",
+          "activityId": "5ddbf139-713b-53f4-9675-b73809f45d94",
+          "draftId": "9fad0b16-725c-5445-af75-92e78e424567",
+          "previewId": "a8d1e22c-d54b-4ed1-b85c-eb9c798a3014",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l07.enumerar-caminhos",
+          "activityId": "45cce29d-4989-526d-905d-b76363e4cf66",
+          "draftId": "5f162502-c9b1-5e8d-a963-138856276fbf",
+          "previewId": "91b51860-dd64-4bc1-b6e5-6691ec85a5a6",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l09.termo-geral",
+          "activityId": "40ebb618-0a85-5e32-ad85-e76bbf6becc6",
+          "draftId": "bfefb69e-d80c-597a-8fff-09f71198d26a",
+          "previewId": "f238d013-01ff-488e-84ea-273b6a7ebcc6",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l09.testar-regras",
+          "activityId": "86d9a224-76d0-5907-b036-7d612b4f3f19",
+          "draftId": "bf25042f-29ca-51ce-91c8-8ed04bd3636f",
+          "previewId": "9627ae9d-592b-470f-89ab-30e16b373cba",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l10.classes-e-multiplos",
+          "activityId": "0e28cf92-4e26-5580-b6d9-7be726b33cea",
+          "draftId": "cf2adebd-7c58-52dc-8cf0-3efcce57e8f3",
+          "previewId": "70a65815-5fe3-48b9-a4da-4e7c231108e1",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l12.pior-caso",
+          "activityId": "3c3e2626-5472-58ad-98d9-b89d2615dc2c",
+          "draftId": "cd16923f-f3f1-551f-9964-e54951d9c04d",
+          "previewId": "7219fb89-a444-40bf-9340-c95314909e5b",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l12.possivel-ou-garantido",
+          "activityId": "24866d4a-735c-541b-addd-6b9d1e46f8f9",
+          "draftId": "8a25f91b-0bf4-52e6-94c8-f1398c895f77",
+          "previewId": "cf1fa92b-8607-48b0-9ed8-1dbb9b16fd64",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l13.arvore-com-sem-reposicao",
+          "activityId": "72ec634b-eb0c-5ad2-b1b3-d7c2481a4523",
+          "draftId": "91fe81e5-43d8-5cec-b83f-8803b2b95cd9",
+          "previewId": "01a70efd-bbd0-45d0-83a0-037728edd8b7",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l15.necessario-ou-possivel",
+          "activityId": "fcf90d1c-c676-536b-ad30-4349d8032e8d",
+          "draftId": "9fe787ec-95e4-5daa-a3a8-f8c7c3203cd4",
+          "previewId": "c995404b-f5cd-469f-9ece-16de6011ed77",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.fracoes.advanced.1",
+          "activityId": "a3064c1d-f025-52ba-a75b-36669572abf5",
+          "draftId": "e6bd445f-460e-56d5-98b0-369d9ef17e28",
+          "previewId": "9aab13dc-0496-4cc7-bdd0-b6d29979fb63",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.fracoes.advanced.2",
+          "activityId": "c1c92300-5a26-5e30-8f90-6bddec54f8aa",
+          "draftId": "bf57fc59-f562-59e1-9467-fcd2e5aebc46",
+          "previewId": "971757e4-3a76-4cc5-a6dc-db5c4d779c42",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.fracoes.advanced.3",
+          "activityId": "103f9962-4dc1-595a-a710-0466c68e40c8",
+          "draftId": "72ef6095-ef78-5525-b6e2-0e250d1da656",
+          "previewId": "18bd655d-0675-499c-adb6-e5a10361bf8f",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.fracoes.advanced.4",
+          "activityId": "133a379b-014b-5684-b249-f64243d50272",
+          "draftId": "ae4e348f-f255-5e87-81a9-4f64e056b7a2",
+          "previewId": "97f432ba-27a0-4523-aa23-06e0b8d5b38c",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.porcentagem.advanced.1",
+          "activityId": "01bc68b8-065a-5adf-8efa-cbea56ae1590",
+          "draftId": "3420012a-a63c-5c63-8ed5-7915f20dd1d4",
+          "previewId": "c0aa975a-9be3-4fca-9e9e-9da79d74a065",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.proporcao.advanced.1",
+          "activityId": "c9998425-6a30-5c39-b77f-ebd560d85ba9",
+          "draftId": "b3bc1cfe-bdde-5a8b-aebd-401c5922d4e2",
+          "previewId": "5791cfd9-fd3d-44a7-b799-55fdba4ec7e8",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.perimetro.advanced.1",
+          "activityId": "a9307b6d-48b6-5674-82b2-b3901927aeb2",
+          "draftId": "edceb314-0a29-525a-9691-3fb39518cc7e",
+          "previewId": "091e89f5-f9ce-4fa4-a45a-1f3675992091",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.perimetro.advanced.2",
+          "activityId": "df1e753e-2cf6-58dd-a596-ddc8c2b45b6a",
+          "draftId": "5c52a599-d61e-5b1d-afe9-2c5199e8e4cd",
+          "previewId": "aa2dec6a-388f-4e15-89ea-68f60d11ff18",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.perimetro.advanced.3",
+          "activityId": "0b648b4e-d193-5023-9030-2c24add63995",
+          "draftId": "e8aa6041-89a5-56f6-b861-a2485d936dc7",
+          "previewId": "015ac052-d52b-4c63-976f-fec3b0ed35bc",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.perimetro.advanced.4",
+          "activityId": "c84f127d-c856-5229-a51b-476026547b31",
+          "draftId": "0cb2b9d7-a72d-568a-be13-2bbf87667810",
+          "previewId": "e7704f8a-e6a5-49b9-9b62-3b36b41b1f05",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.area.advanced.1",
+          "activityId": "cd8fb0ef-13b6-5612-8bff-9cbdea84519f",
+          "draftId": "a9dd6ece-7901-55d6-9041-08e740c40ad4",
+          "previewId": "cda08065-1431-46bb-a139-4817660a93b0",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.cubos.advanced.1",
+          "activityId": "741b4d26-2078-5167-ab52-09add8ab3257",
+          "draftId": "229e83cd-ea24-50dc-9cf6-ca670bd8e423",
+          "previewId": "51b769ff-cb12-4b6a-8811-61f34ffdcd2b",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.divisibilidade.advanced.1",
+          "activityId": "326acd44-6874-5035-baf7-9d8e287c7c02",
+          "draftId": "3c9c84e9-e20b-525f-8c26-d69ec78b4eea",
+          "previewId": "949eeaa2-e3dc-4696-b8ae-8ea7d269cc9c",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.mdc.advanced.1",
+          "activityId": "8390f837-ce98-5078-9ecd-893c3cb42efb",
+          "draftId": "9719ac1c-673b-5e66-ae58-e568e373fb07",
+          "previewId": "16576a32-7242-47c2-b6c8-c7caac1d03f4",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.mdc.advanced.2",
+          "activityId": "eebecdee-add9-55d5-898d-d11a888c5acc",
+          "draftId": "8b512e26-f24c-5deb-9dec-957637ae367e",
+          "previewId": "d1a34878-ced0-47f3-8f8e-036b6f18acf3",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.mdc.advanced.3",
+          "activityId": "5af4d17e-0d0d-5a21-961c-f1fb20c53871",
+          "draftId": "5e9975c8-dfae-50f1-a934-4ca67e20844f",
+          "previewId": "c8adee75-b4e2-479d-b19f-2aa6d19a9079",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.mdc.advanced.4",
+          "activityId": "b787227b-950d-5e5a-8ac1-1fbacfbf554e",
+          "draftId": "71474b74-f3dc-56a1-90cb-0db6a7a28a3c",
+          "previewId": "2d3f4c7c-fa2c-4f0d-9730-c2677b6724e8",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.paridade.advanced.1",
+          "activityId": "86ad60c5-c3e7-5bd6-9892-db8b4e93f8bb",
+          "draftId": "8d6711cb-05e8-50f3-90c0-01a3af99e40d",
+          "previewId": "eb877052-5dae-4008-b1d9-19ee51652db6",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.gavetas.advanced.1",
+          "activityId": "d332d970-d59d-5c9f-8012-5ca21e96cdaa",
+          "draftId": "6b9add7f-d2d4-5366-9334-a13ab0df351e",
+          "previewId": "b7d05e7d-7b8d-4325-81dc-b54a15fd5074",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.gavetas.advanced.2",
+          "activityId": "2dcb9751-db4a-52dd-a810-82559f06ffe0",
+          "draftId": "3ba72afb-f0e5-5f69-aef0-1b048b504cbd",
+          "previewId": "7923a0fc-7259-4182-b840-c5b6fb1c8df2",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.gavetas.advanced.3",
+          "activityId": "48bde235-9a9c-5aac-8b1f-a4c3502154dc",
+          "draftId": "f43de9e8-881c-5553-aa91-101c17f91a67",
+          "previewId": "ecdaf999-3f87-43b9-bfed-1ed7002e8a95",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.gavetas.advanced.4",
+          "activityId": "c02b13e8-e3de-5630-82e4-4fa12da2aa96",
+          "draftId": "967ec342-b766-588b-be82-6f6e970a5272",
+          "previewId": "e79ffcc9-e79c-4907-8aff-cb61463da296",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.equacao.advanced.1",
+          "activityId": "1373ce46-a665-5c9b-9425-83cf00be22c9",
+          "draftId": "41c37035-4e00-5494-bff0-34ff03e77fb5",
+          "previewId": "31e84619-ea7d-4747-91d6-8898dbf05417",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.equacao.advanced.2",
+          "activityId": "4ca293c8-faed-50ef-b4cf-feeee37abb95",
+          "draftId": "ccfef4c1-13dd-5b50-8cb1-c3eb5d20841b",
+          "previewId": "5b08bf10-04a8-4f3e-bcb9-848a1df09ecc",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.equacao.advanced.3",
+          "activityId": "b6e523a0-fc8f-5d82-b7d2-3459ef0a6312",
+          "draftId": "93a66e1b-5de7-5817-a110-6aaeee973073",
+          "previewId": "9264276a-a80a-458c-afc9-6f599c792161",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.equacao.advanced.4",
+          "activityId": "04438ef3-7fdf-51f2-bd73-1353763fd4d9",
+          "draftId": "ce301c30-b5db-5429-bf27-d7906c1e564c",
+          "previewId": "ba5cba06-a817-4b6e-9678-55b2cf2af4a2",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.potencias.advanced.1",
+          "activityId": "6db78e95-aa57-5d2d-97ab-ed9a14c52517",
+          "draftId": "0c3a37e5-8756-5fe8-b9e8-8ae002bc3801",
+          "previewId": "0261605d-be48-48eb-bdfb-6bd7312b1a32",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.potencias.advanced.2",
+          "activityId": "211b05f0-5805-537c-a991-b1f567dae0ce",
+          "draftId": "1e95e5e2-af88-5623-8560-8f678c3eeb91",
+          "previewId": "4392607b-a452-48d7-8fe0-b7357baf1456",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.potencias.advanced.3",
+          "activityId": "e16be233-cbda-5bc6-bf87-b85f80a7a1dd",
+          "draftId": "00d57854-a713-5b57-a813-440fa802553d",
+          "previewId": "faa61bbd-771f-4d66-adad-9abd8fb5aab9",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.potencias.advanced.4",
+          "activityId": "3942f16c-aec2-5497-936e-28e9d315fed0",
+          "draftId": "15b40f33-ca67-5a25-b844-8312ff339396",
+          "previewId": "90fa797c-af53-47dd-9722-7cff2a37f35c",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.angulos.advanced.1",
+          "activityId": "223bd44d-b162-5f17-886f-f5d261938da4",
+          "draftId": "2a25fe79-19b2-591d-9102-67e80be929ea",
+          "previewId": "494b8068-3a3d-4192-8cb5-9e854fde5334",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.circulo.advanced.1",
+          "activityId": "b7abb96c-a4c9-50ad-bee1-7c08397f74f1",
+          "draftId": "dadd1994-dbd3-529d-8fc7-b4a1d2c844d7",
+          "previewId": "e2ae669b-12cf-4aaa-87b9-692db2804398",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.coordenadas.advanced.1",
+          "activityId": "00c3bf76-f777-5139-9e63-399473afa1c5",
+          "draftId": "a3de571f-d915-58e8-ae54-331145c441b1",
+          "previewId": "a46b0fa2-55fc-4571-8523-d0e3ce81fe26",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.contagem.advanced.1",
+          "activityId": "c5c89a61-ed80-5d8d-8e30-503d31a8b956",
+          "draftId": "c2095b90-454a-5940-88f2-181852f61482",
+          "previewId": "f7dd99b8-03a9-4a76-8659-8e205152ae1c",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.contagem.advanced.2",
+          "activityId": "95c1ce61-6042-5459-ba62-4061863ac3d4",
+          "draftId": "03ff131b-425c-50be-8a44-0af00bc8534c",
+          "previewId": "68dde225-6e71-41c8-ab08-cbe558f0a80e",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.contagem.advanced.3",
+          "activityId": "a20a38f3-22ff-515b-aad3-8b97ea16a291",
+          "draftId": "481cc784-22fa-50c4-95e4-2499281220bd",
+          "previewId": "6ba18902-729b-463b-87db-194b0e1fa2e3",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.contagem.advanced.4",
+          "activityId": "0c2398b2-f072-5ee2-a4e1-e7d3f94eeccd",
+          "draftId": "d19e9f55-7e6a-5133-8dc2-8ae8dfcaf095",
+          "previewId": "4a664504-9d33-46fa-9a56-f779f1a8efe5",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.caminhos.advanced.1",
+          "activityId": "44d09dcb-cab9-5c2b-9dad-e821ebd3d212",
+          "draftId": "28f93b2d-6c0c-545a-9e87-ebb086047d93",
+          "previewId": "fd4d4583-efae-4add-a279-a79375f19c07",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.caminhos.advanced.2",
+          "activityId": "a409dd38-a97c-50a1-aa64-77c8b918a770",
+          "draftId": "2771698d-33f2-5c27-a890-78f92f03babf",
+          "previewId": "59bc1ffc-7b32-4d17-b786-a6a63ea1ac93",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.caminhos.advanced.3",
+          "activityId": "041e843a-924c-5c03-b80e-e0c8996a69e8",
+          "draftId": "e04d9934-7e83-58a6-a13d-64f81c3c70db",
+          "previewId": "2a0864e0-b370-46f0-aa47-c7d18976d992",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.probabilidade.advanced.1",
+          "activityId": "f5882591-4343-5031-92f2-44a12a821bfb",
+          "draftId": "a1ce39e8-425c-5a17-b0ba-788396072dc6",
+          "previewId": "4d5d5ec8-e0ae-4951-a8e5-9d3a371ba32a",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.invariante.advanced.1",
+          "activityId": "73481b2a-9537-53e2-9041-bd3d3b12872e",
+          "draftId": "1e80f42a-cca0-53f2-a2be-b5d3612ae19b",
+          "previewId": "025e0ef5-676c-4a52-9b1f-d38db1602467",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.logica.advanced.1",
+          "activityId": "bf9fc604-6e91-5163-b01b-61d9f2e7d52d",
+          "draftId": "a02132d6-1c40-5d4e-8b8f-bafd8b071d02",
+          "previewId": "d834fab0-af62-4e40-beac-c5294129ed1b",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.dados.advanced.1",
+          "activityId": "2de0a3c4-ccf0-54b3-b82f-3b2fc3271598",
+          "draftId": "bf0717ff-90e4-5b1e-b66e-8d54ac2df4bf",
+          "previewId": "26961f9c-de13-4605-bb91-b2f43a83987e",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.dados.advanced.2",
+          "activityId": "3301a564-90cb-5f1b-8118-c6e4a46b3140",
+          "draftId": "a143ae5a-dba1-535b-82da-9a2b82352198",
+          "previewId": "f69e2413-d7bc-44d1-bb6a-1382d46c3c3e",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.dados.advanced.3",
+          "activityId": "428e434a-2ce1-59c0-9cde-36db0e163148",
+          "draftId": "106da895-3fcf-55f4-b962-e8f0ef90ceb9",
+          "previewId": "a33ff128-4ac8-4770-b7cb-20dc023d9b8f",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.dados.advanced.4",
+          "activityId": "d2ead627-d40c-55d6-a488-7e76e0dd5dc2",
+          "draftId": "97edb8ed-17b8-547a-b007-8f8ee1f7fd37",
+          "previewId": "d5150c70-688d-4ccf-9650-b095c2163dab",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.trocas-posicionais.advanced.1",
+          "activityId": "f3b6fabd-003e-5e87-8c1a-dd6a081f0a4c",
+          "draftId": "04655231-1614-5602-ad97-5608fd50d8c2",
+          "previewId": "396951a6-6e70-4afa-baa0-7d3ee87067ea",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.multiplicar-decompor.advanced.1",
+          "activityId": "7a598d01-4688-5fdf-bb31-b52ab42d02fb",
+          "draftId": "7305e893-67e5-599c-aee5-0614f9d1c539",
+          "previewId": "7881fa28-b178-41fb-9cf1-2f9fa41e37e3",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.divisao-euclidiana.advanced.1",
+          "activityId": "310e4ef2-04d4-5cd4-a64c-0e8164d95979",
+          "draftId": "b37f221a-1cc4-5811-b3f3-95d278f12f74",
+          "previewId": "fab2b7c9-ee6e-4216-b177-e3de83cd0159",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.poligonos.advanced.1",
+          "activityId": "4fdaf9b4-c65b-59ac-9369-21b06a06b792",
+          "draftId": "8db11741-55dc-5e25-9cf3-a0cddc0b5d83",
+          "previewId": "f3fe0227-9df2-47cd-be6d-7da4655a35f4",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.quadrados-magicos.advanced.1",
+          "activityId": "8335c541-7c89-5950-be97-b395e9f39074",
+          "draftId": "0c625210-1b4b-5e4f-8fd1-671db42d0839",
+          "previewId": "210484c8-8bf3-43aa-8b28-ba08eb754b18",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.algoritmos.advanced.1",
+          "activityId": "e0d060a6-0cd4-5223-981a-32d0bd6f2a30",
+          "draftId": "c4f6335c-9fc6-5d1e-a739-5e3e2a9db602",
+          "previewId": "beae2bbf-537a-4e83-a402-b57d6de19b2f",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.decimal.advanced.1",
+          "activityId": "5eaf5bd8-1ce2-590b-8a94-5cf005818535",
+          "draftId": "9f740f6d-4245-5db4-8833-75889ab80eb2",
+          "previewId": "279ffd23-4e30-4a96-a785-0cdb4da1d72b",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.decimal.advanced.2",
+          "activityId": "69633530-f368-5ac3-b535-f2eb45c7979e",
+          "draftId": "54e556cb-3602-598d-8fe8-cbe2b9b20a59",
+          "previewId": "0640c682-6b09-4ce1-ba11-0880ac05d0f1",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.decimal.advanced.3",
+          "activityId": "e8689413-b1fc-58ed-b567-f42258c2b80b",
+          "draftId": "b99bf283-aa5c-50dd-a9c2-d0091f028ff8",
+          "previewId": "6af8444a-807b-47ed-b1c3-94e66ea5e07a",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.decimal.advanced.4",
+          "activityId": "1fdfdd69-d741-5927-9a17-012b2e8fffea",
+          "draftId": "746a5d41-ed41-5549-8a51-660cbc3336a8",
+          "previewId": "536d5445-14d8-4cc0-adb3-c4c8d31b4ee5",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.igualdade.advanced.1",
+          "activityId": "36f7f84a-d23d-5777-8dab-86a73d3b8165",
+          "draftId": "ccddb5a5-ef3e-58fa-940d-70aac6e3cc83",
+          "previewId": "d680bdc1-cdcb-4a86-911f-5939971ba736",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.igualdade.advanced.2",
+          "activityId": "36b04cf9-075f-59d4-9a22-8fff5a61fac0",
+          "draftId": "c94417b2-ec43-58cd-8a0f-a1c79554c614",
+          "previewId": "5ea7a248-6aba-4b86-953e-7debe3fae2c8",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.igualdade.advanced.3",
+          "activityId": "4a1fd460-1135-5cf4-965c-6ae29f9d3e40",
+          "draftId": "dcc62de9-695e-505a-8c46-94441eb048f7",
+          "previewId": "b956292e-6157-4493-a1fa-bbb4d33f4428",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.igualdade.advanced.4",
+          "activityId": "d4548e80-da73-507d-8a87-5c5d37612f64",
+          "draftId": "e41fb9ab-e612-5729-bb25-69039a2a0f8f",
+          "previewId": "0236dd7b-58aa-4889-894d-41ad4e8536e2",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.fila.advanced.1",
+          "activityId": "43aaf1f8-ca2e-515d-984a-060a80f71f5c",
+          "draftId": "803896c8-08e3-5b95-a571-2acefc4d6046",
+          "previewId": "3e4eb1c0-4a5e-46dd-8b1e-c015caeab63b",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.ciclo.advanced.1",
+          "activityId": "da9f5a15-5cbc-55e8-9f06-7225cc437756",
+          "draftId": "13520118-3edf-59fc-bd8e-ba91c81d180a",
+          "previewId": "662586a2-7755-430e-9f44-3eb6496e5ba3",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.ciclo.advanced.2",
+          "activityId": "6e8475f6-dcf1-58e5-b741-08e95a16c280",
+          "draftId": "9c69e016-1eb7-5fd2-ae3f-fbc4d5de4dd9",
+          "previewId": "54bc9aef-83e0-4fd6-a0a1-665d509a9e62",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.ciclo.advanced.3",
+          "activityId": "ef989da8-393c-5e93-9f3e-a8b7b7eed535",
+          "draftId": "353554f2-2b94-52b8-9d3c-9bda5e8bb3ec",
+          "previewId": "3a2152f2-ef2b-4f3d-9a6f-ff8c46843245",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.ciclo.advanced.4",
+          "activityId": "e365b83d-69df-5a8b-948b-af1936ffb6c9",
+          "draftId": "5be76f13-919a-5a90-bcd4-49bcd5a0f2f7",
+          "previewId": "89b9770f-6b6f-496b-8e27-dc6a768174a0",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.espacial.advanced.1",
+          "activityId": "a8a2fc09-5db6-5a69-b0fb-41d5e7946c17",
+          "draftId": "2978b2e3-eba8-5301-a17d-a29759ff9403",
+          "previewId": "ced84c61-f19c-4886-8b77-7a618bbca57a",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.conjuntos.advanced.1",
+          "activityId": "c51c1947-8284-53a8-9ffa-ad9578fbd387",
+          "draftId": "ccae395e-0e1c-50d1-a1c8-dd205af4aaa7",
+          "previewId": "a6d08a8c-29eb-486e-a39f-116175fe4807",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.conjuntos.advanced.2",
+          "activityId": "e56e4cdb-14e3-5186-97af-d9c2d0a08aa6",
+          "draftId": "55b3b0b8-f703-5780-8601-0e06124b78f9",
+          "previewId": "cebbf2fa-897a-438f-9da3-af012e68f0ae",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.conjuntos.advanced.3",
+          "activityId": "66f9f10a-f450-54f2-a62b-22ffc64ea6ce",
+          "draftId": "8e227adc-2ab0-5c2b-ae2f-3066f474ba09",
+          "previewId": "3a5a55cb-8200-4c62-8f2b-eff1b3ffd9ff",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.conjuntos.advanced.4",
+          "activityId": "33218fa4-e593-5cc7-8c16-8dd5203a3d04",
+          "draftId": "1d27dbc7-e82f-558b-967f-a6787842b764",
+          "previewId": "dee6dc77-2a5b-43e2-ae9a-a08a8d1d0a87",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.operacoes.advanced.1",
+          "activityId": "0cfe4771-a038-5901-8b31-287ba37e06c5",
+          "draftId": "e6102a03-59f7-53a8-81e3-67d7fe92d57e",
+          "previewId": "7ff8c866-b8a2-46ac-8ba9-75e4fe0e2675",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.operacoes.advanced.2",
+          "activityId": "e297989b-7955-5852-86d1-96c56004a32d",
+          "draftId": "3cd2b6c1-1bf7-5f5c-83ef-d94668c6f05f",
+          "previewId": "db5a0823-eaa6-4dbc-a419-05e096aa5984",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.operacoes.advanced.3",
+          "activityId": "18fcf8e9-59ab-5074-8077-af7f9ee57ada",
+          "draftId": "00943e91-e7dc-5e05-93fb-34221a86bae7",
+          "previewId": "f35acee0-2b9b-410c-8c09-1de4f815e458",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.operacoes.advanced.4",
+          "activityId": "071bfc39-e1ad-5c56-a0b0-089ddf00156f",
+          "draftId": "97d620bf-8cdc-5e8f-9876-a6db05a32203",
+          "previewId": "e4f966a3-b183-4717-ad50-b4bee8e5701b",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.medidas-unidades.advanced.1",
+          "activityId": "cd7d76a3-e253-53c2-83df-30a125a91b1b",
+          "draftId": "1e2bf62f-814b-5fdb-bf31-10543b719cf5",
+          "previewId": "655cf2c4-4acd-4824-aa81-bf7dcb481c1f",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.calendario.advanced.1",
+          "activityId": "5ef97d13-e80c-5ae0-afca-592cc0771428",
+          "draftId": "18296e5b-bc05-5dc3-955f-e6b41efa8f0e",
+          "previewId": "ca3e731c-0f9c-4ed6-9e0a-849e3febefb0",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.extremos.advanced.1",
+          "activityId": "977b81e1-b0b3-5271-8916-9d9c6722d489",
+          "draftId": "d7b4ec8b-fc57-5899-a671-4cc60a4bb9f0",
+          "previewId": "063a745f-524a-4d0a-bafe-494683813440",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.oficina-pecas.advanced",
+          "activityId": "096ded9c-faef-54e4-9e0c-80023161aa47",
+          "draftId": "98e77a32-2fca-5180-82cf-a0fcda02909c",
+          "previewId": "28a0546a-a1ff-47fc-826f-e464db5e6888",
+          "draftVersion": 1
+        }
+      ]
+    },
+    {
+      "id": "5ec0eb49-f3a4-50ca-8ff3-002a3ef74617",
+      "slug": "matematica-inventor-basico",
+      "title": "Matemática · Inventor · Básico",
+      "profile": "inventor",
+      "kind": "bibliotecas",
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/5ec0eb49-f3a4-50ca-8ff3-002a3ef74617/testar",
+      "files": [
+        {
+          "path": "docs/aulas-interativas/inventor/matematica-olimpica/bibliotecas/importacao/matematica-inventor-basico-01.json",
+          "sourceInputHash": "7ebf7c8a7b2c9b77056852af453e6ff0a230be1e72bf24d89f9a6d628e38d05a"
+        },
+        {
+          "path": "docs/aulas-interativas/inventor/matematica-olimpica/bibliotecas/importacao/matematica-inventor-basico-02.json",
+          "sourceInputHash": "920533882d55d836e1d865377f7650c12f4290f48cb0d23c0f946ae09ccbc752"
+        },
+        {
+          "path": "docs/aulas-interativas/inventor/matematica-olimpica/bibliotecas/importacao/matematica-inventor-basico-03.json",
+          "sourceInputHash": "2e9664351a144026a658fae018d657dc215efb72f628ff933378d423c64238f1"
+        },
+        {
+          "path": "docs/aulas-interativas/inventor/matematica-olimpica/bibliotecas/importacao/matematica-inventor-basico-04.json",
+          "sourceInputHash": "3a3fd735655f4414945999d0dccb16a3d5386b5cd9a9361d6fbc9fc46067d214"
+        },
+        {
+          "path": "docs/aulas-interativas/inventor/matematica-olimpica/bibliotecas/importacao/matematica-inventor-basico-05.json",
+          "sourceInputHash": "c1c20493bedce2321ca675d7d025d5069b571e0f201e524489e0ca3381e55ed8"
+        }
+      ],
+      "items": [
+        {
+          "key": "fracoes-1",
+          "activityId": "ede3b396-3a44-5c15-a6dc-25ab54109b73",
+          "draftId": "b8f059ef-ce04-599e-8ec5-1fa76c6ebdd5",
+          "previewId": "81046174-817f-4cd9-940e-6853b1b7c4fc",
+          "draftVersion": 1
+        },
+        {
+          "key": "fracoes-recuperacao-1",
+          "activityId": "222f184b-0b44-58c8-a2b4-23793eb8e35c",
+          "draftId": "dfeff9d1-a70e-52b6-9f89-eecec6188a76",
+          "previewId": "86e3e444-cca7-46c0-bdad-ff79a548eb0a",
+          "draftVersion": 1
+        },
+        {
+          "key": "fracoes-recuperacao-2",
+          "activityId": "4c115a23-5e57-5400-b762-75e514ca1b25",
+          "draftId": "bc26bd9f-2c4b-5883-88bf-3266855878c1",
+          "previewId": "1cf85429-df5e-4d4c-be78-a81d00b848bb",
+          "draftVersion": 1
+        },
+        {
+          "key": "medidas-recuperacao-2",
+          "activityId": "9495384e-c463-55b1-8472-8f757469af97",
+          "draftId": "40ddd202-5f51-5a12-9809-93e7a57fb2c4",
+          "previewId": "9d85e1e5-d787-4e11-b0c0-a901d745c987",
+          "draftVersion": 1
+        },
+        {
+          "key": "padroes-1",
+          "activityId": "d37fb597-fe28-54b8-b973-f115e858bad2",
+          "draftId": "9c4e3684-8f77-5926-a919-08ed50eedc62",
+          "previewId": "88e44103-c814-41c0-90d1-cc5dcf371202",
+          "draftVersion": 1
+        },
+        {
+          "key": "probabilidade-1",
+          "activityId": "f27d9a1b-3e8d-5c15-b77d-76761c8ebc75",
+          "draftId": "10102528-2be8-5fb7-9818-2953856496b4",
+          "previewId": "a715f902-ef87-4477-a3c6-952c3b8ee0a8",
+          "draftVersion": 1
+        },
+        {
+          "key": "simetria-1",
+          "activityId": "ed963bd7-bfd8-576c-b6cf-73daceb290d2",
+          "draftId": "be8f9ed4-3e8b-5d69-ae22-dd279e9ada32",
+          "previewId": "ba8777d4-fd50-4bd3-8136-ec5647143051",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l02.complemento-do-inteiro",
+          "activityId": "8461afc4-192b-5bbc-8226-d8553ead46b4",
+          "draftId": "ea3a33ee-7bcc-5f54-a4c4-2817a440c796",
+          "previewId": "232f62ce-f851-4b47-b119-57d295d038bc",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l02.equivalencia-e-razao",
+          "activityId": "20b3a9b0-de79-5210-8136-3c9e10032121",
+          "draftId": "5378cf08-9ec5-5837-b7d4-5a36228c00ea",
+          "previewId": "025123e6-1589-4527-917a-7b6f9d06afef",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l02.fracao-decimal-unidade",
+          "activityId": "552d73f0-26cb-5ad3-9981-ca8935fa7017",
+          "draftId": "836d0a78-3d48-5c58-849f-01b1b922e6d2",
+          "previewId": "70b0aea9-1632-420c-a9dc-1a42de7cfdb2",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l03.percentual-como-fracao",
+          "activityId": "b05471b9-af24-5219-be47-379dd21f24d1",
+          "draftId": "17c342bf-2a93-55df-aa7f-16186af6b27b",
+          "previewId": "62ed08e7-fc87-411a-b501-290b15c74535",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l05.cobrir-regiao",
+          "activityId": "95d20749-0b02-5105-93ff-f282f54f0655",
+          "draftId": "49671d2e-1cda-59fb-be10-bd3d8c72c667",
+          "previewId": "56eeb587-8bc9-416a-9351-4c48d0eef7bb",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l06.espelhos",
+          "activityId": "b5492459-0865-5211-9b83-b85e30b85ef5",
+          "draftId": "d611a1a2-85bd-595e-9d11-ede4367b192c",
+          "previewId": "4d685eda-f619-4de3-82a3-698785e6af25",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l06.mover-e-preservar",
+          "activityId": "1e90db86-e090-554f-9335-dbb107227f9e",
+          "draftId": "bbbe22b8-0d9f-5725-a425-5c6563365eff",
+          "previewId": "34098ce4-9df1-4fb9-a55c-26ea1cd17203",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l06.refletir",
+          "activityId": "6c4b7113-10a6-5bb6-a058-dc674e4a3d68",
+          "draftId": "5a2c60fa-addb-5e48-844c-a0ff6bf8f52d",
+          "previewId": "3aa8b181-7d70-4a73-bab6-2cc9865b54bd",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l07.giros",
+          "activityId": "ac3fcbde-38b8-5e96-9a42-c5f6fa86bbc0",
+          "draftId": "0f807dbc-dbe6-5177-8d7d-9d75cdf163cc",
+          "previewId": "bea6f168-ccb5-4141-ba5d-9d41a243f9ba",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l07.mapas",
+          "activityId": "3f77843c-277a-5d6d-8c36-88bff3ec9dc2",
+          "draftId": "2a2ecafa-a8c8-5daf-a016-5b8032c64f38",
+          "previewId": "0f75aee7-3666-4dd7-8ef3-a9995738ca4c",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l09.regra-com-exemplos",
+          "activityId": "11bef080-6cc5-555e-a902-7a22f0fa50f3",
+          "draftId": "f411c41c-97d4-502d-a7f4-c9f11f9646cd",
+          "previewId": "7de99be9-a18c-40c4-b714-750536f3cc5e",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l10.pares-e-restos",
+          "activityId": "3dbb4ef4-542b-5fa8-acc6-5faf596118b2",
+          "draftId": "899c7596-0399-5fde-b32b-2d9dd0d092fc",
+          "previewId": "ebcb58fa-880b-4d38-b1b7-99392075ef8c",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l13.favoraveis-e-possiveis",
+          "activityId": "6c4d0480-24f5-5a88-a42b-a43900bc06a9",
+          "draftId": "602910a8-4006-57ae-af09-6213331457fa",
+          "previewId": "563378c8-e56a-48e6-9d66-2f6cb2cbc29a",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l13.frequencia-relativa",
+          "activityId": "bb7b108d-4837-5973-889f-f71658ee53b4",
+          "draftId": "6d0a2c6d-14ba-5c87-b546-aa733a0d3493",
+          "previewId": "1d70630d-6b8f-4439-b6d1-904cea49e62d",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.fracoes.basic.1",
+          "activityId": "679e2d78-5e09-58cd-88ee-edb2ccb0ff42",
+          "draftId": "1677cb29-10b8-570b-9858-7dd6eeb0b27b",
+          "previewId": "3307e462-7176-423d-8015-1a1139da20be",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.fracoes.basic.2",
+          "activityId": "787511b8-b108-52ae-b247-d8df6ea28429",
+          "draftId": "01ac5793-4f92-580a-8c46-d2ddf8ef4fe6",
+          "previewId": "0a403bfa-c76d-4256-a6fe-04e0b79db117",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.fracoes.basic.3",
+          "activityId": "26c1f728-fec6-5fd3-bf02-4b6678852ad7",
+          "draftId": "40ac60e3-954a-5116-bc86-a6ee5b22478e",
+          "previewId": "579f84a8-edf7-4a56-b522-6456b86a0f10",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.fracoes.basic.4",
+          "activityId": "37e0eec0-7766-59b4-9953-a9cbce609523",
+          "draftId": "c4c16b1a-4afe-5c67-a5e7-3b7da0b3ac07",
+          "previewId": "103b6d86-ed53-493a-9a6d-75182a4ccf69",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.porcentagem.basic.1",
+          "activityId": "a8ce1091-951e-5583-95ec-d8877503a295",
+          "draftId": "22bda0ae-03a3-5a78-b8f9-84717e8ffdae",
+          "previewId": "49a2eab9-b2cb-449f-9071-7cb5fccd5159",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.porcentagem.basic.2",
+          "activityId": "290b3ab1-c124-5b95-9f0d-21d9d74d5587",
+          "draftId": "d50df1f9-edf4-5bd0-ab84-37edea06a8fe",
+          "previewId": "d0c03886-1e1b-4bf2-9c06-138d9781325f",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.porcentagem.basic.3",
+          "activityId": "57c6ebcf-8af0-5c92-8fbe-c18a06ba2fce",
+          "draftId": "8e0e8697-a53c-5cd0-9859-c9271b17aaca",
+          "previewId": "5d09859a-a5d6-48f5-a2dc-3708427249d1",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.porcentagem.basic.4",
+          "activityId": "18633498-1d90-5ba6-a6a5-3fd5813b999b",
+          "draftId": "17c69f1b-8dca-5d0e-bec2-f76554121984",
+          "previewId": "2d281029-0440-4bfc-be78-b99ee6a966e1",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.proporcao.basic.1",
+          "activityId": "02866a12-d68c-5895-aac1-e3f73fd80ee8",
+          "draftId": "3d3573e8-c84c-5e06-ae9a-a86b64c84e5a",
+          "previewId": "7e81670f-c90b-4df1-a901-0a5836bea6c4",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.proporcao.basic.2",
+          "activityId": "d07b13c1-4337-58dd-9038-122773177971",
+          "draftId": "db7debe5-29c2-5bc4-9460-5a40b4aff662",
+          "previewId": "80aca224-3a90-41a5-a29a-efa217c6b9c0",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.proporcao.basic.3",
+          "activityId": "494a66ba-e844-556f-a353-c373df0cad14",
+          "draftId": "a06691a8-411c-5672-bf18-ddf8b0493ed1",
+          "previewId": "f6f2dcf6-1bbb-4013-af83-dc628c88f2f3",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.proporcao.basic.4",
+          "activityId": "f30be56d-7653-5afa-8418-52232494d68f",
+          "draftId": "539f1f96-29f0-595a-8123-f332768475fc",
+          "previewId": "d604393b-80dc-4141-9524-22a316458492",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.perimetro.basic.1",
+          "activityId": "bafd1bb3-fce0-5963-83bc-f0030c0316f0",
+          "draftId": "fc052ed3-2d4d-50c7-baca-5f1b5fb83bf7",
+          "previewId": "993fffdf-70b0-4411-99a2-e6b137e7bac5",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.perimetro.basic.2",
+          "activityId": "ba15d6e2-235f-5311-a5cf-cda8963d0d12",
+          "draftId": "6c562c20-14b7-5e81-90e2-6af0fa3ce99d",
+          "previewId": "77d9a8a2-6990-448f-a3b1-f309b92a0b5d",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.perimetro.basic.3",
+          "activityId": "c36494e2-8f1f-5d62-81f3-b09752d2915e",
+          "draftId": "1f6c3057-9383-53b3-8eb2-d3643ddff121",
+          "previewId": "b372061d-f61a-4d83-9ae0-6eec85f7ee52",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.perimetro.basic.4",
+          "activityId": "a4c5d6af-0a62-5213-97eb-e44ac318e53b",
+          "draftId": "f9115333-0c6e-5c80-bb1b-227f75309816",
+          "previewId": "3c4b4691-1183-47a9-8989-5e284f2e244d",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.area.basic.1",
+          "activityId": "c49173a3-3f77-5afc-9fbc-fdce74b01dc6",
+          "draftId": "0c5a5451-53a8-57c4-8283-a99a51a02f9e",
+          "previewId": "b555e0b7-c263-4720-b1a1-8d258c101ec1",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.area.basic.2",
+          "activityId": "6c4175bc-5e64-5bd8-bed1-ef0b216feb27",
+          "draftId": "5e03447f-3df9-5b3a-85d2-538331326a40",
+          "previewId": "ea3965d6-2934-4c52-9f32-d0c29dd696e4",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.area.basic.3",
+          "activityId": "239c2a73-1b9e-5c0b-8ff7-92628e3d11ad",
+          "draftId": "78324b7a-6684-5ad5-b875-2c081f589c7b",
+          "previewId": "e654d3ae-c90e-45e5-8845-393e3577b472",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.area.basic.4",
+          "activityId": "a5009906-ebac-522c-8d2d-46f9eee9da8f",
+          "draftId": "0db66c52-bbde-5735-9665-65775f2e447f",
+          "previewId": "e06cc278-acff-4de2-ae36-2f36e9951887",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.cubos.basic.1",
+          "activityId": "5ee90bc0-be85-5138-9911-c7af4cc46e93",
+          "draftId": "5b16e45b-7a1d-5e5b-9210-64e4bea96e88",
+          "previewId": "bb6fd2d6-85dc-4e01-99b7-ca8df18f6a9a",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.cubos.basic.2",
+          "activityId": "7e324c33-5251-5c54-8d50-716b436a9c14",
+          "draftId": "824dc087-beab-554f-9e4b-c8f1c2ee59fa",
+          "previewId": "e0703779-68cb-4cc2-9e26-a5fcdcd558f4",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.cubos.basic.3",
+          "activityId": "0e9e6b21-6153-5a1c-93bb-ba508238c999",
+          "draftId": "7dd9ca9f-54bd-55eb-8042-19513c229612",
+          "previewId": "8b9bc22d-8f28-4a0f-92bf-aa44a0d9f51e",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.cubos.basic.4",
+          "activityId": "b89430ce-4536-5e5f-84c0-8a936142801b",
+          "draftId": "7b3a4269-9c50-5601-b8e2-681104fe171a",
+          "previewId": "3d87bf53-e84f-494b-a2bb-5ab7934d91ad",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.divisibilidade.basic.1",
+          "activityId": "98fcfb05-d808-5051-8cca-5886be9a7b92",
+          "draftId": "5fad9fc8-d0ca-53b7-b9c0-c12107ffd09a",
+          "previewId": "f8d93e5b-d74c-4c5a-831d-400ad9287053",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.divisibilidade.basic.2",
+          "activityId": "f418ca03-5c71-56c2-9ba7-b7da1167dbf9",
+          "draftId": "a78665b4-69fc-5353-bb52-1ecaf5a4f1ba",
+          "previewId": "c030734b-f86b-4051-a466-6f3dc89056ea",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.divisibilidade.basic.3",
+          "activityId": "bb40e6d3-3287-5f03-a270-949eee7efdb3",
+          "draftId": "ad2781be-7339-5f64-bddb-916e06ee1017",
+          "previewId": "be23455b-df17-4198-8e9b-7f5cbcbfd6a9",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.divisibilidade.basic.4",
+          "activityId": "1d76ae29-c91c-52cf-8656-05f1a40eb3d2",
+          "draftId": "5dd4acc3-2eca-5119-8ab5-8359a7fed6da",
+          "previewId": "dd0f6516-7a79-4414-951a-06b47b03d1cb",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.mdc.basic.1",
+          "activityId": "436749c8-b4f4-5fdc-9889-ca0882550c37",
+          "draftId": "c8a6d7bf-0a24-53f4-8655-ec826e006f46",
+          "previewId": "3a89520d-9c90-4003-b360-8bd8a7056da8",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.mdc.basic.2",
+          "activityId": "136c83c6-ad95-5807-9ed7-8da3a50fd041",
+          "draftId": "9d24847a-f37d-56db-9ca2-f7c7aad3155c",
+          "previewId": "a3b2281c-410e-40ec-acbb-bea1dd8d4a82",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.mdc.basic.3",
+          "activityId": "493fbab6-b0dc-57de-b940-bef6f3271b1e",
+          "draftId": "859a390f-4bab-5eda-a2db-e703e1b6381e",
+          "previewId": "e7e5c392-7d90-4ba8-b23d-2660539f0d28",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.mdc.basic.4",
+          "activityId": "166d4cd4-dfbc-5360-b20e-3fcfadeccce4",
+          "draftId": "47b8f7b6-0ab6-5c39-a282-4e283fd80d1a",
+          "previewId": "af138e05-4dd6-4da6-8341-c3ce34363f90",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.paridade.basic.1",
+          "activityId": "081b1978-74e7-5f33-ba3e-44e345588307",
+          "draftId": "a9d4b4a6-42af-5962-8ea8-6c0863b28e69",
+          "previewId": "98b40f01-a573-40be-a0ab-e3413d0c1e42",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.paridade.basic.2",
+          "activityId": "f931371c-83b4-5b41-ad10-1859912cdb05",
+          "draftId": "a5285392-c63b-54f8-9c23-1d184125d45a",
+          "previewId": "ef672cb8-c940-46f8-82ec-c3ae247df73d",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.paridade.basic.3",
+          "activityId": "356525b0-ce04-5cb5-8344-1dd709f2f786",
+          "draftId": "13e2f1a4-42d2-52e0-9229-b05776e1d00c",
+          "previewId": "8e65b2d7-2e6d-474e-bf76-fe62e5ed24e5",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.paridade.basic.4",
+          "activityId": "6b6036b6-c78b-50f7-8727-2075c9dd2eb5",
+          "draftId": "7469668d-6545-5b20-ac3c-0ce5ca14c793",
+          "previewId": "9581c281-008f-4734-8edf-86a3808024bc",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.gavetas.basic.1",
+          "activityId": "9198a135-9a87-59b5-9a34-c0691bbdaf0c",
+          "draftId": "43c094fc-ab5c-5232-b194-d7eb65d58de2",
+          "previewId": "1bca67c9-54da-4ddc-bd6b-e3e87ca39131",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.gavetas.basic.2",
+          "activityId": "c11c0d35-221c-541f-a91b-076ca3b11f0f",
+          "draftId": "94db9e38-188a-58db-a720-645594fa4866",
+          "previewId": "fd87147c-3c3d-4919-800f-ede37c6ba07c",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.gavetas.basic.3",
+          "activityId": "c323365d-4b8f-596f-9c41-d0d947a9413d",
+          "draftId": "a8658a93-e3a5-5a9a-bf64-adbe737bfae0",
+          "previewId": "78b53f1a-0fb8-4517-ae6e-6f1679c7684a",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.gavetas.basic.4",
+          "activityId": "97d12c24-728c-5457-a5a1-17a0e18d3810",
+          "draftId": "4d8ef8db-044a-572c-9d43-d4a60dd4bb3f",
+          "previewId": "ecccdedd-3afe-4887-8ef1-0443752f141f",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.equacao.basic.1",
+          "activityId": "4ddadedf-c207-53c6-93e6-050cc577dc67",
+          "draftId": "60ff7a11-e6fe-5ed8-be09-680c4ee517a5",
+          "previewId": "f5e1a8ba-aec0-47e2-ae52-3f5d94a879d4",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.equacao.basic.2",
+          "activityId": "dfe86749-26b6-5764-adc2-4f7988fd4108",
+          "draftId": "49a5eb64-c0b3-53cf-bee4-cbff2b4de81b",
+          "previewId": "931c1ef0-89c0-4f4d-9853-442df0072493",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.equacao.basic.3",
+          "activityId": "4bfe1e5a-f80a-5cee-a36c-2cc379987c69",
+          "draftId": "e7d113b8-d5a2-5ba1-8e84-0c2b91b25d38",
+          "previewId": "0ff2657f-793b-42ac-b5e4-397eeb205d38",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.equacao.basic.4",
+          "activityId": "58155b33-e837-5035-8160-5b10cd5813f0",
+          "draftId": "8a2a5bab-4607-50eb-8c5f-16d3aa11e238",
+          "previewId": "bf78be67-2436-4ff0-b79a-c1e566e4ff02",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.potencias.basic.1",
+          "activityId": "d9693fce-8edb-5118-94c0-f7ba22a959e1",
+          "draftId": "68561c23-1ff8-530a-8bde-4730bf244a85",
+          "previewId": "ba9d10ba-779c-4cae-ac76-17e3fd4ae7c1",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.potencias.basic.2",
+          "activityId": "798eb7c3-54c4-5cfc-b955-f658cebb13b3",
+          "draftId": "b533b939-c9e3-5029-b1ce-40ff5271ec96",
+          "previewId": "ec612287-3b93-4536-8d17-dfd80f6d839d",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.potencias.basic.3",
+          "activityId": "a381cfee-95a9-5006-b5eb-b5591f291c9d",
+          "draftId": "0dff97ea-7484-5ff2-a12e-b53607d15590",
+          "previewId": "611e9f6f-fa50-4116-af09-30e962516547",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.potencias.basic.4",
+          "activityId": "40580ab0-a187-5574-99c0-909834d83397",
+          "draftId": "837ae32e-8669-5088-b9e4-6aa173375c4b",
+          "previewId": "995d10e9-8c36-43b3-93eb-7501eddf5433",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.angulos.basic.1",
+          "activityId": "d9a3c765-a2d5-5ae1-8ea2-c84a0216a541",
+          "draftId": "04d0f3cd-01dc-5b9a-b09e-ef2c7ce79ec3",
+          "previewId": "7e19158d-65e8-455f-95ad-37f71b4039b5",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.angulos.basic.2",
+          "activityId": "be45683e-8f37-5c22-ac0b-257a9597850d",
+          "draftId": "3199ec34-136b-5906-a68c-a7cae1d9d159",
+          "previewId": "80c94de8-1d1a-4b6e-910c-906188b8dde6",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.angulos.basic.3",
+          "activityId": "872e49b1-7270-574e-a6ff-1c2f8b0a930b",
+          "draftId": "3a6abbeb-5ed4-5cd0-bf54-2be308f337ff",
+          "previewId": "a224f42a-95d6-4211-8a76-db81ca497364",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.angulos.basic.4",
+          "activityId": "74d03612-f2e9-5bfd-acc0-cb0114f4660e",
+          "draftId": "c2be79df-a476-52cd-9c28-fea26e683d18",
+          "previewId": "22739927-a54d-483d-8084-c6293e173943",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.circulo.basic.1",
+          "activityId": "c0117baa-7b8b-5e14-bb9e-504dc3b67562",
+          "draftId": "e8fa3883-41de-5669-82d0-6f0aac3afbb0",
+          "previewId": "43fb00ad-563c-46bb-81e4-36377357bf45",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.circulo.basic.2",
+          "activityId": "dea4f0b7-9142-5360-b023-9ee35299d5a9",
+          "draftId": "617ae0b7-9676-5fc6-a8ae-7c2503863618",
+          "previewId": "64741e8e-b475-4927-b6ef-87264ac5598e",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.circulo.basic.3",
+          "activityId": "fe3543ed-582f-5b23-940f-500b35a56392",
+          "draftId": "bbe271ed-4ebb-517f-a6df-5c96a0378603",
+          "previewId": "42d7fe4e-20f7-4e66-9d5c-a21ddadcd6ad",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.circulo.basic.4",
+          "activityId": "77793fc1-a12c-522c-9135-f4c41e788443",
+          "draftId": "f78c96ef-86fb-50a6-8f9f-c965fc7314fc",
+          "previewId": "a54a81c1-0da2-423e-b493-e7cb0c66ff80",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.coordenadas.basic.1",
+          "activityId": "807da792-494d-5324-b06a-6a8a45cb156e",
+          "draftId": "a3f0fb6e-9eca-5390-b967-c46a8a045f22",
+          "previewId": "36b7e3ce-7fa4-4e62-829e-1f608427805e",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.coordenadas.basic.2",
+          "activityId": "5104608d-f701-5e12-9d38-e858fc70f89a",
+          "draftId": "87fa8b2f-c8c2-5cf1-8cd6-687391004784",
+          "previewId": "279d9197-898d-4337-ad70-77a646a4fde8",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.coordenadas.basic.3",
+          "activityId": "95394ca7-9b3a-53c9-8af8-5c03eb48aa03",
+          "draftId": "73236569-46f5-5296-a8d4-ddae70423937",
+          "previewId": "c05b392e-5a97-4ce1-8d58-6ee0b20cfabb",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.coordenadas.basic.4",
+          "activityId": "b47e7ba9-69ff-5170-934b-7242c58292c1",
+          "draftId": "6a49dd3a-67ec-5ddc-8698-56efaed20924",
+          "previewId": "c115ab5e-d514-4347-8d7e-e8aa1f6643fa",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.contagem.basic.1",
+          "activityId": "b514690a-5a8e-5549-bee1-fb15467c5b84",
+          "draftId": "da20ad8f-7f12-55b5-84bf-e04cb694aee2",
+          "previewId": "509375dc-075c-440e-b0a0-3a615b6fa2d2",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.contagem.basic.2",
+          "activityId": "03abdcc3-96d2-5c32-82d1-1a5b31da21d0",
+          "draftId": "4d7fac3a-6e85-5111-8395-8631d872cebe",
+          "previewId": "b97d887a-b796-4006-813e-89b2e3234db6",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.contagem.basic.3",
+          "activityId": "6b68b6d3-ff08-50a2-b0ef-70ea5fb55345",
+          "draftId": "43a49206-1783-590e-9dcb-27b2fa01f370",
+          "previewId": "b0fea096-7fe4-43ba-962e-7eca759eb9fe",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.contagem.basic.4",
+          "activityId": "39da18e8-eec2-51b7-b14f-5e34fcb2485b",
+          "draftId": "5932c06a-5141-5a56-9c3c-8cb34da24800",
+          "previewId": "5379c9bb-6254-42db-bcdb-1032f527d34f",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.caminhos.basic.1",
+          "activityId": "94a1dc53-b9f6-5678-b70c-2804ea14512b",
+          "draftId": "41a7cbee-e63c-57ee-a76a-46495519fc41",
+          "previewId": "0fa82275-669b-457e-a333-ecaae31bf2db",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.caminhos.basic.2",
+          "activityId": "dce18753-de55-5048-962f-4531bac9b084",
+          "draftId": "d2a16856-c2b7-5ffc-adc8-c7edd820a9bf",
+          "previewId": "8344e4b0-196e-47d2-89cc-11b766f23af6",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.caminhos.basic.3",
+          "activityId": "41152b34-cd38-5c26-836e-968d96d76a76",
+          "draftId": "88e66a39-9db7-5ffc-a4fe-bc38ab2eacbd",
+          "previewId": "2ef6bea9-4284-4ddc-9d99-be0b3f6f4a7a",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.probabilidade.basic.1",
+          "activityId": "c88c1c81-651c-548f-9719-ea715feec0d2",
+          "draftId": "cc35b895-69e4-55fe-8c24-5eb925d58811",
+          "previewId": "a4073da7-952a-4816-a22f-49e65a5351ae",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.probabilidade.basic.2",
+          "activityId": "95b4763b-ff62-5fb7-8948-374627560617",
+          "draftId": "1b84bba6-05a6-597b-8857-a4628513785c",
+          "previewId": "91b6043c-19ee-403b-a082-9f2108ed431a",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.probabilidade.basic.3",
+          "activityId": "efc9557a-6b42-559e-bff4-5eb1ce8c89be",
+          "draftId": "edcc3fb5-482b-5cee-99b7-b28477ce791f",
+          "previewId": "7fef586f-e13e-45a8-bb2e-c3f82a6b9db7",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.probabilidade.basic.4",
+          "activityId": "369f69c1-ac3f-5dca-aa71-89cc272da5ec",
+          "draftId": "8df4d37b-e5cf-5f7f-ac37-482613e9c9c5",
+          "previewId": "7e3d9e10-385f-4ef2-960c-7321669ea6be",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.invariante.basic.1",
+          "activityId": "c80b0597-70c2-5580-b4a2-22ca4a63ac5c",
+          "draftId": "de53ee75-b8c1-5772-b210-d959eb8ac2c6",
+          "previewId": "bddeb599-ed31-4b7f-acfe-f7e9adb0aa4f",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.logica.basic.1",
+          "activityId": "68adcd5a-c784-502b-866d-3715eae3b86c",
+          "draftId": "a10dd319-d1ab-5762-9e61-0552d55cf250",
+          "previewId": "f2643ead-9243-4b63-bec4-c9acec91523e",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.dados.basic.1",
+          "activityId": "870427c5-3a4c-5ca4-b332-9609bfaf43b0",
+          "draftId": "5404bcb5-181f-5377-af19-741fde7c8a07",
+          "previewId": "adb397ad-d3cd-423e-adfd-0051fa992096",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.dados.basic.2",
+          "activityId": "f946bcc1-6102-51f5-bf15-122ae6d1370c",
+          "draftId": "616880b1-5bab-5dbb-ad34-2f41220823f8",
+          "previewId": "6434082f-0e16-4f53-bd39-13f12856abd7",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.dados.basic.3",
+          "activityId": "8563964b-05a5-5e44-87b7-3d76d6a47005",
+          "draftId": "2c23788f-c99b-55e1-b554-4fb1bee566de",
+          "previewId": "5b1172a9-f1d4-4c24-98e3-12da74262210",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.dados.basic.4",
+          "activityId": "68653764-0f81-591c-bdbf-45a320f3e57c",
+          "draftId": "eef3c0d6-1420-56dd-a8be-1241391103fb",
+          "previewId": "ae7f6321-1cd5-4b51-abfa-63583b763048",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.trocas-posicionais.basic.1",
+          "activityId": "749cf01a-53f6-527b-9ef4-4f38ccdecad2",
+          "draftId": "4d513621-ddcb-52c7-8d36-3c6132dd9291",
+          "previewId": "620a17d6-aeb8-43a2-a6b2-9a249cc9773e",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.trocas-posicionais.basic.2",
+          "activityId": "9c5dbad6-e9eb-5958-bdc4-ca0ea8889263",
+          "draftId": "e288e5a3-7cbd-5e44-b73c-fa8aa22091a5",
+          "previewId": "cd7def75-eb2f-49c5-b1fe-2baab58309d0",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.trocas-posicionais.basic.3",
+          "activityId": "36f7f3a7-6c5d-592b-bda1-0fc94fd6b7fa",
+          "draftId": "885d8e28-d2e7-5165-ada4-74d43fb3124f",
+          "previewId": "e245b67f-4c49-4d19-9076-2af0cb9ab65b",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.trocas-posicionais.basic.4",
+          "activityId": "7b2b135e-2501-5f55-935c-89a3ffe5afb7",
+          "draftId": "4b02c6d2-d858-5cfb-91b1-a7405dd75237",
+          "previewId": "c9aebe87-cace-4305-8cbc-ac7b00669910",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.multiplicar-decompor.basic.1",
+          "activityId": "580857cc-dd2f-5767-9c21-e2658c1b4588",
+          "draftId": "daa1f8ef-dcb9-572a-8dfd-e9351e7eedfc",
+          "previewId": "de799918-2b17-49e2-82ab-813641b9e9ec",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.multiplicar-decompor.basic.2",
+          "activityId": "4399f532-7904-53e3-914b-0974d7189fad",
+          "draftId": "0fd8951e-312f-57c8-8e41-ac5fee843f64",
+          "previewId": "b15cd085-a4b6-4bbb-bece-daeab503e3be",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.multiplicar-decompor.basic.3",
+          "activityId": "8fb28f39-7d13-5576-949a-25a048ac9d9f",
+          "draftId": "bc765d85-a00f-5558-a1dd-187e2a7b06f3",
+          "previewId": "cc9e40d9-c70a-4245-9569-d8b228a265f6",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.multiplicar-decompor.basic.4",
+          "activityId": "c7fa45ec-d99f-50f3-ba3e-3d1766ec977c",
+          "draftId": "5c763994-54b3-548c-82bc-dda0d83f0987",
+          "previewId": "20998f2e-5c61-4bf7-9749-204ac17e2325",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.divisao-euclidiana.basic.1",
+          "activityId": "260ef3d5-3ee1-51b7-a7bc-e51b6fbe1a7c",
+          "draftId": "9ad7ce96-db9a-524b-b02b-f217d79fb313",
+          "previewId": "ff358f76-f642-4d9e-a34c-70bbc8b18bd9",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.divisao-euclidiana.basic.2",
+          "activityId": "32239766-5e93-53e8-850f-ffda01e53e15",
+          "draftId": "09706e25-10c3-5139-96e5-200db7747393",
+          "previewId": "01a01fef-3601-4db8-aaa6-87dd8cfb65f5",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.divisao-euclidiana.basic.3",
+          "activityId": "c159b74f-1df2-5b25-ba04-895cf41e5d79",
+          "draftId": "e19cc8c6-1cf7-515c-a7f0-3e028811cee8",
+          "previewId": "0a5f73a7-56a0-456e-b41a-0b2c5d760a71",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.divisao-euclidiana.basic.4",
+          "activityId": "156db78c-9144-508d-b0fd-a920158470e2",
+          "draftId": "825c9bd3-f093-5109-b8bd-28c21f7c0703",
+          "previewId": "3ed8935c-e867-4bc4-9447-5bbb4c79ba64",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.poligonos.basic.1",
+          "activityId": "15ee98f0-e573-5a06-acdc-66d03f42d828",
+          "draftId": "fd75e26e-5c16-55ab-acb8-95c6cfb0bbce",
+          "previewId": "09658d28-231c-42d1-800f-f84b7a05fdf6",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.poligonos.basic.2",
+          "activityId": "fb531015-39c9-5d98-b46e-d97b0ca26ecb",
+          "draftId": "4f4f67a8-a950-54dd-ac53-b2114432117f",
+          "previewId": "9a193fcd-ee9d-45b0-8357-154d49fa5380",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.poligonos.basic.3",
+          "activityId": "b5a8341d-20e1-53aa-9ea8-ddac262cc940",
+          "draftId": "2e7894d1-ba4d-532d-b2ee-010ffbabc2cc",
+          "previewId": "06b5eb96-fba6-4375-bd62-6e2c4d745ffe",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.poligonos.basic.4",
+          "activityId": "9cbab586-04f8-5de9-ae6d-27a7a940e913",
+          "draftId": "256aeb14-b58e-5463-87a3-c4272745a025",
+          "previewId": "df373e84-f0fe-492e-98ca-31441dd5bb93",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.quadrados-magicos.basic.1",
+          "activityId": "8fa311e6-12ce-54cf-b1a9-e8d40bf8eec5",
+          "draftId": "d6ac7266-3682-5508-a386-e035a9f99659",
+          "previewId": "a209df8b-ceb0-4331-be07-ba8425424e74",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.quadrados-magicos.basic.2",
+          "activityId": "54d3159f-1f78-59dd-8ebc-5c9628583aec",
+          "draftId": "02d3edca-0ac8-5830-b8b0-30eacd9171d4",
+          "previewId": "4ee1ba7a-299d-4ef0-89d7-ab33103b0554",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.quadrados-magicos.basic.3",
+          "activityId": "d7df9f1d-4e24-594c-9246-a2d38b9dffa9",
+          "draftId": "eb2d2f7d-d557-5628-92e7-44577908ec25",
+          "previewId": "152f399a-61fc-4b78-abb0-30811d0250fd",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.quadrados-magicos.basic.4",
+          "activityId": "7177f7c7-9c56-5899-91db-9da6bcdeb846",
+          "draftId": "d71fe23d-2f29-5279-bbbc-82471345dc03",
+          "previewId": "6fc8faee-d303-4e86-b7c6-e58dd2904b6a",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.algoritmos.basic.1",
+          "activityId": "76da054b-bf82-527e-a086-86ee5f19bac3",
+          "draftId": "8c1eb219-8e6c-5959-a067-641e06ee2089",
+          "previewId": "4f5fb15e-0c53-4a2d-b894-4bda4dacdb0d",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.algoritmos.basic.2",
+          "activityId": "e8fae57d-ee02-5d95-88e0-27b3a91ca91d",
+          "draftId": "d06fae50-5ee5-5744-885e-83322e67ef8d",
+          "previewId": "7b8c6467-88fe-42d5-91d5-02723adbe2e8",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.algoritmos.basic.3",
+          "activityId": "7207d5c1-7721-5475-8037-9f0ca53c26b6",
+          "draftId": "068feffd-cb7c-5b2e-96dd-9b2f1a4d4167",
+          "previewId": "9212ab78-0089-446c-abea-48e6f94ed8a1",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.algoritmos.basic.4",
+          "activityId": "452a03b3-fe08-53fb-abe5-bd01307146c1",
+          "draftId": "12dcc13e-9a24-52e9-94e1-72abbbc2716e",
+          "previewId": "1cb35d6f-60c2-4c96-8ae6-a2700a967777",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.decimal.basic.1",
+          "activityId": "94d247b5-8edb-5cd3-ba3e-af5594faadc2",
+          "draftId": "0c8b2322-ad10-5465-9470-0aad3d8e9ba3",
+          "previewId": "00822d66-232b-4677-9953-7884b35a3e83",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.decimal.basic.2",
+          "activityId": "2fc885ef-2e76-5270-a2a6-026bfd69d2ab",
+          "draftId": "169664ed-a4d3-51a6-95c8-7f0cc4a80240",
+          "previewId": "d6c9d22e-650a-4fec-970f-093f808e30ab",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.decimal.basic.3",
+          "activityId": "7cc2d7db-2a3f-5d77-b28a-a2f07ae0e08d",
+          "draftId": "ec1a25c9-b3ff-5b4f-9537-db55e4f719c0",
+          "previewId": "50248e7b-17cc-48e2-9e6a-12ebd0f7c0ef",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.decimal.basic.4",
+          "activityId": "db1bf6e5-6c5e-5181-8864-27bad96dca34",
+          "draftId": "4d7abfc0-deab-563e-b413-81946d7db146",
+          "previewId": "e3d59ac5-2791-49ce-b9c3-d1a5f8cfb427",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.igualdade.basic.1",
+          "activityId": "58a4c212-5d6e-522f-95c0-25ddbbb2339f",
+          "draftId": "57b2c824-5fe5-5a51-88b8-aeb17eadd620",
+          "previewId": "dd6331aa-fef8-481c-bc22-4826bddbc48d",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.igualdade.basic.2",
+          "activityId": "560ed6d6-51dd-5d3d-9604-60acb95797f7",
+          "draftId": "5a92c20c-5552-5169-b12b-1642f7700601",
+          "previewId": "2317e211-2b49-4ed2-90ee-79f5c5a6f552",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.igualdade.basic.3",
+          "activityId": "f4967993-acaa-5e30-8b31-81b20298f99f",
+          "draftId": "07eb4e4a-1850-5cbf-9f20-46b6c008bc11",
+          "previewId": "f064fa5f-477a-429c-8b6e-09f683004fa1",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.igualdade.basic.4",
+          "activityId": "73b18532-7651-5325-959e-4093ea925d6c",
+          "draftId": "f4c22af5-7c20-54ab-9376-92de0ed528aa",
+          "previewId": "4734dc2b-71b1-498c-bb8c-98e59bbe1583",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.fila.basic.1",
+          "activityId": "7b15ec4c-cb49-50fb-8e52-3431f99e9ca1",
+          "draftId": "28446b2e-a987-5a37-a3b4-aaafd05e6494",
+          "previewId": "761aa681-1828-42d5-9d80-66eac959b2ef",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.fila.basic.2",
+          "activityId": "f4e28903-1990-5d95-b0b1-058798514792",
+          "draftId": "93abb408-e2f8-5f28-ae1f-e0edfbb97db5",
+          "previewId": "c2a1911d-4c1a-49d6-a3a7-ff266c1b92dc",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.fila.basic.3",
+          "activityId": "8bf1f202-4485-5b66-90f0-fc9a1675e035",
+          "draftId": "84adb970-0f85-5726-88c8-83c54b4b0916",
+          "previewId": "4b638897-ecef-4889-a343-9639af7afeea",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.fila.basic.4",
+          "activityId": "515d56e6-44f1-502f-b143-3cd62dc0f628",
+          "draftId": "7369e686-f8eb-535f-9098-a0361e902f43",
+          "previewId": "e3edf867-ba39-4daf-bb62-6428bca74695",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.ciclo.basic.1",
+          "activityId": "098c7136-4765-5da0-8e00-c5ee126ecf2b",
+          "draftId": "f4830ec4-890d-5ec2-8ff2-3eafdc03ea96",
+          "previewId": "c9cff0d3-cd2f-40af-8483-5e44bab2dc58",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.ciclo.basic.2",
+          "activityId": "56629726-f21c-52c1-b13f-5d758c638ab6",
+          "draftId": "7bb4cff0-5759-5b1c-b53a-8e6a8bf06200",
+          "previewId": "e4638942-f5e2-4977-8260-75729d55f979",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.ciclo.basic.3",
+          "activityId": "dc98a077-ec78-5425-9a7d-7f740092957c",
+          "draftId": "979b6a3a-4a7e-5b42-8ac2-feb724932e30",
+          "previewId": "779426a1-a6b5-4799-bbf4-75774fe94b6c",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.ciclo.basic.4",
+          "activityId": "f9fe087e-abaf-5374-a55d-d0c92443116a",
+          "draftId": "ed9796af-0a4b-5437-a350-18c3e49ff2af",
+          "previewId": "e09d011c-1cd5-4fe1-986c-13b68523be39",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.espacial.basic.1",
+          "activityId": "1bd14845-9da0-5084-bf38-a2355d1b1072",
+          "draftId": "33f5c126-66e5-57b5-8412-e4f23f01603d",
+          "previewId": "60c6d15a-0d84-4b96-87ab-ed7b92cb7600",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.espacial.basic.2",
+          "activityId": "365835ae-726f-51c7-b197-7af4a521e002",
+          "draftId": "72aa9f18-fdf3-500f-ba9d-3d43cdba185f",
+          "previewId": "99c93989-eea1-4f30-bc52-af7df5102002",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.espacial.basic.3",
+          "activityId": "5e793946-45ee-5826-ba30-1f2f33da5fb3",
+          "draftId": "66c9d60e-dcc9-512b-b9d1-26ab4bf776a8",
+          "previewId": "98e277e9-bb6f-4874-862e-7a310494df5f",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.espacial.basic.4",
+          "activityId": "f859d8f6-bef9-5519-80fd-729f7d7e3322",
+          "draftId": "c8e055cf-dbbd-5256-bc14-0bbbd884fb6d",
+          "previewId": "51f58518-d0e0-4fd7-9e79-a63d703d2e37",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.conjuntos.basic.1",
+          "activityId": "56819d29-0205-5c9e-a4e0-6d52b9873293",
+          "draftId": "9304ab01-08f2-5ff5-8085-bd5b5af92808",
+          "previewId": "e272b0ce-3ba5-4b3e-809d-77fdd2121d14",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.conjuntos.basic.2",
+          "activityId": "01cb441d-a064-53b7-b4c9-40a7d3aa3dfb",
+          "draftId": "efc0c3ed-20e6-539f-a285-f504fc8377b8",
+          "previewId": "15a76deb-e1c6-4672-8748-09348f03c316",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.conjuntos.basic.3",
+          "activityId": "b44ca48e-d5d1-5154-ac06-82cffd814ed0",
+          "draftId": "b427b614-6ab9-5259-8984-6051d20d8102",
+          "previewId": "94a776c7-ff4b-4a13-9736-03457c6444ac",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.conjuntos.basic.4",
+          "activityId": "40780e7c-6ced-5c3a-a0a6-5e3c0961953e",
+          "draftId": "d45b52ea-5261-5916-917b-40bd90d61a89",
+          "previewId": "87e549f6-8a07-4e2e-ac22-fb29cdca6ccc",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.operacoes.basic.1",
+          "activityId": "55ac7d8f-52f0-5781-a5c1-0c4c477f01d1",
+          "draftId": "89ca55bb-5397-5a8a-8d9a-bc5b82f9e790",
+          "previewId": "e73cbcf2-b082-4252-b78e-cf00d421b19c",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.operacoes.basic.2",
+          "activityId": "4e51c0d6-6b80-5165-9128-ac6943c207cd",
+          "draftId": "2660f15b-b1d4-5a0c-b833-270214127534",
+          "previewId": "e7443f36-bc8c-4c78-819a-33a822ccfc8a",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.operacoes.basic.3",
+          "activityId": "83cf633a-412f-5223-9c40-9f6c7f80eba7",
+          "draftId": "6b3e409a-fbca-5355-a54e-7b4699f360dd",
+          "previewId": "04579fc9-61ae-4f91-ae38-e61f8ec044c2",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.operacoes.basic.4",
+          "activityId": "b10d76a3-a65b-597a-940a-294fc200c246",
+          "draftId": "54fbf6fb-12c2-5f3c-aaf2-08d173e63b9b",
+          "previewId": "357637fb-5e2f-4588-86d7-4758f095466b",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.medidas-unidades.basic.1",
+          "activityId": "14961f30-551b-5269-8d07-1b194d41cf46",
+          "draftId": "2958c855-6a20-5131-b66d-deea453144bf",
+          "previewId": "fa89843e-66a7-4eb8-8eeb-18441955b9e2",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.medidas-unidades.basic.2",
+          "activityId": "e7ea6e66-7875-5175-9391-ee006f7efcf7",
+          "draftId": "ceadcc35-19ee-5cef-950b-2b83a80a4b54",
+          "previewId": "b10030c9-6524-4cf0-a73a-986270826574",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.medidas-unidades.basic.3",
+          "activityId": "6718ff0d-6ed7-560e-942d-01029e6c7614",
+          "draftId": "fab3215b-6a2e-550f-9d41-17a63b75b408",
+          "previewId": "ca799cb7-a14d-4cf6-873d-2e56bc58190f",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.medidas-unidades.basic.4",
+          "activityId": "e3673630-35f8-5c32-96c2-301a2d444780",
+          "draftId": "7dff4e67-0a97-5f0a-bac2-65cd9489ea9a",
+          "previewId": "9509301d-a22d-409a-a798-e41dd6135307",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.calendario.basic.1",
+          "activityId": "d80e71dc-c860-5a08-af90-564cfa73ae3a",
+          "draftId": "591055a5-2a96-5fc0-85fd-f46933cf9577",
+          "previewId": "7fba5683-4539-4fc4-b301-6553b5af113b",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.calendario.basic.2",
+          "activityId": "dec33dd9-e056-579d-8ccd-2792cdd62838",
+          "draftId": "0d6ce464-f940-54f4-9ea0-e3414c121953",
+          "previewId": "665db1b4-fc34-4e91-9760-235b0d015bb5",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.calendario.basic.3",
+          "activityId": "620d6b8d-b295-5be5-bc59-825d5d9d9f6e",
+          "draftId": "fce33a1c-b07a-5ad7-8b4f-8b8827685124",
+          "previewId": "9b8b2a81-0490-4ac7-bf52-383c435309ec",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.calendario.basic.4",
+          "activityId": "508b06bf-d8a7-5ef2-8c62-bf4dabe0094b",
+          "draftId": "511130a4-5cc6-5fbc-9042-83852ed206af",
+          "previewId": "5ce972d7-0dbb-44a1-8b2a-00949c89ac07",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.extremos.basic.1",
+          "activityId": "cb518aad-790c-521c-a196-6112d5b21ef1",
+          "draftId": "eac642c2-f77a-509d-99ee-a89968ec52cd",
+          "previewId": "2f45bb6f-d014-473a-a095-89f79c9e8bd9",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.extremos.basic.2",
+          "activityId": "0019add7-f726-5665-92d4-7de76c4e9c60",
+          "draftId": "95e54295-4410-5d15-ba46-d50d38235968",
+          "previewId": "e9413ef0-fa6c-4ad2-a9f1-255d4d5df3b8",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.extremos.basic.3",
+          "activityId": "de34b405-621c-5cb2-b99c-3b97571a2326",
+          "draftId": "8abacc42-02ab-5fb4-9538-927e13af3cb5",
+          "previewId": "f1c3c637-b9cd-419f-b357-5a7b657b2293",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.extremos.basic.4",
+          "activityId": "ca62ae33-6f62-5ca0-a8e5-61510b39ec10",
+          "draftId": "31af4be2-1ca9-53bf-b39f-0f44ae5ad2e6",
+          "previewId": "2ad7536a-927a-4b39-868d-1838d8db7dce",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.oficina-pecas.basic",
+          "activityId": "6cf73993-aa89-59ad-b87d-f89bd8149b1a",
+          "draftId": "246a42b5-4571-5738-b384-6d0b9b0a16fd",
+          "previewId": "b4a8a6a4-ed83-4547-be9f-6b51e618644f",
+          "draftVersion": 1
+        }
+      ]
+    },
+    {
+      "id": "d71dba74-c0bc-5a34-b42b-c37e628e7ff2",
+      "slug": "matematica-inventor-intermediario",
+      "title": "Matemática · Inventor · Intermediário",
+      "profile": "inventor",
+      "kind": "bibliotecas",
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/d71dba74-c0bc-5a34-b42b-c37e628e7ff2/testar",
+      "files": [
+        {
+          "path": "docs/aulas-interativas/inventor/matematica-olimpica/bibliotecas/importacao/matematica-inventor-intermediario-01.json",
+          "sourceInputHash": "05b8f969fc83fdda3774e8342b3f3d0dc0f0e78d9486c41c338561f10962ff7f"
+        },
+        {
+          "path": "docs/aulas-interativas/inventor/matematica-olimpica/bibliotecas/importacao/matematica-inventor-intermediario-02.json",
+          "sourceInputHash": "c327ee9e0064356682c7112ce9af6518ee5e88e1d417722d8cfc348154ae436d"
+        },
+        {
+          "path": "docs/aulas-interativas/inventor/matematica-olimpica/bibliotecas/importacao/matematica-inventor-intermediario-03.json",
+          "sourceInputHash": "b81073d65f29cbbc5d4cc6496e0aba45f613053ae9af906fa4186da24a132711"
+        },
+        {
+          "path": "docs/aulas-interativas/inventor/matematica-olimpica/bibliotecas/importacao/matematica-inventor-intermediario-04.json",
+          "sourceInputHash": "3b323d439085c30035986dddc7a33dc57d899029c27a730c08af7a4e71eff950"
+        },
+        {
+          "path": "docs/aulas-interativas/inventor/matematica-olimpica/bibliotecas/importacao/matematica-inventor-intermediario-05.json",
+          "sourceInputHash": "0afc9afeb774ac640829ddb8f802e5f689f423e8d8bd390564f32791102a38cf"
+        },
+        {
+          "path": "docs/aulas-interativas/inventor/matematica-olimpica/bibliotecas/importacao/matematica-inventor-intermediario-06.json",
+          "sourceInputHash": "e1d44a7cdd6862bcd4bc0a40c502c16db412da02243f75a212578d96eb8d482b"
+        },
+        {
+          "path": "docs/aulas-interativas/inventor/matematica-olimpica/bibliotecas/importacao/matematica-inventor-intermediario-07.json",
+          "sourceInputHash": "ec8c96732f11a42fe5d68a27a993485aa420298ba03a09eb8a4cd0e30305bf79"
+        }
+      ],
+      "items": [
+        {
+          "key": "contagem-1",
+          "activityId": "571ca483-8992-5e1a-80cd-873119b98e9f",
+          "draftId": "66f1edde-ce73-563c-b0e8-a45e02c0ba48",
+          "previewId": "f02e7259-8e83-4f3e-b5b9-0297f337a69c",
+          "draftVersion": 1
+        },
+        {
+          "key": "contagem-2",
+          "activityId": "4a44c73c-9523-56e9-8512-0369f6f2ed72",
+          "draftId": "141e9227-3368-577b-b195-f4d6a7eb5e32",
+          "previewId": "8dfd7121-5269-4cb0-a63b-afb64d508a6c",
+          "draftVersion": 1
+        },
+        {
+          "key": "contagem-3",
+          "activityId": "315e3243-173d-5741-b55f-956468978906",
+          "draftId": "a3d653e7-cc43-59a0-a4d9-6d14254ef9a1",
+          "previewId": "c06a3f21-9ce2-4409-b5a5-ed5032888a59",
+          "draftVersion": 1
+        },
+        {
+          "key": "contagem-recuperacao-1",
+          "activityId": "d7c02285-5454-558b-9783-e63b22b22ae3",
+          "draftId": "fc45ee75-3865-5c19-8b06-00364b38d3d3",
+          "previewId": "11380633-258c-41a0-8d38-f9641d18e7bd",
+          "draftVersion": 1
+        },
+        {
+          "key": "contagem-recuperacao-2",
+          "activityId": "b098c0d0-4f2b-54c7-bb06-060382dae1fc",
+          "draftId": "deaf8f35-1721-5933-ab98-b026e631b670",
+          "previewId": "74b3b74d-10e0-4238-bec3-6b608bb1ea94",
+          "draftVersion": 1
+        },
+        {
+          "key": "fracoes-2",
+          "activityId": "aaa5f457-0bfd-52db-a01d-8c18b1875b10",
+          "draftId": "23a46c4e-7468-5d47-9055-a757aa00bbcf",
+          "previewId": "4cb98393-ea82-4e69-ac39-c4e9c239b7d8",
+          "draftVersion": 1
+        },
+        {
+          "key": "fracoes-3",
+          "activityId": "ddaafd47-8cc4-55c8-bc17-003b94e10390",
+          "draftId": "ce26e261-977e-5eed-ad84-45cfe0ec3b76",
+          "previewId": "38fbfa71-bfdb-4dc0-b8c5-713fcba96a03",
+          "draftVersion": 1
+        },
+        {
+          "key": "fracoes-4",
+          "activityId": "01e8468a-3a2c-5d41-b6b9-94d5c61ea26d",
+          "draftId": "8630cd79-a248-550a-b065-7377689f59bf",
+          "previewId": "f2b6a564-43af-4e92-adfa-37e92622f43e",
+          "draftVersion": 1
+        },
+        {
+          "key": "fracoes-formatos",
+          "activityId": "4b29785e-dc37-59a1-844c-eac68beb87e3",
+          "draftId": "5a0c141a-9292-59fc-95ce-256ed1fd4253",
+          "previewId": "ea2d9350-1a0f-487b-bee9-acfbdfb0279b",
+          "draftVersion": 1
+        },
+        {
+          "key": "gavetas-1",
+          "activityId": "78331af4-2153-558a-ba84-dabdf210620e",
+          "draftId": "7404ba42-1814-5ba7-869e-e8f70c331c6d",
+          "previewId": "3d7da817-6e59-4176-a7a5-32ea8f52c037",
+          "draftVersion": 1
+        },
+        {
+          "key": "gavetas-recuperacao-1",
+          "activityId": "fd444806-6a3d-501a-9aa6-87f3ee51d745",
+          "draftId": "03e14c76-8be8-52c4-b085-b06c623e7ac9",
+          "previewId": "a98a8648-fe21-4a1a-8b00-73fb9f4a0eb2",
+          "draftVersion": 1
+        },
+        {
+          "key": "gavetas-recuperacao-2",
+          "activityId": "24fa0763-36e5-5228-89f3-a31ffde9a0cb",
+          "draftId": "b110e460-1e79-5e8b-8108-05f398fdbee1",
+          "previewId": "4084d0d7-10be-48bf-9944-6528cc444910",
+          "draftVersion": 1
+        },
+        {
+          "key": "investigacao.fracoes",
+          "activityId": "8ff5292e-1e56-543c-9906-0ebf83f04d1c",
+          "draftId": "e4d109d6-c152-5e18-a486-16b940cc7acc",
+          "previewId": "c32c4fba-89ca-4c1c-b178-7561d032ab17",
+          "draftVersion": 1
+        },
+        {
+          "key": "logica-1",
+          "activityId": "cf387f4a-8ad7-53f9-9362-ef567f0e754b",
+          "draftId": "cfe360e4-af73-54f9-9112-c1f37ae8284a",
+          "previewId": "ee6962ab-fa9c-497b-b1ff-736e52676a08",
+          "draftVersion": 1
+        },
+        {
+          "key": "logica-3",
+          "activityId": "3203808f-812b-542e-8c77-f02279f8a7e2",
+          "draftId": "6f315fbb-2eee-5721-ac28-56d88af50001",
+          "previewId": "d3da5b63-8f00-413e-8eb1-509e8c52ce6e",
+          "draftVersion": 1
+        },
+        {
+          "key": "logica-recuperacao-1",
+          "activityId": "a561872b-1ef0-55a7-8214-43592454029d",
+          "draftId": "7681523a-6c83-51bd-b3bf-65901865edcb",
+          "previewId": "4aaccd65-a91c-4ff4-bb0c-e5738a246a2c",
+          "draftVersion": 1
+        },
+        {
+          "key": "logica-recuperacao-2",
+          "activityId": "28d7ce75-07f0-520e-b7b2-f02ba375aed6",
+          "draftId": "906d5fc9-36f5-587b-84fc-ac90bb1509d5",
+          "previewId": "d0930b58-7739-488c-bd9f-080aad4ca70a",
+          "draftVersion": 1
+        },
+        {
+          "key": "medidas-1",
+          "activityId": "12917e35-c6b2-5e3d-9cfd-042ed1c0e8a5",
+          "draftId": "7797019c-4bde-5787-832b-db5fc737e14f",
+          "previewId": "94afcf20-53c6-47fd-83aa-ff50ec40d227",
+          "draftVersion": 1
+        },
+        {
+          "key": "medidas-3",
+          "activityId": "19a7d085-ee38-5e0b-b02a-b6d8bec4ad61",
+          "draftId": "14291019-f503-5a81-8f96-7a7ae9248bce",
+          "previewId": "1e766f3e-2e59-4b9e-844b-2be60e19f387",
+          "draftVersion": 1
+        },
+        {
+          "key": "medidas-4",
+          "activityId": "22e7acd0-d128-5c4a-82c7-feb400990f54",
+          "draftId": "fe2f5347-9106-5689-8c19-a639a52e489c",
+          "previewId": "460bdd6f-2e54-427f-aa7a-47179078c596",
+          "draftVersion": 1
+        },
+        {
+          "key": "medidas-recuperacao-1",
+          "activityId": "def15dcd-0cd3-5ebc-b4d5-50e042efc78b",
+          "draftId": "d80be808-c74d-509d-8a63-f9cde6bad547",
+          "previewId": "d6ac414a-3440-4082-ad3a-d450de84c229",
+          "draftVersion": 1
+        },
+        {
+          "key": "padroes-2",
+          "activityId": "141239fb-e2ee-5757-b68e-981e600fcfd4",
+          "draftId": "1d9d2dff-3f21-55df-8287-673b9879a509",
+          "previewId": "9313e7d2-a7da-457b-9248-f7ea5f478ecf",
+          "draftVersion": 1
+        },
+        {
+          "key": "padroes-recuperacao-1",
+          "activityId": "58c01569-fd4f-521d-b2eb-669a49219e0b",
+          "draftId": "22ada002-dea6-5505-805f-f53536a10120",
+          "previewId": "95837fc6-c3ca-4de0-954f-fa57329d3312",
+          "draftVersion": 1
+        },
+        {
+          "key": "padroes-recuperacao-2",
+          "activityId": "d854aa2b-84c5-5b0a-8ac7-b538c9985629",
+          "draftId": "721dc670-9ec8-5e03-b055-e322c816c8ec",
+          "previewId": "eedd63a6-97fb-4aff-8b4a-1084f2d12f21",
+          "draftVersion": 1
+        },
+        {
+          "key": "paridade-1",
+          "activityId": "027edc6a-a8b0-5a5b-ad9f-de5053729a7f",
+          "draftId": "d58b0db5-b9fa-5032-9698-b2410f3087f3",
+          "previewId": "fbb1ddc6-fadd-4d11-9f7b-0c487074430f",
+          "draftVersion": 1
+        },
+        {
+          "key": "paridade-recuperacao-1",
+          "activityId": "5d93a423-df91-5d1a-ad81-21300789e5f3",
+          "draftId": "2c7b0ae9-ecc3-5f26-846d-a3a476230f32",
+          "previewId": "742bf3a8-881b-4afb-a228-8aca0e6a3da9",
+          "draftVersion": 1
+        },
+        {
+          "key": "paridade-recuperacao-2",
+          "activityId": "61081386-7cb2-5e31-8fbf-5d4523496ec1",
+          "draftId": "51b9c880-f571-5c80-b5ac-fde84750cba3",
+          "previewId": "728e0eb0-0c4a-4faf-b3b7-f07ae313471a",
+          "draftVersion": 1
+        },
+        {
+          "key": "porcentagem-1",
+          "activityId": "c93ef8a5-66c7-5ba3-81fe-26950617658f",
+          "draftId": "79f44506-58ac-507a-adc7-6a0b2a9f0099",
+          "previewId": "9d916a91-c816-4231-806d-52756f83859f",
+          "draftVersion": 1
+        },
+        {
+          "key": "porcentagem-2",
+          "activityId": "3ce05e00-d696-5fb2-b7b3-d1b98969c884",
+          "draftId": "07325e3f-69c0-5596-ace7-6cc2fbddb006",
+          "previewId": "b054b16c-1845-4dc6-b6e6-d4ea09919b3f",
+          "draftVersion": 1
+        },
+        {
+          "key": "porcentagem-recuperacao-1",
+          "activityId": "9bc30370-7d98-5b4e-94f6-2d57a5e26a73",
+          "draftId": "9f4adf50-bf41-58ee-84de-1c2256fa3ef1",
+          "previewId": "c03e7fd2-c201-42a4-94fa-6684b7da2413",
+          "draftVersion": 1
+        },
+        {
+          "key": "porcentagem-recuperacao-2",
+          "activityId": "ae30e433-0d03-5fd2-89c1-776f913bcaa7",
+          "draftId": "07086a4e-bb1b-5337-831d-a5a9406d1a80",
+          "previewId": "330ec1e8-01fb-4f6f-bf2a-4700e810c358",
+          "draftVersion": 1
+        },
+        {
+          "key": "probabilidade-2",
+          "activityId": "f6ef7526-0649-5953-a992-a9960fba1f84",
+          "draftId": "abd6d733-7acc-5aaa-89d8-6f320bf90f58",
+          "previewId": "38d058bb-a7b0-473d-a9e0-8dd8c324dcb8",
+          "draftVersion": 1
+        },
+        {
+          "key": "probabilidade-4",
+          "activityId": "6bdd4221-225b-50c7-81f0-133816189cdb",
+          "draftId": "549c4d1e-6c19-5837-aaeb-70a777e2ff58",
+          "previewId": "6d0cb472-f071-43b1-bb22-ae1ab1474205",
+          "draftVersion": 1
+        },
+        {
+          "key": "probabilidade-recuperacao-1",
+          "activityId": "48d4612c-0c22-5576-bede-3f6ef40253a9",
+          "draftId": "6e8d0689-0819-5230-b1e7-184fa8e93f7d",
+          "previewId": "dd010fa4-b404-4c18-9f91-8f6425649654",
+          "draftVersion": 1
+        },
+        {
+          "key": "probabilidade-recuperacao-2",
+          "activityId": "d57921e0-7d14-5c77-9d11-c7f3c9efec75",
+          "draftId": "ef370086-2697-5bc9-8130-8732c7389282",
+          "previewId": "3d1646af-9c64-4909-a3fd-69fb629e6792",
+          "draftVersion": 1
+        },
+        {
+          "key": "simetria-2",
+          "activityId": "e973b78e-62b4-5a7d-981e-1b522f648e8a",
+          "draftId": "3c3a11bc-db55-52b5-a45a-4e239967795f",
+          "previewId": "4bfc8261-349c-43bd-b894-c6b18d65ef6e",
+          "draftVersion": 1
+        },
+        {
+          "key": "simetria-3",
+          "activityId": "2eaa36b2-0d7c-59ce-83e8-c4c5cbc120fc",
+          "draftId": "11e475bc-83ba-553f-bd4d-7e21c0df6283",
+          "previewId": "dfe6b125-0422-4109-af20-0fd386fa6e21",
+          "draftVersion": 1
+        },
+        {
+          "key": "simetria-recuperacao-1",
+          "activityId": "53cf4078-0bca-57d0-b84d-6391d52d3825",
+          "draftId": "5eb028ff-0ec9-53a6-95a0-f4dbdee0922f",
+          "previewId": "0e61feaa-f404-4cfc-b89c-56a6a2e7c55e",
+          "draftVersion": 1
+        },
+        {
+          "key": "simetria-recuperacao-2",
+          "activityId": "efe45b87-50a8-5f3d-8822-4c3bf68cc1ad",
+          "draftId": "6995b2cf-da3b-5cf4-be25-df5734bd96f8",
+          "previewId": "9bca21ee-85a7-469a-a265-5759fb77b0bf",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l02.comparar-fracoes",
+          "activityId": "9618292d-4552-52f5-9553-cb1bc99967bd",
+          "draftId": "fc5e06f3-536b-5cf8-90ef-42d976a88b9a",
+          "previewId": "e9825c76-e71c-4574-bbd3-74b55a39d53f",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l02.comparar-referencias",
+          "activityId": "3baec098-3a13-50af-a11b-c61c1a12d78f",
+          "draftId": "0ff71930-aa97-591b-8ab7-372ea99e25ea",
+          "previewId": "84111a96-9028-4c50-8dd0-2645957b1d2c",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l02.dividir-por-fracao",
+          "activityId": "4d27fbb0-01f1-5697-b21d-b05226a7d9d7",
+          "draftId": "598f8411-42d2-5ad7-b41f-12e654c9f86a",
+          "previewId": "540959d3-417e-4bfb-b7f1-6e48ff33d997",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l02.equivalencia-geral",
+          "activityId": "e0352b5b-8944-5d46-88ee-db18e84456ac",
+          "draftId": "1b52b796-0943-5748-a8c7-3f22466fc3a0",
+          "previewId": "3e2cdb91-151b-4af7-99f8-9aa652821975",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l02.fracao-de-quantidade",
+          "activityId": "7a79ab79-43a7-5751-b50f-ce9a0035f877",
+          "draftId": "da2757a0-b71c-5fae-a062-6696f1723893",
+          "previewId": "60d2b724-c646-4b0e-b95a-c54f4e3bf248",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l02.operacoes-e-receitas",
+          "activityId": "e27db533-6619-55b6-9ca2-ae7fe02c3d32",
+          "draftId": "156a5d52-99d3-5bba-87b7-80313f8775a0",
+          "previewId": "d0d121db-6eae-4cf5-a1df-675f82c3b880",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l02.partes-iguais",
+          "activityId": "2b34ab48-7dab-5fa5-b7c0-d30c25a94e48",
+          "draftId": "745f9064-91da-5973-a598-ad199315510f",
+          "previewId": "ef6c47f1-d266-413c-a123-a21841b80315",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l02.recuperar-inteiro",
+          "activityId": "089c4483-a66a-5fec-9f7e-f3406f18d10a",
+          "draftId": "9c916927-c617-58df-97e8-e32d09fcd71d",
+          "previewId": "1581a628-a28c-430b-bd1a-f198c6558703",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l03.base-desconhecida",
+          "activityId": "ed2506bd-c40f-5c71-b0ed-eacb9e936a0e",
+          "draftId": "1de5b892-5bad-520c-ac99-b072acf8de39",
+          "previewId": "c9988284-7383-404d-a59f-371333e94cc3",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l03.mudancas-sucessivas",
+          "activityId": "e71d2b24-a5ff-5c63-9568-db127fdd7ca6",
+          "draftId": "10031d0b-031a-5baa-b1bb-eba37c8bbcfb",
+          "previewId": "a9918ffd-a552-4c68-b70f-14d4e0f2ea21",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l03.parte-e-base",
+          "activityId": "e70a3a86-4dd4-50e0-990a-c604e3dfe376",
+          "draftId": "17a6804d-8059-54de-8d0a-8c49aebffdeb",
+          "previewId": "a1dee119-abaf-48e0-bc49-29091d38d139",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l05.area-e-contorno",
+          "activityId": "4f691176-a29c-51ab-936e-457ea177776e",
+          "draftId": "f7b49c02-5bb6-5761-a5b7-08e12feee942",
+          "previewId": "b6af6ba9-249c-4527-800c-184dd3d030bb",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l05.coloracao-e-cobertura",
+          "activityId": "53eac052-d82d-56b0-89c2-0e606ef67ac5",
+          "draftId": "e742e415-f79d-536b-83ea-0282afec6936",
+          "previewId": "b4ce240f-66bf-499e-8269-2b3bce2f2eda",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l05.lados-compartilhados",
+          "activityId": "3f051e5a-945d-5e9c-9729-96fc083dbaa4",
+          "draftId": "7fa94b9b-faee-5ac8-a95b-adf6d3293e4e",
+          "previewId": "0e3f0d15-e5ea-402c-b744-f858b5ac9d21",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l05.retirar-canto-e-borda",
+          "activityId": "e06d1828-f658-52b1-9559-687153de9c95",
+          "draftId": "66dd48dc-dd8c-5593-92d6-da34964d8c8d",
+          "previewId": "e4584c4a-50fe-45aa-93c3-d4749758336d",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l05.unidades-area-perimetro",
+          "activityId": "817fe874-ccd8-50c4-a272-4f757be5034b",
+          "draftId": "4265f3eb-ddd8-5986-9b1c-b3c340b2f9aa",
+          "previewId": "de10e037-0f5c-4db0-bf65-e82d850b7653",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l06.construir-reflexao",
+          "activityId": "e71a2bdf-d3e1-50ac-855c-9fc3c84f6f49",
+          "draftId": "752df9c9-f8b8-5bef-98c3-e79bc97c1cae",
+          "previewId": "816ec7f6-733f-435f-84be-81c05a3abf35",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l06.refletir-no-plano",
+          "activityId": "6e18aec0-bfab-5aff-987d-10fec94a2795",
+          "draftId": "b8ed4176-70e7-5f0a-bfa0-aeb6b5307fe8",
+          "previewId": "8fc35a61-cb08-45fa-9db4-f3394ebd51bd",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l06.reflexao-rotacao-translacao",
+          "activityId": "724a24fd-2ed2-5dc3-a32e-4484a0b4bb7b",
+          "draftId": "dde2ac2c-dcc6-53e5-877c-5e13667fcbf2",
+          "previewId": "70b0f14c-dd9a-4f6f-98e5-032933525170",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l06.simetria-de-figuras",
+          "activityId": "405b10e6-119a-5b5a-a571-0775fb4a228c",
+          "draftId": "e37a99d3-5d62-5cf0-815c-50f8537b0d5e",
+          "previewId": "cb89a447-dddc-4b5d-b532-391df2086329",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l06.simetria-rotacional",
+          "activityId": "72c4683a-0f24-53ac-81bb-0bceac616f17",
+          "draftId": "940d1efd-3ce0-5d73-9755-50d9a6f43352",
+          "previewId": "4191ecb1-5e77-4e23-b0e0-56b4357d506c",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l09.blocos-repetidos",
+          "activityId": "3abd24ba-51fb-52ea-9da1-3138ddedadec",
+          "draftId": "3cf97077-7c6f-58de-9dc2-f95bf1799987",
+          "previewId": "66de5b6d-1227-42bb-b668-a08998a5370a",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l09.diferencas-ciclos-recorrencias",
+          "activityId": "58ed13f6-ab6e-52fc-b8ca-860030951b51",
+          "draftId": "50211182-bee8-5faa-997a-3c22aab3cda0",
+          "previewId": "4e48d220-b3a5-4432-aac5-a4d99b8be8bb",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l09.figuras-por-regra",
+          "activityId": "59a34fc0-dba8-588c-83c1-a91512dd2bf4",
+          "draftId": "2e6a8de7-34bf-5407-a402-b36515219c54",
+          "previewId": "54bb3565-ae78-4096-9283-fc075dede6ca",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l09.maquina-inversa",
+          "activityId": "2b4bf554-94bc-547d-97b8-9e997a87ffb1",
+          "draftId": "030f397d-ca8f-580f-8677-de1b76ef4cd7",
+          "previewId": "0db43bdc-0bdb-4186-b111-5924fdde58c5",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l10.classes-de-resto",
+          "activityId": "844723f6-b9a4-5ebc-9cc5-2def5056cb16",
+          "draftId": "0af697f4-481a-5726-b18c-fe7196902ee8",
+          "previewId": "22eebd0a-21a2-4bc6-a003-03d97eec4ab8",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l12.arvore-de-escolhas",
+          "activityId": "5f512a7a-8f41-58a7-a419-0ad82d529ef8",
+          "draftId": "97f0dc59-42e4-5217-be38-77abe8ef2883",
+          "previewId": "118157c9-2a87-4d12-b4ef-8e8e73da1843",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l12.casos-e-complementar",
+          "activityId": "d4041cb6-f810-5881-b262-24bc8bfa452f",
+          "draftId": "7814a856-922e-53b3-b9e5-ea3bcd615b92",
+          "previewId": "65d4e077-8806-4390-87bc-712cdc00eccc",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l12.combinacoes-visuais",
+          "activityId": "66dca6ba-1de3-5556-8edd-58053a07d450",
+          "draftId": "ee9c1a3a-92cc-5d21-8281-8a8c1c556447",
+          "previewId": "70587928-3348-47b7-af92-fabf3b9d276f",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l12.listar-sem-repetir",
+          "activityId": "1ce35020-aa79-5137-9a65-53af57c1095c",
+          "draftId": "9de4b633-8ae9-5178-830b-37887a7bba54",
+          "previewId": "78496cfa-3da1-4b79-9f17-9b1e68bdc3bc",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l12.permutacoes",
+          "activityId": "c35b9db5-3f42-5acb-a4f2-dba1c8df8eea",
+          "draftId": "fb0f867b-efa1-525a-96b6-cf45489f855e",
+          "previewId": "59721140-c548-45bf-9822-1c0e9a1149b8",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l12.primeira-repeticao",
+          "activityId": "dfe26c89-8647-50fa-81d9-c998899a4f08",
+          "draftId": "3da50271-d729-56f9-ae34-2c31dd0957da",
+          "previewId": "a168514d-74e4-4e65-a847-e7f3b030f6bd",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l12.produto-tres-etapas",
+          "activityId": "d3a4d402-e4e0-50e4-8e38-0d426c51e5d5",
+          "draftId": "8de7a87b-d54d-5ebf-8650-fba554d69b7a",
+          "previewId": "920d51e4-20f5-4ade-b966-cda45ffb7e6f",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l12.restricoes-e-exaustao",
+          "activityId": "83a54d20-6018-53cb-bf7b-88f014ed477f",
+          "draftId": "26c42bcc-c7fd-5d27-b087-788c0e5a4378",
+          "previewId": "1dc155b7-d8ad-45e2-9e47-852553eb6c92",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l12.soma-ou-produto",
+          "activityId": "f83ad5cc-2f2a-5f2f-b597-5cff761393f3",
+          "draftId": "0a3fae5c-96aa-598a-aa61-89f575155137",
+          "previewId": "8cd32ecf-04f1-4d0f-90bc-9c3faade5eda",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l12.subconjuntos",
+          "activityId": "d8988e66-ebef-5b99-b89c-9e80d3eb290a",
+          "draftId": "a684d725-9421-51f9-b5cf-363b676ea965",
+          "previewId": "b9e5dbc0-1c95-4ed3-8729-7dbca7e50c0c",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l13.comparar-chances",
+          "activityId": "e2c9aa21-29d1-5aa9-8889-d0b41f4291d5",
+          "draftId": "830c3754-abcb-5d84-8d0a-685b58040a02",
+          "previewId": "e2e322c3-14a5-4fbf-8ccd-995f53fd1a79",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l13.eventos-complementares",
+          "activityId": "b575bdbf-4d71-507e-ab52-8db90bd6c725",
+          "draftId": "4a5afc21-155d-5827-8ea9-215c93f74015",
+          "previewId": "e49dfd0f-e3b0-436e-8e56-472f86275e48",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l13.frequencia-e-teoria",
+          "activityId": "a617c3db-7ebf-5bbd-8587-d7f514823fac",
+          "draftId": "e83eed75-fc4d-5700-85f4-86c0ebf46260",
+          "previewId": "940e5e72-ea8a-4d64-b494-59cc299d7b83",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l13.ocorrencias-esperadas",
+          "activityId": "a65fd2cc-f1a2-521a-b521-4188000af17a",
+          "draftId": "f5c165ce-38b9-5ecb-8e34-af53c93d6442",
+          "previewId": "5fee5fc1-3049-4d14-9f04-b3aeb003dd96",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l13.reposicao-e-ordem",
+          "activityId": "a1d0f7c3-d928-5298-9713-c308affd6bd7",
+          "draftId": "d23970f2-7627-5d76-ba4e-ad7af99e58e1",
+          "previewId": "d9b08c3d-ac16-4db7-85bd-e1e6722a168f",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l15.contraexemplos-primos",
+          "activityId": "db0c2238-f4cf-56cd-b39d-1a5edd23df07",
+          "draftId": "3859c3bd-c6fe-5f3b-be15-5c72cfd3db0d",
+          "previewId": "0802a610-4b1f-4a26-995d-1273e803c6eb",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l15.implicacoes",
+          "activityId": "42450acc-cee4-53ba-ac4a-d919b29dbb61",
+          "draftId": "0772a29e-721a-54d9-b84c-16b7faf47d92",
+          "previewId": "7d04644b-645a-462f-a807-2e900c75d96c",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l15.negacao-e-contraexemplo",
+          "activityId": "a54ea760-0bb4-520e-81a4-675d56d02802",
+          "draftId": "5a4b93f9-a246-5f66-9d14-a6c374a358df",
+          "previewId": "6d7be6cb-acd1-4193-a0c8-271efa21216a",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l15.pistas-com-desenho",
+          "activityId": "5823e6a1-b1d3-5d02-8f88-48db804c2af2",
+          "draftId": "83cacd76-286d-5123-ab02-803ae21c71c8",
+          "previewId": "123782df-14aa-4af5-875a-63f9a58083ef",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l15.pistas-e-eliminacao",
+          "activityId": "8b4e7054-e592-5b6c-9cfe-6861e0a82b2e",
+          "draftId": "9ad4720a-add1-5d72-bb98-50a4469edb53",
+          "previewId": "3c053dfc-9147-478d-8e8f-b2b28eb32924",
+          "draftVersion": 1
+        },
+        {
+          "key": "laboratorio.l15.tabela-logica",
+          "activityId": "923b1569-2d98-53cf-ace8-583ace99fa02",
+          "draftId": "6edd55fd-2093-5552-a09b-d12b3b4010c0",
+          "previewId": "5daf3988-4f36-43dc-9387-1005593e0540",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.fracoes.intermediate.1",
+          "activityId": "92ce9fa2-f6ab-51fa-998e-80fa401bc086",
+          "draftId": "a2db6f8b-bad6-5704-857e-3905a5937370",
+          "previewId": "8d2e7edd-5908-46b1-89be-3d4945830003",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.fracoes.intermediate.2",
+          "activityId": "fde2f8e5-ca80-5dd8-9aa7-0754a28ef85f",
+          "draftId": "5598937c-6e31-5462-965d-20c78f74f24a",
+          "previewId": "79ab68fb-dad6-4950-8880-97398089572a",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.fracoes.intermediate.3",
+          "activityId": "b4d916ab-8b9c-505b-b44a-a57e0446ccd3",
+          "draftId": "0702adf1-3f86-59c7-a2bd-f374bf8b62d3",
+          "previewId": "b4b9b018-b5a6-434d-8c3a-b474a4a15d1a",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.fracoes.intermediate.4",
+          "activityId": "40357b86-e383-5463-bc3a-b9ec7c73a0af",
+          "draftId": "474f555f-f0a8-5b5f-ac4d-cb7664a7b25f",
+          "previewId": "2d295f95-aec4-4ffe-bf0e-dae3a7f5b104",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.porcentagem.intermediate.1",
+          "activityId": "29efc863-ae3a-59ee-80c8-de38157b636a",
+          "draftId": "dafea1a7-6880-5320-953c-d09d42f29af8",
+          "previewId": "d40bdd5f-249a-4d2b-b963-eb3886982938",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.porcentagem.intermediate.2",
+          "activityId": "2999b0ee-3a1d-5d15-9221-f4cd2ad9ad48",
+          "draftId": "0c736939-c34c-5675-8255-8b1b477687bb",
+          "previewId": "33bdc0c7-cc17-4c8b-8b7e-07f42c948efe",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.porcentagem.intermediate.3",
+          "activityId": "ba32453a-27fd-5e82-96b7-180644e49992",
+          "draftId": "e0f1194e-afc3-5ab0-b9e8-e0f1770a813a",
+          "previewId": "e04a72d3-01b1-433f-9975-87d0d47b4906",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.porcentagem.intermediate.4",
+          "activityId": "ec6d0b82-89c7-52dc-976a-566f3493820f",
+          "draftId": "1253beb1-769d-5c17-b61a-056b671b6102",
+          "previewId": "4da7371b-8a03-48e4-8a24-c65248b8a0b2",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.proporcao.intermediate.1",
+          "activityId": "87975900-1b57-5dc2-9604-f78b24405303",
+          "draftId": "51c3706f-b70c-5a8f-b545-3276463d313d",
+          "previewId": "3db83488-5f1f-4391-8ad0-5038c05b2c5c",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.proporcao.intermediate.2",
+          "activityId": "ad3af6e7-d310-5604-9f11-6f49ddf03a32",
+          "draftId": "4c1a0212-2a3a-5ecb-8c8f-d43f6a0e7670",
+          "previewId": "95e2c864-56ec-41af-91b4-8528bda13e78",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.proporcao.intermediate.3",
+          "activityId": "a79f86fc-ccab-5c50-a61b-811b24cc051a",
+          "draftId": "4d9ec22b-f81d-5770-ac74-160defc98e76",
+          "previewId": "1db38cf4-30b9-4f73-b9c5-fe1caf78f03d",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.proporcao.intermediate.4",
+          "activityId": "4d83fcb5-3a6c-5c45-853a-b5445d5e8998",
+          "draftId": "b06c0a66-67de-5520-8b1a-c746fad718dc",
+          "previewId": "b450e54c-8af0-4306-9030-8033da360d23",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.perimetro.intermediate.1",
+          "activityId": "19c96e39-8a99-5963-9ee0-9012fd5ec18f",
+          "draftId": "387c7b48-9ec4-5a3a-8a6b-d4e6ce362688",
+          "previewId": "9e5eaccc-b955-4ea4-98ef-94081662df32",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.perimetro.intermediate.2",
+          "activityId": "d67e192e-e965-50ac-b2e4-41b4bb658d85",
+          "draftId": "a54a2d4b-9b5e-5cea-b1f2-0a03ffde819c",
+          "previewId": "a70763d9-080d-4209-b3c4-b8ad2007682a",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.perimetro.intermediate.3",
+          "activityId": "a64b0efa-7e82-5cb2-892c-70ab79321d7b",
+          "draftId": "dd5663ba-a366-582e-8d9c-a9288da1f259",
+          "previewId": "6df0c229-c774-48a0-8346-1638c7ce3e96",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.perimetro.intermediate.4",
+          "activityId": "ab7eba29-83a0-5c43-b85d-8c14e26e1b6e",
+          "draftId": "a82ea3aa-944f-52c6-a43b-e7f78cb13325",
+          "previewId": "1bd3d6a7-334e-4020-89bc-bdf21d8690f4",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.area.intermediate.1",
+          "activityId": "890d4ff2-fd99-5599-8b71-51e4d6c51891",
+          "draftId": "edbc5b8f-416a-50b2-80dc-d6556ea56410",
+          "previewId": "2a21e19b-7d8c-4286-81a7-124ae9d63404",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.area.intermediate.2",
+          "activityId": "e9229dab-2240-5333-8831-edb6d8fa4228",
+          "draftId": "59234b5d-016b-5278-9dd2-4dda77a8f3a6",
+          "previewId": "883bb38e-2d04-406a-ace2-4aa6a8d01153",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.area.intermediate.3",
+          "activityId": "80576632-12c1-5df0-8bb1-dca8c4893d15",
+          "draftId": "89b72088-a91f-589b-a4a7-a807fa0426fb",
+          "previewId": "90fd3272-b867-470c-880d-2b8ea8a97c6e",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.area.intermediate.4",
+          "activityId": "6cf3f417-5903-59c0-b216-4c028ea01dbb",
+          "draftId": "1f9ed298-bdd1-55d6-99ce-a2eb1207849d",
+          "previewId": "75fefc59-eff0-4b5d-b050-b3284bd4309c",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.cubos.intermediate.1",
+          "activityId": "9e02f730-af85-591b-a419-9c421dfd09b0",
+          "draftId": "b59decdf-4c16-57c6-9b49-0f9432f3ff9f",
+          "previewId": "b20c7c4f-e085-406f-8832-d02b51b653c1",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.cubos.intermediate.2",
+          "activityId": "a2130844-ef60-5b10-97f4-6e2c950c419c",
+          "draftId": "4b67abab-d828-5f19-908a-a858748d84e5",
+          "previewId": "c9b9bbdc-5c95-42f4-9cd3-b437951c42b1",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.cubos.intermediate.3",
+          "activityId": "aa390993-5257-5179-8472-3ba5e877de22",
+          "draftId": "8b1e5bef-7008-520b-9053-a6f93260e688",
+          "previewId": "25f9b377-cbfa-4490-9301-2f600a7ee609",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.cubos.intermediate.4",
+          "activityId": "8276678a-bfc0-5dc9-b032-7278e35e5246",
+          "draftId": "b1d5c407-1d42-50cb-93f0-f44a308a4cd8",
+          "previewId": "7006e4f8-c0b0-415b-ac96-714aace183cd",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.divisibilidade.intermediate.1",
+          "activityId": "5cd25cdc-79c6-54c9-a2f9-22f80b65c20d",
+          "draftId": "c4665105-e0ff-5363-a622-451090ae6837",
+          "previewId": "458ca62c-fc10-41e9-b3c9-50a6b472a154",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.mdc.intermediate.1",
+          "activityId": "33a78429-8456-58d9-ba88-e8cc80e149b6",
+          "draftId": "589b13a4-cf96-53e4-bad5-73358c2d201c",
+          "previewId": "c8cdcb4f-b677-4d5f-a82d-0a4d26d28353",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.mdc.intermediate.2",
+          "activityId": "098f295f-ecbb-5a5b-b10b-7820c3f3bfd7",
+          "draftId": "00806069-c4e6-5c7c-8e1e-1c918f1ffd29",
+          "previewId": "e779385f-91c3-4886-a93f-e2ce6ce1b6e5",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.mdc.intermediate.3",
+          "activityId": "71f418c7-ca7b-524c-955f-3129df2f5729",
+          "draftId": "a9daac54-afa5-53cd-9f37-167e6950bece",
+          "previewId": "2e5bacb3-0e41-4156-a7f5-3a592fa20ec7",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.mdc.intermediate.4",
+          "activityId": "9704d0c5-100e-538e-9d39-aa7372a20b3f",
+          "draftId": "4ef44f1a-9c80-5001-a8bb-e8f4f00231f3",
+          "previewId": "b86e42ab-8106-4807-9c2b-c6e0f8ee1472",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.paridade.intermediate.1",
+          "activityId": "30896361-80ed-57b2-a68e-aa054ab51919",
+          "draftId": "b170cc47-67f7-56c7-8b97-dddb568049d9",
+          "previewId": "21d608f0-d828-4960-be91-ce1ade5e7a9a",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.gavetas.intermediate.1",
+          "activityId": "5c2f4ec0-d06b-52bf-868d-3540117f28db",
+          "draftId": "17d7f3b5-3e45-5f43-a8b2-5b571ac61580",
+          "previewId": "9447f3da-c51f-42bd-8465-224bf26693f4",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.gavetas.intermediate.2",
+          "activityId": "e99acaac-4e51-5a64-9280-c032d215ef14",
+          "draftId": "b6fe355c-2f4e-55f5-b239-deddfc81f9c0",
+          "previewId": "5056e66e-adcb-464e-bf9a-a6991883257f",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.gavetas.intermediate.3",
+          "activityId": "aad7aff4-0e0b-57a2-aa69-6d49b18d11f0",
+          "draftId": "e29d4782-494e-5573-89a3-b7a07a8f01cb",
+          "previewId": "0b79bbf2-8637-4d22-9b28-94b1679542b7",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.gavetas.intermediate.4",
+          "activityId": "c8244718-5258-5cd5-bc32-5ce410fef7ce",
+          "draftId": "539e49af-40cb-5e9f-b2dd-dfee32be3d84",
+          "previewId": "f62f787b-5949-4bb4-b90d-6dababcb6d20",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.equacao.intermediate.1",
+          "activityId": "76093f64-3ee6-567a-9ebc-99689edae023",
+          "draftId": "c55839f1-2028-537a-9fef-c22ba72bcbcd",
+          "previewId": "08ce3723-7e10-46e6-b610-cdb875de1929",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.equacao.intermediate.2",
+          "activityId": "3cf92656-4001-5d37-98b1-013e0b9ac571",
+          "draftId": "ee9cff92-e544-5545-814a-acdabad6928c",
+          "previewId": "84798245-046d-4b60-9155-28dbc3e10fdd",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.equacao.intermediate.3",
+          "activityId": "bcc3807f-face-5729-9ce3-073ca8254eb6",
+          "draftId": "036ea96d-13ed-5d6c-8b8b-58315d1d3d0f",
+          "previewId": "6e210a8f-c00d-4146-8781-d3de4aff392b",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.equacao.intermediate.4",
+          "activityId": "11e12914-b68d-56b7-af4f-16d3ec5843dd",
+          "draftId": "b7e0b924-4ae6-5fed-b141-2f817afe61ba",
+          "previewId": "930e089f-934a-4e9a-bb10-ed73ddcb33d0",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.potencias.intermediate.1",
+          "activityId": "ecd14e90-0ce3-5b1d-b18c-65af19337703",
+          "draftId": "8b0b4acc-5ac1-5f07-9dc7-a0b8b7a6021f",
+          "previewId": "e10ea408-5334-4b50-b397-ba69616a2b45",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.potencias.intermediate.2",
+          "activityId": "16db5fa8-0d4a-5a48-ace5-72a9ce52137a",
+          "draftId": "43a60977-9463-5bd5-b260-9049885d7535",
+          "previewId": "5c185e08-f24e-46f4-8721-0374d8b13afc",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.potencias.intermediate.3",
+          "activityId": "ef744571-b4ec-5fe4-95e1-206262a791d7",
+          "draftId": "a3bf3c9a-92aa-58c1-98ce-36e68192d17e",
+          "previewId": "b618cfa3-2a03-4778-9083-0de5591bccd5",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.potencias.intermediate.4",
+          "activityId": "93e8c736-9281-54cd-a598-409062d5f9f4",
+          "draftId": "1e8646d0-f807-5b86-ad04-ad3e4978b62a",
+          "previewId": "ebb99853-dd2a-49dc-8839-935bd20bea4c",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.angulos.intermediate.1",
+          "activityId": "e572f777-b384-5f8e-b0eb-0babf030d7c3",
+          "draftId": "94b83f01-0af9-5a90-bd8b-b89d9f2f90d6",
+          "previewId": "900d34ec-e14e-4a77-a798-8c120febcf47",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.angulos.intermediate.2",
+          "activityId": "50010449-8ca3-5625-bb85-bbc9c9d7e1c7",
+          "draftId": "c2ac7096-2791-522f-ae35-9cd81d6ad395",
+          "previewId": "4f1951a5-c59d-4fc5-af27-4590d1a87927",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.angulos.intermediate.3",
+          "activityId": "726857b2-8dec-5413-88e1-a7f4de8050ca",
+          "draftId": "ae91ef08-061f-507f-b4bd-5ae876ccaa64",
+          "previewId": "72218458-3322-4da6-9a05-5b7b826147fe",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.angulos.intermediate.4",
+          "activityId": "c85a01df-6f95-5f5a-8b5f-2bebd92d438b",
+          "draftId": "d9942da9-6d60-5026-a2e1-400915029865",
+          "previewId": "7e04f383-32cd-46e5-8f81-274e57fcb1d7",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.circulo.intermediate.1",
+          "activityId": "dcbc9da7-7bb0-52a3-a491-9a247212be25",
+          "draftId": "18a1fffa-cc54-5d24-bd0c-c3b4dca9020a",
+          "previewId": "8898b7ec-ab39-4b9b-9e51-a2d7940f99f0",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.circulo.intermediate.2",
+          "activityId": "d54947e4-4f39-5364-860a-ff032d8faa13",
+          "draftId": "f377bbd4-3905-5c5d-bdc2-04e2dbb4aa63",
+          "previewId": "ac4ac0bb-de41-45ac-95a0-c4d797ae1628",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.circulo.intermediate.3",
+          "activityId": "f0168139-c1c3-5e9f-a94d-65e5360ec15c",
+          "draftId": "f82c92dc-3722-50a5-a754-847bace95371",
+          "previewId": "f71d196b-90bf-4353-a3a1-7d07b6dd1a9e",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.circulo.intermediate.4",
+          "activityId": "f31d3a56-3de2-5015-9191-11ba92995c32",
+          "draftId": "7fd52913-360b-5bdb-b4d6-8e7fa243b3a2",
+          "previewId": "ead79ae3-4b29-4d6c-abac-f0f8d6a3bd5e",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.coordenadas.intermediate.1",
+          "activityId": "63bf24c6-d684-5a1a-aea3-4e958a0652d7",
+          "draftId": "9e5bfa00-e742-5d0c-9213-a3785435802d",
+          "previewId": "40e0c877-b1ba-4d8d-bc84-ddf8e98432c6",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.coordenadas.intermediate.2",
+          "activityId": "991da8f8-06e1-50e6-94a3-41f1061aeba0",
+          "draftId": "2dcf28c1-555d-592b-ac81-8f44e4720975",
+          "previewId": "c2ddb206-d1a3-4fcc-93a8-23fb915db59c",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.coordenadas.intermediate.3",
+          "activityId": "cd5bc4f4-2789-5146-b232-6a1e451b6b11",
+          "draftId": "b7beed4d-1c6e-5fc4-b860-692609d94bf5",
+          "previewId": "af42fffc-35b9-4321-8bbd-df4fef0eab09",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.coordenadas.intermediate.4",
+          "activityId": "fb3e0808-b3fa-51d4-abc9-ef12298e1ff2",
+          "draftId": "47c4fff3-c59f-56b2-af19-0f3a114c5c07",
+          "previewId": "838511bd-cd84-45fb-ae0f-1db9b33bdeda",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.contagem.intermediate.1",
+          "activityId": "dff37df0-e602-5e7d-8554-10e62826f37a",
+          "draftId": "73b71640-aef3-56e5-a436-7e9ef586f31f",
+          "previewId": "aeafaa67-5ae7-48c7-bdb9-3fac5b8697ef",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.contagem.intermediate.2",
+          "activityId": "52dd046d-52a5-5215-bed5-91da06974cc4",
+          "draftId": "3e49b873-af34-5110-b572-584f89e9a1c9",
+          "previewId": "3ef0763e-cfae-4abe-9a78-544eed96932e",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.contagem.intermediate.3",
+          "activityId": "6f4055ad-4921-59bc-8d8d-228975e0ce1f",
+          "draftId": "0633b568-2f96-570e-ac76-993b8c65ecc9",
+          "previewId": "2642a666-2980-4959-ad04-70a423fecbf8",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.contagem.intermediate.4",
+          "activityId": "ff14e3fa-b628-517b-9fd4-01c4fe8ecafe",
+          "draftId": "6da46c15-532b-53ef-8b7a-fe48989983c5",
+          "previewId": "ac663cbc-9c8a-46b4-b868-77e3bad7b8fc",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.caminhos.intermediate.1",
+          "activityId": "d8b81229-9de0-56eb-8a54-45098a4be5f6",
+          "draftId": "9a848525-28e6-5416-8467-3dfef6745126",
+          "previewId": "bea1afd6-84b2-4054-9278-28721c818eaa",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.caminhos.intermediate.2",
+          "activityId": "96513538-ece0-57cd-be5a-b11fb75af70e",
+          "draftId": "fd5b0a2b-1fd1-5b11-88f8-251fe57f2d80",
+          "previewId": "ce987bd3-a9bf-4a0e-b65e-95907ff8f501",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.caminhos.intermediate.3",
+          "activityId": "d5a26b85-15c8-53af-b593-c0763f90c238",
+          "draftId": "41038679-63dc-5cff-98eb-f51877349d28",
+          "previewId": "836a1c6c-a3ee-40ab-ab39-e72c34aa839b",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.probabilidade.intermediate.1",
+          "activityId": "f9f99fd8-1514-5be4-af8a-86d2d3b5d799",
+          "draftId": "669fbb6c-e936-5d84-af92-72feebed056a",
+          "previewId": "2ebbede1-1aae-4944-b1e3-a9632e8725b7",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.probabilidade.intermediate.2",
+          "activityId": "7c9b2059-38c6-563e-a49f-eafd71eed236",
+          "draftId": "8361a59f-2779-53c0-9306-d85e7038c188",
+          "previewId": "374d6591-7962-4766-9913-9d6d315e78b1",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.probabilidade.intermediate.3",
+          "activityId": "a7e98352-6e46-53c5-81f0-f8a526651d04",
+          "draftId": "7b749ab5-6a4f-5774-a51e-8e1f5f266f2a",
+          "previewId": "dafb912c-fae1-492b-99bc-ef957c530bb5",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.probabilidade.intermediate.4",
+          "activityId": "46bbf4e2-7994-5c4a-8ed3-6d0dec3044e5",
+          "draftId": "703aca37-84cb-5aad-9779-d9b2893c0dcc",
+          "previewId": "aeee3214-dc0b-44df-b441-b67c6b0b2e67",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.invariante.intermediate.1",
+          "activityId": "e98f73f1-72d9-5cba-a7ec-f25dad1f6a31",
+          "draftId": "3010b59c-2006-54de-bf71-920d1fc74dca",
+          "previewId": "a102e199-0b0b-4b9e-b35b-e8c3a422772a",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.logica.intermediate.1",
+          "activityId": "2b439ef7-03d1-5837-85d1-c013fd963ab7",
+          "draftId": "d52153b3-1c75-580b-9814-11a01e7cacf1",
+          "previewId": "b32f30a4-da75-42c4-be46-20c2ee3ad314",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.dados.intermediate.1",
+          "activityId": "0a25928d-b647-52a5-be31-965099849c41",
+          "draftId": "8b84e39f-b084-5e59-8dd8-4c2071f957b9",
+          "previewId": "9db184e1-59e6-47ce-b274-df97b957e1db",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.dados.intermediate.2",
+          "activityId": "6102f663-ba87-59f2-8527-a5f8e9eef70d",
+          "draftId": "decc899e-3dd1-51b2-a3c5-b3f109fb185b",
+          "previewId": "65755db7-0fd8-4a33-b1f2-65e398761466",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.dados.intermediate.3",
+          "activityId": "c35af66b-cee7-5244-ad99-057cb31f878e",
+          "draftId": "f8d1a83b-4274-5f54-bf6f-3d3de8cf52bf",
+          "previewId": "f18004d1-ff09-4496-90ce-fa9659b1c520",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.dados.intermediate.4",
+          "activityId": "b3632cac-af05-58eb-9ff7-7fc8260605a9",
+          "draftId": "5ced20e1-799a-5ca5-b005-67866a10ca8a",
+          "previewId": "12edaa10-ac06-4ee0-887f-e9d5b634fff5",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.trocas-posicionais.intermediate.1",
+          "activityId": "346f9986-deab-54a1-8a23-3abfef32957c",
+          "draftId": "3f64faa6-28c2-57d7-840f-99eb9ff45abe",
+          "previewId": "ed973f10-919a-4e6a-8238-708ba7e43cb9",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.trocas-posicionais.intermediate.2",
+          "activityId": "e1f32046-880f-5fbc-8d36-731e15239fc7",
+          "draftId": "87946bcf-e377-5232-b648-a66e8f117188",
+          "previewId": "1c3209ef-9b5b-46fb-92e3-630e4b5e13d5",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.trocas-posicionais.intermediate.3",
+          "activityId": "718cf3c8-b93f-5858-bf77-834ced7b1964",
+          "draftId": "9e950434-07c4-55e6-9195-7b1a21c36815",
+          "previewId": "cd8e6ed7-4e66-4e97-876a-2d346c518b93",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.trocas-posicionais.intermediate.4",
+          "activityId": "37784dcb-b9a9-58c5-923c-84deacaf22ff",
+          "draftId": "0937df78-8ab4-5803-a7eb-16f6c9ecbc96",
+          "previewId": "564e4d37-17af-4d29-be30-f684a681c675",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.multiplicar-decompor.intermediate.1",
+          "activityId": "9859e2d6-b07b-516d-be87-0799583a1b91",
+          "draftId": "8729d2e0-76d4-562b-a6e3-fff99087678d",
+          "previewId": "d72454f5-891f-4784-869b-500f9505b7a5",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.multiplicar-decompor.intermediate.2",
+          "activityId": "377f60d0-7cd1-5526-8551-b538706db7d0",
+          "draftId": "a9b28f18-9d47-52e0-bc68-65f8f53108ae",
+          "previewId": "2d992242-c1fe-47c1-b9c7-351740a4981a",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.multiplicar-decompor.intermediate.3",
+          "activityId": "0381b0b0-37da-59df-8655-abddcd80be20",
+          "draftId": "c01f76d5-0080-5412-9594-7815a941420d",
+          "previewId": "395e44da-d6a2-4eb9-a241-92cd4b15d562",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.multiplicar-decompor.intermediate.4",
+          "activityId": "06b1b668-2d21-564a-b04a-6d7e14f6d5f9",
+          "draftId": "b34b9d27-f2e8-5312-ac40-bba9d157468a",
+          "previewId": "148d7457-5656-4c71-ac37-924ea20c05cf",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.divisao-euclidiana.intermediate.1",
+          "activityId": "59f5c153-1708-5cc0-b0e1-34a06c0a2b68",
+          "draftId": "e66537d8-591e-5dd0-ab38-3cf98fffa4e6",
+          "previewId": "962c7a60-de68-4b81-bdfa-5359a5ba3033",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.divisao-euclidiana.intermediate.2",
+          "activityId": "fe95e792-fc7c-592d-8e5e-b9f9caa96f5d",
+          "draftId": "d4df5d75-fd46-5fa5-be26-06ef7a909715",
+          "previewId": "85593b56-332b-45e9-b96c-d95f6ab1392b",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.divisao-euclidiana.intermediate.3",
+          "activityId": "6b2408fb-6349-5ea5-ae17-602feb0d9ff1",
+          "draftId": "4b2f30c8-2952-591b-bdb8-9dc368757298",
+          "previewId": "6fd94929-8dae-4c72-8550-53e3eea5148b",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.divisao-euclidiana.intermediate.4",
+          "activityId": "4f119d56-47d9-5d26-8b76-5ed83abfd8f8",
+          "draftId": "354c5fe9-24c2-5fab-af68-6fe9419ea570",
+          "previewId": "a6f83759-ba04-4098-9fb5-43ecccf88589",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.poligonos.intermediate.1",
+          "activityId": "0bf3484b-473e-5986-9dc1-84c622a0a7ab",
+          "draftId": "f6b4ac48-ce9e-58cd-ba5e-229840c95e8f",
+          "previewId": "2f9c9e46-94c9-4ca9-a4ab-2666697e93b2",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.poligonos.intermediate.2",
+          "activityId": "b7366e90-48c7-582c-a0c5-21312419be47",
+          "draftId": "b5db2e45-a0e3-582c-bd60-1823d3db0342",
+          "previewId": "eec9b828-2c66-4ced-9c94-8d8a3cbb3e22",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.poligonos.intermediate.3",
+          "activityId": "847e1d95-2070-577b-8de3-c18519a67984",
+          "draftId": "34305d6c-43e9-5698-92ca-c81dd8ee8e9e",
+          "previewId": "55a3c4ad-3624-439f-8f89-e8c95ecacbfc",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.poligonos.intermediate.4",
+          "activityId": "9fead676-3c78-5b01-9fa5-8d09b61c0dcc",
+          "draftId": "a1db6b8c-588c-565a-9faa-2be4f36b88f5",
+          "previewId": "9e593d5c-236e-45d8-8102-51f9fccc3270",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.quadrados-magicos.intermediate.1",
+          "activityId": "7971945a-d664-5a4c-b6a5-303cb1e4fc75",
+          "draftId": "308afc10-4048-54ac-952f-840035d1b72f",
+          "previewId": "f80b96cc-6991-40eb-bbc0-3e94758a9ac3",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.algoritmos.intermediate.1",
+          "activityId": "7e17c973-19ca-5d53-b1ea-64dfdee3028c",
+          "draftId": "f13b0e0a-7ea3-58d1-b5e5-3c685aee799e",
+          "previewId": "1bedc366-2f1e-40e9-a520-89765466060b",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.algoritmos.intermediate.2",
+          "activityId": "84cb70e5-374a-56a5-8ff9-4ad2f78c9f01",
+          "draftId": "ac3d2cb9-0296-5673-8ce9-d80e78052eed",
+          "previewId": "bbc537c4-32d0-473f-80e0-a637f2699d0f",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.algoritmos.intermediate.3",
+          "activityId": "5eb5e40d-7f3a-55ff-87e1-1f5235f52760",
+          "draftId": "15f19c4d-6ffa-5c0e-be68-5bb0f9a04e88",
+          "previewId": "8015cd24-0848-4b6f-a4f2-ec2f2b9a7c69",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.algoritmos.intermediate.4",
+          "activityId": "8a31670b-0d3c-548d-bcae-4ccffd0178db",
+          "draftId": "a2b2ac59-235b-5e99-8238-19ee1c23dc1d",
+          "previewId": "b7df159e-5054-42cd-ad8c-3af2e8c23af6",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.decimal.intermediate.1",
+          "activityId": "8a02d854-6fd2-5584-b3f1-3872e998b640",
+          "draftId": "25196b30-5d76-5030-ad0f-b6d3c5283ced",
+          "previewId": "6f262aad-3365-436f-8055-bc66abaa2b04",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.decimal.intermediate.2",
+          "activityId": "e1965f47-5cd4-5227-a2cf-2a32bb5b7341",
+          "draftId": "63aa3757-135d-51e8-818e-4043f2596f99",
+          "previewId": "df6b984a-d88e-47d1-aaa2-cc1ae696f5cc",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.decimal.intermediate.3",
+          "activityId": "87d1b3d3-2e19-5ca7-b443-477b0398ed9a",
+          "draftId": "8630a098-cad9-5c75-ad05-ea26db9aa2ff",
+          "previewId": "b4f8ce38-df18-4164-840c-9aaaa75ae75c",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.decimal.intermediate.4",
+          "activityId": "96e612d4-0653-5f94-aa75-493cf72fbd46",
+          "draftId": "88fb65f5-c532-59c7-bb46-33d3530bd29d",
+          "previewId": "e69cc3f7-a89a-4575-81a0-0b45122e6135",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.igualdade.intermediate.1",
+          "activityId": "c76c3508-0fcc-59e6-b3f1-5b8d34885ee9",
+          "draftId": "0cbc67d7-3f29-57db-a44a-feaf1e01647e",
+          "previewId": "b09e41f4-5bca-474c-ac30-939f0cd39df3",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.igualdade.intermediate.2",
+          "activityId": "8a0b9567-5912-5d18-9cf8-7fa9d383a75a",
+          "draftId": "6a86cd17-525f-5ede-93aa-88ef31f5802c",
+          "previewId": "74f629a0-86dd-4859-9be1-9bf5a0078fe3",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.igualdade.intermediate.3",
+          "activityId": "4023d205-8274-5367-9dc1-5d58d2fcc991",
+          "draftId": "bd89aeba-dcc0-5ca5-b8fd-db41d1796041",
+          "previewId": "f4fd4f41-8e15-48ea-be06-d78caa513ffb",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.igualdade.intermediate.4",
+          "activityId": "babc9697-2710-58cb-afb4-eadd216d9663",
+          "draftId": "0eb5bc0e-1bbe-568e-80b4-482866616495",
+          "previewId": "244b425f-adc2-4906-8ba3-53e63681d100",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.fila.intermediate.1",
+          "activityId": "a6846dc2-b2fc-52cf-9326-081bf2bcba95",
+          "draftId": "13d30060-aede-557a-9c5e-b3db53154bef",
+          "previewId": "ea03df15-8c1b-47b7-b59b-eb311a133c20",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.fila.intermediate.2",
+          "activityId": "09b14d0b-c5d5-550b-8a48-a485e47b19d0",
+          "draftId": "ad770ef9-ad4b-5cfd-9d4d-0027af7fe7e8",
+          "previewId": "d943ab8e-6400-424f-8a96-ce0606acf52e",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.fila.intermediate.3",
+          "activityId": "a6cc2a9d-2e16-5209-ae43-e7a1952e5164",
+          "draftId": "9a35f9ae-1154-5336-930e-793e01a2a9a7",
+          "previewId": "73b909ce-488e-40d6-97f0-e6156f027732",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.fila.intermediate.4",
+          "activityId": "f11c6bdc-95ed-56f4-a565-e56421e14976",
+          "draftId": "4f19de60-5f7a-53e4-877f-c0fc6813a3db",
+          "previewId": "6c66a4b1-07b9-42ba-b2a8-43549ba9cd09",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.ciclo.intermediate.1",
+          "activityId": "648b4691-a362-5329-8861-b6e93d0dede8",
+          "draftId": "0bf029f3-7813-57af-a489-d87716048ebb",
+          "previewId": "e5986c53-dea2-4999-84a8-eea70f27d705",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.ciclo.intermediate.2",
+          "activityId": "daf3be87-0196-5b38-a564-ee8a05f56901",
+          "draftId": "d829046c-a328-58d4-864f-55bbf2f4b6a1",
+          "previewId": "fb67ff44-7e6b-4ecf-9aa7-ea5eddf82aa4",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.ciclo.intermediate.3",
+          "activityId": "c0fbac25-3cbf-564a-8024-29225c513602",
+          "draftId": "015b1390-4894-573d-9297-2103c3a3c196",
+          "previewId": "bf41e6e2-9b07-4f85-98c8-a4383a94c7cd",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.ciclo.intermediate.4",
+          "activityId": "45022672-7c07-5263-83b4-2fbb703be1f4",
+          "draftId": "9c8d4f15-3892-5bd1-b565-75860e444d8e",
+          "previewId": "424c2685-f0ce-4035-96ce-7f6710739c9e",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.espacial.intermediate.1",
+          "activityId": "fdc1c43a-1636-5259-93f2-6c16c189958a",
+          "draftId": "36b0565f-9f91-5d13-ac00-e36a80cfb559",
+          "previewId": "102f653e-1fb4-49bc-9ab4-4bdd65827775",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.espacial.intermediate.2",
+          "activityId": "705c2e47-2852-5f1a-9241-71218485bbdb",
+          "draftId": "c349b2a7-3f68-503b-9861-98bd3b432d09",
+          "previewId": "2c734f56-339b-44ce-8641-ffd46159a7b1",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.espacial.intermediate.3",
+          "activityId": "1e728019-ce1d-54c5-9f01-c9635981fa2e",
+          "draftId": "d743bd84-8d74-581c-9525-12b5b7a70979",
+          "previewId": "015bf476-8210-4e69-967f-dcc5dbeb4f6a",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.espacial.intermediate.4",
+          "activityId": "c53d1768-b432-535a-826f-1d16885baa99",
+          "draftId": "3db5b761-bbee-54c6-8194-8348a6afdb9d",
+          "previewId": "6379eb2f-7adc-4dcd-b191-12d9b1e9fd70",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.conjuntos.intermediate.1",
+          "activityId": "4a34a2c7-63f2-55d2-a8be-9039a7e8d879",
+          "draftId": "f7afdefc-af5a-5628-8c09-5854e6b73b4d",
+          "previewId": "374f838e-e29f-4100-a441-b97b657de278",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.conjuntos.intermediate.2",
+          "activityId": "5a439375-1d7b-5faf-a71b-6c3aa808d4eb",
+          "draftId": "01969f1c-c77a-56f6-add4-c939b13327aa",
+          "previewId": "a5e11bf9-b672-47c7-8d35-f336951beeea",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.conjuntos.intermediate.3",
+          "activityId": "2a4f5934-54db-5953-9338-892e5e21f6e7",
+          "draftId": "bb564f96-2120-5570-930a-6a77c93e8869",
+          "previewId": "32413648-5d1a-441c-a77a-28a89d2c36c1",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.conjuntos.intermediate.4",
+          "activityId": "fb287aea-48fa-5690-a22b-f19773a61ffb",
+          "draftId": "197d9478-2cf5-5c04-b1ad-a020144d3568",
+          "previewId": "e3aaa6d0-e7ff-45d7-9662-0ba6dfcfb9ea",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.operacoes.intermediate.1",
+          "activityId": "753bda32-b5f5-506b-b9c8-4b18f3d5847b",
+          "draftId": "7cf42fbe-72e6-569a-8f18-b27b4fa91bfe",
+          "previewId": "49656f2b-810e-4a33-8708-3636283839a8",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.operacoes.intermediate.2",
+          "activityId": "6e3f212e-3222-5e47-9fd7-023d5b3cd648",
+          "draftId": "f703e600-3b90-5862-b2a8-cf244c3bd2b4",
+          "previewId": "7a25998a-9093-4931-80f5-fb91e27b336b",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.operacoes.intermediate.3",
+          "activityId": "e331fae1-c792-5b8c-8e62-b30cadc899d3",
+          "draftId": "00203d69-2baf-5bd3-8722-c514f3f2d731",
+          "previewId": "e3f97476-72c9-4a0a-a079-304401e7f7eb",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.operacoes.intermediate.4",
+          "activityId": "51c0e67e-82b0-5167-a01a-197908120bea",
+          "draftId": "028454d4-bacb-5934-b744-b48cfbf67f42",
+          "previewId": "2537e989-b025-41e0-9d77-74e6cd2f9206",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.medidas-unidades.intermediate.1",
+          "activityId": "439b278c-2c49-5481-b4a7-b71cb7dc1b5d",
+          "draftId": "96e0d432-1b5d-5a24-9b39-d9a69a767cc7",
+          "previewId": "0379cfa7-ef88-43c8-8124-bdc015776db7",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.medidas-unidades.intermediate.2",
+          "activityId": "843e5b42-f286-5f35-99ed-177160b2c78c",
+          "draftId": "662f6cb4-73e2-5f30-9456-4ffbd8224c5e",
+          "previewId": "00378d18-8992-4da5-aadb-ff0215454d5b",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.medidas-unidades.intermediate.3",
+          "activityId": "254aa44b-98c0-5fba-9986-0ff90816054f",
+          "draftId": "39db8a6d-dd87-5cb6-bb0e-606c2f51e2dd",
+          "previewId": "03552af3-3c66-4297-81bb-90565c2cd443",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.medidas-unidades.intermediate.4",
+          "activityId": "ff037777-2eeb-5cf6-8257-bfeb04a914dd",
+          "draftId": "b2c72437-e911-58c0-b61c-1e20335cc51a",
+          "previewId": "07005c25-4e92-4915-ac4d-ed0851665f93",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.calendario.intermediate.1",
+          "activityId": "8a4c7442-d799-5569-804d-bdfeef9b1ffd",
+          "draftId": "f2ce8478-1be9-521b-91fc-9022148b7c32",
+          "previewId": "0da014d8-1bc3-43b7-92c8-f282a3893c50",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.calendario.intermediate.2",
+          "activityId": "64c165a5-2144-595d-82b3-ab0b09cbd9f3",
+          "draftId": "99e83874-c7f3-5d01-9020-54c287c16f50",
+          "previewId": "d37d4ac6-e78b-4778-963c-cf37ee903b99",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.calendario.intermediate.3",
+          "activityId": "326f17f0-bc00-59d0-982b-57a2c55a61d8",
+          "draftId": "cd5db3ce-0ac0-5b67-baa5-3ca51e338d53",
+          "previewId": "0565f4b1-c869-44d5-9b5d-7b8a790033ef",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.calendario.intermediate.4",
+          "activityId": "c294f277-d114-5e6a-948a-bf09ebee592d",
+          "draftId": "74b4211c-70c0-55c4-8a64-91b628bc76f3",
+          "previewId": "454723da-33e4-4810-8b9f-6a50e1a7daf0",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.extremos.intermediate.1",
+          "activityId": "666065c9-f1b3-5fe9-9be6-ae600bfad23d",
+          "draftId": "87c7ed6e-1358-5001-b670-6a9f3886dcc9",
+          "previewId": "6537e24e-7138-457d-99d6-b7ce199a952d",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.inventor.oficina-pecas.intermediate",
+          "activityId": "42344332-4829-5c79-a444-0b852defd5f6",
+          "draftId": "055d220e-25c0-5108-b934-c5a6a625a150",
+          "previewId": "65f4d7dd-1447-465a-a9ca-3368a8e8f6b4",
+          "draftVersion": 1
+        }
+      ]
+    },
+    {
+      "id": "f9fca8a2-c1e0-5369-b899-3f5e60f76ce8",
+      "slug": "avaliacao-canguru-e",
+      "title": "Avaliação reservada · Canguru E · 5º–6º anos",
+      "profile": "inventor",
+      "kind": "simulados",
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/f9fca8a2-c1e0-5369-b899-3f5e60f76ce8/testar",
+      "files": [
+        {
+          "path": "docs/aulas-interativas/inventor/matematica-olimpica/simulados/importacao/canguru-e.json",
+          "sourceInputHash": "37f73a79105091ae6d0d48a0cd9c91efa50cb32fc8e9b9ee11f0d4566424db78"
+        }
+      ],
+      "items": [
+        {
+          "key": "exam.mo.canguru-e",
+          "activityId": "573dc0c1-d6a9-5d72-95bc-58f150a52769",
+          "draftId": "03a4041d-da69-5d24-bed7-18ff0c2d3178",
+          "previewId": "717bbd8a-5396-4db4-bac2-cdbec8aaeefc",
+          "draftVersion": 1
+        }
+      ]
+    },
+    {
+      "id": "d9195700-ff5f-56a7-b757-9b14a768d276",
+      "slug": "avaliacao-obmep-1-fase-1",
+      "title": "Avaliação reservada · OBMEP 1 · 1ª fase",
+      "profile": "inventor",
+      "kind": "simulados",
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/d9195700-ff5f-56a7-b757-9b14a768d276/testar",
+      "files": [
+        {
+          "path": "docs/aulas-interativas/inventor/matematica-olimpica/simulados/importacao/obmep-1-fase-1.json",
+          "sourceInputHash": "5a6d5c6f1e5c45edc43a6131b7c406b6d3a149cf15cd27a6ddaba10fe1570864"
+        }
+      ],
+      "items": [
+        {
+          "key": "exam.mo.obmep-1-fase-1",
+          "activityId": "a51c3e99-0b3d-5088-b9a4-dfecce16217a",
+          "draftId": "de13f03d-f3eb-5855-a7d7-afa160dc9f10",
+          "previewId": "65f2ad63-3522-4bab-b6de-b9b5f5d80588",
+          "draftVersion": 1
+        }
+      ]
+    },
+    {
+      "id": "3859b18d-5bf1-56b5-b7d2-e1e2c476e24a",
+      "slug": "avaliacao-obmep-1-fase-2",
+      "title": "Avaliação reservada · OBMEP 1 · 2ª fase",
+      "profile": "inventor",
+      "kind": "simulados",
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/3859b18d-5bf1-56b5-b7d2-e1e2c476e24a/testar",
+      "files": [
+        {
+          "path": "docs/aulas-interativas/inventor/matematica-olimpica/simulados/importacao/obmep-1-fase-2.json",
+          "sourceInputHash": "9cf9e09de09646f4cafeac263fc27263cbf732fb44bf372b7371fa134eef90f1"
+        }
+      ],
+      "items": [
+        {
+          "key": "exam.mo.obmep-1-fase-2",
+          "activityId": "b9e899b2-0e0c-52d9-bf7c-5cce081b44a3",
+          "draftId": "13dccf98-783b-5c81-b26f-9ebbd284a98b",
+          "previewId": "b467e458-659a-4786-a77c-b3d27e004a34",
+          "draftVersion": 1
+        }
+      ]
+    }
+  ]
+}

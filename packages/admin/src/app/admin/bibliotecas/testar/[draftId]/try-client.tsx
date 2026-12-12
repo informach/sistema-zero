@@ -162,7 +162,7 @@ function TryStep({
   const [failure, setFailure] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const [hints, setHints] = useState(false)
-  const [reset, setReset] = useState(0)
+  const [reset, setReset] = useState('initial')
   async function check() {
     setBusy(true)
     setFailure(null)
@@ -257,7 +257,7 @@ function TryStep({
             setResult(null)
             setFailure(null)
             setHints(false)
-            setReset((i) => i + 1)
+            setReset(crypto.randomUUID())
           }}
         >
           Reiniciar teste

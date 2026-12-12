@@ -1,0 +1,474 @@
+{
+  "environment": "staging",
+  "checkedAt": "2026-12-12T18:25:14.148096+00:00",
+  "libraries": [
+    {
+      "id": "7624225d-d74a-5402-bf15-0573b3faedf0",
+      "slug": "matematica-faisca-avancado",
+      "title": "Matemática · Faísca · Avançado",
+      "profile": "faisca",
+      "kind": "bibliotecas",
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/7624225d-d74a-5402-bf15-0573b3faedf0/testar",
+      "files": [
+        {
+          "path": "docs/aulas-interativas/faisca/matematica-olimpica/bibliotecas/importacao/matematica-faisca-avancado-01.json",
+          "sourceInputHash": "392bba2676a04325c8389e4cf6005634d657deeeae2d5d04e5d3f0e1a8b41c7a"
+        }
+      ],
+      "items": [
+        {
+          "key": "mo.faisca.f-contar.advanced.1",
+          "activityId": "d520307b-9d5a-52f0-b93c-0159e531da85",
+          "draftId": "f67019aa-fd2e-597b-833d-eb9accf1b72f",
+          "previewId": "612395e5-69e2-4cf8-8168-bebfa914fa66",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-contar.advanced.2",
+          "activityId": "92d6e6c1-57d9-5c94-992d-9d1a0bb1efe2",
+          "draftId": "1fd66e11-5b3c-5d01-98c4-d0157c06b7c9",
+          "previewId": "a9ca74ad-a8b1-45fb-95a3-be49255f5522",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-contar.advanced.3",
+          "activityId": "847bbebf-0a3b-5b66-a3eb-508da0d502a2",
+          "draftId": "56fb5002-2e07-5260-a01c-bc5176567920",
+          "previewId": "a1207848-e93d-40aa-8c98-5300afb18b07",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-contar.advanced.4",
+          "activityId": "ce383031-c7df-512e-8d3d-684801312a7c",
+          "draftId": "4c45fa92-781e-5b18-a753-b8e825fb79cd",
+          "previewId": "b6be713b-62ea-4cfe-bb38-6ccf03bbb52d",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-operar.advanced.1",
+          "activityId": "50bff012-93c8-5570-ae92-46e64de285b2",
+          "draftId": "ef3dea26-56a9-546a-92d9-564952c031c1",
+          "previewId": "6dad34c1-d52b-4af9-9dd6-304c70ed68fe",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-operar.advanced.2",
+          "activityId": "a46582d4-30ae-58ee-934d-31116480f96a",
+          "draftId": "215293b5-c6a3-55dc-a3e9-48684c61da80",
+          "previewId": "ccfbf35b-a74e-4e17-b01e-579a38693781",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-operar.advanced.3",
+          "activityId": "83d61cfd-93ed-57fe-9ec8-6d5d915b7fd7",
+          "draftId": "2f6130ec-2e32-5072-b8c0-3c6eecd7b1b0",
+          "previewId": "31aa56ce-28ef-4a1e-9938-647f6f0af119",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-operar.advanced.4",
+          "activityId": "01efd4fb-b1a9-525e-96ae-56969b3da975",
+          "draftId": "4433419f-0c35-5e03-874d-38b2a1435769",
+          "previewId": "e75ec591-63eb-42e4-8dde-a8ba45292b5d",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-padrao.advanced.1",
+          "activityId": "c67fcb29-d1cb-5e06-b805-65b173132e47",
+          "draftId": "e1a78de7-3ac0-5ad5-b502-95a35607f2a6",
+          "previewId": "31d4adfa-12f3-4572-bd16-228cc4975225",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-forma.advanced.1",
+          "activityId": "4964145e-bd5f-5094-bcee-f3de043ef5c8",
+          "draftId": "dffea434-1d63-5754-b243-ae431391c779",
+          "previewId": "b3b18b6e-1040-4b6a-9bfa-0019d1fe9f4a",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-caminho.advanced.1",
+          "activityId": "950ec99c-7d77-5219-b58a-401657342b37",
+          "draftId": "8995a72c-899a-5efd-8b7c-5e8011e5073b",
+          "previewId": "8ba49190-a0ec-4f95-a787-883feaaf67ca",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-medida.advanced.1",
+          "activityId": "ca4771ea-ea7f-58b7-8b17-a647c0d23955",
+          "draftId": "459c2ca2-6bc8-5c01-be66-5c9e9c9a0894",
+          "previewId": "75a5c0e3-7b50-4f63-9247-6ad7279f7022",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-pistas.advanced.1",
+          "activityId": "607a2d4f-6b4a-56b7-bd18-c83de6621e4e",
+          "draftId": "43d3171e-7461-53c5-9303-e58d3b80a277",
+          "previewId": "1fecb91b-32ab-4353-8477-ccce8c9997ea",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-chance.advanced.1",
+          "activityId": "48ce0a41-520b-5fdb-82f9-79829d426cea",
+          "draftId": "24cddefe-5dc4-5e0b-8790-90e01238780c",
+          "previewId": "58f1e296-0928-42ea-b9d2-147534cb6277",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-tempo.advanced.1",
+          "activityId": "7f7d3831-7edb-5795-b488-33e87bbc6fe4",
+          "draftId": "1c5476b5-8d48-5052-8c09-e2a387382fc0",
+          "previewId": "ee76ae6e-5c71-48e5-bc7f-05e33b7eb23e",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-montagem.advanced.1",
+          "activityId": "a08fb3b2-9b0b-58d4-af98-053f5d047abc",
+          "draftId": "62c75450-9b8e-518a-b7bd-0a2c44b3676d",
+          "previewId": "e05052ef-b522-4a6c-9d3b-5a9cfd05b891",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.oficina-pecas.advanced",
+          "activityId": "735c1dcb-35d3-53bf-a5dc-419cac6561d6",
+          "draftId": "7f40ebe4-f033-505a-8f0e-b3342e7f8dbd",
+          "previewId": "93afa952-0ea9-4adb-bcae-00e49ffab55c",
+          "draftVersion": 1
+        }
+      ]
+    },
+    {
+      "id": "fda490ac-6249-5dcd-bdbb-7949e62a3c0d",
+      "slug": "matematica-faisca-basico",
+      "title": "Matemática · Faísca · Básico",
+      "profile": "faisca",
+      "kind": "bibliotecas",
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/fda490ac-6249-5dcd-bdbb-7949e62a3c0d/testar",
+      "files": [
+        {
+          "path": "docs/aulas-interativas/faisca/matematica-olimpica/bibliotecas/importacao/matematica-faisca-basico-01.json",
+          "sourceInputHash": "3c3d81f466bcde49841c0a55b632bae1f1de29f5eaabcf5dbe2b7c138828aaa3"
+        }
+      ],
+      "items": [
+        {
+          "key": "mo.faisca.f-contar.basic.1",
+          "activityId": "b9923f01-6d46-58f4-96cd-69ca6d734385",
+          "draftId": "df476f5d-b14a-5c4c-bcc8-0ffda7b03625",
+          "previewId": "bcc3f30d-f9b1-46ec-b988-2cbed2b95b34",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-contar.basic.2",
+          "activityId": "68b35a65-1a7a-5324-a8a1-f35da3875bde",
+          "draftId": "4bf98603-adf3-5d99-853f-b29bbbfabb6f",
+          "previewId": "40e2feb5-b985-4006-b4d4-57942eb18413",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-contar.basic.3",
+          "activityId": "9720d6e8-ce84-5a2a-bbf4-f8682a3ba4fe",
+          "draftId": "4f3997c9-9e95-5c53-84f0-6aa35578a48a",
+          "previewId": "b29ce6f4-e6ed-4964-bc0b-a8bd351d44f0",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-contar.basic.4",
+          "activityId": "2629dbe2-e0dd-5515-8aae-f1a554229833",
+          "draftId": "f50ebda9-9443-5699-9f2d-213296e2b18d",
+          "previewId": "f2bf02e4-3faa-4886-a3f6-87a09bb18dfc",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-operar.basic.1",
+          "activityId": "3a656255-4991-5480-a534-ab075e01dacf",
+          "draftId": "3197c9cf-35a0-5db5-970a-8dfe3cb1754a",
+          "previewId": "26920ca7-2dfc-4630-98c0-3ec5a583259f",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-operar.basic.2",
+          "activityId": "4b62bff9-9b22-58be-914b-9b53b66154b2",
+          "draftId": "7e387c4e-a287-57c0-ba30-3a065b8fa23a",
+          "previewId": "bab49edb-412c-48f4-b1d8-d3787d276298",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-operar.basic.3",
+          "activityId": "eb5308b0-90cd-5f31-9f29-631ceb1634e4",
+          "draftId": "2fe24508-6262-565a-bf93-75e8a53aca3f",
+          "previewId": "6c089645-2a4a-427c-a860-ea25dc0bdd8d",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-operar.basic.4",
+          "activityId": "8f9fe0f4-5e5f-5c9a-9770-56ff57c30e4a",
+          "draftId": "1a2952eb-6d76-5d1e-bee6-e7a627054a0a",
+          "previewId": "8e321fbb-6328-4e9e-a91d-db03941978bf",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-padrao.basic.1",
+          "activityId": "4f3f78e5-97ef-5e8f-88c8-b488cc2dbb53",
+          "draftId": "1249deba-d8aa-5560-b1ba-f25b77f6bae1",
+          "previewId": "c677e7bf-6597-4cd8-ac4a-9e54820f675c",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-forma.basic.1",
+          "activityId": "39760070-8bbd-5215-8834-45c0bab5650f",
+          "draftId": "5e4f2c08-27df-5baf-bdec-1cadfb52c66e",
+          "previewId": "32131afd-e8de-464f-868e-885c5a7d0b3a",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-caminho.basic.1",
+          "activityId": "75ec3952-064d-5b18-b441-74e909e23a16",
+          "draftId": "1e1795d9-37eb-5853-8a80-7a77ea59a648",
+          "previewId": "5b76bd00-67b1-4528-a906-de9dacc13250",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-caminho.basic.2",
+          "activityId": "c832b6e6-a50d-59bb-8256-bd9b412ff4f4",
+          "draftId": "72c0eef6-8526-57ed-8878-2d2158d08a33",
+          "previewId": "f894c121-dfc1-4bfd-91b8-656d4665cd49",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-caminho.basic.3",
+          "activityId": "5ec4c3d4-fd6c-5fe6-b0ce-d2c030f2dc25",
+          "draftId": "4b268a32-1ccb-5b45-9d1a-747ef14bb235",
+          "previewId": "2073cb1b-5ee1-4e87-817e-90bb015d1faf",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-caminho.basic.4",
+          "activityId": "a4857c0f-6f1f-5fcc-b584-a9fc3e0d92f9",
+          "draftId": "aed15270-6373-5372-8534-f2ae4ff0468a",
+          "previewId": "8e557e89-3493-4c4f-b0cd-4d7bbc2d8e21",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-medida.basic.1",
+          "activityId": "7cfeabae-dfa3-594b-a742-99e301086691",
+          "draftId": "96536b5f-0da0-514f-b6f9-5ff897e80d70",
+          "previewId": "df2cce5e-fed6-4819-9071-d95a5dd6c89a",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-medida.basic.2",
+          "activityId": "4848fe00-4bdd-5649-83a3-0d27fd9788ad",
+          "draftId": "24d8e9a3-45c4-59ad-8591-ee3d776ca29d",
+          "previewId": "e0a88d05-039e-4de2-9ea6-64b2e72d9ce8",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-medida.basic.3",
+          "activityId": "fd3965cc-0a5c-5b6b-a3ee-9367ffc6c2a0",
+          "draftId": "2df0ec0c-954c-5379-a90f-0b796b8f1860",
+          "previewId": "cbc0e4b2-9eee-4dff-b7b7-3a9af83dd64c",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-medida.basic.4",
+          "activityId": "6963cbae-a371-5225-9e03-f070732186cf",
+          "draftId": "c04dac57-5231-5bdb-857c-9d55a0256950",
+          "previewId": "2aa6e880-238c-41f2-83a9-6ab1bfa36647",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-pistas.basic.1",
+          "activityId": "b6bf3fb7-1482-579c-9d0b-a194526cd1ba",
+          "draftId": "f0c0941b-1008-591b-9466-f30f2c6e45ed",
+          "previewId": "31140e63-c9f9-4234-9de4-ffd94cb4c542",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-chance.basic.1",
+          "activityId": "457088a7-2d11-51ac-8e44-d680501202e8",
+          "draftId": "304e61d3-e6e3-5d8d-bb43-95be26f7ab1d",
+          "previewId": "ba31da0f-e6b4-43b9-a780-50d3e1c01c85",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-tempo.basic.1",
+          "activityId": "5174a8ac-82ec-5c77-8fba-bcf6dc9d0b84",
+          "draftId": "3b194ab0-0552-5dff-a61b-e934d3d87343",
+          "previewId": "ed10673b-3523-4682-99f6-2df115c32913",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-montagem.basic.1",
+          "activityId": "0c50525a-c711-5be5-a431-12d7d6c36f21",
+          "draftId": "ba0cd2be-cb8e-51d7-a9b4-c5394d7f8da2",
+          "previewId": "f5b1b4cc-a067-473b-a72f-c23967013b6e",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.oficina-pecas.basic",
+          "activityId": "17e38fe0-dc63-52b9-9e44-8ab7cad35951",
+          "draftId": "93d385f9-0ecf-5b34-b7a7-29bdf3301d85",
+          "previewId": "0d753c4c-e5e7-48c4-af97-f463d01635de",
+          "draftVersion": 1
+        }
+      ]
+    },
+    {
+      "id": "0ca87dac-986b-59fb-8030-bdd49a04d9b4",
+      "slug": "matematica-faisca-intermediario",
+      "title": "Matemática · Faísca · Intermediário",
+      "profile": "faisca",
+      "kind": "bibliotecas",
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/0ca87dac-986b-59fb-8030-bdd49a04d9b4/testar",
+      "files": [
+        {
+          "path": "docs/aulas-interativas/faisca/matematica-olimpica/bibliotecas/importacao/matematica-faisca-intermediario-01.json",
+          "sourceInputHash": "26983cc6876509ca3b38d69c6ad247b7150dc40727ec8ecfa02facce745d51b6"
+        }
+      ],
+      "items": [
+        {
+          "key": "mo.faisca.f-contar.intermediate.1",
+          "activityId": "1951b3cd-0fcf-536a-85a1-186323198399",
+          "draftId": "37162d78-6fda-5858-ac79-b1b940273d58",
+          "previewId": "d17ea89f-c1cf-4aaf-a477-b02f1538b0b5",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-contar.intermediate.2",
+          "activityId": "62be2cdd-4556-5528-ae61-7e6bb9c45876",
+          "draftId": "0f92038a-49b9-54e9-a630-836a1e62a88f",
+          "previewId": "f5b0e432-d3e4-4cec-a53c-d041d72f04e2",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-contar.intermediate.3",
+          "activityId": "6cd8b5ad-e0f1-5211-8364-b7a67a967d7b",
+          "draftId": "0d4c257e-ace9-58cf-a4f4-fff328d3f760",
+          "previewId": "9f648a43-fda5-48a8-973e-f4a594b4d914",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-contar.intermediate.4",
+          "activityId": "6d5f5a91-337a-5762-a966-0d12930e599b",
+          "draftId": "c3c17f53-b6a4-56a5-8587-8d19cfbb2745",
+          "previewId": "dc1308a1-314d-410d-bbf1-f218d6e6971b",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-operar.intermediate.1",
+          "activityId": "5e655ddc-2317-57bf-97ad-93f37bb73d96",
+          "draftId": "bc8fd137-6ffe-5500-934a-d3c1432db9f4",
+          "previewId": "b2e1dc36-2600-4614-ad95-1360eee6d5d6",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-operar.intermediate.2",
+          "activityId": "743419aa-f46a-5593-abf7-253662b02a81",
+          "draftId": "145717fa-5b9b-545f-8ca5-e407ceeacc05",
+          "previewId": "83a365aa-efc8-45a6-b428-72a8c03c72fc",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-operar.intermediate.3",
+          "activityId": "865a9525-0d1d-53e4-b52f-e6a4b14f6abe",
+          "draftId": "7107aac0-7f5e-5ee6-868b-152554b95c92",
+          "previewId": "97a77ec0-df7b-4114-b920-3b8d08bd6663",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-operar.intermediate.4",
+          "activityId": "d40baf4a-6786-5737-98fc-d7e06d5a6f07",
+          "draftId": "33dcc1d8-0cdf-543d-b2ab-b4cec6e90a06",
+          "previewId": "1c756c19-124f-4701-a456-d7c28e13a37b",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-padrao.intermediate.1",
+          "activityId": "c39321c6-52e9-5779-bacf-1f1d740d00de",
+          "draftId": "846b62bb-924d-5f87-a542-6c0c73773731",
+          "previewId": "588fa156-eb87-48fb-acec-d1f2924c4273",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-padrao.intermediate.2",
+          "activityId": "5f3275a2-489e-5b51-ba6f-a7fe27ec128b",
+          "draftId": "fba9cdd0-8f44-5a56-ba44-6d69db7df97f",
+          "previewId": "6e627db9-cc87-40ba-b775-55745f2a980b",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-padrao.intermediate.3",
+          "activityId": "71919072-e908-57cf-85ec-f34c11e175d6",
+          "draftId": "086a782a-0b9a-5c25-868d-a4d4dba044fd",
+          "previewId": "7bfa6aaa-35fc-46c9-b0a4-139c0ebb7eae",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-padrao.intermediate.4",
+          "activityId": "593d2518-aac4-5ec9-b08c-545d6fd1471c",
+          "draftId": "7564c622-2291-520c-bd6d-ee987bdc6f65",
+          "previewId": "ebfc1a40-fb41-4d59-8ca3-d364ab806f48",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-forma.intermediate.1",
+          "activityId": "c0fb1a7c-34f6-50e1-aef8-815f22a8d2bc",
+          "draftId": "d5b2750d-48c1-5ce5-840d-5fa9d2dca301",
+          "previewId": "9193a5ba-8001-441a-b95a-b5cc974eecf6",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-caminho.intermediate.1",
+          "activityId": "1895c226-1abc-5ff8-a152-8667f5d91036",
+          "draftId": "4b18bf54-0041-54c3-9d1f-6e2fff6d85af",
+          "previewId": "52302470-17ba-45c5-a36c-932726863bac",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-medida.intermediate.1",
+          "activityId": "633f1682-f5fe-54c1-9c14-624a10821f76",
+          "draftId": "7ae45346-9ac3-514e-9777-0cef70466225",
+          "previewId": "69124b54-55e5-4677-959e-6010256477b4",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-pistas.intermediate.1",
+          "activityId": "7a04efad-dab1-5802-9020-6eca5848bc64",
+          "draftId": "7b1bb828-afd9-5780-bb3e-5d4cac59c518",
+          "previewId": "ebadb019-594d-4ec8-94b6-72fe386449e9",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-chance.intermediate.1",
+          "activityId": "96ca15a1-8f93-55c3-94ac-054583195e1b",
+          "draftId": "102aad52-8f39-56e8-b5f2-ca7c946be48c",
+          "previewId": "6a5804eb-622f-4b45-8145-e4d63c3d4990",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-tempo.intermediate.1",
+          "activityId": "d0f6ee01-7a60-5226-91eb-3dd841ba214d",
+          "draftId": "ffeca313-5839-5a6a-aaaa-ff84613e5d95",
+          "previewId": "76272ecd-a59c-40b8-9d43-c99d14f1a97f",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.f-montagem.intermediate.1",
+          "activityId": "62f52c7f-c59b-5a86-9afc-1b85d99a3fab",
+          "draftId": "103369df-0cb7-5b59-a18d-5373ecc06454",
+          "previewId": "0ce9e9f1-dc80-4dae-bad2-ee571c3b4f43",
+          "draftVersion": 1
+        },
+        {
+          "key": "mo.faisca.oficina-pecas.intermediate",
+          "activityId": "419706de-cc9a-58d6-98d0-4cf18bb83430",
+          "draftId": "c6b2ebf3-6262-5133-8240-64aa6484585b",
+          "previewId": "704ee0ab-3bc6-42df-a83e-65927a24f788",
+          "draftVersion": 1
+        }
+      ]
+    }
+  ]
+}
