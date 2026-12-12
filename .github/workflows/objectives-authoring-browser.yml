@@ -28,6 +28,7 @@ jobs:
       - run: bun --no-env-file scripts/ci/diagnose-art-role-selection.ts
       - run: bun --no-env-file test --cwd packages/studio src/blockly/__tests__/projectCheckArtSlotRoundtrip.test.ts src/blockly/__tests__/projectCheckSemanticNames.test.ts src/blockly/__tests__/projectCheckSymbolScopes.test.ts src/blockly/__tests__/projectCheckSourceRoles.test.ts src/blockly/__tests__/projectCheckDependencyRoles.test.ts src/blockly/__tests__/projectCheckRoleWitnesses.test.ts
       - run: bun --no-env-file test docs/aulas-interativas-tecnico/qa/pedagogical-project-examples.test.ts docs/aulas-interativas-tecnico/qa/meu-jeito.test.ts
+      - run: bun --no-env-file test --cwd packages/studio src/official-extensions/game-2d/__tests__/docDrift.test.ts
   chromium:
     needs: contracts
     runs-on: ubuntu-24.04
