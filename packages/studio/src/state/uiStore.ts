@@ -86,6 +86,13 @@ interface UIStore {
    */
   investigating: boolean
   /**
+   * "Testar só esta parte" (o Inventor): a prévia roda só as pilhas de uma parte. Variante de
+   * sessão (nada vai ao projeto), escrita com `setState` pelas partes do Inventor.
+   */
+  trialRun: import('../preview/trialRun').TrialRun | null
+  /** As peças do teste, registradas pelo painel de blocos (que já carrega o gerador). */
+  testeDaParte: import('../preview/trialRun').TesteDaParte | null
+  /**
    * Pedidos do palco da Cena Viva ao editor de blocos (a casa de um personagem, o escolhido, a cena
    * do começo; `official-extensions/cena-viva/stageRequests.ts`), já conferidos pela prévia, em
    * fila e com o projeto de cada um. O editor CONSOME a fila: aplica só os do projeto aberto, com
@@ -94,6 +101,14 @@ interface UIStore {
   cenaStageRequests: readonly { projectId: string; request: unknown }[]
   /** O editor de blocos está aberto para receber os pedidos do palco (sem ele, nada é guardado). */
   cenaStageEditorOpen: boolean
+  /**
+   * Quantas vezes a criança apertou Rodar (a barra, o palco da Cena Viva, Rodar de novo) nesta
+   * instância: o "Uma mudança, um teste" do Explorador zera a contagem de mudanças a cada uma.
+   * Escrito com `setState` pela prévia.
+   */
+  cenaRodadas: number
+  /** As Versões do Explorador abertas (a barra de cima abre; o lembrete do palco também). */
+  versoesAbertas: boolean
   /**
    * Alguém de fora pediu para trazer arte de uma biblioteca (o + do palco da Cena Viva: o Pinta
    * no palco 2D, o Molda no 3D): a janela dos materiais abre o diálogo dela e limpa o pedido.
@@ -146,8 +161,12 @@ export function createUIStore(): StoreApi<UIStore> {
     setClassicDock: (classicDock) => set({ classicDock }),
     measuring: false,
     investigating: false,
+    trialRun: null,
+    testeDaParte: null,
     cenaStageRequests: [],
     cenaStageEditorOpen: false,
+    cenaRodadas: 0,
+    versoesAbertas: false,
     libraryImportPending: null,
     speechRecorder: null,
     consoleVisibilityOverride: null,

@@ -36,6 +36,8 @@ import {
   createStudioPublicationAdapter,
   createStudioShareStatus,
 } from '../../lib/studio-publication-adapter'
+import { useCreatorPresentationState } from '../creator/use-creator-presentation-state'
+import { useLessonPlayer } from '../lesson-player-context'
 import { EXPANDED_EXIT_ATTR, EXPANDED_EXIT_EDITOR, LessonVideoToggle } from '../lesson-video-float'
 import { SectionProjectCheck } from '../studio/section-project-check'
 import { LiveAssistanceCursor } from './live-assistance-cursor'
@@ -450,6 +452,14 @@ function WorkspaceEditor({
   /** "Compartilhar" no Mural: só no Kids (a comunidade adulta não tem o Mural). */
   publishToMural?: boolean
 }) {
+  const player = useLessonPlayer()
+  const creatorPresentation = useCreatorPresentationState({
+    tool: 'studio',
+    viewerId: player?.viewerId ?? null,
+    band: player?.viewerId === initial.learnerId ? (player?.creatorBand ?? null) : null,
+    endpoint: player?.creatorPreferencesEndpoint,
+    readOnly: player?.creatorPreferencesReadOnly ?? false,
+  })
   const [workspace, setWorkspace] = useState(initial)
   const latest = useRef(initial)
   const editor = useRef<StudioHandle>(null)
@@ -642,6 +652,7 @@ function WorkspaceEditor({
               input.title,
               input.description,
               input.coverDataUrl,
+              input.origem ?? null,
             ])
             if (publication.current?.key !== key)
               publication.current = { key, id: crypto.randomUUID() }
@@ -650,6 +661,7 @@ function WorkspaceEditor({
             form.set('liveRevision', String(current.revision))
             form.set('title', input.title)
             form.set('description', input.description)
+            if (input.origem) form.set('origem', JSON.stringify(input.origem))
             form.set('clientIdempotencyKey', publication.current.id)
             if (input.coverDataUrl)
               form.set('cover', dataUrlBase64ToBlob(input.coverDataUrl), 'capa.png')
@@ -1198,6 +1210,8 @@ function WorkspaceEditor({
     () =>
       persistence ? (
         <StudioEditor
+          pedagogicalPresentation={creatorPresentation.presentation}
+          presentationControls={creatorPresentation.controls}
           ref={editor}
           initialProject={initialProject.current}
           persistence={persistence}
@@ -1233,6 +1247,8 @@ function WorkspaceEditor({
         </p>
       ),
     [
+      creatorPresentation.presentation,
+      creatorPresentation.controls,
       persistence,
       editing,
       workspace.writerEpoch,
@@ -1603,6 +1619,14 @@ function WorkspaceEditor({
 }
 /** This isolated page contains only the teacher's explanation project. */
 export function LiveDemonstration({ room }: { room: LiveRoomView }) {
+  const player = useLessonPlayer()
+  const creatorPresentation = useCreatorPresentationState({
+    tool: 'studio',
+    viewerId: player?.viewerId ?? null,
+    band: player?.creatorBand ?? null,
+    endpoint: player?.creatorPreferencesEndpoint,
+    readOnly: player?.creatorPreferencesReadOnly ?? false,
+  })
   const [project, setProject] = useState<Project | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [persistence] = useState(() =>
@@ -1662,6 +1686,8 @@ export function LiveDemonstration({ room }: { room: LiveRoomView }) {
           </p>
         ) : project ? (
           <StudioEditor
+            pedagogicalPresentation={creatorPresentation.presentation}
+            presentationControls={creatorPresentation.controls}
             initialProject={project}
             persistence={persistence}
             autoRun={false}

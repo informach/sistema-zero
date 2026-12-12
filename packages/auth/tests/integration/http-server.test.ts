@@ -2814,13 +2814,7 @@ describe('Auth — perfis (estilo Netflix)', () => {
       (await app.handle(req('POST', `/auth/profiles/${profile.id}/select`, gw()))).status,
     ).toBe(404)
     expect(
-      (
-        await app.handle(
-          req('GET', `/auth/internal/profiles/${profile.id}/public`, {
-            'x-internal-token': INTERNAL_TOKEN,
-          }),
-        )
-      ).status,
+      (await app.handle(req('GET', `/auth/internal/profiles/${profile.id}/public`, gw()))).status,
     ).toBe(404)
     const ownership = await (
       await app.handle(
@@ -3117,29 +3111,29 @@ describe('Auth — perfis (estilo Netflix)', () => {
     ).toBe(400)
   })
 
-  test('cadastro com 18 anos completos → 400 PROFILE_AGE_RESTRICTED', async () => {
+  test('cadastro com 25 anos completos → 400 PROFILE_AGE_RESTRICTED', async () => {
     const { app, allowance } = buildProfilesApp()
     allowance.maxProfiles = 1
     // ⚠️ O dia de referência é o CIVIL DE SÃO PAULO, a mesma régua do agregado
-    // (`assertBirthDate` → `saoPauloDayKey`). Montar "18 anos exatos" a partir da
+    // (`assertBirthDate` → `saoPauloDayKey`). Montar "25 anos exatos" a partir da
     // data UTC reprovava TODA noite entre 21h e meia-noite de Brasília (00:00–03:00
     // UTC): a data UTC já virou, a de São Paulo não, e o perfil saía com um dia a
-    // MENOS de 18 anos — ou seja, permitido. Foi vermelho real no CI às 00:09 UTC.
+    // MENOS de 25 anos — ou seja, permitido. Foi vermelho real no CI às 00:09 UTC.
     const [ano, mes, dia] = saoPauloDayKey(new Date()).split('-').map(Number)
-    const exactlyEighteen = `${String((ano ?? 0) - 18).padStart(4, '0')}-${String(mes).padStart(2, '0')}-${String(dia).padStart(2, '0')}`
+    const exactlyTwentyFive = `${String((ano ?? 0) - 25).padStart(4, '0')}-${String(mes).padStart(2, '0')}-${String(dia).padStart(2, '0')}`
 
     const response = await app.handle(
       req('POST', '/auth/profiles', gw(), {
         requestId: randomUUID(),
         name: 'Pessoa adulta',
-        birthDate: exactlyEighteen,
+        birthDate: exactlyTwentyFive,
       }),
     )
     expect(response.status).toBe(400)
     expect(await response.json()).toEqual({
       error: {
         code: 'PROFILE_AGE_RESTRICTED',
-        message: 'Esta comunidade é para crianças menores de 18 anos',
+        message: 'Novos alunos podem entrar no Kids até os 24 anos completos',
       },
     })
   })
@@ -3161,7 +3155,7 @@ describe('Auth — perfis (estilo Netflix)', () => {
 
     // Privado por padrão: a rota S2S também não devolve o nome.
     const privateProfile = await app.handle(
-      req('GET', `/auth/internal/profiles/${id}/public`, { 'x-internal-token': INTERNAL_TOKEN }),
+      req('GET', `/auth/internal/profiles/${id}/public`, gw()),
     )
     expect(privateProfile.status).toBe(404)
 
@@ -3189,9 +3183,7 @@ describe('Auth — perfis (estilo Netflix)', () => {
     )
     expect(bad.status).toBe(401)
     const ok = (await (
-      await app.handle(
-        req('GET', `/auth/internal/profiles/${id}/public`, { 'x-internal-token': INTERNAL_TOKEN }),
-      )
+      await app.handle(req('GET', `/auth/internal/profiles/${id}/public`, gw()))
     ).json()) as { name: string; publicProfileEnabled: boolean }
     expect(ok).toEqual({ name: 'Criador(a)', publicProfileEnabled: true })
   })

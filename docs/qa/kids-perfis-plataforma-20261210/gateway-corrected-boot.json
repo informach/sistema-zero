@@ -1,0 +1,28 @@
+{
+  "kind": "gateway-corrected-production-process-boot-in-staging",
+  "capturedAt": "2026-12-11T07:13:50.602Z",
+  "projectId": "415d5a1c-5f75-432c-8445-b395d0977ce3",
+  "environmentId": "f634cff6-aafb-4804-8b69-172fad4e946e",
+  "serviceId": "2b7748bc-d3e3-4aff-bd94-3f514b53c44f",
+  "canonicalRun": 48727966780,
+  "sha": "eb1a1ed6a664a8305927136c0293db9033f7f898",
+  "healthyDeployment": {
+    "id": "657ff0c7-8f41-42b7-ae9d-f8cac8fa3eb9",
+    "status": "SUCCESS"
+  },
+  "previousHealthyDeployment": {
+    "id": "3da35792-0a0d-47a2-b638-03da43d56d06",
+    "sha": "4b66a87166f8e11069a8c949c3b3387612d34de0",
+    "status": "REMOVED"
+  },
+  "historicalFailedTrial": {
+    "id": "a0ae3d9e-2f4a-4815-80d3-1d36e8ab7da8",
+    "status": "FAILED"
+  },
+  "publicReadiness": {
+    "url": "https://api-gateway-staging-9fa3.up.railway.app/readyz",
+    "status": 200,
+    "bodySha256": "5d26f3120ff639819645121ce7e97a69d8e1d1615a081576cfccfe7fbf65268c"
+  },
+  "scope": "Corrected gateway boot and public readiness only; the remaining canonical wave is still in progress."
+}

@@ -20,14 +20,14 @@ import { backToSection } from '@/components/kids/nav'
  */
 export const QUARTO_FAIXA = 'max-w-none px-4 py-4 md:px-4 md:py-4 lg:px-4'
 
-export function QuartoHeader() {
+export function QuartoHeader({ title = 'Meu quarto' }: { title?: string }) {
   const back = backToSection('/quarto')
   return (
     <>
       {/* O MESMO botão do avatar (`overlay`: o círculo branco com sombra), pedido dela. */}
       {back ? <KidsBackButton href={back.href} label={back.label} variant="overlay" /> : null}
       <h1 className="sr-only [font-family:var(--font-display)] font-extrabold text-2xl leading-none md:not-sr-only md:px-1">
-        Meu quarto
+        {title}
       </h1>
     </>
   )

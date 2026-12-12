@@ -56,9 +56,9 @@ describe('toolLockReason (a régua do /criar e das páginas)', () => {
       expect(toolLockReason(tool, state())).toBeNull()
   })
 
-  test('a faixa editada sem a capacidade fecha pela faixa; o Pensa pede também o Zappy', () => {
+  test('a faixa limita recursos próprios; o quadro manual do Pensa independe do Zappy', () => {
     const semIa = state({ tools: tools(['studio', 'pinta', 'molda', 'pensa', 'pro']) })
-    expect(toolLockReason('pensa', semIa)).toBe('band')
+    expect(toolLockReason('pensa', semIa)).toBeNull()
     expect(toolLockReason('pinta', semIa)).toBeNull()
     expect(toolLockReason('molda', state({ tools: tools(['studio']) }))).toBe('band')
     expect(toolLockReason('estudio-pro', state({ tier: { hasPalette: true, pro: false } }))).toBe(
@@ -76,7 +76,7 @@ describe('toolLockReason (a régua do /criar e das páginas)', () => {
 describe('toolLock (o que o ToolNotice recebe)', () => {
   test('plano com a ferramenta na faixa: volta a abrir', () => {
     expect(toolLock('estudio', state({ access: {} }))).toEqual({ reason: 'plan', earned: true })
-    expect(toolInBand('pensa', tools(['pensa']))).toBe(false)
+    expect(toolInBand('pensa', tools([]))).toBe(true)
   })
 
   test('plano sem a ferramenta na faixa: sem promessa de volta', () => {
@@ -121,9 +121,9 @@ describe('ToolNotice por motivo', () => {
   })
 
   test('faixa: a ferramenta não está liberada para o Realizador, sem oferta', () => {
-    const html = notice('pensa', state({ tools: tools(['studio']) }))
+    const html = notice('molda', state({ tools: tools(['studio']) }))
     expect(html).toContain(
-      'O Pensa não está liberado para a faixa Realizador agora. Fale com a equipe se precisar dele.',
+      'O Molda não está liberado para a faixa Realizador agora. Fale com a equipe se precisar dele.',
     )
     expect(html).not.toContain('Ver o pacote da família')
   })

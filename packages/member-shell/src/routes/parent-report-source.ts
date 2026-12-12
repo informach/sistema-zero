@@ -7,7 +7,11 @@ import {
   privateParentResponse as response,
 } from './parent-document-session'
 
-type ReportTarget = { path: string; parse: (body: unknown) => unknown | null }
+type ReportTarget = {
+  path: string
+  /** Síncrona na maioria; assíncrona quando a resposta precisa de link curto (os desenhos). */
+  parse: (body: unknown) => unknown | null | Promise<unknown | null>
+}
 const unavailable = () =>
   error('PARENT_PROGRESS_UNAVAILABLE', 'Não conseguimos consultar o progresso agora.', 503)
 function sourceFailure(result: GatewayResponse) {
@@ -54,7 +58,8 @@ export function createParentReportRoute<Params>(
       }
       request.signal.throwIfAborted()
       if (result.status !== 200) return sourceFailure(result)
-      const parsed = target.parse(result.body)
+      const parsed = await target.parse(result.body)
+      request.signal.throwIfAborted()
       return parsed === null ? unavailable() : response(parsed)
     },
   }

@@ -12,7 +12,7 @@ import { trackItemsNoun } from '@/lib/learn-shelves'
 import { readFamilyChildren } from '@/server/family-children'
 import { listCatalog, listMyCourses } from '@/server/members'
 import { getSession } from '@/server/session'
-import { shell } from '@/server/shell'
+import { shell } from '@/server/shell-context'
 
 const COVER_COLORS = ['#d97a00', '#1b5cf3', '#6b3fd1', '#0b7a3e', '#0e7c86'] as const
 

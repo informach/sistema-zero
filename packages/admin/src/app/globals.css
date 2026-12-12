@@ -10,10 +10,15 @@
 /* Tokens `--color-pin-*` do Pinta (autoria do desenho inicial + viewer da entrega). MESMA razão
    do Estúdio: sem eles o editor embutido sai sem cor, e o JS-import sozinho não basta. */
 @import "../../../pinta/src/styles/pinta.css";
+@import "../../../molda/src/styles/molda.css";
+@import "../../../pensa/src/styles/pensa.css";
 /* Régua das cenas de aula (--container-scene + --color-scene-…): MESMO gotcha do Estúdio —
    sem este @import o @source não acha as cores e as utilitárias fill-scene-* somem. */
 @import "../../../member-shell/src/styles/scene.css";
 @import "../../../member-shell/src/styles/help.css";
+@import "../../../member-shell/src/styles/conheca.css";
+@source "../../../molda/src";
+@source "../../../pensa/src";
 /* Componentes compartilhados (@sistemazero/ui) — o scanner precisa ver as classes deles. */
 @source "../../../ui/src";
 /* Editor embarcável (bloco `studio`, autoria + entregas): o scanner precisa gerar as

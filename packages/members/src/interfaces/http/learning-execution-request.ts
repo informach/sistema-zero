@@ -17,7 +17,14 @@ export function learningExecutionRequest(
     actor: {
       userId: resolveUserId(headers),
       accountId: resolveAccountId(headers),
-      privileged: isPrivilegedActor(headers),
+      privileged:
+        isPrivilegedActor(headers) &&
+        headers['x-consumer-id'] === 'admin-bff' &&
+        !headers['x-auth-kids-context'],
+      contentPreview:
+        headers['x-consumer-id'] === 'admin-bff' && !headers['x-auth-kids-context']
+          ? true
+          : undefined,
       regularSessionId: headers['x-auth-regular-session-id'],
       sessionExpiresAt: headers[SESSION_EXPIRATION_HEADER],
       // Jornada única (J4c): o app e o vínculo de equipe decidem onde o curso vale.

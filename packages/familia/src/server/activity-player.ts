@@ -4,7 +4,7 @@ import {
   createGuardianPairRoutes,
 } from '@sistemazero/member-shell/routes/activity-player'
 import { privateActivityStorage } from '@sistemazero/member-shell/server/activity-storage'
-import { shell } from './shell'
+import { shell } from './shell-context'
 
 /** P1-11: a dupla de atividades na área dos pais (rotas finas em `app/api/familia/duplas`). */
 export const guardianPairs = createGuardianPairRoutes({

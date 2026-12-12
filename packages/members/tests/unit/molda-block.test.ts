@@ -57,8 +57,9 @@ function moldaSchema() {
 describe('bloco molda no domínio', () => {
   it('é um kind de bloco conhecido, com entrega e rascunho próprio', () => {
     expect(LESSON_BLOCK_KINDS).toContain('molda')
-    // ⚠️ No FIM: espelha o `ADD VALUE` da migration 0177 (o schema põe na mesma ordem).
-    expect(LESSON_BLOCK_KINDS.at(-1)).toBe('molda')
+    // ⚠️ Depois de todos os anteriores: espelha o `ADD VALUE` da migration 0179 (o schema põe na
+    // mesma ordem). O Conheça a aula (0320) veio depois dele.
+    expect(LESSON_BLOCK_KINDS.slice(-3)).toEqual(['molda', 'conheca', 'pensa'])
     expect(isSubmissionBlockKind('molda')).toBe(true)
     expect(LESSON_CREATION_BLOCK_KIND['lesson-molda']).toBe('molda')
   })

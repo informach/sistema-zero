@@ -1,11 +1,10 @@
 import { StudioFullClient } from '@sistemazero/member-shell/components/creator/studio-full-client'
-import { isPrivilegedRole } from '@sistemazero/member-shell/lib/studio-tier'
 import { studioExampleFilesBase } from '@sistemazero/member-shell/server/studio-example-files'
 import { ToolNotice } from '@/components/community/tool-notice'
 import { toolLock } from '@/lib/tool-lock'
 import { getCreativeToolsState } from '@/server/creative-tools'
 import { getAdultCreatorServices } from '@/server/creator-services'
-import { shell } from '@/server/shell'
+import { shell } from '@/server/shell-context'
 export const dynamic = 'force-dynamic'
 
 export default async function StudioPage({
@@ -49,8 +48,8 @@ export default async function StudioPage({
       taskId={query.missao && /^[0-9a-f-]{36}$/i.test(query.missao) ? query.missao : null}
       pintaOwned={state.access.pinta === true && state.tools.capabilities.includes('pinta')}
       moldaOwned={state.access.molda === true && state.tools.capabilities.includes('molda')}
-      showExamples={isPrivilegedRole(state.session.role)}
-      multiplayerLab={isPrivilegedRole(state.session.role)}
+      showExamples={state.tools.catalog === 'all'}
+      multiplayerLab={false}
       exampleFilesBaseUrl={studioExampleFilesBase()}
       showPythonCreation={state.showPythonCreation}
     />

@@ -598,7 +598,7 @@ migration faz `CREATE SCHEMA "catalog"`.
 ## Deploy (Railway)
 
 Serviço próprio no projeto `sistema-zero` via **`packages/catalog/railway.json`** (config-as-code:
-Dockerfile `oven/bun:1` com build context = RAIZ do repo, watchPatterns catalog/core/lockfile,
+Dockerfile com a base Bun fixada por versão e digest, build context = RAIZ do repo, watchPatterns catalog/core/lockfile,
 healthcheck **`/readyz`**). `preDeployCommand` roda **`db:deploy` = somente migrations**. Seed comercial
 é explícito: `bun run db:seed plan`, `status`, e depois `apply`. Sem argumento, apenas planeja.
 As definições aprovadas vivem em `scripts/catalog-seed-definitions.ts`; o relatório inclui preços,

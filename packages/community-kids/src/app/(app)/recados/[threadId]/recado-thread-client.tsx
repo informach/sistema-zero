@@ -2,6 +2,7 @@
 
 import { TeacherLessonLink } from '@sistemazero/member-shell/components/teacher-lesson-link'
 import { VoiceInputButton } from '@sistemazero/member-shell/components/voice-input/voice-input-button'
+import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import { renderMarkdown } from '@sistemazero/member-shell/lib/markdown'
 import { PendingLearningOperation } from '@sistemazero/member-shell/lib/pending-learning-operation'
 import { refreshTeacherUnread } from '@sistemazero/member-shell/lib/teacher-unread'
@@ -13,6 +14,8 @@ import { KidsBand } from '@/components/kids/kids-band'
 import { KidsPageHeader } from '@/components/kids/kids-page-header'
 import { KidsRecado } from '@/components/kids/kids-recado'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
+import type { BandVisual } from '@/lib/band-visual'
+import { cn } from '@/lib/cn'
 import type { TeacherThreadContext, TeacherThreadView } from '@/lib/types'
 
 const CONTEXT_LABEL: Record<TeacherThreadContext, string> = {
@@ -34,12 +37,17 @@ export function RecadoThreadClient({
   threadId,
   viewerId = null,
   voiceEnabled = false,
+  visual = null,
 }: {
   threadId: string
   viewerId?: string | null
   /** A criança pode falar em vez de escrever (ligado pelos pais, 14/10/2026). */
   voiceEnabled?: boolean
+  /** A faixa da proposta visual (redesenho por faixa, 11/12/2026). */
+  visual?: BandVisual | null
 }) {
+  // Na Faísca e no Explorador a mensagem da equipe tem o Ouvir, e as letras são maiores.
+  const pequeno = visual === 'faisca' || visual === 'explorador'
   const [thread, setThread] = useState<TeacherThreadView | null>(null)
   const [state, setState] = useState<'loading' | 'ready' | 'notfound'>('loading')
   const [reply, setReply] = useState('')
@@ -157,19 +165,58 @@ export function RecadoThreadClient({
     )
   }
 
+  const topo = visual ? (
+    <div className="flex flex-col gap-4">
+      <Link
+        href="/recados"
+        prefetch={false}
+        className="fx-botao fx-botao--branco w-fit min-h-12 px-5 text-lg"
+      >
+        ‹ Recados
+      </Link>
+      <div className="flex flex-wrap items-center gap-4">
+        <span
+          aria-hidden
+          className={cn(
+            'fx-ladrilho shrink-0',
+            visual === 'explorador' && 'fx-ladrilho--ex',
+            visual === 'construtor' && 'fx-ladrilho--co',
+            visual === 'inventor' && 'fx-ladrilho--in',
+          )}
+          style={{ ['--fx-cor' as string]: '#2a3656' }}
+        >
+          <Mail className="size-6" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="font-black text-(--sz-ink-muted) text-sm uppercase tracking-[0.06em]">
+            {thread ? CONTEXT_LABEL[thread.contextType] : 'Recado'}
+          </p>
+          <h1 className={cn('sz-display', visual === 'faisca' ? 'text-4xl' : 'text-3xl')}>
+            {thread?.title ?? 'Conversa com a equipe'}
+          </h1>
+        </div>
+      </div>
+    </div>
+  ) : null
   return (
     <>
-      <KidsBand tone="creme">
-        <KidsPageHeader
-          back={voltar}
-          eyebrow={thread ? CONTEXT_LABEL[thread.contextType] : 'Recado'}
-          eyebrowIcon={Mail}
-          title={thread?.title ?? 'Conversa com a equipe'}
-        />
-      </KidsBand>
-      <KidsBand tone="ceu">
+      {visual ? null : (
+        <KidsBand tone="creme">
+          <KidsPageHeader
+            back={voltar}
+            eyebrow={thread ? CONTEXT_LABEL[thread.contextType] : 'Recado'}
+            eyebrowIcon={Mail}
+            title={thread?.title ?? 'Conversa com a equipe'}
+          />
+        </KidsBand>
+      )}
+      <KidsBand
+        tone={visual ? 'creme' : 'ceu'}
+        innerClassName={visual ? 'flex flex-col gap-6' : undefined}
+      >
+        {topo}
         <TeacherLessonLink thread={thread} />
-        <div className="kids-carta rounded-[1.75rem] p-4 md:p-6">
+        <div className={visual ? 'fx-carta p-4 md:p-6' : 'kids-carta rounded-[1.75rem] p-4 md:p-6'}>
           <div className="max-h-[60vh] overflow-y-auto pr-1">
             {error ? (
               <p role="alert" className="mb-3 font-semibold text-destructive text-sm">
@@ -199,9 +246,11 @@ export function RecadoThreadClient({
                   return (
                     <li key={m.id} className={`max-w-[85%] ${mine ? 'self-end' : 'self-start'}`}>
                       <div
-                        className={`rounded-[1.25rem] px-4 py-3 text-[0.9375rem] ${
-                          mine ? 'kids-marca rounded-br-md' : 'rounded-bl-md bg-background'
-                        }`}
+                        className={cn(
+                          'rounded-[1.25rem] px-4 py-3',
+                          pequeno ? 'text-lg' : 'text-[0.9375rem]',
+                          mine ? 'kids-marca rounded-br-md' : 'rounded-bl-md bg-background',
+                        )}
                       >
                         <p className="mb-1 font-bold text-xs">
                           {mine ? 'Você' : m.authorName || 'Equipe'}
@@ -215,11 +264,23 @@ export function RecadoThreadClient({
                           // na bolha o recado tem o mesmo corpo da resposta da criança.
                           <div
                             className="lesson-prose break-words [&>*:first-child]:mt-0 [&>*:last-child]:mb-0 [&_img]:max-h-72 [&_img]:rounded-lg"
-                            style={{ fontSize: '0.9375rem', lineHeight: 1.6 }}
+                            style={{
+                              fontSize: pequeno ? '1.125rem' : '0.9375rem',
+                              lineHeight: 1.6,
+                            }}
                           >
                             {renderMarkdown(m.body)}
                           </div>
                         )}
+                        {pequeno && !mine ? (
+                          <ZappyOuvirButton
+                            textos={[m.body.replace(/[*_#>`[\]()!]/g, ' ')]}
+                            rotulo="Ouvir o recado"
+                            // O recado é texto de uma pessoa: nunca vai ao ElevenLabs.
+                            textoLivre
+                            className="fx-ouvir mt-2 px-4"
+                          />
+                        ) : null}
                       </div>
                     </li>
                   )

@@ -1,0 +1,500 @@
+import { AgeBandSchema } from '@sistemazero/core/age-bands'
+import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
+import { PathnameContext } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
+import { createRoot } from 'react-dom/client'
+import { AppSidebar } from '../../src/components/kids/app-sidebar'
+import { ArquitetoAprender } from '../../src/components/kids/arquiteto/arquiteto-aprender'
+import { ArquitetoCriacoes } from '../../src/components/kids/arquiteto/arquiteto-criacoes'
+import {
+  ArquitetoAulaTrancada,
+  ArquitetoCurso,
+} from '../../src/components/kids/arquiteto/arquiteto-curso'
+import {
+  ArquitetoHome,
+  ParaRetomar,
+  ParaRetomarItem,
+} from '../../src/components/kids/arquiteto/arquiteto-home'
+import { ArquitetoTrilha } from '../../src/components/kids/arquiteto/arquiteto-trilha'
+import { TrackExplorer } from '../../src/components/kids/band-tracks/track-explorer'
+import { ExploradorHome } from '../../src/components/kids/explorador/explorador-home'
+import { ChameUmAdulto } from '../../src/components/kids/faisca/chame-um-adulto'
+import {
+  FaiscaAulaConcluida,
+  FaiscaAulaTopo,
+  FaiscaRespostaFaixa,
+} from '../../src/components/kids/faisca/faisca-aula'
+import { FaiscaFerramentas } from '../../src/components/kids/faisca/faisca-criar'
+import { FaiscaCursoHeroi } from '../../src/components/kids/faisca/faisca-curso-heroi'
+import { FaiscaEspacoTopo } from '../../src/components/kids/faisca/faisca-espaco'
+import { FaiscaTrilha } from '../../src/components/kids/faisca/faisca-trilha'
+import { AprenderDaFaixa } from '../../src/components/kids/faixa/aprender-faixa'
+import { FocusModeProvider } from '../../src/components/kids/focus-mode'
+import { FaiscaHome } from '../../src/components/kids/home/faisca-home'
+import { HomeEntry } from '../../src/components/kids/home/home-entry'
+import { MobileTabbar, MobileTopbar } from '../../src/components/kids/mobile-nav'
+import { PlatformPreferences } from '../../src/components/kids/platform-preferences'
+import { PlatformSupports } from '../../src/components/kids/platform-supports'
+import { KidsTeacherUnreadProvider } from '../../src/components/kids/teacher-unread-provider'
+import { homeModel } from '../../src/lib/home-model'
+import type { SessionUserWithAvatar } from '../../src/lib/types'
+import {
+  arqClassification,
+  arqCriacoes,
+  arqCurso,
+  arqGamification,
+  arqLiga,
+  arqTrackItem,
+  arqTracksView,
+  arqTrilha,
+} from './arquiteto-data'
+import {
+  ArquitetoCompletionFixture,
+  FaiscaCompletionFixture,
+  LessonNavigationFixture,
+} from './faisca-lesson-navigation'
+import { emptyHome, homeCourse, homeCreation } from './home-data'
+import { learningTrack, learningTrackItem, learningTracks } from './learning-track'
+
+// Real UI and presentation models; controlled transport/Next navigation are visual boundaries only.
+// This fixture does not prove Auth, BFF, database authorization or deployed application readiness.
+// Native anchor navigation retains the fixture persona, which production resolves from its session.
+const params = new URLSearchParams(location.search)
+const band = AgeBandSchema.parse(params.get('band') ?? sessionStorage.getItem('visual-band'))
+sessionStorage.setItem('visual-band', band)
+const state = params.get('state') ?? 'start'
+const viewerId = '11111111-1111-4111-8111-111111111111'
+const user: SessionUserWithAvatar = {
+  id: viewerId,
+  email: '',
+  firstName: 'Lia',
+  lastName: '',
+  role: 'customer',
+  status: 'active',
+  activeProfile: { accountId: '22222222-2222-4222-8222-222222222222', name: 'Lia' },
+  avatarUrl: null,
+}
+function navigate(href: string) {
+  const next = new URL(href, location.origin)
+  next.searchParams.set('band', band)
+  next.searchParams.set('state', state)
+  location.assign(next)
+}
+const router = {
+  bfcacheId: 'kids-platform-qa',
+  back: () => history.back(),
+  forward: () => history.forward(),
+  refresh: () => location.reload(),
+  hmrRefresh() {},
+  push: navigate,
+  replace: navigate,
+  prefetch() {},
+}
+const sources = emptyHome()
+if (state === 'resume') sources.creations = [{ items: [homeCreation], complete: true }]
+if (state === 'review') sources.courses = [homeCourse(3)]
+if (state === 'unavailable') {
+  sources.courses = null
+  sources.attempts = null
+}
+const model = homeModel(sources)
+const entry = <HomeEntry band={band} model={model} />
+function Fixture() {
+  return (
+    <AppRouterContext.Provider value={router}>
+      <PathnameContext.Provider value={location.pathname}>
+        <PlatformSupports viewerId={viewerId} band={band} readOnly={false}>
+          <KidsTeacherUnreadProvider viewerId={viewerId}>
+            <FocusModeProvider viewerId={viewerId}>
+              <div className="flex min-h-screen">
+                <AppSidebar
+                  user={band === 'arquiteto' ? { ...user, firstName: 'Bia' } : user}
+                  gamification={band === 'arquiteto' ? arqGamification : null}
+                  presentationBand={band}
+                />
+                <div className="min-w-0 flex-1">
+                  <MobileTopbar user={user} gamification={null} presentationBand={band} />
+                  <main
+                    className={`mx-auto space-y-6 px-4 pt-6 pb-28 md:px-8 ${band === 'arquiteto' ? 'max-w-[73.25rem] lg:px-10' : 'max-w-5xl'}`}
+                    data-ready="true"
+                  >
+                    {location.pathname === '/aula-arquiteto-concluida' ? (
+                      <ArquitetoCompletionFixture />
+                    ) : location.pathname === '/aula-fim' ? (
+                      <FaiscaCompletionFixture />
+                    ) : location.pathname === '/aula-player' ? (
+                      <LessonNavigationFixture
+                        viewerId={viewerId}
+                        feedbackVariant={band === 'construtor' ? 'construtor' : 'faisca'}
+                      />
+                    ) : location.pathname === '/criar' && band === 'arquiteto' ? (
+                      <ArquitetoCriacoes
+                        criacoes={arqCriacoes}
+                        incompleta={false}
+                        etiquetas={{ '/criacao-3': '3 dúvidas abertas' }}
+                      />
+                    ) : location.pathname === '/criar' ? (
+                      <FaiscaFerramentas
+                        ferramentas={[
+                          {
+                            id: 'pinta',
+                            nome: 'Pinta',
+                            frase: 'Desenhar e pintar',
+                            href: '/pinta',
+                          },
+                          {
+                            id: 'molda',
+                            nome: 'Molda',
+                            frase: 'Montar com formas',
+                            href: '/molda',
+                          },
+                          {
+                            id: 'estudio-completo',
+                            nome: 'Estúdio',
+                            frase: 'Fazer o gato andar',
+                            href: '/estudio',
+                          },
+                          {
+                            id: 'pensa',
+                            nome: 'Pensa',
+                            frase: 'Guardar uma ideia',
+                            href: '/pensa',
+                          },
+                        ]}
+                      />
+                    ) : location.pathname === '/espaco' ? (
+                      <FaiscaEspacoTopo
+                        nome="Lia"
+                        fotoDoAvatar={null}
+                        trilhas={learningTracks('faisca')}
+                      />
+                    ) : location.pathname === '/ajuda' ? (
+                      <ChameUmAdulto />
+                    ) : location.pathname === '/aula' ? (
+                      <>
+                        <FaiscaAulaTopo
+                          cursoHref="/curso"
+                          cursoNome="O caminho da estrela"
+                          percentual={75}
+                          estrelas={2}
+                        />
+                        <div className="kids-carta h-96" />
+                        {state === 'fim' ? (
+                          <FaiscaAulaConcluida
+                            feitos={['O gato chegou na estrela', 'Usou o bloco pular']}
+                            proximaHref="/curso"
+                            cursoHref="/curso"
+                            onFechar={() => {}}
+                          />
+                        ) : (
+                          <FaiscaRespostaFaixa
+                            resposta={{
+                              passed: state !== 'quase',
+                              objectives: [
+                                {
+                                  label: 'O gato chegou na estrela.',
+                                  hint: 'Use a seta para a direita.',
+                                  optional: false,
+                                  passed: state !== 'quase',
+                                },
+                              ],
+                            }}
+                            onFechar={() => {}}
+                            continuationAction={<a href="/aula-player">Continuar aula</a>}
+                          />
+                        )}
+                      </>
+                    ) : location.pathname === '/curso' && band === 'arquiteto' ? (
+                      <ArquitetoCurso
+                        course={arqCurso()}
+                        voltar={{ href: '/trilha', label: 'Criação de Jogos · Arquiteto' }}
+                        posicao="Curso 4 de 9"
+                        caminho={<p>Caminho</p>}
+                        viewerId={viewerId}
+                        initialView="list"
+                        readOnly
+                      />
+                    ) : location.pathname === '/aula-trancada' && band === 'arquiteto' ? (
+                      <ArquitetoAulaTrancada
+                        courseHref="/curso"
+                        courseTitle="Jogo de plataforma"
+                        anterior={{ titulo: 'Duas soluções para o pulo', href: '/curso' }}
+                      />
+                    ) : location.pathname === '/curso' ? (
+                      <FaiscaCursoHeroi
+                        titulo="O caminho da estrela"
+                        frase="Leve o gato até a estrela."
+                        capa={null}
+                        concluidas={1}
+                        total={3}
+                      />
+                    ) : location.pathname === '/trilhas' && band === 'arquiteto' ? (
+                      <ArquitetoAprender
+                        view={arqTracksView()}
+                        catalog={null}
+                        bandName="Arquiteto"
+                        gamification={arqGamification}
+                      />
+                    ) : location.pathname === '/trilha' && band === 'arquiteto' ? (
+                      <ArquitetoTrilha
+                        track={arqTrilha()}
+                        viewerId={viewerId}
+                        initialView={state === 'mapa' ? 'path' : 'list'}
+                        readOnly
+                        cabecalho={
+                          <h1 className="sz-display text-[2.375rem]">{arqTrilha().name}</h1>
+                        }
+                        progresso={<div className="aq-carta p-5">3 de 9 cursos</div>}
+                        lado={<div className="aq-carta p-5">Nesta trilha você vai</div>}
+                      />
+                    ) : location.pathname === '/aprender-mais' &&
+                      (band === 'faisca' || band === 'explorador' || band === 'construtor') ? (
+                      <AprenderDaFaixa
+                        visual={band}
+                        catalog={null}
+                        view={{
+                          ...learningTracks(band),
+                          official: [learningTrack()],
+                          free: [],
+                          review: [
+                            {
+                              ...learningTrack(),
+                              id: 'rev',
+                              name: 'Criação de Jogos · Faísca',
+                              done: 7,
+                            },
+                          ],
+                          allAges: [{ ...learningTrackItem(1), title: 'Jogo da memória' }],
+                          challenges: {
+                            band: 'inventor',
+                            items: [
+                              {
+                                ...learningTrackItem(2),
+                                title: 'Desafio do labirinto',
+                                trackId: learningTrack().id,
+                                trackName: learningTrack().name,
+                                trackAreaSlug: learningTrack().areaSlug,
+                              },
+                            ],
+                          },
+                        }}
+                        outras={[
+                          {
+                            ...learningTrack(),
+                            id: 'mat',
+                            name: 'Matemática',
+                            areaSlug: 'matematica',
+                            done: 0,
+                          },
+                          {
+                            ...learningTrack(),
+                            id: 'arte',
+                            name: 'Arte',
+                            areaSlug: 'arte',
+                            done: 3,
+                          },
+                        ]}
+                        semTrilhaPrincipal={false}
+                        ladoMostraExtras={false}
+                        cursos={[
+                          {
+                            ...homeCourse(1, 'aula-2'),
+                            courseId: '33333333-3333-4333-8333-333333333333',
+                            title: 'Meu primeiro jogo',
+                            access: { accessType: 'course', expiresAt: null },
+                            progress: { completedLessons: 1, totalLessons: 4, percent: 25 },
+                          },
+                        ]}
+                        cursosFalharam={false}
+                      />
+                    ) : location.pathname === '/trilhas' &&
+                      (band === 'faisca' || band === 'explorador' || band === 'construtor') ? (
+                      <FaiscaTrilha
+                        track={learningTrack()}
+                        viewerId={viewerId}
+                        compacta={band !== 'faisca'}
+                        passos={
+                          band === 'construtor'
+                            ? [
+                                'Conheça a proposta e suas partes.',
+                                'Monte uma versão pequena e teste uma regra.',
+                                'Revise o que mudou e explique sua escolha.',
+                              ]
+                            : undefined
+                        }
+                      />
+                    ) : location.pathname === '/trilhas' ? (
+                      <TrackExplorer track={learningTrack()} viewerId={viewerId} band={band} />
+                    ) : location.pathname === '/perfil' ? (
+                      <PlatformPreferences />
+                    ) : band === 'arquiteto' ? (
+                      <ArquitetoHome
+                        greetName="Bia"
+                        bandName="Arquiteto"
+                        model={homeModel({
+                          ...sources,
+                          courses:
+                            state === 'start'
+                              ? []
+                              : [
+                                  {
+                                    ...homeCourse(3, 'aula-4'),
+                                    title: 'Curso 3 · Jogo de plataforma',
+                                    progress: { completedLessons: 3, totalLessons: 7 },
+                                  },
+                                ],
+                          tracks: {
+                            ...arqTracksView(),
+                            official: [arqTrilha()],
+                            challenges: {
+                              band: 'visionario',
+                              items: [],
+                            },
+                            free: [],
+                            review: [],
+                            allAges: [],
+                          },
+                        })}
+                        creations={state === 'start' ? [] : arqCriacoes}
+                        gamification={state === 'start' ? null : arqGamification}
+                        semana={{
+                          xpSemana: 340,
+                          dias: [true, true, false, true, true, false, false],
+                          hoje: 4,
+                          mostrarDias: true,
+                        }}
+                        liga={arqLiga}
+                        rankingShown
+                        retomada={{
+                          aula: 'Duas soluções para o pulo',
+                          partes: [
+                            { titulo: 'Veja', estado: 'feito' },
+                            { titulo: 'Mude', estado: 'feito' },
+                            { titulo: 'Teste', estado: 'feito' },
+                            { titulo: 'Compare', estado: 'agora' },
+                            { titulo: 'Integre', estado: 'depois' },
+                            { titulo: 'Explique', estado: 'depois' },
+                            { titulo: 'Envie', estado: 'depois' },
+                          ],
+                          proxima: {
+                            titulo: 'Compare',
+                            objetivo:
+                              'Escolha o pulo que funciona nos três casos de teste e explique o critério.',
+                          },
+                        }}
+                        trilha={arqTrilha()}
+                        desafio={{
+                          ...arqTrackItem(6),
+                          title: 'Inimigo que muda de comportamento',
+                          subtitle: 'Quando perder metade da vida, ele muda de estado',
+                          pedagogicalClassifications: [arqClassification('Máquina de estados')],
+                        }}
+                        paraRetomar={
+                          <ParaRetomar>
+                            <ParaRetomarItem
+                              href="/estudio"
+                              tipo="teste"
+                              titulo='Caso "Teto baixo" falhou'
+                              detalhe="Pulo duplo · Estúdio · ontem"
+                            />
+                            <ParaRetomarItem
+                              href="/pensa"
+                              tipo="duvida"
+                              titulo="O pulo por tempo deixa subir em parede?"
+                              detalhe="Dúvida aberta · Mapa do jogo · Pensa"
+                            />
+                          </ParaRetomar>
+                        }
+                        viewerId={viewerId}
+                        jaProgramou={state === 'start' ? 'blocos' : undefined}
+                      />
+                    ) : band === 'explorador' || band === 'construtor' ? (
+                      <ExploradorHome
+                        faixa={band}
+                        greetName="Lia"
+                        pintaAvailable
+                        pensaAvailable
+                        model={model}
+                        creations={sources.creations.flatMap((read) => read.items)}
+                        partes={
+                          state === 'resume'
+                            ? []
+                            : [
+                                { titulo: 'Veja', estado: 'feito' },
+                                { titulo: 'Mude', estado: 'agora' },
+                                { titulo: 'Teste', estado: 'depois' },
+                                { titulo: 'Conte', estado: 'depois' },
+                              ]
+                        }
+                        numeros={{
+                          dias: 4,
+                          semana: [true, true, true, true, false, false, false],
+                          hoje: 3,
+                          moedas: 120,
+                          xp: 340,
+                          mostrarDias: true,
+                        }}
+                        missoes={[
+                          {
+                            slug: 'aula',
+                            cadence: 'daily',
+                            goalType: 'lesson_complete',
+                            target: 1,
+                            progress: 1,
+                            completed: true,
+                            claimed: false,
+                            rewardXp: 10,
+                            rewardCoins: 5,
+                            periodKey: 'd',
+                          },
+                          {
+                            slug: 'quiz',
+                            cadence: 'daily',
+                            goalType: 'quiz_passed',
+                            target: 2,
+                            progress: 1,
+                            completed: false,
+                            claimed: false,
+                            rewardXp: 10,
+                            rewardCoins: 5,
+                            periodKey: 'd',
+                          },
+                        ]}
+                        liga={{
+                          tier: band === 'construtor' ? 'prata' : 'bronze',
+                          weekKey: 'w:2026-12-07',
+                          promotionCount: 7,
+                          relegationCount: band === 'construtor' ? 2 : 0,
+                          entries: [],
+                          myPosition: 5,
+                        }}
+                        rankingShown
+                        viewerId={viewerId}
+                        priorBlocks={undefined}
+                      />
+                    ) : band === 'faisca' ? (
+                      <FaiscaHome
+                        greetName="Lia"
+                        pintaAvailable
+                        model={model}
+                        creations={sources.creations.flatMap((read) => read.items)}
+                      />
+                    ) : (
+                      <>
+                        <h1 className="sz-display text-3xl">Olá, Lia!</h1>
+                        {entry}
+                      </>
+                    )}
+                  </main>
+                  <MobileTabbar presentationBand={band} arquipelagoLiberado={params.has('game')} />
+                </div>
+              </div>
+            </FocusModeProvider>
+          </KidsTeacherUnreadProvider>
+        </PlatformSupports>
+      </PathnameContext.Provider>
+    </AppRouterContext.Provider>
+  )
+}
+const root = document.getElementById('root')
+if (!root) throw Error('Missing visual qualification root')
+createRoot(root).render(<Fixture />)

@@ -43,6 +43,8 @@ import type {
   VideoBlock,
 } from '../../lib/types'
 import { CommerceLessonBlock } from '../commerce/commerce-card'
+import { ConhecaBlockView } from '../conheca/conheca-block'
+import { PensaBlockView } from '../pensa/pensa-block'
 import { ZappyStill } from './mascot'
 import { ZappyAnimated } from './mascot-animated'
 import { MuralCelebration } from './mural-celebration'
@@ -199,8 +201,26 @@ function BlockRenderer({
           />
         </div>
       )
+    case 'pensa':
+      return (
+        <div className="kids-unit-verde flex flex-col gap-3">
+          <BlockChip
+            icon={MessageCircle}
+            label="Organize suas ideias"
+            themeClass="kids-unit-verde"
+          />
+          <PensaBlockView
+            blockId={block.id}
+            blockRevision={block.blockRevision}
+            content={content}
+            pensaState={block.pensaState ?? null}
+          />
+        </div>
+      )
     case 'coming_soon':
       return <ComingSoon content={content} />
+    case 'conheca':
+      return <ConhecaBlockView block={block} content={content} />
     case 'materials':
       return <Materials blockId={block.id} blockRevision={block.blockRevision} content={content} />
     default:

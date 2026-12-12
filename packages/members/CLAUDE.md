@@ -54,6 +54,70 @@ da cerca do SDK original (histórico). Lote de dono/perfil escolar502a359a98: fo
 5204e92ea0 e exige a divergência exata do dono; restaura os quatro arquivos em `finally` e
 só roda no GitHub. Ela não muda código publicado nem reintroduz a lógica anterior. Estado
 completo e matriz: `docs/superpowers/plans/2026-12-06-objetivos-semanticos.md`.
+## Resultados dos casos de teste e encerramento do sujeito (11/12/2026)
+
+`StudentTestRunsService` resolve a autoridade atual no Auth para toda leitura e gravação.
+O repositório recebe `LearningCreationContext`, usa as transações, travas de ciclo de vida e
+orçamento originais das criações privadas, e nunca aceita um sujeito arbitrário do navegador.
+O resultado informado pelo cliente é um resumo de execução, não prova de aprendizagem.
+A remoção infantil `members-learner-v11` incluiu `studio_student_test_runs` (atual: `v12`, com o diário de testes do Inventor); a adulta
+`members-adult-namespace-v9` inclui o mesmo dado no namespace adulto. A purga legada apaga
+esse resumo e os eventos pedagógicos adultos sem atingir perfis com UUID igual.
+Recibos das políticas anteriores continuam reconhecidos. Testes reais impedem recriação tardia.
+A remoção das conversas canônicas fixa UTC apenas na transação: seus hashes foram capturados
+em UTC e não podem depender do fuso padrão da conexão. A regressão usa America/Sao_Paulo.
+
+## O diário de testes do Inventor (11/12/2026, migration 0328)
+
+`lesson_learner_investigations` (Inventor, pranchas P5 a P7 e P13): um registro por teste da
+investigação da aula (caso, esperava, hipótese com rótulo `sei|suponho|vou-verificar`, mudança,
+resultado e estado `aberta|confirmada|ainda-nao`), com o id criado pela tela. Gravar de novo o mesmo
+id troca a linha só no mesmo perfil e aula (`setWhere`); id de outro dono dá 409
+`LESSON_INVESTIGATION_TAKEN`. Teto de 500 por perfil (os de `updated_at` mais antigo saem na mesma
+transação). A parte que não está na estrutura publicada vira `null` (a subida do aparelho pode citar
+parte que saiu); `createdAt` vem do aparelho, nunca no futuro. Contrato:
+`@sistemazero/core/learning/lesson-learner-investigations`. Rotas: `GET
+/members/lessons/:id/investigations`, `PUT /members/lessons/:id/investigations/:investigationId`,
+`GET /members/learner-investigations/recent` (60 recentes do perfil + `totals`; a criança vem da
+identidade da sessão, o adulto lê vazio, o crachá da escola é recusado) e `GET
+/members/parents/children/:id/investigations` (`read_progress`, 12 recentes). Serviços:
+`LessonInvestigationsService` e `GetGuardianLessonNotesService.investigations`. Dado da criança:
+sai na exclusão do perfil (regra `members-learner-v12`) e na purga; na junção vai para F por id
+(nunca colide). A mesma migration abriu o CHECK de `lesson_learner_notes` para os três "aprendi" do
+Inventor (`aprendi_sei`, `aprendi_suponho`, `aprendi_verificar`, aula toda, sem parte). Testes:
+`tests/unit/lesson-learner-investigations.test.ts` e `tests/db/lesson-learner-investigations.test.ts`.
+
+## O desenho como resposta na aula (11/12/2026, migration 0323)
+
+`lesson_learner_drawings` (Explorador, prancha P7 "Conte o que você mudou"): um desenho por perfil,
+aula e tipo (`reflexao`). O arquivo é um PNG refeito pelo BFF no bucket privado das criações, em
+`creations/<perfil>/aula-desenhos/<aula>/<id>.png` (`lessonLearnerDrawingKey` no core); a linha
+guarda a chave, as medidas e o tamanho. Rotas: `GET|PUT /members/lessons/:id/learner-drawing`
+(`?kind=reflexao` na leitura; a gravação confere que a chave é da pasta do perfil DA SESSÃO nesta
+aula e devolve `replacedKey`, o arquivo anterior que o BFF apaga) e
+`GET /members/parents/children/:id/lesson-drawings` (`read_progress`, os 12 recentes, com a chave só
+para o BFF do Família trocar por link). Mesmo serviço dos registros (`LessonLearnerNotesService`,
+`GetGuardianLessonNotesService`). Dado da criança: sai na exclusão do perfil (regra
+`members-learner-v9`) e na purga da conta; o arquivo sai com a pasta `creations/<perfil>/` nas duas.
+Na junção fica no perfil da escola (o arquivo está na pasta dele). Testes:
+`tests/unit/lesson-learner-notes.test.ts` e `tests/db/lesson-learner-notes.test.ts` (banco opt-in).
+
+## Imagem exportada das criações (11/12/2026, migration 0322)
+
+`creation_exports` (migration 0322, preservada na integração das frentes): a criança baixou a imagem de um desenho do Pinta e a conta guarda o formato
+(`png|gif|folha|svg`) e a data, um registro por perfil, ferramenta e criação (upsert). Não guarda o
+arquivo. `GET|POST /members/creation-exports` só para o perfil da criança na própria sessão
+(`criancaDaExportacao`, o mesmo critério dos pedidos do Mural). Sai na exclusão do perfil
+(introduzida em `members-learner-v8`; política atual `members-learner-v12`, incluindo o histórico pedagógico) e na purga, e fica no perfil da escola na junção.
+
+## Releitura do tíquete nativo do Estúdio (10/12/2026, sem migration)
+
+`learningSubjectCoordinates` carrega `subjectKind` para SQL; não é o viewer do tíquete.
+`getStudioSealTicket` compara o scope com `storageViewer` do contexto autorizado, como reserva e
+confirmação. Comparar o objeto inteiro das coordenadas recusava todos os tíquetes nativos na
+releitura do BFF. Conservar proveniência/geração de perfis institucionais sem conta criadora.
+O teste `learning-canonical-creations.test.ts` consulta antes de provar bytes e depois do commit;
+confirmar diretamente uma prova sintética não cobria a passagem que falhou em staging.
 
 ## Dificuldade dentro de cada faixa (09/12/2026, sem migration)
 
@@ -1430,8 +1494,23 @@ volta em `excluded`. Formatos: presencial e sala de aula online até 40, grupo g
 - *O "Preciso de ajuda" da criança na turma da escola* (10/12/2026): a origem
   `workshop_occurrence` vale para a turma com dono `institution` como para a oficial
   (`workshopHelpOrigin`: vaga ativa e acesso do encontro; o educador é quem conduz). A conversa é
-  do perfil: o responsável a lê nos Recados do Família, e a equipe do Sistema Zero, na Caixa da
-  equipe (a rota segue `platform_educator`, dono `platform`).
+  do perfil: o responsável a lê nos Recados do Família ("Escola").
+- *A conversa é DA ESCOLA (F2 da P1-14, 10/12/2026, decisão da dona: só a escola atende):*
+  `workshopHelpOrigin` devolve `institutionId` (o dono da turma; nulo na oficina oficial) e o
+  pedido sai com o mediador `institution` (escola + educadora conferida). A regra do Core dá dono
+  `institution`, `assigned`, `origin_owner`, responsável = a educadora. `isDeliverableRoute`
+  (`support-route.ts`) entrega a escola SÓ nesse caso (com a educadora); a fila de coordenação da
+  escola (ajuda geral com principal) segue guardada com a família, porque não tem leitor. O
+  gravador (`help-conversation-writer.ts`) aceita a escola só em `workshop_occurrence`.
+  - A equipe do Sistema Zero não vê: a Caixa da equipe (`system-team-conversation-inbox.reader`),
+    a abertura pelo id (`system-team-conversation-target.reader`) e o "marcar como lida"
+    (`system-team-conversation-read.repository`) recusam a conversa com rota de dono
+    `institution` (`school-owned-help-conversation.ts`); o "aguardando a equipe" do resumo da fila
+    já contava só dono `platform`. Casos protegidos vão pelos canais formais (Helpdesk) e nunca
+    viram rota de escola.
+  - As conversas da escola gravadas antes da F2 ficam com dono `platform` (histórico, nada migra):
+    a Caixa da equipe continua vendo essas; a educadora também (a lista é pela turma).
+  - Prova: "F2 da P1-14" em `tests/db/support-routing.test.ts` e `tests/unit/support-route.test.ts`.
 - *A educadora da escola recebe e responde* (`SchoolWorkshopHelpService`,
   `school-workshop-help.routes.ts`, `GET /members/school/workshop-help[/:id]`,
   `POST …/:id/reply|read`, só a sessão do app Escola com vínculo de equipe, pelo `resolveLiveActor`):
@@ -8277,3 +8356,12 @@ não fornece essa capacidade em nome do SDK antigo. A regra é a função pura
 compartilhada supportsPythonSpriteDrawEvidence, igualmente usada no preparo
 Core e na admissão da sessão. Os caminhos de autoria, acesso, fonte, contexto,
 lease e aposentadoria não mudam; sem atualização automática de pins/dados.
+## Bloco Conheça a aula (11/12/2026)
+
+Tipo `conheca` no fim do enum (migration `0320_conheca_block`, só `ADD VALUE IF NOT EXISTS`; o
+members sobe com ela antes de qualquer gravação do tipo). DTO estrito (só `tema`) e
+`assertBlockCoherent` pela régua do core; `isCompletionGatingBlock` devolve `false`. O progresso do
+bloco (`learning-progress`) aceita SÓ `answers: { conheca: <tema do bloco> }`: guardar o tema (e não
+"feito") é o que deixa `readConhecaTemasFeitos` ler "já fez este tema" em qualquer aula sem cruzar
+com `lesson_blocks`. A leitura só roda quando a aula tem o bloco e marca `conhecaJaFeito` no bloco
+nos DOIS caminhos da aula (`LearningService.read` e os fatos do `LearnerLessonViewService`).

@@ -154,6 +154,7 @@ import {
   readNumberedIntent,
   verifyNumberedProof,
 } from './numbered-creation-intent'
+import { recordPedagogicalCreationEvent } from './pedagogical-creation-events'
 import { clearPending, expirePintaUnits } from './pinta-causal-leases'
 import { retirePintaPointer, trackPaletteTicket } from './pinta-causal-retirement'
 import { assertIndividualPinta } from './pinta-causal-scope'
@@ -1200,6 +1201,12 @@ class CreationSqlStore implements CreationsRepository {
   ) {
     return this.readStudioState(owner, (row, generation) => {
       if (!row) throw new StudioSealedWriteError('ticket-invalid')
+      // Coordenadas SQL também carregam subjectKind. O tíquete usa o viewer canônico,
+      // incluindo proveniência institucional quando não existe conta criadora.
+      const expectedScope = {
+        ...this.storageViewer(owner.userId, owner.accountId),
+        itemId: owner.itemId,
+      }
       const head = studioHead(row, generation)
       if (
         head.adopted &&
@@ -1222,7 +1229,7 @@ class CreationSqlStore implements CreationsRepository {
         pending.data.nonce !== nonce ||
         pending.data.revision !== revision ||
         row.pendingRevision !== revision ||
-        canonicalJson(pending.data.scope) !== canonicalJson(owner) ||
+        canonicalJson(pending.data.scope) !== canonicalJson(expectedScope) ||
         !activeStudioTicket(pending.data, now)
       )
         throw new StudioSealedWriteError('ticket-invalid')
@@ -1833,6 +1840,7 @@ class CreationSqlStore implements CreationsRepository {
     uploadedParts?: readonly string[]
     verifiedPartHashes?: readonly string[]
     verifiedFormatVersion?: number
+    pedagogicalContent?: import('@sistemazero/core/pedagogical-events').PedagogicalVerifiedContent
     numberedProof?: NumberedCreationProof
     paletteProof?: PintaPaletteCommitProof & { accountId: string | null }
     studioProof?: StudioSealedCommitProof
@@ -1855,6 +1863,12 @@ class CreationSqlStore implements CreationsRepository {
     const numberedProof = this.numbered(input.tool, input.itemId)
       ? NumberedCreationProofSchema.parse(input.numberedProof)
       : null
+    if (
+      input.pedagogicalContent &&
+      input.pedagogicalContent.jsonSha256 !==
+        (input.numberedProof?.jsonSha256 ?? input.studioProof?.receipt.jsonSha256)
+    )
+      throw new LearningConflictError()
     return this.write(async (tx, budget) => {
       const lessonAccepted =
         lessonOrigin && lessonProof
@@ -2267,6 +2281,30 @@ class CreationSqlStore implements CreationsRepository {
           budget,
           'update',
         )
+      if (
+        this.selection.kind === 'canonical' &&
+        this.scope.kind === 'subject' &&
+        this.scope.canonical &&
+        !lessonOrigin &&
+        !actor &&
+        (input.tool === 'studio' || input.tool === 'pinta' || input.tool === 'molda')
+      ) {
+        await recordPedagogicalCreationEvent(
+          tx,
+          this.scope.qualified,
+          {
+            tool: input.tool,
+            itemId: input.itemId,
+            revision: input.revision,
+            at: input.now,
+            documentVersion: formatVersion,
+            source: 'native_commit',
+            content: input.pedagogicalContent,
+            firstProjectSave: row.storageRef !== null ? false : input.revision === 1 ? true : null,
+          },
+          budget,
+        )
+      }
       const publish = tx
         .update(this.selection.tables.creations)
         .set({

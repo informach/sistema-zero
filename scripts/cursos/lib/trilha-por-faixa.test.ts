@@ -115,10 +115,14 @@ describe('o arquivo da trilha', () => {
         t.cursos[1].slug = 'oi-gato'
       }),
     ).toThrow()
-    // A faixa Realizador é dos adultos: a regra da criação no Admin vale no arquivo.
+    // Realizador existe em ambos os aplicativos; a audiência permanece explícita.
+    const kidsRealizador = { ...base, publico: 'kids', faixa: 'realizador' }
+    expect(lerTrilha(kidsRealizador).publico).toBe('kids')
+    expect(lerTrilha(kidsRealizador).faixa).toBe('realizador')
+    expect(lerTrilha({ ...base, publico: 'adult', faixa: 'realizador' }).publico).toBe('adult')
     expect(
       com((t) => {
-        t.faixa = 'realizador'
+        t.publico = 'adult'
       }),
     ).toThrow()
   })

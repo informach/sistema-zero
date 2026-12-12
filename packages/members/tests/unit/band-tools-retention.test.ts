@@ -25,11 +25,25 @@ function setup(
   policy: ReadonlyMap<AgeBand, CreatorCapability[]> = new Map(),
   legacyJourney: readonly CreatorCapability[] = [],
 ) {
+  const editablePolicy = new Map(policy)
   const kept = new Map<string, Set<CreatorCapability>>([[CRIANCA, new Set()]])
   const retains: { band: AgeBand; capabilities: readonly CreatorCapability[] }[] = []
   const asked: (AgeBand | null)[] = []
   const service = new ToolAccessService({
-    policy: { policy: async () => new Map(policy), save: async () => {} },
+    policy: {
+      policy: async () => new Map(editablePolicy),
+      entries: async () =>
+        [...editablePolicy].map(([band, capabilities]) => ({
+          band,
+          capabilities,
+          revision: '2026-12-11T00:00:00.000000Z',
+        })),
+      history: async () => [],
+      save: async (band, capabilities) => {
+        editablePolicy.set(band, [...capabilities])
+        return { capabilities, revision: '2026-12-11T00:00:00.000001Z' }
+      },
+    },
     learners: {
       retained: async (profileId, ageBand) => {
         asked.push(ageBand)
@@ -147,4 +161,27 @@ describe('em casa, o Zappy e o que fica guardado seguem a faixa da idade', () =>
     )
     expect(retains.map((retain) => retain.band)).toEqual(['inventor'])
   })
+})
+
+describe('perfis infantis da equipe usam a faixa real', () => {
+  for (const band of [
+    'faisca',
+    'explorador',
+    'construtor',
+    'inventor',
+    'arquiteto',
+    'visionario',
+    'realizador',
+  ] as const) {
+    test(`${band}: papel de equipe não amplia capacidades ou repertório`, async () => {
+      const state = reading(band, 'age', band)
+      const { service } = setup(state)
+      const normal = await service.forSession(IDENTIDADE, state, false)
+      const staff = await service.forSession(IDENTIDADE, state, true)
+      expect(staff).toEqual(normal)
+      expect(staff.band).toBe(band)
+      expect(staff.catalog).toBe('earned')
+      if (band === 'faisca' || band === 'explorador') expect(staff.capabilities).not.toContain('ai')
+    })
+  }
 })

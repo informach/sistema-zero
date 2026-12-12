@@ -19,5 +19,7 @@ export {
   pintaEdition,
   type UpcomingBandTools,
 } from './learner-tools'
+export * from './pedagogical-presentation'
 export * from './presentation'
 export * from './presentation-presets'
+export * from './tool-policy'

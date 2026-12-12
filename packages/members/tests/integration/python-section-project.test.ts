@@ -443,10 +443,14 @@ test.each([
     expect(response.status).toBe(200)
     expect(await response.json()).toMatchObject({
       passed: output === 'concluiu',
-      results: [{ id: 'loop', passed: output === 'concluiu' }],
+      // O que o programa mostrou vai na resposta, para a coluna "Aconteceu" do Construtor.
+      results: [{ id: 'loop', passed: output === 'concluiu', observado: output }],
     })
     expect(env.inspected()).toBe(1)
-    expect((await env.saved())[0]?.projectPassed).toBe(output === 'concluiu')
+    // O progresso guardado continua só com o veredito.
+    const salvo = (await env.saved())[0]
+    expect(salvo?.projectPassed).toBe(output === 'concluiu')
+    expect(JSON.stringify(salvo).includes('observado')).toBe(false)
   }
 })
 

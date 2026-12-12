@@ -361,3 +361,30 @@ describe('learning BFF boundary', () => {
     for (const bad of [-1, 3.5, 86_401, '185']) expect((await ask(bad)).status).toBe(400)
   })
 })
+
+test('Pensa: envio exige sessão, viewer, revisão e nonce; leitura não inventa quadro vazio', async () => {
+  const { routes, calls } = setup()
+  const payload = {
+    operationId: crypto.randomUUID(),
+    revision: 'a'.repeat(32),
+    board: { version: 1, title: 'Ideias', nodes: [], links: [] },
+  }
+  expect((await routes.pensaSubmit.POST(request(payload), context)).status).toBe(200)
+  expect(calls[0]?.path).toBe(`/members/lessons/${lessonId}/blocks/${blockId}/pensa-submission`)
+  expect((await routes.pensaSubmit.POST(request(payload, 'outro'), context)).status).toBe(409)
+  expect(
+    (await routes.pensaSubmit.POST(request({ ...payload, profileId: user.id }), context)).status,
+  ).toBe(400)
+  const get = (viewer: string) =>
+    new Request('https://kids.test/api', { headers: { 'x-sz-viewer': viewer } })
+  expect((await routes.pensaSubmissionGet.GET(get('outro'), context)).status).toBe(409)
+  expect((await routes.pensaSubmissionGet.GET(get(user.id), context)).status).toBe(502)
+  const valid = createLearningRoutes({
+    session: { getSession: async () => user },
+    gateway: { gatewayFetch: async () => ({ status: 200, body: { board: null } }) },
+  })
+  const first = await valid.pensaSubmissionGet.GET(get(user.id), context)
+  expect(first.status).toBe(200)
+  expect(first.headers.get('cache-control')).toBe('private, no-store')
+  expect(await first.json()).toEqual({ board: null })
+})

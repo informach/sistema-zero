@@ -1,4 +1,9 @@
 import { StudioCreationRefusedError } from '@sistemazero/core/studio/creation-refusal'
+import {
+  CreatorGalleryBandIntro,
+  useCreatorGalleryBand,
+} from '@sistemazero/ui/creator-gallery-band'
+import { CreatorPresentationControls } from '@sistemazero/ui/creator-presentation-controls'
 import type { JSX } from 'react'
 import {
   lazy,
@@ -237,6 +242,19 @@ export function ProjectList({
   sections,
 }: ProjectListProps): JSX.Element {
   const t = useSharedT()
+  // A tela inicial por faixa (11/12/2026): Faísca em cartões grandes com o "Criar um jogo"
+  // enorme, Explorador com a frase e o "Novo jogo", Construtor na tabela de projetos com o nível
+  // ("Jogo 2D"). `null` (sem faixa, Inventor em diante) = a galeria de sempre. O botão grande é o
+  // MESMO "Novo projeto" (a Cena Viva na Faísca e no Explorador, a janela de sempre no resto).
+  const bandVisual = useCreatorGalleryBand()
+  const cardLayout =
+    bandVisual === 'faisca' ? 'block' : bandVisual === 'construtor' ? 'row' : 'card'
+  const gridClass =
+    bandVisual === 'faisca'
+      ? 'sz-tool-grid sz-tool-grid--blocks'
+      : bandVisual === 'construtor'
+        ? 'sz-tool-table'
+        : 'sz-tool-grid'
   const [projects, setProjects] = useState<ProjectSummary[] | null>(null)
   const [search, setSearch] = useState('')
   // Filtro de modo (Blocos × Código): junto da busca, é o que mantém a lista navegável
@@ -676,6 +694,99 @@ export function ProjectList({
     </button>
   )
 
+  // A linha 2 do cabeçalho (filtros, jogos prontos, busca e "Ordenar").
+  const toolbar = (
+    <div className="sz-tool-toolbar mt-7">
+      <div className="sz-tool-toolbar__start">
+        {/* Filtro de modo (só com projetos). A legend fica para o leitor de tela
+            (o `role="group"` "Modo"); o trilho de chips é autoexplicativo. */}
+        {hasProjects ? (
+          <fieldset className="sz-tool-chips">
+            <legend className="sr-only">{t('projects.filterMode')}</legend>
+            {MODE_FILTERS.map((option) => (
+              <button
+                key={option.value}
+                type="button"
+                aria-pressed={option.value === modeFilter}
+                onClick={() => setModeFilter(option.value)}
+                className="sz-tool-chip"
+              >
+                {option.icon ? <option.icon /> : null}
+                {t(option.label)}
+              </button>
+            ))}
+          </fieldset>
+        ) : null}
+        {hasProjects && showLanguageFilter ? (
+          <fieldset className="sz-tool-chips">
+            <legend className="sr-only">{t('projects.filterLanguage')}</legend>
+            {(['all', 'javascript', 'python'] as const).map((value) => (
+              <button
+                key={value}
+                type="button"
+                aria-pressed={value === languageFilter}
+                onClick={() => setLanguageFilter(value)}
+                className="sz-tool-chip"
+              >
+                {value === 'all'
+                  ? t('projects.filterLanguageAll')
+                  : value === 'python'
+                    ? 'Python'
+                    : 'JavaScript'}
+              </button>
+            ))}
+          </fieldset>
+        ) : null}
+        {showExamples && hasProjects ? (
+          <button
+            type="button"
+            className="sz-tool-chip"
+            aria-expanded={kitsOpen}
+            aria-controls="sz-kits-panel"
+            onClick={() => setKitsOpen((value) => !value)}
+          >
+            <IconGamepad />
+            {kitsOpen ? t('kits.hide') : t('kits.show')}
+          </button>
+        ) : null}
+      </div>
+      <div className="sz-tool-toolbar__end">
+        <label className="sz-tool-search-wrap">
+          <IconSearch />
+          <input
+            name="project-search"
+            type="search"
+            aria-label={t('projects.search')}
+            autoComplete="off"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape' && search) {
+                e.preventDefault()
+                setSearch('')
+              }
+            }}
+            placeholder={t('projects.search')}
+            className="sz-tool-search"
+          />
+        </label>
+        <span className="sz-tool-select-wrap">
+          <select
+            name="project-sort"
+            aria-label={t('projects.sort')}
+            value={projectSort}
+            onChange={(e) => void setProjectSort(e.target.value as ProjectSortOrder)}
+            className="sz-tool-select"
+          >
+            <option value="recent">{t('projects.sortRecent')}</option>
+            <option value="name">{t('projects.sortName')}</option>
+          </select>
+          <IconChevronDown />
+        </span>
+      </div>
+    </div>
+  )
+
   return (
     <StudioThemeProvider value={theme}>
       <div
@@ -701,6 +812,7 @@ export function ProjectList({
                     {hostChrome?.menu || hostChrome?.back ? (
                       <div className="sz-tool-header__nav">
                         {hostChrome.menu ? <HostMenuButton menu={hostChrome.menu} /> : null}
+                        <CreatorPresentationControls />
                         {hostChrome.back ? <HostBackLink back={hostChrome.back} /> : null}
                       </div>
                     ) : null}
@@ -720,107 +832,41 @@ export function ProjectList({
                       onImported={handleImported}
                       allowedExtensions={allowedExtensions}
                     />
-                    <button
-                      type="button"
-                      className="sz-tool-pill sz-tool-pill--primary"
-                      onClick={openCreation}
-                    >
-                      + {t('projects.new')}
-                    </button>
+                    {/* Nas faixas o começar é o botão grande da abertura, logo abaixo. */}
+                    {bandVisual ? null : (
+                      <button
+                        type="button"
+                        className="sz-tool-pill sz-tool-pill--primary"
+                        onClick={openCreation}
+                      >
+                        + {t('projects.new')}
+                      </button>
+                    )}
                   </div>
                 </div>
 
+                {bandVisual ? (
+                  <CreatorGalleryBandIntro
+                    tool="estudio"
+                    visual={bandVisual}
+                    onStart={openCreation}
+                  />
+                ) : null}
+
                 {/* Linha 2: os filtros de modo e os jogos prontos à esquerda, a busca e a
-                    ordenação à direita. 28px abaixo do título, como na imagem. */}
-                <div className="sz-tool-toolbar mt-7">
-                  <div className="sz-tool-toolbar__start">
-                    {/* Filtro de modo (só com projetos). A legend fica para o leitor de tela
-                        (o `role="group"` "Modo"); o trilho de chips é autoexplicativo. */}
-                    {hasProjects ? (
-                      <fieldset className="sz-tool-chips">
-                        <legend className="sr-only">{t('projects.filterMode')}</legend>
-                        {MODE_FILTERS.map((option) => (
-                          <button
-                            key={option.value}
-                            type="button"
-                            aria-pressed={option.value === modeFilter}
-                            onClick={() => setModeFilter(option.value)}
-                            className="sz-tool-chip"
-                          >
-                            {option.icon ? <option.icon /> : null}
-                            {t(option.label)}
-                          </button>
-                        ))}
-                      </fieldset>
-                    ) : null}
-                    {hasProjects && showLanguageFilter ? (
-                      <fieldset className="sz-tool-chips">
-                        <legend className="sr-only">{t('projects.filterLanguage')}</legend>
-                        {(['all', 'javascript', 'python'] as const).map((value) => (
-                          <button
-                            key={value}
-                            type="button"
-                            aria-pressed={value === languageFilter}
-                            onClick={() => setLanguageFilter(value)}
-                            className="sz-tool-chip"
-                          >
-                            {value === 'all'
-                              ? t('projects.filterLanguageAll')
-                              : value === 'python'
-                                ? 'Python'
-                                : 'JavaScript'}
-                          </button>
-                        ))}
-                      </fieldset>
-                    ) : null}
-                    {showExamples && hasProjects ? (
-                      <button
-                        type="button"
-                        className="sz-tool-chip"
-                        aria-expanded={kitsOpen}
-                        aria-controls="sz-kits-panel"
-                        onClick={() => setKitsOpen((value) => !value)}
-                      >
-                        <IconGamepad />
-                        {kitsOpen ? t('kits.hide') : t('kits.show')}
-                      </button>
-                    ) : null}
-                  </div>
-                  <div className="sz-tool-toolbar__end">
-                    <label className="sz-tool-search-wrap">
+                    ordenação à direita. 28px abaixo do título, como na imagem. Na Faísca ela
+                    mora no "Procurar" (poucas palavras na frente). */}
+                {bandVisual === 'faisca' ? (
+                  <details className="mt-6">
+                    <summary className="sz-tool-pill sz-tool-pill--quiet w-fit cursor-pointer list-none">
                       <IconSearch />
-                      <input
-                        name="project-search"
-                        type="search"
-                        aria-label={t('projects.search')}
-                        autoComplete="off"
-                        value={search}
-                        onChange={(e) => setSearch(e.target.value)}
-                        onKeyDown={(e) => {
-                          if (e.key === 'Escape' && search) {
-                            e.preventDefault()
-                            setSearch('')
-                          }
-                        }}
-                        placeholder={t('projects.search')}
-                        className="sz-tool-search"
-                      />
-                    </label>
-                    <span className="sz-tool-select-wrap">
-                      <select
-                        name="project-sort"
-                        aria-label={t('projects.sort')}
-                        value={projectSort}
-                        onChange={(e) => void setProjectSort(e.target.value as ProjectSortOrder)}
-                        className="sz-tool-select"
-                      >
-                        <option value="recent">{t('projects.sortRecent')}</option>
-                        <option value="name">{t('projects.sortName')}</option>
-                      </select>
-                      <IconChevronDown />
-                    </span>
-                  </div>
-                </div>
+                      Procurar
+                    </summary>
+                    {toolbar}
+                  </details>
+                ) : (
+                  toolbar
+                )}
               </div>
             </header>
 
@@ -909,7 +955,8 @@ export function ProjectList({
                         </Suspense>
                       </div>
                     ) : null}
-                    <div className="sz-tool-grid">{newCard}</div>
+                    {/* Nas faixas o convite é o botão grande da abertura. */}
+                    {bandVisual ? null : <div className="sz-tool-grid">{newCard}</div>}
                   </div>
                 ) : filtered.length === 0 ? (
                   <div className="flex flex-col items-start gap-3">
@@ -928,9 +975,18 @@ export function ProjectList({
                   <>
                     {/* A grade principal: os projetos sem seção (com o "Novo projeto" na frente
                         quando não há filtro). Com filtro e nenhum projeto aqui, ela some. */}
-                    {!filtering || grouped?.main.length ? (
-                      <div className="sz-tool-grid">
-                        {filtering ? null : newCard}
+                    {bandVisual === 'construtor' && grouped?.main.length ? (
+                      // A cabeça da tabela de projetos (decorativa: cada linha diz tudo).
+                      <div className="sz-tool-table__head" aria-hidden="true">
+                        <span />
+                        <span>Nome</span>
+                        <span>Mudou</span>
+                        <span />
+                      </div>
+                    ) : null}
+                    {(!filtering && !bandVisual) || grouped?.main.length ? (
+                      <div className={gridClass}>
+                        {filtering || bandVisual ? null : newCard}
                         {grouped?.main.map((summary) => (
                           <ProjectCard
                             key={summary.id}
@@ -943,6 +999,7 @@ export function ProjectList({
                             }
                             onChanged={refreshProject}
                             onOpen={onOpenProject}
+                            layout={cardLayout}
                           />
                         ))}
                       </div>
@@ -967,7 +1024,7 @@ export function ProjectList({
                           </div>
                           {section.action ? <SectionAction action={section.action} /> : null}
                         </div>
-                        <div className="sz-tool-grid">
+                        <div className={gridClass}>
                           {items.map((summary) => (
                             <ProjectCard
                               key={summary.id}
@@ -980,6 +1037,7 @@ export function ProjectList({
                               }
                               onChanged={refreshProject}
                               onOpen={onOpenProject}
+                              layout={cardLayout}
                             />
                           ))}
                         </div>

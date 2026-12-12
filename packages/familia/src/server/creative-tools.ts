@@ -8,7 +8,7 @@ import {
 } from '@sistemazero/member-shell/server/studio-unlocks'
 import { cache } from 'react'
 import { getSession } from './session'
-import { shell } from './shell'
+import { shell } from './shell-context'
 
 export const getCreativeToolsState = cache(async () => {
   const [session, access, progress, unlocks] = await Promise.all([
@@ -17,7 +17,7 @@ export const getCreativeToolsState = cache(async () => {
     shell.members.getGamificationReadonly({ withRanking: true }).catch(() => null),
     shell.members.getStudioUnlocksReadonly().catch(() => null),
   ])
-  // As ferramentas da faixa (Trilhas por faixa, T8): o adulto é Realizador; a equipe tem todas.
+  // A apresentação e as capacidades de estudo seguem Realizador, inclusive para a equipe.
   const tools = progress?.status === 200 ? learnerTools(progress.body) : null
   if (
     !session ||

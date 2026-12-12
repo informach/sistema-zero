@@ -1,0 +1,428 @@
+/*
+ * Apresentação das faixas Faísca (5–6 anos) e Explorador (7–8 anos), propostas visuais de
+ * 11/12/2026 (canvas "Faísca: proposta visual…" e "Explorador: proposta visual…"). Só as peças
+ * `fx-*`, usadas pelos componentes de `components/kids/faisca/` e `components/kids/explorador/`
+ * quando `bandVisual()` responde uma dessas faixas. As outras faixas não carregam nenhuma destas
+ * classes. O Explorador usa as mesmas peças um passo menores (os modificadores `--ex`) e o
+ * Construtor mais um passo (`--co`).
+ *
+ * Cores: só os tokens da paleta (`--sz-*`, gerados em `ui/src/styles/palettes/community.css`) e
+ * as identidades das ferramentas e das gavetas que já existem. Dentro de `@layer components`
+ * para as utilitárias do Tailwind continuarem vencendo (ver o CLAUDE.md do pacote).
+ */
+@layer components {
+  /* Herói de cada parte: a cor da parte, o degrau por baixo e a arte por trás. */
+  .fx-hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 2.25rem;
+    color: #fff;
+    background: var(--fx-cor, var(--sz-action));
+    box-shadow: 0 8px 0 var(--fx-degrau, var(--sz-action-step));
+  }
+  .fx-hero-arte {
+    position: absolute;
+    inset: 0;
+    line-height: 0;
+  }
+  .fx-hero-arte > svg,
+  .fx-hero-arte > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .fx-hero :where(h1, h2).fx-sombra {
+    text-shadow: 0 3px 0 rgb(0 0 0 / 0.18);
+  }
+
+  /* Bloco de cor clicável (Aprender, Criar, Meu espaço, as ferramentas, os temas da ajuda). */
+  .fx-bloco {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 1.875rem;
+    color: #fff;
+    background: var(--fx-cor);
+    box-shadow: 0 8px 0 var(--fx-degrau);
+    transition:
+      translate 0.12s ease,
+      box-shadow 0.12s ease;
+  }
+  .fx-bloco:hover {
+    translate: 0 -2px;
+    box-shadow: 0 10px 0 var(--fx-degrau);
+  }
+  .fx-bloco:active {
+    translate: 0 6px;
+    box-shadow: 0 2px 0 var(--fx-degrau);
+  }
+  .fx-bloco:focus-visible {
+    outline: 4px solid var(--sz-ink);
+    outline-offset: 4px;
+  }
+
+  /* Peça branca sobre a cor (o ícone grande dos blocos, as setas). */
+  .fx-peca {
+    display: grid;
+    place-items: center;
+    border-radius: 1.5rem;
+    background: #fff;
+    box-shadow: 0 6px 0 rgb(0 0 0 / 0.22);
+  }
+
+  /* Balão de fala do Zappy, com a ponta virada para ele. */
+  .fx-balao {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    border-radius: 1.625rem;
+    background: #fff;
+    color: var(--sz-ink);
+    padding: 1rem 1rem 1rem 1.5rem;
+    box-shadow:
+      0 0 0 2px var(--sz-line),
+      0 5px 0 2px var(--sz-card-step);
+  }
+  .fx-balao::before {
+    content: "";
+    position: absolute;
+    left: -13px;
+    top: 50%;
+    margin-top: -12px;
+    width: 24px;
+    height: 24px;
+    background: #fff;
+    transform: rotate(45deg);
+    box-shadow: -2px 2px 0 0 var(--sz-line);
+  }
+
+  /* As estrelas acesas (amarelo da marca com o degrau âmbar) e as apagadas. */
+  .fx-estrela {
+    color: #c9d3e3;
+  }
+  .fx-estrela[data-acesa="true"] {
+    color: var(--sz-yellow);
+    filter: drop-shadow(0 2px 0 #b98100);
+  }
+
+  /* Botão grande da Faísca (o "Continuar", o "Começar"). */
+  .fx-botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    min-height: 4.25rem;
+    min-width: 0;
+    max-width: 100%;
+    padding: 0.75rem 1.25rem;
+    border-radius: 1.375rem;
+    font-weight: 900;
+    font-size: 1.4rem;
+    white-space: normal;
+    text-align: center;
+    color: #fff;
+    background: var(--fx-cor, var(--sz-green));
+    box-shadow: 0 6px 0 var(--fx-degrau, #005639);
+    transition:
+      translate 0.12s ease,
+      box-shadow 0.12s ease;
+  }
+  .fx-botao:active {
+    translate: 0 5px;
+    box-shadow: 0 1px 0 var(--fx-degrau, #005639);
+  }
+  .fx-botao:focus-visible {
+    outline: 4px solid var(--sz-ink);
+    outline-offset: 4px;
+  }
+  .fx-botao--g {
+    min-height: 5.25rem;
+    padding: 0.75rem 1.25rem;
+    font-size: 1.75rem;
+    border-radius: 1.625rem;
+  }
+  .fx-botao > svg {
+    flex-shrink: 0;
+  }
+  @media (min-width: 640px) {
+    .fx-botao {
+      padding-inline: 2.25rem;
+    }
+    .fx-botao--g {
+      padding-inline: 2.75rem;
+    }
+  }
+  .fx-botao--branco {
+    color: var(--sz-action);
+    background: #fff;
+    box-shadow:
+      0 0 0 2px var(--sz-line),
+      0 6px 0 2px var(--sz-card-step);
+  }
+
+  /* O "Ouvir" da Faísca: pílula branca com relevo, alvo grande. */
+  .fx-ouvir {
+    min-height: 3.25rem;
+    border: 0;
+    background: #fff;
+    color: var(--sz-action);
+    font-weight: 800;
+    box-shadow:
+      0 0 0 2px var(--sz-line),
+      0 4px 0 2px var(--sz-card-step);
+  }
+
+  /* Menu da Faísca: ladrilho colorido atrás do ícone, item mais alto. */
+  .fx-menu-item {
+    display: flex;
+    min-height: 4.25rem;
+    align-items: center;
+    gap: 1rem;
+    border-radius: 1.25rem;
+    padding: 0.5rem 0.75rem;
+    font-weight: 800;
+    font-size: 1.25rem;
+    color: var(--menu-texto);
+  }
+  .fx-menu-item:hover {
+    background: var(--menu-vidro);
+    color: #fff;
+  }
+  .fx-menu-item[aria-current="page"] {
+    background: var(--menu-2);
+    color: #fff;
+    box-shadow: inset 0 0 0 3px var(--sz-action-light);
+  }
+  .fx-ladrilho {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 1rem;
+    color: #fff;
+    background: var(--fx-cor);
+    box-shadow: inset 0 -4px 0 rgb(0 0 0 / 0.18);
+  }
+
+  /* Explorador: o menu tem cinco itens e os Recados no rodapé, então tudo é um passo menor. */
+  .fx-menu-item--ex {
+    min-height: 3.75rem;
+    gap: 0.875rem;
+    border-radius: 1.125rem;
+    font-size: 1.1875rem;
+  }
+  .fx-ladrilho--ex {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.875rem;
+  }
+  .fx-botao--ex {
+    min-height: 3.625rem;
+    padding: 0 1.625rem;
+    border-radius: 1.125rem;
+    font-size: 1.25rem;
+  }
+  .fx-botao--ex.fx-botao--g {
+    min-height: 4.375rem;
+    padding: 0 2.25rem;
+    border-radius: 1.375rem;
+    font-size: 1.5rem;
+  }
+
+  /*
+   * Construtor (proposta visual de 11/12/2026): o menu tem grupos abertos com filhos, então os
+   * itens são mais um passo menores; o grupo de que a criança está dentro fica marcado.
+   */
+  .fx-menu-item--co {
+    min-height: 3.125rem;
+    gap: 0.75rem;
+    border-radius: 1rem;
+    padding: 0.375rem 0.625rem;
+    font-size: 1.0625rem;
+  }
+  .fx-menu-item--co[data-dentro="true"] {
+    color: #fff;
+  }
+  .fx-ladrilho--co {
+    width: 2.375rem;
+    height: 2.375rem;
+    border-radius: 0.75rem;
+    box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.18);
+  }
+  .fx-botao--co {
+    min-height: 3.25rem;
+    padding: 0 1.375rem;
+    border-radius: 1rem;
+    font-size: 1.125rem;
+  }
+  .fx-botao--co.fx-botao--g {
+    min-height: 3.875rem;
+    padding: 0 2rem;
+    border-radius: 1.25rem;
+    font-size: 1.3125rem;
+  }
+
+  /*
+   * Inventor (proposta visual de 11/12/2026): o menu tem também Oficinas e Ranking, então é o mais
+   * denso das quatro faixas. O roxo da faixa (`#6b3fd1`, a cor padrão do Inventor no core) marca o
+   * que é da investigação: o diário, a hipótese, a Ponte.
+   */
+  .fx-menu-item--in {
+    min-height: 3rem;
+    gap: 0.75rem;
+    border-radius: 0.875rem;
+    padding: 0.3125rem 0.625rem;
+    font-size: 1rem;
+  }
+  .fx-menu-item--in[data-dentro="true"] {
+    color: #fff;
+  }
+  .fx-ladrilho--in {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.6875rem;
+    box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.18);
+  }
+  .fx-botao--in {
+    min-height: 3.125rem;
+    padding: 0 1.25rem;
+    border-radius: 0.9375rem;
+    font-size: 1.0625rem;
+  }
+  .fx-botao--in.fx-botao--g {
+    min-height: 3.625rem;
+    padding: 0 1.75rem;
+    border-radius: 1.125rem;
+    font-size: 1.25rem;
+  }
+
+  /* O quadro A fazer / Fazendo / Feito do Construtor: três colunas de tarefas. */
+  .fx-kan {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .fx-kan-col {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 0.5rem;
+    border-radius: 1.125rem;
+    background: var(--sz-ground-alt);
+    padding: 0.75rem;
+  }
+  .fx-tarefa {
+    border-radius: 0.875rem;
+    background: #fff;
+    padding: 0.625rem 0.75rem;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    box-shadow:
+      0 0 0 1.5px var(--sz-line),
+      0 3px 0 1.5px var(--sz-card-step);
+  }
+  .fx-tarefa[data-estado="feito"] {
+    color: var(--sz-ink-muted);
+    text-decoration: line-through;
+  }
+  .fx-tarefa[data-estado="fazendo"] {
+    box-shadow:
+      0 0 0 2px var(--sz-action),
+      0 3px 0 2px color-mix(in oklab, var(--sz-action) 55%, black);
+  }
+
+  /* O que veio do Zappy: borda tracejada roxa e o selo "Zappy". */
+  .fx-ia {
+    border: 2px dashed #8b5cf6;
+    border-radius: 1rem;
+    background: color-mix(in oklab, #8b5cf6 8%, white);
+  }
+
+  /* Cartão branco com degrau (as colunas do Explorador: missões, liga, dias seguidos). */
+  .fx-carta {
+    border-radius: 1.75rem;
+    background: #fff;
+    box-shadow:
+      0 0 0 2px var(--sz-line),
+      0 5px 0 2px var(--sz-card-step);
+  }
+  .fx-carta-plana {
+    border-radius: 1.75rem;
+    background: #fff;
+    box-shadow: 0 0 0 2px var(--sz-line);
+  }
+
+  /* Barra de progresso com relevo (missões, aula). */
+  .fx-barra {
+    display: flex;
+    height: 1rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #dde5f0;
+  }
+  .fx-barra > i {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--fx-cor, var(--sz-green));
+    box-shadow:
+      inset 0 -4px 0 rgb(0 0 0 / 0.12),
+      inset 0 4px 0 rgb(255 255 255 / 0.3);
+  }
+
+  /* Um passo do plano (aula, Pensa): feito, agora e depois. */
+  .fx-passo {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    border-radius: 1.125rem;
+    padding: 0.75rem 0.875rem;
+    font-weight: 800;
+  }
+  .fx-passo-bola {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 999px;
+    font-weight: 900;
+  }
+  .fx-passo[data-estado="feito"] .fx-passo-bola {
+    color: #fff;
+    background: #2fbf71;
+    box-shadow: 0 3px 0 #0b7a54;
+  }
+  .fx-passo[data-estado="agora"] {
+    background: var(--sz-over-action);
+    box-shadow: inset 0 0 0 3px var(--sz-action);
+  }
+  .fx-passo[data-estado="agora"] .fx-passo-bola {
+    color: #fff;
+    background: var(--sz-action);
+    box-shadow: 0 3px 0 var(--sz-action-step);
+  }
+  .fx-passo[data-estado="depois"] {
+    color: var(--sz-ink-muted);
+  }
+  .fx-passo[data-estado="depois"] .fx-passo-bola {
+    background: #fff;
+    box-shadow: inset 0 0 0 3px var(--sz-line);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-bloco,
+  .fx-botao {
+    transition: none;
+  }
+}
+[data-sz-reduced-motion="true"] :is(.fx-bloco, .fx-botao) {
+  transition: none;
+  translate: none;
+}

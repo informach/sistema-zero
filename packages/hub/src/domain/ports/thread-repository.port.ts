@@ -1,5 +1,6 @@
 import type { FamilyShowcaseCursor } from '@sistemazero/core/family-membership'
 import type { InstitutionGrade, InstitutionKind } from '@sistemazero/core/institutions'
+import type { OrigemDoPost } from '@sistemazero/core/mural/origem'
 import type { CursorPos } from '../../application/cursor'
 import type { HubActorIdentityContext } from '../identity/hub-actor-identity'
 import type { HubSubjectSnapshot } from '../identity/hub-general-context'
@@ -27,6 +28,7 @@ export type ContentMutationScope =
     }
 
 export interface CreateThreadInput {
+  publishedKidsBand?: import('@sistemazero/core/age-bands').AgeBand | null
   context?: HubActorIdentityContext
   id: string
   channelId: string
@@ -53,6 +55,8 @@ export interface CreateThreadInput {
 
 /** Criação de um post de VITRINE (Mural) — auto-publicado pela criança (idempotente). */
 export interface CreateShowcaseThreadInput {
+  status?: 'visible' | 'pending'
+  publishedKidsBand?: import('@sistemazero/core/age-bands').AgeBand | null
   /**
    * Achados 1 e 2 do Hub: o sujeito de quem publica do Estúdio livre ou da oficina (a sessão de
    * agora, qualificada no serviço). Gravado com o tópico em `general_content_subjects`; a publicação
@@ -89,6 +93,9 @@ export interface CreateShowcaseThreadInput {
   challengeKey?: string | null
   /** Metadado do projeto ({pro, extensions[]}, já saneado pelo service) — selo de nível do remix. */
   studioMeta?: ThreadStudioMeta | null
+  authorship?: import('../thread/thread').ThreadAuthorship | null
+  /** "De onde veio" (já normalizado pelo service); ausente/`null` = sem origem. */
+  origem?: OrigemDoPost | null
   /** Chave de idempotência (hash perfil:curso:cadeia[:clientKey]) — UNIQUE; conflito devolve o existente. */
   idempotencyKey: string
   /**
@@ -104,6 +111,8 @@ export interface CreateShowcaseThreadInput {
 
 /** Trocar o post de mural (lote 17, seção 4.4): o MESMO registro muda de canal. */
 export interface MoveShowcaseThreadInput {
+  publishedKidsBand?: import('@sistemazero/core/age-bands').AgeBand | null
+  status?: 'pending' | 'visible'
   threadId: string
   /** O post precisa ser do próprio autor (a troca nunca alcança post alheio). */
   authorId: string
@@ -115,6 +124,8 @@ export interface MoveShowcaseThreadInput {
 
 /** Atualização do post de vitrine pela própria criança (republicar o mesmo projeto). */
 export interface UpdateShowcaseThreadInput {
+  expectedPublishedBand?: import('@sistemazero/core/age-bands').AgeBand | null
+  status?: 'pending' | 'visible'
   learningAuthority?: LearningPublicationAuthority
   expectedChannelId: string
   authorId: string
@@ -126,6 +137,10 @@ export interface UpdateShowcaseThreadInput {
   /** `null`/ausente = mantém a capa atual. */
   coverImageUrl?: string | null
   studioMeta: ThreadStudioMeta | null
+  /** Ausente preserva a autoria do post (republicar sem os campos não apaga). */
+  authorship?: import('../thread/thread').ThreadAuthorship | null
+  /** A origem da publicação de agora: substitui a do post (`null` = o post fica sem origem). */
+  origem?: OrigemDoPost | null
   now: Date
 }
 
@@ -160,6 +175,7 @@ export interface CreateCommentInput {
 export type ThreadSort = 'activity' | 'recent' | 'plays'
 
 export interface ListThreadsOpts {
+  publishedKidsBand?: import('@sistemazero/core/age-bands').AgeBand
   context?: HubActorIdentityContext
   /** Vê os pendentes DESTE autor além dos visíveis (o autor vê o próprio aguardando). */
   viewerId: string
@@ -175,10 +191,19 @@ export interface ListThreadsOpts {
   grade?: InstitutionGrade | null
   /** Só os posts deste autor ("Os meus", lote 17). */
   authorId?: string | null
+  /** Só os posts destes autores ("Minha turma" do Arquiteto: a turma da oficina ao vivo). */
+  authorIds?: readonly string[] | null
   /**
    * Clínica (lote 17): só os posts de quem é participante AGORA deste servidor. Tirar a
    * autorização tira da vista os jogos daquela criança.
    */
+  participantsOfSpace?: string | null
+}
+
+export interface FirstVisibleCommentsOpts {
+  context?: HubActorIdentityContext
+  viewerId: string
+  /** Clínica (lote 17): só os comentários de quem é participante agora deste servidor. */
   participantsOfSpace?: string | null
 }
 
@@ -215,6 +240,23 @@ export interface AuthorActivity {
 }
 
 export interface ThreadRepository {
+  publicPortfolio?(
+    authorId: string,
+    cursor: { at: string; id: string } | null,
+    limit: number,
+  ): Promise<{
+    items: {
+      id: string
+      title: string
+      playId: string | null
+      coverImageUrl: string | null
+      createdAt: Date
+      cursorAt: string
+      publishedKidsBand: import('@sistemazero/core/age-bands').AgeBand | null
+    }[]
+    hasMore: boolean
+  }>
+
   prepareStudioPublication(input: StudioReservationInput): Promise<StudioReservationOutcome>
   finalizeStudioPublication(
     reservationId: string,
@@ -316,6 +358,15 @@ export interface ThreadRepository {
    * comentários são apagadas. Só post `visible` do próprio autor; senão `null`.
    */
   moveShowcaseThread(input: MoveShowcaseThreadInput): Promise<{ thread: Thread } | null>
+  /**
+   * Os posts de vitrine (não apagados/recusados) do PRÓPRIO autor que hoje representam cada uma
+   * destas chaves de projeto, numa consulta só (o Meu acervo do Construtor: quais criações estão no
+   * Mural). Chave sem post não volta.
+   */
+  findShowcaseSourcesByKeys(
+    authorId: string,
+    sourceKeys: readonly string[],
+  ): Promise<ShowcaseSourceRow[]>
   /** Post de vitrine (não apagado/recusado) que hoje representa o projeto. */
   findShowcaseBySourceKey(
     sourceKey: string,
@@ -352,6 +403,7 @@ export interface ThreadRepository {
     authorId: string,
     limit: number,
     context?: HubActorIdentityContext,
+    muralBand?: import('@sistemazero/core/age-bands').AgeBand | null,
   ): Promise<Thread[]>
   /** Página de tópicos (pinned primeiro, depois lastActivityAt desc). `hasMore` se veio `limit+1`. */
   listThreads(
@@ -362,6 +414,7 @@ export interface ThreadRepository {
   latestActivityByChannel(
     channelIds: string[],
     context?: HubActorIdentityContext,
+    muralBand?: import('@sistemazero/core/age-bands').AgeBand,
   ): Promise<Map<string, Date>>
   /** Edição do tópico (concorrência otimista por `version`). `false` se conflito. */
   updateThread(thread: Thread, context?: HubActorIdentityContext): Promise<boolean>
@@ -399,9 +452,24 @@ export interface ThreadRepository {
     threadId: string,
     opts: ListCommentsOpts,
   ): Promise<{ items: Comment[]; hasMore: boolean }>
+  /**
+   * O PRIMEIRO comentário visível de cada tópico, numa leitura só (o cartão do Mural do
+   * Construtor). Só `visible` e fora da troca de mural; pendente, oculto ou apagado não entra,
+   * nem o pendente do próprio viewer. Tópico sem comentário assim não aparece na lista.
+   */
+  firstVisibleComments(threadIds: string[], opts: FirstVisibleCommentsOpts): Promise<Comment[]>
   updateComment(
     comment: Comment,
     expectedChannelId: string,
     context?: HubActorIdentityContext,
   ): Promise<boolean>
+}
+
+/** O post que representa uma chave de projeto (a leitura em lote do Meu acervo). */
+export interface ShowcaseSourceRow {
+  sourceKey: string
+  threadId: string
+  channelId: string
+  playId: string | null
+  status: Thread['status']
 }

@@ -24,6 +24,7 @@ import {
   VERSAO_CONTRATO_PLATAFORMA,
 } from '@sistemazero/arquipelago-contracts'
 import type { ModuloDoArquipelago } from '@sistemazero/arquipelago-contracts/browser'
+import { type AgeBand, AgeBandSchema } from '@sistemazero/core/age-bands'
 import type { MoldaToolAccess } from '@sistemazero/molda/tools'
 import { Component, lazy, type ReactNode, Suspense, useEffect, useRef, useState } from 'react'
 import { lerAparenciaDaConta, listarCriacoesQueCabem } from '../lib/arquipelago-aparencia'
@@ -408,6 +409,7 @@ export function ArquipelagoHost(props: {
   const [minijogo, setMinijogo] = useState<string | null>(null)
   const [jogoDoMural, setJogoDoMural] = useState<string | null>(null)
   const [creation, setCreation] = useState<{
+    band: AgeBand | null
     ferramenta: 'pinta' | 'molda' | 'estudio'
     studioAvailable: boolean
     toolAccess: MoldaToolAccess | null
@@ -553,6 +555,9 @@ export function ArquipelagoHost(props: {
         return await new Promise<ResultadoDeFerramenta>((resolve) => {
           pendente.current = resolve
           setCreation({
+            band: AgeBandSchema.nullable()
+              .catch(null)
+              .parse((acesso.corpo as { creatorBand?: unknown } | null)?.creatorBand),
             ferramenta,
             toolAccess: tools.access,
             pintaAllowTools: pinta.allowTools,
@@ -833,6 +838,7 @@ export function ArquipelagoHost(props: {
           <Suspense fallback={<Aviso ferramenta={creation.ferramenta} falhou={false} />}>
             <CreationDialog
               ferramenta={creation.ferramenta}
+              band={creation.band}
               viewerId={id}
               audience={publico === 'kids' ? 'kids' : 'adult'}
               studioAvailable={creation.studioAvailable}

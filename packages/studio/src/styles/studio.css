@@ -213,6 +213,77 @@
 }
 
 /*
+ * A tela inicial por faixa (11/12/2026), a MESMA ideia das galerias do Pinta, do Molda e do Pensa
+ * (`@sistemazero/ui/creator-gallery-band`). Faísca (`--block`): o cartão em `h-80` (320px), e a
+ * altura intrínseca acompanha. Construtor (`--row`): uma linha da tabela de projetos, nas colunas
+ * da cabeça `.sz-tool-table__head` (capa de 72px, nome, quando mudou e o "Abrir"). O rodapé vira
+ * `display: contents` para a data e o "Abrir" serem colunas; cada um leva o próprio `z-index`
+ * para ficar por cima do botão invisível de abrir. Fora de camada de propósito: vence as
+ * utilitárias do cartão (`mt-2`, `flex-1`, `w-full`), que existem para o cartão de sempre.
+ */
+[data-sz-theme] .sz-project-card--block {
+  contain-intrinsic-size: auto 240px 320px;
+}
+[data-sz-theme] .sz-project-card--row {
+  contain-intrinsic-size: auto 600px 88px;
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) minmax(6rem, auto) auto;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  padding: 0.5rem 0.875rem;
+}
+[data-sz-theme] .sz-project-card--row > .sz-project-card__cover {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  width: 4.5rem;
+  height: 4.5rem;
+  margin: 0;
+  flex: none;
+}
+[data-sz-theme] .sz-project-card--row .sz-project-card__nophoto-text {
+  display: none;
+}
+[data-sz-theme] .sz-project-card--row > .sz-project-card__name {
+  grid-column: 2;
+  grid-row: 1;
+  align-items: center;
+  min-height: 0;
+}
+[data-sz-theme] .sz-project-card--row > .sz-project-card__origin {
+  grid-column: 2;
+  grid-row: 2;
+  margin: 0;
+}
+[data-sz-theme] .sz-project-card--row > .sz-project-card__foot {
+  display: contents;
+}
+[data-sz-theme] .sz-project-card--row .sz-project-card__foot-item {
+  position: relative;
+  z-index: 10;
+  grid-row: 1 / span 2;
+}
+[data-sz-theme] .sz-project-card--row .sz-project-card__when {
+  grid-column: 3;
+}
+[data-sz-theme] .sz-project-card--row .sz-project-card__open {
+  grid-column: 4;
+  width: auto;
+}
+@media (max-width: 40rem) {
+  [data-sz-theme] .sz-project-card--row {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+  }
+  [data-sz-theme] .sz-project-card--row .sz-project-card__when,
+  [data-sz-theme] .sz-project-card--row .sz-project-card__open {
+    grid-column: 2;
+    grid-row: auto;
+  }
+  [data-sz-theme] .sz-project-card--row .sz-project-card__open {
+    justify-self: start;
+  }
+}
+
+/*
  * Títulos e marca do Studio na fonte de DISPLAY do host (Baloo no kids).
  * ⚠️ Nome `sz-ui-display`, NUNCA `sz-display`: essa última é do community-kids
  * e as duas brigariam por "última definição vence" dentro do mesmo documento.
@@ -309,6 +380,16 @@
 
   .sz-bar :is(.sz-bar-back, .sz-bar-name, .sz-bar-mode, .sz-bar-icon-btn, .sz-bar-pill) {
     touch-action: manipulation;
+  }
+  /* A barra da Faísca (proposta visual de 11/12/2026, prancha F1): alvos de 64px, para o dedo, e
+     barra mais alta. O resto do desenho é o mesmo da barra de todas as faixas. */
+  [data-sz-faisca] .sz-bar {
+    --sz-bar-hit: 4rem;
+    min-height: 5.75rem;
+  }
+  [data-sz-faisca] .sz-bar :is(.sz-bar-icon-btn, .sz-bar-pill) svg {
+    width: 1.75rem;
+    height: 1.75rem;
   }
   .sz-bar
     :is(.sz-bar-back, .sz-bar-name, .sz-bar-mode, .sz-bar-icon-btn, .sz-bar-pill):focus-visible {
@@ -2605,4 +2686,20 @@
    da vista não é pintado. Só o bloco seguinte da pilha, que mora dentro do SVG dele, fica. */
 .blocklyBlockCanvas .sz-block-far > :not([data-sz-block-next]) {
   display: none;
+}
+
+/* O trecho que veio do Zappy no Estúdio Pro (Arquiteto, prancha F2), até a criança mexer nele. */
+.sz-zappy-line {
+  background: rgb(109 59 245 / 0.12);
+}
+.sz-zappy-gutter {
+  margin-left: 3px;
+  /* biome-ignore lint/complexity/noImportantStyles: sobrepõe a largura inline da decoração da gutter. */
+  width: 4px !important;
+  background: #6d3bf5;
+}
+.sz-zappy-label {
+  color: #b9a4ff;
+  font-style: italic;
+  opacity: 0.85;
 }

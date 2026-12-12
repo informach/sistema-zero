@@ -1,7 +1,7 @@
 // Termos de Uso do curso para pais "Como ajudar seu filho autista a lidar com frustrações e evitar
 // crises" (compra única, 6 meses de acesso desde 26/11/2026; antes 1 ano), 25/11/2026. Mesmo molde do Termo do guia para pais
 // (`termos-guia-pais.ts`): pessoa maior de 18 anos que contrata para si; o curso é assistido pelo
-// próprio adulto, na área dos pais. Fundamentos: CDC (garantia de 7 dias, foro do domicílio do
+// próprio adulto, no Sistema Zero Família. Fundamentos: CDC (garantia de 7 dias, foro do domicílio do
 // consumidor), LGPD e Leis nº 9.610/1998 e 9.609/1998.
 
 import { EMPRESA, type LegalDoc } from '../legal'
@@ -11,8 +11,8 @@ const PRODUTO = 'Como ajudar seu filho autista a lidar com frustrações e evita
 
 export const TERMOS_CURSO_AUTISMO: LegalDoc = {
   titulo: `Termos de Uso do curso ${PRODUTO}`,
-  descricao: `Condições para a contratação e o uso do curso ${PRODUTO}, na área dos pais da plataforma da ${EMPRESA.razaoSocial}, contratado por pessoa maior de 18 anos para uso próprio.`,
-  atualizadoEm: '25 de novembro de 2026',
+  descricao: `Condições para a contratação e o uso do curso ${PRODUTO}, no Sistema Zero Família, da plataforma da ${EMPRESA.razaoSocial}, contratado por pessoa maior de 18 anos para uso próprio.`,
+  atualizadoEm: '10 de dezembro de 2026',
   secoes: [
     {
       titulo: '1. Das definições',
@@ -20,7 +20,7 @@ export const TERMOS_CURSO_AUTISMO: LegalDoc = {
       bullets: [
         `Empresa: ${EMPRESA.razaoSocial}, inscrita no CNPJ sob o nº ${EMPRESA.cnpj}, titular deste site e responsável pelo Produto;`,
         'Usuário: a pessoa física maior de 18 anos, mãe, pai ou responsável, que contrata o Produto para uso próprio, com conta e dados pessoais próprios;',
-        `Curso ou Produto: o curso ${PRODUTO}, um curso em vídeo de caráter educacional para pais e responsáveis, com apostila e certificado, apresentado pela psicóloga Vivianne Lima e acessado pela área dos pais da Empresa;`,
+        `Curso ou Produto: o curso ${PRODUTO}, um curso em vídeo de caráter educacional para pais e responsáveis, com apostila e certificado, apresentado pela psicóloga Vivianne Lima e acessado pelo Sistema Zero Família, da Empresa;`,
         'Área de membros: o ambiente on-line em que o Usuário acessa o conteúdo, mediante login e senha pessoais.',
       ],
     },
@@ -28,7 +28,7 @@ export const TERMOS_CURSO_AUTISMO: LegalDoc = {
       titulo: '2. O que é e como funciona o Curso',
       paragrafos: [
         `O curso ${PRODUTO} é um material digital de caráter educacional: aulas curtas em vídeo, com apostila e certificado, para o Usuário assistir no seu ritmo. A compra é feita neste site, com pagamento único via Pix ou cartão de crédito. O mesmo Curso também pode ser recebido de presente, por um link de convite ou de campanha, nas condições informadas na página do presente.`,
-        'Após a aprovação do pagamento, o Curso é liberado na área dos pais, no menu Cursos para pais, por 6 (seis) meses contados da aprovação do pagamento. As instruções de primeiro acesso são enviadas ao e-mail informado na compra. Por isso, é essencial que os dados do checkout estejam corretos.',
+        'Após a aprovação do pagamento, o Curso é liberado no Sistema Zero Família, em Aprender, na prateleira Para pais, por 6 (seis) meses contados da aprovação do pagamento. A entrada é feita com o e-mail informado na compra, que recebe as instruções e o código de acesso. Por isso, é essencial que os dados do checkout estejam corretos.',
         'As aulas podem ser vistas e revistas a qualquer momento, no computador ou no celular.',
         'A Empresa pode atualizar o conteúdo, incluir bônus e melhorar a entrega do Produto. Essas mudanças não alteram o preço, a duração nem as demais condições congeladas no momento da compra.',
       ],

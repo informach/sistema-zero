@@ -1,11 +1,13 @@
 'use client'
 
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { UploadedAttachment } from '@sistemazero/member-shell/components/attachment-uploader'
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
 import { KidsSpaceSkeleton } from '@/components/kids/kids-space-skeleton'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
+import type { BandVisual } from '@/lib/band-visual'
 import { type RemixLock, type RemixTier, remixLockOf } from '@/lib/remix-lock'
 import type {
   HubChannelView,
@@ -17,9 +19,11 @@ import type {
 } from '@/lib/types'
 import { KidsLockedSpace } from './kids-locked-space'
 import { KidsSpaceContent, type KidsSpaceContentProps } from './kids-space-content'
-import { type MuralSort, sortQuery } from './mural-sort'
+import { ComunidadeDaFaixa } from './kids-space-detail'
+import type { MuralSort } from './mural-sort'
 import { AuthorBadge, type AuthorItem, displayAuthor, toggleReaction } from './space-author'
 import { pickInitialChannel } from './space-channel'
+import { postingError } from './space-posting-error'
 import { useKidsSpaceReport } from './use-kids-space-report'
 import { useKidsStudioRemix } from './use-kids-studio-remix'
 import { useThreadPages } from './use-thread-pages'
@@ -38,13 +42,6 @@ export type { RemixTier } from '@/lib/remix-lock'
 // Slugs/ids vêm do servidor (slug/UUID), mas codificamos por consistência/segurança.
 const enc = encodeURIComponent
 
-function postingError(e: ApiError): string {
-  if (e.code === 'POSTING_NOT_ALLOWED') return 'Aqui só a equipe pode escrever. 🙂'
-  if (e.code === 'USER_MUTED') return 'Você está de pausa pra escrever aqui.'
-  if (e.code === 'USER_BANNED') return 'Você não pode participar deste espaço.'
-  return e.message ?? 'Não consegui enviar. Tente de novo!'
-}
-
 export function KidsSpaceViewClient({
   slug,
   viewerId,
@@ -54,7 +51,11 @@ export function KidsSpaceViewClient({
   unavailableTitle,
   remixTier = null,
   challenge = null,
+  turma = false,
   parentOffView,
+  construtor = false,
+  faixa = null,
+  mostrarNoMural = null,
 }: {
   slug: string
   viewerId: string
@@ -76,6 +77,7 @@ export function KidsSpaceViewClient({
    * exige posse; participar sim — o gate é no publish).
    */
   challenge?: { key: string; title: string; emoji: string } | null
+  turma?: boolean // Arquiteto com turma da oficina: o Mural começa em "Minha turma".
   /**
    * Tela de "sem acesso" customizada (ex.: `KidsLockedClube`/`KidsLockedMural`),
    * mostrada quando o servidor vem BLOQUEADO (teaser do hub). Ausente → recado
@@ -95,6 +97,15 @@ export function KidsSpaceViewClient({
    * o `lockedView` (que tem compra): o fechamento é uma escolha da família.
    */
   parentOffView?: ReactNode
+  /** A faixa Construtor: as abas da Comunidade, as reações no cartão e os começos de comentário. */
+  construtor?: boolean
+  /** A faixa da proposta visual: o espaço no desenho `fx-*` (redesenho por faixa). */
+  faixa?: BandVisual | null
+  /**
+   * O "Mostrar uma criação" do Mural do Explorador (pedido ao adulto, 11/12/2026), montado pela
+   * página. `null` = o publicar de sempre.
+   */
+  mostrarNoMural?: ReactNode
 }) {
   const isWall = mode === 'wall'
   const [space, setSpace] = useState<HubSpaceView | null>(null)
@@ -107,6 +118,7 @@ export function KidsSpaceViewClient({
   const [thread, setThread] = useState<HubThreadView | null>(null)
   const [comments, setComments] = useState<HubCommentView[]>([])
   const [loading, setLoading] = useState(true)
+  const [feedState, setFeedState] = useState<'loading' | 'ready' | 'unavailable'>('loading')
   const [unavailable, setUnavailable] = useState(false)
   // Sem acesso (403): servidor sem teaser → o hub 403a em vez de devolver o teaser
   // `locked`. Tratamos como bloqueado (tela "ainda não liberado"), não como erro.
@@ -117,6 +129,7 @@ export function KidsSpaceViewClient({
 
   const [showNew, setShowNew] = useState(false)
   const [newTitle, setNewTitle] = useState('')
+  const [targetAgeBand, setTargetAgeBand] = useState<AgeBand | ''>('')
   const [newBody, setNewBody] = useState('')
   const [newAttachments, setNewAttachments] = useState<UploadedAttachment[]>([])
   // "Mostrar meu jogo no Clube": os jogos da própria criança (do Mural) p/ anexar à
@@ -126,11 +139,22 @@ export function KidsSpaceViewClient({
   const [replyBody, setReplyBody] = useState('')
   const [replyAttachments, setReplyAttachments] = useState<UploadedAttachment[]>([])
 
-  // Paginação por cursor — espaços acumulam conversas/respostas além da 1ª página.
-  const [sort, setSort] = useState<MuralSort>('activity') // filtros do Mural; recarrega a lista
+  const [sort, setSort] = useState<MuralSort>(turma ? 'turma' : 'activity') // filtros do Mural
   // A lista de tópicos: cada recarga (canal, filtro) é uma VEZ nova (ver `useThreadPages`).
-  const threadPages = useThreadPages(channel?.id ?? null, sort)
-  const { threads, restart: restartThreads, isTurn, showFirstPage } = threadPages
+  const audienceChanged = useCallback(() => {
+    setThread(null)
+    setComments([])
+    setChallengeThreads([])
+    setShowNew(false)
+    setMyGames(null)
+    setChannel(null)
+    setSpace(null)
+    setLoading(true)
+    setReloadNonce((value) => value + 1)
+  }, [])
+  const primeiroComentario = construtor && isWall // o cartão do Construtor traz o 1º comentário
+  const threadPages = useThreadPages(channel?.id ?? null, sort, audienceChanged, primeiroComentario)
+  const { threads, restart: restartThreads, isTurn, showFirstPage, firstPageQuery } = threadPages
   const [commentsCursor, setCommentsCursor] = useState<string | null>(null)
   const [commentsHasMore, setCommentsHasMore] = useState(false)
   const [loadingMoreComments, setLoadingMoreComments] = useState(false)
@@ -245,24 +269,30 @@ export function KidsSpaceViewClient({
   const loadThreads = useCallback(
     async (channelId: string, isCurrent?: () => boolean) => {
       const turn = restartThreads()
+      setFeedState('loading')
       const stale = () => (isCurrent ? !isCurrent() : false) || !isTurn(turn)
       try {
         const page = await apiGet<HubPage<HubThreadView>>(
-          `/api/hub/channels/${enc(channelId)}/threads${sortQuery(sort, '?')}`,
+          `/api/hub/channels/${enc(channelId)}/threads${firstPageQuery}`,
         )
         if (stale()) return
+        if (page.audienceBand !== space?.audienceBand) {
+          audienceChanged()
+          return
+        }
         showFirstPage(page)
+        setFeedState('ready')
         // Marca como visto só depois de uma carga bem-sucedida.
         apiSend(`/api/hub/channels/${enc(channelId)}/seen`, 'POST', {}).catch(() => {})
         setChannels((prev) =>
           prev.map((c) => (c.id === channelId ? { ...c, hasUnread: false } : c)),
         )
-      } catch (err) {
+      } catch (_err) {
         if (stale()) return
-        toast.error((err as ApiError).message ?? 'Falha ao carregar.')
+        setFeedState('unavailable')
       }
     },
-    [sort, restartThreads, isTurn, showFirstPage],
+    [firstPageQuery, restartThreads, isTurn, showFirstPage, space?.audienceBand, audienceChanged],
   )
 
   // Busca DEDICADA da prateleira do Desafio: `?challenge=<key>` faz o hub devolver SÓ
@@ -277,13 +307,17 @@ export function KidsSpaceViewClient({
           `/api/hub/channels/${enc(channelId)}/threads?challenge=${enc(challengeKey)}`,
         )
         if (isCurrent && !isCurrent()) return
+        if (page.audienceBand !== space?.audienceBand) {
+          audienceChanged()
+          return
+        }
         setChallengeThreads(page.items)
       } catch {
         if (isCurrent && !isCurrent()) return
         setChallengeThreads([])
       }
     },
-    [isWall, challengeKey],
+    [isWall, challengeKey, space?.audienceBand, audienceChanged],
   )
 
   useEffect(() => {
@@ -308,6 +342,11 @@ export function KidsSpaceViewClient({
       setCommentsHasMore(page.hasMore)
     } catch (err) {
       if (isCurrent && !isCurrent()) return
+      if ([403, 404, 409].includes((err as ApiError).status)) {
+        setThread(null)
+        setComments([])
+        setCommentsHasMore(false)
+      }
       toast.error((err as ApiError).message ?? 'Falha ao carregar as respostas.')
     }
   }, [])
@@ -370,6 +409,10 @@ export function KidsSpaceViewClient({
   }
 
   async function createThread() {
+    if (isStaff && !targetAgeBand) {
+      toast.error('Escolha a faixa da publicação.')
+      return
+    }
     if (!channel || !newTitle.trim() || !newBody.trim()) {
       toast.error('Escreva um título e uma mensagem. ✏️')
       return
@@ -381,6 +424,7 @@ export function KidsSpaceViewClient({
         'POST',
         {
           title: newTitle.trim(),
+          ...(isStaff && targetAgeBand ? { targetAgeBand } : {}),
           body: newBody.trim(),
           // "Mostrar meu jogo no Clube": referência opcional a um jogo do Mural.
           playId: newPlayId,
@@ -499,6 +543,7 @@ export function KidsSpaceViewClient({
       viewerId,
       spaceChannelIds,
       onOpenThreadById: openThreadById,
+      mostrarNoMural,
     },
     navigation: { channels, channel, onSelectChannel: selectChannel },
     discussion: {
@@ -527,6 +572,7 @@ export function KidsSpaceViewClient({
       ),
     },
     composer: {
+      ...(isStaff ? { curation: { band: targetAgeBand, onChange: setTargetAgeBand } } : {}),
       canComposeInChannel,
       showNew,
       onToggleNew: () => setShowNew((visible) => !visible),
@@ -544,11 +590,16 @@ export function KidsSpaceViewClient({
       onCreateThread: createThread,
     },
     feed: {
+      state: feedState,
+      onRetry: () => {
+        if (channel) void loadThreads(channel.id)
+      },
       threads,
       challengeThreads,
       challenge,
       sort,
       onSortChange: setSort,
+      turma,
       onOpenThread: openThread,
       threadsHasMore: threadPages.hasMore,
       loadingMoreThreads: threadPages.loadingMore,
@@ -558,5 +609,9 @@ export function KidsSpaceViewClient({
     busy,
   }
 
-  return <KidsSpaceContent {...contentProps} />
+  return (
+    <ComunidadeDaFaixa faixa={faixa} construtor={construtor}>
+      <KidsSpaceContent {...contentProps} />
+    </ComunidadeDaFaixa>
+  )
 }

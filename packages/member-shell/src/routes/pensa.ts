@@ -36,6 +36,7 @@ import type { PensaClient } from '../server/pensa-client'
 import { pensaLlmAvailable } from '../server/pensa-llm'
 import { r2PresignGetUgc } from '../server/r2'
 import type { SessionModule } from '../server/session'
+import { pensaBoardRoute } from './pensa-board'
 
 const uuid = z.uuid()
 const RequestId = z.strictObject({ requestId: uuid })
@@ -117,7 +118,7 @@ export function createPensaRoutes({
 }: {
   members: PensaClient &
     PensaContextMembers &
-    Pick<MembersClient, 'getAiCredits' | 'getGamification'>
+    Pick<MembersClient, 'getAiCredits' | 'getGamification' | 'aiUsageConsume'>
   audience?: 'kids' | 'adult'
   session: Pick<SessionModule, 'getSession'>
   loadContext?: typeof loadPensaContext
@@ -142,6 +143,14 @@ export function createPensaRoutes({
       )
     if (request.method !== 'GET' && isReadonlyImpersonation(user))
       return error(403, 'A sessão de suporte é só leitura.', 'IMPERSONATION_READONLY')
+    const boardPath = (await route.params).path ?? []
+    if (boardPath[0] === 'boards') {
+      try {
+        return await pensaBoardRoute(request, boardPath, members)
+      } catch {
+        return error(503, 'O quadro não respondeu agora. Sua edição continua nesta janela.')
+      }
+    }
     const actor: PensaActor = {
       ...(audience === 'adult' ? { audience: 'adult' as const } : {}),
       profileId: user.id,
@@ -150,6 +159,7 @@ export function createPensaRoutes({
     }
     if (
       audience === 'adult' &&
+      request.method !== 'GET' &&
       request.method !== 'DELETE' &&
       (!(await hasAdultCapability(members, user, 'pensa')) ||
         !(await hasAdultCapability(members, user, 'ai')))

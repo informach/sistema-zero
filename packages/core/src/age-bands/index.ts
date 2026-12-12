@@ -13,16 +13,10 @@ import type { CreatorCapability } from '../creator-tools'
 import { IdentityUuidSchema } from '../identity'
 import type { InstitutionGrade } from '../institutions'
 
-export const AGE_BANDS = [
-  'faisca',
-  'explorador',
-  'construtor',
-  'inventor',
-  'arquiteto',
-  'visionario',
-  'realizador',
-] as const
-export type AgeBand = (typeof AGE_BANDS)[number]
+import { AGE_BANDS, type AgeBand } from './vocabulary'
+
+export { AGE_BANDS, type AgeBand, isAgeBand } from './vocabulary'
+
 export const AgeBandSchema = z.enum(AGE_BANDS)
 
 /** Faixa de quem está na conta adulta. */
@@ -130,8 +124,8 @@ export const AGE_BAND_DEFINITIONS: Readonly<Record<AgeBand, AgeBandDefinition>> 
 /**
  * Recursos das ferramentas que cada faixa libera por padrão (proposta, Faixas › Recursos das
  * ferramentas). A política em vigor é editável na autoria; este é o valor inicial e o de reserva.
- * Cada faixa contém a anterior. Pensa e Zappy chegam juntos no Construtor, porque o Pensa conversa
- * com o Zappy.
+ * Cada faixa contém a anterior. O planejador do Pensa e o Zappy chegam juntos no Construtor.
+ * O quadro manual do Pensa independe dessas capacidades de conversa com IA.
  */
 const FAISCA_TOOLS = ['studio', 'pinta', 'molda'] as const satisfies readonly CreatorCapability[]
 const CONSTRUTOR_TOOLS = [
@@ -183,10 +177,6 @@ export function rankingMonthName(monthKey: string | undefined): string | null {
   if (month < 1 || month > 12) return null
   const date = new Date(Date.UTC(Number(match[1]), month - 1, 15))
   return new Intl.DateTimeFormat('pt-BR', { month: 'long', timeZone: 'UTC' }).format(date)
-}
-
-export function isAgeBand(value: unknown): value is AgeBand {
-  return typeof value === 'string' && (AGE_BANDS as readonly string[]).includes(value)
 }
 
 export function ageBandIndex(band: AgeBand): number {

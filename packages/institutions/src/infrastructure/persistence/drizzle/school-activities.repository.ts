@@ -55,8 +55,14 @@ import type {
 } from '../../../domain/school-activities'
 import type { Database } from './db'
 import {
+  readSchoolPedagogicalContents,
+  readSchoolPedagogicalIndicators,
+} from './pedagogical-indicators'
+import {
   assignmentInstructions,
   assignmentMessages,
+  assignmentPedagogicalObservations,
+  assignmentPedagogicalPlans,
   assignmentStudents,
   assignments,
   assignmentThreads,
@@ -550,6 +556,76 @@ export class DrizzleSchoolActivitiesTx implements SchoolActivitiesTx {
       createdAt: at,
     })
     return row.version
+  }
+
+  pedagogicalIndicatorContents(
+    classId: string,
+    query: import('@sistemazero/core/pedagogical-indicators').PedagogicalContentQuery,
+  ) {
+    return readSchoolPedagogicalContents(this.tx, this.institutionId, classId, query)
+  }
+  pedagogicalIndicators(
+    classId: string,
+    filters: import('@sistemazero/core/pedagogical-indicators').PedagogicalIndicatorFilters,
+  ) {
+    return readSchoolPedagogicalIndicators(this.tx, this.institutionId, classId, filters)
+  }
+  async pedagogicalObservations(activityId: string, enrollmentId: string) {
+    const rows = await this.tx
+      .select({ record: assignmentPedagogicalObservations.record })
+      .from(assignmentPedagogicalObservations)
+      .where(
+        and(
+          eq(assignmentPedagogicalObservations.assignmentId, activityId),
+          eq(assignmentPedagogicalObservations.classEnrollmentId, enrollmentId),
+        ),
+      )
+      .orderBy(
+        desc(assignmentPedagogicalObservations.revision),
+        desc(assignmentPedagogicalObservations.id),
+      )
+    return rows.map((r) => r.record)
+  }
+  async addPedagogicalObservation(
+    activityId: string,
+    enrollmentId: string,
+    record: import('@sistemazero/core/pedagogical-observations').PedagogicalObservationRevision,
+  ) {
+    await this.tx.insert(assignmentPedagogicalObservations).values({
+      id: record.id,
+      revision: record.revision,
+      assignmentId: activityId,
+      classEnrollmentId: enrollmentId,
+      institutionId: this.institutionId,
+      record,
+    })
+  }
+  async pedagogicalPlans(activityId: string) {
+    const rows = await this.tx
+      .select()
+      .from(assignmentPedagogicalPlans)
+      .where(eq(assignmentPedagogicalPlans.assignmentId, activityId))
+      .orderBy(desc(assignmentPedagogicalPlans.revision))
+      .limit(20)
+    return rows.map(({ revision, plan, instructionVersion, createdBy, createdAt }) => ({
+      revision,
+      plan,
+      instructionVersion,
+      createdBy,
+      createdAt: createdAt.toISOString(),
+    }))
+  }
+
+  async addPedagogicalPlan(
+    activityId: string,
+    row: import('@sistemazero/core/pedagogical-planning').GuidePlanningRevision,
+  ) {
+    await this.tx.insert(assignmentPedagogicalPlans).values({
+      ...row,
+      assignmentId: activityId,
+      institutionId: this.institutionId,
+      createdAt: new Date(row.createdAt),
+    })
   }
 
   async instructions(activityId: string): Promise<ActivityInstructionRecord[]> {

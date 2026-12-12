@@ -2527,6 +2527,16 @@ const config: GatewayConfigInput = {
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
     {
+      id: 'members-kids-platform-context',
+      methods: ['GET'],
+      pathPattern: '/members/kids/platform-context',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
+    },
+    {
       id: 'members-gamification-me',
       methods: ['GET'],
       pathPattern: '/members/gamification/me',
@@ -2717,6 +2727,16 @@ const config: GatewayConfigInput = {
     // identidade do auth e GATEIA pela flag dos pais. `/members/profiles/*` (3 segmentos)
     // não colide com `/members/courses…` nem com o wildcard `/members/admin/*`.
     {
+      id: 'members-public-portfolio',
+      methods: ['GET'],
+      pathPattern: '/members/profiles/:profileId/public/portfolio',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
       id: 'members-profile-public',
       methods: ['GET'],
       pathPattern: '/members/profiles/:profileId/public',
@@ -2809,6 +2829,69 @@ const config: GatewayConfigInput = {
       maxBodyBytes: 1024,
     },
     // Pensa: explicit public commands; current capabilities travel only through HMAC.
+    {
+      id: 'members-pensa-boards',
+      methods: ['GET'],
+      pathPattern: '/members/pensa/boards',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 180, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      // As dúvidas em aberto dos quadros (proposta visual do Arquiteto). Antes de `:boardId`.
+      id: 'members-pensa-board-open-questions',
+      methods: ['GET'],
+      pathPattern: '/members/pensa/boards/open-questions',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-pensa-board',
+      methods: ['GET', 'PUT', 'DELETE'],
+      pathPattern: '/members/pensa/boards/:boardId',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 180, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: 2_100_000,
+    },
+    {
+      id: 'members-pensa-board-versions',
+      methods: ['GET'],
+      pathPattern: '/members/pensa/boards/:boardId/versions',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-pensa-board-version',
+      methods: ['GET'],
+      pathPattern: '/members/pensa/boards/:boardId/versions/:revision',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-pensa-board-help-context',
+      methods: ['POST'],
+      pathPattern: '/members/pensa/boards/:boardId/help-context',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 12, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: 4096,
+    },
     {
       id: 'members-pensa-projects',
       methods: ['GET', 'POST'],
@@ -3231,6 +3314,65 @@ const config: GatewayConfigInput = {
       transforms: membersInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
+    // "O que contou nas aulas" no acompanhamento do Família: só a sessão do responsável (a política
+    // Kids fecha `/members/parents/*` à criança; o Members confere `read_progress` no Auth).
+    {
+      id: 'members-guardian-lesson-notes',
+      methods: ['GET'],
+      pathPattern: '/members/parents/children/:profileId/lesson-notes',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    // Os desenhos que a criança fez como resposta na aula (Explorador, 11/12/2026), no mesmo
+    // cartão: só a sessão do responsável (`read_progress` conferido no Members).
+    {
+      id: 'members-guardian-lesson-drawings',
+      methods: ['GET'],
+      pathPattern: '/members/parents/children/:profileId/lesson-drawings',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    // O diário de testes do Inventor no acompanhamento (11/12/2026): só a sessão do responsável (a
+    // política Kids fecha `/members/parents/*` à criança; o Members confere `read_progress`).
+    {
+      id: 'members-guardian-lesson-investigations',
+      methods: ['GET'],
+      pathPattern: '/members/parents/children/:profileId/investigations',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    // Os pedidos do Mural do Explorador no Família (11/12/2026): só a sessão do responsável (a
+    // política Kids fecha `/members/parents/*` à criança; o Members confere `manage_consents`).
+    {
+      id: 'members-guardian-mural-pedidos',
+      methods: ['GET'],
+      pathPattern: '/members/parents/children/:profileId/mural-pedidos',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-guardian-mural-pedidos-decisao',
+      methods: ['POST'],
+      pathPattern: '/members/parents/children/:profileId/mural-pedidos/:id/decisao',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
     {
       id: 'members-usage-heartbeat',
       methods: ['POST'],
@@ -3602,6 +3744,159 @@ const config: GatewayConfigInput = {
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
     },
+    // O que a criança conta na aula (11/12/2026): a reflexão do Explorador, a previsão de cada parte
+    // e o "aprendi" do Construtor. A política Kids já deixa a criança em `/members/lessons/*` (o
+    // crachá da escola não alcança: a lista dele é fechada); o Members confere aula e perfil.
+    {
+      id: 'members-lesson-learner-notes-get',
+      methods: ['GET'],
+      pathPattern: '/members/lessons/:lessonId/learner-notes',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-lesson-learner-notes-put',
+      methods: ['PUT'],
+      pathPattern: '/members/lessons/:lessonId/learner-notes',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    // O desenho como resposta na aula (Explorador, 11/12/2026): o BFF refaz o PNG, guarda no
+    // bucket e manda só a chave e as medidas (corpo pequeno). Mesma política Kids dos registros.
+    {
+      id: 'members-lesson-learner-drawing-get',
+      methods: ['GET'],
+      pathPattern: '/members/lessons/:lessonId/learner-drawing',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-lesson-learner-drawing-put',
+      methods: ['PUT'],
+      pathPattern: '/members/lessons/:lessonId/learner-drawing',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 20, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    // O diário de testes do Inventor (11/12/2026): os testes da aula, um teste pelo id da tela e os
+    // recentes do perfil todo (Início e Meu espaço). Mesma política Kids dos registros da aula (o
+    // crachá da escola não alcança: a lista dele é fechada); o Members confere aula e perfil.
+    {
+      id: 'members-lesson-investigations-get',
+      methods: ['GET'],
+      pathPattern: '/members/lessons/:lessonId/investigations',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-lesson-investigation-put',
+      methods: ['PUT'],
+      pathPattern: '/members/lessons/:lessonId/investigations/:investigationId',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      // A subida do aparelho manda os testes guardados um a um, de uma vez.
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    {
+      id: 'members-learner-investigations-recent',
+      methods: ['GET'],
+      pathPattern: '/members/learner-investigations/recent',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    // "Mostrar uma criação" no Mural do Explorador (11/12/2026): a criança pede para um adulto, e a
+    // publicação do Estúdio confere o pedido aprovado e o fecha. A política Kids já deixa a criança
+    // em `/members/*` (o crachá da escola não alcança: a lista dele é fechada); o Members aceita só o
+    // perfil da criança na própria sessão.
+    {
+      id: 'members-mural-pedidos-get',
+      methods: ['GET'],
+      pathPattern: '/members/mural/pedidos',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-mural-pedidos-post',
+      methods: ['POST'],
+      pathPattern: '/members/mural/pedidos',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 20, windowMs: 60_000, by: 'principal' },
+      // A miniatura da criação vai junto (data URL de até 20 mil caracteres).
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    {
+      id: 'members-mural-pedidos-liberacao',
+      methods: ['GET'],
+      pathPattern: '/members/mural/pedidos/liberacao',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-mural-pedidos-publicado',
+      methods: ['POST'],
+      pathPattern: '/members/mural/pedidos/:id/publicado',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    // A imagem que a criança baixou do Pinta (o Meu acervo do Construtor, 11/12/2026): o Pinta
+    // registra o formato e a data, e o acervo lê numa consulta só. A política Kids já deixa a criança
+    // em `/members/*` (o crachá da escola não alcança); o Members aceita só o perfil da criança.
+    {
+      id: 'members-creation-exports-get',
+      methods: ['GET'],
+      pathPattern: '/members/creation-exports',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-creation-exports-post',
+      methods: ['POST'],
+      pathPattern: '/members/creation-exports',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
     {
       id: 'members-section-help',
       methods: ['POST'],
@@ -3736,6 +4031,39 @@ const config: GatewayConfigInput = {
       timeoutMs: 160_000,
     },
     {
+      // O último resultado dos casos de teste por projeto (Arquiteto): o Estúdio grava ao fim de
+      // cada rodada; o Início e o envio leem. Só o dono (o members resolve pela sessão).
+      id: 'members-studio-student-test-runs',
+      methods: ['PUT'],
+      pathPattern: '/members/studio/student-test-runs',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      maxBodyBytes: 4_096,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-studio-student-test-runs-failing',
+      methods: ['GET'],
+      pathPattern: '/members/studio/student-test-runs/failing',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-studio-student-test-runs-project',
+      methods: ['GET'],
+      pathPattern: '/members/studio/student-test-runs/projects/:projectId',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
       id: 'members-studio-python-analysis',
       methods: ['POST'],
       pathPattern: '/members/studio/python-analysis',
@@ -3792,6 +4120,28 @@ const config: GatewayConfigInput = {
       id: 'members-molda-submission-get',
       methods: ['GET'],
       pathPattern: '/members/lessons/:lessonId/blocks/:blockId/molda-submission',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-pensa-submission',
+      methods: ['POST'],
+      pathPattern: '/members/lessons/:lessonId/blocks/:blockId/pensa-submission',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      maxBodyBytes: LESSON_ART_SUBMISSION_BODY_BYTES,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+    },
+    // GET do MESMO path: o quadro que a criança já enviou (retomar num navegador novo).
+    {
+      id: 'members-pensa-submission-get',
+      methods: ['GET'],
+      pathPattern: '/members/lessons/:lessonId/blocks/:blockId/pensa-submission',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
       authorize: { statuses: ['active'] },
@@ -4386,6 +4736,17 @@ const config: GatewayConfigInput = {
     // (lista) — e cobrem `by-context`, `:id`, `:id/messages` e `:id/read` sem
     // rotas exatas separadas (mesmo padrão da autoria de cursos). Não colidem
     // com `/members/admin/members*` nem com `/members/admin/courses/*`.
+    {
+      id: 'members-admin-pedagogical-observation-write',
+      methods: ['POST'],
+      pathPattern: '/members/admin/teacher-threads/:id/pedagogical-observations',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      maxBodyBytes: 64 * 1024,
+      rateLimit: { max: 60, windowMs: 60000, by: 'principal' },
+    },
     {
       id: 'members-admin-teacher-threads-read',
       methods: ['GET'],
@@ -5286,6 +5647,25 @@ const config: GatewayConfigInput = {
       id: 'hub-showcase-source',
       methods: ['POST'],
       pathPattern: '/hub/internal/showcase-source',
+      service: 'hub',
+      auth: {
+        required: true,
+        mode: 'all',
+        strategies: ['jwt', 'hmac'],
+        allowedConsumers: ['member-shell'],
+      },
+      authorize: { statuses: ['active'] },
+      transforms: hubInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+    },
+    // O Meu acervo do Construtor (11/12/2026): quais criações do Estúdio livre do próprio autor
+    // estão no Mural, numa leitura só (até 50 projetos). Só o BFF assina; o hub devolve só o que é
+    // do ator do JWT.
+    {
+      id: 'hub-showcase-sources',
+      methods: ['POST'],
+      pathPattern: '/hub/internal/showcase-sources',
       service: 'hub',
       auth: {
         required: true,

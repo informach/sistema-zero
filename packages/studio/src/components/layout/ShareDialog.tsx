@@ -1,15 +1,26 @@
 import { aiQuotaScopeOf, isAiQuotaError } from '@sistemazero/core/ai-credits'
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import type { ChangeEvent, JSX } from 'react'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Button, IconCheckCircle, IconLink, Modal } from '#ui'
 import { isPythonProject } from '../../core/editableProject'
+import {
+  juntarTestei,
+  origemParaOPost,
+  origensDoProjeto,
+  semOrigem,
+  separarTestei,
+  TESTEI_SEPARADOR,
+} from '../../core/projectOrigin'
 import { projectPublicationId } from '../../core/projectPublication'
 import { withoutProjectSession } from '../../core/projectSession'
+import { contarMarcasDoZappy } from '../../core/zappyApoio'
 import { captureCoverFromProject } from '../../cover/coverCapture'
 import { flushProjectOperations } from '../../state/projectOperations'
 import { captureProjectStorageScope } from '../../state/projectStorageRuntime'
 import { useProjectStore, useProjectStoreApi } from '../../state/projectStore'
 import { useStudioPersistence, useStudioRuntimeCapture } from '../../state/studioStores'
+import { useStudioConfig } from '../../studio/config'
 import { useT } from '../../studio/i18n'
 import { useStudioExecution } from '../../studio/observation'
 import {
@@ -20,6 +31,7 @@ import {
   type StudioShareWall,
   type StudioShareWalls,
 } from '../../studio/share'
+import { INVENTOR_COPY } from '../inventor/inventorCopy'
 import { Spinner } from './LoadingViews'
 import { ProPublicationHistory } from './ProPublicationHistory'
 
@@ -31,6 +43,8 @@ export interface ShareDialogProps {
 }
 
 const MAX_DESCRIPTION = 280
+/** O "O que você fez e testou" do Inventor: curto, para caber com o Como jogar e o De onde veio. */
+const LIMITE_DO_TESTEI = 100
 const MAX_TITLE = 120
 const MAX_UPLOAD_BYTES = 8 * 1024 * 1024
 /**
@@ -108,6 +122,20 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
 
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')
+  // A autoria do projeto no Arquiteto (prancha G4): o guia pede explicar decisões e creditar.
+  const autoria = useCreatorPresentation()?.band === 'arquiteto'
+  const [decision, setDecision] = useState('')
+  const [nextTest, setNextTest] = useState('')
+  const [credits, setCredits] = useState('')
+  const [zappy, setZappy] = useState<'' | 'nenhuma' | 'ideias' | 'codigo'>('')
+  // A faixa Construtor (prancha P10 da proposta de 11/12/2026): a conferência antes de mostrar e o
+  // "De onde veio" dos recursos, que vai ao host como dado do post (`origem`), fora da descrição.
+  const construtor = useStudioConfig().construtor
+  // O Inventor (prancha P11 da proposta dele): o resumo vira "Como jogar" e entra o "O que você
+  // fez e testou", numa linha do post antes do "De onde veio".
+  const inventor = useStudioConfig().inventor
+  const [testei, setTestei] = useState('')
+  const [conferido, setConferido] = useState({ own: false, origin: false, privacy: false })
   const [generating, setGenerating] = useState(false)
   const [aiUses, setAiUses] = useState(0)
   // Teto de IA da CONTA atingido (o host lança AI_QUOTA_EXCEEDED): esconde o
@@ -141,6 +169,26 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
   // Síncrono com a abertura: a IA espera saber se o post já tem descrição.
   const statusPendingRef = useRef(false)
   const editedFields = useRef({ title: false, description: 0 })
+  const origens = useMemo(() => origensDoProjeto(project?.assets), [project?.assets])
+  // O Inventor: os blocos que vieram do Zappy e ainda estão no projeto (pranchas F4 e P11).
+  const doZappy = useMemo(
+    () => (inventor ? contarMarcasDoZappy(project?.blocksState) : 0),
+    [inventor, project?.blocksState],
+  )
+  const linhasDaOrigem = [
+    ...origens.map((origem) => t(origem.chave, { count: origem.count })),
+    ...(doZappy > 0 ? [INVENTOR_COPY.mural.zappy(doZappy)] : []),
+  ]
+  // Os posts publicados até 11/12/2026 levavam o "De onde veio" no fim da descrição: ao atualizar
+  // um deles, a frase sai da descrição (a origem agora vai como dado do post).
+  const prefixoDaOrigem = t('share.origin.prefix')
+  // No Inventor o "testei" divide o espaço da descrição com o "Como jogar".
+  const limiteDaDescricao = inventor
+    ? Math.max(60, MAX_DESCRIPTION - TESTEI_SEPARADOR.length - LIMITE_DO_TESTEI)
+    : MAX_DESCRIPTION
+  // Lido pelos efeitos da abertura sem refazê-los quando a faixa muda.
+  const descricaoDaFaixa = useRef({ construtor, inventor, prefixoDaOrigem, limiteDaDescricao })
+  descricaoDaFaixa.current = { construtor, inventor, prefixoDaOrigem, limiteDaDescricao }
 
   // Reseta tudo a cada abertura (o componente fica montado entre aberturas).
   useEffect(() => {
@@ -177,8 +225,14 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
     setErrorMsg('')
     setCopied(false)
     setJoinChallenge(false)
+    setConferido({ own: false, origin: false, privacy: false })
+    setTestei('')
     setStatus(null)
     setAsNewPost(false)
+    setDecision('')
+    setNextTest('')
+    setCredits('')
+    setZappy('')
     setWalls(null)
     setPickedWall(null)
     pendingPublish.current = null
@@ -195,10 +249,27 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
           if (abort.signal.aborted || !value.published) return
           setStatus(value)
           // Atualizar abre com o post de agora: a descrição e a capa que ele já tem.
-          if (editedFields.current.description === 0 && value.description?.trim())
-            setDescription(value.description.trim().slice(0, MAX_DESCRIPTION))
+          if (editedFields.current.description === 0 && value.description?.trim()) {
+            const semAOrigem = descricaoDaFaixa.current.construtor
+              ? semOrigem(value.description, descricaoDaFaixa.current.prefixoDaOrigem)
+              : value.description
+            const partes = descricaoDaFaixa.current.inventor
+              ? separarTestei(semAOrigem)
+              : { comoJogar: semAOrigem, testei: '' }
+            setDescription(
+              partes.comoJogar.trim().slice(0, descricaoDaFaixa.current.limiteDaDescricao),
+            )
+            if (partes.testei) setTestei(partes.testei.trim().slice(0, LIMITE_DO_TESTEI))
+          }
           if (!editedFields.current.title && editableTitle && value.title?.trim())
             setTitle(value.title.trim().slice(0, MAX_TITLE))
+          // A autoria do post de agora (Arquiteto): atualizar começa com ela.
+          if (value.authorship) {
+            setDecision(value.authorship.decision ?? '')
+            setNextTest(value.authorship.nextTest ?? '')
+            setCredits(value.authorship.credits ?? '')
+            setZappy(value.authorship.zappy ?? '')
+          }
           // Só quando a criança ainda não escolheu outra capa enquanto o status carregava.
           if (value.coverUrl)
             setCover((chosen) =>
@@ -412,7 +483,20 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
       const input = {
         project: structuredClone(withoutProjectSession(latest)),
         title: title.trim() || latest.name,
-        description: description.trim().slice(0, MAX_DESCRIPTION),
+        description: inventor
+          ? juntarTestei(description.trim().slice(0, limiteDaDescricao), testei).slice(
+              0,
+              MAX_DESCRIPTION,
+            )
+          : description.trim().slice(0, MAX_DESCRIPTION),
+        ...(construtor
+          ? {
+              origem: [
+                ...origemParaOPost(origens),
+                ...(doZappy > 0 ? [{ tipo: 'zappy' as const, quantidade: doZappy }] : []),
+              ],
+            }
+          : {}),
         coverDataUrl: cover?.kind === 'image' ? cover.dataUrl : null,
         useAdminCover: cover?.kind === 'preset',
         ...(updating && cover?.kind === 'current' ? { keepCover: true } : {}),
@@ -421,6 +505,21 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
           ? { challengeKey: adapter.challenge.key }
           : {}),
         ...(wallForPublish ? { wall: wallForPublish } : {}),
+        ...(autoria &&
+        !(decision.trim() || nextTest.trim() || credits.trim() || zappy) &&
+        status?.authorship
+          ? // Apagou tudo num post que tinha autoria: o quadro sai do post.
+            { authorship: null }
+          : autoria && (decision.trim() || nextTest.trim() || credits.trim() || zappy)
+            ? {
+                authorship: {
+                  ...(decision.trim() ? { decision: decision.trim().slice(0, 400) } : {}),
+                  ...(nextTest.trim() ? { nextTest: nextTest.trim().slice(0, 400) } : {}),
+                  ...(credits.trim() ? { credits: credits.trim().slice(0, 400) } : {}),
+                  ...(zappy ? { zappy } : {}),
+                },
+              }
+            : {}),
       }
       const identity = JSON.stringify(input)
       if (pendingPublish.current?.lifetime !== lifecycle.current) pendingPublish.current = null
@@ -483,6 +582,7 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
   const ready =
     titleReady &&
     description.trim().length > 0 &&
+    (!construtor || (conferido.own && conferido.origin && conferido.privacy)) &&
     cover !== null &&
     !statusLoading &&
     !wallsLoading &&
@@ -722,12 +822,17 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
           {/* Resumo */}
           <label className="block">
             <span className="mb-1 block font-medium text-sz-fg-soft text-xs">
-              {t('share.field.summary')}
+              {inventor ? INVENTOR_COPY.mural.comoJogar : t('share.field.summary')}
             </span>
+            {inventor ? (
+              <span className="mb-1 block text-sz-fg-mute text-xs">
+                {INVENTOR_COPY.mural.comoJogarNota}
+              </span>
+            ) : null}
             <textarea
               name="share-description"
               autoComplete="off"
-              aria-label={t('share.field.summary')}
+              aria-label={inventor ? INVENTOR_COPY.mural.comoJogar : t('share.field.summary')}
               value={description}
               maxLength={MAX_DESCRIPTION}
               rows={3}
@@ -781,6 +886,104 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
               </p>
             ) : null}
           </label>
+
+          {inventor ? (
+            <label className="block" data-sz-share-inventor="">
+              <span className="mb-1 block font-medium text-sz-fg-soft text-xs">
+                {INVENTOR_COPY.mural.testei}
+              </span>
+              <textarea
+                name="share-tested"
+                autoComplete="off"
+                aria-label={INVENTOR_COPY.mural.testei}
+                value={testei}
+                maxLength={LIMITE_DO_TESTEI}
+                rows={2}
+                placeholder={INVENTOR_COPY.mural.testeiExemplo}
+                onChange={(e) => setTestei(e.target.value.slice(0, LIMITE_DO_TESTEI))}
+                disabled={publishing}
+                className="w-full resize-none rounded-md border border-sz-border bg-sz-bg px-3 py-2 text-sm text-sz-fg disabled:opacity-60"
+              />
+              <span className="text-sz-fg-mute text-xs">
+                {testei.length}/{LIMITE_DO_TESTEI}
+              </span>
+            </label>
+          ) : null}
+
+          {autoria ? (
+            <fieldset className="space-y-3" disabled={publishing}>
+              <legend className="mb-1 font-medium text-sz-fg-soft text-xs">
+                Sobre o seu projeto
+              </legend>
+              {(
+                [
+                  ['O que você decidiu e por quê', decision, setDecision],
+                  ['O que ainda quer testar', nextTest, setNextTest],
+                  ['Créditos e referências', credits, setCredits],
+                ] as const
+              ).map(([rotulo, valor, mudar]) => (
+                <label key={rotulo} className="block">
+                  <span className="mb-1 block text-sz-fg-soft text-xs">{rotulo}</span>
+                  <textarea
+                    value={valor}
+                    maxLength={400}
+                    rows={2}
+                    onChange={(e) => mudar(e.target.value)}
+                    className="w-full resize-none rounded-md border border-sz-border bg-sz-bg px-3 py-2 text-sm text-sz-fg"
+                  />
+                </label>
+              ))}
+              <label className="block">
+                <span className="mb-1 block text-sz-fg-soft text-xs">Teve ajuda do Zappy?</span>
+                <select
+                  value={zappy}
+                  onChange={(e) => setZappy(e.target.value as typeof zappy)}
+                  className="w-full rounded-md border border-sz-border bg-sz-bg px-3 py-2 text-sm text-sz-fg"
+                >
+                  <option value="">Escolha</option>
+                  <option value="nenhuma">Não</option>
+                  <option value="ideias">Sim, com ideias e perguntas</option>
+                  <option value="codigo">Sim, com um trecho de código que eu adaptei</option>
+                </select>
+              </label>
+            </fieldset>
+          ) : null}
+          {construtor ? (
+            <div className="grid gap-4 sm:grid-cols-2" data-sz-share-construtor="">
+              <fieldset className="space-y-1.5">
+                <legend className="mb-1 font-medium text-sz-fg-soft text-xs">
+                  {t('share.check.title')}
+                </legend>
+                {(['own', 'origin', 'privacy'] as const).map((chave) => (
+                  <label key={chave} className="flex items-start gap-2 text-sm text-sz-fg">
+                    <input
+                      type="checkbox"
+                      checked={conferido[chave]}
+                      disabled={publishing}
+                      onChange={(e) =>
+                        setConferido((antes) => ({ ...antes, [chave]: e.target.checked }))
+                      }
+                      className="mt-0.5 size-4"
+                    />
+                    {t(`share.check.${chave}`)}
+                  </label>
+                ))}
+              </fieldset>
+              <div className="space-y-1.5">
+                <span className="mb-1 block font-medium text-sz-fg-soft text-xs">
+                  {t('share.origin.title')}
+                </span>
+                <ul className="m-0 list-none space-y-1 p-0 text-sm text-sz-fg">
+                  {linhasDaOrigem.length ? (
+                    linhasDaOrigem.map((linha) => <li key={linha}>{linha}</li>)
+                  ) : (
+                    <li>{t('share.origin.none')}</li>
+                  )}
+                </ul>
+                <p className="text-sz-fg-mute text-xs">{t('share.origin.note')}</p>
+              </div>
+            </div>
+          ) : null}
 
           {/* Capa */}
           <div className="space-y-2">

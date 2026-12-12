@@ -36,7 +36,7 @@ export class CourseMovedError extends DomainError {
     readonly courseSlug: string,
     readonly lessonId?: string,
   ) {
-    super('Este curso agora fica na Jornada do Criador, no endereço novo.')
+    super('Este curso mudou para um novo endereço.')
   }
 }
 
@@ -215,7 +215,22 @@ export class MoldaGateNotSubmittedError extends DomainError {
 }
 
 /** O 404 que nomeia a ferramenta do bloco com entrega (Estúdio, Pinta ou Molda). */
-export function submissionBlockNotFoundError(kind: 'studio' | 'pinta' | 'molda'): DomainError {
+export class PensaBlockNotFoundError extends DomainError {
+  readonly code = 'PENSA_BLOCK_NOT_FOUND'
+  constructor() {
+    super('Atividade do Pensa não encontrada')
+  }
+}
+export class PensaGateNotSubmittedError extends DomainError {
+  readonly code = 'PENSA_GATE_NOT_SUBMITTED'
+  constructor() {
+    super('Envie seu quadro para o professor para poder concluir a aula')
+  }
+}
+export function submissionBlockNotFoundError(
+  kind: 'studio' | 'pinta' | 'molda' | 'pensa',
+): DomainError {
+  if (kind === 'pensa') return new PensaBlockNotFoundError()
   if (kind === 'pinta') return new PintaBlockNotFoundError()
   if (kind === 'molda') return new MoldaBlockNotFoundError()
   return new StudioBlockNotFoundError()

@@ -51,6 +51,9 @@ export interface StudioHandle {
  * vive só no <StudioLesson> via {@link StudioLearningProps}).
  */
 export interface StudioCommonProps {
+  /** Presentation only; independent of repertoire and execution rights. */
+  pedagogicalPresentation?: import('@sistemazero/core/creator-tools').CreatorPedagogicalPresentation
+  presentationControls?: import('@sistemazero/ui/creator-presentation').CreatorPresentationController
   /**
    * Projeto inicial (uncontrolled: o Studio é dono do estado a partir daqui).
    * É sanitizado com as mesmas regras de projetos persistidos; um payload
@@ -167,6 +170,10 @@ export interface StudioCommonProps {
    * a aba não aparece no Pro. Estático por instância.
    */
   studentTestsServer?: import('./student-tests-server').StudioStudentTestsServer
+  /** Ao fim de cada rodada dos casos de teste, o resumo (o host guarda). Estático por instância. */
+  onStudentTestsRun?: (
+    summary: import('./student-tests-server').StudioStudentTestsRunSummary,
+  ) => void
   /** Canonical lock preparation for authenticated local WebContainer hosts. */
   prepareProDependencies?: PrepareProDependencies
   /** Approved language catalog and providers, shared by editor and public player. */

@@ -1,27 +1,28 @@
-import { Check } from 'lucide-react'
+import { kidsLearningGuidance } from '@sistemazero/core/kids-platform'
+import { isReadonlyImpersonation } from '@sistemazero/member-shell/lib/act'
+import { ArrowLeft, Check } from 'lucide-react'
 import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
-import { BandChip, Thumb, TrackProgressBar } from '@/components/kids/band-tracks/track-parts'
+import { ArqFaixa } from '@/components/kids/arquiteto/arquiteto-parts'
+import { ArquitetoTrilha } from '@/components/kids/arquiteto/arquiteto-trilha'
+import { TrackExplorer } from '@/components/kids/band-tracks/track-explorer'
+import { BandChip, TrackProgressBar } from '@/components/kids/band-tracks/track-parts'
+import { ConstrutorTopo } from '@/components/kids/explorador/explorador-parts'
+import { FaiscaApoios } from '@/components/kids/faisca/faisca-apoios'
+import { corDa, FaiscaCabecalho } from '@/components/kids/faisca/faisca-parts'
+import { FaiscaTrilha } from '@/components/kids/faisca/faisca-trilha'
 import { KidsBand } from '@/components/kids/kids-band'
-import { PedagogicalDifficultyBadges } from '@/components/kids/pedagogical-difficulty-badges'
-import {
-  alsoIn,
-  areaName,
-  bandName,
-  challengeGroups,
-  itemHref,
-  itemStatus,
-  nextItem,
-} from '@/lib/band-tracks'
-import { fromTrack } from '@/lib/course-return'
+import { LearningOrientation } from '@/components/kids/learning-orientation'
+import { areaName, bandName, challengeGroups } from '@/lib/band-tracks'
+import { bandTheme, bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
+import { XP_SOURCE_VALUES } from '@/lib/xp-sources'
 import { ageBandsReadonly, bandTrackReadonly, bandTracksReadonly } from '@/server/members'
+import { getKidsPlatformContext } from '@/server/platform-context'
+import { getPlatformPreferences } from '@/server/platform-preferences'
 import { getSession } from '@/server/session'
 
 export const dynamic = 'force-dynamic'
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
-
-/** As cores das capas dos itens sem imagem, na ordem (as das pranchas). */
-const ITEM_COLORS = ['#0b7a3e', '#0e7c86', '#6b3fd1', '#d97a00', '#1b5cf3']
 
 /**
  * Trilhas por faixa (U1, prancha "Trilha"): as aventuras na ordem da autoria (dá para começar pela que
@@ -33,10 +34,12 @@ export default async function TrilhaPage({ params }: { params: Promise<{ id: str
   if (!session) redirect('/login')
   const { id } = await params
   if (!UUID.test(id)) notFound()
-  const [track, view, catalog] = await Promise.all([
+  const [track, view, catalog, platform, preferences] = await Promise.all([
     bandTrackReadonly(id),
     bandTracksReadonly(),
     ageBandsReadonly(),
+    getKidsPlatformContext(),
+    getPlatformPreferences(),
   ])
   if (track === 'not-found') notFound()
   if (!track) throw new Error('Não foi possível abrir a trilha agora. Tente de novo.')
@@ -50,7 +53,200 @@ export default async function TrilhaPage({ params }: { params: Promise<{ id: str
       : []
   const challengeCount = challenges.reduce((sum, group) => sum + group.items.length, 0)
   const area = areaName(track.areaSlug, catalog)
-  const current = nextItem(track)
+  const visual = bandVisual(platform.presentationBand)
+  // O Explorador e o Construtor usam a trilha compacta (nós menores, nome ao lado).
+  const compacta = visual === 'explorador' || jeitoDeProjeto(visual)
+  if (bandTheme(platform.presentationBand) === 'arquiteto')
+    return (
+      <KidsBand tone="creme" innerClassName="flex flex-col gap-6">
+        <ArquitetoTrilha
+          key={`${session.id}:${track.id}`}
+          track={track}
+          viewerId={session.id}
+          initialView={preferences?.trackView}
+          readOnly={isReadonlyImpersonation(session)}
+          cabecalho={
+            <div className="flex flex-col gap-2">
+              <Link
+                href="/trilhas"
+                prefetch={false}
+                className="inline-flex min-h-11 w-fit items-center gap-2 font-extrabold text-(--sz-action)"
+              >
+                <ArrowLeft className="size-5" aria-hidden />
+                Aprender
+              </Link>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                <h1 className="sz-display text-[2.375rem] leading-tight">{track.name}</h1>
+                {track.ageBand ? (
+                  <ArqFaixa band={track.ageBand} nome={bandName(track.ageBand, catalog)} />
+                ) : null}
+              </div>
+              {track.objective ? (
+                <p className="font-bold text-(--sz-ink-muted) text-[1.0625rem]">
+                  {track.objective}
+                </p>
+              ) : null}
+            </div>
+          }
+          progresso={
+            <div className="aq-carta flex flex-wrap items-center gap-5 px-5 py-4">
+              <div className="aq-kpi">
+                <b>
+                  {track.done} de {track.total}
+                </b>
+                <span>
+                  {track.items.every((item) => item.kind === 'course') ? 'cursos' : 'itens'}
+                </span>
+              </div>
+              <span className="aq-barra min-w-40" aria-hidden>
+                <i style={{ width: `${Math.max(3, percent)}%` }} />
+              </span>
+              {track.done < track.total ? (
+                <div className="aq-kpi items-end">
+                  <b>+{XP_SOURCE_VALUES.trilha} XP</b>
+                  <span>ao completar</span>
+                </div>
+              ) : (
+                <div className="aq-kpi items-end">
+                  <b className="text-[#0b7a3e]">Completa</b>
+                  <span>trilha feita</span>
+                </div>
+              )}
+            </div>
+          }
+          lado={
+            <>
+              {track.goals.length > 0 ? (
+                <section aria-labelledby="aq-metas" className="aq-carta flex flex-col gap-3 p-5">
+                  <h2 id="aq-metas" className="sz-display text-[1.3125rem]">
+                    Nesta trilha você vai
+                  </h2>
+                  <ul className="m-0 flex list-none flex-col gap-3 p-0">
+                    {track.goals.map((goal) => {
+                      const ponto = goal.indexOf('. ')
+                      return (
+                        <li key={goal} className="flex gap-2.5 font-bold text-[0.9375rem]">
+                          <Check
+                            className="mt-0.5 size-4 shrink-0 text-[#0b7a3e]"
+                            strokeWidth={3}
+                            aria-hidden
+                          />
+                          {ponto > 0 ? (
+                            <span>
+                              <b className="font-black">{goal.slice(0, ponto + 1)}</b>
+                              <span className="text-(--sz-ink-muted)">{goal.slice(ponto + 1)}</span>
+                            </span>
+                          ) : (
+                            <span>{goal}</span>
+                          )}
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </section>
+              ) : null}
+              {challengeCount > 0 ? (
+                <section aria-labelledby="aq-ir-alem" className="aq-carta flex flex-col gap-3 p-5">
+                  <h2 id="aq-ir-alem" className="sz-display text-[1.3125rem]">
+                    Quer ir além?
+                  </h2>
+                  <p className="font-bold text-[0.9375rem]">
+                    {challenges
+                      .flatMap((group) => group.items)
+                      .slice(0, 2)
+                      .map((item) => item.title)
+                      .join(' · ')}
+                  </p>
+                  <Link
+                    href={`/trilhas/desafio?trilha=${challenges[0]?.trackId ?? ''}`}
+                    prefetch={false}
+                    className="aq-botao aq-botao--branco"
+                  >
+                    {challengeCount === 1 ? 'Ver o desafio' : 'Ver os desafios'}
+                  </Link>
+                </section>
+              ) : null}
+            </>
+          }
+        />
+      </KidsBand>
+    )
+  if (visual)
+    return (
+      <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
+        <Link
+          href="/trilhas"
+          prefetch={false}
+          className="fx-botao fx-botao--branco w-fit min-h-14 px-5 text-lg"
+        >
+          ‹ Aprender
+        </Link>
+        {jeitoDeProjeto(visual) ? (
+          <ConstrutorTopo titulo={track.name} />
+        ) : (
+          <FaiscaCabecalho
+            titulo={track.name}
+            fala={[track.name, track.objective]}
+            extra={visual === 'faisca' ? <FaiscaApoios /> : null}
+          />
+        )}
+        <FaiscaTrilha
+          key={`${session.id}:${track.id}`}
+          track={track}
+          viewerId={session.id}
+          initialView={preferences?.trackView}
+          readOnly={isReadonlyImpersonation(session)}
+          compacta={compacta}
+          passos={jeitoDeProjeto(visual) ? kidsLearningGuidance(visual).steps : undefined}
+          inventor={visual === 'inventor'}
+          rotulo={
+            compacta && track.ageBand
+              ? `${area ?? 'Trilha'} · ${bandName(track.ageBand, catalog)}`
+              : 'Sua trilha'
+          }
+        />
+        {track.goals.length > 0 ? (
+          // "Nesta trilha você vai", no jeito da faixa: o que a criança aprende, com o check.
+          <section
+            aria-labelledby="trilha-objetivos"
+            className="fx-carta-plana flex flex-col gap-3 p-5 md:p-6"
+          >
+            <h2
+              id="trilha-objetivos"
+              className={visual === 'faisca' ? 'sz-display text-3xl' : 'sz-display text-2xl'}
+            >
+              Nesta trilha você vai
+            </h2>
+            <ul className="m-0 grid list-none gap-2.5 p-0 md:grid-cols-2">
+              {track.goals.map((goal) => (
+                <li key={goal} className="flex items-start gap-3 font-bold text-lg">
+                  <span
+                    aria-hidden
+                    className="grid size-8 shrink-0 place-items-center rounded-full bg-[#2fbf71] text-white"
+                  >
+                    <Check className="size-5" strokeWidth={3} />
+                  </span>
+                  <span>{goal}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+        {challengeCount > 0 ? (
+          <Link
+            href={`/trilhas/desafio?trilha=${challenges[0]?.trackId ?? ''}`}
+            prefetch={false}
+            className="fx-bloco flex-row! items-center gap-5 p-6 text-(--sz-ink)!"
+            style={corDa('ajuda')}
+          >
+            <span className="sz-display flex-1 text-3xl">Quer ir além? Tem desafio!</span>
+            <span className="fx-botao fx-botao--branco min-h-14 px-6 text-lg text-(--sz-ink)">
+              Ver desafios
+            </span>
+          </Link>
+        ) : null}
+      </KidsBand>
+    )
   return (
     <KidsBand tone="creme" innerClassName="flex flex-col gap-6">
       <header className="flex flex-wrap items-start justify-between gap-4">
@@ -72,84 +268,26 @@ export default async function TrilhaPage({ params }: { params: Promise<{ id: str
           <div className="kids-carta flex flex-col gap-3 p-6">
             <div className="flex items-center justify-between gap-3">
               <span className="font-extrabold text-lg">
-                Você já fez {track.done} de {track.total}
+                {track.done > 0
+                  ? `Você já fez ${track.done} de ${track.total}`
+                  : 'Seu percurso está disponível'}
               </span>
-              <span className="font-extrabold text-[#0b7a3e]">{percent}%</span>
+              {track.done > 0 ? (
+                <span className="font-extrabold text-[#0b7a3e]">{percent}%</span>
+              ) : null}
             </div>
-            <TrackProgressBar done={track.done} total={track.total} />
+            {track.done > 0 ? <TrackProgressBar done={track.done} total={track.total} /> : null}
           </div>
-          <ol className="kids-carta m-0 flex list-none flex-col px-7 py-4">
-            {track.items.map((item, index) => {
-              const status = itemStatus(item)
-              const href = itemHref(item, fromTrack(track.id))
-              const shared = alsoIn(view, item, track.id)
-              const isCurrent = current?.id === item.id && current.kind === item.kind
-              const extra =
-                item.subtitle ?? (shared.length > 0 ? `também está em ${shared.join(' e ')}` : null)
-              const inProgress =
-                !item.done &&
-                item.lessons !== null &&
-                item.lessons.done > 0 &&
-                item.lessons.total > 0
-              return (
-                <li
-                  key={`${item.kind}:${item.id}`}
-                  className="flex min-w-0 flex-wrap items-center gap-4 border-[#e3e9f2] border-t py-4 first:border-t-0 sm:flex-nowrap"
-                >
-                  <span
-                    aria-hidden="true"
-                    className={`grid size-8 shrink-0 place-items-center rounded-full font-extrabold text-sm ${
-                      item.done
-                        ? 'bg-[#0b7a3e] text-white'
-                        : isCurrent
-                          ? 'bg-[#1b5cf3] text-white'
-                          : 'bg-black/5'
-                    }`}
-                  >
-                    {item.done ? <Check className="size-5" /> : index + 1}
-                  </span>
-                  <Thumb
-                    color={ITEM_COLORS[index % ITEM_COLORS.length] ?? '#1b5cf3'}
-                    label={item.title}
-                    imageUrl={item.coverImageUrl}
-                    className="h-[5.5rem] w-[9.375rem]"
-                    small
-                  />
-                  <span className="flex min-w-0 flex-1 flex-col gap-1">
-                    <span className="font-extrabold">{item.title}</span>
-                    <PedagogicalDifficultyBadges
-                      classifications={item.pedagogicalClassifications}
-                      ageBand={view?.band.band}
-                    />
-                    <span className="text-muted-foreground text-sm">
-                      {status.line}
-                      {extra ? ` · ${extra}` : ''}
-                    </span>
-                    {inProgress && item.lessons ? (
-                      <span className="block h-2 w-full max-w-60 overflow-hidden rounded-full bg-[#e3e9f2]">
-                        <span
-                          className="block h-full rounded-full bg-(--sz-kids-amarelo)"
-                          style={{
-                            width: `${Math.round((item.lessons.done / item.lessons.total) * 100)}%`,
-                          }}
-                        />
-                      </span>
-                    ) : null}
-                  </span>
-                  {href ? (
-                    <Link
-                      href={href}
-                      // Na lista de links do leitor de tela, "Começar" sozinho repetiria; vai com o nome do item.
-                      aria-label={`${status.action}: ${item.title}`}
-                      className={`sz-btn-gradient shrink-0 px-4 ${isCurrent ? '' : 'sz-btn-contorno'}`}
-                    >
-                      {status.action}
-                    </Link>
-                  ) : null}
-                </li>
-              )
-            })}
-          </ol>
+          <LearningOrientation band={platform.presentationBand} />
+          <TrackExplorer
+            key={`${session.id}:${track.id}`}
+            viewerId={session.id}
+            track={track}
+            band={platform.presentationBand}
+            curricularBand={view?.band.band ?? null}
+            initialView={preferences?.trackView}
+            readOnly={isReadonlyImpersonation(session)}
+          />
           {challengeCount > 0 ? (
             <div className="kids-carta flex flex-wrap items-center gap-4 border-[#c98c00]! bg-[#fffaf0]! p-6">
               <span className="rounded-full bg-(--sz-kids-amarelo) px-3 py-0.5 font-extrabold text-sm">

@@ -4,12 +4,15 @@ import { ConversationReceiptSchema } from '@sistemazero/core/conversations'
 import { RequestBodyTooLargeError, readJsonBodyWithLimit } from '@sistemazero/core/http'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { parseParentControlsPatch } from '@sistemazero/core/parent-controls'
+import { StudentTestRunInputSchema } from '@sistemazero/core/studio/student-test-runs'
 import { isUsageTabId } from '@sistemazero/core/usage-time'
 import { captureCourseDownloadRead } from '../server/course-download-read'
 import { createFamilyLearnerList } from '../server/family-learner-list'
 import { createAvatarFileRoutes } from './avatar-files'
 import { createGalleryDeliveryRoutes } from './gallery-delivery'
+import { createGamificationLeagueRoutes } from './gamification-league'
 import { createLearningRoutes } from './learning'
+import { createLessonDrawingRoutes } from './lesson-drawing'
 import { createMoradaFileRoutes } from './morada-files'
 import { createMoradaBuyRoutes, createMoradaHouseRoutes } from './morada-house'
 import { createMultiplayerRoutes } from './multiplayer'
@@ -1167,6 +1170,12 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     },
   }
 
+  /**
+   * A divisão e a posição na liga da semana (a festa do fim da aula no Arquiteto). Só o que a
+   * tela mostra: sem a lista dos colegas.
+   */
+  const gamificationLeague = createGamificationLeagueRoutes({ session, gateway })
+
   /** Ranking geral acumulado — paginação validada no BFF, identidade já redigida no members. */
   const gamificationRanking = {
     GET: async (req: Request) => {
@@ -1215,6 +1224,29 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
       const { partId } = await ctx.params
       const { status, body } = await members.buyAvatarPart(partId)
       return NextResponse.json(body ?? { ok: status === 200 }, { status })
+    },
+  }
+
+  /**
+   * O resumo da rodada dos casos de teste (Arquiteto): o Estúdio grava ao fim de cada rodada; o
+   * envio da aula lê o do projeto. O members confere o formato e o dono vem da sessão.
+   */
+  const studioStudentTestRuns = {
+    PUT: async (req: Request) => {
+      const readonly = await requireWritableSession()
+      if (readonly) return readonly
+      const parsed = StudentTestRunInputSchema.safeParse(await req.json().catch(() => null))
+      if (!parsed.success)
+        return NextResponse.json({ error: { code: 'VALIDATION_ERROR' } }, { status: 400 })
+      const { status, body } = await members.saveStudentTestRun(parsed.data)
+      return NextResponse.json(body ?? { ok: status === 200 }, { status })
+    },
+    GET: async (req: Request) => {
+      const projectId = new URL(req.url).searchParams.get('projeto') ?? ''
+      if (!projectId || projectId.length > 80)
+        return NextResponse.json({ error: { code: 'VALIDATION_ERROR' } }, { status: 400 })
+      const { status, body } = await members.getStudentTestRun(projectId)
+      return NextResponse.json(body ?? { run: null }, { status })
     },
   }
 
@@ -1637,11 +1669,19 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     learningProjectCheck,
     learningProjectCheckWarm,
     learningActionCheck,
+    learningNotes,
+    learningInvestigations,
+    learningInvestigation,
+    learnerInvestigationsRecent,
     quizAttempts,
     studioSubmit,
     pintaSubmit,
     moldaSubmit,
+    pensaSubmit,
+    pensaSubmissionGet,
   } = createLearningRoutes({ session, gateway })
+  // O desenho como resposta no fim da aula do Explorador (o PNG refeito no bucket privado).
+  const { learningDrawing } = createLessonDrawingRoutes({ session, gateway })
 
   /** Carrega o projeto da aula contínua anterior (cadeia) p/ semear o editor (lazy). */
   const studioCarryover = {
@@ -2162,6 +2202,8 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     lessonComplete,
     gamificationMe,
     gamificationRanking,
+    gamificationLeague,
+    studioStudentTestRuns,
     aiCredits,
     avatarGet,
     avatarBuy,
@@ -2194,6 +2236,12 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     learningProjectCheck,
     learningProjectCheckWarm,
     learningActionCheck,
+    learningNotes,
+    learningDrawing,
+    // O diário de testes do Inventor: os testes da aula, um teste e os recentes do perfil.
+    learningInvestigations,
+    learningInvestigation,
+    learnerInvestigationsRecent,
     learningProgress,
     profilePreferences: createProfilePreferencesRoutes(session, gateway, paletteCookie),
     schoolProfilePreferences: createSchoolProfilePreferencesRoutes(deps.schoolTablet),
@@ -2220,6 +2268,8 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     pintaCarryover,
     pintaModel: createPintaLessonModelReadRoute(session, members),
     moldaSubmit,
+    pensaSubmit,
+    pensaSubmissionGet,
     moldaSubmissionGet,
 
     artSlots,

@@ -317,7 +317,44 @@ test.each([
     kind: 'execution',
     verifiedBy: 'server',
     passed: output === 'submetido',
+    // O que o programa mostrou (coluna "Aconteceu" do Construtor), certo ou errado.
+    observado: output,
   })
+})
+
+test('o valor observado sai só da execução, com o teto, e nunca da estrutura', async () => {
+  const { project, policy, checks: structure, createChecker } = await fixture()
+  const checks: SectionPythonProjectCheck[] = [
+    {
+      ...structure[0]!,
+      id: 'output',
+      rule: {
+        type: 'behavior',
+        steps: [],
+        expect: { target: { kind: 'console' }, compare: 'contains', value: 'submetido' },
+      },
+    },
+    structure[0]!,
+  ]
+  const service = createChecker({
+    ...credentials,
+    policy,
+    execute: async (options) => executedReport(options, `oi ${'x'.repeat(300)}`),
+  })
+  const result = await service.grade({
+    userId: 'child',
+    accountId: 'account',
+    project,
+    checks,
+    authorize: async () => ({}),
+  })
+  const execucao = result.results.find((item) => item.checkId === 'output')
+  expect(execucao?.passed).toBe(false)
+  expect(execucao?.observado?.startsWith('oi xxx')).toBe(true)
+  expect(execucao?.observado?.length).toBe(80)
+  expect(execucao?.observado?.includes('submetido')).toBe(false)
+  const estrutura = result.results.find((item) => item.checkId === 'loop')
+  expect(estrutura !== undefined && Object.hasOwn(estrutura, 'observado')).toBe(false)
 })
 
 test.each([

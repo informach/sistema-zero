@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { AGE_BAND_DEFAULT_CAPABILITIES } from '@sistemazero/core/age-bands'
 import { JOURNEY_LEVEL_SLUGS } from '@sistemazero/core/journey'
+import { STUDIO_ESSENTIAL_PACKAGES } from '@sistemazero/studio/essential-packages'
 import { isBlockTypeAllowed } from '../../studio/src/core/levels'
 import {
   canShowJavaScriptCreation,
@@ -18,13 +19,29 @@ import {
 } from './fixtures/learner-tools'
 import { resolveStudioTier as legacyStudioTier } from './fixtures/legacy-studio-tier'
 
+test('extensões instaláveis vêm da união faixa/curso; Programação não inventa extensão', () => {
+  const tools = learnerToolsFixture(['studio'], { band: 'construtor' })
+  const pack = STUDIO_ESSENTIAL_PACKAGES.construtor
+  const essentials = studioTierFromTools(tools, pack.blocks)
+  expect(essentials.allowedExtensions).toEqual(['game-2d'])
+  expect(essentials.initialExtensions).toEqual([])
+  const courseAndBand = studioTierFromTools(tools, [...pack.blocks, 'sz_gk_setup'])
+  expect(new Set(courseAndBand.allowedExtensions)).toEqual(new Set(['game-2d', 'game-2d-advanced']))
+  expect(courseAndBand.allowBlocks).toEqual([...pack.blocks, 'sz_gk_setup'])
+  expect(courseAndBand.initialExtensions).toEqual([])
+  expect(studioTierFromTools(tools, ['sz_js_if_else', 'sz_val_number']).allowedExtensions).toEqual(
+    [],
+  )
+  expect(studioTierFromTools(tools, []).allowedExtensions).toEqual([])
+})
+
 test('JavaScript creation requires known JavaScript achievements, independently of Python', () => {
   for (const blocks of [[], ['sz_py_pass'], ['sz_js_unknown']])
     expect(canShowJavaScriptCreation('member', blocks)).toBe(false)
   for (const blocks of [['sz_js_array_push'], ['sz_py_pass', 'sz_html_ul']])
     expect(canShowJavaScriptCreation('member', blocks)).toBe(true)
   for (const role of ['staff', 'admin', 'superadmin'])
-    expect(canShowJavaScriptCreation(role, [])).toBe(true)
+    expect(canShowJavaScriptCreation(role, [])).toBe(false)
 })
 
 describe('Python creation offer follows earned language', () => {
@@ -43,9 +60,9 @@ describe('Python creation offer follows earned language', () => {
       expect(canShowPythonCreation('member', blocks)).toBe(true)
   })
 
-  test('retains the existing privileged preview without granting a learner by role name', () => {
+  test('staff needs the same earned language as an ordinary paid learner', () => {
     for (const role of ['admin', 'superadmin', 'staff'])
-      expect(canShowPythonCreation(role, [])).toBe(true)
+      expect(canShowPythonCreation(role, [])).toBe(false)
     for (const role of [undefined, '', 'member', 'god', 'ADMIN'])
       expect(canShowPythonCreation(role, [])).toBe(false)
   })

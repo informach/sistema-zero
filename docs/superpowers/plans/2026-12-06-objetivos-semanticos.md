@@ -135,6 +135,20 @@ controlado, sem mock de veredito; as contraprovas históricas restauram também 
 grader antigo fixado e depois conferem a restauração exata da candidata. Ainda não
 publicar até concluir as qualificações, inventário/migração e aceite de desempenho.
 
+**Conciliação da base em 12/12:** preflight remoto 48961150564 apontou nove conflitos
+contra a staging `407bd1de5b1ad4d5d95e83808164ef6998403b5d` (1831 arquivos
+alterados desde a base anterior). Merge dessa fonte na candidata, com preservação
+das notas/desenhos/investigações, entregas Pensa, nova apresentação por faixa e
+regras de autorização atuais. `observado` continua na aula, limitado e vindo da
+execução real; o ensaio Admin remove esse campo do DTO estrito. A regressão da outra
+frente foi adaptada ao contexto privado persistido, não removida. Os arquivos
+gerados conflitantes ficam temporariamente nos bytes da candidata até serem
+regerados e conferidos no GitHub. Este merge não é implantação nem aceite final.
+Bibliotecas `eb91196465`: 48960601121 APROVADO nos três jobs, incluindo os tipos
+Members e os 36 testes PostgreSQL. Corte Python `dac1a7c5b5`: contratos, ciclo
+nativo e tipos Core aprovados no focal 48961127602; matriz funcional
+48961127550 aprovada (tipos/observador não fazem parte do push automático).
+
 **Incremento qualificado — identidades de acessos/métodos por escopo:** a análise Core única
 passa a atender chamadas, acessos e bindings. Preserva o último lookup real de
 dicionário de módulo e recusa herdar uma identidade de prefixos opacos do SDK.

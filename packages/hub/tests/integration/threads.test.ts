@@ -5,7 +5,7 @@ import type {
   ChannelFields,
   SpaceFields,
 } from '../../src/domain/ports/community-admin-repository.port'
-import { buildApp, jsonRequest, studentHeaders } from '../helpers'
+import { adminHeaders, buildApp, jsonRequest, learnerHeaders, studentHeaders } from '../helpers'
 
 const PUBLIC: AccessConfig = { visibility: 'public', courses: [], roles: [] }
 
@@ -48,7 +48,7 @@ async function seedChannel(
 describe('tópicos e comentários', () => {
   test('JWT antigo de perfil da conta excluída não consegue recriar dados', async () => {
     const accountId = randomUUID()
-    const ctx = buildApp({ deletedAccountIds: [accountId] })
+    const ctx = buildApp({ fixturePersonalBand: 'construtor', deletedAccountIds: [accountId] })
     const { channelId } = await seedChannel(ctx)
 
     const response = await ctx.app.handle(
@@ -65,7 +65,7 @@ describe('tópicos e comentários', () => {
   })
 
   test('aluno cria tópico, comenta e lê', async () => {
-    const ctx = buildApp()
+    const ctx = buildApp({ fixturePersonalBand: 'construtor' })
     const { channelId } = await seedChannel(ctx)
     const user = randomUUID()
 
@@ -100,7 +100,7 @@ describe('tópicos e comentários', () => {
   })
 
   test('visitante do Mural lê jogos, mas só acesso completo comenta e reage', async () => {
-    const ctx = buildApp()
+    const ctx = buildApp({ fixturePersonalBand: 'construtor' })
     const { channelId } = await seedChannel(ctx, {
       space: {
         slug: 'mural-dos-criadores',
@@ -116,8 +116,8 @@ describe('tópicos e comentários', () => {
     const staff = randomUUID()
     const created = await ctx.app.handle(
       jsonRequest('POST', `/hub/channels/${channelId}/threads`, {
-        headers: studentHeaders(staff, { 'x-auth-user-role': 'admin' }),
-        body: { title: 'Jogo publicado', body: 'Venha jogar' },
+        headers: adminHeaders({ 'x-auth-user-id': staff }),
+        body: { title: 'Jogo publicado', body: 'Venha jogar', targetAgeBand: 'construtor' },
       }),
     )
     expect(created.status).toBe(201)
@@ -125,7 +125,7 @@ describe('tópicos e comentários', () => {
 
     const visitor = randomUUID()
     ctx.members.communitiesByUser.set(visitor, new Set(['mural-dos-criadores-visitante']))
-    const headers = studentHeaders(visitor)
+    const headers = learnerHeaders(visitor)
     expect(
       (await ctx.app.handle(jsonRequest('GET', `/hub/threads/${id}`, { headers }))).status,
     ).toBe(200)
@@ -156,7 +156,7 @@ describe('tópicos e comentários', () => {
       (
         await ctx.app.handle(
           jsonRequest('POST', `/hub/threads/${id}/comments`, {
-            headers: studentHeaders(subscriber),
+            headers: learnerHeaders(subscriber),
             body: { body: 'Adorei' },
           }),
         )
@@ -166,7 +166,7 @@ describe('tópicos e comentários', () => {
       (
         await ctx.app.handle(
           jsonRequest('POST', `/hub/threads/${id}/reactions`, {
-            headers: studentHeaders(subscriber),
+            headers: learnerHeaders(subscriber),
             body: { emoji: '👍' },
           }),
         )
@@ -174,8 +174,75 @@ describe('tópicos e comentários', () => {
     ).toBe(200)
   })
 
+  test('primeiroComentario=1: cada post traz o primeiro comentário visível, numa leitura só', async () => {
+    let now = Date.now()
+    const ctx = buildApp({ fixturePersonalBand: 'construtor', clock: () => new Date(now) })
+    const { channelId } = await seedChannel(ctx)
+    const user = randomUUID()
+    const criar = async (title: string) =>
+      (await (
+        await ctx.app.handle(
+          jsonRequest('POST', `/hub/channels/${channelId}/threads`, {
+            headers: studentHeaders(user),
+            body: { title, body: 'Meu jogo' },
+          }),
+        )
+      ).json()) as { id: string }
+    const comentado = await criar('Com comentário')
+    const calado = await criar('Sem comentário')
+    const comentar = (body: string) =>
+      ctx.app.handle(
+        jsonRequest('POST', `/hub/threads/${comentado.id}/comments`, {
+          headers: studentHeaders(randomUUID(), { 'x-auth-profile-name': 'Ana' }),
+          body: { body },
+        }),
+      )
+    expect((await comentar('**Gostei** da porta! Uma ideia: um som.')).status).toBe(201)
+    // Instantes distintos: no empate, a ordem persistida é pelo UUID, não pela inserção.
+    now += 1000
+    expect((await comentar('Segundo comentário')).status).toBe(201)
+
+    let leituras = 0
+    const ler = ctx.threadRepo.firstVisibleComments.bind(ctx.threadRepo)
+    ctx.threadRepo.firstVisibleComments = (ids, opts) => {
+      leituras++
+      return ler(ids, opts)
+    }
+    const listar = async (query: string) =>
+      (await (
+        await ctx.app.handle(
+          jsonRequest('GET', `/hub/channels/${channelId}/threads${query}`, {
+            headers: studentHeaders(user),
+          }),
+        )
+      ).json()) as {
+        items: Array<{ id: string; primeiroComentario?: { texto: string; authorKind: string } }>
+      }
+    const com = await listar('?primeiroComentario=1')
+    expect(leituras).toBe(1)
+    const porId = new Map(com.items.map((item) => [item.id, item]))
+    expect(porId.get(comentado.id)?.primeiroComentario?.texto).toBe(
+      'Gostei da porta! Uma ideia: um som.',
+    )
+    expect(porId.get(calado.id) && 'primeiroComentario' in porId.get(calado.id)!).toBe(false)
+
+    // Sem o pedido, a lista é a de sempre (e não lê comentário nenhum).
+    const sem = await listar('')
+    expect(leituras).toBe(1)
+    expect(sem.items.some((item) => 'primeiroComentario' in item)).toBe(false)
+
+    // O comentário tirado do ar pela moderação some do cartão; o seguinte visível entra.
+    const primeiro = ctx.threadRepo.comments.find((c) => c.threadId === comentado.id)
+    if (!primeiro) throw new Error('comentário não gravado')
+    primeiro.status = 'hidden'
+    const depois = await listar('?primeiroComentario=1')
+    expect(depois.items.find((item) => item.id === comentado.id)?.primeiroComentario?.texto).toBe(
+      'Segundo comentário',
+    )
+  })
+
   test('canal staff_only: aluno não abre tópico (403), staff abre', async () => {
-    const ctx = buildApp()
+    const ctx = buildApp({ fixturePersonalBand: 'construtor' })
     const { channelId } = await seedChannel(ctx, { channel: { postingPolicy: 'staff_only' } })
 
     const denied = await ctx.app.handle(
@@ -196,7 +263,7 @@ describe('tópicos e comentários', () => {
   })
 
   test('canal staff_only: aluno não RESPONDE aviso (403); staff responde; vitrine (Mural) é exceção', async () => {
-    const ctx = buildApp()
+    const ctx = buildApp({ fixturePersonalBand: 'construtor' })
     const { channelId } = await seedChannel(ctx, { channel: { postingPolicy: 'staff_only' } })
 
     // A EQUIPE abre um aviso (tópico normal, não-vitrine).
@@ -256,14 +323,14 @@ describe('tópicos e comentários', () => {
   })
 
   test('pré-moderação: criança posta pendente; some pros colegas, autor vê', async () => {
-    const ctx = buildApp()
+    const ctx = buildApp({ fixturePersonalBand: 'construtor' })
     const { channelId } = await seedChannel(ctx, {
       space: { audience: 'kids', requiresApproval: true },
     })
     const kid = randomUUID()
     const created = await ctx.app.handle(
       jsonRequest('POST', `/hub/channels/${channelId}/threads`, {
-        headers: studentHeaders(kid),
+        headers: learnerHeaders(kid),
         body: { title: 'Oi gente', body: 'tudo bem?' },
       }),
     )
@@ -271,19 +338,19 @@ describe('tópicos e comentários', () => {
 
     const others = await ctx.app.handle(
       jsonRequest('GET', `/hub/channels/${channelId}/threads`, {
-        headers: studentHeaders(randomUUID()),
+        headers: learnerHeaders(randomUUID()),
       }),
     )
     expect(((await others.json()) as { items: unknown[] }).items).toHaveLength(0)
 
     const own = await ctx.app.handle(
-      jsonRequest('GET', `/hub/channels/${channelId}/threads`, { headers: studentHeaders(kid) }),
+      jsonRequest('GET', `/hub/channels/${channelId}/threads`, { headers: learnerHeaders(kid) }),
     )
     expect(((await own.json()) as { items: unknown[] }).items).toHaveLength(1)
   })
 
   test('editar tópico/comentário: autor edita, terceiro leva 403 e versão antiga dá 409', async () => {
-    const ctx = buildApp()
+    const ctx = buildApp({ fixturePersonalBand: 'construtor' })
     const { channelId } = await seedChannel(ctx)
     const author = randomUUID()
     const t = (await (
@@ -358,7 +425,7 @@ describe('tópicos e comentários', () => {
   test('paginação por cursor (mais novos primeiro)', async () => {
     let ms = Date.parse('2026-06-01T00:00:00.000Z')
     const clock = () => new Date(ms)
-    const ctx = buildApp({ clock })
+    const ctx = buildApp({ fixturePersonalBand: 'construtor', clock })
     const { channelId } = await seedChannel(ctx)
     const user = randomUUID()
     const ids: string[] = []
@@ -400,7 +467,7 @@ describe('tópicos e comentários', () => {
   })
 
   test('sem acesso ao canal → 404 no tópico inexistente / 403 no gated', async () => {
-    const ctx = buildApp()
+    const ctx = buildApp({ fixturePersonalBand: 'construtor' })
     const res = await ctx.app.handle(
       jsonRequest('GET', `/hub/threads/${randomUUID()}`, { headers: studentHeaders(randomUUID()) }),
     )
@@ -408,7 +475,7 @@ describe('tópicos e comentários', () => {
   })
 
   test('GET /hub/my-threads devolve só os tópicos do próprio autor', async () => {
-    const ctx = buildApp()
+    const ctx = buildApp({ fixturePersonalBand: 'construtor' })
     const { channelId } = await seedChannel(ctx)
     const me = randomUUID()
     const mine = (
@@ -438,7 +505,7 @@ describe('tópicos e comentários', () => {
   })
 
   test('cross-link: tópico com playId de vitrine VISÍVEL é aceito; playId falso → 403', async () => {
-    const ctx = buildApp()
+    const ctx = buildApp({ fixturePersonalBand: 'construtor' })
     const { channelId } = await seedChannel(ctx, { space: { audience: 'kids' } })
     const playId = randomUUID()
     // Publica um jogo de vitrine (visível) → o playId passa a existir.
@@ -453,12 +520,13 @@ describe('tópicos e comentários', () => {
       body: 'oi',
       coverImageUrl: null,
       playId,
+      publishedKidsBand: 'construtor',
       idempotencyKey: randomUUID(),
       now: new Date(),
     })
     const ok = await ctx.app.handle(
       jsonRequest('POST', `/hub/channels/${channelId}/threads`, {
-        headers: studentHeaders(randomUUID()),
+        headers: learnerHeaders(randomUUID()),
         body: { title: 'Olha meu jogo', body: 'joguem!', playId },
       }),
     )
@@ -468,7 +536,7 @@ describe('tópicos e comentários', () => {
     // playId que não é vitrine visível → recusado (não deixa referenciar jogo inexistente).
     const bad = await ctx.app.handle(
       jsonRequest('POST', `/hub/channels/${channelId}/threads`, {
-        headers: studentHeaders(randomUUID()),
+        headers: learnerHeaders(randomUUID()),
         body: { title: 'Jogo falso', body: 'x', playId: randomUUID() },
       }),
     )
@@ -476,8 +544,8 @@ describe('tópicos e comentários', () => {
   })
   test('diretório público lento expira antes da escrita, sem post confirmado escondido por503', async () => {
     let at = Date.now()
-    const ctx = buildApp({ clock: () => new Date(at) }),
-      { channelId } = await seedChannel(ctx),
+    const ctx = buildApp({ fixturePersonalBand: 'construtor', clock: () => new Date(at) }),
+      { channelId } = await seedChannel(ctx, { space: { audience: 'kids' } }),
       profileId = randomUUID(),
       authorizer = randomUUID()
     ctx.members.getPublicProfileIdentities = async () => {

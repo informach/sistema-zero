@@ -13,6 +13,7 @@ import {
 import { documentFixture } from '../../state/fixtures/projectDocuments'
 import { StudioStoresContext } from '../../state/storesContext'
 import { createStudioStores } from '../../state/studioStores'
+import { STANDALONE_CONFIG, StudioConfigProvider } from '../../studio/config'
 import { StudioLayoutProvider } from '../../studio/layoutContext'
 import { StudioMultiplayerLabProvider } from '../../studio/multiplayer-lab'
 import { ClassicStage } from '../preview/ClassicStage'
@@ -53,6 +54,37 @@ const runtimeError = {
 afterEach(cleanup)
 
 describe('ClassicDock', () => {
+  it('no Arquiteto, com casos de teste no projeto, a aba Meus testes já abre junto do palco', async () => {
+    const { CreatorPresentationProvider } = await import('@sistemazero/ui/creator-presentation')
+    for (const [band, aberta] of [
+      ['arquiteto', true],
+      ['inventor', false],
+    ] as const) {
+      const { stores, wrap } = setup()
+      const project = stores.project.getState().project
+      if (!project) throw new Error('sem projeto')
+      stores.project.setState({
+        project: {
+          ...project,
+          studentTests: [
+            {
+              id: 'teto',
+              name: 'Teto baixo',
+              rule: { type: 'behavior', steps: [], expect: { kind: 'noError' } },
+            },
+          ],
+        } as never,
+      })
+      render(
+        <CreatorPresentationProvider value={{ band } as never}>
+          {wrap(<ClassicDock />)}
+        </CreatorPresentationProvider>,
+      )
+      expect(stores.ui.getState().classicDock === 'tests').toBe(aberta)
+      cleanup()
+    }
+  })
+
   it('começa fechada: Mensagens do jogo, Problemas, Investigar, Desempenho e Meus testes, sem corpo aberto', () => {
     const { wrap } = setup()
     render(wrap(<ClassicDock />))
@@ -714,5 +746,63 @@ describe('a aba Quatro jogadores (laboratório do Multiplayer, só a equipe)', (
     const open = await screen.findByRole('button', { name: 'Abrir as quatro telas' })
     expect(open.hasAttribute('disabled')).toBe(false)
     expect(screen.getByText(/Só a equipe vê este teste/)).toBeTruthy()
+  })
+})
+
+describe('ClassicDock no Inventor', () => {
+  it('a coleção em tabela, o Onde está explicado e a câmera lenta que avança sozinha', async () => {
+    const { stores } = setup()
+    act(() =>
+      stores.proRun
+        .getState()
+        .publish(
+          { phase: 'running', canRun: true, canStop: true },
+          { run: () => {}, stop: () => {} },
+        ),
+    )
+    act(() => stores.ui.setState({ classicDock: 'investigate', investigating: true }))
+    const enviados: string[] = []
+    setDevtoolsSender(stores.ui, (cmd) => enviados.push(cmd))
+    render(
+      <StudioStoresContext.Provider value={stores}>
+        <StudioConfigProvider value={{ ...STANDALONE_CONFIG, construtor: true, inventor: true }}>
+          <StudioLayoutProvider value={{ width: 1440, isNarrow: false, isCompact: false }}>
+            <ClassicDock />
+          </StudioLayoutProvider>
+        </StudioConfigProvider>
+      </StudioStoresContext.Provider>,
+    )
+    await screen.findByRole('button', { name: 'Parar de investigar' })
+    const leitura = (vida: string) => ({
+      frame: 10,
+      paused: true,
+      canPause: true,
+      pauseLater: false,
+      topView: false,
+      error: null,
+      values: [
+        { name: 'drone', text: 'x 5 · y 1 · z 2' },
+        {
+          name: 'drones',
+          text: 'lista com 2 itens',
+          rows: { cols: ['vida'], items: [['3'], [vida]] },
+        },
+      ],
+    })
+    act(() => investigationWindowFor(stores.ui).getState().receive(leitura('3')))
+    act(() => investigationWindowFor(stores.ui).getState().receive(leitura('0')))
+    const painel = screen.getByRole('tabpanel')
+    expect(within(painel).getByText('Onde está drone agora')).toBeTruthy()
+    expect(within(painel).getByText(/é a altura/)).toBeTruthy()
+    expect(within(painel).getByText(/A mesa começa no 0/)).toBeTruthy()
+    expect(painel.querySelectorAll('[data-mudou]').length).toBe(1)
+    // A vista de cima: o motor 3D diz que tem (topView não nulo), e o botão manda o comando.
+    fireEvent.click(within(painel).getByRole('button', { name: 'Vista de cima' }))
+    expect(enviados).toEqual(['top-view'])
+    enviados.length = 0
+    fireEvent.click(within(painel).getByRole('button', { name: 'Câmera lenta' }))
+    await new Promise((resolve) => setTimeout(resolve, 400))
+    fireEvent.click(within(painel).getByRole('button', { name: 'Parar a câmera lenta' }))
+    expect(enviados.length >= 2 && enviados.every((cmd) => cmd === 'step')).toBe(true)
   })
 })

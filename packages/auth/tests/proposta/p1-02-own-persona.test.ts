@@ -111,11 +111,11 @@ describe.skipIf(!configured)('G1/G2 — persona própria com Auth e Members reai
         'x-auth-regular-session-id': staff.sessionId,
         [SESSION_EXPIRATION_HEADER]: new Date(Date.now() + 3600000).toISOString(),
       }
-    expect(
-      await (
-        await s.membersRequest('/members/avatar?audience=kids', { headers: adultHeaders })
-      ).json(),
-    ).toMatchObject({ balance: 0, balanceUnlimited: true })
+    const staffAvatar = await (
+      await s.membersRequest('/members/avatar?audience=kids', { headers: adultHeaders })
+    ).json()
+    expect(staffAvatar).toMatchObject({ balance: 0, owned: [] })
+    expect(staffAvatar).not.toHaveProperty('balanceUnlimited')
     await s.db.update(users).set({ role: 'customer', version: 2 }).where(eq(users.id, staff.userId))
     const roleNow: unknown = await (
       await s.membersRequest('/members/avatar?audience=kids', { headers: adultHeaders })

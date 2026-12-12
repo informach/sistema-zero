@@ -1,8 +1,10 @@
 import { afterAll, afterEach, beforeEach, describe, expect, it, mock } from 'bun:test'
 import { act, cleanup, render, waitFor } from '@testing-library/react'
 import { type ReactNode, StrictMode } from 'react'
+import { buildWorkspaceStateFromIR } from '#blockly'
 import { createEmptyProject } from '#core'
 import type { SZIR, SZIRV2 } from '#ir'
+import { cenaVivaStarterIR } from '../official-extensions/cena-viva/starter'
 import { useProjectStore } from '../state/projectStore'
 import { useUIStore } from '../state/uiStore'
 import { type StudioLayout, StudioLayoutProvider } from '../studio/layoutContext'
@@ -39,6 +41,30 @@ afterAll(() => {
 const narrow: StudioLayout = { width: 800, isNarrow: true, isCompact: false }
 
 describe('BlocksMode × preview no estreito', () => {
+  it('Cena Viva sem programas abre sem reconstruir a cena ou sujar o documento', async () => {
+    const ir = cenaVivaStarterIR('2d')
+    const project = {
+      ...createEmptyProject('cena-vazia', 'Minha cena'),
+      ir,
+      blocksState: buildWorkspaceStateFromIR(ir, { omitEmptyAuxFrames: true }),
+    }
+    useProjectStore.setState({
+      project,
+      blocksHydration: 'restored',
+      isDirty: false,
+      saveError: null,
+    })
+    render(
+      <StrictMode>
+        <BlocksMode />
+      </StrictMode>,
+    )
+    await act(async () => {
+      await Promise.resolve()
+    })
+    expect(useProjectStore.getState().project).toBe(project)
+    expect(useProjectStore.getState().isDirty).toBe(false)
+  })
   afterEach(() => {
     cleanup()
     useUIStore.setState({ showPreview: true })

@@ -1,10 +1,9 @@
 import { createAdultProfileRoutes } from './routes/adult-profile'
 import { createCommerceRoutes } from './routes/commerce'
 import { createPintaLessonDraftCommit } from './routes/pinta-lesson-draft'
+import { createMuralPedidoGate } from './server/mural-pedido-gate'
+import { createShellContext, type ShellConfig, type ShellContext } from './server/shell-context'
 import 'server-only'
-import type { RegularSessionApp } from '@sistemazero/core/security'
-import { sessionCookieNames } from './lib/cookies'
-import { paletteCookieName } from './lib/palette-cookie'
 import { createShellRoutes } from './routes'
 import { createArquipelagoRoutes } from './routes/arquipelago'
 import { createArquipelagoClubeRoutes } from './routes/arquipelago-clube'
@@ -45,23 +44,11 @@ import { createStudioSealedWrites } from './routes/studio-sealed-writes'
 import { createStudioZappyRoutes } from './routes/studio-zappy'
 import { createStudyAccessRoutes } from './routes/study-access'
 import { createVoiceRoutes } from './routes/voice'
+import { createVozZappyPlataformaRoutes } from './routes/voz-zappy-plataforma'
 import { createCanonicalPintaCausalDoor } from './server/canonical-pinta-causal-door'
-import {
-  createAuthClient,
-  createHubClient,
-  createMembersClient,
-  createPaymentsClient,
-  createProfilesClient,
-  type MembersAudience,
-} from './server/clients'
 import { createFamilyLearnerList } from './server/family-learner-list'
-import { createFamilyPlanAccountReads } from './server/family-plan-reads'
-import { createGatewayModule } from './server/gateway'
 import { createMediaModule } from './server/media'
 import { r2CreateObjectUgc, r2GetObjectUgc, r2PresignGetUgc, r2PresignPutUgc } from './server/r2'
-import { createSchoolTabletModule } from './server/school-tablet'
-import { createSessionModule } from './server/session'
-import { createStudyAccessClient } from './server/study-access'
 
 /** Virada, lote V6: as rotas causais da porta canônica, com nomes próprios no shell. */
 function canonicalPintaCausalRoutes(routes: ReturnType<typeof createPintaCausalRoutes>) {
@@ -80,30 +67,7 @@ function canonicalPintaCausalRoutes(routes: ReturnType<typeof createPintaCausalR
   }
 }
 
-export interface ShellConfig {
-  /**
-   * Base dos cookies de sessão (`sz_member` no community, `sz_kids` no kids) —
-   * compile-time por app: cookies não escopam por porta em dev e os dois apps
-   * podem rodar lado a lado (localhost:3007/:3008) com jars independentes.
-   */
-  cookieBase: string
-  /** Vitrine do members deste app (`adult` | `kids`) — só afeta as LISTAGENS. */
-  audience: MembersAudience
-  /** Nome do app p/ logs/erros (ex.: `@sistemazero/familia`). */
-  serviceName: string
-  /**
-   * Jornada única (J4b): o app da sessão regular que o login pede ao Auth (`escola` no app
-   * Escola). Ausente = Família. O Kids não usa (a sessão dele é do Kids pelo contexto).
-   */
-  app?: RegularSessionApp
-  /**
-   * Família (#32): vende os cursos para pais (produto do Kids) pela própria conta adulta, pela
-   * oferta de venda de cada curso do catálogo dos pais. Só o Família liga.
-   */
-  parentCourseSales?: boolean
-  /** A conexão do Estúdio com o OpenRouter neste app; ausente = os caminhos do Família (#32). */
-  studioOpenRouterPaths?: { callback: string; returnTo: string }
-}
+export type { ShellConfig } from './server/shell-context'
 
 export type Shell = ReturnType<typeof createShell>
 
@@ -116,30 +80,25 @@ export type Shell = ReturnType<typeof createShell>
  * via `Symbol.for` DENTRO dos módulos do shell — nunca em closure de factory.
  */
 export function createShell(cfg: ShellConfig) {
-  // process.env DIRETO (não o zod do lib/env): createShell roda em MODULE SCOPE
-  // (wrapper shell.ts de cada app) — o getEnv() validaria a env inteira no
-  // import e quebraria o `next build` (page data collection roda com
-  // NODE_ENV=production sobre a .env de dev). Mesma técnica do lib/cookies
-  // original; o zod continua validando no PRIMEIRO USO real.
-  const prod = process.env.NODE_ENV === 'production'
-  const cookies = sessionCookieNames(cfg.cookieBase, prod)
-  const paletteCookie = paletteCookieName(cfg.cookieBase, prod)
-  const session = createSessionModule(cookies, paletteCookie, cfg.audience)
-  const gateway = createGatewayModule(session, { app: cfg.app })
-  const study = createStudyAccessClient(cfg.cookieBase, gateway)
-  // Lote K (Sistema Zero Escola): o tablet da escola, com cookies próprios fora da sessão do app.
-  // Só o Kids reexporta as rotas (`/api/escola/*`); nos outros apps elas nem existem.
-  const schoolTablet = createSchoolTabletModule(cfg.cookieBase)
-  const auth = createAuthClient(gateway)
-  const members = createMembersClient(gateway, { audience: cfg.audience })
-  const payments = createPaymentsClient(gateway)
-  const profiles = createProfilesClient(gateway)
-  const hub = createHubClient(gateway, { audience: cfg.audience })
+  return composeShell(createShellContext(cfg))
+}
+
+/** Acrescenta os handlers à mesma instância de sessão/clientes usada pelas leituras do app. */
+export function composeShell(context: ShellContext) {
+  const {
+    config: cfg,
+    paletteCookie,
+    session,
+    gateway,
+    study,
+    schoolTablet,
+    auth,
+    members,
+    payments,
+    profiles,
+    hub,
+  } = context
   const media = createMediaModule({ session, gateway })
-  // As leituras diretas do plano da família (o plano, as ofertas do plano pelo código e a da
-  // Comunidade Kids). A troca de plano pela sessão do responsável no Kids saiu (corte da área dos
-  // pais, camada 3).
-  const familyPlans = createFamilyPlanAccountReads({ gateway })
   const currentOwnedLesson = createCurrentOwnedLessonAccess({ session, gateway })
   const routes = {
     learnerProfile: createLearnerProfileRoutes(session, gateway.gatewayFetch, gateway),
@@ -206,7 +165,17 @@ export function createShell(cfg: ShellConfig) {
       learners: createFamilyLearnerList({ session, gateway }),
     }),
     ...createArquipelagoClubeRoutes({ gateway, hub, media, session, audience: cfg.audience }),
-    ...createStudioRoutes({ hub, members, media, audience: cfg.audience }),
+    ...createStudioRoutes({
+      hub,
+      members,
+      media,
+      audience: cfg.audience,
+      // Mural do Explorador (11/12/2026): a publicação livre da criança de 7 e 8 anos pelo pedido
+      // aprovado por um adulto. Só o Kids publica perfis de criança.
+      ...(cfg.audience === 'kids'
+        ? { muralPedidos: createMuralPedidoGate(gateway.gatewayFetch) }
+        : {}),
+    }),
     ...createStudioPythonLanguageRoutes(media, { members, audience: cfg.audience }),
     ...createStudioZappyRoutes({ members, session, audience: cfg.audience }),
     ...createStudioBuilderRoutes({ members, session, audience: cfg.audience }),
@@ -221,6 +190,8 @@ export function createShell(cfg: ShellConfig) {
     ...createCertificateRoutes({ members, session }),
     ...createPensaRoutes({ members, session, audience: cfg.audience }),
     ...createPrivateNarrationRoutes({ members, session, audience: cfg.audience }),
+    // A voz do Zappy no Ouvir da plataforma (11/12/2026): só o Kids expõe a rota (fora dele, 404).
+    ...createVozZappyPlataformaRoutes({ session, audience: cfg.audience }),
     ...createCreationsRoutes({
       members,
       session,
@@ -259,25 +230,5 @@ export function createShell(cfg: ShellConfig) {
     ...createVoiceRoutes({ session, auth, members, audience: cfg.audience }),
   }
 
-  return {
-    config: cfg,
-    cookies,
-    /**
-     * O nome do cookie da cor. O `proxy.ts` do app o passa ao `createMemberProxy` e o layout raiz
-     * o lê para emitir `data-sz-palette` no `<html>`.
-     */
-    paletteCookie,
-    session,
-    gateway,
-    study,
-    schoolTablet,
-    auth,
-    members,
-    payments,
-    profiles,
-    hub,
-    media,
-    familyPlans,
-    routes,
-  }
+  return { ...context, media, routes }
 }

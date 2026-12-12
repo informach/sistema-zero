@@ -4,7 +4,15 @@ import { HeartHandshake, MessageCircleQuestion, RotateCcw, X } from 'lucide-reac
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
+import { corDa } from '@/components/kids/faisca/faisca-parts'
+import {
+  AJUDA_VAZIA,
+  type AjudaEmTresPartes,
+  PARTES_DA_AJUDA,
+  textoDaAjuda,
+} from '@/lib/ajuda-em-tres-partes'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
+import { type BandVisual, tamanhoFx } from '@/lib/band-visual'
 
 type HelpRequest = {
   id: string
@@ -41,12 +49,39 @@ function messageOf(error: unknown, fallback: string) {
  * decidir; com vínculo e sem escolha da família ela fica guardada aqui. "Quero contar algo"
  * vai direto ao canal protegido e só mostra a confirmação: nada fica listado neste aparelho.
  */
-export function HelpCenter() {
+/** As classes dos botões e cartões no jeito da faixa (redesenho por faixa, 11/12/2026). */
+function estilosDaFaixa(visual: BandVisual | null) {
+  const tam = tamanhoFx(visual) ? ` fx-botao--${tamanhoFx(visual)}` : ''
+  return visual
+    ? {
+        principal: `fx-botao${tam} text-(--sz-ink)`,
+        principalCor: corDa('ajuda'),
+        secundario: `fx-botao fx-botao--branco${tam}`,
+        enviar: `fx-botao${tam} min-h-12 px-6 text-lg`,
+        enviarCor: corDa('aprender'),
+        carta: 'fx-carta space-y-3 p-5',
+      }
+    : {
+        principal: 'sz-btn-gradient h-[3.125rem] gap-2.5 px-6 text-base',
+        principalCor: undefined,
+        secundario:
+          'kids-carta inline-flex h-[3.125rem] items-center gap-2.5 rounded-full px-6 text-base font-semibold',
+        enviar: 'sz-btn-gradient h-11 px-6 text-base',
+        enviarCor: undefined,
+        carta: 'kids-carta space-y-3 rounded-[1.25rem] p-5',
+      }
+}
+
+export function HelpCenter({ visual = null }: { visual?: BandVisual | null } = {}) {
+  const estilo = estilosDaFaixa(visual)
   const router = useRouter()
   const [requests, setRequests] = useState<HelpRequest[] | null>(null)
   const [loadError, setLoadError] = useState(false)
   const [mode, setMode] = useState<'closed' | 'help' | 'report'>('closed')
   const [text, setText] = useState('')
+  // O Inventor pede ajuda em três partes (prancha P15); elas viram o texto de sempre.
+  const inventor = visual === 'inventor'
+  const [partes, setPartes] = useState<AjudaEmTresPartes>(AJUDA_VAZIA)
   const [about, setAbout] = useState<(typeof ABOUT)[number]['value']>('adult')
   const [busy, setBusy] = useState(false)
   const [status, setStatus] = useState<{
@@ -91,6 +126,7 @@ export function HelpCenter() {
       })
       operation.current = null
       setText('')
+      setPartes(AJUDA_VAZIA)
       setMode('closed')
       if (result.state === 'delivered') {
         setStatus({
@@ -181,7 +217,8 @@ export function HelpCenter() {
       <div className="flex flex-wrap gap-3">
         <button
           type="button"
-          className="sz-btn-gradient h-[3.125rem] gap-2.5 px-6 text-base"
+          className={estilo.principal}
+          style={estilo.principalCor}
           onClick={() => open('help')}
           aria-expanded={mode === 'help'}
         >
@@ -190,7 +227,7 @@ export function HelpCenter() {
         </button>
         <button
           type="button"
-          className="kids-carta inline-flex h-[3.125rem] items-center gap-2.5 rounded-full px-6 text-base font-semibold"
+          className={estilo.secundario}
           onClick={() => open('report')}
           aria-expanded={mode === 'report'}
         >
@@ -201,16 +238,20 @@ export function HelpCenter() {
 
       {mode !== 'closed' ? (
         <form
-          className="kids-carta space-y-3 rounded-[1.25rem] p-5"
+          className={estilo.carta}
           onSubmit={(event) => {
             event.preventDefault()
             void (mode === 'help' ? sendHelp() : sendReport())
           }}
         >
           <div className="flex items-start justify-between gap-3">
-            <label htmlFor="ajuda-texto" className="block text-lg font-semibold">
-              {mode === 'help' ? 'Qual é a sua dúvida?' : 'O que aconteceu?'}
-            </label>
+            {inventor && mode === 'help' ? (
+              <p className="m-0 block text-lg font-semibold">Conte em três partes</p>
+            ) : (
+              <label htmlFor="ajuda-texto" className="block text-lg font-semibold">
+                {mode === 'help' ? 'Qual é a sua dúvida?' : 'O que aconteceu?'}
+              </label>
+            )}
             <button
               type="button"
               className="rounded-full p-2 hover:bg-muted"
@@ -245,17 +286,44 @@ export function HelpCenter() {
               </div>
             </fieldset>
           ) : null}
-          <textarea
-            id="ajuda-texto"
-            value={text}
-            onChange={(event) => setText(event.target.value)}
-            maxLength={mode === 'help' ? 8000 : 4000}
-            rows={4}
-            className="w-full rounded-lg border border-border bg-background p-3"
-          />
+          {inventor && mode === 'help' ? (
+            <div className="space-y-3" data-ajuda-em-tres-partes="">
+              {PARTES_DA_AJUDA.map(({ campo, rotulo }, i) => (
+                <div key={campo} className="space-y-1">
+                  <label
+                    htmlFor={i === 0 ? 'ajuda-texto' : `ajuda-${campo}`}
+                    className="block font-semibold text-sm"
+                  >
+                    {rotulo}
+                  </label>
+                  <textarea
+                    id={i === 0 ? 'ajuda-texto' : `ajuda-${campo}`}
+                    value={partes[campo]}
+                    onChange={(event) => {
+                      const proximas = { ...partes, [campo]: event.target.value.slice(0, 2000) }
+                      setPartes(proximas)
+                      setText(textoDaAjuda(proximas))
+                    }}
+                    rows={2}
+                    className="w-full rounded-lg border border-border bg-background p-3"
+                  />
+                </div>
+              ))}
+            </div>
+          ) : (
+            <textarea
+              id="ajuda-texto"
+              value={text}
+              onChange={(event) => setText(event.target.value)}
+              maxLength={mode === 'help' ? 8000 : 4000}
+              rows={4}
+              className="w-full rounded-lg border border-border bg-background p-3"
+            />
+          )}
           <button
             type="submit"
-            className="sz-btn-gradient h-11 px-6 text-base"
+            className={estilo.enviar}
+            style={estilo.enviarCor}
             disabled={busy || !text.trim()}
           >
             {busy ? 'Enviando…' : 'Enviar'}
@@ -290,7 +358,7 @@ export function HelpCenter() {
           <h3 className="text-lg font-semibold">Pedidos guardados</h3>
           <ul className="flex flex-col gap-3">
             {requests.map((request) => (
-              <li key={request.id} className="kids-carta space-y-2 rounded-[1.25rem] p-5">
+              <li key={request.id} className={estilo.carta}>
                 <p className="font-semibold">{request.title}</p>
                 {request.body ? (
                   <p className="line-clamp-3 break-words text-sm text-muted-foreground">

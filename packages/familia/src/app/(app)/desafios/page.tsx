@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { challengeMonthName } from '@/components/community/community/challenge-month'
 import { BackLink, PageBand, PageBody } from '@/components/community/page'
 import { getCreativeToolsState } from '@/server/creative-tools'
-import { shell } from '@/server/shell'
+import { shell } from '@/server/shell-context'
 
 export const dynamic = 'force-dynamic'
 

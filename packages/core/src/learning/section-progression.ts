@@ -197,6 +197,12 @@ export function requiredProjectChecks<T extends { optional?: true }>(
 export interface ProjectObjectiveResult {
   id: string
   passed: boolean
+  /**
+   * O que o jogo mostrou no fim (`ExecutionObjectiveResult.observado`; no Python, o de
+   * `judgePythonProjectExecution`), só na RESPOSTA da verificação, para a coluna "Aconteceu" do
+   * Construtor. Não é guardado no progresso.
+   */
+  observado?: string
 }
 export type SectionProjectCheck = SectionJavaScriptProjectCheck | SectionPythonProjectCheck
 
@@ -677,12 +683,15 @@ export function sectionCompletionIssues(
       } else if (
         content.kind === 'studio' ||
         content.kind === 'pinta' ||
-        content.kind === 'molda'
+        content.kind === 'molda' ||
+        content.kind === 'pensa'
       ) {
         if (content.purpose === 'experiment' || !['closing', 'delivery'].includes(s.intent))
           add(
             'A entrega obrigatória do projeto deve ficar em Entrega e compartilhamento ou no fechamento.',
           )
+      } else if (content.kind === 'conheca') {
+        add('O Conheça a aula nunca trava a parte: escolha outro critério de conclusão.')
       } else add('Use uma pergunta, desafio ou entrega como critério de conclusão.')
     }
     for (const requirement of c.materialItems ?? []) {
@@ -754,12 +763,15 @@ export function sectionCompletionIssues(
       add('A verificação de projeto precisa de um Estúdio incorporado nesta parte.')
     if (c.submissionUpToDate && !submissionUpToDateWorkspace(sections, blocks, s.id))
       add(
-        'O envio em dia precisa de um Estúdio, Pinta ou Molda incorporado nesta parte, já entregue numa seção de entrega anterior.',
+        'O envio em dia precisa de um Estúdio, Pinta, Molda ou Pensa incorporado nesta parte, já entregue numa seção de entrega anterior.',
       )
     for (const b of blocks) {
       if (!s.blockIds.includes(b.id) || !record(b.content)) continue
       if (
-        (b.content.kind === 'studio' || b.content.kind === 'pinta' || b.content.kind === 'molda') &&
+        (b.content.kind === 'studio' ||
+          b.content.kind === 'pinta' ||
+          b.content.kind === 'molda' ||
+          b.content.kind === 'pensa') &&
         b.content.purpose !== 'experiment' &&
         !isFinalProjectSection(sections, s.id)
       )
@@ -772,7 +784,7 @@ export function sectionCompletionIssues(
 }
 
 /**
- * O espaço de trabalho que o "envio em dia" confere: um Estúdio, Pinta ou Molda incorporado (não a
+ * O espaço de trabalho que o "envio em dia" confere: um Estúdio, Pinta, Molda ou Pensa incorporado (não a
  * galeria, que entrega trabalhos de fora da aula) cuja seção DONA é a de entrega do projeto e vem
  * antes desta (ou é esta). Sem isso não há envio a conferir, e a parte nunca fecharia.
  */
@@ -790,7 +802,8 @@ export function submissionUpToDateWorkspace(
     !record(block.content) ||
     (block.content.kind !== 'studio' &&
       block.content.kind !== 'pinta' &&
-      block.content.kind !== 'molda') ||
+      block.content.kind !== 'molda' &&
+      block.content.kind !== 'pensa') ||
     block.content.gallery ||
     block.content.purpose === 'experiment'
   )
@@ -802,7 +815,7 @@ export function submissionUpToDateWorkspace(
 }
 
 /** Os blocos incorporados com entrega ao professor (o "envio em dia" e a trava da conclusão). */
-export type SubmissionWorkspaceKind = 'studio' | 'pinta' | 'molda'
+export type SubmissionWorkspaceKind = 'studio' | 'pinta' | 'molda' | 'pensa'
 
 /** A comparação do "envio em dia", pura: o members só junta os dois lados e pergunta aqui. */
 export type SubmissionFreshness = 'missing' | 'outdated' | 'fresh'

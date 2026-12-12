@@ -8,8 +8,13 @@ const authHeaders = {
   'x-auth-user-name': 'João Aluno',
   'content-type': 'application/json',
 }
-// Equipe interna (chave-mestra virtual) — ignora a trava.
-const staffHeaders = { ...authHeaders, 'x-auth-user-role': 'staff', 'x-auth-user-status': 'active' }
+// Prévia editorial do Admin, fora da experiência própria de estudo.
+const staffHeaders = {
+  ...authHeaders,
+  'x-auth-user-role': 'staff',
+  'x-auth-user-status': 'active',
+  'x-consumer-id': 'admin-bff',
+}
 
 type App = ReturnType<typeof buildApp>['app']
 const readJson = (res: Response): Promise<any> => res.json()
@@ -187,7 +192,7 @@ describe('Trava sequencial das aulas (estilo Duolingo)', () => {
     expect(attachment.status).toBe(423)
   })
 
-  test('equipe interna (staff) ignora a trava — outline livre + GET 200', async () => {
+  test('prévia editorial no Admin não simula a trava do aluno — outline livre + GET 200', async () => {
     const { app, courses } = buildApp()
     const { slug } = seedSampleCourse(courses, 'curso-trava', 'published', 'adult', true)
     // Sem grant: a chave-mestra virtual da equipe cobre acesso E ignora a trava.

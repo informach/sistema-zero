@@ -56,6 +56,13 @@ describe('identidade da borda', () => {
       accountId: guardian,
       role: 'admin',
       delegatedSession: true,
+      // Só os x-auth-* de identidade, como a borda os deu, para a regra de direitos (5.1).
+      edge: {
+        'x-auth-user-id': USER,
+        'x-auth-user-role': 'admin',
+        'x-auth-user-status': 'active',
+        'x-auth-account-id': guardian,
+      },
     })
     expect(() => actorFromGateway(gateway({ 'x-auth-account-id': 'nao-e-uuid' }))).toThrow(
       'Autenticação necessária',
@@ -141,7 +148,18 @@ describe('HTTP das salas', () => {
     expect(response.status).toBe(201)
     expect(response.headers.get('cache-control')).toBe('private, no-store')
     expect(seen).toEqual({
-      actor: { subjectId: USER, accountId: USER, role: 'admin', delegatedSession: false },
+      actor: {
+        subjectId: USER,
+        accountId: USER,
+        role: 'admin',
+        delegatedSession: false,
+        // O corpo não entra na identidade da borda: só os cabeçalhos injetados pelo gateway.
+        edge: {
+          'x-auth-user-id': USER,
+          'x-auth-user-role': 'admin',
+          'x-auth-user-status': 'active',
+        },
+      },
       input: {
         origin: { kind: 'publication', publicationId: 'p' },
         idempotencyKey: 'chave-de-teste-00001',
@@ -477,5 +495,100 @@ describe('configuração', () => {
         INTERNAL_API_TOKEN: TOKEN,
       }).PORT,
     ).toBe(3019)
+  })
+})
+
+describe('HTTP dos convites (5.3a)', () => {
+  const ROOM = '2b7748bc-d3e3-4aff-bd94-3f514b53c44f'
+  const REQUEST = '9df1b493-4cea-4b36-bec8-7299f054c17d'
+  function invitations(calls: unknown[]) {
+    return {
+      issue: async (actor: { subjectId: string }, roomId: string) => {
+        calls.push(['issue', actor.subjectId, roomId])
+        return { invitation: { id: REQUEST, code: 'c', expiresAt: 'x' } }
+      },
+      resolve: async (code: unknown) => {
+        calls.push(['resolve', code])
+        return { invitation: { audience: 'kids', expiresAt: 'x' } }
+      },
+      request: async (actor: { subjectId: string }, code: unknown) => {
+        calls.push(['request', actor.subjectId, code])
+        return { request: { id: REQUEST, status: 'pending', room: null } }
+      },
+      status: async (_actor: unknown, id: string) => {
+        calls.push(['status', id])
+        return { request: { id, status: 'pending', room: null } }
+      },
+      pending: async (_actor: unknown, roomId: string) => {
+        calls.push(['pending', roomId])
+        return { requests: [] }
+      },
+      decide: async (_actor: unknown, roomId: string, id: string, verdict: string) => {
+        calls.push(['decide', roomId, id, verdict])
+        return { request: { id, status: 'approved', room: null } }
+      },
+    } as unknown as NonNullable<HttpApiDeps['invitations']>
+  }
+  const send = (handle: ReturnType<typeof api>, method: string, path: string, body?: unknown) =>
+    handle(
+      new Request(`http://mp${path}`, {
+        method,
+        headers: gateway(),
+        ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+      }),
+    )
+
+  test('cada rota chama a operação certa, com a identidade da borda', async () => {
+    const calls: unknown[] = []
+    const handle = api({}, { invitations: invitations(calls) })
+    expect((await send(handle, 'POST', `/v1/rooms/${ROOM}/invitations`, {})).status).toBe(201)
+    expect((await send(handle, 'POST', '/v1/invitations/resolve', { code: 'abc' })).status).toBe(
+      200,
+    )
+    expect((await send(handle, 'POST', '/v1/invitations/request', { code: 'abc' })).status).toBe(
+      201,
+    )
+    expect((await send(handle, 'GET', `/v1/admissions/${REQUEST}`)).status).toBe(200)
+    expect((await send(handle, 'GET', `/v1/rooms/${ROOM}/admissions`)).status).toBe(200)
+    expect(
+      (await send(handle, 'POST', `/v1/rooms/${ROOM}/admissions/${REQUEST}/approve`, {})).status,
+    ).toBe(200)
+    expect(calls).toEqual([
+      ['issue', USER, ROOM],
+      ['resolve', 'abc'],
+      ['request', USER, 'abc'],
+      ['status', REQUEST],
+      ['pending', ROOM],
+      ['decide', ROOM, REQUEST, 'approve'],
+    ])
+  })
+
+  test('método errado, token ausente e serviço desligado recusam sem chamar nada', async () => {
+    const calls: unknown[] = []
+    const handle = api({}, { invitations: invitations(calls) })
+    expect((await send(handle, 'GET', `/v1/rooms/${ROOM}/invitations`)).status).toBe(405)
+    expect((await send(handle, 'POST', `/v1/admissions/${REQUEST}`, {})).status).toBe(405)
+    expect((await send(handle, 'GET', '/v1/invitations/request')).status).toBe(405)
+    // Outra grafia do verbo não decide nada (nem vira recusa).
+    for (const verb of ['Approve', 'DENY', 'aprovar'])
+      expect(
+        (await send(handle, 'POST', `/v1/rooms/${ROOM}/admissions/${REQUEST}/${verb}`, {})).status,
+      ).toBe(404)
+    const headers = gateway()
+    headers.delete('x-internal-token')
+    expect(
+      (
+        await handle(
+          new Request('http://mp/v1/invitations/resolve', {
+            method: 'POST',
+            headers,
+            body: '{"code":"abc"}',
+          }),
+        )
+      ).status,
+    ).toBe(401)
+    expect(calls).toEqual([])
+    const off = api({})
+    expect((await send(off, 'POST', '/v1/invitations/resolve', { code: 'abc' })).status).toBe(503)
   })
 })

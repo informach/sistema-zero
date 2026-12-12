@@ -1,0 +1,154 @@
+import { z } from 'zod'
+import { InstantSchema } from '../contracts'
+import { IdentityUuidSchema } from '../identity'
+import { STUDIO_PROJECT_ID_PATTERN } from '../studio/project-format'
+
+/**
+ * "Mostrar uma criação" no Mural do Explorador (proposta visual de 11/12/2026, pranchas P9 e P10):
+ * a criança de 7 e 8 anos escolhe um jogo do Estúdio, marca os três combinados e PEDE para um
+ * adulto. O pedido não publica nada: fica guardado no Members até o responsável decidir no Família.
+ * Aprovado, a publicação segue o caminho de sempre do Estúdio (`studioPublishStandalone`), que confere
+ * o pedido aprovado do projeto antes de criar o post e o marca como publicado depois.
+ *
+ * Os estados:
+ * - `pendente`: esperando um adulto;
+ * - `aprovado`: o adulto liberou; falta a criança colocar no Mural pelo Estúdio;
+ * - `recusado`: não foi desta vez (com um recado curto do adulto);
+ * - `publicado`: a publicação aprovada entrou no Mural.
+ */
+export const PEDIDO_MURAL_ESTADOS = ['pendente', 'aprovado', 'recusado', 'publicado'] as const
+export const PedidoMuralEstadoSchema = z.enum(PEDIDO_MURAL_ESTADOS)
+export type PedidoMuralEstado = z.infer<typeof PedidoMuralEstadoSchema>
+
+/** Os estados em que o pedido ainda está aberto (um por projeto). */
+export const PEDIDO_MURAL_ABERTOS = [
+  'pendente',
+  'aprovado',
+] as const satisfies readonly PedidoMuralEstado[]
+
+export const PEDIDO_MURAL_TITULO_MAX = 120
+export const PEDIDO_MURAL_DESCRICAO_MAX = 140
+export const PEDIDO_MURAL_RECADO_MAX = 140
+/** A miniatura guardada com a criação (data URL pequena), o mesmo teto da lista de criações. */
+export const PEDIDO_MURAL_CAPA_MAX = 20_000
+/** Quantos pedidos abertos a criança pode ter ao mesmo tempo. */
+export const PEDIDO_MURAL_ABERTOS_MAX = 10
+/** Quantos pedidos a criança vê no Mural (os mais recentes). */
+export const PEDIDO_MURAL_LISTA_MAX = 20
+
+/**
+ * Os três combinados da prancha P10 ("Antes de mostrar, confira com um adulto"). A criança marca os
+ * três antes de pedir; o responsável lê os mesmos três no Família.
+ */
+export const COMBINADOS_DO_MURAL = [
+  { titulo: 'Sem o seu nome completo', texto: 'O nome do jogo não diz quem você é.' },
+  { titulo: 'Sem foto de pessoas', texto: 'Só desenhos e personagens do jogo.' },
+  { titulo: 'Sem escola, endereço ou telefone', texto: 'Nada que mostre onde você está.' },
+] as const
+
+/** O recado que a criança lê quando o adulto recusa sem escrever nada. */
+export const RECADO_PADRAO_DA_RECUSA = 'Um adulto da sua família preferiu não mostrar desta vez.'
+
+/** O id do projeto do Estúdio (o mesmo formato que o hub aceita como identidade do projeto). */
+export const PedidoMuralProjetoIdSchema = z.string().regex(STUDIO_PROJECT_ID_PATTERN)
+
+const titulo = z.string().trim().min(1).max(PEDIDO_MURAL_TITULO_MAX)
+const descricao = z.string().trim().min(1).max(PEDIDO_MURAL_DESCRICAO_MAX)
+const recado = z.string().trim().min(1).max(PEDIDO_MURAL_RECADO_MAX)
+
+/** Só imagem em data URL, até o teto da miniatura (nunca um endereço de fora). */
+export const PedidoMuralCapaSchema = z
+  .string()
+  .max(PEDIDO_MURAL_CAPA_MAX)
+  .refine((value) => /^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(value), {
+    message: 'A capa precisa ser a miniatura da criação.',
+  })
+
+export function capaDoPedido(value: string | null | undefined): string | null {
+  const parsed = PedidoMuralCapaSchema.safeParse(value)
+  return parsed.success ? parsed.data : null
+}
+
+/** O que a tela do Kids manda: o projeto escolhido e os três combinados marcados. */
+export const PedidoMuralPedirSchema = z.strictObject({
+  projetoId: PedidoMuralProjetoIdSchema,
+  /** Os três combinados marcados (a tela só libera o botão com os três). */
+  combinados: z.literal(true),
+  descricao: descricao.nullable().default(null),
+})
+export type PedidoMuralPedir = z.infer<typeof PedidoMuralPedirSchema>
+
+/**
+ * O que o BFF do Kids manda ao Members: o pedido da tela com o nome e a miniatura que o BFF leu da
+ * conta da criança (nunca o que o navegador disse).
+ */
+export const PedidoMuralNovoSchema = z.strictObject({
+  projetoId: PedidoMuralProjetoIdSchema,
+  combinados: z.literal(true),
+  titulo,
+  descricao: descricao.nullable().default(null),
+  capa: PedidoMuralCapaSchema.nullable().default(null),
+})
+export type PedidoMuralNovo = z.infer<typeof PedidoMuralNovoSchema>
+
+/** Um pedido como a criança vê no Mural. */
+export const PedidoMuralSchema = z.strictObject({
+  id: IdentityUuidSchema,
+  projetoId: PedidoMuralProjetoIdSchema,
+  titulo,
+  capa: PedidoMuralCapaSchema.nullable(),
+  estado: PedidoMuralEstadoSchema,
+  /** O recado curto do adulto (só na recusa). */
+  recado: recado.nullable(),
+  criadoEm: InstantSchema,
+  decididoEm: InstantSchema.nullable(),
+})
+export type PedidoMural = z.infer<typeof PedidoMuralSchema>
+
+export const PedidosMuralSchema = z.strictObject({
+  pedidos: z.array(PedidoMuralSchema).max(PEDIDO_MURAL_LISTA_MAX).readonly(),
+})
+export type PedidosMural = z.infer<typeof PedidosMuralSchema>
+
+/** A resposta do pedido: o pedido como ficou (o mesmo, quando já havia um aberto). */
+export const PedidoMuralCriadoSchema = z.strictObject({ pedido: PedidoMuralSchema })
+
+/** Os pedidos que esperam o responsável, com a capa e o nome. */
+export const PedidosMuralDoResponsavelSchema = z.strictObject({
+  profileId: IdentityUuidSchema,
+  pedidos: z
+    .array(
+      z.strictObject({
+        id: IdentityUuidSchema,
+        titulo,
+        descricao: descricao.nullable(),
+        capa: PedidoMuralCapaSchema.nullable(),
+        criadoEm: InstantSchema,
+      }),
+    )
+    .max(PEDIDO_MURAL_ABERTOS_MAX)
+    .readonly(),
+})
+export type PedidosMuralDoResponsavel = z.infer<typeof PedidosMuralDoResponsavelSchema>
+
+/** A decisão do responsável: aprovar, ou recusar com um recado curto opcional. */
+export const DecisaoPedidoMuralSchema = z.discriminatedUnion('decisao', [
+  z.strictObject({ decisao: z.literal('aprovar') }),
+  z.strictObject({ decisao: z.literal('recusar'), recado: recado.nullable().default(null) }),
+])
+export type DecisaoPedidoMural = z.infer<typeof DecisaoPedidoMuralSchema>
+
+export const DecisaoPedidoMuralFeitaSchema = z.strictObject({
+  id: IdentityUuidSchema,
+  estado: z.enum(['aprovado', 'recusado']),
+})
+
+/** O que a publicação do Estúdio pergunta: há um pedido aprovado para este projeto? */
+export const LiberacaoDoMuralSchema = z.strictObject({
+  liberado: z.boolean(),
+  pedidoId: IdentityUuidSchema.nullable(),
+})
+export type LiberacaoDoMural = z.infer<typeof LiberacaoDoMuralSchema>
+
+/** A publicação aprovada entrou no Mural: o post do jogo (`playId`). */
+export const PedidoMuralPublicadoSchema = z.strictObject({ playId: IdentityUuidSchema })

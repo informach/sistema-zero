@@ -14,7 +14,20 @@ function setup(granted: Record<string, CreatorCapability[]> = {}) {
   const policy = new Map<AgeBand, CreatorCapability[]>()
   const asked: string[] = []
   const service = new ToolAccessService({
-    policy: { policy: async () => new Map(policy), save: async () => {} },
+    policy: {
+      policy: async () => new Map(policy),
+      entries: async () =>
+        [...policy].map(([band, capabilities]) => ({
+          band,
+          capabilities,
+          revision: '2026-12-11T00:00:00.000000Z',
+        })),
+      history: async () => [],
+      save: async (band, capabilities) => {
+        policy.set(band, [...capabilities])
+        return { capabilities, revision: '2026-12-11T00:00:00.000001Z' }
+      },
+    },
     learners: {
       retained: async () => [],
       retain: async () => {},
@@ -72,7 +85,7 @@ describe('ferramentas do adulto (faixa Realizador)', () => {
     expect(asked).toEqual([ANA])
   })
 
-  test('o portão recusa a ferramenta que o adulto não tem; a equipe passa', async () => {
+  test('o portão respeita a mesma política em contas comuns e da equipe', async () => {
     const { policy, gate } = setup({ [ANA]: ['pinta'] })
     policy.set('realizador', ['studio'])
     await expect(gate.assert(ANA, 'studio')).resolves.toBeUndefined()
@@ -85,6 +98,10 @@ describe('ferramentas do adulto (faixa Realizador)', () => {
     expect((refused as Error).message).toBe(
       'Esta ferramenta não está liberada para a faixa Realizador.',
     )
-    await expect(gate.assert(ANA, 'pensa', true)).resolves.toBeUndefined()
+    const staffRefused = await gate.assert(ANA, 'pensa', true).then(
+      () => null,
+      (error: unknown) => error,
+    )
+    expect(staffRefused).toBeInstanceOf(AccessDeniedError)
   })
 })

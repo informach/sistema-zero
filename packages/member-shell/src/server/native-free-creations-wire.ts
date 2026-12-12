@@ -1,3 +1,4 @@
+import { PedagogicalVerifiedContentSchema } from '@sistemazero/core/pedagogical-events'
 import 'server-only'
 import { CONTENT_FINGERPRINT_PATTERN } from '@sistemazero/core/creations'
 import {
@@ -85,6 +86,7 @@ export const NativeFreeInputs = {
     uploadedParts: z.array(hash).max(128).optional(),
     verifiedPartHashes: z.array(hash).max(128).optional(),
     verifiedFormatVersion: format.optional(),
+    pedagogicalContent: PedagogicalVerifiedContentSchema.optional(),
     numberedProof: NumberedCreationProofSchema.optional(),
     paletteProof: PintaPaletteCommitProofSchema.optional(),
     studioProof: StudioSealedCommitProofSchema.optional(),
@@ -180,6 +182,7 @@ export const NativeFreeReplies = {
         'lesson-studio': revision,
         'lesson-pinta': revision,
         'lesson-molda': revision,
+        'lesson-pensa': revision,
       }),
     }),
   ),

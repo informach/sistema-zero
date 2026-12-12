@@ -230,7 +230,7 @@ guia não inventa nomes.
 |---|---|---|---|
 | Preferência de instituição principal (Auth, P1-02/F2) | `ProfileAffiliation.principalPreference` | `ProfileAffiliationDirectory` | Principal `unknown`: perfil com vínculo ativo fica guardado |
 | Lista S2S dos vínculos atuais (Auth) | `POST /auth/internal/profile-help-affiliations` | `ProfileAffiliationDirectory.read` | Fonte completa atual implementada; consumidor nativo em qualificação. Não depende da lista do login. Conserva prazo até aceitar o pedido; falha nunca vira ausência de vínculo. Ver `fontes-atuais-ajuda-eventos.md`. |
-| Destino institucional (Institutions, F2) | `HelpRoute` com dono `institution` | entrega do pedido | Política testada, nunca entregue |
+| Destino institucional (Institutions, F2) | `HelpRoute` com dono `institution` | entrega do pedido | Entregue desde 10/12/2026 só na oficina da turma da escola, com a educadora conferida (ela atende no app Escola; a Caixa da equipe do Sistema Zero não vê, decisão da dona). A fila de coordenação da escola (ajuda geral com principal) segue guardada com a família |
 | Contexto de execução e tentativa (P1-11) | origem `activity`/`journey_execution` | `HelpRequestService` | Atividade conferida pela P1-03, sem tela do player |
 | Ocorrência e educador da oficina oficial (P1-15/P1-16) | origem `workshop_occurrence` | `HelpRequestService` | 503 "ainda não disponível" |
 | Lista S2S dos responsáveis de um perfil (Auth) | aviso por e-mail ao responsável | — | Sem aviso externo de recado (indicador de não lidas e leitura em `/pais`) |

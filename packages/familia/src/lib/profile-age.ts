@@ -1,14 +1,15 @@
 import { ageInFullYears } from '@sistemazero/core/age-bands'
 
-const PROFILE_AGE_ERROR_MESSAGE = 'Esta comunidade é para crianças menores de 18 anos.'
+export const PROFILE_AGE_ERROR_MESSAGE =
+  'Novos alunos podem entrar no Kids até os 24 anos completos.'
 
 /**
- * A mesma recusa (`PROFILE_AGE_RESTRICTED`) num perfil que JÁ existe: quem completou 18 anos sem a
- * data cadastrada não perde o perfil, só a data de 18 anos ou mais não entra. A frase não fala de
+ * A mesma recusa (`PROFILE_AGE_RESTRICTED`) num perfil que JÁ existe: quem completou 25 anos sem a
+ * data cadastrada não perde o perfil, só a data de 25 anos ou mais não entra. A frase não fala de
  * criança (o perfil pode ser de quem já é adulto) e diz que nada mudou.
  */
-const PROFILE_AGE_EDIT_MESSAGE =
-  'A plataforma só aceita datas de quem tem menos de 18 anos. O perfil continua funcionando.'
+export const PROFILE_AGE_EDIT_MESSAGE =
+  'Novos cadastros no Kids vão até os 24 anos completos. O perfil existente continua funcionando.'
 
 /** A frase da recusa pela idade: a da criação ou a da edição de um perfil que já existe. */
 export function profileAgeMessage(editing: boolean): string {
@@ -25,7 +26,7 @@ export function profileAgeOn(birthDate: string | null | undefined, today: string
   return age === null || age < 0 || age > 120 ? null : age
 }
 
-/** A data representa alguém com 18 anos completos na data `today`? */
+/** A data representa alguém com 25 anos completos na data `today`? */
 export function isProfileAgeRestricted(birthDate: string, today: string): boolean {
-  return (ageInFullYears(birthDate, today) ?? 0) >= 18
+  return (ageInFullYears(birthDate, today) ?? 0) >= 25
 }

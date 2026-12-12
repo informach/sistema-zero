@@ -16,12 +16,13 @@ import {
 } from '@sistemazero/core/learning-difficulty'
 import { and, asc, count, eq, inArray, isNull, ne, or, type SQL, sql } from 'drizzle-orm'
 import { blockRevisionFingerprint } from '../../../domain/course/block-revision'
-import type {
-  Course,
-  Lesson,
-  LessonAttachment,
-  LessonBlock,
-  Module,
+import {
+  type Course,
+  type Lesson,
+  type LessonAttachment,
+  type LessonBlock,
+  type Module,
+  normalizeSituations,
 } from '../../../domain/course/course'
 import {
   CloneSameAudienceError,
@@ -193,6 +194,9 @@ function buildCourseMetadata(fields: CourseFields): Record<string, unknown> | nu
   const metadata: Record<string, unknown> = {}
   if (fields.salesPageUrl) metadata.salesPageUrl = fields.salesPageUrl
   if (fields.salesOfferRef) metadata.salesOfferRef = fields.salesOfferRef
+  if (fields.deliverable?.trim()) metadata.deliverable = fields.deliverable.trim()
+  const situations = normalizeSituations(fields.situations)
+  if (situations.length > 0) metadata.situations = situations
   // ⚠️ TRIM antes de guardar (e não só p/ filtrar): um id com espaço sobreviveria aqui e
   // nunca casaria com o catálogo do studio — bloco que a criança ganhou e nunca aparece.
   // Espelha o `normalizeUnlockBlocks` do caminho de UPDATE.
@@ -323,7 +327,7 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
           eq(lessons.courseId, courseId),
           eq(lessons.isPublished, true),
           isNull(lessonBlocks.archivedAt),
-          inArray(lessonBlocks.kind, ['studio', 'pinta', 'molda']),
+          inArray(lessonBlocks.kind, ['studio', 'pinta', 'molda', 'pensa']),
           lessonContentAvailable(lessons.id),
         ),
       )
@@ -1204,7 +1208,7 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
     // domínio, então uma divergência aqui passaria batida nos testes.
     const gating = or(
       and(
-        inArray(lessonBlocks.kind, ['studio', 'pinta', 'molda']),
+        inArray(lessonBlocks.kind, ['studio', 'pinta', 'molda', 'pensa']),
         sql`coalesce(${lessonBlocks.content}->>'purpose', 'submission') <> 'experiment'`,
       ),
       and(eq(lessonBlocks.kind, 'interactive'), sql`${lessonBlocks.content}->>'required' = 'true'`),

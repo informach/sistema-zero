@@ -1,4 +1,10 @@
-import { type JeitoPredictionScene, validatePredictionQuiz } from '@sistemazero/core/learning'
+import {
+  type CenaVivaPredictionScene,
+  type CenaVivaPredictionStage,
+  copiaDoPalcoDaPrevisao,
+  type JeitoPredictionScene,
+  validatePredictionQuiz,
+} from '@sistemazero/core/learning'
 import {
   type QuizQuestionSpeech,
   type SceneVozes,
@@ -139,6 +145,10 @@ export interface MemberQuizContent {
       | 'arma-placar'
       // ⭐ O Jogo do Meu Jeito reescrito (29/11/2026): a lista única do core.
       | JeitoPredictionScene
+      // ⭐ A Cena Viva (Explorador, 11/12/2026).
+      | CenaVivaPredictionScene
+    /** O palco parado da Cena Viva: não tem gabarito, vai inteiro (copiado campo a campo). */
+    predictionStage?: CenaVivaPredictionStage
     prompt: string
     choices: QuizChoice[]
     /** Só a pronúncia da PERGUNTA: a da explicação contaria o gabarito. */
@@ -163,6 +173,7 @@ export function toMemberFacingQuizContent(block: QuizBlock): MemberQuizContent {
       id: q.id,
       prompt: q.prompt,
       ...(q.predictionScene ? { predictionScene: q.predictionScene } : {}),
+      ...(q.predictionStage ? { predictionStage: copiaDoPalcoDaPrevisao(q.predictionStage) } : {}),
       choices: q.choices.map((c) => ({ id: c.id, label: c.label })),
       ...(q.zappySpeech?.question ? { zappySpeech: { question: q.zappySpeech.question } } : {}),
     })),

@@ -1,0 +1,340 @@
+/* ============================================================
+   ARQUITETO (13–14 anos), proposta visual de 11/12/2026: a mesma plataforma, um passo mais
+   densa, com cartões em relevo, menu de 232px com ladrilhos pequenos e os números da semana
+   à vista. Tudo escopado em `[data-band="arquiteto"]` (posto pelo menu, pelo
+   `PlatformSupports` e no <html>), em `@layer components` para as utilitárias de quem chama
+   continuarem valendo. As outras faixas não mudam.
+   ============================================================ */
+@layer components {
+  /* ── Menu ─────────────────────────────────────────────────── */
+  .kids-menu[data-band="arquiteto"] {
+    --kids-menu-width: 14.5rem;
+    padding-left: 0.875rem;
+    padding-right: 0.875rem;
+  }
+  .kids-menu[data-band="arquiteto"] nav {
+    gap: 0.25rem;
+  }
+  .aq-tile {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    flex: none;
+    border-radius: 0.625rem;
+    background: var(--aq-cor, var(--sz-action));
+    color: #fff;
+  }
+  .aq-tile svg {
+    color: #fff;
+  }
+
+  /* O item ativo: contorno na cor de ação sobre um véu dela (a pílula cheia das outras faixas
+     brigava com os ladrilhos coloridos). */
+  .kids-menu[data-band="arquiteto"] a[aria-current="page"] {
+    background: color-mix(in oklab, var(--sz-action) 22%, transparent);
+    box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--sz-action) 70%, white);
+    color: #fff;
+  }
+  .aq-menu-item {
+    display: flex;
+    height: 2.75rem;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0 0.5rem;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    color: var(--menu-texto);
+  }
+  .aq-menu-item:hover {
+    background: var(--menu-vidro);
+    color: #fff;
+  }
+  .kids-menu[data-band="arquiteto"] > nav > a,
+  .kids-menu[data-band="arquiteto"] > nav summary {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+  /* ── Selo da faixa e números da semana ─────────────────────── */
+  .aq-faixa {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.3125rem 0.75rem 0.3125rem 0.4375rem;
+    border-radius: 999px;
+    background: #ddf0e5;
+    color: #0b7a3e;
+    font-weight: 900;
+    font-size: 0.8125rem;
+    white-space: nowrap;
+  }
+  .aq-faixa i {
+    width: 1.125rem;
+    height: 1.125rem;
+    border-radius: 999px;
+    background: #0b7a3e;
+  }
+  .aq-stats {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+  .aq-stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.375rem 0.625rem;
+    border-radius: 0.75rem;
+    font-weight: 900;
+    font-size: 1.0625rem;
+  }
+  .aq-stat--fogo {
+    color: #e8590c;
+  }
+  .aq-stat--xp {
+    color: var(--sz-action);
+  }
+  .aq-stat--moeda {
+    color: #8a6000;
+  }
+  .aq-moeda {
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 999px;
+    background: #ffc02e;
+    box-shadow: inset 0 0 0 3px #e8a317;
+  }
+
+  /* ── Cartões com relevo e títulos um passo menores ─────────── */
+  [data-band="arquiteto"] {
+    --raio-carta: 1.375rem;
+  }
+  [data-band="arquiteto"] .kids-carta {
+    border-color: transparent;
+    box-shadow:
+      0 0 0 1.5px var(--pen-linha),
+      0 4px 0 1.5px var(--pen-degrau-cartao);
+  }
+
+  /* ── Galerias e telas iniciais das ferramentas (pranchas G1, G5 a G9) ──
+     Os cartões e as pílulas compartilhados das quatro ferramentas (`tool-chrome.css`) ganham o
+     relevo dos cartões da faixa: contorno fino e o degrau por baixo. */
+  [data-band="arquiteto"] .sz-tool-card,
+  [data-band="arquiteto"] .sz-tool-guide {
+    border-color: transparent;
+    border-radius: 1.375rem;
+    box-shadow:
+      0 0 0 1.5px var(--pen-linha),
+      0 4px 0 1.5px var(--pen-degrau-cartao);
+  }
+  [data-band="arquiteto"] .sz-tool-card-title,
+  [data-band="arquiteto"] .sz-tool-guide__title {
+    font-size: 1rem;
+  }
+  [data-band="arquiteto"] .sz-tool-pill--primary {
+    box-shadow: 0 4px 0 var(--sz-action-step);
+  }
+  [data-band="arquiteto"] .sz-tool-pill--primary:active:not(:disabled) {
+    box-shadow: 0 1px 0 var(--sz-action-step);
+    transform: translateY(3px);
+  }
+
+  /* ── Peças das telas do Arquiteto ──────────────────────────── */
+  .aq-carta {
+    border-radius: 1.375rem;
+    background: var(--card);
+    box-shadow:
+      0 0 0 1.5px var(--pen-linha),
+      0 4px 0 1.5px var(--pen-degrau-cartao);
+  }
+  .aq-rotulo {
+    font-size: 0.78rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .aq-etq {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.1875rem 0.625rem;
+    border-radius: 0.5rem;
+    background: var(--chao-alt, #eff3f9);
+    color: var(--muted-foreground);
+    font-weight: 800;
+    font-size: 0.8125rem;
+  }
+  .aq-lin {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 0.75rem 0.875rem;
+    border-radius: 0.875rem;
+  }
+  .aq-barra {
+    flex: 1;
+    min-width: 3.75rem;
+    height: 0.75rem;
+    border-radius: 999px;
+    background: #dde5f0;
+    overflow: hidden;
+  }
+  .aq-barra > i {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: #2fbf71;
+    box-shadow:
+      inset 0 -4px 0 rgb(0 0 0 / 0.12),
+      inset 0 4px 0 rgb(255 255 255 / 0.3);
+  }
+  .aq-ver {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    color: var(--sz-action);
+    font-weight: 900;
+    font-size: 0.8125rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  /* Botão em relevo do Arquiteto: a borda de baixo é sombra dura num tom mais escuro. */
+  .aq-botao {
+    display: inline-flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    padding: 0 1.5rem;
+    border-radius: 0.875rem;
+    font-weight: 900;
+    font-size: 1.0625rem;
+    background: var(--sz-action);
+    color: #fff;
+    box-shadow: 0 4px 0 var(--sz-action-step);
+    transition:
+      transform 0.1s,
+      box-shadow 0.1s;
+  }
+  .aq-botao:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--sz-action-step);
+  }
+  .aq-botao--verde {
+    background: #0b7a54;
+    box-shadow: 0 4px 0 #005639;
+  }
+  .aq-botao--verde:active {
+    box-shadow: 0 1px 0 #005639;
+  }
+  .aq-botao--branco {
+    background: var(--card);
+    color: var(--sz-action);
+    box-shadow:
+      0 0 0 2px var(--pen-linha),
+      0 4px 0 1.5px var(--pen-degrau-cartao);
+  }
+  .aq-botao--branco:active {
+    box-shadow:
+      0 0 0 2px var(--pen-linha),
+      0 1px 0 1.5px var(--pen-degrau-cartao);
+  }
+  /* As respostas de escolha única (a primeira vez, a liga só para mim). */
+  .aq-opcao {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem;
+    border-radius: 1rem;
+    background: var(--card);
+    text-align: left;
+    box-shadow:
+      0 0 0 2px var(--pen-linha),
+      0 4px 0 1.5px var(--pen-degrau-cartao);
+  }
+  .aq-opcao b {
+    font-weight: 900;
+  }
+  .aq-opcao span {
+    font-weight: 700;
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+  }
+  .aq-opcao--on {
+    background: var(--sz-over-action);
+    color: var(--sz-action);
+    box-shadow:
+      0 0 0 3px var(--sz-action),
+      0 4px 0 3px var(--sz-action-step);
+  }
+  .aq-opcao:disabled {
+    opacity: 0.7;
+  }
+  .aq-kpi {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+  .aq-kpi b {
+    font-family: var(--font-display, "Baloo 2"), Nunito, sans-serif;
+    font-size: 1.875rem;
+    line-height: 1;
+  }
+  .aq-kpi span {
+    font-size: 0.8125rem;
+    font-weight: 800;
+    color: var(--muted-foreground);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  /* Os números no rodapé do menu (depois dos gerais, que eles refinam). */
+  .aq-stats--menu {
+    gap: 0.375rem;
+  }
+  .aq-stats--menu .aq-stat {
+    flex: 1;
+    justify-content: center;
+    gap: 0.25rem;
+    padding: 0.3125rem 0.25rem;
+    border-radius: 999px;
+    background: var(--menu-vidro);
+    font-size: 0.8125rem;
+  }
+  .aq-stats--menu .aq-stat svg {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+  .aq-stats--menu .aq-stat--xp {
+    color: #8fb0ff;
+  }
+  .aq-stats--menu .aq-stat--moeda {
+    color: #ffc02e;
+  }
+  .aq-stats--menu .aq-moeda {
+    width: 0.875rem;
+    height: 0.875rem;
+    box-shadow: inset 0 0 0 2px #e8a317;
+  }
+}
+
+/* O título das páginas um passo menor. FORA de camada de propósito: o tamanho do
+   `KidsPageHeader` vem de uma utilitária (camada de utilitárias), que venceria qualquer regra
+   em `@layer components`. */
+[data-band="arquiteto"] main h1.sz-display {
+  font-size: clamp(1.875rem, 2.7vw, 2.375rem);
+}
+
+/* "Abrir a aula" no recado (prancha H3): o caminho de volta à parte vira botão em relevo. */
+[data-band="arquiteto"] a.sz-recado-aula {
+  min-height: 2.75rem;
+  align-items: center;
+  border: 0;
+  border-radius: 0.875rem;
+  background: var(--sz-action);
+  color: #fff;
+  font-weight: 900;
+  text-decoration: none;
+  box-shadow: 0 4px 0 var(--sz-action-step);
+}

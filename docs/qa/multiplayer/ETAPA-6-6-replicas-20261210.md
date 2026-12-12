@@ -224,7 +224,7 @@ ordem inversa) e o staging volta a passar.
 5. **Build e deploy iguais a `.railway/staging-services/multiplayer.json`:** construtor Dockerfile,
    `packages/multiplayer/Dockerfile`, os caminhos vigiados do arquivo, preDeploy
    `bun run --filter @sistemazero/multiplayer db:migrate`, start
-   `bun run --filter @sistemazero/multiplayer start`, healthcheck `/readyz` com 120 s, overlap 30 s,
+   `bun packages/multiplayer/src/index.ts` (direto: ver "Ativação feita"), healthcheck `/readyz` com 120 s, overlap 30 s,
    draining 60 s e até 3 reinícios.
 6. **Variáveis do `multiplayer`** (só estas; nome a mais vira exclusão no plano):
    - `NODE_ENV=production`, `APP_ENV=staging`, `PORT=3019`, `HOST=::`, `DATABASE_POOL_MAX=10`;
@@ -266,9 +266,47 @@ ordem inversa) e o staging volta a passar.
     - um redeploy do `multiplayer` com a sala aberta: nos logs, `app.drained` com `transferred` 1 e a
       sala continuando no outro processo (o jogador volta sozinho).
 
+## Ativação feita (11/12/2026)
+
+- Passos 1–2 (10/12): bucket `sz-multiplayer-checkpoints-staging` privado, token R2 restrito a ele,
+  segredos gerados fora do repositório.
+- Passo 3: `redis-multiplayer` (template Redis 8.2, us-west2, volume `/data`, sem TCP proxy).
+- Passos 4–6: `multiplayer` (2 réplicas us-west2, Dockerfile, sem domínio público), configuração do
+  arquivo do serviço e as variáveis listadas; os segredos entraram pela CLI (`--stdin`). A origem
+  (repositório, branch `staging`) foi ligada por último e já subiu um primeiro deploy nativo; o
+  autodeploy nativo foi desligado logo depois (`serviceInstanceAutoDeployUpdate`,
+  `enabled=false` conferido).
+- Passos 7–8: as três variáveis da borda e `MULTIPLAYER_SOCKET_URL` nos dois apps.
+- Passo 9: plano com o id = nada a mudar (o volume do Redis não aparece); contraprova sem o id = 7
+  exclusões (as variáveis, o serviço e o Redis).
+- Passo 10: `RAILWAY_MULTIPLAYER_SERVICE_ID` posta antes do deploy seguinte.
+- Passo 11: CI 48692552295 (`services=auto` desde a61e0cc88e, que inclui o Multiplayer pelo Core):
+  guarda do autodeploy e plano verdes; `multiplayer` e `api-gateway` publicados em 4cece7cad0.
+- Passo 12: dois `app.started` com `processId` diferentes, sem `node.announce_failed`, sem aviso
+  nem erro; `/readyz` pelo healthcheck. **Achado:** na troca de deploy, o Railway mandou o SIGTERM
+  e o servidor não registrou nem `app.shutdown`: `bun run --filter … start` não repassa o sinal ao
+  processo do servidor, então a drenagem nunca rodava (o Members, com o entrypoint direto,
+  registra `app.shutdown signal=SIGTERM`). Conserto: a partida passa a ser
+  `bun packages/multiplayer/src/index.ts` (arquivo do serviço e `CMD` do Dockerfile). O mesmo
+  defeito vale para os serviços que ainda partem por `bun run --filter` (api-gateway, auth,
+  catalog, payments e outros): desligamento sem a rotina deles.
+
+- Conserto da partida integrado em 4b66a87166 (CI 48702540923, onda completa verde). Redeploy do
+  `multiplayer` (f8a10710) com a partida nova: as duas réplicas antigas registraram
+  `app.shutdown signal=SIGTERM` e `app.drained` (transferred 0, sem sala aberta) em menos de 1 s;
+  as novas, dois `app.started` com `processId` diferentes.
+- **Achado da onda:** ao aplicar a mudança de configuração do `multiplayer` (o comando de partida),
+  o próprio Railway disparou um deploy da origem sem branch, que caiu na cabeça da `main`
+  (16a89d7913, sem o pacote: FAILED, "couldn't locate the dockerfile"). O CI publicou o SHA certo
+  logo depois. Vale para os serviços de origem sem branch (Institutions, Escola, IA, Multiplayer):
+  mudança de build/deploy no arquivo do serviço gera esse deploy extra da `main`; nos que existem na
+  `main`, ele pode subir por instantes o código da `main` até a onda do CI chegar.
+
 ## Pendências
 
-- A ativação acima (nada foi criado).
+- A sala pela borda com duas pessoas (conta da equipe) e um redeploy com a sala aberta
+  (`transferred` 1).
+- O deploy extra da `main` quando a IaC muda a configuração de um serviço de origem sem branch.
 - O volume do Redis do template no plano da IaC (passo 9): não dá para provar sem o painel.
 - `MP_NODE_ADDRESS=auto` supõe um IP privado por família no contêiner do Railway; conferido no
   passo 12.

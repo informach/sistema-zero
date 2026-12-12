@@ -159,6 +159,20 @@ export class LearnerBandService {
     return views
   }
 
+  /** Presentation only: use the last authoritative snapshot without a network refresh or writes.
+   * A missing snapshot remains unknown; this method never grants a capability. */
+  async presentationOf(identity: LearningStorageIdentity): Promise<LearnerAgeBandView> {
+    if (identity.kind === 'adult_account') return ADULT_LEARNER_BAND_READING.view
+    try {
+      const snapshot = (await this.deps.snapshots.find([identity.profileId])).find(
+        (item) => item.profileId.toLowerCase() === identity.profileId.toLowerCase(),
+      )
+      return snapshot ? learnerBandReading(snapshot, true).view : UNKNOWN_LEARNER_BAND_READING.view
+    } catch {
+      return UNKNOWN_LEARNER_BAND_READING.view
+    }
+  }
+
   /** A faixa de quem está na sessão (a identidade do armazenamento da aprendizagem). */
   async readingOf(
     identity: LearningStorageIdentity,

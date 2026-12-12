@@ -12,6 +12,7 @@ import {
   useLessonLearning,
 } from '@sistemazero/member-shell/components/lesson-sections'
 import { LiveClassroom } from '@sistemazero/member-shell/components/live/live-classroom'
+import { LiveRoomOptionsProvider } from '@sistemazero/member-shell/components/live/live-room-options'
 import {
   LiveLessonClosed,
   LiveLessonSkeleton,
@@ -62,7 +63,13 @@ export function LiveRoomClient({
   voiceInput,
   helpRequests,
   initialLesson,
-}: { sessionId: string; initialRoom?: LiveRoomView | null } & Viewer) {
+  perguntaParaQuemConduz = false,
+}: {
+  sessionId: string
+  initialRoom?: LiveRoomView | null
+  /** O Inventor manda a pergunta só para quem conduz (prancha P12). */
+  perguntaParaQuemConduz?: boolean
+} & Viewer) {
   // Estável: a sala memoriza a aula pelo slot, e um `renderLesson` novo a refaria inteira.
   const renderLesson = useCallback(
     (slot: LiveLessonSlotProps) => (
@@ -80,8 +87,11 @@ export function LiveRoomClient({
     ),
     [viewerId, viewerWatermark, lessonDraftsEnabled, voiceInput, helpRequests, initialLesson],
   )
+  const options = useMemo(() => ({ perguntaParaQuemConduz }), [perguntaParaQuemConduz])
   return (
-    <LiveClassroom sessionId={sessionId} renderLesson={renderLesson} initialRoom={initialRoom} />
+    <LiveRoomOptionsProvider value={options}>
+      <LiveClassroom sessionId={sessionId} renderLesson={renderLesson} initialRoom={initialRoom} />
+    </LiveRoomOptionsProvider>
   )
 }
 
@@ -185,6 +195,7 @@ function KidsLiveLessonPlayer({
   const playerContext = useMemo<LessonPlayerContextValue>(
     () => ({
       lessonId: lesson.id,
+      creatorBand: lesson.creatorBand ?? null,
       courseSlug: slot.lesson.courseSlug,
       showActivityRequirement: false,
       viewerWatermark,
@@ -227,6 +238,7 @@ function KidsLiveLessonPlayer({
     }),
     [
       lesson.id,
+      lesson.creatorBand,
       lesson.positionSeconds,
       learning.progress,
       learning.onProgress,

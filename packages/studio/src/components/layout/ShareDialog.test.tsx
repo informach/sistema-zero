@@ -317,6 +317,73 @@ describe('ShareDialog', () => {
     expect(pubArg(adapter)?.description).toBe('Um jogo de nave que desvia de asteroides.')
   })
 
+  it('no Arquiteto a autoria (decisão, créditos, ajuda do Zappy) vai com a publicação', async () => {
+    const { CreatorPresentationProvider } = await import('@sistemazero/ui/creator-presentation')
+    seedProject()
+    const adapter = makeAdapter()
+    render(
+      <CreatorPresentationProvider value={{ band: 'arquiteto' } as never}>
+        <ShareDialog open onClose={() => {}} adapter={adapter} />
+      </CreatorPresentationProvider>,
+    )
+    await screen.findByDisplayValue('Um jogo de nave que desvia de asteroides.')
+    fireEvent.change(screen.getByLabelText('O que você decidiu e por quê'), {
+      target: { value: ' Pulo por tempo: passou nos três casos. ' },
+    })
+    fireEvent.change(screen.getByLabelText('Créditos e referências'), {
+      target: { value: 'Sons do Zappy' },
+    })
+    fireEvent.change(screen.getByLabelText('Teve ajuda do Zappy?'), {
+      target: { value: 'ideias' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Gerar capa' }))
+    const publicar = () => screen.getByRole('button', { name: 'Publicar' }) as HTMLButtonElement
+    await waitFor(() => expect(publicar().disabled).toBe(false))
+    fireEvent.click(publicar())
+    await screen.findByText('Ver no Mural')
+    expect(pubArg(adapter)?.authorship).toEqual({
+      decision: 'Pulo por tempo: passou nos três casos.',
+      credits: 'Sons do Zappy',
+      zappy: 'ideias',
+    })
+  })
+
+  it('no Arquiteto, atualizar abre com a autoria do post e apagar tudo manda null', async () => {
+    const { CreatorPresentationProvider } = await import('@sistemazero/ui/creator-presentation')
+    seedProject()
+    const adapter = makeAdapter({
+      status: mock(async () => ({
+        published: true,
+        playId: 'p1',
+        description: 'Um jogo de nave que desvia de asteroides.',
+        authorship: { credits: 'Sons do Zappy' },
+      })),
+    })
+    render(
+      <CreatorPresentationProvider value={{ band: 'arquiteto' } as never}>
+        <ShareDialog open onClose={() => {}} adapter={adapter} />
+      </CreatorPresentationProvider>,
+    )
+    const creditos = (await screen.findByDisplayValue('Sons do Zappy')) as HTMLTextAreaElement
+    fireEvent.change(creditos, { target: { value: '' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Gerar capa' }))
+    const publicar = () =>
+      screen.getAllByRole('button').find((b) => /Publicar|Atualizar/.test(b.textContent ?? '')) as
+        | HTMLButtonElement
+        | undefined
+    await waitFor(() => expect(publicar()?.disabled).toBe(false))
+    fireEvent.click(publicar() as HTMLButtonElement)
+    await waitFor(() => expect(adapter.publish).toHaveBeenCalledTimes(1))
+    expect(pubArg(adapter)?.authorship).toBeNull()
+  })
+
+  it('fora do Arquiteto o diálogo não pede autoria', async () => {
+    seedProject()
+    render(<ShareDialog open onClose={() => {}} adapter={makeAdapter()} />)
+    await screen.findByDisplayValue('Um jogo de nave que desvia de asteroides.')
+    expect(screen.queryByLabelText('O que você decidiu e por quê') === null).toBe(true)
+  })
+
   it('com onPublished, fecha e deixa o host comemorar; com showPublishedScreen, mostra o link', async () => {
     for (const showPublishedScreen of [false, true]) {
       seedProject()
@@ -798,5 +865,146 @@ describe('ShareDialog: onde publicar (lote 17)', () => {
     fireEvent.click(publishButton())
     await waitFor(() => expect(adapter.publish).toHaveBeenCalledTimes(1))
     expect('wall' in pubArg(adapter)).toBe(false)
+  })
+})
+
+describe('ShareDialog: Construtor confere e conta de onde veio', () => {
+  afterEach(() => {
+    cleanup()
+    useProjectStore.setState({ project: null, isDirty: false, saveError: null })
+  })
+
+  it('só publica com as três conferências marcadas e manda o "De onde veio" como dado do post', async () => {
+    const { STANDALONE_CONFIG, StudioConfigProvider } = await import('../../studio/config')
+    const project = createEmptyProject('p1', 'Coleta na floresta')
+    project.assets = [
+      { id: 'a', name: 'heroi', kind: 'image', source: 'library', libOrigin: 'pinta' },
+      { id: 'b', name: 'fundo', kind: 'image', source: 'library' },
+    ] as never
+    useProjectStore.setState({ project, isDirty: false, saveError: null })
+    const adapter = makeAdapter()
+    render(
+      <StudioConfigProvider value={{ ...STANDALONE_CONFIG, construtor: true }}>
+        <ShareDialog open onClose={() => {}} adapter={adapter} />
+      </StudioConfigProvider>,
+    )
+    await screen.findByDisplayValue('Um jogo de nave que desvia de asteroides.')
+    expect(screen.getByText('desenhos meus do Pinta (1)')).toBeTruthy()
+    expect(screen.getByText('da biblioteca do Estúdio (1)')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Gerar capa' }))
+    const publish = () => screen.getByRole('button', { name: 'Publicar' }) as HTMLButtonElement
+    await waitFor(() => expect(screen.queryByText('Gerando…') === null).toBe(true))
+    expect(publish().disabled).toBe(true)
+    for (const nome of [
+      'Os desenhos e sons são meus ou do Estúdio',
+      'Contei de onde veio o que não fiz',
+      'Sem nome completo, foto ou dado de colegas',
+    ])
+      fireEvent.click(screen.getByRole('checkbox', { name: nome }))
+    await waitFor(() => expect(publish().disabled).toBe(false))
+    fireEvent.click(publish())
+    await screen.findByText('Ver no Mural')
+    // A descrição é só a da criança; a origem vai à parte, para o Mural mostrar embaixo dela.
+    expect(pubArg(adapter)?.description).toBe('Um jogo de nave que desvia de asteroides.')
+    expect(pubArg(adapter)?.origem).toEqual([
+      { tipo: 'pinta', quantidade: 1 },
+      { tipo: 'library', quantidade: 1 },
+    ])
+  })
+
+  it('o post antigo, com a frase colada na descrição, abre e atualiza com a descrição limpa', async () => {
+    const { STANDALONE_CONFIG, StudioConfigProvider } = await import('../../studio/config')
+    const project = createEmptyProject('p1', 'Coleta na floresta')
+    useProjectStore.setState({ project, isDirty: false, saveError: null })
+    const adapter = makeAdapter({
+      presetCoverUrl: 'https://cover.test/a.png',
+      status: mock(async () => ({
+        published: true,
+        playId: '11111111-1111-4111-8111-111111111111',
+        title: 'Coleta na floresta',
+        description: 'Meu jogo de coletar.\n\nDe onde veio: desenhos meus do Pinta (2)',
+        coverUrl: 'https://cover.test/now.png',
+      })),
+    })
+    render(
+      <StudioConfigProvider value={{ ...STANDALONE_CONFIG, construtor: true }}>
+        <ShareDialog open onClose={() => {}} adapter={adapter} />
+      </StudioConfigProvider>,
+    )
+    await screen.findByDisplayValue('Meu jogo de coletar.')
+    for (const nome of [
+      'Os desenhos e sons são meus ou do Estúdio',
+      'Contei de onde veio o que não fiz',
+      'Sem nome completo, foto ou dado de colegas',
+    ])
+      fireEvent.click(screen.getByRole('checkbox', { name: nome }))
+    const atualizar = screen.getByRole('button', { name: 'Atualizar' }) as HTMLButtonElement
+    await waitFor(() => expect(atualizar.disabled).toBe(false))
+    fireEvent.click(atualizar)
+    await waitFor(() => expect(adapter.publish).toHaveBeenCalledTimes(1))
+    expect(pubArg(adapter)?.description).toBe('Meu jogo de coletar.')
+    // Projeto sem recurso de fora: a lista vazia ("Tudo foi feito aqui no Estúdio").
+    expect(pubArg(adapter)?.origem).toEqual([])
+  })
+
+  it('fora do Construtor, nada de origem na publicação', async () => {
+    useProjectStore.setState({
+      project: createEmptyProject('p2', 'Outro jogo'),
+      isDirty: false,
+      saveError: null,
+    })
+    const adapter = makeAdapter({ presetCoverUrl: 'https://cover.test/a.png' })
+    render(<ShareDialog open onClose={() => {}} adapter={adapter} />)
+    await screen.findByDisplayValue('Um jogo de nave que desvia de asteroides.')
+    fireEvent.click(screen.getByRole('button', { name: 'Usar a capa da aventura' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Publicar' }))
+    await waitFor(() => expect(adapter.publish).toHaveBeenCalledTimes(1))
+    expect('origem' in pubArg(adapter)).toBe(false)
+  })
+})
+
+describe('ShareDialog: Inventor conta como jogar e o que testou', () => {
+  afterEach(() => {
+    cleanup()
+    useProjectStore.setState({ project: null, isDirty: false, saveError: null })
+  })
+
+  it('o resumo vira "Como jogar", o "testei" entra numa linha e a origem vai como dado do post', async () => {
+    const { STANDALONE_CONFIG, StudioConfigProvider } = await import('../../studio/config')
+    const project = createEmptyProject('p1', 'Estação Órbita')
+    project.assets = [
+      { id: 'a', name: 'robo', kind: 'image', source: 'library', libOrigin: 'pinta' },
+    ] as never
+    useProjectStore.setState({ project, isDirty: false, saveError: null })
+    const adapter = makeAdapter()
+    render(
+      <StudioConfigProvider value={{ ...STANDALONE_CONFIG, construtor: true, inventor: true }}>
+        <ShareDialog open onClose={() => {}} adapter={adapter} />
+      </StudioConfigProvider>,
+    )
+    const comoJogar = (await screen.findByRole('textbox', {
+      name: 'Como jogar',
+    })) as HTMLTextAreaElement
+    fireEvent.change(comoJogar, { target: { value: 'Setas para andar, espaço para pular.' } })
+    fireEvent.change(screen.getByRole('textbox', { name: 'O que você fez e testou' }), {
+      target: { value: 'Fiz a patrulha e testei velocidade 2 e 6.' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Gerar capa' }))
+    await waitFor(() => expect(screen.queryByText('Gerando…') === null).toBe(true))
+    for (const nome of [
+      'Os desenhos e sons são meus ou do Estúdio',
+      'Contei de onde veio o que não fiz',
+      'Sem nome completo, foto ou dado de colegas',
+    ])
+      fireEvent.click(screen.getByRole('checkbox', { name: nome }))
+    const publish = () => screen.getByRole('button', { name: 'Publicar' }) as HTMLButtonElement
+    await waitFor(() => expect(publish().disabled).toBe(false))
+    fireEvent.click(publish())
+    await screen.findByText('Ver no Mural')
+    expect(pubArg(adapter)?.origem).toEqual([{ tipo: 'pinta', quantidade: 1 }])
+    expect(pubArg(adapter)?.description).toBe(
+      'Setas para andar, espaço para pular.\nTestei: Fiz a patrulha e testei velocidade 2 e 6.',
+    )
+    expect((pubArg(adapter)?.description as string).length).toBeLessThanOrEqual(280)
   })
 })

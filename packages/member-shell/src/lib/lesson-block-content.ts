@@ -1,6 +1,10 @@
 import { type CommerceBlock, CommerceBlockSchema } from '@sistemazero/core/commerce'
 import { isCertificateSignatureRole } from '@sistemazero/core/course/certificate'
-import { isMoldaLessonBlock } from '@sistemazero/core/learning'
+import {
+  conhecaBlockIssue,
+  isMoldaLessonBlock,
+  isPensaLessonBlock,
+} from '@sistemazero/core/learning'
 import { PintaLessonModelSchema } from '@sistemazero/core/learning/pinta-lesson-model'
 import { StudioProjectDocumentSchema } from '@sistemazero/core/studio/project-document'
 import type { Project } from '@sistemazero/studio'
@@ -8,6 +12,7 @@ import type {
   AudioBlock,
   CertificateBlock,
   ComingSoonBlock,
+  ConhecaBlock,
   DialogueBlock,
   EbookBlock,
   EmbedBlock,
@@ -16,6 +21,7 @@ import type {
   MaterialItem,
   MaterialsBlock,
   MoldaBlock,
+  PensaBlock,
   PintaBlock,
   QuizBlock,
   RichTextBlock,
@@ -30,6 +36,7 @@ export type ParsedLessonBlock = {
     | AudioBlock
     | CertificateBlock
     | ComingSoonBlock
+    | ConhecaBlock
     | DialogueBlock
     | EbookBlock
     | EmbedBlock
@@ -38,6 +45,7 @@ export type ParsedLessonBlock = {
     | QuizBlock
     | PintaBlock
     | MoldaBlock
+    | PensaBlock
     | RichTextBlock
     | StudioBlock
     | VideoBlock
@@ -404,10 +412,14 @@ export function parseLessonBlock(block: LessonBlockView): ParsedLessonBlock | nu
       return isStudioBlock(value) ? { block, content: value } : null
     case 'pinta':
       return isPintaBlock(value) ? { block, content: value } : null
+    case 'pensa':
+      return isPensaLessonBlock(value) ? { block, content: value } : null
     case 'molda':
       return isMoldaBlock(value) ? { block, content: value } : null
     case 'coming_soon':
       return isComingSoonBlock(value) ? { block, content: value } : null
+    case 'conheca':
+      return conhecaBlockIssue(value) === null ? { block, content: value as ConhecaBlock } : null
     case 'materials':
       return isMaterialsBlock(value)
         ? { block, content: { ...value, items: value.items.filter(isMaterialItem) } }

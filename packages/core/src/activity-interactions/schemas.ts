@@ -557,6 +557,14 @@ export const ActivityInteractionDefinitionSchema = z
 export type ActivityInteractionDefinition = z.infer<typeof ActivityInteractionDefinitionSchema>
 export type ActivityInteractionProvenance = z.infer<typeof ActivityInteractionProvenanceSchema>
 
+/**
+ * "Como você conferiu?" (proposta visual do Arquiteto, 11/12/2026): a explicação curta que a
+ * criança escreve ou fala junto da resposta de escolha, número ou padrão. Opcional e fora da
+ * correção: só fica guardada com a resposta para quem acompanha.
+ */
+export const ACTIVITY_CHECKED_MAX = 600
+const checked = z.string().max(ACTIVITY_CHECKED_MAX).optional()
+
 export const ActivityInteractionStateSchema = z
   .discriminatedUnion('kind', [
     ActivityLabStateSchema,
@@ -580,13 +588,15 @@ export const ActivityInteractionStateSchema = z
       .strictObject({
         kind: z.literal('pattern'),
         answer: z.string().max(ACTIVITY_INTERACTION_ANSWER_MAX),
+        checked,
       })
       .readonly(),
-    z.strictObject({ kind: z.literal('choice'), choiceId: key.nullable() }).readonly(),
+    z.strictObject({ kind: z.literal('choice'), choiceId: key.nullable(), checked }).readonly(),
     z
       .strictObject({
         kind: z.literal('numeric'),
         answer: z.string().max(ACTIVITY_NUMERIC_ANSWER_MAX),
+        checked,
       })
       .readonly(),
     z

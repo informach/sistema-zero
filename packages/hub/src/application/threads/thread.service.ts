@@ -1,5 +1,9 @@
 import { CREATOR_CLUB_SLUGS } from '@sistemazero/core/creations'
 import type { InstitutionGrade } from '@sistemazero/core/institutions'
+import {
+  type PrimeiroComentarioDoPost,
+  trechoDoComentario,
+} from '@sistemazero/core/mural/primeiro-comentario'
 import type { Attachment, AttachmentLimits } from '../../domain/attachment/attachment'
 import {
   AccessDeniedError,
@@ -8,6 +12,7 @@ import {
   CommentNotFoundError,
   ConcurrencyConflictError,
   CursorSortMismatchError,
+  MuralBandChangedError,
   PostingNotAllowedError,
   ThreadNotFoundError,
   TooManyAttachmentsError,
@@ -24,11 +29,7 @@ import type { ThreadRepository, ThreadSort } from '../../domain/ports/thread-rep
 import { ValidationError } from '../../domain/shared/errors'
 import { type Channel, effectiveRequiresApproval, type Space } from '../../domain/space/space'
 import type { Comment, Thread } from '../../domain/thread/thread'
-import {
-  type AccessResolutionService,
-  type Actor,
-  CLUBE_KIDS_SLUG,
-} from '../access/access-resolution.service'
+import type { AccessResolutionService, Actor } from '../access/access-resolution.service'
 import { ownsGeneralContent, requireHubGeneralActor } from '../access/general-actor'
 import { AdultAuthorNames } from '../adult-author-names'
 import type { CursorPos } from '../cursor'
@@ -56,6 +57,8 @@ function assertCommunityAttachments(space: Space, attachmentIds: readonly string
 }
 
 export interface CreateThreadCommand {
+  /** Staff curation only; learners always use the fresh server-selected personal band. */
+  targetAgeBand?: import('@sistemazero/core/age-bands').AgeBand
   title: string
   body: string
   /** Referência opcional a um jogo do Mural (`play_id`) — o card "Jogar" na conversa do Clube. */
@@ -80,6 +83,10 @@ export interface ThreadListFilters {
   grade?: InstitutionGrade | null
   /** "Os meus": só os posts do próprio autor. */
   mine?: boolean
+  /** "Minha turma" (Arquiteto): só os posts destes autores. Lista vazia = nenhum post. */
+  authors?: readonly string[]
+  /** O cartão do Mural do Construtor: cada post traz o primeiro comentário visível (em lote). */
+  primeiroComentario?: boolean
 }
 
 export interface CreateCommentCommand {
@@ -285,6 +292,7 @@ export class ThreadService {
     const thread = await this.threads.createThread({
       id,
       channelId,
+      publishedKidsBand: await this.access.publicationBand(actor, space, cmd.targetAgeBand),
       authorId: actor.userId,
       // Conta do responsável (snapshot) — chave de coorte p/ a recompensa dada na aprovação.
       authorAccountId: hubSubjectSnapshot(context).creatorAccountSnapshotId,
@@ -321,6 +329,8 @@ export class ThreadService {
     // a desta listagem. Recusa em vez de devolver uma página errada em silêncio.
     if (cursor && (cursor.s ?? 'activity') !== sort) throw new CursorSortMismatchError()
     const { space } = await this.requireChannelAccess(actor, channelId)
+    const band = await this.access.socialBand(actor, space)
+    if (band && cursor && cursor.b !== band) throw new MuralBandChangedError()
     // O mural da instituição não tem "Mais jogados" (regra adotada 69: não há classificação nem
     // liga), e o filtro por ano só existe no mural da escola.
     if (space.institution && sort === 'plays')
@@ -329,6 +339,7 @@ export class ThreadService {
       throw new ValidationError('O filtro por ano só existe no mural da escola.')
     const { items, hasMore } = await this.threads.listThreads(channelId, {
       viewerId: actor.userId,
+      ...(band ? { publishedKidsBand: band } : {}),
       context,
       includeAllPending: actor.privileged,
       cursor,
@@ -337,20 +348,71 @@ export class ThreadService {
       sort,
       grade: filters.grade ?? null,
       authorId: filters.mine ? actor.userId : null,
+      ...(filters.authors ? { authorIds: filters.authors } : {}),
       // Clínica: só os jogos de quem participa agora.
       participantsOfSpace: this.access.participantsFilter(actor, space),
     })
     const ids = items.map((t) => t.id)
-    const [reactions, attachments] = await Promise.all([
+    const [reactions, attachments, primeiros] = await Promise.all([
       this.reactions.summarize('thread', ids, actor.userId, context),
       this.attachments.listByThreadIds(ids, requireHubGeneralActor(actor)),
+      filters.primeiroComentario
+        ? this.primeirosComentarios(actor, space, items)
+        : Promise.resolve(null),
     ])
-    return toThreadPage(
+    const page = toThreadPage(
       await this.identities.project(items, space.audience, context),
       hasMore,
       reactions,
       attachments,
       sort,
+      band ?? undefined,
+    )
+    if (!primeiros) return page
+    return {
+      ...page,
+      items: page.items.map((item) => {
+        const primeiro = primeiros.get(item.id)
+        return primeiro ? { ...item, primeiroComentario: primeiro } : item
+      }),
+    }
+  }
+
+  /**
+   * O primeiro comentário visível de cada post da página, numa leitura só (sem uma ida por
+   * cartão). O nome passa pela mesma projeção dos comentários do Mural (apelido atual; o BFF
+   * redige como redige os comentários).
+   */
+  private async primeirosComentarios(
+    actor: Actor,
+    space: Space,
+    items: Thread[],
+  ): Promise<Map<string, PrimeiroComentarioDoPost>> {
+    const context = requireHubGeneralActor(actor)
+    const comentados = items.filter((t) => t.commentCount > 0).map((t) => t.id)
+    if (comentados.length === 0) return new Map()
+    const primeiros = await this.threads.firstVisibleComments(comentados, {
+      viewerId: actor.userId,
+      context,
+      participantsOfSpace: this.access.participantsFilter(actor, space),
+    })
+    const projetados = await this.identities.project(primeiros, space.audience, context)
+    return new Map(
+      projetados.map((c) => {
+        const view = toCommentView(c)
+        return [
+          c.threadId,
+          {
+            id: view.id,
+            authorId: view.authorId,
+            authorKind: view.authorKind,
+            authorDisplayName: view.authorDisplayName,
+            authorPublic: view.authorPublic,
+            isOwn: view.isOwn,
+            texto: trechoDoComentario(c.body),
+          },
+        ]
+      }),
     )
   }
 
@@ -364,13 +426,37 @@ export class ThreadService {
     limit = 30,
   ): Promise<{ items: MyThreadView[] }> {
     const context = requireHubGeneralActor(actor)
-    let rows = await this.threads.listByAuthor(actor.userId, limit, context)
-    // A chave dos pais do Clube desligada (lote 17): o Clube sai do sino de respostas.
-    const clube = await this.read.findActiveSpaceBySlug(CLUBE_KIDS_SLUG)
-    if (clube && (await this.access.clubeClosed(actor, clube))) {
-      const clubeChannels = new Set((await this.read.listActiveChannels(clube.id)).map((c) => c.id))
-      rows = rows.filter((t) => !clubeChannels.has(t.channelId))
+    const band = await this.access.actorBand(actor)
+    let rows = await this.threads.listByAuthor(
+      actor.userId,
+      limit,
+      context,
+      actor.currentIdentity?.kind === 'learner_profile' ? band : undefined,
+    )
+    const allowed = new Map<string, boolean>()
+    const spacesByChannel = new Map<string, Space>()
+    for (const row of rows) {
+      if (allowed.has(row.channelId)) continue
+      const channel = await this.read.findActiveChannelById(row.channelId)
+      const space = channel ? await this.read.findActiveSpaceById(channel.spaceId) : null
+      if (space) spacesByChannel.set(row.channelId, space)
+      allowed.set(
+        row.channelId,
+        Boolean(
+          channel &&
+            space &&
+            !space.institution &&
+            (await this.access.canAccessChannel(actor, space, channel)),
+        ),
+      )
     }
+    rows = rows.filter((row) => allowed.get(row.channelId) === true)
+    const visible: Thread[] = []
+    for (const row of rows) {
+      const space = spacesByChannel.get(row.channelId)
+      if (space && (await this.access.threadInAudience(actor, space, row))) visible.push(row)
+    }
+    rows = visible
     return {
       items: rows.map((t) => ({
         id: t.id,
@@ -415,6 +501,12 @@ export class ThreadService {
     if (!trimmed || trimmed.length > MAX_BODY) throw new PostingNotAllowedError('Conteúdo inválido')
     const updated: Thread = {
       ...thread,
+      status:
+        !actor.privileged &&
+        effectiveRequiresApproval(space, channel) &&
+        thread.status === 'visible'
+          ? 'pending'
+          : thread.status,
       version: expectedVersion,
       body: trimmed,
       editedAt: this.clock(),
@@ -531,6 +623,12 @@ export class ThreadService {
     if (!trimmed || trimmed.length > MAX_BODY) throw new PostingNotAllowedError('Conteúdo inválido')
     const updated: Comment = {
       ...comment,
+      status:
+        !actor.privileged &&
+        effectiveRequiresApproval(space, channel) &&
+        comment.status === 'visible'
+          ? 'pending'
+          : comment.status,
       version: expectedVersion,
       body: trimmed,
       editedAt: this.clock(),
@@ -569,6 +667,7 @@ export class ThreadService {
     const thread = await this.threads.findThreadById(threadId, requireHubGeneralActor(actor))
     if (!thread) throw new ThreadNotFoundError()
     const { space, channel } = await this.requireChannelAccess(actor, thread.channelId)
+    if (!(await this.access.threadInAudience(actor, space, thread))) throw new ThreadNotFoundError()
     const visible =
       thread.status === 'visible' ||
       (thread.status === 'pending' && (ownsGeneralContent(actor, thread) || actor.privileged))

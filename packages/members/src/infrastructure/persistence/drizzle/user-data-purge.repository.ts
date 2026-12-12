@@ -40,6 +40,7 @@ import {
   coinEvents,
   courseRatings,
   creationCleanupJobs,
+  creationExports,
   creationInventoryFloors,
   creations,
   creatorJourneyCourseGrants,
@@ -59,6 +60,9 @@ import {
   lessonBlockProgress,
   lessonCompletions,
   lessonEvidence,
+  lessonLearnerDrawings,
+  lessonLearnerInvestigations,
+  lessonLearnerNotes,
   lessonMaterialDownloads,
   lessonNavigation,
   lessonProgress,
@@ -66,9 +70,12 @@ import {
   masterySubmissions,
   missionClaims,
   moradaHouses,
+  muralRequests,
   parentControls,
   parentReportPrefs,
   parentReportsSent,
+  pedagogicalCreationEvents,
+  pensaBoards,
   pensaExecutionEvents,
   pensaOperations,
   pensaProjectMembers,
@@ -92,6 +99,7 @@ import {
   studioLessonBindings,
   studioSealedHeads,
   studioSealedObjects,
+  studioStudentTestRuns,
   studioSubmissions,
   teacherBroadcastRecipients,
   teacherThreads,
@@ -438,6 +446,20 @@ export class DrizzleUserDataPurgeRepository
       await tx.delete(entitlements).where(inArray(entitlements.userId, userIds))
       await tx.delete(lessonCompletions).where(inArray(lessonCompletions.userId, userIds))
       await tx.delete(lessonProgress).where(inArray(lessonProgress.userId, userIds))
+      // O que a criança escreveu ou falou na aula (a reflexão, a previsão e o "aprendi").
+      await tx.delete(lessonLearnerNotes).where(inArray(lessonLearnerNotes.profileId, userIds))
+      // Os pedidos do Mural do Explorador para um adulto.
+      await tx.delete(muralRequests).where(inArray(muralRequests.profileId, userIds))
+      // As imagens que a criança baixou das criações (só o formato e a data).
+      await tx.delete(creationExports).where(inArray(creationExports.profileId, userIds))
+      // O desenho como resposta na aula (a linha; o arquivo sai com `creations/<perfil>/`).
+      await tx
+        .delete(lessonLearnerDrawings)
+        .where(inArray(lessonLearnerDrawings.profileId, userIds))
+      // O diário de testes do Inventor (o caso, a hipótese e o resultado de cada teste).
+      await tx
+        .delete(lessonLearnerInvestigations)
+        .where(inArray(lessonLearnerInvestigations.profileId, userIds))
       // Quem baixou cada material (Saúde do curso, Lote 11 da melhoria do admin).
       await tx
         .delete(lessonMaterialDownloads)
@@ -533,6 +555,28 @@ export class DrizzleUserDataPurgeRepository
           and(
             eq(learningPreferences.subjectKind, 'adult_account'),
             eq(learningPreferences.subjectId, accountId),
+          ),
+        )
+      await tx
+        .delete(pensaBoards)
+        .where(
+          and(eq(pensaBoards.subjectKind, 'adult_account'), eq(pensaBoards.subjectId, accountId)),
+        )
+      // Metadata follows its explicit namespace; an equal UUID never classifies a child as adult.
+      await tx
+        .delete(pedagogicalCreationEvents)
+        .where(
+          and(
+            eq(pedagogicalCreationEvents.subjectKind, 'adult_account'),
+            eq(pedagogicalCreationEvents.subjectId, accountId),
+          ),
+        )
+      await tx
+        .delete(studioStudentTestRuns)
+        .where(
+          and(
+            eq(studioStudentTestRuns.subjectKind, 'adult_account'),
+            eq(studioStudentTestRuns.subjectId, accountId),
           ),
         )
       // "Minha lista" (Família 1.8): só o namespace adulto explícito, como as preferências.

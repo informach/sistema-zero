@@ -13,7 +13,7 @@
     ]
   },
   "deploy": {
-    "startCommand": "bun run --filter @sistemazero/api-gateway start",
+    "startCommand": "bun packages/api-gateway/src/index.ts",
     "healthcheckPath": "/readyz",
     "restartPolicyMaxRetries": 3
   }

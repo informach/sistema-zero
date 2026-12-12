@@ -7,10 +7,11 @@
  * - O Zappy (`ai`) que a política da faixa efetiva libera só vale se a política da faixa da IDADE
  *   também libera (`AGE_GATED_CAPABILITIES`, decisão de 07/12/2026, proteção do menor): a turma decide
  *   o conteúdo, a idade decide a conversa com IA. Sem data de nascimento, sem Zappy pela faixa. O que
- *   depende dele (o Pensa) sai junto. A política da faixa da idade vale sempre (numa turma de faixa
+ *   depende dele (o planejador do Pensa) sai junto; o quadro manual não depende de IA. A política
+ *   da faixa da idade vale sempre (numa turma de faixa
  *   menor também). O guardado chega já filtrado pela idade (o members lê só o guardado até a faixa
  *   da idade). A Jornada antiga também passa pela idade nessas capacidades (decisão da Helena, 07/12:
- *   "em casa, a IA segue a faixa da idade"): o Zappy e o Pensa congelados da Jornada só valem se a
+ *   "em casa, a IA segue a faixa da idade"): o Zappy e o planejador congelados da Jornada só valem se a
  *   faixa da idade os libera (sem idade, não valem); o resto da Jornada continua, nada mais é tirado.
  *   Quem é Realizador pela idade (o adulto e o perfil de 18 anos ou mais) fica fora dessa régua: o
  *   que a Jornada adulta deu nunca é retirado (lote FA), mesmo com o Realizador editado na autoria.
@@ -118,7 +119,7 @@ export function learnerToolsView(input: {
   // O que a faixa da IDADE libera vale sempre, também numa turma de faixa menor (é o que fica
   // guardado para sempre; aqui vale já na primeira leitura, sem esperar a gravação).
   const ageTools = input.ageBand === null ? [] : bandTools(input.policy, input.ageBand)
-  // O Zappy e o Pensa congelados da Jornada antiga também passam pela idade (menos no Realizador).
+  // As capacidades de IA/planejador da Jornada antiga passam pela idade (menos no Realizador).
   const legacyJourney =
     input.ageBand === ADULT_AGE_BAND
       ? input.legacyJourney
@@ -158,8 +159,8 @@ export function capabilityOpensAt(
 export const CREATIVE_TOOL_CAPABILITIES = {
   'estudio-completo': ['studio'],
   pinta: ['pinta'],
-  // O Pensa conversa com o Zappy: sem a IA ele não funciona.
-  pensa: ['pensa', 'ai'],
+  // O quadro livre não depende de IA. O planejador mantém seus gates próprios.
+  pensa: [],
   molda: ['molda'],
 } as const satisfies Record<string, readonly CreatorCapability[]>
 export type CreativeTool = keyof typeof CREATIVE_TOOL_CAPABILITIES

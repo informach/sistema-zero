@@ -23,8 +23,10 @@ type ThreadJson = {
 }
 
 async function seedMural(ctx: Ctx) {
+  ctx.members.fixturePersonalBand = 'construtor'
   const space = await ctx.repo.createSpace({
     slug: 'mural-dos-criadores',
+    wallKind: 'criadores',
     name: 'Mural dos Criadores',
     description: null,
     iconUrl: null,
@@ -146,8 +148,86 @@ describe('republicar o mesmo projeto atualiza o post do Mural', () => {
     expect(result.thread.challengeKey).toBe('m:2026-06')
     // Atualizar não é publicar de novo: sem XP/marco/desafio repetido.
     expect(ctx.members.standaloneShowcases.length).toBe(notified)
-    expect(ctx.members.challengeNotifications).toHaveLength(1)
+    expect(ctx.members.challengeNotifications).toHaveLength(0) // Ainda aguarda a aprovação da primeira publicação.
     expect(ctx.threadRepo.threads).toHaveLength(1)
+  })
+
+  test('a autoria do Arquiteto vai com o post; o update sem os campos preserva e com eles troca', async () => {
+    const accountId = randomUUID()
+    ctx.members.communitiesByUser.set(accountId, new Set(['estudio-completo']))
+    const headers = child(accountId)
+    const first = await publish(
+      ctx,
+      STANDALONE,
+      headers,
+      standaloneBody({
+        sourceProjectId: 'p-autoria',
+        authorship: {
+          decision: '  Escolhi o pulo por tempo: passou nos três casos.  ',
+          credits: 'Sons do Zappy',
+          zappy: 'ideias',
+          nextTest: '',
+        },
+      }),
+    )
+    const authorship = (thread: ThreadJson) =>
+      (thread as ThreadJson & { authorship: Record<string, string> | null }).authorship
+    expect(authorship(first.thread)).toEqual({
+      decision: 'Escolhi o pulo por tempo: passou nos três casos.',
+      credits: 'Sons do Zappy',
+      zappy: 'ideias',
+    })
+    const kept = await post(ctx, `${STANDALONE}/update`, headers, {
+      ...standaloneBody({ sourceProjectId: 'p-autoria' }),
+      playId: first.thread.playId,
+    })
+    expect(authorship(((await kept.json()) as { thread: ThreadJson }).thread)?.zappy).toBe('ideias')
+    const changed = await post(ctx, `${STANDALONE}/update`, headers, {
+      ...standaloneBody({ sourceProjectId: 'p-autoria' }),
+      playId: first.thread.playId,
+      authorship: { zappy: 'nenhuma' },
+    })
+    expect(authorship(((await changed.json()) as { thread: ThreadJson }).thread)).toEqual({
+      zappy: 'nenhuma',
+    })
+    const recusado = await post(ctx, STANDALONE, headers, {
+      ...standaloneBody({ sourceProjectId: 'p-outro' }),
+      authorship: { zappy: 'tudo' },
+    })
+    expect(recusado.status).toBe(400)
+  })
+
+  test('"Minha turma": a lista traz só os autores pedidos, antes da paginação', async () => {
+    const [a, b] = [randomUUID(), randomUUID()]
+    for (const id of [a, b]) ctx.members.communitiesByUser.set(id, new Set(['estudio-completo']))
+    const first = await publish(
+      ctx,
+      STANDALONE,
+      child(a),
+      standaloneBody({ sourceProjectId: 'pa' }),
+    )
+    await publish(ctx, STANDALONE, child(b), standaloneBody({ sourceProjectId: 'pb' }))
+    const thread = ctx.threadRepo.threads.find((t) => t.id === first.thread.id)
+    if (!thread) throw new Error('sem post')
+    for (const t of ctx.threadRepo.threads) t.status = 'visible'
+    const listar = async (query: string) => {
+      const res = await ctx.app.handle(
+        jsonRequest('GET', `/hub/channels/${thread.channelId}/threads${query}`, {
+          headers: child(b),
+        }),
+      )
+      expect(res.status).toBe(200)
+      return ((await res.json()) as { items: Array<{ id: string }> }).items.map((t) => t.id)
+    }
+    expect((await listar('')).length).toBe(2)
+    expect(await listar(`?authors=${a}`)).toEqual([first.thread.id])
+    expect(await listar('?authors=00000000-0000-0000-0000-000000000000')).toEqual([])
+    const ruim = await ctx.app.handle(
+      jsonRequest('GET', `/hub/channels/${thread.channelId}/threads?authors=nao-e-id`, {
+        headers: child(b),
+      }),
+    )
+    expect(ruim.status).toBe(400)
   })
 
   test('sem capa nova o post mantém a capa atual', async () => {
@@ -220,12 +300,50 @@ describe('republicar o mesmo projeto atualiza o post do Mural', () => {
     expect(hijack.status).toBe(403)
   })
 
+  test('Meu acervo: os projetos no Mural numa leitura só, só os do próprio autor', async () => {
+    const a = randomUUID(),
+      b = randomUUID()
+    for (const id of [a, b]) ctx.members.communitiesByUser.set(id, new Set(['estudio-completo']))
+    const p1 = await publish(ctx, STANDALONE, child(a), standaloneBody({ sourceProjectId: 'p1' }))
+    await publish(ctx, STANDALONE, child(b), standaloneBody({ sourceProjectId: 'p2' }))
+    const res = await post(ctx, '/hub/internal/showcase-sources', child(a), {
+      spaceSlug: 'mural-dos-criadores',
+      projectIds: ['p1', 'p2', 'p3', 'p1'],
+    })
+    expect(res.status).toBe(200)
+    expect(res.headers.get('cache-control')).toBe('private, no-store')
+    const body = (await res.json()) as {
+      items: Array<{
+        projectId: string
+        threadId: string
+        playId: string
+        status: string
+        wall: { slug: string }
+      }>
+    }
+    // O p2 é de outra criança e o p3 não foi publicado: só o p1 volta.
+    expect(body.items).toEqual([
+      {
+        projectId: 'p1',
+        threadId: p1.thread.id,
+        playId: p1.thread.playId,
+        status: p1.thread.status,
+        wall: { slug: 'mural-dos-criadores' },
+      },
+    ])
+    const tooMany = await post(ctx, '/hub/internal/showcase-sources', child(a), {
+      spaceSlug: 'mural-dos-criadores',
+      projectIds: Array.from({ length: 51 }, (_, i) => `p${i}`),
+    })
+    expect(tooMany.status).toBe(400)
+  })
+
   test('post apagado perde o vínculo; oculto continua atualizável e oculto', async () => {
     const accountId = randomUUID()
     ctx.members.communitiesByUser.set(accountId, new Set(['estudio-completo']))
     const headers = child(accountId)
     const first = await publish(ctx, STANDALONE, headers, standaloneBody({ sourceProjectId: 'p1' }))
-    await ctx.threadRepo.setThreadStatus(first.thread.id, 'hidden', ['visible'], now)
+    await ctx.threadRepo.setThreadStatus(first.thread.id, 'hidden', ['visible', 'pending'], now)
     const hidden = await post(ctx, `${STANDALONE}/update`, headers, {
       ...standaloneBody({ sourceProjectId: 'p1' }),
       playId: first.thread.playId,

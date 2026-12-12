@@ -1,17 +1,30 @@
+import { kidsLearningGuidance } from '@sistemazero/core/kids-platform'
 import { CourseContentPreview } from '@sistemazero/member-shell/components/course-content-preview'
+import { isReadonlyImpersonation } from '@sistemazero/member-shell/lib/act'
 import { courseAccessPeriodText } from '@sistemazero/member-shell/lib/course-view'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { ArquitetoCurso } from '@/components/kids/arquiteto/arquiteto-curso'
 import { KidsBackButton } from '@/components/kids/back-button'
+import { CourseList } from '@/components/kids/course-list'
 import { CourseTrail } from '@/components/kids/course-trail'
+import { ExploradorCurso } from '@/components/kids/explorador/explorador-curso'
+import { FaiscaCursoHeroi } from '@/components/kids/faisca/faisca-curso-heroi'
+import { FaiscaAulasDoCurso } from '@/components/kids/faixa/curso-faixa'
 import { KidsBand } from '@/components/kids/kids-band'
+import { LearningOrientation } from '@/components/kids/learning-orientation'
+import { LearningView } from '@/components/kids/learning-view'
 import { PublicationStatus } from '@/components/kids/publication-status'
+import { bandTheme, bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
 import { coursePublicationLesson } from '@/lib/course-badge'
 import { resolveCourseBack } from '@/lib/course-return'
 import { courseMuralHref } from '@/lib/kids-walls-screens'
 import { getMyWallsReadonly } from '@/server/hub'
-import { getMyCourse } from '@/server/members'
-import { shell } from '@/server/shell'
+import { bandTrackReadonly, bandTracksReadonly, getMyCourse } from '@/server/members'
+import { getKidsPlatformContext } from '@/server/platform-context'
+import { getPlatformPreferences } from '@/server/platform-preferences'
+import { getSession } from '@/server/session'
+import { shell } from '@/server/shell-context'
 
 export const dynamic = 'force-dynamic'
 
@@ -36,6 +49,12 @@ export default async function CoursePage({
     )
   if (course.viewMode !== 'study') throw new Error('Resposta de curso inválida.')
 
+  const [platform, preferences, session] = await Promise.all([
+    getKidsPlatformContext(),
+    getPlatformPreferences(),
+    getSession(),
+  ])
+  if (!session) throw new Error('Sessão indisponível. Abra a página novamente.')
   const accessPeriod = courseAccessPeriodText(course.accessPeriod)
   // A aula do projeto do Mural quando a publicação está pendente (lote FC1: vale para todo curso).
   const publicationLessonId = coursePublicationLesson(course)
@@ -52,20 +71,80 @@ export default async function CoursePage({
       ? courseMuralHref(await getMyWallsReadonly())
       : undefined
   const back = resolveCourseBack(de)
+  // A Faísca abre o curso com o herói da cena e o Explorador com a capa, as aulas em cartões e o
+  // que o curso dá (propostas visuais de 11/12/2026, pranchas P4).
+  const visual = bandVisual(platform.presentationBand)
+  const faisca = visual === 'faisca'
+  // O Construtor usa o Curso do Explorador um passo menor (prancha P4 da proposta dele).
+  const explorador = visual === 'explorador' || jeitoDeProjeto(visual)
+  // O Inventor vê "Antes de começar" com as trilhas para relembrar que o Members já oferece.
+  const relembrar =
+    visual === 'inventor'
+      ? ((await bandTracksReadonly().catch(() => null))?.review ?? []).map((track) => ({
+          id: track.id,
+          title: track.name,
+        }))
+      : []
+  const arquiteto = bandTheme(platform.presentationBand) === 'arquiteto'
   return (
     <>
-      <KidsBand tone="creme" innerClassName="pt-6 pb-2 md:pt-8 md:pb-2">
-        <div className="mx-auto flex w-full max-w-[40rem] items-center justify-start gap-4">
+      {arquiteto ? (
+        <KidsBand tone="creme" innerClassName="flex flex-col gap-6 pt-6 md:pt-8">
+          <ArquitetoCurso
+            course={course}
+            voltar={back}
+            posicao={await posicaoNaTrilha(de, course.slug)}
+            caminho={<CourseTrail course={course} />}
+            viewerId={session.id}
+            initialView={preferences?.trackView}
+            readOnly={isReadonlyImpersonation(session)}
+          />
+        </KidsBand>
+      ) : explorador ? (
+        <KidsBand tone="creme" innerClassName="flex flex-col gap-6 pt-6 md:pt-8">
           <KidsBackButton href={back.href} label={back.label} showLabel className="shrink-0" />
-          <h1 className="sz-display min-w-0 text-left text-[clamp(1.125rem,3vw,1.75rem)] leading-tight [overflow-wrap:anywhere]">
-            {course.title}
-          </h1>
-        </div>
-      </KidsBand>
+          <ExploradorCurso
+            course={course}
+            faixa={jeitoDeProjeto(visual) ? visual : 'explorador'}
+            antesDeComecar={relembrar}
+          />
+        </KidsBand>
+      ) : faisca ? (
+        <KidsBand tone="creme" innerClassName="flex flex-col gap-6 pt-6 pb-2 md:pt-8">
+          <KidsBackButton href={back.href} label={back.label} showLabel className="shrink-0" />
+          <FaiscaCursoHeroi
+            titulo={course.title}
+            frase={course.subtitle}
+            capa={course.coverImageUrl}
+            concluidas={course.progress.completedLessons}
+            total={course.progress.totalLessons}
+          />
+        </KidsBand>
+      ) : (
+        <KidsBand tone="creme" innerClassName="pt-6 pb-2 md:pt-8 md:pb-2">
+          <div className="mx-auto flex w-full max-w-[40rem] items-center justify-start gap-4">
+            <KidsBackButton href={back.href} label={back.label} showLabel className="shrink-0" />
+            <h1 className="sz-display min-w-0 text-left text-[clamp(1.125rem,3vw,1.75rem)] leading-tight [overflow-wrap:anywhere]">
+              {course.title}
+            </h1>
+          </div>
+        </KidsBand>
+      )}
 
+      {faisca || explorador || arquiteto ? null : (
+        <KidsBand tone="creme">
+          <LearningOrientation band={platform.presentationBand} />
+        </KidsBand>
+      )}
       {accessPeriod ? (
         <KidsBand tone="creme">
-          <p className="mb-5 text-sm text-muted-foreground">{accessPeriod}</p>
+          <p
+            className={
+              visual ? 'fx-carta-plana px-5 py-3 font-bold' : 'mb-5 text-sm text-muted-foreground'
+            }
+          >
+            {accessPeriod}
+          </p>
         </KidsBand>
       ) : null}
 
@@ -75,8 +154,15 @@ export default async function CoursePage({
           <PublicationStatus state={deliveryState} muralHref={muralHref} />
         </KidsBand>
       ) : pendingPublication ? (
-        <KidsBand tone="amarelo">
-          <section id="publicar" className="kids-carta scroll-mt-20 p-6 md:p-7">
+        <KidsBand tone={visual ? 'creme' : 'amarelo'}>
+          <section
+            id="publicar"
+            className={
+              visual
+                ? 'fx-carta scroll-mt-20 p-6 shadow-[0_0_0_3px_#ffc02e,0_5px_0_3px_#b98100] md:p-7'
+                : 'kids-carta scroll-mt-20 p-6 md:p-7'
+            }
+          >
             <p className="font-extrabold text-primary text-xs uppercase tracking-[0.12em]">
               Aulas concluídas · publicação pendente
             </p>
@@ -106,10 +192,36 @@ export default async function CoursePage({
         </KidsBand>
       ) : null}
 
-      {/* O cabeçalho e a trilha dividem a mesma régua estreita. */}
-      <KidsBand tone="ceu" innerClassName="pt-8 md:pt-10">
-        <CourseTrail course={course} />
-      </KidsBand>
+      {/* O cabeçalho e a trilha dividem a mesma régua estreita. No Explorador as aulas já estão
+          nos cartões do curso. */}
+      {faisca ? (
+        <KidsBand tone="creme" innerClassName="pt-2">
+          <FaiscaAulasDoCurso course={course} />
+        </KidsBand>
+      ) : explorador || arquiteto ? null : (
+        <KidsBand tone="ceu" innerClassName="pt-8 md:pt-10">
+          <LearningView
+            key={`${session.id}:${course.id}`}
+            viewerId={session.id}
+            readOnly={isReadonlyImpersonation(session)}
+            initialView={
+              preferences?.trackView ?? kidsLearningGuidance(platform.presentationBand).view
+            }
+            path={<CourseTrail course={course} />}
+            list={<CourseList course={course} />}
+          />
+        </KidsBand>
+      )}
     </>
   )
+}
+
+/** "Curso 4 de 9" quando a criança veio de uma trilha (`?de=trilha-<id>`); `null` sem ela. */
+async function posicaoNaTrilha(de: string | undefined, slug: string): Promise<string | null> {
+  const id = de?.startsWith('trilha-') ? de.slice('trilha-'.length) : null
+  if (!id || !/^[0-9a-f-]{36}$/i.test(id)) return null
+  const track = await bandTrackReadonly(id).catch(() => null)
+  if (!track || track === 'not-found') return null
+  const index = track.items.findIndex((item) => item.kind === 'course' && item.slug === slug)
+  return index >= 0 ? `Curso ${index + 1} de ${track.items.length}` : null
 }

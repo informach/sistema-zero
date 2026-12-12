@@ -1,6 +1,12 @@
 'use client'
 
 import {
+  AGE_BAND_DEFINITIONS,
+  AGE_BANDS,
+  type AgeBand,
+  isAgeBand,
+} from '@sistemazero/core/age-bands'
+import {
   evaluateLearning,
   isExecutionRule,
   type LearningAnswers,
@@ -18,6 +24,7 @@ import type { LessonBlockView, LessonDetailView } from '@sistemazero/member-shel
 import type { EditableStudioProject } from '@sistemazero/studio'
 import { evaluateStudioSectionProject } from '@sistemazero/studio/server-project-checks'
 import { Button } from '@sistemazero/ui/button'
+import { Select } from '@sistemazero/ui/select'
 import { type ReactNode, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { LessonBlockContent } from '@/lib/types'
 
@@ -77,6 +84,7 @@ export function LessonRehearsal({
 }) {
   const [state, setState] = useState(empty)
   const [epoch, setEpoch] = useState(0)
+  const [band, setBand] = useState<AgeBand>(kids ? 'faisca' : 'realizador')
   const [sectionId, setSectionId] = useState(document.sections[0]?.id ?? '')
   const [failNext, setFailNext] = useState(false)
   const failRef = useRef(false)
@@ -85,8 +93,8 @@ export function LessonRehearsal({
   )
   const section = document.sections.find((s) => s.id === sectionId)
   const context = useMemo(
-    () => ({ document, sectionId, epoch, draftRevision, authorId, lessonId: lesson.id }),
-    [document, sectionId, epoch, draftRevision, authorId, lesson.id],
+    () => ({ document, sectionId, epoch, draftRevision, authorId, lessonId: lesson.id, band }),
+    [document, sectionId, epoch, draftRevision, authorId, lesson.id, band],
   )
   const inspection = useRef<{
     controller: AbortController
@@ -151,13 +159,33 @@ export function LessonRehearsal({
   const externalBlockIds =
     section?.completion?.blockIds.filter((id) => {
       const block = lesson.blocks.find((b) => b.id === id)
-      return block && ['studio', 'pinta', 'molda', 'video', 'ebook'].includes(block.kind)
+      return block && ['studio', 'pinta', 'molda', 'pensa', 'video', 'ebook'].includes(block.kind)
     }) ?? []
   const fixtureApplicable = Boolean(section?.completion?.platformAction || externalBlockIds.length)
   return (
     <div className="space-y-4">
       <div className="space-y-3 rounded-2xl border border-primary/30 bg-primary/5 p-4">
         <p className="font-semibold">Ensaio como aluno de teste · somente neste navegador</p>
+        <label className="grid max-w-xs gap-1 text-sm font-semibold">
+          Faixa do ensaio
+          <Select
+            value={band}
+            onChange={(event) => {
+              if (!isAgeBand(event.target.value)) return
+              setBand(event.target.value)
+              setState(empty())
+              setEpoch((value) => value + 1)
+              setSectionId(document.sections[0]?.id ?? '')
+              setStatus('Faixa alterada. O ensaio voltou ao estado inicial.')
+            }}
+          >
+            {AGE_BANDS.map((value) => (
+              <option key={value} value={value}>
+                {AGE_BAND_DEFINITIONS[value].defaultName}
+              </option>
+            ))}
+          </Select>
+        </label>
         <p className="text-sm text-muted-foreground">
           Experimente as cenas e o projeto. O quiz e a checagem estrutural usam os mesmos
           avaliadores. Envio do projeto, vídeo, material e ações externas usam os exemplos de
@@ -229,6 +257,7 @@ export function LessonRehearsal({
       <LessonPreviewProvider
         value={{
           ...state,
+          band,
           onChange: (blockId, answers, hintsUsed) =>
             setState((s) => ({
               ...s,

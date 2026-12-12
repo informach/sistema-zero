@@ -1,6 +1,11 @@
 import type { GiftBlock, PurchaseBlock } from '@sistemazero/core/commerce'
 import type { CertificateSignatureRole } from '@sistemazero/core/course/certificate'
-import type { InteractiveBlock, JeitoPredictionScene } from '@sistemazero/core/learning'
+import type {
+  CenaVivaPredictionScene,
+  CenaVivaPredictionStage,
+  InteractiveBlock,
+  JeitoPredictionScene,
+} from '@sistemazero/core/learning'
 import { PintaLessonModelSchema } from '@sistemazero/core/learning/pinta-lesson-model'
 
 export type { GiftBlock, PurchaseBlock } from '@sistemazero/core/commerce'
@@ -37,16 +42,18 @@ export const LESSON_BLOCK_KINDS = [
   'gift',
   'purchase',
   'molda',
+  'conheca',
+  'pensa',
 ] as const
 
 export type LessonBlockKind = (typeof LESSON_BLOCK_KINDS)[number]
 
 /** Kinds que compartilham o fluxo e a persistência de entrega de projeto. */
-export type SubmissionBlockKind = Extract<LessonBlockKind, 'studio' | 'pinta' | 'molda'>
+export type SubmissionBlockKind = Extract<LessonBlockKind, 'studio' | 'pinta' | 'molda' | 'pensa'>
 
 /** O kind é de um bloco com entrega ao professor (Estúdio, Pinta ou Molda)? */
 export function isSubmissionBlockKind(kind: string): kind is SubmissionBlockKind {
-  return kind === 'studio' || kind === 'pinta' || kind === 'molda'
+  return kind === 'studio' || kind === 'pinta' || kind === 'molda' || kind === 'pensa'
 }
 
 /**
@@ -184,6 +191,10 @@ export interface QuizQuestion {
     | 'arma-placar'
     // ⭐ O Jogo do Meu Jeito reescrito (29/11/2026): a lista única do core.
     | JeitoPredictionScene
+    // ⭐ A Cena Viva (Explorador, 11/12/2026).
+    | CenaVivaPredictionScene
+  /** O palco parado da Cena Viva antes da previsão (só com a cena `cena-viva`). */
+  predictionStage?: CenaVivaPredictionStage
   prompt: string
   choices: QuizChoice[]
   correctChoiceIds: string[]
@@ -678,7 +689,15 @@ export const MAX_MOLDA_LESSON_CHARS = 1_800_000
  *
  * Sem galeria e sem cadeia nesta versão.
  */
+export type PensaBlock = import('@sistemazero/core/learning').PensaLessonBlock
 export type MoldaBlock = import('@sistemazero/core/learning').MoldaLessonBlock
+
+/**
+ * CONHEÇA A AULA (11/12/2026): a experiência guiada que ensina o ambiente da aula, apontando para os
+ * controles reais da parte. Guarda só o tema; o jeito vem da faixa de quem joga. NUNCA trava a
+ * conclusão. Forma e régua em `@sistemazero/core/learning` (`conheca.ts`).
+ */
+export type ConhecaBlock = import('@sistemazero/core/learning').ConhecaBlock
 
 /** União discriminada por `kind` — o conteúdo guardado na coluna `lesson_blocks.content`. */
 export type LessonBlockContent =
@@ -694,6 +713,8 @@ export type LessonBlockContent =
   | StudioBlock
   | PintaBlock
   | MoldaBlock
+  | PensaBlock
+  | ConhecaBlock
   | CertificateBlock
   | ComingSoonBlock
   | MaterialsBlock
@@ -714,7 +735,12 @@ export type LessonBlockContent =
  * obrigatório em seção anterior, e a primeira emissão confere a progressão no servidor.
  */
 export function isCompletionGatingBlock(content: LessonBlockContent): boolean {
-  if (content.kind === 'studio' || content.kind === 'pinta' || content.kind === 'molda')
+  if (
+    content.kind === 'studio' ||
+    content.kind === 'pinta' ||
+    content.kind === 'molda' ||
+    content.kind === 'pensa'
+  )
     return content.purpose !== 'experiment'
   if (content.kind === 'interactive') return content.required
   if (content.kind === 'coming_soon') return true

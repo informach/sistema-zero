@@ -1,13 +1,15 @@
 import { randomUUID } from 'node:crypto'
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import { canonicalJson } from '@sistemazero/core/creations'
 import { ShowcasePublicationNotificationSchema } from '@sistemazero/core/hub-showcase-delivery'
 import { isInstitutionGrade } from '@sistemazero/core/institutions'
-import { and, asc, desc, eq, gte, inArray, lt, max, or, type SQL, sql } from 'drizzle-orm'
+import { and, asc, desc, eq, gte, inArray, isNull, lt, max, or, type SQL, sql } from 'drizzle-orm'
 import {
   ConcurrencyConflictError,
   DuplicateSlugError,
   PostingNotAllowedError,
 } from '../../../domain/hub-errors'
+import type { HubActorIdentityContext } from '../../../domain/identity/hub-actor-identity'
 import type { HubSubjectSnapshot } from '../../../domain/identity/hub-general-context'
 import { studioPublicationEventAt } from '../../../domain/ports/studio-event-repository.port'
 import type {
@@ -20,9 +22,11 @@ import type {
   CreateCommentInput,
   CreateShowcaseThreadInput,
   CreateThreadInput,
+  FirstVisibleCommentsOpts,
   ListCommentsOpts,
   ListThreadsOpts,
   MoveShowcaseThreadInput,
+  ShowcaseSourceRow,
   ThreadRepository,
   UpdateShowcaseThreadInput,
 } from '../../../domain/ports/thread-repository.port'
@@ -44,6 +48,7 @@ import {
   requireLearningPublicationSubject,
 } from './learning-publication-subject'
 import { assertLearningSubjectOpen, lockLearningSubject } from './learning-subject-lock'
+import { ownMuralBandFilter } from './mural-band-filter.sql'
 
 export { lockStudioAccount } from './content-lock'
 
@@ -52,9 +57,11 @@ import {
   accountDeletionFences,
   attachments,
   type CommentRow,
+  channels,
   comments,
   reactions,
   showcaseDeliveries,
+  spaces,
   studioPublicationEvents,
   studioPublicationReservations,
   type ThreadRow,
@@ -106,6 +113,7 @@ const toThread = (r: ThreadRow): Thread => ({
   status: r.status,
   commentCount: r.commentCount,
   isShowcase: r.isShowcase,
+  publishedKidsBand: r.publishedKidsBand,
   authorDisplayName: r.authorDisplayName,
   authorPublic: r.authorPublic,
   coverImageUrl: r.coverImageUrl,
@@ -113,6 +121,8 @@ const toThread = (r: ThreadRow): Thread => ({
   playsCount: r.playsCount,
   challengeKey: r.challengeKey,
   studioMeta: r.studioMeta ?? null,
+  authorship: r.authorship ?? null,
+  origem: r.origem ?? null,
   gameUpdatedAt: r.gameUpdatedAt ?? null,
   authorGrade: isInstitutionGrade(r.authorGrade) ? r.authorGrade : null,
   lastActivityAt: r.lastActivityAt,
@@ -161,6 +171,21 @@ function commentVisibility(opts: { viewerId: string; includeAllPending: boolean 
     ? eq(comments.status, 'pending')
     : and(eq(comments.status, 'pending'), eq(comments.authorId, opts.viewerId))
   return or(eq(comments.status, 'visible'), pendingArm) as SQL
+}
+
+/** O filtro do primeiro comentário do cartão: só o visível, fora da troca, dos participantes. */
+export function firstVisibleCommentFilters(
+  threadIds: string[],
+  opts: FirstVisibleCommentsOpts,
+): SQL[] {
+  const where: SQL[] = [
+    inArray(comments.threadId, threadIds),
+    eq(comments.status, 'visible'),
+    sql`${comments.movedAt} is null`,
+  ]
+  if (opts.participantsOfSpace)
+    where.push(participantAuthor(comments.authorId, opts.participantsOfSpace))
+  return where
 }
 
 export class DrizzleThreadRepository implements ThreadRepository {
@@ -230,6 +255,7 @@ export class DrizzleThreadRepository implements ThreadRepository {
             isPinned: false,
             isLocked: false,
             status: input.status,
+            publishedKidsBand: input.publishedKidsBand ?? null,
             commentCount: 0,
             // Referência opcional a um jogo do Mural (já validada pelo service).
             playId: input.playId ?? null,
@@ -327,7 +353,8 @@ export class DrizzleThreadRepository implements ThreadRepository {
         body: input.body,
         isPinned: false,
         isLocked: false,
-        status: 'visible',
+        status: input.status ?? 'visible',
+        publishedKidsBand: input.publishedKidsBand ?? null,
         commentCount: 0,
         isShowcase: true,
         authorDisplayName: input.authorDisplayName,
@@ -336,6 +363,8 @@ export class DrizzleThreadRepository implements ThreadRepository {
         playId: input.playId,
         challengeKey: input.challengeKey ?? null,
         studioMeta: input.studioMeta ?? null,
+        authorship: input.authorship ?? null,
+        origem: input.origem ?? null,
         showcaseIdempotencyKey: input.idempotencyKey,
         showcaseSourceKey: input.showcaseSourceKey ?? null,
         authorGrade: input.authorGrade ?? null,
@@ -371,7 +400,10 @@ export class DrizzleThreadRepository implements ThreadRepository {
       )
     if (
       input.learningAuthority &&
-      (existing.authorId !== input.authorId || existing.authorAccountId !== input.authorAccountId)
+      (existing.authorId !== input.authorId ||
+        existing.authorAccountId !== input.authorAccountId ||
+        existing.channelId !== input.channelId ||
+        (existing.publishedKidsBand ?? null) !== (input.publishedKidsBand ?? null))
     )
       throw new PostingNotAllowedError('A publicação pertence a outra origem.')
     if (input.coursePublication) {
@@ -432,6 +464,7 @@ export class DrizzleThreadRepository implements ThreadRepository {
               saved.audience !== captured.audience
             )
               throw new PostingNotAllowedError('Reserva pertence a outro autor')
+            if (saved.semanticHash !== captured.semanticHash) throw new ConcurrencyConflictError()
             if (saved.phase !== 'reserved') {
               const [thread] = saved.threadId
                 ? await tx.select().from(threads).where(eq(threads.id, saved.threadId)).limit(1)
@@ -613,7 +646,13 @@ export class DrizzleThreadRepository implements ThreadRepository {
           const [existing] = saved.threadId
             ? await tx.select().from(threads).where(eq(threads.id, saved.threadId)).limit(1)
             : []
-          if (!existing) throw new ConcurrencyConflictError()
+          if (
+            !existing ||
+            (captured.expectedChannelId && existing.channelId !== captured.expectedChannelId) ||
+            (captured.expectedPublishedBand !== undefined &&
+              (existing.publishedKidsBand ?? null) !== captured.expectedPublishedBand)
+          )
+            throw new ConcurrencyConflictError()
           await requireLearningPublicationSubject(
             tx,
             { kind: 'thread', id: existing.id },
@@ -794,6 +833,41 @@ export class DrizzleThreadRepository implements ThreadRepository {
       )
       .orderBy(desc(threads.createdAt))
     return rows
+  }
+
+  async publicPortfolio(
+    authorId: string,
+    cursor: { at: string; id: string } | null,
+    limit: number,
+  ) {
+    const rows = await this.db
+      .select({
+        id: threads.id,
+        title: threads.title,
+        playId: threads.playId,
+        coverImageUrl: threads.coverImageUrl,
+        createdAt: threads.createdAt,
+        cursorAt: sql<string>`to_char(${threads.createdAt} at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`,
+        publishedKidsBand: threads.publishedKidsBand,
+      })
+      .from(threads)
+      .innerJoin(channels, eq(channels.id, threads.channelId))
+      .innerJoin(spaces, eq(spaces.id, channels.spaceId))
+      .where(
+        and(
+          eq(threads.authorId, authorId),
+          eq(threads.isShowcase, true),
+          eq(threads.status, 'visible'),
+          eq(spaces.audience, 'kids'),
+          isNull(spaces.institutionId),
+          cursor
+            ? sql`(${threads.createdAt}, ${threads.id}) < (${cursor.at}::timestamptz, ${cursor.id}::uuid)`
+            : undefined,
+        ),
+      )
+      .orderBy(desc(threads.createdAt), desc(threads.id))
+      .limit(limit + 1)
+    return { items: rows.slice(0, limit), hasMore: rows.length > limit }
   }
 
   async listShowcaseByAuthor(
@@ -1009,6 +1083,8 @@ export class DrizzleThreadRepository implements ThreadRepository {
         .update(threads)
         .set({
           channelId: input.toChannelId,
+          status: input.status ?? current.status,
+          publishedKidsBand: input.publishedKidsBand ?? current.publishedKidsBand,
           authorGrade: input.authorGrade,
           challengeKey: null,
           isPinned: false,
@@ -1021,6 +1097,35 @@ export class DrizzleThreadRepository implements ThreadRepository {
         .returning()
       return row ? { thread: toThread(row) } : null
     })
+  }
+
+  async findShowcaseSourcesByKeys(
+    authorId: string,
+    sourceKeys: readonly string[],
+  ): Promise<ShowcaseSourceRow[]> {
+    if (sourceKeys.length === 0) return []
+    const rows = await this.db
+      .select({
+        sourceKey: threads.showcaseSourceKey,
+        threadId: threads.id,
+        channelId: threads.channelId,
+        playId: threads.playId,
+        status: threads.status,
+      })
+      .from(threads)
+      .where(
+        and(
+          inArray(threads.showcaseSourceKey, [...sourceKeys]),
+          eq(threads.authorId, authorId),
+          eq(threads.isShowcase, true),
+          inArray(threads.status, LINKABLE_STATUSES),
+        ),
+      )
+    return rows.flatMap((row) =>
+      row.sourceKey
+        ? [{ ...row, sourceKey: row.sourceKey, status: row.status as Thread['status'] }]
+        : [],
+    )
   }
 
   async findShowcaseBySourceKey(
@@ -1143,6 +1248,9 @@ export class DrizzleThreadRepository implements ThreadRepository {
               eq(threads.authorId, input.authorId),
               eq(threads.playId, input.playId),
               eq(threads.channelId, input.expectedChannelId),
+              input.expectedPublishedBand !== undefined
+                ? sql`${threads.publishedKidsBand} is not distinct from ${input.expectedPublishedBand}`
+                : undefined,
               eq(threads.isShowcase, true),
               inArray(threads.status, LINKABLE_STATUSES),
             ),
@@ -1157,7 +1265,12 @@ export class DrizzleThreadRepository implements ThreadRepository {
         )
         const set: Partial<typeof threads.$inferInsert> = {
           body: input.body,
+          status:
+            input.status === 'pending' && current.status === 'visible' ? 'pending' : current.status,
           studioMeta: input.studioMeta,
+          ...(input.authorship !== undefined ? { authorship: input.authorship } : {}),
+          // A publicação de agora traz a origem inteira (a descrição nova não leva mais a frase).
+          origem: input.origem ?? null,
           gameUpdatedAt: input.now,
           version: current.version + 1,
         }
@@ -1194,14 +1307,25 @@ export class DrizzleThreadRepository implements ThreadRepository {
     return rows.length > 0
   }
 
-  async listByAuthor(authorId: string, limit: number): Promise<Thread[]> {
+  async listByAuthor(
+    authorId: string,
+    limit: number,
+    _context?: HubActorIdentityContext,
+    muralBand?: AgeBand | null,
+  ): Promise<Thread[]> {
     // Só VISÍVEIS do próprio autor (usa o threads_author_status_idx), mais recentes
     // primeiro. Alimenta o sino "novas respostas nas suas conversas" — o app diffa o
     // commentCount contra um baseline local.
     const rows = await this.db
       .select()
       .from(threads)
-      .where(and(eq(threads.authorId, authorId), eq(threads.status, 'visible')))
+      .where(
+        and(
+          eq(threads.authorId, authorId),
+          eq(threads.status, 'visible'),
+          ownMuralBandFilter(muralBand),
+        ),
+      )
       .orderBy(desc(threads.lastActivityAt), desc(threads.id))
       .limit(limit)
     return rows.map(toThread)
@@ -1215,9 +1339,14 @@ export class DrizzleThreadRepository implements ThreadRepository {
     // Filtro do desafio mensal (prateleira do Mural) e os do mural da instituição (lote 17: o ano,
     // "Os meus" e, na clínica, só quem participa agora). Tudo entra no mesmo `and`.
     const filters: SQL[] = []
+    if (opts.publishedKidsBand) filters.push(eq(threads.publishedKidsBand, opts.publishedKidsBand))
     if (opts.challengeKey) filters.push(eq(threads.challengeKey, opts.challengeKey))
     if (opts.grade) filters.push(eq(threads.authorGrade, opts.grade))
     if (opts.authorId) filters.push(eq(threads.authorId, opts.authorId))
+    if (opts.authorIds)
+      filters.push(
+        opts.authorIds.length ? inArray(threads.authorId, [...opts.authorIds]) : sql`false`,
+      )
     if (opts.participantsOfSpace)
       filters.push(participantAuthor(threads.authorId, opts.participantsOfSpace))
     const challenge = filters.length > 0 ? and(...filters) : undefined
@@ -1287,13 +1416,23 @@ export class DrizzleThreadRepository implements ThreadRepository {
     return { items: [...pinned, ...page].map(toThread), hasMore }
   }
 
-  async latestActivityByChannel(channelIds: string[]): Promise<Map<string, Date>> {
+  async latestActivityByChannel(
+    channelIds: string[],
+    _context?: HubActorIdentityContext,
+    muralBand?: AgeBand,
+  ): Promise<Map<string, Date>> {
     const map = new Map<string, Date>()
     if (channelIds.length === 0) return map
     const rows = await this.db
       .select({ channelId: threads.channelId, last: max(threads.lastActivityAt) })
       .from(threads)
-      .where(and(inArray(threads.channelId, channelIds), eq(threads.status, 'visible')))
+      .where(
+        and(
+          inArray(threads.channelId, channelIds),
+          eq(threads.status, 'visible'),
+          muralBand ? eq(threads.publishedKidsBand, muralBand) : undefined,
+        ),
+      )
       .groupBy(threads.channelId)
     for (const r of rows) if (r.last) map.set(r.channelId, r.last)
     return map
@@ -1458,6 +1597,19 @@ export class DrizzleThreadRepository implements ThreadRepository {
       .limit(opts.limit + 1)
     const hasMore = rows.length > opts.limit
     return { items: rows.slice(0, opts.limit).map(toComment), hasMore }
+  }
+
+  async firstVisibleComments(
+    threadIds: string[],
+    opts: FirstVisibleCommentsOpts,
+  ): Promise<Comment[]> {
+    if (threadIds.length === 0) return []
+    const rows = await this.db
+      .selectDistinctOn([comments.threadId])
+      .from(comments)
+      .where(and(...firstVisibleCommentFilters(threadIds, opts)))
+      .orderBy(comments.threadId, asc(comments.createdAt), asc(comments.id))
+    return rows.map(toComment)
   }
 
   async updateComment(comment: Comment, expectedChannelId: string): Promise<boolean> {

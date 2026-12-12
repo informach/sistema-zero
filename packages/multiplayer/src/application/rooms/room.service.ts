@@ -18,6 +18,7 @@ import {
   roomOriginOf,
 } from '../../infrastructure/persistence/drizzle/room-origin'
 import {
+  admissionRequests,
   hostRoomLeases,
   roomParticipants,
   rooms,
@@ -96,6 +97,31 @@ function seatStillHeld(
   if (seat.status === 'reconnecting')
     return seat.reconnectUntil !== null && seat.reconnectUntil > now
   return false
+}
+
+/** Pedido de entrada aprovado por quem hospeda (5.3), desta pessoa nesta sala. */
+async function admittedIn(
+  db: Pick<MultiplayerDatabase, 'select'>,
+  roomId: string,
+  profileId: string,
+): Promise<boolean> {
+  const [row] = await db
+    .select({ id: admissionRequests.id })
+    .from(admissionRequests)
+    .where(
+      and(
+        eq(admissionRequests.roomId, roomId),
+        eq(admissionRequests.profileId, profileId),
+        eq(admissionRequests.status, 'approved'),
+      ),
+    )
+    .limit(1)
+  return Boolean(row)
+}
+
+/** O prazo guardado da sala passou (a reconferência não o renovou a tempo). */
+function rightsLapsed(accessEnd: Date | null, now: Date): boolean {
+  return accessEnd !== null && accessEnd.getTime() <= now.getTime()
 }
 
 /** O que identifica o pedido para a idempotência: a origem pedida, sem os endereços assinados. */
@@ -181,7 +207,12 @@ export class RoomService {
         origin.revision !== input.origin.revision)
     )
       return refuse('PROTOCOL_MISMATCH')
-    const decision = await this.deps.policy.authorizeRoom({ actor, origin, now })
+    const decision = await this.deps.policy.authorizeRoom({
+      actor,
+      origin,
+      language: manifest.engine.language,
+      now,
+    })
     if (!decision.allowed) return refuse(decision.reason)
     const author = roomOriginAuthor(origin)
 
@@ -243,6 +274,7 @@ export class RoomService {
           processId: this.deps.processId,
           leaseUntil: reservedUntil,
           accessEnd: decision.accessEnd,
+          rightsRecheckAt: decision.recheckAt,
           rightsEpoch: decision.rightsEpoch,
           policyVersion: decision.policyVersion,
           rulesHash: manifest.rulesHash,
@@ -316,9 +348,12 @@ export class RoomService {
           (room.status === 'reserved' && room.leaseUntil <= now)
         )
           return refuse('STALE_GENERATION')
+        // O direito de hospedar acabou no prazo guardado: ninguém novo entra até a sala fechar.
+        if (rightsLapsed(room.accessEnd, now)) return refuse('HOSTING_UNAVAILABLE')
         const decision = await this.deps.policy.authorizeSeat({
           actor,
           room: { roomId: room.id, origin: roomOriginOf(room), hostProfileId: room.hostProfileId },
+          admitted: await admittedIn(context.db, room.id, profileId),
           now,
         })
         if (!decision.allowed) return refuse(decision.reason)
@@ -373,6 +408,7 @@ export class RoomService {
       (room.status === 'reserved' && room.leaseUntil <= now)
     )
       return refuse('STALE_GENERATION')
+    if (rightsLapsed(room.accessEnd, now)) return refuse('HOSTING_UNAVAILABLE')
     const [seat] = await this.deps.db
       .select({
         status: roomParticipants.status,
@@ -394,6 +430,7 @@ export class RoomService {
     const decision = await this.deps.policy.authorizeSeat({
       actor,
       room: { roomId, origin, hostProfileId: room.hostProfileId },
+      admitted: await admittedIn(this.deps.db, roomId, actor.subjectId.toLowerCase()),
       now,
     })
     if (!decision.allowed) return refuse(decision.reason)

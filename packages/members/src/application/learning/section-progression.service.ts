@@ -255,7 +255,7 @@ export class SectionProgressionService {
     const authorize = input.authorize
     const captured = project,
       subject = studioRuntimeSubject(project)
-    return this.python.checker.grade({
+    const graded = await this.python.checker.grade({
       userId: input.userId,
       accountId: input.accountId,
       project: captured,
@@ -264,6 +264,12 @@ export class SectionProgressionService {
       signal,
       authorize: (signal) => authorize(signal, subject),
     })
+    // O contrato do "Testar agora" (`SectionPythonProjectTestResponseSchema`, estrito) não tem o
+    // `observado`, que é só da coluna "Aconteceu" da aula: um Admin antigo recusaria a resposta.
+    return {
+      passed: graded.passed,
+      results: graded.results.map(({ observado: _observado, ...item }) => item),
+    }
   }
 
   /**
@@ -437,7 +443,7 @@ export class SectionProgressionService {
   /** Impressão e hora do rascunho guardado de cada espaço de trabalho das partes marcadas. */
   private async draftStates(
     userId: string,
-    workspaces: ReadonlyArray<{ blockId: string; kind: 'studio' | 'pinta' | 'molda' }>,
+    workspaces: ReadonlyArray<{ blockId: string; kind: 'studio' | 'pinta' | 'molda' | 'pensa' }>,
     audience: CourseAudience,
   ): Promise<Map<string, CreationDraftState>> {
     const states = new Map<string, CreationDraftState>()
@@ -445,10 +451,12 @@ export class SectionProgressionService {
     const studio = workspaces.filter((w) => w.kind === 'studio').map((w) => w.blockId)
     const pinta = workspaces.filter((w) => w.kind === 'pinta').map((w) => w.blockId)
     const molda = workspaces.filter((w) => w.kind === 'molda').map((w) => w.blockId)
+    const pensa = workspaces.filter((w) => w.kind === 'pensa').map((w) => w.blockId)
     const found = await Promise.all([
       studio.length ? this.drafts.getDraftStates(userId, 'lesson-studio', studio, audience) : [],
       pinta.length ? this.drafts.getDraftStates(userId, 'lesson-pinta', pinta, audience) : [],
       molda.length ? this.drafts.getDraftStates(userId, 'lesson-molda', molda, audience) : [],
+      pensa.length ? this.drafts.getDraftStates(userId, 'lesson-pensa', pensa, audience) : [],
     ])
     for (const state of found.flat()) states.set(state.itemId, state)
     return states
@@ -809,6 +817,8 @@ export class SectionProgressionService {
       results: { checkId: string; passed: boolean; optional: boolean }[]
       passed: boolean
     }
+    // O que o jogo mostrou em cada objetivo de execução (JavaScript e Python).
+    const observados = new Map<string, string>()
     if (pythonChecks.length) {
       const checker = this.python?.checker
       const reader = this.objectiveReferences
@@ -856,6 +866,8 @@ export class SectionProgressionService {
       const byId = new Map(result.results.map((item) => [item.checkId, item.passed]))
       if (checks.some((check) => !byId.has(check.id)))
         throw new StudioPythonProjectCheckUnavailableError()
+      for (const item of result.results)
+        if (item.observado) observados.set(item.checkId, item.observado)
       evaluation = summarizeSectionObjectives(
         checks.map((check) => ({
           checkId: check.id,
@@ -907,6 +919,7 @@ export class SectionProgressionService {
       evaluation = prepared.finish(
         executed ? new Map(executed.results.map((r) => [r.id, r.passed])) : undefined,
       )
+      for (const r of executed?.results ?? []) if (r.observado) observados.set(r.id, r.observado)
     }
     if (reauthorizePython) await owned(reauthorizePython)
     else if (context.authorizeLesson) {
@@ -925,10 +938,21 @@ export class SectionProgressionService {
         await owned(() => this.assertSection(owner, fresh, sectionId, false, { signal }))
     }
     const results = evaluation.results.map((r) => ({ id: r.checkId, passed: r.passed }))
+    // A resposta leva também o que o jogo mostrou (coluna "Aconteceu" do Construtor); o progresso
+    // guardado continua só com o veredito.
+    const resposta = results.map((r) => {
+      const observado = observados.get(r.id)
+      return observado ? { ...r, observado } : r
+    })
     // Ensaio da equipe: usa a regra publicada e a mesma avaliação, mas não cria
     // evidência, conclusão ou XP de aluno. A autorização vem do ator do servidor.
     if (context.privileged)
-      return { results, passed: evaluation.passed, sectionProgress: undefined, gamification: null }
+      return {
+        results: resposta,
+        passed: evaluation.passed,
+        sectionProgress: undefined,
+        gamification: null,
+      }
     await owned(() =>
       this.repository.saveSectionProgress(
         owner,
@@ -985,7 +1009,7 @@ export class SectionProgressionService {
           )
         : null
     return {
-      results,
+      results: resposta,
       passed: evaluation.passed,
       sectionProgress: await owned(() => this.read(owner, lesson, { signal })),
       gamification,

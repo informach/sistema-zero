@@ -11,6 +11,7 @@ import { AsyncLocalStorage } from 'node:async_hooks'
 import { randomUUID } from 'node:crypto'
 import { gzipSync } from 'node:zlib'
 import type { LearnerTracksView } from '@sistemazero/core/band-tracks'
+import { pensaContentFingerprint } from '@sistemazero/core/creations/pensa-content-fingerprint'
 import { pintaLessonDraftSealedKey } from '@sistemazero/core/creations/pinta-lesson-storage'
 import { ParentDashboardSchema } from '@sistemazero/core/family-identity/parent-dashboard'
 import { ForbiddenError } from '@sistemazero/core/http'
@@ -31,6 +32,7 @@ import {
   type HistoryIdentityRecord,
 } from '@sistemazero/core/learning-identity'
 import { createLogger } from '@sistemazero/core/logging'
+import { emptyPensaBoard } from '@sistemazero/core/pensa'
 import { sha256Hex } from '@sistemazero/core/security'
 import type { ResolvedStaffConversationAuthorization } from '@sistemazero/core/staff'
 import { StudioProjectDocumentSchema } from '@sistemazero/core/studio/project-document'
@@ -41,6 +43,7 @@ import {
   writePintaLessonDocument,
 } from '@sistemazero/pinta/assets/lesson'
 import { and, eq, sql } from 'drizzle-orm'
+import { drizzle } from 'drizzle-orm/postgres-js'
 import postgres from 'postgres'
 import { automapFixture } from '../../../pinta/src/testing/automapFixture'
 import { prepareMapRegions } from '../../../pinta/src/tiles/regionMap'
@@ -215,6 +218,7 @@ import {
   profilePreferences,
   quizAttempts,
   roomState,
+  schema,
   studioLessonBaselines,
   studioLessonBindings,
   studioSubmissions,
@@ -4248,6 +4252,112 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       },
     }
   }
+
+  test.skipIf(process.env.SZ_FAMILY_TEAM_READ_PROFILE !== '1')(
+    'perfil de consultas da leitura em lote da equipe com PostgreSQL real',
+    async () => {
+      const fixtures = []
+      for (let index = 0; index < 50; index++) fixtures.push(await teamInboxFixture())
+      const proof = staffProof(),
+        queries: string[] = [],
+        observed = drizzle(current().sql, {
+          schema,
+          casing: 'snake_case',
+          logger: {
+            logQuery(query) {
+              queries.push(query)
+            },
+          },
+        }),
+        repo = new DrizzleSystemTeamConversationReadRepository(observed, clock)
+      for (const size of [1, 10, 50]) {
+        const command = {
+          audience: 'kids' as const,
+          items: fixtures.slice(0, size).map((f) => ({
+            subject: f.query.subject,
+            conversationId: f.receipt.conversationId,
+            throughSequence: 1,
+          })),
+        }
+        for (let warmup = 0; warmup < 3; warmup++) await repo.mark(proof, command)
+        const samples: {
+          ms: number
+          queries: number
+          ownershipQueries: number
+          groups: Record<string, number>
+        }[] = []
+        let golden: string | null = null
+        for (let run = 0; run < 10; run++) {
+          queries.length = 0
+          const start = performance.now(),
+            result = await repo.mark(proof, command),
+            elapsed = performance.now() - start,
+            digest = sha256Hex(
+              JSON.stringify(
+                result.conversations
+                  .map((row) => ({
+                    index: command.items.findIndex((item) => item.conversationId === row.id),
+                    readSequence: row.readSequence,
+                    changed: row.changed,
+                  }))
+                  .sort((a, b) => a.index - b.index),
+              ),
+            )
+          expect(result.conversations).toHaveLength(size)
+          expect(result.conversations.map((row) => row.id)).toEqual(
+            command.items.map((item) => item.conversationId).sort(),
+          )
+          expect(result.conversations.every((row) => row.readSequence === 1 && !row.changed)).toBe(
+            true,
+          )
+          if (golden === null) golden = digest
+          else expect(digest).toBe(golden)
+          const groups: Record<string, number> = {}
+          for (const raw of queries) {
+            const query = raw.trim()
+            const group = query.includes('help_routes')
+              ? 'school_ownership'
+              : query.includes('pg_advisory_xact_lock')
+                ? 'account_lock'
+                : query.includes('insert into') &&
+                    query.includes('learning_conversation_staff_reads')
+                  ? 'read_upsert'
+                  : query.startsWith('select') &&
+                      query.includes('learning_conversation_staff_reads')
+                    ? 'previous_read'
+                    : query.includes('learning_conversation_messages')
+                      ? 'message_cut'
+                      : query.includes('canonical_learner_profiles')
+                        ? 'profile_lock'
+                        : 'other'
+            groups[group] = (groups[group] ?? 0) + 1
+          }
+          samples.push({
+            ms: elapsed,
+            queries: queries.length,
+            ownershipQueries: groups.school_ownership ?? 0,
+            groups,
+          })
+        }
+        const elapsed = samples.map((sample) => sample.ms).sort((a, b) => a - b)
+        console.log(
+          JSON.stringify({
+            kind: 'family-team-read-profile',
+            size,
+            warmups: 3,
+            runs: 10,
+            medianMs: elapsed[4],
+            maxMs: elapsed.at(-1),
+            golden,
+            samples,
+          }),
+        )
+        expect(samples.every((sample) => sample.ownershipQueries <= 1)).toBe(true)
+        expect(samples.every((sample) => (sample.groups.read_upsert ?? 0) <= 1)).toBe(true)
+      }
+    },
+    60_000,
+  )
 
   test('leitura em lote da equipe marca só o corte observado e mantém mensagens novas não lidas', async () => {
     const f = await teamInboxFixture(),
@@ -8954,7 +9064,9 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
         ? { kind, initialProject: null, gallery: { minItems: 1, maxItems: 1 } }
         : kind === 'pinta'
           ? { kind, initialAsset: null, gallery: { minItems: 1, maxItems: 2 } }
-          : { kind, start: { kind: 'empty' }, modelName: 'meu-modelo' }
+          : kind === 'pensa'
+            ? { kind, initialBoard: null }
+            : { kind, start: { kind: 'empty' }, modelName: 'meu-modelo' }
     await current().db.insert(lessonBlocks).values({
       id: blockId,
       lessonId: fixture.lessonId,
@@ -8985,6 +9097,48 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       },
     }
   }
+
+  test('Pensa: SQL confirma quadro, recado e evidência atomicamente, repete ACK e isola o sujeito', async () => {
+    const [source] = await current().db.select().from(conversationSourceControls)
+    if (source?.mode !== 'canonical')
+      await activateEmptyConversationSourceFixture(current().db, clock)
+    const c = child(),
+      fixture = await submissionFixture('pensa'),
+      project = { ...emptyPensaBoard(), title: 'Ideias preservadas' },
+      command = {
+        ...fixture.command(),
+        kind: 'pensa' as const,
+        project,
+        contentFingerprint: await pensaContentFingerprint(project),
+      },
+      repo = new DrizzleLearningSubmissionDeliveryRepository(current().db, clock)
+    const first = await repo.deliver(c.scope, command, fixture.publication)
+    expect(first.state).toBe('recorded')
+    expect(
+      await current()
+        .db.select()
+        .from(studioSubmissions)
+        .where(eq(studioSubmissions.blockId, fixture.blockId)),
+    ).toMatchObject([
+      { userId: c.profileId, project, contentFingerprint: command.contentFingerprint },
+    ])
+    expect(await repo.deliver(c.scope, command, fixture.publication)).toMatchObject({
+      state: 'replayed',
+      submittedAt: first.submittedAt,
+    })
+    expect(
+      await current().db.select().from(lessonEvidence).where(eq(lessonEvidence.id, command.id)),
+    ).toHaveLength(1)
+    expect(
+      await current()
+        .db.select()
+        .from(learningConversationMessages)
+        .where(eq(learningConversationMessages.authorId, c.profileId)),
+    ).toMatchObject([{ body: command.message }])
+    expect(await rejected(() => repo.findReceipt(child().scope, command))).toBeInstanceOf(
+      LearningConflictError,
+    )
+  })
 
   test('entrega composta confirma recado e evidência juntos e conserva ACK histórico após outra publicação', async () => {
     const [source] = await current().db.select().from(conversationSourceControls)

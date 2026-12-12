@@ -1,6 +1,9 @@
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import { defaultLessonSection } from '@sistemazero/core/learning'
+import {
+  defaultLessonSection,
+  SectionPythonProjectTestResponseSchema,
+} from '@sistemazero/core/learning'
 import { verifyStudioPythonExecutionMetadata } from '@sistemazero/core/studio/python-execution-content'
 import { StudioPythonInspectionReportSchema } from '@sistemazero/core/studio/python-inspection'
 import { PythonProjectCheckerService } from '../../src/application/studio/python-project-checker.service'
@@ -10,7 +13,10 @@ import { authoringFixture } from '../fakes/studio-authoring-policy'
 import { buildApp, seedSampleCourse } from '../helpers'
 
 const STAFF = '11111111-1111-4111-8111-111111111111'
-async function setup(afterExecute: () => void = () => {}) {
+async function setup(
+  afterExecute: () => void = () => {},
+  overrideChecker?: Pick<PythonProjectCheckerService, 'grade'>,
+) {
   const f = await authoringFixture('python', 'pro')
   if (f.project.programmingLanguage !== 'python' || f.project.kind !== 'pro')
     throw new Error('Python required')
@@ -91,7 +97,10 @@ async function setup(afterExecute: () => void = () => {}) {
       return controlledPythonValidation(options, inspection)
     },
   })
-  const env = buildApp({ studioRuntimePolicy: transport.policy, pythonProjectChecker: checker })
+  const env = buildApp({
+    studioRuntimePolicy: transport.policy,
+    pythonProjectChecker: overrideChecker ?? checker,
+  })
   const course = seedSampleCourse(env.courses)
   const lessonId = course.lessonIds[0]
   const draft = await env.drafts.read(lessonId)
@@ -149,6 +158,7 @@ async function setup(afterExecute: () => void = () => {}) {
           'x-auth-user-id': STAFF,
           'x-auth-user-role': 'staff',
           'x-auth-user-status': 'active',
+          'x-consumer-id': 'admin-bff',
           ...headers,
         },
         body: JSON.stringify(input),
@@ -222,4 +232,28 @@ test('a draft changed during rehearsal cannot return a stale grade', async () =>
   expect((await f.request()).status).toBe(409)
   expect(f.called()).toBe(1)
   expect(f.transport.calls.filter((path) => path.endsWith('/remove'))).toHaveLength(1)
+})
+
+test('the strict Admin rehearsal response omits the observed value used by the lesson', async () => {
+  const f = await setup(() => {}, {
+    async grade(input) {
+      expect(input.references.identity.kind).toBe('authoring')
+      return {
+        passed: true,
+        results: input.checks.map((check) => ({
+          checkId: check.id,
+          passed: true,
+          kind: 'structure' as const,
+          verifiedBy: 'server' as const,
+          observado: 'PRIVATE_OBSERVATION_NOT_IN_ADMIN_DTO',
+        })),
+      }
+    },
+  })
+  const response = await f.request()
+  expect(response.status).toBe(200)
+  const body = await response.json()
+  expect(SectionPythonProjectTestResponseSchema.safeParse(body).success).toBe(true)
+  expect(JSON.stringify(body)).not.toContain('observado')
+  expect(JSON.stringify(body)).not.toContain('PRIVATE_OBSERVATION_NOT_IN_ADMIN_DTO')
 })

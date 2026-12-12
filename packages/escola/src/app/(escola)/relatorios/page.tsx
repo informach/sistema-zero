@@ -4,7 +4,7 @@ import { readBandCatalog } from '@/server/band-catalog'
 import { requireEscolaSection } from '@/server/escola'
 import { loadSchoolReport, readPeriod } from '@/server/report'
 import { currentYear, readClasses, readYears } from '@/server/school-reads'
-import { shell } from '@/server/shell'
+import { shell } from '@/server/shell-context'
 import { isUuid } from '@/server/space-bff'
 
 export const dynamic = 'force-dynamic'

@@ -18,7 +18,7 @@ describe('a chave dos pais do Clube dos Criadores', () => {
   let headers: Record<string, string>
 
   beforeEach(async () => {
-    ctx = buildApp()
+    ctx = buildApp({ fixturePersonalBand: 'construtor' })
     const space = await ctx.repo.createSpace({
       slug: 'clube-dos-criadores',
       name: 'Clube dos Criadores',
@@ -163,7 +163,7 @@ describe('a chave dos pais do Clube dos Criadores', () => {
     const detail = await get('/hub/spaces/clube-dos-criadores')
     expect(detail.status).toBe(503)
     expect((await json<{ error: { code: string } }>(detail)).error.code).toBe('ACCESS_UNAVAILABLE')
-    expect((await get(`/hub/channels/${geral}/threads`)).status).toBe(403)
+    expect((await get(`/hub/channels/${geral}/threads`)).status).toBe(503)
   })
 
   test('a chave dos pais fecha só o Clube; com a consulta da criança fora, nada abre até ela voltar', async () => {
@@ -190,7 +190,7 @@ describe('a chave dos pais do Clube dos Criadores', () => {
     // lista fecha os dois (nunca abre por falta de resposta) e o detalhe diz que não conseguiu
     // verificar, sem confundir a falha com a decisão dos pais.
     ctx.members.failingProfiles.add(profileId)
-    expect(await listed()).toEqual({ 'clube-dos-criadores': true, 'mural-dos-criadores': true })
+    expect(await listed()).toEqual({})
     for (const slug of ['clube-dos-criadores', 'mural-dos-criadores']) {
       const detail = await get(`/hub/spaces/${slug}`)
       expect(detail.status).toBe(503)

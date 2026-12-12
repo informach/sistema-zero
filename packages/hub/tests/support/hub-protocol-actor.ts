@@ -19,6 +19,7 @@ import {
   beginHubActorIdentity,
   type HubActorIdentityContext,
   type HubActorIdentityFrames,
+  HubActorIdentityUnavailableError,
 } from '../../src/domain/identity/hub-actor-identity'
 import type { HubAccessSource } from '../../src/domain/ports/hub-access-source.port'
 import type { FakeMembersGateway } from '../fakes/in-memory'
@@ -168,12 +169,17 @@ export function protocolHubAccess(members: FakeMembersGateway, clock: () => Date
         result =
           c === null
             ? { granted: [], hasMaster: false, hasMasterKids: false, communities: [] }
-            : await members.checkAccess(
-                c,
-                [...courseRefs],
-                [...communityRefs],
-                actor.kind === 'learner_profile' ? actor.actor.profileId : undefined,
-              ),
+            : await members
+                .checkAccess(
+                  c,
+                  [...courseRefs],
+                  [...communityRefs],
+                  actor.kind === 'learner_profile' ? actor.actor.profileId : undefined,
+                )
+                .catch(() => {
+                  // Espelha o gateway HTTP real: falha do Members não é concessão nem erro500.
+                  throw new HubActorIdentityUnavailableError()
+                }),
         at = clock().getTime(),
         request = HubAccessCheckRequestSchema.parse({
           purpose: 'hub_access_check_v1',
@@ -199,6 +205,12 @@ export function protocolHubAccess(members: FakeMembersGateway, clock: () => Date
           fullPlan: result.fullPlan ?? null,
           familyTier: result.familyTier ?? null,
           liveMural: 'unavailable',
+          personalBand:
+            actor.kind === 'learner_profile'
+              ? members.personalBands.has(actor.actor.profileId)
+                ? (members.personalBands.get(actor.actor.profileId) ?? null)
+                : members.fixturePersonalBand
+              : null,
         },
         checkedAt: new Date(at).toISOString(),
         validUntil: new Date(

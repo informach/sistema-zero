@@ -38,7 +38,9 @@ export const MEMBERS_LEARNER_COVERAGE: Record<string, LearnerRemovalCoverage> = 
   lesson_progress: deleted,
   quiz_attempts: deleted,
   studio_submissions: deleted,
+  studio_student_test_runs: deleted,
   learning_preferences: deleted,
+  pensa_boards: deleted,
   learning_course_ratings: deleted,
   learning_saved_courses: deleted,
   course_ratings: deleted,
@@ -88,6 +90,8 @@ export const MEMBERS_LEARNER_COVERAGE: Record<string, LearnerRemovalCoverage> = 
   teacher_broadcast_recipients: deleted,
   system_team_broadcast_recipients: deleted,
   learning_conversations: deleted,
+  pedagogical_observations: deleted,
+  pedagogical_creation_events: deleted,
   learning_conversation_messages: deleted,
   zappy_conversations: deleted,
   kids_journey_earned: deleted,
@@ -105,6 +109,17 @@ export const MEMBERS_LEARNER_COVERAGE: Record<string, LearnerRemovalCoverage> = 
   help_requests: deleted,
   help_routes: deleted,
   help_route_events: deleted,
+  // O que a criança escreveu ou falou na aula (a reflexão, a previsão e o "aprendi", 11/12/2026).
+  lesson_learner_notes: deleted,
+  // Os pedidos do Mural do Explorador para um adulto (nome, miniatura e decisão, 11/12/2026).
+  mural_requests: deleted,
+  // As imagens que a criança baixou das criações (formato e data, 11/12/2026).
+  creation_exports: deleted,
+  // O desenho como resposta na aula (11/12/2026): a linha sai aqui; o arquivo está em
+  // `creations/<perfil>/aula-desenhos/`, retirado com a pasta pelo apagamento das criações.
+  lesson_learner_drawings: deleted,
+  // O diário de testes do Inventor (o caso, a hipótese e o resultado de cada teste, 11/12/2026).
+  lesson_learner_investigations: deleted,
 
   // As criações: `eraseCanonicalSubjectCreationsOn` (virada, peça 1, members 0289/0290), na mesma
   // transação, nos dois armazenamentos. Com a fonte pausada, a operação volta sem recibo e o Auth

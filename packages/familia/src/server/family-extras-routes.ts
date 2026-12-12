@@ -1,6 +1,6 @@
 import 'server-only'
 import { createFamilyExtrasRoutes } from './family-extras'
-import { shell } from './shell'
+import { shell } from './shell-context'
 
 const PATH = '/funnel/internal/family-account'
 

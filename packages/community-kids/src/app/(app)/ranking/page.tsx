@@ -3,10 +3,13 @@ import { learnerTools } from '@sistemazero/member-shell/lib/learner-tools'
 import { readScoreboard } from '@sistemazero/member-shell/lib/scoreboard'
 import { Trophy } from 'lucide-react'
 import { redirect } from 'next/navigation'
+import { ConstrutorTopo } from '@/components/kids/explorador/explorador-parts'
+import { FaiscaCabecalho } from '@/components/kids/faisca/faisca-parts'
 import { FocusRefresh } from '@/components/kids/focus-refresh'
 import { KidsPageHeader } from '@/components/kids/kids-page-header'
 import { backToSection } from '@/components/kids/nav'
 import { bandName } from '@/lib/band-tracks'
+import { bandTheme, bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
 import { canOpenFreeStudio } from '@/lib/studio-cta'
 import type { LeagueMeView, RankingLeaderboardView } from '@/lib/types'
 import {
@@ -17,6 +20,7 @@ import {
   getRankingReadonly,
   getStudioUnlocksReadonly,
 } from '@/server/members'
+import { rankingFrame } from '@/server/ranking-frame'
 import { getSession } from '@/server/session'
 import { RankingHub } from './ranking-hub'
 
@@ -35,7 +39,7 @@ export default async function RankingPage() {
     // caminho para quem não o tem. As duas buscas são as mesmas do layout (deduplicadas
     // por request) e, num soluço, o cartão só some.
     checkStudioAccessReadonly().catch(() => null),
-    getGamificationReadonly({ withRanking: true }).catch(() => null),
+    getGamificationReadonly().catch(() => null),
     getStudioUnlocksReadonly().catch(() => null),
     ageBandsReadonly().catch(() => null),
   ])
@@ -43,11 +47,18 @@ export default async function RankingPage() {
   // não "Placar em pausa".
   const rankingRead = readScoreboard<RankingLeaderboardView>(rankingRes)
   const leagueRead = readScoreboard<LeagueMeView>(leagueRes)
-  const ranking = rankingRead.state === 'ok' ? rankingRead.data : null
-  const league = leagueRead.state === 'ok' ? leagueRead.data : null
-  // Trilhas por faixa (G1): o placar é o da faixa de quem vê; o mês é o do ranking lido.
   const gamification = gamRes?.status === 200 ? gamRes.body : null
-  const band = ranking?.band ?? league?.band ?? gamification?.ageBand?.band ?? null
+  const frame = rankingFrame({
+    viewerId: session.id,
+    ranking: rankingRead.state === 'ok' ? rankingRead.data : null,
+    league: leagueRead.state === 'ok' ? leagueRead.data : null,
+    ...(gamification?.platform?.state === 'ready'
+      ? { presentationBand: gamification.platform.presentationBand }
+      : {}),
+  })
+  const { ranking, league } = frame
+  // Trilhas por faixa (G1): o placar é o da faixa de quem vê; o mês é o do ranking lido.
+  const band = ranking?.band ?? league?.band ?? gamification?.platform?.presentationBand ?? null
   const bandLabel = band ? bandName(band, catalog) : null
   const month = rankingMonthName(ranking?.monthKey)
   const canPublish = canOpenFreeStudio(
@@ -56,20 +67,29 @@ export default async function RankingPage() {
     unlocksRes,
   )
 
+  const visual = bandVisual(band)
+  const frase = `No ranking do mês vale o XP de ${month ?? 'cada mês'}. Na sua liga, a disputa recomeça toda semana. Você disputa com quem também está na ${bandLabel ? `faixa ${bandLabel}` : 'sua faixa'}.`
   return (
     <>
       <FocusRefresh />
       {/* O hub traz as próprias faixas: as abas moram na faixa creme do cabeçalho e
           mudam o conteúdo da faixa de baixo, então o estado precisa estar nas duas. */}
       <RankingHub
+        key={frame.key}
         header={
-          <KidsPageHeader
-            back={backToSection('/ranking')}
-            eyebrow={bandLabel ? `Placar da faixa ${bandLabel}` : 'Placar da sua faixa'}
-            eyebrowIcon={Trophy}
-            title="Ranking dos Criadores"
-            subtitle={`No ranking do mês vale o XP de ${month ?? 'cada mês'}. Na sua liga, a disputa recomeça toda semana. Você disputa com quem também está na ${bandLabel ? `faixa ${bandLabel}` : 'sua faixa'}.`}
-          />
+          jeitoDeProjeto(visual) ? (
+            <ConstrutorTopo titulo="Ranking e liga" frase={frase} />
+          ) : visual ? (
+            <FaiscaCabecalho titulo="Ranking" fala={['Ranking dos Criadores', frase]} />
+          ) : (
+            <KidsPageHeader
+              back={backToSection('/ranking')}
+              eyebrow={bandLabel ? `Placar da faixa ${bandLabel}` : 'Placar da sua faixa'}
+              eyebrowIcon={Trophy}
+              title="Ranking dos Criadores"
+              subtitle={frase}
+            />
+          )
         }
         initialRanking={ranking}
         league={league}
@@ -80,6 +100,13 @@ export default async function RankingPage() {
         }
         canPublish={canPublish}
         bandLabel={bandLabel}
+        // As divisões e a zona de subida marcada: Explorador, Construtor, Inventor e Arquiteto.
+        divisoes={
+          bandVisual(band) === 'explorador' ||
+          jeitoDeProjeto(bandVisual(band)) ||
+          bandTheme(band) === 'arquiteto'
+        }
+        descida={jeitoDeProjeto(bandVisual(band))}
       />
     </>
   )

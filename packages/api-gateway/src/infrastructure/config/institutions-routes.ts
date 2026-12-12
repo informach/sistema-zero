@@ -981,7 +981,7 @@ export function institutionsGateway(opts: {
         id: 'institutions-space-school-activity-create',
         methods: ['POST'],
         pathPattern: `${espacoBase}/school/activities`,
-        maxBodyBytes: 16 * 1024,
+        maxBodyBytes: 64 * 1024,
         timeoutMs: 20_000,
       },
       {
@@ -1018,6 +1018,44 @@ export function institutionsGateway(opts: {
         methods: ['POST'],
         pathPattern: `${espacoBase}/school/activities/:activityId/students`,
         maxBodyBytes: 8 * 1024,
+      },
+      {
+        ...espaco,
+        id: 'institutions-space-school-pedagogical-contents',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/classes/:classId/pedagogical-contents`,
+      },
+      {
+        ...espaco,
+        id: 'institutions-space-school-pedagogical-indicators',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/classes/:classId/pedagogical-indicators`,
+      },
+      {
+        ...espaco,
+        id: 'institutions-space-school-activity-planning-read',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/activities/:activityId/pedagogical-plan`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-activity-planning-save',
+        methods: ['PUT'],
+        pathPattern: `${espacoBase}/school/activities/:activityId/pedagogical-plan`,
+        maxBodyBytes: 64 * 1024,
+      },
+      {
+        ...espaco,
+        id: 'institutions-space-school-observations-read',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/activities/:activityId/threads/:enrollmentId/observations`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-observations-write',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/activities/:activityId/threads/:enrollmentId/observations`,
+        maxBodyBytes: 64 * 1024,
       },
       // O resultado lê as evidências ou as tentativas no members (uma leitura por página).
       {

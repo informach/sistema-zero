@@ -1,3 +1,4 @@
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import { isInstitutionGrade } from '@sistemazero/core/institutions'
 import { and, asc, desc, eq, inArray, isNull, max, or, type SQL, sql } from 'drizzle-orm'
 import {
@@ -15,6 +16,7 @@ import {
 import type {
   CreateCommentInput,
   CreateThreadInput,
+  FirstVisibleCommentsOpts,
   ListCommentsOpts,
   ListThreadsOpts,
 } from '../../../domain/ports/thread-repository.port'
@@ -32,8 +34,9 @@ import {
   withGeneralContentEdit,
   withGeneralHubOperation,
 } from './general-subject-context'
+import { ownMuralBandFilter } from './mural-band-filter.sql'
 import { type CommentRow, channels, comments, spaces, type ThreadRow, threads } from './schema'
-import { DrizzleThreadRepository } from './thread.repository'
+import { DrizzleThreadRepository, firstVisibleCommentFilters } from './thread.repository'
 
 const toThread = (r: ThreadRow): Thread => ({
   ...r,
@@ -129,6 +132,7 @@ export class DrizzleGeneralThreadRepository extends DrizzleThreadRepository {
   override async latestActivityByChannel(
     channelIds: string[],
     context?: HubActorIdentityContext,
+    muralBand?: AgeBand,
   ): Promise<Map<string, Date>> {
     return withGeneralHubOperation(this.generalDb, context, undefined, async (scope) => {
       const result = new Map<string, Date>()
@@ -137,7 +141,13 @@ export class DrizzleGeneralThreadRepository extends DrizzleThreadRepository {
       const rows = await scope.tx
         .select({ id: threads.channelId, last: max(threads.lastActivityAt) })
         .from(threads)
-        .where(and(inArray(threads.channelId, channelIds), eq(threads.status, 'visible')))
+        .where(
+          and(
+            inArray(threads.channelId, channelIds),
+            eq(threads.status, 'visible'),
+            muralBand ? eq(threads.publishedKidsBand, muralBand) : undefined,
+          ),
+        )
         .groupBy(threads.channelId)
       for (const row of rows) if (row.last) result.set(row.id, row.last)
       return result
@@ -165,6 +175,7 @@ export class DrizzleGeneralThreadRepository extends DrizzleThreadRepository {
           slug: input.slug,
           body: input.body,
           status: input.status,
+          publishedKidsBand: input.publishedKidsBand ?? null,
           playId: input.playId ?? null,
           createdAt: input.now,
           lastActivityAt: input.now,
@@ -275,7 +286,12 @@ export class DrizzleGeneralThreadRepository extends DrizzleThreadRepository {
         await scope.budget()
         const rows = await scope.tx
           .update(threads)
-          .set({ body: thread.body, editedAt: thread.editedAt, version: thread.version + 1 })
+          .set({
+            body: thread.body,
+            status: thread.status,
+            editedAt: thread.editedAt,
+            version: thread.version + 1,
+          })
           .where(
             and(
               eq(threads.id, thread.id),
@@ -317,7 +333,12 @@ export class DrizzleGeneralThreadRepository extends DrizzleThreadRepository {
         await scope.budget()
         const rows = await scope.tx
           .update(comments)
-          .set({ body: comment.body, editedAt: comment.editedAt, version: comment.version + 1 })
+          .set({
+            body: comment.body,
+            status: comment.status,
+            editedAt: comment.editedAt,
+            version: comment.version + 1,
+          })
           .where(
             and(
               eq(comments.id, comment.id),
@@ -327,6 +348,11 @@ export class DrizzleGeneralThreadRepository extends DrizzleThreadRepository {
             ),
           )
           .returning({ id: comments.id })
+        if (rows.length > 0 && stored.status === 'visible' && comment.status === 'pending')
+          await scope.tx
+            .update(threads)
+            .set({ commentCount: sql`greatest(0, ${threads.commentCount} - 1)` })
+            .where(eq(threads.id, thread.id))
         return rows.length > 0
       },
     )
@@ -335,6 +361,7 @@ export class DrizzleGeneralThreadRepository extends DrizzleThreadRepository {
     authorId: string,
     limit: number,
     context?: HubActorIdentityContext,
+    muralBand?: AgeBand | null,
   ): Promise<Thread[]> {
     return withGeneralHubOperation(this.generalDb, context, authorId, async (scope) => {
       await scope.budget()
@@ -344,6 +371,7 @@ export class DrizzleGeneralThreadRepository extends DrizzleThreadRepository {
         .where(
           and(
             eq(threads.status, 'visible'),
+            ownMuralBandFilter(muralBand),
             eq(threads.authorId, authorId),
             generalSubjectPredicate('thread', sql`${threads.id}`, scope.subject),
           ),
@@ -372,10 +400,16 @@ export class DrizzleGeneralThreadRepository extends DrizzleThreadRepository {
       // Filtro do desafio mensal (prateleira do Mural) e os do mural da instituição (lote 17: o ano,
       // "Os meus" e, na clínica, só quem participa agora). Tudo entra no mesmo `and`.
       const filters: SQL[] = []
+      if (opts.publishedKidsBand)
+        filters.push(eq(threads.publishedKidsBand, opts.publishedKidsBand))
       if (opts.challengeKey) filters.push(eq(threads.challengeKey, opts.challengeKey))
       if (opts.grade) filters.push(eq(threads.authorGrade, opts.grade))
       if (opts.authorId)
         filters.push(generalSubjectPredicate('thread', sql`${threads.id}`, scope.subject))
+      if (opts.authorIds)
+        filters.push(
+          opts.authorIds.length ? inArray(threads.authorId, [...opts.authorIds]) : sql`false`,
+        )
       if (opts.participantsOfSpace)
         filters.push(
           sql`${threads.authorId} in(select wp.profile_id from hub.wall_participants wp where wp.space_id=${opts.participantsOfSpace}::uuid)`,
@@ -505,6 +539,23 @@ export class DrizzleGeneralThreadRepository extends DrizzleThreadRepository {
         ),
         hasMore,
       }
+    })
+  }
+
+  /** O primeiro comentário visível de cada tópico, numa leitura só (cartão do Mural do Construtor). */
+  override async firstVisibleComments(
+    threadIds: string[],
+    opts: FirstVisibleCommentsOpts,
+  ): Promise<Comment[]> {
+    if (threadIds.length === 0) return []
+    return withGeneralHubOperation(this.generalDb, opts.context, opts.viewerId, async (scope) => {
+      await scope.budget()
+      const rows = await scope.tx
+        .selectDistinctOn([comments.threadId])
+        .from(comments)
+        .where(and(...firstVisibleCommentFilters(threadIds, opts)))
+        .orderBy(comments.threadId, asc(comments.createdAt), asc(comments.id))
+      return projectGeneralSubjects(scope.tx, 'comment', rows.map(toComment))
     })
   }
 }

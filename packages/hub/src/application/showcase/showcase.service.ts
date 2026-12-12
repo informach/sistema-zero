@@ -1,10 +1,15 @@
 import { createHash } from 'node:crypto'
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import {
   CREATOR_SHOWCASE_SLUGS,
   canonicalJson,
   creativeToolAccessRef,
   creatorCommunityAccessRef,
 } from '@sistemazero/core/creations'
+import {
+  PublicPortfolioCursorSchema,
+  PublicPortfolioPageSchema,
+} from '@sistemazero/core/hub-access'
 import {
   INSTITUTION_WALL_CHANNEL,
   type InstitutionGrade,
@@ -15,6 +20,7 @@ import {
   type LearningDeliveryActor,
   LearningDeliveryActorSchema,
 } from '@sistemazero/core/learning-identity'
+import { normalizarOrigem, type OrigemDoPost } from '@sistemazero/core/mural/origem'
 import { StudioPublicProjectMetadataSchema } from '@sistemazero/core/studio/public-metadata'
 import {
   STUDIO_UNRELEASED_EXTENSION_IDS,
@@ -58,12 +64,18 @@ import {
 } from '../../domain/showcase/learning-publication-authority'
 import { studentWallLink, studentWallSegment } from '../../domain/space/institution-wall'
 import type { Channel, Space } from '../../domain/space/space'
-import type { Thread, ThreadStudioMeta } from '../../domain/thread/thread'
+import {
+  sanitizeAuthorship,
+  type Thread,
+  type ThreadAuthorship,
+  type ThreadStudioMeta,
+} from '../../domain/thread/thread'
 import type {
   AccessResolutionService,
   AccountCommunityAccess,
   Actor,
 } from '../access/access-resolution.service'
+import { requireHubGeneralActor } from '../access/general-actor'
 import { AdultAuthorNames } from '../adult-author-names'
 import { type ThreadView, toThreadView } from '../mappers/thread-views'
 import { PublicAuthorIdentities } from '../public-author-identities'
@@ -137,6 +149,7 @@ function sanitizeStudioMeta(meta: ThreadStudioMeta | null | undefined): ThreadSt
 }
 
 export interface CreateShowcaseCommand {
+  targetAgeBand?: AgeBand
   /** Slug do servidor do Mural (ex.: `mural-dos-criadores`). */
   spaceSlug: string
   /** Aula + bloco do projeto — o hub re-confere a elegibilidade no members por eles. */
@@ -147,6 +160,7 @@ export interface CreateShowcaseCommand {
 }
 
 export interface CreateShowcaseFromStudioCommand {
+  targetAgeBand?: AgeBand
   reservationId?: string
   snapshotHash?: string
   publisher: { authorId: string; accountId: string; audience: 'kids' | 'adult' }
@@ -162,9 +176,17 @@ export interface CreateShowcaseFromStudioCommand {
   clientIdempotencyKey: string
   /** Metadado do projeto ({pro, extensions[]}) — selo de nível do remix (cosmético). */
   studioMeta?: ThreadStudioMeta | null
+  /** A autoria escrita pela criança (decisão, créditos, ajuda do Zappy); ausente = sem o quadro. */
+  authorship?: ThreadAuthorship | null
+  /**
+   * "De onde veio" dos recursos do projeto (Construtor). Cosmético, como o `studioMeta`: o
+   * service normaliza e o que não for uma origem válida vira `null` (o post sai sem a linha).
+   */
+  origem?: OrigemDoPost | null
 }
 
 export interface CreateStandaloneShowcaseCommand {
+  targetAgeBand?: AgeBand
   reservationId?: string
   snapshotHash?: string
   publisher: { authorId: string; accountId: string; audience: 'kids' | 'adult' }
@@ -187,6 +209,13 @@ export interface CreateStandaloneShowcaseCommand {
   challengeKey?: string | null
   /** Metadado do projeto ({pro, extensions[]}) — selo de nível do remix (cosmético). */
   studioMeta?: ThreadStudioMeta | null
+  /** A autoria escrita pela criança (decisão, créditos, ajuda do Zappy); ausente = sem o quadro. */
+  authorship?: ThreadAuthorship | null
+  /**
+   * "De onde veio" dos recursos do projeto (Construtor). Cosmético, como o `studioMeta`: o
+   * service normaliza e o que não for uma origem válida vira `null` (o post sai sem a linha).
+   */
+  origem?: OrigemDoPost | null
   /**
    * Id do projeto no Estúdio livre: com ele, republicar o mesmo projeto ATUALIZA o post.
    * Ausente (cliente antigo) = cada publicação cria um post, como antes.
@@ -208,6 +237,7 @@ type PublishMode = 'prepare' | 'finalize' | 'update'
 
 /** Trocar de mural (lote 17, seção 4.4): qual jogo do próprio autor e para qual mural. */
 export interface MoveShowcaseCommand {
+  targetAgeBand?: AgeBand
   playId: string
   spaceSlug: string
 }
@@ -349,15 +379,21 @@ export class ShowcaseService {
         )
         .digest('hex'),
       idempotencyKey: input.idempotencyKey,
+      expectedChannelId: input.channelId,
+      expectedPublishedBand: input.publishedKidsBand ?? null,
       semanticHash: createHash('sha256')
         .update(
           canonicalJson({
             context,
             snapshotHash: cmd.snapshotHash,
+            channelId: input.channelId,
+            publishedKidsBand: input.publishedKidsBand ?? null,
             title: input.title,
             description: input.body,
             studioMeta: input.studioMeta ?? null,
             challengeKey: 'challengeKey' in cmd ? (cmd.challengeKey ?? null) : null,
+            // Só quando há origem: a reserva preparada antes desta coluna mantém o mesmo hash.
+            ...(input.origem != null ? { origem: input.origem } : {}),
           }),
         )
         .digest('hex'),
@@ -368,7 +404,33 @@ export class ShowcaseService {
       now: new Date(input.now.getTime()),
     }
   }
-  private async reservationView(outcome: StudioReservationOutcome, audience: 'kids' | 'adult') {
+  private async assertPublicationDestination(
+    actor: Actor,
+    thread: Thread,
+    channelId: string,
+    expectedBand?: AgeBand | null,
+  ) {
+    const space = await this.read.findSpaceByChannelId(thread.channelId)
+    if (
+      thread.channelId !== channelId ||
+      (expectedBand !== undefined && (thread.publishedKidsBand ?? null) !== expectedBand) ||
+      !space ||
+      !(await this.access.cohortAllows(await this.accessActor(actor), space, 'publish')) ||
+      !(await this.access.threadInAudience(await this.accessActor(actor), space, thread))
+    )
+      throw new PostingNotAllowedError(
+        'A faixa ou o destino mudou. Prepare uma nova publicação; o histórico foi preservado.',
+      )
+  }
+  private async reservationView(
+    outcome: StudioReservationOutcome,
+    audience: 'kids' | 'adult',
+    actor: Actor,
+    channelId: string,
+    expectedBand?: AgeBand | null,
+  ) {
+    if ('thread' in outcome && outcome.thread)
+      await this.assertPublicationDestination(actor, outcome.thread, channelId, expectedBand)
     if (outcome.state === 'finalized')
       return {
         ...outcome,
@@ -476,6 +538,48 @@ export class ShowcaseService {
   }
 
   /**
+   * Quais destes projetos do Estúdio livre do PRÓPRIO ator estão no Mural (o Meu acervo do
+   * Construtor, proposta visual de 11/12/2026): uma consulta só pelas chaves dos projetos, sem
+   * adoção de post antigo (a leitura não grava nada). Volta só o que tem post, com o mural, o estado
+   * e o link de jogar; o BFF monta o endereço do post.
+   */
+  async showcaseSources(actor: Actor, query: { spaceSlug: string; projectIds: readonly string[] }) {
+    actor = await this.accessActor(actor)
+    requireHubGeneralActor(actor).assertCurrent()
+    const audience: 'adult' | 'kids' = this.adultWalls.has(query.spaceSlug) ? 'adult' : 'kids'
+    const byKey = new Map(
+      [...new Set(query.projectIds)].map((projectId) => [
+        this.freeSourceKey(actor, audience, projectId),
+        projectId,
+      ]),
+    )
+    const rows = await this.threads.findShowcaseSourcesByKeys(actor.userId, [...byKey.keys()])
+    // Os murais dos posts (quase sempre um ou dois): uma leitura por mural, não por post.
+    const walls = new Map<string, string | null>()
+    for (const channelId of new Set(rows.map((row) => row.channelId))) {
+      const space = await this.read.findSpaceByChannelId(channelId)
+      walls.set(channelId, space?.slug ?? null)
+    }
+    return {
+      items: rows.flatMap((row) => {
+        const projectId = byKey.get(row.sourceKey)
+        const wall = walls.get(row.channelId)
+        return projectId && wall
+          ? [
+              {
+                projectId,
+                threadId: row.threadId,
+                playId: row.playId,
+                status: row.status,
+                wall: { slug: wall },
+              },
+            ]
+          : []
+      }),
+    }
+  }
+
+  /**
    * Trocar o jogo de mural (lote 17, seção 4.4; regra adotada 64). O destino passa pela MESMA
    * régua da publicação (`resolveShowcaseDestination`), sem exigir acesso ao mural de origem: a
    * criança tira o jogo de um mural que deixou de ver. O MESMO post muda de canal (o link de
@@ -483,10 +587,17 @@ export class ShowcaseService {
    * Nenhum aviso ao members: o marco da Jornada já foi gravado na primeira publicação.
    */
   async moveShowcase(actor: Actor, cmd: MoveShowcaseCommand) {
+    actor = await this.accessActor(actor)
+    requireHubGeneralActor(actor).assertCurrent()
     const thread = await this.threads.findShowcaseByAuthorPlayId(actor.userId, cmd.playId)
     if (!thread) throw new ShowcaseNotFoundError()
     const from = await this.read.findSpaceByChannelId(thread.channelId)
-    if (from?.audience !== 'kids')
+    if (
+      from?.audience !== 'kids' ||
+      (!from.institution &&
+        (!(await this.access.cohortAllows(actor, from, 'publish')) ||
+          !(await this.access.threadInAudience(actor, from, thread))))
+    )
       throw new ShowcaseMoveNotAllowedError('Este jogo não pode mudar de mural.')
     // Só post no ar: trocar de mural não pode ser um jeito de fugir da moderação.
     if (thread.status !== 'visible') throw new ShowcaseMoveNotAllowedError()
@@ -498,10 +609,17 @@ export class ShowcaseService {
       threadId: thread.id,
       authorId: actor.userId,
       toChannelId: destination.channel.id,
+      publishedKidsBand: await this.access.publicationBand(
+        actor,
+        destination.space,
+        cmd.targetAgeBand ?? thread.publishedKidsBand ?? undefined,
+      ),
+      status: !actor.privileged && destination.space.audience === 'kids' ? 'pending' : 'visible',
       authorGrade: destination.authorGrade,
       now: this.clock(),
     })
     if (!result) throw new ShowcaseMoveNotAllowedError()
+    requireHubGeneralActor(actor).assertCurrent()
     return { moved: true, thread: await this.view(result.thread, 'kids'), wall }
   }
 
@@ -529,6 +647,15 @@ export class ShowcaseService {
 
   /** Restaurar uma versão antiga do jogo também conta como atualização (selo). */
   async touchShowcase(actor: Actor, playId: string) {
+    const thread = await this.threads.findShowcaseByAuthorPlayId(actor.userId, playId)
+    const space = thread ? await this.read.findSpaceByChannelId(thread.channelId) : null
+    if (
+      !space ||
+      !(await this.access.cohortAllows(await this.accessActor(actor), space, 'publish')) ||
+      !thread ||
+      !(await this.access.threadInAudience(await this.accessActor(actor), space, thread))
+    )
+      return { touched: false }
     return { touched: await this.threads.touchShowcaseGame(actor.userId, playId, this.clock()) }
   }
 
@@ -570,6 +697,8 @@ export class ShowcaseService {
     sourceKey: string,
     adopt: { context?: string; playId?: string; learningAuthority?: LearningPublicationAuthority },
   ) {
+    actor = await this.accessActor(actor)
+    requireHubGeneralActor(actor).assertCurrent()
     let thread = await this.threads.findShowcaseBySourceKey(sourceKey, adopt.learningAuthority)
     if (!thread && adopt.context) {
       const legacy = await this.threads.findFinalizedReservationThread(actor.userId, adopt.context)
@@ -589,6 +718,15 @@ export class ShowcaseService {
         adopt.learningAuthority,
       )
     if (!thread?.playId || thread.authorId !== actor.userId) return null
+    const space = await this.read.findSpaceByChannelId(thread.channelId)
+    if (
+      !space ||
+      (!space.institution &&
+        (!(await this.access.cohortAllows(actor, space)) ||
+          !(await this.access.threadInAudience(actor, space, thread))))
+    )
+      return null
+    requireHubGeneralActor(actor).assertCurrent()
     return {
       state: 'existing' as const,
       playId: thread.playId,
@@ -603,11 +741,15 @@ export class ShowcaseService {
     sourceKey: string,
     input: {
       expectedChannelId: string
+      expectedPublishedBand?: AgeBand | null
+      status?: 'pending' | 'visible'
       playId: string
       title?: string
       body: string
       coverImageUrl: string | null
       studioMeta: ThreadStudioMeta | null
+      authorship?: ThreadAuthorship | null
+      origem: OrigemDoPost | null
       learningAuthority?: LearningPublicationAuthority
     },
   ) {
@@ -625,10 +767,14 @@ export class ShowcaseService {
       sourceKey,
       playId: input.playId,
       expectedChannelId: input.expectedChannelId,
+      expectedPublishedBand: input.expectedPublishedBand,
+      status: input.status,
       ...(input.title ? { title: input.title } : {}),
       body: input.body,
       coverImageUrl: input.coverImageUrl,
       studioMeta: input.studioMeta,
+      ...(input.authorship !== undefined ? { authorship: input.authorship } : {}),
+      origem: input.origem,
       now: mutationAt,
     })
     if (!result) throw new PostingNotAllowedError('Esta publicação não pode mais ser atualizada')
@@ -795,6 +941,8 @@ export class ShowcaseService {
     if (space.audience !== audience)
       throw new PostingNotAllowedError('O projeto e o destino precisam pertencer ao mesmo público')
     if (space.wallKind === 'criadores') {
+      if (!(await this.access.cohortAllows(await this.accessActor(actor), space, 'publish')))
+        throw new PostingNotAllowedError('Este destino não permite a publicação deste perfil.')
       if (!options.skipCreatorsGuard) await this.assertNotVisitorOnly(actor, space, audience)
       await this.assertPublicationConsent(actor)
       return {
@@ -868,9 +1016,14 @@ export class ShowcaseService {
 
     // Destino: a auto-publicação antiga (ressalva do lote 17) só vai ao Mural dos Criadores, com a
     // guarda dele dentro do destino (ver helper).
-    const { channel } = await this.resolveShowcaseDestination(cmd.spaceSlug, elig.audience, actor, {
-      creatorsOnly: true,
-    })
+    const { space, channel } = await this.resolveShowcaseDestination(
+      cmd.spaceSlug,
+      elig.audience,
+      actor,
+      {
+        creatorsOnly: true,
+      },
+    )
 
     const title = elig.title.trim()
     const body = elig.summary.trim()
@@ -899,6 +1052,7 @@ export class ShowcaseService {
           learningPublicationIdentityKey(current.authority),
           elig.courseId,
           elig.chain ?? cmd.blockId,
+          channel.id,
         ]),
       )
       .digest('hex')
@@ -908,6 +1062,12 @@ export class ShowcaseService {
       learningAuthority: current.authority,
       id,
       channelId: channel.id,
+      publishedKidsBand: await this.access.publicationBand(
+        await this.accessActor(actor),
+        space,
+        cmd.targetAgeBand,
+      ),
+      status: !actor.privileged && space.audience === 'kids' ? 'pending' : 'visible',
       authorId: actor.userId,
       authorAccountId: publicationAccountId,
       authorDisplayName: displayName,
@@ -933,9 +1093,10 @@ export class ShowcaseService {
     // penduraria o "Publicar no Mural" por segundos se o members estivesse lento/fora (o
     // método tem retries internos). O nível do aluno é consistência eventual — o marco
     // grava em background (idempotente) e a UI o reflete na próxima leitura. NUNCA lança.
-    void this.members.notifyShowcasePublished(
-      learningPublicationNotification(current.authority, thread),
-    )
+    if (thread.status === 'visible')
+      void this.members.notifyShowcasePublished(
+        learningPublicationNotification(current.authority, thread),
+      )
     return { thread: toThreadView(await this.identities.one(thread, elig.audience)), deduped }
   }
 
@@ -1028,6 +1189,41 @@ export class ShowcaseService {
    * profileId e só monta a seção num perfil PÚBLICO (opt-in dos pais). Os jogos já
    * são públicos (a página `/jogar` é aberta), então não há dado sensível aqui.
    */
+  async publicPortfolio(profileId: string, inputCursor?: string) {
+    if (!this.threads.publicPortfolio) throw new AccessUnavailableError()
+    let cursor: { at: string; id: string } | null = null
+    if (inputCursor) {
+      try {
+        const parsed = PublicPortfolioCursorSchema.parse(
+          JSON.parse(Buffer.from(inputCursor, 'base64url').toString('utf8')),
+        )
+        if (parsed.profileId !== profileId) throw new Error('Wrong portfolio')
+        cursor = parsed
+      } catch {
+        throw new ValidationError('Atualize a lista de projetos para continuar.')
+      }
+    }
+    const result = await this.threads.publicPortfolio(profileId, cursor, 24)
+    const last = result.items.at(-1)
+    return PublicPortfolioPageSchema.parse({
+      profileId,
+      items: result.items.map((row) => ({
+        publicationKey: createHash('sha256').update(row.id).digest('hex'),
+        title: row.title,
+        playId: row.playId,
+        coverUrl: row.coverImageUrl,
+        publishedAt: row.createdAt.toISOString(),
+        ageBand: row.publishedKidsBand,
+      })),
+      nextCursor:
+        result.hasMore && last
+          ? Buffer.from(
+              JSON.stringify({ version: 1, profileId, at: last.cursorAt, id: last.id }),
+            ).toString('base64url')
+          : null,
+    })
+  }
+
   async listShowcaseByAuthor(
     authorId: string,
     limit: number,
@@ -1124,6 +1320,12 @@ export class ShowcaseService {
       learningAuthority: current.authority,
       id,
       channelId: channel.id,
+      publishedKidsBand: await this.access.publicationBand(
+        await this.accessActor(actor),
+        destination.space,
+        cmd.targetAgeBand,
+      ),
+      status: !actor.privileged && destination.space.audience === 'kids' ? 'pending' : 'visible',
       authorId: actor.userId,
       authorAccountId: publicationAccountId,
       authorDisplayName: displayName,
@@ -1134,6 +1336,8 @@ export class ShowcaseService {
       coverImageUrl,
       playId: cmd.playId,
       studioMeta: sanitizeStudioMeta(cmd.studioMeta),
+      authorship: sanitizeAuthorship(cmd.authorship),
+      origem: normalizarOrigem(cmd.origem),
       coursePublication: {
         userId: actor.userId,
         accountId: publicationAccountId,
@@ -1154,11 +1358,16 @@ export class ShowcaseService {
       return this.applyUpdate(actor, sourceKey, {
         learningAuthority: current.authority,
         expectedChannelId: channel.id,
+        expectedPublishedBand: candidate.publishedKidsBand ?? null,
+        status: candidate.status,
         playId: cmd.playId,
         title,
         body,
         coverImageUrl: cmd.coverImageUrl,
         studioMeta: candidate.studioMeta ?? null,
+        // Republicar sem os campos (Estúdio antigo) preserva a autoria; com eles, troca.
+        ...(cmd.authorship !== undefined ? { authorship: candidate.authorship ?? null } : {}),
+        origem: candidate.origem ?? null,
       })
     const prepare = mode === 'prepare'
     if (prepare) {
@@ -1179,12 +1388,21 @@ export class ShowcaseService {
       return this.reservationView(
         await this.threads.prepareStudioPublication(reservation),
         elig.audience,
+        actor,
+        channel.id,
+        candidate.publishedKidsBand ?? null,
       )
     if (!cmd.reservationId) throw new ValidationError('Prepare a publicação antes de finalizar.')
     const { thread, deduped } = await this.threads.finalizeStudioPublication(
       cmd.reservationId,
       reservation,
       candidate,
+    )
+    await this.assertPublicationDestination(
+      actor,
+      thread,
+      channel.id,
+      candidate.publishedKidsBand ?? null,
     )
     if (thread.status !== 'visible')
       return { thread: toThreadView(await this.identities.one(thread, elig.audience)), deduped }
@@ -1193,9 +1411,10 @@ export class ShowcaseService {
     // penduraria o "Publicar no Mural" por segundos se o members estivesse lento/fora (o
     // método tem retries internos). O nível do aluno é consistência eventual — o marco
     // grava em background (idempotente) e a UI o reflete na próxima leitura. NUNCA lança.
-    void this.members.notifyShowcasePublished(
-      learningPublicationNotification(current.authority, thread),
-    )
+    if (thread.status === 'visible')
+      void this.members.notifyShowcasePublished(
+        learningPublicationNotification(current.authority, thread),
+      )
     return { thread: toThreadView(await this.identities.one(thread, elig.audience)), deduped }
   }
 
@@ -1350,6 +1569,12 @@ export class ShowcaseService {
     const candidate: CreateShowcaseThreadInput = {
       id,
       channelId: channel.id,
+      publishedKidsBand: await this.access.publicationBand(
+        await this.accessActor(actor),
+        destination.space,
+        cmd.targetAgeBand,
+      ),
+      status: !actor.privileged && destination.space.audience === 'kids' ? 'pending' : 'visible',
       authorId: actor.userId,
       ...(adultIdentity ? { authorAccountId: actor.accountId } : {}),
       authorDisplayName: displayName,
@@ -1391,6 +1616,8 @@ export class ShowcaseService {
           : []),
       ],
       studioMeta: sanitizeStudioMeta(cmd.studioMeta),
+      authorship: sanitizeAuthorship(cmd.authorship),
+      origem: normalizarOrigem(cmd.origem),
       idempotencyKey,
       showcaseSourceKey: cmd.liveWorkspace
         ? this.liveSourceKey(actor, cmd.liveWorkspace.id)
@@ -1406,11 +1633,16 @@ export class ShowcaseService {
       if (!sourceKey) throw new ValidationError('Informe o projeto para atualizar a publicação.')
       return this.applyUpdate(actor, sourceKey, {
         expectedChannelId: channel.id,
+        expectedPublishedBand: candidate.publishedKidsBand ?? null,
+        status: candidate.status,
         playId: cmd.playId,
         title,
         body,
         coverImageUrl,
         studioMeta: candidate.studioMeta ?? null,
+        // Republicar sem os campos (Estúdio antigo) preserva a autoria; com eles, troca.
+        ...(cmd.authorship !== undefined ? { authorship: candidate.authorship ?? null } : {}),
+        origem: candidate.origem ?? null,
       })
     }
     const prepare = mode === 'prepare'
@@ -1441,12 +1673,21 @@ export class ShowcaseService {
       return this.reservationView(
         await this.threads.prepareStudioPublication(reservation),
         audience,
+        actor,
+        channel.id,
+        candidate.publishedKidsBand ?? null,
       )
     if (!cmd.reservationId) throw new ValidationError('Prepare a publicação antes de finalizar.')
     const finalized = await this.threads.finalizeStudioPublication(
       cmd.reservationId,
       reservation,
       candidate,
+    )
+    await this.assertPublicationDestination(
+      actor,
+      finalized.thread,
+      channel.id,
+      candidate.publishedKidsBand ?? null,
     )
     const deduped = finalized.deduped
     // O vínculo gravado com o tópico entra na resposta: o nome público sai certo (não "Criador(a)").

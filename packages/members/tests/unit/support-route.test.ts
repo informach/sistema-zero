@@ -24,7 +24,7 @@ describe('applicableDecision', () => {
     ).toMatchObject({ kind: 'deliver' })
   })
 
-  test('destino institucional nunca é entregue na F1: fica guardado com a família', () => {
+  test('a escola da principal (fila de coordenação, sem leitor) fica guardada com a família', () => {
     for (const state of ['assigned', 'institution_coordination_queue'] as const)
       expect(
         applicableDecision({
@@ -35,6 +35,29 @@ describe('applicableDecision', () => {
           reason: 'principal_selected',
         }),
       ).toEqual({ kind: 'pending', reason: 'principal_required' })
+  })
+
+  test('F2: a oficina da escola, mediada pela educadora conferida, é entregue à escola', () => {
+    const educator = '55555555-5555-4555-8555-555555555555'
+    expect(
+      applicableDecision({
+        kind: 'routed',
+        state: 'assigned',
+        owner: { kind: 'institution', institutionId: SCHOOL },
+        responsibleAdultId: educator,
+        reason: 'origin_owner',
+      }),
+    ).toMatchObject({ kind: 'deliver', decision: { owner: { institutionId: SCHOOL } } })
+    // Sem a educadora (fila da coordenação), a mesma origem não tem quem a receba.
+    expect(
+      applicableDecision({
+        kind: 'routed',
+        state: 'institution_coordination_queue',
+        owner: { kind: 'institution', institutionId: SCHOOL },
+        responsibleAdultId: null,
+        reason: 'origin_owner',
+      }),
+    ).toEqual({ kind: 'pending', reason: 'principal_required' })
   })
 
   test('pendente segue pendente; indisponível e canal formal não gravam nada aqui', () => {

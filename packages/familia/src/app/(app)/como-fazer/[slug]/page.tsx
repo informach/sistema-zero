@@ -6,7 +6,7 @@ import { notFound } from 'next/navigation'
 import { PageBand, PageBody } from '@/components/community/page'
 import { getCreativeToolsState } from '@/server/creative-tools'
 import { getSession } from '@/server/session'
-import { shell } from '@/server/shell'
+import { shell } from '@/server/shell-context'
 
 export const dynamic = 'force-dynamic'
 

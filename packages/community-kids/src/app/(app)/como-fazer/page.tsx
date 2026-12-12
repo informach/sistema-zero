@@ -1,5 +1,11 @@
-import { CircleHelp, Mail, MessageCircle } from 'lucide-react'
+import { kidsPageCopy, kidsPlatformPresentation } from '@sistemazero/core/kids-platform'
+import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
+import { ChevronRight, CircleHelp, Mail, MessageCircle } from 'lucide-react'
 import Link from 'next/link'
+import { ConstrutorTopo } from '@/components/kids/explorador/explorador-parts'
+import { ChameUmAdulto } from '@/components/kids/faisca/chame-um-adulto'
+import { FaiscaApoios } from '@/components/kids/faisca/faisca-apoios'
+import { corDa, FaiscaCabecalho } from '@/components/kids/faisca/faisca-parts'
 import { HelpCollectionCard } from '@/components/kids/help/help-collection-card'
 import { HelpSearch } from '@/components/kids/help/help-search'
 import { HelpUnavailable } from '@/components/kids/help/help-unavailable'
@@ -8,7 +14,10 @@ import { KidsClosingCard } from '@/components/kids/kids-closing-card'
 import { KidsEmptyState } from '@/components/kids/kids-empty-state'
 import { KidsPageHeader } from '@/components/kids/kids-page-header'
 import { KidsSectionHeader } from '@/components/kids/kids-section-header'
+import { KidsMascot } from '@/components/kids/mascot'
+import { bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
 import { listHelpCollectionsReadonly, listHelpTutorialsReadonly } from '@/server/members'
+import { getKidsPlatformContext } from '@/server/platform-context'
 
 export const dynamic = 'force-dynamic'
 
@@ -20,10 +29,15 @@ export const dynamic = 'force-dynamic'
  * isso de forma factual, e só.
  */
 export default async function ComoFazerPage() {
-  const [colecoesRes, tutoriaisRes] = await Promise.all([
+  const [colecoesRes, tutoriaisRes, platform] = await Promise.all([
     listHelpCollectionsReadonly(),
     listHelpTutorialsReadonly(),
+    getKidsPlatformContext(),
   ])
+  const band = platform.presentationBand
+  const copy = kidsPageCopy(band)
+  const title = kidsPlatformPresentation(band).helpLabel
+  const young = band === 'faisca' || band === 'explorador'
   const indisponivel = colecoesRes.status !== 200 || tutoriaisRes.status !== 200
   const collections = colecoesRes.status === 200 ? (colecoesRes.body?.collections ?? []) : []
   const tutorials = tutoriaisRes.status === 200 ? (tutoriaisRes.body?.tutorials ?? []) : []
@@ -37,17 +51,159 @@ export default async function ComoFazerPage() {
     )
   }
 
+  if (band === 'faisca')
+    return (
+      <>
+        {/* A ajuda da Faísca (proposta visual de 11/12/2026, prancha P9): chamar um adulto primeiro. */}
+        <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
+          <FaiscaCabecalho titulo={title} fala={[title, copy.help]} extra={<FaiscaApoios />} />
+          <section
+            aria-label="Precisa de alguém?"
+            className="fx-hero flex flex-wrap items-center gap-6 px-7 py-7 text-(--sz-ink) md:px-9"
+            style={corDa('ajuda')}
+          >
+            <KidsMascot expression="thinking" className="size-36" />
+            <div className="flex min-w-0 flex-1 flex-col gap-2">
+              <p className="sz-display text-4xl">Precisa de alguém?</p>
+              <p className="font-extrabold text-[#3d2a00] text-xl">
+                Chame um adulto. Ele faz junto com você.
+              </p>
+            </div>
+            <ChameUmAdulto />
+          </section>
+          {comTutorial.length ? (
+            <section aria-labelledby="faisca-temas" className="flex flex-col gap-5">
+              <h2 id="faisca-temas" className="sz-display text-4xl">
+                Escolha um assunto
+              </h2>
+              <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+                {comTutorial.map((c) => (
+                  <HelpCollectionCard key={c.id} collection={c} />
+                ))}
+              </div>
+            </section>
+          ) : null}
+        </KidsBand>
+      </>
+    )
+
+  if (band === 'explorador')
+    return (
+      // A ajuda do Explorador (proposta visual de 11/12/2026, prancha P13): a busca aberta, os
+      // assuntos em cartões e, embaixo, o recado para a equipe e o chamar um adulto.
+      <KidsBand tone="creme" innerClassName="flex flex-col gap-7">
+        <FaiscaCabecalho titulo={title} fala={[title, copy.help]} />
+        <p className="-mt-3 font-bold text-(--sz-ink-muted) text-xl">{copy.help}</p>
+        <section aria-label="Procurar uma explicação" className="fx-carta-plana p-5">
+          <HelpSearch tutorials={tutorials} collections={collections} />
+        </section>
+        {comTutorial.length ? (
+          <section aria-labelledby="explorador-temas" className="flex flex-col gap-4">
+            <h2 id="explorador-temas" className="sz-display text-3xl">
+              Escolha um assunto
+            </h2>
+            <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+              {comTutorial.map((c) => (
+                <HelpCollectionCard key={c.id} collection={c} />
+              ))}
+            </div>
+          </section>
+        ) : null}
+        <div className="grid gap-5 md:grid-cols-2">
+          <Link
+            href="/recados"
+            prefetch={false}
+            className="fx-carta flex items-center gap-4 p-5 md:p-6"
+          >
+            <span
+              aria-hidden
+              className="grid size-16 shrink-0 place-items-center rounded-[1.25rem] bg-[#2a3656] text-white"
+            >
+              <Mail className="size-8" />
+            </span>
+            <span className="flex flex-col gap-1">
+              <b className="text-xl">Mandar um recado para a equipe</b>
+              <span className="font-bold text-(--sz-ink-muted)">
+                Dentro da aula, o Preciso de ajuda manda a dúvida. A resposta chega nos Recados.
+              </span>
+            </span>
+          </Link>
+          <section
+            aria-label="Precisa de alguém?"
+            className="fx-carta flex flex-wrap items-center gap-4 p-5 md:p-6"
+          >
+            <span className="flex min-w-0 flex-[1_1_14rem] flex-col gap-1">
+              <b className="text-xl">Chamar um adulto</b>
+              <span className="font-bold text-(--sz-ink-muted)">
+                Para quando aparecer algo estranho ou pedirem seus dados.
+              </span>
+            </span>
+            <ChameUmAdulto grande={false} />
+          </section>
+        </div>
+      </KidsBand>
+    )
+
+  if (jeitoDeProjeto(bandVisual(band)))
+    return (
+      // O Como fazer do Construtor (proposta visual de 11/12/2026, prancha P13): a busca aberta no
+      // alto, os assuntos em cartões e o "Não achou?" que leva aos Recados.
+      <KidsBand tone="creme" innerClassName="flex flex-col gap-7">
+        <ConstrutorTopo titulo={title} frase={copy.help} />
+        <section aria-label="Procurar uma explicação" className="fx-carta-plana p-5">
+          <HelpSearch tutorials={tutorials} collections={collections} />
+        </section>
+        {comTutorial.length ? (
+          <section aria-labelledby="construtor-temas" className="flex flex-col gap-4">
+            <h2 id="construtor-temas" className="sz-display text-3xl">
+              Ou escolha por assunto
+            </h2>
+            <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+              {comTutorial.map((c) => (
+                <HelpCollectionCard key={c.id} collection={c} />
+              ))}
+            </div>
+          </section>
+        ) : null}
+        <Link
+          href="/recados"
+          prefetch={false}
+          className="fx-carta flex items-center gap-4 p-5 md:p-6"
+        >
+          <span
+            aria-hidden
+            className="grid size-14 shrink-0 place-items-center rounded-2xl bg-[#2a3656] text-white"
+          >
+            <Mail className="size-7" />
+          </span>
+          <span className="flex min-w-0 flex-1 flex-col gap-1">
+            <b className="text-xl">Não achou o que precisava?</b>
+            <span className="font-bold text-(--sz-ink-muted)">
+              {bandVisual(band) === 'inventor'
+                ? 'Dentro da aula, o Preciso de ajuda manda sua dúvida só para a equipe. Conte o que você queria que acontecesse, o que está acontecendo e o que já tentou. A resposta chega nos Recados.'
+                : 'Dentro da aula, o Preciso de ajuda manda sua dúvida para a equipe. A resposta chega nos Recados.'}
+            </span>
+          </span>
+          <ChevronRight className="size-6 shrink-0" strokeWidth={3} aria-hidden />
+        </Link>
+      </KidsBand>
+    )
+
   return (
     <>
       <KidsBand tone="creme">
         <KidsPageHeader
           eyebrow="Biblioteca de ajuda"
           eyebrowIcon={CircleHelp}
-          title="Como fazer"
-          subtitle="Passo a passo curto para usar a plataforma e as ferramentas. Procure pelo que você quer fazer."
+          title={title}
+          subtitle={copy.help}
+          actions={<ZappyOuvirButton textos={[title, copy.help]} />}
         />
         <div className="mt-6">
-          <HelpSearch tutorials={tutorials} collections={collections} />
+          <details open={!young}>
+            <summary className="min-h-11 cursor-pointer font-bold">Procurar uma explicação</summary>
+            <HelpSearch tutorials={tutorials} collections={collections} />
+          </details>
         </div>
       </KidsBand>
 

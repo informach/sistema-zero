@@ -29,7 +29,33 @@ export type LessonVideoControls = {
  * por `LessonBlocks` → `BlockRenderer`). Fora do player (não acontece hoje) os
  * blocos exibem a prévia sem watermark ou persistência de posição.
  */
+/** O que a página recebe de cada verificação do projeto. */
+export interface ProjectCheckOutcome {
+  /** Cumpriu o que a parte pede (sem obrigatórios, vale como cumprido). */
+  passed: boolean
+  objectives: readonly {
+    label: string
+    hint: string | null
+    optional: boolean
+    passed: boolean
+    /**
+     * O que o jogo mostrou no fim (o valor da variável, a posição, o texto), quando a verificação
+     * leu um valor. Ausente nos objetivos de estrutura, na regra em JavaScript, no Python e com
+     * o executor antigo.
+     */
+    observado?: string
+  }[]
+}
+
 export interface LessonPlayerContextValue {
+  creatorPreferencesEndpoint?: import('../lib/creator-tool-preferences-client').CreatorToolPreferencesEndpoint
+  creatorPreferencesReadOnly?: boolean
+  creatorBand?: import('@sistemazero/core/age-bands').AgeBand | null
+  /**
+   * O Inventor que respondeu "Já escrevi código" (proposta visual de 11/12/2026, prancha P2): o
+   * Estúdio da aula abre na Ponte quando a parte permite. Ausente = abre no modo salvo.
+   */
+  ponteAberta?: boolean
   /**
    * Virada, lote V6: onde as criações do sujeito moram, pela leitura da aula
    * (`lessonDraftSource`). `canonical`: o seletor da galeria lista do armazenamento canônico.
@@ -57,6 +83,17 @@ export interface LessonPlayerContextValue {
   refreshAfterLearning?: () => void
   /** Progresso confirmado na resposta da atividade; permite continuar antes do refresh. */
   onSectionProgress?: (progress: SectionProgressView) => void
+  /**
+   * O resultado de cada "Verificar projeto" (os objetivos da parte, cumpridos ou não). A faixa de
+   * resposta da Faísca no Kids ("Isso!" ou "Quase!") é desenhada pela página a partir daqui; quem
+   * confere continua sendo o servidor, e o cartão de objetivos segue igual.
+   */
+  onProjectCheckResult?: (result: ProjectCheckOutcome) => void
+  /**
+   * Cada previsão conferida (o bloco de previsão: "O que vai acontecer?"). O fim da aula do
+   * Explorador conta as previsões certas a partir daqui; quem corrige continua sendo o servidor.
+   */
+  onPredictionResult?: (result: { questionId: string; correct: boolean }) => void
   /**
    * Os objetivos da parte cujo projeto é o deste bloco Estúdio: a VISTA (rótulo, dica, extra), o
    * resultado guardado da última verificação (`savedResults`, da mesma revisão) e o que é preciso
@@ -147,7 +184,7 @@ export interface LessonPlayerContextValue {
    * o texto da galeria fica só para quem não guarda os trabalhos da aula (o perfil da família no
    * tablet, o perfil da escola ainda em preparo em casa). Ausente = as entregas de sempre.
    */
-  deliveryUnavailable?: { pinta?: string; gallery?: string }
+  deliveryUnavailable?: { pinta?: string; gallery?: string; pensa?: string }
   /**
    * D3 (tablet da escola e casa do perfil que veio da escola): a galeria da aula escolhe entre os
    * trabalhos DESTA aula (o rascunho guardado de cada editor do Estúdio ou do Pinta da aula, na

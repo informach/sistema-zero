@@ -5,6 +5,7 @@ import { DialogueBlockView } from '@sistemazero/member-shell/components/dialogue
 import {
   type LessonPlayerContextValue,
   LessonPlayerProvider,
+  type ProjectCheckOutcome,
 } from '@sistemazero/member-shell/components/lesson-player-context'
 import { LessonResume } from '@sistemazero/member-shell/components/lesson-resume'
 import {
@@ -27,17 +28,52 @@ import { CheckCircle2, X } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
+import {
+  ArquitetoAulaConcluida,
+  ArquitetoAulaTopo,
+} from '@/components/kids/arquiteto/arquiteto-aula'
 import { KidsBackButton } from '@/components/kids/back-button'
+import {
+  ConstrutorAprendi,
+  ConstrutorListaDeCasos,
+  ConstrutorPlano,
+  ConstrutorPrevisao,
+  ConstrutorRespostaFaixa,
+  casosQueBatem,
+  chaveDaPrevisao,
+} from '@/components/kids/construtor/construtor-aula'
 import type { RatingViewer } from '@/components/kids/course-rating-flow'
+import {
+  ExploradorAulaConcluida,
+  ExploradorAulaTopo,
+  ExploradorConte,
+  ExploradorPlano,
+  planoDaParte,
+} from '@/components/kids/explorador/explorador-aula'
+import {
+  estrelasDestaAula,
+  FaiscaAulaConcluida,
+  FaiscaAulaTopo,
+  FaiscaRespostaFaixa,
+  partesFeitas,
+} from '@/components/kids/faisca/faisca-aula'
 import { useFocusMode } from '@/components/kids/focus-mode'
+import {
+  InventorAprendi,
+  InventorInvestigacao,
+  investigacaoDaAula,
+} from '@/components/kids/inventor/inventor-aula'
 import { KidsLessonBlocks } from '@/components/kids/kids-lesson-blocks'
 import { KidsLessonProgress } from '@/components/kids/kids-lesson-progress'
 import { LessonActionEvidence } from '@/components/kids/lesson-action-evidence'
 import { LessonCelebration } from '@/components/kids/lesson-celebration'
 import { useLessonCompletionRefresh } from '@/components/kids/lesson-completion-refresh'
 import { KidsMascotAnimated, prefetchZappyAnimation } from '@/components/kids/mascot-animated'
+import { useRegistrosDaAula } from '@/components/kids/texto-da-crianca'
 import { apiSend } from '@/lib/api'
+import { bandTheme, bandVisual, jeitoDeProjeto, jeitoPequeno } from '@/lib/band-visual'
 import { cn } from '@/lib/cn'
+import { chaveDoDiario, lerDiario } from '@/lib/diario-de-testes'
 import { kidsLessonCompletionMessage } from '@/lib/lesson-completion-message'
 import { conclusaoRecusada } from '@/lib/lesson-copy'
 import type { PosicaoNaAula } from '@/lib/lesson-progress'
@@ -51,6 +87,11 @@ import type {
 } from '@/lib/types'
 
 interface Props {
+  creatorBand?: LessonPlayerContextValue['creatorBand']
+  /** O Inventor que já escreveu código: o Estúdio da aula abre na Ponte (prancha P2). */
+  ponteAberta?: boolean
+  /** O saldo de moedas Zappy (a barra de cima do Explorador); `null` esconde. */
+  moedas?: number | null
   course: CourseDetailView
   lesson: LessonDetailView
   /**
@@ -60,6 +101,8 @@ interface Props {
   nextLessonHref: string | null
   /** Os pais esconderam a sequência de dias (Famílias e Escolas, lote 3): a comemoração não mostra o fogo. */
   streakHidden?: boolean
+  /** O ranking está à mostra (a chave dos pais): a festa do Arquiteto mostra a posição na liga. */
+  rankingShown?: boolean
   /** Rótulo do watermark do player de vídeo (kids = "Perfil <id8>", sem PII do responsável). */
   viewerWatermark: string | null
   /** Id da sessão (perfil ativo no kids) — isola o rascunho LOCAL do Estúdio por perfil. */
@@ -97,6 +140,7 @@ function ResumedLessonPlayer({
   lesson,
   nextLessonHref,
   streakHidden = false,
+  rankingShown = false,
   viewerWatermark,
   viewerId,
   ratingViewer,
@@ -105,6 +149,9 @@ function ResumedLessonPlayer({
   voiceInput = false,
   recordedSpeech = false,
   cenaViva,
+  creatorBand,
+  ponteAberta = false,
+  moedas = null,
 }: Props) {
   const router = useRouter()
   // Junta os pedidos e espera a atividade ampliada fechar (ver `use-lesson-refresh`).
@@ -156,11 +203,13 @@ function ResumedLessonPlayer({
   // Onde a criança está no percurso. Quem sabe é o `LessonSections` (o índice muda no
   // CLIENTE ao avançar de seção); a barra do topo mora aqui, acima dele.
   const [secao, setSecao] = useState<PosicaoNaAula | null>(null)
+  const [resposta, setResposta] = useState<ProjectCheckOutcome | null>(null)
   // Bail-out por VALOR: o player avisa com um objeto NOVO a cada vez, e devolver o
   // anterior quando os números não mudaram faz o React abortar o re-render. É a 2ª
   // rede contra o laço (a 1ª é o callback viver num ref lá dentro).
   const aoTrocarSecao = useCallback((p: PosicaoNaAula) => {
     setSecao((antes) => (antes && antes.index === p.index && antes.total === p.total ? antes : p))
+    setResposta(null)
   }, [])
   // Primeiro quadro: o servidor já resolveu em que seção a criança entra, então a
   // barra nasce certa em vez de piscar em "Seção 1". O aviso do player chega no efeito
@@ -181,6 +230,43 @@ function ResumedLessonPlayer({
     gamification: GamificationDelta | null
   } | null>(null)
   const courseHref = `/cursos/${encodeURIComponent(course.slug)}`
+  // A aula da Faísca e a do Explorador (propostas visuais de 11/12/2026, pranchas P5 a P7): barra de
+  // cima própria, a faixa de resposta de cada verificação do projeto e a festa do fim. O Explorador
+  // tem ainda o plano da parte à vista e conta as previsões certas.
+  const visual = bandVisual(creatorBand)
+  const faisca = visual === 'faisca'
+  const explorador = visual === 'explorador'
+  const arquiteto = bandTheme(creatorBand) === 'arquiteto'
+  // O Construtor (prancha P5 a P7 da proposta dele): o plano em A fazer/Fazendo/Feito, a previsão
+  // antes de rodar, a lista de casos depois de cada verificação e o "o que aprendi" no fim.
+  const construtor = jeitoDeProjeto(visual)
+  // O Inventor (pranchas P5 a P7 da proposta dele): a investigação em quatro passos no lugar do
+  // plano e da previsão, a faixa que fala da hipótese e o fim com os testes do diário.
+  const inventor = visual === 'inventor'
+  // O que a criança contou nesta aula (a previsão de cada parte, o "aprendi" e a reflexão), lido da
+  // conta ao abrir (11/12/2026). O Inventor também: o "aprendi" em três partes vai para a conta.
+  const registrosDaAula = useRegistrosDaAula(lesson.id, viewerId, explorador || construtor)
+  const [previsoes, setPrevisoes] = useState<Record<string, boolean>>({})
+  // Vale a primeira resposta de cada pergunta (a previsão), não a que vem depois de ver o teste.
+  const aoPrever = useCallback(
+    ({ questionId, correct }: { questionId: string; correct: boolean }) => {
+      setPrevisoes((antes) => (questionId in antes ? antes : { ...antes, [questionId]: correct }))
+    },
+    [],
+  )
+  const [ultimaCumprida, setUltimaCumprida] = useState<ProjectCheckOutcome | null>(null)
+  // A última verificação fica na lista de casos do Construtor mesmo depois de a faixa fechar.
+  const [ultimaVerificacao, setUltimaVerificacao] = useState<ProjectCheckOutcome | null>(null)
+  // O Inventor só testa depois de uma mudança (prancha P5): o Estúdio avisa cada mudança do
+  // projeto e a investigação zera a marca ao guardar a hipótese. O mesmo valor não re-renderiza.
+  const [mudouOProjeto, setMudouOProjeto] = useState(false)
+  const aoMudarOProjeto = useCallback(() => setMudouOProjeto(true), [])
+  const aoMarcarMudanca = useCallback(() => setMudouOProjeto(false), [])
+  const aoVerificar = useCallback((outcome: ProjectCheckOutcome) => {
+    setResposta(outcome)
+    setUltimaVerificacao(outcome)
+    if (outcome.passed) setUltimaCumprida(outcome)
+  }, [])
 
   // Numeração global da aula nos círculos da mini-trilha.
   const flatLessons = useMemo(() => course.modules.flatMap((m) => m.lessons), [course.modules])
@@ -257,6 +343,12 @@ function ResumedLessonPlayer({
       voiceInput,
       recordedSpeech,
       cenaViva,
+      creatorBand,
+      ...(ponteAberta ? { ponteAberta } : {}),
+      ...(inventor ? { onStudioProjectChange: aoMudarOProjeto } : {}),
+      // O Arquiteto também ouve a verificação: o "O que você fez" da festa vem dela.
+      ...(visual || arquiteto ? { onProjectCheckResult: aoVerificar } : {}),
+      ...(explorador || construtor ? { onPredictionResult: aoPrever } : {}),
       shareWalls: SHARE_WALLS,
       // P1-14: a ajuda da criança passa pelo roteamento.
       helpRouting: true,
@@ -305,6 +397,16 @@ function ResumedLessonPlayer({
       voiceInput,
       recordedSpeech,
       cenaViva,
+      creatorBand,
+      ponteAberta,
+      inventor,
+      aoMudarOProjeto,
+      visual,
+      explorador,
+      arquiteto,
+      construtor,
+      aoVerificar,
+      aoPrever,
       refreshLesson,
       lessonDrafts,
       draftSource,
@@ -329,6 +431,36 @@ function ResumedLessonPlayer({
       Concluir aula
     </button>
   )
+  // O plano da parte de agora (Explorador): os objetivos obrigatórios, marcados pelo guardado e pela
+  // verificação feita nesta tela.
+  const parteAtual = (lesson.sections ?? [])[(secao ?? posicaoInicial)?.index ?? 0]
+  const planoAtual =
+    explorador || construtor
+      ? planoDaParte({
+          objetivos: parteAtual?.completion?.projectChecks ?? [],
+          guardados: lesson.sectionProgress?.sections.find((p) => p.id === parteAtual?.id)
+            ?.objectives,
+          resposta,
+        })
+      : []
+  const chavePrevisao = construtor ? chaveDaPrevisao(viewerId, lesson.id, parteAtual?.id) : null
+  // A previsão da parte guardada na conta; sem ela, a que ficou no aparelho numa falha.
+  const previsaoNaConta = parteAtual?.id
+    ? registrosDaAula.textoDe('previsao', parteAtual.id.toLowerCase())
+    : ''
+  // A previsão volta na lista de casos quando a verificação chega.
+  const previsaoGuardada = useMemo(() => {
+    if (!chavePrevisao || !ultimaVerificacao) return ''
+    try {
+      return window.localStorage.getItem(chavePrevisao) || previsaoNaConta
+    } catch {
+      return previsaoNaConta
+    }
+  }, [chavePrevisao, ultimaVerificacao, previsaoNaConta])
+  // Trocar de parte começa a lista de casos de novo.
+  const parteAtualId = parteAtual?.id
+  // biome-ignore lint/correctness/useExhaustiveDependencies: só a troca de parte limpa a lista
+  useEffect(() => setUltimaVerificacao(null), [parteAtualId])
   // O recado do rodapé (o que falta para concluir), na voz da criança.
   const completionMessage = kidsLessonCompletionMessage(requirements, {
     completed: lesson.completed,
@@ -337,7 +469,11 @@ function ResumedLessonPlayer({
 
   return (
     <LessonPlayerProvider value={playerContext}>
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-0">
+      <div
+        className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-0"
+        // A faixa da proposta visual pinta as peças comuns da aula (`app/faixa-aula.css`).
+        data-sz-faixa={visual ?? undefined}
+      >
         {/* Conteúdo principal */}
         <div className="flex min-w-0 flex-1 flex-col gap-6">
           {/* Navegação mínima da aula: retorno, progresso real e controles dos menus.
@@ -346,17 +482,90 @@ function ResumedLessonPlayer({
             {/* "Voltar ao CURSO", não "à trilha": desde que a página do curso ganhou
                 a própria setinha (que vai à trilha do NÍVEL), a mesma palavra levaria
                 a dois lugares em telas seguidas. */}
-            <KidsBackButton href={courseHref} label={`Voltar ao curso ${course.title}`} />
-            <KidsLessonProgress
-              progress={lesson.sectionProgress}
-              posicao={secao ?? posicaoInicial}
-              // Aula "em breve" não tem atividade: o members serve SÓ o recado, e o
-              // único requisito pendente é o próprio bloco. Medi-lo faria a barra
-              // dizer "0 de 1 atividade" para algo que a criança não pode fazer.
-              atividades={blockedByComingSoon ? [] : requirements}
-            />
+            {arquiteto ? (
+              <ArquitetoAulaTopo
+                cursoHref={courseHref}
+                cursoNome={course.title}
+                aula={lesson.title}
+                parte={
+                  parteAtual && (lesson.sections?.length ?? 0) > 1
+                    ? {
+                        numero: ((secao ?? posicaoInicial)?.index ?? 0) + 1,
+                        total: lesson.sections?.length ?? 1,
+                        titulo: parteAtual.title,
+                      }
+                    : null
+                }
+                percentual={partesFeitas(lesson.sectionProgress, secao ?? posicaoInicial)}
+              />
+            ) : explorador || construtor ? (
+              <ExploradorAulaTopo
+                cursoHref={courseHref}
+                cursoNome={course.title}
+                percentual={partesFeitas(lesson.sectionProgress, secao ?? posicaoInicial)}
+                moedas={moedas}
+                aulaNome={construtor ? lesson.title : undefined}
+              />
+            ) : faisca ? (
+              <FaiscaAulaTopo
+                cursoHref={courseHref}
+                cursoNome={course.title}
+                percentual={partesFeitas(lesson.sectionProgress, secao ?? posicaoInicial)}
+                estrelas={estrelasDestaAula({
+                  progress: lesson.sectionProgress,
+                  resposta: ultimaCumprida,
+                  concluida: lesson.completed,
+                })}
+              />
+            ) : (
+              <>
+                <KidsBackButton href={courseHref} label={`Voltar ao curso ${course.title}`} />
+                <KidsLessonProgress
+                  progress={lesson.sectionProgress}
+                  posicao={secao ?? posicaoInicial}
+                  // Aula "em breve" não tem atividade: o members serve SÓ o recado, e o
+                  // único requisito pendente é o próprio bloco. Medi-lo faria a barra
+                  // dizer "0 de 1 atividade" para algo que a criança não pode fazer.
+                  atividades={blockedByComingSoon ? [] : requirements}
+                />
+              </>
+            )}
           </div>
 
+          {explorador ? <ExploradorPlano passos={planoAtual} /> : null}
+          {inventor ? (
+            <InventorInvestigacao
+              viewerId={viewerId}
+              lessonId={lesson.id}
+              lessonTitle={lesson.title}
+              lessonHref={`${courseHref}/aulas/${encodeURIComponent(lesson.id)}`}
+              parte={parteAtual ? { id: parteAtual.id, title: parteAtual.title } : null}
+              verificacao={ultimaVerificacao}
+              voz={voiceInput}
+              mudou={mudouOProjeto}
+              aoMarcarMudanca={aoMarcarMudanca}
+            />
+          ) : construtor ? (
+            <>
+              <ConstrutorPlano passos={planoAtual} />
+              {planoAtual.length ? (
+                <ConstrutorPrevisao
+                  key={chavePrevisao ?? 'sem-parte'}
+                  chave={chavePrevisao}
+                  lessonId={lesson.id}
+                  sectionId={parteAtual?.id}
+                  inicial={previsaoNaConta}
+                  aoGuardar={registrosDaAula.guardado}
+                  viewerId={viewerId}
+                  contexto={`${lesson.title} · ${parteAtual?.title ?? ''}`}
+                  voz={voiceInput}
+                />
+              ) : null}
+              {ultimaVerificacao ? (
+                <ConstrutorListaDeCasos resposta={ultimaVerificacao} previsao={previsaoGuardada} />
+              ) : null}
+            </>
+          ) : null}
           <LessonSections
             key={`${viewerId}:${lesson.id}`}
             lesson={lesson}
@@ -366,6 +575,24 @@ function ResumedLessonPlayer({
             completionAction={completionAction}
             completionMessage={completionMessage}
             onSectionChange={aoTrocarSecao}
+            renderFeedback={(forwardAction) =>
+              resposta && !celebration && construtor ? (
+                <ConstrutorRespostaFaixa
+                  key={`${resposta.passed}:${resposta.objectives.map((o) => `${o.label}${o.passed}`).join('|')}`}
+                  resposta={resposta}
+                  onFechar={() => setResposta(null)}
+                  continuationAction={forwardAction}
+                  inventor={inventor}
+                />
+              ) : jeitoPequeno(visual) && resposta && !celebration ? (
+                <FaiscaRespostaFaixa
+                  key={`${resposta.passed}:${resposta.objectives.map((o) => `${o.label}${o.passed}`).join('|')}`}
+                  resposta={resposta}
+                  onFechar={() => setResposta(null)}
+                  continuationAction={forwardAction}
+                />
+              ) : null
+            }
             renderBlocks={(blocks) => <KidsLessonBlocks blocks={blocks} />}
           />
         </div>
@@ -410,7 +637,92 @@ function ResumedLessonPlayer({
         </aside>
       </div>
 
-      {celebration ? (
+      {celebration && arquiteto ? (
+        <ArquitetoAulaConcluida
+          aula={lesson.title}
+          curso={course.title}
+          ganhos={celebration.gamification}
+          mostrarDias={!streakHidden}
+          mostrarLiga={rankingShown}
+          feitos={(ultimaCumprida?.objectives ?? [])
+            .filter((objetivo) => objetivo.passed)
+            .map((objetivo) => objetivo.label)}
+          publicacaoPendente={celebration.publicationPending}
+          proximaHref={nextLessonHref}
+          cursoHref={courseHref}
+          onFechar={() => {
+            setCelebration(null)
+            celebrationClosed()
+          }}
+        />
+      ) : celebration && (explorador || construtor) ? (
+        <ExploradorAulaConcluida
+          ganhos={celebration.gamification}
+          casos={construtor && ultimaCumprida ? casosQueBatem(ultimaCumprida) : null}
+          sequencia={construtor && !streakHidden}
+          investigacao={inventor ? investigacaoDaAulaNoAparelho(viewerId, lesson.id) : null}
+          conte={
+            inventor ? (
+              <InventorAprendi
+                viewerId={viewerId}
+                lessonId={lesson.id}
+                contexto={lesson.title}
+                voz={voiceInput}
+                textoDe={registrosDaAula.textoDe}
+                aoGuardar={registrosDaAula.guardado}
+              />
+            ) : construtor ? (
+              <ConstrutorAprendi
+                chave={viewerId ? `sz:aprendi:${viewerId}:${lesson.id}` : null}
+                lessonId={lesson.id}
+                inicial={registrosDaAula.textoDe('aprendi', null)}
+                aoGuardar={registrosDaAula.guardado}
+                viewerId={viewerId}
+                contexto={lesson.title}
+                voz={voiceInput}
+              />
+            ) : (
+              <ExploradorConte
+                lessonId={lesson.id}
+                inicial={registrosDaAula.textoDe('reflexao', null)}
+                aoGuardar={registrosDaAula.guardado}
+                viewerId={viewerId}
+                contexto={lesson.title}
+                voz={voiceInput}
+                desenhar
+              />
+            )
+          }
+          previsoes={
+            Object.keys(previsoes).length
+              ? {
+                  certas: Object.values(previsoes).filter(Boolean).length,
+                  total: Object.keys(previsoes).length,
+                }
+              : null
+          }
+          publicacaoPendente={celebration.publicationPending}
+          proximaHref={nextLessonHref}
+          cursoHref={courseHref}
+          onFechar={() => {
+            setCelebration(null)
+            celebrationClosed()
+          }}
+        />
+      ) : celebration && faisca ? (
+        <FaiscaAulaConcluida
+          feitos={(ultimaCumprida?.objectives ?? [])
+            .filter((objetivo) => objetivo.passed)
+            .map((objetivo) => objetivo.label)}
+          proximaHref={nextLessonHref}
+          cursoHref={courseHref}
+          publicacaoPendente={celebration.publicationPending}
+          onFechar={() => {
+            setCelebration(null)
+            celebrationClosed()
+          }}
+        />
+      ) : celebration ? (
         <LessonCelebration
           progressBefore={celebration.progress}
           progressAfter={celebration.progressAfter}
@@ -428,4 +740,13 @@ function ResumedLessonPlayer({
       ) : null}
     </LessonPlayerProvider>
   )
+}
+
+/** Os testes da aula no diário deste aparelho (as placas do fim do Inventor). */
+function investigacaoDaAulaNoAparelho(viewerId: string | null, lessonId: string) {
+  try {
+    return investigacaoDaAula(lerDiario(window.localStorage, chaveDoDiario(viewerId)), lessonId)
+  } catch {
+    return null
+  }
 }

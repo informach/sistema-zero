@@ -8,7 +8,9 @@
  * `@sistemazero/ui/tool-chrome.css` (o host importa) o DOM é o mesmo.
  */
 import { beforeEach, describe, expect, it } from 'bun:test'
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import type { AgeBand } from '@sistemazero/core/age-bands'
+import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { COPY } from '../../core/copy'
 import { createPixelSpriteAsset } from '../../core/project'
 import { clearIdbMock } from '../../testing/idbMock'
@@ -179,5 +181,91 @@ describe('galeria: as três faixas', () => {
     // Nada para escolher nem para baixar.
     expect(screen.queryByRole('button', { name: COPY.gallery.select })).toBeNull()
     expect(screen.queryByRole('button', { name: COPY.gallery.downloadAll })).toBeNull()
+  })
+})
+
+/**
+ * A tela inicial por faixa (11/12/2026): só a apresentação muda. Abrir, renomear, copiar e apagar
+ * continuam lá em todas as faixas.
+ */
+async function galeriaNaFaixa(band: AgeBand, ...nomes: string[]): Promise<void> {
+  const assets = nomes.map((name) => createPixelSpriteAsset({ name, frameSize: 32 }))
+  render(
+    <PintaApp
+      persistence={createMemoryPersistence(assets)}
+      adapter={{ presentation: creatorPedagogicalPresentation('pinta', band) }}
+    />,
+  )
+  await waitFor(() => {
+    expect(screen.getByRole('button', { name: new RegExp(`Abrir ${nomes[0]}`) })).toBeTruthy()
+  })
+}
+
+describe('galeria: a tela inicial por faixa', () => {
+  it('Faísca: o Zappy, o "Desenhar" enorme, blocos grandes e as três ações à vista', async () => {
+    await galeriaNaFaixa('faisca', 'nave')
+    const header = screen.getByRole('heading', { name: COPY.gallery.title }).closest('header')
+    const desenhar = screen.getByRole('button', { name: 'Desenhar' })
+    expect(header?.contains(desenhar)).toBe(true)
+    expect(desenhar.className).toContain('sz-tool-band-start--faisca')
+    // Um "Desenhar" só (o do cabeçalho saiu), e o "Criar novo" segue no cabeçalho.
+    expect(screen.getAllByRole('button', { name: 'Desenhar' })).toHaveLength(1)
+    expect(screen.getByRole('button', { name: COPY.gallery.create })).toBeTruthy()
+    expect(screen.getByText('Vamos desenhar?')).toBeTruthy()
+    // O bloco grande, sem o cartão "Criar novo" na grade.
+    const abrir = screen.getByRole('button', { name: /Abrir nave/ })
+    expect(abrir.closest('.sz-tool-block') !== null).toBe(true)
+    expect(abrir.closest('.sz-tool-grid--blocks') !== null).toBe(true)
+    expect(screen.queryByRole('button', { name: NEW_CARD_NAME })).toBeNull()
+    // A busca e os filtros moram no "Procurar".
+    expect(screen.getByText('Procurar').closest('details') !== null).toBe(true)
+    // As três ações de sempre à vista no bloco (sem menu), e renomear abre o mesmo diálogo.
+    const bloco = within(abrir.closest('.sz-tool-block') as HTMLElement)
+    expect(bloco.getByRole('button', { name: `${COPY.gallery.duplicate} nave` })).toBeTruthy()
+    expect(bloco.getByRole('button', { name: `${COPY.gallery.remove} nave` })).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Mais para nave' })).toBeNull()
+    fireEvent.click(bloco.getByRole('button', { name: `${COPY.gallery.rename} nave` }))
+    await waitFor(() => expect(screen.queryByRole('dialog') !== null).toBe(true))
+  })
+
+  it('Explorador: a frase do que fazer e o "Novo desenho" grande, com os cartões de sempre', async () => {
+    await galeriaNaFaixa('explorador', 'nave')
+    expect(screen.getByText('Desenhe, copie e mude partes.')).toBeTruthy()
+    const novo = screen.getByRole('button', { name: 'Novo desenho' })
+    expect(novo.className).toContain('sz-tool-band-start')
+    // O "Novo desenho" é o "Criar novo" de hoje (o do cabeçalho saiu para não haver dois).
+    expect(screen.queryByRole('button', { name: COPY.gallery.create })).toBeNull()
+    expect(screen.getByRole('button', { name: `${COPY.gallery.rename} nave` })).toBeTruthy()
+    fireEvent.click(novo)
+    await waitFor(() => expect(screen.queryByRole('dialog') !== null).toBe(true))
+  })
+
+  it('Construtor: o nível na faixa, a tabela de projetos e o "Ordenar"', async () => {
+    await galeriaNaFaixa('construtor', 'nave', 'arvore')
+    expect(screen.getByText('Na sua faixa: Completo')).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Novo projeto' })).toBeTruthy()
+    const tabela = screen.getByRole('list', { name: COPY.gallery.title })
+    const linhas = within(tabela).getAllByRole('listitem')
+    expect(linhas).toHaveLength(2)
+    expect(linhas[0]?.textContent).toContain('Mudou hoje')
+    expect(within(tabela).getByRole('button', { name: `${COPY.gallery.remove} nave` })).toBeTruthy()
+    const ordenar = screen.getByRole('combobox', { name: 'Ordenar' }) as HTMLSelectElement
+    fireEvent.change(ordenar, { target: { value: 'nome' } })
+    const nomes = within(tabela)
+      .getAllByRole('listitem')
+      .map((li) => li.querySelector('.sz-tool-row__name')?.textContent)
+    expect(nomes).toEqual(['arvore', 'nave'])
+  })
+
+  it('Inventor: a galeria do Construtor, com a tabela de projetos', async () => {
+    await galeriaNaFaixa('inventor', 'nave')
+    expect(document.querySelector('[data-sz-gallery-band="construtor"]')).toBeTruthy()
+  })
+
+  it('Arquiteto e sem faixa: a galeria de sempre', async () => {
+    await galeriaNaFaixa('arquiteto', 'nave')
+    expect(document.querySelector('.sz-tool-band-intro')).toBeNull()
+    expect(screen.getByRole('button', { name: NEW_CARD_NAME })).toBeTruthy()
+    expect(screen.getByRole('button', { name: `${COPY.gallery.rename} nave` })).toBeTruthy()
   })
 })

@@ -7,6 +7,7 @@ import { CourseHealthService } from '../src/application/editorial/course-health.
 import { EditorialService } from '../src/application/editorial/editorial.service'
 import { LearningIndicatorsService } from '../src/application/editorial/learning-indicators.service'
 import { LessonQuestionService } from '../src/application/editorial/lesson-question.service'
+import { PedagogicalIndicatorsService } from '../src/application/editorial/pedagogical-indicators.service'
 import { TeachingScope } from '../src/application/editorial/teaching-scope'
 import { buildErrorResponse } from '../src/interfaces/http/error-handler'
 import { lessonQuestionRoutes } from '../src/interfaces/http/routes/lesson-questions.routes'
@@ -59,6 +60,8 @@ function app() {
   const repository = new InMemoryLessonQuestionRepository()
   const windows: { from: string; to: string; excludeAccountIds: readonly string[] }[] = []
   const scopes: (readonly string[] | null)[] = []
+  const pedagogicalReads: { courseIds: readonly string[] | null; excluded: readonly string[] }[] =
+    []
   const server = new Elysia()
     .onError({ as: 'global' }, ({ code, error, set }) => {
       const result = buildErrorResponse({ code, error, logger: createLogger({ level: 'error' }) })
@@ -73,6 +76,30 @@ function app() {
         questions: new LessonQuestionService(
           repository,
           new EditorialService(new InMemoryEditorialRepository()),
+        ),
+        pedagogy: new PedagogicalIndicatorsService(
+          {
+            contents: async (_query, courseIds) => {
+              pedagogicalReads.push({ courseIds, excluded: [] })
+              return { items: [], hasMore: false }
+            },
+            read: async ({ filters, now, courseIds, excludeAccountIds }) => {
+              pedagogicalReads.push({ courseIds, excluded: excludeAccountIds })
+              return {
+                version: 1,
+                scope: courseIds === null ? 'platform' : 'courses',
+                generatedAt: now.toISOString(),
+                window: { from: filters.from, to: filters.to, timeZone: 'America/Sao_Paulo' },
+                groups: [],
+                stock: null,
+                coverage: {
+                  testExclusions: courseIds === null ? 'applied' : 'unavailable',
+                  notes: [],
+                },
+              }
+            },
+          },
+          () => new Date('2026-12-04T12:00:00.000Z'),
         ),
         indicators: new LearningIndicatorsService(
           {
@@ -110,7 +137,7 @@ function app() {
         body: body === undefined ? undefined : JSON.stringify(body),
       }),
     )
-  return { call, repository, windows, scopes }
+  return { call, repository, windows, scopes, pedagogicalReads }
 }
 
 describe('rotas da triagem das dúvidas', () => {
@@ -317,4 +344,38 @@ describe('rotas da triagem das dúvidas', () => {
       403,
     )
   })
+})
+
+test('indicadores pedagógicos requalificam o escopo editorial e recusam filtros de pessoa', async () => {
+  const { call, pedagogicalReads } = app(),
+    path = '/members/admin/indicators/pedagogical?from=2026-12-01&to=2026-12-03',
+    excluded = randomUUID()
+  expect((await call('GET', path, team('customer'))).status).toBe(403)
+  expect((await call('GET', path, team('staff', { 'x-internal-token': 'outro' }))).status).toBe(401)
+  expect((await call('GET', `${path}&profileId=${randomUUID()}`, team('staff'))).status).toBe(400)
+  expect((await call('GET', `${path}&to=2027-01-01`, team('staff'))).status).toBe(400)
+  expect(
+    (
+      await call(
+        'GET',
+        `${path}&excludeAccountIds=${excluded}`,
+        team('professor', { 'x-auth-user-id': PROFESSOR }),
+      )
+    ).status,
+  ).toBe(200)
+  expect(pedagogicalReads.at(-1)).toEqual({ courseIds: [KNOWN_COURSE], excluded: [] })
+  expect((await call('GET', `${path}&excludeAccountIds=${excluded}`, team('staff'))).status).toBe(
+    200,
+  )
+  expect(pedagogicalReads.at(-1)).toEqual({ courseIds: null, excluded: [excluded] })
+  expect(
+    (
+      await call(
+        'GET',
+        '/members/admin/indicators/pedagogical/contents?q=teste',
+        team('professor', { 'x-auth-user-id': PROFESSOR }),
+      )
+    ).status,
+  ).toBe(200)
+  expect(pedagogicalReads.at(-1)?.courseIds).toEqual([KNOWN_COURSE])
 })

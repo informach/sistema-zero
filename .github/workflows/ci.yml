@@ -108,7 +108,9 @@ jobs:
           bun --no-env-file packages/core/scripts/gen-bncc-catalog.ts --check
       - name: Conferir reconciliação dos caminhos de build antes da compilação de tipos
         if: ${{ matrix.shard == 0 }}
-        run: bun --no-env-file test scripts/ci/staging-build-paths.test.ts
+        run: >-
+          bun --no-env-file test scripts/ci/staging-build-paths.test.ts
+          scripts/ci/staging-launch-commands.test.ts
       - name: Typecheck (todos os pacotes, um grupo por runner)
         run: bun scripts/ci/typecheck-workspaces.mjs "$TYPECHECK_SHARD" "$TYPECHECK_SHARDS"
 
@@ -562,6 +564,7 @@ jobs:
           TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/hub_review_ci
           HUB_MODERATION_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/hub_review_ci
           HUB_GENERAL_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/hub_review_ci
+          HUB_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/hub_review_ci
           FAMILY_IDENTITY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/hub_review_ci
 
       - name: Pedido familiar da P1-05 no PostgreSQL (Funnel e Members reais)
@@ -723,6 +726,9 @@ jobs:
 
       - name: Instalar dependências (lockfile congelado)
         run: bun install --frozen-lockfile
+
+      - name: Conferir SIGTERM dos serviços nos runtimes implantados
+        run: node scripts/qa/service-signal.mjs
 
       - name: Auditar dependências da imagem do Studio Pro
         working-directory: packages/studio-runtime
@@ -1149,9 +1155,9 @@ jobs:
   community-kids-e2e:
     name: community-kids-e2e
     runs-on: ubuntu-24.04
-    # A suíte ampliada do Faísca tem 235 cenas: no CI 42675628789, o limite antigo
-    # cortou a cena 184 sem falhas, antes das provas de aula, Pinta e Molda.
-    # O orçamento inclui os builds; os limites de cada teste continuam os mesmos.
+    # As cenas ampliadas rodam em community-kids-scenes, em paralelo. No CI48874944226
+    # o job agregado atingiu45min depois das telas e do Pinta, antes de terminar Molda.
+    # Os dois jobs continuam obrigatórios; nenhum teste ou prazo de teste foi retirado.
     timeout-minutes: 45
     env:
       # O `next build` do Kids, com a integração do Pinta, passou de 4 GiB na verificação de
@@ -1175,6 +1181,49 @@ jobs:
         working-directory: packages/community-kids
         run: bunx playwright install --with-deps chromium
 
+      - name: Instalar Chromium do consumidor dos cartões de divulgação
+        run: node packages/studio/node_modules/playwright-core/cli.js install --with-deps chromium
+
+      - name: Cartões de divulgação com QR legível no PNG
+        run: node packages/ui/tests/share-card-browser.mjs
+
+      - name: Capturar fontes reais uma vez para toda a bateria de telas
+        run: node --input-type=module -e "import { loadKidsBrowserFonts } from './packages/community-kids/tests/fixtures/kids-browser-fonts.mjs'; const fonts = await loadKidsBrowserFonts(); console.log('Fontes reais verificadas:', fonts.proofs.length);"
+
+      - name: Plataforma Kids por faixa, estados e larguras
+        run: |
+          node packages/community-kids/tests/kids-platform-browser.mjs
+          node packages/community-kids/tests/faisca-visual-browser.mjs
+
+      - name: Preservar matriz visual da plataforma Kids
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kids-platform-browser-${{ github.sha }}
+          path: |
+            .cache/fase1-familias/kids-platform/
+            .cache/fase1-familias/faisca-visual/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Conheça a aula nos cinco temas e três jeitos
+        run: |
+          node packages/community-kids/tests/conheca-browser.mjs
+          node packages/community-kids/tests/conheca-player-browser.mjs
+
+      - name: Preservar fotos do Conheça a aula
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: conheca-browser-${{ github.sha }}
+          path: |
+            .cache/fase1-familias/conheca/
+            .cache/fase1-familias/conheca-player/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 7
+
       - name: Smoke E2E do Community Kids
         working-directory: packages/community-kids
         run: bun run e2e:smoke
@@ -1187,16 +1236,6 @@ jobs:
       - name: Planejamento funcional do Pensa em navegador
         working-directory: packages/pensa
         run: bun run e2e
-
-      - name: Experiências ampliadas e responsivas
-        working-directory: packages/community-kids
-        run: bun run e2e:scenes
-
-      - name: Instalar Chromium do consumidor dos cartões de divulgação
-        run: node packages/studio/node_modules/playwright-core/cli.js install --with-deps chromium
-
-      - name: Cartões de divulgação com QR legível no PNG
-        run: node packages/ui/tests/share-card-browser.mjs
 
       - name: Calendário, cupom e cartões no Admin Kids e Adultos
         run: node packages/admin/tests/campaign-browser.mjs
@@ -1271,11 +1310,40 @@ jobs:
           name: community-kids-playwright
           path: |
             packages/community-kids/.cache/playwright-results
-            packages/community-kids/.cache/scene-results
             packages/community-kids/.cache/lesson-layout-results
             packages/community-kids/.cache/art-slots-results
             packages/pensa/.cache/playwright-results
             packages/molda/.cache/playwright-results
+          retention-days: 7
+
+  community-kids-scenes:
+    name: community-kids-scenes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      NODE_OPTIONS: --max-old-space-size=8192
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - name: Preparar fontes Ubuntu assinadas antes das instalações
+        run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - name: Instalar dependências (lockfile congelado)
+        run: bun install --frozen-lockfile
+      - name: Instalar Chromium da suíte de cenas
+        working-directory: packages/community-kids
+        run: bunx playwright install --with-deps chromium
+      - name: Experiências ampliadas e responsivas completas
+        working-directory: packages/community-kids
+        run: bun run e2e:scenes
+      - name: Preservar diagnóstico das cenas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: community-kids-scenes-${{ github.sha }}
+          path: packages/community-kids/.cache/scene-results
+          include-hidden-files: true
           retention-days: 7
 
   studio-e2e-chromium:
@@ -1381,11 +1449,17 @@ jobs:
           include-hidden-files: true
 
   studio-e2e-firefox:
-    name: studio-e2e-firefox
+    name: studio-e2e-firefox-${{ matrix.shard }}
     needs: [multiplayer-kernel]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    # The complete suite plus 100 native room restarts exceeded one runner's 20m.
+    # Preserve every case and its deadline; distribute them across isolated runners.
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
     steps:
       - uses: actions/checkout@v5
 
@@ -1410,17 +1484,31 @@ jobs:
         working-directory: packages/studio
         run: bunx playwright install --with-deps firefox
 
-      - name: E2E de segurança no Firefox
+      - name: E2E de segurança no Firefox (shard ${{ matrix.shard }}/2)
         working-directory: packages/studio
-        run: bunx playwright test --project=firefox --grep-invert @webgl
+        run: bunx playwright test --project=firefox --grep-invert @webgl --shard=${{ matrix.shard }}/2
 
       - name: Publicar diagnóstico Playwright
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: studio-playwright-firefox
+          name: studio-playwright-firefox-${{ matrix.shard }}
           path: packages/studio/.cache/playwright-results
           retention-days: 7
+
+  # O check obrigatório conserva o nome existente e exige sucesso das duas partes.
+  # Falha, cancelamento ou skip da matriz nunca se tornam aprovação.
+  studio-e2e-firefox-required:
+    name: studio-e2e-firefox
+    needs: [studio-e2e-firefox]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Exigir sucesso de todas as partes Firefox
+        env:
+          FIREFOX_RESULT: ${{ needs.studio-e2e-firefox.result }}
+        run: test "$FIREFOX_RESULT" = success
 
   # As provas com WebGL de verdade (`@webgl`, os motores 3D do laboratório Multiplayer) precisam
   # de GL: o runner não tem placa, e o Firefox sem tela não acha driver nem com o Mesa
@@ -1591,7 +1679,7 @@ jobs:
 
   deploy-staging:
     name: deploy-staging
-    needs: [ci, arquipelago, studio-python-extensions, desktop-windows, studio-storage-macos, community-kids-e2e, virada-browser, studio-e2e-chromium, studio-e2e-firefox, studio-e2e-firefox-webgl, studio-e2e-webkit, multiplayer-kernel, members-image, molda-cenarios-e2e]
+    needs: [ci, arquipelago, studio-python-extensions, desktop-windows, studio-storage-macos, community-kids-e2e, community-kids-scenes, virada-browser, studio-e2e-chromium, studio-e2e-firefox, studio-e2e-firefox-required, studio-e2e-firefox-webgl, studio-e2e-webkit, multiplayer-kernel, members-image, molda-cenarios-e2e]
     # Só push na staging (ou dispatch manual) — PR para a main NUNCA deploya.
     if: github.ref == 'refs/heads/staging' && (github.event_name == 'workflow_dispatch' || github.event_name == 'push')
     runs-on: ubuntu-24.04
@@ -1658,6 +1746,8 @@ jobs:
         env:
           RAILWAY_API_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
         run: |
+          node scripts/ci/railway-config.mjs plan staging "$RUNNER_TEMP/railway-staging-plan.json"
+          node scripts/ci/staging-launch-commands.mjs "$RUNNER_TEMP/railway-staging-plan.json"
           node scripts/ci/railway-config.mjs plan staging "$RUNNER_TEMP/railway-staging-plan.json"
           node scripts/ci/staging-build-paths.mjs "$RUNNER_TEMP/railway-staging-plan.json"
           # O patch acima não deploya e altera o estado remoto: o apply exige plano fresco.

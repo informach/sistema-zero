@@ -9,6 +9,8 @@ export type HostingDecision =
       readonly rightsEpoch: number
       /** Fim efetivo do direito de execução; `null` quando a política não tem prazo. */
       readonly accessEnd: Date | null
+      /** Próxima reconferência (revogação, reembolso); `null` = não reconfere. */
+      readonly recheckAt: Date | null
     }
   | { readonly allowed: false; readonly reason: MultiplayerErrorCode }
 
@@ -28,11 +30,32 @@ export interface HostingPolicy {
   authorizeRoom(input: {
     readonly actor: MultiplayerActor
     readonly origin: RoomOrigin
+    /** A linguagem do jogo, do manifesto que o servidor compilou (nunca do pedido). */
+    readonly language: 'javascript' | 'python'
+    readonly now: Date
+  }): Promise<HostingDecision>
+  /**
+   * A sala já aberta pergunta de novo, pelo AUTOR e sem sessão viva, quando o prazo guardado se
+   * aproxima. Permitido devolve o prazo novo; negado ou indisponível no prazo fecha a sala.
+   */
+  authorizeContinuation(input: {
+    readonly origin: RoomOrigin
+    readonly language: 'javascript' | 'python'
     readonly now: Date
   }): Promise<HostingDecision>
   authorizeSeat(input: {
     readonly actor: MultiplayerActor
     readonly room: SeatPolicyRoom
+    /** Há pedido de entrada aprovado por quem hospeda para esta pessoa nesta sala (5.3). */
+    readonly admitted: boolean
+    readonly now: Date
+  }): Promise<HostingDecision>
+  /**
+   * Participar da sala de outra pessoa (5.3): identidade e, na criança, a chave "participar" e o
+   * limite do dia. Não pede licença (participar não é comprar) e não substitui o convite.
+   */
+  authorizeParticipation(input: {
+    readonly actor: MultiplayerActor
     readonly now: Date
   }): Promise<HostingDecision>
 }

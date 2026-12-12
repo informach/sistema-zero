@@ -3,7 +3,10 @@ import { randomUUID } from 'node:crypto'
 import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
 import { SESSION_EXPIRATION_HEADER } from '@sistemazero/core/security'
 import { NativeOwnGamificationService } from '../../src/application/gamification/native-own-gamification.service'
-import { UNKNOWN_LEARNER_BAND_READING } from '../../src/domain/learner-band/learner-band-snapshot'
+import {
+  type LearnerBandReading,
+  UNKNOWN_LEARNER_BAND_READING,
+} from '../../src/domain/learner-band/learner-band-snapshot'
 import { ownPersonaActor, ownPersonaReadActor } from '../../src/interfaces/http/own-persona-actor'
 import { currentLearningActorFixture } from '../support/learning-creation-context-fixture'
 
@@ -57,7 +60,11 @@ describe('o ator de leitura do progresso', () => {
 })
 
 describe('a gamificação vista pelo suporte', () => {
-  function service(supportCase: boolean, celebrations: { count: number }) {
+  function service(
+    supportCase: boolean,
+    celebrations: { count: number },
+    reading: LearnerBandReading = UNKNOWN_LEARNER_BAND_READING,
+  ) {
     const clock = () => new Date('2026-06-02T12:00:00.000Z')
     return new NativeOwnGamificationService({
       clock,
@@ -81,7 +88,7 @@ describe('a gamificação vista pelo suporte', () => {
           throw new Error('Não deve ler curso.')
         },
       },
-      bands: { readingOf: async () => UNKNOWN_LEARNER_BAND_READING },
+      bands: { readingOf: async () => reading },
       tools: { forSession: async () => ({}) as never },
       store: {
         me: async () => ({ coins: { balance: 7 } }) as never,
@@ -114,6 +121,24 @@ describe('a gamificação vista pelo suporte', () => {
     expect(celebrations.count).toBe(0)
     expect(view.coins.balance).toBe(7)
     expect(view.bandCelebration).toBeNull()
+  })
+
+  test('contexto privado segue idade pessoal e não a faixa da turma, sem celebração', async () => {
+    const celebrations = { count: 0 }
+    const context = await service(false, celebrations, {
+      ageBand: 'explorador',
+      view: { band: 'visionario', source: 'class', classEndsOn: null, stale: false },
+    }).platformContext(delivery)
+    expect(context).toEqual({ presentationBand: 'explorador', state: 'ready' })
+    expect(celebrations.count).toBe(0)
+  })
+  test('contexto desconhecido é indisponível e suporte não ganha prêmios', async () => {
+    const celebrations = { count: 0 }
+    expect(await service(true, celebrations).platformContext(delivery)).toEqual({
+      presentationBand: null,
+      state: 'unavailable',
+    })
+    expect(celebrations.count).toBe(0)
   })
 
   test('a própria criança continua recebendo a comemoração', async () => {

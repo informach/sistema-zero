@@ -1,7 +1,7 @@
 import 'server-only'
 import { getEnv } from '@sistemazero/member-shell/lib/env'
 import { clientForwardHeaders } from '@sistemazero/member-shell/server/gateway'
-import { shell } from './shell'
+import { shell } from './shell-context'
 
 /**
  * Chamadas à borda que o módulo do member-shell não cobre: com um Bearer escolhido aqui (o aceite

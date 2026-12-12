@@ -97,7 +97,12 @@ describe('um jogo fica em um mural só', () => {
       ...extra,
     })
     expect(res.status).toBe(200)
-    return (await json<{ thread: ThreadOut }>(res)).thread
+    const thread = (await json<{ thread: ThreadOut }>(res)).thread
+    const approval = await ctx.app.handle(
+      jsonRequest('POST', `/hub/admin/threads/${thread.id}/approve`, { headers: adminHeaders() }),
+    )
+    expect(approval.status).toBe(200)
+    return thread
   }
 
   /**
@@ -175,7 +180,7 @@ describe('um jogo fica em um mural só', () => {
     )
     expect(again).toMatchObject({ moved: false, wall: { slug: 'mural-dos-criadores' } })
     // Nenhum aviso ao members: o marco já foi da primeira publicação.
-    expect(ctx.members.standaloneShowcases).toHaveLength(1)
+    expect(ctx.members.standaloneShowcases).toHaveLength(0) // O envio é processado pelo worker.
   })
 
   test('a troca recusada não mexe em comentários nem reações; a saída do mural da escola os deixa para trás, sem aviso', async () => {
@@ -220,6 +225,7 @@ describe('um jogo fica em um mural só', () => {
     expect(ctx.reactionRepo.rows).toHaveLength(0)
     const after = ctx.threadRepo.threads.find((t) => t.id === thread.id)
     expect(after?.commentCount).toBe(0)
+    expect(after?.status).toBe('pending')
     // "Avisos da equipe" de quem comentou continua vazio: ninguém tirou do ar.
     const notices = await json<{ removed: unknown[] }>(
       await ctx.app.handle(jsonRequest('GET', '/hub/my-moderation', { headers: friend })),
@@ -384,26 +390,9 @@ describe('um jogo fica em um mural só', () => {
     const { thread } = await json<{ thread: ThreadOut }>(publish)
     expect(thread.channelId).toBe(channelOf(ctx, 'mural-dos-criadores', 'parede').id)
     expect(thread.authorGrade).toBeNull()
-    // Jornada (seção 6): a mesma notificação `course_showcased`, com o curso, e o fato da publicação
-    // (`learningPublicationNotification`) com o sujeito do perfil e o tópico criado.
-    expect(ctx.members.showcaseNotifications).toEqual([
-      {
-        userId: profileId,
-        accountId,
-        courseId: '90000000-0000-4000-8000-000000000001',
-        audience: 'kids',
-        publication: expect.objectContaining({
-          protocol: 'hub-showcase-publication-v1',
-          audience: 'kids',
-          courseId: '90000000-0000-4000-8000-000000000001',
-          threadId: thread.id,
-          subject: expect.objectContaining({
-            subjectKind: 'learner_profile',
-            subjectId: profileId,
-          }),
-        }),
-      },
-    ])
+    expect(ctx.members.showcaseNotifications).toEqual([])
+    expect(ctx.threadRepo.threads.find((row) => row.id === thread.id)?.status).toBe('pending')
+    expect(ctx.threadRepo.showcaseDeliveries.size).toBe(1)
     expect(await json(await prepareLesson('mural-dos-criadores'))).toMatchObject({
       state: 'existing',
       playId: thread.playId,
@@ -419,7 +408,7 @@ describe('um jogo fica em um mural só', () => {
     })
     await expectAuthorityUnavailable(await prepareLesson(school.slug))
     expect(ctx.threadRepo.threads).toHaveLength(1)
-    expect(ctx.members.showcaseNotifications).toHaveLength(1)
+    expect(ctx.members.showcaseNotifications).toHaveLength(0) // O worker entrega após a aprovação.
   })
 
   test('com a tag do desafio do mês, o mural da escola recusa a publicação inteira; nos Criadores a tag vale', async () => {

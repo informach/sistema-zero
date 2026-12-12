@@ -25,6 +25,7 @@ import type {
 import type { AdultProfilePreferences } from '@sistemazero/core/profiles'
 import 'server-only'
 import type { StudioAiAccountView, StudioAiPolicyInput } from '@sistemazero/core/ai-credits'
+import type { OrigemDoPost } from '@sistemazero/core/mural/origem'
 import type { StudioPublicProjectMetadata } from '@sistemazero/core/studio/public-metadata'
 import type { StudioPythonAnalysisAuthorization } from '@sistemazero/core/studio/python-language-authorization'
 import type {
@@ -84,6 +85,7 @@ import type {
   MissionClaimResult,
   MissionsMeView,
   MoldaSubmissionResultView,
+  MyClassView,
   MySubscriptionView,
   NativeCourseCollectionView,
   NativeCourseDetailView,
@@ -183,6 +185,8 @@ type StudioLessonPublicationPreparation = {
   clientIdempotencyKey: string
   snapshotHash: string
   studioMeta?: StudioPublicProjectMetadata | null
+  /** "De onde veio" (Construtor): `[]` = tudo feito no Estúdio; ausente = sem origem. */
+  origem?: OrigemDoPost | null
 }
 
 type StudioStandalonePublicationPreparation = {
@@ -193,6 +197,8 @@ type StudioStandalonePublicationPreparation = {
   clientIdempotencyKey: string
   snapshotHash: string
   studioMeta?: StudioPublicProjectMetadata | null
+  /** "De onde veio" (Construtor): `[]` = tudo feito no Estúdio; ausente = sem origem. */
+  origem?: OrigemDoPost | null
   challengeKey?: string | null
   liveWorkspace?: { id: string; revision: number; playId: string; publicationToken: string }
   /** Id do projeto no Estúdio livre: republicar o mesmo projeto atualiza o post. */
@@ -479,6 +485,8 @@ export function createMembersClient(
     audience === 'adult' ? `adult-${createHash('sha256').update(id).digest('hex')}` : id
 
   const { audience } = opts
+  // Leituras auxiliares do Início não podem reter a navegação por 60 segundos.
+  const homeReadOptions = audience === 'kids' ? { timeoutMs: 1500 } : {}
   /** A vitrine do curso: a do app, ou a do curso para pais (sem `?audience=`, o Members decide). */
   const courseAudienceQuery = (options?: CourseReadOptions) =>
     audience === 'adult' && !options?.parents ? { query: { audience } } : undefined
@@ -504,6 +512,7 @@ export function createMembersClient(
   const gamificationReadonlyCached = cache(
     (withRanking: boolean): Promise<GatewayResponse<GamificationMeView>> =>
       gw.gatewayFetchReadonly('/members/gamification/me', {
+        ...homeReadOptions,
         query: { audience, ...(withRanking ? { ranking: 'true' } : {}) },
       }),
   )
@@ -514,7 +523,8 @@ export function createMembersClient(
   )
   // Trilhas por faixa (U1): a página e o Início pedem no mesmo render. Request-scoped.
   const bandTracksReadonlyCached = cache(
-    (): Promise<GatewayResponse<unknown>> => gw.gatewayFetchReadonly('/members/band-tracks'),
+    (): Promise<GatewayResponse<unknown>> =>
+      gw.gatewayFetchReadonly('/members/band-tracks', homeReadOptions),
   )
   const ageBandsReadonlyCached = cache(
     (): Promise<GatewayResponse<unknown>> => gw.gatewayFetchReadonly('/members/age-bands'),
@@ -534,8 +544,11 @@ export function createMembersClient(
   // conclusão + Mural). Rota à parte do `/gamification/me` de propósito: a lista pode ter
   // centenas de ids e o `me` é buscado em TODA página — aqui só o /estudio paga.
   const studioUnlocksReadonlyCached = cache(
-    (): Promise<GatewayResponse<StudioUnlocksView>> =>
-      gw.gatewayFetchReadonly('/members/studio/unlocks', { query: { audience } }),
+    (source?: 'course'): Promise<GatewayResponse<StudioUnlocksView>> =>
+      gw.gatewayFetchReadonly('/members/studio/unlocks', {
+        ...homeReadOptions,
+        query: { audience, ...(source ? { source } : {}) },
+      }),
   )
   const studioAccessReadonlyCached = cache(
     (): Promise<GatewayResponse<ProductAccessView>> =>
@@ -549,6 +562,7 @@ export function createMembersClient(
   const creativeToolsAccessReadonlyCached = cache(
     (): Promise<GatewayResponse<ProductAccessView>> =>
       gw.gatewayFetchReadonly('/members/access', {
+        ...homeReadOptions,
         query: {
           refs: `${STUDIO_ACCESS_REF},${PINTA_ACCESS_REF},${MOLDA_ACCESS_REF},${PENSA_ACCESS_REF}`,
           audience,
@@ -858,12 +872,14 @@ export function createMembersClient(
     },
 
     /**
-     * Blocos que a criança conquistou nos cursos (paleta do Estúdio livre) —
-     * Server Component. Vazio = nenhum curso liberou nada ainda, e o Estúdio
-     * livre fica trancado (`StudioTier.hasPalette`).
+     * União de blocos de curso/faixa para o Estúdio livre — Server Component.
+     * A leitura `source: 'course'` é exclusiva da celebração dos ganhos de curso;
+     * a paleta e a lista de instalação continuam usando a união completa.
      */
-    getStudioUnlocksReadonly(): Promise<GatewayResponse<StudioUnlocksView>> {
-      return studioUnlocksReadonlyCached()
+    getStudioUnlocksReadonly(options?: {
+      source: 'course'
+    }): Promise<GatewayResponse<StudioUnlocksView>> {
+      return studioUnlocksReadonlyCached(options?.source)
     },
 
     /**
@@ -891,6 +907,42 @@ export function createMembersClient(
     /** Liga semanal do aluno (board + tier) — Server Component (sem refresh). */
     getLeagueReadonly(): Promise<GatewayResponse<LeagueMeView>> {
       return leagueReadonlyCached()
+    },
+    /** O resumo da última rodada dos casos de teste de um projeto (Arquiteto). */
+    saveStudentTestRun(
+      body: import('@sistemazero/core/studio/student-test-runs').StudentTestRunInput,
+    ): Promise<GatewayResponse<{ saved: boolean }>> {
+      return gw.gatewayFetch('/members/studio/student-test-runs', { method: 'PUT', body })
+    },
+    /** O último resultado dos testes de um projeto (o resumo no envio). */
+    getStudentTestRun(projectId: string): Promise<
+      GatewayResponse<{
+        run: import('@sistemazero/core/studio/student-test-runs').StudentTestRunView | null
+      }>
+    > {
+      return gw.gatewayFetch(
+        `/members/studio/student-test-runs/projects/${encodeURIComponent(projectId)}`,
+      )
+    },
+    /** Os projetos com teste falhando nos últimos dias ("Para retomar"), sem refresh. */
+    getFailingStudentTestRunsReadonly(): Promise<
+      GatewayResponse<import('@sistemazero/core/studio/student-test-runs').StudentTestRunView[]>
+    > {
+      return gw.gatewayFetchReadonly('/members/studio/student-test-runs/failing', {
+        timeoutMs: 1500,
+      })
+    },
+    /** "Nossa turma": a turma da oficina ao vivo e os colegas (Route Handler, com refresh). */
+    getMyClass(): Promise<GatewayResponse<MyClassView>> {
+      return gw.gatewayFetch('/members/live/my-class')
+    },
+    /** "Nossa turma" para Server Components (sem refresh). */
+    getMyClassReadonly(): Promise<GatewayResponse<MyClassView>> {
+      return gw.gatewayFetchReadonly('/members/live/my-class', { timeoutMs: 1500 })
+    },
+    /** Liga semanal — Route Handler (com refresh): a posição na festa do fim da aula. */
+    getLeague(): Promise<GatewayResponse<LeagueMeView>> {
+      return gw.gatewayFetch('/members/gamification/league/me', { query: { audience } })
     },
     /** Primeira página do ranking geral — segura em Server Components. */
     getRankingReadonly(opts: { limit: number }): Promise<GatewayResponse<RankingLeaderboardView>> {
@@ -2058,6 +2110,10 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
         grade?: InstitutionGrade
         /** Só os jogos do próprio autor ("Os meus", lote 17). */
         mine?: boolean
+        /** "Minha turma" (Arquiteto): só estes autores; lista vazia = nenhum post. */
+        authors?: readonly string[]
+        /** O cartão do Mural do Construtor: o primeiro comentário visível de cada post (em lote). */
+        primeiroComentario?: boolean
       } = {},
     ): Promise<GatewayResponse<HubPage<HubThreadView>>> {
       return gw.gatewayFetch(`/hub/channels/${enc(channelId)}/threads`, {
@@ -2069,6 +2125,8 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
           sort: params.sort,
           grade: params.grade,
           mine: params.mine ? '1' : undefined,
+          authors: params.authors ? params.authors.join(',') : undefined,
+          primeiroComentario: params.primeiroComentario ? '1' : undefined,
         },
       })
     },
@@ -2100,6 +2158,7 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
     createThread(
       channelId: string,
       body: {
+        targetAgeBand?: import('@sistemazero/core/age-bands').AgeBand
         title: string
         body: string
         /** Referência opcional a um jogo do Mural ("Mostrar meu jogo no Clube"). */
@@ -2235,6 +2294,9 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
       clientIdempotencyKey: string
       /** Metadado do projeto ({pro, extensions[]}) — selo de nível do remix no card (cosmético). */
       studioMeta?: StudioPublicProjectMetadata | null
+      /** A autoria do projeto (Arquiteto): o hub saneia de novo; ausente preserva no update. */
+      authorship?: import('../lib/showcase-authorship').ShowcaseAuthorship | null
+      origem?: OrigemDoPost | null
     }): Promise<GatewayResponse<{ thread: HubThreadView; deduped: boolean }>> {
       return gw.gatewayFetchDual('/hub/internal/showcase-thread-studio', { method: 'POST', body })
     },
@@ -2261,6 +2323,9 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
       sourceProjectId?: string | null
       asNewPost?: boolean
       studioMeta?: StudioPublicProjectMetadata | null
+      /** A autoria do projeto (Arquiteto): o hub saneia de novo; ausente preserva no update. */
+      authorship?: import('../lib/showcase-authorship').ShowcaseAuthorship | null
+      origem?: OrigemDoPost | null
     }): Promise<GatewayResponse<{ thread: HubThreadView; deduped: boolean }>> {
       return gw.gatewayFetchDual('/hub/internal/showcase-thread-studio-standalone', {
         method: 'POST',
@@ -2278,6 +2343,9 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
       playId: string
       clientIdempotencyKey: string
       studioMeta?: StudioPublicProjectMetadata | null
+      /** A autoria do projeto (Arquiteto): o hub saneia de novo; ausente preserva no update. */
+      authorship?: import('../lib/showcase-authorship').ShowcaseAuthorship | null
+      origem?: OrigemDoPost | null
     }): Promise<GatewayResponse<StudioPublicationUpdate>> {
       return gw.gatewayFetchDual('/hub/internal/showcase-thread-studio/update', {
         method: 'POST',
@@ -2296,6 +2364,9 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
       clientIdempotencyKey: string
       sourceProjectId?: string | null
       studioMeta?: StudioPublicProjectMetadata | null
+      /** A autoria do projeto (Arquiteto): o hub saneia de novo; ausente preserva no update. */
+      authorship?: import('../lib/showcase-authorship').ShowcaseAuthorship | null
+      origem?: OrigemDoPost | null
     }): Promise<GatewayResponse<StudioPublicationUpdate>> {
       return gw.gatewayFetchDual('/hub/internal/showcase-thread-studio-standalone/update', {
         method: 'POST',

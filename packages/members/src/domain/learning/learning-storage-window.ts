@@ -1,3 +1,4 @@
+import { createAuthorityWindow } from '@sistemazero/core/contracts'
 import {
   type AccountSessionLearningStorageContext,
   type LearningStorageContext,
@@ -24,35 +25,23 @@ export function captureLearningStorageWindow(
 }
 function captureStorageWindow(contextInput: LearningStorageContext, clock: () => Date) {
   const context = LearningStorageContextSchema.parse(contextInput),
-    started = clock().getTime()
+    window = createAuthorityWindow({
+      clock,
+      unavailable: () => new LearningIdentityUnavailableError(),
+    }),
+    started = Date.parse(window.openedAt)
   const identity = LearningStorageIdentitySchema.parse(
     context.kind === 'adult_account'
       ? { kind: 'adult_account', accountId: context.accountId }
       : context.scope.identity,
   )
-  const deadline = Math.min(
-    started + 2000,
-    context.kind === 'learner_profile' ? Date.parse(context.scope.validUntil) : Infinity,
-    context.executionWindow ? Date.parse(context.executionWindow.validUntil) : Infinity,
-  )
   if (
-    !Number.isFinite(started) ||
     (context.kind === 'learner_profile' && Date.parse(context.scope.checkedAt) > started) ||
-    (context.executionWindow && Date.parse(context.executionWindow.checkedAt) > started) ||
-    deadline <= started
+    (context.executionWindow && Date.parse(context.executionWindow.checkedAt) > started)
   )
     throw new LearningIdentityUnavailableError()
-  let last = started,
-    closed = false
-  const assertCurrent = () => {
-    const end = clock().getTime()
-    if (closed || !Number.isFinite(end) || end < last || end >= deadline) {
-      closed = true
-      throw new LearningIdentityUnavailableError()
-    }
-    last = end
-    return end
-  }
+  if (context.kind === 'learner_profile') window.narrow(context.scope.validUntil)
+  if (context.executionWindow) window.narrow(context.executionWindow.validUntil)
   const authCreatedAtUTC6 =
     context.kind === 'learner_profile'
       ? 'generationCreatedAt' in context.scope
@@ -64,7 +53,11 @@ function captureStorageWindow(contextInput: LearningStorageContext, clock: () =>
     identity,
     authCreatedAtUTC6,
     started: new Date(started),
-    deadline,
-    assertCurrent,
+    get deadline() {
+      return Date.parse(window.validUntil)
+    },
+    remainingMs: window.remainingMs,
+    restrictUntil: (validUntil: string) => window.narrow(validUntil),
+    assertCurrent: () => window.current().getTime(),
   }
 }

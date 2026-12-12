@@ -6,7 +6,8 @@ import type { AccessConfig } from '../../src/domain/access/access-config'
 import {
   buildApp,
   jsonRequest,
-  publishStudioRequest,
+  publishApprovedLessonRequest,
+  publishApprovedStudioRequest,
   readStudioPublication,
   studentHeaders,
 } from '../helpers'
@@ -56,7 +57,7 @@ function showcaseBody(over: Record<string, unknown> = {}) {
 describe('vitrine (Mural dos Criadores)', () => {
   let ctx: ReturnType<typeof buildApp>
   beforeEach(async () => {
-    ctx = buildApp({ internalToken: INTERNAL })
+    ctx = buildApp({ fixturePersonalBand: 'construtor', internalToken: INTERNAL })
     await seedMural(ctx)
   })
 
@@ -83,7 +84,7 @@ describe('vitrine (Mural dos Criadores)', () => {
       publicNickname: 'Fada Azul',
       publicProfileEnabled: false,
     })
-    const published = await publishStudioRequest(
+    const published = await publishApprovedStudioRequest(
       ctx.app,
       jsonRequest('POST', '/hub/internal/showcase-thread-studio', { headers, body: studioBody() }),
     )
@@ -134,7 +135,8 @@ describe('vitrine (Mural dos Criadores)', () => {
     const profileId = randomUUID(),
       authorizer = randomUUID()
     ctx.members.learnerCreatorsByProfile.set(profileId, profileId)
-    const response = await ctx.app.handle(
+    const response = await publishApprovedLessonRequest(
+      ctx.app,
       jsonRequest('POST', '/hub/internal/showcase-thread', {
         headers: { ...child(profileId), 'x-auth-account-id': authorizer },
         body: showcaseBody(),
@@ -151,18 +153,17 @@ describe('vitrine (Mural dos Criadores)', () => {
       userId: profileId,
       accountId: profileId,
     })
-    expect(ctx.members.showcaseNotifications).toMatchObject([
-      { userId: profileId, accountId: profileId },
-    ])
+    expect(ctx.members.showcaseNotifications).toHaveLength(0)
     // O envelope é privado: a projeção pública nunca leva SID, prova ou origem.
     expect(text).not.toContain('sessionId')
     expect(text).not.toContain('creatorAccountSnapshotId')
     expect(text).not.toContain('learningAuthority')
   })
 
-  test('auto-publica o projeto: visível, autor do header de perfil, conteúdo do members', async () => {
+  test('projeto aguarda aprovação; depois fica visível com autor e conteúdo autoritativos', async () => {
     const authorId = randomUUID()
-    const res = await ctx.app.handle(
+    const res = await publishApprovedLessonRequest(
+      ctx.app,
       jsonRequest('POST', '/hub/internal/showcase-thread', {
         headers: child(authorId),
         body: showcaseBody(),
@@ -205,13 +206,13 @@ describe('vitrine (Mural dos Criadores)', () => {
     expect(thread.title).toBe('Meu joguinho')
     // Capa capturada (corpo) prevalece sobre a padrão do members.
     expect(thread.coverImageUrl).toBe('https://cdn.example.com/capa.png')
-    expect(thread.status).toBe('visible')
-    expect(thread.pending).toBe(false)
+    expect(thread.status).toBe('pending')
+    expect(thread.pending).toBe(true)
     // O hub RE-VALIDOU a elegibilidade no members (acesso pela conta, entrega pelo perfil).
     expect(ctx.members.eligibilityCalls.length).toBe(1)
-    // E notificou o members (nível do aluno) com o curso autoritativo da elegibilidade.
-    expect(ctx.members.showcaseNotifications.length).toBe(1)
-    expect(ctx.members.showcaseNotifications[0]).toMatchObject({
+    // A entrega durável conserva o curso; quem envia é o worker após aprovação.
+    expect(ctx.members.showcaseNotifications).toHaveLength(0)
+    expect(ctx.threadRepo.showcaseDeliveries.get(thread.id)).toMatchObject({
       courseId: '90000000-0000-4000-8000-000000000001',
       audience: 'kids',
     })
@@ -221,7 +222,8 @@ describe('vitrine (Mural dos Criadores)', () => {
     const accountId = randomUUID()
     ctx.members.communitiesByUser.set(accountId, new Set(['mural-dos-criadores-visitante']))
     const publish = () =>
-      ctx.app.handle(
+      publishApprovedLessonRequest(
+        ctx.app,
         jsonRequest('POST', '/hub/internal/showcase-thread', {
           headers: child(accountId),
           body: showcaseBody(),
@@ -239,7 +241,8 @@ describe('vitrine (Mural dos Criadores)', () => {
 
   test('projeto NÃO elegível → não publica nem notifica o nível do aluno', async () => {
     ctx.members.showcaseEligibility = { ...ctx.members.showcaseEligibility, eligible: false }
-    const res = await ctx.app.handle(
+    const res = await publishApprovedLessonRequest(
+      ctx.app,
       jsonRequest('POST', '/hub/internal/showcase-thread', {
         headers: child(randomUUID()),
         body: showcaseBody(),
@@ -250,7 +253,8 @@ describe('vitrine (Mural dos Criadores)', () => {
   })
 
   test('capa AUSENTE no corpo → cai na capa padrão do members', async () => {
-    const res = await ctx.app.handle(
+    const res = await publishApprovedLessonRequest(
+      ctx.app,
       jsonRequest('POST', '/hub/internal/showcase-thread', {
         headers: child(randomUUID()),
         body: showcaseBody({ coverImageUrl: null }),
@@ -277,7 +281,8 @@ describe('vitrine (Mural dos Criadores)', () => {
     const parede = ctx.repo.channels.find((c) => c.spaceId === sp!.id && c.slug === 'parede')
     if (!parede) throw new Error('canal parede ausente no teste')
 
-    const res = await ctx.app.handle(
+    const res = await publishApprovedLessonRequest(
+      ctx.app,
       jsonRequest('POST', '/hub/internal/showcase-thread', {
         headers: child(randomUUID()),
         body: showcaseBody(),
@@ -291,12 +296,14 @@ describe('vitrine (Mural dos Criadores)', () => {
   test('idempotente: mesma criança/projeto devolve o post existente', async () => {
     const headers = child(randomUUID())
     const first = (await (
-      await ctx.app.handle(
+      await publishApprovedLessonRequest(
+        ctx.app,
         jsonRequest('POST', '/hub/internal/showcase-thread', { headers, body: showcaseBody() }),
       )
     ).json()) as { thread: { id: string } }
     const second = (await (
-      await ctx.app.handle(
+      await publishApprovedLessonRequest(
+        ctx.app,
         jsonRequest('POST', '/hub/internal/showcase-thread', { headers, body: showcaseBody() }),
       )
     ).json()) as { thread: { id: string }; deduped: boolean }
@@ -306,7 +313,8 @@ describe('vitrine (Mural dos Criadores)', () => {
 
   test('projeto NÃO elegível (não concluído) → 403 (o hub re-valida, não confia no corpo)', async () => {
     ctx.members.showcaseEligibility = { ...ctx.members.showcaseEligibility, eligible: false }
-    const res = await ctx.app.handle(
+    const res = await publishApprovedLessonRequest(
+      ctx.app,
       jsonRequest('POST', '/hub/internal/showcase-thread', {
         headers: child(randomUUID()),
         body: showcaseBody(),
@@ -326,7 +334,8 @@ describe('vitrine (Mural dos Criadores)', () => {
       }),
     )
     expect(denied.status).toBe(403)
-    const ok = await ctx.app.handle(
+    const ok = await publishApprovedLessonRequest(
+      ctx.app,
       jsonRequest('POST', '/hub/internal/showcase-thread', {
         headers: child(randomUUID()),
         body: showcaseBody(),
@@ -347,7 +356,8 @@ describe('vitrine (Mural dos Criadores)', () => {
       teaserWhenLocked: false,
       status: 'active',
     })
-    const res = await ctx.app.handle(
+    const res = await publishApprovedLessonRequest(
+      ctx.app,
       jsonRequest('POST', '/hub/internal/showcase-thread', {
         headers: child(randomUUID()),
         body: showcaseBody({ spaceSlug: 'forum-adulto' }),
@@ -377,7 +387,8 @@ describe('vitrine (Mural dos Criadores)', () => {
       requiresApproval: null,
       status: 'active',
     })
-    const res = await ctx.app.handle(
+    const res = await publishApprovedLessonRequest(
+      ctx.app,
       jsonRequest('POST', '/hub/internal/showcase-thread', {
         headers: child(randomUUID()),
         body: showcaseBody({ spaceSlug: 'mural-aberto' }),
@@ -387,7 +398,8 @@ describe('vitrine (Mural dos Criadores)', () => {
   })
 
   test('sem x-internal-token → 401 (chamada interna)', async () => {
-    const res = await ctx.app.handle(
+    const res = await publishApprovedLessonRequest(
+      ctx.app,
       jsonRequest('POST', '/hub/internal/showcase-thread', {
         headers: studentHeaders(randomUUID(), { 'x-internal-token': '' }),
         body: showcaseBody(),
@@ -429,7 +441,8 @@ describe('vitrine (Mural dos Criadores)', () => {
       ...ctx.members.showcaseEligibility,
       defaultCoverUrl: 'http://inseguro.example.com/capa.png',
     }
-    const res = await ctx.app.handle(
+    const res = await publishApprovedLessonRequest(
+      ctx.app,
       jsonRequest('POST', '/hub/internal/showcase-thread', {
         headers: child(randomUUID()),
         body: showcaseBody({ coverImageUrl: null }),
@@ -467,7 +480,7 @@ describe('vitrine (Mural dos Criadores)', () => {
       { authorId: randomUUID(), accountId: authorId, audience: 'kids' },
       { authorId, accountId: authorId, audience: 'adult' },
     ] as const) {
-      const result = await publishStudioRequest(
+      const result = await publishApprovedStudioRequest(
         ctx.app,
         jsonRequest('POST', '/hub/internal/showcase-thread-studio', {
           headers,
@@ -479,7 +492,7 @@ describe('vitrine (Mural dos Criadores)', () => {
   })
 
   test('studio: corpo = descrição da criança, título do members, playId persistido', async () => {
-    const res = await publishStudioRequest(
+    const res = await publishApprovedStudioRequest(
       ctx.app,
       jsonRequest('POST', '/hub/internal/showcase-thread-studio', {
         headers: child(randomUUID()),
@@ -515,13 +528,13 @@ describe('vitrine (Mural dos Criadores)', () => {
     expect(await play.json()).toEqual({ visible: true, authorDisplayName: 'Sofia' })
     expect(thread.playId).toMatch(/^[0-9a-f-]{36}$/)
     expect(thread.playId).not.toBe('55555555-5555-5555-5555-555555555555')
-    expect(thread.status).toBe('visible')
+    expect(thread.status).toBe('pending')
   })
 
   test('studio: visitante não usa publicação kid-driven mesmo com curso elegível', async () => {
     const accountId = randomUUID()
     ctx.members.communitiesByUser.set(accountId, new Set(['mural-dos-criadores-visitante']))
-    const res = await publishStudioRequest(
+    const res = await publishApprovedStudioRequest(
       ctx.app,
       jsonRequest('POST', '/hub/internal/showcase-thread-studio', {
         headers: child(accountId),
@@ -539,7 +552,7 @@ describe('vitrine (Mural dos Criadores)', () => {
       new Set(['mural-dos-criadores-visitante', 'mural-dos-criadores']),
     )
     const publish = () =>
-      publishStudioRequest(
+      publishApprovedStudioRequest(
         ctx.app,
         jsonRequest('POST', '/hub/internal/showcase-thread-studio', {
           headers: child(accountId),
@@ -562,7 +575,7 @@ describe('vitrine (Mural dos Criadores)', () => {
   })
 
   test('studio: studioMeta persiste saneado (dedupe) e volta na view; ausente → null', async () => {
-    const withMeta = await publishStudioRequest(
+    const withMeta = await publishApprovedStudioRequest(
       ctx.app,
       jsonRequest('POST', '/hub/internal/showcase-thread-studio', {
         headers: child(randomUUID()),
@@ -577,7 +590,7 @@ describe('vitrine (Mural dos Criadores)', () => {
     }
     expect(meta.thread.studioMeta).toEqual({ pro: false, extensions: ['world-3d', 'game-2d'] })
 
-    const without = await publishStudioRequest(
+    const without = await publishApprovedStudioRequest(
       ctx.app,
       jsonRequest('POST', '/hub/internal/showcase-thread-studio', {
         headers: child(randomUUID()),
@@ -590,7 +603,7 @@ describe('vitrine (Mural dos Criadores)', () => {
   })
 
   test('studio: extensão ainda em construção (Multiplayer) não vira post', async () => {
-    const refused = await publishStudioRequest(
+    const refused = await publishApprovedStudioRequest(
       ctx.app,
       jsonRequest('POST', '/hub/internal/showcase-thread-studio', {
         headers: child(randomUUID()),
@@ -605,7 +618,7 @@ describe('vitrine (Mural dos Criadores)', () => {
 
   test('studio-play: só valida playId enquanto o post está visível', async () => {
     let playId = '55555555-5555-5555-5555-555555555555'
-    const create = await publishStudioRequest(
+    const create = await publishApprovedStudioRequest(
       ctx.app,
       jsonRequest('POST', '/hub/internal/showcase-thread-studio', {
         headers: child(randomUUID()),
@@ -641,7 +654,7 @@ describe('vitrine (Mural dos Criadores)', () => {
     const headers = child(randomUUID())
     const sameKey = randomUUID()
     const first = (await (
-      await publishStudioRequest(
+      await publishApprovedStudioRequest(
         ctx.app,
         jsonRequest('POST', '/hub/internal/showcase-thread-studio', {
           headers,
@@ -650,7 +663,7 @@ describe('vitrine (Mural dos Criadores)', () => {
       )
     ).json()) as { thread: { id: string }; deduped: boolean }
     const retry = (await (
-      await publishStudioRequest(
+      await publishApprovedStudioRequest(
         ctx.app,
         jsonRequest('POST', '/hub/internal/showcase-thread-studio', {
           headers,
@@ -659,7 +672,7 @@ describe('vitrine (Mural dos Criadores)', () => {
       )
     ).json()) as { thread: { id: string }; deduped: boolean }
     const republish = (await (
-      await publishStudioRequest(
+      await publishApprovedStudioRequest(
         ctx.app,
         jsonRequest('POST', '/hub/internal/showcase-thread-studio', {
           headers,
@@ -676,7 +689,7 @@ describe('vitrine (Mural dos Criadores)', () => {
 
   test('studio: projeto NÃO elegível → 403 (re-valida no members)', async () => {
     ctx.members.showcaseEligibility = { ...ctx.members.showcaseEligibility, eligible: false }
-    const res = await publishStudioRequest(
+    const res = await publishApprovedStudioRequest(
       ctx.app,
       jsonRequest('POST', '/hub/internal/showcase-thread-studio', {
         headers: child(randomUUID()),
@@ -687,7 +700,7 @@ describe('vitrine (Mural dos Criadores)', () => {
   })
 
   test('studio: sem x-internal-token → 401', async () => {
-    const res = await publishStudioRequest(
+    const res = await publishApprovedStudioRequest(
       ctx.app,
       jsonRequest('POST', '/hub/internal/showcase-thread-studio', {
         headers: studentHeaders(randomUUID(), { 'x-internal-token': '' }),
@@ -699,7 +712,7 @@ describe('vitrine (Mural dos Criadores)', () => {
 
   test('sem a marca do mural: recusa space kids staff_only que NÃO é a parede', async () => {
     // Lote 17: a marca do espaço (`wall_kind`) substituiu a lista em variável.
-    const gated = buildApp({ internalToken: INTERNAL })
+    const gated = buildApp({ fixturePersonalBand: 'construtor', internalToken: INTERNAL })
     await seedMural(gated)
     // Outra vitrine kids com canal staff_only — antes passaria pela heurística.
     const outra = await gated.repo.createSpace({
@@ -760,7 +773,7 @@ describe('vitrine (Mural dos Criadores)', () => {
       challengeKey: 'm:2026-10',
     })
     const publish = () =>
-      publishStudioRequest(
+      publishApprovedStudioRequest(
         ctx.app,
         jsonRequest('POST', '/hub/internal/showcase-thread-studio-standalone', { headers, body }),
       )
@@ -787,7 +800,7 @@ describe('vitrine (Mural dos Criadores)', () => {
   test('standalone: com produto → publica título E descrição da criança + playId', async () => {
     const accountId = randomUUID()
     ownsStudio(accountId)
-    const res = await publishStudioRequest(
+    const res = await publishApprovedStudioRequest(
       ctx.app,
       jsonRequest('POST', '/hub/internal/showcase-thread-studio-standalone', {
         headers: child(accountId),
@@ -812,7 +825,7 @@ describe('vitrine (Mural dos Criadores)', () => {
     ownsStudio(accountId)
     const headers = { ...child(learnerId), 'x-auth-account-id': accountId }
     const publish = () =>
-      publishStudioRequest(
+      publishApprovedStudioRequest(
         ctx.app,
         jsonRequest('POST', '/hub/internal/showcase-thread-studio-standalone', {
           headers,
@@ -827,7 +840,7 @@ describe('vitrine (Mural dos Criadores)', () => {
     expect((await publish()).status).toBe(403)
     ctx.members.failingProfiles.delete(learnerId)
     // O perfil legado (o id é o da conta) segue publicando pela conta.
-    const legacy = await publishStudioRequest(
+    const legacy = await publishApprovedStudioRequest(
       ctx.app,
       jsonRequest('POST', '/hub/internal/showcase-thread-studio-standalone', {
         headers: child(accountId),
@@ -844,7 +857,7 @@ describe('vitrine (Mural dos Criadores)', () => {
     // A leitura da chave dos pais está fora do ar para este perfil: o Estúdio sem desafio não a pede.
     ctx.members.failingClubeReads.add(learnerId)
     try {
-      const res = await publishStudioRequest(
+      const res = await publishApprovedStudioRequest(
         ctx.app,
         jsonRequest('POST', '/hub/internal/showcase-thread-studio-standalone', {
           headers: { ...child(learnerId), 'x-auth-account-id': accountId },
@@ -865,7 +878,7 @@ describe('vitrine (Mural dos Criadores)', () => {
       accountId,
       new Set(['estudio-completo', 'mural-dos-criadores-visitante']),
     )
-    const res = await publishStudioRequest(
+    const res = await publishApprovedStudioRequest(
       ctx.app,
       jsonRequest('POST', '/hub/internal/showcase-thread-studio-standalone', {
         headers: child(accountId),
@@ -878,7 +891,7 @@ describe('vitrine (Mural dos Criadores)', () => {
   test('standalone: studioMeta persiste ({pro:true} do modo Código) e volta na view', async () => {
     const accountId = randomUUID()
     ownsStudio(accountId)
-    const res = await publishStudioRequest(
+    const res = await publishApprovedStudioRequest(
       ctx.app,
       jsonRequest('POST', '/hub/internal/showcase-thread-studio-standalone', {
         headers: child(accountId),
@@ -892,6 +905,65 @@ describe('vitrine (Mural dos Criadores)', () => {
     expect(thread.studioMeta).toEqual({ pro: true, extensions: [] })
   })
 
+  test('standalone: o "De onde veio" vira dado do post (normalizado), sem ele o post fica como antes', async () => {
+    const accountId = randomUUID()
+    ownsStudio(accountId)
+    const publicar = (over: Record<string, unknown>) =>
+      publishApprovedStudioRequest(
+        ctx.app,
+        jsonRequest('POST', '/hub/internal/showcase-thread-studio-standalone', {
+          headers: child(accountId),
+          body: standaloneBody(over),
+        }),
+      )
+    const com = await publicar({
+      sourceProjectId: 'projeto-origem',
+      origem: [
+        { tipo: 'recorded', quantidade: 1 },
+        { tipo: 'pinta', quantidade: 2 },
+        { tipo: 'pinta', quantidade: 1 },
+      ],
+    })
+    expect(com.status).toBe(200)
+    const criado = (await com.json()) as {
+      thread: { body: string; playId: string; origem?: unknown }
+    }
+    expect(criado.thread.origem).toEqual([
+      { tipo: 'pinta', quantidade: 3 },
+      { tipo: 'recorded', quantidade: 1 },
+    ])
+    // A descrição é só a da criança: a origem não é mais colada no texto.
+    expect(criado.thread.body).toBe('Fiz no Estúdio Completo!')
+
+    // Republicar o mesmo projeto troca a origem inteira (aqui: tudo feito no Estúdio).
+    const atualizado = await ctx.app.handle(
+      jsonRequest('POST', '/hub/internal/showcase-thread-studio-standalone/update', {
+        headers: child(accountId),
+        body: {
+          spaceSlug: 'mural-dos-criadores',
+          title: 'Meu jogo livre',
+          description: 'Agora com fase nova',
+          coverImageUrl: null,
+          playId: criado.thread.playId,
+          clientIdempotencyKey: randomUUID(),
+          sourceProjectId: 'projeto-origem',
+          origem: [],
+        },
+      }),
+    )
+    expect(atualizado.status).toBe(200)
+    const depois = (await atualizado.json()) as { thread: { origem?: unknown } }
+    expect(depois.thread.origem).toEqual([])
+
+    // Sem origem (cliente antigo, outra faixa): o post não ganha o campo.
+    const sem = await publicar({})
+    expect(sem.status).toBe(200)
+    expect('origem' in ((await sem.json()) as { thread: object }).thread).toBe(false)
+
+    // Tipo desconhecido é recusado na borda.
+    expect((await publicar({ origem: [{ tipo: 'internet', quantidade: 1 }] })).status).toBe(400)
+  })
+
   test('standalone Python retains language/runtime metadata, deduplicates extensions and rejects missing runtime', async () => {
     const accountId = randomUUID()
     ownsStudio(accountId)
@@ -902,7 +974,7 @@ describe('vitrine (Mural dos Criadores)', () => {
       extensions: ['python-turtle', 'python-turtle'],
     }
     const request = (studioMeta: unknown) =>
-      publishStudioRequest(
+      publishApprovedStudioRequest(
         ctx.app,
         jsonRequest('POST', '/hub/internal/showcase-thread-studio-standalone', {
           headers: child(accountId),
@@ -918,7 +990,7 @@ describe('vitrine (Mural dos Criadores)', () => {
   })
 
   test('standalone: SEM o produto → 403 (elegibilidade = posse, re-validada no hub)', async () => {
-    const res = await publishStudioRequest(
+    const res = await publishApprovedStudioRequest(
       ctx.app,
       jsonRequest('POST', '/hub/internal/showcase-thread-studio-standalone', {
         headers: child(randomUUID()),
@@ -936,7 +1008,7 @@ describe('vitrine (Mural dos Criadores)', () => {
       'x-auth-profile-name': 'Prof',
       'x-auth-user-role': 'admin',
     })
-    const res = await publishStudioRequest(
+    const res = await publishApprovedStudioRequest(
       ctx.app,
       jsonRequest('POST', '/hub/internal/showcase-thread-studio-standalone', {
         headers: staff,
@@ -951,7 +1023,7 @@ describe('vitrine (Mural dos Criadores)', () => {
   test('standalone: chave-mestra KIDS cobre a publicação', async () => {
     const accountId = randomUUID()
     ctx.members.mastersKids.add(accountId)
-    const res = await publishStudioRequest(
+    const res = await publishApprovedStudioRequest(
       ctx.app,
       jsonRequest('POST', '/hub/internal/showcase-thread-studio-standalone', {
         headers: child(accountId),
@@ -967,7 +1039,7 @@ describe('vitrine (Mural dos Criadores)', () => {
     const headers = child(accountId)
     const sameKey = randomUUID()
     const first = (await (
-      await publishStudioRequest(
+      await publishApprovedStudioRequest(
         ctx.app,
         jsonRequest('POST', '/hub/internal/showcase-thread-studio-standalone', {
           headers,
@@ -976,7 +1048,7 @@ describe('vitrine (Mural dos Criadores)', () => {
       )
     ).json()) as { thread: { id: string }; deduped: boolean }
     const retry = (await (
-      await publishStudioRequest(
+      await publishApprovedStudioRequest(
         ctx.app,
         jsonRequest('POST', '/hub/internal/showcase-thread-studio-standalone', {
           headers,
@@ -985,7 +1057,7 @@ describe('vitrine (Mural dos Criadores)', () => {
       )
     ).json()) as { thread: { id: string }; deduped: boolean }
     const republish = (await (
-      await publishStudioRequest(
+      await publishApprovedStudioRequest(
         ctx.app,
         jsonRequest('POST', '/hub/internal/showcase-thread-studio-standalone', {
           headers,
@@ -1000,7 +1072,7 @@ describe('vitrine (Mural dos Criadores)', () => {
   })
 
   test('standalone: sem x-internal-token → 401', async () => {
-    const res = await publishStudioRequest(
+    const res = await publishApprovedStudioRequest(
       ctx.app,
       jsonRequest('POST', '/hub/internal/showcase-thread-studio-standalone', {
         headers: studentHeaders(randomUUID(), { 'x-internal-token': '' }),
@@ -1016,7 +1088,7 @@ describe('vitrine (Mural dos Criadores)', () => {
     const accountId = randomUUID()
     ownsStudio(accountId)
     let playId = '77777777-7777-7777-7777-777777777777'
-    const published = await publishStudioRequest(
+    const published = await publishApprovedStudioRequest(
       ctx.app,
       jsonRequest('POST', '/hub/internal/showcase-thread-studio-standalone', {
         headers: child(accountId),
@@ -1052,7 +1124,11 @@ describe('vitrine (Mural dos Criadores)', () => {
     const MONTH = 'm:2026-06'
 
     const challengeCtx = async () => {
-      const gated = buildApp({ internalToken: INTERNAL, clock: () => NOW })
+      const gated = buildApp({
+        fixturePersonalBand: 'construtor',
+        internalToken: INTERNAL,
+        clock: () => NOW,
+      })
       await seedMural(gated)
       return gated
     }
@@ -1066,7 +1142,7 @@ describe('vitrine (Mural dos Criadores)', () => {
       accountId: string,
       over: Record<string, unknown> = {},
     ) =>
-      publishStudioRequest(
+      publishApprovedStudioRequest(
         gated.app,
         jsonRequest('POST', '/hub/internal/showcase-thread-studio-standalone', {
           headers: child(accountId),
@@ -1074,7 +1150,7 @@ describe('vitrine (Mural dos Criadores)', () => {
         }),
       )
 
-    test('posse Clube+Estúdio + mês corrente → tag entra + notifica o members', async () => {
+    test('posse Clube+Estúdio + mês corrente → tag entra e evento fica na fila durável', async () => {
       const gated = await challengeCtx()
       const accountId = randomUUID()
       ownsBoth(gated, accountId)
@@ -1082,9 +1158,10 @@ describe('vitrine (Mural dos Criadores)', () => {
       expect(res.status).toBe(200)
       const { thread } = (await res.json()) as { thread: { challengeKey: string | null } }
       expect(thread.challengeKey).toBe(MONTH)
-      expect(gated.members.challengeNotifications).toMatchObject([
-        { audience: 'kids', challengeKey: MONTH },
-      ])
+      expect(gated.members.challengeNotifications).toHaveLength(0)
+      expect(
+        [...gated.threadRepo.studioEvents.values()].filter((event) => event.kind === 'challenge'),
+      ).toMatchObject([{ kind: 'challenge', payload: { audience: 'kids', challengeKey: MONTH } }])
     })
 
     test('SEM o Clube: publica normal, mas a tag cai em silêncio (sem notificação)', async () => {
@@ -1159,11 +1236,11 @@ describe('vitrine (Mural dos Criadores)', () => {
   describe('gamificação do standalone (retenção pós-cursos)', () => {
     const flush = () => new Promise((r) => setTimeout(r, 0))
 
-    test('publicar standalone NOTIFICA o members (marco + XP diário) com o playId', async () => {
+    test('publicar standalone guarda evento durável com playId para o worker de gamificação', async () => {
       const accountId = randomUUID()
       ownsStudio(accountId)
       let playId: string = randomUUID()
-      const res = await publishStudioRequest(
+      const res = await publishApprovedStudioRequest(
         ctx.app,
         jsonRequest('POST', '/hub/internal/showcase-thread-studio-standalone', {
           headers: child(accountId),
@@ -1172,16 +1249,17 @@ describe('vitrine (Mural dos Criadores)', () => {
       )
       expect(res.status).toBe(200)
       playId = (await readStudioPublication(res)).thread.playId
-      await flush() // fire-and-forget (`void`) → espera o microtask do notify
-      expect(ctx.members.standaloneShowcases.length).toBe(1)
-      expect(ctx.members.standaloneShowcases[0]).toMatchObject({ playId, audience: 'kids' })
+      expect(ctx.members.standaloneShowcases).toHaveLength(0)
+      expect([...ctx.threadRepo.studioEvents.values()]).toMatchObject([
+        { kind: 'standalone', payload: { playId, audience: 'kids' } },
+      ])
     })
 
     test('o hit que CRUZA 10 jogadas dispara o marco de plays (1× — nem antes, nem depois)', async () => {
       const accountId = randomUUID()
       ownsStudio(accountId)
       let playId: string = randomUUID()
-      const published = await publishStudioRequest(
+      const published = await publishApprovedStudioRequest(
         ctx.app,
         jsonRequest('POST', '/hub/internal/showcase-thread-studio-standalone', {
           headers: child(accountId),
@@ -1229,7 +1307,7 @@ describe('vitrine (Mural dos Criadores)', () => {
       const authorProfile = randomUUID()
       ctx.members.communitiesByUser.set(authorProfile, new Set(['estudio-completo']))
       let playId: string = randomUUID()
-      const create = await publishStudioRequest(
+      const create = await publishApprovedStudioRequest(
         ctx.app,
         jsonRequest('POST', '/hub/internal/showcase-thread-studio-standalone', {
           headers: child(authorProfile),
@@ -1267,7 +1345,7 @@ describe('vitrine (Mural dos Criadores)', () => {
     const headers = child(accountId)
     let p1: string = randomUUID()
     const publish = (playId: string) =>
-      publishStudioRequest(
+      publishApprovedStudioRequest(
         ctx.app,
         jsonRequest('POST', '/hub/internal/showcase-thread-studio-standalone', {
           headers,

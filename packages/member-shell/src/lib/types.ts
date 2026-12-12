@@ -1,6 +1,8 @@
 import type { ModuleAnimation } from '@sistemazero/core/course/module-animation'
 import type { StudioSealedReceipt } from '@sistemazero/core/creations/studio-sealed-storage'
 import type {
+  CenaVivaPredictionScene,
+  CenaVivaPredictionStage,
   JeitoPredictionScene,
   LessonLearningProgress,
   LessonRequirement,
@@ -466,6 +468,12 @@ export interface CourseDetailView {
   /** Published, unlocked lesson containing the course publication action. */
   showcaseLessonId?: string | null
   materialLessonIds?: string[]
+  /** O curso tem certificado (o members manda desde o Explorador visual; opcional). */
+  hasCertificate?: boolean
+  /** "Você vai entregar" (o texto da autora; opcional para tolerar o members anterior). */
+  deliverable?: string | null
+  /** "Situações e mudanças" do curso usado como desafio (opcional para tolerar o anterior). */
+  situations?: string[]
   slug: string
   title: string
   subtitle: string | null
@@ -627,6 +635,10 @@ export interface QuizQuestion {
     | 'arma-placar'
     // ⭐ O Jogo do Meu Jeito reescrito (29/11/2026): a lista única do core (`jeito/previsoes.ts`).
     | JeitoPredictionScene
+    // ⭐ A Cena Viva (Explorador, 11/12/2026): o palco parado vem do `predictionStage`.
+    | CenaVivaPredictionScene
+  /** O palco da Cena Viva antes da previsão (só com a cena `cena-viva`). */
+  predictionStage?: CenaVivaPredictionStage
   prompt: string
   choices: { id: string; label: string }[]
   /** Pronúncia da pergunta na voz do Zappy (a da explicação não vem no GET). */
@@ -737,7 +749,10 @@ export interface PintaBlock {
  * faixa de ferramentas e o teto de triângulos; o documento nasce no navegador da criança
  * (`createLessonSceneDocument`). A entrega bloqueia a conclusão da aula (`moldaState`).
  */
+export type PensaBlock = import('@sistemazero/core/learning').PensaLessonBlock
 export type MoldaBlock = import('@sistemazero/core/learning').MoldaLessonBlock
+/** Conheça a aula (11/12/2026): a experiência guiada do ambiente da aula. Ver `core/learning/conheca.ts`. */
+export type ConhecaBlock = import('@sistemazero/core/learning').ConhecaBlock
 /**
  * "Em breve": a aula está EM PRODUÇÃO. Quando este bloco existe, o members devolve
  * SÓ ele (os demais blocos e os anexos nem saem do servidor) e recusa a conclusão
@@ -795,6 +810,8 @@ export type LessonBlockContent =
   | StudioBlock
   | PintaBlock
   | MoldaBlock
+  | PensaBlock
+  | ConhecaBlock
   | CertificateBlock
   | ComingSoonBlock
   | MaterialsBlock
@@ -851,6 +868,7 @@ export interface OwnPintaSubmissionView {
 }
 
 /** Entrega do bloco de MOLDA: a mesma forma do Estúdio e do Pinta, em campo próprio. */
+export type PensaStateView = StudioStateView
 export type MoldaStateView = StudioStateView
 
 /** `POST /members/lessons/:lessonId/blocks/:blockId/molda-submission`. */
@@ -898,6 +916,7 @@ export type CreationToolView =
   | 'lesson-studio'
   | 'lesson-pinta'
   | 'lesson-molda'
+  | 'lesson-pensa'
 
 /** Uma linha do índice `GET /members/creations/:tool` (sem o blob). */
 export interface CreationSummaryView {
@@ -1128,6 +1147,7 @@ export interface HubMyThreadView {
 /** `GET /members/gamification/me` — widgets (sidebar/home) e vitrine do perfil. */
 export interface GamificationMeView {
   /** Trilhas por faixa (T4): a faixa efetiva de quem está na sessão. */
+  platform?: import('@sistemazero/core/kids-platform').KidsPlatformContext
   ageBand?: import('@sistemazero/core/age-bands').LearnerAgeBandView
   /**
    * Trilhas por faixa (T8): as ferramentas de criação de quem está na sessão (a faixa somada ao que
@@ -1171,6 +1191,10 @@ export interface GamificationMeView {
     onVacation?: boolean
     /** Fim das férias quando `onVacation` (data civil SP). */
     vacationUntil?: string | null
+    /** Segunda a domingo da semana atual: `true` onde houve atividade com XP (Kids). */
+    weekDays?: boolean[]
+    /** O XP ganho hoje, dia civil de São Paulo (Kids): a meta do dia do Inventor. */
+    xpToday?: number
   }
   /** Catálogo COMPLETO na ordem do members — bloqueada tem `unlockedAt: null`. */
   badges: { slug: string; unlockedAt: string | null }[]
@@ -1716,11 +1740,14 @@ export interface LessonBlockView {
   pintaState?: PintaStateView | null
   /** Presente só em blocos de Molda (mesma forma; campo separado). */
   moldaState?: MoldaStateView | null
+  pensaState?: PensaStateView | null
   /**
    * Presente só em blocos de certificado de aula SEM progresso por seção (equipe, layout antigo):
    * os requisitos são recalculados aqui bloco a bloco e o certificado pego libera a conclusão.
    */
   certificateState?: { issued: boolean } | null
+  /** Só no Conheça a aula: a criança já fez este tema em alguma aula (vem do members). */
+  conhecaJaFeito?: boolean
 }
 
 /**
@@ -1761,6 +1788,7 @@ export interface EbookDownloadView {
 
 /** `GET /members/courses/:slug/lessons/:lessonId` (busca por ID, não slug). */
 export interface LessonDetailView {
+  creatorBand?: import('@sistemazero/core/age-bands').AgeBand | null
   commerceAccessSource?: import('@sistemazero/core/commerce').CommerceAccessSource | null
   requirements?: LessonRequirement[]
   /**
@@ -1773,6 +1801,8 @@ export interface LessonDetailView {
     LessonSection,
     'id' | 'title' | 'blockIds' | 'workspaceBlockId' | 'externalTool'
   > & {
+    /** O objetivo da parte em uma frase (vem só quando a autora escreveu). */
+    objective?: string
     completion?: SectionCompletionView | SectionCompletion
   })[]
   /** Presentation of an unconfigured lesson; completion still uses its original gates. */
@@ -1899,6 +1929,7 @@ export const SUBSCRIPTION_STATUS_LABELS: Record<string, string> = {
 
 /** Servidor visto pelo aluno (sem accessConfig — detalhe interno do hub). */
 export interface HubSpaceView {
+  audienceBand?: import('@sistemazero/core/age-bands').AgeBand
   id: string
   slug: string
   name: string
@@ -1969,7 +2000,19 @@ export interface HubResolvedAttachment {
   validUntil: string
 }
 
+/** O comentário do cartão, depois da redação do BFF (`authorId` só o do próprio viewer). */
+export type HubPrimeiroComentario =
+  import('@sistemazero/core/mural/primeiro-comentario').PrimeiroComentarioDoPost & {
+    authorProfileId?: string | null
+    authorAvatarUrl?: string | null
+  }
+
 export interface HubThreadView {
+  /**
+   * A autoria do projeto publicado (proposta visual do Arquiteto): o que a criança decidiu, o que
+   * quer testar, os créditos e a ajuda do Zappy. Opcional: posts antigos e hub anterior.
+   */
+  authorship?: import('./showcase-authorship').ShowcaseAuthorship | null
   id: string
   version: number
   channelId: string
@@ -2021,6 +2064,16 @@ export interface HubThreadView {
    * sobre o snapshot jogável. Ausente/`null` = post antigo ou sem projeto.
    */
   studioMeta?: import('@sistemazero/core/studio/public-metadata').StudioPublicProjectMetadata | null
+  /**
+   * "De onde veio" dos recursos do projeto (Construtor, 11/12/2026). Ausente = o post não guarda a
+   * origem (antigo, com a frase no fim do `body`, ou de outra faixa); `[]` = tudo feito no Estúdio.
+   */
+  origem?: import('@sistemazero/core/mural/origem').OrigemDoPost
+  /**
+   * O primeiro comentário visível do post (cartão do Mural do Construtor, pedido com
+   * `primeiroComentario=1`). Redigido pelo BFF como qualquer comentário (`redactAuthors`).
+   */
+  primeiroComentario?: HubPrimeiroComentario
   reactions: HubReaction[]
   attachments: HubAttachmentView[]
   lastActivityAt: string
@@ -2113,6 +2166,7 @@ export interface HubCommentView {
 
 /** Página por cursor opaco (tópicos/comentários). */
 export interface HubPage<T> {
+  audienceBand?: import('@sistemazero/core/age-bands').AgeBand
   items: T[]
   nextCursor: string | null
   hasMore: boolean
@@ -2158,4 +2212,13 @@ export interface CreationDownloadUrlView {
   parts: Array<{ hash: string; bytes: number; url: string }>
   serverNow: string
   studioSealReceipt?: StudioSealedReceipt
+}
+
+/** `GET /members/live/my-class` — a turma da oficina ao vivo e os colegas (Arquiteto, C5/C1). */
+export interface MyClassView {
+  classroom: {
+    cohortId: string
+    title: string
+    classmates: Array<{ profileId: string; firstName: string | null }>
+  } | null
 }

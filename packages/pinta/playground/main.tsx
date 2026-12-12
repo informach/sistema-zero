@@ -1,3 +1,5 @@
+import { AgeBandSchema } from '@sistemazero/core/age-bands'
+import { usePlaygroundCreatorPresentation } from '../../ui/playground/creator-presentation'
 /**
  * Playground de DEV do Pinta (QA em browser real sem subir o kids inteiro):
  * monta o <PintaApp> com um adapter de demonstração — a ponte "Usar no
@@ -166,10 +168,16 @@ const DEMO_TASK: PintaTaskSession = {
 }
 
 function PintaDemo() {
+  const { presentation, controls } = usePlaygroundCreatorPresentation(
+    'pinta',
+    AgeBandSchema.catch('faisca').parse(new URLSearchParams(location.search).get('faixa')),
+  )
   const [collapsed, setCollapsed] = useState(false)
   return (
     <PintaApp
       adapter={{
+        presentation,
+        presentationControls: controls,
         theme:
           new URLSearchParams(window.location.search).get('theme') === 'dark' ? 'dark' : 'light',
         sendToStudio: async (asset) => {

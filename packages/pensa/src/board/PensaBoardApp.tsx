@@ -1,0 +1,933 @@
+import {
+  type CreatorPedagogicalPresentation,
+  creatorBandVisual,
+} from '@sistemazero/core/creator-tools'
+import {
+  type PensaBoardDocument,
+  PensaBoardDocumentSchema,
+  PensaBoardHelpSchema,
+  type PensaBoardHistory,
+  type PensaBoardNode,
+  type PensaBoardView,
+  pensaBoardNode,
+} from '@sistemazero/core/pensa'
+import {
+  CreatorGalleryBandIntro,
+  CreatorGalleryBlock,
+  type CreatorGalleryOrder,
+  CreatorGalleryOrderSelect,
+  CreatorGalleryRow,
+  CreatorGalleryTable,
+  sortCreatorGallery,
+} from '@sistemazero/ui/creator-gallery-band'
+import { type Ref, useEffect, useImperativeHandle, useRef, useState } from 'react'
+import { ConfirmDialog } from '../components/ConfirmDialog'
+import {
+  CardIcon,
+  HistoryIcon,
+  ListIcon,
+  PencilIcon,
+  PlusIcon,
+  SparkleIcon,
+  TrashIcon,
+} from '../components/icons'
+import { ScreenHeader } from '../components/screens/ScreenHeader'
+import type { PensaHostAdapter } from '../core/types'
+import type { PensaLessonHandle } from '../lesson/types'
+import { BoardCanvas } from './BoardCanvas'
+import { construtorStarterBoard } from './construtorStarterBoard'
+import { DuvidasAbertas } from './DuvidasAbertas'
+import { exploradorStarterBoard } from './exploradorStarterBoard'
+import { faiscaStarterBoard } from './faiscaStarterBoard'
+import { inventorStarterBoard } from './inventorStarterBoard'
+import { NodeEditor } from './NodeEditor'
+import { usePensaBoard } from './usePensaBoard'
+
+export function PensaBoardApp(props: {
+  adapter: PensaHostAdapter
+  presentation: CreatorPedagogicalPresentation
+  aiAllowed: boolean
+  lesson?: boolean
+  lessonHandle?: Ref<PensaLessonHandle>
+  onDirtyChange?(dirty: boolean): void
+  initialBoardId?: string | null
+  onOpenPlanner?(): void
+  onWorkspaceChange?(open: boolean): void
+}) {
+  return <BoardWorkspace key={props.adapter.viewerId ?? 'session'} {...props} />
+}
+function BoardWorkspace({
+  adapter,
+  presentation,
+  aiAllowed,
+  initialBoardId,
+  lesson = false,
+  lessonHandle,
+  onDirtyChange,
+  onOpenPlanner,
+  onWorkspaceChange,
+}: {
+  adapter: PensaHostAdapter
+  presentation: CreatorPedagogicalPresentation
+  aiAllowed: boolean
+  lesson?: boolean
+  lessonHandle?: Ref<PensaLessonHandle>
+  onDirtyChange?(dirty: boolean): void
+  initialBoardId?: string | null
+  onOpenPlanner?(): void
+  onWorkspaceChange?(open: boolean): void
+}) {
+  const state = usePensaBoard(adapter.transport, adapter.readOnly === true, initialBoardId, lesson)
+  const [focusNewId, setFocusNewId] = useState<string | null>(null)
+  const [selection, setSelection] = useState<string | null>(null),
+    [drawing, setDrawing] = useState(false),
+    [more, setMore] = useState(false),
+    [list, setList] = useState(false),
+    [filter, setFilter] = useState('')
+  const [history, setHistory] = useState<PensaBoardHistory | null>(null),
+    [preview, setPreview] = useState<PensaBoardView | null>(null),
+    [deleting, setDeleting] = useState(false),
+    [notice, setNotice] = useState('')
+  const [editing, setEditing] = useState(false)
+  // A tela inicial por faixa (11/12/2026): Faísca em blocos grandes com o "Guardar uma ideia"
+  // enorme, Explorador com a frase e o "Nova ideia", Construtor na tabela de projetos. `null` (sem
+  // faixa, Inventor em diante) = a galeria de sempre. O botão grande é o MESMO "Nova ideia".
+  const bandVisual = creatorBandVisual(presentation.band)
+  const [order, setOrder] = useState<CreatorGalleryOrder>('recentes')
+  useEffect(() => {
+    if (editing) setDrawing(false)
+  }, [editing])
+  useEffect(() => {
+    if (!editing) return
+    const guard = (event: BeforeUnloadEvent) => event.preventDefault()
+    window.addEventListener('beforeunload', guard)
+    return () => window.removeEventListener('beforeunload', guard)
+  }, [editing])
+  const [question, setQuestion] = useState(''),
+    [suggestion, setSuggestion] = useState<{
+      text: string
+      nodeId: string
+      revision: number
+    } | null>(null),
+    [asking, setAsking] = useState(false)
+  useImperativeHandle(
+    lessonHandle,
+    () => ({ flush: () => (editing ? Promise.resolve(null) : state.flush()) }),
+    [editing, state.flush],
+  )
+  useEffect(() => {
+    onDirtyChange?.(editing || state.dirty)
+  }, [editing, state.dirty, onDirtyChange])
+  const boardFile = useRef<HTMLInputElement>(null)
+  const file = useRef<HTMLInputElement>(null),
+    alive = useRef(true)
+  useEffect(() => {
+    alive.current = true
+    return () => {
+      alive.current = false
+    }
+  }, [])
+  const workspaceOpen = state.board !== null
+  useEffect(() => {
+    onWorkspaceChange?.(workspaceOpen)
+    return () => onWorkspaceChange?.(false)
+  }, [workspaceOpen, onWorkspaceChange])
+  const doc = state.board?.document,
+    selected = doc?.nodes.find((node) => node.id === selection) ?? null
+  const blocked = state.blocked || asking
+  const early =
+    presentation.band === null ||
+    presentation.band === 'faisca' ||
+    presentation.band === 'explorador'
+  function select(id: string) {
+    setFocusNewId(null)
+    if (editing && id !== selection) {
+      setNotice('Aplique o texto em edição antes de escolher outra ideia.')
+      return
+    }
+    setSelection(id)
+  }
+  function updateNode(id: string, patch: Partial<PensaBoardNode>) {
+    if (doc)
+      state.change({
+        ...doc,
+        nodes: doc.nodes.map((node) => (node.id === id ? { ...node, ...patch } : node)),
+      })
+  }
+  function add(kind: PensaBoardNode['kind'], image: string | null = null) {
+    if (!doc || editing) return
+    const index = doc.nodes.length,
+      node = {
+        ...pensaBoardNode(kind, 60 + (index % 5) * 260, 60 + Math.floor(index / 5) * 180),
+        image,
+        text: kind === 'group' ? 'Meu grupo' : '',
+      }
+    state.change({ ...doc, nodes: [...doc.nodes, node] })
+    setSelection(node.id)
+    setFocusNewId(node.id)
+    setDrawing(false)
+  }
+  function remove() {
+    if (!doc || !selected) return
+    state.change({
+      ...doc,
+      nodes: doc.nodes
+        .filter((node) => node.id !== selected.id)
+        .map((node) => (node.groupId === selected.id ? { ...node, groupId: null } : node)),
+      links: doc.links.filter((link) => link.from !== selected.id && link.to !== selected.id),
+    })
+    setSelection(null)
+  }
+  function move(id: string, x: number, y: number) {
+    if (!doc) return
+    const target = doc.nodes.find((node) => node.id === id)
+    if (!target) return
+    const dx = x - target.x,
+      dy = y - target.y
+    state.change({
+      ...doc,
+      nodes: doc.nodes.map((node) =>
+        node.id === id || node.groupId === id
+          ? {
+              ...node,
+              x: Math.max(0, Math.min(3760, node.x + dx)),
+              y: Math.max(0, Math.min(3820, node.y + dy)),
+            }
+          : node,
+      ),
+    })
+  }
+  async function importImage(input: File) {
+    const boardId = state.board?.id
+    if (!['image/png', 'image/jpeg', 'image/webp'].includes(input.type) || input.size > 8_000_000) {
+      setNotice('Escolha uma imagem PNG, JPEG ou WebP de até 8 MB.')
+      return
+    }
+    try {
+      const bitmap = await createImageBitmap(input),
+        canvas = document.createElement('canvas'),
+        scale = Math.min(1, 1000 / Math.max(bitmap.width, bitmap.height))
+      canvas.width = Math.max(1, Math.round(bitmap.width * scale))
+      canvas.height = Math.max(1, Math.round(bitmap.height * scale))
+      const ctx = canvas.getContext('2d')
+      if (!ctx) {
+        bitmap.close()
+        throw Error()
+      }
+      ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height)
+      bitmap.close()
+      const url = canvas.toDataURL('image/webp', 0.72)
+      if (url.length > 350_000) throw Error()
+      if (alive.current && state.board?.id === boardId) add('image', url)
+    } catch {
+      if (alive.current) setNotice('A imagem não abriu ou ficou grande. Tente uma imagem menor.')
+    }
+  }
+  async function help() {
+    if (!state.board || !selected || state.dirty || blocked) return
+    const id = selected.id,
+      revision = state.board.revision
+    setAsking(true)
+    setNotice('')
+    setSuggestion(null)
+    try {
+      const answer = PensaBoardHelpSchema.parse(
+        await adapter.transport.request(`/boards/${state.board.id}/help`, {
+          method: 'POST',
+          body: { requestId: crypto.randomUUID(), nodeId: id, revision, question },
+        }),
+      )
+      if (alive.current) setSuggestion({ text: answer.suggestion, nodeId: id, revision })
+    } catch (error) {
+      if (alive.current)
+        setNotice(error instanceof Error ? error.message : 'A ajuda não respondeu agora.')
+    } finally {
+      if (alive.current) setAsking(false)
+    }
+  }
+  async function versions() {
+    setNotice('')
+    try {
+      setHistory(await state.history())
+      setPreview(null)
+    } catch {
+      setNotice('As versões não abriram agora.')
+    }
+  }
+  const tools = (
+    <>
+      <button
+        type="button"
+        className="pz-btn pz-btn--action"
+        disabled={blocked || editing}
+        aria-label="Ideia"
+        onClick={() => {
+          if (!editing) add('text')
+        }}
+      >
+        <PlusIcon />
+        <span hidden={!presentation.supports.words}>Ideia</span>
+      </button>
+      <button
+        type="button"
+        className="pz-btn pz-btn--card"
+        disabled={blocked || editing}
+        aria-label="Desenhar"
+        aria-pressed={drawing}
+        onClick={() => {
+          setDrawing(!drawing)
+          setSelection(null)
+        }}
+      >
+        <PencilIcon />
+        <span hidden={!presentation.supports.words}>Desenhar</span>
+      </button>
+      <button
+        type="button"
+        className="pz-btn pz-btn--card"
+        disabled={blocked || editing}
+        aria-label="Imagem"
+        onClick={() => file.current?.click()}
+      >
+        <CardIcon />
+        <span hidden={!presentation.supports.words}>Imagem</span>
+      </button>
+      <button
+        type="button"
+        className="pz-btn pz-btn--card"
+        disabled={blocked || editing || !state.canUndo}
+        onClick={() => state.travel('undo')}
+      >
+        Desfazer
+      </button>
+      <button
+        type="button"
+        className="pz-btn pz-btn--card"
+        disabled={blocked || editing || !state.canRedo}
+        onClick={() => state.travel('redo')}
+      >
+        Refazer
+      </button>
+      <button
+        type="button"
+        className="pz-btn pz-btn--card"
+        aria-expanded={more}
+        onClick={() => setMore(!more)}
+      >
+        {more ? 'Menos opções' : 'Mais opções'}
+      </button>
+    </>
+  )
+  /** "Nova ideia": o quadro de partida da faixa (o mesmo no cartão e no botão grande). */
+  const createBoard = () =>
+    state.create(
+      presentation.band === 'faisca'
+        ? faiscaStarterBoard()
+        : presentation.band === 'explorador'
+          ? exploradorStarterBoard()
+          : presentation.band === 'construtor'
+            ? construtorStarterBoard()
+            : presentation.band === 'inventor'
+              ? inventorStarterBoard()
+              : undefined,
+    )
+  // Nas faixas, as últimas ideias primeiro; no Construtor, a ordem que a criança escolher.
+  const galleryItems = bandVisual
+    ? sortCreatorGallery(state.items, bandVisual === 'construtor' ? order : 'recentes', (item) => ({
+        name: item.title,
+        updatedAt: Date.parse(item.updatedAt),
+      }))
+    : state.items
+  return (
+    <div
+      className={`pensa-planner pensa-theme-${adapter.theme ?? 'light'} pz-board`}
+      data-large-controls={presentation.supports.largeControls}
+      data-reduced-motion={presentation.supports.reducedMotion}
+    >
+      <div className="pz-screen">
+        <input
+          ref={boardFile}
+          type="file"
+          accept="application/json,.json"
+          hidden
+          onChange={(event) => {
+            const picked = event.target.files?.[0]
+            event.target.value = ''
+            if (!picked) return
+            if (picked.size > 2_100_000) {
+              setNotice('Este arquivo ficou grande. Escolha um quadro de até 2 MB.')
+              return
+            }
+            void picked
+              .text()
+              .then((text) => {
+                const parsed = PensaBoardDocumentSchema.safeParse(JSON.parse(text))
+                if (!parsed.success) throw Error()
+                if (alive.current) state.create(parsed.data)
+              })
+              .catch(() => {
+                if (alive.current) setNotice('Este arquivo não é um quadro do Pensa compatível.')
+              })
+          }}
+        />
+        <ScreenHeader
+          title={lesson ? 'Quadro da aula' : state.board ? 'Minhas ideias' : 'Pensa'}
+          hostBack={!lesson && !state.board}
+          back={
+            state.board && !lesson
+              ? {
+                  label: 'Voltar aos quadros',
+                  onClick: state.back,
+                  disabled: state.dirty || state.busy || editing,
+                }
+              : undefined
+          }
+          actions={
+            <>
+              <span role="status" className="pz-muted">
+                {state.board
+                  ? editing
+                    ? 'Texto por aplicar'
+                    : state.busy
+                      ? 'Guardando…'
+                      : state.dirty
+                        ? 'Edição nesta janela'
+                        : lesson
+                          ? adapter.readOnly
+                            ? 'Visualização do quadro'
+                            : adapter.boardStorage === 'temporary'
+                              ? 'Guardado nesta prévia'
+                              : 'Guardado neste aparelho'
+                          : adapter.boardStorage === 'temporary'
+                            ? 'Guardado nesta prévia'
+                            : 'Guardado na conta'
+                  : 'Um lugar para suas ideias'}
+              </span>
+              {onOpenPlanner && !lesson ? (
+                <button
+                  type="button"
+                  className="pz-btn pz-btn--card"
+                  disabled={state.dirty || state.busy || editing}
+                  onClick={onOpenPlanner}
+                >
+                  Meus planos de jogos
+                </button>
+              ) : null}
+            </>
+          }
+        />
+        <p className="pz-muted">{presentation.help}</p>
+        {adapter.readOnly ? (
+          <p role="status" className="pz-note">
+            {lesson
+              ? 'Este quadro está em modo de visualização.'
+              : 'A sessão de suporte permite somente consultar.'}
+          </p>
+        ) : null}
+        {state.error ? (
+          <div role="alert" className="pz-note">
+            <span>{state.error}</span>
+            <button
+              type="button"
+              className="pz-btn pz-btn--card"
+              disabled={state.busy}
+              onClick={() =>
+                void (state.board
+                  ? state.save()
+                  : lesson && initialBoardId
+                    ? state.open(initialBoardId)
+                    : state.refresh().catch(() => setNotice('Não foi possível atualizar a lista.')))
+              }
+            >
+              Tentar novamente
+            </button>
+            {state.board ? (
+              <button
+                type="button"
+                className="pz-btn pz-btn--card"
+                onClick={() => download(state.board!.document)}
+              >
+                Baixar minha edição
+              </button>
+            ) : null}
+          </div>
+        ) : null}
+        {notice ? (
+          <p role="status" className="pz-note">
+            {notice}
+          </p>
+        ) : null}
+        {state.conflict && doc ? (
+          <section role="alert" className="pz-card pz-board__compare">
+            <h2 className="pz-title">Este quadro mudou em outra janela</h2>
+            <p>
+              Sua edição tem {doc.nodes.length} registros. A versão guardada tem{' '}
+              {state.conflict.document.nodes.length}. Compare antes de continuar.
+            </p>
+            <div className="pz-board__comparison">
+              <div>
+                <h3>Sua edição</h3>
+                <pre>{doc.nodes.map((node) => node.text || node.kind).join('\n')}</pre>
+              </div>
+              <div>
+                <h3>
+                  {adapter.boardStorage === 'temporary'
+                    ? 'Guardado nesta prévia'
+                    : 'Guardado na conta'}
+                </h3>
+                <pre>
+                  {state.conflict.document.nodes.map((node) => node.text || node.kind).join('\n')}
+                </pre>
+              </div>
+            </div>
+            <div className="pz-row">
+              <button type="button" className="pz-btn pz-btn--card" onClick={() => download(doc)}>
+                Baixar minha edição
+              </button>
+              <button
+                type="button"
+                className="pz-btn pz-btn--card"
+                onClick={() => state.resolveConflict(false)}
+              >
+                Usar a versão guardada
+              </button>
+              <button
+                type="button"
+                className="pz-btn pz-btn--action"
+                onClick={() => state.resolveConflict(true)}
+              >
+                Guardar minha edição por cima
+              </button>
+            </div>
+          </section>
+        ) : null}
+        {state.loading ? (
+          <p role="status">Abrindo seus quadros…</p>
+        ) : !doc && lesson ? (
+          <p role="status">Não foi possível abrir o quadro desta aula.</p>
+        ) : !doc && bandVisual ? (
+          <>
+            <CreatorGalleryBandIntro
+              tool="pensa"
+              visual={bandVisual}
+              disabled={adapter.readOnly}
+              onStart={createBoard}
+              {...(adapter.mascotImages?.happy ? { zappySrc: adapter.mascotImages.happy } : {})}
+            />
+            <div className="pz-row pz-board__band-tools">
+              <button
+                type="button"
+                className="pz-btn pz-btn--card"
+                disabled={adapter.readOnly}
+                onClick={() => boardFile.current?.click()}
+              >
+                Abrir cópia de um quadro
+              </button>
+              {bandVisual === 'construtor' && state.items.length > 0 ? (
+                <CreatorGalleryOrderSelect value={order} onChange={setOrder} />
+              ) : null}
+            </div>
+            {bandVisual === 'construtor' ? (
+              galleryItems.length > 0 ? (
+                <CreatorGalleryTable label="Meus quadros">
+                  {galleryItems.map((item) => (
+                    <CreatorGalleryRow
+                      key={item.id}
+                      name={item.title}
+                      updatedAt={Date.parse(item.updatedAt)}
+                      openLabel={`Abrir quadro ${item.title}`}
+                      onOpen={() => void state.open(item.id)}
+                      thumb={<CardIcon size={32} />}
+                      actions={
+                        <button
+                          type="button"
+                          className="pz-btn pz-btn--card"
+                          onClick={() => void state.open(item.id)}
+                        >
+                          Abrir quadro
+                        </button>
+                      }
+                    />
+                  ))}
+                </CreatorGalleryTable>
+              ) : null
+            ) : (
+              <div
+                className={`pz-board__gallery${bandVisual === 'faisca' ? ' pz-board__gallery--blocks' : ''}`}
+              >
+                {galleryItems.map((item) =>
+                  bandVisual === 'faisca' ? (
+                    <CreatorGalleryBlock
+                      key={item.id}
+                      name={item.title}
+                      openLabel={`Abrir quadro ${item.title}`}
+                      onOpen={() => void state.open(item.id)}
+                      actions={[]}
+                    >
+                      <span className="sz-tool-cover pz-board__thumb">
+                        <CardIcon size={56} />
+                      </span>
+                    </CreatorGalleryBlock>
+                  ) : (
+                    <article key={item.id} className="pz-card pz-board__cover">
+                      <CardIcon size={32} />
+                      <h2 className="pz-title">{item.title}</h2>
+                      <p className="pz-muted">
+                        {new Date(item.updatedAt).toLocaleDateString('pt-BR')}
+                      </p>
+                      <button
+                        type="button"
+                        className="pz-btn pz-btn--card"
+                        onClick={() => void state.open(item.id)}
+                      >
+                        Abrir quadro
+                      </button>
+                    </article>
+                  ),
+                )}
+              </div>
+            )}
+          </>
+        ) : !doc ? (
+          <div className="pz-board__gallery">
+            <button
+              type="button"
+              className="pz-card pz-board__new"
+              disabled={adapter.readOnly}
+              onClick={createBoard}
+            >
+              <PlusIcon size={32} />
+              <span className="pz-title">Nova ideia</span>
+              <span>Desenhe, escreva ou junte imagens.</span>
+            </button>
+            <button
+              type="button"
+              className="pz-btn pz-btn--card"
+              disabled={adapter.readOnly}
+              onClick={() => boardFile.current?.click()}
+            >
+              Abrir cópia de um quadro
+            </button>
+            {state.items.map((item) => (
+              <article key={item.id} className="pz-card pz-board__cover">
+                <CardIcon size={32} />
+                <h2 className="pz-title">{item.title}</h2>
+                <p className="pz-muted">{new Date(item.updatedAt).toLocaleDateString('pt-BR')}</p>
+                <button
+                  type="button"
+                  className="pz-btn pz-btn--card"
+                  onClick={() => void state.open(item.id)}
+                >
+                  Abrir quadro
+                </button>
+              </article>
+            ))}
+            {presentation.band === 'arquiteto' ? (
+              <DuvidasAbertas transport={adapter.transport} onOpen={(id) => void state.open(id)} />
+            ) : null}
+          </div>
+        ) : (
+          <>
+            <label className="pz-board__title">
+              Nome do quadro
+              <input
+                className="pz-input"
+                value={doc.title}
+                maxLength={120}
+                disabled={blocked}
+                onChange={(e) => state.change({ ...doc, title: e.target.value || 'Minha ideia' })}
+              />
+            </label>
+            <section className="pz-row pz-board__toolbar" aria-label="Ferramentas do quadro">
+              {tools}
+            </section>
+            <input
+              ref={file}
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+              hidden
+              onChange={(event) => {
+                const picked = event.target.files?.[0]
+                if (picked) void importImage(picked)
+                event.target.value = ''
+              }}
+            />
+            {more ? (
+              <div className="pz-row pz-board__toolbar">
+                <button
+                  type="button"
+                  className="pz-btn pz-btn--card"
+                  disabled={blocked || editing}
+                  onClick={() => add('group')}
+                >
+                  Novo grupo
+                </button>
+                <button
+                  type="button"
+                  className="pz-btn pz-btn--card"
+                  aria-pressed={list}
+                  onClick={() => setList(!list)}
+                >
+                  <ListIcon />
+                  {list ? 'Ver quadro' : 'Ver lista'}
+                </button>
+                <label>
+                  Encontrar
+                  <input
+                    className="pz-input"
+                    value={filter}
+                    onChange={(event) => setFilter(event.target.value)}
+                    placeholder="Ideia ou etiqueta"
+                  />
+                </label>
+                <button
+                  type="button"
+                  className="pz-btn pz-btn--card"
+                  disabled={state.busy || state.board?.revision === 0}
+                  onClick={() => void versions()}
+                >
+                  <HistoryIcon />
+                  Versões
+                </button>
+                <button type="button" className="pz-btn pz-btn--card" onClick={() => download(doc)}>
+                  Baixar quadro
+                </button>
+                {!lesson ? (
+                  <button
+                    type="button"
+                    className="pz-btn pz-btn--card"
+                    disabled={blocked || editing || state.dirty}
+                    onClick={() => setDeleting(true)}
+                  >
+                    <TrashIcon />
+                    Apagar quadro
+                  </button>
+                ) : null}
+              </div>
+            ) : null}
+            <div className="pz-board__workspace">
+              <div className="pz-board__main">
+                {drawing ? (
+                  <p role="status" className="pz-note">
+                    Desenhe no espaço livre. Cada traço pode ser desfeito.
+                  </p>
+                ) : null}
+                <BoardCanvas
+                  document={doc}
+                  selection={selection}
+                  drawing={drawing}
+                  blocked={blocked}
+                  list={list}
+                  filter={filter}
+                  onSelect={select}
+                  onMove={move}
+                  onStroke={(points) => {
+                    if (editing) return
+                    const node = { ...pensaBoardNode('drawing', 0, 0), strokes: [points] }
+                    state.change({ ...doc, nodes: [...doc.nodes, node] })
+                    setSelection(node.id)
+                  }}
+                />
+                {doc.nodes.length === 0 ? (
+                  <p className="pz-muted">
+                    {early
+                      ? 'Sua ideia pode começar com um desenho.'
+                      : 'Adicione uma ideia, desenhe ou escolha uma imagem.'}
+                  </p>
+                ) : null}
+              </div>
+              {selected ? (
+                <aside className="pz-card pz-board__inspector" aria-label="Ideia selecionada">
+                  <NodeEditor
+                    key={`${state.board?.id}:${selected.id}`}
+                    onDraftChange={setEditing}
+                    node={selected}
+                    readOnly={adapter.readOnly}
+                    focusOnMount={selected.id === focusNewId}
+                    document={doc}
+                    expanded={more || !early}
+                    faisca={presentation.band === 'faisca' && !more}
+                    blocked={blocked}
+                    onApply={(patch) => updateNode(selected.id, patch)}
+                    onMove={(x, y) => move(selected.id, x, y)}
+                    onRemove={remove}
+                    onDuplicate={() => {
+                      const clone = {
+                        ...structuredClone(selected),
+                        id: crypto.randomUUID(),
+                        x: Math.min(3760, selected.x + 40),
+                        y: Math.min(3820, selected.y + 40),
+                        groupId: null,
+                      }
+                      state.change({ ...doc, nodes: [...doc.nodes, clone] })
+                      setSelection(clone.id)
+                    }}
+                    onConnect={(target, label) =>
+                      state.change({
+                        ...doc,
+                        links: [
+                          ...doc.links,
+                          { id: crypto.randomUUID(), from: selected.id, to: target, label },
+                        ],
+                      })
+                    }
+                    onDisconnect={(id) =>
+                      state.change({ ...doc, links: doc.links.filter((link) => link.id !== id) })
+                    }
+                  />
+                  {aiAllowed && !lesson ? (
+                    <details className="pz-board__help">
+                      <summary>
+                        <SparkleIcon />
+                        Pedir uma ideia ao Zappy
+                      </summary>
+                      <p>
+                        Somente o texto desta ideia e sua pergunta serão enviados. A sugestão fica
+                        separada até você escolher guardá-la.
+                      </p>
+                      <label>
+                        Sua pergunta
+                        <textarea
+                          className="pz-input pz-textarea"
+                          value={question}
+                          maxLength={1000}
+                          disabled={blocked}
+                          onChange={(e) => setQuestion(e.target.value)}
+                        />
+                      </label>
+                      <button
+                        type="button"
+                        className="pz-btn pz-btn--card"
+                        disabled={blocked || editing || state.dirty || !question.trim()}
+                        onClick={() => void help()}
+                      >
+                        {asking ? 'Pensando…' : 'Pedir ajuda'}
+                      </button>
+                      {state.dirty ? <p>Guarde a edição antes de pedir ajuda.</p> : null}
+                      {suggestion && suggestion.nodeId === selected.id ? (
+                        <div role="status">
+                          <p>{suggestion.text}</p>
+                          <button
+                            type="button"
+                            className="pz-btn pz-btn--action"
+                            disabled={blocked || suggestion.revision !== state.board?.revision}
+                            onClick={() => {
+                              const node = {
+                                ...pensaBoardNode(
+                                  'text',
+                                  Math.min(3760, selected.x + 260),
+                                  selected.y,
+                                ),
+                                text: suggestion.text,
+                                role: 'alternative' as const,
+                              }
+                              state.change({ ...doc, nodes: [...doc.nodes, node] })
+                              setSuggestion(null)
+                            }}
+                          >
+                            Guardar como outra possibilidade
+                          </button>
+                          <button
+                            type="button"
+                            className="pz-btn pz-btn--card"
+                            onClick={() => setSuggestion(null)}
+                          >
+                            Deixar de lado
+                          </button>
+                        </div>
+                      ) : null}
+                    </details>
+                  ) : null}
+                </aside>
+              ) : null}
+            </div>
+            {history ? (
+              <section className="pz-card pz-board__compare" aria-label="Versões do quadro">
+                <h2 className="pz-title">Versões guardadas</h2>
+                <p>As últimas 20 gravações ficam aqui. Voltar cria uma nova versão.</p>
+                <div className="pz-row">
+                  {history.map((version) => (
+                    <button
+                      type="button"
+                      className="pz-btn pz-btn--card"
+                      key={version.revision}
+                      aria-pressed={preview?.revision === version.revision}
+                      onClick={() =>
+                        void state
+                          .version(version.revision)
+                          .then((value) => {
+                            if (alive.current) setPreview(value)
+                          })
+                          .catch(() => setNotice('Esta versão não abriu agora.'))
+                      }
+                    >
+                      Versão {version.revision}
+                    </button>
+                  ))}
+                  <button
+                    type="button"
+                    className="pz-btn pz-btn--card"
+                    onClick={() => {
+                      setHistory(null)
+                      setPreview(null)
+                    }}
+                  >
+                    Fechar versões
+                  </button>
+                </div>
+                {preview ? (
+                  <>
+                    <h3>{preview.document.title}</h3>
+                    <p>
+                      {preview.document.nodes.length} registros e {preview.document.links.length}{' '}
+                      ligações. Agora: {doc.nodes.length} registros e {doc.links.length} ligações.
+                    </p>
+                    <pre>
+                      {preview.document.nodes.map((node) => node.text || node.kind).join('\n')}
+                    </pre>
+                    <button
+                      type="button"
+                      className="pz-btn pz-btn--action"
+                      disabled={blocked || editing || state.dirty}
+                      onClick={() => {
+                        state.change(preview.document)
+                        setHistory(null)
+                        setPreview(null)
+                        setSelection(null)
+                      }}
+                    >
+                      Voltar a esta versão
+                    </button>
+                  </>
+                ) : null}
+              </section>
+            ) : null}
+          </>
+        )}
+      </div>
+      <ConfirmDialog
+        open={deleting}
+        title="Apagar este quadro?"
+        confirmLabel="Apagar quadro"
+        busy={state.busy}
+        error={state.error}
+        onClose={() => setDeleting(false)}
+        onConfirm={() => {
+          void state.remove().then(() => setDeleting(false))
+        }}
+        body="O quadro e suas versões serão apagados."
+      />
+    </div>
+  )
+}
+
+function download(document: PensaBoardDocument) {
+  const url = URL.createObjectURL(
+      new Blob([JSON.stringify(document, null, 2)], { type: 'application/json' }),
+    ),
+    anchor = window.document.createElement('a')
+  anchor.href = url
+  anchor.download = 'minhas-ideias.pensa.json'
+  anchor.click()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+}

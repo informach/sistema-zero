@@ -41,9 +41,11 @@ const accessEnd =
 const buyerEmail = paymentContext?.email ?? lead?.email ?? null
 const isTimedChallenge = isDesafioFunnel(f.key) && fixedAccess !== null
 
-// CTA p/ a área de membros (mesma base do link do e-mail de boas-vindas). Por
-// audiência: o funil kids leva ao app KIDS, não ao community adulto.
-const communityUrl = f.audience === 'kids' ? env.KIDS_COMMUNITY_URL : env.COMMUNITY_URL
+// CTA p/ a área de membros. Por audiência: o funil kids leva ao app KIDS, não ao community
+// adulto. O curso PARA PAIS é do responsável, e a área dos pais mora no Família (corte, fase 2):
+// vai ao Família, como o link do e-mail de boas-vindas (`parents-course-access`).
+const communityUrl =
+  f.audience === 'kids' && !f.parentsCourseSlug ? env.KIDS_COMMUNITY_URL : env.COMMUNITY_URL
 
 // O que a compra entrega + próximos passos vêm do conteúdo do funil.
 const { entrega, passos, titulo, acesso, passosTitulo, botao } = f.content.obrigado

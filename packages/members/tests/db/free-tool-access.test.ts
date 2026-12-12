@@ -108,6 +108,38 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         () => null,
         (error: unknown) => error,
       )
+    test('filho da equipe dispensa licença, conserva namespace e respeita o limite dos pais', async () => {
+      const source = freeToolActorFixture({ clock, teamRole: 'admin', allocationRequired: true })
+      if (source.kind !== 'learner_profile') throw Error('Perfil esperado')
+      await beginGeneration(source)
+      for (const tool of ['pinta', 'molda', 'studio', 'pensa'] as const) {
+        const query = request(source)
+        query.selection.resource.tool = tool
+        const result = await service(source).inspect(query)
+        expect(result.view).toMatchObject({ canReserve: true, blockedBy: null })
+        expect(result.readReceipt.identity.kind).toBe('learner_profile')
+      }
+      await db().insert(parentControls).values({
+        userId: source.identity.profileId,
+        dailyLimitMinutes: 15,
+        aiChat: false,
+        updatedBy: source.authorizerAccountId,
+        updatedAt: clock(),
+      })
+      await db()
+        .insert(usageTimeDays)
+        .values({
+          userId: source.identity.profileId,
+          accountId: IdentityUuidSchema.parse(source.identity.creatorAccountSnapshotId),
+          day: '2027-04-01',
+          seconds: 900,
+          updatedAt: clock(),
+        })
+      expect((await service(source).inspect(request(source))).view).toMatchObject({
+        canReserve: false,
+        blockedBy: 'daily_limit',
+      })
+    })
     test('P/A/B/C distintos: somente matrícula real de C abre; GET não materializa identidade', async () => {
       const source = freeToolActorFixture({ clock }),
         payer = source.financialOrigin.accountId

@@ -74,6 +74,7 @@ import { SceneBodyMove } from './SceneBodyMove'
 import { SceneBrushCursor } from './SceneBrushCursor'
 import { SceneComponentOverlay } from './SceneComponentOverlay'
 import { SceneGround } from './SceneGround'
+import { SceneGroundLabels } from './SceneGroundLabels'
 import { SceneGuideAnnotation } from './SceneGuideAnnotation'
 import { SceneMoldeGuide, type SceneMoldeGuideState } from './SceneMoldeGuide'
 import { ScenePaintInput } from './ScenePaintInput'
@@ -130,6 +131,8 @@ export class SceneViewport implements SceneViewportPort {
   private readonly previewGuide = new ScenePreviewGuide()
   private readonly moldeGuide = new SceneMoldeGuide()
   private guideAnnotation: SceneGuideAnnotation | null = null
+  private groundLabels: SceneGroundLabels | null = null
+  private groundLabelsWanted = false
   private readonly weightPoints = new SceneSkinWeightOverlay()
   private readonly brushCursor = new SceneBrushCursor()
   private weightTarget: SceneSkinWeightTarget | null = null
@@ -282,6 +285,7 @@ export class SceneViewport implements SceneViewportPort {
         )
       }
       this.guideAnnotation = new SceneGuideAnnotation(canvas)
+      this.groundLabels = new SceneGroundLabels(canvas)
       this.pivotHandles = new SceneAxisHandles(
         canvas,
         () => this.rig.camera,
@@ -353,6 +357,7 @@ export class SceneViewport implements SceneViewportPort {
           )
         }
         this.guideAnnotation?.draw(this.rig.camera, this.previewGuide.ghostLabelPoints)
+        this.groundLabels?.draw(this.rig.camera, this.rig.target)
         this.paint?.draw()
         this.renderer.render(this.scene, this.rig.camera)
         return moving
@@ -1137,11 +1142,11 @@ export class SceneViewport implements SceneViewportPort {
     return this.photograph()
   }
 
-  captureImage(size: number, angle: number): string | null {
-    return this.photograph({ size, angle })
+  captureImage(size: number, angle: number, elevation?: number): string | null {
+    return this.photograph({ size, angle, ...(elevation === undefined ? {} : { elevation }) })
   }
 
-  private photograph(capture?: { size: number; angle: number }): string | null {
+  private photograph(capture?: { size: number; angle: number; elevation?: number }): string | null {
     if (this.disposed || this.contextLost || this.isolated || this.pose || !this.thumbnail)
       return null
     if (typeof document === 'undefined' || !this.index) return null
@@ -1280,6 +1285,15 @@ export class SceneViewport implements SceneViewportPort {
   setGridVisible(visible: boolean): void {
     if (this.disposed || visible === this.ground.grid.visible) return
     this.ground.grid.visible = visible
+    // Sem a grade não há casas para dar nome: os rótulos somem junto.
+    this.groundLabels?.setEnabled(visible && this.groundLabelsWanted)
+    this.request()
+  }
+
+  setGroundLabels(visible: boolean): void {
+    if (this.disposed) return
+    this.groundLabelsWanted = visible
+    this.groundLabels?.setEnabled(visible && this.ground.grid.visible)
     this.request()
   }
 
@@ -1859,6 +1873,7 @@ export class SceneViewport implements SceneViewportPort {
     this.loop?.dispose()
     this.gizmo?.dispose()
     this.guideAnnotation?.dispose()
+    this.groundLabels?.dispose()
     this.area?.dispose()
     this.paint?.dispose()
     this.body?.dispose()

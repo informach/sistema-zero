@@ -13,7 +13,7 @@
   },
   "deploy": {
     "preDeployCommand": ["bun run --filter @sistemazero/payments db:migrate"],
-    "startCommand": "bun run --filter @sistemazero/payments start",
+    "startCommand": "bun packages/payments/src/index.ts",
     "healthcheckPath": "/readyz",
     "restartPolicyMaxRetries": 3
   }

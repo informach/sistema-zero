@@ -1,3 +1,9 @@
+import {
+  creatorBandDeProjeto,
+  creatorBandIsInventor,
+  creatorBandLayout,
+} from '@sistemazero/core/creator-tools'
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import type { CSSProperties } from 'react'
 import { COPY } from '../../../core/copy'
 import { SCENE_SHELL_COPY } from '../../../core/sceneShellCopy'
@@ -11,6 +17,7 @@ import { SCENE_COORDINATE_STEP } from '../../../scene/measurementStep'
 import { editScenePath } from '../../../scene/pathCommands'
 import { duplicateSceneNodesNearby } from '../../../scene/placement'
 import { primitiveDetail } from '../../../scene/primitiveDetail'
+import type { SceneViewportPort } from '../../../viewport/sceneViewportTypes'
 import { RequiresTool, useMoldaToolAccess } from '../../toolAccess'
 import { Copy, Trash2 } from '../../ui/icons'
 import { focusWorkshopStage } from './focusStage'
@@ -20,13 +27,15 @@ import { SceneBooleanPanel, type SceneBooleanPreview } from './SceneBooleanPanel
 import { SceneCurveDetails } from './SceneCurveDetails'
 import { SceneFlipControls } from './SceneFlipControls'
 import { SceneHelpButton } from './SceneHelpButton'
+import { SceneInventorVistas } from './SceneInventorVistas'
 import { SceneMirrors } from './SceneMirrors'
 import { ScenePivotChoices } from './SceneModelGuideControls'
+import { SceneOndeEsta } from './SceneOndeEsta'
 import { ScenePathProperties } from './ScenePathProperties'
 import { ScenePieceCoordinates } from './ScenePieceCoordinates'
 import { SceneSurfaceStrip } from './SceneSurfaceStrip'
 import { SceneTransformCoordinates } from './SceneTransformCoordinates'
-import { SceneTransformSteps } from './SceneTransformSteps'
+import { QUARTOS_E_OITAVOS, SceneTransformSteps } from './SceneTransformSteps'
 import { SceneVectorForm } from './SceneVectorForm'
 import { adjustScene } from './sceneAdjustment'
 import type { useSceneWorkshop } from './useSceneWorkshop'
@@ -41,8 +50,11 @@ const DISCLOSURE = 'mld-disclosure'
 export function SceneNodeProperties({
   workshop,
   booleanTools,
+  viewport = null,
 }: {
   workshop: ReturnType<typeof useSceneWorkshop>
+  /** A vista do palco: o Inventor fotografa nela frente, lado e cima (prancha F7). */
+  viewport?: SceneViewportPort | null
   booleanTools?: {
     preview: SceneBooleanPreview | null
     busy: boolean
@@ -52,6 +64,16 @@ export function SceneNodeProperties({
   }
 }) {
   const copy = COPY.scene
+  // A Faísca e o Explorador (propostas visuais de 11/12/2026, pranchas F4): sem números de posição,
+  // tamanho e giro (o guia do Explorador: sem coordenadas formais nem graus); Tamanho, Mover e
+  // Girar em passos por toque, cada um no seu grupo.
+  const band = useCreatorPresentation()?.band
+  const faisca = creatorBandLayout(band) !== null
+  const explorador = creatorBandLayout(band) === 'explorador'
+  // O Construtor (prancha F3): a casa da peça na mesa à vista e os números exatos recolhidos.
+  const construtor = creatorBandDeProjeto(band)
+  // O Inventor (prancha F7): as três vistas juntas e o tamanho comparado com outra peça.
+  const inventor = creatorBandIsInventor(band)
   const chosenMode = workshop.tool
   // O portão: mover, girar e mudar tamanho são `model.pieces`; o ponto de giro e as medidas,
   // `model.precise`. Trancado não aparece.
@@ -170,14 +192,56 @@ export function SceneNodeProperties({
             />
           </section>
         )}
-      {primary && mode !== 'pivot' && (can('model.coordinates') || can('model.pivot')) && (
-        <ScenePieceCoordinates workshop={workshop} />
+      {primary && construtor && mode !== 'pivot' && can('model.pieces') && (
+        <SceneOndeEsta workshop={workshop} />
+      )}
+      {primary && inventor && mode !== 'pivot' && (
+        <SceneInventorVistas workshop={workshop} viewport={viewport} />
+      )}
+      {primary &&
+        mode !== 'pivot' &&
+        !faisca &&
+        (can('model.coordinates') || can('model.pivot')) &&
+        (construtor ? (
+          <details className={DISCLOSURE}>
+            <summary>Medidas exatas</summary>
+            <ScenePieceCoordinates workshop={workshop} />
+          </details>
+        ) : (
+          <ScenePieceCoordinates workshop={workshop} />
+        ))}
+      {primary && faisca && mode !== 'pivot' && can('model.pieces') && (
+        // A peça na Faísca (proposta visual de 11/12/2026, prancha F4): sem números de posição,
+        // tamanho e giro; os passos por toque à vista, um grupo por transformação.
+        <div className="space-y-4">
+          {(['scale', 'move', 'rotate'] as const).map((fixed) => (
+            <section key={fixed} className="space-y-2">
+              <h3 className="mld-kicker">
+                {{ scale: 'Tamanho', move: 'Mover', rotate: 'Girar' }[fixed]}
+              </h3>
+              <SceneTransformSteps
+                workshop={workshop}
+                toolOverride={fixed}
+                simples
+                rotulo={{ scale: 'Tamanho', move: 'Mover', rotate: 'Girar' }[fixed]}
+              />
+            </section>
+          ))}
+        </div>
+      )}
+      {primary && explorador && mode !== 'pivot' && (
+        // Explorador (prancha F4): a casa do chão em frase, sem coordenadas nem números de eixo.
+        <SceneOndeEsta workshop={workshop} variante="explorador" />
       )}
       {primary && mode === 'pivot' && <ScenePivotChoices workshop={workshop} />}
-      {primary && mode !== 'pivot' && can('model.pieces') && (
+      {primary && mode !== 'pivot' && !faisca && can('model.pieces') && (
         <details className={DISCLOSURE}>
           <summary>Ajustar por cliques</summary>
-          <SceneTransformSteps workshop={workshop} />
+          {/* O Construtor gira também em oitavos de volta (prancha F5: ↺ ¼, ↻ ¼, ↺ ⅛, ↻ ⅛). */}
+          <SceneTransformSteps
+            workshop={workshop}
+            {...(construtor ? { rotateSteps: QUARTOS_E_OITAVOS } : {})}
+          />
         </details>
       )}
       <RequiresTool family="model.pieces">
@@ -204,7 +268,10 @@ export function SceneNodeProperties({
             </>
           ) : (
             <>
-              <SceneTransformSteps workshop={workshop} />
+              <SceneTransformSteps
+                workshop={workshop}
+                {...(construtor ? { rotateSteps: QUARTOS_E_OITAVOS } : {})}
+              />
               {precise && (
                 <details className={DISCLOSURE}>
                   <summary>Medidas e valores</summary>
@@ -242,25 +309,33 @@ export function SceneNodeProperties({
           />
         )}
       {precise && selected.length > 1 && <SceneArrangeTools workshop={workshop} />}
-      {precise && primary && geometry && geometry.kind !== 'mesh' && geometry.kind !== 'path' && (
-        <details className={DISCLOSURE}>
-          <summary>{copy.dimensions}</summary>
-          <SceneVectorForm
-            key={`${primary.id}-${document.updatedAt}-dimensions`}
-            label={copy.dimensions}
-            hint={copy.dimensionsHint}
-            values={[
-              geometry.to[0] - geometry.from[0],
-              geometry.to[1] - geometry.from[1],
-              geometry.to[2] - geometry.from[2],
-            ]}
-            min={SCENE_COORDINATE_STEP}
-            step={SCENE_COORDINATE_STEP}
-            twoDecimals
-            onApply={(values) => run((source) => resizeScenePrimitive(source, primary.id, values))}
-          />
-        </details>
-      )}
+      {/* As medidas em números também ficam fora na Faísca e no Explorador. */}
+      {precise &&
+        !faisca &&
+        primary &&
+        geometry &&
+        geometry.kind !== 'mesh' &&
+        geometry.kind !== 'path' && (
+          <details className={DISCLOSURE}>
+            <summary>{copy.dimensions}</summary>
+            <SceneVectorForm
+              key={`${primary.id}-${document.updatedAt}-dimensions`}
+              label={copy.dimensions}
+              hint={copy.dimensionsHint}
+              values={[
+                geometry.to[0] - geometry.from[0],
+                geometry.to[1] - geometry.from[1],
+                geometry.to[2] - geometry.from[2],
+              ]}
+              min={SCENE_COORDINATE_STEP}
+              step={SCENE_COORDINATE_STEP}
+              twoDecimals
+              onApply={(values) =>
+                run((source) => resizeScenePrimitive(source, primary.id, values))
+              }
+            />
+          </details>
+        )}
       {primary && geometry?.kind === 'path' && (
         <ScenePathProperties
           key={primary.id}
@@ -271,7 +346,8 @@ export function SceneNodeProperties({
           }
         />
       )}
-      <SceneMirrors workshop={workshop} />
+      {/* O espelho pede escolher X, Y ou Z e um número: fica fora na Faísca e no Explorador. */}
+      {faisca ? null : <SceneMirrors workshop={workshop} />}
     </div>
   )
 }

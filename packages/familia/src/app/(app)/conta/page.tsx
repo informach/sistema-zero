@@ -19,7 +19,7 @@ import { getMeReadonly } from '@/server/auth'
 import { getAvatarReadonly } from '@/server/members'
 import { isOwnAdultAccountSession } from '@/server/own-account'
 import { getSession } from '@/server/session'
-import { shell } from '@/server/shell'
+import { shell } from '@/server/shell-context'
 import { PasswordSection, PersonalDataSection } from './profile-client'
 
 export const dynamic = 'force-dynamic'

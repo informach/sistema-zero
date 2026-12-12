@@ -2,7 +2,12 @@ import type { CourseLearner } from '@sistemazero/core/course/learner'
 import type { CourseModality } from '@sistemazero/core/course/modality'
 import type { ModuleAnimation } from '@sistemazero/core/course/module-animation'
 import { TEAM_ROLES } from '@sistemazero/core/identity'
-import type { InteractiveBlock, JeitoPredictionScene } from '@sistemazero/core/learning'
+import type {
+  CenaVivaPredictionScene,
+  CenaVivaPredictionStage,
+  InteractiveBlock,
+  JeitoPredictionScene,
+} from '@sistemazero/core/learning'
 import type {
   QuizQuestionSpeech,
   SceneVozes,
@@ -238,6 +243,7 @@ export const MEMBER_ACTIVITY_KINDS = [
   'studio_submission',
   'pinta_submission',
   'molda_submission',
+  'pensa_submission',
 ] as const
 export type MemberActivityKind = (typeof MEMBER_ACTIVITY_KINDS)[number]
 
@@ -447,6 +453,10 @@ export interface CourseView {
   salesPageUrl: string | null
   /** A oferta de venda do curso para pais (25/11/2026); ausente em members antigo. */
   salesOfferRef?: string | null
+  /** "Você vai entregar" (o que a criança entrega no fim do curso); ausente em members antigo. */
+  deliverable?: string | null
+  /** "Situações e mudanças" (o curso usado como desafio); ausente em members antigo. */
+  situations?: string[]
   status: string
   /** Plataforma do curso (`adult` | `kids`) — a chave-mestra cobre só `adult`. */
   audience: CourseAudience
@@ -541,6 +551,8 @@ export const LESSON_BLOCK_KINDS = [
   'gift',
   'purchase',
   'molda',
+  'conheca',
+  'pensa',
 ] as const
 export type LessonBlockKind = (typeof LESSON_BLOCK_KINDS)[number]
 
@@ -573,7 +585,9 @@ export const LESSON_BLOCK_KIND_LABELS: Record<LessonBlockKind, string> = {
   materials: 'Materiais complementares',
   gift: 'Presente / bolsa',
   purchase: 'Compra / assinatura',
+  pensa: 'Pensa (quadro de ideias)',
   molda: 'Molda (modelo 3D)',
+  conheca: 'Conheça a aula',
 }
 
 /** Poses que o balão de fala oferece (subconjunto do elenco do mascote). */
@@ -669,6 +683,10 @@ export interface QuizQuestion {
     | 'arma-placar'
     // ⭐ O Jogo do Meu Jeito reescrito (29/11/2026): a lista única do core.
     | JeitoPredictionScene
+    // ⭐ A Cena Viva (Explorador, 11/12/2026).
+    | CenaVivaPredictionScene
+  /** O palco parado da Cena Viva antes da previsão (só com a cena `cena-viva`). */
+  predictionStage?: CenaVivaPredictionStage
   prompt: string
   choices: { id: string; label: string }[]
   correctChoiceIds: string[]
@@ -809,7 +827,14 @@ export interface PintaBlock {
  * um modelo pronto), o nome do modelo, a faixa de ferramentas, o teto de triângulos e a vaga de
  * arte. Forma e régua no core (`moldaLessonBlockIssue`), a mesma que o members aplica.
  */
+export type PensaBlock = import('@sistemazero/core/learning').PensaLessonBlock
 export type MoldaBlock = import('@sistemazero/core/learning').MoldaLessonBlock
+
+/**
+ * Conheça a aula (11/12/2026): a experiência guiada do ambiente da aula. Só o tema; o jeito vem
+ * da faixa de quem joga. Régua no core (`conhecaBlockIssue`), a mesma do members.
+ */
+export type ConhecaBlock = import('@sistemazero/core/learning').ConhecaBlock
 
 /** Os tipos de item que cabem num bloco de materiais complementares. */
 export const MATERIAL_ITEM_KINDS = ['file', 'image', 'text', 'link', 'video'] as const
@@ -849,6 +874,8 @@ export type LessonBlockContent =
   | StudioBlock
   | PintaBlock
   | MoldaBlock
+  | PensaBlock
+  | ConhecaBlock
   | CertificateBlock
   | ComingSoonBlock
   | MaterialsBlock

@@ -51,12 +51,15 @@ const members = new Proxy(
     },
   },
 )
-mock.module('@/server/shell', () => ({
+mock.module('@/server/shell-context', () => ({
   shell: {
     members,
     auth: new Proxy({}, { get: () => noPrivate }),
     hub: new Proxy({}, { get: () => noPrivate }),
-    gateway: new Proxy({}, { get: () => noPrivate }),
+    gateway: {
+      gatewayFetchReadonly: async (path: string) =>
+        path === '/members/courses' ? list() : noPrivate(),
+    },
   },
 }))
 const user: SessionUser = {

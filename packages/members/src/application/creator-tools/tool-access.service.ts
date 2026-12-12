@@ -1,15 +1,14 @@
-import { ADULT_AGE_BAND, AGE_BANDS, type AgeBand, AgeBandSchema } from '@sistemazero/core/age-bands'
+import { ADULT_AGE_BAND, AGE_BANDS, AgeBandSchema } from '@sistemazero/core/age-bands'
 import {
   bandTools,
   CREATOR_CAPABILITIES,
   type CreatorCapability,
-  CreatorCapabilitySetSchema,
+  CreatorToolPolicyUpdateSchema,
   type LearnerToolsView,
   learnerToolsView,
 } from '@sistemazero/core/creator-tools'
 import type { LearningStorageIdentity } from '@sistemazero/core/learning-identity'
 import type { Logger } from '@sistemazero/core/logging'
-import { z } from 'zod'
 import {
   BandAuthoringError,
   bandAuthoringInvalid,
@@ -25,7 +24,7 @@ import {
 } from '../../domain/learner-band/learner-band-snapshot'
 import type { LearnerBandService } from '../learner-band/learner-band.service'
 
-const ToolPolicyInputSchema = z.strictObject({ capabilities: CreatorCapabilitySetSchema })
+const ToolPolicyInputSchema = CreatorToolPolicyUpdateSchema
 const STAFF_TOOLS: LearnerToolsView = Object.freeze({
   band: ADULT_AGE_BAND,
   capabilities: CREATOR_CAPABILITIES,
@@ -114,13 +113,12 @@ export class ToolAccessService {
     return STAFF_TOOLS
   }
 
-  /** Quem está na sessão: a equipe (tudo), o adulto (Realizador) ou a criança na faixa já lida. */
+  /** A sessão de estudo respeita Realizador ou a faixa do perfil, inclusive na equipe. */
   forSession(
     identity: LearningStorageIdentity,
     reading: LearnerBandReading,
-    staff: boolean,
+    _staff: boolean,
   ): Promise<LearnerToolsView> {
-    if (staff) return Promise.resolve(this.ofStaff())
     return identity.kind === 'adult_account'
       ? this.ofAdult(identity.accountId)
       : this.ofProfileInBand(identity.profileId, reading)
@@ -143,16 +141,23 @@ export class ToolAccessService {
 
   // ── Autoria (Faixas › Recursos das ferramentas) ─────────────────────────────────────────────
 
-  async policies(): Promise<{ band: AgeBand; capabilities: readonly CreatorCapability[] }[]> {
-    const policy = await this.deps.policy.policy()
-    return AGE_BANDS.map((band) => ({ band, capabilities: bandTools(policy, band) }))
+  async policies() {
+    const entries = await this.deps.policy.entries()
+    const policy = new Map(entries.map((entry) => [entry.band, entry.capabilities]))
+    return AGE_BANDS.map((band) => ({
+      band,
+      capabilities: bandTools(policy, band),
+      revision: entries.find((entry) => entry.band === band)?.revision ?? null,
+    }))
   }
 
-  async updatePolicy(
-    actor: { userId: string },
-    rawBand: string,
-    input: unknown,
-  ): Promise<{ band: AgeBand; capabilities: readonly CreatorCapability[] }> {
+  async policyHistory(rawBand: string) {
+    const band = AgeBandSchema.safeParse(rawBand)
+    if (!band.success) throw bandAuthoringNotFound('Não encontramos esta faixa.')
+    return this.deps.policy.history(band.data)
+  }
+
+  async updatePolicy(actor: { userId: string }, rawBand: string, input: unknown) {
     const band = AgeBandSchema.safeParse(rawBand)
     if (!band.success) throw bandAuthoringNotFound('Não encontramos esta faixa.')
     const parsed = ToolPolicyInputSchema.safeParse(input)
@@ -162,7 +167,12 @@ export class ToolAccessService {
         ? bandAuthoringInvalid(issue.message)
         : new BandAuthoringError('BAND_AUTHORING_INVALID', 'Confira as ferramentas da faixa.')
     }
-    await this.deps.policy.save(band.data, parsed.data.capabilities, actor.userId)
-    return { band: band.data, capabilities: bandTools(await this.deps.policy.policy(), band.data) }
+    const saved = await this.deps.policy.save(
+      band.data,
+      parsed.data.capabilities,
+      actor.userId,
+      parsed.data.expectedRevision,
+    )
+    return { band: band.data, ...saved }
   }
 }

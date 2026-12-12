@@ -131,7 +131,12 @@ export function studioPublicProject(
     if (project.kind === 'classic') return { ...withoutProjectPublication(project), assets }
     return { ...project, assets, proMeta: { templateId: project.proMeta.templateId } }
   }
-  if (project.kind !== 'pro' || !project.proMeta) return { ...project, assets }
+  if (project.kind !== 'pro' || !project.proMeta) {
+    // As versões guardadas dos blocos são o caderno da criança: o jogo publicado leva só os blocos
+    // de agora (e a impressão do jogo não muda quando ela guarda uma versão).
+    const { blockVersions: _versions, ...published } = project
+    return { ...published, assets }
+  }
   return {
     ...project,
     proMeta: { templateId: project.proMeta.templateId, devScript: project.proMeta.devScript },

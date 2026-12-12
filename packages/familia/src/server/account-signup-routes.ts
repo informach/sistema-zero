@@ -3,7 +3,7 @@ import { createLogger } from '@sistemazero/core/logging'
 import { replaceSessionLogin } from '@sistemazero/member-shell/routes/session-login'
 import { publicAuthPost } from '@sistemazero/member-shell/server/gateway'
 import { createAccountSignupRoute } from './account-signup'
-import { shell } from './shell'
+import { shell } from './shell-context'
 
 const logger = createLogger({ level: 'error' })
 

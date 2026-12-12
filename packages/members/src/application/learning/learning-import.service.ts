@@ -25,11 +25,13 @@ export type LearningImportMode = 'preserve' | 'replace'
 
 const BLOCK_KIND_LABELS: Readonly<Record<string, string>> = {
   certificate: 'Certificado',
+  conheca: 'Conheça a aula',
   dialogue: 'Fala do Zappy',
   gallery: 'Galeria',
   interactive: 'Experiência',
   materials: 'Materiais',
   molda: 'Molda',
+  pensa: 'Pensa',
   pinta: 'Pinta',
   project: 'Projeto',
   quiz: 'Quiz',
@@ -265,7 +267,7 @@ export class LearningImportService {
         mapping.set(entry.key, plannedVideo(entry.key, entry.plannedVideo))
       } else {
         const generatedId = importedLearningId(lessonId, 'block', entry.key)
-        const creative = ['studio', 'pinta', 'molda', 'materials', 'certificate'].includes(
+        const creative = ['studio', 'pinta', 'molda', 'pensa', 'materials', 'certificate'].includes(
           entry.content.kind,
         )
         const candidates =

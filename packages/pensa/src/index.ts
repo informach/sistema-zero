@@ -1,3 +1,4 @@
+export { PensaBoardApp } from './board/PensaBoardApp'
 export { PensaHostChromeProvider, usePensaHostChrome } from './components/hostChrome'
 export { PensaApp } from './components/PensaApp'
 export type {

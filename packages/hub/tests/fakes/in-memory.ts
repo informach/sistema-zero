@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import { CREATOR_SHOWCASE_SLUGS } from '@sistemazero/core/creations'
 import type { FamilyTier } from '@sistemazero/core/family-tier'
 import { hubSubjectSnapshotForIdentity } from '@sistemazero/core/hub-moderation-delivery'
@@ -95,9 +96,11 @@ import type {
   CreateCommentInput,
   CreateShowcaseThreadInput,
   CreateThreadInput,
+  FirstVisibleCommentsOpts,
   ListCommentsOpts,
   ListThreadsOpts,
   MoveShowcaseThreadInput,
+  ShowcaseSourceRow,
   ThreadRepository,
   UpdateShowcaseThreadInput,
 } from '../../src/domain/ports/thread-repository.port'
@@ -473,6 +476,7 @@ export class InMemoryThreadRepository implements ThreadRepository {
       isPinned: false,
       isLocked: false,
       status: input.status,
+      publishedKidsBand: input.publishedKidsBand ?? null,
       commentCount: 0,
       isShowcase: false,
       authorDisplayName: input.authorDisplayName,
@@ -495,9 +499,22 @@ export class InMemoryThreadRepository implements ThreadRepository {
     return thread
   }
 
-  async listByAuthor(authorId: string, limit: number): Promise<Thread[]> {
+  async listByAuthor(
+    authorId: string,
+    limit: number,
+    _context?: HubActorIdentityContext,
+    audienceBand?: AgeBand | null,
+  ): Promise<Thread[]> {
     return this.threads
-      .filter((t) => t.authorId === authorId && t.status === 'visible')
+      .filter(
+        (t) =>
+          t.authorId === authorId &&
+          t.status === 'visible' &&
+          (audienceBand === undefined ||
+            this.audienceForChannel?.(t.channelId) !== 'kids' ||
+            this.institutionForChannel?.(t.channelId) ||
+            (t.publishedKidsBand === audienceBand && audienceBand !== null)),
+      )
       .sort((a, b) => b.lastActivityAt.getTime() - a.lastActivityAt.getTime())
       .slice(0, limit)
   }
@@ -534,6 +551,26 @@ export class InMemoryThreadRepository implements ThreadRepository {
       }
     return null
   }
+  async findShowcaseSourcesByKeys(
+    authorId: string,
+    sourceKeys: readonly string[],
+  ): Promise<ShowcaseSourceRow[]> {
+    const wanted = new Set(sourceKeys)
+    const rows: ShowcaseSourceRow[] = []
+    for (const [id, key] of this.sourceKeys) {
+      if (!wanted.has(key)) continue
+      const t = this.threads.find((x) => x.id === id)
+      if (!t || t.authorId !== authorId || !this.linkable(t)) continue
+      rows.push({
+        sourceKey: key,
+        threadId: t.id,
+        channelId: t.channelId,
+        playId: t.playId,
+        status: t.status,
+      })
+    }
+    return rows
+  }
   async findShowcaseBySourceKey(sourceKey: string): Promise<Thread | null> {
     const holder = this.sourceHolder(sourceKey)
     return holder ? this.publicationRow(holder) : null
@@ -567,6 +604,8 @@ export class InMemoryThreadRepository implements ThreadRepository {
         x.authorId === input.authorId &&
         x.playId === input.playId &&
         x.channelId === input.expectedChannelId &&
+        (input.expectedPublishedBand === undefined ||
+          (x.publishedKidsBand ?? null) === input.expectedPublishedBand) &&
         this.linkable(x),
     )
     if (!t) return null
@@ -574,6 +613,8 @@ export class InMemoryThreadRepository implements ThreadRepository {
       input.coverImageUrl && t.coverImageUrl !== input.coverImageUrl ? t.coverImageUrl : null
     t.body = input.body
     t.studioMeta = input.studioMeta
+    if (input.authorship !== undefined) t.authorship = input.authorship
+    t.origem = input.origem ?? null
     if (input.title) t.title = input.title
     if (input.coverImageUrl) t.coverImageUrl = input.coverImageUrl
     t.gameUpdatedAt = input.now
@@ -746,7 +787,8 @@ export class InMemoryThreadRepository implements ThreadRepository {
       body: input.body,
       isPinned: false,
       isLocked: false,
-      status: 'visible',
+      status: input.status ?? 'visible',
+      publishedKidsBand: input.publishedKidsBand ?? null,
       commentCount: 0,
       isShowcase: true,
       authorDisplayName: input.authorDisplayName,
@@ -756,6 +798,8 @@ export class InMemoryThreadRepository implements ThreadRepository {
       playsCount: 0,
       challengeKey: input.challengeKey ?? null,
       studioMeta: input.studioMeta ?? null,
+      authorship: input.authorship ?? null,
+      ...(input.origem != null ? { origem: input.origem } : {}),
       gameUpdatedAt: null,
       authorGrade: input.authorGrade ?? null,
       lastActivityAt: input.now,
@@ -1029,6 +1073,8 @@ export class InMemoryThreadRepository implements ThreadRepository {
         c.version += 1
       }
     t.channelId = input.toChannelId
+    t.status = input.status ?? t.status
+    t.publishedKidsBand = input.publishedKidsBand ?? t.publishedKidsBand
     t.authorGrade = input.authorGrade
     t.challengeKey = null
     t.isPinned = false
@@ -1054,10 +1100,12 @@ export class InMemoryThreadRepository implements ThreadRepository {
     const all = this.threads.filter(
       (t) =>
         t.channelId === channelId &&
+        (!opts.publishedKidsBand || t.publishedKidsBand === opts.publishedKidsBand) &&
         visible(t) &&
         (!opts.challengeKey || t.challengeKey === opts.challengeKey) &&
         (!opts.grade || t.authorGrade === opts.grade) &&
         (!opts.authorId || t.authorId === opts.authorId) &&
+        (!opts.authorIds || opts.authorIds.includes(t.authorId)) &&
         (!participants || participants.has(t.authorId)),
     )
     const sort = opts.sort ?? 'activity'
@@ -1102,10 +1150,19 @@ export class InMemoryThreadRepository implements ThreadRepository {
     return { items: opts.cursor === null ? [...pinned, ...page] : page, hasMore }
   }
 
-  async latestActivityByChannel(channelIds: string[]): Promise<Map<string, Date>> {
+  async latestActivityByChannel(
+    channelIds: string[],
+    _context?: HubActorIdentityContext,
+    audienceBand?: AgeBand,
+  ): Promise<Map<string, Date>> {
     const map = new Map<string, Date>()
     for (const t of this.threads) {
-      if (t.status !== 'visible' || !channelIds.includes(t.channelId)) continue
+      if (
+        t.status !== 'visible' ||
+        !channelIds.includes(t.channelId) ||
+        (audienceBand !== undefined && t.publishedKidsBand !== audienceBand)
+      )
+        continue
       const cur = map.get(t.channelId)
       if (!cur || t.lastActivityAt > cur) map.set(t.channelId, t.lastActivityAt)
     }
@@ -1229,6 +1286,28 @@ export class InMemoryThreadRepository implements ThreadRepository {
 
   async findCommentById(id: string): Promise<Comment | null> {
     return this.comments.find((c) => c.id === id) ?? null
+  }
+
+  async firstVisibleComments(
+    threadIds: string[],
+    opts: FirstVisibleCommentsOpts,
+  ): Promise<Comment[]> {
+    const participants = opts.participantsOfSpace
+      ? (this.wallParticipants?.(opts.participantsOfSpace) ?? new Set<string>())
+      : null
+    const primeiros = new Map<string, Comment>()
+    for (const c of [...this.comments].sort(
+      (a, b) => a.createdAt.getTime() - b.createdAt.getTime() || (a.id < b.id ? -1 : 1),
+    ))
+      if (
+        threadIds.includes(c.threadId) &&
+        !primeiros.has(c.threadId) &&
+        c.status === 'visible' &&
+        !c.hiddenByMove &&
+        (!participants || participants.has(c.authorId))
+      )
+        primeiros.set(c.threadId, c)
+    return [...primeiros.values()]
   }
 
   async listComments(
@@ -2011,6 +2090,9 @@ export const TEST_SHOWCASE_COURSE_ID = '90000000-0000-4000-8000-000000000001'
 
 /** Dublê identificado do Members: não atesta Auth real nem autoriza por igualdade de UUID. */
 export class FakeMembersGateway implements MembersGateway {
+  /** Explicit synthetic age source used by fixtures that model one known age. */
+  fixturePersonalBand: import('@sistemazero/core/age-bands').AgeBand | null = null
+  readonly personalBands = new Map<string, import('@sistemazero/core/age-bands').AgeBand | null>()
   constructor(private readonly clock: () => Date = () => new Date()) {}
   /** Origem sintética explícita de protocolo; nunca deduzida do responsável que fez o pedido. */
   readonly learnerCreatorsByProfile = new Map<string, string>()

@@ -6,6 +6,9 @@ import { useBandNames } from '@/components/familia/band-names-provider'
 import { childBandMissingLine } from '@/lib/child-band'
 import { SkillsMonthCard } from './child-skills'
 import { GuardianGamesCard } from './guardian-games-card'
+import { GuardianInvestigationsCard } from './guardian-investigations-card'
+import { GuardianLessonNotesCard } from './guardian-lesson-notes-card'
+import { GuardianMuralPedidosCard } from './guardian-mural-pedidos-card'
 import { ConversationCard } from './parent-progress-parts'
 import { SECONDARY_ACTION } from './parent-ui'
 
@@ -15,12 +18,18 @@ export function GuardedChildProgress({
   read,
   aside,
   canEditDetails,
+  decidePedidosDoMural = false,
 }: {
   name: string
   read: ParentDashboardRead
   aside?: React.ReactNode
   /** Quem vê pode editar o perfil (a data de nascimento)? Só então a tela pede para informá-la. */
   canEditDetails: boolean
+  /**
+   * Quem vê decide o que a criança mostra no Mural (`manage_consents`)? Só então os pedidos do
+   * Mural do Explorador aparecem para aprovar ou recusar.
+   */
+  decidePedidosDoMural?: boolean
 }) {
   if (read.kind !== 'ok') {
     const message =
@@ -95,7 +104,13 @@ export function GuardedChildProgress({
         ) : null}
         <ChildTracks name={name} view={view} canEditDetails={canEditDetails} />
         <ConversationCard />
+        {/* Os pedidos do Mural do Explorador: o que espera a decisão do responsável. */}
+        {decidePedidosDoMural ? (
+          <GuardianMuralPedidosCard key={`mural:${view.profileId}`} profileId={view.profileId} />
+        ) : null}
         <GuardianGamesCard key={view.profileId} profileId={view.profileId} />
+        <GuardianLessonNotesCard key={`notas:${view.profileId}`} profileId={view.profileId} />
+        <GuardianInvestigationsCard key={`testes:${view.profileId}`} profileId={view.profileId} />
       </div>
       <aside className="space-y-4">
         <section className="sz-card flex min-w-0 flex-col gap-3 p-6" aria-label="No total">

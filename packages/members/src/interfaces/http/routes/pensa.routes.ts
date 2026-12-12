@@ -7,6 +7,7 @@ import type { AccessCheckService } from '../../../application/access-check/acces
 import type { GetAiCreditsService } from '../../../application/ai-usage/get-ai-credits.service'
 import type { ToolAccessService } from '../../../application/creator-tools/tool-access.service'
 import type { ParentControlsService } from '../../../application/parent-controls/parent-controls.service'
+import type { PensaBoardService } from '../../../application/pensa/board.service'
 import type { PensaProjectService } from '../../../application/pensa/project.service'
 import type { PensaTeamService } from '../../../application/pensa/team.service'
 import type { AdultToolGate } from '../../../domain/creator-tools/tool-access'
@@ -40,8 +41,11 @@ import {
   resolveKidsStaffPreviewActor,
   resolveUserId,
 } from '../auth'
+import { ownPersonaActor } from '../own-persona-actor'
+import { pensaBoardRoutes } from './pensa-board.routes'
 
 export interface PensaRoutesDeps {
+  boards?: PensaBoardService
   projects: PensaProjectService
   store: DrizzlePensaProjectRepository
   team: PensaTeamService
@@ -101,16 +105,14 @@ export function pensaRoutes(deps: PensaRoutesDeps, audience: 'kids' | 'adult' = 
       ? await deps.parentControls.aiChatRefusal({
           userId: who.profileId,
           accountId: who.accountId,
-          privileged: who.privileged,
+          privileged: false,
         })
       : null
     if (refusal) pensaError('RESOURCES_UNAVAILABLE', refusal)
     const [access, capabilities] = await Promise.all([
       deps.accessCheck.execute(who.accountId, ['pensa'], who.profileId),
-      // A prévia da equipe tem todas as ferramentas, como o adulto.
-      deps.tools.capabilitiesOf(
-        who.privileged ? { kind: 'staff' } : { kind: 'kids', profileId: who.profileId },
-      ),
+      // A equipe usa as ferramentas pedagógicas reais do próprio perfil.
+      deps.tools.capabilitiesOf({ kind: 'kids', profileId: who.profileId }),
     ])
     if (
       !capabilities.includes('pensa') ||
@@ -126,11 +128,27 @@ export function pensaRoutes(deps: PensaRoutesDeps, audience: 'kids' | 'adult' = 
       assertInternalCaller(headers['x-internal-token'], deps.internalToken)
       if (audience === 'adult') {
         if (headers['x-auth-kids-context']) throw new AccessDeniedError('Use sua conta adulta.')
-        if (request.method !== 'DELETE') await canGenerate(actor(headers))
+        const who = actor(headers)
+        if (who.profileId !== who.accountId) throw new AccessDeniedError('Use sua conta adulta.')
+        if (request.method !== 'GET' && request.method !== 'DELETE') await canGenerate(who)
       }
       if (request.method !== 'GET' && headers['x-auth-impersonator-id'])
         pensaError('NOT_YOUR_MISSION', 'A sessão de suporte permite somente consultar.')
     })
+    .post(
+      '/boards/:boardId/help-context',
+      async ({ headers, params, body }) => {
+        const who = actor(headers)
+        await canGenerate(who)
+        if (!deps.boards) pensaError('RESOURCES_UNAVAILABLE', 'O quadro não abriu agora.')
+        const board = await deps.boards.get(ownPersonaActor(headers), audience, params.boardId)
+        const node = board.document.nodes.find((item) => item.id === body.nodeId)
+        if (board.revision !== body.revision || !node)
+          pensaError('REVISION_CONFLICT', 'Guarde o quadro e escolha a ideia outra vez.')
+        return { text: node.text, role: node.role, labels: node.labels }
+      },
+      { params: z.strictObject({ boardId: id }), body: P.PensaBoardHelpRequestSchema },
+    )
     .get(
       '/projects',
       ({ headers, query }) => deps.projects.list(actor(headers), query.status ?? 'active'),
@@ -609,5 +627,10 @@ export function pensaRoutes(deps: PensaRoutesDeps, audience: 'kids' | 'adult' = 
       { params: missionParams, body: bodySchema },
     )
   }
-  return new Elysia().use(publicRoutes).use(internal)
+  const routes = new Elysia().use(publicRoutes).use(internal)
+  if (deps.boards)
+    routes.use(
+      pensaBoardRoutes({ boards: deps.boards, internalToken: deps.internalToken }, audience),
+    )
+  return routes
 }

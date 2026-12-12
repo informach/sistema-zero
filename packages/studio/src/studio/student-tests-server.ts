@@ -24,3 +24,15 @@ export interface StudioStudentTestsServer {
     signal?: AbortSignal
   }): Promise<{ results: StudioStudentTestsServerResult[] }>
 }
+
+/**
+ * O resumo de uma rodada dos casos de teste (proposta visual do Arquiteto): quantos passaram e o
+ * primeiro que falhou. O host guarda fora do projeto para o "Para retomar" e o envio.
+ */
+export interface StudioStudentTestsRunSummary {
+  projectId: string
+  projectName: string
+  total: number
+  passed: number
+  firstFailed: string | null
+}

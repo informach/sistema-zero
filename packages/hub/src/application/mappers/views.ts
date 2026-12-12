@@ -9,6 +9,7 @@ import {
 
 /** Servidor visto pelo aluno (sem accessConfig/version — detalhe interno). */
 export interface SpacePublicView {
+  audienceBand?: import('@sistemazero/core/age-bands').AgeBand
   id: string
   slug: string
   name: string

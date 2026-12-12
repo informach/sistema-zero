@@ -13,7 +13,7 @@
   },
   "deploy": {
     "preDeployCommand": ["bun run --filter @sistemazero/fiscal db:migrate"],
-    "startCommand": "bun run --filter @sistemazero/fiscal start",
+    "startCommand": "bun packages/fiscal/src/index.ts",
     "healthcheckPath": "/readyz",
     "restartPolicyMaxRetries": 3
   }

@@ -111,6 +111,7 @@ export class CurrentCohortWindow {
   #deadline: number
   #last: number
   #closed = false
+  #signal?: AbortSignal
   private constructor(
     readonly viewer: CurrentLearningActorContext,
     private readonly clock: () => Date,
@@ -131,6 +132,7 @@ export class CurrentCohortWindow {
       this.#deadline = Math.min(this.#deadline, Date.parse(this.viewer.validUntil))
       if (
         this.#closed ||
+        this.#signal?.aborted ||
         !Number.isFinite(at) ||
         !Number.isFinite(this.#deadline) ||
         at < this.#last ||
@@ -146,6 +148,10 @@ export class CurrentCohortWindow {
   fail(): never {
     this.#closed = true
     throw new CurrentCohortUnavailableError()
+  }
+  restrictSignal(signal: AbortSignal) {
+    this.#signal = this.#signal ? AbortSignal.any([this.#signal, signal]) : signal
+    this.assertCurrent()
   }
   narrow(validUntil: string) {
     const end = Date.parse(validUntil)
@@ -235,8 +241,9 @@ export class CurrentCohortEvidence {
       const origin = ownRecord.result.financialOrigin
       if (
         origin.accountId !== window.viewer.financialOrigin.accountId ||
-        (origin.kind === 'family_legacy' ? origin.familyId : null) !==
-          window.viewer.financialOrigin.familyId
+        (origin.kind === 'family_legacy' || origin.kind === 'profile_allocation'
+          ? origin.familyId
+          : null) !== window.viewer.financialOrigin.familyId
       )
         return window.fail()
     }

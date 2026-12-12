@@ -1,3 +1,4 @@
+import type { CreatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
 /**
  * Contrato público entre o <PintaApp> e o HOST (community-kids). O Pinta não
  * conhece o Estúdio nem faz rede: capabilities entram por callbacks opcionais
@@ -165,6 +166,8 @@ export interface PintaInitialCanvas {
 export type PintaTaskSession = import('@sistemazero/ui/pensa-mission-session').PensaMissionSession
 
 export interface PintaHostAdapter {
+  presentation?: CreatorPedagogicalPresentation
+  presentationControls?: import('@sistemazero/ui/creator-presentation').CreatorPresentationController
   /** Tema fixado pelo host; ausente = claro (default kids). */
   theme?: 'light' | 'dark'
   /**
@@ -228,7 +231,17 @@ export interface PintaHostAdapter {
    * ver `core/toolCuration.ts`, que também traz os presets e a regra da ferramenta ativa.
    */
   allowTools?: readonly string[]
+  /**
+   * A criança baixou uma IMAGEM do desenho (PNG, GIF, folha de sprites ou SVG) pelo "Baixar". O
+   * host registra na conta que a imagem existe (o selo "Imagem" do Meu acervo do Construtor); o
+   * arquivo fica no aparelho. Os downloads que não são imagem (o editável `.pinta.json`, a grade,
+   * os metadados, o pacote da cena) não avisam. Best-effort: falha do host não atrapalha o download.
+   */
+  onImageExported?: (asset: { id: string; name: string }, format: PintaImageExportFormat) => void
 }
+
+/** O formato da imagem baixada (o mesmo vocabulário da conta, `core/creations/exportacoes`). */
+export type PintaImageExportFormat = 'png' | 'gif' | 'folha' | 'svg'
 
 /**
  * Chrome do HOST dentro da barra do Pinta (07/09/2026): o botão de esconder o menu lateral

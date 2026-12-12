@@ -16,6 +16,12 @@ import {
   TEACHER_NOTES_MAX,
 } from '@sistemazero/core/learning'
 import {
+  LESSON_INVESTIGATION_LABELS,
+  LESSON_INVESTIGATION_STATES,
+  LESSON_INVESTIGATION_TEXT_MAX,
+} from '@sistemazero/core/learning/lesson-learner-investigations'
+import { LESSON_LEARNER_NOTE_KINDS } from '@sistemazero/core/learning/lesson-learner-notes'
+import {
   BRIDGE_TIMER_PLACES,
   CABIN_PIECES,
   CABIN_RULES,
@@ -1092,6 +1098,44 @@ export const LearningStructureBody = t.Object({
 export const LearningLessonParams = t.Object({ lessonId: Id })
 export const LearningBlockParams = t.Object({ lessonId: Id, blockId: Id })
 export const LearningNavigationBody = t.Object({ sectionId: Id, opening: t.Optional(t.Boolean()) })
+/** O que a criança conta na aula (11/12/2026): o serviço confere de novo a forma e a parte. */
+export const LessonLearnerNoteBody = t.Object(
+  {
+    kind: t.Union(LESSON_LEARNER_NOTE_KINDS.map((kind) => t.Literal(kind))),
+    sectionId: t.Optional(t.Union([Id, t.Null()])),
+    text: t.String({ minLength: 1, maxLength: 280 }),
+    spoken: t.Optional(t.Boolean()),
+  },
+  { additionalProperties: false },
+)
+/** Um teste do diário do Inventor (11/12/2026): o serviço confere de novo a forma com o core. */
+const InvestigationText = t.String({ maxLength: LESSON_INVESTIGATION_TEXT_MAX })
+export const LessonInvestigationParams = t.Object({ lessonId: Id, investigationId: Id })
+export const LessonInvestigationBody = t.Object(
+  {
+    sectionId: t.Optional(t.Union([Id, t.Null()])),
+    caso: InvestigationText,
+    esperava: InvestigationText,
+    hipotese: t.String({ minLength: 1, maxLength: LESSON_INVESTIGATION_TEXT_MAX }),
+    rotulo: t.Union(LESSON_INVESTIGATION_LABELS.map((rotulo) => t.Literal(rotulo))),
+    mudanca: InvestigationText,
+    resultado: InvestigationText,
+    estado: t.Union(LESSON_INVESTIGATION_STATES.map((estado) => t.Literal(estado))),
+    spoken: t.Optional(t.Boolean()),
+    createdAt: t.Optional(t.String({ minLength: 1, maxLength: 40 })),
+  },
+  { additionalProperties: false },
+)
+export const LessonLearnerDrawingBody = t.Object(
+  {
+    kind: t.Literal('reflexao'),
+    key: t.String({ minLength: 1, maxLength: 300 }),
+    width: t.Integer({ minimum: 1, maximum: 640 }),
+    height: t.Integer({ minimum: 1, maximum: 400 }),
+    bytes: t.Integer({ minimum: 1, maximum: 256 * 1024 }),
+  },
+  { additionalProperties: false },
+)
 export const LearningHelpBody = t.Object({
   requestId: t.Optional(t.String({ format: 'uuid' })),
   sectionId: Id,

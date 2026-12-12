@@ -77,3 +77,24 @@ test('clientes de curso preservam consulta/readonly e não mandam proprietário 
     ],
   ])
 })
+
+test('consultas auxiliares Kids têm prazo no transporte e conservam readonly', async () => {
+  const calls: { path: string; options?: CallOpts }[] = []
+  const read = async <T>(path: string, options?: CallOpts): Promise<GatewayResponse<T>> => {
+    calls.push({ path, options })
+    return { status: 503, body: null as T }
+  }
+  const members = createMembersClient(
+    { gatewayFetch: read, gatewayFetchReadonly: read, gatewayFetchHmac: read },
+    { audience: 'kids' },
+  )
+  await Promise.all([
+    members.bandTracksReadonly(),
+    members.getGamificationReadonly(),
+    members.checkCreativeToolsAccessReadonly(),
+    members.getStudioUnlocksReadonly(),
+  ])
+  expect(calls).toHaveLength(4)
+  expect(calls.every((call) => call.options?.timeoutMs === 1500)).toBe(true)
+  expect(calls.every((call) => !call.options?.method || call.options.method === 'GET')).toBe(true)
+})

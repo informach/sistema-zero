@@ -1,0 +1,207 @@
+import { afterEach, beforeEach, describe, expect, spyOn, test } from 'bun:test'
+import {
+  resetVozDoZappyNaPlataformaForTests,
+  VozDoZappyNaPlataforma,
+} from '@sistemazero/member-shell/components/voz-zappy-plataforma'
+import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+
+/**
+ * ⭐⭐ A voz do Zappy no "Ouvir" da PLATAFORMA (11/12/2026): o botão sem MP3 no dicionário pergunta
+ * à rota `POST /api/voz-zappy/falas` e toca o que ela devolver. A régua que estes testes guardam é
+ * a de `docs/voz-do-zappy.md`: a fala inteira numa voz só — o Zappy quando TODOS os trechos têm
+ * MP3, o navegador quando não — e nunca metade em cada voz.
+ */
+
+/** O `<audio>` do hook: registra o que tocou e nunca toca de verdade (happy-dom não toca mídia). */
+function audioFalso() {
+  const tocados: string[] = []
+  const instancias: AudioFalso[] = []
+  class AudioFalso {
+    src = ''
+    onended: (() => void) | null = null
+    onerror: (() => void) | null = null
+    constructor() {
+      instancias.push(this)
+    }
+    play() {
+      tocados.push(this.src)
+      return Promise.resolve()
+    }
+    pause() {}
+    load() {}
+    removeAttribute() {
+      this.src = ''
+    }
+  }
+  const original = globalThis.Audio
+  globalThis.Audio = AudioFalso as unknown as typeof Audio
+  return {
+    /** Só as falas: o silêncio que destrava o iOS no clique fica de fora. */
+    falas: () => tocados.filter((src) => !src.startsWith('data:')),
+    terminar: () => instancias[0]?.onended?.(),
+    restaurar: () => {
+      globalThis.Audio = original
+    },
+  }
+}
+
+/** A voz do navegador: o que ela leu. */
+function sinteseFalsa() {
+  const janela = window as unknown as Record<string, unknown>
+  const vozOriginal = janela.speechSynthesis
+  const falaOriginal = janela.SpeechSynthesisUtterance
+  const falas: string[] = []
+  class Fala {
+    lang = ''
+    voice: unknown = null
+    onend: (() => void) | null = null
+    onerror: (() => void) | null = null
+    constructor(public text: string) {}
+  }
+  janela.speechSynthesis = {
+    getVoices: () => [{ lang: 'pt-BR', name: 'Luciana' }],
+    cancel: () => {},
+    speak: (f: Fala) => falas.push(f.text),
+  }
+  janela.SpeechSynthesisUtterance = Fala
+  return {
+    falas,
+    restaurar: () => {
+      janela.speechSynthesis = vozOriginal
+      janela.SpeechSynthesisUtterance = falaOriginal
+    },
+  }
+}
+
+const MP3 = (n: number) => `https://media.test/aulas/voz/${n}.mp3`
+const TEXTOS = ['Trilha das Cores', 'Escolha uma experiência para começar.']
+
+let audio: ReturnType<typeof audioFalso>
+let sintese: ReturnType<typeof sinteseFalsa>
+const pedidos: unknown[] = []
+let responder: (corpo: unknown) => Response
+
+beforeEach(() => {
+  resetVozDoZappyNaPlataformaForTests()
+  audio = audioFalso()
+  sintese = sinteseFalsa()
+  pedidos.length = 0
+  responder = () => Response.json({ audios: [MP3(1), MP3(2)] })
+})
+
+afterEach(() => {
+  audio.restaurar()
+  sintese.restaurar()
+  cleanup()
+})
+
+function espiarRota() {
+  const fetchMock = spyOn(globalThis, 'fetch').mockImplementation(
+    Object.assign(
+      async (_url: unknown, init?: RequestInit) => {
+        pedidos.push(JSON.parse(String(init?.body)))
+        return responder(pedidos.at(-1))
+      },
+      { preconnect: globalThis.fetch.preconnect },
+    ),
+  )
+  return fetchMock
+}
+
+function montar(props: Partial<Parameters<typeof ZappyOuvirButton>[0]> = {}) {
+  render(
+    <VozDoZappyNaPlataforma ativa>
+      <ZappyOuvirButton textos={TEXTOS} {...props} />
+    </VozDoZappyNaPlataforma>,
+  )
+}
+
+describe('o "Ouvir" da plataforma na voz do Zappy', () => {
+  test('⭐⭐ pede à rota numa chamada só e toca os MP3 em sequência, sem a voz do navegador', async () => {
+    const fetchMock = espiarRota()
+    try {
+      montar()
+      fireEvent.click(await screen.findByRole('button', { name: 'Ouvir' }))
+      // Enquanto espera, o botão diz que está carregando (e não trava: um toque cancela).
+      expect(screen.queryByRole('button', { name: 'Carregando…' }) !== null).toBe(true)
+      await waitFor(() => expect(audio.falas()).toEqual([MP3(1)]))
+      act(() => audio.terminar())
+      expect(audio.falas()).toEqual([MP3(1), MP3(2)])
+      expect(pedidos).toEqual([{ textos: TEXTOS }])
+      expect(sintese.falas).toEqual([])
+    } finally {
+      fetchMock.mockRestore()
+    }
+  })
+
+  test('o segundo toque toca na hora, sem perguntar de novo à rota', async () => {
+    const fetchMock = espiarRota()
+    try {
+      montar()
+      fireEvent.click(await screen.findByRole('button', { name: 'Ouvir' }))
+      await waitFor(() => expect(audio.falas()).toEqual([MP3(1)]))
+      fireEvent.click(screen.getByRole('button', { name: 'Parar' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Ouvir' }))
+      // Sem espera: o MP3 sai dentro do próprio clique (é o que o iOS exige).
+      expect(audio.falas()).toEqual([MP3(1), MP3(1)])
+      expect(pedidos).toHaveLength(1)
+    } finally {
+      fetchMock.mockRestore()
+    }
+  })
+
+  test('a rota fora do ar: a fala inteira vai para a voz do navegador', async () => {
+    responder = () => Response.json({ error: { code: 'VOICE_UNAVAILABLE' } }, { status: 503 })
+    const fetchMock = espiarRota()
+    const aviso = spyOn(console, 'warn').mockImplementation(() => undefined)
+    try {
+      montar()
+      fireEvent.click(await screen.findByRole('button', { name: 'Ouvir' }))
+      await waitFor(() => expect(sintese.falas.length > 0).toBe(true))
+      expect(sintese.falas.join(' ')).toBe(TEXTOS.join(' '))
+      expect(audio.falas()).toEqual([])
+    } finally {
+      fetchMock.mockRestore()
+      aviso.mockRestore()
+    }
+  })
+
+  test('⚠️⚠️ um trecho sem voz (null): nada toca na voz do Zappy, nunca metade em cada voz', async () => {
+    responder = () => Response.json({ audios: [MP3(1), null] })
+    const fetchMock = espiarRota()
+    try {
+      montar()
+      fireEvent.click(await screen.findByRole('button', { name: 'Ouvir' }))
+      await waitFor(() => expect(sintese.falas.length > 0).toBe(true))
+      expect(sintese.falas.join(' ')).toBe(TEXTOS.join(' '))
+      expect(audio.falas()).toEqual([])
+    } finally {
+      fetchMock.mockRestore()
+    }
+  })
+
+  test('texto livre (o recado, o que a criança falou) nunca vai à rota', async () => {
+    const fetchMock = espiarRota()
+    try {
+      montar({ textos: ['Oi, eu sou a Lia e moro na rua tal.'], textoLivre: true })
+      fireEvent.click(await screen.findByRole('button', { name: 'Ouvir' }))
+      expect(pedidos).toEqual([])
+      expect(sintese.falas.length > 0).toBe(true)
+    } finally {
+      fetchMock.mockRestore()
+    }
+  })
+
+  test('fora do Kids (sem o provedor), o botão segue como sempre: voz do navegador, sem rota', async () => {
+    const fetchMock = espiarRota()
+    try {
+      render(<ZappyOuvirButton textos={TEXTOS} />)
+      fireEvent.click(await screen.findByRole('button', { name: 'Ouvir' }))
+      expect(pedidos).toEqual([])
+      expect(sintese.falas.join(' ')).toBe(TEXTOS.join(' '))
+    } finally {
+      fetchMock.mockRestore()
+    }
+  })
+})

@@ -20,7 +20,7 @@ import { learningCertificateRecord, readCertificateFact } from './certificate-st
 import { readCreationDraftStateRows } from './creation-draft-state-store'
 import { subjectCreationReadSelection } from './creation-source-gate'
 import type { Database } from './db'
-import { readLearningProgress } from './learning-activity-store'
+import { readConhecaTemasFeitos, readLearningProgress } from './learning-activity-store'
 import { assertLearningFactProvenance } from './learning-fact-provenance'
 import { readLearningLessonSubject } from './learning-lesson-subject'
 import { withLearningStorageRead } from './learning-storage-context'
@@ -121,6 +121,9 @@ export async function readQualifiedLearningSectionFacts(
       readLessonVideoPosition(tx, owner, lesson.id),
     ],
   )
+  const conhecaFeitos = lesson.blocks.some((block) => block.kind === 'conheca')
+    ? await readConhecaTemasFeitos(tx, owner)
+    : []
   const certificate = lesson.blocks.some((block) => block.kind === 'certificate')
     ? await readCertificateFact(tx, owner.userId, metadata.course.id, metadata.identity)
     : null
@@ -138,6 +141,7 @@ export async function readQualifiedLearningSectionFacts(
       ['studio', 'lesson-studio'],
       ['pinta', 'lesson-pinta'],
       ['molda', 'lesson-molda'],
+      ['pensa', 'lesson-pensa'],
     ] as const) {
       const ids = workspaces
         .filter((workspace) => workspace.kind === kind)
@@ -184,6 +188,7 @@ export async function readQualifiedLearningSectionFacts(
     drafts,
     freeOrder: cohortSectionsFreeOrder(cohortSource, mediatedSectionIds),
     ...(mediatedSectionIds?.size ? { mediatedSectionIds } : {}),
+    ...(conhecaFeitos.length ? { conhecaFeitos } : {}),
   }
 }
 

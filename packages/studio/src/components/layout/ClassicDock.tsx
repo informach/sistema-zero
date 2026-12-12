@@ -1,4 +1,5 @@
-import { type JSX, lazy, Suspense, useId, useState } from 'react'
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
+import { type JSX, lazy, Suspense, useEffect, useId, useRef, useState } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import { ErrorBoundary, IconChevronDown, IconChevronUp, IconRefresh } from '#ui'
 import { isPythonProject } from '../../core/editableProject'
@@ -60,6 +61,19 @@ export function ClassicDock({
   )
   const selected = useUIStore((s) => s.classicDock)
   const setSelected = useUIStore((s) => s.setClassicDock)
+  // Arquiteto (proposta visual de 11/12/2026, prancha F1): os casos de teste ficam à vista junto do
+  // palco. Com casos no projeto, a aba "Meus testes" abre uma vez ao montar; depois a criança
+  // abre e fecha como quiser.
+  const arquiteto = useCreatorPresentation()?.band === 'arquiteto'
+  const hasTests = useProjectStore((s) =>
+    Boolean(s.project && 'studentTests' in s.project && s.project.studentTests?.length),
+  )
+  const openedTests = useRef(false)
+  useEffect(() => {
+    if (openedTests.current || !arquiteto || !hasTests || variant === 'tab') return
+    openedTests.current = true
+    if (selected === 'closed') setSelected('tests')
+  }, [arquiteto, hasTests, selected, setSelected, variant])
   // No Python as Mensagens são também o "Experimentar comandos": o erro de um comando digitado
   // tem de aparecer ali, então só o JavaScript tira os erros das Mensagens.
   const messageCount = useLogsStore(
@@ -122,8 +136,19 @@ export function ClassicDock({
   }
   // `pro.dock.problems`, `pro.dock.investigate`, `pro.dock.performance` e `pro.dock.tests`: o
   // rótulo segue a aba.
+  // O Construtor (proposta visual de 11/12/2026, prancha F1): a aba Investigar é os "Valores do
+  // jogo" e abre sozinha na primeira vez, junto do palco.
+  const construtor = config.construtor && !python
   const label = (tab: OpenTab) =>
-    t(tab === 'console' ? `pro.dock.messages.${subject}` : `pro.dock.${tab}`)
+    construtor && tab === 'investigate'
+      ? t('pro.dock.values')
+      : t(tab === 'console' ? `pro.dock.messages.${subject}` : `pro.dock.${tab}`)
+  const abriuOsValores = useRef(false)
+  useEffect(() => {
+    if (!construtor || tabMode || abriuOsValores.current) return
+    abriuOsValores.current = true
+    if (selected === 'closed') setSelected('investigate')
+  }, [construtor, tabMode, selected, setSelected])
   // Os painéis ficam montados enquanto medem ou investigam, para desligar quando a gaveta fecha.
   const devtoolsMounted = useUIStore(
     (s) =>

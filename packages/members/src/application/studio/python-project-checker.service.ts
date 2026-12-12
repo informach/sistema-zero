@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto'
 import { DomainError, ValidationError } from '@sistemazero/core/errors'
 import { awaitWithSignal } from '@sistemazero/core/http'
 import {
+  EXECUTION_OBSERVED_MAX,
   isPythonProjectExecutionRule,
   judgePythonProjectExecution,
   preparePythonProjectExecution,
@@ -192,7 +193,7 @@ export class PythonProjectCheckerService {
           preparedConcepts = await awaitWithSignal(() => lease.prepareConcepts(), signal)
         let inspection: StudioPythonInspectionReport
         let programHealthy = false
-        let executed = new Map<string, { passed: boolean; detail?: string }>()
+        let executed = new Map<string, { passed: boolean; detail?: string; observado?: string }>()
         if (executionChecks.length) {
           const plan = await preparePythonProjectExecution(
             {
@@ -250,12 +251,17 @@ export class PythonProjectCheckerService {
               : !programHealthy
                 ? 'O programa precisa executar sem erros e responder à verificação.'
                 : result?.detail
+          const observado =
+            programHealthy && inspection.status === 'passed'
+              ? result?.observado?.slice(0, EXECUTION_OBSERVED_MAX)
+              : undefined
           return {
             checkId: check.id,
             passed,
             kind: execution ? ('execution' as const) : ('structure' as const),
             verifiedBy: 'server' as const,
             ...(message ? { message } : {}),
+            ...(observado ? { observado } : {}),
           }
         })
         await authorize()

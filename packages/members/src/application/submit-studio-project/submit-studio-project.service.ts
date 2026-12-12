@@ -17,6 +17,7 @@ import type { CourseAudience } from '../../domain/course/course'
 import {
   LessonNotFoundError,
   MoldaBlockNotFoundError,
+  PensaBlockNotFoundError,
   PintaBlockNotFoundError,
   StudioBlockNotFoundError,
 } from '../../domain/course/course.errors'
@@ -97,6 +98,7 @@ const SUBMISSION_LIMITS: Record<SubmissionBlockKind, { notFound: () => Error }> 
   studio: { notFound: () => new StudioBlockNotFoundError() },
   pinta: { notFound: () => new PintaBlockNotFoundError() },
   molda: { notFound: () => new MoldaBlockNotFoundError() },
+  pensa: { notFound: () => new PensaBlockNotFoundError() },
 }
 
 /**
@@ -202,7 +204,10 @@ export class SubmitStudioProjectService {
 
     if (
       // O bloco de Molda não tem entrega pela galeria (nem o campo).
-      Boolean(block.content.kind !== 'molda' && block.content.gallery) !== Boolean(gallery) ||
+      Boolean(
+        (block.content.kind === 'studio' || block.content.kind === 'pinta') &&
+          block.content.gallery,
+      ) !== Boolean(gallery) ||
       (isGallerySubmission(project) && !gallery) ||
       (isPintaLessonDelivery(project) && !documentSnapshot)
     )

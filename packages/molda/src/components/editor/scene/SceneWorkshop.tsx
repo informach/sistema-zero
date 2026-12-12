@@ -1,3 +1,4 @@
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import { type CSSProperties, useId, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { useStore } from 'zustand'
 import { COPY } from '../../../core/copy'
@@ -108,6 +109,8 @@ export function SceneWorkshop({
   resyncToStudio?: ResyncToStudio
   canResyncToStudio?: (id: string) => Promise<boolean>
 }) {
+  // Faísca (proposta visual de 11/12/2026): só o Modelar; pintar faces e animar ficam para depois.
+  const faisca = useCreatorPresentation()?.band === 'faisca'
   const workshop = useSceneWorkshop(editor)
   const sheetView = useScenePaintSheetView()
   const sheetOpen = workshop.area === 'sheet' || workshop.area === 'uv'
@@ -672,7 +675,7 @@ export function SceneWorkshop({
         help={<SceneFirstSteps key={document.id} compact inline context={mode} />}
         editor={editor}
         name={document.name}
-        tabs={<SceneModeTabs mode={mode} onChange={changeMode} />}
+        tabs={faisca ? undefined : <SceneModeTabs mode={mode} onChange={changeMode} />}
         onExit={onExit}
         beforeExit={() => studioSync.prepareExit(editor.getState().savedAsset)}
         backup={backup}
@@ -1274,7 +1277,11 @@ export function SceneWorkshop({
                         />
                       </div>
                     </RequiresTool>
-                    <SceneNodeProperties workshop={workshop} booleanTools={booleanTools} />
+                    <SceneNodeProperties
+                      workshop={workshop}
+                      booleanTools={booleanTools}
+                      viewport={exportViewport}
+                    />
                   </>
                 )}
               </SceneInspectorSections>

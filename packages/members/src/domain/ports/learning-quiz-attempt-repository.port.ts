@@ -12,6 +12,8 @@ export interface SaveLearningQuizAttempt {
   score: number
   passed: boolean
   answers: QuizAnswers
+  /** "Explique em uma frase": guardada com a tentativa, fora da nota. */
+  explanation?: string
   cooldownMs: number
 }
 

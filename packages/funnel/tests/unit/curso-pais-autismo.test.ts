@@ -149,7 +149,7 @@ describe('funil do curso da Vivianne', () => {
     expect(termo).not.toContain('1 (um) ano')
     expect(termo).toContain('não substitui o acompanhamento da criança')
     expect(termo).not.toMatch(/vitalíc|sem prazo|\bguia\b|vilão/i)
-    expect(AUTISMO_FRUSTRACOES.legal.termsVersion).toBe('curso-autismo-2026-11-26')
+    expect(AUTISMO_FRUSTRACOES.legal.termsVersion).toBe('curso-autismo-2026-12-10')
   })
 
   test('a oferta despacha o corpo próprio e a página pública usa o funil', async () => {

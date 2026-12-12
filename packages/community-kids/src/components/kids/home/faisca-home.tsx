@@ -1,191 +1,317 @@
-import type { LearnerTracksView } from '@sistemazero/core/band-tracks'
-import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
-import { badgeInfo } from '@sistemazero/member-shell/lib/badge-info'
-import { Check } from 'lucide-react'
+import type { CreativeToolId } from '@sistemazero/core/journey'
+import {
+  Blocks,
+  Box,
+  Check,
+  Lightbulb,
+  Lock,
+  Palette,
+  Play,
+  Undo2,
+  Users,
+  Volume2,
+} from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
-import { Thumb, TrackProgressBar } from '@/components/kids/band-tracks/track-parts'
-import { challengeGroups, mainTrack } from '@/lib/band-tracks'
-import { missionLabel } from '@/lib/mission-label'
-import type { GamificationMeView, MissionsMeView } from '@/lib/types'
-
-/** As cores dos círculos das conquistas ganhas (as das pranchas), na ordem. */
-const BADGE_COLORS = ['#d97a00', '#6b3fd1', '#0b7a3e', '#1b5cf3'] as const
-const SHOWN_BADGES = 4
+import { estrelasDoCurso } from '@/lib/faisca-stars'
+import type { HomeAction, HomeCreation, homeModel } from '@/lib/home-model'
+import { brilho, casas, cenaComposta } from '../faisca/cena-art'
+import { FaiscaApoios } from '../faisca/faisca-apoios'
+import {
+  corDa,
+  FAISCA_COR,
+  FaiscaBloco,
+  FaiscaBotao,
+  FaiscaCabecalho,
+  FaiscaEstrelas,
+  type FaiscaParte,
+  ZappyFala,
+} from '../faisca/faisca-parts'
+import { KidsMascot } from '../mascot'
+import { HomeRetry } from './home-retry'
 
 /**
- * Trilhas por faixa (U1, Início na faixa Faísca, pranchas Kids-Faísca e GK-Faísca): pouco texto,
- * cartões grandes com capa e o "Ouvir" que lê a tela. Sem ranking por padrão (a chave dos pais
- * liga): as moedas, a missão do dia e as conquistas ficam em destaque. A missão leva ao painel de
- * missões logo abaixo, onde fica o resgate.
+ * O Início da Faísca (proposta visual de 11/12/2026, pranchas P1 e P2). Uma decisão por tela:
+ * o herói com a cena do que continuar (ou as boas-vindas do Zappy na primeira vez), as três partes
+ * em blocos de cor e as criações da criança. O Zappy fala a instrução e tudo tem o Ouvir.
  */
 export function FaiscaHome({
   greetName,
-  continueSlot,
-  view,
-  gamification,
-  missions,
+  model,
+  creations,
+  liveSlot,
   pintaAvailable,
 }: {
   greetName: string | null
-  /** O "Continuar" da criação em andamento (o mesmo do Início das outras faixas). */
-  continueSlot: ReactNode
-  view: LearnerTracksView | null
-  gamification: GamificationMeView | null
-  missions: MissionsMeView | null
-  /** O Pinta abre para ela (a ferramenta da faixa e o produto): sem ele, o cartão não aparece. */
+  model: ReturnType<typeof homeModel>
+  creations: readonly HomeCreation[]
+  liveSlot?: ReactNode
   pintaAvailable: boolean
 }) {
-  const track = view ? mainTrack(view) : null
-  const hasChallenge = view ? challengeGroups(view).length > 0 : false
-  const coins = gamification?.coins?.balance ?? null
-  const mission = missions?.daily.find((item) => !item.claimed) ?? missions?.daily[0] ?? null
-  const missionText = mission
-    ? mission.goalType === 'track_item' && mission.target === 1
-      ? 'Faça um pedaço da sua trilha'
-      : missionLabel(mission)
-    : null
-  const badges = (gamification?.badges ?? []).flatMap((badge) => {
-    const info = badgeInfo(badge.slug)
-    return info ? [{ slug: badge.slug, title: info.title, unlockedAt: badge.unlockedAt }] : []
-  })
-  const unlocked = badges
-    .filter((badge) => badge.unlockedAt)
-    .sort((a, b) => (b.unlockedAt ?? '').localeCompare(a.unlockedAt ?? ''))
-    .slice(0, SHOWN_BADGES)
-  // As ganhas (as mais novas) e, se sobrar lugar, as próximas, apagadas, como na prancha.
-  const conquistas = [
-    ...unlocked.map((badge) => ({ ...badge, locked: false })),
-    ...badges
-      .filter((badge) => !badge.unlockedAt)
-      .slice(0, SHOWN_BADGES - unlocked.length)
-      .map((badge) => ({ ...badge, locked: true })),
-  ]
-  const saudacao = `Oi${greetName ? `, ${greetName}` : ''}!`
-  const cartoes = [
-    ...(pintaAvailable
-      ? [{ href: '/pinta', title: 'Pinta', label: 'Desenhar', color: '#6b3fd1', track: null }]
-      : []),
-    ...(track
-      ? [
-          {
-            href: `/trilhas/${track.id}`,
-            // "Jogos" na trilha de Criação de Jogos (a das pranchas); outra área, o nome dela.
-            title: track.areaSlug === 'criacao-de-jogos' ? 'Jogos' : track.name,
-            label: 'Minha trilha',
-            color: '#1b5cf3',
-            track,
-          },
-        ]
-      : []),
-    ...(hasChallenge
-      ? [
-          {
-            href: '/trilhas/desafio',
-            title: 'Desafio',
-            label: 'Ir além',
-            color: 'var(--sz-kids-amarelo)',
-            track: null,
-          },
-        ]
-      : []),
-  ]
+  const greeting = greetName ? `Oi, ${greetName}!` : 'Oi!'
+  const { state, primary } = model
+  const fala =
+    state === 'start' || !primary
+      ? 'Eu sou o Zappy! Vamos fazer o gato andar?'
+      : state === 'resume'
+        ? `Vamos continuar? ${primary.title}.`
+        : `O que vamos fazer agora? ${primary.title}.`
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="sz-display text-[clamp(2rem,4vw,2.75rem)] leading-none">{saudacao}</h1>
-        <ZappyOuvirButton
-          textos={[
-            saudacao,
-            ...cartoes.map((cartao) => `${cartao.title}: ${cartao.label}.`),
-            ...(missionText ? [`Missão de hoje: ${missionText}.`] : []),
-          ]}
-        />
-      </div>
-      {continueSlot}
-      <nav
-        aria-label="Para fazer agora"
-        className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))]"
-      >
-        {cartoes.map((cartao) => {
-          const desafio = cartao.title === 'Desafio'
-          return (
-            <Link
-              key={cartao.href}
-              href={cartao.href}
-              className={`kids-carta flex flex-col gap-3 p-5 ${desafio ? 'border-[#c98c00]! bg-[#fff8e6]!' : ''}`}
-            >
-              <Thumb color={cartao.color} label={cartao.title} className="h-36 w-full" />
-              <span className="sz-display text-center font-extrabold text-2xl">{cartao.label}</span>
-              {cartao.track ? (
-                <TrackProgressBar done={cartao.track.done} total={cartao.track.total} />
-              ) : null}
-            </Link>
-          )
-        })}
-      </nav>
-      {coins !== null || (mission && missionText) ? (
-        <div className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))]">
-          {coins !== null ? (
-            <Link href="/quarto" className="kids-carta flex items-center gap-4 p-5">
-              <span className="sz-display grid size-16 shrink-0 place-items-center rounded-full bg-(--sz-kids-amarelo) font-extrabold text-2xl">
-                {coins}
-              </span>
-              <span className="flex flex-col">
-                <span className="font-extrabold text-xl">Suas moedas</span>
-                <span className="text-muted-foreground">Compre coisas para o seu quarto</span>
-              </span>
-            </Link>
-          ) : null}
-          {mission && missionText ? (
-            <a href="#missoes" className="kids-carta flex items-center gap-4 p-5">
-              <span
-                className={`grid size-14 shrink-0 place-items-center rounded-full ${mission.completed ? 'bg-[#0b7a3e] text-white' : 'border-4 border-[#0b7a3e]'}`}
-              >
-                {mission.completed ? (
-                  <>
-                    <Check className="size-7" aria-hidden="true" />
-                    <span className="sr-only">Feita</span>
-                  </>
-                ) : null}
-              </span>
-              <span className="flex flex-col">
-                <span className="font-extrabold text-xl">Missão de hoje</span>
-                <span className="text-muted-foreground">{missionText}</span>
-              </span>
-            </a>
-          ) : null}
+    <div className="flex flex-col gap-8">
+      <FaiscaCabecalho
+        titulo={greeting}
+        fala={[greeting, fala, 'Aprender. Criar. Meu espaço.']}
+        extra={<FaiscaApoios />}
+      />
+      {liveSlot}
+      {model.hasReadFailure ? (
+        <div role="status" className="kids-carta flex flex-col gap-3 p-5">
+          <p className="font-bold text-lg">Algumas coisas não carregaram agora.</p>
+          <HomeRetry />
         </div>
       ) : null}
-      {conquistas.length > 0 ? (
-        <section aria-labelledby="minhas-conquistas" className="kids-carta flex flex-col gap-4 p-6">
-          <h2 id="minhas-conquistas" className="font-extrabold text-xl">
-            Minhas conquistas
-          </h2>
-          <ul className="m-0 grid list-none grid-cols-2 gap-3 p-0 sm:grid-cols-4">
-            {conquistas.map((badge, index) => (
-              <li
-                key={badge.slug}
-                className={`flex flex-col items-center gap-2 rounded-[18px] bg-[#f3f6fb] p-4 text-center ${badge.locked ? 'opacity-50' : ''}`}
-              >
-                <span
-                  aria-hidden="true"
-                  className="grid size-12 place-items-center rounded-full font-extrabold text-white"
-                  style={{
-                    backgroundColor: badge.locked
-                      ? '#9db7ff'
-                      : BADGE_COLORS[index % BADGE_COLORS.length],
-                  }}
-                >
-                  {badge.title.slice(0, 1).toUpperCase()}
-                </span>
-                <span className="font-extrabold text-sm">{badge.title}</span>
-                {badge.locked ? <span className="sr-only">(ainda não ganhou)</span> : null}
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
+      {state === 'start' || !primary ? (
+        <BoasVindas primary={primary} fala={fala} pintaAvailable={pintaAvailable} />
+      ) : (
+        <Retomar primary={primary} fala={fala} resume={state === 'resume'} />
+      )}
+      <nav aria-label="Escolha o que fazer" className="grid gap-7 md:grid-cols-3">
+        <FaiscaBloco
+          href="/trilhas"
+          parte="aprender"
+          titulo="Aprender"
+          desenho={<DesenhoTrilha />}
+        />
+        <FaiscaBloco href="/criar" parte="criar" titulo="Criar" desenho={<DesenhoFerramentas />} />
+        <FaiscaBloco
+          href="/perfil"
+          parte="espaco"
+          titulo="Meu espaço"
+          desenho={<KidsMascot expression="happy" className="size-36" />}
+        />
+      </nav>
+      {state === 'start' || !primary ? <Combinados /> : <SuasCriacoes creations={creations} />}
     </div>
+  )
+}
+
+function Retomar({
+  primary,
+  fala,
+  resume,
+}: {
+  primary: HomeAction
+  fala: string
+  resume: boolean
+}) {
+  const estrelas = primary.progress
+    ? estrelasDoCurso(primary.progress.completedLessons, primary.progress.totalLessons)
+    : null
+  const arte =
+    primary.coverImageUrl ??
+    cenaComposta({
+      fundo: 'praia',
+      extras: casas(900, 1010, 470) + brilho(1080, 390),
+      pecas: [
+        { id: 'estrela', x: 1080, y: 390, escala: 1.4 },
+        { id: 'gato', x: 860, y: 440, escala: 2 },
+      ],
+    })
+  return (
+    <section
+      aria-labelledby="faisca-retomar"
+      className="fx-hero min-h-[26rem]"
+      style={corDa('inicio')}
+    >
+      <div className="fx-hero-arte">
+        <img src={arte} alt="" width={1180} height={600} />
+      </div>
+      <div className="relative flex min-h-[26rem] flex-col justify-between gap-6 p-6 md:p-8">
+        <ZappyFala texto={fala} tamanho="size-32" className="max-w-2xl" />
+        <div className="kids-carta flex w-fit max-w-full flex-wrap items-center gap-6 p-5 md:p-6">
+          <div className="flex min-w-0 flex-col gap-2 text-(--sz-ink)">
+            <span className="font-black text-(--sz-action) text-sm uppercase tracking-[0.08em]">
+              {primary.kind === 'course'
+                ? 'Curso'
+                : primary.kind === 'creation'
+                  ? 'Criação'
+                  : 'Proposta'}
+            </span>
+            <h2 id="faisca-retomar" className="sz-display text-3xl">
+              {primary.title}
+            </h2>
+            {estrelas !== null ? <FaiscaEstrelas acesas={estrelas} /> : null}
+          </div>
+          <FaiscaBotao
+            href={primary.href}
+            grande
+            icone={<Play className="size-7" fill="currentColor" aria-hidden />}
+          >
+            {resume ? 'Continuar' : 'Abrir'}
+          </FaiscaBotao>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function BoasVindas({
+  primary,
+  fala,
+  pintaAvailable,
+}: {
+  primary: HomeAction | null
+  fala: string
+  pintaAvailable: boolean
+}) {
+  const arte = cenaComposta({
+    fundo: 'praia',
+    pecas: [
+      { id: 'gato', x: 790, y: 430, escala: 2.6 },
+      { id: 'estrela', x: 1060, y: 400, escala: 1.6 },
+      { id: 'peixe', x: 1010, y: 540, escala: 1 },
+    ],
+  })
+  return (
+    <section aria-label="Boas-vindas" className="fx-hero min-h-[32rem]" style={corDa('inicio')}>
+      <div className="fx-hero-arte">
+        <img src={arte} alt="" width={1180} height={600} />
+      </div>
+      <div className="relative flex max-w-2xl flex-col gap-7 p-6 md:p-10">
+        <ZappyFala texto={fala} pose="celebrating" tamanho="size-36" />
+        <div className="flex flex-col items-start gap-4">
+          <FaiscaBotao
+            href={primary?.href ?? '/trilhas'}
+            grande
+            icone={<Play className="size-7" fill="currentColor" aria-hidden />}
+          >
+            Começar
+          </FaiscaBotao>
+          <FaiscaBotao
+            href={pintaAvailable ? '/pinta' : '/criar'}
+            grande
+            branco
+            icone={<Palette className="size-7" aria-hidden />}
+          >
+            {pintaAvailable ? 'Quero desenhar' : 'Quero criar'}
+          </FaiscaBotao>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+const COMBINADOS = [
+  { Icone: Users, fundo: '#fff3c4', cor: '#8a5a00', texto: 'Um adulto fica com você.' },
+  { Icone: Volume2, fundo: '#e2ebff', cor: '#1b5cf3', texto: 'Toque em Ouvir para escutar.' },
+  { Icone: Undo2, fundo: '#dcf0e4', cor: '#0b7a54', texto: 'Errou? Dá para voltar.' },
+] as const
+
+function Combinados() {
+  return (
+    <ul className="m-0 grid list-none gap-5 p-0 lg:grid-cols-3 lg:gap-7">
+      {COMBINADOS.map(({ Icone, fundo, cor, texto }) => (
+        <li key={texto} className="kids-carta flex items-center gap-5 p-6">
+          <span
+            className="grid size-20 shrink-0 place-items-center rounded-[1.5rem]"
+            style={{ background: fundo, color: cor }}
+          >
+            <Icone className="size-11" aria-hidden />
+          </span>
+          <p className="sz-display text-2xl leading-tight">{texto}</p>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+/** O selo de cada ferramenta nas miniaturas das criações. */
+export const FAISCA_FERRAMENTA: Record<
+  CreativeToolId,
+  { Icone: typeof Palette; parte: FaiscaParte; nome: string }
+> = {
+  pinta: { Icone: Palette, parte: 'pinta', nome: 'Pinta' },
+  molda: { Icone: Box, parte: 'molda', nome: 'Molda' },
+  'estudio-completo': { Icone: Blocks, parte: 'estudio', nome: 'Estúdio' },
+  pensa: { Icone: Lightbulb, parte: 'pensa', nome: 'Pensa' },
+}
+
+function SuasCriacoes({ creations }: { creations: readonly HomeCreation[] }) {
+  if (!creations.length) return null
+  return (
+    <section aria-labelledby="faisca-criacoes" className="flex flex-col gap-5">
+      <div className="flex flex-wrap items-center gap-4">
+        <h2 id="faisca-criacoes" className="sz-display text-4xl">
+          Suas criações
+        </h2>
+        <Link
+          href="/criar"
+          prefetch={false}
+          className="ml-auto font-black text-(--sz-action) text-xl"
+        >
+          Ver todas
+        </Link>
+      </div>
+      <ul className="m-0 grid list-none gap-6 p-0 sm:grid-cols-2 lg:grid-cols-4">
+        {creations.slice(0, 4).map((creation) => {
+          const ferramenta = creation.tool ? FAISCA_FERRAMENTA[creation.tool] : null
+          const parte = ferramenta?.parte ?? 'criar'
+          const Icone = ferramenta?.Icone ?? Check
+          return (
+            <li key={`${creation.href}|${creation.title}`}>
+              <Link href={creation.href} prefetch={false} className="flex flex-col gap-3">
+                <span
+                  className="fx-bloco grid aspect-[8/5] min-h-0 place-items-center"
+                  style={corDa(parte)}
+                >
+                  <span
+                    className="fx-peca size-24 rounded-[1.6rem]"
+                    style={{ color: FAISCA_COR[parte].cor }}
+                  >
+                    <Icone className="size-14" aria-hidden />
+                  </span>
+                </span>
+                <span className="px-1 font-extrabold text-lg">{creation.title}</span>
+              </Link>
+            </li>
+          )
+        })}
+      </ul>
+    </section>
+  )
+}
+
+/** O desenho do bloco Aprender: o caminho com o feito, o de agora e o que vem. */
+function DesenhoTrilha() {
+  return (
+    <span aria-hidden className="flex items-center gap-2">
+      <span className="grid size-14 place-items-center rounded-full bg-(--sz-yellow) text-[#7a4a00] shadow-[0_5px_0_#b98100]">
+        <Check className="size-8" strokeWidth={3.5} />
+      </span>
+      <span className="h-2 w-5 rounded-full bg-white/50" />
+      <span className="grid size-20 place-items-center rounded-full border-[5px] border-white bg-(--sz-action) text-white shadow-[0_6px_0_var(--sz-action-step)]">
+        <Play className="size-9" fill="currentColor" />
+      </span>
+      <span className="h-2 w-5 rounded-full bg-white/50" />
+      <span className="grid size-12 place-items-center rounded-full bg-white/30 text-white">
+        <Lock className="size-6" />
+      </span>
+    </span>
+  )
+}
+
+/** O desenho do bloco Criar: as quatro ferramentas. */
+function DesenhoFerramentas() {
+  return (
+    <span aria-hidden className="grid grid-cols-2 gap-3.5">
+      {(['pinta', 'molda', 'estudio-completo', 'pensa'] as const).map((id) => {
+        const { Icone, parte } = FAISCA_FERRAMENTA[id]
+        return (
+          <span key={id} className="fx-peca size-20" style={{ color: FAISCA_COR[parte].cor }}>
+            <Icone className="size-11" />
+          </span>
+        )
+      })}
+    </span>
   )
 }

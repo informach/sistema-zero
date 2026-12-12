@@ -76,6 +76,11 @@ export interface SceneViewportPort {
   setIsolation(ids: readonly string[] | null): void
   setView(view: CameraView): void
   setGridVisible?(visible: boolean): void
+  /**
+   * As casas da mesa nas bordas do chão (letras nas linhas, números nas colunas) para o Explorador
+   * e o Construtor. Só na tela: nunca entra nas fotos nem na exportação.
+   */
+  setGroundLabels?(visible: boolean): void
   /** O molde do host (28/10/2026): a caixa e a frente rosa, só na tela. */
   setMoldeGuide?(guide: { min: Vec3; max: Vec3 } | null): void
   /** Raio-X: peças semitransparentes só na oficina; o material guardado não muda. */
@@ -112,7 +117,8 @@ export interface SceneViewportPort {
   /** Foto da criação guardada; `null` quando não há o que fotografar ou o palco não pode. */
   renderThumb(): string | null
   /** Clean photograph of the saved geometry. Session-only PNG; never a gallery stamp. */
-  captureImage?(size: number, angle: number): string | null
+  /** `elevation` é a altura do olhar (padrão 0.5); 0 olha de frente e um valor alto, de cima. */
+  captureImage?(size: number, angle: number, elevation?: number): string | null
   dispose(): void
 }
 

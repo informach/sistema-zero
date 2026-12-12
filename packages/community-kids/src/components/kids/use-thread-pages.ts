@@ -2,9 +2,9 @@
 
 import { useCallback, useRef, useState } from 'react'
 import { toast } from 'sonner'
-import { apiGet } from '@/lib/api'
+import { type ApiError, apiGet } from '@/lib/api'
 import type { HubPage, HubThreadView } from '@/lib/types'
-import { type MuralSort, sortQuery } from './mural-sort'
+import { listaQuery, type MuralSort } from './mural-sort'
 
 const enc = encodeURIComponent
 
@@ -18,16 +18,24 @@ const enc = encodeURIComponent
  * listas; e, até a primeira página nova chegar, o botão seguia na tela com o cursor antigo, que o
  * hub recusa na ordem nova.
  */
-export function useThreadPages(channelId: string | null, sort: MuralSort) {
+export function useThreadPages(
+  channelId: string | null,
+  sort: MuralSort,
+  onAudienceChange?: () => void,
+  /** O Mural do Construtor: cada post traz o primeiro comentário (ver `listaQuery`). */
+  primeiroComentario = false,
+) {
   const [threads, setThreads] = useState<HubThreadView[]>([])
   const [cursor, setCursor] = useState<string | null>(null)
   const [hasMore, setHasMore] = useState(false)
   const [loadingMore, setLoadingMore] = useState(false)
   const turn = useRef(0)
+  const band = useRef<HubPage<HubThreadView>['audienceBand']>(undefined)
 
   /** Recomeça a lista e devolve a vez desta carga. Sem cursor, some o "Carregar mais". */
   const restart = useCallback(() => {
     turn.current += 1
+    setThreads([])
     setCursor(null)
     setHasMore(false)
     setLoadingMore(false)
@@ -37,11 +45,17 @@ export function useThreadPages(channelId: string | null, sort: MuralSort) {
   /** A carga ainda é a da vez? Um recomeço depois dela a aposenta. */
   const isTurn = useCallback((t: number) => t === turn.current, [])
 
-  const showFirstPage = useCallback((page: HubPage<HubThreadView>) => {
-    setThreads(page.items)
-    setCursor(page.nextCursor)
-    setHasMore(page.hasMore)
-  }, [])
+  const showFirstPage = useCallback(
+    (page: HubPage<HubThreadView>) => {
+      const changed = band.current !== undefined && band.current !== page.audienceBand
+      band.current = page.audienceBand
+      setThreads(page.items)
+      setCursor(page.nextCursor)
+      setHasMore(page.hasMore)
+      if (changed) onAudienceChange?.()
+    },
+    [onAudienceChange],
+  )
 
   const loadMore = useCallback(async () => {
     if (!channelId || !cursor || loadingMore) return
@@ -49,19 +63,31 @@ export function useThreadPages(channelId: string | null, sort: MuralSort) {
     setLoadingMore(true)
     try {
       const page = await apiGet<HubPage<HubThreadView>>(
-        `/api/hub/channels/${enc(channelId)}/threads?cursor=${enc(cursor)}${sortQuery(sort, '&')}`,
+        `/api/hub/channels/${enc(channelId)}/threads?cursor=${enc(cursor)}${listaQuery(sort, primeiroComentario, '&')}`,
       )
       if (t !== turn.current) return
+      if (band.current !== page.audienceBand) {
+        restart()
+        onAudienceChange?.()
+        return
+      }
       setThreads((prev) => [...prev, ...page.items])
       setCursor(page.nextCursor)
       setHasMore(page.hasMore)
-    } catch {
+    } catch (error) {
+      if (t === turn.current && (error as ApiError).code === 'MURAL_BAND_CHANGED') {
+        restart()
+        onAudienceChange?.()
+        return
+      }
       // A mensagem do hub (um cursor recusado, por exemplo) não é para criança.
       if (t === turn.current) toast.error('Não consegui trazer mais agora. Tente de novo!')
     } finally {
       if (t === turn.current) setLoadingMore(false)
     }
-  }, [channelId, cursor, loadingMore, sort])
+  }, [channelId, cursor, loadingMore, sort, primeiroComentario, restart, onAudienceChange])
 
-  return { threads, hasMore, loadingMore, restart, isTurn, showFirstPage, loadMore }
+  // A busca da primeira página (ordem e primeiro comentário): quem carrega a lista usa esta.
+  const firstPageQuery = listaQuery(sort, primeiroComentario, '?')
+  return { threads, hasMore, loadingMore, restart, isTurn, showFirstPage, loadMore, firstPageQuery }
 }

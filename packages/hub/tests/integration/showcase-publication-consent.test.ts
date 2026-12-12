@@ -29,8 +29,10 @@ describe('P1-14: publicação no Mural e escolha do responsável', () => {
         },
       },
     })
+    ctx.members.fixturePersonalBand = 'construtor'
     const space = await ctx.repo.createSpace({
       slug: 'mural-dos-criadores',
+      wallKind: 'criadores',
       name: 'Mural dos Criadores',
       description: null,
       iconUrl: null,

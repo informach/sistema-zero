@@ -24,6 +24,7 @@ import {
   type LessonWithContent,
   type Module,
   type ModuleWithLessons,
+  normalizeSituations,
 } from '../../src/domain/course/course'
 import {
   CloneSameAudienceError,
@@ -768,7 +769,8 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
       if (
         block.content.kind !== 'studio' &&
         block.content.kind !== 'pinta' &&
-        block.content.kind !== 'molda'
+        block.content.kind !== 'molda' &&
+        block.content.kind !== 'pensa'
       )
         continue
       const lesson = this.lessons.find((l) => l.id === block.lessonId)
@@ -854,6 +856,8 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
       version: _version,
       salesPageUrl,
       salesOfferRef,
+      deliverable,
+      situations,
       studioUnlockBlocks,
       audience,
       sequentialLock,
@@ -875,6 +879,9 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
     const metadata: Record<string, unknown> = {}
     if (salesPageUrl) metadata.salesPageUrl = salesPageUrl
     if (salesOfferRef) metadata.salesOfferRef = salesOfferRef
+    if (deliverable?.trim()) metadata.deliverable = deliverable.trim()
+    if (normalizeSituations(situations).length > 0)
+      metadata.situations = normalizeSituations(situations)
     const blocks = (studioUnlockBlocks ?? [])
       .map((type) => type.trim())
       .filter((type) => type.length > 0)
@@ -2166,7 +2173,8 @@ export class InMemoryStudioSubmissionRepository implements StudioSubmissionRepos
       .slice(0, limit)
       .map((s) => ({
         blockId: s.blockId,
-        blockKind: ((kind) => (kind === 'pinta' || kind === 'molda' ? kind : 'studio'))(
+        blockKind: ((kind) =>
+          kind === 'pinta' || kind === 'molda' || kind === 'pensa' ? kind : 'studio')(
           this.courses?.blocks.find((block) => block.id === s.blockId)?.kind,
         ),
         lessonId: s.lessonId,
@@ -3153,6 +3161,33 @@ export class InMemoryGamificationRepository implements GamificationRepository {
       if (blocks.length > 0) out.push({ courseId: ce.sourceId, blocks })
     }
     return out
+  }
+
+  async listActivityDates(
+    userId: string,
+    audience: CourseAudience,
+    fromDate: string,
+    toDate: string,
+  ): Promise<string[]> {
+    const days = new Set(
+      this.events
+        .filter((e) => e.userId === userId && e.audience === audience && e.amount > 0)
+        .map((e) => localDateSaoPaulo(e.createdAt))
+        .filter((d) => d >= fromDate && d <= toDate),
+    )
+    return [...days].sort()
+  }
+
+  async sumXpOnDate(userId: string, audience: CourseAudience, date: string): Promise<number> {
+    return this.events
+      .filter(
+        (e) =>
+          e.userId === userId &&
+          e.audience === audience &&
+          e.amount > 0 &&
+          localDateSaoPaulo(e.createdAt) === date,
+      )
+      .reduce((total, e) => total + e.amount, 0)
   }
 
   async getStudioUnlockRevision(userId: string, audience: CourseAudience): Promise<string> {

@@ -1,3 +1,4 @@
+import { CreatorPresentationControls } from '@sistemazero/ui/creator-presentation-controls'
 import { type JSX, useEffect, useState } from 'react'
 import { useStore } from 'zustand'
 import type { PintaWorkshopAsset } from '../../core/assetMemory'
@@ -70,6 +71,7 @@ export function FocalEditorScreen({
     <div className="flex min-h-0 flex-1 flex-col">
       <header className="pin-bar shrink-0">
         {chrome?.menu ? <HostMenuButton menu={chrome.menu} /> : null}
+        <CreatorPresentationControls />
         <IconButton
           tone="quiet"
           aria-label={COPY.editor.back}

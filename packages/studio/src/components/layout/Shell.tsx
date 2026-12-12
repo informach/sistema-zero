@@ -1,3 +1,4 @@
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import type { JSX } from 'react'
 import { lazy, Suspense, useId, useRef } from 'react'
 import { Panel, PanelGroup, PanelResizeHandle } from 'react-resizable-panels'
@@ -52,6 +53,7 @@ export function Shell({
   canToggleTheme,
   onRenderError,
 }: ShellProps): JSX.Element {
+  const presentation = useCreatorPresentation()
   const { hasProject, projectId, projectMode, isPro } = useProjectStore(
     useShallow((s) => ({
       hasProject: Boolean(s.project),
@@ -97,7 +99,11 @@ export function Shell({
           sempre montado: trocar de tamanho só troca o valor, nada remonta (regra 12). */}
       <StudioSheetProvider value={isPro && proLayoutTier(layout.width) === 'phone'}>
         <LegacyAIEntryPoints />
-        <div ref={rootRef} className="relative flex h-full flex-col bg-sz-bg text-sz-fg">
+        <div
+          data-creator-reduced-motion={presentation?.supports.reducedMotion || undefined}
+          ref={rootRef}
+          className="relative flex h-full flex-col bg-sz-bg text-sz-fg"
+        >
           {/* Só monta o layout DEPOIS de medir a largura. `width` começa em 0 (que
             cai no branch wide); pintar o wide e trocar para o narrow no frame
             seguinte REMONTARIA os editores pesados (Blockly/Monaco) e abria

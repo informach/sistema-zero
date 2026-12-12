@@ -1,7 +1,7 @@
-import { and, asc, eq, isNull, lte } from 'drizzle-orm'
+import { and, asc, eq, isNull, lte, sql } from 'drizzle-orm'
 import type { StudioEventRepository } from '../../../domain/ports/studio-event-repository.port'
 import type { Database } from './db'
-import { studioPublicationEvents } from './schema'
+import { studioPublicationEvents, threads } from './schema'
 
 export class DrizzleStudioEventRepository implements StudioEventRepository {
   constructor(private readonly db: Database) {}
@@ -14,6 +14,7 @@ export class DrizzleStudioEventRepository implements StudioEventRepository {
         .where(
           and(
             isNull(studioPublicationEvents.deliveredAt),
+            sql`exists (select 1 from ${threads} where ${threads.id} = ${studioPublicationEvents.threadId} and ${threads.status} = 'visible')`,
             lte(studioPublicationEvents.nextAttemptAt, now),
           ),
         )

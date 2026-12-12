@@ -4,7 +4,20 @@ import type { CreatorCapability } from '@sistemazero/core/creator-tools'
 /** Trilhas por faixa (T8): a política de ferramentas de cada faixa (sem linha = padrão do core). */
 export interface ToolPolicyRepository {
   policy(): Promise<Map<AgeBand, CreatorCapability[]>>
-  save(band: AgeBand, capabilities: readonly CreatorCapability[], actorId: string): Promise<void>
+  entries(): Promise<
+    readonly { band: AgeBand; capabilities: readonly CreatorCapability[]; revision: string }[]
+  >
+  history(
+    band: AgeBand,
+  ): Promise<
+    readonly { capabilities: readonly CreatorCapability[]; actorId: string; revision: string }[]
+  >
+  save(
+    band: AgeBand,
+    capabilities: readonly CreatorCapability[],
+    actorId: string,
+    expectedRevision: string | null,
+  ): Promise<{ capabilities: readonly CreatorCapability[]; revision: string }>
 }
 
 /** O que a criança já tem fora da faixa de agora. */
@@ -39,7 +52,7 @@ export interface LearnerToolsRepository {
 
 /**
  * Lote FA: o portão das ferramentas do adulto (a faixa Realizador ∪ o que a conta já tinha
- * ganhado). Recusa com 403 a ferramenta que o adulto não tem; a equipe (`privileged`) tem todas.
+ * ganhado). Recusa com 403 a ferramenta que o adulto não tem. Equipe segue a mesma política.
  */
 export interface AdultToolGate {
   assert(userId: string, capability: CreatorCapability, privileged?: boolean): Promise<void>

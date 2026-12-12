@@ -1,0 +1,359 @@
+{
+  "capturedAt": "2026-12-11T01:49:13.533Z",
+  "viewport": {
+    "width": 1441,
+    "height": 936
+  },
+  "conditions": "New browser context copies existing authorized session in memory; fresh browser cache for first pass; shared cache for warm pass; no configured CPU/network throttling. mainAndFontsMs requires visible main + document.fonts.ready; quiet waits networkidle before Paint/CLS capture. Single sample per route/pass; not p95. No user content recorded.",
+  "rows": [
+    {
+      "pass": "fresh-context",
+      "path": "/",
+      "status": 200,
+      "mainAndFontsMs": 4309,
+      "quiet": true,
+      "finalPath": "/",
+      "ttfbMs": 3374,
+      "domReadyMs": 4268,
+      "loadMs": 4437,
+      "fcpMs": 4096,
+      "lcpMs": 4480,
+      "cls": 0.0030267106834486173,
+      "resources": 34,
+      "transferBytes": 737829,
+      "hasMain": true
+    },
+    {
+      "pass": "fresh-context",
+      "path": "/trilhas",
+      "status": 200,
+      "mainAndFontsMs": 1071,
+      "quiet": true,
+      "finalPath": "/trilhas",
+      "ttfbMs": 387,
+      "domReadyMs": 1058,
+      "loadMs": 1242,
+      "fcpMs": 676,
+      "lcpMs": 676,
+      "cls": 0,
+      "resources": 40,
+      "transferBytes": 11708,
+      "hasMain": true
+    },
+    {
+      "pass": "fresh-context",
+      "path": "/criar",
+      "status": 200,
+      "mainAndFontsMs": 1063,
+      "quiet": true,
+      "finalPath": "/criar",
+      "ttfbMs": 394,
+      "domReadyMs": 1028,
+      "loadMs": 1035,
+      "fcpMs": 772,
+      "lcpMs": 1072,
+      "cls": 0.0015564348695807314,
+      "resources": 35,
+      "transferBytes": 10066,
+      "hasMain": true
+    },
+    {
+      "pass": "fresh-context",
+      "path": "/perfil",
+      "status": 200,
+      "mainAndFontsMs": 905,
+      "quiet": true,
+      "finalPath": "/perfil",
+      "ttfbMs": 406,
+      "domReadyMs": 810,
+      "loadMs": 1019,
+      "fcpMs": 936,
+      "lcpMs": 936,
+      "cls": 0,
+      "resources": 33,
+      "transferBytes": 16053,
+      "hasMain": true
+    },
+    {
+      "pass": "fresh-context",
+      "path": "/ranking",
+      "status": 200,
+      "mainAndFontsMs": 851,
+      "quiet": true,
+      "finalPath": "/ranking",
+      "ttfbMs": 464,
+      "domReadyMs": 829,
+      "loadMs": 1036,
+      "fcpMs": 728,
+      "lcpMs": 728,
+      "cls": 0,
+      "resources": 31,
+      "transferBytes": 8181,
+      "hasMain": true
+    },
+    {
+      "pass": "fresh-context",
+      "path": "/mural-dos-criadores",
+      "status": 200,
+      "mainAndFontsMs": 723,
+      "quiet": true,
+      "finalPath": "/mural-dos-criadores",
+      "ttfbMs": 376,
+      "domReadyMs": 692,
+      "loadMs": 910,
+      "fcpMs": 756,
+      "lcpMs": 1240,
+      "cls": 0,
+      "resources": 38,
+      "transferBytes": 80988,
+      "hasMain": true
+    },
+    {
+      "pass": "fresh-context",
+      "path": "/clube-dos-criadores",
+      "status": 200,
+      "mainAndFontsMs": 800,
+      "quiet": true,
+      "finalPath": "/clube-dos-criadores",
+      "ttfbMs": 413,
+      "domReadyMs": 783,
+      "loadMs": 976,
+      "fcpMs": 1092,
+      "lcpMs": 1092,
+      "cls": 0,
+      "resources": 37,
+      "transferBytes": 2823,
+      "hasMain": true
+    },
+    {
+      "pass": "warm-context",
+      "path": "/",
+      "status": 200,
+      "mainAndFontsMs": 1133,
+      "quiet": true,
+      "finalPath": "/",
+      "ttfbMs": 435,
+      "domReadyMs": 1121,
+      "loadMs": 1289,
+      "fcpMs": 1092,
+      "lcpMs": 1092,
+      "cls": 0.0030267106834486173,
+      "resources": 34,
+      "transferBytes": 2334,
+      "hasMain": true
+    },
+    {
+      "pass": "warm-context",
+      "path": "/trilhas",
+      "status": 200,
+      "mainAndFontsMs": 787,
+      "quiet": true,
+      "finalPath": "/trilhas",
+      "ttfbMs": 441,
+      "domReadyMs": 774,
+      "loadMs": 954,
+      "fcpMs": 532,
+      "lcpMs": 532,
+      "cls": 0,
+      "resources": 40,
+      "transferBytes": 9364,
+      "hasMain": true
+    },
+    {
+      "pass": "warm-context",
+      "path": "/criar",
+      "status": 200,
+      "mainAndFontsMs": 969,
+      "quiet": true,
+      "finalPath": "/criar",
+      "ttfbMs": 380,
+      "domReadyMs": 957,
+      "loadMs": 958,
+      "fcpMs": 780,
+      "lcpMs": 1080,
+      "cls": 0.0015564348695807314,
+      "resources": 35,
+      "transferBytes": 4387,
+      "hasMain": true
+    },
+    {
+      "pass": "warm-context",
+      "path": "/perfil",
+      "status": 200,
+      "mainAndFontsMs": 983,
+      "quiet": true,
+      "finalPath": "/perfil",
+      "ttfbMs": 404,
+      "domReadyMs": 937,
+      "loadMs": 1107,
+      "fcpMs": 952,
+      "lcpMs": 984,
+      "cls": 0,
+      "resources": 33,
+      "transferBytes": 2690,
+      "hasMain": true
+    },
+    {
+      "pass": "warm-context",
+      "path": "/ranking",
+      "status": 200,
+      "mainAndFontsMs": 859,
+      "quiet": true,
+      "finalPath": "/ranking",
+      "ttfbMs": 462,
+      "domReadyMs": 835,
+      "loadMs": 1046,
+      "fcpMs": 672,
+      "lcpMs": 672,
+      "cls": 0,
+      "resources": 31,
+      "transferBytes": 2334,
+      "hasMain": true
+    },
+    {
+      "pass": "warm-context",
+      "path": "/mural-dos-criadores",
+      "status": 200,
+      "mainAndFontsMs": 695,
+      "quiet": true,
+      "finalPath": "/mural-dos-criadores",
+      "ttfbMs": 397,
+      "domReadyMs": 667,
+      "loadMs": 883,
+      "fcpMs": 780,
+      "lcpMs": 1396,
+      "cls": 0,
+      "resources": 38,
+      "transferBytes": 2823,
+      "hasMain": true
+    },
+    {
+      "pass": "warm-context",
+      "path": "/clube-dos-criadores",
+      "status": 200,
+      "mainAndFontsMs": 856,
+      "quiet": true,
+      "finalPath": "/clube-dos-criadores",
+      "ttfbMs": 373,
+      "domReadyMs": 821,
+      "loadMs": 1038,
+      "fcpMs": 876,
+      "lcpMs": 1328,
+      "cls": 0,
+      "resources": 37,
+      "transferBytes": 2823,
+      "hasMain": true
+    }
+  ],
+  "pageErrors": 0,
+  "failedRequests": [
+    {
+      "path": "/api/usage/heartbeat",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "path": "/api/usage/heartbeat",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "path": "/api/usage/heartbeat",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "path": "/api/usage/heartbeat",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "path": "/api/usage/heartbeat",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "path": "/api/usage/heartbeat",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "path": "/api/usage/heartbeat",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "path": "/api/usage/heartbeat",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "path": "/api/usage/heartbeat",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "path": "/api/usage/heartbeat",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "path": "/api/usage/heartbeat",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "path": "/api/usage/heartbeat",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "path": "/api/usage/heartbeat",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "path": "/api/usage/heartbeat",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "path": "/api/usage/heartbeat",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "path": "/api/usage/heartbeat",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "path": "/api/usage/heartbeat",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "path": "/api/usage/heartbeat",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "path": "/api/usage/heartbeat",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "path": "/api/usage/heartbeat",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "path": "/api/usage/heartbeat",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "path": "/api/usage/heartbeat",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "path": "/api/usage/heartbeat",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "path": "/api/usage/heartbeat",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "path": "/api/usage/heartbeat",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "path": "/api/usage/heartbeat",
+      "error": "net::ERR_ABORTED"
+    }
+  ],
+  "kind": "post-publication-performance-diagnostic",
+  "band": "inventor",
+  "commit": "a61e0cc88e202713382f2b419b3cd511c374cf3a",
+  "baselineComparability": "Historical baseline-v3 uses a different profile/band. Same viewport/cache-pass code; not a same-profile before/after comparison or causal speed claim."
+}

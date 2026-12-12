@@ -61,6 +61,8 @@ export const rooms = multiplayer.table(
     processId: uuid('process_id').notNull(),
     leaseUntil: instant('lease_until').notNull(),
     accessEnd: instant('access_end'),
+    /** Próxima reconferência dos direitos (Etapa 5.1); a sala retomada herda. */
+    rightsRecheckAt: instant('rights_recheck_at'),
     rightsEpoch: bigint('rights_epoch', { mode: 'number' }).notNull(),
     policyVersion: bigint('policy_version', { mode: 'number' }).notNull(),
     rulesHash: text('rules_hash').notNull(),
@@ -369,6 +371,8 @@ export const admissionRequests = multiplayer.table(
     approvedByAccountId: uuid('approved_by_account_id'),
     consentVersion: bigint('consent_version', { mode: 'number' }).notNull().default(0),
     consentHash: text('consent_hash'),
+    /** Etapa 5.3: o nome de exibição que quem hospeda vê no pedido (o da sessão, nunca do corpo). */
+    displayLabel: text('display_label'),
     createdAt: instant('created_at').notNull().defaultNow(),
     expiresAt: instant('expires_at').notNull(),
     decidedAt: instant('decided_at'),
@@ -389,6 +393,10 @@ export const admissionRequests = multiplayer.table(
       sql`${t.status} <> 'approved' or (${t.approvedByAccountId} is not null and ${t.consentVersion} > 0 and ${t.consentHash} ~ '^[a-f0-9]{64}$' and ${t.decidedAt} is not null)`,
     ),
     strictCheck('admission_expiry_order', sql`${t.expiresAt} > ${t.createdAt}`),
+    strictCheck(
+      'admission_label_length',
+      sql`${t.displayLabel} is null or char_length(${t.displayLabel}) between 1 and 60`,
+    ),
     uniqueIndex('admission_pending_profile_uq')
       .on(t.roomId, t.profileId)
       .where(sql`${t.status} = 'pending'`),

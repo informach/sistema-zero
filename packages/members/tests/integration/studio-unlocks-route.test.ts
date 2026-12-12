@@ -63,6 +63,16 @@ function withUnlocks(
  * inteiro uma vez nesta mesma fatia — daí este arquivo.
  */
 describe('Members HTTP — GET /members/studio/unlocks', () => {
+  test('a query de celebração serve os blocos de curso na mesma identidade', async () => {
+    const { app, courses, gamification } = buildApp()
+    const seeded = seedSampleCourse(courses, 'celebracao', 'published', 'kids')
+    withUnlocks(courses, seeded.slug, ['sz_g2d_create_ship'])
+    await qualify(gamification, seeded.courseId)
+    const response = await getUnlocks(app, '?audience=kids&source=course')
+    expect(response.status).toBe(200)
+    expect(await readJson(response)).toEqual({ blocks: ['sz_g2d_create_ship'] })
+    expect((await getUnlocks(app, '?audience=kids&source=all')).status).toBe(400)
+  })
   test('sem curso qualificado devolve lista vazia', async () => {
     const { app } = buildApp()
     const res = await getUnlocks(app)

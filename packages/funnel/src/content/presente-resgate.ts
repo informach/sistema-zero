@@ -324,7 +324,7 @@ export function prazoDaOferta(
   )
 }
 
-/** Curso para pais: a página do curso na área dos pais do app Kids. */
+/** Curso para pais: a página do curso no Sistema Zero Família (Aprender, prateleira Para pais). */
 export function cursoParaPaisHref(communityUrl: string, courseSlug: string): string {
   return `${communityUrl}/pais/cursos/${encodeURIComponent(courseSlug)}`
 }
@@ -333,9 +333,9 @@ export function cursoParaPaisHref(communityUrl: string, courseSlug: string): str
  * A copy do formulário com o que a oferta do presente entrega (15/11/2026). Sem `gift` (leitura
  * antiga), é a `RESGATE_COPY` de sempre, a do Cadê Todo Mundo. Com `gift`:
  * - o Cadê mantém a copy dele, só com o prazo e o Mural da oferta;
- * - curso para pais (`learner: 'parents'`, só no Kids: a área dos pais é do app Kids): os dados
+ * - curso para pais (`learner: 'parents'`; a área dos pais é o Sistema Zero Família): os dados
  *   são do pai ou da mãe, sem perfil do filho e sem Mural, e o próximo passo é abrir o curso em
- *   Cursos para pais; no adulto a variante `pais` vale como `curso`;
+ *   Aprender (prateleira Para pais); no adulto a variante `pais` vale como `curso`;
  * - guia (`/kids/vilao-em-aliado`, 21/11/2026): o curso para pais apresentado como "guia
  *   gratuito para pais"; é a variante `pais` com "guia" no lugar de "curso", sem chamar o guia de
  *   presente (nessa página, presente é a surpresa da última aula);
@@ -399,7 +399,7 @@ export function resgateCopy(
     aviso: {
       destaque: 'Estes dados são seus',
       texto:
-        ' (mãe, pai ou tutor). O curso fica na área dos pais da sua conta, sem perfil de criança.',
+        ' (mãe, pai ou tutor). O curso fica no Sistema Zero Família, na sua conta, sem perfil de criança.',
     },
     campos: {
       ...copy.campos,
@@ -420,17 +420,17 @@ export function resgateCopy(
       ...copy.concluido,
       titulo: 'O seu curso está liberado',
       proximo:
-        'Entre na área dos pais e abra o curso em Cursos para pais. Se a conta é nova, crie a senha primeiro pelo link do e-mail.',
+        'Entre no Sistema Zero Família com o código que chega no seu e-mail e abra o curso em Aprender, na prateleira Para pais.',
       entrar: 'Abrir o curso',
     },
     jaResgatado: {
       ...copy.jaResgatado,
       texto:
-        'Este e-mail já recebeu este curso. Entre com ele e abra o curso em Cursos para pais, na área dos pais.',
+        'Este e-mail já recebeu este curso. Entre com ele no Sistema Zero Família e abra o curso em Aprender, na prateleira Para pais.',
     },
   }
   if (variante !== 'guia') return pais
-  const fica = `O guia fica na sua conta do Sistema Zero Kids${dias ? ` por ${dias}` : ', sem prazo'}.`
+  const fica = `O guia fica no Sistema Zero Família${dias ? ` por ${dias}` : ', sem prazo'}.`
   return {
     ...pais,
     aviso: {
@@ -445,7 +445,7 @@ export function resgateCopy(
       ...pais.concluido,
       titulo: 'O seu guia está liberado',
       proximo:
-        'Entre na área dos pais e abra o guia em Cursos para pais. Se a conta é nova, crie a senha primeiro pelo link do e-mail.',
+        'Entre no Sistema Zero Família com o código que chega no seu e-mail e abra o guia em Aprender, na prateleira Para pais.',
       entrar: 'Abrir o guia',
       nota: dias
         ? 'O prazo conta do cadastro e não reinicia ao trocar a senha. O guia não gera cobrança.'
@@ -454,7 +454,8 @@ export function resgateCopy(
     jaResgatado: {
       ...pais.jaResgatado,
       titulo: 'Este e-mail já tem o guia',
-      texto: 'Entre com ele e abra o guia em Cursos para pais, na área dos pais.',
+      texto:
+        'Entre com ele no Sistema Zero Família e abra o guia em Aprender, na prateleira Para pais.',
     },
   }
 }

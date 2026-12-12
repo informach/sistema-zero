@@ -4,7 +4,7 @@
 
 "Um único pacote, vendido por duas portas"; "Conteúdo e ordem diferentes; o quadro do pacote e o
 preço são idênticos nas duas." `/familia` (porta dos pais: cursos em trilhas, dúvidas na aula,
-comunidade, criação de jogos incluída) e `/kids/familia` (porta do Kids: Jornada de 8 postos,
+comunidade, criação de jogos incluída) e `/kids/familia` (porta do Kids: trilhas por faixa,
 ferramentas, aparelho autorizado e "E tem mais: o pacote também é para você").
 - **Fonte única:** `content/familia-portas.ts`. `QUADRO_DO_PACOTE` e `precoDoQuadro` são
   reexportados do Core (`FAMILY_PACKAGE_BOARD_TEXT` e `familyPackagePrice`, montados de

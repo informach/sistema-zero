@@ -614,3 +614,18 @@ test('links de ajuda do Como fazer viram links de verdade', () => {
     '/como-fazer/sprites',
   )
 })
+
+test('IA indisponível preserva jogos antigos sem oferecer geração ou conversa', async () => {
+  const view = projectFixture()
+  const { adapter, calls } = setup({ list: [listItem(view)] })
+  adapter.aiAllowed = false
+  const mounted = render(<PensaApp adapter={adapter} />)
+  await screen.findByRole('heading', { name: 'Meus jogos' })
+  expect(screen.queryByRole('button', { name: 'Começar um jogo' })).toBeNull()
+  expect(screen.queryByRole('button', { name: 'Nova ideia de jogo' })).toBeNull()
+  mounted.unmount()
+  render(<PensaApp adapter={adapter} initialProjectId={PROJECT_ID} />)
+  await screen.findByText('Você pode consultar as conversas e continuar criando nos seus quadros.')
+  expect(screen.queryByRole('button', { name: 'Enviar' })).toBeNull()
+  expect(calls.filter((call) => call.method !== 'GET')).toHaveLength(0)
+})

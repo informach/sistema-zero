@@ -3,7 +3,7 @@ import { getEnv } from '@sistemazero/member-shell/lib/env'
 import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/voice-transcribe'
 import { cache } from 'react'
 import { getCreativeToolsState } from './creative-tools'
-import { shell } from './shell'
+import { shell } from './shell-context'
 export const getAdultCreatorServices = cache(async () => {
   const state = await getCreativeToolsState()
   const enabled = state.kind === 'ready' && state.tools.capabilities.includes('ai')

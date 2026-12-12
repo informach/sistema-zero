@@ -56,8 +56,8 @@ export const FamilyOfferBenefitsSchema = z
         code: 'custom',
         message: 'Biblioteca tem cobertura independente do plano familiar.',
       })
-    if (benefits.familyProfileCapacity > 0 && !benefits.journey)
-      ctx.addIssue({ code: 'custom', message: 'Plano familiar exige a Jornada.' })
+    if (benefits.familyProfileCapacity > 0 && !benefits.journey && !benefits.digitalCatalog)
+      ctx.addIssue({ code: 'custom', message: 'Plano familiar exige cobertura do catálogo.' })
     if (
       benefits.digitalCatalog &&
       (benefits.familyProfileCapacity === 0 ||

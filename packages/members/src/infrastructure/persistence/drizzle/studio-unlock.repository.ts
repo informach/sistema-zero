@@ -1,17 +1,95 @@
 import { randomUUID } from 'node:crypto'
-import { and, eq, sql } from 'drizzle-orm'
+import { ForbiddenError } from '@sistemazero/core/http'
+import { and, eq, isNotNull, sql } from 'drizzle-orm'
 import type { CourseAudience } from '../../../domain/course/course'
 import type { LearningOwner } from '../../../domain/ports/learning-repository.port'
 import type {
+  StudioBandGrant,
+  StudioBandGrantRepository,
   StudioBlockGrant,
   StudioUnlockRepository,
 } from '../../../domain/ports/studio-unlock-repository.port'
 import type { Database } from './db'
+import { hasLearnerProfileErasureFence } from './learner-profile-erasure-state'
 import { lockLearningOwner } from './learning-owner-lock'
-import { studioBlockGrants } from './schema'
+import { canonicalLearnerProfiles, studioBlockGrants } from './schema'
 
-export class DrizzleStudioUnlockRepository implements StudioUnlockRepository {
+export class DrizzleStudioUnlockRepository
+  implements StudioUnlockRepository, StudioBandGrantRepository
+{
   constructor(private readonly db: Pick<Database, 'select' | 'insert' | 'transaction'>) {}
+
+  async listBandGrants(userId: string, audience: CourseAudience): Promise<StudioBandGrant[]> {
+    const rows = await this.db
+      .select({
+        band: studioBlockGrants.sourceBand,
+        version: studioBlockGrants.sourceVersion,
+        blocks: studioBlockGrants.blocks,
+      })
+      .from(studioBlockGrants)
+      .where(
+        and(
+          eq(studioBlockGrants.userId, userId),
+          eq(studioBlockGrants.audience, audience),
+          isNotNull(studioBlockGrants.sourceBand),
+        ),
+      )
+    return rows.flatMap((row) =>
+      row.band ? [{ band: row.band, version: row.version, blocks: row.blocks }] : [],
+    )
+  }
+
+  async freezeBandGrants(
+    owner: Pick<LearningOwner, 'userId' | 'accountId'>,
+    audience: CourseAudience,
+    grants: readonly StudioBandGrant[],
+  ): Promise<void> {
+    const captured = structuredClone({ owner, audience, grants })
+    if (!captured.grants.length) return
+    await this.db.transaction(async (tx) => {
+      await lockLearningOwner(tx, {
+        ...captured.owner,
+        subjectKind: captured.audience === 'adult' ? 'adult_account' : 'learner_profile',
+      })
+      if (captured.audience === 'kids') {
+        if (await hasLearnerProfileErasureFence(tx, captured.owner.userId))
+          throw new ForbiddenError('Este perfil foi excluído.')
+        const [canonical] = await tx
+          .select({ deletedAt: canonicalLearnerProfiles.deletedAt })
+          .from(canonicalLearnerProfiles)
+          .where(eq(canonicalLearnerProfiles.profileId, captured.owner.userId))
+          .limit(1)
+        if (canonical?.deletedAt) throw new ForbiddenError('Este perfil foi excluído.')
+      }
+      await tx
+        .insert(studioBlockGrants)
+        .values(
+          captured.grants.map((grant) => ({
+            id: randomUUID(),
+            userId: captured.owner.userId,
+            audience: captured.audience,
+            courseId: null,
+            sourceBand: grant.band,
+            sourceVersion: grant.version,
+            blocks: grant.blocks,
+            grantedAt: new Date(),
+          })),
+        )
+        .onConflictDoUpdate({
+          target: [
+            studioBlockGrants.userId,
+            studioBlockGrants.audience,
+            studioBlockGrants.sourceBand,
+            studioBlockGrants.sourceVersion,
+          ],
+          set: {
+            blocks: sql<
+              string[]
+            >`(select coalesce(jsonb_agg(distinct value), '[]'::jsonb) from jsonb_array_elements_text(${studioBlockGrants.blocks} || excluded.blocks) as items(value))`,
+          },
+        })
+    })
+  }
 
   async freezeGrants(
     owner: Pick<LearningOwner, 'userId' | 'accountId'>,
@@ -36,11 +114,23 @@ export class DrizzleStudioUnlockRepository implements StudioUnlockRepository {
     const rows = await this.db
       .select({ courseId: studioBlockGrants.courseId, blocks: studioBlockGrants.blocks })
       .from(studioBlockGrants)
-      .where(and(eq(studioBlockGrants.userId, userId), eq(studioBlockGrants.audience, audience)))
-    return rows.map((row) => ({
-      courseId: row.courseId,
-      blocks: Array.isArray(row.blocks) ? row.blocks : [],
-    }))
+      .where(
+        and(
+          eq(studioBlockGrants.userId, userId),
+          eq(studioBlockGrants.audience, audience),
+          isNotNull(studioBlockGrants.courseId),
+        ),
+      )
+    return rows.flatMap((row) =>
+      row.courseId
+        ? [
+            {
+              courseId: row.courseId,
+              blocks: Array.isArray(row.blocks) ? row.blocks : [],
+            },
+          ]
+        : [],
+    )
   }
 
   async saveGrants(

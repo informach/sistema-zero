@@ -1,3 +1,4 @@
+import { creatorGalleryWhen } from '@sistemazero/ui/creator-gallery-band'
 import type { JSX, KeyboardEvent as ReactKeyboardEvent } from 'react'
 import { memo, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -26,6 +27,13 @@ export interface ProjectCardProps {
    * em 21/11/2026). Sem ela, a linha não aparece: não há como dizer o nome do que foi apagado.
    */
   originName?: string
+  /**
+   * A tela inicial por faixa (11/12/2026). `block` (Faísca): o cartão maior, o nome em letra
+   * grande, o "⋯" de 56px e o "Abrir" grande, sem a linha da data. `row` (Construtor): uma linha da
+   * tabela de projetos (capa, nome, quando mudou, "Abrir"), arrumada pelo `studio.css`. `card`: o
+   * de sempre. O menu, renomear, duplicar, exportar e apagar são os mesmos nos três.
+   */
+  layout?: 'card' | 'block' | 'row'
 }
 
 // Um formatador por módulo: `toLocaleString` com objeto de opções criava um `Intl.DateTimeFormat`
@@ -73,6 +81,7 @@ export const ProjectCard = memo(function ProjectCard({
   onOpen,
   takenNames,
   originName,
+  layout = 'card',
 }: ProjectCardProps): JSX.Element {
   const t = useSharedT()
   const [editing, setEditing] = useState(false)
@@ -290,7 +299,13 @@ export const ProjectCard = memo(function ProjectCard({
         // que sobra para ela. Com 192px a foto do jogo virava uma tira de ~60px,
         // achatada a ponto de não dar para reconhecer o jogo; com 288px ela ganha
         // ~122px e volta a ser uma capa (a imagem-modelo tem 284px e capa de 119px).
-        className="sz-tool-card sz-project-card group relative z-0 h-72 p-4 text-left"
+        className={
+          layout === 'block'
+            ? 'sz-tool-card sz-project-card sz-project-card--block group relative z-0 h-80 p-4 text-left'
+            : layout === 'row'
+              ? 'sz-tool-card sz-project-card sz-project-card--row group relative z-0 text-left'
+              : 'sz-tool-card sz-project-card group relative z-0 h-72 p-4 text-left'
+        }
       >
         <button
           type="button"
@@ -306,7 +321,7 @@ export const ProjectCard = memo(function ProjectCard({
             fixa, um card de nome curto ficaria com a capa mais alta que o vizinho
             de nome longo, e a fileira sairia desalinhada. Com ela, a capa tem a
             mesma altura em todos os cards da grade. */}
-        <div className="relative z-10 flex min-h-12 items-start justify-between gap-2">
+        <div className="sz-project-card__name relative z-10 flex min-h-12 items-start justify-between gap-2">
           {editing ? (
             <div className="w-full">
               <input
@@ -356,7 +371,7 @@ export const ProjectCard = memo(function ProjectCard({
               // entre os pisos 225 e 250 o número de colunas em 1366 é o mesmo, e
               // subir mais custaria a 5ª coluna. Em duas linhas o nome cabe
               // inteiro, e o card em `h-72` tem a altura para isso.
-              className="sz-tool-card-title line-clamp-2 flex-1 text-left"
+              className={`sz-tool-card-title line-clamp-2 flex-1 text-left ${layout === 'block' ? 'text-xl' : ''}`}
             >
               {summary.name}
             </button>
@@ -371,15 +386,18 @@ export const ProjectCard = memo(function ProjectCard({
               aria-expanded={menuOpen}
               aria-haspopup="menu"
               style={{ touchAction: 'manipulation' }}
-              className="flex min-h-11 min-w-11 items-center justify-center rounded-xl text-sz-fg-soft hover:bg-sz-border/40 hover:text-sz-fg"
+              // Na Faísca o "⋯" é GRANDE (56px): renomear, copiar e apagar moram nele.
+              className={`flex items-center justify-center rounded-xl text-sz-fg-soft hover:bg-sz-border/40 hover:text-sz-fg ${
+                layout === 'block' ? 'min-h-14 min-w-14 bg-sz-bg' : 'min-h-11 min-w-11'
+              }`}
               onClick={(e) => {
                 e.stopPropagation()
                 setMenuOpen((v) => !v)
               }}
             >
               <svg
-                width="16"
-                height="16"
+                width={layout === 'block' ? 24 : 16}
+                height={layout === 'block' ? 24 : 16}
                 viewBox="0 0 24 24"
                 fill="currentColor"
                 aria-hidden="true"
@@ -466,8 +484,19 @@ export const ProjectCard = memo(function ProjectCard({
         {/* De onde o Pro veio, logo abaixo do nome. `pointer-events-none`: o clique atravessa
             até o botão de abrir, como na capa. */}
         {originName && !editing ? (
-          <p className="pointer-events-none relative z-10 -mt-1 truncate text-sz-fg-soft text-xs">
+          <p className="sz-project-card__origin pointer-events-none relative z-10 -mt-1 truncate text-sz-fg-soft text-xs">
             {t('projects.card.madeFrom', { name: originName })}
+          </p>
+        ) : layout === 'row' && !editing && summary.programmingLanguage !== 'unknown' ? (
+          // Na linha da tabela a capa é pequena demais para as etiquetas: elas viram o detalhe
+          // abaixo do nome.
+          <p className="sz-project-card__origin pointer-events-none relative z-10 truncate text-sz-fg-soft text-xs">
+            {summary.programmingLanguage === 'python' ? 'Python' : 'JavaScript'} ·{' '}
+            {t(
+              summary.kind === 'pro' || summary.mode === 'code'
+                ? 'projects.tag.code'
+                : 'projects.tag.blocks',
+            )}
           </p>
         ) : null}
 
@@ -480,10 +509,10 @@ export const ProjectCard = memo(function ProjectCard({
           // Com o espaço reservado, todos os cards têm a MESMA altura e a capa que
           // chega depois (a captura é assíncrona) não empurra o grid.
           // A caixa cinza-clara de cantos de 12px das telas-modelo (`.sz-tool-cover`).
-          <div className="sz-tool-cover pointer-events-none relative mt-2 min-h-0 flex-1">
+          <div className="sz-project-card__cover sz-tool-cover pointer-events-none relative mt-2 min-h-0 flex-1">
             {/* Linguagem e jeito (redesenho de 11/2026): "Meus jogos" é a mesma galeria para
                 JavaScript e Python, então cada cartão diz o que é antes de abrir. */}
-            {summary.programmingLanguage !== 'unknown' ? (
+            {summary.programmingLanguage !== 'unknown' && layout !== 'row' ? (
               <span className="sz-project-tags">
                 <span className={`sz-project-tag sz-project-tag--${summary.programmingLanguage}`}>
                   {summary.programmingLanguage === 'python' ? 'Python' : 'JavaScript'}
@@ -511,9 +540,11 @@ export const ProjectCard = memo(function ProjectCard({
               // a frase inteira cabe sem ser cortada pelo `overflow-hidden` — e o
               // recado deixa de depender de passar o mouse para ser lido. O ícone de
               // imagem de linha e a tinta suave são os da imagem-modelo (4,76:1 sobre a caixa).
-              <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 px-3 text-center text-sz-fg-soft text-xs">
+              <div className="sz-project-card__nophoto flex h-full w-full flex-col items-center justify-center gap-1.5 px-3 text-center text-sz-fg-soft text-xs">
                 <IconImage size={20} />
-                <span>A foto aparece quando você sai do editor</span>
+                <span className="sz-project-card__nophoto-text">
+                  A foto aparece quando você sai do editor
+                </span>
               </div>
             )}
           </div>
@@ -525,25 +556,34 @@ export const ProjectCard = memo(function ProjectCard({
             monitor de 1366. Com a data numa linha SÓ dela sobra espaço de sobra
             (183px cabem nos ~219px úteis de um card de 5 colunas), e a criança
             ainda ganha um "Abrir" de largura inteira, mais fácil de acertar. */}
-        <div className="relative z-10 mt-auto flex flex-col items-stretch gap-2 pt-2 text-sz-fg-soft text-xs">
-          {/* O recado de restaurar/baixar é mais longo que a data: quebra em vez de vazar do card. */}
-          <span
-            className={notice ? undefined : 'whitespace-nowrap'}
-            role={notice ? 'status' : undefined}
-          >
-            {notice
-              ? notice
-              : summary.migrationPending
-                ? 'Preservado — peça ajuda para abrir'
-                : summary.hasPreservedEdit
-                  ? 'Há uma edição anterior preservada'
-                  : `Atualizado em ${formatDate(summary.updatedAt)}`}
-          </span>
+        <div className="sz-project-card__foot relative z-10 mt-auto flex flex-col items-stretch gap-2 pt-2 text-sz-fg-soft text-xs">
+          {/* O recado de restaurar/baixar é mais longo que a data: quebra em vez de vazar do card.
+              Na Faísca a data sai (poucas palavras); o recado, quando há, fica. Na tabela do
+              Construtor ela vira "Mudou hoje". */}
+          {layout === 'block' &&
+          !notice &&
+          !summary.migrationPending &&
+          !summary.hasPreservedEdit ? null : (
+            <span
+              className={`sz-project-card__foot-item sz-project-card__when ${notice ? '' : 'whitespace-nowrap'}`}
+              role={notice ? 'status' : undefined}
+            >
+              {notice
+                ? notice
+                : summary.migrationPending
+                  ? 'Preservado — peça ajuda para abrir'
+                  : summary.hasPreservedEdit
+                    ? 'Há uma edição anterior preservada'
+                    : layout === 'row'
+                      ? `Mudou ${creatorGalleryWhen(summary.updatedAt)}`
+                      : `Atualizado em ${formatDate(summary.updatedAt)}`}
+            </span>
+          )}
           {/* A pílula azul chapada de largura inteira, com a pasta aberta (a imagem-modelo). O
               nome acessível segue "Abrir" (o e2e usa) — o ícone é decorativo. */}
           <button
             type="button"
-            className="sz-tool-pill sz-tool-pill--primary w-full"
+            className={`sz-project-card__foot-item sz-project-card__open sz-tool-pill sz-tool-pill--primary w-full ${layout === 'block' ? 'min-h-14 text-lg' : ''}`}
             disabled={opening}
             onPointerDown={prefetch}
             onClick={(e) => {

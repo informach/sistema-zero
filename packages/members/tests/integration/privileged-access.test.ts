@@ -5,11 +5,12 @@ const STAFF_USER = '55555555-5555-5555-5555-555555555555'
 
 type App = ReturnType<typeof buildApp>['app']
 const readJson = (res: Response): Promise<any> => res.json()
-/** Headers como o gateway injeta: identidade + role verificados do JWT. */
+/** Prévia editorial: identidade verificada e consumidor privado do Admin. */
 const roleHeaders = (role: string, userId = STAFF_USER) => ({
   'x-auth-user-id': userId,
   'x-auth-user-role': role,
   'x-auth-user-status': 'active',
+  'x-consumer-id': 'admin-bff',
 })
 
 const get = (app: App, path: string, headers: Record<string, string>) =>
@@ -29,7 +30,7 @@ const send = (
     }),
   )
 
-describe('Equipe interna (superadmin/admin/staff) — prévia de conteúdo', () => {
+describe('Admin (superadmin/admin/staff) — prévia editorial de conteúdo', () => {
   test.each([
     'superadmin',
     'admin',

@@ -1,7 +1,7 @@
 import { safeStudyDestination } from '@sistemazero/member-shell/lib/study-access'
 import { z } from 'zod'
 import { StudentEntry } from '@/components/kids/student-entry'
-import { shell } from '@/server/shell'
+import { shell } from '@/server/shell-context'
 
 export const dynamic = 'force-dynamic'
 export default async function StudentLoginPage({

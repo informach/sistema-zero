@@ -35,8 +35,8 @@ const escolaMock = {
   readSchoolUnit: async () => null,
 }
 mock.module('server-only', () => ({}))
-mock.module('@/server/shell', () => shellMock)
-mock.module('../src/server/shell', () => shellMock)
+mock.module('@/server/shell-context', () => shellMock)
+mock.module('../src/server/shell-context', () => shellMock)
 mock.module('@/server/escola', () => escolaMock)
 mock.module('../src/server/escola', () => escolaMock)
 // O `mock.module` de um arquivo vale no processo inteiro do `bun test`, e o registro do módulo

@@ -291,6 +291,8 @@ export class DrizzleAdminSubjectToolUsageReader implements AdminSubjectToolUsage
                   ),
                 )
               for (const row of submissions) {
+                // O quadro manual da aula não é um projeto do planejador com IA.
+                if (row.blockKind === 'pensa') continue
                 if (
                   row.blockKind !== 'pinta' &&
                   row.blockKind !== 'studio' &&

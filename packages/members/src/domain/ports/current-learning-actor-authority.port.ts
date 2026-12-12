@@ -3,5 +3,5 @@ import type { CurrentLearningActorContext } from '@sistemazero/core/learning-ide
 
 /** Fresh session, identity and provenance; not a content license. */
 export interface CurrentLearningActorAuthority {
-  resolve(actor: LearningDeliveryActor): Promise<CurrentLearningActorContext>
+  resolve(actor: LearningDeliveryActor, signal?: AbortSignal): Promise<CurrentLearningActorContext>
 }

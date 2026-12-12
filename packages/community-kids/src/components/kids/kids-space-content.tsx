@@ -1,5 +1,6 @@
 'use client'
 
+import { AGE_BAND_DEFINITIONS, AGE_BANDS, type AgeBand } from '@sistemazero/core/age-bands'
 import {
   AttachmentUploader,
   type UploadedAttachment,
@@ -9,7 +10,7 @@ import { Button } from '@sistemazero/ui/button'
 import { Dialog } from '@sistemazero/ui/dialog'
 import { Textarea } from '@sistemazero/ui/textarea'
 import { Bot, ChevronRight, MessageCircle, Plus, Send } from 'lucide-react'
-import { type ReactNode, useEffect, useRef } from 'react'
+import { type ReactNode, useContext, useEffect, useRef } from 'react'
 import type { RemixLock } from '@/lib/remix-lock'
 import type {
   HubChannelView,
@@ -19,12 +20,22 @@ import type {
   HubThreadView,
 } from '@/lib/types'
 import { channelPresentation, emptyStateParts } from './channel-presentation'
+import { ComunidadeAbas } from './construtor/comunidade-abas'
 import { KidsBand } from './kids-band'
-import { GamePicker, ShowcaseCard, Tag, ThreadDetail } from './kids-space-detail'
+import {
+  ComunidadeConstrutorContext,
+  ComunidadeFaixaContext,
+  GamePicker,
+  ShowcaseCard,
+  Tag,
+  ThreadDetail,
+} from './kids-space-detail'
 import {
   ChannelsPanel,
   ClubeClosing,
   ClubeHeader,
+  EspacoFechamentoDaFaixa,
+  EspacoTopoDaFaixa,
   MuralClosing,
   MuralHeader,
 } from './kids-space-sections'
@@ -57,6 +68,8 @@ type KidsSpaceContext = {
   viewerId: string
   spaceChannelIds: string[]
   onOpenThreadById: (id: string) => void
+  /** O "Mostrar uma criação" do Mural do Explorador (pedido ao adulto); `null` = o de sempre. */
+  mostrarNoMural?: ReactNode
 }
 
 type KidsSpaceNavigation = {
@@ -89,6 +102,7 @@ type KidsSpaceDiscussion = {
 }
 
 type KidsSpaceComposer = {
+  curation?: { band: AgeBand | ''; onChange: (value: AgeBand | '') => void }
   canComposeInChannel: boolean
   showNew: boolean
   onToggleNew: () => void
@@ -107,12 +121,16 @@ type KidsSpaceComposer = {
 }
 
 type KidsSpaceFeed = {
+  state?: 'loading' | 'ready' | 'unavailable'
+  onRetry?: () => void
   threads: HubThreadView[]
   challengeThreads: HubThreadView[]
   challenge: { key: string; title: string; emoji: string } | null
   /** Filtro do Mural (ordem da lista); o Clube não usa. */
   sort: MuralSort
   onSortChange: (sort: MuralSort) => void
+  /** O Arquiteto com turma da oficina ao vivo (prancha C1). */
+  turma?: boolean
   onOpenThread: (thread: HubThreadView) => void
   threadsHasMore: boolean
   loadingMoreThreads: boolean
@@ -149,6 +167,8 @@ export function KidsSpaceContent(props: KidsSpaceContentProps) {
   const { isWall, space, viewerId, spaceChannelIds } = context
   const { channels, channel } = navigation
   const { thread } = discussion
+  const construtor = useContext(ComunidadeConstrutorContext)
+  const faixa = useContext(ComunidadeFaixaContext)
 
   const detail = thread ? (
     <ThreadDetail
@@ -178,8 +198,32 @@ export function KidsSpaceContent(props: KidsSpaceContentProps) {
   return (
     <>
       <KidsBand tone="creme">
-        {isWall ? (
-          <MuralHeader space={space} sort={feed.sort} onSortChange={feed.onSortChange} />
+        {construtor ? (
+          <ComunidadeAbas atual={isWall ? '/mural-dos-criadores' : '/clube-dos-criadores'} />
+        ) : null}
+        {faixa ? (
+          <EspacoTopoDaFaixa
+            faixa={faixa}
+            space={space}
+            wall={isWall}
+            sort={feed.sort}
+            onSortChange={feed.onSortChange}
+            viewerId={viewerId}
+            channelIds={spaceChannelIds}
+            onOpenThreadById={context.onOpenThreadById}
+            acao={
+              isWall && context.mostrarNoMural && space.canInteract && discussion.onRemix !== null
+                ? context.mostrarNoMural
+                : null
+            }
+          />
+        ) : isWall ? (
+          <MuralHeader
+            space={space}
+            sort={feed.sort}
+            onSortChange={feed.onSortChange}
+            turma={feed.turma === true}
+          />
         ) : (
           <ClubeHeader
             space={space}
@@ -190,9 +234,24 @@ export function KidsSpaceContent(props: KidsSpaceContentProps) {
         )}
       </KidsBand>
 
-      <KidsBand tone={isWall ? 'menta' : 'ceu'}>
+      <KidsBand tone={faixa ? 'creme' : isWall ? 'menta' : 'ceu'}>
         {isWall ? (
-          (detail ?? <WallFeed feed={feed} viewerId={viewerId} discussion={discussion} />)
+          <>
+            {composer.curation && composer.canComposeInChannel ? (
+              <section className="kids-carta mb-5 p-4">
+                <button
+                  type="button"
+                  className="sz-btn-gradient min-h-11"
+                  onClick={composer.onToggleNew}
+                  aria-expanded={composer.showNew}
+                >
+                  Publicar seleção da equipe
+                </button>
+                {composer.showNew ? <ThreadComposer composer={composer} busy={busy} /> : null}
+              </section>
+            ) : null}
+            {detail ?? <WallFeed feed={feed} viewerId={viewerId} discussion={discussion} />}
+          </>
         ) : (
           // `grid-cols-1` (= `minmax(0,1fr)`) no celular: a coluna `auto` de sempre crescia até
           // a fileira INTEIRA de canais (a lista rola de lado dentro do painel, mas o painel
@@ -219,10 +278,18 @@ export function KidsSpaceContent(props: KidsSpaceContentProps) {
         )}
       </KidsBand>
 
-      <KidsBand tone="lilas">
+      <KidsBand tone={faixa ? 'creme' : 'lilas'}>
         {/* O remix e o "Publicar" pedem a MESMA coisa (Estúdio livre na jornada), então
             a presença do `onRemix` é a régua do botão de publicar. */}
-        {isWall ? (
+        {faixa ? (
+          <EspacoFechamentoDaFaixa
+            faixa={faixa}
+            wall={isWall}
+            canPublish={discussion.onRemix !== null}
+            canInteract={space.canInteract}
+            pedidoAoAdulto={Boolean(context.mostrarNoMural)}
+          />
+        ) : isWall ? (
           <MuralClosing canPublish={discussion.onRemix !== null} canInteract={space.canInteract} />
         ) : (
           <ClubeClosing />
@@ -266,6 +333,23 @@ function ReportDialog({ report }: { report: KidsSpaceReport }) {
         maxLength={1000}
       />
     </Dialog>
+  )
+}
+
+function FeedStatus({ feed }: { feed: KidsSpaceFeed }) {
+  return (
+    <div role="status" className="kids-carta space-y-3 p-6 text-center">
+      <p>
+        {feed.state === 'loading'
+          ? 'Buscando as publicações…'
+          : 'Não conseguimos trazer as publicações agora.'}
+      </p>
+      {feed.state === 'unavailable' ? (
+        <button type="button" className="sz-btn-gradient min-h-11" onClick={feed.onRetry}>
+          Tentar novamente
+        </button>
+      ) : null}
+    </div>
   )
 }
 
@@ -342,7 +426,9 @@ function ForumChannel({
       ) : null}
 
       <div className="mt-5">
-        {feed.threads.length === 0 ? (
+        {feed.state && feed.state !== 'ready' ? (
+          <FeedStatus feed={feed} />
+        ) : feed.threads.length === 0 ? (
           <div className="flex flex-col items-center rounded-[1.25rem] border-[1.5px] border-border bg-background px-6 py-12 text-center md:py-[4.5rem]">
             <span className="grid size-[4.75rem] place-items-center rounded-full bg-(--band-ceu)">
               <Bot className="size-9" strokeWidth={1.5} aria-hidden />
@@ -423,6 +509,24 @@ function ThreadComposer({ composer, busy }: { composer: KidsSpaceComposer; busy:
   }, [])
   return (
     <div className="space-y-3 rounded-[1.25rem] bg-background p-4">
+      {composer.curation ? (
+        <label className="block text-sm font-bold" htmlFor="curation-age-band">
+          Faixa da publicação
+          <select
+            id="curation-age-band"
+            className="mt-2 min-h-11 w-full rounded-xl border-2 border-input bg-card px-3"
+            value={composer.curation.band}
+            onChange={(event) => composer.curation?.onChange(event.target.value as AgeBand | '')}
+          >
+            <option value="">Escolha uma faixa</option>
+            {AGE_BANDS.map((band) => (
+              <option key={band} value={band}>
+                {AGE_BAND_DEFINITIONS[band].defaultName}
+              </option>
+            ))}
+          </select>
+        </label>
+      ) : null}
       <div className="flex flex-wrap gap-1.5">
         {SUGGESTION_STARTERS.map((suggestion) => (
           <button
@@ -494,6 +598,7 @@ function WallFeed({
   viewerId: string
   discussion: KidsSpaceDiscussion
 }) {
+  if (feed.state && feed.state !== 'ready') return <FeedStatus feed={feed} />
   if (feed.threads.length === 0) {
     return (
       // Estado vazio de verdade, e não a caixa tracejada cinza: aqui o Zappy faz o

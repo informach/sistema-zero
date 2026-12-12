@@ -30,14 +30,15 @@ export class ViewportThumbnail {
     scene: Scene,
     bounds: Bounds,
     hiddenObjects: readonly Object3D[],
-    capture?: { size: number; angle: number },
+    capture?: { size: number; angle: number; elevation?: number },
   ): string | null {
     const size = capture?.size ?? THUMB_SIZE
     if (
       !Number.isInteger(size) ||
       size < 1 ||
       size > 1024 ||
-      (capture && !Number.isFinite(capture.angle))
+      (capture && !Number.isFinite(capture.angle)) ||
+      (capture?.elevation !== undefined && !Number.isFinite(capture.elevation))
     )
       return null
     this.target.setSize(size, size)
@@ -52,7 +53,11 @@ export class ViewportThumbnail {
       .copy(center)
       .addScaledVector(
         capture
-          ? new Vector3(Math.sin(capture.angle), 0.5, Math.cos(capture.angle)).normalize()
+          ? new Vector3(
+              Math.sin(capture.angle),
+              capture.elevation ?? 0.5,
+              Math.cos(capture.angle),
+            ).normalize()
           : new Vector3(1, 0.75, 1.35).normalize(),
         distance,
       )

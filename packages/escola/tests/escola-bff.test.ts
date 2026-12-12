@@ -52,8 +52,8 @@ const shellMock = {
   },
 }
 mock.module('server-only', () => ({}))
-mock.module('@/server/shell', () => shellMock)
-mock.module('../src/server/shell', () => shellMock)
+mock.module('@/server/shell-context', () => shellMock)
+mock.module('../src/server/shell-context', () => shellMock)
 mock.module('@sistemazero/member-shell/server/gateway', () => ({
   publicAuthPost: async (path: string, body: Record<string, unknown>) => {
     authCalls.push({ path, body })

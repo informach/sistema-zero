@@ -14,8 +14,10 @@ import {
   type RoomRefusedMessage,
 } from '@sistemazero/multiplayer-client/room-protocol'
 import { AuthorityError, type TickReport } from '../../application/rooms/room-authority'
+import type { RightsRecheck } from '../../application/rooms/room-rights.service'
 import {
   type ConsumedSeat,
+  type OpenedRoom,
   RECOVERY_WINDOW_MS,
   type RoomRuntimeStore,
 } from '../../application/rooms/room-runtime.store'
@@ -24,6 +26,7 @@ import { RoomRefusal } from '../../domain/room-refusal'
 import type { SocketAdmission } from '../socket/socket-admission'
 import { ConnectionBudget, RoomOutputBudget } from './connection-budget'
 import { LeaseGuard } from './lease-guard'
+import { RightsWatch } from './rights-watch'
 import type { RoomRuntime } from './room-runtime-factory'
 
 /**
@@ -57,6 +60,13 @@ export interface AuthoritativeRoomDeps {
   takeRuntime(roomId: string, token: unknown): RoomRuntime | null
   /** A reserva de socket desta pessoa foi usada: a próxima conexão pede outra. */
   onConsumed?(roomId: string, profileId: string): void
+  /**
+   * Reconferência dos direitos (Etapa 5.1) no prazo guardado da sala. Sem ela, a sala com prazo
+   * acaba no prazo (nunca continua sem prova).
+   */
+  rights?: { recheck(opened: OpenedRoom): Promise<RightsRecheck> }
+  /** Relógio de parede (ms) do prazo dos direitos; o `now` é o monotônico do tick e da posse. */
+  wallClock?: () => number
   now?: () => number
   log?: (event: string, details?: Record<string, unknown>) => void
 }
@@ -131,6 +141,7 @@ export function planDelivery(input: {
  */
 export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
   const now = deps.now ?? (() => performance.now())
+  const wallClock = deps.wallClock ?? (() => Date.now())
   const log = deps.log ?? (() => {})
 
   return class AuthoritativeRoom extends Room {
@@ -155,6 +166,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
     #lobbySince: number | null = null
     #stopLost: (() => void) | null = null
     #lease = new LeaseGuard(limits.processLeaseMs, now())
+    #rights = new RightsWatch(null, null)
     #timers: ReturnType<typeof setInterval>[] = []
     /** Tick com efeito que não pode sumir, esperando o diário durável para ser entregue. */
     #unconfirmed: TickReport | null = null
@@ -177,6 +189,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       this.#runtime = runtime
       // A posse conta do instante de antes da abertura no banco (o mesmo relógio do processo).
       this.#lease = new LeaseGuard(limits.processLeaseMs, runtime.openedAt)
+      this.#rights = new RightsWatch(runtime.opened.accessEnd, runtime.opened.recheckAt)
       this.#lobbySince = now()
       this.#emptySince = now()
       this.#lastCheckpointSeq = runtime.authority.seq
@@ -754,6 +767,10 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       if (!runtime || this.#ending) return
       if (!this.#lease.fresh(now()))
         return this.#end('lease-expired', ROOM_CLOSE_CODES.fenced, false)
+      const wall = wallClock()
+      const verdict = this.#rights.next(wall)
+      if (verdict === 'expired') return this.#accessEnded()
+      if (verdict === 'recheck') void this.#recheckRights(wall)
       const at = now()
       // Sem durabilidade de volta no prazo da retomada, a sala acaba com motivo.
       if (this.#durableLag(at) > RECOVERY_WINDOW_MS)
@@ -796,6 +813,40 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       for (const binding of this.#bindings.values())
         if (this.#bySession.has(binding.client.sessionId)) this.#refuse(binding.client, code)
       await this.#end('kernel-failed', ROOM_CLOSE_CODES.failed, true)
+    }
+
+    /** Pergunta de novo pelos direitos do autor, antes do prazo guardado. */
+    async #recheckRights(wall: number) {
+      const runtime = this.#runtime
+      if (!runtime || this.#ending) return
+      this.#rights.begin(wall)
+      let result: RightsRecheck = { kind: 'unavailable' }
+      try {
+        if (deps.rights) result = await deps.rights.recheck(runtime.opened)
+      } catch {
+        result = { kind: 'unavailable' }
+      }
+      if (this.#ending) return
+      if (result.kind === 'denied') {
+        this.#rights.settle(null)
+        return this.#accessEnded()
+      }
+      if (result.kind === 'unavailable') log('room.rights_unavailable', { roomId: this.roomId })
+      this.#rights.settle(
+        result.kind === 'allowed'
+          ? { accessEnd: result.accessEnd, recheckAt: result.recheckAt }
+          : null,
+      )
+    }
+
+    /** O direito de hospedar acabou (prazo sem renovação ou revogação): a sala termina. */
+    async #accessEnded() {
+      if (this.#ending) return
+      log('room.access_ended', { roomId: this.roomId })
+      for (const binding of this.#bindings.values())
+        if (this.#bySession.has(binding.client.sessionId))
+          this.#refuse(binding.client, 'HOSTING_UNAVAILABLE')
+      await this.#end('access-ended', ROOM_CLOSE_CODES.ended, true)
     }
 
     /** Fim da sala: para o tick, solta o kernel, tira todos e devolve slot e vaga no banco. */

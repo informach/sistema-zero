@@ -44,8 +44,9 @@ const shellMock = {
   },
 }
 mock.module('server-only', () => ({}))
-mock.module('@/server/shell', () => shellMock)
-mock.module('../src/server/shell', () => shellMock)
+mock.module('@/server/shell-context', () => shellMock)
+mock.module('../src/server/shell-context', () => shellMock)
+const { pedagogicalIndicatorsRequest } = await import('../src/server/pedagogical-indicators')
 const { dispatchSpaceRoute, matchSpaceRoute } = await import('../src/server/space-routes')
 const { createWallPlay, createWallRuntime } = await import('../src/server/school-wall-play')
 const { SchoolWallRecordedVoiceError, SchoolWallUnreleasedExtensionError } = await import(
@@ -680,5 +681,63 @@ describe('D2: o Python e o Pro do mural da turma no BFF do Escola', () => {
       // A professora só vê o jogo: a frase neutra, nunca "a sua voz".
       STUDIO_RECORDED_VOICE_VIEWER_REFUSAL,
     ])
+  })
+})
+
+describe('indicadores pedagógicos da turma no BFF', () => {
+  const report = {
+    version: 1,
+    scope: 'class',
+    generatedAt: '2026-12-11T15:00:00Z',
+    window: { from: '2026-12-01', to: '2026-12-11', timeZone: 'America/Sao_Paulo' },
+    groups: [],
+    stock: null,
+    coverage: { testExclusions: 'institution_context', notes: [] },
+  }
+  const request = (extra = '') =>
+    new Request(
+      'http://escola.local/api/escola/pedagogia/' +
+        TURMA +
+        '?from=2026-12-01&to=2026-12-11' +
+        extra,
+    )
+  test('usa a escola da sessão e repassa somente o contrato agregado', async () => {
+    reply = { status: 200, body: report }
+    const result = await pedagogicalIndicatorsRequest(request(), TURMA.toUpperCase())
+    expect(result.status).toBe(200)
+    expect(result.headers.get('cache-control')).toBe('private, no-store')
+    expect(calls[0]?.path).toBe(espaco(`/classes/${TURMA}/pedagogical-indicators`))
+    expect((calls[0]?.opts.query as Record<string, string>).bandBasis).toBe('effective')
+    expect(
+      (await pedagogicalIndicatorsRequest(request(`&institutionId=${ATIVIDADE}`), TURMA)).status,
+    ).toBe(400)
+    expect(
+      (await pedagogicalIndicatorsRequest(request(`&profileId=${PESSOA}`), TURMA)).status,
+    ).toBe(400)
+  })
+  test('recusa sessão de outro app e turma inválida antes de ler', async () => {
+    verdict = { ok: true, user: user('professor', 'community') }
+    expect((await pedagogicalIndicatorsRequest(request(), TURMA)).status).toBe(403)
+    verdict = { ok: true, user: user('professor') }
+    expect((await pedagogicalIndicatorsRequest(request(), 'outra/turma')).status).toBe(400)
+    expect(calls).toHaveLength(0)
+  })
+  test('a negativa do serviço se mantém; resposta individual não vira um relatório', async () => {
+    reply = { status: 404, body: { error: { code: 'SCHOOL_NOT_FOUND' } } }
+    expect((await pedagogicalIndicatorsRequest(request(), TURMA)).status).toBe(404)
+    reply = { status: 200, body: { people: [{ name: 'Não deve sair' }] } }
+    const res = await pedagogicalIndicatorsRequest(request(), TURMA)
+    expect(res.status).toBe(502)
+    expect(JSON.stringify(await res.json())).not.toContain('Não deve sair')
+  })
+  test('catálogo usa a mesma turma e a mesma autoridade, sem critérios individuais', async () => {
+    reply = { status: 200, body: { items: [], hasMore: false } }
+    const result = await pedagogicalIndicatorsRequest(
+      new Request('http://escola.local/?q=farol'),
+      TURMA,
+      true,
+    )
+    expect(result.status).toBe(200)
+    expect(calls[0]?.path).toBe(espaco(`/classes/${TURMA}/pedagogical-contents`))
   })
 })

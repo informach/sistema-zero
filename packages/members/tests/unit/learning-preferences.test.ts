@@ -309,3 +309,41 @@ describe('entrada escolar das preferências', () => {
     }
   })
 })
+
+describe('preferências da plataforma no mesmo sujeito', () => {
+  test('cor, editor e plataforma conservam seus namespaces', async () => {
+    const h = harness()
+    await h.service.saveCreatorTool(h.context, { tool: 'studio', preference })
+    const saved = await h.request('PUT', {
+      platform: { version: 1, trackView: 'list', largeControls: true },
+    })
+    expect(saved.status).toBe(200)
+    expect(await saved.json()).toMatchObject({
+      platform: { version: 1, trackView: 'list', largeControls: true },
+      creatorTools: { tools: { studio: preference } },
+    })
+    await h.service.save(h.context, 'pink')
+    expect(await h.service.read(h.context)).toMatchObject({
+      palette: 'pink',
+      platform: { trackView: 'list' },
+    })
+    await h.service.saveCreatorTool(h.context, { tool: 'studio', preference: paint })
+    expect(await h.service.read(h.context)).toMatchObject({ platform: { trackView: 'list' } })
+    await h.service.savePlatform(h.context, { platform: null })
+    expect((await h.service.read(h.context)).platform).toBeUndefined()
+    expect((await h.service.read(h.context)).creatorTools.tools.studio).toEqual(paint)
+  })
+  test('escolhas do aluno não escolhem outro sujeito ou a faixa', async () => {
+    const h = harness()
+    for (const input of [
+      { platform: { version: 1, profileId: randomUUID() } },
+      { platform: { version: 1, ageBand: 'realizador' } },
+      { platform: { version: 1 }, palette: 'pink' },
+      { platform: { version: 2 } },
+    ])
+      expect((await h.request('PUT', input)).status).toBe(400)
+    const other: LearningStorageContext = { kind: 'adult_account', accountId: randomUUID() }
+    await h.service.savePlatform(h.context, { platform: { version: 1, ranking: true } })
+    expect((await h.service.read(other)).platform).toBeUndefined()
+  })
+})

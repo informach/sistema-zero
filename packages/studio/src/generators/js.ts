@@ -892,8 +892,13 @@ function compileStatementCode(
   if (isCenaStatement(stmt))
     return cenaStatementToCode(stmt, {
       pad,
-      body: (body, extra) =>
-        compileStatements(body, indent + extra, identifiers, childMapContext(mapContext, base + 1)),
+      body: (body, extra, line = 1) =>
+        compileStatements(
+          body,
+          indent + extra,
+          identifiers,
+          childMapContext(mapContext, base + line),
+        ),
     })
   if (isTrainingStatement(stmt))
     return trainingStatementToCode(stmt, {

@@ -222,7 +222,7 @@
 
 **oferta.depois[0]**: Receba as orientações de acesso por e-mail e WhatsApp.
 
-**oferta.depois[1]**: Crie ou abra o perfil do seu filho na Área dos pais.
+**oferta.depois[1]**: Crie ou abra o perfil do seu filho no Sistema Zero Família, em Minha família.
 
 **oferta.depois[2]**: Separe um computador com mouse, teclado e internet. Acompanhe o primeiro acesso.
 
@@ -310,13 +310,13 @@
 
 **pratica.familia[2]**: Hoje, o Sistema Zero organiza esse caminho em projetos guiados. Nosso propósito é oferecer oportunidades para a criança pensar, escolher, experimentar e comunicar o que criou, usando a programação de jogos como ferramenta e respeitando o apoio de que cada uma precisa.
 
-**pratica.paraComecar[0]**: Vocês usam um computador ou notebook com internet, mouse e teclado. A aula e o Estúdio de criação ficam juntos no navegador. Na Área dos pais, você cria ou abre o perfil do seu filho e acompanha o primeiro acesso.
+**pratica.paraComecar[0]**: Vocês usam um computador ou notebook com internet, mouse e teclado. A aula e o Estúdio de criação ficam juntos no navegador. No Sistema Zero Família, em Minha família, você cria ou abre o perfil do seu filho e acompanha o primeiro acesso.
 
 **pratica.paraComecar[1]**: As aulas são gravadas. Ele pode pausar, rever uma parte e continuar em outro momento. São três etapas para realizar dentro dos 6 meses de acesso, contados da aprovação do pagamento; não é preciso concluir em três dias.
 
 **pratica.paraComecar[2]**: Você não precisa saber programar. A orientação mostra como montar cada parte, e sua presença acompanha a necessidade de apoio dele. O Caderno do Aluno ajuda a conferir os testes; dúvidas também podem ser enviadas por mensagens na plataforma. As respostas podem levar um tempo.
 
-**pratica.areaDosPais[0]**: Na Área dos pais, você acompanha aulas concluídas, entregas e jogos publicados de cada filho. O painel também sugere perguntas para conversar sobre uma criação.
+**pratica.areaDosPais[0]**: Em Minha família, no Sistema Zero Família, você acompanha aulas concluídas, entregas e jogos publicados de cada filho. A página dele também sugere perguntas para conversar sobre uma criação.
 
 **pratica.areaDosPais[1]**: Isso ajuda a sair de uma pergunta muito ampla, como “Foi tudo bem?”, para olhar uma escolha concreta: “O que você mudou para funcionar?”. Você conhece melhor o que despertou interesse, onde ele precisou de ajuda e o que conseguiu mostrar.
 
@@ -334,9 +334,9 @@
 
 **pratica.paisTitulo**: Você também ganha um ponto de partida para acompanhar e conversar.
 
-**pratica.paisImagem.alt**: Área dos pais com três sugestões de perguntas sobre uma criação.
+**pratica.paisImagem.alt**: Três perguntas sugeridas no Progresso de um filho, no Sistema Zero Família.
 
-**pratica.paisLegenda**: Na Área dos pais: sugestões para conversar sobre uma criação.
+**pratica.paisLegenda**: Em Minha família, sugestões para conversar sobre uma criação.
 
 **pratica.preparoTitulo**: Para começar em casa, separem um computador e um primeiro momento juntos.
 

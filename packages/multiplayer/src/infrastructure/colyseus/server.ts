@@ -6,7 +6,7 @@ import type { RoomRuntimeStore } from '../../application/rooms/room-runtime.stor
 import type { MultiplayerActor } from '../../domain/actor'
 import { RoomRefusal } from '../../domain/room-refusal'
 import type { SocketAdmission } from '../socket/socket-admission'
-import { createAuthoritativeRoomClass } from './authoritative-room'
+import { type AuthoritativeRoomDeps, createAuthoritativeRoomClass } from './authoritative-room'
 import type { RoomRuntime, RoomRuntimeFactory } from './room-runtime-factory'
 import { createRoomsTransport } from './rooms-transport'
 
@@ -198,6 +198,8 @@ export async function createRoomsServer(deps: {
   http: (request: Request) => Promise<Response>
   /** Bilhete de upgrade e prova da borda (MP-20). */
   admission: SocketAdmission
+  /** Reconferência dos direitos no prazo de cada sala (Etapa 5.1). */
+  rights?: AuthoritativeRoomDeps['rights']
   log?: (event: string, details?: Record<string, unknown>) => void
 }) {
   const gateway = new RoomGateway({ store: deps.store, factory: deps.factory })
@@ -228,6 +230,7 @@ export async function createRoomsServer(deps: {
       admission: deps.admission,
       takeRuntime: gateway.takeRuntime,
       onConsumed: (roomId, profileId) => gateway.consumed(roomId, profileId),
+      ...(deps.rights ? { rights: deps.rights } : {}),
       log: deps.log,
     }),
   )

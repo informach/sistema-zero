@@ -7,7 +7,7 @@ import type { ReactNode } from 'react'
 import { KidsRecado } from '@/components/kids/kids-recado'
 import { KIDS_SCREEN_BAND } from '@/components/kids/kids-screen'
 import { cn } from '@/lib/cn'
-import { shell } from '@/server/shell'
+import { shell } from '@/server/shell-context'
 
 export const dynamic = 'force-dynamic'
 

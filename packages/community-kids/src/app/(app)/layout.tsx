@@ -2,11 +2,14 @@ import { TRACK_REWARD_CELEBRATION_DAYS } from '@sistemazero/core/age-bands'
 import type { CreativeToolId } from '@sistemazero/core/journey'
 import { PintaAccountSession } from '@sistemazero/member-shell/components/creator/pinta-account-session'
 import { ImpersonationBanner } from '@sistemazero/member-shell/components/impersonation-banner'
+import { VozDoZappyNaPlataforma } from '@sistemazero/member-shell/components/voz-zappy-plataforma'
 import { AcessoSchema } from '@sistemazero/member-shell/lib/arquipelago-contracts'
+import { isPrivilegedRole } from '@sistemazero/member-shell/lib/studio-tier'
 import { redirect } from 'next/navigation'
 import { cache, Suspense } from 'react'
 import { AppSidebar } from '@/components/kids/app-sidebar'
 import { CelebrationWatcher } from '@/components/kids/celebration-watcher'
+import { FaixaNaRaiz } from '@/components/kids/faixa/faixa-na-raiz'
 import { FocusModeProvider, SidebarFallback } from '@/components/kids/focus-mode'
 import { FocusModeToggle } from '@/components/kids/focus-mode-toggle'
 import { KidsLessonCopy } from '@/components/kids/kids-lesson-copy'
@@ -14,11 +17,14 @@ import { LessonCompletionRefreshProvider } from '@/components/kids/lesson-comple
 import { MainContainer } from '@/components/kids/main-container'
 import { MobileTabbar, MobileTopbar } from '@/components/kids/mobile-nav'
 import { navWallsOf } from '@/components/kids/nav'
+import { PlatformFrame } from '@/components/kids/platform-frame'
 import { PlatformRenovationNotice } from '@/components/kids/platform-renovation-notice'
 import { SessionBoundary } from '@/components/kids/session-boundary'
+import { KidsTeacherUnreadProvider } from '@/components/kids/teacher-unread-provider'
 import { UsageChrome } from '@/components/kids/usage-chrome'
 import { actorLabel } from '@/lib/act'
 import { bandName } from '@/lib/band-tracks'
+import { bandVisual } from '@/lib/band-visual'
 import { getEnv } from '@/lib/env'
 import { rankingShownFor } from '@/lib/gamification-label'
 import type { GamificationMeView } from '@/lib/types'
@@ -33,8 +39,9 @@ import {
   getAvatarReadonly,
   getGamificationReadonly,
 } from '@/server/members'
+import { getKidsPlatformContext } from '@/server/platform-context'
 import { getSession } from '@/server/session'
-import { shell } from '@/server/shell'
+import { shell } from '@/server/shell-context'
 
 export const dynamic = 'force-dynamic'
 
@@ -53,12 +60,13 @@ async function loadChrome(session: Session) {
   const isProfile = Boolean(profileName)
   // A FOTO do avatar 3D só vale em sessão de PERFIL (a criança); na sessão da CONTA
   // (pais) cai na foto/iniciais. Best-effort (401/erro → null → personagem padrão).
-  const [me, gam, avatar, catalog] = await Promise.all([
+  const [me, gam, avatar, catalog, platform] = await Promise.all([
     getMeReadonly(),
     getGamificationReadonly({ withRanking: true }),
     isProfile ? getAvatarReadonly() : Promise.resolve(null),
     // Os nomes das faixas (editáveis no admin), para o cartão do menu.
     isProfile ? ageBandsReadonly().catch(() => null) : Promise.resolve(null),
+    getKidsPlatformContext(),
   ])
   const avatarUrl = me.status === 200 ? (me.body?.user?.avatarUrl ?? null) : null
   const gamification = gam.status === 200 ? (gam.body ?? null) : null
@@ -70,9 +78,9 @@ async function loadChrome(session: Session) {
     lastName: profileName ? '' : session.lastName,
     avatarUrl: profileName ? null : avatarUrl,
   }
-  const band = gamification?.ageBand?.band ?? null
+  const band = platform.presentationBand
   const bandLabel = isProfile && band ? bandName(band, catalog) : null
-  return { user, gamification, avatarPhotoUrl, bandLabel }
+  return { user, gamification, avatarPhotoUrl, bandLabel, presentationBand: band }
 }
 
 /**
@@ -105,19 +113,27 @@ const jogoLiberado = cache(async (): Promise<boolean> => {
 })
 
 async function SidebarChrome({ session }: { session: Session }) {
-  const [{ user, gamification, avatarPhotoUrl, bandLabel }, tools, arquipelagoLiberado, walls] =
-    await Promise.all([loadChrome(session), menuTools(), jogoLiberado(), getMyWallsReadonly()])
+  const [
+    { user, gamification, avatarPhotoUrl, bandLabel, presentationBand },
+    tools,
+    arquipelagoLiberado,
+    walls,
+  ] = await Promise.all([loadChrome(session), menuTools(), jogoLiberado(), getMyWallsReadonly()])
   return (
-    <AppSidebar
-      user={user}
-      gamification={gamification}
-      avatarPhotoUrl={avatarPhotoUrl}
-      tools={tools}
-      arquipelagoLiberado={arquipelagoLiberado}
-      walls={navWallsOf(walls)}
-      parentAreaHref={parentAreaHref()}
-      bandLabel={bandLabel}
-    />
+    <>
+      <FaixaNaRaiz visual={bandVisual(presentationBand)} />
+      <AppSidebar
+        user={user}
+        presentationBand={presentationBand}
+        gamification={gamification}
+        avatarPhotoUrl={avatarPhotoUrl}
+        tools={tools}
+        arquipelagoLiberado={arquipelagoLiberado}
+        walls={navWallsOf(walls)}
+        parentAreaHref={parentAreaHref()}
+        bandLabel={bandLabel}
+      />
+    </>
   )
 }
 
@@ -130,12 +146,13 @@ function parentAreaHref(): string {
 }
 
 async function TabbarChrome() {
-  const [tools, arquipelagoLiberado, walls, gam] = await Promise.all([
+  const [tools, arquipelagoLiberado, walls, gam, platform] = await Promise.all([
     menuTools(),
     jogoLiberado(),
     getMyWallsReadonly(),
     // A mesma leitura da chrome (deduplicada por request): decide a aba do Ranking.
     getGamificationReadonly({ withRanking: true }),
+    getKidsPlatformContext(),
   ])
   const gamification = gam.status === 200 ? (gam.body ?? null) : null
   return (
@@ -143,16 +160,19 @@ async function TabbarChrome() {
       tools={tools}
       arquipelagoLiberado={arquipelagoLiberado}
       rankingShown={rankingShownFor(gamification)}
+      presentationBand={platform.presentationBand}
       walls={navWallsOf(walls)}
     />
   )
 }
 
 async function TopbarChrome({ session }: { session: Session }) {
-  const { user, gamification, avatarPhotoUrl, bandLabel } = await loadChrome(session)
+  const { user, gamification, avatarPhotoUrl, bandLabel, presentationBand } =
+    await loadChrome(session)
   return (
     <MobileTopbar
       user={user}
+      presentationBand={presentationBand}
       gamification={gamification}
       avatarPhotoUrl={avatarPhotoUrl}
       parentAreaHref={parentAreaHref()}
@@ -234,6 +254,13 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const session = await getSession()
   if (!session) redirect('/login/aluno')
   if (session.act && !session.activeProfile) redirect('/perfis')
+  // A voz do Zappy no Ouvir da plataforma (11/12/2026, `docs/voz-do-zappy.md`): o perfil da criança
+  // ou a equipe, com a chave do ElevenLabs no serviço. O suporte em leitura segue na voz do
+  // navegador (a rota também o recusa).
+  const vozDoZappy =
+    Boolean(getEnv().ELEVENLABS_API_KEY) &&
+    !session.act &&
+    (session.kids ? session.kids.kind === 'student' : isPrivilegedRole(session.role))
 
   return (
     <PlatformRenovationNotice
@@ -267,42 +294,51 @@ export default async function AppLayout({ children }: { children: React.ReactNod
             allowWrite={!session.kids}
           />
         ) : null}
-        <FocusModeProvider viewerId={session.id}>
-          <div className="kids-shell-row flex flex-1">
-            <Suspense fallback={<SidebarFallback />}>
-              <SidebarChrome session={session} />
-            </Suspense>
-            <FocusModeToggle target="nav" />
-            <FocusModeToggle target="outline" />
-            <div className="flex min-w-0 flex-1 flex-col">
-              <Suspense
-                fallback={
-                  <div className="sticky top-0 z-40 h-14 border-(--menu-2) border-b bg-(--menu) md:hidden" />
-                }
-              >
-                <TopbarChrome session={session} />
+        <KidsTeacherUnreadProvider
+          key={`${session.id}:${session.kids?.sessionId ?? 'account'}`}
+          viewerId={session.id}
+        >
+          <FocusModeProvider viewerId={session.id}>
+            <div className="kids-shell-row flex flex-1">
+              <Suspense fallback={<SidebarFallback />}>
+                <SidebarChrome session={session} />
               </Suspense>
-              <MainContainer>
-                {/* O vocabulário da criança (fase, parte, equipe) nas telas de aula do member-shell. */}
-                <LessonCompletionRefreshProvider key={session.id}>
-                  <KidsLessonCopy>
-                    <PintaAccountSession audience="kids" session={session}>
-                      {children}
-                    </PintaAccountSession>
-                  </KidsLessonCopy>
-                </LessonCompletionRefreshProvider>
-              </MainContainer>
-              {/* ⚠️ Com `<Suspense>`: a barra de abas virou Server Component (espera a posse
+              <FocusModeToggle target="nav" />
+              <FocusModeToggle target="outline" />
+              <div className="flex min-w-0 flex-1 flex-col">
+                <Suspense
+                  fallback={
+                    <div className="sticky top-0 z-40 h-14 border-(--menu-2) border-b bg-(--menu) md:hidden" />
+                  }
+                >
+                  <TopbarChrome session={session} />
+                </Suspense>
+                <MainContainer>
+                  {/* O vocabulário da criança (fase, parte, equipe) nas telas de aula do member-shell. */}
+                  <LessonCompletionRefreshProvider key={session.id}>
+                    <PlatformFrame>
+                      <KidsLessonCopy>
+                        <PintaAccountSession audience="kids" session={session}>
+                          <VozDoZappyNaPlataforma ativa={vozDoZappy}>
+                            {children}
+                          </VozDoZappyNaPlataforma>
+                        </PintaAccountSession>
+                      </KidsLessonCopy>
+                    </PlatformFrame>
+                  </LessonCompletionRefreshProvider>
+                </MainContainer>
+                {/* ⚠️ Com `<Suspense>`: a barra de abas virou Server Component (espera a posse
                 das ferramentas para não oferecer porta trancada), e sem o boundary o
                 celular esperaria a ida ao gateway para ver QUALQUER menu — o oposto do
                 que o comentário acima promete. O fallback é a MESMA barra sem o dado:
                 as cinco abas aparecem na hora e só a gaveta chega depois. */}
-              <Suspense fallback={<MobileTabbar />}>
-                <TabbarChrome />
-              </Suspense>
+                <Suspense fallback={<MobileTabbar />}>
+                  <TabbarChrome />
+                </Suspense>
+              </div>
             </div>
-          </div>
-        </FocusModeProvider>
+          </FocusModeProvider>
+        </KidsTeacherUnreadProvider>
         {/* As festas da faixa nova, das trilhas e das ferramentas — fora da chrome, sem fallback. */}
         <Suspense fallback={null}>
           <CelebrationChrome session={session} />

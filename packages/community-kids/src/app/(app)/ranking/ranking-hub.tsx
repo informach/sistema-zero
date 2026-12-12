@@ -10,7 +10,7 @@ import { KidsBand } from '@/components/kids/kids-band'
 import { KidsEmptyState } from '@/components/kids/kids-empty-state'
 import { KidsTabs } from '@/components/kids/kids-tabs'
 import { LeagueBoard } from '@/components/kids/league-board'
-import { apiGet } from '@/lib/api'
+import { type ApiError, apiGet } from '@/lib/api'
 import { cn } from '@/lib/cn'
 import type { LeagueMeView, RankingEntryView, RankingLeaderboardView } from '@/lib/types'
 import { xpSources } from '@/lib/xp-sources'
@@ -48,6 +48,8 @@ export function RankingHub({
   hiddenByParent = false,
   canPublish = false,
   bandLabel = null,
+  divisoes = false,
+  descida = false,
 }: {
   /** O cabeçalho da página (vem do servidor, que é dono do texto). As abas moram logo
    *  abaixo dele, na mesma faixa creme, como nas telas-modelo. */
@@ -70,6 +72,10 @@ export function RankingHub({
   canPublish?: boolean
   /** O nome da faixa do placar ("Explorador"); `null` sem a faixa. */
   bandLabel?: string | null
+  /** A fila das divisões da liga (o Explorador). */
+  divisoes?: boolean
+  /** O Construtor: a linha de quem desce na liga (ver `LeagueBoard`). */
+  descida?: boolean
 }) {
   const [tab, setTab] = useState<'general' | 'league'>('general')
   // O "Tentar de novo" RECARREGA a página (o placar vem do servidor), e a aba viajava junto:
@@ -82,24 +88,56 @@ export function RankingHub({
   const [nextCursor, setNextCursor] = useState(initialRanking?.nextCursor ?? null)
   const [total, setTotal] = useState(initialRanking?.total ?? 0)
   const [loadingMore, setLoadingMore] = useState(false)
+  const [restarting, setRestarting] = useState(false)
 
   async function loadMore() {
-    if (!nextCursor) return
+    if (!nextCursor || loadingMore || restarting) return
     setLoadingMore(true)
     try {
       const page = await apiGet<RankingLeaderboardView>(
         `/api/members/gamification/ranking?limit=${PAGE_SIZE}&cursor=${encodeURIComponent(nextCursor)}`,
       )
+      if (page.band !== initialRanking?.band || page.monthKey !== initialRanking?.monthKey) {
+        setRestarting(true)
+        recarregarNaAba('general')
+        return
+      }
       setItems((current) => [...current, ...page.items])
       setNextCursor(page.nextCursor)
       setTotal(page.total)
-    } catch {
+    } catch (error) {
+      if (
+        (error as ApiError).code === 'RANKING_COHORT_CHANGED' ||
+        [401, 403].includes((error as ApiError).status)
+      ) {
+        setRestarting(true)
+        setItems([])
+        setNextCursor(null)
+        setTotal(0)
+        recarregarNaAba('general')
+        return
+      }
       toast.error('Não foi possível carregar mais posições. Tente de novo.')
     } finally {
       setLoadingMore(false)
     }
   }
 
+  if (restarting)
+    return (
+      <KidsBand tone="creme">
+        <section role="status" className="kids-carta space-y-4 p-6">
+          <p className="sz-display text-xl">Atualizando seu placar…</p>
+          <button
+            type="button"
+            className="sz-btn-gradient min-h-11"
+            onClick={() => recarregarNaAba('general')}
+          >
+            Reabrir ranking
+          </button>
+        </section>
+      </KidsBand>
+    )
   return (
     <KidsBand tone="creme" innerClassName="flex flex-col gap-6">
       <div>
@@ -142,7 +180,7 @@ export function RankingHub({
           description={RANKING_OFF_DESCRIPTION}
         />
       ) : league ? (
-        <LeagueBoard league={league} bandLabel={bandLabel} />
+        <LeagueBoard league={league} bandLabel={bandLabel} divisoes={divisoes} descida={descida} />
       ) : (
         <Unavailable
           message="Sua liga não pôde ser carregada agora."

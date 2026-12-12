@@ -9,10 +9,12 @@ import { type CourseModality, LIVE_COHORT_ELIGIBLE_KEY } from '@sistemazero/core
 import { ValidationError } from '@sistemazero/core/errors'
 import {
   artSlotCourseIssues,
+  conhecaBlockIssue,
   isInteractiveBlock,
   isPdfAttachment,
   moldaLessonBlockIssue,
   newArtSlotCourseIssues,
+  pensaLessonBlockIssue,
   pintaArtSlotIssue,
   readStudioProjectExamples,
   studioArtSlotsIssue,
@@ -41,7 +43,7 @@ import {
 import { pintaAssetFromWire, pintaAssetToWire } from '@sistemazero/pinta/assets'
 import { pythonCourseUnlockIssue } from '@sistemazero/studio/python-course-unlocks'
 import { hasArtSlots } from '../../domain/course/art-slot-course'
-import type { CourseAudience } from '../../domain/course/course'
+import { type CourseAudience, normalizeSituations } from '../../domain/course/course'
 import {
   ArtSlotConflictError,
   CloneSameAudienceError,
@@ -239,6 +241,8 @@ export class CourseAdminService {
     const {
       salesPageUrl,
       salesOfferRef,
+      deliverable,
+      situations,
       studioUnlockBlocks,
       liveCohortEligible,
       audience,
@@ -326,6 +330,8 @@ export class CourseAdminService {
       metadata: withCourseMetadata(existing.metadata, {
         salesPageUrl,
         salesOfferRef,
+        deliverable,
+        situations,
         studioUnlockBlocks,
         liveCohortEligible,
         modality: nextModality,
@@ -426,6 +432,8 @@ function withCourseMetadata(
   patch: {
     salesPageUrl: string | null
     salesOfferRef?: string | null
+    deliverable?: string | null
+    situations?: string[] | null
     studioUnlockBlocks?: string[] | null
     liveCohortEligible?: boolean
     modality: CourseModality
@@ -438,6 +446,16 @@ function withCourseMetadata(
   if (patch.salesOfferRef !== undefined) {
     if (patch.salesOfferRef) next.salesOfferRef = patch.salesOfferRef
     else delete next.salesOfferRef
+  }
+  // "Você vai entregar": a mesma régua (ausente preserva, vazio ou `null` limpa).
+  if (patch.deliverable !== undefined) {
+    if (patch.deliverable?.trim()) next.deliverable = patch.deliverable.trim()
+    else delete next.deliverable
+  }
+  if (patch.situations !== undefined) {
+    const lines = normalizeSituations(patch.situations)
+    if (lines.length > 0) next.situations = lines
+    else delete next.situations
   }
   if (patch.studioUnlockBlocks !== undefined) {
     const blocks = normalizeUnlockBlocks(patch.studioUnlockBlocks)
@@ -701,8 +719,19 @@ export function assertBlockCoherent(
   }
   // Molda (29/11/2026): a régua inteira é a do core (forma, modelo pronto, faixa, teto, vaga com
   // entrega). O DTO só confere o envelope; o manifesto portátil passa pela mesma função.
+  if (content.kind === 'pensa') {
+    const issue = pensaLessonBlockIssue(content)
+    if (issue) throw new InvalidContentCommandError(issue)
+    return
+  }
   if (content.kind === 'molda') {
     const issue = moldaLessonBlockIssue(content)
+    if (issue) throw new InvalidContentCommandError(issue)
+    return
+  }
+  // Conheça a aula (11/12/2026): só o tema, pela régua do core.
+  if (content.kind === 'conheca') {
+    const issue = conhecaBlockIssue(content)
     if (issue) throw new InvalidContentCommandError(issue)
     return
   }

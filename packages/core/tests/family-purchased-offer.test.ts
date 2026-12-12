@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import type { z } from 'zod'
 import {
+  isFamilyBaseDelivery,
   PurchasedOfferComponentSchema,
   PurchasedOfferSnapshotV2Schema,
 } from '../src/family-commerce'
@@ -11,6 +12,35 @@ type PurchaseInput = z.input<typeof PurchasedOfferSnapshotV2Schema>
 const quotedAt = '2026-11-29T12:00:00.000Z'
 const acceptedAt = '2026-11-29T12:01:00.000Z'
 const expiresAt = '2026-11-29T12:15:00.000Z'
+
+test('a base familiar reconhece o catálogo integral e preserva a entrega histórica', () => {
+  const base = PurchasedOfferComponentSchema.parse(component()).delivery
+  expect(isFamilyBaseDelivery(base)).toBe(true)
+  expect(
+    isFamilyBaseDelivery({
+      kind: 'resource_access',
+      resources: [{ kind: 'digital_catalog', audience: 'family' }],
+      actions: ['read', 'start'],
+      profileCapacity: 2,
+    }),
+  ).toBe(true)
+  expect(
+    isFamilyBaseDelivery({
+      kind: 'resource_access',
+      resources: [{ kind: 'activity_library', libraryId: randomUUID(), catalogAudience: 'family' }],
+      actions: ['read'],
+      profileCapacity: 2,
+    }),
+  ).toBe(false)
+  expect(
+    isFamilyBaseDelivery({
+      kind: 'resource_access',
+      resources: [{ kind: 'digital_catalog', audience: 'family' }],
+      actions: ['read'],
+      profileCapacity: null,
+    }),
+  ).toBe(false)
+})
 
 function component(): ComponentInput {
   return {

@@ -19,6 +19,7 @@ export const CREATION_STORAGE_TOOLS = [
   'lesson-studio',
   'lesson-pinta',
   'lesson-molda',
+  'lesson-pensa',
 ] as const
 export type CreationStorageTool = (typeof CREATION_STORAGE_TOOLS)[number]
 

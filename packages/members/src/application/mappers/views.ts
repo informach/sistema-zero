@@ -238,6 +238,7 @@ export interface GamificationMeView {
    * Trilhas por faixa (T4): a faixa de quem aprende (criança: a efetiva; adulto: Realizador). O
    * serviço sempre preenche; o repositório não a conhece.
    */
+  platform?: import('@sistemazero/core/kids-platform').KidsPlatformContext
   ageBand?: import('@sistemazero/core/age-bands').LearnerAgeBandView
   /**
    * Trilhas por faixa (T8): as ferramentas de quem aprende (a faixa, o guardado e a Jornada antiga)
@@ -280,6 +281,10 @@ export interface GamificationMeView {
     onVacation: boolean
     /** Data civil SP do fim das férias quando `onVacation` (senão null). */
     vacationUntil: string | null
+    /** Segunda a domingo da semana atual: `true` onde houve atividade com XP (só no Kids). */
+    weekDays?: boolean[]
+    /** O XP ganho hoje, dia civil de São Paulo (só no Kids): a meta do dia do Inventor. */
+    xpToday?: number
   }
   /** Catálogo COMPLETO na ordem do domain — badge bloqueada tem `unlockedAt: null`. */
   badges: { slug: string; unlockedAt: string | null }[]
@@ -642,6 +647,23 @@ export function resolveSalesOfferRef(course: Course): string | null {
   return typeof raw === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9-]{0,139}$/.test(raw) ? raw : null
 }
 
+/** "Você vai entregar" do curso (`metadata.deliverable`), ou `null` sem o texto. */
+export function resolveDeliverable(course: Course): string | null {
+  const raw = course.metadata?.deliverable
+  return typeof raw === 'string' && raw.trim() ? raw.trim().slice(0, 400) : null
+}
+
+/** "Situações e mudanças" do curso (`metadata.situations`): só as linhas de texto válidas. */
+export function resolveSituations(course: Course): string[] {
+  const raw = course.metadata?.situations
+  return Array.isArray(raw)
+    ? raw
+        .filter((line): line is string => typeof line === 'string' && line.trim().length > 0)
+        .map((line) => line.trim().slice(0, 120))
+        .slice(0, 6)
+    : []
+}
+
 /** URL da página de vendas (funil) — `metadata.salesPageUrl` string não-vazia, senão `null`. */
 export function resolveSalesPageUrl(course: Course): string | null {
   const raw = course.metadata?.salesPageUrl
@@ -734,6 +756,12 @@ export interface CourseDetailView {
   milestones?: CourseMilestonesView
   showcaseLessonId?: string | null
   materialLessonIds?: string[]
+  /** O curso tem certificado (um bloco de certificado publicado). Kids, para o Explorador. */
+  hasCertificate?: boolean
+  /** "Você vai entregar" (o texto da autora), ou `null`. */
+  deliverable?: string | null
+  /** "Situações e mudanças" (o curso usado como desafio); vazio sem elas. */
+  situations?: string[]
   slug: string
   title: string
   subtitle: string | null
@@ -806,6 +834,8 @@ export function toCourseDetailViewWithAccess(
 ): CourseDetailView {
   return {
     id: course.id,
+    deliverable: resolveDeliverable(course),
+    situations: resolveSituations(course),
     slug: course.slug,
     title: course.title,
     subtitle: course.subtitle,
@@ -893,12 +923,18 @@ export interface LessonBlockView {
   pintaState?: StudioStateView | null
   /** Presente só em blocos de Molda. Mesma forma do `studioState`, em campo próprio. */
   moldaState?: StudioStateView | null
+  pensaState?: StudioStateView | null
   /**
    * Presente só em blocos de certificado, e só quando a aula NÃO tem progresso por seção (conta
    * da equipe, layout antigo): aí a tela recalcula os requisitos bloco a bloco e precisa saber se
    * o certificado já foi pego. Revogado conta como pego (reemitir devolve 410).
    */
   certificateState?: { issued: boolean } | null
+  /**
+   * Presente só no Conheça a aula: a criança já fez este tema em alguma aula (11/12/2026). O
+   * cartão aparece como feito, com "Ver de novo", em vez de pedir de novo.
+   */
+  conhecaJaFeito?: boolean
 }
 
 /**
@@ -931,12 +967,15 @@ export interface EbookDownloadView {
 }
 
 export interface LessonDetailView {
+  creatorBand?: import('@sistemazero/core/age-bands').AgeBand | null
   commerceAccessSource?: import('@sistemazero/core/commerce').CommerceAccessSource | null
   requirements?: LessonRequirement[]
   sections?: (Pick<
     LessonSection,
     'id' | 'title' | 'blockIds' | 'workspaceBlockId' | 'externalTool'
   > & {
+    /** O objetivo da parte em uma frase (vem só quando a autora escreveu). */
+    objective?: string
     /** A VISTA do critério: os objetivos sem a regra (`sectionCompletionView`). */
     completion?: SectionCompletionView
   })[]
@@ -1062,6 +1101,16 @@ export function toLessonDetailView(
       }
       // Molda: a config inteira (como começa, nome, faixa, teto, vaga) vai ao aluno; o estado vem
       // no campo PRÓPRIO `moldaState`, pela mesma razão do Pinta.
+      if (b.content.kind === 'pensa') {
+        return {
+          id: b.id,
+          blockRevision: b.contentRevision,
+          kind: b.kind,
+          sortOrder: b.sortOrder,
+          content: b.content,
+          pensaState: studioStates.get(b.id) ?? { submitted: false, submittedAt: null },
+        }
+      }
       if (b.content.kind === 'molda') {
         return {
           id: b.id,

@@ -1,5 +1,7 @@
+import { kidsPageCopy } from '@sistemazero/core/kids-platform'
 import {
   ArrowRight,
+  GraduationCap,
   Lightbulb,
   Mail,
   MessageCircle,
@@ -10,15 +12,24 @@ import {
   Users,
 } from 'lucide-react'
 import Link from 'next/link'
+import { redirect } from 'next/navigation'
+import { ArquitetoComunidade } from '@/components/kids/arquiteto/arquiteto-comunidade'
 import { CommunityHeroBlock } from '@/components/kids/community-hero'
+import { ComunidadeAbas } from '@/components/kids/construtor/comunidade-abas'
+import { ConstrutorTopo } from '@/components/kids/explorador/explorador-parts'
+import { FaiscaCabecalho } from '@/components/kids/faisca/faisca-parts'
+import { FaixaCartao } from '@/components/kids/faixa/aprender-faixa'
 import { KidsBand } from '@/components/kids/kids-band'
 import { KidsClosingCard } from '@/components/kids/kids-closing-card'
 import { KidsFeatureCard } from '@/components/kids/kids-feature-card'
 import { KidsPageHeader } from '@/components/kids/kids-page-header'
 import { KidsSectionHeader } from '@/components/kids/kids-section-header'
+import { bandTheme, bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
+import { comecosDoComentario } from '@/lib/comecos-de-comentario'
 import { creatorsNotInPlan } from '@/lib/kids-walls-screens'
 import { getMyWallsReadonly } from '@/server/hub'
 import { getGamificationReadonly, getTeacherThreadsUnreadReadonly } from '@/server/members'
+import { getKidsPlatformContext } from '@/server/platform-context'
 
 export const dynamic = 'force-dynamic'
 
@@ -79,11 +90,105 @@ async function lerSelos(): Promise<{ recados: string | null; conquistas: string 
 }
 
 export default async function ComunidadePage() {
+  const { presentationBand: band } = await getKidsPlatformContext()
+  const copy = kidsPageCopy(band)
+  if (band === 'explorador') redirect('/mural-dos-criadores')
+  if (band === 'faisca')
+    // A Faísca não tem Comunidade no menu; quem chega pelo endereço vê o convite no jeito dela.
+    return (
+      <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
+        <FaiscaCabecalho titulo="Criar junto" fala={['Criar junto', copy.community]} />
+        <div className="grid gap-6 sm:grid-cols-2">
+          <FaixaCartao
+            visual="faisca"
+            href="/trilhas"
+            titulo="Aprender"
+            parte="aprender"
+            icone={<GraduationCap className="size-10" strokeWidth={2.25} aria-hidden />}
+          />
+          <FaixaCartao
+            visual="faisca"
+            href="/recados"
+            titulo="Falar com a equipe"
+            parte="inicio"
+            icone={<Mail className="size-10" strokeWidth={2.25} aria-hidden />}
+          />
+        </div>
+      </KidsBand>
+    )
+  if (band === null)
+    return (
+      <KidsBand tone="creme">
+        <KidsPageHeader title="Criar em companhia" subtitle={copy.community} />
+        <div className="mt-6 flex flex-wrap gap-4">
+          <Link href="/trilhas" className="sz-btn-gradient min-h-12 px-6">
+            Abrir Aprender
+          </Link>
+          <Link href="/recados" className="sz-btn-gradient sz-btn-contorno min-h-12 px-6">
+            Falar com a equipe
+          </Link>
+        </div>
+      </KidsBand>
+    )
+
+  if (bandTheme(band) === 'arquiteto')
+    return (
+      <KidsBand tone="creme">
+        <ArquitetoComunidade recados={(await lerSelos()).recados} />
+      </KidsBand>
+    )
   // Os murais da criança (lote 17): o herói é o do Mural dos Criadores, e some para quem não o lê
   // pelo degrau da conta.
   const [selos, walls] = await Promise.all([lerSelos(), getMyWallsReadonly()])
   const seloDe = (href: string) =>
     href === '/recados' ? selos.recados : href === '/ranking' ? selos.conquistas : null
+  if (jeitoDeProjeto(bandVisual(band)))
+    // Nossa turma no jeito do Construtor (redesenho por faixa, 11/12/2026): as abas, o topo, as
+    // portas em cartões com o selo e o "um bom comentário" com os três começos.
+    return (
+      <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
+        <ComunidadeAbas atual="/comunidade" />
+        <ConstrutorTopo titulo="Nossa turma" frase={copy.community} />
+        <nav aria-label="Onde a turma se encontra" className="grid gap-5 md:grid-cols-2">
+          {PORTAS.filter((porta) => porta.href !== '/ranking').map(
+            ({ href, title, icon: Icon, text }) => (
+              <FaixaCartao
+                key={href}
+                visual="construtor"
+                href={href}
+                titulo={title}
+                linha={seloDe(href) ?? text}
+                parte={href === '/recados' ? 'pensa' : 'estudio'}
+                icone={<Icon className="size-6" strokeWidth={2.25} aria-hidden />}
+              />
+            ),
+          )}
+        </nav>
+        <section
+          aria-labelledby="bom-comentario"
+          className="fx-carta-plana flex flex-col gap-4 p-5 md:p-6"
+        >
+          <h2 id="bom-comentario" className="sz-display text-2xl">
+            Um bom comentário ajuda a criar
+          </h2>
+          <p className="font-bold text-(--sz-ink-muted)">
+            {bandVisual(band) === 'inventor'
+              ? 'Fale de uma parte do projeto, não da pessoa, e conte o que você testou. Discordar pode: diga o motivo e leia a resposta. Sem nomes completos, fotos ou endereços.'
+              : 'Diga do que gostou, dê uma ideia e pergunte algo. Sem nomes completos, fotos ou endereços.'}
+          </p>
+          <ul className="m-0 flex list-none flex-wrap gap-2.5 p-0">
+            {comecosDoComentario(bandVisual(band)).map(({ rotulo: comeco }) => (
+              <li
+                key={comeco}
+                className="rounded-full bg-(--sz-ground-alt) px-4 py-2 font-extrabold"
+              >
+                {comeco}
+              </li>
+            ))}
+          </ul>
+        </section>
+      </KidsBand>
+    )
 
   return (
     <>
@@ -92,7 +197,7 @@ export default async function ComunidadePage() {
           eyebrow="Criar fica melhor em companhia"
           eyebrowIcon={Users}
           title="Comunidade"
-          subtitle="Um lugar para mostrar suas ideias, aprender com outros jogos e ajudar a turma."
+          subtitle={copy.community}
         />
         {creatorsNotInPlan(walls) ? null : <CommunityHeroBlock />}
       </KidsBand>
@@ -102,31 +207,33 @@ export default async function ComunidadePage() {
           <KidsSectionHeader
             id="turma-heading"
             title="Onde a turma se encontra"
-            subtitle="Três espaços para conversar, tirar dúvidas e acompanhar quem está criando com você."
+            subtitle="Consulte os espaços disponíveis e as conversas com a equipe. Você escolhe o que compartilhar."
           />
           {/* 3 colunas só a partir de 1280px: com o menu de 268px, abaixo disso o selo
               "2 recados não lidos" não cabe ao lado do ladrilho. */}
           <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-            {PORTAS.map(({ href, title, icon, text, tom }) => (
-              <Link key={href} href={href} prefetch={false} className="kid-pop">
-                <KidsFeatureCard
-                  icon={icon}
-                  title={title}
-                  description={text}
-                  badge={seloDe(href) ?? undefined}
-                  color={`var(--tool-${tom})`}
-                  ink={`var(--tool-${tom}-texto)`}
-                  fg={`var(--tool-${tom}-fg)`}
-                  seloInk={`var(--tool-${tom}-selo)`}
-                  className="h-full"
-                  footer={
-                    <span className="flex items-center gap-2">
-                      Abrir <ArrowRight className="size-4" aria-hidden />
-                    </span>
-                  }
-                />
-              </Link>
-            ))}
+            {PORTAS.filter((porta) => porta.href !== '/ranking').map(
+              ({ href, title, icon, text, tom }) => (
+                <Link key={href} href={href} prefetch={false} className="kid-pop">
+                  <KidsFeatureCard
+                    icon={icon}
+                    title={title}
+                    description={text}
+                    badge={seloDe(href) ?? undefined}
+                    color={`var(--tool-${tom})`}
+                    ink={`var(--tool-${tom}-texto)`}
+                    fg={`var(--tool-${tom}-fg)`}
+                    seloInk={`var(--tool-${tom}-selo)`}
+                    className="h-full"
+                    footer={
+                      <span className="flex items-center gap-2">
+                        Abrir <ArrowRight className="size-4" aria-hidden />
+                      </span>
+                    }
+                  />
+                </Link>
+              ),
+            )}
           </div>
         </section>
       </KidsBand>

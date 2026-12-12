@@ -133,7 +133,11 @@ export function BlocksMode(): JSX.Element {
     if (!isBlocksStateEmpty(blocksState)) return
     const behavior = normalizeSZIR(ir).behavior
     if (ir.html.length === 0 && ir.css.length === 0 && !hasBehaviorStatements(behavior)) return
-    applyProjectState({ blocksState: buildWorkspaceStateFromIR(ir, { omitEmptyAuxFrames: true }) })
+    const derived = buildWorkspaceStateFromIR(ir, { omitEmptyAuxFrames: true })
+    // Scene data may exist without a program. Rebuilding an empty program on every render
+    // creates a load loop and marks an untouched scene dirty.
+    if (isBlocksStateEmpty(derived)) return
+    applyProjectState({ blocksState: derived })
   }, [hasProject, blocksState, ir, blocksHydration, filesAheadOfBlocks, applyProjectState])
 
   // REDE DE SEGURANÇA da aula só-Blocos (e recuperação de partição

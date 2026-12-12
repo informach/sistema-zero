@@ -10,7 +10,7 @@ import { muralOpen } from '@/lib/package-lock'
 import { type CreativeToolKey, type ToolLockReason, toolLockReason } from '@/lib/tool-lock'
 import { getCreativeToolsState } from '@/server/creative-tools'
 import { listMyCourses } from '@/server/members'
-import { shell } from '@/server/shell'
+import { shell } from '@/server/shell-context'
 
 export const dynamic = 'force-dynamic'
 
@@ -31,7 +31,7 @@ const TOOLS: readonly Tool[] = [
     key: 'pensa',
     href: '/pensa',
     name: 'Pensa',
-    description: 'Planeje a ideia do jogo.',
+    description: 'Registre e organize suas ideias.',
     color: '#d97a00',
   },
   {

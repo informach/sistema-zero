@@ -16,6 +16,8 @@ export function kidsLessonCompletionMessage(
   if (missing('LEARNING_GATE_INCOMPLETE') || missing('SECTION_GATE_INCOMPLETE'))
     return 'Termine as experiências desta aula para concluir'
   if (missing('PINTA_GATE_NOT_SUBMITTED')) return 'Envie o seu desenho para concluir a aula'
+  if (missing('PENSA_GATE_NOT_SUBMITTED'))
+    return 'Envie o seu quadro de ideias para concluir a aula'
   if (missing('MOLDA_GATE_NOT_SUBMITTED')) return 'Envie o seu modelo 3D para concluir a aula'
   if (missing('LESSON_COMING_SOON'))
     return `Essa aula ainda está sendo preparada${nextLessonLocked ? '. Quando ela ficar pronta, você termina e as próximas abrem' : ''}`

@@ -19,6 +19,14 @@ import { MAX_INSTITUTION_LINK_CLAIMS } from '@sistemazero/core/institutions'
 import {
   ART_SLOT_NAME_MAX_CHARS,
   ART_SLOT_NAME_PATTERN,
+  CENA_VIVA_PREDICTION_SCENE,
+  CENA_VIVA_PREVISAO_CENARIOS,
+  CENA_VIVA_PREVISAO_COLUNAS,
+  CENA_VIVA_PREVISAO_LINHAS,
+  CENA_VIVA_PREVISAO_MAX_ELENCO,
+  CENA_VIVA_PREVISAO_MAX_ESTRELAS,
+  CENA_VIVA_PREVISAO_PERSONAGENS,
+  CONHECA_TEMAS,
   JEITO_PREDICTION_SCENE_IDS,
   MATERIALS_TEXT_MAX_CHARS,
   MAX_STUDIO_ART_SLOTS,
@@ -574,6 +582,9 @@ export const ParentControlsBody = t.Object(
     liveChat: t.Optional(t.Boolean()),
     /** Trilhas por faixa (U2): falas gravadas (Cena Viva), desligada por padrão. */
     recordedVoices: t.Optional(t.Boolean()),
+    /** Multiplayer (Etapa 5.2): entrar em salas de outras pessoas e abrir salas dos próprios jogos. */
+    multiplayerParticipate: t.Optional(t.Boolean()),
+    multiplayerHost: t.Optional(t.Boolean()),
   },
   { additionalProperties: false, minProperties: 1 },
 )
@@ -825,6 +836,8 @@ export const QuizAttemptBody = t.Object({
     t.Array(t.String({ minLength: 1, maxLength: 64 }), { maxItems: 20 }),
     { maxProperties: 100 },
   ),
+  // "Explique em uma frase" (Arquiteto): guardada com a tentativa, fora da nota.
+  explanation: t.Optional(t.String({ maxLength: 600 })),
 })
 
 // ── Pensa (planejamento guiado — rotas /members/pensa/*) ────────────────────
@@ -960,6 +973,13 @@ const CourseBodyProperties = {
       t.String({ maxLength: 140, pattern: '^$|^[a-zA-Z0-9][a-zA-Z0-9-]{0,139}$' }),
       t.Null(),
     ]),
+  ),
+  // "Você vai entregar" (proposta visual do Arquiteto): vira `metadata.deliverable`. AUSENTE
+  // PRESERVA, `null`/vazio limpa.
+  deliverable: t.Optional(t.Union([t.String({ maxLength: 400 }), t.Null()])),
+  // "Situações e mudanças" (o curso usado como desafio): vira `metadata.situations`.
+  situations: t.Optional(
+    t.Union([t.Array(t.String({ maxLength: 200 }), { maxItems: 12 }), t.Null()]),
   ),
   status: COURSE_STATUS,
   // Plataforma do curso. AUSENTE: create → `adult`; update → PRESERVA a atual
@@ -1185,7 +1205,26 @@ const QuizBlockSchema = t.Object({
           t.Literal('arma-placar'),
           // ⭐ O Jogo do Meu Jeito reescrito (29/11/2026): a lista única do core.
           ...JEITO_PREDICTION_SCENE_IDS.map((scene) => t.Literal(scene)),
+          // ⭐ A Cena Viva (Explorador, 11/12/2026): o palco vem do `predictionStage`.
+          t.Literal(CENA_VIVA_PREDICTION_SCENE),
         ]),
+      ),
+      // O palco parado da Cena Viva antes da previsão (core `scene/cena-viva-previsao.ts`). Sem
+      // declará-lo, o normalize do Elysia o apagaria. A régua inteira (um de cada personagem, uma
+      // figura por casa, só com a cena `cena-viva`) é a do core, no `validateQuizAuthoring`.
+      predictionStage: t.Optional(
+        t.Object({
+          cenario: t.UnionEnum(CENA_VIVA_PREVISAO_CENARIOS),
+          elenco: t.Array(
+            t.Object({
+              quem: t.UnionEnum(CENA_VIVA_PREVISAO_PERSONAGENS),
+              coluna: t.Integer({ minimum: 0, maximum: CENA_VIVA_PREVISAO_COLUNAS - 1 }),
+              linha: t.Integer({ minimum: 0, maximum: CENA_VIVA_PREVISAO_LINHAS - 1 }),
+            }),
+            { minItems: 1, maxItems: CENA_VIVA_PREVISAO_MAX_ELENCO },
+          ),
+          estrelas: t.Optional(t.Integer({ minimum: 0, maximum: CENA_VIVA_PREVISAO_MAX_ESTRELAS })),
+        }),
       ),
       prompt: t.String({ minLength: 1, maxLength: 5000 }),
       choices: t.Array(
@@ -1383,6 +1422,12 @@ const PintaBlockSchema = t.Object({
  * documento autorado: só como começa, o nome do modelo e a curadoria. A régua inteira (chaves
  * desconhecidas, vaga com exploração) é o `moldaLessonBlockIssue` do core, no `assertBlockCoherent`.
  */
+const PensaBlockSchema = t.Object({
+  kind: t.Literal('pensa'),
+  initialBoard: t.Union([t.Object({}, { additionalProperties: true }), t.Null()]),
+  purpose: t.Optional(t.Union([t.Literal('experiment'), t.Literal('submission')])),
+})
+
 const MoldaBlockSchema = t.Object({
   kind: t.Literal('molda'),
   start: t.Union([
@@ -1434,6 +1479,18 @@ const CertificateBlockSchema = t.Object({
  * aluno não vê os demais blocos/anexos e não conclui a aula — ver `toLessonDetailView`
  * e o gate do `mark-lesson-complete`.
  */
+/**
+ * Conheça a aula (11/12/2026): só o tema. A régua (e o aviso de parte sem o controle) é a do
+ * core (`conheca.ts`); o jeito vem da faixa de quem joga.
+ */
+const ConhecaBlockSchema = t.Object(
+  {
+    kind: t.Literal('conheca'),
+    tema: t.Union(CONHECA_TEMAS.map((tema) => t.Literal(tema))),
+  },
+  { additionalProperties: false },
+)
+
 const ComingSoonBlockSchema = t.Object({
   kind: t.Literal('coming_soon'),
   message: t.Optional(t.String({ maxLength: 500 })),
@@ -1535,6 +1592,8 @@ export const LessonBlockContentSchema = t.Union([
   StudioBlockSchema,
   PintaBlockSchema,
   MoldaBlockSchema,
+  PensaBlockSchema,
+  ConhecaBlockSchema,
   CertificateBlockSchema,
   ComingSoonBlockSchema,
   MaterialsBlockSchema,
@@ -1606,6 +1665,15 @@ export const PintaSubmissionBody = t.Object({
  * modelo 3D da geração 2 (`sceneToJson` de `@sistemazero/molda/scene-document`): forma OPACA aqui,
  * validada inteira pelo leitor do Molda no service (o TypeBox só confere o envelope).
  */
+export const PensaSubmissionBody = t.Object({
+  operationId: UUID,
+  revision: t.String({ minLength: 1, maxLength: 256 }),
+  board: t.Object({}, { additionalProperties: true }),
+  message: t.Optional(t.String({ maxLength: MAX_SUBMISSION_MESSAGE_CHARS })),
+  messageSpoken: t.Optional(t.Boolean()),
+  fingerprint: t.Optional(t.String({ pattern: '^v1:[a-f0-9]{64}$' })),
+})
+
 export const MoldaSubmissionBody = t.Object({
   operationId: UUID,
   revision: t.String({ minLength: 1, maxLength: 256 }),
@@ -1768,6 +1836,7 @@ const LESSON_CREATION_TOOL = t.Union([
   t.Literal('lesson-studio'),
   t.Literal('lesson-pinta'),
   t.Literal('lesson-molda'),
+  t.Literal('lesson-pensa'),
 ])
 export const CREATION_TOOL = t.Union([PRODUCT_CREATION_TOOL, LESSON_CREATION_TOOL])
 export const CreationToolParams = t.Object({ tool: CREATION_TOOL })

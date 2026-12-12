@@ -708,9 +708,16 @@ planeja → **Pinta desenha** → Estúdio constrói. Biblioteca INTERNA do mono
 >   `pintaCausalPinSourceIds` e `MAX_PINTA_CAUSAL_DOCUMENT_BYTES`. Quem usa:
 >   `member-shell/src/server/pinta-causal-{proof,content}.ts` e `lib/pinta-causal-authoring.ts`.
 >
-> O campo `exports` do `package.json` tem os sete caminhos: `.`, `./assets`, `./assets/causal`,
-> `./lesson`, `./workshop-reader`, `./studio-library` e `./styles.css`. Um subpath novo entra
-> nos dois lugares.
+> Sexta exceção (11/12/2026), com React mas sem o editor: **`@sistemazero/pinta/quadro`**
+> (`src/quadro/`) é o quadro PEQUENO de desenho (pincel com seis cores da paleta Arcade, apagar,
+> desfazer e limpar; botões de 44 px; ponteiro na escala do quadro) que vira um PNG pelo handle
+> (`png()`). Não abre armazenamento nem store. Quem usa: o "Conte o que você mudou" do fim da aula
+> do Explorador (`community-kids/src/components/kids/desenho-da-crianca.tsx`), que guarda o PNG na
+> conta da criança. Teste: `src/quadro/quadro.test.tsx`.
+>
+> O campo `exports` do `package.json` tem os caminhos: `.`, `./assets`, `./assets/causal`,
+> `./assets/lesson`, `./lesson`, `./workshop-reader`, `./studio-library`, `./quadro` e
+> `./styles.css`. Um subpath novo entra nos dois lugares.
 
 - **`<PintaApp adapter={PintaHostAdapter} persistence?={PintaPersistence} />`** — uncontrolled,
   navegação por ESTADO (galeria ⇄ editor, sem router). `persistence` ausente = IndexedDB do perfil.
@@ -828,6 +835,18 @@ rolam juntas dentro de `[data-pin-scroll-root]` (`.sz-tool-bands`, receitas de
   capa, o lilás com e sem desenhos), `gallerySelectionUi.test.tsx` (barra irmã, cartão desligado)
   e `hostChromeUi.test.tsx` (seta com Ctrl-clique, seta sem menu, conta em repouso x aparelho, o
   selo vence a conta, o editor ignora a seta).
+
+### A galeria por faixa (11/12/2026)
+
+`GalleryScreen` pergunta `useCreatorGalleryBand()` (`@sistemazero/ui/creator-gallery-band`, que lê
+`creatorBandVisual` do core). Sem faixa e do Inventor em diante: tudo acima, sem mudança. Faísca: a
+abertura com o Zappy e o "Desenhar" ENORME (o do cabeçalho sai; o "Criar novo" fica), os filtros e
+a busca dentro do "Procurar" (`<details>`), o `AssetCard layout="block"` na `.sz-tool-grid--blocks`
+com as três ações à vista embaixo do bloco (sem menu: o "⋮" no cartão foi rejeitado por ela).
+Explorador: a frase e o "Novo desenho" (= o "Criar novo", que sai do cabeçalho), cartões de sempre.
+Construtor: "Na sua faixa: Completo", o "Novo projeto" (= "Criar novo"), a tabela
+(`layout="row"`, `<li>` dentro de `CreatorGalleryTable`) com "Mudou …" e o "Ordenar" na linha 2. O
+cartão "Criar novo" da grade só existe sem faixa. Testes: `galleryHeaderUi.test.tsx` (um por faixa).
 
 ## A barra do editor das telas-modelo (11/09/2026)
 

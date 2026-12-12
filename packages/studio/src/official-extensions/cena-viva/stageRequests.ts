@@ -96,3 +96,28 @@ export function applyCenaStageRequest(raw: unknown, request: CenaStageRequest): 
       return data
   }
 }
+
+/** O maior número de linhas que um aviso do palco acende (uma por programa rodando). */
+export const CENA_MAX_RUNNING_LINES = 8
+
+/**
+ * O aviso das linhas que rodam (jeito do Explorador, `__szCenaVivaPassos` da prévia): só números
+ * inteiros de linha do script.js, no máximo `CENA_MAX_RUNNING_LINES`. Como os pedidos do palco,
+ * não confia em nada: o que não for exatamente isso é null (e uma linha que não é de bloco
+ * nenhum simplesmente não acende nada).
+ */
+export function readCenaRunningLines(
+  value: unknown,
+): { projectId: string | null; linhas: number[] } | null {
+  if (!value || typeof value !== 'object') return null
+  const data = value as Record<string, unknown>
+  if (data.type !== 'sz:cena-viva-passos' || !Array.isArray(data.linhas)) return null
+  if (data.linhas.length > CENA_MAX_RUNNING_LINES) return null
+  const linhas: number[] = []
+  for (const line of data.linhas) {
+    if (typeof line !== 'number' || !Number.isInteger(line) || line < 1 || line > 10_000_000)
+      return null
+    if (!linhas.includes(line)) linhas.push(line)
+  }
+  return { projectId: typeof data.projectId === 'string' ? data.projectId : null, linhas }
+}

@@ -57,6 +57,8 @@ test('ajuda de oficina: só com vaga e acesso atuais, para a equipe do encontro'
   })
   expect(await f.live.workshopHelpOrigin(bia.id, occurrence)).toEqual({
     educatorId: ana.id,
+    // Oficina oficial: sem escola dona, a ajuda fica com o Sistema Zero.
+    institutionId: null,
     courseId: f.cohort.courseId!,
     lessonId: f.session.lessonId!,
     title: 'Oficina · Turma de sábado',

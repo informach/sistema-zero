@@ -8,6 +8,7 @@ export type LessonRequirementReason =
   | 'STUDIO_GATE_NOT_SUBMITTED'
   | 'PINTA_GATE_NOT_SUBMITTED'
   | 'MOLDA_GATE_NOT_SUBMITTED'
+  | 'PENSA_GATE_NOT_SUBMITTED'
   | 'CERTIFICATE_GATE_NOT_ISSUED'
   | 'LESSON_COMING_SOON'
   | 'VIDEO_GATE_NOT_WATCHED'
@@ -29,6 +30,7 @@ interface RequirementBlock {
   studioState?: { submitted: boolean } | null
   pintaState?: { submitted: boolean } | null
   moldaState?: { submitted: boolean } | null
+  pensaState?: { submitted: boolean } | null
   certificateState?: { issued: boolean } | null
 }
 const record = (value: unknown): value is Record<string, unknown> =>
@@ -213,6 +215,18 @@ export function lessonCompletionRequirements(input: {
             block.moldaState?.submitted === true,
             'Modelo no Molda',
           )
+        break
+      case 'pensa':
+        if (content.purpose !== 'experiment')
+          add(
+            'PENSA_GATE_NOT_SUBMITTED',
+            'Envie seu quadro para o professor',
+            block.pensaState?.submitted === true,
+            'Quadro no Pensa',
+          )
+        break
+      case 'conheca':
+        // A experiência guiada nunca trava a aula (ver `conheca.ts`).
         break
       case 'certificate':
         add(

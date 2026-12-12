@@ -7,6 +7,7 @@ import {
   STAGING_DEPLOYMENT_TIMEOUT_MS,
   STAGING_ROLLOUT_TIMEOUT_MS,
 } from './kids-journey-rollout.mjs'
+import { productionCiJobs } from './production-release.mjs'
 
 const workflow = readFileSync('.github/workflows/ci.yml', 'utf8')
 const { jobs } = Bun.YAML.parse(workflow) as {
@@ -14,13 +15,36 @@ const { jobs } = Bun.YAML.parse(workflow) as {
     string,
     {
       'timeout-minutes': number
-      strategy?: { matrix?: { shard?: number[] } }
-      steps: Array<{ name: string; run?: string; 'timeout-minutes'?: number }>
+      name?: string
+      needs?: string[]
+      if?: string
+      strategy?: { 'fail-fast'?: boolean; matrix?: { shard?: number[] } }
+      steps: Array<{
+        name: string
+        run?: string
+        'timeout-minutes'?: number
+        env?: Record<string, string>
+      }>
     }
   >
 }
 const deploy = workflow.slice(workflow.indexOf('\n  deploy-staging:'))
 const resolver = resolve('scripts/ci/staging-deploy-baseline.mjs')
+
+test('cenas completas rodam em paralelo e continuam obrigatórias nas duas promoções', () => {
+  const scenes = jobs['community-kids-scenes']
+  const screens = jobs['community-kids-e2e']
+  if (!scenes || !screens) throw new Error('As duas baterias precisam existir.')
+  expect(scenes.steps.filter((step) => step.run === 'bun run e2e:scenes')).toHaveLength(1)
+  expect(screens.steps.some((step) => step.run === 'bun run e2e:scenes')).toBe(false)
+  expect(scenes.needs).toBeUndefined()
+  expect(
+    scenes.steps.some((step) => step.run?.includes('playwright install --with-deps chromium')),
+  ).toBe(true)
+  expect(jobs['deploy-staging']?.needs).toContain('community-kids-e2e')
+  expect(jobs['deploy-staging']?.needs).toContain('community-kids-scenes')
+  expect(productionCiJobs).toContain('community-kids-scenes')
+})
 
 test('a new push cannot cancel an active staging validation or deployment wave', () => {
   const { concurrency } = Bun.YAML.parse(workflow) as { concurrency: Record<string, unknown> }
@@ -174,9 +198,11 @@ test('CI and deployment budgets preserve individual proofs and other job deadlin
     'studio-storage-macos': 15,
     'desktop-windows': 20,
     'community-kids-e2e': 45,
+    'community-kids-scenes': 45,
     'virada-browser': 15,
     'studio-e2e-chromium': 40,
     'studio-e2e-firefox': 20,
+    'studio-e2e-firefox-required': 5,
     'studio-e2e-firefox-webgl': 20,
     'studio-e2e-webkit': 20,
     'members-image': 25,
@@ -192,6 +218,19 @@ test('CI and deployment budgets preserve individual proofs and other job deadlin
     // biome-ignore lint/suspicious/noTemplateCurlyInString: Exact GitHub Actions expression, not JavaScript interpolation.
   ).toEqual(['bunx playwright test --project=webkit --shard=${{ matrix.shard }}/4'])
   expect(deploy).toContain('studio-e2e-webkit,')
+  // Firefox conserva os 77 casos e os prazos; os dois runners são necessários para o deploy.
+  expect(jobs['studio-e2e-firefox']!.strategy).toEqual({
+    'fail-fast': false,
+    matrix: { shard: [1, 2] },
+  })
+  expect(
+    jobs['studio-e2e-firefox']!.steps.filter((step) =>
+      step.run?.includes('bunx playwright test --project=firefox'),
+    ).map((step) => step.run),
+  ).toEqual([
+    `bunx playwright test --project=firefox --grep-invert @webgl --shard=\${{ matrix.shard }}/2`,
+  ])
+  expect(deploy).toContain('studio-e2e-firefox,')
   expect(
     jobs['ci-sandbox']!.steps.find(
       (step) => step.name === 'Verificar cancelamento Python por RPC no runtime real',
@@ -340,6 +379,10 @@ test.each([
   'first-enabled',
   'first-unknown',
   'first-read-error',
+  'launch-failure',
+  'build-paths-failure',
+  'backend-plan-failure',
+  'apply-failure',
   'second-enabled',
   'second-unknown',
   'second-read-error',
@@ -380,8 +423,18 @@ node() {
     echo "CHECK-$checks"
     if [ "$checks" -eq 1 ] && [[ "$CASE" == first-* ]]; then return 1; fi
     if [ "$checks" -eq 2 ] && [[ "$CASE" == second-* ]]; then return 1; fi
-  elif [ "$1" = scripts/ci/staging-build-paths.mjs ]; then echo POST-WATCH;
-  elif [ "$1" = scripts/ci/railway-config.mjs ] && [ "$2" = apply ]; then echo POST-APPLY;
+  elif [ "$1" = scripts/ci/staging-launch-commands.mjs ]; then
+    echo POST-LAUNCH
+    if [ "$CASE" = launch-failure ]; then return 1; fi
+  elif [ "$1" = scripts/ci/staging-build-paths.mjs ]; then
+    echo POST-WATCH
+    if [ "$CASE" = build-paths-failure ]; then return 1; fi
+  elif [ "$1" = scripts/ci/kids-journey-rollout.mjs ] && [ "$2" = check-plan ]; then
+    echo CHECK-BACKEND-PLAN
+    if [ "$CASE" = backend-plan-failure ]; then return 1; fi
+  elif [ "$1" = scripts/ci/railway-config.mjs ] && [ "$2" = apply ]; then
+    echo POST-APPLY
+    if [ "$CASE" = apply-failure ]; then return 1; fi
   elif [ "$1" = scripts/ci/railway-config.mjs ] || [ "$1" = scripts/ci/kids-journey-rollout.mjs ]; then echo READ-PLAN;
   else return 1; fi
 }
@@ -410,6 +463,19 @@ echo POST-institutions
   if (scenario.startsWith('first-')) {
     expect(child.status).toBe(1)
     expect(events.some((event) => event.startsWith('POST-'))).toBe(false)
+  } else if (scenario.endsWith('-failure')) {
+    expect(child.status).toBe(1)
+    const phases = ['POST-LAUNCH', 'POST-WATCH', 'CHECK-BACKEND-PLAN', 'POST-APPLY']
+    const failedPhase = ['launch', 'build-paths', 'backend-plan', 'apply'].indexOf(
+      scenario.slice(0, -'-failure'.length),
+    )
+    expect(failedPhase).toBeGreaterThanOrEqual(0)
+    expect(events.filter((event) => phases.includes(event))).toEqual(
+      phases.slice(0, failedPhase + 1),
+    )
+    expect(events).not.toContain('CHECK-2')
+    for (const service of ['api-gateway', 'auth', 'institutions'])
+      expect(events).not.toContain(`POST-${service}`)
   } else if (scenario.startsWith('second-')) {
     expect(child.status).toBe(1)
     expect(events).toContain('POST-APPLY')
@@ -418,10 +484,55 @@ echo POST-institutions
       expect(events).not.toContain(`POST-${service}`)
   } else {
     expect(child.status, child.stderr).toBe(0)
-    expect(events.indexOf('CHECK-1')).toBeLessThan(events.indexOf('POST-WATCH'))
+    expect(events.slice(0, 8)).toEqual([
+      'CHECK-1',
+      'READ-PLAN',
+      'POST-LAUNCH',
+      'READ-PLAN',
+      'POST-WATCH',
+      'READ-PLAN',
+      'CHECK-BACKEND-PLAN',
+      'POST-APPLY',
+    ])
     expect(events.indexOf('POST-APPLY')).toBeLessThan(events.indexOf('CHECK-2'))
     expect(events.indexOf('CHECK-2')).toBeLessThan(events.indexOf('POST-api-gateway'))
     expect(events.indexOf('REMOVED-api-gateway')).toBeLessThan(events.indexOf('POST-auth'))
     expect(events).toContain('POST-institutions')
+  }
+})
+
+test('Firefox preserva todos os casos em duas partes e o check obrigatório reprova falha, cancelamento ou skip', () => {
+  const matrix = jobs['studio-e2e-firefox']!
+  expect(matrix.strategy?.matrix?.shard).toEqual([1, 2])
+  expect(matrix['timeout-minutes']).toBe(20)
+  expect(
+    matrix.steps
+      .filter((step) => step.run?.includes('bunx playwright test --project=firefox'))
+      .map((step) => step.run),
+  ).toEqual([
+    // biome-ignore lint/suspicious/noTemplateCurlyInString: Exact GitHub Actions expression.
+    'bunx playwright test --project=firefox --grep-invert @webgl --shard=${{ matrix.shard }}/2',
+  ])
+  const gate = jobs['studio-e2e-firefox-required']!
+  expect(gate.name).toBe('studio-e2e-firefox')
+  expect(gate.needs).toEqual(['studio-e2e-firefox'])
+  // biome-ignore lint/suspicious/noTemplateCurlyInString: Exact GitHub Actions expression.
+  expect(gate.if).toBe('${{ always() }}')
+  const step = gate.steps.find((step) => step.env?.FIREFOX_RESULT)
+  // biome-ignore lint/suspicious/noTemplateCurlyInString: Exact GitHub Actions expression.
+  expect(step?.env?.FIREFOX_RESULT).toBe('${{ needs.studio-e2e-firefox.result }}')
+  expect(jobs['deploy-staging']?.needs).toContain('studio-e2e-firefox')
+  expect(jobs['deploy-staging']?.needs).toContain('studio-e2e-firefox-required')
+  if (!step?.run) throw new Error('Agregador Firefox sem comando')
+  const shell = process.platform === 'win32' ? 'C:/Program Files/Git/bin/bash.exe' : 'bash'
+  for (const result of ['success', 'failure', 'cancelled', 'skipped', '']) {
+    const child = spawnSync(shell, ['-c', step.run], {
+      encoding: 'utf8',
+      windowsHide: true,
+      timeout: 5000,
+      env: { ...process.env, FIREFOX_RESULT: result },
+    })
+    expect(child.error).toBeUndefined()
+    expect(child.status).toBe(result === 'success' ? 0 : 1)
   }
 })

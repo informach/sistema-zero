@@ -1,3 +1,4 @@
+import { AgeBandSchema } from '@sistemazero/core/age-bands'
 import 'server-only'
 import { randomUUID } from 'node:crypto'
 import { isInstitutionGrade } from '@sistemazero/core/institutions'
@@ -46,6 +47,7 @@ const okRedacted = (r: GatewayResponse, viewerId: string | null) =>
 const BODY = z.string().min(1).max(50_000)
 const ATTACHMENT_IDS = z.array(z.string().uuid()).max(HUB_ATTACHMENT_LIMITS.maxPerPost).optional()
 const CreateThread = z.object({
+  targetAgeBand: AgeBandSchema.optional(),
   title: z.string().min(1).max(300),
   body: BODY,
   // Referência opcional a um jogo do Mural ("Mostrar meu jogo no Clube") — o hub valida
@@ -214,16 +216,39 @@ export function createHubRoutes(deps: {
       // meus" (`mine=1`). Outro valor é pedido torto da própria tela: 400, nunca a lista inteira.
       const rawGrade = url.searchParams.get('grade')
       const rawMine = url.searchParams.get('mine')
+      // "Minha turma" (Arquiteto, prancha C1): só os autores da turma da oficina ao vivo.
+      const rawTurma = url.searchParams.get('turma')
       if (rawGrade !== null && !isInstitutionGrade(rawGrade)) return invalid()
       if (rawMine !== null && rawMine !== '1') return invalid()
+      if (rawTurma !== null && (rawTurma !== '1' || audience !== 'kids')) return invalid()
+      // "Minha turma": os autores da turma da oficina ao vivo vão ao hub, que filtra ANTES de
+      // paginar. Sem turma (ou sem resposta), lista vazia: a tela oferece "Toda a faixa".
+      const turma =
+        rawTurma === '1'
+          ? await Promise.all([members.getMyClass().catch(() => null), viewerId()]).then(
+              ([read, me]) => {
+                const classroom = read?.status === 200 ? read.body?.classroom : null
+                return classroom && me
+                  ? [me, ...classroom.classmates.map((mate) => mate.profileId)].slice(0, 60)
+                  : // Sem turma: um id que não existe, para o hub devolver a página vazia (um
+                    // parâmetro vazio poderia sumir no caminho e trazer a faixa inteira).
+                    ['00000000-0000-0000-0000-000000000000']
+              },
+            )
+          : null
       const [r, vid] = await Promise.all([
         hub.listThreads(id, {
+          ...(turma ? { authors: turma } : {}),
           cursor: url.searchParams.get('cursor') ?? undefined,
           limit: num(url.searchParams.get('limit')),
           challenge: /^m:\d{4}-\d{2}$/.test(rawChallenge) ? rawChallenge : undefined,
           sort: rawSort === 'recent' || rawSort === 'plays' ? rawSort : undefined,
           ...(rawGrade !== null && isInstitutionGrade(rawGrade) ? { grade: rawGrade } : {}),
           ...(rawMine === '1' ? { mine: true } : {}),
+          // O cartão do Mural do Construtor (só o pedido exato liga; outro valor é ignorado).
+          ...(url.searchParams.get('primeiroComentario') === '1'
+            ? { primeiroComentario: true }
+            : {}),
         }),
         viewerId(),
       ])
@@ -238,6 +263,7 @@ export function createHubRoutes(deps: {
       if (!id) return invalid()
       const r = await hub.createThread(id, {
         title: parsed.data.title,
+        targetAgeBand: parsed.data.targetAgeBand,
         // Neutraliza imagem externa no corpo de UGC (pixel-rastreador) já na origem.
         body: stripImageMarkdown(parsed.data.body),
         // Referência a um jogo do Mural ("Mostrar meu jogo") — o hub valida a visibilidade.

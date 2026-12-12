@@ -39,7 +39,9 @@ import { createCheckScope, instrumentCheckScript } from '../check/instrumentChec
 import { investigationWindowFor, perfWindowFor } from '../state/devtools'
 import {
   DEVTOOLS_COMMAND_MESSAGE,
+  DEVTOOLS_MAX_COLS,
   DEVTOOLS_MAX_PATH,
+  DEVTOOLS_MAX_ROWS,
   DEVTOOLS_MAX_VALUES,
   DEVTOOLS_PERF_MESSAGE,
   DEVTOOLS_PERF_SLICE_MS,
@@ -282,11 +284,38 @@ export function buildDevtoolsBridgeRuntime(
     if (Array.isArray(value)) return value.length === 1 ? labels.listOne : labels.listMany.split('{count}').join(String(value.length));
     if (kind === 'object') {
       try {
-        if (typeof value.x === 'number' && typeof value.y === 'number') return 'x ' + number(value.x) + ' · y ' + number(value.y);
+        // Um objeto 3D guarda a posição em position; o z entra quando existe (o Jogo 3D).
+        var at = value.position && typeof value.position.x === 'number' ? value.position : value;
+        if (typeof at.x === 'number' && typeof at.y === 'number') return 'x ' + number(at.x) + ' · y ' + number(at.y) + (typeof at.z === 'number' ? ' · z ' + number(at.z) : '');
       } catch (error) {}
       return labels.object;
     }
     return null;
+  }
+  // Uma lista de fichas vira tabela (o Inventor, prancha F2): até 6 itens e 4 campos simples.
+  function rows(value) {
+    if (!Array.isArray(value) || value.length === 0) return null;
+    var cols = [], items = [], i, c;
+    for (i = 0; i < value.length && i < ${DEVTOOLS_MAX_ROWS}; i++) {
+      var item = value[i];
+      if (!item || typeof item !== 'object' || Array.isArray(item)) return null;
+      var keys = Object.keys(item);
+      for (c = 0; c < keys.length && cols.length < ${DEVTOOLS_MAX_COLS}; c++) {
+        var kind = typeof item[keys[c]];
+        if ((kind === 'number' || kind === 'string' || kind === 'boolean') && cols.indexOf(keys[c]) < 0) cols.push(keys[c]);
+      }
+    }
+    if (cols.length === 0) return null;
+    for (i = 0; i < value.length && i < ${DEVTOOLS_MAX_ROWS}; i++) {
+      var row = [];
+      for (c = 0; c < cols.length; c++) {
+        var cell = null;
+        try { cell = text(value[i][cols[c]]); } catch (error) {}
+        row.push(String(cell === null ? '' : cell).slice(0, 24));
+      }
+      items.push(row);
+    }
+    return { cols: cols.map(function (col) { return String(col).slice(0, 30); }), items: items };
   }
   function values() {
     var reader = globalThis[scope], out = [];
@@ -298,7 +327,12 @@ export function buildDevtoolsBridgeRuntime(
       if (!found) continue;
       var shown = null;
       try { shown = text(found.v); } catch (error) {}
-      if (shown) out.push({ name: String(names[i]).slice(0, 60), text: shown.slice(0, 80) });
+      if (!shown) continue;
+      var reading = { name: String(names[i]).slice(0, 60), text: shown.slice(0, 80) };
+      var table = null;
+      try { table = rows(found.v); } catch (error) {}
+      if (table) reading.rows = table;
+      out.push(reading);
     }
     return out;
   }
@@ -326,7 +360,8 @@ export function buildDevtoolsBridgeRuntime(
     post({ type: '${DEVTOOLS_STATE_MESSAGE}',
       frame: state && typeof state.frame === 'number' && state.frame >= 0 && state.frame % 1 === 0 ? state.frame : null,
       paused: lastPaused, canPause: !!api && api.can(state), pauseLater: !!api && !api.can(state),
-      values: values(), error: error || null });
+      values: values(), topView: state && typeof state.topView === 'boolean' ? state.topView : null,
+      error: error || null });
   }
   function afterStep(left) {
     raf(function () {
@@ -351,6 +386,13 @@ export function buildDevtoolsBridgeRuntime(
     var data = event.data;
     if (event.source !== host || !data || data.type !== '${DEVTOOLS_COMMAND_MESSAGE}') return;
     var api = control();
+    if (data.cmd === 'top-view' || data.cmd === 'normal-view') {
+      var vista = advanced(), porta = null;
+      try { porta = vista ? vista() : null; } catch (error) { porta = null; }
+      if (porta && typeof porta.setTopView === 'function') porta.setTopView(data.cmd === 'top-view');
+      report();
+      return;
+    }
     if (data.cmd === 'pause' && api) api.pause();
     else if (data.cmd === 'resume' && api) api.resume();
     else if (data.cmd === 'step' && api && raf) {

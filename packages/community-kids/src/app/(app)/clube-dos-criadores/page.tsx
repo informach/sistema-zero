@@ -1,8 +1,10 @@
 import { KidsClubeOffByParent } from '@/components/kids/kids-clube-off'
 import { KidsLockedClube } from '@/components/kids/kids-locked-clube'
 import { KidsSpaceViewClient } from '@/components/kids/kids-space-view-client'
+import { bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
+import { getKidsPlatformContext } from '@/server/platform-context'
 import { getSession } from '@/server/session'
-import { shell } from '@/server/shell'
+import { shell } from '@/server/shell-context'
 
 export const dynamic = 'force-dynamic'
 
@@ -35,17 +37,19 @@ async function clubeOffByParent(): Promise<boolean> {
 }
 
 export default async function ClubePage() {
-  const session = await getSession()
+  const [session, platform] = await Promise.all([getSession(), getKidsPlatformContext()])
   if (session?.activeProfile && (await clubeOffByParent())) return <KidsClubeOffByParent />
   return (
     <KidsSpaceViewClient
       slug={CLUBE_SLUG}
       viewerId={session?.id ?? ''}
       mode="forum"
-      isStaff={STAFF_ROLES.has(session?.role ?? '')}
+      isStaff={Boolean(session && !session.kids && STAFF_ROLES.has(session.role ?? ''))}
       lockedView={<KidsLockedClube />}
       parentOffView={<KidsClubeOffByParent />}
       unavailableTitle="Clube dos Criadores"
+      construtor={jeitoDeProjeto(bandVisual(platform.presentationBand))}
+      faixa={bandVisual(platform.presentationBand)}
     />
   )
 }

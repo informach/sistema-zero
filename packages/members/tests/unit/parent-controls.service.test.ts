@@ -128,7 +128,7 @@ describe('ParentControlsService: autoridade atual independente da matrícula', (
     ).toBe(false)
     expect(
       await service.aiChatAllowed({ userId: profile, accountId: parent.userId, privileged: true }),
-    ).toBe(true)
+    ).toBe(false)
     expect(
       await service.aiChatAllowed({
         userId: profile,

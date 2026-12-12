@@ -214,11 +214,6 @@ export function sortAreas<T extends Pick<LearningAreaView, 'sortOrder' | 'name'>
 
 // ── Matriz de trilhas ───────────────────────────────────────────────────────────────────────────
 
-/** Em que aplicativo fica a trilha de uma faixa: o Realizador é dos adultos; as outras, do Kids. */
-export function audienceForBand(band: AgeBand): BandTrackAudience {
-  return band === 'realizador' ? 'adult' : 'kids'
-}
-
 export function newTrackHref(areaSlug: string, band: AgeBand): string {
   return `/admin/faixas/trilhas/nova?${new URLSearchParams({ area: areaSlug, faixa: band })}`
 }
@@ -259,13 +254,8 @@ function cellTracks(
   areaSlug: string,
   band: AgeBand,
 ): BandTrackSummary[] {
-  const audience = audienceForBand(band)
   const inCell = tracks.filter(
-    (track) =>
-      !track.archived &&
-      track.areaSlug === areaSlug &&
-      track.ageBand === band &&
-      track.audience === audience,
+    (track) => !track.archived && track.areaSlug === areaSlug && track.ageBand === band,
   )
   return [
     ...inCell.filter((track) => track.status === 'published'),
@@ -357,14 +347,20 @@ export function liveTracksByBand(tracks: readonly BandTrackSummary[]): Map<AgeBa
 /** As trilhas onde um item ainda sem trilha pode entrar: as da faixa dele, do aplicativo certo. */
 export function tracksForItem(
   tracks: readonly BandTrackSummary[],
-  item: { kind: BandTrackItemInput['kind']; ageBand: AgeBand | null },
+  item: {
+    kind: BandTrackItemInput['kind']
+    ageBand: AgeBand | null
+    audiences?: readonly BandTrackAudience[]
+  },
 ): BandTrackSummary[] {
   if (item.ageBand === null) return []
-  const audience = audienceForBand(item.ageBand)
-  // As atividades da biblioteca são jogadas no Kids: não entram nas trilhas dos adultos.
-  if (item.kind === 'activity' && audience === 'adult') return []
+  const audiences: readonly BandTrackAudience[] =
+    item.kind === 'activity'
+      ? ['kids']
+      : (item.audiences ?? (item.ageBand === 'realizador' ? [] : ['kids']))
   return tracks.filter(
-    (track) => !track.archived && track.ageBand === item.ageBand && track.audience === audience,
+    (track) =>
+      !track.archived && track.ageBand === item.ageBand && audiences.includes(track.audience),
   )
 }
 
@@ -428,7 +424,7 @@ export function newTrackForm(
   return {
     name: area && band && fits ? `${area.name} · ${bandName(bands, band)}` : '',
     objective: '',
-    audience: area?.audience === 'parents' || band === 'realizador' ? 'adult' : 'kids',
+    audience: area?.audience === 'parents' ? 'adult' : 'kids',
     areaSlug: fits ? area.slug : null,
     ageBand: band,
     nextTrackId: null,
@@ -457,8 +453,6 @@ export function trackFormIssue(form: TrackForm, areas: readonly LearningAreaView
   if (form.ageBand !== null) {
     if (form.audience === 'adult' && form.ageBand !== 'realizador')
       return 'As trilhas dos adultos ficam na faixa Realizador (ou são livres).'
-    if (form.audience === 'kids' && form.ageBand === 'realizador')
-      return 'A faixa Realizador é dos adultos: escolha uma faixa das crianças.'
     if (form.areaSlug === null) return 'A trilha de uma faixa tem uma área.'
   }
   if (form.areaSlug !== null) {
@@ -610,7 +604,7 @@ export const MOLDA_LEVEL_OPTIONS: readonly { value: MoldaLevel; label: string }[
 /** As linhas de liga e desliga, na ordem da prancha (Pinta e Molda são de nível). */
 export const TOOL_SWITCH_ROWS: readonly { capability: CreatorCapability; label: string }[] = [
   { capability: 'studio', label: 'Estúdio em blocos' },
-  { capability: 'pensa', label: 'Pensa' },
+  { capability: 'pensa', label: 'Planejador com IA do Pensa' },
   { capability: 'ai', label: CREATOR_CAPABILITY_LABELS.ai },
   { capability: 'bridge', label: CREATOR_CAPABILITY_LABELS.bridge },
   { capability: 'pro', label: CREATOR_CAPABILITY_LABELS.pro },

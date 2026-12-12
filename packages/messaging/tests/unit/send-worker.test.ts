@@ -30,6 +30,7 @@ function config(over: Partial<SendWorkerConfig> = {}): SendWorkerConfig {
     emailRatePerSec: 2,
     emailBatchSize: 2,
     whatsappBatchSize: 10,
+    whatsappMaxQueueAgeMs: 24 * 60 * 60 * 1000,
     laneLeaseMs: 60_000,
     claimLeaseMs: 600_000,
     pacing: {
@@ -440,5 +441,45 @@ describe('SendWorker — WhatsApp (rotação + ritmo anti-ban)', () => {
     expect(h.whatsapp.sent).toHaveLength(0)
     const m = [...h.messages.store.values()][0]
     expect(m?.status).toBe('SUPPRESSED')
+  })
+
+  it('mensagem parada na fila além do prazo vira FAILED sem chamar a Evolution', async () => {
+    const h = harness()
+    await h.instances.create(connectedLane('a'))
+    const old = Message.create({
+      id: `m-${++id}`,
+      channel: 'whatsapp',
+      templateKey: 'kids-welcome',
+      recipient: { name: 'Zé', phone: '5511999999999' },
+      renderedBody: 'Crie sua senha',
+      now: new Date(NOW.getTime() - 24 * 60 * 60 * 1000 - 1),
+    })
+    await h.messages.create(old)
+    await h.messages.create(whatsappMessage())
+    await h.worker.tick()
+
+    const stale = h.messages.store.get(old.id)
+    expect(stale?.status).toBe('FAILED')
+    expect(stale?.state.failureCode).toBe('STALE_QUEUE')
+    // A mensagem do dia sai normalmente, pelo mesmo número.
+    expect(h.whatsapp.sent).toHaveLength(1)
+    expect(h.whatsapp.sent[0]?.text).toBe('Oi')
+  })
+
+  it('mensagem dentro do prazo (24 h exatas) ainda é enviada', async () => {
+    const h = harness()
+    await h.instances.create(connectedLane('a'))
+    await h.messages.create(
+      Message.create({
+        id: `m-${++id}`,
+        channel: 'whatsapp',
+        templateKey: 'kids-welcome',
+        recipient: { name: 'Zé', phone: '5511999999999' },
+        renderedBody: 'Crie sua senha',
+        now: new Date(NOW.getTime() - 24 * 60 * 60 * 1000),
+      }),
+    )
+    await h.worker.tick()
+    expect(h.whatsapp.sent).toHaveLength(1)
   })
 })

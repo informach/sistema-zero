@@ -71,6 +71,7 @@ export function ChildClient({
   studentDestination,
   voiceAvailable = false,
   school = null,
+  multiplayerControls = false,
 }: {
   accountId: string
   parentName?: string
@@ -83,6 +84,8 @@ export function ChildClient({
   studentDestination?: string
   /** A fala está ligada no servidor: o formulário do perfil oferece "Falar em vez de escrever". */
   voiceAvailable?: boolean
+  /** Multiplayer aberto para as famílias: a aba Limites mostra as chaves de jogar online. */
+  multiplayerControls?: boolean
 }) {
   const TABS = school ? ALL_TABS : ALL_TABS.filter((item) => item.id !== 'escola')
   const [tab, setTab] = useState<ChildTab>(
@@ -343,7 +346,13 @@ export function ChildClient({
         aria-labelledby="tab-limites"
         hidden={tab !== 'limites'}
       >
-        {tab === 'limites' ? <ChildLimits profileId={profile.id} name={profile.name} /> : null}
+        {tab === 'limites' ? (
+          <ChildLimits
+            profileId={profile.id}
+            name={profile.name}
+            multiplayerControls={multiplayerControls}
+          />
+        ) : null}
       </div>
       <div role="tabpanel" id="painel-jogo" aria-labelledby="tab-jogo" hidden={tab !== 'jogo'}>
         {tab === 'jogo' ? <ArquipelagoDoFilho perfilId={profile.id} nome={profile.name} /> : null}

@@ -43,6 +43,8 @@ export function kidsMayAccess(
         '/hub/internal/showcase-thread-studio-standalone/update',
         '/hub/internal/showcase-thread-studio/touch',
         '/hub/internal/showcase-source',
+        // O Meu acervo do Construtor: quais criações estão no Mural (só leitura, em lote).
+        '/hub/internal/showcase-sources',
         // Lote 17: trocar o jogo de mural (o hub confere o destino pelo vínculo do token).
         '/hub/internal/showcase-move',
       ].includes(pathname)
@@ -142,12 +144,14 @@ const SCHOOL_PLAYER_ROUTES: readonly { method: string; pattern: RegExp }[] = [
   {
     method: 'GET',
     pattern: new RegExp(
-      `^/members/lessons/${UUID}/blocks/${UUID}/(studio|molda|pinta)-submission$`,
+      `^/members/lessons/${UUID}/blocks/${UUID}/(studio|molda|pinta|pensa)-submission$`,
     ),
   },
   {
     method: 'POST',
-    pattern: new RegExp(`^/members/lessons/${UUID}/blocks/${UUID}/(studio|molda)-submission$`),
+    pattern: new RegExp(
+      `^/members/lessons/${UUID}/blocks/${UUID}/(studio|molda|pensa)-submission$`,
+    ),
   },
   {
     method: 'GET',

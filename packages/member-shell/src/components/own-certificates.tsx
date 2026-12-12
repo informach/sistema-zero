@@ -1,6 +1,6 @@
 'use client'
 
-import { Award, Download, Loader2 } from 'lucide-react'
+import { Award, Download, Link2, Loader2 } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { apiGet } from '../lib/api'
 import { CertificateDownloadError, downloadCertificateFile } from '../lib/certificate-download'
@@ -14,10 +14,27 @@ import { useLearningRequestInstance } from '../lib/learning-request-instance'
 export function OwnCertificates({
   skin = 'adult',
   buttonClassName,
+  copyLink = false,
 }: {
   skin?: 'adult' | 'kids' | 'parents'
   buttonClassName?: string
+  /**
+   * "Copiar link de validação" (proposta visual do Arquiteto, prancha M4): o endereço público
+   * `/validar/:id` deste app, para mandar a quem quiser conferir o certificado.
+   */
+  copyLink?: boolean
 }) {
+  const [copied, setCopied] = useState<string | null>(null)
+  async function copyValidation(id: string) {
+    try {
+      await navigator.clipboard.writeText(
+        `${window.location.origin}/validar/${encodeURIComponent(id)}`,
+      )
+      setCopied(id)
+    } catch {
+      setCopied(null)
+    }
+  }
   const cardClass = skin === 'adult' ? 'sz-card' : 'kids-carta'
   const buttonClass = buttonClassName ?? (skin === 'adult' ? 'sz-btn' : 'sz-btn-gradient')
   const [data, setData] = useState<PublicOwnCertificateList | null>(null),
@@ -180,6 +197,20 @@ export function OwnCertificates({
                 Baixar PDF
               </button>
             )}
+            {copyLink && !certificate.revokedAt ? (
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  className={`${buttonClass} sz-btn-contorno`}
+                  onClick={() => void copyValidation(certificate.id)}
+                >
+                  <Link2 className="size-4" aria-hidden /> Copiar link de validação
+                </button>
+                <span role="status" className="text-sm">
+                  {copied === certificate.id ? 'Link copiado.' : ''}
+                </span>
+              </div>
+            ) : null}
           </li>
         ))}
       </ul>

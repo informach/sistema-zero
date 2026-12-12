@@ -1,4 +1,3 @@
-import { TEAM_ROLES } from '@sistemazero/core/identity'
 import { and, eq, sql } from 'drizzle-orm'
 import { BuyAvatarPartService } from '../../../application/avatar/buy-avatar-part.service'
 import { EquipAvatarService } from '../../../application/avatar/equip-avatar.service'
@@ -110,9 +109,7 @@ export class DrizzleNativeOwnPersonaRepository implements NativeOwnPersonaStore 
     const identity = context.identity,
       owner = learningSubjectCoordinates(identity),
       audience = learningAudience(identity.kind),
-      privileged =
-        identity.kind === 'adult_account' &&
-        TEAM_ROLES.some((role) => role === context.currentRole),
+      privileged = false,
       avatar = new DrizzleAvatarRepository(tx, beforeSql),
       room = new DrizzleRoomRepository(tx, beforeSql),
       houses = new DrizzleMoradaHouseRepository(tx, beforeSql),

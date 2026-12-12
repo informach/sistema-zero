@@ -2,6 +2,7 @@ import 'server-only'
 import { createLogger } from '@sistemazero/core/logging'
 import { createFamilyProfileCreationRoutes } from '@sistemazero/member-shell/routes/family-profile-creation'
 import { createGuardianManagementRoutes } from '@sistemazero/member-shell/routes/guardian-management'
+import { createParentLessonDrawingsRoutes } from '@sistemazero/member-shell/routes/lesson-drawing'
 import { createParentAgeDeclarationRoutes } from '@sistemazero/member-shell/routes/parent-age-declaration'
 import { createParentConsentRoutes } from '@sistemazero/member-shell/routes/parent-consents'
 import { createParentCourseProgressRoutes } from '@sistemazero/member-shell/routes/parent-course-progress'
@@ -9,8 +10,13 @@ import { createParentDashboardRoutes } from '@sistemazero/member-shell/routes/pa
 import { createParentGamesRoutes } from '@sistemazero/member-shell/routes/parent-games'
 import { createParentLearnerDirectoryRoutes } from '@sistemazero/member-shell/routes/parent-learner-directory'
 import { createParentLearnerRemovalRoutes } from '@sistemazero/member-shell/routes/parent-learner-removal'
+import {
+  createParentLessonInvestigationsRoutes,
+  createParentLessonNotesRoutes,
+} from '@sistemazero/member-shell/routes/parent-lesson-notes'
+import { createParentMuralPedidosRoutes } from '@sistemazero/member-shell/routes/parent-mural-pedidos'
 import { createParentProfileDetailsRoutes } from '@sistemazero/member-shell/routes/parent-profile-details'
-import { shell } from './shell'
+import { shell } from './shell-context'
 
 const logger = createLogger({ level: 'error' })
 export const guardianManagement = createGuardianManagementRoutes({
@@ -48,6 +54,26 @@ export const parentDashboard = createParentDashboardRoutes(
   shell.gateway.gatewayFetch,
 )
 export const parentGames = createParentGamesRoutes(shell.session, shell.gateway.gatewayFetch)
+/** "O que contou nas aulas": os registros recentes do que a criança escreveu ou falou na aula. */
+export const parentLessonNotes = createParentLessonNotesRoutes(
+  shell.session,
+  shell.gateway.gatewayFetch,
+)
+/** O diário de testes do Inventor: os testes recentes, com a aula e a parte. */
+export const parentLessonInvestigations = createParentLessonInvestigationsRoutes(
+  shell.session,
+  shell.gateway.gatewayFetch,
+)
+/** Os desenhos que a criança fez como resposta na aula (Explorador), no mesmo cartão. */
+export const parentLessonDrawings = createParentLessonDrawingsRoutes(
+  shell.session,
+  shell.gateway.gatewayFetch,
+)
+/** Os pedidos do Mural do Explorador: o responsável vê os que esperam e aprova ou recusa. */
+export const parentMuralPedidos = createParentMuralPedidosRoutes(
+  shell.session,
+  shell.gateway.gatewayFetch,
+)
 export const parentAgeDeclaration = createParentAgeDeclarationRoutes(
   shell.session,
   shell.gateway.gatewayFetch,

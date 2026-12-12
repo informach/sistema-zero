@@ -58,6 +58,8 @@ jobs:
         run: node node_modules/@playwright/test/cli.js install chromium
       - name: Cadastro parental e autorizações com leitura de limites pendente (Família)
         run: node packages/familia/tests/parent-profile-details-browser.mjs
+      - name: Exclusão do perfil, resposta perdida e troca de sessão (Família)
+        run: node packages/familia/tests/learner-removal-browser.mjs
       - name: Navegação parental por guarda na Minha família (Família)
         run: node packages/familia/tests/guarded-parent-browser.mjs
       - name: Envio do desenho da aula, continuidade e uso real no jogo
@@ -85,6 +87,8 @@ jobs:
         run: node packages/familia/tests/help-routing-browser.mjs
       - name: Player de atividades (Kids)
         run: node packages/community-kids/tests/activity-player-browser.mjs
+      - name: Conheça integrado aos controles reais do player em telas pequenas
+        run: node packages/community-kids/tests/conheca-player-browser.mjs
       - name: Dupla de irmãos na Minha família (Família)
         run: node packages/familia/tests/pairs-browser.mjs
       - name: Entrega do aparelho à criança com duas abas abertas (Família)

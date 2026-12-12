@@ -1,5 +1,7 @@
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { MyWallsView } from '@sistemazero/core/institutions'
 import type { CreativeToolId } from '@sistemazero/core/journey'
+import { kidsPlatformPresentation } from '@sistemazero/core/kids-platform'
 import {
   Blocks,
   Box,
@@ -129,12 +131,17 @@ export const MOBILE_NAV_ITEMS = NAV_ITEMS.filter((item) => !item.desktopOnly)
  */
 export function visibleNavItems(
   items: NavItem[],
-  { arquipelagoLiberado, rankingShown }: { arquipelagoLiberado: boolean; rankingShown: boolean },
+  {
+    arquipelagoLiberado,
+    rankingShown,
+    walls,
+  }: { arquipelagoLiberado: boolean; rankingShown: boolean; walls?: NavWalls | null },
 ): NavItem[] {
   return items.filter(
     (item) =>
       (item.href !== '/arquipelago' || arquipelagoLiberado) &&
-      (item.href !== '/ranking' || rankingShown),
+      (item.href !== '/ranking' || rankingShown) &&
+      (item.href !== CREATORS_WALL_HREF || !walls?.hideCreators),
   )
 }
 
@@ -331,4 +338,30 @@ export function schoolTabletNavActive(pathname: string, href: string): boolean {
     underPrefix(pathname, href) ||
     (href === '/escola/atividades' && underPrefix(pathname, '/escola/aula'))
   )
+}
+
+/** Menu por apresentação; a autorização do destino continua sendo conferida no serviço. */
+export function platformNavItems(band: AgeBand | null): NavItem[] {
+  const presentation = kidsPlatformPresentation(band)
+  const order = [
+    '/',
+    '/trilhas',
+    '/criar',
+    ...(presentation.showWorkshops ? ['/oficinas'] : []),
+    ...(presentation.showCommunity ? ['/comunidade'] : []),
+    '/perfil',
+  ]
+  return order.flatMap<NavItem>((href) => {
+    const item = NAV_ITEMS.find((entry) => entry.href === href)
+    if (!item) return []
+    if (href === '/comunidade' && band === 'explorador')
+      return [{ ...item, href: '/mural-dos-criadores', label: 'Mural', children: undefined }]
+    return [
+      {
+        ...item,
+        desktopOnly: false,
+        children: presentation.directNavigation ? undefined : item.children,
+      },
+    ]
+  })
 }

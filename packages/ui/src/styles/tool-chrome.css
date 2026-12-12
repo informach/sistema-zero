@@ -208,6 +208,80 @@
 
 /* == receitas == */
 @layer components {
+  .sz-tool-supports {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: none;
+  }
+  .sz-tool-supports summary {
+    list-style: none;
+  }
+  .sz-tool-supports summary::-webkit-details-marker {
+    display: none;
+  }
+  .sz-tool-supports__panel {
+    position: absolute;
+    inset-inline-start: 0;
+    top: calc(100% + 0.5rem);
+    z-index: 80;
+    width: min(22rem, calc(100vw - 2rem));
+    padding: 1rem;
+    border: var(--sz-tool-border) solid var(--sz-tool-line);
+    border-radius: var(--sz-tool-radius-card);
+    background: var(--sz-tool-surface);
+    color: var(--sz-tool-ink);
+    font: 400 1rem / 1.5 var(--sz-tool-font-sans);
+    white-space: normal;
+    box-shadow: 0 4px 0 var(--sz-tool-degrau);
+  }
+  .sz-tool-supports__panel fieldset {
+    padding: 0;
+    margin: 0;
+    border: 0;
+    min-width: 0;
+  }
+  .sz-tool-supports__panel legend {
+    font-family: var(--sz-tool-font-display);
+    font-size: 1.125rem;
+    font-weight: 800;
+    margin-bottom: 0.75rem;
+  }
+  .sz-tool-supports__panel label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    cursor: pointer;
+  }
+  .sz-tool-supports__panel input[type="checkbox"] {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex: none;
+    accent-color: var(--sz-tool-accent);
+    margin: 0;
+  }
+  .sz-tool-supports__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+  .sz-tool-supports__audio-error {
+    position: absolute;
+    inset-inline-start: 0;
+    top: 100%;
+    z-index: 80;
+    background: var(--sz-tool-surface);
+    color: var(--sz-tool-ink);
+    padding: 0.75rem;
+    border: var(--sz-tool-border) solid var(--sz-tool-line);
+    border-radius: var(--sz-tool-radius-card);
+    width: 18rem;
+    white-space: normal;
+  }
+
   /* ── FAIXAS ────────────────────────────────────────────────────────────────────────────
      A galeria é uma pilha de faixas de borda a borda (creme → céu → lilás), como as páginas
      do kids. O RESPIRO vem das telas-modelo: 64px dos lados a partir de 1024px de janela
@@ -1732,4 +1806,333 @@
   .sz-tool-mission-content__check h3 {
     color: color-mix(in oklab, var(--sz-tool-ok) 80%, var(--sz-tool-ink));
   }
+
+  /* ── A TELA INICIAL POR FAIXA (11/12/2026) ────────────────────────────────────────────
+     A galeria de cada ferramenta (Estúdio, Pinta, Molda, Pensa) pergunta a faixa ao
+     `creatorBandVisual` (core) e veste estas receitas; sem faixa (e do Inventor em diante) nada
+     daqui aparece. Faísca (5–6): o Zappy com uma frase, o botão de começar ENORME e as criações
+     em blocos grandes com as ações num "⋯" de 56px. Explorador (7–8): uma frase do que fazer e o
+     "Novo" grande. Construtor (9–10): o nível na faixa e a tabela de projetos (miniatura, nome,
+     quando mudou, ordem). Só apresentação: abrir, renomear, apagar, duplicar e importar são os
+     mesmos botões de sempre. O componente é `@sistemazero/ui/creator-gallery-band`. */
+  .sz-tool-band-intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    margin-top: 1.75rem;
+  }
+  .sz-tool-band-intro__zappy {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+  .sz-tool-band-intro__zappy > img {
+    flex: none;
+    width: 4.5rem;
+    height: 4.5rem;
+    object-fit: contain;
+  }
+  .sz-tool-band-intro__bubble {
+    margin: 0;
+    padding: 0.75rem 1.125rem;
+    border-radius: 1.25rem;
+    background: var(--sz-tool-surface);
+    color: var(--sz-tool-ink);
+    font-family: var(--sz-tool-font-display);
+    font-weight: 800;
+    font-size: 1.375rem;
+    line-height: 1.2;
+  }
+  .sz-tool-band-intro__body {
+    display: flex;
+    flex: 1 1 18rem;
+    flex-direction: column;
+    gap: 0.375rem;
+    min-width: 0;
+  }
+  .sz-tool-band-intro__text {
+    margin: 0;
+    color: var(--sz-tool-ink);
+    font-weight: 700;
+    font-size: 1.0625rem;
+    line-height: 1.35;
+  }
+  .sz-tool-band-level {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--sz-tool-radius-pill);
+    background: var(--sz-tool-accent-tint);
+    color: var(--sz-tool-ink);
+    font-weight: 800;
+    font-size: 0.875rem;
+  }
+  /* O botão de começar: a ação da página, com o degrau da ação. Grande no Explorador e no
+     Construtor (56px) e ENORME na Faísca (80px, o "Desenhar" que se acha sem ler). */
+  .sz-tool-band-start {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 3.5rem;
+    padding-inline: 1.75rem;
+    border: 0;
+    border-radius: var(--sz-tool-radius-pill);
+    background: var(--sz-tool-cta);
+    color: var(--sz-tool-on-cta);
+    box-shadow: 0 4px 0 var(--sz-tool-cta-degrau);
+    font-family: var(--sz-tool-font-display);
+    font-weight: 800;
+    font-size: 1.25rem;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .sz-tool-band-start > svg {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .sz-tool-band-start:active:not(:disabled) {
+    box-shadow: 0 1px 0 var(--sz-tool-cta-degrau);
+    translate: 0 3px;
+  }
+  .sz-tool-band-start:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  .sz-tool-band-start--faisca {
+    min-height: 5rem;
+    padding-inline: 2.5rem;
+    font-size: 1.75rem;
+  }
+  .sz-tool-band-start--faisca > svg {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  /* Faísca: blocos grandes, com a miniatura e o nome embaixo em letra grande. */
+  .sz-tool-grid--blocks {
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  }
+  .sz-tool-block {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 0;
+    padding: 0.875rem;
+    border: 1px solid var(--sz-tool-card-edge);
+    border-radius: var(--sz-tool-radius-card-lg);
+    background: var(--sz-tool-surface);
+    color: var(--sz-tool-ink);
+  }
+  .sz-tool-block__open {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--sz-tool-radius-control);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+  .sz-tool-block__name {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    padding-inline-end: 4rem;
+    color: var(--sz-tool-ink);
+    font-family: var(--sz-tool-font-display);
+    font-weight: 800;
+    font-size: 1.375rem;
+    /* A linha do nome tem a altura do "⋯" (56px), que mora no canto dela. */
+    line-height: 3.5rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .sz-tool-band-menu-wrap {
+    position: relative;
+  }
+  .sz-tool-block > .sz-tool-band-menu-wrap {
+    position: absolute;
+    right: 0.875rem;
+    bottom: 0.875rem;
+  }
+
+  /* O "⋯" grande da Faísca: renomear, copiar e apagar moram nele, não na frente do bloco. */
+  .sz-tool-band-more {
+    display: inline-grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border: 0;
+    border-radius: var(--sz-tool-radius-control);
+    background: var(--sz-tool-surface-2);
+    color: var(--sz-tool-ink);
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .sz-tool-band-more > svg {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+  .sz-tool-band-more:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  .sz-tool-band-menu {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 0.5rem);
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 13rem;
+    padding: 0.5rem;
+    border: 1px solid var(--sz-tool-line);
+    border-radius: var(--sz-tool-radius-card-md);
+    background: var(--sz-tool-surface);
+    box-shadow: 0 4px 0 var(--sz-tool-degrau);
+  }
+  .sz-tool-band-menu__item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3.5rem;
+    padding-inline: 0.875rem;
+    border: 0;
+    border-radius: var(--sz-tool-radius-control);
+    background: transparent;
+    color: var(--sz-tool-ink);
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 1.0625rem;
+    text-align: start;
+    cursor: pointer;
+  }
+  .sz-tool-band-menu__item > svg {
+    flex: none;
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+  .sz-tool-band-menu__item:hover:not(:disabled) {
+    background: var(--sz-tool-surface-2);
+  }
+  .sz-tool-band-menu__item:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  .sz-tool-band-menu__item--danger {
+    color: var(--sz-tool-danger);
+  }
+
+  /* Construtor: a tabela de projetos. Uma linha por criação (miniatura, nome e detalhe, quando
+     mudou, ações sempre à vista), com a cabeça das colunas e o "Ordenar" em cima. */
+  .sz-tool-table {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sz-tool-table__head,
+  .sz-tool-row {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr) minmax(6rem, auto) auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.5rem 0.875rem;
+  }
+  .sz-tool-table__head {
+    color: var(--sz-tool-muted);
+    font-weight: 800;
+    font-size: 0.8125rem;
+  }
+  .sz-tool-row {
+    border: 1px solid var(--sz-tool-card-edge);
+    border-radius: var(--sz-tool-radius-card-md);
+    background: var(--sz-tool-surface);
+    color: var(--sz-tool-ink);
+  }
+  .sz-tool-row__thumb {
+    display: grid;
+    place-items: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+    border-radius: var(--sz-tool-radius-control);
+    background: var(--sz-tool-surface-2);
+    color: var(--sz-tool-muted);
+    cursor: pointer;
+  }
+  .sz-tool-row__main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-width: 0;
+  }
+  .sz-tool-row__name {
+    overflow: hidden;
+    color: var(--sz-tool-ink);
+    font-family: var(--sz-tool-font-display);
+    font-weight: 800;
+    font-size: 1.0625rem;
+    line-height: 1.25;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .sz-tool-row__detail,
+  .sz-tool-row__when {
+    color: var(--sz-tool-muted);
+    font-weight: 700;
+    font-size: 0.875rem;
+  }
+  .sz-tool-row__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.25rem;
+  }
+  @media (max-width: 40rem) {
+    .sz-tool-table__head {
+      display: none;
+    }
+    .sz-tool-row {
+      grid-template-columns: 4.5rem minmax(0, 1fr);
+    }
+    .sz-tool-row__when,
+    .sz-tool-row__actions {
+      grid-column: 2;
+    }
+    .sz-tool-row__actions {
+      justify-content: flex-start;
+    }
+  }
+}
+
+/* A voluntary access support, scoped to this editor rather than the host page. */
+[data-creator-reduced-motion="true"],
+[data-creator-reduced-motion="true"] *,
+[data-creator-reduced-motion="true"] *::before,
+[data-creator-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms;
+  animation-iteration-count: 1;
+  transition-duration: 0.01ms;
+  scroll-behavior: auto;
 }

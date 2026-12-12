@@ -158,13 +158,9 @@ export class DrizzlePensaTeamRepository implements PensaTeamRepository {
               .then((owners) =>
                 owners.some((owner) => owner.userId === profileId && owner.accountId === accountId),
               ),
-        // A equipe (na própria pré-visualização do Kids ou na própria conta adulta) tem tudo; o
-        // adulto, o Realizador; a criança, a faixa.
-        ownPreview || ownAdultStaff
-          ? this.deps.tools.ofStaff()
-          : adult
-            ? this.deps.tools.ofAdult(profileId)
-            : this.deps.tools.ofProfile(profileId),
+        // Adulto e criança usam a mesma política de estudo das contas comuns;
+        // a dispensa comercial da equipe é resolvida separadamente.
+        adult ? this.deps.tools.ofAdult(profileId) : this.deps.tools.ofProfile(profileId),
         this.deps.accessCheck.execute(
           accountId,
           ['estudio-completo', 'pinta', 'molda'].map((ref) =>
@@ -177,7 +173,7 @@ export class DrizzlePensaTeamRepository implements PensaTeamRepository {
           'RESOURCES_UNAVAILABLE',
           'O progresso deste participante ainda não está disponível.',
         )
-      const preview = ownPreview
+      const preview = ownPreview || ownAdultStaff
       const owns = (ref: string) =>
         access.grants.includes(creativeToolAccessRef(ref, state.project.audience)) ||
         access.communities.includes(creativeToolAccessRef(ref, state.project.audience))

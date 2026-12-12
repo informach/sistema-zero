@@ -115,6 +115,22 @@ export const MEMBERS_MERGE_FACT_TABLES: readonly MergeFactTable[] = [
   { table: 'learning_course_ratings', owner: 'subject', key: ['course_id'], policy: 'move' },
   { table: 'learning_saved_courses', owner: 'subject', key: ['course_id'], policy: 'move' },
   { table: 'learning_preferences', owner: 'subject', key: [], policy: 'singleton' },
+  // O que a criança escreveu ou falou na aula (11/12/2026): vai para F; o registro que F já tem
+  // na mesma aula, parte e tipo fica em S (vale o de F).
+  {
+    table: 'lesson_learner_notes',
+    owner: 'profile',
+    key: ['lesson_id', 'section_id', 'kind'],
+    policy: 'move',
+  },
+  // O diário de testes do Inventor (11/12/2026): cada teste tem o id da tela, que nunca colide;
+  // todos vão para F.
+  {
+    table: 'lesson_learner_investigations',
+    owner: 'profile',
+    key: [],
+    policy: 'move',
+  },
   // Recompensas: pela chave de origem; o que F já ganhou fica em S.
   {
     table: 'xp_events',
@@ -228,8 +244,19 @@ export interface MergeKeptTable {
 export const MEMBERS_MERGE_KEPT_TABLES: readonly MergeKeptTable[] = [
   { table: 'teacher_threads', owner: 'user_audience' },
   { table: 'learning_conversations', owner: 'subject' },
+  // Historical event identity/band never changes during a profile merge.
+  { table: 'pedagogical_creation_events', owner: 'subject', count: 'pedagogical_history' },
   { table: 'zappy_conversations', owner: 'user_only' },
   { table: 'help_requests', owner: 'profile' },
+  // Os pedidos do Mural do Explorador ficam com as criações antigas de que falam (em S).
+  { table: 'mural_requests', owner: 'profile' },
+  // As imagens baixadas ficam com as criações de que falam (em S).
+  { table: 'creation_exports', owner: 'profile' },
+  // O desenho da aula fica com o arquivo, que está na pasta de S (`creations/<S>/aula-desenhos/`).
+  { table: 'lesson_learner_drawings', owner: 'profile' },
+  // O último resultado dos casos de teste fica com os projetos de que fala (em S); a próxima
+  // rodada em F grava o dela.
+  { table: 'studio_student_test_runs', owner: 'subject' },
   { table: 'entitlements', owner: 'user_only' },
   { table: 'journey_executions', owner: 'profile' },
   { table: 'learner_band_snapshots', owner: 'profile' },
@@ -254,6 +281,8 @@ export const MEMBERS_MERGE_KEPT_TABLES: readonly MergeKeptTable[] = [
   { table: 'live_learning_progress', owner: 'learner', count: 'live_workshops' },
   { table: 'live_learning_attempts', owner: 'learner', count: 'live_workshops' },
   // O Pensa, o antigo e o canônico, e as narrações dele.
+  // Quadros privados conservam o sujeito e a geração de origem, como os demais dados do Pensa.
+  { table: 'pensa_boards', owner: 'subject', count: 'pensa' },
   { table: 'pensa_projects', owner: 'user_audience', count: 'pensa' },
   { table: 'pensa_project_members', owner: 'profile', count: 'pensa' },
   { table: 'pensa_project_roles', owner: 'profile', count: 'pensa' },
@@ -291,6 +320,7 @@ export const MEMBERS_MERGE_KEPT_TABLES: readonly MergeKeptTable[] = [
 export const MEMBERS_MERGE_FOLLOWING_TABLES: readonly { table: string; parent: string }[] = [
   { table: 'teacher_messages', parent: 'teacher_threads' },
   { table: 'learning_conversation_messages', parent: 'learning_conversations' },
+  { table: 'pedagogical_observations', parent: 'learning_conversations' },
   { table: 'help_routes', parent: 'help_requests' },
   { table: 'help_route_events', parent: 'help_requests' },
   { table: 'creation_subject_binding_renewals', parent: 'creation_subject_bindings' },
@@ -491,11 +521,17 @@ export const MERGE_COPIED_TOOLS = new Set([
   'lesson-studio',
   'lesson-pinta',
   'lesson-molda',
+  'lesson-pensa',
   'studio',
   'molda',
   'pinta',
 ])
-export const MERGE_LESSON_TOOLS = new Set(['lesson-studio', 'lesson-pinta', 'lesson-molda'])
+export const MERGE_LESSON_TOOLS = new Set([
+  'lesson-studio',
+  'lesson-pinta',
+  'lesson-molda',
+  'lesson-pensa',
+])
 
 /** A identidade de uma criação: a ferramenta, o item e o tipo (as três colunas são NOT NULL). */
 export interface MergeCreationIdentity {

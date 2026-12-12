@@ -3425,3 +3425,357 @@
     transform: none;
   }
 }
+
+.pensa-planner.pz-board > .pz-screen {
+  padding: var(--pz-gutter);
+  min-width: 0;
+}
+
+/* Quadro livre: mesmos cartões, botões, tipografia e tintas do Pensa. */
+.pensa-planner .pz-board__gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 24px;
+  margin-top: 24px;
+}
+.pensa-planner .pz-board__new,
+.pensa-planner .pz-board__cover {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 28px;
+  min-height: 240px;
+  color: var(--pz-ink);
+  font: inherit;
+  text-align: start;
+}
+.pensa-planner .pz-board__new {
+  border: 0;
+  cursor: pointer;
+  background: var(--pz-yellow-tint);
+}
+/* A tela inicial por faixa (11/12/2026): as peças `sz-tool-band-*`, `sz-tool-block` e
+   `sz-tool-table` vêm do `tool-chrome.css`; aqui só o encaixe no quadro livre. */
+.pensa-planner .pz-board__band-tools {
+  margin-top: 20px;
+  gap: 12px;
+}
+.pensa-planner .pz-board__gallery--blocks {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+}
+.pensa-planner .pz-board__thumb {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  color: var(--pz-ink);
+}
+.pensa-planner .sz-tool-table {
+  margin-top: 8px;
+}
+.pensa-planner .pz-board__title {
+  display: block;
+  max-width: 480px;
+  margin-block: 20px;
+}
+.pensa-planner .pz-board__toolbar {
+  margin-block: 12px;
+  gap: 12px;
+}
+.pensa-planner .pz-board__workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.pensa-planner .pz-board__workspace:has(.pz-board__inspector) {
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
+}
+.pensa-planner .pz-board__main {
+  min-width: 0;
+}
+.pensa-planner .pz-board__canvas-wrap {
+  border-radius: var(--pz-radius);
+  background: var(--pz-surface);
+  overflow: hidden;
+}
+.pensa-planner .pz-board__view {
+  padding: 16px;
+  margin: 0;
+  border-bottom: 1px solid var(--pz-line);
+}
+.pensa-planner .pz-board__viewport {
+  overflow: auto;
+  max-height: 70dvh;
+  min-height: 360px;
+}
+.pensa-planner .pz-board__canvas {
+  display: block;
+  min-height: 480px;
+  user-select: none;
+}
+.pensa-planner .pz-board__node {
+  cursor: grab;
+  outline: none;
+}
+.pensa-planner .pz-board__node rect {
+  fill: var(--pz-yellow-tint);
+  stroke: var(--pz-yellow-line);
+  stroke-width: 2;
+}
+.pensa-planner .pz-board__node text {
+  fill: var(--pz-ink);
+  font: 800 23px var(--pz-font-sans);
+  pointer-events: none;
+}
+.pensa-planner .pz-board__node-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  margin: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  color: var(--pz-ink);
+  font: 800 23px var(--pz-font-sans);
+  line-height: 25px;
+}
+.pensa-planner .pz-board__node .pz-board__labels {
+  font-size: 13px;
+  fill: var(--pz-muted);
+}
+.pensa-planner .pz-board__node--group rect {
+  fill: var(--pz-surface-2);
+  stroke-dasharray: 8 5;
+}
+.pensa-planner .pz-board__node--selected rect,
+.pensa-planner .pz-board__node:focus-visible rect {
+  stroke: var(--pz-action);
+  stroke-width: 4;
+}
+.pensa-planner .pz-board__node .pz-board__draw-hit {
+  fill: transparent;
+  stroke: transparent;
+}
+.pensa-planner .pz-board__node--selected .pz-board__draw-hit,
+.pensa-planner .pz-board__node:focus-visible .pz-board__draw-hit {
+  stroke: var(--pz-action);
+}
+.pensa-planner .pz-board__stroke {
+  fill: none;
+  stroke: var(--pz-ink);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pensa-planner .pz-board__link path {
+  fill: none;
+  stroke: var(--pz-amber);
+  stroke-width: 3;
+}
+.pensa-planner .pz-board__link text {
+  fill: var(--pz-ink);
+  font: 700 16px var(--pz-font-sans);
+  paint-order: stroke;
+  stroke: var(--pz-surface);
+  stroke-width: 5px;
+}
+.pensa-planner .pz-board__inspector,
+.pensa-planner .pz-board__compare {
+  padding: 24px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.pensa-planner .pz-board__inspector {
+  max-height: 75dvh;
+  overflow: auto;
+}
+.pensa-planner .pz-board__inspector .pz-stack {
+  gap: 14px;
+}
+.pensa-planner .pz-board__inspector details,
+.pensa-planner .pz-board__help {
+  border-top: 1px solid var(--pz-line);
+  padding-top: 16px;
+  margin-top: 16px;
+}
+.pensa-planner .pz-board__inspector summary {
+  cursor: pointer;
+  font-weight: 800;
+  padding-block: 8px;
+}
+.pensa-planner .pz-board__inspector label {
+  display: block;
+}
+.pensa-planner .pz-board__help summary svg {
+  vertical-align: middle;
+  margin-right: 8px;
+}
+.pensa-planner .pz-board__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  list-style: none;
+}
+.pensa-planner .pz-board__list button {
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.pensa-planner .pz-board__comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.pensa-planner .pz-board__compare pre {
+  max-height: 280px;
+  overflow: auto;
+  white-space: pre-wrap;
+  font: inherit;
+  background: var(--pz-surface-2);
+  padding: 16px;
+  border-radius: 16px;
+}
+.pensa-planner.pz-board[data-large-controls="true"] .pz-btn {
+  min-height: 56px;
+  min-width: 56px;
+}
+.pensa-planner.pz-board[data-reduced-motion="true"] * {
+  transition: none;
+  animation: none;
+}
+@container (max-width: 900px) {
+  .pensa-planner .pz-board__workspace:has(.pz-board__inspector) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pensa-planner .pz-board__inspector {
+    max-height: none;
+  }
+  .pensa-planner .pz-board__comparison {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* O planejador do Inventor (proposta visual de 11/12/2026, prancha F9): etapas com "depende de". */
+.pz-inv-etapas {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pz-inv-etapa {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: inset 0 0 0 2px #e4e9f2;
+}
+.pz-inv-etapa.is-agora {
+  box-shadow:
+    inset 0 0 0 3px #6b3fd1,
+    0 3px 0 #4a2a9c;
+}
+.pz-inv-etapa.is-feita {
+  background: #eefaf4;
+}
+.pz-inv-itens {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+.pz-inv-itens [data-feito] {
+  color: #0b7a54;
+}
+.pz-inv-estimativa {
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 14px;
+}
+
+/* Arquiteto (proposta visual de 11/12/2026, prancha F5): o tipo de cada registro com cor e rótulo,
+   e a legenda. Só aparece quando o quadro marca `data-role` (o BoardCanvas faz isso no Arquiteto). */
+.pz-board__node[data-role] > rect {
+  stroke-width: 2px;
+}
+.pz-board__node[data-role="idea"] {
+  --pz-papel: #1b5cf3;
+}
+.pz-board__node[data-role="question"] {
+  --pz-papel: #b55a00;
+}
+.pz-board__node[data-role="alternative"] {
+  --pz-papel: #6d3bf5;
+}
+.pz-board__node[data-role="decision"] {
+  --pz-papel: #0b7a54;
+}
+.pz-board__node[data-role] > rect {
+  stroke: color-mix(in oklab, var(--pz-papel) 45%, white);
+}
+.pz-board__node[data-resolved="true"] {
+  opacity: 0.7;
+}
+.pz-board__papel {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--pz-papel);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.pz-board__legenda {
+  position: sticky;
+  bottom: 12px;
+  left: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0 12px 12px;
+  list-style: none;
+}
+.pz-board__legenda li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: inset 0 0 0 2px #dbe3ef;
+  font-weight: 800;
+  font-size: 13px;
+}
+.pz-board__legenda-cor {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--pz-papel);
+}
+.pz-board__legenda li[data-role="idea"] {
+  --pz-papel: #1b5cf3;
+}
+.pz-board__legenda li[data-role="question"] {
+  --pz-papel: #b55a00;
+}
+.pz-board__legenda li[data-role="alternative"] {
+  --pz-papel: #6d3bf5;
+}
+.pz-board__legenda li[data-role="decision"] {
+  --pz-papel: #0b7a54;
+}
+.pz-check {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+}
+.pz-check input {
+  width: 20px;
+  height: 20px;
+}

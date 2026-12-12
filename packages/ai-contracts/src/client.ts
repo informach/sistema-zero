@@ -52,6 +52,11 @@ export class AiClientError extends Error {
   }
 }
 
+/** AbortSignal.reason é arbitrário; o contrato do cliente nunca rejeita com esse valor cru. */
+function requireActiveSignal(signal?: AbortSignal) {
+  if (signal?.aborted) throw new AiClientError('Pedido cancelado', 'unavailable')
+}
+
 /**
  * Remetente HMAC de consumidor (mesma assinatura canônica do helpdesk/fiscal/referrals): o gateway
  * confere `x-consumer-id` + `x-signature` e injeta o token interno do serviço de IA.
@@ -65,7 +70,7 @@ export function createGatewaySender(opts: {
 }): AiSender {
   const baseUrl = opts.gatewayUrl.replace(/\/$/, '')
   return async ({ method, path, body, timeoutMs, signal }) => {
-    signal?.throwIfAborted()
+    requireActiveSignal(signal)
     // O `fetch` global é lido a cada chamada, não na criação: o cliente fica em cache no processo
     // e um `fetch` capturado cedo ignoraria a troca feita depois (instrumentação, dublês de teste).
     const doFetch = opts.fetchImpl ?? globalThis.fetch
@@ -82,7 +87,7 @@ export function createGatewaySender(opts: {
     const onAbort = () => controller.abort()
     signal?.addEventListener('abort', onAbort, { once: true })
     try {
-      signal?.throwIfAborted()
+      requireActiveSignal(signal)
       const res = await doFetch(`${baseUrl}${path}`, {
         method,
         headers: {
@@ -96,8 +101,8 @@ export function createGatewaySender(opts: {
         cache: 'no-store',
       })
       const text = await res.text()
-      signal?.throwIfAborted()
-      controller.signal.throwIfAborted()
+      requireActiveSignal(signal)
+      requireActiveSignal(controller.signal)
       let parsed: unknown = null
       if (text) {
         try {
@@ -165,7 +170,7 @@ export function createAiClient(send: AiSender): AiClient {
       const timeoutMs = parsed.data.timeoutMs + TRANSPORT_MARGIN_MS
       let response: AiTransportResponse
       try {
-        signal?.throwIfAborted()
+        requireActiveSignal(signal)
         response = await send({
           method: 'POST',
           path: '/ai/internal/complete',
@@ -173,7 +178,7 @@ export function createAiClient(send: AiSender): AiClient {
           timeoutMs,
           signal,
         })
-        signal?.throwIfAborted()
+        requireActiveSignal(signal)
       } catch (error) {
         throw transportFailure(error, signal)
       }
@@ -195,7 +200,7 @@ export function createAiClient(send: AiSender): AiClient {
       const timeoutMs = parsed.data.timeoutMs + TRANSPORT_MARGIN_MS
       let response: AiTransportResponse
       try {
-        signal?.throwIfAborted()
+        requireActiveSignal(signal)
         response = await send({
           method: 'POST',
           path: '/ai/internal/transcribe',
@@ -203,7 +208,7 @@ export function createAiClient(send: AiSender): AiClient {
           timeoutMs,
           signal,
         })
-        signal?.throwIfAborted()
+        requireActiveSignal(signal)
       } catch (error) {
         throw transportFailure(error, signal)
       }

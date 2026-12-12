@@ -1,3 +1,7 @@
+import {
+  CreatorPresentationActionsProvider,
+  CreatorPresentationProvider,
+} from '@sistemazero/ui/creator-presentation'
 import { PensaMissionLayout } from '@sistemazero/ui/pensa-mission-panel'
 import type { JSX } from 'react'
 import { useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from 'react'
@@ -116,19 +120,24 @@ export function StudioCore(props: StudioCoreProps): JSX.Element {
       limits: props.limits,
       proBuildLimits: props.proRuntime?.limits,
       studentTestsServer: props.studentTestsServer,
+      studentTestsRun: props.onStudentTestsRun,
       locale: props.locale,
     }),
   )
   return (
-    <StudioI18nProvider locale={props.locale}>
-      <StudioStoresContext.Provider value={stores}>
-        <StudioRuntimeEnvironmentProvider value={props.runtimeEnvironment ?? null}>
-          <StudioCodeObservationProvider value={codeObservation}>
-            <StudioCoreBody {...props} />
-          </StudioCodeObservationProvider>
-        </StudioRuntimeEnvironmentProvider>
-      </StudioStoresContext.Provider>
-    </StudioI18nProvider>
+    <CreatorPresentationProvider value={props.pedagogicalPresentation ?? null}>
+      <CreatorPresentationActionsProvider value={props.presentationControls ?? null}>
+        <StudioI18nProvider locale={props.locale}>
+          <StudioStoresContext.Provider value={stores}>
+            <StudioRuntimeEnvironmentProvider value={props.runtimeEnvironment ?? null}>
+              <StudioCodeObservationProvider value={codeObservation}>
+                <StudioCoreBody {...props} />
+              </StudioCodeObservationProvider>
+            </StudioRuntimeEnvironmentProvider>
+          </StudioStoresContext.Provider>
+        </StudioI18nProvider>
+      </CreatorPresentationActionsProvider>
+    </CreatorPresentationProvider>
   )
 }
 
@@ -744,6 +753,10 @@ function StudioCoreBody({
                                               data-sz-theme={effectiveTheme}
                                               // O editor no jeito da faixa Faísca (gavetas com ícone, aviso do tablet).
                                               data-sz-faisca={config.faisca ? '' : undefined}
+                                              // E no jeito da faixa Explorador (gavetas com ícone e nome).
+                                              data-sz-explorador={
+                                                config.explorador ? '' : undefined
+                                              }
                                               className={['h-full min-h-0', className]
                                                 .filter(Boolean)
                                                 .join(' ')}

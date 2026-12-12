@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic'
 export default async function AdultPensaPage({
   searchParams,
 }: {
-  searchParams: Promise<{ plano?: string; ajuda?: string }>
+  searchParams: Promise<{ plano?: string; ajuda?: string; quadro?: string; modo?: string }>
 }) {
   const [state, query] = await Promise.all([getCreativeToolsState(), searchParams])
   if (state.kind !== 'ready')
@@ -18,17 +18,18 @@ export default async function AdultPensaPage({
         readOnly={state.kind === 'readonly'}
       />
     )
-  if (
-    !state.access.pensa ||
-    !state.tools.capabilities.includes('pensa') ||
-    !state.tools.capabilities.includes('ai')
-  )
-    return <ToolNotice tool="pensa" lock={toolLock('pensa', state)} />
+  if (!state.access.pensa) return <ToolNotice tool="pensa" lock={toolLock('pensa', state)} />
   const services = await getAdultCreatorServices()
   return (
     <PensaClient
       key={state.session.id}
       audience="adult"
+      band={state.tools.band}
+      aiAllowed={
+        state.tools.capabilities.includes('pensa') && state.tools.capabilities.includes('ai')
+      }
+      initialBoardId={query.quadro ?? null}
+      initialPlanner={query.modo === 'planos'}
       voiceEnabled={services.voiceInputEnabled}
       narrationEnabled={services.narrationEnabled}
       viewerId={state.session.id}

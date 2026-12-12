@@ -4,7 +4,7 @@ import {
   FamilyAccountCourseCreditsViewSchema,
 } from '@sistemazero/core/commerce/family-order'
 import { createFamilyCourseCreditsRoutes } from './family-course-credits'
-import { shell } from './shell'
+import { shell } from './shell-context'
 
 const PATH = '/funnel/internal/family-account'
 

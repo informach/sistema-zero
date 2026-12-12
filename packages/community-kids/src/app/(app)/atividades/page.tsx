@@ -6,8 +6,10 @@ import { redirect } from 'next/navigation'
 import { z } from 'zod'
 import { ActivitiesView, activityTabOf } from '@/components/escola/activities-view'
 import { KidsBand } from '@/components/kids/kids-band'
+import { LearningOrientation } from '@/components/kids/learning-orientation'
+import { getKidsPlatformContext } from '@/server/platform-context'
 import { getSession } from '@/server/session'
-import { shell } from '@/server/shell'
+import { shell } from '@/server/shell-context'
 
 export const dynamic = 'force-dynamic'
 
@@ -43,6 +45,7 @@ export default async function ActivitiesPage({
 }) {
   const session = await getSession()
   if (!session) redirect('/login')
+  const platform = await getKidsPlatformContext()
   const [libraries, continuing, { parte }] = await Promise.all([
     readLibraries(),
     readList('/members/activity-attempts', ActivityAttemptCardSchema),
@@ -50,6 +53,7 @@ export default async function ActivitiesPage({
   ])
   return (
     <KidsBand tone="ceu" innerClassName="flex flex-col gap-6">
+      <LearningOrientation band={platform.presentationBand} />
       <ActivitiesView
         sections={{
           school: null,

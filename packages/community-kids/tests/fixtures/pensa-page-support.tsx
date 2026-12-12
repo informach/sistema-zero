@@ -20,19 +20,22 @@ const membersMock = { checkPensaAccessReadonly, getGamificationReadonly }
 mock.module('@/server/members', () => membersMock)
 mock.module('../../src/server/members', () => membersMock)
 const shellMock = { shell: { auth: { getMyProfileReadonly: async () => null } } }
-mock.module('@/server/shell', () => shellMock)
-mock.module('../../src/server/shell', () => shellMock)
+mock.module('@/server/shell-context', () => shellMock)
+mock.module('../../src/server/shell-context', () => shellMock)
 
-const { kidsTools } = await import('../learner-tools-fixtures')
+const { kidsTools, kidsToolsInBand } = await import('../learner-tools-fixtures')
 const { default: PensaPage } = await import('../../src/app/(app)/pensa/page')
 const { PensaClient } = await import('../../src/components/kids/pensa-client')
-const { KidsPensaAiOff } = await import('../../src/components/kids/kids-pensa-ai-off')
-const { ToolRouteRecado } = await import('../../src/components/kids/tool-route-recado')
 
 async function clientProps() {
   const element = (await PensaPage({ searchParams: Promise.resolve({}) })) as {
     type: unknown
-    props: { supportReadOnly?: boolean; voiceEnabled?: boolean }
+    props: {
+      supportReadOnly?: boolean
+      voiceEnabled?: boolean
+      aiAllowed?: boolean
+      band?: string | null
+    }
   }
   expect(element.type).toBe(PensaClient)
   return element.props
@@ -72,44 +75,27 @@ describe('o /pensa e a sessão de suporte', () => {
   })
 })
 
-describe('o /pensa com a conversa com o Zappy desligada (revisão da E6)', () => {
-  /** A tela do recado que a página devolveu (o componente e as props dele). */
-  async function recado() {
-    const element = (await PensaPage({ searchParams: Promise.resolve({}) })) as {
-      type: unknown
-      props: { screen: { type?: unknown; props?: { schoolReason?: string } } | unknown }
-    }
-    // Comparar o tipo, nunca o elemento inteiro (a falha formataria a árvore toda).
-    expect(element.type === ToolRouteRecado).toBe(true)
-    return element.props.screen as { type?: unknown; props?: { schoolReason?: string } }
-  }
-
-  test('a escola desligou: o recado da escola, com o motivo', async () => {
+describe('o quadro manual continua disponível com a conversa de IA desligada', () => {
+  test.each(['parent', 'school'])('%s desliga a ajuda sem bloquear o quadro manual', async (by) => {
     getSession.mockResolvedValue({ id: 'perfil-1', kids: { kind: 'student' } })
     getGamificationReadonly.mockResolvedValue({
       status: 200,
       body: {
         tools: kidsTools(['studio', 'pinta', 'molda', 'pensa', 'ai']),
-        parentControls: { aiChat: true },
-        schoolControls: { aiChat: false, rule: 'desligado', reason: 'faixa' },
+        parentControls: { aiChat: by !== 'parent' },
+        schoolControls: { aiChat: by !== 'school' },
       },
     })
-    const screen = await recado()
-    expect(screen.type === KidsPensaAiOff).toBe(true)
-    expect(screen.props?.schoolReason).toBe('faixa')
+    expect((await clientProps()).aiAllowed).toBe(false)
   })
-
-  test('os pais desligaram: o recado da família (vence a escola)', async () => {
+  test('Faísca abre o quadro com sua faixa e sem oferecer IA', async () => {
     getSession.mockResolvedValue({ id: 'perfil-1', kids: { kind: 'student' } })
     getGamificationReadonly.mockResolvedValue({
       status: 200,
-      body: {
-        tools: kidsTools(['studio', 'pinta', 'molda', 'pensa', 'ai']),
-        parentControls: { aiChat: false },
-        schoolControls: { aiChat: false, rule: 'desligado', reason: 'faixa' },
-      },
+      body: { tools: kidsToolsInBand('faisca') },
     })
-    const screen = await recado()
-    expect(screen === KidsPensaAiOff).toBe(true)
+    const props = await clientProps()
+    expect(props.aiAllowed).toBe(false)
+    expect(props.band).toBe('faisca')
   })
 })

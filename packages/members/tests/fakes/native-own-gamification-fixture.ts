@@ -3,7 +3,6 @@
 import { randomUUID } from 'node:crypto'
 import { isParentsCourse } from '@sistemazero/core/course/learner'
 import { learnerToolsView } from '@sistemazero/core/creator-tools'
-import { isTeamRole } from '@sistemazero/core/identity'
 import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
 import type { CheckAccessService } from '../../src/application/access/check-access.service'
 import type { AccessCheckService } from '../../src/application/access-check/access-check.service'
@@ -99,7 +98,7 @@ export function nativeOwnGamificationFixture(input: {
           ? identity.creatorAccountSnapshotId
           : identity.accountId,
       audience: identity.kind === 'learner_profile' ? ('kids' as const) : ('adult' as const),
-      privileged: identity.kind === 'adult_account' && isTeamRole(context.currentRole),
+      privileged: context.commercialExempt,
     }
   }
   const shelf = async (context: LearningCreationContext, community: boolean) => {
@@ -145,7 +144,7 @@ export function nativeOwnGamificationFixture(input: {
         input.clock,
         input.kids,
         input.parents,
-      ).execute(s.userId, s.accountId, { audience: s.audience, privileged: s.privileged })
+      ).execute(s.userId, s.accountId, { audience: s.audience, privileged: false })
     },
     vacation: (context, from, to) => {
       const s = own(context)

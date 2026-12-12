@@ -42,10 +42,13 @@ export function GuardedChildClient({
   initialTab,
   studentDestination,
   school = null,
+  multiplayerControls = false,
 }: {
   accountId: string
   parentName?: string
   profile: GuardedProfileSummary
+  /** Multiplayer aberto para as famílias: a aba Limites mostra as chaves de jogar online. */
+  multiplayerControls?: boolean
   dashboard: ParentDashboardRead | null
   /** Lote F: as matrículas ativas do filho (`null` = sem escola ou sem leitura: sem a aba). */
   school?: SchoolFamilyChildView | null
@@ -174,6 +177,7 @@ export function GuardedChildClient({
               name={profile.label}
               read={dashboard}
               canEditDetails={editsDetails}
+              decidePedidosDoMural={managesConsents}
             />
           ) : null}
           {item.id === 'escola' && school && tab === 'escola' ? (
@@ -194,6 +198,7 @@ export function GuardedChildClient({
               profileId={profile.profileId}
               name={profile.label}
               readUsage={readsProgress}
+              multiplayerControls={multiplayerControls}
             />
           ) : null}
           {item.id === 'jogo' && tab === 'jogo' ? (

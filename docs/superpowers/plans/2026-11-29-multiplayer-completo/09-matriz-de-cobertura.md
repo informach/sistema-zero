@@ -90,7 +90,7 @@ O estado abaixo acompanha a implementação autorizada em 29/11/2026. Dependênc
 | MP-13 | Ciclo financeiro V2 | 11,12 | [ ] [Aceite integrado, crédito e entrega durável](../../../qa/multiplayer/MP-13.md); aceite histórico preservado, adequação Família pendente |
 | MP-14 | Família e Escola separadas | 11,13 | [ ] |
 | MP-15 | Convidados gratuitos | 14 | [ ] |
-| MP-16 | Dispositivo studio-play | 14,15 | [ ] |
+| MP-16 | Dispositivo studio-play: **retirada** em 11/12 (sem desktop; o projeto baixado não fala com a plataforma) | — | n/a |
 | MP-17 | Cotas, sala e vagas | 09-15 | [ ] |
 | MP-18 | Sala autoritativa | 05-08,17 | [ ] |
 | MP-19 | Convites e moderação | 14,15,17,18 | [ ] |

@@ -2206,6 +2206,104 @@
       "when": 1796770581836,
       "tag": "0314_creator_tool_preferences",
       "breakpoints": true
+    },
+    {
+      "idx": 315,
+      "version": "7",
+      "when": 1796899134033,
+      "tag": "0315_studio_essential_band_grants",
+      "breakpoints": true
+    },
+    {
+      "idx": 316,
+      "version": "7",
+      "when": 1796902154076,
+      "tag": "0316_pensa_free_boards",
+      "breakpoints": true
+    },
+    {
+      "idx": 317,
+      "version": "7",
+      "when": 1796913237778,
+      "tag": "0317_kids_realizador_tracks",
+      "breakpoints": true
+    },
+    {
+      "idx": 318,
+      "version": "7",
+      "when": 1796921610191,
+      "tag": "0318_current_ranking_profile_provenance",
+      "breakpoints": true
+    },
+    {
+      "idx": 319,
+      "version": "7",
+      "when": 1796978701627,
+      "tag": "0319_multiplayer_parent_controls",
+      "breakpoints": true
+    },
+    {
+      "idx": 320,
+      "version": "7",
+      "when": 1796990280724,
+      "tag": "0320_conheca_block",
+      "breakpoints": true
+    },
+    {
+      "idx": 321,
+      "version": "7",
+      "when": 1797006981982,
+      "tag": "0321_lesson_notes_mural_requests",
+      "breakpoints": true
+    },
+    {
+      "idx": 322,
+      "version": "7",
+      "when": 1797008142936,
+      "tag": "0322_creation_exports",
+      "breakpoints": true
+    },
+    {
+      "idx": 323,
+      "version": "7",
+      "when": 1797010673647,
+      "tag": "0323_lesson_learner_drawings",
+      "breakpoints": true
+    },
+    {
+      "idx": 324,
+      "version": "7",
+      "when": 1797011727325,
+      "tag": "0324_admin_pedagogical_profiles",
+      "breakpoints": true
+    },
+    {
+      "idx": 325,
+      "version": "7",
+      "when": 1797011741006,
+      "tag": "0325_pedagogical_history_immutability",
+      "breakpoints": true
+    },
+    {
+      "idx": 326,
+      "version": "7",
+      "when": 1797012575951,
+      "tag": "0326_quiz_explanation_and_test_runs",
+      "breakpoints": true
+    },
+    {
+      "idx": 327,
+      "version": "7",
+      "when": 1797032245802,
+      "tag": "0327_icy_radioactive_man",
+      "breakpoints": true
+    },
+    {
+      "idx": 328,
+      "version": "7",
+      "when": 1797057759657,
+      "tag": "0328_lesson_learner_investigations",
+      "breakpoints": true
     }
   ]
 }

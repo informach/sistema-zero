@@ -1,4 +1,5 @@
 import { Sha256Schema } from '@sistemazero/core/contracts'
+import { isTeamRole } from '@sistemazero/core/identity'
 import {
   AccountSessionLearningStorageContextSchema,
   LearningOwnReadReceiptSchema,
@@ -101,6 +102,13 @@ export class LearningCreationContext {
   get requiresCanonicalSource() {
     return this.#canonicalSource
   }
+  /** Opaque operational correlation; it grants no authority and never leaves private storage. */
+  get authenticatedSessionId() {
+    this.assertCurrent()
+    if (this.#source instanceof SchoolLearningContext) return this.#source.school.sessionId
+    const actor = this.#source.actor
+    return actor.kind === 'learner_profile' ? actor.actor.sessionId : actor.sessionId
+  }
   get identity() {
     return this.#source.identity
   }
@@ -137,6 +145,13 @@ export class LearningCreationContext {
   get currentRole() {
     if (this.#source instanceof SchoolLearningContext) return 'aluno' as const
     return this.#source.currentRole
+  }
+  get commercialExempt() {
+    this.assertCurrent()
+    if (this.#source instanceof SchoolLearningContext) return false
+    return this.#source.kind === 'adult_account'
+      ? isTeamRole(this.#source.currentRole)
+      : this.#source.teamAccess !== undefined
   }
   get validUntil() {
     this.assertCurrent()

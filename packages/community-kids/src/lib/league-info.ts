@@ -11,6 +11,8 @@ interface TierInfo {
 
 /** As divisões, da primeira à última (a ordem do members). */
 const TIER_ORDER = ['bronze', 'prata', 'ouro', 'platina', 'diamante'] as const
+/** As divisões na ordem, para a fila do Explorador. */
+export const LEAGUE_TIERS = TIER_ORDER
 
 const TIER_INFO: Record<(typeof TIER_ORDER)[number], TierInfo> = {
   bronze: { labelPt: 'Bronze', emoji: '🥉', color: '#b8733a' },
@@ -27,6 +29,12 @@ export function knownTier(tier: string | null | undefined): tier is (typeof TIER
 
 export function tierInfo(tier: string): TierInfo {
   return knownTier(tier) ? TIER_INFO[tier] : { labelPt: tier, emoji: '🏅', color: '#9aa3ab' }
+}
+
+/** A divisão de baixo (para onde os últimos descem); `null` na primeira ou numa desconhecida. */
+export function prevTier(tier: string): string | null {
+  if (!knownTier(tier)) return null
+  return TIER_ORDER[TIER_ORDER.indexOf(tier) - 1] ?? null
 }
 
 /** A divisão de cima (para onde os primeiros sobem); `null` na última ou numa desconhecida. */

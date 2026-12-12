@@ -1,0 +1,197 @@
+import {
+  EDITOR_RIGHTS_HOSTING_POLICY_VERSION,
+  HOSTING_DECISIONS_PATH,
+  HOSTING_DECISIONS_TOKEN_HEADER,
+  type HostingDecisionRequest,
+  HostingDecisionResponseSchema,
+} from '@sistemazero/core/multiplayer/hosting-decision'
+import type { RoomOrigin } from '@sistemazero/core/multiplayer/room-origin'
+import type { MultiplayerActor } from '../../domain/actor'
+import type {
+  HostingDecision,
+  HostingPolicy,
+  SeatPolicyRoom,
+} from '../../domain/ports/hosting-policy.port'
+
+/** Prazo da pergunta ao Members: a abertura da sala espera, mas não indefinidamente. */
+const MEMBERS_TIMEOUT_MS = 3_000
+
+const unavailable: HostingDecision = { allowed: false, reason: 'SERVICE_UNAVAILABLE' }
+const refused: HostingDecision = { allowed: false, reason: 'HOSTING_UNAVAILABLE' }
+
+/**
+ * Etapa 5.1: quem abre a sala é decidido pelo Members, com a MESMA regra do editor (Estúdio
+ * Completo, faixa e curso da linguagem). Members fora do ar ou resposta estranha é indisponível,
+ * nunca liberado. Os lugares seguem a regra de `seats` (a da construção, mais o próprio anfitrião
+ * já autorizado) até os convites e as chaves dos pais (5.2 e 5.3).
+ */
+export class MembersHostingPolicy implements HostingPolicy {
+  constructor(
+    private readonly deps: {
+      membersUrl: URL
+      token: string
+      seats: Pick<HostingPolicy, 'authorizeSeat'>
+      fetch?: typeof fetch
+      onUnavailable?: (name: string) => void
+    },
+  ) {}
+
+  async authorizeRoom(input: {
+    actor: MultiplayerActor
+    origin: RoomOrigin
+    language: 'javascript' | 'python'
+    now: Date
+  }): Promise<HostingDecision> {
+    // A publicação ganha regra própria com os players (MP-26); até lá, só o projeto salvo.
+    if (input.origin.kind !== 'saved-project') return refused
+    // O projeto salvo é privado de quem o fez: só o próprio perfil autor abre a sala dele.
+    if (input.origin.profileId !== input.actor.subjectId.toLowerCase()) return refused
+    if (!input.actor.edge) return refused
+    return this.ask(
+      {
+        purpose: 'host',
+        author: authorOf(input.origin),
+        language: input.language,
+        edge: input.actor.edge,
+      },
+      'host',
+    )
+  }
+
+  async authorizeContinuation(input: {
+    origin: RoomOrigin
+    language: 'javascript' | 'python'
+    now: Date
+  }): Promise<HostingDecision> {
+    if (input.origin.kind !== 'saved-project') return refused
+    return this.ask(
+      {
+        purpose: 'host',
+        author: authorOf(input.origin),
+        language: input.language,
+        edge: null,
+      },
+      'host',
+    )
+  }
+
+  async authorizeSeat(input: {
+    actor: MultiplayerActor
+    room: SeatPolicyRoom
+    admitted: boolean
+    now: Date
+  }): Promise<HostingDecision> {
+    // Anfitrião e equipe (até a 5.5) entram como antes; quem tem o pedido aprovado por quem
+    // hospeda entra com a decisão de participar de agora.
+    const direct = await this.deps.seats.authorizeSeat(input)
+    if (direct.allowed || !input.admitted) return direct
+    return this.authorizeParticipation(input)
+  }
+
+  async authorizeParticipation(input: {
+    actor: MultiplayerActor
+    now: Date
+  }): Promise<HostingDecision> {
+    const { actor } = input
+    if (!actor.edge) return { allowed: false, reason: 'SPACE_FORBIDDEN' }
+    const kids = actor.edge['x-auth-kids-context'] !== undefined
+    return this.ask(
+      {
+        purpose: 'participate',
+        participant: {
+          accountId: actor.accountId.toLowerCase(),
+          profileId: actor.subjectId.toLowerCase(),
+          audience: kids ? 'kids' : 'adult',
+        },
+        edge: actor.edge,
+      },
+      'participate',
+    )
+  }
+
+  private async ask(
+    body: HostingDecisionRequest,
+    purpose: 'host' | 'participate',
+  ): Promise<HostingDecision> {
+    let response: Response
+    try {
+      response = await (this.deps.fetch ?? fetch)(
+        new URL(HOSTING_DECISIONS_PATH, this.deps.membersUrl),
+        {
+          method: 'POST',
+          cache: 'no-store',
+          redirect: 'error',
+          headers: {
+            'content-type': 'application/json',
+            [HOSTING_DECISIONS_TOKEN_HEADER]: this.deps.token,
+          },
+          body: JSON.stringify(body),
+          signal: AbortSignal.timeout(MEMBERS_TIMEOUT_MS),
+        },
+      )
+    } catch (error) {
+      this.deps.onUnavailable?.(error instanceof Error ? error.name : 'unknown')
+      return unavailable
+    }
+    if (response.status !== 200) {
+      this.deps.onUnavailable?.(`status-${response.status}`)
+      await response.body?.cancel().catch(() => undefined)
+      return unavailable
+    }
+    let raw: unknown
+    try {
+      raw = await response.json()
+    } catch {
+      this.deps.onUnavailable?.('invalid-json')
+      return unavailable
+    }
+    const parsed = HostingDecisionResponseSchema.safeParse(raw)
+    if (!parsed.success) {
+      this.deps.onUnavailable?.('invalid-response')
+      return unavailable
+    }
+    const decision = parsed.data
+    if (!decision.allowed) {
+      if (decision.reason === 'guardian')
+        return { allowed: false, reason: 'PARENT_PERMISSION_REQUIRED' }
+      if (decision.reason === 'daily_limit') return { allowed: false, reason: 'ACCESS_ENDED' }
+      return purpose === 'host' ? refused : { allowed: false, reason: 'SPACE_FORBIDDEN' }
+    }
+    return {
+      allowed: true,
+      policyVersion: decision.policyVersion,
+      rightsEpoch: decision.rightsEpoch,
+      accessEnd: decision.accessEnd === null ? null : new Date(decision.accessEnd),
+      recheckAt: decision.recheckAt === null ? null : new Date(decision.recheckAt),
+    }
+  }
+}
+
+function authorOf(origin: Extract<RoomOrigin, { kind: 'saved-project' }>) {
+  return { accountId: origin.accountId, profileId: origin.profileId, audience: origin.audience }
+}
+
+/**
+ * Lugares na 5.1: o anfitrião da sala (já autorizado pela regra de direitos ao abrir) e a equipe,
+ * como na construção. Participantes de fora entram com os convites e as chaves dos pais.
+ */
+export class HostOrTeamSeats implements Pick<HostingPolicy, 'authorizeSeat'> {
+  constructor(private readonly team: Pick<HostingPolicy, 'authorizeSeat'>) {}
+
+  async authorizeSeat(input: {
+    actor: MultiplayerActor
+    room: SeatPolicyRoom
+    admitted: boolean
+    now: Date
+  }): Promise<HostingDecision> {
+    if (input.actor.subjectId.toLowerCase() === input.room.hostProfileId.toLowerCase())
+      return {
+        allowed: true,
+        policyVersion: EDITOR_RIGHTS_HOSTING_POLICY_VERSION,
+        rightsEpoch: 0,
+        accessEnd: null,
+        recheckAt: null,
+      }
+    return this.team.authorizeSeat(input)
+  }
+}

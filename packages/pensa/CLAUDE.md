@@ -81,3 +81,34 @@ bun run e2e
 O playground usa `playground/project-server.ts`, um servidor em memória sem provedor pago. `?vazio=1` começa antes do primeiro envio; o exemplo tem nove missões funcionais (uma de arte no Pinta e a integração no Estúdio). `?cena=` abre cada quadro do Canvas (`lista`, `vazio`, `organizando`, `pergunta`, `proposta`, `projeto`, `mudanca`, `pronto`, `esperando`, `tropeco`, `ideias`, `abrindo`, `falha`, `pausado`, `suporte`), `?adulto=1` liga a audiência adulta, `?theme=dark` o escuro e `?shell=0` tira a barra lateral simulada de 250px. As imagens do Zappy vêm de `community-kids/public` (`publicDir`). Fixtures aceitas e rascunhos devem passar por `validatePensaPlan`, com cobertura de requisitos, dependências, teste final e recursos por missão. Não confunda passar em `parse` com um plano semanticamente válido.
 
 Os testes de interface cobrem primeiro envio/idempotência, ajuda contextual, preparação, reconferência, links seguros e foco (`PensaApp.functional.test.tsx`), e cada tela e estado do Canvas, abas do celular, adulto e suporte (`PensaApp.screens.test.tsx`). A integração de salvamento, troca de perfil, entregas e navegação fica em `community-kids/tests`; os painéis em Studio/Pinta e o contrato visual em UI têm testes próprios. E2E cobre definir, aceitar e consultar o plano, equipe e tela estreita.
+
+
+## Quadros livres por perfil pedagógico (10/12/2026)
+
+`PensaBoardApp` é a entrada manual: texto, traços e imagens privadas, ligações, grupos,
+lista e versões. `PensaApp` mantém os planos/missões anteriores. O host passa apresentação
+por faixa e autorização de IA separadamente. `adapter.aiAllowed=false` também desliga geração
+no planejador antigo, preservando leitura. A capacidade histórica `pensa` significa planejador
+com Zappy; o quadro manual independe dela.
+
+Rotas `/api/pensa/boards` e recursos `/versions`/`help` usam identidade autenticada do BFF.
+Documentos e imagens ficam no armazenamento privado canônico do Members; o playground é QA
+local. Não enviar conteúdo a IA no salvamento: ajuda exige pedido, registro salvo selecionado,
+revisão atual e autorização/cota no servidor. Sugestão só vira registro após aceite explícito.
+A gravação usa CAS e requestId estável na repetição; histórico tem metadados e carrega uma versão
+por vez. Nunca resolver concorrência sobrescrevendo silenciosamente nem reutilizar rascunho
+entre perfis. `CreatorPresentationControls` no chrome altera apenas apoios confirmados.
+
+### A galeria dos quadros por faixa (11/12/2026)
+
+`PensaBoardApp` (sem quadro aberto) pergunta `creatorBandVisual(presentation.band)` (core) e veste
+as peças de `@sistemazero/ui/creator-gallery-band` (receitas no `tool-chrome.css`). Sem faixa e do
+Inventor em diante, a galeria de sempre (cartão "Nova ideia", "Abrir cópia", capas). Nas três faixas
+o cartão "Nova ideia" sai e o botão grande da abertura chama o MESMO `createBoard` (o quadro de
+partida da faixa); "Abrir cópia de um quadro" fica numa linha própria. Faísca: o Zappy
+(`adapter.mascotImages.happy`) e o "Guardar uma ideia" enorme, blocos grandes
+(`CreatorGalleryBlock`, sem "⋯": a galeria não tem renomear/apagar), os recentes primeiro.
+Explorador: a frase e o "Nova ideia", as capas de sempre, os recentes primeiro. Construtor: "Na sua
+faixa: Com o Zappy", "Novo projeto", a tabela (`CreatorGalleryTable`/`CreatorGalleryRow`, "Mudou …")
+e o "Ordenar". O `GameList` (os planos de jogo) NÃO mudou. Testes:
+`board/PensaBoardApp.gallery.test.tsx`.

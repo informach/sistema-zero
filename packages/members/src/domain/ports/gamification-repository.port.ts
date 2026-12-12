@@ -350,6 +350,23 @@ export interface GamificationRepository {
    */
   getStudioUnlockRevision(userId: string, audience: CourseAudience): Promise<string>
   /**
+   * Os dias civis de São Paulo (`YYYY-MM-DD`, sem repetição) em que o perfil ganhou XP entre
+   * `fromDate` e `toDate`, inclusive. É o mesmo critério do foguinho (atividade com XP), para a
+   * semana dos dias seguidos do Explorador mostrar quais dias foram feitos.
+   */
+  listActivityDates(
+    userId: string,
+    audience: CourseAudience,
+    fromDate: string,
+    toDate: string,
+  ): Promise<string[]>
+  /**
+   * O XP que o perfil ganhou no dia civil de São Paulo `date` (`YYYY-MM-DD`): a soma dos eventos
+   * positivos do dia, o mesmo critério dos dias seguidos. É a meta do dia do Inventor (proposta
+   * visual de 11/12/2026, prancha P1).
+   */
+  sumXpOnDate(userId: string, audience: CourseAudience, date: string): Promise<number>
+  /**
    * Colocação do PERFIL no ranking de XP da VITRINE. Coorte (estilo Netflix) =
    * PERFIS (linhas de `gamification_profiles`, `privileged=false`) cuja CONTA
    * (`account_id`) tem ≥1 matrícula em curso da audiência. O `userId` é o perfil

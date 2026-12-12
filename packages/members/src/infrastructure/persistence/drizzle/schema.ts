@@ -1,3 +1,4 @@
+import type { PedagogicalVerifiedContent } from '@sistemazero/core/pedagogical-events'
 import { activityAttemptObjects } from './activity-attempt-objects.schema'
 import {
   activityDemoPrivateObjects,
@@ -110,6 +111,12 @@ import type {
   CoursePublicationPreview,
   CoursePublicationStatus,
 } from '@sistemazero/core/course/publication'
+import {
+  EXPORTACAO_FERRAMENTAS,
+  EXPORTACAO_FORMATOS,
+  type ExportacaoFerramenta,
+  type ExportacaoFormato,
+} from '@sistemazero/core/creations/exportacoes'
 import type {
   PintaCausalAttestation,
   PintaCausalAuthoredFingerprint,
@@ -157,6 +164,23 @@ import type {
   LessonSection,
   ProjectObjectiveResult,
 } from '@sistemazero/core/learning'
+import {
+  LESSON_INVESTIGATION_LABELS,
+  LESSON_INVESTIGATION_STATES,
+  LESSON_INVESTIGATION_TEXT_MAX,
+  type LessonInvestigationLabel,
+  type LessonInvestigationState,
+} from '@sistemazero/core/learning/lesson-learner-investigations'
+import {
+  LESSON_LEARNER_DRAWING_HEIGHT,
+  LESSON_LEARNER_DRAWING_KINDS,
+  LESSON_LEARNER_DRAWING_MAX_BYTES,
+  LESSON_LEARNER_DRAWING_WIDTH,
+  LESSON_LEARNER_NOTE_KINDS,
+  LESSON_LEARNER_NOTE_MAX,
+  type LessonLearnerDrawingKind,
+  type LessonLearnerNoteKind,
+} from '@sistemazero/core/learning/lesson-learner-notes'
 import type { LearningSubject } from '@sistemazero/core/learning-identity'
 import {
   LESSON_SET_MAX_LESSONS,
@@ -175,6 +199,15 @@ import type {
   LiveSession,
 } from '@sistemazero/core/live'
 import type { MoradaHouse } from '@sistemazero/core/morada'
+import {
+  PEDIDO_MURAL_ABERTOS,
+  PEDIDO_MURAL_CAPA_MAX,
+  PEDIDO_MURAL_DESCRICAO_MAX,
+  PEDIDO_MURAL_ESTADOS,
+  PEDIDO_MURAL_RECADO_MAX,
+  PEDIDO_MURAL_TITULO_MAX,
+  type PedidoMuralEstado,
+} from '@sistemazero/core/mural/pedidos'
 import type { Palette } from '@sistemazero/core/palette'
 import type { PensaOperationStep, PensaOperationView } from '@sistemazero/core/pensa'
 import type { ScholarshipRenewal, ScholarshipScope } from '@sistemazero/core/scholarships'
@@ -273,6 +306,78 @@ export function institutionalSubjectConstraints(
 }
 
 /** Profile and adult account IDs may coincide; their settings must remain independent. */
+export const pensaBoards = members.table(
+  'pensa_boards',
+  {
+    id: uuid('id').primaryKey(),
+    subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
+    subjectId: uuid('subject_id').notNull(),
+    subjectGeneration: text('subject_generation').notNull(),
+    title: varchar('title', { length: 120 }).notNull(),
+    revision: integer('revision').notNull(),
+    requestId: uuid('request_id').notNull(),
+    document: jsonb('document')
+      .$type<import('@sistemazero/core/pensa').PensaBoardDocument>()
+      .notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+    deletedAt: timestamp('deleted_at', { withTimezone: true }),
+  },
+  (t) => [
+    index('pensa_boards_subject_idx').on(t.subjectKind, t.subjectId, t.subjectGeneration),
+    check(
+      'pensa_boards_subject_ck',
+      sql`${t.subjectKind} in ('adult_account','learner_profile') and ${t.revision} > 0`,
+    ),
+  ],
+)
+export const pensaBoardVersions = members.table(
+  'pensa_board_versions',
+  {
+    boardId: uuid('board_id')
+      .notNull()
+      .references(() => pensaBoards.id, { onDelete: 'cascade' }),
+    revision: integer('revision').notNull(),
+    baseRevision: integer('base_revision').notNull(),
+    requestId: uuid('request_id').notNull(),
+    document: jsonb('document')
+      .$type<import('@sistemazero/core/pensa').PensaBoardDocument>()
+      .notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.boardId, t.revision] }),
+    unique('pensa_board_versions_request_uq').on(t.boardId, t.requestId),
+    check('pensa_board_versions_revision_ck', sql`${t.revision} > 0 and ${t.baseRevision} >= 0`),
+  ],
+)
+
+/**
+ * O último resultado dos casos de teste de cada projeto do Estúdio (proposta visual do Arquiteto,
+ * 11/12/2026): o "Para retomar" do Início e o resumo no envio. Uma linha por dono e projeto, trocada
+ * a cada rodada. Fora do documento do projeto: rodar testes não muda o projeto.
+ */
+export const studioStudentTestRuns = members.table(
+  'studio_student_test_runs',
+  {
+    subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
+    subjectId: uuid('subject_id').notNull(),
+    projectId: varchar('project_id', { length: 80 }).notNull(),
+    projectName: varchar('project_name', { length: 120 }).notNull(),
+    total: integer('total').notNull(),
+    passed: integer('passed').notNull(),
+    firstFailed: varchar('first_failed', { length: 60 }),
+    ranAt: timestamp('ran_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.subjectKind, t.subjectId, t.projectId] }),
+    index('studio_student_test_runs_recent_idx').on(t.subjectKind, t.subjectId, t.ranAt),
+    check(
+      'studio_student_test_runs_ck',
+      sql`${t.subjectKind} in ('adult_account','learner_profile') and ${t.total} between 1 and 20 and ${t.passed} between 0 and ${t.total}`,
+    ),
+  ],
+)
+
 export const learningPreferences = members.table(
   'learning_preferences',
   {
@@ -354,6 +459,10 @@ export const parentControls = members.table(
     liveChat: boolean('live_chat').notNull().default(true),
     /** Trilhas por faixa (U2): falas gravadas nos projetos (Cena Viva), desligada por padrão. */
     recordedVoices: boolean('recorded_voices').notNull().default(false),
+    /** Multiplayer (Etapa 5.2): entrar em salas de outras pessoas. Desligada por padrão. */
+    multiplayerParticipate: boolean('multiplayer_participate').notNull().default(false),
+    /** Multiplayer (Etapa 5.2): abrir salas com os próprios jogos. Desligada por padrão. */
+    multiplayerHost: boolean('multiplayer_host').notNull().default(false),
     /** Quem gravou por último: a conta do responsável (ou quem fez o suporte). */
     updatedBy: uuid('updated_by').notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
@@ -464,6 +573,9 @@ export const lessonBlockKindEnum = members.enum('lesson_block_kind', [
   'purchase',
   // Bloco do MOLDA (29/11/2026) — modelagem 3D dentro da aula, com entrega ao professor.
   'molda',
+  // CONHEÇA A AULA (11/12/2026) — a experiência guiada do ambiente da aula; nunca trava.
+  'conheca',
+  'pensa',
 ])
 export const accessTypeEnum = members.enum('access_type', [
   'download',
@@ -687,6 +799,19 @@ export const ageBandToolPolicy = members.table(
       sql`jsonb_typeof(${t.capabilities}) = 'array' and ${t.capabilities} <@ to_jsonb(array[${sqlList(TOOL_CAPABILITIES)}]::text[])`,
     ),
   ],
+)
+
+/** Immutable snapshots of accepted editorial tool-policy changes. */
+export const ageBandToolPolicyHistory = members.table(
+  'age_band_tool_policy_history',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    band: text('band').$type<AgeBand>().notNull(),
+    capabilities: jsonb('capabilities').$type<ToolCapability[]>().notNull(),
+    updatedBy: uuid('updated_by').notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [index('age_band_tool_policy_history_band_at_idx').on(t.band, t.updatedAt)],
 )
 
 /**
@@ -1384,6 +1509,11 @@ export const quizAttempts = members.table(
     passed: boolean('passed').notNull(),
     /** questionId → choiceIds marcados (auditoria/correção). */
     answers: jsonb('answers').$type<QuizAnswers>().notNull(),
+    /**
+     * "Explique em uma frase" (proposta visual do Arquiteto, 11/12/2026): a explicação opcional da
+     * escolha, escrita ou falada, até 600 caracteres. Fora da nota.
+     */
+    explanation: text('explanation'),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
   },
   (t) => [
@@ -2032,12 +2162,25 @@ export const studioBlockGrants = members.table(
     id: uuid('id').primaryKey(),
     userId: uuid('user_id').notNull(),
     audience: courseAudienceEnum('audience').notNull().default('kids'),
-    courseId: uuid('course_id').notNull(),
+    courseId: uuid('course_id'),
+    sourceBand: text('source_band').$type<AgeBand>(),
+    sourceVersion: integer('source_version').notNull().default(1),
     blocks: jsonb('blocks').$type<string[]>().notNull(),
     grantedAt: timestamp('granted_at', { withTimezone: true }).notNull(),
   },
   (t) => [
     uniqueIndex('studio_block_grants_user_course_uq').on(t.userId, t.audience, t.courseId),
+    uniqueIndex('studio_block_grants_user_band_version_uq').on(
+      t.userId,
+      t.audience,
+      t.sourceBand,
+      t.sourceVersion,
+    ),
+    check(
+      'studio_block_grants_origin_check',
+      sql`(${t.courseId} is not null and ${t.sourceBand} is null) or (${t.courseId} is null and ${t.sourceBand} is not null and ${t.sourceBand} in (${sqlList(AGE_BANDS)}))`,
+    ),
+    check('studio_block_grants_source_version_check', sql`${t.sourceVersion} > 0`),
     index('studio_block_grants_user_idx').on(t.userId, t.audience),
   ],
 )
@@ -2076,7 +2219,11 @@ export const leagueMembership = members.table(
   {
     id: uuid('id').primaryKey(),
     userId: uuid('user_id').notNull(),
-    accountId: uuid('account_id').notNull(),
+    accountId: uuid('account_id'),
+    institutionProfileId: uuid('institution_profile_id').generatedAlwaysAs(
+      sql`case when account_id is null then user_id else null end`,
+    ),
+    institutionOriginSha256: varchar('institution_origin_sha256', { length: 64 }),
     audience: courseAudienceEnum('audience').notNull().default('kids'),
     weekKey: text('week_key').notNull(),
     tier: text('tier').notNull(),
@@ -2088,6 +2235,11 @@ export const leagueMembership = members.table(
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
   },
   (t) => [
+    ...institutionalSubjectConstraints(
+      'league_membership',
+      { ...t, subjectId: t.userId, creatorAccountSnapshotId: t.accountId },
+      sql`${t.audience}='kids'`,
+    ),
     uniqueIndex('league_membership_user_week_uq').on(t.userId, t.audience, t.weekKey),
     // Coorte da semana (audiência, semana, faixa, tier): o board e o fechamento varrem por aqui.
     index('league_membership_band_cohort_idx').on(t.audience, t.weekKey, t.band, t.tier),
@@ -2891,6 +3043,90 @@ export const learningConversations = members.table(
       t.lastMessageAt,
     ),
     index('learning_conversations_latest_idx').on(t.lastMessageAt),
+  ],
+)
+
+export const pedagogicalCreationEvents = members.table(
+  'pedagogical_creation_events',
+  {
+    eventKey: varchar('event_key', { length: 64 }).primaryKey(),
+    subjectKind: text('subject_kind').$type<'adult_account' | 'learner_profile'>().notNull(),
+    subjectId: uuid('subject_id').notNull(),
+    subjectGeneration: timestamp('subject_generation', {
+      withTimezone: true,
+      precision: 6,
+      mode: 'string',
+    }).notNull(),
+    creatorAccountSnapshotId: uuid('creator_account_snapshot_id'),
+    tool: text('tool').$type<'pensa' | 'molda' | 'studio' | 'pinta'>().notNull(),
+    itemId: varchar('item_id', { length: 64 }).notNull(),
+    revision: integer('revision').notNull(),
+    occurredAt: timestamp('occurred_at', { withTimezone: true }).notNull(),
+    recordedAt: timestamp('recorded_at', { withTimezone: true }).notNull().defaultNow(),
+    source: text('source').$type<'native_commit' | 'pensa_board' | 'pensa_backfill'>().notNull(),
+    sessionKey: varchar('session_key', { length: 64 }),
+    effectiveBand: text('effective_band').$type<import('@sistemazero/core/age-bands').AgeBand>(),
+    chronologicalBand:
+      text('chronological_band').$type<import('@sistemazero/core/age-bands').AgeBand>(),
+    bandSnapshotAt: timestamp('band_snapshot_at', { withTimezone: true }),
+    guideEdition: text('guide_edition'),
+    presentationVersion: integer('presentation_version'),
+    documentVersion: integer('document_version').notNull(),
+    policyRevision: text('policy_revision'),
+    documentSha256: varchar('document_sha256', { length: 64 }),
+    extensionVersions:
+      jsonb('extension_versions').$type<readonly { id: string; version: string }[]>(),
+    semanticSha256: varchar('semantic_sha256', { length: 64 }),
+    hasContent: boolean('has_content'),
+    contentChanged: boolean('content_changed'),
+    firstProjectSave: boolean('first_project_save'),
+    serverRevision: text('server_revision'),
+    criteriaVersion: integer('criteria_version').notNull(),
+  },
+  (t) => [
+    index('pedagogical_creation_events_subject_idx').on(
+      t.subjectKind,
+      t.subjectId,
+      t.subjectGeneration,
+      t.tool,
+      t.itemId,
+    ),
+    index('pedagogical_creation_events_period_idx').on(t.occurredAt, t.tool, t.effectiveBand),
+    check(
+      'pedagogical_creation_events_revision_check',
+      sql`${t.revision} >= 1 and ${t.documentVersion} >= 1 and ${t.criteriaVersion} >= 1`,
+    ),
+    check(
+      'pedagogical_creation_events_subject_check',
+      sql`${t.subjectKind} in ('adult_account','learner_profile')`,
+    ),
+    check(
+      'pedagogical_creation_events_bands_check',
+      sql`(${t.effectiveBand} is null or ${t.effectiveBand} in (${sqlList(AGE_BANDS)})) and (${t.chronologicalBand} is null or ${t.chronologicalBand} in (${sqlList(AGE_BANDS)}))`,
+    ),
+    check(
+      'pedagogical_creation_events_tool_check',
+      sql`${t.tool} in ('pensa','molda','studio','pinta')`,
+    ),
+  ],
+)
+
+export const pedagogicalObservations = members.table(
+  'pedagogical_observations',
+  {
+    id: uuid().notNull(),
+    revision: integer().notNull(),
+    conversationId: uuid()
+      .notNull()
+      .references(() => learningConversations.id, { onDelete: 'cascade' }),
+    record: jsonb()
+      .$type<import('@sistemazero/core/pedagogical-observations').PedagogicalObservationRevision>()
+      .notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.id, t.revision] }),
+    index('pedagogical_observations_conversation_idx').on(t.conversationId),
+    check('pedagogical_observations_revision_check', sql`${t.revision} >= 1`),
   ],
 )
 
@@ -3965,6 +4201,9 @@ function creationFields() {
     pendingUnit: uuid('pending_unit'),
     pendingBinding: jsonb('pending_binding').$type<PintaCausalBinding>(),
     pendingAttestation: jsonb('pending_attestation').$type<PintaCausalAttestation>(),
+    pendingPedagogicalContent: jsonb(
+      'pending_pedagogical_content',
+    ).$type<PedagogicalVerifiedContent>(),
     backfillTicket: jsonb('backfill_ticket').$type<{
       binding: PintaCausalBackfillBinding
       storageRef: string
@@ -7580,6 +7819,8 @@ export const schema = {
   learningLessonCreationObjects,
   learningMoldaObjects,
   ...pensaSubjectTables,
+  pensaBoards,
+  pensaBoardVersions,
   learningPreferences,
   learningLessonSubjects,
   learnerMaterializationOperations,
@@ -7713,6 +7954,8 @@ export const schema = {
   teacherThreads,
   teacherMessages,
   learningConversations,
+  pedagogicalObservations,
+  pedagogicalCreationEvents,
   learningConversationMessages,
   learningConversationStaffReads,
   conversationHistoryPlans,
@@ -7961,7 +8204,7 @@ export const editorialTracks = members.table(
     check('editorial_tracks_audience_check', sql`${t.audience} in ('kids','adult')`),
     check(
       'editorial_tracks_age_band_check',
-      sql`${t.ageBand} is null or (${t.ageBand} in (${sqlList(AGE_BANDS)}) and (${t.audience} = 'adult') = (${t.ageBand} = 'realizador'))`,
+      sql`${t.ageBand} is null or (${t.ageBand} in (${sqlList(AGE_BANDS)}) and (${t.audience} <> 'adult' or ${t.ageBand} = 'realizador'))`,
     ),
     check('editorial_tracks_status_check', sql`${t.status} in ('draft','published')`),
     check(
@@ -8327,6 +8570,223 @@ export const creatorJourneyAdultSyncs = members.table(
       'creator_journey_adult_syncs_version_check',
       sql`(${t.outcome} in ('synced', 'unchanged')) = (${t.adultPolicyVersion} is not null)`,
     ),
+  ],
+)
+
+/**
+ * O que a criança escreve ou fala na aula, guardado na conta (11/12/2026): a reflexão do fim da aula
+ * do Explorador, a previsão de cada parte do Construtor e o "O que você aprendeu a fazer?" do fim da
+ * aula do Construtor (e, do Inventor, o "Conte o que você aprendeu" em três partes: `aprendi_sei`,
+ * `aprendi_suponho` e `aprendi_verificar`, members 0328). Um registro por perfil, aula, parte e tipo
+ * (`nulls not distinct`: a reflexão e os "aprendi" são da aula toda, sem parte); gravar de novo troca o texto. O responsável lê os
+ * recentes no acompanhamento do Família. É texto da criança: sai na exclusão do perfil e na purga
+ * da conta e vai com a junção do perfil da escola (`learner-removal-coverage.ts`,
+ * `members-merge-plan.ts`).
+ */
+export const lessonLearnerNotes = members.table(
+  'lesson_learner_notes',
+  {
+    id: uuid('id').primaryKey(),
+    profileId: uuid('profile_id').notNull(),
+    lessonId: uuid('lesson_id')
+      .notNull()
+      .references(() => lessons.id, { onDelete: 'cascade' }),
+    sectionId: uuid('section_id'),
+    kind: text('kind').$type<LessonLearnerNoteKind>().notNull(),
+    text: text('text').notNull(),
+    spoken: boolean('spoken').notNull().default(false),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    unique('lesson_learner_notes_key_uq')
+      .on(t.profileId, t.lessonId, t.sectionId, t.kind)
+      .nullsNotDistinct(),
+    index('lesson_learner_notes_recent_idx').on(t.profileId, t.updatedAt),
+    check(
+      'lesson_learner_notes_kind_check',
+      sql`${t.kind} in (${sqlList(LESSON_LEARNER_NOTE_KINDS)})`,
+    ),
+    check(
+      'lesson_learner_notes_section_check',
+      sql`(${t.kind} = 'previsao') = (${t.sectionId} is not null)`,
+    ),
+    check(
+      'lesson_learner_notes_text_check',
+      sql`char_length(${t.text}) between 1 and ${sql.raw(String(LESSON_LEARNER_NOTE_MAX))}`,
+    ),
+  ],
+)
+
+/**
+ * O DESENHO como resposta na aula (11/12/2026, Explorador, prancha P7 "Conte o que você mudou"):
+ * um por perfil, aula e tipo (só `reflexao` por enquanto); desenhar de novo troca a linha, e o BFF
+ * apaga o arquivo anterior. O arquivo é um PNG pequeno refeito pelo BFF no bucket privado das
+ * criações, na pasta do perfil (`creations/<perfil>/aula-desenhos/<aula>/<id>.png`): a exclusão do
+ * perfil e a purga da conta varrem essa pasta com as criações. A linha sai na exclusão e na purga
+ * e fica no perfil da escola na junção (o arquivo está na pasta dele) — `learner-removal-coverage.ts`
+ * e `members-merge-plan.ts`. O responsável vê os recentes no acompanhamento do Família.
+ */
+export const lessonLearnerDrawings = members.table(
+  'lesson_learner_drawings',
+  {
+    id: uuid('id').primaryKey(),
+    profileId: uuid('profile_id').notNull(),
+    lessonId: uuid('lesson_id')
+      .notNull()
+      .references(() => lessons.id, { onDelete: 'cascade' }),
+    kind: text('kind').$type<LessonLearnerDrawingKind>().notNull(),
+    objectKey: text('object_key').notNull(),
+    width: integer('width').notNull(),
+    height: integer('height').notNull(),
+    bytes: integer('bytes').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    unique('lesson_learner_drawings_key_uq').on(t.profileId, t.lessonId, t.kind),
+    index('lesson_learner_drawings_recent_idx').on(t.profileId, t.updatedAt),
+    check(
+      'lesson_learner_drawings_kind_check',
+      sql`${t.kind} in (${sqlList(LESSON_LEARNER_DRAWING_KINDS)})`,
+    ),
+    check(
+      'lesson_learner_drawings_object_check',
+      sql`${t.objectKey} like ('creations/' || ${t.profileId}::text || '/aula-desenhos/' || ${t.lessonId}::text || '/%.png') and char_length(${t.objectKey}) <= 300`,
+    ),
+    check(
+      'lesson_learner_drawings_size_check',
+      sql`${t.width} between 1 and ${sql.raw(String(LESSON_LEARNER_DRAWING_WIDTH))} and ${t.height} between 1 and ${sql.raw(String(LESSON_LEARNER_DRAWING_HEIGHT))} and ${t.bytes} between 1 and ${sql.raw(String(LESSON_LEARNER_DRAWING_MAX_BYTES))}`,
+    ),
+  ],
+)
+
+/**
+ * O diário de testes do Inventor na conta (proposta visual de 11/12/2026, pranchas P5 a P7 e P13):
+ * cada teste da investigação da aula (o caso que falha, o que esperava, a hipótese com Sei, Suponho
+ * ou Vou verificar, a mudança e o resultado). O id vem da tela (gravar de novo o mesmo id troca o
+ * registro, só no mesmo perfil e aula); a parte é opcional e fica nula quando saiu da aula. Até
+ * `LESSON_INVESTIGATIONS_PER_PROFILE_MAX` por perfil: passou disso, os mais antigos saem. É texto da
+ * criança: sai na exclusão do perfil e na purga da conta e vai com a junção do perfil da escola
+ * (`learner-removal-coverage.ts`, `members-merge-plan.ts`).
+ */
+export const lessonLearnerInvestigations = members.table(
+  'lesson_learner_investigations',
+  {
+    id: uuid('id').primaryKey(),
+    profileId: uuid('profile_id').notNull(),
+    lessonId: uuid('lesson_id')
+      .notNull()
+      .references(() => lessons.id, { onDelete: 'cascade' }),
+    sectionId: uuid('section_id'),
+    caso: text('caso').notNull(),
+    esperava: text('esperava').notNull(),
+    hipotese: text('hipotese').notNull(),
+    rotulo: text('rotulo').$type<LessonInvestigationLabel>().notNull(),
+    mudanca: text('mudanca').notNull(),
+    resultado: text('resultado').notNull(),
+    estado: text('estado').$type<LessonInvestigationState>().notNull(),
+    spoken: boolean('spoken').notNull().default(false),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    index('lesson_learner_investigations_recent_idx').on(t.profileId, t.updatedAt),
+    check(
+      'lesson_learner_investigations_rotulo_check',
+      sql`${t.rotulo} in (${sqlList(LESSON_INVESTIGATION_LABELS)})`,
+    ),
+    check(
+      'lesson_learner_investigations_estado_check',
+      sql`${t.estado} in (${sqlList(LESSON_INVESTIGATION_STATES)})`,
+    ),
+    check(
+      'lesson_learner_investigations_text_check',
+      sql`char_length(${t.hipotese}) between 1 and ${sql.raw(String(LESSON_INVESTIGATION_TEXT_MAX))} and char_length(${t.caso}) <= ${sql.raw(String(LESSON_INVESTIGATION_TEXT_MAX))} and char_length(${t.esperava}) <= ${sql.raw(String(LESSON_INVESTIGATION_TEXT_MAX))} and char_length(${t.mudanca}) <= ${sql.raw(String(LESSON_INVESTIGATION_TEXT_MAX))} and char_length(${t.resultado}) <= ${sql.raw(String(LESSON_INVESTIGATION_TEXT_MAX))}`,
+    ),
+  ],
+)
+
+/**
+ * "Mostrar uma criação" no Mural do Explorador (proposta visual de 11/12/2026, pranchas P9 e P10): o
+ * pedido da criança de 7 e 8 anos para um adulto liberar um jogo do Estúdio no Mural. Não publica
+ * nada: o responsável aprova ou recusa no Família, e a publicação aprovada segue o caminho de sempre
+ * do Estúdio, que confere o pedido `aprovado` do projeto e o marca `publicado`. Um pedido aberto
+ * (`pendente` ou `aprovado`) por perfil e projeto. O nome e a miniatura são os da criação na conta,
+ * lidos pelo BFF. É dado da criança: sai na exclusão do perfil e na purga da conta e fica no perfil
+ * da escola na junção, como as criações (`learner-removal-coverage.ts`, `members-merge-plan.ts`).
+ */
+export const muralRequests = members.table(
+  'mural_requests',
+  {
+    id: uuid('id').primaryKey(),
+    profileId: uuid('profile_id').notNull(),
+    projectId: varchar('project_id', { length: 128 }).notNull(),
+    title: text('title').notNull(),
+    description: text('description'),
+    cover: text('cover'),
+    status: text('status').$type<PedidoMuralEstado>().notNull(),
+    refusalNote: text('refusal_note'),
+    playId: uuid('play_id'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    decidedAt: timestamp('decided_at', { withTimezone: true }),
+    publishedAt: timestamp('published_at', { withTimezone: true }),
+  },
+  (t) => [
+    index('mural_requests_profile_idx').on(t.profileId, t.createdAt),
+    uniqueIndex('mural_requests_open_uq')
+      .on(t.profileId, t.projectId)
+      .where(sql`${t.status} in (${sqlList(PEDIDO_MURAL_ABERTOS)})`),
+    check('mural_requests_status_check', sql`${t.status} in (${sqlList(PEDIDO_MURAL_ESTADOS)})`),
+    check(
+      'mural_requests_title_check',
+      sql`char_length(${t.title}) between 1 and ${sql.raw(String(PEDIDO_MURAL_TITULO_MAX))}`,
+    ),
+    check(
+      'mural_requests_description_check',
+      sql`${t.description} is null or char_length(${t.description}) between 1 and ${sql.raw(String(PEDIDO_MURAL_DESCRICAO_MAX))}`,
+    ),
+    check(
+      'mural_requests_cover_check',
+      sql`${t.cover} is null or (${t.cover} like 'data:image/%' and char_length(${t.cover}) <= ${sql.raw(String(PEDIDO_MURAL_CAPA_MAX))})`,
+    ),
+    check(
+      'mural_requests_refusal_check',
+      sql`(${t.refusalNote} is null or (${t.status} = 'recusado' and char_length(${t.refusalNote}) between 1 and ${sql.raw(String(PEDIDO_MURAL_RECADO_MAX))}))`,
+    ),
+    check(
+      'mural_requests_decision_check',
+      sql`(${t.status} = 'pendente') = (${t.decidedAt} is null)`,
+    ),
+    check(
+      'mural_requests_published_check',
+      sql`(${t.status} = 'publicado') = (${t.publishedAt} is not null and ${t.playId} is not null)`,
+    ),
+  ],
+)
+
+/**
+ * A imagem exportada de uma criação (o Meu acervo do Construtor, proposta visual de 11/12/2026,
+ * prancha P8): a criança baixou a imagem de um desenho do Pinta (PNG, GIF, folha de sprites ou SVG)
+ * e a conta guarda QUE baixou, o formato e quando; o arquivo fica no aparelho. Um registro por
+ * perfil, ferramenta e criação (baixar de novo troca o formato e a data). É dado da criança: sai na
+ * exclusão do perfil e na purga da conta e fica no perfil da escola na junção, como as criações
+ * (`learner-removal-coverage.ts`, `members-merge-plan.ts`).
+ */
+export const creationExports = members.table(
+  'creation_exports',
+  {
+    profileId: uuid('profile_id').notNull(),
+    tool: text('tool').$type<ExportacaoFerramenta>().notNull(),
+    itemId: varchar('item_id', { length: 128 }).notNull(),
+    format: text('format').$type<ExportacaoFormato>().notNull(),
+    exportedAt: timestamp('exported_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.profileId, t.tool, t.itemId] }),
+    index('creation_exports_recent_idx').on(t.profileId, t.tool, t.exportedAt),
+    check('creation_exports_tool_check', sql`${t.tool} in (${sqlList(EXPORTACAO_FERRAMENTAS)})`),
+    check('creation_exports_format_check', sql`${t.format} in (${sqlList(EXPORTACAO_FORMATOS)})`),
   ],
 )
 

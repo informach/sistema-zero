@@ -155,6 +155,23 @@ describe('o adaptador do studio-runtime', () => {
     expect(ctx.bodies).toHaveLength(1)
   })
 
+  test('o que o jogo mostrou passa adiante, cortado no teto; o executor antigo não manda', async () => {
+    const ctx = setup(() =>
+      Response.json({
+        ok: true,
+        results: [
+          { id: 'anda', passed: false, detail: 'viu', observado: `Fase ${'2'.repeat(200)}` },
+        ],
+      }),
+    )
+    const [item] = (await ctx.run()).results
+    expect(item?.passed).toBe(false)
+    expect(item?.observado?.startsWith('Fase 2')).toBe(true)
+    expect(item?.observado?.length).toBe(80)
+    const antigo = setup(() => ok(true))
+    expect('observado' in ((await antigo.run()).results[0] ?? {})).toBe(false)
+  })
+
   test('muitos testes seguidos e pedido recusado têm frases próprias', async () => {
     await expect(
       setup(() =>

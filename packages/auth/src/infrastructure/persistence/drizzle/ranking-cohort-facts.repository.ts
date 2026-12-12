@@ -1,3 +1,4 @@
+import { createAuthorityWindow } from '@sistemazero/core/contracts'
 import {
   canonicalRankingCohortFacts,
   type RankingCohortFacts,
@@ -10,6 +11,7 @@ import { sql } from 'drizzle-orm'
 import type { RankingCohortFactsRepository } from '../../../domain/ports/ranking-cohort-facts.port'
 import { RankingCohortFactsUnavailableError } from '../../../domain/profile/ranking-cohort-facts.errors'
 import type { Database } from './db'
+import { readLearnerFamilyOrigin } from './learner-legacy-origin-facts'
 import { readSubjectFinancialFactsOn } from './subject-financial-facts.reader'
 
 /** Uma fotografia readonly e um único prazo para todo o batch, sem renovar por alvo. */
@@ -19,32 +21,19 @@ export class DrizzleRankingCohortFactsRepository implements RankingCohortFactsRe
     private readonly clock: () => Date,
   ) {}
   async read(input: RankingCohortFactsRequest): Promise<RankingCohortFacts> {
-    const started = this.clock().getTime(),
-      request = RankingCohortFactsRequestSchema.parse(input),
-      deadline = Math.min(started + 2000, Date.parse(request.window.validUntil))
-    let last = started,
-      closed = false
-    const assertCurrent = () => {
-      const at = this.clock().getTime()
-      if (
-        closed ||
-        ![started, at, deadline].every(Number.isFinite) ||
-        Date.parse(request.window.checkedAt) > started ||
-        at < last ||
-        at >= deadline
-      ) {
-        closed = true
-        throw new RankingCohortFactsUnavailableError()
-      }
-      last = at
-      return at
-    }
+    const request = RankingCohortFactsRequestSchema.parse(input),
+      window = createAuthorityWindow({
+        clock: this.clock,
+        parent: request.window,
+        unavailable: () => new RankingCohortFactsUnavailableError(),
+      }),
+      assertCurrent = window.current
     assertCurrent()
     try {
       const frame = await this.db.transaction(
         async (tx) => {
           const beforeSql = async () => {
-            const remaining = Math.max(1, Math.floor(deadline - assertCurrent()))
+            const remaining = window.remainingMs()
             await tx.execute(
               sql`select set_config('statement_timeout',${`${remaining}ms`},true),set_config('lock_timeout',${`${remaining}ms`},true)`,
             )
@@ -54,7 +43,31 @@ export class DrizzleRankingCohortFactsRepository implements RankingCohortFactsRe
           for (const target of request.targets) {
             const result = await readSubjectFinancialFactsOn(tx, target, beforeSql)
             assertCurrent()
-            records.push({ target, result })
+            let qualified: RankingCohortFacts['records'][number]['result'] = result
+            if (
+              result.state === 'observed' &&
+              result.lifecycle.kind === 'learner_profile' &&
+              result.lifecycle.profile?.creatorAccountSnapshotId === null &&
+              result.lifecycle.profile.registrationKind !== 'unproven'
+            ) {
+              const custody = result.lifecycle.profile.custody
+              const familyId = custody?.kind === 'family_account' ? custody.familyId : null
+              if (familyId) {
+                const family = await readLearnerFamilyOrigin(tx, familyId, beforeSql)
+                if (!family || !['active', 'recovery_pending'].includes(family.state))
+                  throw new RankingCohortFactsUnavailableError()
+              }
+              qualified = {
+                ...result,
+                financialOrigin: {
+                  state: 'known',
+                  kind: 'profile_allocation',
+                  accountId: null,
+                  familyId,
+                },
+              }
+            }
+            records.push({ target, result: qualified })
           }
           assertCurrent()
           return RankingCohortFactsSchema.parse({
@@ -62,7 +75,7 @@ export class DrizzleRankingCohortFactsRepository implements RankingCohortFactsRe
             request,
             records,
             checkedAt: request.window.checkedAt,
-            validUntil: new Date(deadline).toISOString(),
+            validUntil: window.validUntil,
             snapshotHash: sha256Hex(canonicalRankingCohortFacts({ request, records })),
           })
         },
@@ -71,7 +84,6 @@ export class DrizzleRankingCohortFactsRepository implements RankingCohortFactsRe
       assertCurrent()
       return frame
     } catch {
-      closed = true
       throw new RankingCohortFactsUnavailableError()
     }
   }
