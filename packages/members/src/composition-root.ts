@@ -157,6 +157,8 @@ import { AuthorizeLiveRuntimeService } from './application/studio/authorize-live
 import { AuthorizePublicRuntimeService } from './application/studio/authorize-public-runtime.service'
 import { AuthorizePythonAnalysisService } from './application/studio/authorize-python-analysis.service'
 import { FreeStudioAccessService } from './application/studio/free-studio-access.service'
+import { PythonObjectiveNamespaceService } from './application/studio/python-objective-namespace.service'
+import { PythonObjectiveSourceAnalysisService } from './application/studio/python-objective-source-analysis.service'
 import { PythonProjectCheckerService } from './application/studio/python-project-checker.service'
 import { StudioStudentTestsService } from './application/studio/studio-student-tests.service'
 import { StudioPythonBuilderPolicy } from './application/studio-pro/python-builder-policy'
@@ -1200,11 +1202,31 @@ export async function createApplication(env: Env): Promise<Application> {
   const creationsRepo = new DrizzleCreationsRepository(db)
   const awardGamification = new AwardGamificationService(gamificationRepo, clock, logger)
   const studioBindings = new DrizzleStudioLessonBindingRepository(db)
+  const pythonCleanupFailed = () => logger.warn('studio.python_activity.cleanup_failed')
+  const pythonNamespace =
+    env.STUDIO_PYTHON_RUNTIME_URL &&
+    env.STUDIO_PYTHON_RUNTIME_TOKEN &&
+    studioRuntimePolicy &&
+    studioAuthoringPolicy
+      ? new PythonObjectiveNamespaceService({
+          sourceAnalysis: new PythonObjectiveSourceAnalysisService({
+            runtimeUrl: env.STUDIO_PYTHON_RUNTIME_URL,
+            runtimeToken: env.STUDIO_PYTHON_RUNTIME_TOKEN,
+            policy: studioRuntimePolicy,
+            authoring: studioAuthoringPolicy,
+            cleanupFailed: pythonCleanupFailed,
+          }),
+          runtimeUrl: env.STUDIO_PYTHON_RUNTIME_URL,
+          runtimeToken: env.STUDIO_PYTHON_RUNTIME_TOKEN,
+          cleanupFailed: pythonCleanupFailed,
+        })
+      : undefined
   const pythonProjectChecker = new PythonProjectCheckerService({
     runtimeUrl: env.STUDIO_PYTHON_RUNTIME_URL,
     runtimeToken: env.STUDIO_PYTHON_RUNTIME_TOKEN,
     policy: studioRuntimePolicy,
-    cleanupFailed: () => logger.warn('studio.python_activity.cleanup_failed'),
+    namespace: pythonNamespace,
+    cleanupFailed: pythonCleanupFailed,
   })
   const sectionProgression = new SectionProgressionService(
     learningRepository,

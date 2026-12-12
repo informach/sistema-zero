@@ -73,6 +73,7 @@ import { StudioPythonProjectCheckUnavailableError } from '../../domain/studio/py
 import type { AwardGamificationService } from '../gamification/award-gamification.service'
 import type { LiveWorkspaceService } from '../live/live-workspace.service'
 import type { GamificationDeltaView } from '../mappers/views'
+import { captureLessonPythonObjectiveReferences } from '../studio/python-objective-references'
 import type { PythonProjectCheckerService } from '../studio/python-project-checker.service'
 
 export class SectionProgressionService {
@@ -693,6 +694,7 @@ export class SectionProgressionService {
           sectionProgressRevision(currentSection, fresh) !== sectionRevision ||
           stableJson(currentSection.completion?.projectChecks) !== stableJson(checks) ||
           currentWorkspace?.content.kind !== 'studio' ||
+          currentWorkspace.contentRevision !== initialWorkspace?.contentRevision ||
           currentWorkspace.content.gallery
         )
           throw new LearningConflictError()
@@ -780,14 +782,47 @@ export class SectionProgressionService {
       passed: boolean
     }
     if (pythonChecks.length) {
+      const checker = this.python?.checker
+      const reader = this.objectiveReferences
+      const authorize = reauthorizePython
+      const contentRevision = initialWorkspace?.contentRevision
+      if (!checker || !reader || !authorize || !workspaceId)
+        throw new StudioPythonProjectCheckUnavailableError()
+      if (!contentRevision) throw new LearningConflictError()
+      const references = await owned(() =>
+        captureLessonPythonObjectiveReferences({
+          userId: owner.userId,
+          accountId: owner.accountId,
+          reader,
+          lessonId: lesson.id,
+          blockId: workspaceId,
+          sectionId: section.id,
+          contentRevision,
+          structureRevision: revision,
+          initialProject,
+          signal,
+          async assertContext(authorizationSignal, expected) {
+            if (
+              expected.lessonId !== lesson.id ||
+              expected.blockId !== workspaceId ||
+              expected.sectionId !== section.id ||
+              expected.contentRevision !== contentRevision ||
+              expected.structureRevision !== revision
+            )
+              throw new LearningConflictError()
+            await authorize(authorizationSignal)
+          },
+        }),
+      )
       const result = await owned(() =>
-        this.python!.checker.grade({
+        checker.grade({
           userId: owner.userId,
           accountId: owner.accountId,
           project: capturedProject,
           checks: pythonChecks,
+          references,
           signal,
-          authorize: (authorizationSignal) => reauthorizePython!(authorizationSignal),
+          authorize,
         }),
       )
       const byId = new Map(result.results.map((item) => [item.checkId, item.passed]))

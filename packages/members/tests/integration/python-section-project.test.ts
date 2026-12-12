@@ -12,12 +12,10 @@ import {
   verifyPythonMissionRequest,
 } from '@sistemazero/core/studio/python-mission-execution'
 import type { StudioPythonRuntimeClientOptions } from '@sistemazero/core/studio/python-runtime-client'
-import { createStudioRuntimeCatalog } from '@sistemazero/core/studio/runtime-catalog'
 import { PythonProjectCheckerService } from '../../src/application/studio/python-project-checker.service'
 import { stableJson } from '../../src/domain/shared/stable-json'
-import { createStudioRuntimeHosts } from '../../src/domain/studio/runtime-hosts'
-import { createStudioRuntimePolicy } from '../../src/domain/studio/runtime-policy'
 import { controlledPythonValidation } from '../fakes/python-execution-evidence'
+import { pythonObjectiveTransportFixture } from '../fakes/python-objective-transport'
 import { authoringFixture } from '../fakes/studio-authoring-policy'
 import { studioLiveRuntimeFixture } from '../fakes/studio-live-runtime'
 import { buildApp, grantLifetime, seedSampleCourse } from '../helpers'
@@ -133,7 +131,8 @@ test.each([
   }
 })
 
-// Real services, HTTP, snapshots and exact-revision verification; controlled compiler transport.
+// Real HTTP, references, source/namespace services, grader and progress; controlled
+// compiler/SDK transport and execution observations, not native-parser/UX evidence.
 async function setup(
   options: {
     loop?: boolean
@@ -145,7 +144,8 @@ async function setup(
   } = {},
 ) {
   const live = options.live
-  const { project, configuration } = live?.fixture ?? (await authoringFixture('python', 'pro'))
+  const original = live?.fixture ?? (await authoringFixture('python', 'pro'))
+  const { project } = original
   if (project.programmingLanguage !== 'python' || project.kind !== 'pro')
     throw new Error('Missing Python fixture')
   const source =
@@ -157,13 +157,33 @@ async function setup(
     'requirements.txt': { kind: 'file', content: '' },
   }
   project.python.entrypoint = 'main.py'
-  const catalog = await createStudioRuntimeCatalog(configuration.catalog)
-  const policy = await createStudioRuntimePolicy(
-    configuration,
-    createStudioRuntimeHosts(catalog, [
-      { runtime: project.runtime, origin: 'https://runtime.example' },
-    ]),
+  const privateTransport = await pythonObjectiveTransportFixture(
+    true,
+    undefined,
+    { userId: live?.child.id ?? USER, accountId: live?.child.accountId ?? USER },
+    original,
   )
+  privateTransport.setReport((report) => {
+    for (const input of report.inputs)
+      for (const file of input.files) {
+        const structure = file.structure
+        if (!structure) throw new Error('Controlled compiler facts required')
+        structure.usesLoop = input.id === 'learner' ? (options.loop ?? true) : true
+        structure.bindings.namespace = {
+          version: 1,
+          all: null,
+          issues: [],
+          events: [],
+          reservedImports: [],
+          mutations: [],
+          unstable: [],
+        }
+      }
+    const files = report.inputs.flatMap((input) => input.files)
+    report.compilation.uniqueSources = new Set(files.map((file) => file.sha256)).size
+    report.compilation.cacheHits = files.length - report.compilation.uniqueSources
+    return report
+  })
   let inspections = 0
   const inspect = async (input: StudioPythonRuntimeClientOptions) => {
     inspections++
@@ -208,7 +228,8 @@ async function setup(
   const inspector = new PythonProjectCheckerService({
     runtimeUrl: 'https://runtime.example',
     runtimeToken: 's'.repeat(32),
-    policy,
+    policy: privateTransport.policy,
+    namespace: privateTransport.namespaceService,
     validate: async (input) => controlledPythonValidation(input, await inspect(input)),
     execute: async (input) => {
       const inspection = await inspect(input)
@@ -393,6 +414,7 @@ async function setup(
     )
   return {
     ...env,
+    privateTransport,
     course,
     lessonId,
     blockId,
@@ -434,6 +456,95 @@ test('Python section objectives use server-owned facts and persist only the auth
   })
   expect(env.inspected()).toBe(1)
   expect(await env.saved()).toMatchObject([{ sectionId: env.section.id, projectPassed: true }])
+})
+
+function associatePrivateSolution(env: Awaited<ReturnType<typeof setup>>) {
+  const block = env.courses.blocks.find((item) => item.id === env.blockId)
+  if (block?.content.kind !== 'studio') throw new Error('Workspace required')
+  const solutionId = randomUUID(),
+    unrelatedId = randomUUID(),
+    otherSectionId = randomUUID(),
+    solution = structuredClone(env.project),
+    unrelated = structuredClone(env.project)
+  solution.name = 'PRIVATE_SECTION_SOLUTION'
+  unrelated.name = 'OTHER_SECTION_MUST_NOT_BE_READ'
+  solution.tree['main.py'] = {
+    kind: 'file',
+    content: '# PRIVATE_SECTION_SOLUTION\nwhile False: pass\n',
+  }
+  const registry = {
+    version: 1 as const,
+    examples: { [solutionId]: solution, [unrelatedId]: unrelated },
+    sections: {
+      [env.section.id]: { solutionExampleId: solutionId },
+      [otherSectionId]: { solutionExampleId: unrelatedId },
+    },
+  }
+  block.content = { ...block.content, projectExamples: registry }
+  return { block, registry, solutionId, solution }
+}
+
+test('lesson Python grading reads only this section private solution and never exposes models in its response', async () => {
+  const env = await setup()
+  const { solution } = associatePrivateSolution(env)
+  const response = await env.verify()
+  const body = await response.text()
+  expect(response.status).toBe(200)
+  expect(JSON.parse(body)).toMatchObject({ passed: true })
+  expect(body).not.toContain('PRIVATE_SECTION_SOLUTION')
+  expect(body).not.toContain('OTHER_SECTION_MUST_NOT_BE_READ')
+  const opened = env.privateTransport.getOpen()
+  expect(opened?.batch.inputs.map((input) => input.id)).toEqual(['learner', 'initial', 'solution'])
+  expect(opened?.batch.inputs.find((input) => input.id === 'solution')?.snapshot.projectId).toBe(
+    solution.id,
+  )
+  const sources = [...env.privateTransport.uploads.values()].map((bytes) =>
+    new TextDecoder().decode(bytes),
+  )
+  expect(sources.some((text) => text.includes('PRIVATE_SECTION_SOLUTION'))).toBe(true)
+  expect(env.privateTransport.calls.filter((path) => path.endsWith('/remove'))).toHaveLength(1)
+  expect(env.privateTransport.sdkRequests).toHaveLength(0)
+  expect(env.inspected()).toBe(1)
+  expect(await env.saved()).toMatchObject([{ projectPassed: true }])
+})
+
+test('invalid private lesson examples cannot fall back to nominal Python grading', async () => {
+  const env = await setup()
+  const { registry, solutionId } = associatePrivateSolution(env)
+  registry.sections[env.section.id] = { solutionExampleId: randomUUID() }
+  expect(registry.examples[solutionId]).toBeDefined()
+  const response = await env.verify()
+  expect(response.status).toBe(503)
+  expect(await env.saved()).toEqual([])
+  expect(env.inspected()).toBe(0)
+  expect(env.privateTransport.calls).toHaveLength(0)
+})
+
+test('changing private lesson publication during source analysis retires work before execution or progress', async () => {
+  const env = await setup()
+  const { block } = associatePrivateSolution(env)
+  env.privateTransport.setBeforeAnalyze(() => {
+    block.contentRevision = 'c'.repeat(32)
+  })
+  const response = await env.verify()
+  expect(response.status).toBe(409)
+  expect(await env.saved()).toEqual([])
+  expect(env.inspected()).toBe(0)
+  expect(env.privateTransport.calls.filter((path) => path.endsWith('/remove'))).toHaveLength(1)
+})
+
+test('changing private lesson publication during execution refuses its result and preserves progress', async () => {
+  let withdraw = () => {}
+  const env = await setup({ afterInspect: () => withdraw() })
+  const { block } = associatePrivateSolution(env)
+  withdraw = () => {
+    block.contentRevision = 'c'.repeat(32)
+  }
+  const response = await env.verify()
+  expect(response.status).toBe(409)
+  expect(await env.saved()).toEqual([])
+  expect(env.inspected()).toBe(1)
+  expect(env.privateTransport.calls.filter((path) => path.endsWith('/remove'))).toHaveLength(1)
 })
 
 test.each([

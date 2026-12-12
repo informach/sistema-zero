@@ -23,6 +23,7 @@ on:
       - packages/members/tests/fixtures/python-scoped-roles-regression.ts
       - packages/members/tests/fixtures/python-concepts-regression.ts
       - packages/members/tests/unit/python-objective-*
+      - packages/members/tests/fakes/python-objective-transport.ts
       - packages/core/tests/fixtures/python-sdk.ts
       - packages/core/tests/fixtures/python-source.ts
       - packages/studio/scripts/python/verify-sdk-class-curation.py
