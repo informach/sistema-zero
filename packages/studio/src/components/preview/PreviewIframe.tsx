@@ -499,7 +499,10 @@ export function PreviewIframe(): JSX.Element {
   // biome-ignore lint/correctness/useExhaustiveDependencies: `js` muda quando os blocos mudam: o teste é refeito
   const trialJs = useMemo(() => {
     if (!trialRun || trialRun.projectId !== projectId) return null
-    const teste = scriptDoTeste(projectStore.getState().project, trialRun.rootIds)
+    const teste = scriptDoTeste(
+      javaScriptProject(projectStore.getState().project),
+      trialRun.rootIds,
+    )
     return 'js' in teste ? teste.js : null
   }, [trialRun, projectId, projectStore, js])
   const debouncedJs = useDebounced(trialJs ?? js, 800, sourceIdentity)

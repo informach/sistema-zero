@@ -1,5 +1,6 @@
 import { type JSX, useEffect, useId, useState } from 'react'
 import { acenderPilhas, pilhaEscolhida } from '../../blockly/pilhaDaParte'
+import { javaScriptProject } from '../../core/editableProject'
 import { scriptDoTeste } from '../../preview/trialRun'
 import { useProjectStore, useProjectStoreApi } from '../../state/projectStore'
 import { useUIStore, useUIStoreApi } from '../../state/uiStore'
@@ -141,7 +142,7 @@ function PartesDoInventor(): JSX.Element | null {
     )
   }
   const testar = (parte: ParteDoProjeto) => {
-    const teste = scriptDoTeste(projetos.getState().project, parte.pilhas)
+    const teste = scriptDoTeste(javaScriptProject(projetos.getState().project), parte.pilhas)
     if ('motivo' in teste) return setAviso(C.semTeste[teste.motivo])
     setAviso(null)
     ui.setState({ trialRun: { projectId, parte: parte.nome, rootIds: parte.pilhas } })
