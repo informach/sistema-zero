@@ -17,6 +17,7 @@ import {
   bandTrackAudienceIssue,
   bandTrackChallengeIssue,
   bandTrackStartStats,
+  bandTrackUnitIssue,
 } from '@sistemazero/core/band-tracks'
 import { ForbiddenError } from '@sistemazero/core/http'
 import { TEAM_ADMIN_ROLES } from '@sistemazero/core/identity'
@@ -152,7 +153,7 @@ export class BandTrackService {
       status: 'draft',
       featured: false,
       archived: false,
-      chest: track.chest,
+      units: track.units,
     }
     await this.assertRecord(null, track.audience, record, ALL_CHANGED)
     return this.deps.tracks.create(track.audience, record, actor.userId, this.now())
@@ -173,16 +174,24 @@ export class BandTrackService {
       goals: patch.goals ?? current.goals,
       items:
         patch.items ??
-        current.items.map(({ kind, id: itemId, challenge }) => ({ kind, id: itemId, challenge })),
+        current.items.map(({ kind, id: itemId, challenge, unitId }) => ({
+          kind,
+          id: itemId,
+          challenge,
+          unit: unitId ?? null,
+        })),
       status: patch.status ?? current.status,
       featured: patch.featured ?? current.featured,
       archived: patch.archived ?? current.archived,
-      chest: patch.chest === undefined ? (current.chest ?? null) : patch.chest,
+      // Marco B (B5): as unidades de agora quando o patch não as manda (os ids ficam).
+      units:
+        patch.units ??
+        (current.units ?? []).map(({ id: unitId, title, chest }) => ({ id: unitId, title, chest })),
     }
     await this.assertRecord(id, current.audience, record, {
       band: record.ageBand !== current.ageBand,
       area: record.areaSlug !== current.areaSlug,
-      items: patch.items !== undefined,
+      items: patch.items !== undefined || patch.units !== undefined,
       next: record.nextTrackId !== current.nextTrackId,
       publish: record.status === 'published' && current.status !== 'published',
     })
@@ -231,6 +240,8 @@ export class BandTrackService {
     if (changed.items || changed.band) {
       const challengeIssue = bandTrackChallengeIssue(band, record.items)
       if (challengeIssue) throw bandTrackInvalid(challengeIssue)
+      const unitIssue = bandTrackUnitIssue(record.units ?? [], record.items)
+      if (unitIssue) throw bandTrackInvalid(unitIssue)
       await this.assertItems(audience, band, record.items)
     }
     if (

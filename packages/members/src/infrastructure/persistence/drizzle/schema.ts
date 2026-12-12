@@ -1892,8 +1892,9 @@ export const xpSourceTypeEnum = members.enum('xp_source_type', [
   // O complemento do desafio (G2): o que o item feito como desafio rende DEPOIS da conclusão (o baú
   // da última unidade, um quiz ou projeto aprovado depois) conta de novo. sourceId = a fonte.
   'challenge_extra',
-  // Marco B (B4, 12/12/2026): o baú do fim da trilha que a criança abre (sourceId = trilha; um
-  // por trilha e perfil, pelo índice único do ledger). Conta na missão "Abra 1 baú".
+  // Marco B (B5, 12/12/2026): o baú da unidade da trilha que a criança abre (sourceId = a unidade;
+  // na trilha sem unidades, a própria trilha). Um por unidade e perfil, pelo índice único do
+  // ledger. Conta na missão "Abra 1 baú".
   'track_chest',
 ])
 
@@ -1931,7 +1932,7 @@ export const coinSourceTypeEnum = members.enum('coin_source_type', [
   'challenge_bonus',
   'challenge_extra',
   'band_gift',
-  // Marco B (B4): as moedas do baú do fim da trilha (no teto diário, como as da trilha completa).
+  // Marco B (B5): as moedas do baú da unidade da trilha (no teto diário, como as da trilha completa).
   'track_chest',
 ])
 
@@ -8197,10 +8198,6 @@ export const editorialTracks = members.table(
     }),
     goals: jsonb('goals').$type<string[]>().notNull().default([]),
     status: text('status').$type<BandTrackStatus>().notNull().default('published'),
-    // O baú do fim da trilha (Marco B, B4): o prêmio que a equipe pôs; os dois nulos = o padrão da
-    // faixa (`BAND_TRACK_CHEST_DEFAULTS` do core).
-    chestXp: integer('chest_xp'),
-    chestCoins: integer('chest_coins'),
   },
   (t) => [
     check('editorial_tracks_audience_check', sql`${t.audience} in ('kids','adult')`),
@@ -8214,10 +8211,6 @@ export const editorialTracks = members.table(
       sql`jsonb_typeof(${t.goals}) = 'array' and jsonb_array_length(${t.goals}) <= 8`,
     ),
     check('editorial_tracks_next_check', sql`${t.nextTrackId} is distinct from ${t.id}`),
-    check(
-      'editorial_tracks_chest_check',
-      sql`(${t.chestXp} is null and ${t.chestCoins} is null) or (${t.chestXp} between 0 and 500 and ${t.chestCoins} between 0 and 300)`,
-    ),
     index('editorial_tracks_band_idx').on(t.audience, t.ageBand, t.status),
     check('editorial_tracks_name_check', sql`char_length(${t.name}) between 3 and 120`),
     check('editorial_tracks_objective_check', sql`char_length(${t.objective}) between 10 and 500`),
@@ -8256,6 +8249,36 @@ export const editorialTrackCourses = members.table(
  * = o item vale como desafio para a faixa anterior à da trilha. Substitui `editorial_track_courses`
  * (copiada aqui na 0293; a tabela antiga sai no lote final).
  */
+/**
+ * As unidades da trilha (Marco B, B5, 12/12/2026): como os módulos do curso, cada uma com título e
+ * ordem, e o baú no fim. O item sem unidade (`editorial_track_items.unit_id` nulo) pertence à
+ * primeira unidade; a trilha sem unidade tem uma "Unidade 1" implícita (sem backfill). O id é
+ * estável (vem do editor): é a chave do baú aberto no ledger (`track_chest`, sourceId = unidade).
+ * O prêmio próprio (`chest_xp`/`chest_coins`, os dois ou nenhum) troca o padrão da faixa.
+ */
+export const editorialTrackUnits = members.table(
+  'editorial_track_units',
+  {
+    id: uuid('id').primaryKey(),
+    trackId: uuid('track_id')
+      .notNull()
+      .references(() => editorialTracks.id, { onDelete: 'cascade' }),
+    title: text('title').notNull(),
+    position: integer('position').notNull(),
+    chestXp: integer('chest_xp'),
+    chestCoins: integer('chest_coins'),
+  },
+  (t) => [
+    index('editorial_track_units_track_idx').on(t.trackId, t.position),
+    check('editorial_track_units_title_check', sql`char_length(${t.title}) between 3 and 80`),
+    check('editorial_track_units_position_check', sql`${t.position} >= 0`),
+    check(
+      'editorial_track_units_chest_check',
+      sql`(${t.chestXp} is null and ${t.chestCoins} is null) or (${t.chestXp} between 0 and 500 and ${t.chestCoins} between 0 and 300)`,
+    ),
+  ],
+)
+
 export const editorialTrackItems = members.table(
   'editorial_track_items',
   {
@@ -8272,6 +8295,10 @@ export const editorialTrackItems = members.table(
     // ordem dentro da etapa.
     libraryId: uuid('library_id').references((): AnyPgColumn => activityLibraries.id, {
       onDelete: 'cascade',
+    }),
+    // A unidade do item (Marco B, B5); nulo = a primeira unidade da trilha.
+    unitId: uuid('unit_id').references((): AnyPgColumn => editorialTrackUnits.id, {
+      onDelete: 'set null',
     }),
     position: integer('position').notNull(),
     challenge: boolean('challenge').notNull().default(false),
@@ -8290,6 +8317,7 @@ export const editorialTrackItems = members.table(
     index('editorial_track_items_course_idx').on(t.courseId),
     index('editorial_track_items_activity_idx').on(t.activityId),
     index('editorial_track_items_library_idx').on(t.libraryId),
+    index('editorial_track_items_unit_idx').on(t.unitId),
     check(
       'editorial_track_items_kind_check',
       sql`(${t.kind} = 'course' and ${t.courseId} is not null and ${t.activityId} is null and ${t.libraryId} is null) or (${t.kind} = 'activity' and ${t.activityId} is not null and ${t.courseId} is null and ${t.libraryId} is null) or (${t.kind} = 'library' and ${t.libraryId} is not null and ${t.courseId} is null and ${t.activityId} is null)`,

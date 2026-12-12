@@ -9,15 +9,18 @@ import type {
   BandTrackMatrixView,
   BandTrackStartCounts,
   BandTrackSummary,
+  BandTrackUnitView,
   BandTrackView,
 } from '@sistemazero/core/band-tracks'
+import { BAND_TRACK_MESSAGES } from '@sistemazero/core/band-tracks'
 import type { CourseOrigin } from '@sistemazero/core/course/distribution'
 import { and, asc, eq, inArray, sql } from 'drizzle-orm'
-import type {
-  BandTrackBrief,
-  BandTrackItemRef,
-  BandTrackRecord,
-  BandTrackRepository,
+import {
+  type BandTrackBrief,
+  type BandTrackItemRef,
+  type BandTrackRecord,
+  type BandTrackRepository,
+  bandTrackInvalid,
 } from '../../../domain/band-tracks/band-tracks'
 import { LearningSubjectClassificationRequiredError } from '../../../domain/learning/learning-subject.errors'
 import { ACTIVITY_REVISION_ACTIVE } from './activity-catalogue.reader'
@@ -26,6 +29,7 @@ import {
   courses,
   editorialTrackItems,
   editorialTracks,
+  editorialTrackUnits,
   learningLessonSubjects,
   lessonCompletions,
   lessonProgress,
@@ -98,6 +102,7 @@ export class DrizzleBandTrackRepository implements BandTrackRepository {
       challenge: boolean
       position: number
       library_activities: number | null
+      unit_id: string | null
     }>(sql`
       select i.track_id, i.kind, coalesce(i.course_id, i.activity_id, i.library_id) as id,
         coalesce(c.title, f.title, lf.title, '') as title,
@@ -107,7 +112,7 @@ export class DrizzleBandTrackRepository implements BandTrackRepository {
         else f.state end as state,
         coalesce(c.age_band, f.age_band, lf.age_band) as age_band,
         coalesce(c.all_ages, false) as all_ages,
-        i.challenge, i.position, lf.activities as library_activities
+        i.challenge, i.position, lf.activities as library_activities, i.unit_id
       from members.editorial_track_items i
       left join members.courses c on c.id = i.course_id
       left join (${ACTIVITY_FACTS}) f on f.id = i.activity_id
@@ -132,13 +137,51 @@ export class DrizzleBandTrackRepository implements BandTrackRepository {
         ...(row.kind === 'library'
           ? { libraryActivities: Number(row.library_activities ?? 0) }
           : {}),
+        unitId: row.unit_id,
       })
       byTrack.set(row.track_id, list)
     }
     return byTrack
   }
 
-  private view(row: TrackRow, items: readonly BandTrackItemView[]): BandTrackView {
+  /** As unidades de cada trilha pedida, em ordem (Marco B, B5). */
+  private async units(executor: Executor, trackIds: readonly string[]) {
+    const byTrack = new Map<string, BandTrackUnitView[]>()
+    if (trackIds.length === 0) return byTrack
+    const rows = await executor
+      .select()
+      .from(editorialTrackUnits)
+      .where(inArray(editorialTrackUnits.trackId, [...trackIds]))
+      .orderBy(asc(editorialTrackUnits.trackId), asc(editorialTrackUnits.position))
+    for (const row of rows)
+      byTrack.set(row.trackId, [
+        ...(byTrack.get(row.trackId) ?? []),
+        {
+          id: row.id,
+          title: row.title,
+          position: row.position,
+          chest:
+            row.chestXp === null || row.chestCoins === null
+              ? null
+              : { xp: row.chestXp, coins: row.chestCoins },
+        },
+      ])
+    return byTrack
+  }
+
+  private async full(executor: Executor, row: TrackRow): Promise<BandTrackView> {
+    const [items, units] = await Promise.all([
+      this.items(executor, [row.id]),
+      this.units(executor, [row.id]),
+    ])
+    return this.view(row, items.get(row.id) ?? [], units.get(row.id) ?? [])
+  }
+
+  private view(
+    row: TrackRow,
+    items: readonly BandTrackItemView[],
+    units: readonly BandTrackUnitView[] = [],
+  ): BandTrackView {
     return {
       id: row.id,
       name: row.name,
@@ -155,10 +198,7 @@ export class DrizzleBandTrackRepository implements BandTrackRepository {
       version: row.version,
       updatedAt: row.updatedAt.toISOString(),
       items,
-      chest:
-        row.chestXp === null || row.chestCoins === null
-          ? null
-          : { xp: row.chestXp, coins: row.chestCoins },
+      units,
     }
   }
 
@@ -283,7 +323,7 @@ export class DrizzleBandTrackRepository implements BandTrackRepository {
   async get(id: string): Promise<BandTrackView | null> {
     const [row] = await this.db.select().from(editorialTracks).where(eq(editorialTracks.id, id))
     if (!row) return null
-    return this.view(row, (await this.items(this.db, [row.id])).get(row.id) ?? [])
+    return this.full(this.db, row)
   }
 
   async brief(id: string): Promise<BandTrackBrief | null> {
@@ -476,12 +516,55 @@ export class DrizzleBandTrackRepository implements BandTrackRepository {
     })
   }
 
+  /**
+   * Grava as unidades (Marco B, B5): as que saíram são apagadas, as que ficam guardam o id (a chave
+   * do baú aberto), as novas entram com o id do editor. Um id de unidade de OUTRA trilha recusa.
+   */
+  private async replaceUnits(
+    executor: Executor,
+    trackId: string,
+    units: NonNullable<BandTrackRecord['units']>,
+  ): Promise<void> {
+    const keep = units.map((unit) => unit.id.toLowerCase())
+    await executor.delete(editorialTrackUnits).where(
+      keep.length > 0
+        ? and(
+            eq(editorialTrackUnits.trackId, trackId),
+            sql`${editorialTrackUnits.id} not in (${sql.join(
+              keep.map((id) => sql`${id}::uuid`),
+              sql`, `,
+            )})`,
+          )
+        : eq(editorialTrackUnits.trackId, trackId),
+    )
+    for (const [position, unit] of units.entries()) {
+      const fields = {
+        title: unit.title,
+        position,
+        chestXp: unit.chest?.xp ?? null,
+        chestCoins: unit.chest?.coins ?? null,
+      }
+      const saved = await executor
+        .insert(editorialTrackUnits)
+        .values({ id: unit.id.toLowerCase(), trackId, ...fields })
+        .onConflictDoUpdate({
+          target: editorialTrackUnits.id,
+          set: fields,
+          setWhere: eq(editorialTrackUnits.trackId, trackId),
+        })
+        .returning({ id: editorialTrackUnits.id })
+      if (saved.length === 0) throw bandTrackInvalid(BAND_TRACK_MESSAGES.unitUnknown)
+    }
+  }
+
   private async replaceItems(
     executor: Executor,
     trackId: string,
     items: BandTrackRecord['items'],
+    units: BandTrackRecord['units'],
   ): Promise<void> {
     await executor.delete(editorialTrackItems).where(eq(editorialTrackItems.trackId, trackId))
+    await this.replaceUnits(executor, trackId, units ?? [])
     if (items.length > 0)
       await executor.insert(editorialTrackItems).values(
         items.map((item, position) => ({
@@ -490,6 +573,7 @@ export class DrizzleBandTrackRepository implements BandTrackRepository {
           courseId: item.kind === 'course' ? item.id : null,
           activityId: item.kind === 'activity' ? item.id : null,
           libraryId: item.kind === 'library' ? item.id : null,
+          unitId: item.unit ? item.unit.toLowerCase() : null,
           position,
           challenge: item.challenge,
         })),
@@ -508,8 +592,6 @@ export class DrizzleBandTrackRepository implements BandTrackRepository {
       featured: record.featured,
       archivedAt: record.archived ? now : null,
       updatedAt: now,
-      chestXp: record.chest?.xp ?? null,
-      chestCoins: record.chest?.coins ?? null,
     }
   }
 
@@ -535,8 +617,8 @@ export class DrizzleBandTrackRepository implements BandTrackRepository {
         })
         .returning()
       if (!row) throw new Error('band track insert returned no row')
-      await this.replaceItems(tx, row.id, record.items)
-      return this.view(row, (await this.items(tx, [row.id])).get(row.id) ?? [])
+      await this.replaceItems(tx, row.id, record.items, record.units)
+      return this.full(tx, row)
     })
   }
 
@@ -562,8 +644,8 @@ export class DrizzleBandTrackRepository implements BandTrackRepository {
         .where(and(eq(editorialTracks.id, id), eq(editorialTracks.version, version)))
         .returning()
       if (!row) return null
-      await this.replaceItems(tx, id, record.items)
-      return this.view(row, (await this.items(tx, [id])).get(id) ?? [])
+      await this.replaceItems(tx, id, record.items, record.units)
+      return this.full(tx, row)
     })
   }
 }

@@ -128,7 +128,7 @@ const COIN_TYPE_FOR_XP: Partial<Record<XpSourceType, CoinSourceTypeValue>> = {
   track_complete: 'track_complete',
   challenge_bonus: 'challenge_bonus',
   challenge_extra: 'challenge_extra',
-  // Marco B (B4): o baú do fim da trilha.
+  // Marco B (B5): o baú da unidade da trilha.
   track_chest: 'track_chest',
 }
 

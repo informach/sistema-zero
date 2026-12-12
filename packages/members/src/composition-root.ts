@@ -2234,7 +2234,7 @@ export async function createApplication(env: Env): Promise<Application> {
         bands: learnerBands.service,
         tools: toolAccess,
         ranking: currentRanking,
-        // Marco B (B4): o baú do fim da trilha confere a trilha como a criança vê.
+        // Marco B (B5): o baú de cada unidade confere a trilha como a criança vê.
         tracks: learnerTracks,
       }),
       execution: learningExecution,

@@ -60,7 +60,7 @@ test('as faixas para as telas: qualquer conta ativa, também a criança; a autor
   expect(kidsMayAccess(student, '/members/admin/age-bands', 'GET', ID)).toBe(false)
 })
 
-test('Marco B (B4): os baús da trilha (da etapa e do fim) são da criança, só POST', () => {
+test('Marco B (B5): o baú da unidade da trilha é da criança, só POST', () => {
   const student = {
     kind: 'student',
     sessionId: ID,
@@ -68,19 +68,17 @@ test('Marco B (B4): os baús da trilha (da etapa e do fim) são da criança, só
     grantId: ID,
   } as const
   const support = { kind: 'support', sessionId: ID } as const
-  for (const [path, id] of [
-    ['/members/courses/a-chave-do-farol/chest/claim', 'members-course-chest-claim'],
-    [`/members/band-tracks/${ID}/chest/claim`, 'members-band-track-chest-claim'],
-  ] as const) {
-    const route = registry.resolve('POST', path, 'v1')?.route
-    expect([path, route?.id, route?.service]).toEqual([path, id, 'members'])
-    expect(route?.authorize).toEqual({ statuses: ['active'] })
-    expect(registry.resolve('GET', path, 'v1')).toBeUndefined()
-    expect(kidsMayAccess(student, path, 'POST', ID)).toBe(true)
-    // O suporte na área da criança só lê.
-    expect(kidsMayAccess(support, path, 'POST', ID)).toBe(false)
-  }
-  // O baú da etapa não engole o baú da unidade nem o progresso do curso.
+  const path = `/members/band-tracks/${ID}/units/${ID}/chest/claim`
+  const route = registry.resolve('POST', path, 'v1')?.route
+  expect([route?.id, route?.service]).toEqual(['members-band-track-unit-chest-claim', 'members'])
+  expect(route?.authorize).toEqual({ statuses: ['active'] })
+  expect(registry.resolve('GET', path, 'v1')).toBeUndefined()
+  expect(kidsMayAccess(student, path, 'POST', ID)).toBe(true)
+  // O suporte na área da criança só lê.
+  expect(kidsMayAccess(support, path, 'POST', ID)).toBe(false)
+  // Os baús do B4 (da etapa e do fim da trilha) saíram.
+  expect(registry.resolve('POST', '/members/courses/a/chest/claim', 'v1')).toBeUndefined()
+  expect(registry.resolve('POST', `/members/band-tracks/${ID}/chest/claim`, 'v1')).toBeUndefined()
   expect(
     registry.resolve('POST', `/members/courses/a-chave-do-farol/units/${ID}/chest/claim`, 'v1')
       ?.route.id,

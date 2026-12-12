@@ -125,9 +125,10 @@ export function unitChestEvents(moduleId: string): AwardXpEventInput[] {
 }
 
 /**
- * Marco B (B4): o baú do fim da trilha, aberto pela criança. O prêmio é o da trilha (o que a
- * equipe pôs ou o padrão da faixa, `bandTrackChestPrize` do core); um por trilha e perfil (o
- * índice único do ledger).
+ * Marco B (B5): o baú de uma unidade da trilha, aberto pela criança (sourceId = a unidade; na
+ * "Unidade 1" implícita, a trilha). O prêmio a mais é o que a equipe pôs ou, na unidade sem curso,
+ * o padrão da faixa (`bandTrackChestPrize` do core); pode ser zero (só marca o baú aberto). Um por
+ * unidade e perfil (o índice único do ledger).
  */
 export function trackChestEvents(
   trackId: string,

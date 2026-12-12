@@ -59,6 +59,10 @@ export const BAND_TRACK_MESSAGES = {
   goals: `No máximo ${BAND_TRACK_MAX_GOALS} metas.`,
   items: `Uma trilha tem no máximo ${BAND_TRACK_MAX_ITEMS} itens.`,
   duplicate: 'O mesmo item aparece duas vezes na trilha.',
+  unitTitle: 'Dê à unidade um nome de 3 a 80 letras.',
+  units: 'Uma trilha tem no máximo 20 unidades.',
+  unitDuplicate: 'A mesma unidade aparece duas vezes na trilha.',
+  unitUnknown: 'Um dos itens está numa unidade que não existe nesta trilha.',
 } as const
 
 const TrackNameSchema = z
@@ -81,6 +85,11 @@ export const BandTrackItemInputSchema = z.strictObject({
   id: IdentityUuidSchema,
   /** Vale como desafio para a faixa anterior à da trilha. */
   challenge: z.boolean(),
+  /**
+   * A unidade do item (Marco B, B5): o id de uma das `units` da trilha. Ausente ou `null` = a
+   * primeira unidade (a "Unidade 1" implícita na trilha sem unidades).
+   */
+  unit: IdentityUuidSchema.nullable().optional(),
 })
 export type BandTrackItemInput = z.infer<typeof BandTrackItemInputSchema>
 
@@ -114,12 +123,15 @@ export function bandTrackChallengeIssue(
   return null
 }
 
-// ── O baú do fim da trilha (Marco B, B4) ───────────────────────────────────────────────────────
+// ── As unidades da trilha e o baú no fim de cada uma (Marco B, B4 e B5) ────────────────────────
 
-/** O teto do prêmio que a equipe pode pôr no baú do fim de uma trilha. */
+/** O teto de unidades de uma trilha. */
+export const BAND_TRACK_MAX_UNITS = 20
+
+/** O teto do prêmio que a equipe pode pôr no baú de uma unidade. */
 export const BAND_TRACK_CHEST_MAX = { xp: 500, coins: 300 } as const
 
-/** O prêmio do baú do fim da trilha (XP e moedas), quando a equipe muda o padrão da faixa. */
+/** O prêmio do baú da unidade (XP e moedas), quando a equipe troca o padrão. */
 export const BandTrackChestSchema = z.strictObject({
   xp: z.number().int().min(0).max(BAND_TRACK_CHEST_MAX.xp),
   coins: z.number().int().min(0).max(BAND_TRACK_CHEST_MAX.coins),
@@ -127,8 +139,9 @@ export const BandTrackChestSchema = z.strictObject({
 export type BandTrackChest = z.infer<typeof BandTrackChestSchema>
 
 /**
- * O padrão por faixa do baú do fim da trilha (cresce com a faixa, como o resto da gamificação). A
- * trilha livre (sem faixa) usa `BAND_TRACK_FREE_CHEST`.
+ * O padrão por faixa do baú da unidade SEM curso (cresce com a faixa, como o resto da
+ * gamificação). A unidade com curso dá a soma dos baús dos módulos dos cursos dela. A trilha livre
+ * (sem faixa) usa `BAND_TRACK_FREE_CHEST`.
  */
 export const BAND_TRACK_CHEST_DEFAULTS: Readonly<Record<AgeBand, BandTrackChest>> = {
   faisca: { xp: 40, coins: 25 },
@@ -141,7 +154,7 @@ export const BAND_TRACK_CHEST_DEFAULTS: Readonly<Record<AgeBand, BandTrackChest>
 }
 export const BAND_TRACK_FREE_CHEST: BandTrackChest = { xp: 50, coins: 30 }
 
-/** O prêmio do baú do fim da trilha: o que a equipe pôs ou, sem isso, o padrão da faixa. */
+/** O prêmio padrão (ou o que a equipe pôs) do baú da unidade sem curso. */
 export function bandTrackChestPrize(
   band: AgeBand | null,
   chest: BandTrackChest | null | undefined,
@@ -167,12 +180,56 @@ const LearnerTrackChestViewSchema = z.strictObject({
   coins: z.number().int().min(0),
 })
 
-/** A resposta de abrir um baú da trilha (o da etapa ou o do fim): o que entrou AGORA. */
+/** A resposta de abrir o baú de uma unidade da trilha: o que entrou AGORA. */
 export const TrackChestClaimSchema = z.strictObject({
   xpAwarded: z.number().int().min(0),
   coinsAwarded: z.number().int().min(0),
 })
 export type TrackChestClaim = z.infer<typeof TrackChestClaimSchema>
+
+/**
+ * Uma unidade como o editor manda (Marco B, B5). O id vem do editor e fica estável entre
+ * gravações: é a chave do baú aberto. `chest` = o prêmio próprio (`null` = o padrão).
+ */
+export const BandTrackUnitInputSchema = z.strictObject({
+  id: IdentityUuidSchema,
+  title: z
+    .string()
+    .trim()
+    .min(3, BAND_TRACK_MESSAGES.unitTitle)
+    .max(80, BAND_TRACK_MESSAGES.unitTitle),
+  chest: BandTrackChestSchema.nullable(),
+})
+export type BandTrackUnitInput = z.infer<typeof BandTrackUnitInputSchema>
+
+export const BandTrackUnitsSchema = z
+  .array(BandTrackUnitInputSchema)
+  .max(BAND_TRACK_MAX_UNITS, BAND_TRACK_MESSAGES.units)
+  .refine(
+    (units) => new Set(units.map((unit) => unit.id.toLowerCase())).size === units.length,
+    BAND_TRACK_MESSAGES.unitDuplicate,
+  )
+
+/** Os itens só apontam para unidades da própria trilha (sem unidade = a primeira). */
+export function bandTrackUnitIssue(
+  units: readonly Pick<BandTrackUnitInput, 'id'>[],
+  items: readonly Pick<BandTrackItemInput, 'unit'>[],
+): string | null {
+  const ids = new Set(units.map((unit) => unit.id.toLowerCase()))
+  return items.some((item) => item.unit && !ids.has(item.unit.toLowerCase()))
+    ? BAND_TRACK_MESSAGES.unitUnknown
+    : null
+}
+
+/** O nome da unidade implícita (a trilha sem unidades) e o padrão das novas no editor. */
+export function bandTrackUnitDefaultTitle(index: number): string {
+  return `Unidade ${index + 1}`
+}
+
+/** "Unidade 2 de 4" (o andamento da unidade na trilha). */
+export function bandTrackUnitLine(index: number, total: number): string {
+  return `Unidade ${index + 1} de ${total}`
+}
 
 export const BandTrackCreateSchema = z
   .strictObject({
@@ -184,10 +241,12 @@ export const BandTrackCreateSchema = z
     nextTrackId: IdentityUuidSchema.nullable().default(null),
     goals: BandTrackGoalsSchema.default([]),
     items: BandTrackItemsSchema.default([]),
-    /** O prêmio do baú do fim; `null` = o padrão da faixa. */
-    chest: BandTrackChestSchema.nullable().default(null),
+    /** As unidades em ordem (Marco B, B5); vazia = uma "Unidade 1" implícita. */
+    units: BandTrackUnitsSchema.default([]),
   })
   .superRefine((track, ctx) => {
+    const unit = bandTrackUnitIssue(track.units, track.items)
+    if (unit) ctx.addIssue({ code: 'custom', path: ['items'], message: unit })
     const audience = bandTrackAudienceIssue(track.audience, track.ageBand)
     if (audience) ctx.addIssue({ code: 'custom', path: ['ageBand'], message: audience })
     const challenge = bandTrackChallengeIssue(track.ageBand, track.items)
@@ -205,7 +264,8 @@ export const BandTrackPatchSchema = z.strictObject({
   nextTrackId: IdentityUuidSchema.nullable().optional(),
   goals: BandTrackGoalsSchema.optional(),
   items: BandTrackItemsSchema.optional(),
-  chest: BandTrackChestSchema.nullable().optional(),
+  /** As unidades em ordem (Marco B, B5). Mandar as unidades exige mandar os itens junto. */
+  units: BandTrackUnitsSchema.optional(),
   status: z.enum(BAND_TRACK_STATUSES).optional(),
   featured: z.boolean().optional(),
   archived: z.boolean().optional(),
@@ -227,6 +287,17 @@ export interface BandTrackItemView {
   readonly position: number
   /** Na etapa biblioteca: quantas atividades dela estão no ar (as outras etapas não trazem). */
   readonly libraryActivities?: number
+  /** A unidade do item (Marco B, B5); `null` ou ausente = a primeira. */
+  readonly unitId?: string | null
+}
+
+/** Uma unidade da trilha como o editor lê (Marco B, B5). */
+export interface BandTrackUnitView {
+  readonly id: string
+  readonly title: string
+  readonly position: number
+  /** O prêmio próprio do baú; `null` = o padrão. */
+  readonly chest: BandTrackChest | null
 }
 
 export interface BandTrackView {
@@ -245,8 +316,8 @@ export interface BandTrackView {
   readonly version: number
   readonly updatedAt: string
   readonly items: readonly BandTrackItemView[]
-  /** O prêmio do baú do fim que a equipe pôs (Marco B); `null` ou ausente = o padrão da faixa. */
-  readonly chest?: BandTrackChest | null
+  /** As unidades em ordem (Marco B, B5); vazia ou ausente = a "Unidade 1" implícita. */
+  readonly units?: readonly BandTrackUnitView[]
 }
 
 /** Uma trilha na matriz: quantos itens e quantos valem como desafio para a faixa anterior. */
@@ -394,11 +465,20 @@ export interface LearnerTrackItemView {
    * Ausente ou `null` nas outras etapas. A etapa está feita quando todas estão feitas.
    */
   readonly library?: LearnerTrackLibraryView | null
-  /**
-   * O baú da etapa (Marco B, só no curso com unidades, só no Kids): a soma dos baús das unidades
-   * do curso. Pronto quando o curso termina e ainda há baú de unidade por abrir.
-   */
-  readonly chest?: LearnerTrackChestView | null
+}
+
+/**
+ * Uma unidade da trilha como a criança vê (Marco B, B5): o título, os itens dela (`start` e
+ * `count` em `items`, que vêm agrupados por unidade, na ordem) e o baú no fim. O `id` é o da
+ * unidade ou, na "Unidade 1" implícita da trilha sem unidades, o da própria trilha.
+ */
+export interface LearnerTrackUnitView {
+  readonly id: string
+  readonly title: string
+  readonly start: number
+  readonly count: number
+  readonly done: number
+  readonly chest: LearnerTrackChestView
 }
 
 /** Uma atividade dentro da etapa biblioteca. */
@@ -427,8 +507,8 @@ export interface LearnerTrackView {
   readonly items: readonly LearnerTrackItemView[]
   readonly done: number
   readonly total: number
-  /** O baú do fim da trilha (Marco B, só no Kids): pronto quando a trilha inteira está feita. */
-  readonly chest?: LearnerTrackChestView
+  /** As unidades com o baú no fim de cada uma (Marco B, B5, só no Kids). */
+  readonly units?: readonly LearnerTrackUnitView[]
 }
 
 export interface LearnerChallengeItemView extends LearnerTrackItemView {
@@ -487,7 +567,6 @@ const LearnerTrackItemViewSchema = z.strictObject({
     })
     .nullable()
     .optional(),
-  chest: LearnerTrackChestViewSchema.nullable().optional(),
 })
 
 export const LearnerTrackViewSchema = z.strictObject({
@@ -500,7 +579,18 @@ export const LearnerTrackViewSchema = z.strictObject({
   items: z.array(LearnerTrackItemViewSchema),
   done: z.number().int().min(0),
   total: z.number().int().min(0),
-  chest: LearnerTrackChestViewSchema.optional(),
+  units: z
+    .array(
+      z.strictObject({
+        id: z.string(),
+        title: z.string(),
+        start: z.number().int().min(0),
+        count: z.number().int().min(0),
+        done: z.number().int().min(0),
+        chest: LearnerTrackChestViewSchema,
+      }),
+    )
+    .optional(),
 })
 
 export const LearnerTracksViewSchema = z.strictObject({

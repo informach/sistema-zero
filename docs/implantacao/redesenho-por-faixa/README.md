@@ -140,8 +140,8 @@ XX-3 Trilha com biblioteca, XX-7 Baú aberto, ADM-1 e ADM-2.
   opcional no contrato para conviver com o members de antes); `bandTrackLibraryProgress` ("12
   atividades · 3 feitas"); `BandTrackItemView.libraryActivities`; a matriz ganhou
   `activitiesWithoutTrack` (`BandTrackLooseActivity`, até 200).
-- **Members**: migration gerada `0328_spooky_carnage` (`editorial_track_items.library_id`, FK em
-  cascata, único por trilha, índice e o CHECK dos três tipos). Autoria: a biblioteca entra só no
+- **Members**: `editorial_track_items.library_id` (FK em cascata, único por trilha, índice e o
+  CHECK dos três tipos; hoje na migration `0328_opposite_richard_fisk`, refeita no B5). Autoria: a biblioteca entra só no
   Kids; numa trilha com faixa, precisa de atividade no ar daquela faixa. Leitura de quem aprende:
   a etapa mostra as atividades no ar da biblioteca na ordem dela (criação, id) e, na trilha com
   faixa, só as da faixa da trilha; sem nenhuma, a etapa some. A etapa está feita quando todas estão.
@@ -230,3 +230,46 @@ XX-3 Trilha com biblioteca, XX-7 Baú aberto, ADM-1 e ADM-2.
   unidades); a etapa biblioteca não tem baú, porque as atividades já pagam ao concluir e não há
   prêmio guardado para abrir; (2) as moedas dos baús da trilha entram no teto do dia, como as da
   trilha completa; (3) os valores padrão por faixa acima são uma proposta e mudam no core.
+
+> **B4 substituído pelo B5.** O "baú da etapa" depois de cada curso e o "baú do fim da trilha" do
+> B4 deram lugar ao baú no fim de cada UNIDADE (abaixo). As rotas do B4 saíram e as migrations
+> 0328/0329 (que não estavam na staging) foram refeitas numa só.
+
+### B5: unidades na trilha
+
+- **Modelo (o mais seguro, sem backfill):** tabela nova `editorial_track_units` (id estável vindo
+  do editor, título, posição, prêmio próprio opcional) e `editorial_track_items.unit_id` (nulo =
+  a primeira unidade). A trilha sem unidades continua igual: tem uma "Unidade 1" implícita, com o
+  id da própria trilha como chave do baú. Nenhum dado existente muda; nada quebra se a migration
+  rodar antes do código (as colunas são novas e opcionais).
+- **Migration:** `0328_opposite_richard_fisk` (gerada por `db:generate` depois de apagar as 0328 e
+  0329 deste ramo e conferir o journal com a origin/staging, que termina na 0327): `library_id`,
+  `editorial_track_units`, `unit_id` e `track_chest` nos enums de XP e de moedas. Sem
+  `chest_xp/chest_coins` em `editorial_tracks`.
+- **Core:** `BandTrackUnitInputSchema`/`BandTrackUnitsSchema` (até 20, sem repetir),
+  `bandTrackUnitIssue` (item só em unidade da trilha), `unit` no item, `units` na criação, no patch
+  e nas visões; `LearnerTrackUnitView` (título, `start`/`count` nos itens agrupados, feitos e o
+  baú); `bandTrackUnitLine` ("Unidade 2 de 4").
+- **Prêmio do baú da unidade:** a soma dos baús de módulo dos cursos da unidade (os ainda fechados;
+  aberto, todos) mais o prêmio a mais: o que a equipe pôs ou, na unidade sem curso, o padrão da
+  faixa (`BAND_TRACK_CHEST_DEFAULTS`). Abrir (`POST /members/band-tracks/:id/units/:unitId/chest/claim`,
+  só a criança, unidade feita) abre os baús de módulo de cada curso pelo mesmo caminho do baú do
+  módulo (com a conferência de acesso de cada curso, idempotente) e por último grava o
+  `track_chest` da unidade (sourceId = unidade; um por unidade e perfil; pode ser zero e só
+  marcar o baú aberto). A missão "Abra 1 baú" conta.
+- **Admin:** no editor da trilha, "Nova unidade" (a primeira vez transforma a implícita em "Unidade
+  1" e acrescenta a "Unidade 2"), renomear, subir/descer, apagar (os itens vão para a anterior),
+  mover item entre unidades, subir/descer item dentro da unidade, etapa nova entra na última
+  unidade, e o baú de cada unidade com "Usar o padrão" ou prêmio próprio.
+- **Kids (7 faixas):** o caminho e a lista da Faísca ao Inventor mostram o título de cada unidade
+  ("Unidade 2 de 4 · 1 de 3") e o baú no fim dela (o da última é o grande, "Baú da trilha"); o
+  Arquiteto e o Visionário/Realizador mostram o título da unidade antes dos itens e a lista
+  "Unidades e baús". Estados fechado/pronto/aberto, o diálogo de baú aberto, o Realizador sóbrio
+  ("Unidade concluída"/"Trilha concluída"). A página do curso continua sem baú.
+- **Dados de criança:** nenhuma tabela nova de criança (o baú é `xp_events`/`coin_events`, já na
+  remoção, junção e inventário).
+- **Decisões para a dona:** (1) o prêmio próprio da equipe troca o padrão da faixa e SOMA aos baús
+  dos módulos dos cursos da unidade (os módulos são o prêmio do curso e não teriam outro lugar para
+  abrir); (2) se o prêmio próprio tiver 0 XP, as moedas não entram (a carteira só ganha com XP no
+  motor de hoje); (3) o curso que a criança não acessa mais não segura o baú da unidade (os
+  módulos dele ficam fora); (4) a trilha desafio (itens da faixa seguinte) não tem baú.

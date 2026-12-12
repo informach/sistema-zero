@@ -202,3 +202,17 @@ export function alsoIn(
     .filter((track) => track.id !== trackId && track.items.some((other) => other.id === item.id))
     .map((track) => track.name)
 }
+
+/**
+ * Marco B (B5): a unidade que começa neste item da trilha (para pôr o título dela antes), com a
+ * ordem e o total; `null` no meio da unidade ou sem unidades na leitura.
+ */
+export function unitStartingAt(
+  track: Pick<LearnerTrackView, 'units'>,
+  index: number,
+): { unit: NonNullable<LearnerTrackView['units']>[number]; order: number; total: number } | null {
+  const units = track.units ?? []
+  const order = units.findIndex((unit) => unit.start === index && unit.count > 0)
+  const unit = units[order]
+  return unit ? { unit, order, total: units.length } : null
+}

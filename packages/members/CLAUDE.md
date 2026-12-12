@@ -1,19 +1,26 @@
 # CLAUDE.md — @sistemazero/members
 
-## Os baús da trilha (12/12/2026, Marco B, B4, migration 0329)
+## As unidades da trilha e o baú da unidade (12/12/2026, Marco B, B5, migration 0328)
 
-- `editorial_tracks.chest_xp`/`chest_coins` (os dois nulos = o padrão da faixa do core,
-  `bandTrackChestPrize`) e `track_chest` nos enums de XP e de moedas (`COIN_TYPE_FOR_XP`: no teto).
-- Baú da etapa: `POST /members/courses/:slug/chest/claim` → `NativeOwnGamificationService.courseChest`
-  → `claimUnitChests` do repositório (o mesmo corpo do baú da unidade, com todas as unidades
-  terminadas; 409 sem nenhuma). Baú do fim: `POST /members/band-tracks/:id/chest/claim` →
-  `trackChest` (só `learner_profile`; confere pela `LearnerTracksService.track` que o baú está
-  `pronto` ou `aberto`; paga `trackChestEvents`). Missão `unit_complete` = `unit_complete` +
-  `track_chest`. A leitura das trilhas traz `chest` (curso: `courseUnitChests`; trilha:
-  `openedTrackChests`) só para a criança. Testes: `tests/unit/track-chests.test.ts` e o caso B4 de
-  `tests/db/band-track-library.test.ts` (opt-in).
+- `editorial_track_units` (id estável vindo do editor, título 3–80, posição, `chest_xp`/`chest_coins`
+  os dois ou nenhum) e `editorial_track_items.unit_id` (nulo = a primeira unidade; FK `set null`).
+  Trilha sem unidades = "Unidade 1" implícita com o id da trilha (sem backfill). O repositório
+  apaga as unidades que saíram, guarda os ids das que ficam e recusa id de unidade de outra trilha
+  (`onConflictDoUpdate` com `setWhere` na trilha). `bandTrackUnitIssue` no serviço.
+- Leitura de quem aprende: `trackUnitGroups` (itens agrupados na ordem das unidades), `unitChestPlan`
+  e `unitChestView` (`learner-tracks.service.ts`); `units` só para a criança. `unitChest(actor,
+  session, trackId, unitId)` devolve o plano.
+- Abrir: `POST /members/band-tracks/:id/units/:unitId/chest/claim` →
+  `NativeOwnGamificationService.trackUnitChest`: os módulos de cada curso pelo `courseChest` (o
+  corpo do baú do módulo, `claimUnitChests`), depois `trackChest` (`track_chest`, sourceId = a
+  unidade). `track_chest` nos enums de XP e moedas (moedas no teto do dia). Missão `unit_complete`
+  = `unit_complete` + `track_chest`. Saíram as rotas do B4 (`/courses/:slug/chest/claim` e
+  `/band-tracks/:id/chest/claim`). `ClaimUnitChestService` (legado, sem rota) não é usado: o
+  caminho vivo do baú do módulo é o da gamificação nativa.
+- Testes: `tests/unit/track-chests.test.ts`, `tests/unit/learner-tracks.test.ts`,
+  `tests/unit/band-tracks.test.ts` e o caso B5 de `tests/db/band-track-library.test.ts` (opt-in).
 
-## A biblioteca inteira como etapa da trilha (12/12/2026, Marco B, migration 0328)
+## A biblioteca inteira como etapa da trilha (12/12/2026, Marco B, migration 0328 refeita no B5)
 
 - `editorial_track_items.library_id` (kind `library`, CHECK dos três tipos, único por trilha). A
   autoria aceita a biblioteca só no Kids e, na trilha com faixa, só com atividade no ar da faixa

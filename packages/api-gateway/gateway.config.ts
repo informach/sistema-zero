@@ -3409,30 +3409,21 @@ const config: GatewayConfigInput = {
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
       maxBodyBytes: 1024,
     },
-    // Marco B (B4): o baú da etapa do curso na trilha (abre de uma vez os baús das unidades
-    // terminadas; 4 segmentos com os literais `chest/claim`, não colide com `/courses/:slug/progress`)
-    // e o baú do fim da trilha (só a criança; o Members confere a trilha e o ledger, um só).
+    // Marco B (B5): o baú no fim de uma unidade da trilha (só a criança; o Members confere a
+    // trilha, a unidade feita e o ledger, um por unidade e perfil). Abre junto os baús dos módulos
+    // dos cursos da unidade.
     {
-      id: 'members-course-chest-claim',
+      id: 'members-band-track-unit-chest-claim',
       methods: ['POST'],
-      pathPattern: '/members/courses/:slug/chest/claim',
-      service: 'members',
-      auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { statuses: ['active'] },
-      transforms: membersInternalTransforms,
-      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
-      maxBodyBytes: 1024,
-    },
-    {
-      id: 'members-band-track-chest-claim',
-      methods: ['POST'],
-      pathPattern: '/members/band-tracks/:id/chest/claim',
+      pathPattern: '/members/band-tracks/:id/units/:unitId/chest/claim',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
       authorize: { statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
       maxBodyBytes: 1024,
+      // Pode abrir os baús de vários cursos antes de responder.
+      timeoutMs: 20_000,
     },
     {
       id: 'members-course-progress',

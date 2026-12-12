@@ -63,6 +63,7 @@ type ItemRow = {
   challenge: boolean
   library_id: string | null
   revision_id: string | null
+  unit_id?: string | null
 }
 
 function item(row: ItemRow): OpenableTrackItem {
@@ -91,6 +92,7 @@ function item(row: ItemRow): OpenableTrackItem {
       row.kind === 'activity' && row.library_id && row.revision_id
         ? { libraryId: row.library_id, revisionId: row.revision_id }
         : null,
+    unitId: row.unit_id ?? null,
   }
 }
 
@@ -107,11 +109,8 @@ export class DrizzleLearnerTrackReader implements LearnerTrackReader {
       age_band: AgeBand | null
       next_track_id: string | null
       goals: string[]
-      chest_xp: number | null
-      chest_coins: number | null
     }>(sql`
-      select t.id, t.name, t.objective, t.area_slug, t.age_band, t.next_track_id, t.goals,
-        t.chest_xp, t.chest_coins
+      select t.id, t.name, t.objective, t.area_slug, t.age_band, t.next_track_id, t.goals
       from members.editorial_tracks t
       where t.status = 'published' and t.archived_at is null and ${where}
       order by t.featured desc, t.sort_order, t.name, t.id`)
@@ -126,7 +125,7 @@ export class DrizzleLearnerTrackReader implements LearnerTrackReader {
         coalesce(c.age_band, r.content -> 'record' ->> 'ageBand') as age_band, i.challenge,
         case when i.kind = 'course' then c.metadata -> 'pedagogicalClassifications'
           when i.kind = 'activity' then r.content -> 'record' -> 'pedagogicalClassifications' end as pedagogical_classifications,
-        coalesce(a.library_id, i.library_id) as library_id, r.id as revision_id
+        coalesce(a.library_id, i.library_id) as library_id, r.id as revision_id, i.unit_id
       from members.editorial_track_items i
       left join members.courses c on c.id = i.course_id
       left join members.activities a on a.id = i.activity_id
@@ -143,6 +142,19 @@ export class DrizzleLearnerTrackReader implements LearnerTrackReader {
       [...items].filter((row) => row.kind === 'library').map((row) => row.track_id),
       viewer,
     )
+    // Marco B (B5): as unidades de cada trilha, em ordem.
+    const units = await this.db.execute<{
+      track_id: string
+      id: string
+      title: string
+      position: number
+      chest_xp: number | null
+      chest_coins: number | null
+    }>(sql`
+      select u.track_id, u.id, u.title, u.position, u.chest_xp, u.chest_coins
+      from members.editorial_track_units u
+      where u.track_id in (${ids})
+      order by u.track_id, u.position`)
     return [...tracks].map((track) => ({
       id: track.id,
       name: track.name,
@@ -151,10 +163,17 @@ export class DrizzleLearnerTrackReader implements LearnerTrackReader {
       ageBand: track.age_band,
       nextTrackId: track.next_track_id,
       goals: track.goals,
-      chest:
-        track.chest_xp === null || track.chest_coins === null
-          ? null
-          : { xp: Number(track.chest_xp), coins: Number(track.chest_coins) },
+      units: [...units]
+        .filter((unit) => unit.track_id === track.id)
+        .map((unit) => ({
+          id: unit.id,
+          title: unit.title,
+          position: Number(unit.position),
+          chest:
+            unit.chest_xp === null || unit.chest_coins === null
+              ? null
+              : { xp: Number(unit.chest_xp), coins: Number(unit.chest_coins) },
+        })),
       items: [...items]
         .filter((row) => row.track_id === track.id)
         .flatMap((row): OpenableTrackItem[] => {

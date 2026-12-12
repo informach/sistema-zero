@@ -1,5 +1,5 @@
 {
-  "id": "9747ab2d-6173-414f-b3ae-cd9514986cb3",
+  "id": "f56e74e7-c6e1-48f5-ab07-97c126506a85",
   "prevId": "a769933b-5355-42d9-ba86-4ad3a3a70e11",
   "version": "7",
   "dialect": "postgresql",
@@ -15326,6 +15326,12 @@
           "primaryKey": false,
           "notNull": false
         },
+        "unit_id": {
+          "name": "unit_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
         "position": {
           "name": "position",
           "type": "integer",
@@ -15472,6 +15478,21 @@
           "concurrently": false,
           "method": "btree",
           "with": {}
+        },
+        "editorial_track_items_unit_idx": {
+          "name": "editorial_track_items_unit_idx",
+          "columns": [
+            {
+              "expression": "unit_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         }
       },
       "foreignKeys": {
@@ -15530,6 +15551,20 @@
           ],
           "onDelete": "cascade",
           "onUpdate": "no action"
+        },
+        "editorial_track_items_unit_id_editorial_track_units_id_fk": {
+          "name": "editorial_track_items_unit_id_editorial_track_units_id_fk",
+          "tableFrom": "editorial_track_items",
+          "tableTo": "editorial_track_units",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "unit_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -15543,6 +15578,105 @@
         "editorial_track_items_position_check": {
           "name": "editorial_track_items_position_check",
           "value": "\"members\".\"editorial_track_items\".\"position\" >= 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "members.editorial_track_units": {
+      "name": "editorial_track_units",
+      "schema": "members",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "track_id": {
+          "name": "track_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "title": {
+          "name": "title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "position": {
+          "name": "position",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "chest_xp": {
+          "name": "chest_xp",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "chest_coins": {
+          "name": "chest_coins",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "editorial_track_units_track_idx": {
+          "name": "editorial_track_units_track_idx",
+          "columns": [
+            {
+              "expression": "track_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "position",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "editorial_track_units_track_id_editorial_tracks_id_fk": {
+          "name": "editorial_track_units_track_id_editorial_tracks_id_fk",
+          "tableFrom": "editorial_track_units",
+          "tableTo": "editorial_tracks",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "track_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "editorial_track_units_title_check": {
+          "name": "editorial_track_units_title_check",
+          "value": "char_length(\"members\".\"editorial_track_units\".\"title\") between 3 and 80"
+        },
+        "editorial_track_units_position_check": {
+          "name": "editorial_track_units_position_check",
+          "value": "\"members\".\"editorial_track_units\".\"position\" >= 0"
+        },
+        "editorial_track_units_chest_check": {
+          "name": "editorial_track_units_chest_check",
+          "value": "(\"members\".\"editorial_track_units\".\"chest_xp\" is null and \"members\".\"editorial_track_units\".\"chest_coins\" is null) or (\"members\".\"editorial_track_units\".\"chest_xp\" between 0 and 500 and \"members\".\"editorial_track_units\".\"chest_coins\" between 0 and 300)"
         }
       },
       "isRLSEnabled": false
@@ -39627,7 +39761,8 @@
         "track_complete",
         "challenge_bonus",
         "challenge_extra",
-        "band_gift"
+        "band_gift",
+        "track_chest"
       ]
     },
     "members.course_audience": {
@@ -39801,7 +39936,8 @@
         "activity_complete",
         "track_complete",
         "challenge_bonus",
-        "challenge_extra"
+        "challenge_extra",
+        "track_chest"
       ]
     }
   },

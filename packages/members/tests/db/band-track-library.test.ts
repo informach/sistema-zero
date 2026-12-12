@@ -160,31 +160,61 @@ describe.skipIf(!accessRightsDatabaseUrl)('a biblioteca inteira na trilha (Postg
       false,
     )
   })
-  test('Marco B (B4): o prêmio do baú do fim gravado na trilha e as leituras dos baús', async () => {
+  test('Marco B (B5): as unidades gravadas com id estável, os itens nelas e as leituras', async () => {
     const tracks = new DrizzleBandTrackRepository(h.db)
     const reader = new DrizzleLearnerTrackReader(h.db)
-    const created = await tracks.create(
-      'kids',
-      {
-        name: 'Trilha com baú',
-        objective: 'Conferir o baú do fim da trilha.',
-        areaSlug: null,
-        ageBand: null,
-        nextTrackId: null,
-        goals: [],
-        items: [{ kind: 'library', id: libraryId, challenge: false }],
-        status: 'published',
-        featured: false,
-        archived: false,
-        chest: { xp: 120, coins: 70 },
-      },
-      randomUUID(),
+    const u1 = randomUUID()
+    const u2 = randomUUID()
+    const record = {
+      name: 'Trilha com unidades',
+      objective: 'Conferir as unidades e o baú da unidade.',
+      areaSlug: null,
+      ageBand: null,
+      nextTrackId: null,
+      goals: [],
+      items: [{ kind: 'library' as const, id: libraryId, challenge: false, unit: u2 }],
+      status: 'published' as const,
+      featured: false,
+      archived: false,
+      units: [
+        { id: u1, title: 'Primeiros passos', chest: null },
+        { id: u2, title: 'Regras de jogo', chest: { xp: 120, coins: 70 } },
+      ],
+    }
+    const created = await tracks.create('kids', record, randomUUID(), new Date())
+    expect(created.units?.map((unit) => [unit.id, unit.position, unit.chest])).toEqual([
+      [u1, 0, null],
+      [u2, 1, { xp: 120, coins: 70 }],
+    ])
+    expect(created.items[0]?.unitId).toBe(u2)
+    const [published] = await reader.byIds([created.id], 'kids')
+    expect(published?.units?.map((unit) => unit.title)).toEqual([
+      'Primeiros passos',
+      'Regras de jogo',
+    ])
+    expect(published?.items[0]?.unitId).toBe(u2)
+    // Reordenar e tirar uma unidade guarda o id da que fica (a chave do baú aberto).
+    const updated = await tracks.update(
+      created.id,
+      1,
+      { ...record, units: [{ id: u2, title: 'Regras de jogo', chest: null }] },
       new Date(),
     )
-    expect(created.chest).toEqual({ xp: 120, coins: 70 })
-    expect((await reader.byIds([created.id], 'kids'))[0]?.chest).toEqual({ xp: 120, coins: 70 })
+    expect(updated?.units?.map((unit) => [unit.id, unit.position, unit.chest])).toEqual([
+      [u2, 0, null],
+    ])
+    // A unidade de outra trilha não é tomada.
+    const outra = await tracks
+      .create(
+        'kids',
+        { ...record, name: 'Outra trilha', units: [{ id: u2, title: 'Roubada', chest: null }] },
+        randomUUID(),
+        new Date(),
+      )
+      .catch((error) => error)
+    expect(outra).toBeInstanceOf(Error)
     const quem = randomUUID()
-    expect([...(await reader.openedTrackChests(quem, 'kids', [created.id]))]).toEqual([])
+    expect([...(await reader.openedTrackChests(quem, 'kids', [u2]))]).toEqual([])
     expect((await reader.courseUnitChests(quem, 'kids', [randomUUID()])).size).toBe(0)
   })
 })

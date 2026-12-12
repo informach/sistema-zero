@@ -87,7 +87,7 @@ export type XpSourceType =
   // O complemento do desafio: o conteúdo do curso feito como desafio pago DEPOIS da conclusão (o
   // baú da última unidade, um quiz ou projeto aprovado depois) conta de novo; sourceId = a fonte.
   | 'challenge_extra'
-  // Marco B (B4): o baú do fim da trilha (sourceId = trilha), aberto pela criança.
+  // Marco B (B5): o baú da unidade da trilha (sourceId = a unidade), aberto pela criança.
   | 'track_chest'
 
 export interface XpEventInput {

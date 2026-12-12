@@ -104,7 +104,6 @@ import {
   AvatarsBatchQuery,
   CertificateParams,
   ChildrenStatsQuery,
-  CourseChestParams,
   CourseListQuery,
   CourseRatingBody,
   EbookResolveParams,
@@ -135,7 +134,7 @@ import {
   StudioSubmissionBody,
   StudioSubmissionParams,
   splitRequestedRefs,
-  TrackChestParams,
+  TrackUnitChestParams,
   UnitChestParams,
   UsageHeartbeatBody,
   VacationBody,
@@ -863,28 +862,21 @@ export function membersRoutes(deps: MembersRoutesDeps) {
         },
         { params: UnitChestParams },
       )
-      // Marco B (B4): o baú da etapa do curso na trilha (abre de uma vez os baús das unidades
-      // terminadas que faltam; idempotente pelo ledger; 409 sem unidade terminada).
+      // Marco B (B5): o baú no fim de uma unidade da trilha (só a criança; todos os itens da
+      // unidade feitos; abre os baús dos módulos dos cursos dela e grava um por unidade e perfil).
+      // Na trilha sem unidades, a "Unidade 1" implícita tem o id da trilha.
       .post(
-        '/courses/:slug/chest/claim',
+        '/band-tracks/:id/units/:unitId/chest/claim',
         async ({ headers, params, set }) => {
           set.headers['cache-control'] = 'private, no-store'
-          return ownGamification().courseChest(gamificationActor(headers), params.slug)
-        },
-        { params: CourseChestParams },
-      )
-      // Marco B (B4): o baú do fim da trilha (só a criança; a trilha inteira feita; um só).
-      .post(
-        '/band-tracks/:id/chest/claim',
-        async ({ headers, params, set }) => {
-          set.headers['cache-control'] = 'private, no-store'
-          return ownGamification().trackChest(
+          return ownGamification().trackUnitChest(
             gamificationActor(headers, 'kids'),
             resolveCourseSession(headers),
             params.id,
+            params.unitId,
           )
         },
-        { params: TrackChestParams },
+        { params: TrackUnitChestParams },
       )
       // Registra o REMIX de um jogo do Mural ("Fazer a minha versão") — marco de missão
       // gated por estudio-completo. O service valida posse + playId no hub + não-self.

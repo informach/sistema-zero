@@ -10,6 +10,7 @@ import type {
   BandTrackStartCounts,
   BandTrackStatus,
   BandTrackSummary,
+  BandTrackUnitInput,
   BandTrackView,
 } from '@sistemazero/core/band-tracks'
 import type { CourseDestination, CourseOrigin } from '@sistemazero/core/course/distribution'
@@ -88,8 +89,11 @@ export interface BandTrackRecord {
   readonly status: BandTrackStatus
   readonly featured: boolean
   readonly archived: boolean
-  /** O prêmio do baú do fim (Marco B); `null` = o padrão da faixa. */
-  readonly chest?: BandTrackChest | null
+  /**
+   * As unidades em ordem (Marco B, B5), gravadas junto com os itens; ausente = nenhuma (a "Unidade
+   * 1" implícita). Os itens apontam para elas por `unit`.
+   */
+  readonly units?: readonly BandTrackUnitInput[]
 }
 
 export interface BandTrackRepository {
@@ -157,6 +161,8 @@ export interface OpenableTrackItem {
    * A etapa biblioteca inteira (Marco B): as atividades no ar dela, na ordem da biblioteca (na
    * trilha com faixa, só as da faixa da trilha). Ausente ou `null` nas outras etapas.
    */
+  /** A unidade do item (Marco B, B5); `null` ou ausente = a primeira. */
+  readonly unitId?: string | null
   readonly library?: {
     readonly libraryId: string
     readonly activities: readonly {
@@ -167,9 +173,18 @@ export interface OpenableTrackItem {
   } | null
 }
 
+/** Uma unidade da trilha publicada (Marco B, B5). */
+export interface PublishedTrackUnit {
+  readonly id: string
+  readonly title: string
+  readonly position: number
+  /** O prêmio próprio do baú; `null` = o padrão. */
+  readonly chest: BandTrackChest | null
+}
+
 export interface PublishedBandTrack {
-  /** O prêmio do baú do fim que a equipe pôs (Marco B); `null` ou ausente = o padrão da faixa. */
-  readonly chest?: BandTrackChest | null
+  /** As unidades em ordem (Marco B, B5); vazia ou ausente = a "Unidade 1" implícita. */
+  readonly units?: readonly PublishedTrackUnit[]
   readonly id: string
   readonly name: string
   readonly objective: string
@@ -198,7 +213,7 @@ export interface LearnerTrackReader {
     courseIds: readonly string[],
   ): Promise<Set<string>>
   /**
-   * Marco B (B4): de cada curso pedido, quantas unidades têm baú (módulo no ar com aula no ar) e
+   * Marco B (B5): de cada curso pedido, quantas unidades têm baú (módulo no ar com aula no ar) e
    * quantos desses baús a pessoa já abriu (o `unit_complete` no ledger do público dela).
    */
   courseUnitChests?(
@@ -206,7 +221,10 @@ export interface LearnerTrackReader {
     audience: BandTrackAudience,
     courseIds: readonly string[],
   ): Promise<Map<string, { units: number; opened: number }>>
-  /** Marco B (B4): das trilhas pedidas, as que a pessoa já abriu o baú do fim. */
+  /**
+   * Marco B (B5): dos baús pedidos (as unidades; na "Unidade 1" implícita, a trilha), os que a
+   * pessoa já abriu (o `track_chest` no ledger do público dela).
+   */
   openedTrackChests?(
     userId: string,
     audience: BandTrackAudience,

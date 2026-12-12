@@ -709,16 +709,40 @@ describe('Biblioteca inteira e atividades fora de trilha (Marco B)', () => {
   })
 })
 
-describe('o baú do fim da trilha (Marco B, B4)', () => {
-  test('padrão da faixa ligado; desligar põe o prêmio próprio no PATCH', async () => {
+describe('as unidades da trilha (Marco B, B5)', () => {
+  test('nova unidade, renomear, mover item, prêmio próprio e o PATCH com unidades e itens', async () => {
     const root = await mount(<TrackEditor trackId={TRACK} currentRole="admin" />)
-    expect(text()).toContain('Baú do fim da trilha')
-    expect(text()).toContain('Usar o padrão da faixa (60 XP e 35 moedas)')
-    const xp = input('#trilha-bau-xp')
-    expect(xp?.disabled).toBe(true)
-    await click(document.querySelector('#trilha-bau-padrao'))
-    expect(input('#trilha-bau-xp')?.disabled).toBe(false)
-    expect(button('Publicar alterações')?.disabled).toBe(false)
+    // Sem unidades, a "Unidade 1" implícita com os itens de antes.
+    expect(text()).toContain('Unidade 1')
+    await click(button('Nova unidade'))
+    const titulos = [...document.querySelectorAll<HTMLInputElement>('input[id^="unidade-"]')]
+    expect(titulos.map((el) => el.value)).toEqual(['Unidade 1', 'Unidade 2'])
+    // Mover o segundo item para a Unidade 2.
+    const mover = document.querySelector<HTMLSelectElement>(
+      '[aria-label="Unidade de Patrulha Espacial"]',
+    )
+    const segunda = titulos[1]?.id.replace('unidade-', '') ?? ''
+    await act(async () => {
+      if (!mover) throw new Error('sem seletor')
+      mover.value = segunda
+      mover.dispatchEvent(new Event('change', { bubbles: true }))
+    })
+    await settle()
+    // O baú da última unidade é o baú da trilha; prêmio próprio.
+    expect(text()).toContain('Baú da trilha (fim da última unidade)')
+    await click(document.querySelector(`#bau-padrao-${segunda}`))
+    expect(input(`#bau-xp-${segunda}`)?.value).toBe('60')
+    calls.length = 0
+    await click(button('Publicar alterações'))
+    const patch = calls.find((call) => call.method === 'PATCH')?.body as {
+      units?: { id: string; title: string; chest: unknown }[]
+      items?: { id: string; unit?: string }[]
+    }
+    expect(patch?.units?.map((unit) => [unit.title, unit.chest])).toEqual([
+      ['Unidade 1', null],
+      ['Unidade 2', { xp: 60, coins: 35 }],
+    ])
+    expect(patch?.items?.map((item) => item.unit)).toEqual([patch?.units?.[0]?.id, segunda])
     await act(async () => root.unmount())
   })
 })

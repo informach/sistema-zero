@@ -11,6 +11,8 @@ import {
   bandTrackCourseAudience,
   bandTrackLibraryProgress,
   bandTrackStartStats,
+  bandTrackUnitDefaultTitle,
+  bandTrackUnitLine,
   LearnerTrackViewSchema,
   learnerTrackSections,
 } from './index'
@@ -235,18 +237,49 @@ describe('a biblioteca inteira como etapa (Marco B)', () => {
   })
 })
 
-describe('o baú do fim da trilha (Marco B, B4)', () => {
-  test('o padrão cresce com a faixa; a equipe muda dentro do teto', () => {
+describe('as unidades da trilha e o baú da unidade (Marco B, B4 e B5)', () => {
+  const U1 = '7a1b2c3d-4e5f-4a6b-8c7d-0e1f2a3b4c51'
+  const U2 = '7a1b2c3d-4e5f-4a6b-8c7d-0e1f2a3b4c52'
+  test('o padrão cresce com a faixa; a equipe troca dentro do teto', () => {
     expect(bandTrackChestPrize('faisca', null)).toEqual({ xp: 40, coins: 25 })
     expect(bandTrackChestPrize('realizador', undefined)).toEqual({ xp: 100, coins: 55 })
     expect(bandTrackChestPrize(null, null)).toEqual({ xp: 50, coins: 30 })
     expect(bandTrackChestPrize('construtor', { xp: 120, coins: 0 })).toEqual({ xp: 120, coins: 0 })
-    expect(BandTrackCreateSchema.parse(base).chest).toBeNull()
+  })
+
+  test('unidades com título, sem repetir; o item só aponta para unidade da trilha', () => {
+    const units = [
+      { id: U1, title: 'Primeiros passos', chest: null },
+      { id: U2, title: 'Regras e placar', chest: { xp: 80, coins: 40 } },
+    ]
+    const items = [
+      { kind: 'course', id: ID, challenge: false, unit: U1 },
+      { kind: 'activity', id: ID, challenge: false, unit: U2 },
+    ]
+    expect(BandTrackCreateSchema.safeParse({ ...base, units, items }).success).toBe(true)
+    // Sem unidades, a trilha de antes continua valendo (a "Unidade 1" implícita).
     expect(
-      BandTrackCreateSchema.safeParse({ ...base, chest: { xp: 501, coins: 10 } }).success,
+      BandTrackCreateSchema.parse({
+        ...base,
+        items: [{ kind: 'course', id: ID, challenge: false }],
+      }).units,
+    ).toEqual([])
+    expect(
+      BandTrackCreateSchema.safeParse({ ...base, units: [units[0], units[0]], items: [] }).success,
+    ).toBe(false)
+    expect(BandTrackCreateSchema.safeParse({ ...base, units: [units[0]], items }).success).toBe(
+      false,
+    )
+    expect(
+      BandTrackCreateSchema.safeParse({ ...base, units: [{ ...units[0], title: 'x' }] }).success,
     ).toBe(false)
     expect(
-      BandTrackPatchSchema.safeParse({ version: 1, chest: { xp: 80, coins: 40 } }).success,
-    ).toBe(true)
+      BandTrackPatchSchema.safeParse({
+        version: 1,
+        units: [{ ...units[1], chest: { xp: 501, coins: 1 } }],
+      }).success,
+    ).toBe(false)
+    expect(bandTrackUnitDefaultTitle(0)).toBe('Unidade 1')
+    expect(bandTrackUnitLine(1, 4)).toBe('Unidade 2 de 4')
   })
 })

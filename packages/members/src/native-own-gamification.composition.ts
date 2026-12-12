@@ -21,8 +21,8 @@ export function createNativeOwnGamification(input: {
   bands: Pick<LearnerBandService, 'readingOf'>
   tools: Pick<ToolAccessService, 'forSession'>
   ranking?: Pick<CurrentRankingService, 'monthly'>
-  /** Marco B (B4): a leitura das trilhas para o baú do fim. */
-  tracks?: Pick<LearnerTracksService, 'track'>
+  /** Marco B (B5): a leitura das trilhas para o baú de cada unidade. */
+  tracks?: Pick<LearnerTracksService, 'unitChest'>
 }) {
   return new NativeOwnGamificationService({
     actors: createCurrentLearningActorHttpGateway({

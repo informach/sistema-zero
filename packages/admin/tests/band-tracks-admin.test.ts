@@ -8,6 +8,7 @@ import {
 } from '@sistemazero/core/band-authoring'
 import type { BandTrackSummary, BandTrackView } from '@sistemazero/core/band-tracks'
 import {
+  addUnit,
   areaSpanLabel,
   bandSettingsDraft,
   bandSettingsPatch,
@@ -27,13 +28,17 @@ import {
   type MatrixCell,
   moldaLevel,
   moveItem,
+  moveItemInUnit,
   newTrackForm,
+  normalizeUnitItems,
   pintaLevel,
+  removeUnit,
   schoolReference,
   toolPolicyIssues,
   trackCreateBody,
   trackForm,
   trackFormDirty,
+  trackFormGroups,
   trackFormIssue,
   trackPatchBody,
   trackStatsLine,
@@ -590,4 +595,42 @@ test('Realizador mantém públicos explícitos na matriz, autoria e colocação 
       (item) => item.id,
     ),
   ).toEqual(expect.arrayContaining([kids.id, jogosRealizador.id]))
+})
+
+describe('as unidades no editor (Marco B, B5)', () => {
+  const item = (id: string, unit: string | null = null) => ({
+    kind: 'course' as const,
+    id,
+    title: id,
+    state: 'live' as const,
+    ageBand: null,
+    allAges: false,
+    challenge: false,
+    unit,
+  })
+  let n = 0
+  const novoId = () => `u${++n}`
+
+  test('a primeira "Nova unidade" transforma a implícita e acrescenta a segunda', () => {
+    const form = addUnit({ units: [], items: [item('a'), item('b')] }, novoId)
+    expect(form.units?.map((unit) => unit.title)).toEqual(['Unidade 1', 'Unidade 2'])
+    expect(form.items.map((entry) => entry.unit)).toEqual(['u1', 'u1'])
+    expect(addUnit(form, novoId).units?.at(-1)?.title).toBe('Unidade 3')
+  })
+
+  test('agrupar, subir dentro da unidade, apagar a unidade e a ordem que vai ao servidor', () => {
+    const units = [
+      { id: 'x', title: 'Primeira', chest: null },
+      { id: 'y', title: 'Segunda', chest: null },
+    ]
+    const form = { units, items: [item('a', 'y'), item('b', 'x'), item('c', 'y')] }
+    expect(trackFormGroups(form).map((group) => group.indexes)).toEqual([[1], [0, 2]])
+    expect(normalizeUnitItems(form).map((entry) => entry.id)).toEqual(['b', 'a', 'c'])
+    expect(moveItemInUnit(form, 2, -1).map((entry) => entry.id)).toEqual(['c', 'b', 'a'])
+    const semSegunda = removeUnit(form, 'y')
+    expect(semSegunda.units?.map((unit) => unit.id)).toEqual(['x'])
+    expect(semSegunda.items.map((entry) => entry.unit)).toEqual(['x', 'x', 'x'])
+    const semNenhuma = removeUnit({ units: [units[0] ?? units[1]], items: [item('a', 'x')] }, 'x')
+    expect([semNenhuma.units, semNenhuma.items[0]?.unit]).toEqual([[], null])
+  })
 })

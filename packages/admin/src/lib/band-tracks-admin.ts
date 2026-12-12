@@ -379,6 +379,16 @@ export interface TrackFormItem {
   readonly bandUnknown?: boolean
   /** Na etapa biblioteca inteira: quantas atividades dela estão no ar. */
   readonly libraryActivities?: number
+  /** A unidade do item (Marco B, B5); `null` ou ausente = a primeira. */
+  readonly unit?: string | null
+}
+
+/** Uma unidade da trilha no editor (Marco B, B5). O id é gerado aqui e fica estável. */
+export interface TrackFormUnit {
+  readonly id: string
+  readonly title: string
+  /** O prêmio próprio do baú; `null` = o padrão. */
+  readonly chest: BandTrackChest | null
 }
 
 export interface TrackForm {
@@ -390,8 +400,8 @@ export interface TrackForm {
   nextTrackId: string | null
   goalsText: string
   items: TrackFormItem[]
-  /** O prêmio do baú do fim (Marco B); `null` ou ausente = o padrão da faixa. */
-  chest?: BandTrackChest | null
+  /** As unidades em ordem (Marco B, B5); vazia ou ausente = a "Unidade 1" implícita. */
+  units?: TrackFormUnit[]
 }
 
 export function trackForm(track: BandTrackView): TrackForm {
@@ -403,19 +413,22 @@ export function trackForm(track: BandTrackView): TrackForm {
     ageBand: track.ageBand,
     nextTrackId: track.nextTrackId,
     goalsText: track.goals.join('\n'),
-    chest: track.chest ?? null,
+    units: (track.units ?? []).map(({ id, title, chest }) => ({ id, title, chest })),
     items: [...track.items]
       .sort((a, b) => a.position - b.position)
-      .map(({ kind, id, title, state, ageBand, allAges, challenge, libraryActivities }) => ({
-        kind,
-        id,
-        title,
-        state,
-        ageBand,
-        allAges,
-        challenge,
-        ...(kind === 'library' ? { libraryActivities: libraryActivities ?? 0 } : {}),
-      })),
+      .map(
+        ({ kind, id, title, state, ageBand, allAges, challenge, libraryActivities, unitId }) => ({
+          kind,
+          id,
+          title,
+          state,
+          ageBand,
+          allAges,
+          challenge,
+          ...(kind === 'library' ? { libraryActivities: libraryActivities ?? 0 } : {}),
+          unit: unitId ?? null,
+        }),
+      ),
   }
 }
 
@@ -478,7 +491,103 @@ export function trackFormIssue(form: TrackForm, areas: readonly LearningAreaView
 const itemKey = (item: Pick<TrackFormItem, 'kind' | 'id'>) => `${item.kind}:${item.id}`
 
 export function itemInputs(items: readonly TrackFormItem[]): BandTrackItemInput[] {
-  return items.map(({ kind, id, challenge }) => ({ kind, id, challenge }))
+  return items.map(({ kind, id, challenge, unit }) => ({
+    kind,
+    id,
+    challenge,
+    ...(unit ? { unit } : {}),
+  }))
+}
+
+// ── As unidades no editor (Marco B, B5) ─────────────────────────────────────────────────────
+
+/** Os grupos do editor: as unidades (ou a "Unidade 1" implícita) com os índices dos itens. */
+export function trackFormGroups(form: Pick<TrackForm, 'units' | 'items'>): {
+  unit: TrackFormUnit | null
+  title: string
+  indexes: number[]
+}[] {
+  const units = form.units ?? []
+  if (units.length === 0)
+    return [{ unit: null, title: 'Unidade 1', indexes: form.items.map((_, index) => index) }]
+  const groups = units.map((unit) => ({ unit, title: unit.title, indexes: [] as number[] }))
+  form.items.forEach((item, index) => {
+    const group = groups.find((entry) => entry.unit.id === item.unit) ?? groups[0]
+    group?.indexes.push(index)
+  })
+  return groups
+}
+
+/** Os itens na ordem das unidades (o que a criança vê), cada um com a unidade explícita. */
+export function normalizeUnitItems(form: Pick<TrackForm, 'units' | 'items'>): TrackFormItem[] {
+  const groups = trackFormGroups(form)
+  return groups.flatMap((group) =>
+    group.indexes.flatMap((index) => {
+      const item = form.items[index]
+      return item ? [{ ...item, unit: group.unit?.id ?? null }] : []
+    }),
+  )
+}
+
+/** Sobe ou desce um item dentro da unidade dele. */
+export function moveItemInUnit(
+  form: Pick<TrackForm, 'units' | 'items'>,
+  index: number,
+  delta: -1 | 1,
+): TrackFormItem[] {
+  const group = trackFormGroups(form).find((entry) => entry.indexes.includes(index))
+  if (!group) return [...form.items]
+  const at = group.indexes.indexOf(index)
+  const other = group.indexes[at + delta]
+  if (other === undefined) return [...form.items]
+  const next = [...form.items]
+  const a = next[index]
+  const b = next[other]
+  if (!a || !b) return next
+  next[index] = b
+  next[other] = a
+  return next
+}
+
+/**
+ * "Nova unidade": a primeira vez transforma a "Unidade 1" implícita em unidade de verdade (com
+ * os itens de agora) e acrescenta a segunda; depois, acrescenta no fim.
+ */
+export function addUnit(
+  form: Pick<TrackForm, 'units' | 'items'>,
+  newId: () => string,
+): Pick<TrackForm, 'units' | 'items'> {
+  const units = form.units ?? []
+  if (units.length === 0) {
+    const first = { id: newId(), title: 'Unidade 1', chest: null }
+    return {
+      units: [first, { id: newId(), title: 'Unidade 2', chest: null }],
+      items: form.items.map((item) => ({ ...item, unit: first.id })),
+    }
+  }
+  return {
+    units: [...units, { id: newId(), title: `Unidade ${units.length + 1}`, chest: null }],
+    items: form.items,
+  }
+}
+
+/** Tira uma unidade: os itens dela vão para a anterior (ou para a primeira que sobra). */
+export function removeUnit(
+  form: Pick<TrackForm, 'units' | 'items'>,
+  unitId: string,
+): Pick<TrackForm, 'units' | 'items'> {
+  const units = form.units ?? []
+  const at = units.findIndex((unit) => unit.id === unitId)
+  const rest = units.filter((unit) => unit.id !== unitId)
+  const target = rest[Math.max(0, at - 1)] ?? null
+  return {
+    units: rest,
+    items: form.items.map((item) =>
+      item.unit === unitId || (at === 0 && !item.unit)
+        ? { ...item, unit: target?.id ?? null }
+        : item,
+    ),
+  }
 }
 
 /** O corpo de `POST /api/members/faixas/trilhas`. */
@@ -491,8 +600,8 @@ export function trackCreateBody(form: TrackForm) {
     ageBand: form.ageBand,
     nextTrackId: form.nextTrackId,
     goals: goalsFromText(form.goalsText),
-    items: itemInputs(form.items),
-    ...(form.chest ? { chest: form.chest } : {}),
+    items: itemInputs(normalizeUnitItems(form)),
+    ...(form.units?.length ? { units: form.units } : {}),
   }
 }
 
@@ -516,15 +625,26 @@ export function trackPatchBody(
   if (form.nextTrackId !== before.nextTrackId) patch.nextTrackId = form.nextTrackId
   const goals = goalsFromText(form.goalsText)
   if (goals.join('\n') !== goalsFromText(before.goalsText).join('\n')) patch.goals = goals
+  const items = normalizeUnitItems(form)
+  const beforeItems = normalizeUnitItems(before)
   const sameItems =
-    form.items.length === before.items.length &&
-    form.items.every((item, index) => {
-      const other = before.items[index]
-      return other && itemKey(item) === itemKey(other) && item.challenge === other.challenge
+    items.length === beforeItems.length &&
+    items.every((item, index) => {
+      const other = beforeItems[index]
+      return (
+        other &&
+        itemKey(item) === itemKey(other) &&
+        item.challenge === other.challenge &&
+        (item.unit ?? null) === (other.unit ?? null)
+      )
     })
-  if (!sameItems) patch.items = itemInputs(form.items)
-  const chest = form.chest ?? null
-  if (JSON.stringify(chest) !== JSON.stringify(before.chest ?? null)) patch.chest = chest
+  const sameUnits = JSON.stringify(form.units ?? []) === JSON.stringify(before.units ?? [])
+  // As unidades e os itens vão juntos (o servidor confere que cada item está numa unidade dela).
+  if (!sameItems || !sameUnits) {
+    patch.items = itemInputs(items)
+    if ((form.units ?? []).length > 0 || (before.units ?? []).length > 0)
+      patch.units = [...(form.units ?? [])]
+  }
   if (extra.status !== undefined && extra.status !== track.status) patch.status = extra.status
   if (extra.archived !== undefined && extra.archived !== track.archived)
     patch.archived = extra.archived

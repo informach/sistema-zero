@@ -1397,25 +1397,16 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
   }
 
   /**
-   * Marco B (B4): os baús da trilha. O da etapa abre os baús das unidades terminadas do curso de
-   * uma vez; o do fim, o prêmio da trilha inteira feita. Escrita: a sessão em leitura é recusada.
+   * Marco B (B5): o baú no fim de uma unidade da trilha (abre junto os baús dos módulos dos
+   * cursos da unidade). Escrita: a sessão em leitura é recusada.
    */
-  const courseChestClaim = {
-    POST: async (_req: Request, ctx: { params: Promise<{ slug: string }> }) => {
+  const trackUnitChestClaim = {
+    POST: async (_req: Request, ctx: { params: Promise<{ id: string; unitId: string }> }) => {
       const readonly = await requireWritableSession()
       if (readonly) return readonly
-      const { slug } = await ctx.params
-      const { status, body } = await members.claimCourseChest(slug)
-      return NextResponse.json(body ?? { ok: status === 200 }, { status })
-    },
-  }
-  const trackChestClaim = {
-    POST: async (_req: Request, ctx: { params: Promise<{ id: string }> }) => {
-      const readonly = await requireWritableSession()
-      if (readonly) return readonly
-      const { id } = await ctx.params
-      if (!UUID_RE.test(id)) return invalidInput()
-      const { status, body } = await members.claimTrackChest(id)
+      const { id, unitId } = await ctx.params
+      if (!UUID_RE.test(id) || !UUID_RE.test(unitId)) return invalidInput()
+      const { status, body } = await members.claimTrackUnitChest(id, unitId)
       return NextResponse.json(body ?? { ok: status === 200 }, { status })
     },
   }
@@ -2240,8 +2231,7 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     missionsGet,
     missionClaim,
     unitChestClaim,
-    courseChestClaim,
-    trackChestClaim,
+    trackUnitChestClaim,
     studioRemix,
     studioActivityDay,
     vacationSet,

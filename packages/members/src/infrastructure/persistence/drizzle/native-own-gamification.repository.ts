@@ -401,21 +401,21 @@ export class DrizzleNativeOwnGamificationRepository implements NativeOwnGamifica
   }
 
   /**
-   * Marco B (B4): o baú da etapa do curso na trilha. Abre de uma vez os baús das unidades
-   * terminadas que ainda não foram abertos (as mesmas conferências do baú da unidade; o ledger é
-   * idempotente por unidade) e devolve a soma. Sem unidade terminada, 409 como o da unidade.
+   * Marco B (B5): os baús dos módulos de um curso da unidade da trilha. Abre de uma vez os baús
+   * dos módulos terminados que ainda não foram abertos (as mesmas conferências do baú do módulo; o
+   * ledger é idempotente por módulo) e devolve a soma. Sem módulo terminado, 409.
    */
   courseChest(context: LearningCreationContext, authorized: AuthorizedLearningCourse) {
     return this.claimUnitChests(context, authorized, { moduleId: null })
   }
 
   /**
-   * Marco B (B4): o baú do fim da trilha (`track_chest`, sourceId = trilha). Quem chama já
-   * conferiu que a trilha aparece para a criança e está inteira feita; o ledger garante um só.
+   * Marco B (B5): o baú da unidade da trilha (`track_chest`, sourceId = a unidade). Quem chama
+   * já conferiu que a unidade aparece para a criança e está feita; o ledger garante um só.
    */
   trackChest(
     context: LearningCreationContext,
-    trackId: string,
+    unitId: string,
     prize: { xp: number; coins: number },
   ) {
     return this.run(context, true, async (tx, budget) => {
@@ -432,7 +432,7 @@ export class DrizzleNativeOwnGamificationRepository implements NativeOwnGamifica
           userId: owner.userId,
           accountId: owner.accountId,
           audience,
-          events: trackChestEvents(trackId, prize),
+          events: trackChestEvents(unitId, prize),
           now,
           today: localDateSaoPaulo(now),
           privileged: false,

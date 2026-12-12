@@ -112,6 +112,7 @@ class MemoryTracks implements BandTrackRepository {
       ...record,
       goals: [...record.goals],
       sortOrder: 0,
+      units: (record.units ?? []).map((unit, position) => ({ ...unit, position })),
       version,
       updatedAt: new Date().toISOString(),
       items: record.items.map((item, position) => ({
@@ -124,6 +125,7 @@ class MemoryTracks implements BandTrackRepository {
         })(),
         allAges: false,
         position,
+        unitId: item.unit ?? null,
       })),
     }
     this.tracks.set(id, { ...view, record })
@@ -471,4 +473,41 @@ test('a biblioteca inteira como etapa (Marco B): só no Kids e, com faixa, com a
   expect(livre.items).toHaveLength(1)
   const matriz = await service.matrix()
   expect(matriz.activitiesWithoutTrack).toEqual([])
+})
+
+test('as unidades da trilha (Marco B, B5): itens nas unidades; mudar sem mandar as unidades as mantém', async () => {
+  const { service, add } = montar()
+  const nave = add(curso('construtor'))
+  const placar = add({ kind: 'activity', id: randomUUID(), ageBand: 'construtor' })
+  const u1 = randomUUID()
+  const u2 = randomUUID()
+  const track = await service.create(
+    ADMIN,
+    trilha({
+      units: [
+        { id: u1, title: 'Primeiros passos', chest: null },
+        { id: u2, title: 'Placar', chest: { xp: 90, coins: 40 } },
+      ],
+      items: [
+        { kind: 'course', id: nave.id, challenge: false, unit: u1 },
+        { kind: 'activity', id: placar.id, challenge: false, unit: u2 },
+      ],
+    }),
+  )
+  expect(track.units?.map((unit) => [unit.title, unit.position])).toEqual([
+    ['Primeiros passos', 0],
+    ['Placar', 1],
+  ])
+  const renamed = await service.update(ADMIN, track.id, { version: 1, name: 'Outro nome bom' })
+  expect(renamed.units?.map((unit) => unit.id)).toEqual([u1, u2])
+  expect(renamed.items.map((item) => item.unitId)).toEqual([u1, u2])
+  // Tirar a unidade sem mover o item dela recusa.
+  expect(
+    await recusa(() =>
+      service.update(ADMIN, track.id, {
+        version: 2,
+        units: [{ id: u1, title: 'Primeiros passos', chest: null }],
+      }),
+    ),
+  ).toContain('unidade que não existe')
 })

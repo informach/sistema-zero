@@ -288,3 +288,62 @@ test('a etapa biblioteca inteira (Marco B): as atividades em ordem com o feito; 
   const feita = await tudo.forLearner(CRIANCA, KIDS)
   expect([feita.official[0]?.items[0]?.done, feita.official[0]?.done]).toEqual([true, 1])
 })
+
+test('as unidades da trilha (Marco B, B5): itens agrupados, andamento e o baú de cada unidade', async () => {
+  const U1 = '00000000-0000-4000-8000-0000000000c1'
+  const U2 = '00000000-0000-4000-8000-0000000000c2'
+  const { service } = montar('faisca', {
+    async published() {
+      return [
+        {
+          ...trilha('faisca', 'faisca', [
+            item('moedas', { unitId: U2 }),
+            item('farol', { unitId: U1 }),
+            item('placar', { kind: 'activity', unitId: U2 }),
+          ]),
+          units: [
+            { id: U1, title: 'Primeiros passos', position: 0, chest: null },
+            { id: U2, title: 'Placar e vidas', position: 1, chest: { xp: 20, coins: 10 } },
+          ],
+        },
+      ]
+    },
+    async courseUnitChests() {
+      return new Map([['farol', { units: 2, opened: 2 }]])
+    },
+    async openedTrackChests() {
+      return new Set([U1])
+    },
+  })
+  const view = await service.forLearner(CRIANCA, KIDS)
+  const track = view.official[0]
+  expect(track?.items.map((entry) => entry.id)).toEqual(['farol', 'moedas', 'placar'])
+  expect(track?.units).toEqual([
+    {
+      id: U1,
+      title: 'Primeiros passos',
+      start: 0,
+      count: 1,
+      done: 1,
+      chest: { state: 'aberto', xp: 50, coins: 30 },
+    },
+    {
+      id: U2,
+      title: 'Placar e vidas',
+      start: 1,
+      count: 2,
+      done: 1,
+      chest: { state: 'fechado', xp: 20, coins: 10 },
+    },
+  ])
+  const plano = await service.unitChest(CRIANCA, KIDS, 'faisca', U2)
+  expect(plano.plan).toEqual({
+    courseSlugs: ['moedas'],
+    pendingModules: 0,
+    allModules: 0,
+    extra: { xp: 20, coins: 10 },
+  })
+  // O adulto não tem unidades na leitura (sem baú).
+  const adulto = await service.forLearner(ADULTO, FAMILIA)
+  expect(adulto.official[0]?.units).toBeUndefined()
+})
