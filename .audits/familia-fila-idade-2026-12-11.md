@@ -15,6 +15,18 @@ O CI focado automático exige o CI completo pelo alcance de49 pacotes; essa
 recusa de escopo não é qualificação completa nem falha funcional ignorada.
 Nova rodada remota SQL necessária antes de promover qualquer mudança privada.
 
+385d0bd72d: o job Members remoto passou, incluindo as127 provas SQL e os dois
+cenários Auth→Members reais. A qualificação total dessa rodada ainda está em curso.
+
+Acrescentada medição somente na nuvem, em banco GUID descartável com20.001
+alocações sintéticas. O leitor real precisa priorizar um perfil ao fim da ordem
+UUID, devolver20 candidatos em até2 consultas, repetir o mesmo resultado em10
+amostras sequenciais e permitir inspeção EXPLAIN ANALYZE/BUFFERS e GENERIC_PLAN
+dos SQL reais capturados pelo logger Drizzle. O artefato exporta apenas métricas
+e nomes de índices, nunca SQL, parâmetros, identificadores ou datas pessoais.
+Não há limiar temporal frágil nem alegação de carga/p95 de produção; são medições
+sequenciais para identificar o plano antes de qualquer otimização.
+
 efc760cc89/QA48903988517: os12 outros jobs passaram; Members falhou apenas nos
 dois novos SQL da inbox. Causa exata: o Drizzle emite SET TRANSACTION vazio quando
 recebe config{}. O ramo de escrita agora omite o argumento (undefined), mantendo
