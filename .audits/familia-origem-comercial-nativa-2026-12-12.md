@@ -24,3 +24,12 @@ cenários e encontrou ausência do registro histórico de admissão no Members n
 (`KIDS_JOURNEY_UNAVAILABLE`). O helper passou a executar o worker real antes da ponte, em lugar de
 apenas declarar Auth ready. Essa correção ainda aguarda a nova prova SQL; não é declaração de CI
 completo aprovado nem de implantação em staging.
+
+A rodada 9b1f91387b confirmou que o registro legado existe, mas o histórico ainda exige a
+conferência de geração/domínios (`LEARNING_SUBJECT_CLASSIFICATION_REQUIRED`). O helper passou
+a executar `JourneyHistoryReviewService.preview/apply`, com inspeção e lifecycle do Auth por HTTP,
+operador de teste real e transação real do Members, conservando os snapshots observados. Não
+declara um domínio legado como vazio, não apaga seu registro e não enfraquece a trava do produto.
+O nome original da criança sintética também foi conservado para as asserções do certificado.
+Essa nova montagem ainda aguarda a matriz SQL. Verificar a cobertura dos domínios históricos em
+staging antes de ativar a interface Owned; dados não classificados exigem o fluxo de preservação.

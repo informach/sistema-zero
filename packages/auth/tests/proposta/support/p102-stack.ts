@@ -28,12 +28,18 @@ import { drizzle } from 'drizzle-orm/postgres-js'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { Elysia } from 'elysia'
 import postgres from 'postgres'
+import { JourneyHistoryReviewService } from '../../../../members/src/application/gamification/journey-history-review.service'
+import { createHistoryIdentitySourceHttpGateway } from '../../../../members/src/infrastructure/gateways/history-identity-source-http.gateway'
+import { createLearningEventDeliveryLifecycleHttpGateway } from '../../../../members/src/infrastructure/gateways/learning-event-delivery-lifecycle-http.gateway'
+import { DrizzleJourneyHistoryReviewRepository } from '../../../../members/src/infrastructure/persistence/drizzle/journey-history-review.repository'
+import { schema as membersSchema } from '../../../../members/src/infrastructure/persistence/drizzle/schema'
 import { ConsentService } from '../../../src/application/consents/consent.service'
 import { FamilyMembershipService } from '../../../src/application/family/family-membership.service'
 import { GuardianService } from '../../../src/application/guardians/guardian.service'
 import { GuardianGovernanceService } from '../../../src/application/guardians/guardian-governance.service'
 import { GuardianInvitationService } from '../../../src/application/guardians/guardian-invitation.service'
 import { AdultRemovalOrchestratorService } from '../../../src/application/internal/adult-removal-orchestrator.service'
+import { InspectHistoryIdentitiesService } from '../../../src/application/internal/inspect-history-identities.service'
 import { ParentReportDeliveryService } from '../../../src/application/internal/parent-report-delivery.service'
 import { ParentReportGamesService } from '../../../src/application/internal/parent-report-games.service'
 import { ReadAccessIdentityService } from '../../../src/application/internal/read-access-identity.service'
@@ -87,6 +93,7 @@ import { DrizzleGuardianAuthorizationRepository } from '../../../src/infrastruct
 import { DrizzleGuardianGovernanceRepository } from '../../../src/infrastructure/persistence/drizzle/guardian-governance.repository'
 import { DrizzleGuardianInvitationRepository } from '../../../src/infrastructure/persistence/drizzle/guardian-invitation.repository'
 import { DrizzleGuardianshipPolicyRepository } from '../../../src/infrastructure/persistence/drizzle/guardianship-policy.repository'
+import { DrizzleHistoryIdentityInspectionRepository } from '../../../src/infrastructure/persistence/drizzle/history-identity-inspection.repository'
 import { DrizzleLearnerCertificateIdentityRepository } from '../../../src/infrastructure/persistence/drizzle/learner-certificate-identity.repository'
 import { DrizzleLearnerLegacyAccessOriginRepository } from '../../../src/infrastructure/persistence/drizzle/learner-legacy-access-origin.repository'
 import { DrizzleLearnerLegacyAccessOriginV2Repository } from '../../../src/infrastructure/persistence/drizzle/learner-legacy-access-origin-v2.repository'
@@ -124,6 +131,7 @@ import {
 } from '../../../src/interfaces/http/routes/family-authority.routes'
 import { familyMembershipRoutes } from '../../../src/interfaces/http/routes/family-membership.routes'
 import { guardianAuthorizationRoutes } from '../../../src/interfaces/http/routes/guardian-authorization.routes'
+import { historyIdentityInspectionRoutes } from '../../../src/interfaces/http/routes/history-identity-inspection.routes'
 import { internalProfileAgeBandsRoutes } from '../../../src/interfaces/http/routes/internal-profile-age-bands.routes'
 import { internalProfileIdentitiesRoutes } from '../../../src/interfaces/http/routes/internal-profile-identities.routes'
 import { learnerCertificateIdentityRoutes } from '../../../src/interfaces/http/routes/learner-certificate-identity.routes'
@@ -492,6 +500,14 @@ export async function startP102Stack(configuredUrl: string) {
       .use(
         learnerStorageRoutes({
           service: new ReadLearnerStorageService(new DrizzleLearnerStorageRepository(db, clock)),
+          internalToken: tokens.authInternal,
+        }),
+      )
+      .use(
+        historyIdentityInspectionRoutes({
+          service: new InspectHistoryIdentitiesService(
+            new DrizzleHistoryIdentityInspectionRepository(db, clock),
+          ),
           internalToken: tokens.authInternal,
         }),
       )
@@ -868,7 +884,7 @@ export async function startP102Stack(configuredUrl: string) {
     /** Historical profile, then the real legacy-to-guardianship bridge. No native creation intent. */
     async function prepareHistoricalChild(
       home: Awaited<ReturnType<typeof household>>,
-      name = 'Criança Histórica',
+      name = 'Criança Sintética',
     ) {
       const historical = ProfileAggregate.create({
         id: randomUUID(),
@@ -904,6 +920,30 @@ export async function startP102Stack(configuredUrl: string) {
           clock(),
           randomUUID,
         )
+      })
+      // Classify the genuine legacy admission through current Auth facts and the real review
+      // transaction. Never relabel legacy data as a fresh empty domain to bypass its fence.
+      const operator = await superadmin(),
+        sourceOptions = { baseUrl: authUrl, internalToken: tokens.authInternal, clock },
+        review = new JourneyHistoryReviewService({
+          identities: createHistoryIdentitySourceHttpGateway(sourceOptions),
+          lifecycle: createLearningEventDeliveryLifecycleHttpGateway(sourceOptions),
+          repository: new DrizzleJourneyHistoryReviewRepository(
+            drizzle(membersSql, { schema: membersSchema, casing: 'snake_case' }),
+            clock,
+          ),
+          clock,
+        }),
+        selection = {
+          operationId: randomUUID(),
+          subject: { kind: 'learner_profile', profileId: historical.id },
+          domains: ['gamification', 'curriculum', 'persona', 'creations'],
+        },
+        preview = await review.preview(operator, selection)
+      await review.apply(operator, {
+        ...selection,
+        confirmPreservedHistory: true,
+        expectedSnapshots: preview.expectedSnapshots,
       })
       return historical.id
     }
