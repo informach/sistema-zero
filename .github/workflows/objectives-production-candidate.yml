@@ -10,9 +10,34 @@ on:
       - .github/workflows/objectives-production-candidate.yml
       - packages/**
   workflow_dispatch:
+    inputs:
+      qualification_run:
+        type: string
+        default: ''
+      qualification_sha:
+        type: string
+        default: ''
 permissions:
   contents: read
+  actions: read
 jobs:
+  prepare-python-promotion:
+    if: github.event_name == 'workflow_dispatch' && inputs.qualification_run != ''
+    uses: ./.github/workflows/objectives-python-promotion-prepare.yml
+    with:
+      qualification_run: ${{ inputs.qualification_run }}
+      qualification_sha: ${{ inputs.qualification_sha }}
+  runtime-configuration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: packages/studio-runtime/scripts
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test packages/studio-runtime/scripts/runtime-python-release-config.test.mjs packages/studio-runtime/scripts/runtime-release-bindings.test.mjs
   module-initialization:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
