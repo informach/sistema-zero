@@ -1,6 +1,35 @@
 # Cobertura da revisão integral
 
 ## Registro de12/12/2026 — revisão ainda em execução
+Atualização mais recente: QA49017378573/cb44e39f5a concluiu todos os19grupos com sucesso,
+incluindo o novo lote de trabalho escolar em SQL e a seleção de três históricos de escolas
+distintas em PostgreSQL16/18. A primeira montagem do teste usava três bilhetes da mesma escola
+para o mesmo perfil; a regra de vínculo recusou corretamente. A montagem foi corrigida, sem
+afrouxar a regra. FULL49017377360/cb44 encontrou somente a fixture SSR de duplas sem usePathname
+até esta leitura; corrigida596a1521a2 com reprodução antes/depois e prova SSR verde.
+
+O catálogo de estudo agora separa descrições publicadas dos fatos pessoais. O novo endpoint
+protegido `/members/catalog/metadata` não lê matrículas, marcos ou registro do perfil; o SDK
+valida o contrato estrito do Core e usa escopo de conta só para essas descrições. Início,
+Aprender e trilhas projetam acesso, marcos e progresso da coleção nativa já lida, por UUID.
+Um curso disponível nessa coleção continua visível quando sai da vitrine; data/oferta ausentes
+não são inventadas. A busca por slug e o find por cartão no Início foram removidos. O catálogo
+comercial e a leitura parental existentes conservam os próprios consumidores. Tipos/constantes
+de dificuldade global e eixo agora têm fonte única; não representam classificação por faixa.
+Prova antes/depois rejeita flags da conta, conserva marcos do sujeito e impede transferência
+de progresso por slug reutilizado.28casosfocais/138asserts em9arquivos passaram, incluindo a
+recusa explícita de sessão infantil no público adulto padrão.
+A qualificação remota e a seleção principal D/SID/P continuam pendentes; o flag permaneceOFF.
+
+O diagnóstico Gateway está preservado como ancestral da integração pública365e2a33f6,
+CI49017600169 ainda em execução. A ondaa67 foi cancelada antes de implantar. Um log correlacionado
+das19:30UTC mostrouHub503na primeira chamada GET /hub/admin/pending e reabertura do circuito na
+segunda tentativa. Isso não prova um circuito permanentemente preso nem sua correção por restart.
+Tokens/hosts/portas Hub→Auth/Members conferem. Do Hub real, a fonte Auth recusou corpo inválido400
+e ator aleatório inexistente200/denied em21ms; é uma prova negativa, sem identidade humana,
+credencial inventada ou concessão positiva. A causa do503de moderação ainda está aberta.
+
+Registros anteriores:
 Atualização de infraestrutura: a identidade privada CI era legível, mas sua chave pública não
 estava registrada no contexto da credencial API. Registro da chave pública existente pelo CLI
 oficial, sem trocar segredos ou remover chaves:49015055506 passou; leitura independente posterior

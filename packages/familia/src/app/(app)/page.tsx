@@ -15,13 +15,13 @@ import { SavedShelf } from '@/components/familia/home/saved-shelf'
 import { SchoolOnlyHome } from '@/components/familia/school/school-only-home'
 import { greetingFor } from '@/lib/course-levels'
 import { nextLessonOf } from '@/lib/course-outline'
-import { type LearnCourse, nextTrackCourse, savedShelf } from '@/lib/learn-shelves'
+import { nextTrackCourse, savedShelf, studyCatalogCourses } from '@/lib/learn-shelves'
 import { readFamilyChildren } from '@/server/family-children'
 import {
   getMyCourse,
   getTeacherThreadsUnreadReadonly,
-  listCatalog,
   listMyCourses,
+  listPublishedCatalogMetadataReadonly,
   listSavedCoursesReadonly,
   listTeacherThreadsReadonly,
 } from '@/server/members'
@@ -52,7 +52,7 @@ export default async function HomePage() {
     Promise.resolve(collection),
     listTeacherThreadsReadonly().catch(() => null),
     getTeacherThreadsUnreadReadonly().catch(() => null),
-    listCatalog().catch(() => null),
+    listPublishedCatalogMetadataReadonly().catch(() => null),
     listSavedCoursesReadonly().catch(() => null),
     readFamilyChildren(user),
     user && isOwnAdultAccountSession(user) ? readPublicIdentityReadonly() : null,
@@ -76,18 +76,9 @@ export default async function HomePage() {
       ? (unread.body?.count ?? 0)
       : recentThreads.filter((thread) => thread.unread).length
 
-  const catalogCourses = catalog?.status === 200 ? (catalog.body?.courses ?? []) : []
-  const progressBySlug = new Map(myCourses.map((item) => [item.courseSlug, item.progress]))
   const savedCourses = savedShelf(
     saved?.status === 200 ? (saved.body?.courses ?? []) : [],
-    catalogCourses.map(
-      (item): LearnCourse => ({
-        ...item,
-        progress: progressBySlug.get(item.courseSlug) ?? null,
-        continueLessonId:
-          myCourses.find((mine) => mine.courseId === item.courseId)?.continueLessonId ?? null,
-      }),
-    ),
+    studyCatalogCourses(catalog ?? [], myCourses),
   )
   const childLater = identity?.welcomeAudience === 'child_later' && children.length === 0
   const onlyChild = children.length === 1 ? children[0] : null

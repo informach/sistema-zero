@@ -1,6 +1,7 @@
 import type { CourseLearner } from '@sistemazero/core/course/learner'
 import type { CourseModality } from '@sistemazero/core/course/modality'
 import type { ModuleAnimation } from '@sistemazero/core/course/module-animation'
+import { COURSE_LEVELS, COURSE_TRACKS } from '@sistemazero/core/course/published-catalog'
 import type { CourseDestination, CourseOrigin } from './course-distribution'
 import type { LessonBlockContent, LessonBlockKind } from './lesson-block'
 
@@ -31,15 +32,7 @@ export type CourseAudience = (typeof COURSE_AUDIENCES)[number]
  * conta para o nível, NÃO recebe trava de curso-base. Lote FC1 (07/12/2026): a posição na Jornada
  * (`career_slot`/`journey_role`) saiu do domínio; as colunas ficam no banco como histórico.
  */
-export const COURSE_LEVELS = [
-  // Degrau de ENTRADA da jornada (14/08): 1 posicao so, o curso que a Faisca faz.
-  // Sempre com track `2d` (o unico degrau valido e `primeiros-passos-2d`).
-  'primeiros-passos',
-  'iniciante',
-  'intermediario',
-  'avancado',
-  'lenda',
-] as const
+export { COURSE_LEVELS }
 export type CourseLevel = (typeof COURSE_LEVELS)[number]
 
 /**
@@ -47,7 +40,7 @@ export type CourseLevel = (typeof COURSE_LEVELS)[number]
  * pedagógico ("Iniciante 2D" … "Avançado 3D") que alimenta a jornada de 8 níveis.
  * Default `2d` (cursos existentes; o professor re-tagueia os 3D no admin).
  */
-export const COURSE_TRACKS = ['2d', '3d'] as const
+export { COURSE_TRACKS }
 export type CourseTrack = (typeof COURSE_TRACKS)[number]
 
 /**

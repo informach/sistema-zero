@@ -12,6 +12,7 @@ import type {
   CommunityAgreementCommand,
   CommunityAgreementState,
 } from '@sistemazero/core/community-agreements'
+import { PublishedCourseCatalogSchema } from '@sistemazero/core/course/published-catalog'
 import { creatorCommunityAccessRef } from '@sistemazero/core/creations'
 import type { ParentDashboard } from '@sistemazero/core/family-identity/parent-dashboard'
 import type { FamilyShowcaseQuery, FamilyShowcaseView } from '@sistemazero/core/family-membership'
@@ -586,6 +587,14 @@ export function createMembersClient(
         },
       }),
   )
+  const publishedCatalogReadonlyCached = cache(async () => {
+    const result = await gw.gatewayFetchReadonly('/members/catalog/metadata', {
+      learningScope: 'account',
+      query: { audience },
+    })
+    const parsed = PublishedCourseCatalogSchema.safeParse(result.body)
+    return result.status === 200 && parsed.success ? parsed.data.courses : null
+  })
   // Quem pergunta pelo Molda e pelo Estúdio no mesmo render (a página /molda e o menu) faz uma
   // ida só.
   const moldaAccessReadonlyCached = cache(
@@ -644,7 +653,10 @@ export function createMembersClient(
       })
     },
 
-    /** Catálogo "Todos os cursos" (published da vitrine + flag hasAccess do aluno). */
+    /** Descrições publicadas, sem flags de licença, progresso ou sujeito selecionado. */
+    listPublishedCatalogMetadataReadonly: publishedCatalogReadonlyCached,
+
+    /** Catálogo comercial da conta; o estudo usa metadados + coleção nativa do sujeito. */
     listCatalog(): Promise<GatewayResponse<{ courses: CatalogCourseView[] }>> {
       return gw.gatewayFetch('/members/catalog', { query: { audience } })
     },

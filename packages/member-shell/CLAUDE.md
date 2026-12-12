@@ -1,5 +1,13 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Descrições de curso independentes do estudo (revisão Família, 12/12/2026)
+
+`listPublishedCatalogMetadataReadonly` é cacheada por render e usa `learningScope: account`:
+só aceita o contrato público estrito do Core, sem sinal de licença, progresso ou marcos.
+O consumidor faz a projeção com a coleção nativa do sujeito, que mantém `current_subject`.
+A leitura não precisa de outra consulta Auth ou de matrículas/marcos da conta para montar o
+catálogo. `/members/catalog` continua sendo a leitura comercial dos consumidores existentes.
+
 ## Consulta do acervo sem edição (revisão Família, 12/12/2026)
 
 `creator/own-creation-library` usa somente lista e download do transporte existente, sem montar

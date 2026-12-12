@@ -21,8 +21,13 @@ const course = {
   title: 'Meu primeiro jogo',
   subtitle: null,
   coverImageUrl: null,
-  hasAccess: true,
+  audience: 'adult',
+  level: 'iniciante',
+  track: '2d',
   salesPageUrl: null,
+  salesOfferRef: null,
+  description: null,
+  createdAt: '2026-12-01T00:00:00.000Z',
 }
 mock.module('@/server/members', () => ({
   // This fixture exercises adult courses; the independent parental sources are available and empty.
@@ -37,6 +42,8 @@ mock.module('@/server/members', () => ({
           ? [
               {
                 ...course,
+                access: { accessType: 'course', expiresAt: null },
+                milestones: { completed: false, showcased: false },
                 progress: { completedLessons: 0, totalLessons: 4, percent: 0 },
                 continueLessonId: 'first-lesson',
               },
@@ -44,11 +51,9 @@ mock.module('@/server/members', () => ({
           : [],
     },
   }),
-  listCatalog: async () => {
+  listPublishedCatalogMetadataReadonly: async () => {
     if (mode === 'throws') throw new Error('transport unavailable')
-    return mode === 'failed'
-      ? { status: 503, body: null }
-      : { status: 200, body: { courses: mode === 'started' ? [course] : [] } }
+    return mode === 'failed' ? null : mode === 'started' ? [course] : []
   },
   listSavedCoursesReadonly: async () => ({ status: 200, body: { courses: [] } }),
   // Trilhas por faixa (U2): Aprender lê os filhos (as faixas e os guias); sem rosto, o padrão.

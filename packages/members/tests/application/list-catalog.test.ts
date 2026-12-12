@@ -50,6 +50,33 @@ function build() {
 }
 
 describe('ListCatalogService (catálogo "Todos os cursos")', () => {
+  test('descrições publicadas não leem conta, licença, marcos ou registro de perfil', async () => {
+    const courses = new InMemoryCourseRepository()
+    const unexpected = async () => {
+      throw new Error('Unexpected personal fact read')
+    }
+    const service = new ListCatalogService(
+      courses,
+      { listActiveByUser: unexpected },
+      { listCourseMilestones: unexpected },
+      clock,
+      { owners: unexpected },
+    )
+    const published = makeCourse({ slug: 'descricao', title: 'Descrição publicada' })
+    courses.courses.push(
+      published,
+      makeCourse({ slug: 'rascunho', title: 'Rascunho', status: 'draft' }),
+      makeCourse({ slug: 'arquivado', title: 'Arquivado', status: 'archived' }),
+    )
+    const result = await service.publishedMetadata('adult')
+    expect(result.courses.map((course) => course.courseId)).toEqual([published.id])
+    expect(Object.hasOwn(result.courses[0]!, 'hasAccess')).toBe(false)
+    expect(Object.hasOwn(result.courses[0]!, 'accessReason')).toBe(false)
+    expect(Object.hasOwn(result.courses[0]!, 'milestones')).toBe(false)
+    expect(Object.hasOwn(result.courses[0]!, 'progress')).toBe(false)
+    expect(await service.publishedMetadata('adult', 'parents')).toEqual({ courses: [] })
+  })
+
   test('lista só cursos published, dos mais antigos aos mais novos (ordem de criação)', async () => {
     const { courses, service } = build()
     courses.courses.push(

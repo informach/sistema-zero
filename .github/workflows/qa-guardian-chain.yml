@@ -86,6 +86,7 @@ jobs:
           packages/core/tests/profile-merge.test.ts packages/core/tests/profile-merge-staff-revert.test.ts
           packages/auth/tests/unit/profile-merge.service.test.ts
           packages/auth/tests/unit/members-school-provisional-work-gateway.test.ts
+          packages/core/src/course/published-catalog.test.ts
           packages/auth/tests/unit/profile-age.test.ts
           packages/auth/tests/unit/guardian-governance-service.test.ts
       - name: Coortes e regressões do trabalhador da junção com sessões reais
@@ -218,6 +219,8 @@ jobs:
           packages/members/tests/integration/studio-unlocks-route.test.ts
           packages/members/tests/integration/native-own-gamification.test.ts
           packages/members/tests/integration/owned-creative-tools-access.test.ts
+          packages/members/tests/integration/published-catalog.test.ts
+          packages/members/tests/application/list-catalog.test.ts
           packages/members/tests/unit/free-tool-access.service.test.ts
           packages/members/tests/unit/owned-pensa-board.test.ts
           packages/members/tests/unit/kids-profile-admission.test.ts
@@ -296,6 +299,12 @@ jobs:
           ./tests/owned-lesson-draft-cloud.test.ts
           ./tests/creation-library-pages.test.ts
           ./tests/own-creation-library.test.ts
+      - name: Catálogo nativo e páginas SSR de estudo
+        working-directory: packages/familia
+        run: >-
+          bun --no-env-file test tests/study-catalog.test.ts
+          tests/learn-catalog-read.test.ts tests/parent-course-availability.test.ts
+          tests/pairs-page.test.ts
       - name: Autoridade parental original em leituras e conversas SQL
         working-directory: packages/members
         env:

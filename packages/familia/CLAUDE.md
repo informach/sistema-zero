@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/familia
 
+## O catálogo acompanha o sujeito do estudo (revisão, 12/12/2026)
+
+Início, Aprender e a trilha leem `listPublishedCatalogMetadataReadonly` para a descrição e usam
+`studyCatalogCourses` com a coleção nativa já carregada para acesso, marcos e progresso.
+Não usar flags comerciais ou marcos da conta para apresentar outro histórico selecionado.
+O casamento é pelo UUID do curso; slug reutilizado não herda progresso. Um curso disponível
+na coleção nativa continua visível quando sai da vitrine, sem inventar data ou oferta ausentes.
+O Início não cruza mais progresso por slug nem faz `find` de toda a coleção para cada cartão.
+Falha da vitrine é independente dos cursos próprios e do catálogo para pais. A escolha principal
+de histórico segue desligada até qualificar todos os leitores e o documento D/SID/P completos.
+
 ## A junção do perfil da escola no da família (lote M do Sistema Zero Escola, 08/12/2026)
 
 - **Tela:** `components/familia/school/profile-merge-flow.tsx` (a prévia, o que fica no perfil da

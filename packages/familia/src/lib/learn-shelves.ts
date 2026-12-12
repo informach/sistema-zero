@@ -1,8 +1,9 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { LearnerTrackItemView, LearnerTracksView } from '@sistemazero/core/band-tracks'
+import type { PublishedCourseMetadata } from '@sistemazero/core/course/published-catalog'
 import type { SavedCourseView } from '@sistemazero/core/learning-identity'
 import { isCourseDone } from '@/lib/course-levels'
-import type { CatalogCourseView, CourseProgress } from '@/lib/types'
+import type { CatalogCourseView, CourseProgress, MyCourseView } from '@/lib/types'
 
 /**
  * As prateleiras do Aprender (proposta Família 1.8, 04/12/2026), puras: quem decide acesso,
@@ -43,6 +44,47 @@ export function learnCoursesOf(
     continueLessonId: byId.get(course.courseId)?.continueLessonId ?? null,
     ...(options.forParents ? { forParents: true } : {}),
   }))
+}
+
+/** Os fatos do cartão vêm da coleção nativa, sem reaproveitar flags comerciais da conta. */
+function studyCardFacts(study: MyCourseView | undefined) {
+  return {
+    hasAccess: study !== undefined,
+    accessReason: study?.accessReason,
+    milestones: study?.milestones ?? { completed: false, showcased: false },
+    progress: study?.progress ?? null,
+    continueLessonId: study?.continueLessonId ?? null,
+  }
+}
+
+/** Une pelo UUID e conserva os cursos próprios que saíram da vitrine. */
+export function studyCatalogCourses(
+  catalog: readonly PublishedCourseMetadata[],
+  mine: readonly MyCourseView[],
+): LearnCourse[] {
+  const byId = new Map(mine.map((course) => [course.courseId, course]))
+  const result: LearnCourse[] = catalog.map((metadata) => {
+    return {
+      ...metadata,
+      ...studyCardFacts(byId.get(metadata.courseId)),
+    }
+  })
+  // O curso arquivado pode continuar disponível para quem o comprou.
+  const publishedIds = new Set(catalog.map((course) => course.courseId))
+  for (const study of mine) {
+    if (publishedIds.has(study.courseId)) continue
+    result.push({
+      courseId: study.courseId,
+      courseSlug: study.courseSlug,
+      title: study.title,
+      subtitle: study.subtitle,
+      coverImageUrl: study.coverImageUrl,
+      level: study.level,
+      track: study.track,
+      ...studyCardFacts(study),
+    })
+  }
+  return result
 }
 
 /** Acrescenta os cursos para pais depois dos da vitrine adulta, sem repetir curso. */

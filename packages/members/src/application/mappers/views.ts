@@ -1,6 +1,7 @@
 import { signatureCredentialLines } from '@sistemazero/core/course/certificate'
 import type { CourseDestination, CourseOrigin } from '@sistemazero/core/course/distribution'
 import type { ModuleAnimation } from '@sistemazero/core/course/module-animation'
+import type { PublishedCourseMetadata } from '@sistemazero/core/course/published-catalog'
 import type {
   LessonRequirement,
   SectionCompletionView,
@@ -559,35 +560,13 @@ export function toMyCourseView(
  * Card do catálogo "Todos os cursos" (descoberta/venda): todo curso `published`
  * com a flag de acesso do aluno. Sem progresso (isso é da home/detalhe).
  */
-export interface CatalogCourseView {
+export interface CatalogCourseView extends PublishedCourseMetadata {
   accessReason?: CourseAccessReason
-  /** Stable curriculum identity for explicit policy requirements; labels/slugs may change. */
-  courseId: string
-  courseSlug: string
-  title: string
-  subtitle: string | null
-  coverImageUrl: string | null
-  /** Plataforma do curso (`adult` | `kids`) — o catálogo já vem filtrado. */
-  audience: string
-  /** Dificuldade do curso (`iniciante` | `intermediario` | `avancado`). */
-  level: string
-  /** Eixo 2D/3D do curso (`2d` | `3d`) — par com `level` = degrau pedagógico. */
-  track: string
   hasAccess: boolean
   /** Marcos do aluno neste curso (ledger) — o selo do card. Kids; adulto vem zerado. */
   milestones: CourseMilestonesView
-  /** URL da página de vendas (funil) — de `course.metadata.salesPageUrl`; `null` se não setada. */
-  salesPageUrl: string | null
-  /**
-   * A oferta de venda do curso no catálogo (`metadata.salesOfferRef`, 25/11/2026): a área dos
-   * pais vende o curso fechado por ela, no mini checkout. `null` = sem venda na plataforma.
-   */
-  salesOfferRef: string | null
-  description: string | null
   /** Aulas publicadas; só no catálogo dos cursos para pais (o cartão diz "7 aulas"). */
   lessonsCount?: number
-  /** Criação do curso (ISO) — alimenta o seletor de ordem por data do catálogo. */
-  createdAt: string
 }
 
 export function toCatalogCourseView(
@@ -595,6 +574,10 @@ export function toCatalogCourseView(
   hasAccess: boolean,
   milestones: CourseMilestonesView = { completed: false, showcased: false },
 ): CatalogCourseView {
+  return { ...toPublishedCourseMetadata(course), milestones, hasAccess }
+}
+
+export function toPublishedCourseMetadata(course: Course): PublishedCourseMetadata {
   return {
     courseId: course.id,
     courseSlug: course.slug,
@@ -604,8 +587,6 @@ export function toCatalogCourseView(
     audience: course.audience,
     level: course.level,
     track: course.track,
-    milestones,
-    hasAccess,
     salesPageUrl: resolveSalesPageUrl(course),
     salesOfferRef: resolveSalesOfferRef(course),
     description: course.description,

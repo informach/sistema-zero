@@ -1,4 +1,8 @@
 import type { ModuleAnimation } from '@sistemazero/core/course/module-animation'
+import type {
+  CourseLevelSlug as PublishedCourseLevel,
+  CourseTrack as PublishedCourseTrack,
+} from '@sistemazero/core/course/published-catalog'
 import type { StudioSealedReceipt } from '@sistemazero/core/creations/studio-sealed-storage'
 import type {
   CenaVivaPredictionScene,
@@ -154,15 +158,10 @@ export interface AccessView {
  * categoria FORA da jornada (bônus da formatura, só na trilha da Lenda no kids) —
  * NÃO é degrau: `courseTierOf` devolve `undefined` p/ ela.
  */
-export type CourseLevelSlug =
-  | 'primeiros-passos'
-  | 'iniciante'
-  | 'intermediario'
-  | 'avancado'
-  | 'lenda'
+export type CourseLevelSlug = PublishedCourseLevel
 
 /** Eixo 2D/3D do curso (espelha o enum `course_track` do members). Par com `level` = degrau. */
-export type CourseTrack = '2d' | '3d'
+export type CourseTrack = PublishedCourseTrack
 
 export interface CourseProgress {
   completedLessons: number
@@ -200,6 +199,8 @@ export interface CatalogCourseView {
     | 'staff'
     // Curso para pais aberto pela chave dos cursos Kids (14/11/2026).
     | 'parents'
+    | 'family-license'
+    | 'profile-license'
   /** Stable curriculum identity for explicit policy requirements; labels/slugs may change. */
   courseId: string
   courseSlug: string
@@ -364,6 +365,8 @@ export interface MyCourseView {
     | 'staff'
     // Curso para pais aberto pela chave dos cursos Kids (14/11/2026).
     | 'parents'
+    | 'family-license'
+    | 'profile-license'
   /** Stable curriculum identity for explicit policy requirements; labels/slugs may change. */
   courseId: string
   courseSlug: string

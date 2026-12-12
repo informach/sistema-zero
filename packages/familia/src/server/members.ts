@@ -8,6 +8,7 @@ export const {
   exportOwnCertificate,
   getAvatarReadonly,
   listCatalog,
+  listPublishedCatalogMetadataReadonly,
   listParentCourses,
   listParentCatalog,
   getSaleOfferReadonly,

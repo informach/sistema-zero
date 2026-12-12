@@ -2244,6 +2244,16 @@ const config: GatewayConfigInput = {
     },
     // Catálogo "Todos os cursos" (published + flag hasAccess do aluno).
     {
+      id: 'members-catalog-metadata',
+      methods: ['GET'],
+      pathPattern: '/members/catalog/metadata',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
       id: 'members-catalog',
       methods: ['GET'],
       pathPattern: '/members/catalog',

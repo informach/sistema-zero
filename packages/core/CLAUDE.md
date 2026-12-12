@@ -1,5 +1,13 @@
 # CLAUDE.md — @sistemazero/core
 
+## Descrições publicadas e fatos do estudo (revisão Família, 12/12/2026)
+
+`course/published-catalog` define somente a descrição pública dos cursos: sem licença,
+progresso, marcos ou identidade do aluno. O contrato recusa campos pessoais adicionais e IDs
+duplicados. Dificuldade global e eixo preservam os mesmos valores legados, agora numa fonte
+única de tipos/constantes para o domínio Members e o cliente; isso não os converte em marcação
+pedagógica por faixa. A coleção nativa do sujeito é a fonte do acesso e dos fatos nos cartões.
+
 ## Classificação completa de dificuldade e BNCC (09/12/2026)
 
 - `src/missao-saber/classification-data/` contém a revisão editorial explícita das 896 atividades

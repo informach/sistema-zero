@@ -1,4 +1,5 @@
 import type { CourseLearner } from '@sistemazero/core/course/learner'
+import { PublishedCourseCatalogSchema } from '@sistemazero/core/course/published-catalog'
 import type { CourseAudience } from '../../domain/course/course'
 import {
   independentCourseAccessReason,
@@ -14,7 +15,11 @@ import type { EntitlementRepository } from '../../domain/ports/entitlement-repos
 import type { GamificationRepository } from '../../domain/ports/gamification-repository.port'
 import { assertKidsProfileOfAccount } from '../access/kids-profile-ownership'
 import type { KidsProfileRegistry } from '../gamification/get-gamification.service'
-import { type CatalogCourseView, toCatalogCourseView } from '../mappers/views'
+import {
+  type CatalogCourseView,
+  toCatalogCourseView,
+  toPublishedCourseMetadata,
+} from '../mappers/views'
 
 /**
  * Catálogo "Todos os cursos": todo curso `published` da AUDIÊNCIA pedida + flag
@@ -34,6 +39,14 @@ export class ListCatalogService {
     private readonly clock: () => Date,
     private readonly kidsRegistry: KidsProfileRegistry,
   ) {}
+
+  /** Descrição sem fatos financeiros ou de estudo; o consumidor usa a coleção nativa para eles. */
+  async publishedMetadata(audience: CourseAudience, learner: CourseLearner = 'child') {
+    if (learner === 'parents' && audience !== 'kids')
+      return PublishedCourseCatalogSchema.parse({ courses: [] })
+    const courses = await this.courses.listPublishedCourses(audience, learner)
+    return PublishedCourseCatalogSchema.parse({ courses: courses.map(toPublishedCourseMetadata) })
+  }
 
   async execute(
     userId: string,

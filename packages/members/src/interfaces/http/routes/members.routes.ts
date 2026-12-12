@@ -454,7 +454,19 @@ export function membersRoutes(deps: MembersRoutesDeps) {
           ),
         { query: CourseListQuery },
       )
-      // Catálogo "Todos os cursos" (published da audiência + flag hasAccess do aluno).
+      // Descrições publicadas, sem licença ou progresso de uma pessoa.
+      .get(
+        '/catalog/metadata',
+        ({ headers, query, set }) => {
+          resolveUserId(headers)
+          const audience = query.audience ?? 'adult'
+          if (audience === 'adult') resolveAdultLearnerId(headers)
+          set.headers['cache-control'] = 'private, no-store'
+          return deps.listCatalog.publishedMetadata(audience, query.learner ?? 'child')
+        },
+        { query: CourseListQuery },
+      )
+      // Catálogo comercial da conta (published + flag hasAccess).
       .get(
         '/catalog',
         async ({ headers, query, set }) => {

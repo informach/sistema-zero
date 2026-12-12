@@ -27,6 +27,8 @@ mock.module('@/server/members', () => ({
     body: { viewMode: 'study', courses: [] },
   }),
   listCatalog: async () => ({ status: adultStatus, body: adultMalformed ? {} : { courses: [] } }),
+  listPublishedCatalogMetadataReadonly: async () =>
+    adultStatus === 200 && !adultMalformed ? [] : null,
   listParentCatalog: async () => ({
     status: parentStatus,
     body: {

@@ -4,6 +4,26 @@ import type { CallOpts, GatewayResponse } from '../src/server/gateway'
 mock.module('server-only', () => ({}))
 const { createMembersClient } = await import('../src/server/clients')
 
+test('descrição publicada é uma leitura independente da conta, sem selecionar o sujeito do estudo', async () => {
+  const calls: { path: string; options?: CallOpts }[] = []
+  const stopped = new Error('Published metadata transport observed')
+  const read = async <T>(path: string, options?: CallOpts): Promise<GatewayResponse<T>> => {
+    calls.push({ path, options })
+    throw stopped
+  }
+  const members = createMembersClient(
+    { gatewayFetch: read, gatewayFetchReadonly: read, gatewayFetchHmac: read },
+    { audience: 'adult' },
+  )
+  await expect(members.listPublishedCatalogMetadataReadonly()).rejects.toBe(stopped)
+  expect(calls).toEqual([
+    {
+      path: '/members/catalog/metadata',
+      options: { learningScope: 'account', query: { audience: 'adult' } },
+    },
+  ])
+})
+
 test('a finalidade de histórico é explícita em produtores nativos, separada de conta e legado', async () => {
   const calls: { path: string; scope: CallOpts['learningScope'] }[] = [],
     stopped = new Error('Borda observada antes do transporte.'),

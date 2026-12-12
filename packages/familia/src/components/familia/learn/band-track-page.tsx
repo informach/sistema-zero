@@ -1,6 +1,7 @@
 import type { LearnerTrackItemView } from '@sistemazero/core/band-tracks'
 import { CourseCollectionPreview } from '@sistemazero/member-shell/components/course-collection-preview'
 import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
+import { requireStudyCourses } from '@sistemazero/member-shell/lib/course-view'
 import { Check, Info } from 'lucide-react'
 import { notFound } from 'next/navigation'
 import { PageBand, PageBody } from '@/components/community/page'
@@ -8,9 +9,9 @@ import { ChildrenTrackCard } from '@/components/familia/learn/children-band-card
 import { cn } from '@/lib/cn'
 import { lockedCourseLink } from '@/lib/continuity'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
-import { trackItemsNoun } from '@/lib/learn-shelves'
+import { studyCatalogCourses, trackItemsNoun } from '@/lib/learn-shelves'
 import { readFamilyChildren } from '@/server/family-children'
-import { listCatalog, listMyCourses } from '@/server/members'
+import { listMyCourses, listPublishedCatalogMetadataReadonly } from '@/server/members'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell-context'
 
@@ -47,11 +48,13 @@ export async function BandTrackPage({ trackId }: { trackId: string }) {
   // A prévia de conteúdo (equipe) mostra a coleção sem ler fato nenhum de quem aprende: nem a
   // trilha com o feito de cada item.
   const collection = await listMyCourses()
+  if (collection.status !== 200)
+    throw new Error('Não foi possível consultar seus cursos. Tente novamente.')
   if (collection.status === 200 && collection.body?.viewMode === 'content_preview')
     return <CourseCollectionPreview courses={collection.body.courses} skin="adult" />
   const [track, catalog, family] = await Promise.all([
     shell.members.bandTrackReadonly(trackId),
-    listCatalog().catch(() => null),
+    listPublishedCatalogMetadataReadonly().catch(() => null),
     // Os filhos da família (só os nomes): "A trilha dos seus filhos" na mesma área.
     getSession().then((session) => readFamilyChildren(session, { photos: false })),
   ])
@@ -68,7 +71,7 @@ export async function BandTrackPage({ trackId }: { trackId: string }) {
       </>
     )
   const access = new Map(
-    (catalog?.status === 200 ? (catalog.body?.courses ?? []) : []).map((course) => [
+    studyCatalogCourses(catalog ?? [], requireStudyCourses(collection.body)).map((course) => [
       course.courseId,
       course,
     ]),
@@ -132,13 +135,15 @@ export async function BandTrackPage({ trackId }: { trackId: string }) {
                 const { line, action } = itemLine(item)
                 const isCurrent = index === currentIndex
                 const course = item.kind === 'course' ? access.get(item.id) : undefined
-                const locked = course ? !course.hasAccess : false
+                const locked = item.kind === 'course' && course?.hasAccess !== true
                 const href =
                   item.kind === 'activity'
                     ? FAMILIA_ROUTES.bibliotecas
                     : item.slug
-                      ? locked && course
-                        ? lockedCourseLink(course).href
+                      ? locked
+                        ? course
+                          ? lockedCourseLink(course).href
+                          : FAMILIA_ROUTES.aprender
                         : `/cursos/${encodeURIComponent(item.slug)}`
                       : null
                 return (

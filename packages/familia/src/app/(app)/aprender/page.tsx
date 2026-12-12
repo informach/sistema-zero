@@ -11,14 +11,15 @@ import {
   bandTrackCards,
   learnCoursesOf,
   type SavedCourseRef,
+  studyCatalogCourses,
   withParentCourses,
 } from '@/lib/learn-shelves'
 import { readFamilyChildren } from '@/server/family-children'
 import {
-  listCatalog,
   listMyCourses,
   listParentCatalog,
   listParentCourses,
+  listPublishedCatalogMetadataReadonly,
   listSavedCoursesReadonly,
 } from '@/server/members'
 import { getSession } from '@/server/session'
@@ -44,7 +45,7 @@ export default async function CatalogPage() {
   const myCourses = requireStudyCourses(collection.body)
   const [catalog, savedRead, tracks, parentCatalog, parentCollection, bandsCatalog, family] =
     await Promise.all([
-      listCatalog().catch(() => null),
+      listPublishedCatalogMetadataReadonly().catch(() => null),
       listSavedCoursesReadonly().catch(() => null),
       shell.members.bandTracksReadonly().catch(() => null),
       listParentCatalog().catch(() => null),
@@ -62,11 +63,8 @@ export default async function CatalogPage() {
           return []
         }),
     ])
-  const catalogAvailable = catalog?.status === 200 && Array.isArray(catalog.body?.courses)
-  const adultCourses = learnCoursesOf(
-    catalogAvailable ? (catalog.body?.courses ?? []) : [],
-    myCourses,
-  )
+  const catalogAvailable = catalog !== null
+  const adultCourses = studyCatalogCourses(catalog ?? [], myCourses)
   // As duas vitrines têm disponibilidade independente. Falha parental não comprova catálogo vazio.
   const parentStudy =
     parentCollection?.status === 200 ? studyCoursesOf(parentCollection.body) : null

@@ -1,5 +1,13 @@
 # CLAUDE.md — @sistemazero/members
 
+## Catálogo de descrições publicado (revisão Família, 12/12/2026)
+
+`GET /members/catalog/metadata` devolve só descrições publicadas no contrato estrito do Core.
+Conserva a borda interna e o público adulto exige conta adulta, inclusive sem query explícita.
+`ListCatalogService.publishedMetadata` não consulta matrículas, marcos ou registros do perfil.
+As telas de estudo já leem a coleção nativa; os direitos e o progresso vêm dessa coleção.
+O catálogo comercial de antes continua em `/catalog`, para os consumidores de conta/compra.
+
 ## Trabalho escolar em lote (revisão Família, 12/12/2026)
 
 `POST /members/internal/kids-journey/school-provisional-work/batch` usa a mesma credencial
