@@ -7,9 +7,12 @@ import {
 } from '@sistemazero/core/access-rights'
 import { InstantSchema } from '@sistemazero/core/contracts'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
+import type { Logger } from '@sistemazero/core/logging'
 import { z } from 'zod'
+import type { ContinuityCandidate } from '../ports/access-rights-operations.port'
 import { InvalidStateTransitionError } from '../shared/errors'
 import { GrantAllocationSchema } from './access-facts'
+import { stableAccessId } from './stable-id'
 
 export const CONTINUITY_ACTIONS = ['continue', 'edit', 'execute', 'read', 'export'] as const
 export const CONTINUABLE_WORK_KINDS = [
@@ -198,4 +201,130 @@ export function buildWorkContinuity(input: WorkContinuityCommand, at: Date) {
     ...(editing.length ? [build(command.grantIds.edit, editing, 30)] : []),
     ...(consultation.length ? [build(command.grantIds.consult, consultation, 90)] : []),
   ])
+}
+
+/** One native policy projection, reused for synchronous work access without waiting for the worker. */
+export function projectWorkContinuity(
+  candidate: ContinuityCandidate,
+  now: Date,
+  logger?: Pick<Logger, 'warn'>,
+) {
+  const { grant, allocation, ending } = candidate
+  const until = candidate.segmentEndMs
+  const from = candidate.segmentStartMs
+  // A causa do fim: a revogação da fonte (comercial ou de segurança), a substituição da concessão
+  // por uma revisão sem o recurso (comercial) ou o fim natural do período/alocação.
+  const revoked = grant.revokedAtMs !== null && grant.revokedAtMs === until
+  const cause: 'period_ended' | 'commercial_end' | 'security_revoked' =
+    candidate.sourceState === 'revoked' && ending?.cause === 'security_revoked'
+      ? 'security_revoked'
+      : revoked
+        ? 'commercial_end'
+        : 'period_ended'
+  const receiptId = stableAccessId(
+    'work-continuity',
+    candidate.workStartId,
+    grant.id,
+    allocation?.id ?? 'profile',
+    String(from),
+    String(until),
+  )
+  // As ações provadas no início, limitadas ao que a concessão encerrada ainda permitia.
+  const allowed = candidate.allowedActions
+    .filter(isContinuityAction)
+    .filter(
+      (action) =>
+        grant.actions.includes(action) ||
+        (action === 'continue' && grant.actions.includes('start')),
+    )
+  let grants: ReturnType<typeof AccessGrantSchema.parse>[] = []
+  if (
+    allowed.length > 0 &&
+    Number.isFinite(until) &&
+    until <= now.getTime() &&
+    from < until &&
+    candidate.startedAtMs < until
+  ) {
+    const grantAtCoverage = AccessGrantSchema.parse({
+      id: grant.id,
+      beneficiary:
+        grant.beneficiaryKind === 'profile'
+          ? { kind: 'profile', profileId: grant.beneficiaryId }
+          : grant.beneficiaryKind === 'family'
+            ? { kind: 'family', familyId: grant.beneficiaryId }
+            : { kind: 'institution', institutionId: grant.beneficiaryId },
+      source: {
+        kind: candidate.sourceKind,
+        id: candidate.sourceId,
+        version: grant.sourceVersion,
+      },
+      resource: grant.resource,
+      actions: grant.actions,
+      startsAt: new Date(grant.startsAtMs).toISOString(),
+      endsAt: grant.endsAtMs === null ? null : new Date(grant.endsAtMs).toISOString(),
+      policyVersion: grant.policyVersion,
+      status: grant.status,
+    })
+    try {
+      grants = [
+        ...buildWorkContinuity(
+          {
+            receipt: {
+              id: receiptId,
+              profileId: candidate.profileId,
+              resource: candidate.work,
+              sourceGrantId: grant.id,
+              source: grantAtCoverage.source,
+              licensedResource: candidate.licensedResource,
+              workStartedAt: new Date(candidate.startedAtMs).toISOString(),
+              coveredFrom: new Date(from).toISOString(),
+              coveredUntil: new Date(until).toISOString(),
+              allowedActions: allowed,
+            },
+            grantAtCoverage,
+            allocationAtCoverage: allocation
+              ? {
+                  grantId: grant.id,
+                  profileId: candidate.profileId,
+                  owner:
+                    allocation.ownerKind === 'family'
+                      ? { kind: 'family', familyId: allocation.ownerId }
+                      : { kind: 'institution', institutionId: allocation.ownerId },
+                  state: allocation.state === 'ended' ? 'ended' : 'active',
+                  startsAt: new Date(allocation.startsAtMs).toISOString(),
+                  endsAt:
+                    allocation.endsAtMs === null
+                      ? null
+                      : new Date(allocation.endsAtMs).toISOString(),
+                  version: allocation.version,
+                }
+              : null,
+            cause,
+            grantIds: {
+              edit: stableAccessId('continuity-edit', receiptId),
+              consult: stableAccessId('continuity-consult', receiptId),
+            },
+          },
+          now,
+        ),
+      ]
+    } catch (error) {
+      logger?.warn('access.continuity.not_eligible', {
+        error: error instanceof Error ? error.name : 'unknown',
+      })
+      grants = []
+    }
+  }
+  return {
+    ...(candidate.authorization ? { authorization: candidate.authorization } : {}),
+    receiptId,
+    workStartId: candidate.workStartId,
+    grantId: grant.id,
+    allocationId: allocation?.id ?? null,
+    cause,
+    coveredFrom: new Date(Math.min(from, until)),
+    coveredUntil: new Date(until),
+    profileId: candidate.profileId,
+    grants,
+  }
 }

@@ -1,8 +1,8 @@
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { createAuthorityWindow } from '@sistemazero/core/contracts'
-import { projectWorkContinuity } from '../../src/application/access-rights/work-continuity.service'
 import { FamilyDependencyUnavailableError } from '../../src/domain/access-rights/family-dependency.errors'
+import { projectWorkContinuity } from '../../src/domain/access-rights/work-continuity'
 import { WorkContinuityAuthorization } from '../../src/domain/access-rights/work-continuity-authorization'
 import type { ContinuityCandidate } from '../../src/domain/ports/access-rights-operations.port'
 

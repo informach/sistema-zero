@@ -12,6 +12,7 @@ import { and, desc, eq, inArray, lt, or, sql } from 'drizzle-orm'
 import { FamilyDependencyUnavailableError } from '../../../domain/access-rights/family-dependency.errors'
 import type { FamilyDependencySnapshot } from '../../../domain/access-rights/family-dependency-snapshot'
 import { stableAccessId } from '../../../domain/access-rights/stable-id'
+import { projectWorkContinuity } from '../../../domain/access-rights/work-continuity'
 import { WorkContinuityAuthorization } from '../../../domain/access-rights/work-continuity-authorization'
 import { ContentNotFoundError } from '../../../domain/course/course.errors'
 import { EntitlementConflictError } from '../../../domain/entitlement/entitlement.errors'
@@ -797,18 +798,6 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
       // The candidate is a read snapshot, not permission to outrun a security revocation.
       // Both revocation and issuance serialize original source before derived source.
       await lockSource(tx, { kind: work.sourceKind, id: work.sourceId }, budget)
-      const [currentSegment] = await DrizzleAccessRightsOperationsRepository.workCoverageSegments(
-        tx,
-        { now, limit: 1, work: work.work, profileId: input.profileId, candidate: input },
-        budget,
-        authorization?.dependency,
-      )
-      if (!currentSegment) return
-      if (
-        currentSegment.segmentStartMs !== input.coveredFrom.getTime() ||
-        currentSegment.segmentEndMs !== input.coveredUntil.getTime()
-      )
-        throw new FamilyDependencyUnavailableError()
       if (work.sourceKind === 'legacy') {
         await budget()
         const [original] = await tx
@@ -826,6 +815,18 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
             'A origem legada da continuidade precisa de qualificação atual.',
           )
       }
+      const [currentSegment] = await DrizzleAccessRightsOperationsRepository.workCoverageSegments(
+        tx,
+        { now, limit: 1, work: work.work, profileId: input.profileId, candidate: input },
+        budget,
+        authorization?.dependency,
+      )
+      if (!currentSegment) return
+      if (
+        currentSegment.segmentStartMs !== input.coveredFrom.getTime() ||
+        currentSegment.segmentEndMs !== input.coveredUntil.getTime()
+      )
+        throw new FamilyDependencyUnavailableError()
       await budget()
       const [ending] = await tx
         .select()
@@ -836,9 +837,23 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
             eq(accessSourceEndings.sourceId, work.sourceId),
           ),
         )
-      const security = ending?.cause === 'security_revoked',
-        grants = security ? [] : input.grants,
-        cause = security ? 'security_revoked' : input.cause
+      const projected = projectWorkContinuity(currentSegment, now)
+      const security = ending?.cause === 'security_revoked'
+      const canonical = (rows: ContinuityIssue['grants']) =>
+        JSON.stringify(
+          rows
+            .map((row) => ({ ...AccessGrantSchema.parse(row), actions: [...row.actions].sort() }))
+            .sort((a, b) => a.id.localeCompare(b.id)),
+        )
+      if (
+        projected.receiptId !== input.receiptId ||
+        (!security && canonical(projected.grants) !== canonical(input.grants))
+      )
+        throw new EntitlementConflictError(
+          'A concessão não corresponde ao recibo nativo de continuidade.',
+        )
+      const grants = security ? [] : projected.grants
+      const cause = security ? 'security_revoked' : projected.cause
       if (grants.length)
         await applyAccessSourceInTransaction(
           tx,

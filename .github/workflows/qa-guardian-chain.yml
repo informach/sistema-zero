@@ -191,6 +191,8 @@ jobs:
           tests/db/activity-catalogue-guardian.test.ts tests/db/activity-guardian-demos.test.ts
           tests/db/activity-demo-continuity.test.ts
           tests/db/activity-demo-notice.test.ts tests/db/activity-demo-private.test.ts
+          tests/db/activity-work-continuity-atomic.test.ts tests/db/access-rights-p103.test.ts
+          tests/db/legacy-entitlement-migration.test.ts
       - name: Autoridade parental original em leituras e conversas SQL
         working-directory: packages/members
         env:

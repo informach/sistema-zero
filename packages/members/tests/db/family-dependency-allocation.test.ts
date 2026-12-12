@@ -559,6 +559,8 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           (entry) => entry.continuity,
         )
         expect(original).toHaveLength(1)
+        const originalReceipt = original[0]
+        if (!originalReceipt) throw new Error('Recibo original ausente.')
         cut = originalCut + correctionDays * DAY
         ageVersion++
         const query = { profileId, resource: work, action: 'export' as const }
@@ -575,7 +577,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           (entry) => entry.continuity,
         )
         expect(receipts).toHaveLength(2)
-        expect(receipts).toContainEqual(original[0])
+        expect(receipts).toContainEqual(originalReceipt)
         expect(receipts.map((receipt) => receipt.coveredUntil)).toContain(
           new Date(cut).toISOString(),
         )

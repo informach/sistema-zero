@@ -22,6 +22,8 @@ import {
   type AccessSourceCommand,
   AccessSourceCommandSchema,
 } from '../../src/domain/access-rights/source-command'
+import { projectWorkContinuity } from '../../src/domain/access-rights/work-continuity'
+import { EntitlementConflictError } from '../../src/domain/entitlement/entitlement.errors'
 import { DrizzleAccessRightsRepository } from '../../src/infrastructure/persistence/drizzle/access-rights.repository'
 import { DrizzleAccessRightsOperationsRepository } from '../../src/infrastructure/persistence/drizzle/access-rights-operations.repository'
 import { DrizzleWorkOwnership } from '../../src/infrastructure/persistence/drizzle/access-work-ownership.repository'
@@ -541,6 +543,37 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-03 no PostgreSQL real: cenários e
       'Conta comprometida',
     )
   }, 30_000)
+
+  test('emissão confere as concessões nativas e recusa ações alteradas antes de gravar', async () => {
+    at(T0)
+    const profileId = randomUUID(),
+      source = profileSource(profileId, 'purchase', [studio], T1)
+    const work = await creation(profileId)
+    await rights.applySource(source, T0)
+    await continuity.recordStart({ profileId, work, licensedResource: studio })
+    at(new Date(T1.getTime() + DAY))
+    const candidate = (await operations.continuityCandidates(clockNow, 100)).find(
+      (row) => row.profileId === profileId,
+    )
+    if (!candidate) throw new Error('Candidato nativo ausente.')
+    const prepared = projectWorkContinuity(candidate, clockNow)
+    await expect(
+      operations.issueContinuity(
+        {
+          ...prepared,
+          grants: prepared.grants.map((grant) => ({ ...grant, actions: ['start' as const] })),
+        },
+        clockNow,
+      ),
+    ).rejects.toBeInstanceOf(EntitlementConflictError)
+    expect(
+      (await operations.profileState(profileId)).works.flatMap((entry) => entry.continuity),
+    ).toHaveLength(0)
+    await operations.issueContinuity(prepared, clockNow)
+    expect(
+      (await operations.profileState(profileId)).works.flatMap((entry) => entry.continuity),
+    ).toHaveLength(1)
+  })
 
   test('fonte familiar: alocação encerrada limita a continuidade ao fim da alocação', async () => {
     at(T0)

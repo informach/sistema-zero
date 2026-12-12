@@ -4,6 +4,7 @@ import { eq } from 'drizzle-orm'
 import { ManageEntitlementService } from '../../src/application/manage-entitlement/manage-entitlement.service'
 import { RevokeEntitlementService } from '../../src/application/revoke-entitlement/revoke-entitlement.service'
 import { licenseCoverage } from '../../src/domain/access-rights/access-decision'
+import { projectWorkContinuity } from '../../src/domain/access-rights/work-continuity'
 import { DrizzleAccessRightsRepository } from '../../src/infrastructure/persistence/drizzle/access-rights.repository'
 import { DrizzleAccessRightsOperationsRepository } from '../../src/infrastructure/persistence/drizzle/access-rights-operations.repository'
 import { DrizzleEntitlementRepository } from '../../src/infrastructure/persistence/drizzle/entitlement.repository'
@@ -96,7 +97,11 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         .from(accessGrants)
         .where(eq(accessGrants.sourceId, f.id))
       if (!grant) throw new Error('Concessão original ausente.')
-      const operations = new DrizzleAccessRightsOperationsRepository(database.connection.db)
+      const afterExpiry = new Date('2027-01-02T12:00:00.000Z')
+      const operations = new DrizzleAccessRightsOperationsRepository(
+        database.connection.db,
+        () => afterExpiry,
+      )
       const workStartId = randomUUID(),
         work = { kind: 'created_work' as const, workId: randomUUID(), tool: 'pinta' as const }
       await operations.insertWorkStarts(
@@ -115,35 +120,10 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         ],
         f.now,
       )
-      const afterExpiry = new Date('2027-01-02T12:00:00.000Z')
       const candidates = await operations.continuityCandidates(afterExpiry, 100)
       const candidate = candidates.find((item) => item.workStartId === workStartId)
       if (!candidate) throw new Error('Trecho de cobertura original ausente.')
-      const receiptId = randomUUID(),
-        source = { kind: 'work_continuity' as const, id: receiptId, version: 1 }
-      const input = {
-        receiptId,
-        workStartId,
-        grantId: grant.id,
-        allocationId: candidate.allocation?.id ?? null,
-        cause: 'period_ended' as const,
-        coveredFrom: new Date(candidate.segmentStartMs),
-        coveredUntil: new Date(candidate.segmentEndMs),
-        profileId: f.profileId,
-        grants: [
-          {
-            id: randomUUID(),
-            source,
-            beneficiary: { kind: 'profile' as const, profileId: f.profileId },
-            resource: work,
-            actions: ['continue' as const, 'edit' as const],
-            startsAt: new Date(candidate.segmentEndMs).toISOString(),
-            endsAt: new Date(candidate.segmentEndMs + 30 * 86_400_000).toISOString(),
-            policyVersion: 'legacy-continuity-proof-v1',
-            status: 'active' as const,
-          },
-        ],
-      }
+      const input = projectWorkContinuity(candidate, afterExpiry)
       return { ...f, operations, workStartId, work, afterExpiry, input }
     }
     test('fonte positiva, prazo fiel, alocação e replay sem duplicação; renovação/revogação V1 são versionadas', async () => {

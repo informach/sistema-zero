@@ -7,7 +7,7 @@ import {
 } from '@sistemazero/core/activity-demo-notice'
 import { GuardianActivityDemoSchema } from '@sistemazero/core/activity-guidance'
 import { and, eq, sql } from 'drizzle-orm'
-import { projectWorkContinuity } from '../../src/application/access-rights/work-continuity.service'
+import { projectWorkContinuity } from '../../src/domain/access-rights/work-continuity'
 import { DEMO_NOTICE_POLICY, DemoNoticeWindow } from '../../src/domain/activity-demos/notice'
 import { DrizzleAccessRightsOperationsRepository } from '../../src/infrastructure/persistence/drizzle/access-rights-operations.repository'
 import {
