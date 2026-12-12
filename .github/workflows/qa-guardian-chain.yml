@@ -204,12 +204,19 @@ jobs:
         env:
           ACCESS_RIGHTS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/sistemazero
           ACCESS_RIGHTS_TEST_REQUIRED: '1'
-        run: bun --no-env-file test tests/db/family-dependency-query-plans.test.ts
+        run: bun --no-env-file test tests/db/family-dependency-query-plans.test.ts tests/db/activity-demo-query-plans.test.ts
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: familia-financial-plans-${{ github.sha }}
           path: packages/members/.cache/familia-financial-plans.json
+          include-hidden-files: true
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: familia-demo-plans-${{ github.sha }}
+          path: packages/members/.cache/familia-demo-plans.json
           include-hidden-files: true
           if-no-files-found: warn
   types:

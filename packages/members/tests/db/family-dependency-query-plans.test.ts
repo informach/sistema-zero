@@ -5,7 +5,7 @@ import { mkdir } from 'node:fs/promises'
 import type { GrantSource } from '@sistemazero/core/access-rights'
 import { createAuthorityWindow } from '@sistemazero/core/contracts'
 import { drizzle } from 'drizzle-orm/postgres-js'
-import { z } from 'zod'
+import type { z } from 'zod'
 import { CurrentFamilyDependencyService } from '../../src/application/access-rights/current-family-dependency.service'
 import { licenseCoverage } from '../../src/domain/access-rights/access-decision'
 import type { AccessSelection } from '../../src/domain/access-rights/access-facts'
@@ -14,66 +14,8 @@ import { PURCHASE_FULFILLMENT_POLICY } from '../../src/domain/commerce/purchase-
 import { DrizzleAccessRightsRepository } from '../../src/infrastructure/persistence/drizzle/access-rights.repository'
 import { DrizzleFamilyDependencySourceReader } from '../../src/infrastructure/persistence/drizzle/family-dependency-source.reader'
 import { schema } from '../../src/infrastructure/persistence/drizzle/schema'
+import { CapturedQuery, sequentialSamples, summarize } from '../support/query-plan-profiling'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
-
-const CapturedQuery = z.object({
-  query: z.string().startsWith('select '),
-  params: z.array(z.union([z.string(), z.number(), z.boolean(), z.null()])),
-})
-const PlanNode = z.object({
-  'Node Type': z.string(),
-  Alias: z.string().optional(),
-  'Relation Name': z.string().optional(),
-  'Index Name': z.string().optional(),
-  'Plan Rows': z.number().optional(),
-  'Actual Rows': z.number().optional(),
-  'Actual Loops': z.number().optional(),
-  'Shared Hit Blocks': z.number().optional(),
-  'Shared Read Blocks': z.number().optional(),
-  'Rows Removed by Filter': z.number().optional(),
-  'Rows Removed by Join Filter': z.number().optional(),
-  Plans: z.array(z.unknown()).default([]),
-})
-const Explain = z
-  .array(
-    z.object({
-      'QUERY PLAN': z
-        .array(
-          z.object({
-            Plan: z.unknown(),
-            'Planning Time': z.number().optional(),
-            'Execution Time': z.number().optional(),
-          }),
-        )
-        .length(1),
-    }),
-  )
-  .length(1)
-
-function nodes(input: unknown): Omit<z.infer<typeof PlanNode>, 'Plans'>[] {
-  const { Plans: children, ...node } = PlanNode.parse(input)
-  return [node, ...children.flatMap(nodes)]
-}
-function summarize(input: unknown) {
-  const plan = Explain.parse(input)[0]?.['QUERY PLAN'][0]
-  if (!plan) throw new Error('Missing measured PostgreSQL plan')
-  return {
-    planningMs: plan['Planning Time'],
-    executionMs: plan['Execution Time'],
-    nodes: nodes(plan.Plan),
-  }
-}
-
-async function sequentialSamples<T>(run: () => Promise<T>, verify: (value: T) => void) {
-  verify(await run())
-  const elapsed: number[] = []
-  for (let sample = 0; sample < 10; sample++) {
-    const started = performance.now()
-    verify(await run())
-    elapsed.push(performance.now() - started)
-  }
-  return elapsed.sort((a, b) => a - b)
-}
 
 describe.skipIf(!accessRightsDatabaseUrl)('planos reais da fila financeira com volume', () => {
   let database: Awaited<ReturnType<typeof openAccessRightsDatabase>>
