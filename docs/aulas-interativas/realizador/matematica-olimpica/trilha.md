@@ -1,4 +1,4 @@
-# Trilha de matemática — Realizador
+# Trilha de matemática: Realizador
 
 Nível definido pela equivalência escolar e pelas condições do regulamento vigente.
 

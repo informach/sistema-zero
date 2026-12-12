@@ -249,6 +249,65 @@ export function etapasLine(done: number, total: number): string {
   return `${done} de ${total} ${total === 1 ? 'etapa' : 'etapas'}`
 }
 
+const UNIDADES = [
+  'zero',
+  'uma',
+  'duas',
+  'três',
+  'quatro',
+  'cinco',
+  'seis',
+  'sete',
+  'oito',
+  'nove',
+  'dez',
+  'onze',
+  'doze',
+  'treze',
+  'catorze',
+  'quinze',
+  'dezesseis',
+  'dezessete',
+  'dezoito',
+  'dezenove',
+]
+const DEZENAS = [
+  '',
+  '',
+  'vinte',
+  'trinta',
+  'quarenta',
+  'cinquenta',
+  'sessenta',
+  'setenta',
+  'oitenta',
+  'noventa',
+]
+
+/** Número por extenso no feminino ("duas etapas"), de 0 a 99; acima disso, os algarismos. */
+function etapasPorExtenso(n: number): string {
+  if (!Number.isInteger(n) || n < 0 || n > 99) return String(n)
+  if (n < 20) return UNIDADES[n] as string
+  const dezena = DEZENAS[Math.floor(n / 10)] as string
+  const unidade = n % 10
+  return unidade ? `${dezena} e ${UNIDADES[unidade]}` : dezena
+}
+
+/**
+ * O andamento da trilha para o "Ouvir" do Zappy: uma frase inteira, com os números por extenso.
+ * ⚠️ "0 de 8 etapas" solto, só com algarismos, sai embolado e errado na voz do Zappy (ElevenLabs);
+ * a tela continua com `etapasLine`.
+ */
+export function etapasFalada(done: number, total: number): string {
+  if (total <= 0) return ''
+  if (total === 1)
+    return done >= 1 ? 'Você já fez a etapa desta trilha.' : 'Esta trilha tem uma etapa.'
+  const n = etapasPorExtenso(total)
+  if (done <= 0) return `Esta trilha tem ${n} etapas. Você ainda não começou.`
+  if (done >= total) return `Você fez todas as ${n} etapas.`
+  return `Você já fez ${etapasPorExtenso(done)} de ${n} etapas.`
+}
+
 export interface AprenderDesafio {
   readonly trackId: string
   readonly trackName: string

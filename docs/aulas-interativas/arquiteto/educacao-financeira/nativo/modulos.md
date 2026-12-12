@@ -1,6 +1,6 @@
-# Educação financeira • Arquiteto — Analisando dinheiro e investimentos
+# Educação financeira • Arquiteto: Analisando dinheiro e investimentos
 
-**Título do curso:** Educação financeira • Arquiteto — Analisando dinheiro e investimentos
+**Título do curso:** Educação financeira • Arquiteto: Analisando dinheiro e investimentos
 
 **Descrição curta:** Aprender educação financeira com explicações em vídeo e prática progressiva.
 

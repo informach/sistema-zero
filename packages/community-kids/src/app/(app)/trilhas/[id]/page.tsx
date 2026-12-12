@@ -7,9 +7,8 @@ import { ArqFaixa } from '@/components/kids/arquiteto/arquiteto-parts'
 import { ArquitetoTrilha } from '@/components/kids/arquiteto/arquiteto-trilha'
 import { TrackExplorer } from '@/components/kids/band-tracks/track-explorer'
 import { BandChip, TrackProgressBar } from '@/components/kids/band-tracks/track-parts'
-import { ConstrutorTopo } from '@/components/kids/explorador/explorador-parts'
 import { FaiscaApoios } from '@/components/kids/faisca/faisca-apoios'
-import { corDa, FaiscaCabecalho } from '@/components/kids/faisca/faisca-parts'
+import { corDa } from '@/components/kids/faisca/faisca-parts'
 import { FaiscaTrilha } from '@/components/kids/faisca/faisca-trilha'
 import { KidsBand } from '@/components/kids/kids-band'
 import { LearningOrientation } from '@/components/kids/learning-orientation'
@@ -174,22 +173,21 @@ export default async function TrilhaPage({ params }: { params: Promise<{ id: str
   if (visual)
     return (
       <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
-        <Link
-          href="/trilhas"
-          prefetch={false}
-          className="fx-botao fx-botao--branco w-fit min-h-14 px-5 text-lg"
-        >
-          ‹ Aprender
-        </Link>
-        {jeitoDeProjeto(visual) ? (
-          <ConstrutorTopo titulo={track.name} />
-        ) : (
-          <FaiscaCabecalho
-            titulo={track.name}
-            fala={[track.name, track.objective]}
-            extra={visual === 'faisca' ? <FaiscaApoios /> : null}
-          />
-        )}
+        {/* O nome da trilha mora só no cartão de baixo (o título da página); aqui, voltar e Apoios. */}
+        <div className="flex flex-wrap items-center gap-4">
+          <Link
+            href="/trilhas"
+            prefetch={false}
+            className="fx-botao fx-botao--branco w-fit min-h-14 px-5 text-lg"
+          >
+            ‹ Aprender
+          </Link>
+          {visual === 'faisca' ? (
+            <div className="ml-auto flex items-center gap-3">
+              <FaiscaApoios />
+            </div>
+          ) : null}
+        </div>
         <FaiscaTrilha
           key={`${session.id}:${track.id}`}
           track={track}

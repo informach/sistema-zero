@@ -8,17 +8,17 @@ As apostilas foram revistas para que a imagem explique a relação, em vez de ap
 
 | Público | Como apresentar | Consulta escrita | Resposta e apoio |
 |---|---|---|---|
-| Faísca 5–6 | Cena familiar, objetos contáveis, uma ação e seu efeito; antes e depois | Frases curtas, cerca de 35 palavras principais por parte; ilustração ocupa a maior área; não pressupõe leitura | Apontar, escolher imagem, falar, desenhar ou comunicação assistida; adulto pode operar sem decidir |
-| Explorador 7–8 | Sequências curtas, imagens e áudio; uma mudança por comparação | Síntese de até cerca de 85 palavras; exemplo visível e rótulos apresentados | Leitura compartilhada, previsão e demonstração; sem presumir tabuada ou leitura fluente |
-| Construtor 9–10 | Ligar desenho, tabela e conta; mostrar a passagem entre representações | Síntese de até cerca de 130 palavras, com figura conceitual e dados | Separar instrução, tentativa e conferência; porcentagens usuais ensinadas; juros por tabelas preparadas |
-| Inventor 11–12 | Partir de caso numérico e ensinar a regra; explicitar base e período | Diagrama, explicação e exemplo resolvido, com paginação quando preciso | Retomar fundamentos sem infantilizar; pedir uma justificativa ligada aos dados |
-| Arquiteto 13–14 | Comparar cenários e critérios; alterar uma condição | Esquemas e exemplos com premissas; evitar blocos comprimidos | Justificar e indicar contraexemplo; preservar consulta e apoio quando necessário |
-| Visionário 15–17 | Modelos, fluxos e limites; separar dado e hipótese | Diagramas de tempo, curvas e comparações; explicações completas em vídeo | Calcular, testar uma condição e reconhecer a informação que falta |
-| Realizador aluno 18–24 | Tratamento adulto, propósito relevante e bases observadas | Modelo, caso resolvido e limites; roteiro financeiro até Ensino Médio | Trilha única em três dificuldades; não exigir ano escolar ou experiência financeira |
+| Faísca 5 a 6 | Cena familiar, objetos contáveis, uma ação e seu efeito; antes e depois | Frases curtas, cerca de 35 palavras principais por parte; ilustração ocupa a maior área; não pressupõe leitura | Apontar, escolher imagem, falar, desenhar ou comunicação assistida; adulto pode operar sem decidir |
+| Explorador 7 a 8 | Sequências curtas, imagens e áudio; uma mudança por comparação | Síntese de até cerca de 85 palavras; exemplo visível e rótulos apresentados | Leitura compartilhada, previsão e demonstração; sem presumir tabuada ou leitura fluente |
+| Construtor 9 a 10 | Ligar desenho, tabela e conta; mostrar a passagem entre representações | Síntese de até cerca de 130 palavras, com figura conceitual e dados | Separar instrução, tentativa e conferência; porcentagens usuais ensinadas; juros por tabelas preparadas |
+| Inventor 11 a 12 | Partir de caso numérico e ensinar a regra; explicitar base e período | Diagrama, explicação e exemplo resolvido, com paginação quando preciso | Retomar fundamentos sem infantilizar; pedir uma justificativa ligada aos dados |
+| Arquiteto 13 a 14 | Comparar cenários e critérios; alterar uma condição | Esquemas e exemplos com premissas; evitar blocos comprimidos | Justificar e indicar contraexemplo; preservar consulta e apoio quando necessário |
+| Visionário 15 a 17 | Modelos, fluxos e limites; separar dado e hipótese | Diagramas de tempo, curvas e comparações; explicações completas em vídeo | Calcular, testar uma condição e reconhecer a informação que falta |
+| Realizador aluno 18 a 24 | Tratamento adulto, propósito relevante e bases observadas | Modelo, caso resolvido e limites; roteiro financeiro até Ensino Médio | Trilha única em três dificuldades; não exigir ano escolar ou experiência financeira |
 | Pais e responsáveis | Base financeira comum e casos de acompanhamento | Consulta adulta; orientações para preservar a decisão da criança | Planejar apoios, observar e retomar; não responder pela criança |
 | Professores e educadores | Base financeira comum e planejamento de ensino | Matriz, diagnóstico, casos de mediação e avaliação | Separar barreira de acesso e conceito; escolher retomadas e analisar transferência |
 
-Os limites de palavras são escolhas editoriais de composição, não durações de atenção ou marcos cognitivos universais. O guia define Realizador a partir de 18 anos; neste produto, o recorte do aluno foi definido pelo usuário como 18–24. Papéis parentais e docentes são públicos próprios e não novas etapas de desenvolvimento.
+Os limites de palavras são escolhas editoriais de composição, não durações de atenção ou marcos cognitivos universais. O guia define Realizador a partir de 18 anos; neste produto, o recorte do aluno foi definido pelo usuário como 18 a 24. Papéis parentais e docentes são públicos próprios e não novas etapas de desenvolvimento.
 
 ## O que mudou na revisão
 
@@ -39,7 +39,7 @@ As falas por estado e os lotes para produção estão em `audio-zappy/`. Voz do 
 ## Organização no repositório
 
 - Cursos infantojuvenis: `docs/aulas-interativas/{faixa}/educacao-financeira/`.
-- Aluno 18–24: `docs/aulas-interativas/realizador/educacao-financeira/`.
+- Aluno 18 a 24: `docs/aulas-interativas/realizador/educacao-financeira/`.
 - Pais e responsáveis: `docs/aulas-interativas/pais/educacao-financeira/`.
 - Professores e educadores: `docs/aulas-interativas/educadores/educacao-financeira/`.
 - Pesquisa, índice e recursos comuns: `docs/aulas-interativas/educacao-financeira/`.

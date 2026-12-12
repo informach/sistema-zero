@@ -1,0 +1,110 @@
+import assert from 'node:assert/strict'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { resolve } from 'node:path'
+import { canonicalJson, sha256Hex } from '../../packages/core/src/creations/content-fingerprint'
+import { preparePythonPromotion } from '../../packages/studio-runtime/scripts/python-promotion-plan'
+
+// No credentials or publication. Immutable SDK bytes are verified by the promotion
+// factory; the workflow first proves the successful native qualification source.
+assert.equal(process.env.GITHUB_ACTIONS, 'true')
+const source = (await readFile('qualified/public/source-sha.txt', 'utf8')).trim()
+const distributionSha256 = (
+  await readFile('qualified/public/python-distribution-sha.txt', 'utf8')
+).trim()
+assert.equal(source, process.env.QUALIFICATION_SHA)
+assert(/^[a-f0-9]{64}$/.test(distributionSha256))
+await mkdir('output/python-runtime-promotion', { recursive: true })
+for (const environment of ['staging', 'production'] as const) {
+  const baseline = JSON.parse(
+    await readFile(`scripts/release/objectives-python-baselines/${environment}.json`, 'utf8'),
+  )
+  const previous = baseline.worker.deployments.find(
+    (item: { status: string; deployment: { release: { profileId: string } } }) =>
+      item.status === 'active' && item.deployment.release.profileId === 'python-browser',
+  )
+  assert(previous)
+  const plan = await preparePythonPromotion({
+    version: 1,
+    environment,
+    target: {
+      accountId: 'bcc0f2d44140e05b69152cba326132f8',
+      bucketName:
+        environment === 'staging'
+          ? 'sistemazero-studio-artifacts-staging'
+          : 'sistemazero-studio-artifacts',
+      runtimeOrigin: baseline.previewOrigin,
+      parentOrigins: baseline.worker.parentOrigins,
+    },
+    distribution: {
+      directory: resolve(`qualified/public/python/${distributionSha256}`),
+      sha256: distributionSha256,
+    },
+    release: {
+      profileId: 'python-browser',
+      releaseId: '2026-12-12-objectives-1',
+      capabilities: previous.deployment.release.manifest.capabilities,
+    },
+    baseline,
+  })
+  const root = 'output/python-runtime-promotion'
+  const beforeSha256 = await sha256Hex(canonicalJson(baseline.worker))
+  // The Members selector hashes the exact formatted file, not its semantic JSON.
+  // Format before hashing, using the same locked Biome that CI requires.
+  const formatter = Bun.spawn(
+    [
+      'bun',
+      'node_modules/@biomejs/biome/bin/biome',
+      'format',
+      '--stdin-file-path=packages/members/src/infrastructure/config/studio-authoring-catalogs/release.json',
+    ],
+    {
+      stdin: new Blob([JSON.stringify(plan.configuration.members, null, 2)]),
+      stdout: 'pipe',
+      stderr: 'pipe',
+    },
+  )
+  const [policyBytes, formatCode] = await Promise.all([
+    new Response(formatter.stdout).text(),
+    formatter.exited,
+  ])
+  assert.equal(formatCode, 0, 'Policy formatting failed')
+  assert.equal(canonicalJson(JSON.parse(policyBytes)), canonicalJson(plan.configuration.members))
+  const afterPolicySha256 = await sha256Hex(policyBytes)
+  const beforePolicySha256 =
+    environment === 'production'
+      ? '1d2224e29fd44e80811c276ba597807017b43b3541d8763a74808719e839c38d'
+      : '293ffdef232ef5f3239d5ccf1ec918e79c386cd42ffbf181651d034ffc6e14ec'
+  const previousPolicy = await readFile(
+    `packages/members/src/infrastructure/config/studio-authoring-catalogs/${beforePolicySha256}.json`,
+    'utf8',
+  )
+  assert.equal(await sha256Hex(previousPolicy), beforePolicySha256)
+  assert.equal(canonicalJson(JSON.parse(previousPolicy)), canonicalJson(baseline.members))
+  const descriptor = {
+    version: 1,
+    environment,
+    qualificationRun: process.env.QUALIFICATION_RUN,
+    qualifiedSource: source,
+    beforeSha256,
+    afterSha256: plan.workerCatalog.sha256,
+    beforePolicySha256,
+    afterPolicySha256,
+    previousRuntimeSha256: previous.deployment.release.manifestSha256,
+    runtimeManifestSha256: plan.deployment.release.manifestSha256,
+    distributionSha256,
+    markerSha256: plan.markerSha256,
+    planSha256: plan.planSha256,
+  }
+  await writeFile(
+    `${root}/${environment}-descriptor.json`,
+    `${JSON.stringify(descriptor, null, 2)}\n`,
+  )
+  await writeFile(`${root}/${environment}-plan.json`, canonicalJson(plan))
+  await writeFile(`${root}/${beforeSha256}.json`, canonicalJson(baseline.worker))
+  await writeFile(
+    `${root}/${plan.workerCatalog.sha256}.json`,
+    canonicalJson(plan.configuration.worker),
+  )
+  await writeFile(`${root}/${afterPolicySha256}.json`, policyBytes)
+  console.log(JSON.stringify(descriptor))
+}

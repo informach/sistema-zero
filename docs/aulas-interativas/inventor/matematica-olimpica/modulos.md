@@ -2,7 +2,7 @@
 
 **Título do curso:** Estratégias para problemas novos
 
-**Descrição curta:** Exemplos numéricos antes da generalização. Diagrama, tabela e expressão conectados explicitamente. Planejar em etapas.
+**Descrição curta:** Aprenda a escolher estratégias, organizar informações e conferir seus argumentos.
 
 **Descrição longa:** OBMEP 1; Canguru E no 6º ano e B no 7º ano. Escolher representações, testar mais de um caso e escrever justificativas curtas com condições claras. Todo o conteúdo necessário é ensinado nos vídeos; a apostila é apoio opcional.
 

@@ -4,6 +4,8 @@ As fontes de autoria ficam nas pastas de cada faixa, em `roteiros/curso.json`, `
 
 ## Materiais
 
+A [orientação de linguagem](../orientacoes/09-Linguagem-e-conversa.md) vale para toda a entrega. A revisão deve manter o tom de conversa, adaptar a linguagem a cada perfil e retirar travessões. `fontes-editoriais/revisar_linguagem.py` aplica as decisões editoriais registradas; sem `--apply`, confere os arquivos finais, incluindo o texto dos PDF e Word. O workflow faz essa conferência depois da renderização. A ausência dessa pontuação não substitui a leitura editorial.
+
 O workflow `.github/workflows/olitef-review.yml` instala as fontes, Chromium e LibreOffice em runner remoto, constrói HTML/PDF/Word, renderiza os documentos e verifica os rodapés. Seus artefatos contêm os derivados e a evidência. A raiz de construção pode ser definida por `SZ_FINANCE_BUILD_DIR`; a raiz do checkout por `SZ_FINANCE_REPO`; o Chromium por `SZ_CHROMIUM`.
 
 Sequência do gerador `fontes-editoriais/construir.py`: `preparar`, `derivados`, renderização com `renderizar_visual.py`, `documentos`, conversão dos Word com LibreOffice, conferências e `distribuir`. Os scripts de conferência não devem ser omitidos quando houver nova geração.

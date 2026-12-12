@@ -579,7 +579,8 @@ class _StudioExecution:
         self._mission = namespace['_StudioMissionObserver'](
             self._main.__dict__, self._mission_module, run_sync,
             requested, publish, self._mission_sprite,
-            self._modules.resolve if self._modules is not None else None)
+            self._modules.resolve if self._modules is not None else None,
+            self._modules.pending_error if self._modules is not None else ())
 
     def _mission_module(self, path):
         from importlib import import_module
@@ -802,7 +803,11 @@ class _StudioExecution:
             source = Path(self._entrypoint).read_bytes()
             if self._modules is not None:
                 self._modules.record_main(source)
-            exec(compile(source, self._entrypoint, "exec", dont_inherit=True), self._main.__dict__)
+            try:
+                exec(compile(source, self._entrypoint, "exec", dont_inherit=True), self._main.__dict__)
+            finally:
+                if self._modules is not None:
+                    self._modules.finish_main()
             self._multiplayer_module_ready = True
             if self._multiplayer is not None:
                 self._checkpoint()

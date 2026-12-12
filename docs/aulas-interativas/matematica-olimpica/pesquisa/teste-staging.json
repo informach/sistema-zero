@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-12T18:47:01.144636+00:00",
+  "checkedAt": "2026-12-12T21:03:21.475235+00:00",
   "environment": "staging",
   "checks": [
     {
@@ -67,17 +67,17 @@
     },
     {
       "flow": "numeric-wrong-and-correct",
-      "readyMs": 1197,
+      "readyMs": 778,
       "url": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/testar/7f40ebe4-f033-505a-8f0e-b3342e7f8dbd"
     },
     {
       "flow": "choice",
-      "readyMs": 1169,
+      "readyMs": 743,
       "url": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/testar/9391f124-42a7-5d56-b0bd-88cc3b21845e"
     },
     {
       "flow": "justification-recorded",
-      "readyMs": 687,
+      "readyMs": 704,
       "url": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/testar/f67019aa-fd2e-597b-833d-eb9accf1b72f"
     },
     {
@@ -86,19 +86,19 @@
     },
     {
       "flow": "five-pieces-one-row",
-      "readyMs": 711,
+      "readyMs": 710,
       "url": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/testar/f67019aa-fd2e-597b-833d-eb9accf1b72f"
     },
     {
       "flow": "lab-controls",
-      "readyMs": 1197,
+      "readyMs": 795,
       "url": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/testar/0af999dc-7e23-57aa-a01c-810e26740c15"
     },
     {
       "flow": "assessment-all-steps",
-      "steps": 15,
-      "readyMs": 706,
-      "url": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/testar/3a3d0069-1730-52bd-ac8a-7de396e54444"
+      "steps": 24,
+      "readyMs": 803,
+      "url": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/testar/b510a31a-ef89-5db7-8cf7-80ceee007ecf"
     },
     {
       "flow": "anonymous-denied",
@@ -106,5 +106,5 @@
     }
   ],
   "pageErrors": [],
-  "limits": "Teste da equipe, sem publicar conteÃºdo ou gravar tentativa/progresso. Tempos sÃ£o observaÃ§Ãµes em navegador autenticado, sem limitaÃ§Ã£o artificial de CPU/rede."
+  "limits": "Teste da equipe, sem publicar conteúdo ou gravar tentativa/progresso. Tempos são observações em navegador autenticado, sem limitação artificial de CPU/rede."
 }

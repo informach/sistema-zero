@@ -1,6 +1,6 @@
-# Educação financeira • Faísca — Dinheiro nas pequenas escolhas
+# Educação financeira • Faísca: Dinheiro nas pequenas escolhas
 
-**Título do curso:** Educação financeira • Faísca — Dinheiro nas pequenas escolhas
+**Título do curso:** Educação financeira • Faísca: Dinheiro nas pequenas escolhas
 
 **Descrição curta:** Aprender educação financeira com explicações em vídeo e prática progressiva.
 

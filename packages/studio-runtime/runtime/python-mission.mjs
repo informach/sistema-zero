@@ -137,7 +137,7 @@ try {
           selectedInstances = instances
           return frame
         } catch (error) {
-          if (resolved && !(error instanceof ObservationTimeoutError))
+          if (resolved)
             throw new ObservationEvidenceError('A evidência de seleção Python falhou.', {
               cause: error,
             })

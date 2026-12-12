@@ -119,6 +119,7 @@ const cases: {
   source: string
   objective: PythonProjectExecutionObjective
   expected: boolean
+  unavailable?: 'observation-timeout'
   extension?: string
   asset?: boolean
   extraFiles?: Record<string, string>
@@ -444,6 +445,7 @@ cases.push(
   },
   {
     name: 'resolved-unresponsive',
+    unavailable: 'observation-timeout',
     source: 'while True:\n    pass\n',
     objective: {
       id: 'value',
@@ -459,6 +461,26 @@ cases.push(
     },
     expected: false,
     resolved: { name: 'minhas_moedas' },
+  },
+  {
+    name: 'resolved-initializing-module',
+    unavailable: 'observation-timeout',
+    source: 'import meu_modulo\n',
+    extraFiles: { 'meu_modulo.py': 'import time\ntime.sleep(5)\nminhas_moedas = 10\n' },
+    objective: {
+      id: 'value',
+      rule: {
+        type: 'behavior',
+        steps: [],
+        expect: {
+          target: { kind: 'value', path: 'pontos_professor' },
+          compare: 'equals',
+          value: 10,
+        },
+      },
+    },
+    expected: false,
+    resolved: { name: 'minhas_moedas', module: 'meu_modulo', file: 'meu_modulo.py' },
   },
 )
 for (const original of cases.filter((item) =>
@@ -708,6 +730,43 @@ for (const item of cases.filter(
       path.join(directory, 'phase-copy.json'),
       JSON.stringify({ copied: phaseExit === 0, stdout: phaseOutput, stderr: phaseError }),
     )
+    if (item.unavailable === 'observation-timeout') {
+      // No response means no instance witness. Treat both slow initialization
+      // and an unresponsive program as inconclusive, never synthesize a wrong
+      // answer from missing selection evidence. Exact cause and retirement are
+      // mandatory: an arbitrary crash or assertion failure must not pass here.
+      assert.equal(exitCode, 1, stdout + stderr)
+      assert.match(stderr, /ObservationEvidenceError: A evidência de seleção Python falhou/)
+      assert.match(stderr, /ObservationTimeoutError: O programa excedeu o prazo da observação/)
+      assert.equal(phaseExit, 0, phaseError)
+      assert.equal(
+        JSON.parse(await readFile(path.join(directory, 'diagnostic-phase.json'), 'utf8')).phase,
+        'observe',
+      )
+      await assert.rejects(readFile(path.join(directory, 'python-mission-result.json')), {
+        code: 'ENOENT',
+      })
+      await writeFile(
+        path.join(directory, 'receipt.json'),
+        JSON.stringify({
+          version: 1,
+          name: item.name,
+          image,
+          sdk: build.hash,
+          selected: true,
+          unavailable: 'observation-timeout',
+          verdictIssued: false,
+        }),
+      )
+      console.log(
+        JSON.stringify({
+          name: item.name,
+          unavailable: 'observation-timeout',
+          verdictIssued: false,
+        }),
+      )
+      continue
+    }
     assert.equal(exitCode, 0, stdout + stderr)
     const raw = JSON.parse(
       await readFile(path.join(directory, 'python-mission-result.json'), 'utf8'),

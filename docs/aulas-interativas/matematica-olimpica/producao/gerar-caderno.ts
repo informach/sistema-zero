@@ -88,7 +88,10 @@ for (const book of books) {
       resolve(root, `packages/ui/assets/marca/sistema-zero-${logoName}-vertical-fundo-escuro.svg`),
       'utf8',
     )
-    logo = logo.slice(logo.indexOf('<svg')).replace('<svg', '<svg class="capa-logo"')
+    logo = logo
+      .slice(logo.indexOf('<svg'))
+      .replace('<svg', '<svg class="capa-logo"')
+      .replaceAll(String.fromCharCode(0x2014), ':')
     cover = cover.replace(/<svg class="capa-logo"[\s\S]*?<\/svg>/, logo)
   }
   const css = `${cssDoCaderno(fonts)}
@@ -200,7 +203,7 @@ for (const book of books) {
   }
   const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>${esc(data.title)}</title><style>${css}</style></head><body class="band-${band} ${['realizador', 'professores'].includes(band) ? 'adult' : ''}" data-receita="caderno-visual/visual.ts">${cover + pageHTML.join('')}</body></html>`
   const output = resolve(out, book.book + '.html')
-  writeFileSync(output, html)
+  writeFileSync(output, html.replaceAll(String.fromCharCode(0x2014), ':'))
   outputs.push({
     band: c.band,
     stem: book.book,

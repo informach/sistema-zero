@@ -1,6 +1,6 @@
 # Mapa de questões oficiais e diagnóstico de cobertura
 
-As referências abaixo apontam o assunto principal de cada questão nas provas2024–2025 e simulados2025. São165 referências. Uma questão pode envolver vários conteúdos; o índice escolhe um destino de retomada e não substitui sua leitura. Não foram reproduzidos enunciados ou alternativas.
+As referências abaixo apontam o assunto principal de cada questão nas provas2024 a 2025 e simulados2025. São165 referências. Uma questão pode envolver vários conteúdos; o índice escolhe um destino de retomada e não substitui sua leitura. Não foram reproduzidos enunciados ou alternativas.
 
 O mapa é útil para a autoria e para localizar exemplos oficiais depois do ensino. Não é uma lista de questões a expor antes de um simulado reservado nem uma previsão da prova de2027.
 
@@ -72,7 +72,7 @@ Fonte: [Prova2024 N3 e gabarito](https://upmat-gestao.s3.us-west-2.amazonaws.com
 
 ## Simulado2025 N1
 
-Fonte: [Simulado2025 N1](https://upmat-gestao.s3.us-west-2.amazonaws.com/Olitef/2025/SIMULADO+2025+%2B+GABARITO+–+NÍVEL+1+–+6º+E+7º+ANOS.pdf).
+Fonte: [Simulado2025 N1](https://upmat-gestao.s3.us-west-2.amazonaws.com/Olitef/2025/SIMULADO+2025+%2B+GABARITO+ a +NÍVEL+1+ a +6º+E+7º+ANOS.pdf).
 
 | Questão | Unidade de retomada | Gabarito publicado |
 |---|---|---|
@@ -99,7 +99,7 @@ Fonte: [Simulado2025 N1](https://upmat-gestao.s3.us-west-2.amazonaws.com/Olitef/
 
 ## Simulado2025 N2
 
-Fonte: [Simulado2025 N2](https://upmat-gestao.s3.us-west-2.amazonaws.com/Olitef/2025/SIMULADO+2025+%2B+GABARITO+–+NÍVEL+2+–+8º+E+9º+ANOS.pdf).
+Fonte: [Simulado2025 N2](https://upmat-gestao.s3.us-west-2.amazonaws.com/Olitef/2025/SIMULADO+2025+%2B+GABARITO+ a +NÍVEL+2+ a +8º+E+9º+ANOS.pdf).
 
 | Questão | Unidade de retomada | Gabarito publicado |
 |---|---|---|
@@ -126,7 +126,7 @@ Fonte: [Simulado2025 N2](https://upmat-gestao.s3.us-west-2.amazonaws.com/Olitef/
 
 ## Simulado2025 N3
 
-Fonte: [Simulado2025 N3](https://upmat-gestao.s3.us-west-2.amazonaws.com/Olitef/2025/SIMULADO+2025+%2B+GABARITO+–+NÍVEL+3+–+ENSINO+MÉDIO.pdf).
+Fonte: [Simulado2025 N3](https://upmat-gestao.s3.us-west-2.amazonaws.com/Olitef/2025/SIMULADO+2025+%2B+GABARITO+ a +NÍVEL+3+ a +ENSINO+MÉDIO.pdf).
 
 | Questão | Unidade de retomada | Gabarito publicado |
 |---|---|---|

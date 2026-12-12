@@ -82,13 +82,13 @@ Quem recebe o empréstimo? (MA02/MT02); Proteção tem cobertura e limite (MA02/
 
 **Roteiro:** [olitef-inventor-fundamentos-a12.roteiro.md](olitef-inventor-fundamentos-a12.roteiro.md).
 
-Emprestar e ser sócio são papéis diferentes (MA03/MT01); Bolsa, índices e diferentes fundos (MA03/MT02–03).
+Emprestar e ser sócio são papéis diferentes (MA03/MT01); Bolsa, índices e diferentes fundos (MA03/MT02 a 03).
 
 ## Aula 13. Ler situações e continuar a preparação
 
 **Roteiro:** [olitef-inventor-fundamentos-a13.roteiro.md](olitef-inventor-fundamentos-a13.roteiro.md).
 
-Ofertas, pressão e proteção dos dados (MA01/MT04; transversal); Como pensar e conferir suas respostas (Transversal: MA01–MA03).
+Ofertas, pressão e proteção dos dados (MA01/MT04; transversal); Como pensar e conferir suas respostas (Transversal: MA01 a MA03).
 
 ## Produção e conferência
 

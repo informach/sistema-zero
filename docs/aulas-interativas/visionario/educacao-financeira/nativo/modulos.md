@@ -1,6 +1,6 @@
-# Educação financeira • Visionário — Decidir com números e contexto
+# Educação financeira • Visionário: Decidir com números e contexto
 
-**Título do curso:** Educação financeira • Visionário — Decidir com números e contexto
+**Título do curso:** Educação financeira • Visionário: Decidir com números e contexto
 
 **Descrição curta:** Aprender educação financeira com explicações em vídeo e prática progressiva.
 

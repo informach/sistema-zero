@@ -1,7 +1,7 @@
 # Estratégias para problemas novos
 
 <!-- matematica-staging:start -->
-**Staging:** [Abrir trilha](https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/e1ba18ff-d01f-492d-a666-14d69009f202) · [Curso e aulas](https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/2b29fa49-4477-4396-94f8-dacf8d5f9828) · [Recibo do cadastro](publicacao-staging.json). Cadastro em rascunho para teste da equipe; vídeos finais em produção.
+**Staging:** [Abrir trilha](https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/e1ba18ff-d01f-492d-a666-14d69009f202) · [Curso e aulas](https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/2b29fa49-4477-4396-94f8-dacf8d5f9828) · [Recibo da publicação](publicacao-staging.json). Catálogo, trilha e bibliotecas publicados para homologação; vídeos finais em produção.
 <!-- matematica-staging:end -->
 
 Inventor · 11–12 anos
@@ -55,6 +55,6 @@ Escolher representações, testar mais de um caso e escrever justificativas curt
 
 ## Estado de produção
 
-Conteúdo e manifestos locais. Gravação de voz, vídeos, importação no Admin, ensaio com alunos e publicação não foram executados. As experiências executáveis e os desafios nativos estão no pacote; a matriz distingue cada formato.
+Os catálogos, as bibliotecas e as trilhas estão publicados em staging para homologação. A gravação dos vídeos e da voz definitiva continua pendente. Não houve ensaio com alunos. As experiências executáveis e os desafios nativos estão no pacote; a matriz distingue cada formato.
 
 O certificado, a carga horária oficial e o ministrante não foram inventados. A duração de fala pode ser estimada pelo texto, mas precisa de ensaio na voz selecionada.

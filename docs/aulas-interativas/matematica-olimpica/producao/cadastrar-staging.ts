@@ -253,7 +253,13 @@ if (action === 'probe' || action === 'area') {
 } else if (action === 'audit') {
   save(
     receipt('operations', 'audit'),
-    await call({ action, courses: courses.map((c: any) => read(receipt('courses', c.slug))) }),
+    await call({
+      action,
+      courses: courses.map((c: any) => read(receipt('courses', c.slug))),
+      libraryIds: catalog.libraries.map(
+        (l: any) => read(receipt('imports', importKey(l.files[0]))).libraryId,
+      ),
+    }),
   )
   console.log('Auditoria real salva.')
 } else

@@ -1,4 +1,4 @@
-# Educação financeira • Explorador — Descobrindo o dinheiro
+# Educação financeira • Explorador: Descobrindo o dinheiro
 
 Curso em vídeo com apostila ilustrada opcional. Os roteiros são arquivos da equipe; não são aulas obrigatórias em texto.
 

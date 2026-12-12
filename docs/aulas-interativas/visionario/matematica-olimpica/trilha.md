@@ -1,4 +1,4 @@
-# Trilha de matemática — Visionário
+# Trilha de matemática: Visionário
 
 OBMEP 3; Canguru J no 1º–2º anos e S no 3º ano.
 

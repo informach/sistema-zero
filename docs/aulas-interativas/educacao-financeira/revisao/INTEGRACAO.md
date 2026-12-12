@@ -4,6 +4,8 @@
 
 ## Evidência do acervo e do cadastro
 
+- [Revisão de linguagem](REVISAO-LINGUAGEM.md): workflow `49024637884`, fonte `ed5cd6226bab163e268d199e1d77db07432847d7`, aprovado. Nova geração de 28 documentos e 777 páginas, com conferência de pontuação em HTML, JSON, PDF e Word. Nove nomes de curso e nove nomes de trilha conferidos; nove apostilas privadas atualizadas pelo adaptador oficial. Os estados de publicação foram preservados.
+
 - [Revisão dos materiais e resultados](REVISAO-COMPLETA.md): workflow `49010050052`, fonte `c48d6d41c6b3040c252998a4b6e4402cbb7b1d4e`, aprovado. Inclui 27 documentos renderizados, 776 páginas, 79 conferências de coerência visual, 544 verificações dos protótipos e 7.827 conferências de autoria; zero erro nesses resultados.
 - [Recibo e links para testar](RECIBO-STAGING.md): nove cursos, 127 posições de aula, 34 bibliotecas, 961 atividades e nove trilhas; 961 prévias técnicas prontas. As nove apostilas privadas correspondem ao SHA-256 dos arquivos revisados.
 - Admin de staging: implantação `c9fd3f46-a982-4a7b-9343-df9ec554aca1`, fonte `bac3dc8e8d60b334667bd3359e97f84a0f833ece`, com estado SUCCESS no Railway. Esse código contém a correção móvel dos cursos e o teste de atividades salvas. As alterações posteriores deste lote são de acervo, operadores e recibos.

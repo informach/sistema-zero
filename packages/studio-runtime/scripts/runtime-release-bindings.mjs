@@ -16,10 +16,35 @@ const privateBindings = Object.freeze([
 /** Only the two reviewed private SQLite namespaces may be added. Existing
  * namespaces, secrets, buckets and rate limiters must retain their exact metadata.
  */
-export function runtimeBindingPlan(before, config, migrations) {
+export function runtimeBindingPlan(before, config, migrations, plainTextChanges = {}) {
   assert(Array.isArray(before) && Array.isArray(config?.durable_objects?.bindings))
   const names = new Map(before.map((binding) => [binding.name, binding]))
   assert.equal(names.size, before.length, 'Duplicate existing runtime binding')
+  // Check the resource destination before image push/deploy, rather than discovering
+  // a conflicting live binding only in the post-publication preservation check.
+  assert(Array.isArray(config.r2_buckets), 'Reviewed R2 configuration required')
+  assert.equal(
+    config.r2_buckets.length,
+    before.filter((binding) => binding.type === 'r2_bucket').length,
+    'Unreviewed runtime R2 addition or removal',
+  )
+  const buckets = new Set()
+  for (const bucket of config.r2_buckets) {
+    assert(!buckets.has(bucket.binding), 'Duplicate reviewed R2 binding')
+    buckets.add(bucket.binding)
+    const existing = names.get(bucket.binding)
+    assert.equal(existing?.type, 'r2_bucket', 'Reviewed R2 binding missing from runtime')
+    assert.equal(
+      existing.bucket_name,
+      bucket.bucket_name,
+      `Runtime R2 destination drift: ${bucket.binding}`,
+    )
+    assert.equal(
+      existing.jurisdiction ?? 'default',
+      bucket.jurisdiction ?? 'default',
+      `Runtime R2 jurisdiction drift: ${bucket.binding}`,
+    )
+  }
   const configured = config.durable_objects.bindings
   for (const binding of before.filter((binding) => binding.type === 'durable_object_namespace'))
     assert(
@@ -58,7 +83,16 @@ export function runtimeBindingPlan(before, config, migrations) {
     }
   }
   const additions = privateBindings.filter((binding) => !names.has(binding.name))
-  return { before: structuredClone(before), additions }
+  const expected = structuredClone(before)
+  for (const [name, change] of Object.entries(plainTextChanges)) {
+    assert.equal(name, 'STUDIO_PYTHON_DISTRIBUTIONS_SHA256', 'Unreviewed setting transition')
+    assert(/^[a-f0-9]{64}$/.test(change.before) && /^[a-f0-9]{64}$/.test(change.after))
+    const existing = names.get(name)
+    assert.equal(existing?.type, 'plain_text')
+    assert.equal(existing.text, change.before, 'Active selector changed')
+    expected.find((binding) => binding.name === name).text = change.after
+  }
+  return { before: expected, additions }
 }
 
 export function verifyRuntimeBindings(plan, after) {

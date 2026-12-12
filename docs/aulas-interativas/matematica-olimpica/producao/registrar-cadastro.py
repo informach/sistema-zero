@@ -19,6 +19,8 @@ def save(path, value):
 def main():
     catalog = read(COMMON / 'producao/catalogo-staging.json')
     audit = read(CACHE / 'operations/audit.json')
+    remote_libraries = {l['id']: l for l in audit['libraries']}
+    remote_tracks = {t['id']: t for t in audit['matrix']['tracks']}
     previews = {p.stem: read(p) for p in (CACHE / 'previews').glob('*.json')}
     now = datetime.now(timezone.utc).isoformat()
     libraries = []
@@ -34,32 +36,38 @@ def main():
             for item in imported['items']:
                 preview = previews[item['draftId']]['preview']
                 assert preview['ready'] and not preview['issues'], item['key']
-                entries.append({'key': item['key'], 'activityId': item['activityId'], 'draftId': item['draftId'], 'previewId': preview['id'], 'draftVersion': preview['draftVersion']})
+                revision = read(CACHE / f"publication/activities/{item['draftId']}.json")
+                assert revision['contentSha256'] == preview['contentSha256']
+                entries.append({'key': item['key'], 'activityId': item['activityId'], 'draftId': item['draftId'], 'previewId': preview['id'], 'draftVersion': preview['draftVersion'], 'revisionId': revision['id'], 'reviewId': revision['reviewId']})
         assert len(entries) == library['items']
-        libraries.append({'id': library_id, 'slug': library['slug'], 'title': library['title'], 'profile': library['profile'], 'kind': library['kind'], 'testUrl': f'https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/{library_id}/testar', 'files': files, 'items': entries})
-    assert len(previews) == sum(len(l['items']) for l in libraries) == 2828
+        remote = remote_libraries[library_id]
+        assert remote['state'] == 'published' and remote['publishedActivityCount'] == remote['activityCount'] == len(entries)
+        libraries.append({'id': library_id, 'slug': library['slug'], 'title': library['title'], 'profile': library['profile'], 'kind': library['kind'], 'state': remote['state'], 'version': remote['version'], 'testUrl': f'https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/{library_id}/testar', 'files': files, 'items': entries})
+    assert len(previews) == sum(len(l['items']) for l in libraries) == sum(l['items'] for l in catalog['libraries'])
     courses = []
     for course in catalog['courses']:
         registered = read(CACHE / f"courses/{course['slug']}.json")
         remote = next(c for c in audit['courses'] if c['id'] == registered['id'])
-        assert remote['status'] == 'draft' and remote['cover']
+        assert remote['status'] == 'published' and remote['cover']
         expected = sum(len(m['lessons']) for m in course['modules'])
         assert len(remote['lessons']) == expected
         track = read(CACHE / f"tracks/{course['slug']}.json")
-        assert track['status'] == 'draft' and len(track['items']) == len(next(t for t in catalog['tracks'] if t['key'] == course['slug'])['items'])
-        record = {'environment': 'staging', 'checkedAt': now, 'state': 'registered-draft-for-team-testing', 'courseId': remote['id'], 'courseSlug': course['slug'], 'courseUrl': 'https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/' + remote['id'], 'audience': remote['audience'], 'learner': remote['learner'], 'profile': course['profile'], 'trackId': track['id'], 'trackUrl': 'https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/' + track['id'], 'modules': remote['modules'], 'lessons': remote['lessons'], 'materials': read(CACHE / f"materials/{course['slug']}.json"), 'pending': ['Escolher o avatar docente.', 'Produzir os vídeos finais e associar às partes planejadas.', 'Produzir e revisar a voz definitiva do Zappy.', 'Revisão editorial por outra pessoa antes de publicar para alunos.']}
+        assert remote_tracks[track['id']]['status'] == track['status'] == 'published' and len(track['items']) == len(next(t for t in catalog['tracks'] if t['key'] == course['slug'])['items'])
+        record = {'environment': 'staging', 'checkedAt': now, 'state': 'published-for-staging-homologation', 'courseStatus': remote['status'], 'courseId': remote['id'], 'courseSlug': course['slug'], 'courseUrl': 'https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/' + remote['id'], 'audience': remote['audience'], 'learner': remote['learner'], 'profile': course['profile'], 'trackId': track['id'], 'trackStatus': track['status'], 'trackUrl': 'https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/' + track['id'], 'modules': remote['modules'], 'lessons': remote['lessons'], 'materials': read(CACHE / f"materials/{course['slug']}.json"), 'pending': ['Escolher o avatar docente.', 'Produzir os vídeos finais e associar às partes planejadas.', 'Produzir e revisar a voz definitiva do Zappy.', 'Revisão independente e ensaio com alunos antes de avaliar promoção para produção.']}
         save(ROOT / course['folder'] / 'publicacao-staging.json', record)
         index = ROOT / course['folder'] / 'README.md'
         text = index.read_text(encoding='utf-8')
         text = re.sub(r'\n<!-- matematica-staging:start -->.*?<!-- matematica-staging:end -->\n', '', text, flags=re.S)
         head, rest = text.split('\n', 1)
-        links = f"\n<!-- matematica-staging:start -->\n**Staging:** [Abrir trilha]({record['trackUrl']}) · [Curso e aulas]({record['courseUrl']}) · [Recibo do cadastro](publicacao-staging.json). Cadastro em rascunho para teste da equipe; vídeos finais em produção.\n<!-- matematica-staging:end -->\n"
+        links = f"\n<!-- matematica-staging:start -->\n**Staging:** [Abrir trilha]({record['trackUrl']}) · [Curso e aulas]({record['courseUrl']}) · [Recibo da publicação](publicacao-staging.json). Catálogo, trilha e bibliotecas publicados para homologação; vídeos finais em produção.\n<!-- matematica-staging:end -->\n"
         index.write_text(head + '\n' + links + rest, encoding='utf-8', newline='\n')
         owned_libraries = [l for l in libraries if l['profile'] == course['profile']]
         if owned_libraries:
             save(ROOT / course['folder'] / 'bibliotecas/cadastro-staging.json', {'environment': 'staging', 'checkedAt': now, 'libraries': owned_libraries})
-        courses.append({k: record[k] for k in ('profile', 'courseId', 'courseSlug', 'courseUrl', 'trackId', 'trackUrl')})
-    summary = {'environment': 'staging', 'checkedAt': now, 'matrixUrl': 'https://admin-staging-f8fe.up.railway.app/admin/faixas/matriz', 'courses': courses, 'counts': {'courses': 9, 'lessons': sum(len(c['lessons']) for c in audit['courses']), 'plannedVideoParts': sum(l['plannedVideos'] for c in audit['courses'] for l in c['lessons']), 'finalVideoParts': sum(l['readyVideos'] for c in audit['courses'] for l in c['lessons']), 'courseAttachments': sum(len(l['attachments']) for c in audit['courses'] for l in c['lessons']), 'libraries': len(libraries), 'practiceLibraries': sum(l['kind'] == 'bibliotecas' for l in libraries), 'assessmentLibraries': sum(l['kind'] == 'simulados' for l in libraries), 'practiceActivities': sum(len(l['items']) for l in libraries if l['kind'] == 'bibliotecas'), 'assessments': sum(len(l['items']) for l in libraries if l['kind'] == 'simulados'), 'readyEditorialPreviews': len(previews), 'studentTracks': 7, 'mediationTracks': 2}, 'manualBackend': read(CACHE / 'manual-backend.json'), 'manualFrontends': read(CACHE / 'manual-frontends.json'), 'adminTestDeployment': read(CACHE / 'manual-admin-test.json'), 'scope': 'Cadastro em rascunho para revisão/teste da equipe; sem publicação, matrícula ou progresso de alunos.'}
+        courses.append({k: record[k] for k in ('profile', 'courseStatus', 'courseId', 'courseSlug', 'courseUrl', 'trackId', 'trackStatus', 'trackUrl')})
+    summary = {'environment': 'staging', 'checkedAt': now, 'matrixUrl': 'https://admin-staging-f8fe.up.railway.app/admin/faixas/matriz', 'courses': courses, 'counts': {'courses': 9, 'lessons': sum(len(c['lessons']) for c in audit['courses']), 'plannedVideoParts': sum(l['plannedVideos'] for c in audit['courses'] for l in c['lessons']), 'finalVideoParts': sum(l['readyVideos'] for c in audit['courses'] for l in c['lessons']), 'courseAttachments': sum(len(l['attachments']) for c in audit['courses'] for l in c['lessons']), 'libraries': len(libraries), 'practiceLibraries': sum(l['kind'] == 'bibliotecas' for l in libraries), 'assessmentLibraries': sum(l['kind'] == 'simulados' for l in libraries), 'practiceActivities': sum(len(l['items']) for l in libraries if l['kind'] == 'bibliotecas'), 'assessments': sum(len(l['items']) for l in libraries if l['kind'] == 'simulados'), 'readyEditorialPreviews': len(previews), 'studentTracks': 7, 'mediationTracks': 2}, 'manualBackend': read(CACHE / 'manual-backend.json'), 'manualFrontends': read(CACHE / 'manual-frontends.json'), 'adminTestDeployment': read(CACHE / 'manual-admin-test.json'), 'scope': 'Publicação para homologação em staging; vídeos em produção.'}
+    summary['scope'] = 'Catálogos, bibliotecas, atividades e trilhas publicados em staging por autorização da titular. Aulas e vídeos permanecem em produção. Sem matrícula ou progresso de alunos nesta operação.'
+    summary['counts'].update(publishedCourses=len(courses), publishedLibraries=len(libraries), publishedActivities=sum(len(l['items']) for l in libraries), publishedTracks=len(courses), publishedLessons=sum(l['published'] for c in audit['courses'] for l in c['lessons']), distinctAssessments=16, adaptedAssessmentEditions=19)
     assert summary['counts']['lessons'] == 253 and summary['counts']['plannedVideoParts'] == 1214 and summary['counts']['courseAttachments'] == 32
     save(COMMON / 'pesquisa/cadastro-staging.json', summary)
     print(json.dumps(summary['counts']))

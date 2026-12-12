@@ -2,7 +2,7 @@
 
 **Título do curso:** Matemática para pensar longe
 
-**Descrição curta:** Conectar casos concretos, representações e provas. Trabalhar por marcos, com autonomia progressiva e revisão de premissas.
+**Descrição curta:** Aprofunde suas estratégias e aprenda a construir soluções e demonstrações.
 
 **Descrição longa:** OBMEP 3; Canguru J no 1º–2º anos e S no 3º ano. Generalizar, demonstrar, escolher um método econômico e transferir para situações inéditas. Todo o conteúdo necessário é ensinado nos vídeos; a apostila é apoio opcional.
 
