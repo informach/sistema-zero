@@ -2,7 +2,6 @@ import { ProjectSymbolResolutionError } from '@sistemazero/core/learning'
 import { javaScriptAstChildren } from '../blockly/codeIdeas'
 import { type JavaScriptSyntaxNode, javaScriptNode } from './checkScriptScopes'
 import type { ProjectRoleDeclaration } from './projectRoleDeclaration'
-import type { ProjectJavaScriptIndex } from './projectSymbolSyntax'
 import type { SourceSignatureContext } from './sourceRoleSignature'
 
 type Node = JavaScriptSyntaxNode

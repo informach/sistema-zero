@@ -16,7 +16,18 @@ concurrency:
   group: objectives-authoring-browser-${{ github.ref }}
   cancel-in-progress: false
 jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - run: bun --no-env-file test --cwd packages/studio src/blockly/__tests__/projectCheckArtSlotRoundtrip.test.ts src/blockly/__tests__/projectCheckSemanticNames.test.ts src/blockly/__tests__/projectCheckSymbolScopes.test.ts src/blockly/__tests__/projectCheckSourceRoles.test.ts src/blockly/__tests__/projectCheckDependencyRoles.test.ts src/blockly/__tests__/projectCheckRoleWitnesses.test.ts
   chromium:
+    needs: contracts
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:

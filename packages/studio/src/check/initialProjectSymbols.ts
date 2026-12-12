@@ -448,6 +448,17 @@ export function bindInitialProjectSymbolNames(
     ] as const)
       for (const item of items) {
         if (source ? matches.has(item) : claimed.has(item)) continue
+        if (item.kind !== 'variable' || item.type !== 'var') continue
+        const counterparts = source ? candidates : unresolved
+        if (
+          !counterparts.some(
+            (other) =>
+              other.kind === 'variable' &&
+              other.type === 'var' &&
+              (source ? !claimed.has(other) : !matches.has(other)),
+          )
+        )
+          continue
         const keys = new Set<string>()
         const definitions = source ? (sourceDefinitions.get(item) ?? [item]) : [item]
         for (const definition of definitions)
