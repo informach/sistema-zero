@@ -8,7 +8,7 @@ import {
   readManifestStudioProjectExamples,
   remapStudioExampleSections,
 } from '@sistemazero/core/learning'
-import { createEmptyProject } from '@sistemazero/studio'
+import { createEmptyProject, normalizeBlockLevel } from '@sistemazero/studio'
 import { z } from 'zod'
 import { SZIRInputSchema } from '../../studio/src/ir/schema'
 import { buildLessonManifest, ManifestExportError } from '../src/lib/lesson-manifest-export'
@@ -130,6 +130,9 @@ describe('buildLessonManifest', () => {
         if (!('content' in block))
           return { id: id(n + 1), content: { kind: 'video', provider: 'vimeo', src: '' } }
         if (block.content.kind === 'studio' && block.content.projectExamples) {
+          const level = normalizeBlockLevel(block.content.level)
+          if (block.content.level !== undefined && level === undefined)
+            throw new Error('Nível fonte inválido')
           const initialProject = z
             .object({
               id: z.string(),
@@ -156,6 +159,7 @@ describe('buildLessonManifest', () => {
             id: id(n + 1),
             content: {
               ...block.content,
+              level,
               initialProject,
               projectExamples: remapStudioExampleSections(examples.value, (key) =>
                 sectionKeyToId.get(key),
