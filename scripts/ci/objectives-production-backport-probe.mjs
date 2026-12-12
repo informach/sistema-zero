@@ -83,8 +83,14 @@ for (const commit of commits) {
           validSha.test(file.sourceBlob),
       )
       assert.equal(git(['rev-parse', `:2:${file.path}`], directory).trim(), file.sourceBlob)
-      let source = git(['show', `:2:${file.path}`], directory)
-      for (const substitution of file.substitutions) {
+      assert(file.replacementBlob === undefined || validSha.test(file.replacementBlob))
+      assert(
+        (file.replacementBlob === undefined && Array.isArray(file.substitutions)) ||
+          (file.replacementBlob !== undefined && file.substitutions === undefined),
+        'Resolution must have exactly one reviewed transformation',
+      )
+      let source = git(['show', file.replacementBlob ?? `:2:${file.path}`], directory)
+      for (const substitution of file.substitutions ?? []) {
         assert.equal(source.split(substitution.before).length, 2, 'Reviewed hunk must match once')
         source = source.replace(substitution.before, substitution.after)
       }

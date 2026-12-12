@@ -32,5 +32,16 @@
         ]
       }
     ]
+  },
+  {
+    "commit": "e0958454a1d9871a4f4ff9e93f8407d4d9511d35",
+    "reason": "Dependência funcional revisada do próprio avaliador: a análise de memória por caminhos booleanos é necessária para distinguir análise incompleta de objetivo incorreto. O arquivo é limitado ao julgamento estrutural, sem permissões, telas ou migrações de outras frentes.",
+    "files": [
+      {
+        "path": "packages/core/src/learning/collection-memory.ts",
+        "sourceBlob": "682f58a91114791bcdb7e0ae6d7d8c05105dd372",
+        "replacementBlob": "efa5d42e56bf9ad30943a7e0167b1ddad5d39f96"
+      }
+    ]
   }
 ]

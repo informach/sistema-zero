@@ -49,15 +49,15 @@ Arquivos: `scripts/ci/production-release.mjs`,
 Interface preservada: `runProductionRelease(input, ports)`. A seleção explícita
 continua usando `services`; nenhum novo destino, segredo ou flag de liberação.
 
-- [ ] Acrescentar regressões da ordem: retirada de Arquipélago antes de POST Members,
+- [x] Acrescentar regressões da ordem: retirada de Arquipélago antes de POST Members,
   Auth antes de Admin, um único POST por serviço independentemente da ordem do CSV.
-- [ ] Acrescentar contraprovas: retirada/ACK desconhecido/prazo do produtor impedem
+- [x] Acrescentar contraprovas: retirada/ACK desconhecido/prazo do produtor impedem
   POST Members/Auth/Admin; falha posterior do backend impede aplicativos.
-- [ ] Executar regressões no GitHub contra a fonte anterior e conferir a falha real.
-- [ ] Extrair a operação existente de disparar/acompanhar fase para uma função local
+- [x] Executar regressões no GitHub contra a fonte anterior e conferir a falha real.
+- [x] Extrair a operação existente de disparar/acompanhar fase para uma função local
   única. Executar a fase Arquipélago antes de `runKidsJourneyRollout`; removê-lo da
   lista posterior. Conservar os 175 min totais e os 60 min por fase de aplicativos.
-- [ ] Executar os testes completos do controlador, portas de produção e contrato
+- [x] Executar os testes completos do controlador, portas de produção e contrato
   YAML no GitHub; conferir Biome pontual e diff antes do commit.
 
 ## 2. Inventário próprio e decisões de dependência
@@ -103,3 +103,28 @@ Leitura Railway de produção: todos os serviços retornados saudáveis, nenhuma
 operação pendente. Members/Auth ativos na fonte `c2daf84abf`; Admin/Kids/adulto
 na fonte `1425773742`. Esses deployments não substituem o inventário de main.
 Nenhuma mutação de produção realizada nesta preparação.
+
+### Evidências de 12/12 — preparação
+
+- RED da ordem: 49007250731, quatro falhas novas e 91 testes existentes aprovados.
+  GREEN da ordem: 49007509056, 95 aprovados.
+- RED do prazo externo: 49007714504, seis falhas novas. GREEN 49007929228:
+  116 testes aprovados, nenhuma falha, além do inventário. A barreira compartilhada
+  aceita prazo externo finito e nunca amplia seu teto de 140 min; produção limita
+  esse prazo aos 175 min da onda completa.
+- Inventário Git 49007929228: 14.146 arquivos divergentes; 393 tocados diretamente
+  pela frente. Desses, 53 já divergiam antes e 59 também receberam integrações.
+  Nenhuma migration foi alterada diretamente pela frente. O delta completo tem
+  154 entradas novas no journal Members e 33 no Auth; dois identificadores de
+  migrations da main estão ausentes no journal staging. Esses números descrevem
+  fontes Git, não migrações efetivamente pendentes no banco.
+- Ensaio 49008321769: oito commits diretos aplicados sobre main antes do primeiro
+  conflito em `ac396ebc4`. Os dois conflitos são contexto anterior de Família/skills,
+  não novas exigências da gramática de identificadores. Resolução revisada em
+  `scripts/release/objectives-backport-resolutions.json`, fixada aos blobs anteriores
+  exatos e aos quatro ajustes semânticos originais. Novo ensaio em andamento;
+  nenhum arquivo de produção foi substituído por esse resultado.
+- Worker de produção observado às 18:11 UTC: versão única
+  `19ab5cd7-d050-47c7-8026-8f2cbdc013fc`, 100% do tráfego. Ainda sem os namespaces
+  privados de análise de fonte e curadoria SDK. A promoção precisa acrescentá-los
+  com a imagem qualificada, conservando os demais bindings e valores do ambiente.
