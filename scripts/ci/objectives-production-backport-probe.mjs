@@ -43,6 +43,21 @@ const resolutions = JSON.parse(
 )
 assert(Array.isArray(resolutions))
 const resolved = []
+// Reviewed outputs of validation-profile.ts. The reconstructed source must regenerate
+// them on GitHub before any build/image qualification; an intermediate hash is no proof.
+const generatedOutputs = new Set(
+  [
+    'validation-profile.json',
+    'portable-path.generated.mjs',
+    'python-playtest.generated.mjs',
+    'python-sdk-curation.generated.mjs',
+    'python-source-analysis.generated.mjs',
+    'execution-observation.generated.mjs',
+    'click-target.generated.mjs',
+    'scene3d-pro.generated.mjs',
+  ].map((name) => `packages/studio-runtime/runtime/${name}`),
+)
+const deferredGenerated = []
 let conflict
 for (const commit of commits) {
   assert(validSha.test(commit))
@@ -66,6 +81,17 @@ for (const commit of commits) {
     .filter(Boolean)
   if (result.status !== 1 || !files.length)
     throw new Error(`Backport probe Git failure ${result.status}, not a content conflict`)
+  if (files.every((file) => generatedOutputs.has(file))) {
+    for (const file of files) {
+      const source = git(['show', `:2:${file}`], directory)
+      writeFileSync(join(directory, file), source)
+      git(['add', '--sparse', '--', file], directory)
+    }
+    git(['cherry-pick', '--quit'], directory)
+    deferredGenerated.push({ commit, files })
+    applied.push(commit)
+    continue
+  }
   const reviewed = resolutions.filter((item) => item.commit === commit)
   assert(reviewed.length < 2, 'Duplicate resolution')
   if (reviewed.length === 1) {
@@ -120,6 +146,8 @@ const report = {
   remoteBranchesMutated: false,
   unreviewedConflictSideChosen: false,
   reviewedResolutions: resolved,
+  deferredGenerated,
+  requiresRemoteGenerationBeforeQualification: true,
   production: inventory.production,
   candidate: inventory.candidate,
   featureBase: inventory.featureBase,
