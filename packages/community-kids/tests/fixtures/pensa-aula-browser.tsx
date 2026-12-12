@@ -8,12 +8,18 @@ import { createRoot } from 'react-dom/client'
 const query = new URLSearchParams(location.search)
 const firstBand = AgeBandSchema.parse(query.get('band'))
 const preview = query.get('preview') === '1'
-const viewers = ['11111111-1111-4111-8111-111111111111', '22222222-2222-4222-8222-222222222222']
-const blocks = ['33333333-3333-4333-8333-333333333333', '44444444-4444-4444-8444-444444444444']
+const viewers = [
+  '11111111-1111-4111-8111-111111111111',
+  '22222222-2222-4222-8222-222222222222',
+] as const
+const blocks = [
+  '33333333-3333-4333-8333-333333333333',
+  '44444444-4444-4444-8444-444444444444',
+] as const
 function Fixture() {
   const [band, setBand] = useState<AgeBand>(firstBand)
-  const [viewer, setViewer] = useState(0)
-  const [block, setBlock] = useState(0)
+  const [viewer, setViewer] = useState<0 | 1>(0)
+  const [block, setBlock] = useState<0 | 1>(0)
   document.documentElement.dataset.band = band
   return (
     <main className="mx-auto max-w-6xl space-y-4 p-3">
@@ -22,8 +28,8 @@ function Fixture() {
         <button onClick={() => setBand(band === 'construtor' ? 'inventor' : 'construtor')}>
           Trocar faixa
         </button>
-        <button onClick={() => setViewer(1 - viewer)}>Trocar aluno</button>
-        <button onClick={() => setBlock(1 - block)}>Trocar bloco</button>
+        <button onClick={() => setViewer(viewer === 0 ? 1 : 0)}>Trocar aluno</button>
+        <button onClick={() => setBlock(block === 0 ? 1 : 0)}>Trocar bloco</button>
       </nav>
       <LessonPlayerProvider
         value={{

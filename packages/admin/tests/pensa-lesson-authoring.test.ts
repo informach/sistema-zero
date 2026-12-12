@@ -13,6 +13,7 @@ test('Pensa: formulário preserva modelo, finalidade, cópia independente e pars
     toolPurpose: 'experiment' as const,
   }
   const content = buildContent(form)
+  if (content.kind !== 'pensa') throw new Error('O formulário deve produzir um bloco Pensa')
   expect(content).toEqual({ kind: 'pensa', initialBoard: document, purpose: 'experiment' })
   expect(validateBlock(form)).toBeNull()
   const copy = copyLessonContent(content)
@@ -21,9 +22,7 @@ test('Pensa: formulário preserva modelo, finalidade, cópia independente e pars
   if (copy.kind !== 'pensa') throw new Error('Tipo mudou')
   if (copy.initialBoard) copy.initialBoard.title = 'Outra aula'
   expect(document.title).toBe('Plano da aula')
-  expect(completionBlockLabel({ ...content, purpose: 'submission' } as typeof content)).toContain(
-    'Enviar',
-  )
+  expect(completionBlockLabel({ ...content, purpose: 'submission' })).toContain('Enviar')
   expect(parseLessonBlock({ id: 'a', kind: 'pensa', content, sortOrder: 0 })?.content).toEqual(
     content,
   )

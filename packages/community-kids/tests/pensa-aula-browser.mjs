@@ -138,6 +138,41 @@ await runKidsComponentBrowser(
     )
     assert.equal(await title.inputValue(), 'Modelo da aula')
     await page.screenshot({ path: join(artifacts, 'trabalho-isolado.png'), fullPage: true })
+    // Duas páginas no mesmo contexto compartilham IndexedDB, com edições concorrentes reais.
+    await page.getByRole('button', { name: 'Trocar bloco', exact: true }).click()
+    await page.waitForFunction(() =>
+      [...document.querySelectorAll('input')].some(
+        (input) => input.value === 'Trabalho preservado',
+      ),
+    )
+    const second = await page.context().newPage()
+    const secondErrors = []
+    second.on('pageerror', (error) => secondErrors.push(error.message))
+    try {
+      await second.goto(`${origin}/?band=construtor`)
+      const otherTitle = second.getByRole('textbox', { name: 'Nome do quadro' })
+      await otherTitle.waitFor()
+      await title.fill('Mudança da primeira aba')
+      await page.getByText('Guardado neste aparelho', { exact: true }).waitFor()
+      await otherTitle.fill('Mudança da segunda aba')
+      await second.getByRole('heading', { name: 'Este quadro mudou em outra janela' }).waitFor()
+      assert.equal(
+        await otherTitle.inputValue(),
+        'Mudança da segunda aba',
+        'conflito mantém a edição local',
+      )
+      await second.screenshot({ path: join(artifacts, 'conflito-duas-abas.png'), fullPage: true })
+      await second.getByRole('button', { name: 'Usar a versão guardada', exact: true }).click()
+      assert.equal(await otherTitle.inputValue(), 'Mudança da primeira aba')
+      await otherTitle.fill('Conflito resolvido')
+      await second.getByText('Guardado neste aparelho', { exact: true }).waitFor()
+      await page.reload()
+      await title.waitFor()
+      assert.equal(await title.inputValue(), 'Conflito resolvido')
+      assert.deepEqual(secondErrors, [])
+    } finally {
+      await second.close()
+    }
     writeFileSync(
       join(artifacts, 'medidas.json'),
       JSON.stringify(
@@ -153,7 +188,7 @@ await runKidsComponentBrowser(
     console.log(
       JSON.stringify({
         result:
-          'Pensa aula: 21 apresentações, entrega/retentativa, retomada, troca de faixa/aluno/bloco',
+          'Pensa aula: 21 apresentações, entrega/retentativa, retomada, troca de faixa/aluno/bloco e concorrência entre abas',
         measures,
       }),
     )
