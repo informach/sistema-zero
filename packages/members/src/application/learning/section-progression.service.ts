@@ -11,14 +11,19 @@ import {
   isExecutionRule,
   isFinalProjectSection,
   type ProjectObjectiveResult,
+  ProjectSymbolResolutionError,
   playbackLessonStructure,
+  readStudioProjectExamples,
+  resolveStudioSectionExamples,
   type SectionProgressView,
   type SectionProjectLiveContext,
   SectionProjectLiveContextSchema,
   type SectionPythonProjectCheck,
+  STUDIO_PROJECT_EXAMPLE_LIMITS,
   sectionProjectChecksEnvironmentIssue,
   summarizeSectionObjectives,
 } from '@sistemazero/core/learning'
+import { isStudioAuthoringProject } from '@sistemazero/core/studio/authoring-project'
 import { lessonStudioProjectId } from '@sistemazero/core/studio/lesson-project-id'
 import type { StudioProjectCuration } from '@sistemazero/core/studio/project-capabilities'
 import { StudioProjectCurationSchema } from '@sistemazero/core/studio/project-capabilities'
@@ -27,7 +32,7 @@ import { StudioProjectDocumentSchema } from '@sistemazero/core/studio/project-do
 import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
 import type { StudioRuntimeSubject } from '@sistemazero/core/studio/runtime-subject'
 import { studioRuntimeSubject } from '@sistemazero/core/studio/runtime-subject'
-import { evaluateStudioSectionObjectives } from '@sistemazero/studio/server-project-checks'
+import { prepareStudioSectionObjectives } from '@sistemazero/studio/server-project-checks'
 import type { CourseAudience, LessonWithContent } from '../../domain/course/course'
 import { LessonNotFoundError } from '../../domain/course/course.errors'
 import {
@@ -54,6 +59,7 @@ import {
 } from '../../domain/learning/section-progress-calculation'
 import type { CreationsRepository } from '../../domain/ports/creations-repository.port'
 import type { LearningOwner, LearningRepository } from '../../domain/ports/learning-repository.port'
+import type { LessonObjectiveReferenceReader } from '../../domain/ports/lesson-objective-reference-reader.port'
 import type { ProgressRepository } from '../../domain/ports/progress-repository.port'
 import type {
   ProjectExecutionChecker,
@@ -63,10 +69,15 @@ import type { QuizAttemptRepository } from '../../domain/ports/quiz-attempt-repo
 import type { StudioLessonBindingRepository } from '../../domain/ports/studio-lesson-binding-repository.port'
 import type { StudioSubmissionRepository } from '../../domain/ports/studio-submission-repository.port'
 import { stableJson } from '../../domain/shared/stable-json'
+import { pythonCheckOwnerSha256 } from '../../domain/studio/python-check-owner'
 import { StudioPythonProjectCheckUnavailableError } from '../../domain/studio/python-project-check.errors'
 import type { AwardGamificationService } from '../gamification/award-gamification.service'
 import type { LiveWorkspaceService } from '../live/live-workspace.service'
 import type { GamificationDeltaView } from '../mappers/views'
+import {
+  captureLessonPythonObjectiveReferences,
+  type PythonObjectiveReferenceLease,
+} from '../studio/python-objective-references'
 import type { PythonProjectCheckerService } from '../studio/python-project-checker.service'
 
 export class SectionProgressionService {
@@ -103,6 +114,7 @@ export class SectionProgressionService {
       bindings: Pick<StudioLessonBindingRepository, 'find'>
       live?: Pick<LiveWorkspaceService, 'forSession'>
     },
+    private readonly objectiveReferences?: LessonObjectiveReferenceReader,
   ) {}
 
   /** Same project evaluator and runtime configuration, with an explicit complete storage backend. */
@@ -132,6 +144,7 @@ export class SectionProgressionService {
       this.executor,
       this.courseAudience,
       this.python ? { ...this.python, bindings: input.bindings, live: undefined } : undefined,
+      this.objectiveReferences,
     )
   }
 
@@ -209,7 +222,7 @@ export class SectionProgressionService {
   async testPythonObjectives(input: {
     checks: readonly SectionPythonProjectCheck[]
     project: unknown
-    referenceProject?: unknown
+    references: PythonObjectiveReferenceLease
     userId: string
     accountId: string
     signal?: AbortSignal
@@ -217,19 +230,28 @@ export class SectionProgressionService {
   }) {
     if (!this.python) throw new StudioPythonProjectCheckUnavailableError()
     let project = StudioProjectDocumentSchema.parse(copyStudioProjectJson(input.project))
+    const checks = structuredClone(input.checks)
+    const references = input.references
+    const signal = AbortSignal.any([
+      AbortSignal.timeout(155_000),
+      ...(input.signal ? [input.signal] : []),
+    ])
     if (project.programmingLanguage !== 'python')
       throw new ValidationError('Escolha um projeto Python para estes objetivos.')
-    if (input.referenceProject !== undefined) {
-      const reference = StudioProjectDocumentSchema.parse(
-        copyStudioProjectJson(input.referenceProject),
+    if (
+      references.identity.kind !== 'authoring' ||
+      references.ownerSha256 !==
+        pythonCheckOwnerSha256({ userId: input.userId, accountId: input.accountId })
+    )
+      throw new StudioPythonProjectCheckUnavailableError()
+    const { initial } = await references.read(signal)
+    if (!initial) throw new StudioPythonProjectCheckUnavailableError()
+    const issue = studioProjectContinuityIssue(project, initial)
+    if (issue)
+      throw new ValidationError(
+        'O projeto de teste precisa usar o mesmo ambiente do projeto inicial.',
       )
-      const issue = studioProjectContinuityIssue(project, reference)
-      if (issue)
-        throw new ValidationError(
-          'O projeto de teste precisa usar o mesmo ambiente do projeto inicial.',
-        )
-      project = { ...project, id: reference.id }
-    }
+    project = { ...project, id: initial.id }
     const authorize = input.authorize
     const captured = project,
       subject = studioRuntimeSubject(project)
@@ -237,8 +259,9 @@ export class SectionProgressionService {
       userId: input.userId,
       accountId: input.accountId,
       project: captured,
-      checks: input.checks,
-      signal: input.signal,
+      checks,
+      references,
+      signal,
       authorize: (signal) => authorize(signal, subject),
     })
     // O contrato do "Testar agora" (`SectionPythonProjectTestResponseSchema`, estrito) não tem o
@@ -260,28 +283,35 @@ export class SectionProgressionService {
     checks: readonly SectionPythonProjectCheck[]
     project: unknown
     userId: string
-    accountId: string
+    accountId: string | null
     curation: StudioProjectCuration
+    references: PythonObjectiveReferenceLease
+    authorize(signal: AbortSignal): Promise<void>
     signal?: AbortSignal
   }) {
     if (!this.python) throw new StudioPythonProjectCheckUnavailableError()
     const curation = StudioProjectCurationSchema.parse(input.curation)
+    const checks = structuredClone(input.checks)
+    const authorize = input.authorize
     const graded = await this.python.checker.grade({
       userId: input.userId,
       accountId: input.accountId,
       project: input.project,
-      checks: input.checks,
+      checks,
+      references: input.references,
       ...(input.signal ? { signal: input.signal } : {}),
       async authorize(signal) {
+        signal.throwIfAborted()
+        await authorize(signal)
         signal.throwIfAborted()
         return curation
       },
     })
     const byId = new Map(graded.results.map((item) => [item.checkId, item.passed]))
-    if (input.checks.some((check) => !byId.has(check.id)))
+    if (checks.some((check) => !byId.has(check.id)))
       throw new StudioPythonProjectCheckUnavailableError()
     const evaluation = summarizeSectionObjectives(
-      input.checks.map((check) => ({
+      checks.map((check) => ({
         checkId: check.id,
         passed: byId.get(check.id) === true,
         optional: Boolean(check.optional),
@@ -307,20 +337,32 @@ export class SectionProgressionService {
     }[]
     project: unknown
     initialProject?: unknown
+    /** Private references selected by the owning server context, never the learner payload. */
+    referenceProjects?: readonly unknown[]
     requester: string
     screenshots: boolean
+    signal?: AbortSignal
   }) {
-    const executed = await this.runExecution(
+    input.signal?.throwIfAborted()
+    const prepared = prepareStudioSectionObjectives(
       input.checks,
       input.project,
       input.initialProject,
-      input.requester,
-      input.screenshots,
+      input.referenceProjects,
     )
-    const evaluation = evaluateStudioSectionObjectives(
-      input.checks,
-      input.project,
-      input.initialProject,
+    const run = () =>
+      this.runExecution(
+        prepared.executionChecks,
+        input.project,
+        input.initialProject,
+        input.requester,
+        input.screenshots,
+      )
+    // Shared executor requests may have other live callers. Cancel this waiter;
+    // the shared bounded request retains its existing ownership and cache lifetime.
+    const executed = await (input.signal ? awaitWithSignal(run, input.signal) : run())
+    input.signal?.throwIfAborted()
+    const evaluation = prepared.finish(
       executed ? new Map(executed.results.map((r) => [r.id, r.passed])) : undefined,
     )
     const details = new Map(executed?.results.map((r) => [r.id, r.detail]) ?? [])
@@ -343,6 +385,7 @@ export class SectionProgressionService {
     }[]
     project: unknown
     initialProject?: unknown
+    referenceProjects?: readonly unknown[]
     requester: string
   }) {
     // O gabarito precisa ser do mesmo tipo (e do mesmo modelo Pro) que o projeto inicial: a
@@ -360,8 +403,36 @@ export class SectionProgressionService {
       )
         throw new ValidationError('O gabarito usa outro modelo Pro que o projeto inicial.')
     }
+    let referenceProjects: readonly unknown[] | undefined
+    if (input.referenceProjects !== undefined) {
+      try {
+        const captured = copyStudioProjectJson(input.referenceProjects, {
+          nodes: 500_000,
+          textChars: STUDIO_PROJECT_EXAMPLE_LIMITS.maxLessonBytes,
+          depth: 40_064,
+        })
+        if (
+          !Array.isArray(captured) ||
+          captured.length > 2 ||
+          captured.some(
+            (reference: unknown) =>
+              !isStudioAuthoringProject(reference) ||
+              reference.bridgeCodeAhead === true ||
+              JSON.stringify(reference).length > MAX_STUDIO_PROJECT_CHARS ||
+              studioProjectContinuityIssue(reference, input.initialProject ?? input.project) !==
+                null,
+          )
+        )
+          throw new Error('Invalid private authoring references')
+        referenceProjects = captured
+      } catch {
+        throw new ValidationError(
+          'As referências privadas precisam conter apenas os exemplos válidos desta parte e do mesmo ambiente.',
+        )
+      }
+    }
     try {
-      return await this.evaluateObjectives({ ...input, screenshots: true })
+      return await this.evaluateObjectives({ ...input, referenceProjects, screenshots: true })
     } catch (error) {
       // A equipe precisa do MOTIVO da recusa (a criança só lê "não consegui testar").
       if (error instanceof ProjectCheckRejectedError) throw new ValidationError(error.reason)
@@ -659,6 +730,7 @@ export class SectionProgressionService {
           sectionProgressRevision(currentSection, fresh) !== sectionRevision ||
           stableJson(currentSection.completion?.projectChecks) !== stableJson(checks) ||
           currentWorkspace?.content.kind !== 'studio' ||
+          currentWorkspace.contentRevision !== initialWorkspace?.contentRevision ||
           currentWorkspace.content.gallery
         )
           throw new LearningConflictError()
@@ -747,15 +819,49 @@ export class SectionProgressionService {
     }
     // O que o jogo mostrou em cada objetivo de execução (JavaScript e Python).
     const observados = new Map<string, string>()
+    let assertReferencesCurrent: (() => Promise<void>) | undefined
     if (pythonChecks.length) {
+      const checker = this.python?.checker
+      const reader = this.objectiveReferences
+      const authorize = reauthorizePython
+      const contentRevision = initialWorkspace?.contentRevision
+      if (!checker || !reader || !authorize || !workspaceId)
+        throw new StudioPythonProjectCheckUnavailableError()
+      if (!contentRevision) throw new LearningConflictError()
+      const references = await owned(() =>
+        captureLessonPythonObjectiveReferences({
+          userId: owner.userId,
+          accountId: owner.accountId,
+          reader,
+          lessonId: lesson.id,
+          blockId: workspaceId,
+          sectionId: section.id,
+          contentRevision,
+          structureRevision: revision,
+          initialProject,
+          signal,
+          async assertContext(authorizationSignal, expected) {
+            if (
+              expected.lessonId !== lesson.id ||
+              expected.blockId !== workspaceId ||
+              expected.sectionId !== section.id ||
+              expected.contentRevision !== contentRevision ||
+              expected.structureRevision !== revision
+            )
+              throw new LearningConflictError()
+            await authorize(authorizationSignal)
+          },
+        }),
+      )
       const result = await owned(() =>
-        this.python!.checker.grade({
+        checker.grade({
           userId: owner.userId,
           accountId: owner.accountId,
           project: capturedProject,
           checks: pythonChecks,
+          references,
           signal,
-          authorize: (authorizationSignal) => reauthorizePython!(authorizationSignal),
+          authorize,
         }),
       )
       const byId = new Map(result.results.map((item) => [item.checkId, item.passed]))
@@ -772,13 +878,58 @@ export class SectionProgressionService {
       )
     } else {
       const javascriptChecks = checks.filter((check) => check.programmingLanguage !== 'python')
-      const executed = await owned(() =>
-        this.runExecution(javascriptChecks, capturedProject, initialProject, owner.userId),
-      )
-      evaluation = evaluateStudioSectionObjectives(
+      let registry: unknown =
+        initialWorkspace?.content.kind === 'studio'
+          ? initialWorkspace.content.projectExamples
+          : undefined
+      const referenceReader = this.objectiveReferences
+      if (referenceReader && initialWorkspace) {
+        const contentRevision = initialWorkspace.contentRevision
+        if (!contentRevision) throw new LearningConflictError()
+        const selected = await owned(() =>
+          referenceReader.read({
+            lessonId: lesson.id,
+            blockId: initialWorkspace.id,
+            sectionId: section.id,
+            contentRevision,
+          }),
+        )
+        if (!selected) throw new LearningConflictError()
+        const privateScope = {
+          lessonId: lesson.id,
+          blockId: initialWorkspace.id,
+          sectionId: section.id,
+          contentRevision,
+          referenceRevision: selected.referenceRevision,
+        }
+        assertReferencesCurrent = async () => {
+          if (!(await owned(() => referenceReader.isCurrent(privateScope))))
+            throw new LearningConflictError()
+        }
+        await assertReferencesCurrent()
+        registry = selected.registry
+      }
+      const parsedExamples = readStudioProjectExamples(registry)
+      if (parsedExamples.kind === 'invalid') throw new ProjectSymbolResolutionError()
+      const examples =
+        parsedExamples.kind === 'valid'
+          ? resolveStudioSectionExamples(parsedExamples.value, section.id)
+          : undefined
+      if (examples?.kind === 'invalid') throw new ProjectSymbolResolutionError()
+      const references =
+        examples?.kind === 'resolved'
+          ? [examples.entry, examples.solution].filter((project) => project !== undefined)
+          : []
+      const prepared = prepareStudioSectionObjectives(
         javascriptChecks,
         capturedProject,
         initialProject,
+        references,
+      )
+      const executed = await owned(() =>
+        this.runExecution(prepared.executionChecks, capturedProject, initialProject, owner.userId),
+      )
+      evaluation = prepared.finish(
         executed ? new Map(executed.results.map((r) => [r.id, r.passed])) : undefined,
       )
       for (const r of executed?.results ?? []) if (r.observado) observados.set(r.id, r.observado)
@@ -799,6 +950,7 @@ export class SectionProgressionService {
       if (!context.privileged)
         await owned(() => this.assertSection(owner, fresh, sectionId, false, { signal }))
     }
+    await assertReferencesCurrent?.()
     const results = evaluation.results.map((r) => ({ id: r.checkId, passed: r.passed }))
     // A resposta leva também o que o jogo mostrou (coluna "Aconteceu" do Construtor); o progresso
     // guardado continua só com o veredito.

@@ -365,12 +365,13 @@ const ADMIN_BLOCK_UPDATE_PATH = /\/members\/admin\/blocks\/[^/]+$/
 const PINTA_SUBMISSION_PATH = /\/(pinta|molda)-submission$/
 
 /**
- * Objetivos dos desafios do Arquipélago (S2S, fora do gateway): o corpo leva DOIS projetos do
- * Estúdio (inicial + gabarito, ou inicial + o da pessoa), cada um até `MAX_STUDIO_PROJECT_CHARS`.
+ * Objetivos dos desafios do Arquipélago (S2S, fora do gateway): até três projetos privados
+ * (inicial, gabarito e candidato), cada um até 1,5 milhão de caracteres. O teto cobre UTF-8;
+ * o serviço continua conferindo o orçamento individual, sem ampliar o corpo público do aluno.
  */
 const ARQUIPELAGO_OBJECTIVES_PATH =
   /^\/members\/internal\/arquipelago\/objetivos\/(?:analisar|verificar)$/
-const ARQUIPELAGO_OBJECTIVES_BODY_BYTES = 4 * 1024 * 1024
+const ARQUIPELAGO_OBJECTIVES_BODY_BYTES = 16 * 1024 * 1024
 const CENARIOS_DOCUMENTO_BODY_BYTES = 8 * 1024 * 1024 + 64 * 1024
 
 // Rotas do Pensa com corpo GRANDE (conversa de turno, artefato jsonb, replace de

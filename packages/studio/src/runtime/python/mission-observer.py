@@ -65,17 +65,21 @@ def _json_value(value):
 
 class _StudioMissionObserver:
     def __init__(self, namespace, load_module=None, await_result=None,
-                 requested=None, publish=None, sprite_identity=None):
+                 requested=None, publish=None, sprite_identity=None, resolve_module=None):
         self._namespace = namespace
         # The adapter resolves only a file in the immutable project snapshot.
         self._load_module = load_module
         self._await_result = await_result
         self._requested = requested
         self._publish = publish
+        self._resolve_module = resolve_module
         self._sprite_identity = sprite_identity
+        self._sprite_handles = {}
         self._observing = False
 
     def observe(self, probe):
+        if probe['type'] in ('projectValue', 'projectFunctionReturns', 'projectSprite'):
+            return self.project_observation(probe)
         if probe['type'] == 'functionReturns':
             return self.function_returns(probe)
         if set(probe) != {'type', 'path'}:
@@ -84,13 +88,60 @@ class _StudioMissionObserver:
             return {'type': 'value', 'observed': self.read_value(probe['path'])}
         if probe['type'] == 'sprite':
             try:
-                value = self._path_value(probe['path'])
-                object_id = self._sprite_identity(value) if self._sprite_identity else None
-                observed = {'found': True, 'objectId': object_id} if object_id else {'found': False}
+                observed = self._sprite_value(True, self._path_value(probe['path']))
             except BaseException as error:
                 observed = {'found': False, 'error': _error(error)}
             return {'type': 'sprite', 'observed': observed}
         raise ValueError('Tipo de sonda Python inválido.')
+
+    def _sprite_value(self, found, value, retain=False):
+        if self._sprite_identity is None:
+            if retain: raise RuntimeError('Esta distribuição não reconhece sprites do projeto.')
+            return {'found': False}
+        if not found: return {'found': False}
+        object_id = self._sprite_identity(value)
+        if object_id is None: return {'found': False}
+        if type(object_id) is not int or not 0 < object_id <= 9007199254740991:
+            raise RuntimeError('O adaptador devolveu uma identidade de sprite inválida.')
+        if retain:
+            # Retain issued objects for this disposable execution: Python id()
+            # must not be reused by another object between observations.
+            if object_id in self._sprite_handles:
+                if self._sprite_handles[object_id] is not value:
+                    raise RuntimeError('A identidade de sprite mudou de objeto.')
+            else:
+                if len(self._sprite_handles) >= 512:
+                    raise RuntimeError('Há identidades de sprite demais nesta execução.')
+                self._sprite_handles[object_id] = value
+        return {'found': True, 'objectId': object_id}
+
+    def project_observation(self, probe):
+        function_probe = probe['type'] == 'projectFunctionReturns'
+        fields = {'type', 'address', 'id', 'args'} if function_probe else {'type', 'address'}
+        if set(probe) != fields:
+            raise ValueError('A sonda não pode conter critérios ou respostas esperadas.')
+        if self._resolve_module is None:
+            raise RuntimeError('Esta distribuição não confirma instâncias de módulos.')
+        # Identity errors deliberately propagate as technical failures. They must
+        # never become missing=False / wrong-answer observations for the learner.
+        found, value, instances = self._resolve_module(probe['address'])
+        envelope = {'type': probe['type'], 'address': probe['address'], 'instances': instances}
+        if probe['type'] == 'projectSprite':
+            envelope['observed'] = self._sprite_value(found, value, retain=True)
+            return envelope
+        if not function_probe:
+            try:
+                envelope['observed'] = {'found': True, 'value': _json_value(value)} if found else {'found': False}
+            except BaseException as error:
+                envelope['observed'] = {'found': False, 'error': _error(error)}
+            return envelope
+        arguments = self._arguments(probe['args'])
+        envelope['id'] = probe['id']
+        if not found or not callable(value):
+            envelope['missing'] = True
+        else:
+            envelope['cases'] = self._call_cases(value, arguments)
+        return envelope
 
     def checkpoint(self):
         if self._observing or self._requested is None or self._publish is None:
@@ -143,6 +194,16 @@ class _StudioMissionObserver:
                     'cases': [{'ok': False, 'error': _error(error)} for _ in arguments]}
         if not callable(function):
             return {'id': probe['id'], 'type': 'functionReturns', 'missing': True}
+        return {'id': probe['id'], 'type': 'functionReturns',
+                'cases': self._call_cases(function, arguments)}
+
+    @staticmethod
+    def _arguments(arguments):
+        if type(arguments) is not list or not 1 <= len(arguments) <= 8:
+            raise ValueError('A sonda excede o limite de casos.')
+        return arguments
+
+    def _call_cases(self, function, arguments):
         outcomes = []
         for args in arguments:
             try:
@@ -159,4 +220,4 @@ class _StudioMissionObserver:
                 outcomes.append({'ok': True, 'value': _json_value(result)})
             except BaseException as error:
                 outcomes.append({'ok': False, 'error': _error(error)})
-        return {'id': probe['id'], 'type': 'functionReturns', 'cases': outcomes}
+        return outcomes

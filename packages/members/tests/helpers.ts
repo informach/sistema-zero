@@ -199,6 +199,7 @@ import { InMemoryLearningRepository } from './fakes/learning-in-memory'
 import { InMemoryLearningSavedCourseRepository } from './fakes/learning-saved-courses-in-memory'
 import { legacyRankingProtocolFixture } from './fakes/legacy-ranking-protocol-fixture'
 import { InMemoryLessonDraftRepository } from './fakes/lesson-draft-in-memory'
+import { InMemoryLessonObjectiveReferenceReader } from './fakes/lesson-objective-reference-reader'
 import { InMemoryLiveLessonAccess } from './fakes/live-lesson-access-in-memory'
 import { InMemoryNativeConversations } from './fakes/native-conversations-in-memory'
 import {
@@ -664,6 +665,7 @@ export function buildApp(
           live: opts.sectionPythonLive,
         }
       : undefined,
+    new InMemoryLessonObjectiveReferenceReader(courses),
   )
   const learnerSectionFacts = new InMemoryLearningSectionFactsReader({
     learning: learningRepository,

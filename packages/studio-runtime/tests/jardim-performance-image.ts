@@ -13,7 +13,9 @@ assert(Number.isSafeInteger(count) && count >= 1 && count <= 20)
 const image = process.env.STUDIO_PERFORMANCE_IMAGE
 assert(image && /^sha256:[a-f0-9]{64}$/.test(image), 'Pin the exact qualified image')
 const baselineImage = process.env.STUDIO_BASELINE_IMAGE
-assert(baselineImage && /^sha256:[a-f0-9]{64}$/.test(baselineImage), 'Pin the rebuilt baseline')
+const compareBaseline = process.env.STUDIO_COMPARE_BASELINE !== 'off'
+if (compareBaseline)
+  assert(baselineImage && /^sha256:[a-f0-9]{64}$/.test(baselineImage), 'Pin the rebuilt baseline')
 const directory = resolve(root, `.cache/jardim-check-3d-${scenario}`)
 const prepare = Bun.spawn(
   ['bun', 'docs/aulas-interativas-tecnico/qa/jardim-browser.ts', '3d', scenario, '--prepare-only'],
@@ -37,15 +39,15 @@ assert(typeof uid === 'number' && typeof gid === 'number', 'Linux qualification 
 const samples = []
 await mkdir(resolve(root, '.cache/runtime-performance'), { recursive: true })
 for (let sample = 0; sample < count; sample++) {
-  const paired = sample < 4
+  const paired = compareBaseline && sample < 4
   const pair = [
-    ['baseline', baselineImage],
+    ['baseline', baselineImage ?? image],
     ['candidate', image],
   ] as const
   const ordered = sample % 2 === 0 ? pair : [pair[1], pair[0]]
   const runs = paired ? ordered : ([['candidate', image]] as const)
   for (const [policy, activeImage] of runs) {
-    for (const file of ['check-result.json', 'memory-peak.txt'])
+    for (const file of ['check-result.json', 'memory-peak.txt', 'check-timings.json'])
       await rm(resolve(directory, file), { force: true })
     const started = performance.now()
     const child: Bun.Subprocess<'ignore', 'pipe', 'pipe'> = Bun.spawn(
@@ -61,6 +63,7 @@ for (let sample = 0; sample < count; sample++) {
         '4',
         '--memory',
         '3g',
+        ...(policy === 'candidate' ? ['--env', 'SZ_CHECK_TIMINGS=1'] : []),
         '--mount',
         `type=bind,src=${directory},dst=/workspace`,
         '--workdir',
@@ -80,6 +83,44 @@ for (let sample = 0; sample < count; sample++) {
     ])
     assert.equal(exit, 0, stdout + stderr)
     const output = JSON.parse(await readFile(resolve(directory, 'check-result.json'), 'utf8'))
+    const timings: unknown =
+      policy === 'candidate'
+        ? JSON.parse(await readFile(resolve(directory, 'check-timings.json'), 'utf8'))
+        : undefined
+    if (policy === 'candidate') {
+      assert(Array.isArray(timings) && timings.length > 0 && timings.length <= 1000)
+      assert(
+        timings.every(
+          (row) =>
+            row &&
+            typeof row === 'object' &&
+            Object.keys(row).every((key) => ['stage', 'index', 'elapsedMs'].includes(key)) &&
+            [
+              'browser-start',
+              'browser-close',
+              'objective',
+              'context',
+              'page-load',
+              'probe',
+              'ready',
+              'models-ready',
+              'actions',
+              'observe',
+              'context-close',
+            ].includes(row.stage) &&
+            Number.isSafeInteger(row.index) &&
+            row.index >= 0 &&
+            row.index < options.objectives.length &&
+            Number.isFinite(row.elapsedMs) &&
+            row.elapsedMs >= 0,
+        ),
+        'Host phase diagnostics must be bounded and contain no learner content',
+      )
+      assert.equal(
+        timings.filter((row) => row.stage === 'objective').length,
+        options.objectives.length,
+      )
+    }
     const memoryPeakBytes = Number(await readFile(resolve(directory, 'memory-peak.txt'), 'utf8'))
     assert(
       Number.isSafeInteger(memoryPeakBytes) &&
@@ -87,6 +128,10 @@ for (let sample = 0; sample < count; sample++) {
         memoryPeakBytes <= 3 * 1024 ** 3,
     )
     assert.equal(output.observations.length, options.objectives.length)
+    await writeFile(
+      resolve(root, `.cache/runtime-performance/${scenario}-${sample}-${policy}-execution.json`),
+      JSON.stringify({ scenario, sample, policy, image: activeImage, output, timings }, null, 2),
+    )
     assert(
       output.observations.every(
         (item: { error?: unknown; errors?: unknown[] } | null) =>
@@ -113,6 +158,7 @@ for (let sample = 0; sample < count; sample++) {
       pairOrder: runs.map(([name]) => name),
       elapsedMs: Math.round(performance.now() - started),
       memoryPeakBytes,
+      ...(timings ? { timings } : {}),
       verdicts,
     }
     samples.push(result)

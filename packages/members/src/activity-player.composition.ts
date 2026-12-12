@@ -25,11 +25,13 @@ import type { ActivityLearnerService } from './application/activity-library/acti
 import type { JourneyCourseAuthority } from './application/journey-executions/journey-course-authority'
 import { JourneyExecutionService } from './application/journey-executions/journey-execution.service'
 import { SharedLearningService } from './application/shared-learning/shared-learning.service'
+import type { ActivityObjectiveMaterials } from './domain/ports/activity-objective-materials.port'
 import type { CourseRepository } from './domain/ports/course-repository.port'
 import type { GuardianAuthorizationAuthority } from './domain/ports/guardian-authorization.port'
 import type { LearningRepository } from './domain/ports/learning-repository.port'
 import { createCurrentDemoDependency } from './family-dependency.composition'
 import { createActivityDemoNoticeHttpGateway } from './infrastructure/gateways/activity-demo-notice-http.gateway'
+import { R2ActivityObjectiveMaterials } from './infrastructure/gateways/r2-activity-objective-materials'
 import { DrizzleActivityAttemptObjectsRepository } from './infrastructure/persistence/drizzle/activity-attempt-objects.repository'
 import { DrizzleActivityAttemptRepository } from './infrastructure/persistence/drizzle/activity-attempts.repository'
 import { DrizzleActivityCatalogueReader } from './infrastructure/persistence/drizzle/activity-catalogue.reader'
@@ -61,6 +63,10 @@ export function createActivityPlayer(input: {
     COMMUNITY_URL?: string
     AUTH_BASE_URL?: string
     AUTH_INTERNAL_TOKEN?: string
+    R2_ACCOUNT_ID?: string
+    R2_ACCESS_KEY_ID?: string
+    R2_SECRET_ACCESS_KEY?: string
+    R2_PRIVATE_BUCKET?: string
   }>
   clock: () => Date
   logger: Logger
@@ -69,6 +75,7 @@ export function createActivityPlayer(input: {
   coverage: { coverage(input: GuardianCoverageRequest): Promise<GuardianCoverageResponse> }
   reader: Pick<ActivityLearnerService, 'read'>
   evaluator: ActivityObjectiveEvaluator | null
+  objectiveMaterials?: ActivityObjectiveMaterials | null
   courses: Pick<CourseRepository, 'findOutline'>
   structures: Pick<LearningRepository, 'getStructure'>
   journeyAuthority: JourneyCourseAuthority
@@ -117,13 +124,27 @@ export function createActivityPlayer(input: {
   // A leitura publicada da P1-10 (sem estado): uma instância própria evita editar a composição dela.
   const library = new DrizzleActivityLibraryRepository(input.db, input.clock)
   const catalogue = new DrizzleActivityCatalogueReader(input.db, input.clock)
+  const objectiveMaterials =
+    input.objectiveMaterials === undefined
+      ? input.env.R2_ACCOUNT_ID &&
+        input.env.R2_ACCESS_KEY_ID &&
+        input.env.R2_SECRET_ACCESS_KEY &&
+        input.env.R2_PRIVATE_BUCKET
+        ? new R2ActivityObjectiveMaterials({
+            accountId: input.env.R2_ACCOUNT_ID,
+            accessKeyId: input.env.R2_ACCESS_KEY_ID,
+            secretAccessKey: input.env.R2_SECRET_ACCESS_KEY,
+            bucket: input.env.R2_PRIVATE_BUCKET,
+          })
+        : null
+      : input.objectiveMaterials
   const attempts = new ActivityAttemptService({
     catalogue,
     repository,
     library,
     access: input.access,
     continuity: input.continuity,
-    rules: new PinnedRevisionActivityRules(library),
+    rules: new PinnedRevisionActivityRules(library, objectiveMaterials),
     evaluator: input.evaluator,
     confirmers: NO_CONFIRMER_IN_F1,
     clock: input.clock,

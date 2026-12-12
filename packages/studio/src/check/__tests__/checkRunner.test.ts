@@ -277,4 +277,39 @@ describe.skipIf(!available)('o executor roda o jogo e confere', () => {
     expect(result.anda?.passed).toBe(true)
     expect(result.parado?.passed).toBe(false)
   }, 120_000)
+  for (const module of [false, true]) {
+    test(`valid builtin names remain observable under CSP, module=${module}`, async () => {
+      const project = createEmptyProject('p-observer-names', 'Nomes livres')
+      project.ir = null
+      project.blocksState = null
+      project.files['script.js'] =
+        `let Object=5;const Array=2;let globalThis=9;let total=Object+Array+globalThis;${module ? 'export {};' : ''}`
+      const result = await check(
+        project,
+        (
+          [
+            ['Object', 5],
+            ['Array', 2],
+            ['globalThis', 9],
+            ['total', 16],
+            ['incorrect', 99],
+          ] as const
+        ).map(([id, value]) => ({
+          id,
+          rule: {
+            type: 'behavior' as const,
+            steps: [],
+            expect: {
+              target: { kind: 'value' as const, path: id === 'incorrect' ? 'total' : id },
+              compare: 'equals' as const,
+              value,
+            },
+          },
+        })),
+      )
+      for (const id of ['Object', 'Array', 'globalThis', 'total'])
+        expect(result[id]?.passed).toBe(true)
+      expect(result.incorrect?.passed).toBe(false)
+    }, 120_000)
+  }
 })

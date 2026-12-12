@@ -93,6 +93,16 @@ import {
   handlePythonRequest,
   isPythonInternalPath,
 } from './python-requests'
+import {
+  handlePythonSdkRequest,
+  isPythonSdkPath,
+  type PythonSdkJobNamespace,
+} from './python-sdk-requests'
+import {
+  handlePythonSourceRequest,
+  isPythonSourcePath,
+  type PythonSourceJobNamespace,
+} from './python-source-requests'
 
 export class ProBuildSandbox extends Sandbox {
   enableInternet = false
@@ -139,6 +149,8 @@ export interface Env {
   PYTHON_UPLOAD_RATE_LIMITER?: RateLimitBinding
   /** Separate coordinator; its persistent cancellation/alarm never overrides Sandbox lifecycle. */
   PythonInspectionJobs?: PythonInspectionJobNamespace
+  PythonSourceAnalysisJobs?: PythonSourceJobNamespace
+  PythonSdkCurationJobs?: PythonSdkJobNamespace
   /** Trusted fixed launcher is served from an origin distinct from every embedding application. */
   STUDIO_PYTHON_PREVIEW_ORIGIN?: string
   /** Origens do editor que podem embutir a casca da prévia do Clássico; vazio = rota desligada. */
@@ -193,7 +205,7 @@ export function createStudioRuntimeHandler(
         }),
       )
     },
-    async fetch(request: Request, env: Env): Promise<Response> {
+    async fetch(request: Request, env: Env, context?: ExecutionContext): Promise<Response> {
       const url = new URL(request.url)
       const classicShell = serveClassicShell(request, env.STUDIO_CLASSIC_SHELL_PARENT_ORIGINS)
       if (classicShell) return classicShell
@@ -284,6 +296,78 @@ export function createStudioRuntimeHandler(
         // Authentication precedes reading either JSON metadata or learner binary streams.
         if (!isAuthorized(request, env.INTERNAL_TOKEN))
           return json({ ok: false, code: 'INVALID_REQUEST', message: 'Não autorizado.' }, 401)
+        if (isPythonSdkPath(url.pathname)) {
+          const jobs = env.PythonSdkCurationJobs,
+            upload = env.PYTHON_UPLOAD_RATE_LIMITER,
+            limit = env.BUILD_RATE_LIMITER,
+            token = env.INTERNAL_TOKEN,
+            configuration = env.STUDIO_PYTHON_DISTRIBUTIONS_SHA256,
+            bucket = env.PRO_ARTIFACTS
+          if (!jobs || !upload || !context)
+            return Response.json(
+              { ok: false, code: 'PYTHON_SDK_CURATION_UNAVAILABLE' },
+              {
+                status: 503,
+                headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' },
+              },
+            )
+          return handlePythonSdkRequest(request, {
+            jobs,
+            assertCurrent() {
+              if (
+                env.PythonSdkCurationJobs !== jobs ||
+                env.PYTHON_UPLOAD_RATE_LIMITER !== upload ||
+                env.BUILD_RATE_LIMITER !== limit ||
+                env.INTERNAL_TOKEN !== token ||
+                env.STUDIO_PYTHON_DISTRIBUTIONS_SHA256 !== configuration ||
+                env.PRO_ARTIFACTS !== bucket
+              )
+                throw new Error('Configuração da curadoria mudou.')
+            },
+            async limit(owner, kind) {
+              return (
+                await (kind === 'job' ? limit : upload).limit({
+                  key: `python-sdk-${kind}-${owner}`,
+                })
+              ).success
+            },
+            waitUntil: (work) => context.waitUntil(work),
+          })
+        }
+        if (isPythonSourcePath(url.pathname)) {
+          const sourceJobs = env.PythonSourceAnalysisJobs,
+            uploadLimiter = env.PYTHON_UPLOAD_RATE_LIMITER,
+            jobLimiter = env.BUILD_RATE_LIMITER,
+            token = env.INTERNAL_TOKEN
+          if (!sourceJobs || !uploadLimiter || !context)
+            return Response.json(
+              { ok: false, code: 'PYTHON_SOURCE_ANALYSIS_UNAVAILABLE' },
+              {
+                status: 503,
+                headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' },
+              },
+            )
+          return handlePythonSourceRequest(request, {
+            jobs: sourceJobs,
+            assertCurrent() {
+              if (
+                env.INTERNAL_TOKEN !== token ||
+                env.PythonSourceAnalysisJobs !== sourceJobs ||
+                env.PYTHON_UPLOAD_RATE_LIMITER !== uploadLimiter ||
+                env.BUILD_RATE_LIMITER !== jobLimiter
+              )
+                throw new Error('O proprietário da análise mudou.')
+            },
+            async limit(owner, kind) {
+              return (
+                await (kind === 'job' ? jobLimiter : uploadLimiter).limit({
+                  key: `python-source-${kind}-${owner}`,
+                })
+              ).success
+            },
+            waitUntil: (pending) => context.waitUntil(pending),
+          })
+        }
         const configuration = env.STUDIO_PYTHON_DISTRIBUTIONS_SHA256
         const bucket = env.PYTHON_INPUTS
         const uploadLimiter = env.PYTHON_UPLOAD_RATE_LIMITER

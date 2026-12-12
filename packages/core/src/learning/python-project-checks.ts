@@ -140,12 +140,12 @@ export function pythonProjectCheckGraphics(
   )
   return selected.length === 1 ? selected[0]! : 'none'
 }
-// Two bounded projects (initial/reference and candidate), plus criteria. Shared
+// One bounded candidate and criteria; reference programs stay in the draft. Shared
 // by the BFF, gateway and Members' socket ceiling and per-route parser.
 export const SECTION_PYTHON_PROJECT_TEST_BODY_BYTES = 4_500_000
 export const SectionPythonProjectTestRequestSchema = z.strictObject({
   project: z.unknown(),
-  referenceProject: z.unknown().optional(),
+  sectionId: z.uuid(),
   checks: z.array(SectionPythonProjectCheckDraftSchema).min(1).max(20),
   context: StudioAuthoringRuntimeContextSchema,
 })

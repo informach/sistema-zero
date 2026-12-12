@@ -4,6 +4,13 @@ import {
   verifyPythonMissionRequest,
   verifyPythonMissionValidationReport,
 } from '@sistemazero/core/studio/python-mission-execution'
+import { pythonMissionUsesSelection } from '@sistemazero/core/studio/python-mission-selection'
+import {
+  PYTHON_PROJECT_MODULE_PROBES_FEATURE,
+  PYTHON_PROJECT_SPRITE_FRAME_FEATURE,
+  PYTHON_PROJECT_SPRITE_PROBES_FEATURE,
+  supportsPythonSpriteDrawEvidence,
+} from '@sistemazero/core/studio/python-runtime-features'
 import {
   inspectPreparedPythonProject,
   type PreparedPythonProject,
@@ -27,6 +34,21 @@ export async function runIsolatedPythonMissions(
     let operation: 'mission-inspection' | 'mission-options' | 'mission-execute' | 'mission-report' =
       'mission-inspection'
     try {
+      const features = project.deployment.distribution.features
+      if (
+        mission.probes.some(pythonMissionUsesSelection) &&
+        !features.includes(PYTHON_PROJECT_MODULE_PROBES_FEATURE)
+      )
+        throw new Error('O ambiente não oferece observação dos módulos Python verificados.')
+      if (
+        mission.probes.some(
+          (probe) => probe.type === 'behavior' && probe.target.kind === 'projectSpritePosition',
+        ) &&
+        (!features.includes(PYTHON_PROJECT_SPRITE_PROBES_FEATURE) ||
+          !features.includes(PYTHON_PROJECT_SPRITE_FRAME_FEATURE) ||
+          !supportsPythonSpriteDrawEvidence(features, project.snapshot.configuration.extensions))
+      )
+        throw new Error('O ambiente não oferece a posição gráfica dos sprites Python verificados.')
       const inspection = await inspectPreparedPythonProject(project, options.structure)
       project.check()
       if (inspection.status !== 'passed')

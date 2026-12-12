@@ -135,6 +135,7 @@ export async function runStudentTest(options: RunStudentTestOptions): Promise<St
   const scope = createCheckScope()
   const token = createCheckScope().slice(4)
   const built = await options.documentFactory({
+    checkScope: scope,
     transformScript: (source) => instrumentCheckScript(source, scope),
     trustedScripts: [
       buildStudentTestDriver({

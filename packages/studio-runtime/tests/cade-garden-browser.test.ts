@@ -127,6 +127,7 @@ nativeTest(
           html: files['index.html'],
           css: files['style.css'],
           js: instrumentCheckScript(js, scope),
+          checkScope: scope,
           extensionScripts: [gameTwoDRuntime],
           runtimeInspection: true,
           assets: Object.fromEntries(

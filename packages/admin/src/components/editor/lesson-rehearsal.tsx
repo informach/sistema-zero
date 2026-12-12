@@ -340,6 +340,7 @@ export function LessonRehearsal({
                 assertCurrent()
                 checks = await checkPythonSectionProject({
                   project,
+                  sectionId: section.id,
                   checks: criteria.filter(
                     (criterion) => criterion.programmingLanguage === 'python',
                   ),

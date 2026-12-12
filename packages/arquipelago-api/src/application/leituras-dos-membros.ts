@@ -55,6 +55,20 @@ export class LeiturasDosMembros {
     )
   }
 
+  /** Availability immediately before progress cannot reuse the 30 s presentation cache. */
+  async jogadorAtual(jogador: Jogador): Promise<JogadorDosMembros> {
+    const membros = this.exigir()
+    try {
+      return await membros.lerJogador({
+        userId: jogador.id,
+        accountId: jogador.contaId ?? jogador.id,
+        audience: publicoDosMembros(jogador),
+      })
+    } catch (error) {
+      throw new PlataformaIndisponivelError(error)
+    }
+  }
+
   /** O saldo de moedas de quem joga, sem cache (muda a cada compra e a cada prêmio). */
   async saldo(jogador: Jogador): Promise<number> {
     const membros = this.exigir()

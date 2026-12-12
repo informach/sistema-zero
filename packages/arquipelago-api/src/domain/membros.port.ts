@@ -49,13 +49,19 @@ export interface PortaDosMembros {
     objetivos: ObjetivoDoDesafio[]
   }): Promise<AnaliseDosMembros>
   /** Confere o projeto de quem joga. 424/429 do executor viram `ConferenciaIndisponivelError`. */
-  verificarObjetivos(pedido: {
-    requester: string
-    audience: PublicoDosMembros
-    objetivos: ObjetivoDoDesafio[]
-    projetoInicial: unknown
-    projeto: unknown
-  }): Promise<VerificacaoDosMembros>
+  verificarObjetivos(
+    pedido: {
+      requester: string
+      accountId: string | null
+      mission: { id: string; revision: number }
+      audience: PublicoDosMembros
+      objetivos: ObjetivoDoDesafio[]
+      projetoInicial: unknown
+      gabarito: unknown
+      projeto: unknown
+    },
+    signal?: AbortSignal,
+  ): Promise<VerificacaoDosMembros>
   /**
    * O ambiente Python do Estúdio de desafio (C02b): a decisão do Members para o pedido do Estúdio,
    * conferido contra o projeto inicial. Recusa do Members vira `AmbienteRecusadoError`.

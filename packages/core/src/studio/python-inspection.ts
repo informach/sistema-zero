@@ -10,7 +10,7 @@ export const STUDIO_PYTHON_INSPECTION_LIMITS = Object.freeze({
   messageChars: 2000,
 })
 
-const fileSchema = z
+export const StudioPythonInspectionFileSchema = z
   .strictObject({
     path: StudioPortablePathSchema.refine((path) => /\.pyi?$/.test(path)),
     sha256: StudioSha256Schema,
@@ -52,7 +52,10 @@ export const StudioPythonInspectionReportSchema = z
     runtimeManifestSha256: StudioSha256Schema,
     pythonVersion: z.string().regex(/^\d+\.\d+\.\d+$/),
     status: z.enum(['passed', 'failed']),
-    files: z.array(fileSchema).min(1).max(STUDIO_PYTHON_INSPECTION_LIMITS.files),
+    files: z
+      .array(StudioPythonInspectionFileSchema)
+      .min(1)
+      .max(STUDIO_PYTHON_INSPECTION_LIMITS.files),
   })
   .superRefine((report, context) => {
     if (new Set(report.files.map((file) => file.path)).size !== report.files.length)

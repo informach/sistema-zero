@@ -213,7 +213,13 @@ export async function openActivityPlayerHarness(
   const evaluator: ActivityObjectiveEvaluator = {
     async evaluateObjectives(input) {
       if (state.evaluatorDown) throw new Error('Executor fora do ar')
-      const evaluation = evaluateStudioSectionObjectives(input.checks, input.project)
+      const evaluation = evaluateStudioSectionObjectives(
+        input.checks,
+        input.project,
+        input.initialProject,
+        undefined,
+        input.referenceProjects,
+      )
       return {
         results: evaluation.results.map((item) => ({
           id: item.checkId,
@@ -253,6 +259,14 @@ export async function openActivityPlayerHarness(
       repository: libraryRepo,
     }),
     evaluator: options.evaluator ?? evaluator,
+    objectiveMaterials: {
+      async read(input, signal) {
+        signal.throwIfAborted()
+        const bytes = authoring.materialObjects.get(input.sha256)
+        if (!bytes) throw new Error('Controlled material missing')
+        return bytes.slice()
+      },
+    },
     // Jornada: o acesso de curso é o das aulas (coberto pelas provas delas); aqui um dublê rotulado.
     courses: {
       findOutline: async (courseId) => {

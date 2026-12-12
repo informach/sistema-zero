@@ -30,7 +30,7 @@ A ponte `py/_szpygame/` troca só o que encosta no navegador:
 | `time.Clock`, `set_timer`, `delay`, `wait`, `event.wait` | seguem os quadros do navegador (sem threads e sem laço de espera, que travaria a página); `event.wait()` sem janela explica o erro em vez de esperar para sempre |
 | `pygame.mixer` | `Sound`, `Channel` e `music` tocam pelo serviço de mídia do Estúdio (WAV, OGG, MP3 do projeto); canal pausado continua ocupado, como no SDL_mixer |
 | `mouse.set_cursor` com imagem | o cursor é desenhado na tela e o do sistema some |
-| objetivos | os sprites em jogo (`pygame.sprite.Sprite` com `rect`) são observáveis: os que estão num grupo e os que nunca entraram em um (um jogador desenhado com `blit`); quem saiu de todos os grupos (`kill`, `remove`) não conta |
+| objetivos (nova ponte, ainda isolada) | a associação entre objeto e pose vem dos retornos de desenho dos grupos nativos na superfície de exibição; ter `rect` ou estar num grupo não comprova desenho |
 
 Não existem no navegador: joystick, OpenGL, tela cheia, `display.message_box` (o erro pede para
 mostrar a mensagem na tela do jogo) e arquivos fora do projeto. Um projeto com o próprio
@@ -86,3 +86,22 @@ computador.
   teclas, pelo mesmo caminho da ponte, e guarda quadros e sons.
 - `e2e-runtime/python-pygame.spec.ts` e `python-pygame-performance.spec.ts` (Chrome, worker
   protegido de verdade; ver `playwright.python-pygame.config.ts`).
+
+
+## Evidência de desenho para objetivos (10/12, motor ainda isolado)
+
+`python-pygame-group-draw-evidence-v1` distingue a nova ponte dos SDKs anteriores
+imutáveis. Group/GroupSingle, RenderUpdates e LayeredUpdates só emitem associação
+quando seus métodos SDK desenham na superfície real de exibição. A ponte guarda
+os retângulos devolvidos pelo blit nativo, preserva o retorno de draw e não relê
+Sprite.rect para inventar uma posição depois. Desenho fora da superfície de
+exibição, totalmente recortado ou com duas posições diferentes para o mesmo
+objeto não fornece uma pose única. Objetos ficam retidos até substituir o frame
+apresentado, impedindo reutilização de ID enquanto aquela evidência está ativa.
+
+Isso comprova associação ao desenho submetido naquele frame, não visibilidade
+de todos os pixels, ausência de oclusão ou aprovação pedagógica. Surface.blit
+direto, LayeredDirty e grupos com sprites() customizado continuam funcionando;
+a associação de identidade desses caminhos requer prova própria antes de usá-los
+no novo avaliador. Sem fallback para coordenadas vivas do modelo. A execução
+normal, fora de missões, mantém os métodos nativos sem essa instrumentação.

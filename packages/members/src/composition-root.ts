@@ -168,6 +168,8 @@ import { AuthorizeLiveRuntimeService } from './application/studio/authorize-live
 import { AuthorizePublicRuntimeService } from './application/studio/authorize-public-runtime.service'
 import { AuthorizePythonAnalysisService } from './application/studio/authorize-python-analysis.service'
 import { FreeStudioAccessService } from './application/studio/free-studio-access.service'
+import { PythonObjectiveNamespaceService } from './application/studio/python-objective-namespace.service'
+import { PythonObjectiveSourceAnalysisService } from './application/studio/python-objective-source-analysis.service'
 import { PythonProjectCheckerService } from './application/studio/python-project-checker.service'
 import { StudioStudentTestsService } from './application/studio/studio-student-tests.service'
 import { StudioPythonBuilderPolicy } from './application/studio-pro/python-builder-policy'
@@ -298,6 +300,7 @@ import { DrizzleLessonEvidenceRepository } from './infrastructure/persistence/dr
 import { DrizzleLessonLearnerDrawingRepository } from './infrastructure/persistence/drizzle/lesson-learner-drawing.repository'
 import { DrizzleLessonInvestigationRepository } from './infrastructure/persistence/drizzle/lesson-learner-investigation.repository'
 import { DrizzleLessonLearnerNoteRepository } from './infrastructure/persistence/drizzle/lesson-learner-note.repository'
+import { DrizzleLessonObjectiveReferenceReader } from './infrastructure/persistence/drizzle/lesson-objective-reference.reader'
 import { DrizzleLessonSetRepository } from './infrastructure/persistence/drizzle/lesson-set.repository'
 import { DrizzleLiveRepository } from './infrastructure/persistence/drizzle/live.repository'
 import { DrizzleLiveBenefitsRepository } from './infrastructure/persistence/drizzle/live-benefits.repository'
@@ -1251,11 +1254,31 @@ export async function createApplication(env: Env): Promise<Application> {
   const creationsRepo = new DrizzleCreationsRepository(db)
   const awardGamification = new AwardGamificationService(gamificationRepo, clock, logger)
   const studioBindings = new DrizzleStudioLessonBindingRepository(db)
+  const pythonCleanupFailed = () => logger.warn('studio.python_activity.cleanup_failed')
+  const pythonNamespace =
+    env.STUDIO_PYTHON_RUNTIME_URL &&
+    env.STUDIO_PYTHON_RUNTIME_TOKEN &&
+    studioRuntimePolicy &&
+    studioAuthoringPolicy
+      ? new PythonObjectiveNamespaceService({
+          sourceAnalysis: new PythonObjectiveSourceAnalysisService({
+            runtimeUrl: env.STUDIO_PYTHON_RUNTIME_URL,
+            runtimeToken: env.STUDIO_PYTHON_RUNTIME_TOKEN,
+            policy: studioRuntimePolicy,
+            authoring: studioAuthoringPolicy,
+            cleanupFailed: pythonCleanupFailed,
+          }),
+          runtimeUrl: env.STUDIO_PYTHON_RUNTIME_URL,
+          runtimeToken: env.STUDIO_PYTHON_RUNTIME_TOKEN,
+          cleanupFailed: pythonCleanupFailed,
+        })
+      : undefined
   const pythonProjectChecker = new PythonProjectCheckerService({
     runtimeUrl: env.STUDIO_PYTHON_RUNTIME_URL,
     runtimeToken: env.STUDIO_PYTHON_RUNTIME_TOKEN,
     policy: studioRuntimePolicy,
-    cleanupFailed: () => logger.warn('studio.python_activity.cleanup_failed'),
+    namespace: pythonNamespace,
+    cleanupFailed: pythonCleanupFailed,
   })
   const sectionProgression = new SectionProgressionService(
     learningRepository,
@@ -1270,6 +1293,7 @@ export async function createApplication(env: Env): Promise<Application> {
     projectExecutor,
     async (courseId) => (await courses.findCourseById(courseId))?.audience ?? 'kids',
     { checker: pythonProjectChecker, bindings: studioBindings, live: liveWorkspace },
+    new DrizzleLessonObjectiveReferenceReader(db),
   )
   // Etapa 2 da A1+A2: o portão e o assentamento das partes são nativos (sujeito atestado pelo
   // Auth); o SectionProgressionService antigo só calcula para os S2S ainda não trocados.

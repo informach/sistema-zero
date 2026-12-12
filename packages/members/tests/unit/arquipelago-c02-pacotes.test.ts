@@ -15,6 +15,7 @@ import {
   InMemoryStudioSubmissionRepository,
 } from '../fakes/in-memory'
 import { InMemoryLearningRepository } from '../fakes/learning-in-memory'
+import { studioObjectiveRequestAuthority } from '../fakes/studio-objective-request-authority'
 
 /**
  * C02 (30/10/2026): os quatro pacotes novos passam pela análise de verdade do Members (formato,
@@ -81,12 +82,15 @@ describe('C02: análise do Members sobre os pacotes novos', () => {
         )
         for (const d of manifesto.desafios) {
           const { servico, executados } = criar(d.conteudo.gabarito)
-          const analise = await servico.analisar({
-            audience: publico ? 'adult' : 'kids',
-            projetoInicial: d.conteudo.projetoInicial,
-            gabarito: d.conteudo.gabarito,
-            objetivos: d.conteudo.objetivos as ObjetivoRecebido[],
-          })
+          const analise = await servico.analisar(
+            {
+              audience: publico ? 'adult' : 'kids',
+              projetoInicial: d.conteudo.projetoInicial,
+              gabarito: d.conteudo.gabarito,
+              objetivos: d.conteudo.objetivos as ObjetivoRecebido[],
+            },
+            studioObjectiveRequestAuthority(),
+          )
           expect(AnaliseDosMembrosSchema.parse(analise)).toEqual(analise)
           expect(analise.problemas).toEqual([])
           expect(analise.gabarito.every((r) => r.passou)).toBe(true)

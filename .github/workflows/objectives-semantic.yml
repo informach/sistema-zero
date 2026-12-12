@@ -1,0 +1,208 @@
+name: Objetivos — lógica, nomes livres e desempenho
+on:
+  push:
+    branches: [feat/objectives-complete-20261206]
+    paths:
+      - .github/actions/objectives-qualified-kernel/**
+      - packages/**
+      - scripts/ci/audit-project-objectives*.mjs
+      - .github/workflows/objectives-semantic.yml
+      - docs/aulas-interativas/**
+      - docs/desafios-do-jogo/**
+      - docs/aulas-interativas-tecnico/qa/**
+  workflow_dispatch:
+    inputs:
+      file_roles_negative:
+        description: 'Controle de histórico star: falha correta no snapshot antigo e sucesso no código atual; só QA'
+        type: boolean
+        default: false
+      contracts_only:
+        description: 'Somente provas focais; não substitui a qualificação completa'
+        type: boolean
+        default: false
+      private_witness_only:
+        description: 'Somente PostgreSQL; tem precedência sobre contracts_only e não substitui a matriz completa'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: objectives-semantic-${{ github.ref }}-${{ inputs.contracts_only || false }}-${{ inputs.private_witness_only || false }}
+  cancel-in-progress: false
+jobs:
+  structure:
+    if: inputs.private_witness_only != true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            .github/actions/objectives-qualified-kernel
+            packages
+            patches
+            docs
+            scripts
+            experiments
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
+      - uses: ./.github/actions/objectives-qualified-kernel
+      - if: inputs.file_roles_negative == true
+        name: Provar regressão do histórico sem alterar a fonte final
+        run: bun --no-env-file packages/studio-runtime/tests/python-file-roles-regression.ts
+      - run: bun --no-env-file test --cwd packages/core tests/project-structure.test.ts tests/project-relationships.test.ts tests/project-analysis-limits.test.ts tests/section-progression.test.ts tests/project-execution.test.ts
+      - run: bun --no-env-file test --cwd packages/core src/learning/collection-memory.test.ts src/learning/collection-memory-guards.test.ts src/learning/game-causality.test.ts
+      - run: bun --no-env-file test --cwd packages/studio src/blockly/__tests__/serverProjectChecks.test.ts
+      - run: bun --no-env-file test ./packages/studio-runtime/tests/runtime-image-files.test.ts
+      - run: bun --no-env-file run --cwd packages/studio-runtime check:validation-profile
+      - run: bun --no-env-file test --cwd packages/core src/studio/python-module-probe.test.ts
+      - run: bun --no-env-file test --cwd packages/core tests/python-project-execution.test.ts tests/python-mission-observation.test.ts tests/python-mission-selection.test.ts
+      - run: bun --no-env-file test --cwd packages/core src/studio/python-bindings.test.ts src/studio/python-namespace-facts.test.ts src/studio/python-namespace.test.ts src/studio/python-namespace-probe.test.ts src/studio/python-file-roles.test.ts src/studio/python-import-roles.test.ts src/studio/python-member-roles.test.ts src/studio/python-access-roles.test.ts src/studio/python-structure.test.ts src/studio/python-inspection.test.ts
+      - run: bun --no-env-file test --cwd packages/core src/studio/python-object-origins.test.ts
+      - run: bun --no-env-file test --cwd packages/studio src/python/language/readResult.test.ts src/python/language/session.test.ts src/runtime/python/inspection.test.ts src/runtime/python/sourceAnalysis.test.ts
+      - run: bun --no-env-file test --cwd packages/studio src/runtime/python/session.test.ts src/runtime/python/missionPose.test.ts src/runtime/python/turtle/renderer.test.ts
+      - run: bun --no-env-file test --cwd packages/studio-runtime tests/python-inspection.test.ts
+      - run: bun --no-env-file test --cwd packages/core src/studio/python-source-service.test.ts src/studio/python-source-client.test.ts
+      - run: bun --no-env-file test --cwd packages/studio-runtime tests/python-source-isolation.test.ts tests/python-source-requests.test.ts
+      - run: bun --no-env-file test --cwd packages/members tests/unit/python-check-owner.test.ts tests/unit/python-project-checker.test.ts tests/integration/python-section-project.test.ts tests/integration/python-project-check-authoring.test.ts
+      - run: bun --no-env-file test --cwd packages/members tests/unit/python-objective-references.test.ts tests/unit/python-objective-source-analysis.test.ts tests/unit/python-authoring-objective-references.test.ts
+      - run: bun --no-env-file test --cwd packages/studio src/generators/__tests__
+      - run: bun --no-env-file test --cwd packages/studio src/check/__tests__/instrumentCheckScript.test.ts src/check/__tests__/serverCheckScope.test.ts src/preview/__tests__/bootstrap.test.ts src/preview/__tests__/renderProject.test.ts src/studentTests/runner.test.ts src/studentTests/driver.test.ts src/studentTests/pythonRunner.test.ts
+      - run: bun --no-env-file test --cwd packages/studio src/blockly/__tests__/projectCheckSemanticNames.test.ts
+      - run: bun --no-env-file test --cwd packages/studio src/blockly/__tests__/projectCheckArtSlotRoundtrip.test.ts
+      - run: bun --no-env-file test --cwd packages/studio src/blockly/__tests__/projectCheckSymbolFields.test.ts
+      - run: bun --no-env-file test --cwd packages/studio src/blockly/__tests__/projectCheckSymbolScopes.test.ts
+      - run: bun --no-env-file test --cwd packages/studio src/blockly/__tests__/projectCheckSourceRoles.test.ts src/blockly/__tests__/projectCheckConceptBindings.test.ts src/blockly/__tests__/projectCheckPreparation.test.ts src/blockly/__tests__/projectCheckExecutionSymbols.test.ts src/blockly/__tests__/projectCheckRoleWitnesses.test.ts src/blockly/__tests__/projectCheckDependencyRoles.test.ts
+      - run: bun --no-env-file test --cwd packages/studio src/blockly/__tests__/blockCatalog.test.ts src/blockly/fields/__tests__/FieldNamePicker.test.ts src/blockly/fields/__tests__/FieldSpritePicker.test.ts
+      - run: bun --no-env-file test --cwd packages/studio src/blockly/__tests__/projectCheckAuthoring.test.ts src/blockly/__tests__/codeIdeas.test.ts src/ir/collectionMemoryGuards.test.ts src/ir/__tests__/programmingSymbols.test.ts
+      - run: bun --no-env-file test --cwd packages/members tests/unit/objective-analysis-preflight.test.ts tests/integration/section-progression.test.ts
+      - run: bun --no-env-file test --cwd packages/members tests/unit/section-objectives-analysis-limit.test.ts tests/integration/section-objectives.test.ts tests/integration/section-objectives-execution.test.ts
+      - run: bun --no-env-file test --cwd packages/members tests/arquipelago-internal.routes.test.ts tests/unit/arquipelago-objectives.service.test.ts tests/unit/arquipelago-objectives-c02.test.ts tests/unit/activity-studio-objective-rules.test.ts
+      - run: bun --no-env-file test --cwd packages/admin tests/objectives-test.test.ts tests/section-objective-references.test.ts tests/objective-private-symbols.test.ts
+      - run: bun --no-env-file test --cwd packages/admin tests/execution-objectives.test.tsx tests/objective-test-context.test.tsx tests/python-objective-authoring-request.test.ts
+      - run: bun --no-env-file test --cwd packages/admin tests/objective-tools.test.tsx tests/project-pattern-editor.test.tsx
+  types:
+    if: github.event_name == 'workflow_dispatch' && inputs.contracts_only != true && inputs.private_witness_only != true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [core, studio, members, admin, studio-runtime]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            .github/actions/objectives-qualified-kernel
+            packages
+            patches
+            docs
+            scripts
+            experiments
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile
+      - name: Compilador fixo do Estúdio, sem processos locais
+        run: node --max-old-space-size=8192 packages/studio/node_modules/typescript/bin/tsc --noEmit -p packages/${{ matrix.package }}/tsconfig.json
+      - name: Tipos dos contratos e testes do executor
+        if: matrix.package == 'studio-runtime'
+        run: node --max-old-space-size=8192 packages/studio/node_modules/typescript/bin/tsc --noEmit -p packages/studio-runtime/tsconfig.test.json
+  inventory:
+    if: inputs.contracts_only != true && inputs.private_witness_only != true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/ci/audit-project-objectives*.mjs
+            /docs/aulas-interativas/**/*.manifesto.json
+            /docs/aulas-interativas/**/*.ts
+            /docs/aulas-interativas/**/*.tsx
+            /docs/desafios-do-jogo/**/*.manifesto.json
+            /docs/desafios-do-jogo/**/*.ts
+            /docs/desafios-do-jogo/**/*.tsx
+            /docs/aulas-interativas-tecnico/qa/**/*.ts
+            /docs/aulas-interativas-tecnico/qa/**/*.tsx
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test scripts/ci/audit-project-objectives.test.mjs
+      - run: node scripts/ci/audit-project-objectives.mjs . output/objectives-audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: objectives-inventory
+          path: output/objectives-audit.json
+
+  private-witness-postgres:
+    if: inputs.contracts_only != true || inputs.private_witness_only == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: sistemazero
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres -d sistemazero"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            .github/actions/objectives-qualified-kernel
+            packages
+            patches
+            docs
+            scripts
+            experiments
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
+      - name: Private projection, revision and source preservation on PostgreSQL
+        env:
+          ACCESS_RIGHTS_TEST_REQUIRED: '1'
+          ACCESS_RIGHTS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/sistemazero
+        run: bun --no-env-file test --cwd packages/members tests/db/lesson-objective-references.test.ts
+
+  native-observer:
+    if: github.event_name == 'workflow_dispatch' && inputs.contracts_only != true && inputs.private_witness_only != true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            .github/actions/objectives-qualified-kernel
+            packages
+            patches
+            docs
+            scripts
+            experiments
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile
+      - working-directory: packages/studio
+        run: bunx playwright install --with-deps chromium
+      - working-directory: packages/studio
+        run: node -e "const p=require('playwright-core').chromium.executablePath();require('node:fs').accessSync(p);require('node:fs').appendFileSync(process.env.GITHUB_ENV,'SZ_CHECK_CHROMIUM='+p+'\n')"
+      - run: bun --no-env-file test ./packages/studio-runtime/tests/probe-globals.test.ts
+      - run: bun --no-env-file test --cwd packages/studio src/check/__tests__/checkRunner.test.ts
+      - run: bun --no-env-file test ./packages/studio-runtime/tests/click-target-cdp.test.ts
+      - run: bun --no-env-file test --cwd packages/studio-runtime tests/python-source-job.test.ts

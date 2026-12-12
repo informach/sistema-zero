@@ -52,6 +52,14 @@
       {
         "class_name": "PythonInspectionJob",
         "name": "PythonInspectionJobs"
+      },
+      {
+        "class_name": "PythonSourceAnalysisJob",
+        "name": "PythonSourceAnalysisJobs"
+      },
+      {
+        "class_name": "PythonSdkCurationJob",
+        "name": "PythonSdkCurationJobs"
       }
     ]
   },
@@ -71,6 +79,14 @@
     {
       "new_sqlite_classes": ["CheckSandboxPool"],
       "tag": "v4-exclusive-check-sandbox-pool"
+    },
+    {
+      "new_sqlite_classes": ["PythonSourceAnalysisJob"],
+      "tag": "v5-private-python-source-analysis"
+    },
+    {
+      "new_sqlite_classes": ["PythonSdkCurationJob"],
+      "tag": "v6-private-python-sdk-curation"
     }
   ],
   "ratelimits": [
@@ -157,6 +173,14 @@
           {
             "class_name": "PythonInspectionJob",
             "name": "PythonInspectionJobs"
+          },
+          {
+            "class_name": "PythonSourceAnalysisJob",
+            "name": "PythonSourceAnalysisJobs"
+          },
+          {
+            "class_name": "PythonSdkCurationJob",
+            "name": "PythonSdkCurationJobs"
           }
         ]
       },

@@ -17,6 +17,90 @@ mutação) e `bun docs/aulas-interativas-tecnico/qa/jardim-browser.ts 3d <cenár
 `jeffrey`, `guardado` e `regador:x,z`. Mudou o runtime: `bun run gen:validation-profile` e deploy do
 Worker (staging e produção) para chegar às aulas.
 
+## Curadoria privada do SDK Python — candidata sem implantação (09/12)
+
+`PythonSdkCurationJob` tem finalidade, nonce/geração, SQLite e sandbox exclusivos.
+O SDK original é admitido pelo catálogo atual (`STUDIO_PYTHON_DISTRIBUTIONS_SHA256`),
+com a capacidade `project-missions-v1`. Não troca o SDK do projeto pelo compilador
+novo. Não recebe código de aluno, inicial, solução nem respostas esperadas; só
+materializa o programa canônico de curadoria e os bytes verificados do SDK original.
+O driver de produção (`runtime/python-sdk-curation.mjs`) e o host verificam o relatório
+separadamente, exigindo a revisão técnica, o SDK correto e a parada confirmada.
+
+Todas as operações exigem S2S ANTES da leitura do corpo. Não há rota de upload:
+
+| Operação | Resultado |
+|---|---|
+| `POST /v1/python/sdk-curations` | Admite metadados/contexto/imports/curador e escopo do servidor; devolve referência |
+| `POST .../curate` | Uma execução SDK-only; devolve inventário e comprovante após limpeza confirmada |
+| `POST .../receipt` | Atesta o mesmo comprovante ainda vigente no coordenador |
+| `POST .../remove` | Retira pelo dono/nonce, mesmo sem resposta de admissão, e confirma limpeza |
+
+`curateStudioPythonSdk` recebe uma autorização atual do chamador, a reconfere entre
+etapas, atesta antes de devolver e fornece `attest`/`retire`. O consumidor precisa
+atestar antes de usar a evidência e retirar o lease ao terminar; uma falha de limpeza
+é propagada. A retirada tem prazo independente do cancelamento do solicitante.
+O digest do comprovante não é assinatura, grant ou nota: a autoridade vem do
+coordenador S2S vigente e da autorização contextual do consumidor. O recibo vincula
+dono, nonce, geração, contexto, alvo/revisão, SDK, fonte canônica do curador e inventário.
+
+Metadados em blocos de64KiB ficam no SQLite do job, sem fontes nem inventário em R2.
+Ao terminar/retirar, o payload é apagado na mesma transação da mudança de estado;
+só o comprovante mínimo fica até expirar. A referência dura15min, a execução120s,
+o processo105s e cada confirmação de destruição5s. Alarmes persistidos antes da
+alocação retomam a limpeza após reinício, erro ou resposta perdida; o tombstone
+permanece até60s após expirar. Mudança de catálogo/bindings/token impede aceitar o
+resultado. Retirada e limpeza continuam disponíveis sem readmitir o SDK revogado.
+
+O inventário inicial cobre APIs/aliases; não prova saúde do programa, correção de
+objetivo nem ausência de valores criados depois (como screen no Pygame Zero).
+Objetos/sprites, injeções tardias, matching e consumidores continuam no plano.
+A classe/binding e a migration estão declarados para futura integração; nenhuma
+implantação ou ativação deste serviço foi realizada por este lote.
+
+## Análise privada de fontes Python — candidata sem implantação (07/12)
+
+O motor semântico em `feat/objectives-complete-20261206` inclui um serviço complementar de
+compilação estática. Não executar o programa inicial, a solução nem o aluno para obter o grafo.
+O cliente `analyzeStudioPythonSourceBatch` recebe do servidor os projetos e referências já
+autorizados, verifica novamente a autorização entre etapas e envia só `.py`/`.pyi`. Mantém a
+revisão completa e a seleção original de execução de cada projeto. O compilador é uma seleção
+separada e precisa ser admitido pelo catálogo imutável atual, com a capacidade de análise.
+
+Todas as rotas `/v1/python/source-inputs` exigem o token S2S antes da leitura do corpo:
+
+| Operação | Identidade e resultado |
+|---|---|
+| `POST /v1/python/source-inputs` | Admite lote/contexto, seleção do compilador e nonce do servidor; devolve referência exclusiva desta finalidade |
+| `POST .../upload/<sha256>` | Bytes binários de uma fonte declarada; referência em `X-Studio-Python-Source`; confere hash/tamanho |
+| `POST .../analyze` | Uma compilação em lote, até3 projetos, sem executar código; devolve evidência por fonte/revisão |
+| `POST .../receipt` | Atesta comprovante de compilação ainda vigente no coordenador; exige referência e digest |
+| `POST .../remove` | Retira pelo escopo/nonce, inclusive se a resposta de admissão se perdeu; confirma a limpeza |
+
+`PythonSourceAnalysisJob` tem namespace e SQLite próprios, sem escrever modelos/gabaritos no
+R2 de projetos, prévias ou publicações. Metadados são fragmentados em64KiB; cada fonte fica em
+um BLOB de até1MiB e o lote tem teto agregado de96MiB. A cerca de retirada e a exclusão dos
+dados usam a mesma transação síncrona: upload tardio não recria uma fonte retirada. O alarme
+é persistido antes dos dados/alocação; execução tem até120s e limpeza confirmada, tentativas
+independentes quando a resposta se perde e repetição por alarme quando necessário. Não trocar
+a classe de execução nem o alarme do SDK pelo coordenador.
+
+Ao terminar, fontes e metadados são excluídos. Apenas a identidade de cancelamento e um
+comprovante mínimo de compilação podem ficar até o prazo original de15min, com60s adicionais
+para exclusão da cerca. Um pedido novo não renova esse nonce. `receipt` comprova somente a
+compilação: não atesta comportamento, saúde, objetivo pedagógico ou permissão. O host precisa
+chamar `attest()` depois da sua verificação contextual atual e antes de reutilizar essa prova;
+checksum fornecido pelo chamador não é autoridade. Depois de consumir a prova, chamar `retire()`.
+A limpeza usa um pedido independente do cancelamento/perda de autorização do solicitante.
+
+**Ainda não publicar este lote isoladamente.** Falta ligar os provedores privados dos destinos,
+namespace/imports, julgamento e migração dos critérios. A qualificação de RPC/SQLite usa workerd
+real no GitHub com transporte SDK controlado; não substitui o aceite hospedado. A imagem Linux
+qualifica separadamente o SDK real e o adaptador de materialização, sem rede, UID1000 e runtime
+somente para leitura. A migração SQLite nova deve acompanhar o código final na integração;
+reconciliar suas tags com outras frentes antes do deploy. Estado e resultados precisos:
+`docs/superpowers/plans/2026-12-06-objetivos-semanticos.md`.
+
 ## Ambientes e capacidade
 
 O runtime Python usa `STUDIO_PYTHON_DISTRIBUTIONS_SHA256`, um SHA256 hexadecimal de 64 caracteres que fixa o objeto privado `runtime-configs/<SHA>.json` no binding R2 `PRO_ARTIFACTS`. O JSON segue `StudioPythonRuntimeConfigurationSchema` do Core:
@@ -484,3 +568,127 @@ Os testes locais `bun test ./packages/studio-runtime/tests/python-promotion.test
 Em 19/10/2026, `.cache/studio-python-l0/staging-python-distribution-upload-r2-receipt.json` registrou upload real **sem ativação** do plano `9dba63e7123b8592466689f7ed7051c9e69faf036516e0280d29828caf43e62f`: distribuição J-CI `996e6097…`, release permanente `562047803…` e catálogo `40ce822a…` de 12.857 bytes. Os hashes completos estão no [plano de promoção](../../docs/superpowers/plans/2026-10-19-studio-python-runtime-promotion.md). O recibo confirma a gravação; leitura independente/replay e entrega pelo Worker implantado continuam gates próprios.
 
 A prova local SDK `inspection-sdk/3e962322-4064-4935-8d36-c589bf8f5c23` passou com R2, ingress e InspectionJob reais, Turtle, preview e retirada persistente após reset. Usou release/catálogo de QA e fingerprint anterior `85b1ed90…`, por isso permanece preliminar para a imagem atual: repetir nominal/cancelamento após regenerar o perfil e reconstruir a imagem. O upload e a prova local não ativam Python nem substituem implantação Worker/serviços, CSP dos aplicativos e catálogo Members por último.
+
+
+### Prova remota da ligação namespace → sondas (candidata, 10/12)
+
+`tests/python-namespace-probes-smoke.ts` é exclusivo do GitHub. Compila os três
+snapshots com o adaptador real sem executar fontes, cura somente o SDK e liga
+papéis renomeados a endereços de instâncias próprias já carregadas. Observa o
+learner original no navegador isolado e julga a função pelo runId verificado.
+Modelos privados contêm sentinelas e nunca são materializados no observador.
+
+São dois controles: soma correta e troca em runtime por subtração. O teste também
+confere valor mutado no helper versus cópia escalar no main e limpeza dos processos.
+O workflow da imagem publica recibos pequenos `namespace-probes-receipts-<sha>`;
+o tar da imagem permanece no GitHub. Esta é prova dos componentes reais, não do
+fluxo público completo, identidade remota hospedada, migração ou latência percebida.
+Resultados e pendências são registrados no plano dos objetivos semânticos.
+
+
+Ampliação do smoke de sondas (10/12): agora5 observações por cenário. Além do valor
+mutado, cópia e função no helper, observa `math.sqrt` com alias no main e uma função
+própria importada antes da substituição no helper. A cópia importada conserva a soma
+mesmo quando o helper passa a subtrair. São componentes reais/SDK/navegador; o
+mapeador de imports do serviço Members tem controles separados de transporte e
+recibos. Não representar esse smoke como fluxo público completo/S2S hospedado.
+
+
+Prova de arquivos renomeados (10/12, candidata): `python-namespace-probes-smoke.ts`
+executa os controles de função correta/errada com caminhos originais e renomeados.
+Compila três snapshots, cura o SDK original de cada input sem fontes do projeto,
+relaciona os arquivos pelo grafo e usa nomes/SHAs reais nas sondas. Os modelos
+privados ficam fora do observador. São4 cenários/20 observações; a prova não é
+aceite de interface, autorização hospedada ou medição de espera do aluno.
+
+`python-file-roles-regression.ts` roda apenas no GitHub, acionado pela entrada
+`file_roles_negative` da matriz semântica. Usa um snapshot imutável do namespace
+somente no runner de QA para exigir falha pelo limite antigo do histórico star,
+recusa erro de fixture como evidência, restaura os bytes atuais em finally e exige
+sucesso no mesmo teste. A fonte restaurada passa depois pelo perfil normal. Não
+publica código antigo nem cria implementação alternativa no produto.
+
+
+Prova ampliada de imports/pacotes (10/12): o smoke passa a4 cenários/28 observações.
+Além das sondas anteriores, duas funções de mesma forma são localizadas pelos
+imports dos módulos e observadas com casos distintos. Os módulos ficam em pacotes
+com __init__.py vazio; os pacotes e o entrypoint são renomeados no segundo par de
+cenários. O mapa precisa relacionar também os inicializadores iguais pelos filhos.
+A fonte dos modelos continua sem execução e fora do observador.
+
+`verify-python-role-resolution.ts` usa agora metadata SDK controlada e explícita
+para seus contratos de import. Isso evita o uso antigo de grafia como origem; não
+é prova do SDK real. A qualificação de origem no SDK original, driver e navegador
+permanece separada na imagem. Os controles de resultados errados não são removidos.
+
+
+Prova de caminhos de membros (10/12): o ensaio nativo passa a4 cenários/32
+observações. O host resolve ferramentas.saldo/somar para caixa.moeda/juntar e
+pacote.worker.work para conjunto.motor.work nos arquivos renomeados. O pacote
+intermediário usa seu slot real de módulo filho; o observador confere os3 donos
+do caminho antes de chamar a função. Função substituída por subtração no helper
+permanece no storage escolhido e deve falhar; a cópia importada anterior continua
+correta. Valores esperados ficam no host, só learner executa e todos os processos
+precisam confirmar encerramento. O README descreve o contrato; o aceite de cada
+fonte e seus recibos está no plano. Não é prova de objetos/sprites ou de latência.
+
+
+Prova de membros dentro dos corpos (10/12): a compilação oferece o contrato
+`python-bound-member-evidence-v1`, com caminhos fora do hash. O smoke de namespace
+passa a4 cenários/36 observações: membros work→fazer em arquivos/pacotes
+renomeados, wrapper de math.sqrt com alias próprio e substituição deliberada
+da função no módulo. Nos negativos devem falhar tanto o wrapper quanto o
+membro direto alterado, preservando os alvos; API SDK e cópia anterior continuam
+corretas. Esperados ficam no host e modelos continuam somente compilados.
+A qualificação é da fonte registrada no plano, sem publicação automática.
+
+O compilador novo tem pin próprio; o projeto conserva o SDK original. Quando
+o analisador muda, conferir também curadoria real do artefato anterior no
+job original-sdk. O arquivo pesado é baixado/carregado só no runner GitHub;
+localmente baixar apenas recibos pequenos. Não declarar latência por esse smoke.
+
+
+Sprite no storage próprio (10/12): projectSprite resolve os módulos já carregados
+com os testemunhos de origem antes de usar o reconhecedor de tipos. O observador
+conserva até 512 objetos emitidos por execução descartável, recusa IDs reutilizados
+por outro objeto e trata falhas de adaptador/origem/cota como técnicas. Fonte
+e gabarito continuam fora da sonda; reconhecer objeto não comprova estado visual.
+
+O smoke de namespace acrescenta 2 observações por cenário (4 cenários/44 no total):
+Turtle em helper/entrypoint renomeados, cópia importada preservada e substituição
+do storage original por um dicionário com x/y. O reconhecedor precisa encontrar
+a cópia real e recusar o objeto que só se parece com sprite. A origem/instância
+dos módulos é atestada nos dois percursos. O SDK novo tem capacidade explícita;
+o artefato anterior permanece imutável. Sem fallback nominal ou ativação pública.
+
+
+Pose de sprite por módulo (10/12): frame.ts consulta missionPose para sprite e
+projectSprite no renderer da execução, sem ler x/y do objeto Python. A sessão
+admite a sonda nova só após metadata verificada com a capacidade
+`python-project-sprite-frame-v1`; sem ela, recusa antes do envio e conserva as
+leituras antigas suportadas. Os envelopes mantêm identidade/geração/ordem e a
+verificação de endereço/hash/instâncias; ausência gráfica é explicitamente null.
+
+O smoke de namespace passa a 21 observações por cenário, 84 no total. Além dos
+controles anteriores, chama uma função do próprio learner para mover Turtle sem
+update, apresentar, ocultar, reapresentar e limpar a tela. A pose deve permanecer
+na posição apresentada até update, desaparecer quando oculto/removido e retornar
+só após a nova apresentação. Nenhum modelo privado é executado e essa prova
+não substitui o aceite de Actor/pygame, o julgamento ou a medição de latência.
+
+
+Proveniência pygame (10/12, motor isolado): a ponte de missão usa os retângulos
+retornados pelos blits dos grupos SDK na superfície real de exibição. Participar
+de grupo ou ter rect não é prova de desenho. As associações ficam limitadas a
+2048 objetos por frame, retidos até substituir a apresentação; dois desenhos do
+mesmo objeto em posições diferentes não viram uma pose única. Sprite.rect não
+é relido depois do desenho. A instrumentação só é instalada no modo missão.
+
+A curadoria desta etapa cobre Group/GroupSingle, RenderUpdates e LayeredUpdates;
+blit direto, LayeredDirty e grupos customizados não ganham associação por
+inferência. O jogo continua podendo usá-los. Nova capacidade específica protege
+SDKs antigos. Isto não prova visibilidade pixel a pixel nem aprova um objetivo.
+O smoke de namespace agora cobre Turtle, Actor/Pygame Zero e grupos pygame,
+com quatro cenários/84 observações por família (12/252 no total), preservando
+todos os controles anteriores. O ensaio Actor observa a execução cooperativa
+sem fingir que seu loop terminou; cada fase força a apresentação real.

@@ -1,5 +1,59 @@
 # CLAUDE.md — @sistemazero/members
 
+
+## Fontes Python privadas dos objetivos — candidata isolada (10/12)
+
+`application/studio/python-objective-references.ts` prepara o lease privado para a análise
+semântica. `captureLessonPythonObjectiveReferences` lê apenas entrada/solução associadas à parte,
+por bloco/aula/revisão; registro inválido nunca vira ausência nem fallback de solução antiga.
+A ausência legítima pode usar o projeto inicial capturado. `assertContext(signal, expected)` deve
+conferir TODO o contexto fixado: permissão atual, estrutura, parte, workspace, critérios e
+baseline. Apenas conferir o acesso à aula não basta. A revisão escalar `isCurrent` no leitor
+Drizzle consulta só ID/revisão ativa; não recarrega gabaritos em cada transferência. O lease
+conserva dono, finalidade, revisão e cópias privadas dos modelos.
+
+O dono técnico vem exclusivamente de `domain/studio/python-check-owner.ts`, compartilhado
+pelo grader público, referências, análise e namespace. `accountId` é `string|null`, nunca
+opcional: null admite o perfil escolar sem fabricar uma conta familiar; ausência/identidade
+inválida é falha técnica antes da leitura privada/abertura de trabalho. As duas receitas de
+hash existentes no grader foram preservadas. Isso é correlação, NÃO autorização: as fachadas
+conservam o principal completo e os callbacks de permissão/revisão atuais. O dono continua
+sendo o perfil; o ID de sessão do crachá é só a chave local do projeto, em
+`domain/learning/lesson-project-viewer.ts`. Não usar a sessão como conta/dono do progresso.
+
+`PythonObjectiveSourceAnalysisService` recebe esse lease do host autorizado, captura projeto e
+critérios, admite um compilador ativo com análise em lote/grafo v2 pelo catálogo do host e
+confere os metadados do Worker (`/v1/runtime-deployments/<sha>`). Reusa o compilador do projeto
+se elegível; caso contrário, seleciona deterministicamente um compilador ativo da mesma versão
+CPython. Isso não muda o ambiente de EXECUÇÃO dos projetos. O leitor opcional de materiais
+protegidos precisa devolver o mesmo ID/configuração/lock/extensões; a cerca é conferida depois
+da preparação. Os snapshots completos conservam suas revisões; só `.py`/`.pyi` são enviados.
+
+O serviço verifica autoridade/revisão durante as etapas. Critérios e referências entram no
+contexto do lote; troca de conta/perfil, revisão, permissão ou revogação do compilador impede
+aceitar a evidência. Erro de compilação no modelo autoral é falha técnica; o erro da criança
+continua evidência de sintaxe, sem inventar aprovação. Buffers temporários são liberados ao
+encerrar. Metadados têm10s; preparação tem60s; a análise usa o limite próprio do cliente S2S.
+O atestado posterior usa o sinal original do solicitante, sem herdar o timeout já consumido
+na preparação. Chamadores precisam retirar o atestado por `retire()` ao terminar.
+
+**Não é grader nem DTO público.** `batch`/`report` incluem metadados/grafo dos modelos privados
+para consumo interno: nunca serializar o resultado como resposta ao aluno. Este serviço ainda
+não está ligado ao `PythonProjectCheckerService`/progresso/recompensas. O coordenador privado
+`PythonObjectiveNamespaceService` já resolve módulos/imports/papéis e prepara sondas contra
+o SDK original, com atestado conjunto e retirada das sessões; permanece isolado do grader.
+Faltam a ponte para o pedido canônico de execução, coordenação e demais consumidores antes
+de integrar/promover o motor completo. Não tomar uma identidade resolvida como objetivo cumprido.
+`capturePythonObjectiveReferences` fornece a fronteira comum para autoria/missões/biblioteca;
+não significa que esses destinos já estejam integrados.
+
+Qualificação focal47786668510:17 testes,5 PostgreSQL reais, tipos Members e controle por mutação
+da cerca do SDK original (histórico). Lote de dono/perfil escolar502a359a98: focal48689809139,
+199 contratos e ciclo/tipos; referências48689809280,57 contratos/5 PostgreSQL/tipos; matriz
+48689807503,1209 funcionais e tipos dos cinco pacotes, aprovados. A prova histórica usa a fonte
+5204e92ea0 e exige a divergência exata do dono; restaura os quatro arquivos em `finally` e
+só roda no GitHub. Ela não muda código publicado nem reintroduz a lógica anterior. Estado
+completo e matriz: `docs/superpowers/plans/2026-12-06-objetivos-semanticos.md`.
 ## As unidades da trilha e o baú da unidade (12/12/2026, Marco B, B5, migration 0328)
 
 - `editorial_track_units` (id estável vindo do editor, título 3–80, posição, `chest_xp`/`chest_coins`
@@ -8136,6 +8190,210 @@ igual à própria sessão; qualquer outra sessão de suporte segue recusada. Ela
 Gateway barra o resto) e o Auth só a autoriza a `read`. Desenho:
 `docs/propostas/sistema-zero-familia-2026-12-03/suporte-na-crianca-2026-12-08.md`.
 
+
+## Objetivos semânticos: consumidor privado de namespaces Python (10/12, isolado)
+
+`application/studio/python-objective-namespace.service.ts` compõe o serviço de fontes
+com a curadoria S2S do SDK original. Está na branch de objetivos, sem composição nas
+rotas públicas e sem ativação. Não é um avaliador: devolve candidatos de declaração.
+
+Exige compilador ativo com `python-public-namespace-v1`, captura lote/relatório e
+confere o digest contra o comprovante vivo. Cada aluno/inicial/solução conserva
+SDK/revisão próprios; o contexto conjunto vincula o lote e o comprovante de fontes.
+Imports alcançados pedem inventário incremental; arquivos próprios não são enviados
+nem executados no curador. Pastas namespace exigem prova da precedência SDK.
+
+O consumidor usa `resolve(id, paths)`, guarda o resultado completo, depois
+`attest(results)`, e SEMPRE `retire()` em finally. O digest não é autorização. A
+atestação verifica o mapeamento efetivo e as sessões atuais, sob a mesma exclusão de
+novas consultas; expansão aposenta mapeamentos anteriores do snapshot. Cancelar ou
+retirar acesso invalida uso, mas não impede limpar. Retirada aguarda a operação
+pendente; ACK de limpeza perdido pode ser repetido sem reautorizar acesso.
+
+Limites:32 imports únicos por snapshot,1024 consultas/retornos, quotas Core e RPC
+existentes. Várias capturas podem ser necessárias; não ativar nem anunciar ganho de
+desempenho antes de consolidar arranques e medir o fluxo completo. Caminhos de
+objetos/sprites, injeções tardias, matching/fluxos, julgamento/destinos e migração
+permanecem no plano `docs/superpowers/plans/2026-12-06-objetivos-semanticos.md`.
+QA pesada só no GitHub. Testes novos no arquivo `python-objective-source-analysis`;
+as provas de semântica Python/SDK real são separadas dos dublês de transporte.
+
+
+Reuso exato no mesmo consumidor (10/12, alavanca isolada): `capturePool` é local a
+`analyze` e usa o requestSha256 verificado do pedido SDK inteiro, incluindo contexto,
+curador, alvo completo e imports ordenados. Não compartilhar por pin/revisão só,
+nem entre análises/contas. Na reutilização, atestar novamente e reconferir acesso.
+
+Imports e mapeamentos continuam POR ID. A expansão invalida resultados só do ID
+que avançou; irmãos podem conservar a captura anterior imutável. Não retirar esse
+lease enquanto outro ID o usa. O pool guarda no máximo `batch.inputs.length` capturas
+(até3), incluindo ociosas; evictar a mais antiga SEM consumidores, confirmar retirada
+e só então admitir outra. Toda captura bem-sucedida já destruiu o sandbox: cache é
+inventário/comprovante, nunca kernel aquecido. `retire` inclui também ociosas e pode
+repetir ACK perdido; não remover cercas para viabilizar cache.
+
+Baseline/benchmark de SDK real e limites da medição estão no plano e QA. Continua
+sem rotas/ativação; ganho no cenário de3 alvos idênticos não é o tempo público de
+verificar um projeto nem prova da meta15s. Amostras e golden rodam só no GitHub.
+
+
+Sondas privadas do namespace (10/12, candidata isolada): `resolve` aceita receita
+opcional `projectValue`/`projectFunctionReturns` por consulta. Receitas têm só ID/
+argumentos, nunca respostas esperadas ou endereços fornecidos. O metadata conferido
+DO SDK ORIGINAL precisa declarar `python-project-module-probes-v1`; a capacidade do
+compilador não supre o projeto legado. Falta dessa prova é erro técnico e acontece
+antes de iniciar curadoria fria. Cache de metadata é local ao lease e por pin completo.
+
+`resolveSymbols([{symbol,probe?}])` usa os grafos já verificados dos modelos privados
+para resolver papéis file-local e consultar o nome/storage efetivo do learner.
+Faz uma projeção e um preparo em lote, não duas travessias por objetivo. Papel,
+lookupIndex e alvo entram no mesmo digest das sondas. Ambiguidade, papel ausente,
+import sem origem comprovada ou duas instâncias do módulo não usam nome do modelo
+como fallback. O chamador continua obrigado a atestar e retirar em finally.
+
+`prepareStudioPythonNamespaceProbes` confere snapshot/deployment uma vez por lote
+e usa trace O(path) para provar cada dono do endereço. Copiar um escalar entre
+módulos exige ler a cópia, não sua declaração de origem. Não importa módulos para
+observar. Caminhos por SDK/objetos/namespace seguem pendentes. Arquivos renomeados usam
+o mapeador privado descrito abaixo. Sonda preparada não é execução nem aprovação pedagógica.
+
+
+Imports na resolução privada (10/12, isolado): `resolveSymbols` aceita papel
+`import` para valor/função explicitamente ligado no módulo. Projeta as referências
+com seus próprios SDKs; compara a origem canônica efetivamente curada (inclusive
+aliases de exportação do SDK) ou o papel da declaração própria. Observa o storage
+do learner, inclusive cópia de função importada. Não desempatar pelo nome do modelo,
+pelo mesmo valor escalar ou por importação nova. API diferente, origem opaca e
+múltiplos aliases candidatos são indisponibilidade técnica.
+
+`NamespaceResult.sdkDependencies` sela inputId+recibo de cada referência realmente
+usada. Atestação exige que esses recibos ainda sejam os atuais; expansão posterior
+da solução invalida o resultado derivado mesmo se learner/irmão conservarem seus
+leases. O digest continua sem valor de autorização; acesso/recibos atuais e finally
+retire permanecem obrigatórios. O metadata do SDK de execução é conferido antes
+de curadoria fria quando há receita. Arquivos/módulos/símbolos são indexados uma
+vez por lote; evitar matriz objetivo×binding ou scans por prefixo. Os limites de
+1024 consultas/candidatos e2 dependências privadas são explícitos.
+
+O storage exige correspondência por papel entre arquivos, conforme o mapeador
+descrito abaixo. Importado pode vir de outro módulo próprio; caminhos físicos
+podem ser diferentes. Não cobre module como valor final, star/nomes implícitos
+sem binding comprovado, objetos/sprites ou injeções tardias. Não ativar como grader.
+
+
+## Identidade de arquivos dos objetivos Python (10/12, candidata isolada)
+
+`resolveSymbols` relaciona arquivos pelo `prepareStudioPythonFileRoles`. O entrypoint
+vem da configuração imutável de cada snapshot; sua correspondência dispensa curar
+os SDKs das referências. Para outro arquivo, a demanda explícita de namespace
+carrega projeções verificadas dos três inputs e usa os imports já alcançados.
+`namespaceProjections` é privado ao lease, vinculado ao recibo do SDK, invalidado
+na troca de captura e limpo na retirada. Não serializar funções/projeções em DTO.
+
+O mapeador propõe correspondências em rodadas com bijeção. Assinaturas independentes
+da grafia separam dependências distintas; uma única dependência pode ser candidata
+mesmo com outro algoritmo. Isso não aprova comportamento. Filename, ordem da fonte
+e arquivos não importados não desempatam a identidade. Empate/instância duplicada
+ou papel sem prova são falha técnica. Modelos e projetos conservam paths, bytes,
+revisões e configurações originais; a normalização só existe no resolvedor privado.
+
+Imports e papéis de declaração usam os mesmos arquivos lógicos. O storage final
+continua o arquivo REAL do learner: uma cópia importada é observada nela. Os SDKs
+de referência usados para identificar arquivos entram em `sdkDependencies`; expansão
+posterior invalida o resultado derivado. O SDK do learner também deve continuar o
+mesmo entre projeção e emissão. Não atualizar um digest sem refazer a identidade.
+
+Cobertura: entrypoint e dependências renomeados, cadeia/ciclo, vizinhos de assinaturas
+distintas, empate apesar de filename igual e arquivo antigo não alcançado. Não cobre
+reorganização arbitrária de funções entre arquivos, módulos/objetos como valor final,
+nomes implícitos/star sem binding, injeções tardias ou julgamento em todos os destinos.
+Continuam a atestação atual e `retire()` em finally, sem rotas públicas/ativação.
+
+
+Imports canônicos nas assinaturas (10/12): `resolveSymbols` fornece o callback de
+origens ao resolvedor de símbolos. Namespace ainda ausente gera demanda explícita;
+o consumidor prepara as projeções autorizadas, limpa os caches e tenta o mesmo
+caminho com a prova. Não há reentrada no mecanismo nominal. Quando uma assinatura
+usa imports, as referências podem exigir capturas SDK adicionais; manter o gate de
+medição/consolidação antes de ativar. O caminho sem imports conserva a raiz pela
+configuração, sem iniciar curadoria extra para essa correspondência.
+
+O cache de origens é local à resolução e por input. Preserva cada ocorrência de
+import e separa identidade da declaração do storage da cópia. As dependências de
+recibos atuais continuam seladas. Alias igual ao nome de módulo SDK não o torna SDK:
+a origem deve confirmar se ele é SDK ou arquivo próprio. SDK alterado antes de um
+import não ganha origem antiga. Conceitos/fluxos, bindings implícitos/star, objetos
+e integração do julgamento ainda pendentes; nenhuma nova rota pública ou ativação.
+
+
+Caminhos privados de membros (10/12): `resolveMemberPaths` recebe de1 a1024
+caminhos de2 a32 segmentos e receitas sem respostas esperadas. Copia os dados
+antes de aguardar, prepara namespaces autorizados, deduplica declarações finais
+e usa `resolveSymbols` em lotes de até1024 (máximo2048 referências distintas).
+Revalida os recibos depois de eventual descoberta SDK, prepara os papéis de
+arquivos e usa o resolvedor puro de membros. Nenhum nome do modelo entra como
+atalho para desempate de aliases/instâncias. Só módulos próprios concretos
+podem ser intermediários; objetos/sprites e SDK/namespace exigem prova própria.
+
+O resultado sela `memberRoles` com os caminhos original/atual, os lookups/sondas,
+o contexto e os SDKs atuais das referências. `attest()` rejeita caminho editado
+mesmo se lookups/sondas permanecerem iguais. A receita observa o storage original
+do learner, inclusive após substituir a função nesse storage. Reatestar as
+evidências raiz e o resultado derivado; erro durante composição retira os leases.
+Chamador continua obrigado a `retire()` em finally. Sem rota pública/ativação
+ou julgamento novo. Fonte e índices são compartilhados com `resolveSymbols`;
+curadorias podem continuar separadas por input e não há ganho de latência declarado.
+
+
+Acessos nativos nos corpos (10/12): o coordenador exige `memberEvidence: true`
+do serviço de fontes. O serviço seleciona um compilador ativo da mesma versão
+CPython com a capacidade de membros e confere a distribuição/relatórios; uma
+capacidade anunciada sem tabela de acessos é recusada e o lease é retirado.
+Essa exigência é do compilador, não do runtime de execução do projeto.
+
+`resolveSymbols` fornece `accessIdentity` a partir da projeção autorizada, dos
+papéis de arquivos e dos bindings atuais. A demanda de namespace segue o mesmo
+percurso de imports; ao refazer projeções, também limpa o cache de acessos.
+Nenhuma literal de atributo vira origem e os recibos dos modelos continuam
+selados no resultado. Raízes locais/objetos ainda sem prova retornam ausência
+de assinatura, não aprovação. Persistem as guardas contra reentrada e a
+obrigação de `attest`/`retire`; sem rota pública nem alteração de progresso.
+
+
+Handles de sprites (10/12): `resolveSymbols`/`resolveMemberPaths` podem preparar
+receitas projectSprite, mantendo o storage próprio mapeado, a prova do módulo
+e os recibos de fonte/SDK. O preparo não devolve objectId nem passed. O resultado
+de execução deve ser verificado pela sonda e ainda ligado ao frame antes de
+julgar; reconhecer o tipo via adaptador não aprova objetivo ou conceito.
+
+A admissão verifica a capacidade de sprite no runtime original do snapshot,
+independentemente do compilador. SDK sem a capacidade falha explicitamente;
+não reescrever pin nem usar a leitura legacy como alternativa. Atuação continua
+privada, sem rota pública, dado de aluno ou ativação do motor. A prova real com
+Turtle é separada dos contratos de transporte controlado deste serviço.
+
+
+Pose por módulo (10/12): as duas entradas privadas, resolveSymbols e
+resolveMemberPaths, exigem também `python-project-sprite-frame-v1` no SDK original
+antes de preparar projectSprite. A prova do compilador continua separada.
+O SDK anterior pode continuar servindo aos recursos que suporta; não atualizar
+seu pin, substituir seus bytes ou cair na sonda nominal para fornecer uma pose.
+O serviço continua preparando alvos privados, sem coordenadas/modelos esperados
+na sonda e sem publicar veredito. O consumidor deve verificar o endereço e o
+frame aplicado, além das cercas já existentes de contexto, lease e revisão.
+
+A admissão comum probeDeployment também ocorre no início de resolveMemberPaths,
+antes de capturar namespaces dos três snapshots. SDK sem a capacidade deve
+falhar sem criar uma sessão de curadoria. A guarda final no preparo continua
+como verificação de contexto, usando metadata verificada e o cache do lease.
+
+
+A guarda comum também confere a família gráfica do snapshot alvo original.
+Python-pygame exige `python-pygame-group-draw-evidence-v1`; o compilador ativo
+não fornece essa capacidade em nome do SDK antigo. A regra é a função pura
+compartilhada supportsPythonSpriteDrawEvidence, igualmente usada no preparo
+Core e na admissão da sessão. Os caminhos de autoria, acesso, fonte, contexto,
+lease e aposentadoria não mudam; sem atualização automática de pins/dados.
 ## Bloco Conheça a aula (11/12/2026)
 
 Tipo `conheca` no fim do enum (migration `0320_conheca_block`, só `ADD VALUE IF NOT EXISTS`; o

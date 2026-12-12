@@ -28,3 +28,23 @@ medição e revisão semântica das combinações automáticas ainda precisam pa
 Ponto para investigação, ainda sem reprodução: `trackUnitChest` mantém o contexto original
 enquanto percorre os cursos da unidade. Qualificar unidades grandes e fontes lentas contra
 a janela original de2s, sem renovar uma autorização antiga nem perder idempotência dos prêmios.
+
+## Segundo avanço do ramo público: 0c71fe7ff6
+Em12/12 o ramo staging avançou de65d760e07c para0c71fe7ff6. O delta alcança393arquivos e
+412commits (incluindo linhas de merge), principalmente verificadores/referências de objetivos,
+artefatos runtime gerados e respectivas provas. Não há alteração nova de migration/journal/schema
+nesse delta. Somente uma fixture mudou em member-shell; Família não mudou.
+
+A integração preserva as correções desta revisão. O conflito em activity-player.composition.ts
+foi a declaração Env: ambos os lados são necessários, Auth para a autoridade nominal já corrigida
+e R2 para ler os materiais privados do avaliador. Nenhuma capacidade foi descartada.
+A ordem pública Arquipélago→Members foi preservada: o produtor novo envia contexto privado que
+o consumidor exige. O rollout Members→Auth→apps e os quatro shards Chromium continuam presentes.
+Os novos serviços de namespace/análise e o leitor de referências foram preservados na composição.
+
+Os arquivos runtime gerados vieram com espaços em oito linhas vazias; git diff --check os aponta.
+Seus bytes de origem foram mantidos integralmente, pois estão sob fingerprints de geração/CI.
+Não há edição manual de artefato nem relaxamento do verificador. Isso não é uma qualificação geral.
+A leitura Railway Members feita após descobrir o delta ainda mostra65d/cddf66c6 SUCCESS;
+o novo SHA do ramo não significa que essa versão esteja executando em staging.
+Verificações e merge commit da árvore integrada ainda estão em preparação.

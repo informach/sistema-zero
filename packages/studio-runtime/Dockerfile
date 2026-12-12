@@ -17,10 +17,12 @@ COPY runtime/check-project.mjs ./
 COPY runtime/validation-profile.json ./
 COPY runtime/playtest.mjs runtime/gameplay.mjs runtime/check-objectives.mjs runtime/check-warm.mjs ./
 COPY runtime/check-click-target.mjs runtime/check-javascript-modules.mjs runtime/check-approach.mjs runtime/check-approach-3d.mjs ./
-COPY runtime/check-models-ready.mjs ./
+COPY runtime/check-models-ready.mjs runtime/check-probe-globals.mjs ./
 COPY runtime/execution-observation.generated.mjs ./
 COPY runtime/click-target.generated.mjs ./
 COPY runtime/python-inspect.mjs ./
+COPY runtime/python-source-analysis.mjs runtime/python-source-analysis.generated.mjs ./
+COPY runtime/python-sdk-curation.mjs runtime/python-sdk-curation.generated.mjs ./
 COPY runtime/python-playtest.mjs runtime/python-playtest.generated.mjs ./
 COPY runtime/python-mission.mjs ./
 COPY runtime/python-browser-resources.mjs ./

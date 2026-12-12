@@ -1,3 +1,24 @@
+import {
+  CANVAS_CONTEXT_LITERAL_BINDERS,
+  CANVAS_CONTEXT_LOCAL_BINDERS,
+  CHARACTER_LOOP_BINDERS,
+  CLASS_DECL_BLOCKS,
+  ENTITY3D_LOOP_BINDERS,
+  FUNCTION_DECL_BLOCKS,
+  FUNCTION_LOCAL_BINDERS,
+  G3D_WORLD_DECL_BLOCKS,
+  GROUP3D_DECL_BLOCKS,
+  type NameFieldRegistry,
+  OBJECT3D_DECL_BLOCKS,
+  OBJECT3D_LOOP_BINDERS,
+  type ScopedBinder,
+  type ScopedBinderRegistry,
+  VARIABLE_DECL_BLOCKS,
+  VARIABLE_LOOP_BINDERS,
+} from './symbolBindingContracts'
+
+export { VARIABLE_DECL_BLOCKS } from './symbolBindingContracts'
+
 import * as Blockly from 'blockly/core'
 import {
   isSceneNameBlock,
@@ -7,12 +28,8 @@ import {
 } from '../../official-extensions/scene-2d/catalog'
 import {
   CANVAS3D_BLOCK_DECLARATIONS_BY_KIND,
-  CANVAS3D_FUNCTION_DECLARATION_FIELDS,
-  CANVAS3D_OBJECT_BRANCH_BINDERS,
   CANVAS3D_PHYSICS_BODY_DECLARATION_FIELDS,
   CANVAS3D_PHYSICS_RESOURCE_DECLARATION_FIELDS,
-  CANVAS3D_VARIABLE_BRANCH_BINDERS,
-  CANVAS3D_VARIABLE_DECLARATION_FIELDS,
   type Canvas3DSymbolKind,
   canvas3DSymbolKindsForClass,
 } from '../../three/canvas3dContract'
@@ -25,10 +42,6 @@ import {
   superClassMethodNames,
 } from '../blocks/classIntrospection'
 import { GROUP_DECL_BLOCKS } from './declaringBlocks'
-
-type NameFieldRegistry = Readonly<Record<string, readonly string[]>>
-type ScopedBinder = readonly string[] | Readonly<Record<string, readonly string[]>>
-type ScopedBinderRegistry = Readonly<Record<string, ScopedBinder>>
 
 /**
  * Campo Blockly de NOME: mostra o NOME (string) e, ao clicar, abre um DropDownDiv com
@@ -315,40 +328,6 @@ interface FieldNamePickerFromJsonConfig extends Blockly.FieldTextInputFromJsonCo
  * quais campos está o nome. São os blocos que CRIAM o nome — os consumidores (ler/
  * alterar) é que ganham o seletor. ⚠️ Bloco novo que cria variável? Adicione aqui.
  */
-export const VARIABLE_DECL_BLOCKS: NameFieldRegistry = {
-  // Núcleo: criar/declarar variável. Alterar consome um nome existente.
-  sz_js_var_declare: ['NAME'],
-  sz_js_var_create: ['NAME'],
-  sz_js_const_create: ['NAME'],
-  ...CANVAS3D_VARIABLE_DECLARATION_FIELDS,
-  // (Laços/tentar introduzem nomes LOCAIS — ver VARIABLE_LOOP_BINDERS abaixo.)
-  // Canvas: teclado, imagem e gradiente guardam numa variável.
-  sz_canvas_keyboard: ['NAME'],
-  sz_js_new_image: ['VAR'],
-  sz_canvas_gradient: ['NAME'],
-  // DOM: "guardar em <variável>" ao buscar/criar/ler elementos.
-  sz_js_get_element_by_id: ['NAME'],
-  sz_js_query_selector: ['NAME'],
-  sz_js_query_selector_all: ['NAME'],
-  sz_js_get_property: ['NAME'],
-  sz_js_get_attribute: ['NAME'],
-  sz_js_create_element: ['NAME'],
-  sz_js_create_element_ns: ['NAME'],
-  // Jogo 2D: pontuação e resultado de colisão são variáveis.
-
-  // Kits que guardam um "objeto" nomeado numa variável (o caminho do
-  // equilibrista/balão, a cidade dos gorilas) — os consumidores (PATH/CITY)
-  // redigitavam o nome.
-  sz_g2d_stickpath_create: ['NAME'],
-  sz_g2d_balloonpath_create: ['NAME'],
-  sz_g2d_create_city: ['NAME'],
-  // OOP: `criar pessoa = novo Pessoa` guarda a instância numa variável — os campos
-  // OBJ que a referenciam (chamar método, definir/ler propriedade) ganham o seletor.
-  sz_js_new_var: ['VARNAME'],
-  // O contexto Canvas continua sendo uma variável JavaScript legível em blocos
-  // genéricos. Consumidores de desenho usam o registro mais estreito abaixo.
-  sz_canvas_setup: ['CTX'],
-}
 
 /** Contextos Canvas 2D declarados explicitamente no fluxo do programa. */
 const CANVAS_CONTEXT_DECL_BLOCKS: NameFieldRegistry = {
@@ -362,12 +341,7 @@ const MUTABLE_VARIABLE_DECL_BLOCKS: Record<string, string[]> = {
 }
 
 /** Blocos que DECLARAM uma classe / uma função (fonte das listas de classe/função). */
-const CLASS_DECL_BLOCKS: Record<string, string[]> = { sz_js_class: ['NAME'] }
-const FUNCTION_DECL_BLOCKS: NameFieldRegistry = {
-  sz_js_function: ['NAME'],
-  sz_js_function_async: ['NAME'],
-  ...CANVAS3D_FUNCTION_DECLARATION_FIELDS,
-}
+
 /** Telas de desenho declaradas (`sz_html_canvas` id) — fonte do seletor de canvas. */
 const CANVAS_DECL_BLOCKS: Record<string, string[]> = { sz_html_canvas: ['ID'] }
 
@@ -608,14 +582,6 @@ function collectPaths(workspace: Blockly.Workspace | null | undefined): string[]
   return collectDeclaredNames(workspace, PATH_DECL_BLOCKS)
 }
 
-const CHARACTER_LOOP_BINDERS: Record<string, string[]> = {
-  sz_gk_on_track_sprite_encounter: ['PARAM'],
-  sz_gk_on_track_mold_encounter: ['PARAM'],
-  sz_gk_for_each_track_sprite: ['PARAM'],
-  sz_gk_for_each_active: ['ITEM'],
-  sz_gk_overlap_groups: ['A_NAME', 'B_NAME'],
-}
-
 /**
  * Telas do Jogo 2D Avançado: as 5 PRONTAS (sempre existem no runtime) + as que a
  * criança criou com "Criar a tela". A semente vem primeiro — são as telas que o
@@ -832,18 +798,6 @@ function collectEntities3d(workspace: Blockly.Workspace | null | undefined): str
   return collectDeclaredNames(workspace, ENTITY3D_DECL_BLOCKS)
 }
 /** O "item"/"ela"/"vizinho" dos ganchos do kit 3D é uma entidade LOCAL (escopo por ancestral). */
-const ENTITY3D_LOOP_BINDERS: Record<string, string[]> = {
-  sz_g3k_for_each_alive: ['ITEM'],
-  sz_g3k_for_each_near: ['ITEM'],
-  sz_g3k_on_enter_entity_state: ['ITEM'],
-  sz_g3k_on_entity_state_update: ['ITEM'],
-  sz_g3k_on_exit_entity_state: ['ITEM'],
-  sz_g3k_on_entity_death: ['ITEM'],
-  sz_g3k_on_anim_end: ['ITEM'],
-  sz_g3k_on_hurt: ['ITEM'],
-  // A zona e quem encostou nela são entidades LOCAIS do gancho de sobreposição.
-  sz_g3k_on_overlap: ['ZONE', 'WHO'],
-}
 
 /** Moldes 3D (a receita de peças) — fonte do seletor MOLD do kit 3D. */
 const MOLD3D_DECL_BLOCKS: Record<string, string[]> = { sz_g3k_define_mold: ['NAME'] }
@@ -924,30 +878,9 @@ function collectEntityStates(workspace: Blockly.Workspace | null | undefined): s
 }
 
 /** Mundos completos da extensão Jogo 3D (fonte do seletor WORLD). */
-const G3D_WORLD_DECL_BLOCKS: Record<string, string[]> = {
-  sz_g3d_create_scene: ['NAME'],
-  sz_g3d_create_fullscreen_scene: ['NAME'],
-  sz_g3d_create_fullscreen_kit: ['NAME'],
-  sz_g3d_create_crossing_scene: ['NAME'],
-  sz_g3d_create_race_scene: ['NAME'],
-  sz_g3d_create_stack_scene: ['NAME'],
-  sz_g3d_create_platform_scene: ['VAR'],
-}
+
 /** Objetos/malhas do Jogo 3D (fonte dos seletores OBJ/A/B/FOLLOW/GROUND/MODEL/PART/ORIGINAL). */
-const OBJECT3D_DECL_BLOCKS: Record<string, string[]> = {
-  sz_g3d_create_box: ['NAME'],
-  sz_g3d_create_sphere: ['NAME'],
-  sz_g3d_create_block: ['NAME'],
-  sz_g3d_create_crosser: ['NAME'],
-  sz_g3d_create_race_car: ['NAME'],
-  sz_g3d_create_cylinder: ['NAME'],
-  sz_g3d_create_cone: ['NAME'],
-  sz_g3d_create_plane: ['NAME'],
-  sz_g3d_create_torus: ['NAME'],
-  sz_g3d_create_model: ['NAME'],
-  sz_g3d_create_model_file: ['NAME'],
-  sz_g3d_create_hero: ['VAR'],
-}
+
 const GAME3D_OBJECT_VALUE_HOLDERS: NameFieldRegistry = {
   sz_js_var_create: ['NAME'],
   sz_js_const_create: ['NAME'],
@@ -961,17 +894,9 @@ const GAME3D_OBJECT_DECL_BLOCKS: NameFieldRegistry = {
   ...GAME3D_OBJECT_VALUE_HOLDERS,
 }
 /** O objeto da vez do "para cada objeto do grupo" e a "parte" do traverse são nomes LOCAIS. */
-const OBJECT3D_LOOP_BINDERS: ScopedBinderRegistry = {
-  sz_g3d_for_each_in_group: ['ITEM'],
-  sz_g3d_prune_offscreen: ['ITEM'],
-  // O "chamando de ⟨item⟩" do "Quando … encostar em algum do grupo" (regras de jogo 3D).
-  sz_g3d_on_touch_group: ['ITEM'],
-  ...CANVAS3D_OBJECT_BRANCH_BINDERS,
-}
+
 /** Grupos do Jogo 3D (fonte do seletor GROUP; também guardam as cópias de um molde). */
-const GROUP3D_DECL_BLOCKS: Record<string, string[]> = {
-  sz_g3d_create_group: ['NAME'],
-}
+
 /** Métodos declarados (fallback global do seletor de método, quando não há classe em contexto). */
 const METHOD_DECL_BLOCKS: Record<string, string[]> = { sz_js_class_method: ['NAME'] }
 /**
@@ -991,51 +916,12 @@ const PROPERTY_WRITE_BLOCKS: Record<string, string[]> = {
  * bloco, então entram no seletor apenas quando o campo está dentro dele (escopo por
  * ancestral). Os campos que aqui DECLARAM o nome seguem `field_input`.
  */
-const VARIABLE_LOOP_BINDERS: ScopedBinderRegistry = {
-  sz_js_for_range: { DO: ['VAR'] },
-  sz_js_for_of: { DO: ['ITEM'] },
-  sz_js_for_each: { DO: ['ITEM', 'INDEX'] },
-  sz_js_try_catch: { HANDLER: ['ERR'] },
-  sz_js_fetch_json: { BODY: ['OK'], CATCH: ['ERR'] },
-  sz_val_array_map: { TRANSFORM: ['ITEM'] },
-  sz_val_array_find: { COND: ['ITEM'] },
-  sz_val_array_filter: { COND: ['ITEM'] },
-  // Callbacks do Canvas 2D: o parâmetro do próximo quadro e os nomes opcionais
-  // do laço de animação existem somente dentro de seus respectivos corpos.
-  sz_canvas_request_frame_do: { DO: ['PARAM'] },
-  sz_canvas_anim_loop: { BODY: ['HANDLE', 'TIME_VAR', 'DELTA_VAR'] },
-  ...CANVAS3D_VARIABLE_BRANCH_BINDERS,
-  // O evento de ponteiro do Jogo 2D fornece as coordenadas somente ao seu corpo.
-  sz_g2d_on_pointer: { BODY: ['PX', 'PY'] },
-  // Ganchos do Jogo 2D Avançado: o tempo (dt), o pincel (ctx) e a posição do
-  // clique (px/py) são nomes LOCAIS dos corpos dos ganchos.
-  sz_gk_on_update: ['DT'],
-  sz_gk_on_draw: ['PARAM'],
-  sz_gk_on_draw_hud: ['PARAM'],
-  sz_gk_on_game_click: ['PX', 'PY'],
-  sz_gk_define_look: ['CTX'],
-  // Ganchos do Jogo 3D Avançado: o tempo (dt) é nome LOCAL do corpo.
-  sz_g3k_on_update: ['DT'],
-  sz_g3k_on_entity_state_update: ['DT'],
-}
 
 /** Pincéis Canvas 2D recebidos pelos corpos dos blocos de jogo. */
-const CANVAS_CONTEXT_LOCAL_BINDERS: ScopedBinderRegistry = {
-  sz_gk_on_draw: { BODY: ['PARAM'] },
-  sz_gk_on_draw_hud: { BODY: ['PARAM'] },
-  sz_gk_rpg_create_map: { BODY: ['PARAM'] },
-  sz_gk_define_look: { BODY: ['CTX'] },
-}
 
 /** A figura 2D usa um contexto implícito, sem campo declarador no bloco. */
-const CANVAS_CONTEXT_LITERAL_BINDERS: ScopedBinderRegistry = {
-  sz_g2d_define_shape: { BODY: ['ctx'] },
-}
 
 /** Funções locais introduzidas por valores com corpo de comandos. */
-const FUNCTION_LOCAL_BINDERS: ScopedBinderRegistry = {
-  sz_val_new_promise: { DO: ['PARAM'] },
-}
 
 /** Blocos que DECLARAM um TIPO de inimigo nomeado (Jogo 2D). */
 const ENEMYTYPE_DECL_BLOCKS: Record<string, string[]> = {

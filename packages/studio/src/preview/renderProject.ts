@@ -27,6 +27,8 @@ import type { PreviewSecurityProfile } from './csp'
 export interface RenderProjectOptions extends PrivateRegionalProjectReadOptions {
   /** Opt-in host diagnostics. Inspectors return snapshots; the public game API is unchanged. */
   runtimeInspection?: boolean
+  /** Private host-owned observer nonce, initialized before student scripts. */
+  checkScope?: string
   /** Origem do host (targetOrigin dos interceptors — defesa em profundidade). */
   parentOrigin?: string
   /** Origens liberadas para fetch/XHR (opt-in; raríssimo num player público). */
@@ -138,6 +140,7 @@ export async function renderProjectToPreviewDocAsync(
     securityProfile: opts.securityProfile,
     loopBudgetMs: opts.loopBudgetMs,
     runtimeInspection: opts.runtimeInspection,
+    checkScope: opts.checkScope,
     runtimeImports: opts.runtimeImports,
   })
 }

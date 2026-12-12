@@ -104,6 +104,8 @@ function fakeController(fake: Fake) {
                   })),
                 },
           }
+        if (probe.type !== 'value' && probe.type !== 'sprite')
+          throw new Error('Este fixture representa somente as sondas legadas da missão.')
         const value = fake.value?.(probe.path, calls.pressed)
         return {
           observation: {

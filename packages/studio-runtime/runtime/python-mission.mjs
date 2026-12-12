@@ -7,13 +7,21 @@ import {
   pythonBrowserParentConnectSources,
 } from './python-browser-resources.mjs'
 import {
+  normalizePythonMissionSelection,
   PYTHON_MISSION_LIMITS,
   PythonProjectExecutionReportSchema,
+  pythonMissionCanonicalType,
   pythonMissionRecipe,
+  pythonMissionUsesSelection,
+  readStudioPythonMissionFrameObservation,
   studioPythonPlayerPage,
   verifyPythonMissionRequest,
+  verifyStudioPythonMissionObservation,
   verifyStudioPythonPlaytestReport,
 } from './python-playtest.generated.mjs'
+
+class ObservationEvidenceError extends Error {}
+class ObservationTimeoutError extends Error {}
 
 // Trusted Node drives verified runtime bytes. No expected answer reaches this process or the learner.
 let missionPhase = 'options'
@@ -86,7 +94,8 @@ try {
           message,
         )
       let submittingLine = false,
-        inputFailure
+        inputFailure,
+        selectedInstances
       const drainInput = async () => {
         const until = Date.now() + 1000
         while (submittingLine || (await view()).inputPending) {
@@ -103,19 +112,36 @@ try {
         }
         if (inputFailure) throw inputFailure
       }
-      const observe = async (value) => {
+      const observe = async (value, resolved = false) => {
         await drainInput()
+        if (resolved && (await view()).errors.length)
+          throw new Error('O programa falhou antes da observação.')
         let timer
         try {
-          return await Promise.race([
+          const raw = await Promise.race([
             page.evaluate((value) => globalThis.__studioPythonPlaytest.observe(value), value),
             new Promise((_, reject) => {
               timer = setTimeout(
-                () => reject(new Error('O programa excedeu o prazo da observação.')),
+                () =>
+                  reject(new ObservationTimeoutError('O programa excedeu o prazo da observação.')),
                 2000,
               )
             }),
           ])
+          if (!resolved) return raw
+          const frame = readStudioPythonMissionFrameObservation(raw)
+          const evidence = verifyStudioPythonMissionObservation(frame.observation, value)
+          const instances = JSON.stringify(evidence.instances)
+          if (selectedInstances !== undefined && selectedInstances !== instances)
+            throw new Error('A observação trocou a instância do módulo Python.')
+          selectedInstances = instances
+          return frame
+        } catch (error) {
+          if (resolved && !(error instanceof ObservationTimeoutError))
+            throw new ObservationEvidenceError('A evidência de seleção Python falhou.', {
+              cause: error,
+            })
+          throw error
         } finally {
           clearTimeout(timer)
         }
@@ -158,31 +184,52 @@ try {
             inputFailure = error
           })
         : Promise.resolve()
-      const observation = { id: probe.id, type: probe.type }
+      const resolved = pythonMissionUsesSelection(probe)
+      const observation = { id: probe.id, type: pythonMissionCanonicalType(probe) }
+      let selection
       try {
         await page.waitForTimeout(recipe.observeMs)
         await drainInput()
-        if (probe.type === 'functionReturns') {
+        if (probe.type === 'functionReturns' || probe.type === 'projectFunctionReturns') {
           const cases = []
+          const frames = []
           for (const args of probe.args) {
-            const result = await observe({
-              id: probe.id,
-              type: probe.type,
-              name: probe.name,
-              ...(probe.module ? { module: probe.module } : {}),
-              args: [args],
-            })
-            if (result.observation.type !== 'functionReturns')
-              throw new Error('The mission response changed its type')
+            const result = await observe(
+              {
+                id: probe.id,
+                type: probe.type,
+                ...(probe.type === 'projectFunctionReturns'
+                  ? { address: probe.address }
+                  : {
+                      name: probe.name,
+                      ...(probe.module ? { module: probe.module } : {}),
+                    }),
+                args: [args],
+              },
+              resolved,
+            )
+            if (result.observation.type !== probe.type)
+              throw new ObservationEvidenceError('The mission response changed its type')
+            if (resolved) frames.push(result)
             if (result.observation.missing) {
-              observation.missing = true
+              if (!resolved) observation.missing = true
               break
             }
             if (result.observation.cases?.length !== 1)
-              throw new Error('The mission omitted a function case')
+              throw new ObservationEvidenceError('The mission omitted a function case')
             cases.push(result.observation.cases[0])
           }
-          if (!observation.missing) observation.cases = cases
+          if (resolved) {
+            const proof = { kind: 'function', frames }
+            try {
+              Object.assign(observation, normalizePythonMissionSelection(probe, proof))
+            } catch (error) {
+              throw new ObservationEvidenceError('A seleção da função Python é incoerente.', {
+                cause: error,
+              })
+            }
+            selection = proof
+          } else if (!observation.missing) observation.cases = cases
         } else {
           const sample = async () => {
             if (probe.target.kind === 'console') {
@@ -192,19 +239,29 @@ try {
               const output = await page.evaluate(() => globalThis.__studioPythonPlaytest.output())
               return { observed: { found: true, value: output.stdout } }
             }
-            const result = await observe({
-              type: probe.target.kind === 'value' ? 'value' : 'sprite',
-              path: probe.target.path,
-            })
-            if (probe.target.kind === 'value') {
-              if (result.observation.type !== 'value') throw new Error('Wrong value observation')
-              return { observed: result.observation.observed }
+            const result = await observe(
+              resolved
+                ? {
+                    type: probe.target.kind === 'projectValue' ? 'projectValue' : 'projectSprite',
+                    address: probe.target.address,
+                  }
+                : {
+                    type: probe.target.kind === 'value' ? 'value' : 'sprite',
+                    path: probe.target.path,
+                  },
+              resolved,
+            )
+            if (probe.target.kind === 'value' || probe.target.kind === 'projectValue') {
+              if (result.observation.type !== (resolved ? 'projectValue' : 'value'))
+                throw new ObservationEvidenceError('Wrong value observation')
+              return { observed: result.observation.observed, raw: result }
             }
             return {
               observed: result.pose
                 ? { found: true, value: result.pose[probe.target.axis] }
                 : { found: false },
               pose: result.pose,
+              raw: result,
             }
           }
           let baselineInitial, baselineFinal
@@ -256,9 +313,30 @@ try {
             }
           }
           const final = await sample()
-          observation.initial = initial.observed
-          observation.final = final.observed
+          if (resolved) {
+            const proof = {
+              kind: 'behavior',
+              initial: initial.raw,
+              final: final.raw,
+              ...(probe.observation
+                ? { baselineInitial: baselineInitial?.raw, baselineFinal: baselineFinal?.raw }
+                : {}),
+            }
+            try {
+              Object.assign(observation, normalizePythonMissionSelection(probe, proof))
+            } catch (error) {
+              throw new ObservationEvidenceError(
+                'A seleção do comportamento Python é incoerente.',
+                { cause: error },
+              )
+            }
+            selection = proof
+          } else {
+            observation.initial = initial.observed
+            observation.final = final.observed
+          }
           if (
+            !resolved &&
             probe.observation &&
             baselineInitial?.pose &&
             baselineFinal?.pose &&
@@ -273,6 +351,7 @@ try {
             }
         }
       } catch (error) {
+        if (error instanceof ObservationEvidenceError) throw error
         await failed(error instanceof Error ? error.message : 'O programa não concluiu o teste.')
       } finally {
         pumping = false
@@ -293,7 +372,7 @@ try {
       if (!report.stopped) throw new Error('Mission cleanup was not confirmed')
       if (report.errors.length) observation.errors = report.errors
       observations.push(observation)
-      executions.push({ id: probe.id, report })
+      executions.push({ id: probe.id, report, ...(selection ? { selection } : {}) })
     } finally {
       await context.close()
     }

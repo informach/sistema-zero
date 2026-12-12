@@ -3,6 +3,7 @@ import {
   evaluateProjectStructure,
   isProjectBlockPattern,
   type ProjectBlockPattern,
+  ProjectStructureAnalysisLimitError,
   type SectionStructureRule,
 } from '../src/learning'
 
@@ -483,4 +484,24 @@ test('active literal shadows count as blocks, while replaced or disabled shadows
 test('large structural programs are evaluated without overflowing the argument stack', () => {
   const statements = Array.from({ length: 150_000 }, () => null)
   expect(evaluateProjectStructure({ type: 'usesLoop' }, { ir: { js: statements } })).toBe(false)
+})
+
+test('an unfinished IR inspection is inconclusive even when the correct loop lies beyond its budget', () => {
+  const statements = [
+    { type: 'repeat', count: { type: 'num', value: 2 }, body: [] },
+    ...Array.from({ length: 200_001 }, () => null),
+  ]
+  expect(() => evaluateProjectStructure({ type: 'usesLoop' }, { ir: { js: statements } })).toThrow(
+    ProjectStructureAnalysisLimitError,
+  )
+})
+
+test('an unfinished block inspection cannot grade an unseen valid block as incorrect', () => {
+  const roots = [
+    project(sprite).blocksState.blocks.blocks[0],
+    ...Array.from({ length: 100_001 }, () => ({ type: 'sz_frame_start' })),
+  ]
+  const large = { blocksState: { blocks: { blocks: roots } } }
+  for (const check of [rule, { ...rule, count: 0 }])
+    expect(() => evaluateProjectStructure(check, large)).toThrow(ProjectStructureAnalysisLimitError)
 })

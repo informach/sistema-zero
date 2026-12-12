@@ -1789,6 +1789,202 @@
               "installedAt": 0
             }
           ]
+        },
+        "projectExamples": {
+          "version": 1,
+          "examples": {
+            "ef36026a-3f88-578b-a6fd-daac33570c7d": {
+              "formatVersion": 2,
+              "projectTools": [],
+              "id": "manifest-dino-etapa-1",
+              "name": "Corre, Dino!",
+              "createdAt": 0,
+              "updatedAt": 0,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Corre, Dino!</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "SZGame2D.onStart(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZGame2D.restart());\n  // Ao iniciar\n  SZGame2D.setupStage(480, 270, \"#81d4fa\");\n  SZGame2D.showStageBorder(\"#ffffff\", 4);\n  const dino = SZGame2D.createDino({ x: 110, y: 150, size: 64, color: \"#8b5cf6\" });\n  // Quando acontecer\n  // Enquanto estiver rodando\n}, \"__sz-project\");\n"
+              },
+              "extraFiles": [],
+              "assets": [],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "g2d:setupStage",
+                      "width": {
+                        "type": "num",
+                        "value": 480,
+                        "__id": "dino-ref-2"
+                      },
+                      "height": {
+                        "type": "num",
+                        "value": 270,
+                        "__id": "dino-ref-3"
+                      },
+                      "bg": "#81d4fa",
+                      "__id": "dino-ref-1"
+                    },
+                    {
+                      "type": "g2d:stageBorder",
+                      "color": "#ffffff",
+                      "width": {
+                        "type": "num",
+                        "value": 4,
+                        "__id": "dino-ref-5"
+                      },
+                      "__id": "dino-ref-4"
+                    },
+                    {
+                      "type": "g2d:createDino",
+                      "varName": "dino",
+                      "x": {
+                        "type": "num",
+                        "value": 110,
+                        "__id": "dino-ref-7"
+                      },
+                      "y": {
+                        "type": "num",
+                        "value": 150,
+                        "__id": "dino-ref-8"
+                      },
+                      "size": {
+                        "type": "num",
+                        "value": 64,
+                        "__id": "dino-ref-9"
+                      },
+                      "color": "#8b5cf6",
+                      "__id": "dino-ref-6"
+                    }
+                  ],
+                  "events": [],
+                  "loops": []
+                },
+                "extensions": [
+                  {
+                    "extensionId": "game-2d"
+                  }
+                ]
+              },
+              "blocksState": {
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "sz_frame_start",
+                      "fields": {},
+                      "inputs": {
+                        "CHILDREN": {
+                          "block": {
+                            "type": "sz_g2d_setup_stage",
+                            "fields": {
+                              "BG": "#81d4fa"
+                            },
+                            "inputs": {
+                              "W": {
+                                "shadow": {
+                                  "type": "sz_val_number",
+                                  "fields": {
+                                    "NUM": 480
+                                  }
+                                }
+                              },
+                              "H": {
+                                "shadow": {
+                                  "type": "sz_val_number",
+                                  "fields": {
+                                    "NUM": 270
+                                  }
+                                }
+                              }
+                            },
+                            "next": {
+                              "block": {
+                                "type": "sz_g2d_stage_border",
+                                "fields": {
+                                  "COLOR": "#ffffff"
+                                },
+                                "inputs": {
+                                  "WIDTH": {
+                                    "shadow": {
+                                      "type": "sz_val_number",
+                                      "fields": {
+                                        "NUM": 4
+                                      }
+                                    }
+                                  }
+                                },
+                                "next": {
+                                  "block": {
+                                    "type": "sz_g2d_create_dino",
+                                    "fields": {
+                                      "NAME": "dino",
+                                      "COLOR": "#8b5cf6"
+                                    },
+                                    "inputs": {
+                                      "X": {
+                                        "shadow": {
+                                          "type": "sz_val_number",
+                                          "fields": {
+                                            "NUM": 110
+                                          }
+                                        }
+                                      },
+                                      "Y": {
+                                        "shadow": {
+                                          "type": "sz_val_number",
+                                          "fields": {
+                                            "NUM": 150
+                                          }
+                                        }
+                                      },
+                                      "SIZE": {
+                                        "shadow": {
+                                          "type": "sz_val_number",
+                                          "fields": {
+                                            "NUM": 64
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "installedExtensions": [
+                {
+                  "id": "game-2d",
+                  "version": "1.2.0",
+                  "installedAt": 0
+                }
+              ]
+            }
+          },
+          "sections": {
+            "area-e-tela": {
+              "solutionExampleId": "ef36026a-3f88-578b-a6fd-daac33570c7d"
+            },
+            "borda": {
+              "solutionExampleId": "ef36026a-3f88-578b-a6fd-daac33570c7d"
+            },
+            "criar-dino": {
+              "solutionExampleId": "ef36026a-3f88-578b-a6fd-daac33570c7d"
+            },
+            "entrega": {
+              "solutionExampleId": "ef36026a-3f88-578b-a6fd-daac33570c7d"
+            }
+          }
         }
       }
     }

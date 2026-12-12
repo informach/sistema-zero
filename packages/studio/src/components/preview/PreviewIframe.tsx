@@ -965,6 +965,7 @@ export function PreviewIframe(): JSX.Element {
       models3d: models3dManifest,
       cenas3d: transporteDeCenas,
       runtimeInspection: devtoolsRuntime !== null,
+      checkScope: investigate ? investigationScope : undefined,
     })
     // O botão "Atualizar" muda `renderNonce`. Embutimos o nonce no próprio documento
     // para que o `srcDoc` mude e o iframe recarregue (re-executando o código) mesmo
@@ -1028,8 +1029,14 @@ export function PreviewIframe(): JSX.Element {
   }, [runIdentity])
   const testDocumentFactory = useCallback<PreviewDocumentFactory>(
     async (request) => {
-      const { transformScript, trustedScripts, parentOrigin, runtimeInspection, multiplayer } =
-        request
+      const {
+        transformScript,
+        trustedScripts,
+        parentOrigin,
+        runtimeInspection,
+        multiplayer,
+        checkScope,
+      } = request
       const lifetime = previewFactoryLifetime.current
       if (execution.editingAccess === 'observer' || !documentResourcesReady)
         return { unavailable: 'loading' }
@@ -1110,6 +1117,7 @@ export function PreviewIframe(): JSX.Element {
           models3d: models3dManifest,
           cenas3d: transporteDeCenas,
           runtimeInspection: runtimeInspection === true,
+          checkScope,
         }),
       }
     },

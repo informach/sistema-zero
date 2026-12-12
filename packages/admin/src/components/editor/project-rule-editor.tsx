@@ -19,12 +19,12 @@ export function ProjectRuleEditor({
   workspace?: unknown
 }) {
   const [factory, setFactory] = useState<
-    typeof import('@sistemazero/studio/server-project-checks').projectCheckAuthoring | null
+    typeof import('@sistemazero/studio/project-check-model').projectCheckAuthoring | null
   >(null)
   const [query, setQuery] = useState('')
   useEffect(() => {
     let active = true
-    void import('@sistemazero/studio/server-project-checks').then((module) => {
+    void import('@sistemazero/studio/project-check-model').then((module) => {
       if (active) setFactory(() => module.projectCheckAuthoring)
     })
     return () => {

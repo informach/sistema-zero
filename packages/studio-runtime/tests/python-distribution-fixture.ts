@@ -5,9 +5,19 @@ import {
   studioPythonRuntimePrefix,
   studioPythonRuntimeRoute,
 } from '@sistemazero/core/studio/python-runtime-distribution'
-import { PYTHON_PROJECT_MISSION_FEATURE } from '@sistemazero/core/studio/python-runtime-features'
+import {
+  PYTHON_BINDING_EVIDENCE_FEATURE,
+  PYTHON_BOUND_MEMBER_EVIDENCE_FEATURE,
+  PYTHON_PROJECT_MISSION_FEATURE,
+  PYTHON_PROJECT_MODULE_PROBES_FEATURE,
+  PYTHON_PROJECT_SPRITE_FRAME_FEATURE,
+  PYTHON_PROJECT_SPRITE_PROBES_FEATURE,
+  PYTHON_PUBLIC_NAMESPACE_FEATURE,
+  PYTHON_SOURCE_ANALYSIS_FEATURE,
+} from '@sistemazero/core/studio/python-runtime-features'
 import {
   createStudioRuntimeRelease,
+  type StudioProjectCapability,
   type StudioRuntimeReleaseStatus,
 } from '@sistemazero/core/studio/runtime-catalog'
 import { PYGAME_CE_WHEEL } from '../../studio/src/runtime/python/pygame/contract'
@@ -31,6 +41,12 @@ export async function pythonDistributionFixture(
     boot?: boolean
     compressed?: boolean
     missions?: boolean
+    sourceAnalysis?: boolean
+    namespaces?: boolean
+    moduleProbes?: boolean
+    spriteProbes?: boolean
+    spriteFrames?: boolean
+    capabilities?: readonly StudioProjectCapability[]
   } = {},
 ) {
   const contents = new Map<string, Uint8Array<ArrayBuffer>>()
@@ -38,6 +54,7 @@ export async function pythonDistributionFixture(
     'frame.html',
     'analysis.html',
     'inspect.mjs',
+    ...(options.sourceAnalysis ? ['source-analysis.mjs'] : []),
     ...(options.playtest ? ['playtest.mjs'] : []),
     ...(options.standalone ? ['standalone.mjs'] : []),
     ...(options.boot ? ['boot-reader.mjs'] : []),
@@ -68,7 +85,28 @@ export async function pythonDistributionFixture(
     pyodideVersion: '314.0.7',
     pythonVersion: '3.14.2',
     providedModules: [],
-    features: options.missions === false ? [] : [PYTHON_PROJECT_MISSION_FEATURE],
+    features: [
+      ...(options.missions === false ? [] : [PYTHON_PROJECT_MISSION_FEATURE]),
+      ...(options.namespaces ? [PYTHON_PUBLIC_NAMESPACE_FEATURE] : []),
+      ...(options.moduleProbes
+        ? [
+            PYTHON_PROJECT_MODULE_PROBES_FEATURE,
+            ...(options.spriteProbes === false
+              ? []
+              : [
+                  PYTHON_PROJECT_SPRITE_PROBES_FEATURE,
+                  ...(options.spriteFrames === false ? [] : [PYTHON_PROJECT_SPRITE_FRAME_FEATURE]),
+                ]),
+          ]
+        : []),
+      ...(options.sourceAnalysis
+        ? [
+            PYTHON_BINDING_EVIDENCE_FEATURE,
+            PYTHON_BOUND_MEMBER_EVIDENCE_FEATURE,
+            PYTHON_SOURCE_ANALYSIS_FEATURE,
+          ]
+        : []),
+    ],
     previewHostAudioVersion: 1,
     ...(httpRepresentations.length ? { httpRepresentations } : {}),
     files: await Promise.all(
@@ -86,7 +124,7 @@ export async function pythonDistributionFixture(
     programmingLanguage: 'python',
     kinds: ['pro'],
     modes: ['code'],
-    capabilities: ['execute'],
+    capabilities: [...(options.capabilities ?? ['execute'])],
     extensions: [],
     sourceTargets: ['browser', 'desktop'],
     requiredBrowserFeatures: ['wasm', 'worker', 'jspi', 'trusted-types'],

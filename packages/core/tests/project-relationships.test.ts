@@ -5,6 +5,7 @@ import {
   isProjectBlockPattern,
   isSectionCompletion,
   type ProjectBlockPattern,
+  ProjectStructureAnalysisLimitError,
   type SectionStructureRule,
   sectionCompletionIssues,
 } from '../src/learning'
@@ -130,9 +131,9 @@ test('beforePattern searches spend the same bounded evaluation budget as AND soc
   ).toBe(true)
   let chain: unknown = node('end')
   for (let i = 0; i < 6000; i++) chain = { ...node('middle'), next: { block: chain } }
-  expect(evaluateProjectStructure(rule, event({ ...node('begin'), next: { block: chain } }))).toBe(
-    false,
-  )
+  expect(() =>
+    evaluateProjectStructure(rule, event({ ...node('begin'), next: { block: chain } })),
+  ).toThrow(ProjectStructureAnalysisLimitError)
 })
 
 test('correlated alternatives match a complete pair on the same block, never the cross product', () => {
@@ -276,9 +277,9 @@ test('AND searches spend the shared evaluation budget instead of resetting it pe
   expect(
     evaluateProjectStructure(rule, project(node('event', { BODY: { block: node('end') } }))),
   ).toBe(true)
-  expect(evaluateProjectStructure(rule, project(node('event', { BODY: { block: chain } })))).toBe(
-    false,
-  )
+  expect(() =>
+    evaluateProjectStructure(rule, project(node('event', { BODY: { block: chain } }))),
+  ).toThrow(ProjectStructureAnalysisLimitError)
 })
 
 test('a placeholder inside an AND chain remains a draft but blocks publication', () => {

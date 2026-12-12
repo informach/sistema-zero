@@ -1,0 +1,70 @@
+name: Objetivos — contratos remotos da candidata
+on:
+  push:
+    branches: [feat/objectives-complete-20261206]
+    paths:
+      - .github/workflows/objectives-runtime-profile.yml
+      - packages/studio-runtime/runtime/**
+      - packages/studio-runtime/Dockerfile
+      - packages/studio-runtime/scripts/runtime-image-files.ts
+      - packages/studio-runtime/scripts/validation-profile.ts
+      # These production sources are read directly by validation-profile.ts.
+      # Keep remote generation reachable when a resolver changes its fingerprint.
+      - 'packages/studio-runtime/src/*.ts'
+      - '!packages/studio-runtime/src/*.test.ts'
+      - 'packages/core/src/studio/*.ts'
+      - '!packages/core/src/studio/*.test.ts'
+      - packages/core/src/creations/utf8.ts
+      - packages/core/src/learning/project-execution.ts
+      - packages/core/src/learning/python-project-execution.ts
+      - packages/core/src/learning/execution-observation.ts
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: objectives-runtime-profile-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  profile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            packages
+            patches
+            scripts/lib
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
+      - run: bun packages/pinta/scripts/generate-region-phaser.ts
+      - run: bun run --cwd packages/pinta check:region-phaser
+      - run: bun run --cwd packages/pinta check:homologacao
+      - uses: actions/upload-artifact@v4
+        with:
+          name: objectives-generated-pinta-region
+          path: packages/pinta/src/export/phaser/regionPlayer.generated.ts
+          if-no-files-found: error
+          retention-days: 3
+      - run: bun run --cwd packages/studio gen:scene3d-runtime
+      - run: bun run --cwd packages/studio check:scene3d-runtime
+      - uses: actions/upload-artifact@v4
+        with:
+          name: objectives-generated-scene-contracts
+          path: |
+            packages/studio/src/three/scene3dRuntime.generated.ts
+            packages/studio/src/three/scene3dProRuntime.generated.ts
+          if-no-files-found: error
+          retention-days: 3
+      - run: bun run --cwd packages/studio-runtime gen:validation-profile
+      - run: bun run --cwd packages/studio-runtime check:validation-profile
+      - uses: actions/upload-artifact@v4
+        with:
+          name: objectives-generated-runtime-contracts
+          path: |
+            packages/studio-runtime/runtime/validation-profile.json
+            packages/studio-runtime/runtime/*.generated.mjs
+          if-no-files-found: error
+          retention-days: 3

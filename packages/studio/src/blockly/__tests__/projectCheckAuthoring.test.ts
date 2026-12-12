@@ -4,6 +4,7 @@ import {
   type SectionExecutionRule,
   type SectionStructureRule,
 } from '@sistemazero/core/learning'
+import { SZIRV2Schema } from '../../ir/schema'
 import {
   evaluateStudioProjectStructure,
   evaluateStudioSectionObjectives,
@@ -480,7 +481,18 @@ describe('objective authoring uses the actual workspace contracts', () => {
       passed: true,
     })
     const bridgeProject = {
-      ir: { version: 2, behavior: { start: [{ type: 'rawJS', code: 'let vida = 3' }] } },
+      ir: SZIRV2Schema.parse({
+        version: 2,
+        html: [],
+        css: [],
+        extensions: [],
+        behavior: {
+          molds: [],
+          events: [],
+          loops: [],
+          start: [{ type: 'rawJS', advanced: true, code: 'let vida = 3' }],
+        },
+      }),
     }
     expect(
       evaluateStudioSectionObjectives(

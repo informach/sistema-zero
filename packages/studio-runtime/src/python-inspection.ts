@@ -12,6 +12,7 @@ import {
   verifyStudioPythonDeployment,
 } from '@sistemazero/core/studio/python-runtime-distribution'
 import { pythonFrameContentSecurityPolicy } from '@sistemazero/core/studio/python-runtime-policy'
+import { PYTHON_SDK_SERVICE_LIMITS } from '@sistemazero/core/studio/python-sdk-service'
 import { verifiedPythonFileStream } from './python-file-stream'
 
 const failurePhases = new WeakMap<object, string>()
@@ -85,12 +86,16 @@ export interface PreparedPythonProject {
 export async function withIsolatedPythonProject<Result>(
   options: PythonProjectPreparationOptions,
   task: (project: PreparedPythonProject) => Promise<Result>,
-  operation: 'inspection' | 'mission' = 'inspection',
+  operation: 'inspection' | 'mission' | 'sdk-curation' = 'inspection',
 ): Promise<Result> {
   // Materialization and trusted work belong to the same operation budget. A mission's
   // 125 s runner must not be retired by the shorter inspection-only clock.
   const budget =
-    operation === 'mission' ? PYTHON_MISSION_LIMITS.jobMs : STUDIO_PYTHON_JOB_DEADLINE_MS
+    operation === 'sdk-curation'
+      ? PYTHON_SDK_SERVICE_LIMITS.jobMs
+      : operation === 'mission'
+        ? PYTHON_MISSION_LIMITS.jobMs
+        : STUDIO_PYTHON_JOB_DEADLINE_MS
   const signal = AbortSignal.any([options.signal, AbortSignal.timeout(budget)])
   const assertCurrent = options.assertCurrent
   const check = () => {
@@ -124,7 +129,11 @@ export async function withIsolatedPythonProject<Result>(
   )
     throw new Error('Os arquivos excedem o perfil de inspeção Python.')
   const paths = new Set(deployment.distribution.files.map((file) => file.path))
-  if (!paths.has('inspect.mjs') || !paths.has('analysis.html'))
+  if (
+    operation === 'sdk-curation'
+      ? !paths.has('playtest.mjs')
+      : !paths.has('inspect.mjs') || !paths.has('analysis.html')
+  )
     throw new Error('Esta distribuição ainda não oferece inspeção dos bytes Python.')
 
   const sandbox = options.createSandbox()

@@ -1,0 +1,44 @@
+name: Objetivos — ponte canônica de seleção Python
+on:
+  push:
+    branches: [feat/objectives-complete-20261206]
+    paths:
+      - packages/core/src/studio/python-mission-*.ts
+      - packages/core/tests/python-mission-selection.test.ts
+      - packages/studio-runtime/src/python-mission.ts
+      - packages/studio-runtime/runtime/python-mission.mjs
+      - .github/workflows/objectives-mission-selection.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: objectives-mission-selection-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            packages
+            patches
+            scripts
+            docs
+            experiments
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile
+      - name: Provar a captura tardia na fonte anterior e restaurar a candidata
+        run: |
+          git -c gc.auto=0 -c maintenance.auto=false fetch --no-tags --depth=1 origin b96d4f0e733b847d7b9ef9a50eb9d1141b6f9d38
+          bun --no-env-file packages/core/tests/fixtures/python-mission-capture-regression.ts
+      - run: bun --no-env-file test --cwd packages/core tests/python-project-execution.test.ts tests/python-mission-observation.test.ts tests/python-mission-selection.test.ts src/studio/python-module-probe.test.ts
+      - run: node --max-old-space-size=8192 packages/studio/node_modules/typescript/bin/tsc --noEmit -p packages/core/tsconfig.json
+      - run: node --max-old-space-size=8192 packages/studio/node_modules/typescript/bin/tsc --noEmit -p packages/studio-runtime/tsconfig.test.json
+      - run: node --check packages/studio-runtime/runtime/python-mission.mjs

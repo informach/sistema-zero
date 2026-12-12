@@ -131,7 +131,7 @@ export function activityPlayerRoutes(deps: ActivityPlayerRoutesDeps) {
       )
       .post(
         '/members/activity-attempts/:attemptId/:action',
-        ({ headers, params, body }) => {
+        ({ headers, params, body, request }) => {
           const input = learner(headers)
           switch (params.action) {
             case 'pause':
@@ -143,7 +143,7 @@ export function activityPlayerRoutes(deps: ActivityPlayerRoutesDeps) {
             case 'variant-successors':
               return deps.attempts.variantSuccessor(input, params.attemptId, body)
             case 'verifications':
-              return deps.attempts.verify(input, params.attemptId, body)
+              return deps.attempts.verify(input, params.attemptId, body, request.signal)
             case 'participation-records':
               return deps.attempts.recordParticipation(input, params.attemptId, body)
             case 'interactions':
