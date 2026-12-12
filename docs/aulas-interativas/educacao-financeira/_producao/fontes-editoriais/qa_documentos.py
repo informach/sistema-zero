@@ -6,14 +6,16 @@ from PIL import Image,ImageOps,ImageDraw
 from projeto import BASE
 OUT=BASE/'autoria/qa-documentos';OUT.mkdir(exist_ok=True)
 manifest=json.loads((BASE/'autoria/manifesto-visual.json').read_text(encoding='utf-8'))
+manifest += [dict(profile=path.stem,pdf=str(path),team=True) for path in sorted((BASE/'autoria/word-render').glob('Equipe-*.pdf'))]
 reports=[];errors=[]
 for item in manifest:
-    for kind,path in [('pdf',Path(item['pdf'])),('word',BASE/'autoria/word-render'/(Path(item['pdf']).stem+'.pdf'))]:
+    formats=[('equipe',Path(item['pdf']))] if item.get('team') else [('pdf',Path(item['pdf'])),('word',BASE/'autoria/word-render'/(Path(item['pdf']).stem+'.pdf'))]
+    for kind,path in formats:
         doc=fitz.open(path);band=item['profile'];tiles=[];minimum=9999
         folder=OUT/(band+'-'+kind);folder.mkdir(exist_ok=True)
         for i,page in enumerate(doc):
             blocks=[b for b in page.get_text('blocks') if len(b)>4 and isinstance(b[4],str) and b[4].strip()]
-            footer=[b for b in blocks if ('Apostila opcional' in b[4] if kind=='word' else 'Apostila do curso' in b[4])]
+            footer=[b for b in blocks if ('Sistema Zero  |' in b[4] if kind=='equipe' else 'Apostila opcional' in b[4] if kind=='word' else 'Apostila do curso' in b[4])]
             header=[b for b in blocks if 'SISTEMA ZERO  /' in b[4]]
             body=[b for b in blocks if b not in footer and b not in header]
             if footer:

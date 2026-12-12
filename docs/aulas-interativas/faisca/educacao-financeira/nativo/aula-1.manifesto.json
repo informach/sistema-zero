@@ -44,19 +44,13 @@
       "title": "Dinheiro nas trocas",
       "objective": "Reconhecer uma troca e indicar que os recursos disponíveis mudam quando são usados.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-1",
-        "ponte-1",
-        "consulta"
-      ],
+      "blockKeys": ["video-1", "ponte-1", "consulta"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-1"
-        ]
+        "blockIds": ["video-1"]
       }
     },
     {
@@ -64,18 +58,13 @@
       "title": "Como um pagamento muda o saldo",
       "objective": "Acompanhar, numa imagem, que o pagamento movimenta um saldo e não cria dinheiro.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-2",
-        "ponte-2"
-      ],
+      "blockKeys": ["video-2", "ponte-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-2"
-        ]
+        "blockIds": ["video-2"]
       }
     }
   ]

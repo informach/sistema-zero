@@ -35,18 +35,13 @@
       "title": "O que fica combinado na renda fixa?",
       "objective": "Reconhecer regras prefixadas, pós-fixadas e híbridas sem concluir risco zero.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-1",
-        "ponte-1"
-      ],
+      "blockKeys": ["video-1", "ponte-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-1"
-        ]
+        "blockIds": ["video-1"]
       }
     },
     {
@@ -54,18 +49,13 @@
       "title": "CDI, IPCA e comparações de rendimento",
       "objective": "Relacionar CDI e Selic a juros, e IPCA e IGP-M a inflação, com quadro de consulta.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-2",
-        "ponte-2"
-      ],
+      "blockKeys": ["video-2", "ponte-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-2"
-        ]
+        "blockIds": ["video-2"]
       }
     }
   ]

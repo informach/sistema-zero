@@ -35,18 +35,13 @@
       "title": "O que a personagem precisa?",
       "objective": "Escolher entre duas opções por uma necessidade visível na história.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-1",
-        "ponte-1"
-      ],
+      "blockKeys": ["video-1", "ponte-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-1"
-        ]
+        "blockIds": ["video-1"]
       }
     },
     {
@@ -54,18 +49,13 @@
       "title": "O que saiu e o que ficou",
       "objective": "Indicar o que saiu e o que ficou numa pequena coleção.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-2",
-        "ponte-2"
-      ],
+      "blockKeys": ["video-2", "ponte-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-2"
-        ]
+        "blockIds": ["video-2"]
       }
     }
   ]

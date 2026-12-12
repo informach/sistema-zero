@@ -44,19 +44,13 @@
       "title": "Para que existe dinheiro?",
       "objective": "Explicar como uma unidade de valor facilita trocas e reconhecer que o dinheiro disponível é limitado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-1",
-        "ponte-1",
-        "consulta"
-      ],
+      "blockKeys": ["video-1", "ponte-1", "consulta"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-1"
-        ]
+        "blockIds": ["video-1"]
       }
     },
     {
@@ -64,18 +58,13 @@
       "title": "Dinheiro, conta, Pix e instituições",
       "objective": "Distinguir saldo, meio de pagamento e instituição; relacionar serviços a seus responsáveis.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-2",
-        "ponte-2"
-      ],
+      "blockKeys": ["video-2", "ponte-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-2"
-        ]
+        "blockIds": ["video-2"]
       }
     }
   ]

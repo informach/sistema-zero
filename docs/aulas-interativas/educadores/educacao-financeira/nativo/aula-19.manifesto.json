@@ -35,18 +35,13 @@
       "title": "Corrigir por relações e não só por letras",
       "objective": "Usar categorias de erro e rubricas para decidir retomadas.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-1",
-        "ponte-1"
-      ],
+      "blockKeys": ["video-1", "ponte-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-1"
-        ]
+        "blockIds": ["video-1"]
       }
     },
     {
@@ -54,18 +49,13 @@
       "title": "Aplicar simulados e analisar o conjunto",
       "objective": "Preservar tentativas reservadas e interpretar limites do resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-2",
-        "ponte-2"
-      ],
+      "blockKeys": ["video-2", "ponte-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-2"
-        ]
+        "blockIds": ["video-2"]
       }
     }
   ]

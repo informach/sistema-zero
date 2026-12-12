@@ -22,10 +22,7 @@
           {
             "key": "objetivo",
             "observableResult": "Crescimento nominal precisa ser comparado à mudança de preços.",
-            "criterionKeys": [
-              "criterio-1",
-              "criterio-2"
-            ]
+            "criterionKeys": ["criterio-1", "criterio-2"]
           }
         ],
         "criteria": [
@@ -46,10 +43,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
         "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
         "playtestProcedure": [],
@@ -87,9 +81,7 @@
               "status": "reviewed",
               "rationale": "Revisão editorial por faixa: Crescimento nominal precisa ser comparado à mudança de preços.",
               "objective": "Crescimento nominal precisa ser comparado à mudança de preços.",
-              "prerequisites": [
-                "Explicação da parte de vídeo indicada na fonte."
-              ],
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
                 "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -102,15 +94,9 @@
           "sourceNamespace": "informach.educacao-financeira",
           "sourceKey": "olitef-construtor-basico-experiencia-cesta",
           "sourceKind": "lab",
-          "skillKeys": [
-            "Crescimento nominal precisa ser comparado à mudança de preços."
-          ],
-          "prerequisiteKeys": [
-            "olitef-construtor-fundamentos-a06-p02"
-          ],
-          "trackKeys": [
-            "educacao-financeira-construtor"
-          ],
+          "skillKeys": ["Crescimento nominal precisa ser comparado à mudança de preços."],
+          "prerequisiteKeys": ["olitef-construtor-fundamentos-a06-p02"],
+          "trackKeys": ["educacao-financeira-construtor"],
           "stage": "practice"
         },
         "variants": [
@@ -122,27 +108,19 @@
               "mode": "practice"
             },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": [
-              "olitef-construtor-fundamentos-a06-p02"
-            ],
+            "prerequisites": ["olitef-construtor-fundamentos-a06-p02"],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -163,10 +141,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            20,
-                            30
-                          ],
+                          "origin": [20, 30],
                           "width": 240,
                           "height": 210,
                           "color": "teal",
@@ -174,10 +149,7 @@
                         },
                         {
                           "shape": "rect",
-                          "origin": [
-                            340,
-                            30
-                          ],
+                          "origin": [340, 30],
                           "width": 240,
                           "height": 210,
                           "color": "teal",
@@ -185,60 +157,42 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            75
-                          ],
+                          "origin": [40, 75],
                           "text": "Situação A",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            75
-                          ],
+                          "origin": [360, 75],
                           "text": "Situação B",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            130
-                          ],
+                          "origin": [40, 130],
                           "text": "Saldo: 100",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            130
-                          ],
+                          "origin": [360, 130],
                           "text": "Saldo: 110",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            180
-                          ],
+                          "origin": [40, 180],
                           "text": "Preço: 10",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            180
-                          ],
+                          "origin": [360, 180],
                           "text": "Preço: 12",
                           "size": 18,
                           "color": "ink"
@@ -283,9 +237,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Crescimento nominal precisa ser comparado à mudança de preços.",
@@ -314,10 +266,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            20,
-                            30
-                          ],
+                          "origin": [20, 30],
                           "width": 240,
                           "height": 210,
                           "color": "teal",
@@ -325,10 +274,7 @@
                         },
                         {
                           "shape": "rect",
-                          "origin": [
-                            340,
-                            30
-                          ],
+                          "origin": [340, 30],
                           "width": 240,
                           "height": 210,
                           "color": "teal",
@@ -336,60 +282,42 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            75
-                          ],
+                          "origin": [40, 75],
                           "text": "Situação A",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            75
-                          ],
+                          "origin": [360, 75],
                           "text": "Situação B",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            130
-                          ],
+                          "origin": [40, 130],
                           "text": "Saldo: 100",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            130
-                          ],
+                          "origin": [360, 130],
                           "text": "Saldo: 120",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            180
-                          ],
+                          "origin": [40, 180],
                           "text": "Preço: 10",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            180
-                          ],
+                          "origin": [360, 180],
                           "text": "Preço: 10",
                           "size": 18,
                           "color": "ink"
@@ -434,9 +362,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-2"
-                ],
+                "criterionKeys": ["criterio-2"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Crescimento nominal precisa ser comparado à mudança de preços.",
@@ -456,27 +382,19 @@
               "mode": "practice"
             },
             "audience": "professional",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": [
-              "olitef-construtor-fundamentos-a06-p02"
-            ],
+            "prerequisites": ["olitef-construtor-fundamentos-a06-p02"],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -497,10 +415,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            20,
-                            30
-                          ],
+                          "origin": [20, 30],
                           "width": 240,
                           "height": 210,
                           "color": "teal",
@@ -508,10 +423,7 @@
                         },
                         {
                           "shape": "rect",
-                          "origin": [
-                            340,
-                            30
-                          ],
+                          "origin": [340, 30],
                           "width": 240,
                           "height": 210,
                           "color": "teal",
@@ -519,60 +431,42 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            75
-                          ],
+                          "origin": [40, 75],
                           "text": "Situação A",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            75
-                          ],
+                          "origin": [360, 75],
                           "text": "Situação B",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            130
-                          ],
+                          "origin": [40, 130],
                           "text": "Saldo: 100",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            130
-                          ],
+                          "origin": [360, 130],
                           "text": "Saldo: 110",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            180
-                          ],
+                          "origin": [40, 180],
                           "text": "Preço: 10",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            180
-                          ],
+                          "origin": [360, 180],
                           "text": "Preço: 12",
                           "size": 18,
                           "color": "ink"
@@ -617,9 +511,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Crescimento nominal precisa ser comparado à mudança de preços.",
@@ -648,10 +540,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            20,
-                            30
-                          ],
+                          "origin": [20, 30],
                           "width": 240,
                           "height": 210,
                           "color": "teal",
@@ -659,10 +548,7 @@
                         },
                         {
                           "shape": "rect",
-                          "origin": [
-                            340,
-                            30
-                          ],
+                          "origin": [340, 30],
                           "width": 240,
                           "height": 210,
                           "color": "teal",
@@ -670,60 +556,42 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            75
-                          ],
+                          "origin": [40, 75],
                           "text": "Situação A",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            75
-                          ],
+                          "origin": [360, 75],
                           "text": "Situação B",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            130
-                          ],
+                          "origin": [40, 130],
                           "text": "Saldo: 100",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            130
-                          ],
+                          "origin": [360, 130],
                           "text": "Saldo: 120",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            180
-                          ],
+                          "origin": [40, 180],
                           "text": "Preço: 10",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            180
-                          ],
+                          "origin": [360, 180],
                           "text": "Preço: 10",
                           "size": 18,
                           "color": "ink"
@@ -768,9 +636,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-2"
-                ],
+                "criterionKeys": ["criterio-2"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Crescimento nominal precisa ser comparado à mudança de preços.",
@@ -796,10 +662,7 @@
           {
             "key": "objetivo",
             "observableResult": "Uma taxa maior não resolve uma data de acesso incompatível.",
-            "criterionKeys": [
-              "criterio-1",
-              "criterio-2"
-            ]
+            "criterionKeys": ["criterio-1", "criterio-2"]
           }
         ],
         "criteria": [
@@ -820,10 +683,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
         "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
         "playtestProcedure": [],
@@ -861,9 +721,7 @@
               "status": "reviewed",
               "rationale": "Revisão editorial por faixa: Uma taxa maior não resolve uma data de acesso incompatível.",
               "objective": "Uma taxa maior não resolve uma data de acesso incompatível.",
-              "prerequisites": [
-                "Explicação da parte de vídeo indicada na fonte."
-              ],
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
                 "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -876,15 +734,9 @@
           "sourceNamespace": "informach.educacao-financeira",
           "sourceKey": "olitef-construtor-basico-experiencia-liquidez",
           "sourceKind": "lab",
-          "skillKeys": [
-            "Uma taxa maior não resolve uma data de acesso incompatível."
-          ],
-          "prerequisiteKeys": [
-            "olitef-construtor-fundamentos-a08-p02"
-          ],
-          "trackKeys": [
-            "educacao-financeira-construtor"
-          ],
+          "skillKeys": ["Uma taxa maior não resolve uma data de acesso incompatível."],
+          "prerequisiteKeys": ["olitef-construtor-fundamentos-a08-p02"],
+          "trackKeys": ["educacao-financeira-construtor"],
           "stage": "practice"
         },
         "variants": [
@@ -896,27 +748,19 @@
               "mode": "practice"
             },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": [
-              "olitef-construtor-fundamentos-a08-p02"
-            ],
+            "prerequisites": ["olitef-construtor-fundamentos-a08-p02"],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -937,10 +781,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            20,
-                            30
-                          ],
+                          "origin": [20, 30],
                           "width": 240,
                           "height": 210,
                           "color": "teal",
@@ -948,10 +789,7 @@
                         },
                         {
                           "shape": "rect",
-                          "origin": [
-                            340,
-                            30
-                          ],
+                          "origin": [340, 30],
                           "width": 240,
                           "height": 210,
                           "color": "teal",
@@ -959,50 +797,35 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            75
-                          ],
+                          "origin": [40, 75],
                           "text": "Alternativa A",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            75
-                          ],
+                          "origin": [360, 75],
                           "text": "Alternativa B",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            135
-                          ],
+                          "origin": [40, 135],
                           "text": "Abre após 1 rodadas",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            135
-                          ],
+                          "origin": [360, 135],
                           "text": "Abre após 4 rodadas",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            35,
-                            267
-                          ],
+                          "origin": [35, 267],
                           "text": "Precisa após 2 rodadas",
                           "size": 22,
                           "color": "ink"
@@ -1047,9 +870,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Uma taxa maior não resolve uma data de acesso incompatível.",
@@ -1078,10 +899,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            20,
-                            30
-                          ],
+                          "origin": [20, 30],
                           "width": 240,
                           "height": 210,
                           "color": "teal",
@@ -1089,10 +907,7 @@
                         },
                         {
                           "shape": "rect",
-                          "origin": [
-                            340,
-                            30
-                          ],
+                          "origin": [340, 30],
                           "width": 240,
                           "height": 210,
                           "color": "teal",
@@ -1100,50 +915,35 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            75
-                          ],
+                          "origin": [40, 75],
                           "text": "Alternativa A",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            75
-                          ],
+                          "origin": [360, 75],
                           "text": "Alternativa B",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            135
-                          ],
+                          "origin": [40, 135],
                           "text": "Abre após 1 rodadas",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            135
-                          ],
+                          "origin": [360, 135],
                           "text": "Abre após 4 rodadas",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            35,
-                            267
-                          ],
+                          "origin": [35, 267],
                           "text": "Precisa após 5 rodadas",
                           "size": 22,
                           "color": "ink"
@@ -1188,9 +988,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-2"
-                ],
+                "criterionKeys": ["criterio-2"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Uma taxa maior não resolve uma data de acesso incompatível.",
@@ -1210,27 +1008,19 @@
               "mode": "practice"
             },
             "audience": "professional",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": [
-              "olitef-construtor-fundamentos-a08-p02"
-            ],
+            "prerequisites": ["olitef-construtor-fundamentos-a08-p02"],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -1251,10 +1041,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            20,
-                            30
-                          ],
+                          "origin": [20, 30],
                           "width": 240,
                           "height": 210,
                           "color": "teal",
@@ -1262,10 +1049,7 @@
                         },
                         {
                           "shape": "rect",
-                          "origin": [
-                            340,
-                            30
-                          ],
+                          "origin": [340, 30],
                           "width": 240,
                           "height": 210,
                           "color": "teal",
@@ -1273,50 +1057,35 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            75
-                          ],
+                          "origin": [40, 75],
                           "text": "Alternativa A",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            75
-                          ],
+                          "origin": [360, 75],
                           "text": "Alternativa B",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            135
-                          ],
+                          "origin": [40, 135],
                           "text": "Abre após 1 rodadas",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            135
-                          ],
+                          "origin": [360, 135],
                           "text": "Abre após 4 rodadas",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            35,
-                            267
-                          ],
+                          "origin": [35, 267],
                           "text": "Precisa após 2 rodadas",
                           "size": 22,
                           "color": "ink"
@@ -1361,9 +1130,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Uma taxa maior não resolve uma data de acesso incompatível.",
@@ -1392,10 +1159,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            20,
-                            30
-                          ],
+                          "origin": [20, 30],
                           "width": 240,
                           "height": 210,
                           "color": "teal",
@@ -1403,10 +1167,7 @@
                         },
                         {
                           "shape": "rect",
-                          "origin": [
-                            340,
-                            30
-                          ],
+                          "origin": [340, 30],
                           "width": 240,
                           "height": 210,
                           "color": "teal",
@@ -1414,50 +1175,35 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            75
-                          ],
+                          "origin": [40, 75],
                           "text": "Alternativa A",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            75
-                          ],
+                          "origin": [360, 75],
                           "text": "Alternativa B",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            135
-                          ],
+                          "origin": [40, 135],
                           "text": "Abre após 1 rodadas",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            135
-                          ],
+                          "origin": [360, 135],
                           "text": "Abre após 4 rodadas",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            35,
-                            267
-                          ],
+                          "origin": [35, 267],
                           "text": "Precisa após 5 rodadas",
                           "size": 22,
                           "color": "ink"
@@ -1502,9 +1248,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-2"
-                ],
+                "criterionKeys": ["criterio-2"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Uma taxa maior não resolve uma data de acesso incompatível.",
@@ -1530,10 +1274,7 @@
           {
             "key": "objetivo",
             "observableResult": "Preço de etiqueta, preço unitário e gasto para a necessidade podem divergir.",
-            "criterionKeys": [
-              "criterio-1",
-              "criterio-2"
-            ]
+            "criterionKeys": ["criterio-1", "criterio-2"]
           }
         ],
         "criteria": [
@@ -1554,10 +1295,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
         "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
         "playtestProcedure": [],
@@ -1595,9 +1333,7 @@
               "status": "reviewed",
               "rationale": "Revisão editorial por faixa: Preço de etiqueta, preço unitário e gasto para a necessidade podem divergir.",
               "objective": "Preço de etiqueta, preço unitário e gasto para a necessidade podem divergir.",
-              "prerequisites": [
-                "Explicação da parte de vídeo indicada na fonte."
-              ],
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
                 "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -1613,12 +1349,8 @@
           "skillKeys": [
             "Preço de etiqueta, preço unitário e gasto para a necessidade podem divergir."
           ],
-          "prerequisiteKeys": [
-            "olitef-construtor-fundamentos-a03-p01"
-          ],
-          "trackKeys": [
-            "educacao-financeira-construtor"
-          ],
+          "prerequisiteKeys": ["olitef-construtor-fundamentos-a03-p01"],
+          "trackKeys": ["educacao-financeira-construtor"],
           "stage": "practice"
         },
         "variants": [
@@ -1630,27 +1362,19 @@
               "mode": "practice"
             },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": [
-              "olitef-construtor-fundamentos-a03-p01"
-            ],
+            "prerequisites": ["olitef-construtor-fundamentos-a03-p01"],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -1671,10 +1395,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            20,
-                            30
-                          ],
+                          "origin": [20, 30],
                           "width": 240,
                           "height": 210,
                           "color": "teal",
@@ -1682,10 +1403,7 @@
                         },
                         {
                           "shape": "rect",
-                          "origin": [
-                            340,
-                            30
-                          ],
+                          "origin": [340, 30],
                           "width": 240,
                           "height": 210,
                           "color": "teal",
@@ -1693,60 +1411,42 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            75
-                          ],
+                          "origin": [40, 75],
                           "text": "Situação A",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            75
-                          ],
+                          "origin": [360, 75],
                           "text": "Situação B",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            130
-                          ],
+                          "origin": [40, 130],
                           "text": "Quantidade: 2",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            130
-                          ],
+                          "origin": [360, 130],
                           "text": "Quantidade: 1",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            180
-                          ],
+                          "origin": [40, 180],
                           "text": "Custo: 18",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            180
-                          ],
+                          "origin": [360, 180],
                           "text": "Custo: 11",
                           "size": 18,
                           "color": "ink"
@@ -1791,9 +1491,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Preço de etiqueta, preço unitário e gasto para a necessidade podem divergir.",
@@ -1822,10 +1520,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            20,
-                            30
-                          ],
+                          "origin": [20, 30],
                           "width": 240,
                           "height": 210,
                           "color": "teal",
@@ -1833,10 +1528,7 @@
                         },
                         {
                           "shape": "rect",
-                          "origin": [
-                            340,
-                            30
-                          ],
+                          "origin": [340, 30],
                           "width": 240,
                           "height": 210,
                           "color": "teal",
@@ -1844,60 +1536,42 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            75
-                          ],
+                          "origin": [40, 75],
                           "text": "Situação A",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            75
-                          ],
+                          "origin": [360, 75],
                           "text": "Situação B",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            130
-                          ],
+                          "origin": [40, 130],
                           "text": "Quantidade: 2",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            130
-                          ],
+                          "origin": [360, 130],
                           "text": "Quantidade: 1",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            180
-                          ],
+                          "origin": [40, 180],
                           "text": "Custo: 18",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            180
-                          ],
+                          "origin": [360, 180],
                           "text": "Custo: 11",
                           "size": 18,
                           "color": "ink"
@@ -1942,9 +1616,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-2"
-                ],
+                "criterionKeys": ["criterio-2"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Preço de etiqueta, preço unitário e gasto para a necessidade podem divergir.",
@@ -1964,27 +1636,19 @@
               "mode": "practice"
             },
             "audience": "professional",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": [
-              "olitef-construtor-fundamentos-a03-p01"
-            ],
+            "prerequisites": ["olitef-construtor-fundamentos-a03-p01"],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -2005,10 +1669,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            20,
-                            30
-                          ],
+                          "origin": [20, 30],
                           "width": 240,
                           "height": 210,
                           "color": "teal",
@@ -2016,10 +1677,7 @@
                         },
                         {
                           "shape": "rect",
-                          "origin": [
-                            340,
-                            30
-                          ],
+                          "origin": [340, 30],
                           "width": 240,
                           "height": 210,
                           "color": "teal",
@@ -2027,60 +1685,42 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            75
-                          ],
+                          "origin": [40, 75],
                           "text": "Situação A",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            75
-                          ],
+                          "origin": [360, 75],
                           "text": "Situação B",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            130
-                          ],
+                          "origin": [40, 130],
                           "text": "Quantidade: 2",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            130
-                          ],
+                          "origin": [360, 130],
                           "text": "Quantidade: 1",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            180
-                          ],
+                          "origin": [40, 180],
                           "text": "Custo: 18",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            180
-                          ],
+                          "origin": [360, 180],
                           "text": "Custo: 11",
                           "size": 18,
                           "color": "ink"
@@ -2125,9 +1765,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Preço de etiqueta, preço unitário e gasto para a necessidade podem divergir.",
@@ -2156,10 +1794,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            20,
-                            30
-                          ],
+                          "origin": [20, 30],
                           "width": 240,
                           "height": 210,
                           "color": "teal",
@@ -2167,10 +1802,7 @@
                         },
                         {
                           "shape": "rect",
-                          "origin": [
-                            340,
-                            30
-                          ],
+                          "origin": [340, 30],
                           "width": 240,
                           "height": 210,
                           "color": "teal",
@@ -2178,60 +1810,42 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            75
-                          ],
+                          "origin": [40, 75],
                           "text": "Situação A",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            75
-                          ],
+                          "origin": [360, 75],
                           "text": "Situação B",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            130
-                          ],
+                          "origin": [40, 130],
                           "text": "Quantidade: 2",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            130
-                          ],
+                          "origin": [360, 130],
                           "text": "Quantidade: 1",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            180
-                          ],
+                          "origin": [40, 180],
                           "text": "Custo: 18",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            180
-                          ],
+                          "origin": [360, 180],
                           "text": "Custo: 11",
                           "size": 18,
                           "color": "ink"
@@ -2276,9 +1890,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-2"
-                ],
+                "criterionKeys": ["criterio-2"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Preço de etiqueta, preço unitário e gasto para a necessidade podem divergir.",
@@ -2304,10 +1916,7 @@
           {
             "key": "objetivo",
             "observableResult": "Uma dívida e uma participação criam relações diferentes; resultado não é promessa.",
-            "criterionKeys": [
-              "criterio-1",
-              "criterio-2"
-            ]
+            "criterionKeys": ["criterio-1", "criterio-2"]
           }
         ],
         "criteria": [
@@ -2328,10 +1937,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
         "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
         "playtestProcedure": [],
@@ -2369,9 +1975,7 @@
               "status": "reviewed",
               "rationale": "Revisão editorial por faixa: Uma dívida e uma participação criam relações diferentes; resultado não é promessa.",
               "objective": "Uma dívida e uma participação criam relações diferentes; resultado não é promessa.",
-              "prerequisites": [
-                "Explicação da parte de vídeo indicada na fonte."
-              ],
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
                 "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -2387,12 +1991,8 @@
           "skillKeys": [
             "Uma dívida e uma participação criam relações diferentes; resultado não é promessa."
           ],
-          "prerequisiteKeys": [
-            "olitef-construtor-fundamentos-a12-p01"
-          ],
-          "trackKeys": [
-            "educacao-financeira-construtor"
-          ],
+          "prerequisiteKeys": ["olitef-construtor-fundamentos-a12-p01"],
+          "trackKeys": ["educacao-financeira-construtor"],
           "stage": "practice"
         },
         "variants": [
@@ -2404,27 +2004,19 @@
               "mode": "practice"
             },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": [
-              "olitef-construtor-fundamentos-a12-p01"
-            ],
+            "prerequisites": ["olitef-construtor-fundamentos-a12-p01"],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -2445,10 +2037,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            20,
-                            30
-                          ],
+                          "origin": [20, 30],
                           "width": 240,
                           "height": 210,
                           "color": "teal",
@@ -2456,10 +2045,7 @@
                         },
                         {
                           "shape": "rect",
-                          "origin": [
-                            340,
-                            30
-                          ],
+                          "origin": [340, 30],
                           "width": 240,
                           "height": 210,
                           "color": "teal",
@@ -2467,40 +2053,28 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            75
-                          ],
+                          "origin": [40, 75],
                           "text": "Empréstimo",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            75
-                          ],
+                          "origin": [360, 75],
                           "text": "Participação",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            142
-                          ],
+                          "origin": [40, 142],
                           "text": "Regra de devolução",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            142
-                          ],
+                          "origin": [360, 142],
                           "text": "Valor pode mudar",
                           "size": 22,
                           "color": "ink"
@@ -2545,9 +2119,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Uma dívida e uma participação criam relações diferentes; resultado não é promessa.",
@@ -2576,10 +2148,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            20,
-                            30
-                          ],
+                          "origin": [20, 30],
                           "width": 240,
                           "height": 210,
                           "color": "teal",
@@ -2587,10 +2156,7 @@
                         },
                         {
                           "shape": "rect",
-                          "origin": [
-                            340,
-                            30
-                          ],
+                          "origin": [340, 30],
                           "width": 240,
                           "height": 210,
                           "color": "teal",
@@ -2598,40 +2164,28 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            75
-                          ],
+                          "origin": [40, 75],
                           "text": "Empréstimo",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            75
-                          ],
+                          "origin": [360, 75],
                           "text": "Participação",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            142
-                          ],
+                          "origin": [40, 142],
                           "text": "Regra de devolução",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            142
-                          ],
+                          "origin": [360, 142],
                           "text": "Valor pode mudar",
                           "size": 22,
                           "color": "ink"
@@ -2676,9 +2230,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-2"
-                ],
+                "criterionKeys": ["criterio-2"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Uma dívida e uma participação criam relações diferentes; resultado não é promessa.",
@@ -2698,27 +2250,19 @@
               "mode": "practice"
             },
             "audience": "professional",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": [
-              "olitef-construtor-fundamentos-a12-p01"
-            ],
+            "prerequisites": ["olitef-construtor-fundamentos-a12-p01"],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -2739,10 +2283,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            20,
-                            30
-                          ],
+                          "origin": [20, 30],
                           "width": 240,
                           "height": 210,
                           "color": "teal",
@@ -2750,10 +2291,7 @@
                         },
                         {
                           "shape": "rect",
-                          "origin": [
-                            340,
-                            30
-                          ],
+                          "origin": [340, 30],
                           "width": 240,
                           "height": 210,
                           "color": "teal",
@@ -2761,40 +2299,28 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            75
-                          ],
+                          "origin": [40, 75],
                           "text": "Empréstimo",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            75
-                          ],
+                          "origin": [360, 75],
                           "text": "Participação",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            142
-                          ],
+                          "origin": [40, 142],
                           "text": "Regra de devolução",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            142
-                          ],
+                          "origin": [360, 142],
                           "text": "Valor pode mudar",
                           "size": 22,
                           "color": "ink"
@@ -2839,9 +2365,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Uma dívida e uma participação criam relações diferentes; resultado não é promessa.",
@@ -2870,10 +2394,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            20,
-                            30
-                          ],
+                          "origin": [20, 30],
                           "width": 240,
                           "height": 210,
                           "color": "teal",
@@ -2881,10 +2402,7 @@
                         },
                         {
                           "shape": "rect",
-                          "origin": [
-                            340,
-                            30
-                          ],
+                          "origin": [340, 30],
                           "width": 240,
                           "height": 210,
                           "color": "teal",
@@ -2892,40 +2410,28 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            75
-                          ],
+                          "origin": [40, 75],
                           "text": "Empréstimo",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            75
-                          ],
+                          "origin": [360, 75],
                           "text": "Participação",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            142
-                          ],
+                          "origin": [40, 142],
                           "text": "Regra de devolução",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            142
-                          ],
+                          "origin": [360, 142],
                           "text": "Valor pode mudar",
                           "size": 22,
                           "color": "ink"
@@ -2970,9 +2476,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-2"
-                ],
+                "criterionKeys": ["criterio-2"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Uma dívida e uma participação criam relações diferentes; resultado não é promessa.",

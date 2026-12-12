@@ -208,10 +208,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
         "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
         "playtestProcedure": [],
@@ -246,9 +243,7 @@
               "status": "reviewed",
               "rationale": "Revisão editorial por faixa: Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
               "objective": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
-              "prerequisites": [
-                "Explicação da parte de vídeo indicada na fonte."
-              ],
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
                 "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -265,9 +260,7 @@
             "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos."
           ],
           "prerequisiteKeys": [],
-          "trackKeys": [
-            "educacao-financeira-realizador"
-          ],
+          "trackKeys": ["educacao-financeira-realizador"],
           "stage": "assessment"
         },
         "variants": [
@@ -279,11 +272,7 @@
               "mode": "assessment"
             },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
@@ -295,9 +284,7 @@
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -347,9 +334,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -407,9 +392,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-2"
-                ],
+                "criterionKeys": ["criterio-2"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -467,9 +450,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-3"
-                ],
+                "criterionKeys": ["criterio-3"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -527,9 +508,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-4"
-                ],
+                "criterionKeys": ["criterio-4"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -587,9 +566,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-5"
-                ],
+                "criterionKeys": ["criterio-5"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -647,9 +624,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-6"
-                ],
+                "criterionKeys": ["criterio-6"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -707,9 +682,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-7"
-                ],
+                "criterionKeys": ["criterio-7"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -767,9 +740,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-8"
-                ],
+                "criterionKeys": ["criterio-8"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -827,9 +798,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-9"
-                ],
+                "criterionKeys": ["criterio-9"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -887,9 +856,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-10"
-                ],
+                "criterionKeys": ["criterio-10"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -947,9 +914,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-11"
-                ],
+                "criterionKeys": ["criterio-11"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -1007,9 +972,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-12"
-                ],
+                "criterionKeys": ["criterio-12"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -1067,9 +1030,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-13"
-                ],
+                "criterionKeys": ["criterio-13"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -1127,9 +1088,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-14"
-                ],
+                "criterionKeys": ["criterio-14"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -1187,9 +1146,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-15"
-                ],
+                "criterionKeys": ["criterio-15"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -1247,9 +1204,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-16"
-                ],
+                "criterionKeys": ["criterio-16"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -1307,9 +1262,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-17"
-                ],
+                "criterionKeys": ["criterio-17"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -1367,9 +1320,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-18"
-                ],
+                "criterionKeys": ["criterio-18"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -1427,9 +1378,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-19"
-                ],
+                "criterionKeys": ["criterio-19"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -1487,9 +1436,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-20"
-                ],
+                "criterionKeys": ["criterio-20"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -1509,11 +1456,7 @@
               "mode": "assessment"
             },
             "audience": "professional",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
@@ -1525,9 +1468,7 @@
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -1577,9 +1518,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -1637,9 +1576,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-2"
-                ],
+                "criterionKeys": ["criterio-2"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -1697,9 +1634,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-3"
-                ],
+                "criterionKeys": ["criterio-3"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -1757,9 +1692,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-4"
-                ],
+                "criterionKeys": ["criterio-4"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -1817,9 +1750,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-5"
-                ],
+                "criterionKeys": ["criterio-5"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -1877,9 +1808,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-6"
-                ],
+                "criterionKeys": ["criterio-6"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -1937,9 +1866,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-7"
-                ],
+                "criterionKeys": ["criterio-7"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -1997,9 +1924,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-8"
-                ],
+                "criterionKeys": ["criterio-8"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -2057,9 +1982,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-9"
-                ],
+                "criterionKeys": ["criterio-9"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -2117,9 +2040,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-10"
-                ],
+                "criterionKeys": ["criterio-10"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -2177,9 +2098,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-11"
-                ],
+                "criterionKeys": ["criterio-11"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -2237,9 +2156,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-12"
-                ],
+                "criterionKeys": ["criterio-12"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -2297,9 +2214,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-13"
-                ],
+                "criterionKeys": ["criterio-13"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -2357,9 +2272,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-14"
-                ],
+                "criterionKeys": ["criterio-14"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -2417,9 +2330,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-15"
-                ],
+                "criterionKeys": ["criterio-15"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -2477,9 +2388,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-16"
-                ],
+                "criterionKeys": ["criterio-16"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -2537,9 +2446,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-17"
-                ],
+                "criterionKeys": ["criterio-17"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -2597,9 +2504,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-18"
-                ],
+                "criterionKeys": ["criterio-18"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -2657,9 +2562,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-19"
-                ],
+                "criterionKeys": ["criterio-19"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -2717,9 +2620,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-20"
-                ],
+                "criterionKeys": ["criterio-20"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",

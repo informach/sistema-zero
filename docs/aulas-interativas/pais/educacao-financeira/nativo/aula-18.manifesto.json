@@ -35,18 +35,13 @@
       "title": "Usar as três bibliotecas",
       "objective": "Distinguir reconhecer, aplicar e combinar uma ideia.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-1",
-        "ponte-1"
-      ],
+      "blockKeys": ["video-1", "ponte-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-1"
-        ]
+        "blockIds": ["video-1"]
       }
     },
     {
@@ -54,18 +49,13 @@
       "title": "Dar devolutiva e retomar",
       "objective": "Transformar o erro em informação sobre o próximo estudo.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-2",
-        "ponte-2"
-      ],
+      "blockKeys": ["video-2", "ponte-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-2"
-        ]
+        "blockIds": ["video-2"]
       }
     }
   ]

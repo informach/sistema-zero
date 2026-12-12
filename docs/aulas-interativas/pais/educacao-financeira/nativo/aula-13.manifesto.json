@@ -35,18 +35,13 @@
       "title": "Ganhar reais e ganhar poder de compra",
       "objective": "Calcular resultado bruto, líquido e real em um modelo explícito e reconhecer suas hipóteses.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-1",
-        "ponte-1"
-      ],
+      "blockKeys": ["video-1", "ponte-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-1"
-        ]
+        "blockIds": ["video-1"]
       }
     },
     {
@@ -54,18 +49,13 @@
       "title": "Comparar valores em datas diferentes",
       "objective": "Organizar fluxos em linha do tempo e aplicar uma regra consistente para comparar datas.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-2",
-        "ponte-2"
-      ],
+      "blockKeys": ["video-2", "ponte-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-2"
-        ]
+        "blockIds": ["video-2"]
       }
     }
   ]

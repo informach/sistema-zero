@@ -37,7 +37,24 @@ export async function run(p) {
       signal: AbortSignal.timeout(60000),
     })
     const j = await r.json().catch(() => null)
-    if (!r.ok) throw Error(`${method} ${path} ${r.status}: ${JSON.stringify(j).slice(0, 1600)}`)
+    if (!r.ok) {
+      let detail = j
+      try {
+        detail = JSON.parse(j?.error?.message ?? j?.message)
+      } catch {}
+      const problem = {
+        code: j?.error?.code ?? j?.code,
+        summary: (detail?.summary ?? (detail === j ? j?.error?.message : detail?.message))?.slice(
+          0,
+          160,
+        ),
+        property: detail?.property,
+        issues: detail?.errors
+          ?.slice(0, 3)
+          .map((x) => ({ path: x.path, summary: x.summary, message: x.message?.slice(0, 180) })),
+      }
+      throw Error(`${method} ${path} ${r.status}: ${JSON.stringify(problem).slice(0, 650)}`)
+    }
     return j
   }
   const uuid = () => crypto.randomUUID()

@@ -15,6 +15,7 @@ def generate():
         lib['activityGuide']=dict(character='Zappy',control='Ouvir',autoplay=False,voiceProvider='ElevenLabs',productionState='textos-prontos-sem-mp3',nativeReference='packages/member-shell/src/components/zappy-ouvir-button.tsx')
         for a in lib['activities']:
             for q in a['questions']:
+                q['promptAudioText']=q['prompt']
                 q['zappyVoiceKeys']={'instruction':entry(q['key'],'instrucao',q['prompt'],band),'feedback':entry(q['key'],'devolutiva-apos-tentativa',q['explanation'],band)}
                 q['spokenInstructionChunks']=re.split(r'(?<=[.!?])\s+',q['prompt']) if band in ['faisca','explorador'] else [q['prompt']]
                 if band in ['faisca','explorador']:

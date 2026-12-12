@@ -22,9 +22,7 @@
           {
             "key": "objetivo",
             "observableResult": "Distinguir apoio de acesso e resposta financeira.",
-            "criterionKeys": [
-              "criterio-1"
-            ]
+            "criterionKeys": ["criterio-1"]
           }
         ],
         "criteria": [
@@ -37,10 +35,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
         "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
         "playtestProcedure": [],
@@ -75,9 +70,7 @@
               "status": "reviewed",
               "rationale": "Revisão editorial por faixa: Distinguir apoio de acesso e resposta financeira.",
               "objective": "Distinguir apoio de acesso e resposta financeira.",
-              "prerequisites": [
-                "Explicação da parte de vídeo indicada na fonte."
-              ],
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
                 "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -90,13 +83,9 @@
           "sourceNamespace": "informach.educacao-financeira",
           "sourceKey": "realizador-responsaveis-avancado-01",
           "sourceKind": "mission",
-          "skillKeys": [
-            "Distinguir apoio de acesso e resposta financeira."
-          ],
+          "skillKeys": ["Distinguir apoio de acesso e resposta financeira."],
           "prerequisiteKeys": [],
-          "trackKeys": [
-            "educacao-financeira-realizador-responsaveis"
-          ],
+          "trackKeys": ["educacao-financeira-realizador-responsaveis"],
           "stage": "practice"
         },
         "variants": [
@@ -108,11 +97,7 @@
               "mode": "practice"
             },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
@@ -124,9 +109,7 @@
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -154,9 +137,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Distinguir apoio de acesso e resposta financeira.",
@@ -176,11 +157,7 @@
               "mode": "practice"
             },
             "audience": "professional",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
@@ -192,9 +169,7 @@
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -222,9 +197,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Distinguir apoio de acesso e resposta financeira.",
@@ -250,9 +223,7 @@
           {
             "key": "objetivo",
             "observableResult": "Escolher apoios pelo perfil e pela resposta observada.",
-            "criterionKeys": [
-              "criterio-1"
-            ]
+            "criterionKeys": ["criterio-1"]
           }
         ],
         "criteria": [
@@ -265,10 +236,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
         "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
         "playtestProcedure": [],
@@ -303,9 +271,7 @@
               "status": "reviewed",
               "rationale": "Revisão editorial por faixa: Escolher apoios pelo perfil e pela resposta observada.",
               "objective": "Escolher apoios pelo perfil e pela resposta observada.",
-              "prerequisites": [
-                "Explicação da parte de vídeo indicada na fonte."
-              ],
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
                 "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -318,13 +284,9 @@
           "sourceNamespace": "informach.educacao-financeira",
           "sourceKey": "realizador-responsaveis-avancado-02",
           "sourceKind": "mission",
-          "skillKeys": [
-            "Escolher apoios pelo perfil e pela resposta observada."
-          ],
+          "skillKeys": ["Escolher apoios pelo perfil e pela resposta observada."],
           "prerequisiteKeys": [],
-          "trackKeys": [
-            "educacao-financeira-realizador-responsaveis"
-          ],
+          "trackKeys": ["educacao-financeira-realizador-responsaveis"],
           "stage": "practice"
         },
         "variants": [
@@ -336,11 +298,7 @@
               "mode": "practice"
             },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
@@ -352,9 +310,7 @@
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -382,9 +338,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Escolher apoios pelo perfil e pela resposta observada.",
@@ -404,11 +358,7 @@
               "mode": "practice"
             },
             "audience": "professional",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
@@ -420,9 +370,7 @@
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -450,9 +398,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Escolher apoios pelo perfil e pela resposta observada.",
@@ -478,9 +424,7 @@
           {
             "key": "objetivo",
             "observableResult": "Usar situações fictícias sem transferir responsabilidades adultas.",
-            "criterionKeys": [
-              "criterio-1"
-            ]
+            "criterionKeys": ["criterio-1"]
           }
         ],
         "criteria": [
@@ -493,10 +437,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
         "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
         "playtestProcedure": [],
@@ -531,9 +472,7 @@
               "status": "reviewed",
               "rationale": "Revisão editorial por faixa: Usar situações fictícias sem transferir responsabilidades adultas.",
               "objective": "Usar situações fictícias sem transferir responsabilidades adultas.",
-              "prerequisites": [
-                "Explicação da parte de vídeo indicada na fonte."
-              ],
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
                 "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -546,13 +485,9 @@
           "sourceNamespace": "informach.educacao-financeira",
           "sourceKey": "realizador-responsaveis-avancado-03",
           "sourceKind": "mission",
-          "skillKeys": [
-            "Usar situações fictícias sem transferir responsabilidades adultas."
-          ],
+          "skillKeys": ["Usar situações fictícias sem transferir responsabilidades adultas."],
           "prerequisiteKeys": [],
-          "trackKeys": [
-            "educacao-financeira-realizador-responsaveis"
-          ],
+          "trackKeys": ["educacao-financeira-realizador-responsaveis"],
           "stage": "practice"
         },
         "variants": [
@@ -564,11 +499,7 @@
               "mode": "practice"
             },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
@@ -580,9 +511,7 @@
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -610,9 +539,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Usar situações fictícias sem transferir responsabilidades adultas.",
@@ -632,11 +559,7 @@
               "mode": "practice"
             },
             "audience": "professional",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
@@ -648,9 +571,7 @@
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -678,9 +599,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Usar situações fictícias sem transferir responsabilidades adultas.",
@@ -706,9 +625,7 @@
           {
             "key": "objetivo",
             "observableResult": "Mostrar base, movimento e resultado antes de pedir rapidez.",
-            "criterionKeys": [
-              "criterio-1"
-            ]
+            "criterionKeys": ["criterio-1"]
           }
         ],
         "criteria": [
@@ -721,10 +638,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
         "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
         "playtestProcedure": [],
@@ -759,9 +673,7 @@
               "status": "reviewed",
               "rationale": "Revisão editorial por faixa: Mostrar base, movimento e resultado antes de pedir rapidez.",
               "objective": "Mostrar base, movimento e resultado antes de pedir rapidez.",
-              "prerequisites": [
-                "Explicação da parte de vídeo indicada na fonte."
-              ],
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
                 "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -774,13 +686,9 @@
           "sourceNamespace": "informach.educacao-financeira",
           "sourceKey": "realizador-responsaveis-avancado-04",
           "sourceKind": "mission",
-          "skillKeys": [
-            "Mostrar base, movimento e resultado antes de pedir rapidez."
-          ],
+          "skillKeys": ["Mostrar base, movimento e resultado antes de pedir rapidez."],
           "prerequisiteKeys": [],
-          "trackKeys": [
-            "educacao-financeira-realizador-responsaveis"
-          ],
+          "trackKeys": ["educacao-financeira-realizador-responsaveis"],
           "stage": "practice"
         },
         "variants": [
@@ -792,11 +700,7 @@
               "mode": "practice"
             },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
@@ -808,9 +712,7 @@
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -838,9 +740,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Mostrar base, movimento e resultado antes de pedir rapidez.",
@@ -860,11 +760,7 @@
               "mode": "practice"
             },
             "audience": "professional",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
@@ -876,9 +772,7 @@
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -906,9 +800,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Mostrar base, movimento e resultado antes de pedir rapidez.",
@@ -934,9 +826,7 @@
           {
             "key": "objetivo",
             "observableResult": "Ajudar a distinguir função, regra e risco sem recomendar aplicações.",
-            "criterionKeys": [
-              "criterio-1"
-            ]
+            "criterionKeys": ["criterio-1"]
           }
         ],
         "criteria": [
@@ -949,10 +839,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
         "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
         "playtestProcedure": [],
@@ -987,9 +874,7 @@
               "status": "reviewed",
               "rationale": "Revisão editorial por faixa: Ajudar a distinguir função, regra e risco sem recomendar aplicações.",
               "objective": "Ajudar a distinguir função, regra e risco sem recomendar aplicações.",
-              "prerequisites": [
-                "Explicação da parte de vídeo indicada na fonte."
-              ],
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
                 "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -1002,13 +887,9 @@
           "sourceNamespace": "informach.educacao-financeira",
           "sourceKey": "realizador-responsaveis-avancado-05",
           "sourceKind": "mission",
-          "skillKeys": [
-            "Ajudar a distinguir função, regra e risco sem recomendar aplicações."
-          ],
+          "skillKeys": ["Ajudar a distinguir função, regra e risco sem recomendar aplicações."],
           "prerequisiteKeys": [],
-          "trackKeys": [
-            "educacao-financeira-realizador-responsaveis"
-          ],
+          "trackKeys": ["educacao-financeira-realizador-responsaveis"],
           "stage": "practice"
         },
         "variants": [
@@ -1020,11 +901,7 @@
               "mode": "practice"
             },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
@@ -1036,9 +913,7 @@
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -1066,9 +941,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Ajudar a distinguir função, regra e risco sem recomendar aplicações.",
@@ -1088,11 +961,7 @@
               "mode": "practice"
             },
             "audience": "professional",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
@@ -1104,9 +973,7 @@
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -1134,9 +1001,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Ajudar a distinguir função, regra e risco sem recomendar aplicações.",
@@ -1162,9 +1027,7 @@
           {
             "key": "objetivo",
             "observableResult": "Ensinar verificação de ofertas e proteção de informações.",
-            "criterionKeys": [
-              "criterio-1"
-            ]
+            "criterionKeys": ["criterio-1"]
           }
         ],
         "criteria": [
@@ -1177,10 +1040,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
         "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
         "playtestProcedure": [],
@@ -1215,9 +1075,7 @@
               "status": "reviewed",
               "rationale": "Revisão editorial por faixa: Ensinar verificação de ofertas e proteção de informações.",
               "objective": "Ensinar verificação de ofertas e proteção de informações.",
-              "prerequisites": [
-                "Explicação da parte de vídeo indicada na fonte."
-              ],
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
                 "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -1230,13 +1088,9 @@
           "sourceNamespace": "informach.educacao-financeira",
           "sourceKey": "realizador-responsaveis-avancado-06",
           "sourceKind": "mission",
-          "skillKeys": [
-            "Ensinar verificação de ofertas e proteção de informações."
-          ],
+          "skillKeys": ["Ensinar verificação de ofertas e proteção de informações."],
           "prerequisiteKeys": [],
-          "trackKeys": [
-            "educacao-financeira-realizador-responsaveis"
-          ],
+          "trackKeys": ["educacao-financeira-realizador-responsaveis"],
           "stage": "practice"
         },
         "variants": [
@@ -1248,11 +1102,7 @@
               "mode": "practice"
             },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
@@ -1264,9 +1114,7 @@
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -1294,9 +1142,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Ensinar verificação de ofertas e proteção de informações.",
@@ -1316,11 +1162,7 @@
               "mode": "practice"
             },
             "audience": "professional",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
@@ -1332,9 +1174,7 @@
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -1362,9 +1202,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Ensinar verificação de ofertas e proteção de informações.",
@@ -1390,9 +1228,7 @@
           {
             "key": "objetivo",
             "observableResult": "Distinguir reconhecer, aplicar e combinar uma ideia.",
-            "criterionKeys": [
-              "criterio-1"
-            ]
+            "criterionKeys": ["criterio-1"]
           }
         ],
         "criteria": [
@@ -1405,10 +1241,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
         "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
         "playtestProcedure": [],
@@ -1443,9 +1276,7 @@
               "status": "reviewed",
               "rationale": "Revisão editorial por faixa: Distinguir reconhecer, aplicar e combinar uma ideia.",
               "objective": "Distinguir reconhecer, aplicar e combinar uma ideia.",
-              "prerequisites": [
-                "Explicação da parte de vídeo indicada na fonte."
-              ],
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
                 "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -1458,13 +1289,9 @@
           "sourceNamespace": "informach.educacao-financeira",
           "sourceKey": "realizador-responsaveis-avancado-07",
           "sourceKind": "mission",
-          "skillKeys": [
-            "Distinguir reconhecer, aplicar e combinar uma ideia."
-          ],
+          "skillKeys": ["Distinguir reconhecer, aplicar e combinar uma ideia."],
           "prerequisiteKeys": [],
-          "trackKeys": [
-            "educacao-financeira-realizador-responsaveis"
-          ],
+          "trackKeys": ["educacao-financeira-realizador-responsaveis"],
           "stage": "practice"
         },
         "variants": [
@@ -1476,11 +1303,7 @@
               "mode": "practice"
             },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
@@ -1492,9 +1315,7 @@
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -1522,9 +1343,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Distinguir reconhecer, aplicar e combinar uma ideia.",
@@ -1544,11 +1363,7 @@
               "mode": "practice"
             },
             "audience": "professional",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
@@ -1560,9 +1375,7 @@
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -1590,9 +1403,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Distinguir reconhecer, aplicar e combinar uma ideia.",
@@ -1618,9 +1429,7 @@
           {
             "key": "objetivo",
             "observableResult": "Transformar o erro em informação sobre o próximo estudo.",
-            "criterionKeys": [
-              "criterio-1"
-            ]
+            "criterionKeys": ["criterio-1"]
           }
         ],
         "criteria": [
@@ -1633,10 +1442,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
         "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
         "playtestProcedure": [],
@@ -1671,9 +1477,7 @@
               "status": "reviewed",
               "rationale": "Revisão editorial por faixa: Transformar o erro em informação sobre o próximo estudo.",
               "objective": "Transformar o erro em informação sobre o próximo estudo.",
-              "prerequisites": [
-                "Explicação da parte de vídeo indicada na fonte."
-              ],
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
                 "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -1686,13 +1490,9 @@
           "sourceNamespace": "informach.educacao-financeira",
           "sourceKey": "realizador-responsaveis-avancado-08",
           "sourceKind": "mission",
-          "skillKeys": [
-            "Transformar o erro em informação sobre o próximo estudo."
-          ],
+          "skillKeys": ["Transformar o erro em informação sobre o próximo estudo."],
           "prerequisiteKeys": [],
-          "trackKeys": [
-            "educacao-financeira-realizador-responsaveis"
-          ],
+          "trackKeys": ["educacao-financeira-realizador-responsaveis"],
           "stage": "practice"
         },
         "variants": [
@@ -1704,11 +1504,7 @@
               "mode": "practice"
             },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
@@ -1720,9 +1516,7 @@
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -1750,9 +1544,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Transformar o erro em informação sobre o próximo estudo.",
@@ -1772,11 +1564,7 @@
               "mode": "practice"
             },
             "audience": "professional",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
@@ -1788,9 +1576,7 @@
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -1818,9 +1604,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Transformar o erro em informação sobre o próximo estudo.",
@@ -1846,9 +1630,7 @@
           {
             "key": "objetivo",
             "observableResult": "Construir um plano de estudo ajustável, sem sessões rígidas por idade.",
-            "criterionKeys": [
-              "criterio-1"
-            ]
+            "criterionKeys": ["criterio-1"]
           }
         ],
         "criteria": [
@@ -1861,10 +1643,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
         "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
         "playtestProcedure": [],
@@ -1899,9 +1678,7 @@
               "status": "reviewed",
               "rationale": "Revisão editorial por faixa: Construir um plano de estudo ajustável, sem sessões rígidas por idade.",
               "objective": "Construir um plano de estudo ajustável, sem sessões rígidas por idade.",
-              "prerequisites": [
-                "Explicação da parte de vídeo indicada na fonte."
-              ],
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
                 "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -1914,13 +1691,9 @@
           "sourceNamespace": "informach.educacao-financeira",
           "sourceKey": "realizador-responsaveis-avancado-09",
           "sourceKind": "mission",
-          "skillKeys": [
-            "Construir um plano de estudo ajustável, sem sessões rígidas por idade."
-          ],
+          "skillKeys": ["Construir um plano de estudo ajustável, sem sessões rígidas por idade."],
           "prerequisiteKeys": [],
-          "trackKeys": [
-            "educacao-financeira-realizador-responsaveis"
-          ],
+          "trackKeys": ["educacao-financeira-realizador-responsaveis"],
           "stage": "practice"
         },
         "variants": [
@@ -1932,11 +1705,7 @@
               "mode": "practice"
             },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
@@ -1948,9 +1717,7 @@
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -1978,9 +1745,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Construir um plano de estudo ajustável, sem sessões rígidas por idade.",
@@ -2000,11 +1765,7 @@
               "mode": "practice"
             },
             "audience": "professional",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
@@ -2016,9 +1777,7 @@
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -2046,9 +1805,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Construir um plano de estudo ajustável, sem sessões rígidas por idade.",
@@ -2074,9 +1831,7 @@
           {
             "key": "objetivo",
             "observableResult": "Distinguir treino com ajuda e simulado com condições combinadas.",
-            "criterionKeys": [
-              "criterio-1"
-            ]
+            "criterionKeys": ["criterio-1"]
           }
         ],
         "criteria": [
@@ -2089,10 +1844,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
         "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
         "playtestProcedure": [],
@@ -2127,9 +1879,7 @@
               "status": "reviewed",
               "rationale": "Revisão editorial por faixa: Distinguir treino com ajuda e simulado com condições combinadas.",
               "objective": "Distinguir treino com ajuda e simulado com condições combinadas.",
-              "prerequisites": [
-                "Explicação da parte de vídeo indicada na fonte."
-              ],
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
                 "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -2142,13 +1892,9 @@
           "sourceNamespace": "informach.educacao-financeira",
           "sourceKey": "realizador-responsaveis-avancado-10",
           "sourceKind": "mission",
-          "skillKeys": [
-            "Distinguir treino com ajuda e simulado com condições combinadas."
-          ],
+          "skillKeys": ["Distinguir treino com ajuda e simulado com condições combinadas."],
           "prerequisiteKeys": [],
-          "trackKeys": [
-            "educacao-financeira-realizador-responsaveis"
-          ],
+          "trackKeys": ["educacao-financeira-realizador-responsaveis"],
           "stage": "practice"
         },
         "variants": [
@@ -2160,11 +1906,7 @@
               "mode": "practice"
             },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
@@ -2176,9 +1918,7 @@
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -2206,9 +1946,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Distinguir treino com ajuda e simulado com condições combinadas.",
@@ -2228,11 +1966,7 @@
               "mode": "practice"
             },
             "audience": "professional",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
@@ -2244,9 +1978,7 @@
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -2274,9 +2006,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Distinguir treino com ajuda e simulado com condições combinadas.",
@@ -2302,9 +2032,7 @@
           {
             "key": "objetivo",
             "observableResult": "Usar domínio como meta de treino sem prometer medalha.",
-            "criterionKeys": [
-              "criterio-1"
-            ]
+            "criterionKeys": ["criterio-1"]
           }
         ],
         "criteria": [
@@ -2317,10 +2045,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
         "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
         "playtestProcedure": [],
@@ -2355,9 +2080,7 @@
               "status": "reviewed",
               "rationale": "Revisão editorial por faixa: Usar domínio como meta de treino sem prometer medalha.",
               "objective": "Usar domínio como meta de treino sem prometer medalha.",
-              "prerequisites": [
-                "Explicação da parte de vídeo indicada na fonte."
-              ],
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
                 "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -2370,13 +2093,9 @@
           "sourceNamespace": "informach.educacao-financeira",
           "sourceKey": "realizador-responsaveis-avancado-11",
           "sourceKind": "mission",
-          "skillKeys": [
-            "Usar domínio como meta de treino sem prometer medalha."
-          ],
+          "skillKeys": ["Usar domínio como meta de treino sem prometer medalha."],
           "prerequisiteKeys": [],
-          "trackKeys": [
-            "educacao-financeira-realizador-responsaveis"
-          ],
+          "trackKeys": ["educacao-financeira-realizador-responsaveis"],
           "stage": "practice"
         },
         "variants": [
@@ -2388,11 +2107,7 @@
               "mode": "practice"
             },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
@@ -2404,9 +2119,7 @@
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -2434,9 +2147,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Usar domínio como meta de treino sem prometer medalha.",
@@ -2456,11 +2167,7 @@
               "mode": "practice"
             },
             "audience": "professional",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
@@ -2472,9 +2179,7 @@
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -2502,9 +2207,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Usar domínio como meta de treino sem prometer medalha.",
@@ -2530,9 +2233,7 @@
           {
             "key": "objetivo",
             "observableResult": "Integrar vídeos, atividades, registros e revisão final.",
-            "criterionKeys": [
-              "criterio-1"
-            ]
+            "criterionKeys": ["criterio-1"]
           }
         ],
         "criteria": [
@@ -2545,10 +2246,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
         "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
         "playtestProcedure": [],
@@ -2583,9 +2281,7 @@
               "status": "reviewed",
               "rationale": "Revisão editorial por faixa: Integrar vídeos, atividades, registros e revisão final.",
               "objective": "Integrar vídeos, atividades, registros e revisão final.",
-              "prerequisites": [
-                "Explicação da parte de vídeo indicada na fonte."
-              ],
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
                 "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -2598,13 +2294,9 @@
           "sourceNamespace": "informach.educacao-financeira",
           "sourceKey": "realizador-responsaveis-avancado-12",
           "sourceKind": "mission",
-          "skillKeys": [
-            "Integrar vídeos, atividades, registros e revisão final."
-          ],
+          "skillKeys": ["Integrar vídeos, atividades, registros e revisão final."],
           "prerequisiteKeys": [],
-          "trackKeys": [
-            "educacao-financeira-realizador-responsaveis"
-          ],
+          "trackKeys": ["educacao-financeira-realizador-responsaveis"],
           "stage": "practice"
         },
         "variants": [
@@ -2616,11 +2308,7 @@
               "mode": "practice"
             },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
@@ -2632,9 +2320,7 @@
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -2662,9 +2348,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Integrar vídeos, atividades, registros e revisão final.",
@@ -2684,11 +2368,7 @@
               "mode": "practice"
             },
             "audience": "professional",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
@@ -2700,9 +2380,7 @@
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -2730,9 +2408,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Integrar vídeos, atividades, registros e revisão final.",

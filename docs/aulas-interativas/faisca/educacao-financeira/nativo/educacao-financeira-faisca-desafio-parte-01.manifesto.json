@@ -82,10 +82,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
         "startingInstructions": "Veja a situação. Você pode ouvir e mostrar sua escolha.",
         "playtestProcedure": [],
@@ -123,9 +120,7 @@
               "status": "reviewed",
               "rationale": "Revisão editorial por faixa: Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala, sem prova formal.",
               "objective": "Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala, sem prova formal.",
-              "prerequisites": [
-                "Explicação da parte de vídeo indicada na fonte."
-              ],
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
                 "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -142,9 +137,7 @@
             "Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala, sem prova formal."
           ],
           "prerequisiteKeys": [],
-          "trackKeys": [
-            "educacao-financeira-faisca"
-          ],
+          "trackKeys": ["educacao-financeira-faisca"],
           "stage": "practice"
         },
         "variants": [
@@ -156,11 +149,7 @@
               "mode": "practice"
             },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
@@ -172,9 +161,7 @@
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -195,10 +182,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            20,
-                            20
-                          ],
+                          "origin": [20, 20],
                           "width": 260,
                           "height": 235,
                           "color": "teal",
@@ -206,100 +190,70 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            60
-                          ],
+                          "origin": [40, 60],
                           "text": "Antes",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            55,
-                            110
-                          ],
+                          "center": [55, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            95,
-                            110
-                          ],
+                          "center": [95, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            135,
-                            110
-                          ],
+                          "center": [135, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            175,
-                            110
-                          ],
+                          "center": [175, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            215,
-                            110
-                          ],
+                          "center": [215, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            255,
-                            110
-                          ],
+                          "center": [255, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            55,
-                            154
-                          ],
+                          "center": [55, 154],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            95,
-                            154
-                          ],
+                          "center": [95, 154],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "rect",
-                          "origin": [
-                            330,
-                            20
-                          ],
+                          "origin": [330, 20],
                           "width": 250,
                           "height": 235,
                           "color": "teal",
@@ -307,40 +261,28 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            350,
-                            60
-                          ],
+                          "origin": [350, 60],
                           "text": "Saíram",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            360,
-                            110
-                          ],
+                          "center": [360, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            400,
-                            110
-                          ],
+                          "center": [400, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            440,
-                            110
-                          ],
+                          "center": [440, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
@@ -375,9 +317,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala, sem prova formal.",
@@ -406,10 +346,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            20,
-                            30
-                          ],
+                          "origin": [20, 30],
                           "width": 240,
                           "height": 210,
                           "color": "teal",
@@ -417,10 +354,7 @@
                         },
                         {
                           "shape": "rect",
-                          "origin": [
-                            340,
-                            30
-                          ],
+                          "origin": [340, 30],
                           "width": 240,
                           "height": 210,
                           "color": "teal",
@@ -428,40 +362,28 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            75
-                          ],
+                          "origin": [40, 75],
                           "text": "Situação A",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            75
-                          ],
+                          "origin": [360, 75],
                           "text": "Situação B",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            150
-                          ],
+                          "origin": [40, 150],
                           "text": "3",
                           "size": 36,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            150
-                          ],
+                          "origin": [360, 150],
                           "text": "4",
                           "size": 36,
                           "color": "ink"
@@ -496,9 +418,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-2"
-                ],
+                "criterionKeys": ["criterio-2"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala, sem prova formal.",
@@ -527,10 +447,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            20,
-                            20
-                          ],
+                          "origin": [20, 20],
                           "width": 260,
                           "height": 235,
                           "color": "teal",
@@ -538,80 +455,56 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            60
-                          ],
+                          "origin": [40, 60],
                           "text": "Meta",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            55,
-                            110
-                          ],
+                          "center": [55, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            95,
-                            110
-                          ],
+                          "center": [95, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            135,
-                            110
-                          ],
+                          "center": [135, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            175,
-                            110
-                          ],
+                          "center": [175, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            215,
-                            110
-                          ],
+                          "center": [215, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            255,
-                            110
-                          ],
+                          "center": [255, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "rect",
-                          "origin": [
-                            330,
-                            20
-                          ],
+                          "origin": [330, 20],
                           "width": 250,
                           "height": 235,
                           "color": "teal",
@@ -619,30 +512,21 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            350,
-                            60
-                          ],
+                          "origin": [350, 60],
                           "text": "Já tem",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            360,
-                            110
-                          ],
+                          "center": [360, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            400,
-                            110
-                          ],
+                          "center": [400, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
@@ -677,9 +561,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-3"
-                ],
+                "criterionKeys": ["criterio-3"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala, sem prova formal.",
@@ -708,10 +590,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            20,
-                            30
-                          ],
+                          "origin": [20, 30],
                           "width": 240,
                           "height": 210,
                           "color": "teal",
@@ -719,10 +598,7 @@
                         },
                         {
                           "shape": "rect",
-                          "origin": [
-                            340,
-                            30
-                          ],
+                          "origin": [340, 30],
                           "width": 240,
                           "height": 210,
                           "color": "teal",
@@ -730,40 +606,28 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            75
-                          ],
+                          "origin": [40, 75],
                           "text": "Alternativa A",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            75
-                          ],
+                          "origin": [360, 75],
                           "text": "Alternativa B",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            135
-                          ],
+                          "origin": [40, 135],
                           "text": "Quando pode usar?",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            135
-                          ],
+                          "origin": [360, 135],
                           "text": "Quando pode usar?",
                           "size": 22,
                           "color": "ink"
@@ -798,9 +662,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-4"
-                ],
+                "criterionKeys": ["criterio-4"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala, sem prova formal.",
@@ -829,10 +691,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            20,
-                            20
-                          ],
+                          "origin": [20, 20],
                           "width": 260,
                           "height": 235,
                           "color": "teal",
@@ -840,70 +699,49 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            60
-                          ],
+                          "origin": [40, 60],
                           "text": "Antes",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            55,
-                            110
-                          ],
+                          "center": [55, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            95,
-                            110
-                          ],
+                          "center": [95, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            135,
-                            110
-                          ],
+                          "center": [135, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            175,
-                            110
-                          ],
+                          "center": [175, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            215,
-                            110
-                          ],
+                          "center": [215, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "rect",
-                          "origin": [
-                            330,
-                            20
-                          ],
+                          "origin": [330, 20],
                           "width": 250,
                           "height": 235,
                           "color": "teal",
@@ -911,77 +749,41 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            350,
-                            60
-                          ],
+                          "origin": [350, 60],
                           "text": "Depois",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "line",
-                          "points": [
-                            [
-                              260,
-                              145
-                            ],
-                            [
-                              325,
-                              145
-                            ],
-                            [
-                              311,
-                              133
-                            ],
-                            [
-                              325,
-                              145
-                            ],
-                            [
-                              311,
-                              157
-                            ]
-                          ],
+                          "points": [[260, 145], [325, 145], [311, 133], [325, 145], [311, 157]],
                           "color": "teal",
                           "dashed": false
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            360,
-                            110
-                          ],
+                          "center": [360, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            400,
-                            110
-                          ],
+                          "center": [400, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            440,
-                            110
-                          ],
+                          "center": [440, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            480,
-                            110
-                          ],
+                          "center": [480, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
@@ -1016,9 +818,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-5"
-                ],
+                "criterionKeys": ["criterio-5"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala, sem prova formal.",
@@ -1047,10 +847,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            20,
-                            30
-                          ],
+                          "origin": [20, 30],
                           "width": 240,
                           "height": 210,
                           "color": "teal",
@@ -1058,10 +855,7 @@
                         },
                         {
                           "shape": "rect",
-                          "origin": [
-                            340,
-                            30
-                          ],
+                          "origin": [340, 30],
                           "width": 240,
                           "height": 210,
                           "color": "teal",
@@ -1069,40 +863,28 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            75
-                          ],
+                          "origin": [40, 75],
                           "text": "Empréstimo",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            75
-                          ],
+                          "origin": [360, 75],
                           "text": "Participação",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            142
-                          ],
+                          "origin": [40, 142],
                           "text": "Regra de devolução",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            142
-                          ],
+                          "origin": [360, 142],
                           "text": "Valor pode mudar",
                           "size": 22,
                           "color": "ink"
@@ -1137,9 +919,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-6"
-                ],
+                "criterionKeys": ["criterio-6"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala, sem prova formal.",
@@ -1159,11 +939,7 @@
               "mode": "practice"
             },
             "audience": "professional",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
@@ -1175,9 +951,7 @@
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -1198,10 +972,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            20,
-                            20
-                          ],
+                          "origin": [20, 20],
                           "width": 260,
                           "height": 235,
                           "color": "teal",
@@ -1209,100 +980,70 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            60
-                          ],
+                          "origin": [40, 60],
                           "text": "Antes",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            55,
-                            110
-                          ],
+                          "center": [55, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            95,
-                            110
-                          ],
+                          "center": [95, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            135,
-                            110
-                          ],
+                          "center": [135, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            175,
-                            110
-                          ],
+                          "center": [175, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            215,
-                            110
-                          ],
+                          "center": [215, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            255,
-                            110
-                          ],
+                          "center": [255, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            55,
-                            154
-                          ],
+                          "center": [55, 154],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            95,
-                            154
-                          ],
+                          "center": [95, 154],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "rect",
-                          "origin": [
-                            330,
-                            20
-                          ],
+                          "origin": [330, 20],
                           "width": 250,
                           "height": 235,
                           "color": "teal",
@@ -1310,40 +1051,28 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            350,
-                            60
-                          ],
+                          "origin": [350, 60],
                           "text": "Saíram",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            360,
-                            110
-                          ],
+                          "center": [360, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            400,
-                            110
-                          ],
+                          "center": [400, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            440,
-                            110
-                          ],
+                          "center": [440, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
@@ -1378,9 +1107,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala, sem prova formal.",
@@ -1409,10 +1136,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            20,
-                            30
-                          ],
+                          "origin": [20, 30],
                           "width": 240,
                           "height": 210,
                           "color": "teal",
@@ -1420,10 +1144,7 @@
                         },
                         {
                           "shape": "rect",
-                          "origin": [
-                            340,
-                            30
-                          ],
+                          "origin": [340, 30],
                           "width": 240,
                           "height": 210,
                           "color": "teal",
@@ -1431,40 +1152,28 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            75
-                          ],
+                          "origin": [40, 75],
                           "text": "Situação A",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            75
-                          ],
+                          "origin": [360, 75],
                           "text": "Situação B",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            150
-                          ],
+                          "origin": [40, 150],
                           "text": "3",
                           "size": 36,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            150
-                          ],
+                          "origin": [360, 150],
                           "text": "4",
                           "size": 36,
                           "color": "ink"
@@ -1499,9 +1208,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-2"
-                ],
+                "criterionKeys": ["criterio-2"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala, sem prova formal.",
@@ -1530,10 +1237,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            20,
-                            20
-                          ],
+                          "origin": [20, 20],
                           "width": 260,
                           "height": 235,
                           "color": "teal",
@@ -1541,80 +1245,56 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            60
-                          ],
+                          "origin": [40, 60],
                           "text": "Meta",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            55,
-                            110
-                          ],
+                          "center": [55, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            95,
-                            110
-                          ],
+                          "center": [95, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            135,
-                            110
-                          ],
+                          "center": [135, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            175,
-                            110
-                          ],
+                          "center": [175, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            215,
-                            110
-                          ],
+                          "center": [215, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            255,
-                            110
-                          ],
+                          "center": [255, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "rect",
-                          "origin": [
-                            330,
-                            20
-                          ],
+                          "origin": [330, 20],
                           "width": 250,
                           "height": 235,
                           "color": "teal",
@@ -1622,30 +1302,21 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            350,
-                            60
-                          ],
+                          "origin": [350, 60],
                           "text": "Já tem",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            360,
-                            110
-                          ],
+                          "center": [360, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            400,
-                            110
-                          ],
+                          "center": [400, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
@@ -1680,9 +1351,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-3"
-                ],
+                "criterionKeys": ["criterio-3"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala, sem prova formal.",
@@ -1711,10 +1380,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            20,
-                            30
-                          ],
+                          "origin": [20, 30],
                           "width": 240,
                           "height": 210,
                           "color": "teal",
@@ -1722,10 +1388,7 @@
                         },
                         {
                           "shape": "rect",
-                          "origin": [
-                            340,
-                            30
-                          ],
+                          "origin": [340, 30],
                           "width": 240,
                           "height": 210,
                           "color": "teal",
@@ -1733,40 +1396,28 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            75
-                          ],
+                          "origin": [40, 75],
                           "text": "Alternativa A",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            75
-                          ],
+                          "origin": [360, 75],
                           "text": "Alternativa B",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            135
-                          ],
+                          "origin": [40, 135],
                           "text": "Quando pode usar?",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            135
-                          ],
+                          "origin": [360, 135],
                           "text": "Quando pode usar?",
                           "size": 22,
                           "color": "ink"
@@ -1801,9 +1452,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-4"
-                ],
+                "criterionKeys": ["criterio-4"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala, sem prova formal.",
@@ -1832,10 +1481,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            20,
-                            20
-                          ],
+                          "origin": [20, 20],
                           "width": 260,
                           "height": 235,
                           "color": "teal",
@@ -1843,70 +1489,49 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            60
-                          ],
+                          "origin": [40, 60],
                           "text": "Antes",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            55,
-                            110
-                          ],
+                          "center": [55, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            95,
-                            110
-                          ],
+                          "center": [95, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            135,
-                            110
-                          ],
+                          "center": [135, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            175,
-                            110
-                          ],
+                          "center": [175, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            215,
-                            110
-                          ],
+                          "center": [215, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "rect",
-                          "origin": [
-                            330,
-                            20
-                          ],
+                          "origin": [330, 20],
                           "width": 250,
                           "height": 235,
                           "color": "teal",
@@ -1914,77 +1539,41 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            350,
-                            60
-                          ],
+                          "origin": [350, 60],
                           "text": "Depois",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "line",
-                          "points": [
-                            [
-                              260,
-                              145
-                            ],
-                            [
-                              325,
-                              145
-                            ],
-                            [
-                              311,
-                              133
-                            ],
-                            [
-                              325,
-                              145
-                            ],
-                            [
-                              311,
-                              157
-                            ]
-                          ],
+                          "points": [[260, 145], [325, 145], [311, 133], [325, 145], [311, 157]],
                           "color": "teal",
                           "dashed": false
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            360,
-                            110
-                          ],
+                          "center": [360, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            400,
-                            110
-                          ],
+                          "center": [400, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            440,
-                            110
-                          ],
+                          "center": [440, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [
-                            480,
-                            110
-                          ],
+                          "center": [480, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
@@ -2019,9 +1608,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-5"
-                ],
+                "criterionKeys": ["criterio-5"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala, sem prova formal.",
@@ -2050,10 +1637,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            20,
-                            30
-                          ],
+                          "origin": [20, 30],
                           "width": 240,
                           "height": 210,
                           "color": "teal",
@@ -2061,10 +1645,7 @@
                         },
                         {
                           "shape": "rect",
-                          "origin": [
-                            340,
-                            30
-                          ],
+                          "origin": [340, 30],
                           "width": 240,
                           "height": 210,
                           "color": "teal",
@@ -2072,40 +1653,28 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            75
-                          ],
+                          "origin": [40, 75],
                           "text": "Empréstimo",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            75
-                          ],
+                          "origin": [360, 75],
                           "text": "Participação",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            40,
-                            142
-                          ],
+                          "origin": [40, 142],
                           "text": "Regra de devolução",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            360,
-                            142
-                          ],
+                          "origin": [360, 142],
                           "text": "Valor pode mudar",
                           "size": 22,
                           "color": "ink"
@@ -2140,9 +1709,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-6"
-                ],
+                "criterionKeys": ["criterio-6"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala, sem prova formal.",

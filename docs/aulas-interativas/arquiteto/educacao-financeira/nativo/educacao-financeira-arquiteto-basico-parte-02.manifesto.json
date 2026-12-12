@@ -22,10 +22,7 @@
           {
             "key": "objetivo",
             "observableResult": "Identificar a regra aplicável ao cenário e distinguir taxa anual de remuneração mensal.",
-            "criterionKeys": [
-              "criterio-1",
-              "criterio-2"
-            ]
+            "criterionKeys": ["criterio-1", "criterio-2"]
           }
         ],
         "criteria": [
@@ -46,10 +43,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
         "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
         "playtestProcedure": [],
@@ -87,9 +81,7 @@
               "status": "reviewed",
               "rationale": "Revisão editorial por faixa: Identificar a regra aplicável ao cenário e distinguir taxa anual de remuneração mensal.",
               "objective": "Identificar a regra aplicável ao cenário e distinguir taxa anual de remuneração mensal.",
-              "prerequisites": [
-                "Explicação da parte de vídeo indicada na fonte."
-              ],
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
                 "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -105,12 +97,8 @@
           "skillKeys": [
             "Identificar a regra aplicável ao cenário e distinguir taxa anual de remuneração mensal."
           ],
-          "prerequisiteKeys": [
-            "olitef-arquiteto-fundamentos-a10-p01"
-          ],
-          "trackKeys": [
-            "educacao-financeira-arquiteto"
-          ],
+          "prerequisiteKeys": ["olitef-arquiteto-fundamentos-a10-p01"],
+          "trackKeys": ["educacao-financeira-arquiteto"],
           "stage": "practice"
         },
         "variants": [
@@ -122,27 +110,19 @@
               "mode": "practice"
             },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": [
-              "olitef-arquiteto-fundamentos-a10-p01"
-            ],
+            "prerequisites": ["olitef-arquiteto-fundamentos-a10-p01"],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -182,9 +162,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Identificar a regra aplicável ao cenário e distinguir taxa anual de remuneração mensal.",
@@ -219,9 +197,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-2"
-                ],
+                "criterionKeys": ["criterio-2"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Identificar a regra aplicável ao cenário e distinguir taxa anual de remuneração mensal.",
@@ -241,27 +217,19 @@
               "mode": "practice"
             },
             "audience": "professional",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": [
-              "olitef-arquiteto-fundamentos-a10-p01"
-            ],
+            "prerequisites": ["olitef-arquiteto-fundamentos-a10-p01"],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -301,9 +269,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Identificar a regra aplicável ao cenário e distinguir taxa anual de remuneração mensal.",
@@ -338,9 +304,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-2"
-                ],
+                "criterionKeys": ["criterio-2"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Identificar a regra aplicável ao cenário e distinguir taxa anual de remuneração mensal.",
@@ -366,10 +330,7 @@
           {
             "key": "objetivo",
             "observableResult": "Aplicar o teto ordinário ao conglomerado e distinguir esse teto da janela global de cobertura.",
-            "criterionKeys": [
-              "criterio-1",
-              "criterio-2"
-            ]
+            "criterionKeys": ["criterio-1", "criterio-2"]
           }
         ],
         "criteria": [
@@ -390,10 +351,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
         "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
         "playtestProcedure": [],
@@ -431,9 +389,7 @@
               "status": "reviewed",
               "rationale": "Revisão editorial por faixa: Aplicar o teto ordinário ao conglomerado e distinguir esse teto da janela global de cobertura.",
               "objective": "Aplicar o teto ordinário ao conglomerado e distinguir esse teto da janela global de cobertura.",
-              "prerequisites": [
-                "Explicação da parte de vídeo indicada na fonte."
-              ],
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
                 "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -449,12 +405,8 @@
           "skillKeys": [
             "Aplicar o teto ordinário ao conglomerado e distinguir esse teto da janela global de cobertura."
           ],
-          "prerequisiteKeys": [
-            "olitef-arquiteto-fundamentos-a11-p02"
-          ],
-          "trackKeys": [
-            "educacao-financeira-arquiteto"
-          ],
+          "prerequisiteKeys": ["olitef-arquiteto-fundamentos-a11-p02"],
+          "trackKeys": ["educacao-financeira-arquiteto"],
           "stage": "practice"
         },
         "variants": [
@@ -466,27 +418,19 @@
               "mode": "practice"
             },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": [
-              "olitef-arquiteto-fundamentos-a11-p02"
-            ],
+            "prerequisites": ["olitef-arquiteto-fundamentos-a11-p02"],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -526,9 +470,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Aplicar o teto ordinário ao conglomerado e distinguir esse teto da janela global de cobertura.",
@@ -563,9 +505,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-2"
-                ],
+                "criterionKeys": ["criterio-2"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Aplicar o teto ordinário ao conglomerado e distinguir esse teto da janela global de cobertura.",
@@ -585,27 +525,19 @@
               "mode": "practice"
             },
             "audience": "professional",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": [
-              "olitef-arquiteto-fundamentos-a11-p02"
-            ],
+            "prerequisites": ["olitef-arquiteto-fundamentos-a11-p02"],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -645,9 +577,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Aplicar o teto ordinário ao conglomerado e distinguir esse teto da janela global de cobertura.",
@@ -682,9 +612,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-2"
-                ],
+                "criterionKeys": ["criterio-2"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Aplicar o teto ordinário ao conglomerado e distinguir esse teto da janela global de cobertura.",
@@ -710,9 +638,7 @@
           {
             "key": "objetivo",
             "observableResult": "Uma peça usada sai do disponível; a mesma peça não pode financiar dois destinos.",
-            "criterionKeys": [
-              "criterio-1"
-            ]
+            "criterionKeys": ["criterio-1"]
           }
         ],
         "criteria": [
@@ -725,10 +651,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
         "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
         "playtestProcedure": [],
@@ -766,9 +689,7 @@
               "status": "reviewed",
               "rationale": "Revisão editorial por faixa: Uma peça usada sai do disponível; a mesma peça não pode financiar dois destinos.",
               "objective": "Uma peça usada sai do disponível; a mesma peça não pode financiar dois destinos.",
-              "prerequisites": [
-                "Explicação da parte de vídeo indicada na fonte."
-              ],
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
                 "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -784,12 +705,8 @@
           "skillKeys": [
             "Uma peça usada sai do disponível; a mesma peça não pode financiar dois destinos."
           ],
-          "prerequisiteKeys": [
-            "olitef-arquiteto-fundamentos-a02-p02"
-          ],
-          "trackKeys": [
-            "educacao-financeira-arquiteto"
-          ],
+          "prerequisiteKeys": ["olitef-arquiteto-fundamentos-a02-p02"],
+          "trackKeys": ["educacao-financeira-arquiteto"],
           "stage": "practice"
         },
         "variants": [
@@ -801,27 +718,19 @@
               "mode": "practice"
             },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 5,
-            "prerequisites": [
-              "olitef-arquiteto-fundamentos-a02-p02"
-            ],
+            "prerequisites": ["olitef-arquiteto-fundamentos-a02-p02"],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -849,11 +758,7 @@
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
                         "answerLabel": "Seu valor em R$",
                         "answerHint": "Use reais, como 12,50. Não é preciso escrever R$. Nos preços por kg, arredonde só a resposta final aos centavos.",
-                        "inputSymbols": [
-                          "decimal",
-                          "fraction",
-                          "negative"
-                        ]
+                        "inputSymbols": ["decimal", "fraction", "negative"]
                       },
                       "initialState": {
                         "kind": "budget",
@@ -884,11 +789,7 @@
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
                           "answerLabel": "Seu valor em R$",
                           "answerHint": "Use reais, como 12,50. Não é preciso escrever R$. Nos preços por kg, arredonde só a resposta final aos centavos.",
-                          "inputSymbols": [
-                            "decimal",
-                            "fraction",
-                            "negative"
-                          ]
+                          "inputSymbols": ["decimal", "fraction", "negative"]
                         },
                         "initialState": {
                           "kind": "budget",
@@ -930,9 +831,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Uma peça usada sai do disponível; a mesma peça não pode financiar dois destinos.",
@@ -952,27 +851,19 @@
               "mode": "practice"
             },
             "audience": "professional",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 5,
-            "prerequisites": [
-              "olitef-arquiteto-fundamentos-a02-p02"
-            ],
+            "prerequisites": ["olitef-arquiteto-fundamentos-a02-p02"],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -1000,11 +891,7 @@
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
                         "answerLabel": "Seu valor em R$",
                         "answerHint": "Use reais, como 12,50. Não é preciso escrever R$. Nos preços por kg, arredonde só a resposta final aos centavos.",
-                        "inputSymbols": [
-                          "decimal",
-                          "fraction",
-                          "negative"
-                        ]
+                        "inputSymbols": ["decimal", "fraction", "negative"]
                       },
                       "initialState": {
                         "kind": "budget",
@@ -1035,11 +922,7 @@
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
                           "answerLabel": "Seu valor em R$",
                           "answerHint": "Use reais, como 12,50. Não é preciso escrever R$. Nos preços por kg, arredonde só a resposta final aos centavos.",
-                          "inputSymbols": [
-                            "decimal",
-                            "fraction",
-                            "negative"
-                          ]
+                          "inputSymbols": ["decimal", "fraction", "negative"]
                         },
                         "initialState": {
                           "kind": "budget",
@@ -1081,9 +964,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Uma peça usada sai do disponível; a mesma peça não pode financiar dois destinos.",
@@ -1109,9 +990,7 @@
           {
             "key": "objetivo",
             "observableResult": "A base do segundo período distingue simples e composto.",
-            "criterionKeys": [
-              "criterio-1"
-            ]
+            "criterionKeys": ["criterio-1"]
           }
         ],
         "criteria": [
@@ -1124,10 +1003,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
         "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
         "playtestProcedure": [],
@@ -1165,9 +1041,7 @@
               "status": "reviewed",
               "rationale": "Revisão editorial por faixa: A base do segundo período distingue simples e composto.",
               "objective": "A base do segundo período distingue simples e composto.",
-              "prerequisites": [
-                "Explicação da parte de vídeo indicada na fonte."
-              ],
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
                 "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -1180,15 +1054,9 @@
           "sourceNamespace": "informach.educacao-financeira",
           "sourceKey": "olitef-arquiteto-basico-experiencia-juros",
           "sourceKind": "lab",
-          "skillKeys": [
-            "A base do segundo período distingue simples e composto."
-          ],
-          "prerequisiteKeys": [
-            "olitef-arquiteto-fundamentos-a05-p02"
-          ],
-          "trackKeys": [
-            "educacao-financeira-arquiteto"
-          ],
+          "skillKeys": ["A base do segundo período distingue simples e composto."],
+          "prerequisiteKeys": ["olitef-arquiteto-fundamentos-a05-p02"],
+          "trackKeys": ["educacao-financeira-arquiteto"],
           "stage": "practice"
         },
         "variants": [
@@ -1200,27 +1068,19 @@
               "mode": "practice"
             },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 5,
-            "prerequisites": [
-              "olitef-arquiteto-fundamentos-a05-p02"
-            ],
+            "prerequisites": ["olitef-arquiteto-fundamentos-a05-p02"],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -1248,11 +1108,7 @@
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
                         "answerLabel": "Seu valor em R$",
                         "answerHint": "Projeção didática com períodos mensais. Não arredonde os cálculos intermediários; arredonde o valor final aos centavos.",
-                        "inputSymbols": [
-                          "decimal",
-                          "fraction",
-                          "negative"
-                        ]
+                        "inputSymbols": ["decimal", "fraction", "negative"]
                       },
                       "initialState": {
                         "principalCents": 100000,
@@ -1312,11 +1168,7 @@
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
                           "answerLabel": "Seu valor em R$",
                           "answerHint": "Projeção didática com períodos mensais. Não arredonde os cálculos intermediários; arredonde o valor final aos centavos.",
-                          "inputSymbols": [
-                            "decimal",
-                            "fraction",
-                            "negative"
-                          ]
+                          "inputSymbols": ["decimal", "fraction", "negative"]
                         },
                         "initialState": {
                           "principalCents": 150000,
@@ -1387,9 +1239,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "A base do segundo período distingue simples e composto.",
@@ -1409,27 +1259,19 @@
               "mode": "practice"
             },
             "audience": "professional",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 5,
-            "prerequisites": [
-              "olitef-arquiteto-fundamentos-a05-p02"
-            ],
+            "prerequisites": ["olitef-arquiteto-fundamentos-a05-p02"],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -1457,11 +1299,7 @@
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
                         "answerLabel": "Seu valor em R$",
                         "answerHint": "Projeção didática com períodos mensais. Não arredonde os cálculos intermediários; arredonde o valor final aos centavos.",
-                        "inputSymbols": [
-                          "decimal",
-                          "fraction",
-                          "negative"
-                        ]
+                        "inputSymbols": ["decimal", "fraction", "negative"]
                       },
                       "initialState": {
                         "principalCents": 100000,
@@ -1521,11 +1359,7 @@
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
                           "answerLabel": "Seu valor em R$",
                           "answerHint": "Projeção didática com períodos mensais. Não arredonde os cálculos intermediários; arredonde o valor final aos centavos.",
-                          "inputSymbols": [
-                            "decimal",
-                            "fraction",
-                            "negative"
-                          ]
+                          "inputSymbols": ["decimal", "fraction", "negative"]
                         },
                         "initialState": {
                           "principalCents": 150000,
@@ -1596,9 +1430,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "A base do segundo período distingue simples e composto.",
@@ -1624,9 +1456,7 @@
           {
             "key": "objetivo",
             "observableResult": "Crescimento nominal precisa ser comparado à mudança de preços.",
-            "criterionKeys": [
-              "criterio-1"
-            ]
+            "criterionKeys": ["criterio-1"]
           }
         ],
         "criteria": [
@@ -1639,10 +1469,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
         "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
         "playtestProcedure": [],
@@ -1680,9 +1507,7 @@
               "status": "reviewed",
               "rationale": "Revisão editorial por faixa: Crescimento nominal precisa ser comparado à mudança de preços.",
               "objective": "Crescimento nominal precisa ser comparado à mudança de preços.",
-              "prerequisites": [
-                "Explicação da parte de vídeo indicada na fonte."
-              ],
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
                 "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -1695,15 +1520,9 @@
           "sourceNamespace": "informach.educacao-financeira",
           "sourceKey": "olitef-arquiteto-basico-experiencia-cesta",
           "sourceKind": "lab",
-          "skillKeys": [
-            "Crescimento nominal precisa ser comparado à mudança de preços."
-          ],
-          "prerequisiteKeys": [
-            "olitef-arquiteto-fundamentos-a06-p02"
-          ],
-          "trackKeys": [
-            "educacao-financeira-arquiteto"
-          ],
+          "skillKeys": ["Crescimento nominal precisa ser comparado à mudança de preços."],
+          "prerequisiteKeys": ["olitef-arquiteto-fundamentos-a06-p02"],
+          "trackKeys": ["educacao-financeira-arquiteto"],
           "stage": "practice"
         },
         "variants": [
@@ -1715,27 +1534,19 @@
               "mode": "practice"
             },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 5,
-            "prerequisites": [
-              "olitef-arquiteto-fundamentos-a06-p02"
-            ],
+            "prerequisites": ["olitef-arquiteto-fundamentos-a06-p02"],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -1763,11 +1574,7 @@
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
                         "answerLabel": "Resultado percentual (de 0 a 100 corresponde a 0% a 100%)",
                         "answerHint": "Use o percentual, como 12,5 para 12,5%. Valores negativos são aceitos. Arredonde a resposta final a duas casas decimais.",
-                        "inputSymbols": [
-                          "decimal",
-                          "fraction",
-                          "negative"
-                        ]
+                        "inputSymbols": ["decimal", "fraction", "negative"]
                       },
                       "initialState": {
                         "principalCents": 100000,
@@ -1827,11 +1634,7 @@
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
                           "answerLabel": "Resultado percentual (de 0 a 100 corresponde a 0% a 100%)",
                           "answerHint": "Use o percentual, como 12,5 para 12,5%. Valores negativos são aceitos. Arredonde a resposta final a duas casas decimais.",
-                          "inputSymbols": [
-                            "decimal",
-                            "fraction",
-                            "negative"
-                          ]
+                          "inputSymbols": ["decimal", "fraction", "negative"]
                         },
                         "initialState": {
                           "principalCents": 150000,
@@ -1902,9 +1705,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Crescimento nominal precisa ser comparado à mudança de preços.",
@@ -1924,27 +1725,19 @@
               "mode": "practice"
             },
             "audience": "professional",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 5,
-            "prerequisites": [
-              "olitef-arquiteto-fundamentos-a06-p02"
-            ],
+            "prerequisites": ["olitef-arquiteto-fundamentos-a06-p02"],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -1972,11 +1765,7 @@
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
                         "answerLabel": "Resultado percentual (de 0 a 100 corresponde a 0% a 100%)",
                         "answerHint": "Use o percentual, como 12,5 para 12,5%. Valores negativos são aceitos. Arredonde a resposta final a duas casas decimais.",
-                        "inputSymbols": [
-                          "decimal",
-                          "fraction",
-                          "negative"
-                        ]
+                        "inputSymbols": ["decimal", "fraction", "negative"]
                       },
                       "initialState": {
                         "principalCents": 100000,
@@ -2036,11 +1825,7 @@
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
                           "answerLabel": "Resultado percentual (de 0 a 100 corresponde a 0% a 100%)",
                           "answerHint": "Use o percentual, como 12,5 para 12,5%. Valores negativos são aceitos. Arredonde a resposta final a duas casas decimais.",
-                          "inputSymbols": [
-                            "decimal",
-                            "fraction",
-                            "negative"
-                          ]
+                          "inputSymbols": ["decimal", "fraction", "negative"]
                         },
                         "initialState": {
                           "principalCents": 150000,
@@ -2111,9 +1896,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Crescimento nominal precisa ser comparado à mudança de preços.",
@@ -2139,9 +1922,7 @@
           {
             "key": "objetivo",
             "observableResult": "Uma taxa maior não resolve uma data de acesso incompatível.",
-            "criterionKeys": [
-              "criterio-1"
-            ]
+            "criterionKeys": ["criterio-1"]
           }
         ],
         "criteria": [
@@ -2154,10 +1935,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
         "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
         "playtestProcedure": [],
@@ -2195,9 +1973,7 @@
               "status": "reviewed",
               "rationale": "Revisão editorial por faixa: Uma taxa maior não resolve uma data de acesso incompatível.",
               "objective": "Uma taxa maior não resolve uma data de acesso incompatível.",
-              "prerequisites": [
-                "Explicação da parte de vídeo indicada na fonte."
-              ],
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
                 "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -2210,15 +1986,9 @@
           "sourceNamespace": "informach.educacao-financeira",
           "sourceKey": "olitef-arquiteto-basico-experiencia-liquidez",
           "sourceKind": "lab",
-          "skillKeys": [
-            "Uma taxa maior não resolve uma data de acesso incompatível."
-          ],
-          "prerequisiteKeys": [
-            "olitef-arquiteto-fundamentos-a08-p02"
-          ],
-          "trackKeys": [
-            "educacao-financeira-arquiteto"
-          ],
+          "skillKeys": ["Uma taxa maior não resolve uma data de acesso incompatível."],
+          "prerequisiteKeys": ["olitef-arquiteto-fundamentos-a08-p02"],
+          "trackKeys": ["educacao-financeira-arquiteto"],
           "stage": "practice"
         },
         "variants": [
@@ -2230,27 +2000,19 @@
               "mode": "practice"
             },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 5,
-            "prerequisites": [
-              "olitef-arquiteto-fundamentos-a08-p02"
-            ],
+            "prerequisites": ["olitef-arquiteto-fundamentos-a08-p02"],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -2278,10 +2040,7 @@
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
                         "answerLabel": "O prazo atende à necessidade?",
                         "answerHint": "Projeção didática com períodos mensais. Não arredonde os cálculos intermediários; arredonde o valor final aos centavos.",
-                        "choices": [
-                          "Sim",
-                          "Não"
-                        ],
+                        "choices": ["Sim", "Não"],
                         "inputSymbols": []
                       },
                       "initialState": {
@@ -2342,10 +2101,7 @@
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
                           "answerLabel": "O prazo atende à necessidade?",
                           "answerHint": "Projeção didática com períodos mensais. Não arredonde os cálculos intermediários; arredonde o valor final aos centavos.",
-                          "choices": [
-                            "Sim",
-                            "Não"
-                          ],
+                          "choices": ["Sim", "Não"],
                           "inputSymbols": []
                         },
                         "initialState": {
@@ -2417,9 +2173,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Uma taxa maior não resolve uma data de acesso incompatível.",
@@ -2439,27 +2193,19 @@
               "mode": "practice"
             },
             "audience": "professional",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 5,
-            "prerequisites": [
-              "olitef-arquiteto-fundamentos-a08-p02"
-            ],
+            "prerequisites": ["olitef-arquiteto-fundamentos-a08-p02"],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -2487,10 +2233,7 @@
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
                         "answerLabel": "O prazo atende à necessidade?",
                         "answerHint": "Projeção didática com períodos mensais. Não arredonde os cálculos intermediários; arredonde o valor final aos centavos.",
-                        "choices": [
-                          "Sim",
-                          "Não"
-                        ],
+                        "choices": ["Sim", "Não"],
                         "inputSymbols": []
                       },
                       "initialState": {
@@ -2551,10 +2294,7 @@
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
                           "answerLabel": "O prazo atende à necessidade?",
                           "answerHint": "Projeção didática com períodos mensais. Não arredonde os cálculos intermediários; arredonde o valor final aos centavos.",
-                          "choices": [
-                            "Sim",
-                            "Não"
-                          ],
+                          "choices": ["Sim", "Não"],
                           "inputSymbols": []
                         },
                         "initialState": {
@@ -2626,9 +2366,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Uma taxa maior não resolve uma data de acesso incompatível.",
@@ -2654,9 +2392,7 @@
           {
             "key": "objetivo",
             "observableResult": "Preço de etiqueta, preço unitário e gasto para a necessidade podem divergir.",
-            "criterionKeys": [
-              "criterio-1"
-            ]
+            "criterionKeys": ["criterio-1"]
           }
         ],
         "criteria": [
@@ -2669,10 +2405,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
         "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
         "playtestProcedure": [],
@@ -2710,9 +2443,7 @@
               "status": "reviewed",
               "rationale": "Revisão editorial por faixa: Preço de etiqueta, preço unitário e gasto para a necessidade podem divergir.",
               "objective": "Preço de etiqueta, preço unitário e gasto para a necessidade podem divergir.",
-              "prerequisites": [
-                "Explicação da parte de vídeo indicada na fonte."
-              ],
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
                 "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -2728,12 +2459,8 @@
           "skillKeys": [
             "Preço de etiqueta, preço unitário e gasto para a necessidade podem divergir."
           ],
-          "prerequisiteKeys": [
-            "olitef-arquiteto-fundamentos-a03-p01"
-          ],
-          "trackKeys": [
-            "educacao-financeira-arquiteto"
-          ],
+          "prerequisiteKeys": ["olitef-arquiteto-fundamentos-a03-p01"],
+          "trackKeys": ["educacao-financeira-arquiteto"],
           "stage": "practice"
         },
         "variants": [
@@ -2745,27 +2472,19 @@
               "mode": "practice"
             },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 5,
-            "prerequisites": [
-              "olitef-arquiteto-fundamentos-a03-p01"
-            ],
+            "prerequisites": ["olitef-arquiteto-fundamentos-a03-p01"],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -2793,10 +2512,7 @@
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
                         "answerLabel": "Seu valor em R$",
                         "answerHint": "Use reais, como 12,50. Não é preciso escrever R$. Nos preços por kg, arredonde só a resposta final aos centavos.",
-                        "inputSymbols": [
-                          "decimal",
-                          "fraction"
-                        ]
+                        "inputSymbols": ["decimal", "fraction"]
                       },
                       "initialState": {
                         "kind": "shop",
@@ -2832,10 +2548,7 @@
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
                           "answerLabel": "Seu valor em R$",
                           "answerHint": "Use reais, como 12,50. Não é preciso escrever R$. Nos preços por kg, arredonde só a resposta final aos centavos.",
-                          "inputSymbols": [
-                            "decimal",
-                            "fraction"
-                          ]
+                          "inputSymbols": ["decimal", "fraction"]
                         },
                         "initialState": {
                           "kind": "shop",
@@ -2882,9 +2595,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Preço de etiqueta, preço unitário e gasto para a necessidade podem divergir.",
@@ -2904,27 +2615,19 @@
               "mode": "practice"
             },
             "audience": "professional",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 5,
-            "prerequisites": [
-              "olitef-arquiteto-fundamentos-a03-p01"
-            ],
+            "prerequisites": ["olitef-arquiteto-fundamentos-a03-p01"],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -2952,10 +2655,7 @@
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
                         "answerLabel": "Seu valor em R$",
                         "answerHint": "Use reais, como 12,50. Não é preciso escrever R$. Nos preços por kg, arredonde só a resposta final aos centavos.",
-                        "inputSymbols": [
-                          "decimal",
-                          "fraction"
-                        ]
+                        "inputSymbols": ["decimal", "fraction"]
                       },
                       "initialState": {
                         "kind": "shop",
@@ -2991,10 +2691,7 @@
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
                           "answerLabel": "Seu valor em R$",
                           "answerHint": "Use reais, como 12,50. Não é preciso escrever R$. Nos preços por kg, arredonde só a resposta final aos centavos.",
-                          "inputSymbols": [
-                            "decimal",
-                            "fraction"
-                          ]
+                          "inputSymbols": ["decimal", "fraction"]
                         },
                         "initialState": {
                           "kind": "shop",
@@ -3041,9 +2738,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Preço de etiqueta, preço unitário e gasto para a necessidade podem divergir.",
@@ -3069,9 +2764,7 @@
           {
             "key": "objetivo",
             "observableResult": "Uma dívida e uma participação criam relações diferentes; resultado não é promessa.",
-            "criterionKeys": [
-              "criterio-1"
-            ]
+            "criterionKeys": ["criterio-1"]
           }
         ],
         "criteria": [
@@ -3084,10 +2777,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
         "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
         "playtestProcedure": [],
@@ -3125,9 +2815,7 @@
               "status": "reviewed",
               "rationale": "Revisão editorial por faixa: Uma dívida e uma participação criam relações diferentes; resultado não é promessa.",
               "objective": "Uma dívida e uma participação criam relações diferentes; resultado não é promessa.",
-              "prerequisites": [
-                "Explicação da parte de vídeo indicada na fonte."
-              ],
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
                 "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -3143,12 +2831,8 @@
           "skillKeys": [
             "Uma dívida e uma participação criam relações diferentes; resultado não é promessa."
           ],
-          "prerequisiteKeys": [
-            "olitef-arquiteto-fundamentos-a12-p01"
-          ],
-          "trackKeys": [
-            "educacao-financeira-arquiteto"
-          ],
+          "prerequisiteKeys": ["olitef-arquiteto-fundamentos-a12-p01"],
+          "trackKeys": ["educacao-financeira-arquiteto"],
           "stage": "practice"
         },
         "variants": [
@@ -3160,27 +2844,19 @@
               "mode": "practice"
             },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 5,
-            "prerequisites": [
-              "olitef-arquiteto-fundamentos-a12-p01"
-            ],
+            "prerequisites": ["olitef-arquiteto-fundamentos-a12-p01"],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -3339,9 +3015,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Uma dívida e uma participação criam relações diferentes; resultado não é promessa.",
@@ -3361,27 +3035,19 @@
               "mode": "practice"
             },
             "audience": "professional",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 5,
-            "prerequisites": [
-              "olitef-arquiteto-fundamentos-a12-p01"
-            ],
+            "prerequisites": ["olitef-arquiteto-fundamentos-a12-p01"],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -3540,9 +3206,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Uma dívida e uma participação criam relações diferentes; resultado não é promessa.",

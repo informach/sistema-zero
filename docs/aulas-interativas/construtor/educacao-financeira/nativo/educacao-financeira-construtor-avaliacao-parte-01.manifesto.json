@@ -163,10 +163,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
         "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
         "playtestProcedure": [],
@@ -204,9 +201,7 @@
               "status": "reviewed",
               "rationale": "Revisão editorial por faixa: Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
               "objective": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
-              "prerequisites": [
-                "Explicação da parte de vídeo indicada na fonte."
-              ],
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
                 "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
                 "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -223,9 +218,7 @@
             "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos."
           ],
           "prerequisiteKeys": [],
-          "trackKeys": [
-            "educacao-financeira-construtor"
-          ],
+          "trackKeys": ["educacao-financeira-construtor"],
           "stage": "assessment"
         },
         "variants": [
@@ -237,11 +230,7 @@
               "mode": "assessment"
             },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
@@ -253,9 +242,7 @@
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -276,10 +263,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            25,
-                            25
-                          ],
+                          "origin": [25, 25],
                           "width": 550,
                           "height": 220,
                           "color": "teal",
@@ -287,20 +271,14 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            75
-                          ],
+                          "origin": [50, 75],
                           "text": "O que foi informado?",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            135
-                          ],
+                          "origin": [50, 135],
                           "text": "Compare a função e as condições.",
                           "size": 22,
                           "color": "ink"
@@ -345,9 +323,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -376,10 +352,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            25,
-                            25
-                          ],
+                          "origin": [25, 25],
                           "width": 550,
                           "height": 220,
                           "color": "teal",
@@ -387,20 +360,14 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            75
-                          ],
+                          "origin": [50, 75],
                           "text": "O que foi informado?",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            135
-                          ],
+                          "origin": [50, 135],
                           "text": "Compare a função e as condições.",
                           "size": 22,
                           "color": "ink"
@@ -445,9 +412,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-2"
-                ],
+                "criterionKeys": ["criterio-2"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -476,10 +441,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            25,
-                            25
-                          ],
+                          "origin": [25, 25],
                           "width": 550,
                           "height": 220,
                           "color": "teal",
@@ -487,20 +449,14 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            75
-                          ],
+                          "origin": [50, 75],
                           "text": "O que foi informado?",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            135
-                          ],
+                          "origin": [50, 135],
                           "text": "Compare a função e as condições.",
                           "size": 22,
                           "color": "ink"
@@ -545,9 +501,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-3"
-                ],
+                "criterionKeys": ["criterio-3"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -576,10 +530,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            25,
-                            25
-                          ],
+                          "origin": [25, 25],
                           "width": 550,
                           "height": 220,
                           "color": "teal",
@@ -587,20 +538,14 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            75
-                          ],
+                          "origin": [50, 75],
                           "text": "O que foi informado?",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            135
-                          ],
+                          "origin": [50, 135],
                           "text": "Compare a função e as condições.",
                           "size": 22,
                           "color": "ink"
@@ -645,9 +590,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-4"
-                ],
+                "criterionKeys": ["criterio-4"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -676,10 +619,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            25,
-                            25
-                          ],
+                          "origin": [25, 25],
                           "width": 550,
                           "height": 220,
                           "color": "teal",
@@ -687,20 +627,14 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            75
-                          ],
+                          "origin": [50, 75],
                           "text": "O que foi informado?",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            135
-                          ],
+                          "origin": [50, 135],
                           "text": "Compare a função e as condições.",
                           "size": 22,
                           "color": "ink"
@@ -745,9 +679,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-5"
-                ],
+                "criterionKeys": ["criterio-5"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -776,10 +708,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            25,
-                            25
-                          ],
+                          "origin": [25, 25],
                           "width": 550,
                           "height": 220,
                           "color": "teal",
@@ -787,20 +716,14 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            75
-                          ],
+                          "origin": [50, 75],
                           "text": "O que foi informado?",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            135
-                          ],
+                          "origin": [50, 135],
                           "text": "Compare a função e as condições.",
                           "size": 22,
                           "color": "ink"
@@ -845,9 +768,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-6"
-                ],
+                "criterionKeys": ["criterio-6"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -876,10 +797,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            25,
-                            25
-                          ],
+                          "origin": [25, 25],
                           "width": 550,
                           "height": 220,
                           "color": "teal",
@@ -887,20 +805,14 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            75
-                          ],
+                          "origin": [50, 75],
                           "text": "O que foi informado?",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            135
-                          ],
+                          "origin": [50, 135],
                           "text": "Compare a função e as condições.",
                           "size": 22,
                           "color": "ink"
@@ -945,9 +857,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-7"
-                ],
+                "criterionKeys": ["criterio-7"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -976,10 +886,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            25,
-                            25
-                          ],
+                          "origin": [25, 25],
                           "width": 550,
                           "height": 220,
                           "color": "teal",
@@ -987,20 +894,14 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            75
-                          ],
+                          "origin": [50, 75],
                           "text": "O que foi informado?",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            135
-                          ],
+                          "origin": [50, 135],
                           "text": "Compare a função e as condições.",
                           "size": 22,
                           "color": "ink"
@@ -1045,9 +946,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-8"
-                ],
+                "criterionKeys": ["criterio-8"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -1076,10 +975,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            25,
-                            25
-                          ],
+                          "origin": [25, 25],
                           "width": 550,
                           "height": 220,
                           "color": "teal",
@@ -1087,20 +983,14 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            75
-                          ],
+                          "origin": [50, 75],
                           "text": "O que foi informado?",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            135
-                          ],
+                          "origin": [50, 135],
                           "text": "Compare a função e as condições.",
                           "size": 22,
                           "color": "ink"
@@ -1145,9 +1035,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-9"
-                ],
+                "criterionKeys": ["criterio-9"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -1176,10 +1064,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            25,
-                            25
-                          ],
+                          "origin": [25, 25],
                           "width": 550,
                           "height": 220,
                           "color": "teal",
@@ -1187,20 +1072,14 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            75
-                          ],
+                          "origin": [50, 75],
                           "text": "O que foi informado?",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            135
-                          ],
+                          "origin": [50, 135],
                           "text": "Compare a função e as condições.",
                           "size": 22,
                           "color": "ink"
@@ -1245,9 +1124,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-10"
-                ],
+                "criterionKeys": ["criterio-10"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -1276,10 +1153,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            25,
-                            25
-                          ],
+                          "origin": [25, 25],
                           "width": 550,
                           "height": 220,
                           "color": "teal",
@@ -1287,20 +1161,14 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            75
-                          ],
+                          "origin": [50, 75],
                           "text": "O que foi informado?",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            135
-                          ],
+                          "origin": [50, 135],
                           "text": "Compare a função e as condições.",
                           "size": 22,
                           "color": "ink"
@@ -1345,9 +1213,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-11"
-                ],
+                "criterionKeys": ["criterio-11"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -1376,10 +1242,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            25,
-                            25
-                          ],
+                          "origin": [25, 25],
                           "width": 550,
                           "height": 220,
                           "color": "teal",
@@ -1387,20 +1250,14 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            75
-                          ],
+                          "origin": [50, 75],
                           "text": "O que foi informado?",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            135
-                          ],
+                          "origin": [50, 135],
                           "text": "Compare a função e as condições.",
                           "size": 22,
                           "color": "ink"
@@ -1445,9 +1302,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-12"
-                ],
+                "criterionKeys": ["criterio-12"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -1476,10 +1331,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            25,
-                            25
-                          ],
+                          "origin": [25, 25],
                           "width": 550,
                           "height": 220,
                           "color": "teal",
@@ -1487,20 +1339,14 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            75
-                          ],
+                          "origin": [50, 75],
                           "text": "O que foi informado?",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            135
-                          ],
+                          "origin": [50, 135],
                           "text": "Compare a função e as condições.",
                           "size": 22,
                           "color": "ink"
@@ -1545,9 +1391,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-13"
-                ],
+                "criterionKeys": ["criterio-13"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -1576,10 +1420,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            25,
-                            25
-                          ],
+                          "origin": [25, 25],
                           "width": 550,
                           "height": 220,
                           "color": "teal",
@@ -1587,20 +1428,14 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            75
-                          ],
+                          "origin": [50, 75],
                           "text": "O que foi informado?",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            135
-                          ],
+                          "origin": [50, 135],
                           "text": "Compare a função e as condições.",
                           "size": 22,
                           "color": "ink"
@@ -1645,9 +1480,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-14"
-                ],
+                "criterionKeys": ["criterio-14"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -1676,10 +1509,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            25,
-                            25
-                          ],
+                          "origin": [25, 25],
                           "width": 550,
                           "height": 220,
                           "color": "teal",
@@ -1687,20 +1517,14 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            75
-                          ],
+                          "origin": [50, 75],
                           "text": "O que foi informado?",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            135
-                          ],
+                          "origin": [50, 135],
                           "text": "Compare a função e as condições.",
                           "size": 22,
                           "color": "ink"
@@ -1745,9 +1569,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-15"
-                ],
+                "criterionKeys": ["criterio-15"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -1767,11 +1589,7 @@
               "mode": "assessment"
             },
             "audience": "professional",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
             "requiredChanges": [],
@@ -1783,9 +1601,7 @@
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
             ],
-            "alternatives": [
-              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
-            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
             "steps": [
               {
                 "key": "etapa-1",
@@ -1806,10 +1622,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            25,
-                            25
-                          ],
+                          "origin": [25, 25],
                           "width": 550,
                           "height": 220,
                           "color": "teal",
@@ -1817,20 +1630,14 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            75
-                          ],
+                          "origin": [50, 75],
                           "text": "O que foi informado?",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            135
-                          ],
+                          "origin": [50, 135],
                           "text": "Compare a função e as condições.",
                           "size": 22,
                           "color": "ink"
@@ -1875,9 +1682,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-1"
-                ],
+                "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -1906,10 +1711,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            25,
-                            25
-                          ],
+                          "origin": [25, 25],
                           "width": 550,
                           "height": 220,
                           "color": "teal",
@@ -1917,20 +1719,14 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            75
-                          ],
+                          "origin": [50, 75],
                           "text": "O que foi informado?",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            135
-                          ],
+                          "origin": [50, 135],
                           "text": "Compare a função e as condições.",
                           "size": 22,
                           "color": "ink"
@@ -1975,9 +1771,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-2"
-                ],
+                "criterionKeys": ["criterio-2"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -2006,10 +1800,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            25,
-                            25
-                          ],
+                          "origin": [25, 25],
                           "width": 550,
                           "height": 220,
                           "color": "teal",
@@ -2017,20 +1808,14 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            75
-                          ],
+                          "origin": [50, 75],
                           "text": "O que foi informado?",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            135
-                          ],
+                          "origin": [50, 135],
                           "text": "Compare a função e as condições.",
                           "size": 22,
                           "color": "ink"
@@ -2075,9 +1860,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-3"
-                ],
+                "criterionKeys": ["criterio-3"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -2106,10 +1889,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            25,
-                            25
-                          ],
+                          "origin": [25, 25],
                           "width": 550,
                           "height": 220,
                           "color": "teal",
@@ -2117,20 +1897,14 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            75
-                          ],
+                          "origin": [50, 75],
                           "text": "O que foi informado?",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            135
-                          ],
+                          "origin": [50, 135],
                           "text": "Compare a função e as condições.",
                           "size": 22,
                           "color": "ink"
@@ -2175,9 +1949,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-4"
-                ],
+                "criterionKeys": ["criterio-4"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -2206,10 +1978,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            25,
-                            25
-                          ],
+                          "origin": [25, 25],
                           "width": 550,
                           "height": 220,
                           "color": "teal",
@@ -2217,20 +1986,14 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            75
-                          ],
+                          "origin": [50, 75],
                           "text": "O que foi informado?",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            135
-                          ],
+                          "origin": [50, 135],
                           "text": "Compare a função e as condições.",
                           "size": 22,
                           "color": "ink"
@@ -2275,9 +2038,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-5"
-                ],
+                "criterionKeys": ["criterio-5"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -2306,10 +2067,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            25,
-                            25
-                          ],
+                          "origin": [25, 25],
                           "width": 550,
                           "height": 220,
                           "color": "teal",
@@ -2317,20 +2075,14 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            75
-                          ],
+                          "origin": [50, 75],
                           "text": "O que foi informado?",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            135
-                          ],
+                          "origin": [50, 135],
                           "text": "Compare a função e as condições.",
                           "size": 22,
                           "color": "ink"
@@ -2375,9 +2127,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-6"
-                ],
+                "criterionKeys": ["criterio-6"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -2406,10 +2156,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            25,
-                            25
-                          ],
+                          "origin": [25, 25],
                           "width": 550,
                           "height": 220,
                           "color": "teal",
@@ -2417,20 +2164,14 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            75
-                          ],
+                          "origin": [50, 75],
                           "text": "O que foi informado?",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            135
-                          ],
+                          "origin": [50, 135],
                           "text": "Compare a função e as condições.",
                           "size": 22,
                           "color": "ink"
@@ -2475,9 +2216,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-7"
-                ],
+                "criterionKeys": ["criterio-7"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -2506,10 +2245,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            25,
-                            25
-                          ],
+                          "origin": [25, 25],
                           "width": 550,
                           "height": 220,
                           "color": "teal",
@@ -2517,20 +2253,14 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            75
-                          ],
+                          "origin": [50, 75],
                           "text": "O que foi informado?",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            135
-                          ],
+                          "origin": [50, 135],
                           "text": "Compare a função e as condições.",
                           "size": 22,
                           "color": "ink"
@@ -2575,9 +2305,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-8"
-                ],
+                "criterionKeys": ["criterio-8"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -2606,10 +2334,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            25,
-                            25
-                          ],
+                          "origin": [25, 25],
                           "width": 550,
                           "height": 220,
                           "color": "teal",
@@ -2617,20 +2342,14 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            75
-                          ],
+                          "origin": [50, 75],
                           "text": "O que foi informado?",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            135
-                          ],
+                          "origin": [50, 135],
                           "text": "Compare a função e as condições.",
                           "size": 22,
                           "color": "ink"
@@ -2675,9 +2394,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-9"
-                ],
+                "criterionKeys": ["criterio-9"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -2706,10 +2423,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            25,
-                            25
-                          ],
+                          "origin": [25, 25],
                           "width": 550,
                           "height": 220,
                           "color": "teal",
@@ -2717,20 +2431,14 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            75
-                          ],
+                          "origin": [50, 75],
                           "text": "O que foi informado?",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            135
-                          ],
+                          "origin": [50, 135],
                           "text": "Compare a função e as condições.",
                           "size": 22,
                           "color": "ink"
@@ -2775,9 +2483,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-10"
-                ],
+                "criterionKeys": ["criterio-10"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -2806,10 +2512,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            25,
-                            25
-                          ],
+                          "origin": [25, 25],
                           "width": 550,
                           "height": 220,
                           "color": "teal",
@@ -2817,20 +2520,14 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            75
-                          ],
+                          "origin": [50, 75],
                           "text": "O que foi informado?",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            135
-                          ],
+                          "origin": [50, 135],
                           "text": "Compare a função e as condições.",
                           "size": 22,
                           "color": "ink"
@@ -2875,9 +2572,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-11"
-                ],
+                "criterionKeys": ["criterio-11"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -2906,10 +2601,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            25,
-                            25
-                          ],
+                          "origin": [25, 25],
                           "width": 550,
                           "height": 220,
                           "color": "teal",
@@ -2917,20 +2609,14 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            75
-                          ],
+                          "origin": [50, 75],
                           "text": "O que foi informado?",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            135
-                          ],
+                          "origin": [50, 135],
                           "text": "Compare a função e as condições.",
                           "size": 22,
                           "color": "ink"
@@ -2975,9 +2661,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-12"
-                ],
+                "criterionKeys": ["criterio-12"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -3006,10 +2690,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            25,
-                            25
-                          ],
+                          "origin": [25, 25],
                           "width": 550,
                           "height": 220,
                           "color": "teal",
@@ -3017,20 +2698,14 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            75
-                          ],
+                          "origin": [50, 75],
                           "text": "O que foi informado?",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            135
-                          ],
+                          "origin": [50, 135],
                           "text": "Compare a função e as condições.",
                           "size": 22,
                           "color": "ink"
@@ -3075,9 +2750,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-13"
-                ],
+                "criterionKeys": ["criterio-13"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -3106,10 +2779,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            25,
-                            25
-                          ],
+                          "origin": [25, 25],
                           "width": 550,
                           "height": 220,
                           "color": "teal",
@@ -3117,20 +2787,14 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            75
-                          ],
+                          "origin": [50, 75],
                           "text": "O que foi informado?",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            135
-                          ],
+                          "origin": [50, 135],
                           "text": "Compare a função e as condições.",
                           "size": 22,
                           "color": "ink"
@@ -3175,9 +2839,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-14"
-                ],
+                "criterionKeys": ["criterio-14"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
@@ -3206,10 +2868,7 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [
-                            25,
-                            25
-                          ],
+                          "origin": [25, 25],
                           "width": 550,
                           "height": 220,
                           "color": "teal",
@@ -3217,20 +2876,14 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            75
-                          ],
+                          "origin": [50, 75],
                           "text": "O que foi informado?",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [
-                            50,
-                            135
-                          ],
+                          "origin": [50, 135],
                           "text": "Compare a função e as condições.",
                           "size": 22,
                           "color": "ink"
@@ -3275,9 +2928,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "criterio-15"
-                ],
+                "criterionKeys": ["criterio-15"],
                 "assets": [],
                 "learning": {
                   "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",

@@ -92,9 +92,9 @@ def generate():
         readme+='Apresentação dos vídeos: Helena ou Júlio, a definir. Nas atividades: Zappy com instruções curtas e controle Ouvir sob demanda; áudio ElevenLabs ainda não produzido. Gravação, integração nativa, ensaio e publicação são etapas seguintes.\n'
         (dst/'README.md').write_text(readme,encoding='utf-8')
     (ROOT/'educadores/README.md').write_text('# Cursos para professores e educadores\n\n- [Educação financeira](educacao-financeira/README.md).\n',encoding='utf-8')
-    (COMMON/'_producao/REPRODUCAO.md').write_text('# Fontes editoriais e reprodução\n\nOs geradores foram executados num diretório de trabalho separado. As fontes aqui preservam essa estrutura intermediária; não são comandos de implantação. Antes de executar, configure BASE e os caminhos para um diretório de construção e rode o organizador para distribuir os resultados pelos públicos. Os JSONs de curso, bancos, apostila e falas são as fontes locais para revisão. Não há publicação nem importação automática.\n',encoding='utf-8')
+    # REPRODUCAO.md é o contrato operacional mantido no repositório; não sobrescrever.
     readme=(COMMON/'README.md').read_text(encoding='utf-8').replace('COMECE-AQUI.html','index.html')
-    readme+='\n\n## Pastas dos cursos\n\n'
+    readme=readme.split('\n\n## Pastas dos cursos')[0]+'\n\n## Pastas dos cursos\n\n'
     for c in courses:
         relative=Path(os.path.relpath(TARGETS[c['profile']]/'README.md',COMMON)).as_posix()
         readme+='- ['+c['name']+']('+relative+').\n'
