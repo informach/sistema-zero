@@ -154,6 +154,7 @@ export function TrackChest({
     const disco = (
       <span
         aria-hidden
+        data-centro-do-no
         className={cn(
           'kids-node kids-node--chest relative',
           estado === 'fechado'

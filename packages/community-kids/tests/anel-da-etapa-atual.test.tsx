@@ -70,3 +70,36 @@ describe('o anel da etapa atual', () => {
       expect(nome?.className.includes(compacta ? '100%+2rem' : '100%+2.25rem')).toBe(true)
     })
 })
+
+describe('o caminho em curva', () => {
+  for (const compacta of [false, true])
+    test(`${compacta ? 'compacta' : 'Faísca'}: o centro de cada nó é um ponto da curva, que sai dele na vertical`, () => {
+      // O happy-dom não tem layout: a largura medida do trecho vira 600px.
+      const original = HTMLElement.prototype.getBoundingClientRect
+      HTMLElement.prototype.getBoundingClientRect = () =>
+        ({ x: 0, y: 0, top: 0, left: 0, right: 600, bottom: 0, width: 600, height: 0 }) as DOMRect
+      try {
+        const view = render(
+          <FaiscaTrilha track={trilha} viewerId="v" readOnly compacta={compacta} />,
+        )
+        const lista = view.container.querySelector('ol[aria-label="Etapas da trilha"]')
+        const d = lista?.parentElement?.querySelector(':scope > svg path')?.getAttribute('d') ?? ''
+        const nos = [...(lista?.children ?? [])] as HTMLElement[]
+        expect(nos).toHaveLength(3)
+        nos.forEach((li, index) => {
+          const { left, top } = li.style
+          const x = Number.parseFloat(left)
+          const y = Number.parseFloat(top)
+          // O nó vai para o ponto em pixels (não para uma conta em CSS que pode divergir da curva).
+          expect(left.endsWith('px')).toBe(true)
+          const centro = `${index === 0 ? 'M' : 'L'}${x} ${y}`
+          expect(d.includes(centro)).toBe(true)
+          // Do centro, a faixa desce reta (mesmo x) até passar do nó, e só então faz a curva.
+          if (index < nos.length - 1)
+            expect(d.split(centro)[1]?.trimStart().startsWith(`L${x} `)).toBe(true)
+        })
+      } finally {
+        HTMLElement.prototype.getBoundingClientRect = original
+      }
+    })
+})

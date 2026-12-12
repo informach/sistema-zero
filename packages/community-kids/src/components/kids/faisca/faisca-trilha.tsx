@@ -49,27 +49,42 @@ export function amplitudeDoCaminho(largura: number): number {
 
 /**
  * O traçado do caminho entre os nós: de um lado para o outro, um "S" suave; entre dois nós do mesmo
- * lado, uma barriga para fora (como na referência).
+ * lado, uma barriga para fora (como na referência). A faixa passa pelo centro de cada nó e sai dele
+ * na vertical (um trecho reto do raio do nó, mais um pouco, embaixo e em cima): assim ela aparece
+ * saindo do meio do nó, e não de um lado dele, mesmo onde a curva vira forte.
  */
 export function curvaDoCaminho(
-  pontos: readonly { x: number; y: number }[],
+  pontos: readonly { x: number; y: number; raio: number }[],
   centro: number,
   amplitude: number,
 ): string {
-  return pontos
-    .map((p, index) => {
-      if (index === 0) return `M${p.x} ${p.y}`
-      const antes = pontos[index - 1] ?? p
-      const altura = p.y - antes.y
-      if (Math.abs(antes.x - p.x) < 1) {
-        // Os dois pontos de controle a 4/3 da barriga: o meio da curva sai a 0,55 da amplitude.
-        const fora = Math.sign(p.x - centro) || 1
-        const cx = p.x + fora * amplitude * 0.55 * (4 / 3)
-        return `C${cx} ${antes.y + altura * 0.3}, ${cx} ${p.y - altura * 0.3}, ${p.x} ${p.y}`
-      }
-      return `C${antes.x} ${antes.y + altura * 0.45}, ${p.x} ${p.y - altura * 0.45}, ${p.x} ${p.y}`
-    })
-    .join(' ')
+  const partes: string[] = []
+  pontos.forEach((p, index) => {
+    if (index === 0) {
+      partes.push(`M${p.x} ${p.y}`)
+      return
+    }
+    const antes = pontos[index - 1] ?? p
+    const saida = antes.y + antes.raio + 4
+    const chegada = p.y - p.raio - 4
+    const meio = (chegada - saida) / 2
+    partes.push(`L${antes.x} ${saida}`)
+    if (Math.abs(antes.x - p.x) < 1) {
+      // A barriga: sai e chega na vertical e passa pelo ponto mais de fora (0,4 da amplitude),
+      // com alças longas para a volta ficar redonda.
+      const fora = Math.sign(p.x - centro) || 1
+      const bx = p.x + fora * amplitude * 0.4
+      const by = saida + meio
+      partes.push(
+        `C${antes.x} ${saida + meio * 0.75}, ${bx} ${by - meio * 0.75}, ${bx} ${by}`,
+        `C${bx} ${by + meio * 0.75}, ${p.x} ${chegada - meio * 0.75}, ${p.x} ${chegada}`,
+      )
+    } else {
+      partes.push(`C${antes.x} ${saida + meio}, ${p.x} ${chegada - meio}, ${p.x} ${chegada}`)
+    }
+    partes.push(`L${p.x} ${p.y}`)
+  })
+  return partes.join(' ')
 }
 
 /**
@@ -406,9 +421,9 @@ function Caminho({
 }
 
 /**
- * Um trecho do caminho: as etapas e o baú da unidade (o último nó dela), em curva. Os nós ficam no
- * lugar pelo CSS (o mesmo `AMPLITUDE_CSS` da conta em pixels), então já vêm certos do servidor; o
- * caminho e a largura dos nomes esperam a largura medida no navegador.
+ * Um trecho do caminho: as etapas e o baú da unidade (o último nó dela), em curva. Do servidor, os
+ * nós vêm no lugar pelo CSS (o `AMPLITUDE_CSS`, a mesma conta); medida a largura no navegador, os
+ * nós, a curva e a largura dos nomes saem todos dos mesmos pontos em pixels.
  */
 function Trecho({
   track,
@@ -446,9 +461,10 @@ function Trecho({
   const altura = topo + Math.max(0, paradas.length - 1) * linha + linha / 2
   const amplitude = amplitudeDoCaminho(largura)
   const pontos = largura
-    ? paradas.map((_, index) => ({
+    ? paradas.map((parada, index) => ({
         x: largura / 2 + ladoDaEtapa(index) * amplitude,
         y: topo + index * linha,
+        raio: raioDoNo(parada, indiceAtual, compacta, inventor),
       }))
     : []
   const curva = curvaDoCaminho(pontos, largura / 2, amplitude)
@@ -482,8 +498,11 @@ function Trecho({
       <ol aria-label="Etapas da trilha" className="absolute inset-0 m-0 list-none p-0">
         {paradas.map((parada, index) => {
           const lado = ladoDaEtapa(index)
+          // Medida a largura, o nó vai para o MESMO ponto (em pixels) por onde a curva passa: os dois
+          // mudam juntos na mesma renderização, e o centro do círculo fica sempre sobre a faixa.
+          // Antes da medida (no servidor), a mesma conta em CSS.
           const lugar = {
-            left: `calc(50% + ${lado} * ${AMPLITUDE_CSS})`,
+            left: pontos[index]?.x ?? `calc(50% + ${lado} * ${AMPLITUDE_CSS})`,
             top: topo + index * linha,
             transform: 'translate(-50%, -50%)',
           }
@@ -541,6 +560,18 @@ function Trecho({
       </ol>
     </div>
   )
+}
+
+/**
+ * O raio do que se vê do nó (o círculo, ou o anel na etapa de agora), para a faixa sair dele na
+ * vertical: na Faísca 56px (o de agora, 72px mais o anel de 16,5px); no compacto 48px (o de agora,
+ * 56px mais 14px; no Inventor, 48px mais 14px). O baú tem o tamanho das etapas.
+ */
+function raioDoNo(parada: Parada, indiceAtual: number, compacta: boolean, inventor: boolean) {
+  const agora = parada.tipo === 'etapa' && parada.indice === indiceAtual
+  if (!agora) return compacta ? 48 : 56
+  if (!compacta) return 72 + 16.5
+  return inventor ? 48 + 14 : 56 + 14
 }
 
 /**
@@ -614,13 +645,19 @@ function Etapa({
       <EtapaCompacta {...{ item, href, agora, numero, nomeAEsquerda, status, inventor, espaco }} />
     )
   const no = item.done ? (
-    <span className="grid size-28 place-items-center rounded-full bg-(--sz-yellow) text-[#7a4a00] shadow-[0_9px_0_#b98100]">
+    <span
+      data-centro-do-no
+      className="grid size-28 place-items-center rounded-full bg-(--sz-yellow) text-[#7a4a00] shadow-[0_9px_0_#b98100]"
+    >
       <Check className="size-14" strokeWidth={3.5} aria-hidden />
     </span>
   ) : agora ? (
     <span className="relative grid">
       <AnelDoAtual degrau={9} folga={12} />
-      <span className="relative grid size-36 place-items-center rounded-full bg-(--sz-action) text-white shadow-[0_9px_0_var(--sz-action-step)]">
+      <span
+        data-centro-do-no
+        className="relative grid size-36 place-items-center rounded-full bg-(--sz-action) text-white shadow-[0_9px_0_var(--sz-action-step)]"
+      >
         <Play className="size-16" fill="currentColor" aria-hidden />
         <span className="absolute bottom-[calc(100%+1.25rem)] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-[1.1rem] bg-white px-6 py-3 font-black text-(--sz-action) text-2xl shadow-[0_0_0_2px_var(--sz-line),0_5px_0_2px_var(--sz-card-step)]">
           {status.action}
@@ -628,7 +665,10 @@ function Etapa({
       </span>
     </span>
   ) : (
-    <span className="grid size-28 place-items-center rounded-full bg-[#d7dfeb] font-black text-4xl text-[#5f6d89] shadow-[0_9px_0_#aebbd0]">
+    <span
+      data-centro-do-no
+      className="grid size-28 place-items-center rounded-full bg-[#d7dfeb] font-black text-4xl text-[#5f6d89] shadow-[0_9px_0_#aebbd0]"
+    >
       {numero}
     </span>
   )
@@ -739,13 +779,19 @@ function EtapaCompacta({
   if (inventor && agora)
     return <EtapaAgoraDoInventor {...{ item, href, numero, nomeAEsquerda, status, espaco }} />
   const no = item.done ? (
-    <span className="grid size-24 place-items-center rounded-full bg-(--sz-yellow) text-[#7a4a00] shadow-[0_8px_0_#b98100]">
+    <span
+      data-centro-do-no
+      className="grid size-24 place-items-center rounded-full bg-(--sz-yellow) text-[#7a4a00] shadow-[0_8px_0_#b98100]"
+    >
       <Check className="size-11" strokeWidth={3.5} aria-hidden />
     </span>
   ) : agora ? (
     <span className="relative grid">
       <AnelDoAtual degrau={8} folga={10} />
-      <span className="relative grid size-28 place-items-center rounded-full bg-(--sz-action) text-white shadow-[0_8px_0_var(--sz-action-step)]">
+      <span
+        data-centro-do-no
+        className="relative grid size-28 place-items-center rounded-full bg-(--sz-action) text-white shadow-[0_8px_0_var(--sz-action-step)]"
+      >
         <Play className="size-12" fill="currentColor" aria-hidden />
         <span className="absolute bottom-[calc(100%+1.25rem)] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-2xl bg-white px-5 py-2 font-black text-(--sz-action) text-xl shadow-[0_0_0_2px_var(--sz-line),0_5px_0_2px_var(--sz-card-step)]">
           {status.action}
@@ -753,7 +799,10 @@ function EtapaCompacta({
       </span>
     </span>
   ) : (
-    <span className="grid size-24 place-items-center rounded-full bg-[#d7dfeb] font-black text-3xl text-[#5f6d89] shadow-[0_8px_0_#aebbd0]">
+    <span
+      data-centro-do-no
+      className="grid size-24 place-items-center rounded-full bg-[#d7dfeb] font-black text-3xl text-[#5f6d89] shadow-[0_8px_0_#aebbd0]"
+    >
       {numero}
     </span>
   )
@@ -830,7 +879,10 @@ function EtapaAgoraDoInventor({
     <span className="relative flex items-center">
       <span className="relative grid">
         <AnelDoAtual degrau={8} folga={10} cor="rgb(107 63 209 / 0.18)" />
-        <span className="relative grid size-24 place-items-center rounded-full bg-[#6b3fd1] text-white shadow-[0_8px_0_#4a2a9c]">
+        <span
+          data-centro-do-no
+          className="relative grid size-24 place-items-center rounded-full bg-[#6b3fd1] text-white shadow-[0_8px_0_#4a2a9c]"
+        >
           <Play className="size-11" fill="currentColor" aria-hidden />
         </span>
       </span>
