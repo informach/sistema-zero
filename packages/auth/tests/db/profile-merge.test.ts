@@ -574,6 +574,88 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
     ).toBeInstanceOf(ProfileMergeNotAllowedError)
   })
 
+  test('o responsável companheiro inicia a junção com a mesma permissão, mantendo o consenso dos afetados', async () => {
+    const student = await learnerWithTicket()
+    await school().redeemTicket(claimsOf(), {
+      code: student.code,
+      birthDate: '2016-03-14',
+      mode: 'take_provisional',
+    })
+    await nominateGuardian(student.provisionalId)
+    const target = await familyChild()
+    const second = await fixture.session()
+    for (const profileId of [student.provisionalId, target]) {
+      await conn.db
+        .update(profileGuardians)
+        .set({ role: 'companion' })
+        .where(
+          and(eq(profileGuardians.profileId, profileId), eq(profileGuardians.userId, adult.id)),
+        )
+      await fixture.guardian(
+        profileId,
+        second.userId,
+        ['read_progress', 'organize_activities', 'manage_consents'],
+        'principal',
+      )
+    }
+    const candidates = await merges.candidates(actor(), target, {
+      organizes: async (ids) => new Set(ids),
+      hasWork: async () => true,
+    })
+    expect(candidates.map((candidate) => candidate.source.profileId)).toContain(
+      student.provisionalId,
+    )
+    const pair = { sourceProfileId: student.provisionalId, targetProfileId: target },
+      runId = randomUUID()
+    const proof = await new DrizzleGuardianAuthorizationRepository(conn.db).authorize(
+      {
+        actor: { userId: adult.id, sessionId: adultSessionId },
+        profileId: student.provisionalId,
+        permission: 'organize_activities',
+      },
+      new Date(),
+    )
+    expect(proof.decision.allowed).toBe(true)
+    const authorized = {
+      target: new Date(proof.decision.validUntil),
+      source: new Date(proof.decision.validUntil),
+    }
+    expect(await merges.startFromProfiles(actor(), runId, pair, authorized)).toMatchObject({
+      created: true,
+    })
+    await merges.storePreview(runId, {
+      peers: PROFILE_MERGE_PEERS.map((peer) => ({
+        peer,
+        runId,
+        pair,
+        moves: {},
+        kept: {},
+        items: [],
+        inventoryHash: 'a'.repeat(64),
+        previewedAt: new Date().toISOString(),
+      })),
+    })
+    const view = await merges.read(actor(), runId)
+    if (!view.preview) throw new Error('Prévia sintética ausente.')
+    const command = {
+      previewHash: view.preview.previewHash,
+      choices: {},
+      acknowledged: true as const,
+    }
+    expect(await merges.consent(actor(), runId, command, authorized)).toMatchObject({
+      state: 'preview',
+      consent: { required: 2, confirmed: 1 },
+    })
+    expect(
+      await merges.consent(
+        { actorId: second.userId, sessionId: second.sessionId },
+        runId,
+        command,
+        authorized,
+      ),
+    ).toMatchObject({ state: 'consented', consent: { required: 2, confirmed: 2 } })
+  })
+
   test('os candidatos da página do filho: o assumido aparece para o outro perfil da conta', async () => {
     const student = await learnerWithTicket()
     await school().redeemTicket(claimsOf(), {
