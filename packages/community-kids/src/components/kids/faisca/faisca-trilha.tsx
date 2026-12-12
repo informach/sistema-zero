@@ -313,9 +313,7 @@ function TituloDaUnidade({
  * animação da unidade (`TrailUnitBody`, o mesmo do curso, com o lado alternado); no fim, o baú.
  * Sem unidades na leitura (o adulto, o members de antes), um trecho só. As figuras fixas de antes
  * (o Zappy e o gatinho) saíram: quem enfeita o caminho é a animação de cada unidade.
- * TODO(Marco A, integração): trocar o `prefers-reduced-motion` do `EdiAnimation` pelo
- * `useMenosMovimento` dos Apoios quando os dois ramos se juntarem (hoje a animação já para e mostra
- * o pôster com "reduzir movimento" do aparelho).
+ * Com o "Menos movimento" dos Apoios, a animação fica parada (`TrailUnitBody`).
  */
 function Caminho({
   track,
