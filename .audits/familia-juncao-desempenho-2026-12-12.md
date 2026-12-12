@@ -121,3 +121,13 @@ Metadados institucionais, guarda extra da origem e hasWork ainda têm N+1 e fica
 O teste unitário do serviço permanece verde em18casos/60asserções; a verificação SQL e os
 novos custos só serão conhecidos no executor de CI. A mudança de desempenho será um commit
 separado do conserto de tipos da fixture de titularidade, preservando atribuição do resultado.
+
+Resultado7e14a85d14/QA48988574572: cadeia PostgreSQL16 e18 passaram. No18/job150677642819,
+as dez amostras fizeram34consultas cada (antes43, originalmente53); mediana74,95ms,
+p9577,96ms. Todos os23 casos do repositório passaram, incluindo último histórico próprio,
+id de terceiro oculto, ausência de histórico, guarda e uma leitura SQL em lote.
+O EXPLAIN real sobre20mil históricos preservou Nested Loop→Result→Limit→Index Scan no índice
+do par, sem Sort/Seq Scan. Log bruto: qa-7e14a85d14-chain18.log no diretório operacional externo.
+Tempos de executores diferentes continuam sem estabelecer ganho de latência em staging;
+a redução determinística de consultas e o comportamento factual foram conferidos.
+Ainda não encerra F17: restam metadados, guarda adicional e consulta de trabalho por perfil.
