@@ -1,5 +1,8 @@
 import { ForbiddenError } from '@sistemazero/core/http'
-import { LearningDeliveryActorSchema } from '@sistemazero/core/learning-identity'
+import {
+  LearningDeliveryActorSchema,
+  OWNED_LEARNING_PROFILE_HEADER,
+} from '@sistemazero/core/learning-identity'
 import { REGULAR_SESSION_HEADER, SESSION_EXPIRATION_HEADER } from '@sistemazero/core/security'
 
 /** Claims verificados pelo Gateway; a fonte Auth ainda confere SID/lifecycle atuais. */
@@ -12,6 +15,11 @@ export function ownPersonaActor(headers: Record<string, string | undefined>) {
   )
     throw new ForbiddenError('Use sua sessão própria para personalizar a persona.')
   const profile = context === 'student'
+  const selectedProfile = headers[OWNED_LEARNING_PROFILE_HEADER]
+  if (selectedProfile !== undefined && context)
+    throw new ForbiddenError('A seleção do histórico exige a sessão regular do titular.')
+  if (selectedProfile !== undefined && headers['x-auth-user-status'] !== 'active')
+    throw new ForbiddenError('Conta inativa.')
   if (
     !profile &&
     headers['x-auth-account-id'] &&
@@ -30,8 +38,9 @@ export function ownPersonaActor(headers: Record<string, string | undefined>) {
           sessionExpiresAt: headers[SESSION_EXPIRATION_HEADER],
         }
       : {
-          kind: 'adult_account',
+          kind: selectedProfile === undefined ? 'adult_account' : 'owned_learner_profile',
           accountId: headers['x-auth-user-id'],
+          ...(selectedProfile === undefined ? {} : { profileId: selectedProfile }),
           sessionId: headers[REGULAR_SESSION_HEADER],
           sessionExpiresAt: headers[SESSION_EXPIRATION_HEADER],
         },
@@ -49,7 +58,11 @@ export function ownPersonaActor(headers: Record<string, string | undefined>) {
  * que recusa qualquer sessão de suporte, e a borda só deixa o suporte fazer GET.
  */
 export function ownPersonaReadActor(headers: Record<string, string | undefined>) {
-  if (headers['x-auth-kids-context'] !== 'support') return ownPersonaActor(headers)
+  if (
+    headers['x-auth-kids-context'] !== 'support' ||
+    headers[OWNED_LEARNING_PROFILE_HEADER] !== undefined
+  )
+    return ownPersonaActor(headers)
   if (
     !headers['x-auth-impersonator-id']?.trim() ||
     headers['x-auth-impersonation-mode'] === 'write'

@@ -13,9 +13,11 @@ export function learningExecutionRequest(
   headers: Record<string, string | undefined>,
   subject: LearnerSubjectFactory,
 ): LearningExecutionRequest {
+  const userId = resolveUserId(headers),
+    learner = subject(headers)
   return {
-    actor: {
-      userId: resolveUserId(headers),
+    actor: learner.executionActor ?? {
+      userId,
       accountId: resolveAccountId(headers),
       privileged:
         isPrivilegedActor(headers) &&
@@ -30,7 +32,7 @@ export function learningExecutionRequest(
       // Jornada única (J4c): o app e o vínculo de equipe decidem onde o curso vale.
       session: resolveCourseSession(headers),
     },
-    storage: subject(headers).storage,
+    storage: learner.storage,
   }
 }
 

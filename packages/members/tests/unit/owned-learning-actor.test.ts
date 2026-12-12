@@ -14,6 +14,9 @@ import { LearningOwnIdentityService } from '../../src/application/learning/learn
 import { ResolveLearningDeliveryActorService } from '../../src/application/learning/resolve-learning-delivery-actor.service'
 import { LearningIdentityUnavailableError } from '../../src/domain/learning/learning-identity.errors'
 import { createCurrentLearningActorHttpGateway } from '../../src/infrastructure/gateways/current-learning-actor-http.gateway'
+import { createLearnerSubjectFactory } from '../../src/interfaces/http/learner-subject'
+import { learningExecutionRequest } from '../../src/interfaces/http/learning-execution-request'
+import { ownPersonaReadActor } from '../../src/interfaces/http/own-persona-actor'
 
 /** HTTP Auth records are synthetic; the current actor and ownership parsers are native. */
 function fixture(leaseMs = 1000) {
@@ -195,6 +198,75 @@ test('a regular owner studies on the original physical profile without a Kids ac
     sessionKind: 'regular_profile',
   })
   expect(f.calls()).toBe(2)
+})
+
+test('native HTTP learning intent binds the regular account to its original owned profile', async () => {
+  const f = fixture()
+  if (f.actor.kind !== 'owned_learner_profile') throw new Error('Owned fixture required')
+  const headers = {
+    'x-internal-token': 'synthetic-edge-token',
+    'x-auth-user-id': f.accountId,
+    'x-auth-user-status': 'active',
+    'x-auth-user-role': 'customer',
+    'x-auth-regular-session-id': f.actor.sessionId,
+    'x-auth-session-expires-at': f.actor.sessionExpiresAt,
+    'x-learning-profile-id': f.profileId,
+  }
+  const options = {
+    internalToken: 'synthetic-edge-token',
+    learner: {
+      resolve: async (): Promise<never> => {
+        throw new Error('Owned must never become a Kids session')
+      },
+    },
+    delivery: f.resolver,
+    clock: f.clock,
+  }
+  const request = learningExecutionRequest(headers, createLearnerSubjectFactory(options))
+  expect(request.actor).toMatchObject({
+    userId: f.profileId,
+    accountId: f.accountId,
+    privileged: false,
+    regularSessionId: f.actor.sessionId,
+  })
+  const own = await new LearningOwnIdentityService({ regular: f.regular, clock: f.clock }).resolve(
+    request,
+  )
+  expect(own.sessionKind).toBe('regular_profile')
+  expect(own.captured?.currentActor?.identity).toEqual(f.identity)
+  expect(f.calls()).toBe(2)
+  for (const extra of [
+    { 'x-internal-token': 'wrong-edge-token' },
+    { 'x-learning-profile-id': 'invalid-profile' },
+    { 'x-auth-kids-context': 'student' },
+    { 'x-auth-kids-context': 'school' },
+    { 'x-auth-kids-context': 'support', 'x-auth-impersonator-id': randomUUID() },
+    { 'x-auth-impersonator-id': randomUUID() },
+    { 'x-auth-user-status': 'disabled' },
+    { 'x-auth-account-id': randomUUID() },
+  ]) {
+    expect(() =>
+      learningExecutionRequest({ ...headers, ...extra }, createLearnerSubjectFactory(options)),
+    ).toThrow()
+  }
+  expect(() =>
+    ownPersonaReadActor({
+      ...headers,
+      'x-auth-kids-context': 'support',
+      'x-auth-impersonator-id': randomUUID(),
+    }),
+  ).toThrow()
+  expect(() =>
+    learningExecutionRequest(
+      headers,
+      createLearnerSubjectFactory({ ...options, delivery: undefined }),
+    ),
+  ).toThrow()
+  expect(f.calls()).toBe(2)
+  f.advance(1100)
+  f.changeOwnerVersion()
+  await expect(request.storage.resolve()).rejects.toBeInstanceOf(LearningIdentityUnavailableError)
+  expect(() => own.captured?.assertCurrent()).toThrow()
 })
 
 test('a changed ownership version cannot authorize a delayed delivery with the previous identity seal', async () => {

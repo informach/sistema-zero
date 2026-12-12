@@ -1277,9 +1277,25 @@ export async function createApplication(env: Env): Promise<Application> {
     clock,
   })
   const sectionGate = new LessonSectionGate(learnerSections, sectionProgression, learningRepository)
+  const ownProfileActors = createCurrentLearningActorHttpGateway({
+    baseUrl: env.AUTH_BASE_URL,
+    internalToken: env.AUTH_INTERNAL_TOKEN,
+    clock,
+  })
+  const learningDeliveryActors = new ResolveLearningDeliveryActorService({
+    learner,
+    currentActors: ownProfileActors,
+    regular: createOwnRegularSessionHttpGateway({
+      baseUrl: env.AUTH_BASE_URL,
+      internalToken: env.AUTH_INTERNAL_TOKEN,
+      clock,
+    }),
+    clock,
+  })
   const learnerSubject = createLearnerSubjectFactory({
     internalToken: env.INTERNAL_API_TOKEN,
     learner,
+    delivery: learningDeliveryActors,
     clock,
   })
   const learning = new LearningService(
@@ -1719,11 +1735,6 @@ export async function createApplication(env: Env): Promise<Application> {
     storageBaseURL: env.STUDIO_GALLERY_STORAGE_BASE_URL,
     allowLoopbackHttp: env.NODE_ENV !== 'production',
   })
-  const ownProfileActors = createCurrentLearningActorHttpGateway({
-    baseUrl: env.AUTH_BASE_URL,
-    internalToken: env.AUTH_INTERNAL_TOKEN,
-    clock,
-  })
   const learningDeliveries = createLearningGalleryExecution({
     db,
     clock,
@@ -1790,16 +1801,6 @@ export async function createApplication(env: Env): Promise<Application> {
     shadow: accessRights.shadow,
     env,
   }).httpDeps
-  const learningDeliveryActors = new ResolveLearningDeliveryActorService({
-    learner,
-    currentActors: ownProfileActors,
-    regular: createOwnRegularSessionHttpGateway({
-      baseUrl: env.AUTH_BASE_URL,
-      internalToken: env.AUTH_INTERNAL_TOKEN,
-      clock,
-    }),
-    clock,
-  })
   const courseExecution = createLearningCourseExecution({
     schoolSeats,
     currentActors: ownProfileActors,
