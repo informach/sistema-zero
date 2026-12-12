@@ -194,8 +194,8 @@ export function ExploradorHome({
           <SuasCriacoes creations={creations} construtor={construtor} />
         </div>
         {primeiraVez ? null : (
-          // Marco C (C2): um cartão só, "Seu dia" (a sequência, as missões e a liga). A meta do dia
-          // em anel do Inventor saiu da coluna (a prancha IN-8 não a tem).
+          // Marco C (C2): um cartão só, "Seu dia" (a sequência, as missões e a liga). No Inventor, a
+          // meta do dia em anel entra junto da sequência (decisão da dona, 12/12).
           <SeuDia
             dias={
               numeros?.mostrarDias
@@ -204,6 +204,7 @@ export function ExploradorHome({
             }
             missoes={missoes}
             liga={rankingShown ? liga : null}
+            meta={inventor ? (numeros?.meta ?? null) : null}
           />
         )}
       </div>

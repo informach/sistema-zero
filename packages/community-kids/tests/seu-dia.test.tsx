@@ -89,6 +89,27 @@ describe('o cartão "Seu dia"', () => {
     expect(html).not.toContain('Liga')
   })
 
+  test('Inventor: a meta do dia em anel entra na parte da sequência, antes das missões', () => {
+    const html = renderToStaticMarkup(
+      <SeuDia
+        dias={{ dias: 3, semana: undefined, hoje: 2 }}
+        missoes={[missao('licao', 0)]}
+        liga={null}
+        meta={{ feito: 20, meta: 50, percentual: 40, frase: 'Faltam 30 XP para a meta.' }}
+      />,
+    )
+    const parteDias = html.indexOf('data-parte="dias"')
+    const anel = html.indexOf('data-meta-do-dia')
+    expect(parteDias >= 0 && anel > parteDias).toBe(true)
+    expect(anel < html.indexOf('data-parte="missoes"')).toBe(true)
+    expect(html).toContain('Meta do dia: 20 de 50 XP hoje')
+    expect(html).toContain('Faltam 30 XP para a meta.')
+    // Sem a meta (Explorador, Construtor), o anel não aparece.
+    expect(renderToStaticMarkup(<SeuDia dias={null} missoes={[]} liga={null} meta={null} />)).toBe(
+      '',
+    )
+  })
+
   test('sem nada, o cartão some', () => {
     expect(renderToStaticMarkup(<SeuDia dias={null} missoes={[]} liga={null} />)).toBe('')
   })

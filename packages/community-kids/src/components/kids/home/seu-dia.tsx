@@ -1,8 +1,9 @@
-import { Check, Flame, Target, Trophy } from 'lucide-react'
+import { Check, Flame, Target, Trophy, Zap } from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/cn'
 import { escadinhaDaLiga, knownTier, nextTier, prevTier, tierInfo } from '@/lib/league-info'
+import type { MetaDoDia } from '@/lib/meta-do-dia'
 import { missionLabel } from '@/lib/mission-label'
 import type { LeagueMeView, MissionView } from '@/lib/types'
 
@@ -31,6 +32,7 @@ export function SeuDia({
   xpSemana = null,
   missoes,
   liga,
+  meta = null,
   extra,
 }: {
   titulo?: string
@@ -43,15 +45,22 @@ export function SeuDia({
   missoes: readonly MissionView[]
   /** `null` = sem a leitura, ou os pais esconderam a liga e o ranking. */
   liga: LeagueMeView | null
-  /** O que vem antes das partes (a meta do dia do Inventor). */
+  /** A meta do dia do Inventor: a primeira parte, junto da sequência (decisão da dona, 12/12). */
+  meta?: MetaDoDia | null
+  /** O que vem antes das partes. */
   extra?: ReactNode
 }) {
   const partes: { id: string; corpo: ReactNode }[] = []
   if (extra) partes.push({ id: 'extra', corpo: extra })
-  if (dias || xpSemana !== null)
+  if (dias || xpSemana !== null || meta)
     partes.push({
       id: 'dias',
-      corpo: <Sequencia titulo={titulo} dias={dias} xpSemana={xpSemana} arquiteto={arquiteto} />,
+      corpo: (
+        <>
+          <Sequencia titulo={titulo} dias={dias} xpSemana={xpSemana} arquiteto={arquiteto} />
+          {meta ? <MetaDoDiaAnel meta={meta} /> : null}
+        </>
+      ),
     })
   if (missoes.length)
     partes.push({ id: 'missoes', corpo: <Missoes missoes={missoes} arquiteto={arquiteto} /> })
@@ -317,5 +326,45 @@ function Liga({ liga }: { liga: LeagueMeView }) {
         </Link>
       </div>
     </>
+  )
+}
+
+/** A meta do dia do Inventor em anel (XP de hoje contra a meta), dentro da parte da sequência. */
+function MetaDoDiaAnel({ meta }: { meta: MetaDoDia }) {
+  const raio = 24
+  const volta = 2 * Math.PI * raio
+  return (
+    <div className="flex items-center gap-3" data-meta-do-dia>
+      <svg
+        width="64"
+        height="64"
+        viewBox="0 0 64 64"
+        role="img"
+        aria-label={`Meta do dia: ${meta.feito} de ${meta.meta} XP hoje`}
+        className="shrink-0"
+      >
+        <circle cx="32" cy="32" r={raio} fill="none" stroke="#dde5f0" strokeWidth="9" />
+        <circle
+          cx="32"
+          cy="32"
+          r={raio}
+          fill="none"
+          stroke="#ffc02e"
+          strokeWidth="9"
+          strokeLinecap="round"
+          strokeDasharray={`${(volta * meta.percentual) / 100} ${volta}`}
+          transform="rotate(-90 32 32)"
+        />
+        <g transform="translate(23 23)" className="text-[#b98100]">
+          <Zap width="18" height="18" fill="currentColor" stroke="none" aria-hidden />
+        </g>
+      </svg>
+      <div>
+        <p className="m-0 font-black text-lg">
+          Meta do dia: {meta.feito} de {meta.meta} XP
+        </p>
+        <p className="m-0 font-bold text-(--sz-ink-muted) text-sm">{meta.frase}</p>
+      </div>
+    </div>
   )
 }

@@ -567,7 +567,7 @@ Pranchas: `XX-1-Aprender`, `EX/CO/IN/AQ-8-Inicio`, `XX-3`, `XX-7`, `VI-*`, `RE-*
   acima e logo abaixo e você destacado, a linha "Sobem até o Nº", quantos sobem e descem e "Ver
   liga"). Parte sem dado ou escondida pelos pais some sem buraco; sem nenhuma, o cartão some.
 - O Arquiteto passou a ler as missões (`getMissionsReadonly` no `ArquitetoInicio`). A meta do dia
-  em anel do Inventor saiu da coluna (a prancha IN-8 não a tem). Saíram os cartões avulsos
+  em anel do Inventor entra no "Seu dia", junto da sequência (decisão da dona, 12/12). Saíram os cartões avulsos
   (`MissoesCartao`, `LigaCartao`, `DiasCartao`, `MetaDoDiaCartao`, `MinhaSemana`).
 - Faísca, Visionário e Realizador: Início sem missões (não mudou).
 - Testes: `seu-dia.test.tsx`, `explorador-home.test.tsx`, `inventor-inicio.test.tsx`.
