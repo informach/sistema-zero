@@ -6,6 +6,7 @@ import { parentSessionOf } from '@sistemazero/member-shell/lib/parent-session'
 import { redirect } from 'next/navigation'
 import { CommunityFrame } from '@/components/community/community-frame'
 import { AdultGamificationProvider } from '@/components/community/gamification-provider'
+import { PreferenciasDeUsoNoHtml } from '@/components/familia/account/como-prefiro-usar'
 import { BandNamesProvider } from '@/components/familia/band-names-provider'
 import { FamilyLockListener } from '@/components/familia/parents/family-lock-listener'
 import { actorLabel } from '@/lib/act'
@@ -72,6 +73,8 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         {parent ? <meta name="sz-session" content={parent.sessionId} /> : null}
         {/* Outra aba entregou este aparelho à criança: esta sai da área adulta na hora. */}
         <FamilyLockListener />
+        {/* "Como prefiro usar" (Realizador): a letra maior e o menos movimento da conta. */}
+        {ownAccount ? <PreferenciasDeUsoNoHtml viewerId={session.id} /> : null}
         <PintaAccountSession audience="adult" session={session}>
           <BandNamesProvider catalog={bandCatalog}>{children}</BandNamesProvider>
         </PintaAccountSession>

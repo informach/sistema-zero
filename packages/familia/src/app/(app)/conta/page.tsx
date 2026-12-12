@@ -12,6 +12,7 @@ import { AvatarSection } from '@/components/community/profile/avatar-section'
 import { ProfileNav } from '@/components/community/profile/profile-nav'
 import { PublicProfileSettings } from '@/components/community/public-profile-settings'
 import { PersonAvatar } from '@/components/community/user-menu'
+import { ComoPrefiroUsar } from '@/components/familia/account/como-prefiro-usar'
 import { StudioOpenRouterCard } from '@/components/familia/account/studio-openrouter-card'
 import { PALETTE_COOKIE } from '@/lib/cookies'
 import { getUserDisplayName } from '@/lib/user-display'
@@ -122,6 +123,7 @@ export default async function ProfilePage() {
           <PersonalDataSection user={user} readOnly={readOnly} />
           {/* Renderizado pela PÁGINA (servidor), não pelo formulário do cliente: a cor não é dado
               de cadastro e não deve engordar o `profile-client`. */}
+          <ComoPrefiroUsar viewerId={viewerId} readOnly={readOnly} />
           <section
             id="cor"
             aria-labelledby={TITULO_DA_COR}
@@ -132,8 +134,8 @@ export default async function ProfilePage() {
                 Cor da plataforma
               </h2>
               <p className="text-[0.9rem] text-muted-foreground">
-                A cor dos links, selos e destaques. O botão principal continua amarelo, para você
-                achar sempre. Vale em qualquer computador em que você entrar.
+                A cor dos botões, dos links e dos destaques. Só muda para você, em qualquer aparelho
+                em que você entrar.
               </p>
             </div>
             <PalettePicker

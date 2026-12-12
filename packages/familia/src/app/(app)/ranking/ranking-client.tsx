@@ -11,6 +11,7 @@ import { useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { PageBand, PageBody } from '@/components/community/page'
 import { PersonFace } from '@/components/community/person-face'
+import { SairDoRanking } from '@/components/familia/learn/sair-do-ranking'
 import { cn } from '@/lib/cn'
 
 const leagueNames: Record<string, string> = {
@@ -85,9 +86,12 @@ function leagueChangeSentence(league: LeagueMeView): string {
 export function RankingClient({
   initial,
   league,
+  viewerId = null,
 }: {
   initial: RankingLeaderboardView | null
   league: LeagueMeView | null
+  /** A conta própria escolhe aparecer ou não para os outros (Realizador, 12/12/2026). */
+  viewerId?: string | null
 }) {
   return (
     <>
@@ -96,8 +100,8 @@ export function RankingClient({
         title="Ranking e liga"
         lead="O ranking soma o seu XP do mês. A liga recomeça toda semana e junta pessoas num ritmo parecido com o seu."
       >
-        {/* A liga da semana é a disputa viva: mora no palco (Estúdio à noite). */}
-        <div className="mt-6">
+        <div className="mt-6 flex flex-col gap-5">
+          {viewerId ? <SairDoRanking viewerId={viewerId} /> : null}
           <LeagueSection league={league} />
         </div>
       </PageBand>

@@ -3,7 +3,11 @@
  * `platform.leagueSelfOnly`). Devolve, entre os ids pedidos, os perfis que pediram.
  */
 export interface RankingSelfOnlyReader {
-  selfOnly(profileIds: readonly string[]): Promise<ReadonlySet<string>>
+  /** `adult_account`: as contas do Família que saíram do ranking (Realizador, 12/12/2026). */
+  selfOnly(
+    profileIds: readonly string[],
+    subjectKind?: 'learner_profile' | 'adult_account',
+  ): Promise<ReadonlySet<string>>
 }
 
 /** A linha de outra pessoa que pediu "Só para mim": fica a posição e o XP, sem nome, foto e link. */

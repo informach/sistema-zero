@@ -3,17 +3,24 @@ import type { RankingSelfOnlyReader } from '../../../domain/ports/ranking-self-o
 import type { Database } from './db'
 import { learningPreferences } from './schema'
 
-/** Lê `platform.leagueSelfOnly` dos perfis pedidos (só os perfis Kids). Best-effort de quem chama. */
+/**
+ * Lê `platform.leagueSelfOnly` dos sujeitos pedidos: os perfis Kids ("Só para mim") ou, no
+ * Família, as contas adultas que saíram do ranking (redesenho do Realizador, 12/12/2026).
+ * Best-effort de quem chama.
+ */
 export class DrizzleRankingSelfOnlyReader implements RankingSelfOnlyReader {
   constructor(private readonly db: Database) {}
-  async selfOnly(profileIds: readonly string[]): Promise<ReadonlySet<string>> {
+  async selfOnly(
+    profileIds: readonly string[],
+    subjectKind: 'learner_profile' | 'adult_account' = 'learner_profile',
+  ): Promise<ReadonlySet<string>> {
     if (!profileIds.length) return new Set()
     const rows = await this.db
       .select({ id: learningPreferences.subjectId })
       .from(learningPreferences)
       .where(
         and(
-          eq(learningPreferences.subjectKind, 'learner_profile'),
+          eq(learningPreferences.subjectKind, subjectKind),
           inArray(learningPreferences.subjectId, [...profileIds]),
           sql`(${learningPreferences.creatorToolPreferences}->'platform'->>'leagueSelfOnly') = 'true'`,
         ),
