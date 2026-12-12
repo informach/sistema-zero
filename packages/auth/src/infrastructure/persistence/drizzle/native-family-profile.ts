@@ -1,6 +1,6 @@
-import { and, inArray, type SQLWrapper, sql } from 'drizzle-orm'
+import { inArray, type SQLWrapper, sql } from 'drizzle-orm'
 import type { Database } from './db'
-import { profileCreationIntents, profiles } from './schema'
+import { profileCreationIntents } from './schema'
 
 /** Native admission records an allocated source. This identifies the model, never a current license. */
 export function nativeFamilyProfilePredicate(profileId: SQLWrapper) {
@@ -16,13 +16,8 @@ export async function readNativeFamilyProfileIds(
   if (!profileIds.length) return new Set<string>()
   await beforeSql()
   const rows = await reader
-    .select({ id: profiles.id })
-    .from(profiles)
-    .where(
-      and(
-        inArray(profiles.id, [...new Set(profileIds)]),
-        nativeFamilyProfilePredicate(profiles.id),
-      ),
-    )
+    .select({ id: profileCreationIntents.profileId })
+    .from(profileCreationIntents)
+    .where(inArray(profileCreationIntents.profileId, [...new Set(profileIds)]))
   return new Set(rows.map((row) => row.id))
 }

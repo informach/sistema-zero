@@ -187,6 +187,67 @@ test('C conhecido/null é diferente de unqualified; terminal não vira ausência
     }).success,
   ).toBe(false)
 })
+test('alocação familiar mantém o criador factual e rejeita outro criador ou família', () => {
+  const id = randomUUID(),
+    creator = randomUUID(),
+    familyId = randomUUID(),
+    target: SubjectFinancialFactsTarget = {
+      identity: { kind: 'learner_profile', profileId: id, creatorAccountSnapshotId: creator },
+      generationCreatedAt: birth,
+    },
+    result = {
+      state: 'observed',
+      lifecycle: {
+        kind: 'learner_profile',
+        profileId: id,
+        profile: {
+          profileId: id,
+          creatorAccountSnapshotId: creator,
+          createdAt: birth,
+          status: 'active',
+          admissionState: 'ready',
+          detailsVersion: 1,
+          registrationKind: 'custody',
+          custody: { kind: 'family_account', familyId },
+        },
+      },
+      financialOrigin: { state: 'known', kind: 'profile_allocation', accountId: null, familyId },
+    },
+    value = { ...frame(), request: request([target]), records: [{ target, result }] }
+  expect(RankingCohortFactsSchema.safeParse(value).success).toBe(true)
+  expect(
+    RankingCohortFactsSchema.safeParse({
+      ...value,
+      records: [
+        {
+          target,
+          result: {
+            ...result,
+            lifecycle: {
+              ...result.lifecycle,
+              profile: { ...result.lifecycle.profile, creatorAccountSnapshotId: randomUUID() },
+            },
+          },
+        },
+      ],
+    }).success,
+  ).toBe(false)
+  expect(
+    RankingCohortFactsSchema.safeParse({
+      ...value,
+      records: [
+        {
+          target,
+          result: {
+            ...result,
+            financialOrigin: { ...result.financialOrigin, familyId: randomUUID() },
+          },
+        },
+      ],
+    }).success,
+  ).toBe(false)
+})
+
 test('eco, observações e janela inteira entram no hash sem ampliar a validade', () => {
   const value = frame(),
     other = {

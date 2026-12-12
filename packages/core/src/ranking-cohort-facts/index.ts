@@ -66,22 +66,20 @@ function rankingFactsMatch(
     result.state !== 'observed' ||
     result.financialOrigin.state !== 'known' ||
     result.financialOrigin.kind !== 'profile_allocation'
-  )
-    return subjectFinancialFactsMatch(
-      target,
-      result as z.infer<typeof SubjectFinancialFactsResultSchema>,
-    )
+  ) {
+    const legacy = SubjectFinancialFactsResultSchema.safeParse(result)
+    return legacy.success && subjectFinancialFactsMatch(target, legacy.data)
+  }
   const lifecycle = result.lifecycle
   if (
     target.identity.kind !== 'learner_profile' ||
-    target.identity.creatorAccountSnapshotId !== null ||
     lifecycle.kind !== 'learner_profile' ||
     !lifecycle.profile
   )
     return false
   const profile = lifecycle.profile
   return (
-    profile.creatorAccountSnapshotId === null &&
+    profile.creatorAccountSnapshotId === target.identity.creatorAccountSnapshotId &&
     lifecycle.profileId === target.identity.profileId &&
     profile.createdAt === target.generationCreatedAt &&
     JSON.stringify(profile.provenance) === JSON.stringify(target.identity.provenance) &&
