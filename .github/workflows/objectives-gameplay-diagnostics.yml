@@ -1,5 +1,8 @@
 name: Objetivos — diagnóstico da imagem preservada
 on:
+  push:
+    branches: [feat/objectives-complete-20261206]
+    paths: [.github/workflows/objectives-gameplay-diagnostics.yml]
   workflow_dispatch:
     inputs:
       image_run:
@@ -27,13 +30,13 @@ jobs:
       - run: bun install --frozen-lockfile
       - uses: actions/download-artifact@v4
         with:
-          name: runtime-performance-image-${{ inputs.image_sha }}
-          run-id: ${{ inputs.image_run }}
+          name: runtime-performance-image-${{ inputs.image_sha || 'be7ad3dde5f43765872c8f7f471306738123b82b' }}
+          run-id: ${{ inputs.image_run || '48962936385' }}
           github-token: ${{ github.token }}
           path: .cache/runtime-image
       - name: Conferir imagem e origem; execução somente no GitHub
         env:
-          IMAGE_SHA: ${{ inputs.image_sha }}
+          IMAGE_SHA: ${{ inputs.image_sha || 'be7ad3dde5f43765872c8f7f471306738123b82b' }}
         run: |
           set -euo pipefail
           test "$(cat .cache/runtime-image/source-sha.txt)" = "$IMAGE_SHA"
