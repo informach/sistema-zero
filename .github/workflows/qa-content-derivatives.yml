@@ -1,0 +1,50 @@
+name: QA temporário — derivados oficiais de voz
+on:
+  workflow_dispatch:
+  push:
+    branches: [qa/familia-continuidade-20261210]
+    paths: [.github/workflows/qa-content-derivatives.yml]
+permissions:
+  contents: read
+concurrency:
+  group: qa-content-derivatives-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
+      - name: Gerar e conferir pela fonte oficial
+        shell: bash
+        run: |
+          mkdir -p .cache/content-derivatives
+          bun --no-env-file docs/aulas-interativas-tecnico/qa/gerar-falas-elevenlabs.ts > .cache/content-derivatives/generation.log
+          bun --no-env-file docs/aulas-interativas-tecnico/qa/gerar-falas-elevenlabs.ts --check > .cache/content-derivatives/verification.log
+          git add -N -- docs
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, subprocess
+          output = pathlib.Path('.cache/content-derivatives')
+          names = subprocess.check_output(['git', 'diff', '--name-only', '-z', '--', 'docs']).decode().split('\0')
+          names = [name for name in names if name]
+          for name in names:
+              if not name.endswith(('.edicao.json', '.elevenlabs.txt')):
+                  raise SystemExit(f'Alteração fora dos derivados oficiais: {name}')
+          patch = subprocess.check_output(['git', 'diff', '--binary', '--', 'docs'])
+          (output / 'official-voice-derivatives.patch').write_bytes(patch)
+          manifest = {'sourceCommit': os.environ['GITHUB_SHA'], 'changedFiles': names,
+                      'patchSha256': hashlib.sha256(patch).hexdigest()}
+          (output / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
+          print(json.dumps({'changedFiles': len(names), 'patchBytes': len(patch)}))
+          PY
+          git diff --shortstat -- docs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: official-voice-derivatives-${{ github.sha }}
+          path: .cache/content-derivatives/
+          include-hidden-files: true
+          retention-days: 7

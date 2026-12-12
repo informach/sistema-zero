@@ -1,5 +1,6 @@
 name: QA temporário — cadeia nominal dos responsáveis
 on:
+  workflow_dispatch:
   push:
     branches: [qa/familia-continuidade-20261210]
     paths:

@@ -1,5 +1,19 @@
 # Cobertura da revisão integral
 
+## Registro de12/12/2026 — revisão ainda em execução
+Os registros abaixo conservam o histórico e não descrevem um aceite da árvore atual.
+Integração pública mais recente conferida:8d1d398349; ramo privado com F08/F17/F47 ainda
+sem promoção. FULL48994576279/39c763630f passou integralmente antes dos novos lotes de conteúdo;
+QA48999525615/b16074d5dc passou19grupos, incluindo tipos e PostgreSQL16/18. O FULL seguinte
+75eb364eaf está em execução e já encontrou derivados de voz desatualizados, em correção oficial.
+F08 ainda depende de concluir layout/navegação, acesso e editores livres, catálogo histórico
+e prova visual autenticada. F17 caiu de53 para16consultas na amostra factual de dez históricos,
+com projeção igual; medição em staging, RPCs restantes e budgetSQL ainda pendentes.
+O Railway observado às16:20UTC tinha27serviços e zero problemas informados; Família executava
+0c71, sem as correções privadas desta rodada. Essa leitura não qualifica fluxos autenticados,
+desempenho nem DNS/TLS do Cloudflare. Migrações privadas, deploy e verificação final continuam
+necessários. A jornada eliminada não deve ser reintroduzida na resolução desses itens.
+
 A proposta original continua sendo a referência. As decisões D01–D26 das páginas 68–70 organizam a cobertura abaixo; não substituem as regras detalhadas dos capítulos. O guia pedagógico substitui a Jornada por faixas. A decisão posterior da usuária separa autonomia aos 18 da permanência financeira até 24 anos completos (saída aos 25).
 
 Esta matriz é de acompanhamento, não um aceite. Um teste existente não prova sua execução no candidato atual. O CI completo `48534405316` passou para `09dc51bb38`, incluindo SQL, tipos, Windows e navegadores. A integração `121841d3ea` manteve essa árvore. O candidato acumulado `be09bb420a` acrescenta F13, que passou no SQL e CI focado, e substituiu a publicação ainda pendente. O CI completo `48544878315` e seu deploy `149172872464` passaram para `be09bb420a`. As 23 aplicações de staging ficaram SUCCESS; F02/F05/F11/F12/F13 foram conferidos no ambiente. F08 e a qualificação posterior de F15 continuam abertos.

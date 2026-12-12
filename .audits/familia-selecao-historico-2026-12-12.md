@@ -296,3 +296,8 @@ Esta ampliação SQL e os tipos aguardam CI. Nenhuma migração ou liberação v
 
 QA75eb364eaf/48998608268 terminou todos19grupos com sucesso antes desta ampliação.
 FULL48998630753 dessa árvore já está em execução; ainda não inclui o produtor novo de repertório.
+
+GREENb16074d5dc/QA48999525615:19grupos aprovados. PostgreSQL16/18 confirmaram o repertório
+P/kids e a exclusão dos blocosD/adult e da faixa, mais a recusa após revogar o SID.40casos/zero
+falhas no stack; log qa-b16074d5dc-historical18.log. A regressão HTTP leve sem identidade também
+confere401 já preservado pelo gamificationActor; não foi necessário mudar o handler.

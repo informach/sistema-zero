@@ -9,7 +9,7 @@
   física entre hint/read e escrita, orçamento SQL e conferência pós-COMMIT.
 - Caso+fila gravam juntos. Confirmação repetida lê recibo/status e não retoma uma
   nova falha. Compensação técnica automática continua pelo arrendamento do worker.
-- Auth0071 acrescenta casos com FK cascade do run; sem FK para conta do operador.
+- Auth0068 acrescenta casos com FK cascade do run; sem FK para conta do operador.
   CHECKs de migrations geradas precisam de literais SQL e condições IS NOT NULL
   explícitas; parâmetro interpolado gera `$1` inválido em DDL. Nunca editar o SQL
   gerado para consertar: ajustar schema e regenerar antes de qualquer implantação.

@@ -83,3 +83,20 @@ number[]), sem erro de contrato em execução. O objeto agora satisfaz ActivityI
 preservando os literais/tupla e todas as recusas; sem cast nem mudança no schema.
 Os três casos/14asserções continuam verdes. O FULL dessa árvore ainda estava queued;
 será substituído pela árvore com esta correção, sem gastar uma rodada com falha conhecida.
+
+## Integração8d1d398349 e derivados de voz
+Novo delta público:1025arquivos/799.753linhas, principalmente educação financeira, suas fontes
+e derivados. O merge f7a96f6519 preserva a revisão. O único conflito foi a mesma correção de
+literal na fixture de ilustração: conservado satisfies do contrato, com os mesmos dados.
+Não há migration/schema novo. A mudança de autoria BandTrackService revalida referências ao
+publicar, permite planejamento de biblioteca sem publicação e conserva a recusa de execução
+infantil na trilha adulta.12casos/54asserções e ilustração3/14 passaram na árvore integrada.
+Manifesto completo:public-8d1d398349-file-manifest.txt. QA editorial continua remoto.
+
+FULL75eb364eaf/48998630753 chegou a uma falha em ci-demais: derivado.edicao.json do roteiro
+apoiar-a-preparacao-matematica-02 não corresponde ao gerador oficial. Reproduzido no check focal
+do mesmo roteiro na árvore atual; não foi corrigido pelo novo delta público. O workflow
+temporário qa-content-derivatives usa Bun1.3.11 remoto para regenerar/conferir todos os derivados,
+produzindo patch limitado a.edicao.json/.elevenlabs.txt, SHA256 e commit fonte. Não publica mídia,
+não chama API e não grava no Git. O patch só será aplicado após conferir a origem e seu escopo.
+Resultado ainda pendente. Não remover/afrouxar a conferência oficial do CI.

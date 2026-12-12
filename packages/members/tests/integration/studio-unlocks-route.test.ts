@@ -63,6 +63,13 @@ function withUnlocks(
  * inteiro uma vez nesta mesma fatia — daí este arquivo.
  */
 describe('Members HTTP — GET /members/studio/unlocks', () => {
+  test('a celebração sem identidade mantém401 antes de resolver autoridade', async () => {
+    const { app } = buildApp()
+    const response = await app.handle(
+      new Request('http://localhost/members/studio/unlocks?source=course'),
+    )
+    expect(response.status).toBe(401)
+  })
   test('a query de celebração serve os blocos de curso na mesma identidade', async () => {
     const { app, courses, gamification } = buildApp()
     const seeded = seedSampleCourse(courses, 'celebracao', 'published', 'kids')
