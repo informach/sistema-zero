@@ -29,7 +29,7 @@ function coordinates(context: LearningStorageContext) {
   return context.kind === 'adult_account'
     ? { kind: context.kind, userId: context.accountId, accountId: context.accountId }
     : {
-        kind: context.kind,
+        kind: 'learner_profile' as const,
         userId: context.scope.identity.profileId,
         accountId: context.scope.identity.creatorAccountSnapshotId,
       }
@@ -85,7 +85,12 @@ export class InMemoryLearningSavedCourseRepository implements LearningSavedCours
   }
   async save(context: LearningStorageContext, courseId: string) {
     const course = await this.courses.findCourseById(courseId)
-    if (!course || !isSavedCourseVisible(course, { kind: context.kind }))
+    if (
+      !course ||
+      !isSavedCourseVisible(course, {
+        kind: context.kind === 'learner_profile' ? 'learner_profile' : 'adult_account',
+      })
+    )
       throw new CourseNotFoundError()
     const existing = this.owned(context).find((row) => row.courseId === courseId)
     if (existing) return this.project(existing, context)

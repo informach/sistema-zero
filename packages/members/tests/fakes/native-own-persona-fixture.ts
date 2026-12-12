@@ -146,29 +146,31 @@ export function nativeOwnPersonaFixture(input: {
     clock: input.clock,
     actors: input.authority ?? {
       resolve: async (actor) =>
-        currentLearningActorFixture(
-          actor.kind === 'adult_account'
-            ? {
-                kind: 'adult_account',
-                deliveryActor: actor,
-                accountId: actor.accountId,
-                role: 'customer',
-                clock: input.clock,
-                authCreatedAtUTC6: '2026-01-01T00:00:00.000001Z',
-              }
-            : {
-                kind: 'learner_profile',
-                deliveryActor: actor,
-                profileId: actor.actor.profileId,
-                creatorAccountSnapshotId:
-                  input.creators.get(actor.actor.profileId) ?? actor.actor.profileId,
-                authorizerAccountId: actor.actor.userId,
-                familyId: randomUUID(),
-                financialOriginAccountId: null,
-                clock: input.clock,
-                authCreatedAtUTC6: '2026-01-01T00:00:00.000002Z',
-              },
-        ),
+        actor.kind === 'owned_learner_profile'
+          ? Promise.reject(new Error('Injete autoridade de titularidade explícita nesta fixture.'))
+          : currentLearningActorFixture(
+              actor.kind === 'adult_account'
+                ? {
+                    kind: 'adult_account',
+                    deliveryActor: actor,
+                    accountId: actor.accountId,
+                    role: 'customer',
+                    clock: input.clock,
+                    authCreatedAtUTC6: '2026-01-01T00:00:00.000001Z',
+                  }
+                : {
+                    kind: 'learner_profile',
+                    deliveryActor: actor,
+                    profileId: actor.actor.profileId,
+                    creatorAccountSnapshotId:
+                      input.creators.get(actor.actor.profileId) ?? actor.actor.profileId,
+                    authorizerAccountId: actor.actor.userId,
+                    familyId: randomUUID(),
+                    financialOriginAccountId: null,
+                    clock: input.clock,
+                    authCreatedAtUTC6: '2026-01-01T00:00:00.000002Z',
+                  },
+            ),
     },
   })
 }

@@ -162,22 +162,21 @@ export async function learnerToolCapabilitiesOn(
   if (privileged) return CREATOR_CAPABILITIES
   const repository = new DrizzleToolAccessRepository(db, beforeSql)
   const policy = await repository.policy()
-  const self = identity.kind === 'adult_account' ? identity.accountId : adultSelfAccountId
-  if (self !== null) {
-    const retained =
-      identity.kind === 'learner_profile'
-        ? await repository.retained(identity.profileId, ADULT_AGE_BAND)
-        : []
-    const legacyProfile =
-      identity.kind === 'learner_profile' ? await repository.legacyJourney(identity.profileId) : []
+  const adultCapabilities = async (accountId: string, profileId?: string) => {
+    const retained = profileId ? await repository.retained(profileId, ADULT_AGE_BAND) : []
+    const legacyProfile = profileId ? await repository.legacyJourney(profileId) : []
     return learnerToolsView({
       band: ADULT_AGE_BAND,
       ageBand: ADULT_AGE_BAND,
       policy,
       retained,
-      legacyJourney: [...new Set([...legacyProfile, ...(await repository.adultGranted(self))])],
+      legacyJourney: [
+        ...new Set([...legacyProfile, ...(await repository.adultGranted(accountId))]),
+      ],
     }).capabilities
   }
+  if (identity.kind === 'adult_account') return adultCapabilities(identity.accountId)
+  if (adultSelfAccountId !== null) return adultCapabilities(adultSelfAccountId, identity.profileId)
   await beforeSql()
   const [snapshot] = await db
     .select({ band: learnerBandSnapshots.band, ageBand: learnerBandSnapshots.ageBand })

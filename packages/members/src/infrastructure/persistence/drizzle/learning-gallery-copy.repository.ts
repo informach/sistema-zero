@@ -6,7 +6,10 @@ import {
   isPintaLessonDelivery,
   pintaLessonDeliveryForOwner,
 } from '@sistemazero/core/learning'
-import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
+import {
+  type LearningStorageContext,
+  learningStorageIdentity,
+} from '@sistemazero/core/learning-identity'
 import { eq } from 'drizzle-orm'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
 import {
@@ -95,7 +98,7 @@ export class DrizzleLearningGalleryCopyRepository implements LearningGalleryCopy
     publication: LearningLessonPublication,
   ) {
     const command = structuredClone(input),
-      subjectKind = context.kind,
+      subjectKind = learningStorageIdentity(context).kind,
       expected = LearningLessonPublicationSchema.parse(publication)
     return withPrivateLearningStorage(() =>
       withLearningLessonWrite(

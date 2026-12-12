@@ -647,7 +647,15 @@ export const protectedHubReports = helpdesk.table(
     ),
     check(
       'protected_hub_report_reporter_ck',
-      sql`(${t.evidence}->'reporter'->>'subjectKind'=${t.requesterKind} and (${t.evidence}->'reporter'->>'subjectId')::uuid=${t.requesterId}) is true`,
+      sql`((
+        ${t.evidence}->'reporter'->>'subjectKind'=${t.requesterKind}
+        and (${t.evidence}->'reporter'->>'subjectId')::uuid=${t.requesterId}
+      ) or (
+        ${t.requesterKind}='adult_account'
+        and ${t.evidence}->'reporter'->>'subjectKind'='learner_profile'
+        and (${t.evidence}->'reporter'->>'subjectId')::uuid is not null
+        and ${t.evidence}->'reporter'->>'subjectCreatedAt' is not null
+      )) is true`,
     ),
     check(
       'protected_hub_report_conflict_ck',

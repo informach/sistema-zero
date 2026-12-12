@@ -12,6 +12,8 @@ export function liveCurrentActorsFixture(
 ): CurrentLearningActorAuthority {
   return {
     async resolve(deliveryActor) {
+      if (deliveryActor.kind === 'owned_learner_profile')
+        throw new Error('Esta fixture legada não declara titularidade adulta de perfil.')
       if (deliveryActor.kind === 'adult_account')
         return currentLearningActorFixture({
           kind: 'adult_account',

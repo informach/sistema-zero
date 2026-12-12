@@ -30,6 +30,8 @@ type Input = Common &
   )
 /** Frames sintéticos de contrato, validados pelo capturador real. Não é emissão ou autorização Auth real. */
 export function currentLearningActorFixture(input: Input) {
+  if (input.deliveryActor?.kind === 'owned_learner_profile')
+    throw new Error('Esta fixture legada não declara titularidade adulta de perfil.')
   const now = input.clock().getTime(),
     checkedAt = new Date(now).toISOString(),
     validUntil = new Date(now + 2000).toISOString(),

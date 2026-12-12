@@ -48,8 +48,10 @@ export function createCourseExecutionHttpFixture(input: {
 }): MembersRoutesDeps['courseExecution'] {
   const { legacy, courses, certificates, clock } = input
   async function own(request: LearningCourseRequest) {
-    const context = await request.storage.resolve(),
-      window = captureLearningStorageWindow(context, clock),
+    const context = await request.storage.resolve()
+    if (context.kind === 'owned_learner_profile')
+      throw new Error('Esta fixture legada não declara titularidade adulta de perfil.')
+    const window = captureLearningStorageWindow(context, clock),
       actor = request.actor,
       userId =
         context.kind === 'learner_profile' ? context.scope.identity.profileId : context.accountId,

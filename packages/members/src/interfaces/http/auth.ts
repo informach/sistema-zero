@@ -8,6 +8,7 @@ import {
   parseInstitutionLinkClaims,
   parseInstitutionLinksHeader,
 } from '@sistemazero/core/institutions'
+import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
 import { parseSessionApp, SESSION_APP_HEADER } from '@sistemazero/core/security'
 import type { CourseSession } from '../../domain/course/course-distribution'
 
@@ -250,18 +251,21 @@ function courseSessionOf(input: {
  * vale a régua de antes.
  */
 export function resolveDeliveryCourseSession(
-  actorKind: 'learner_profile' | 'adult_account',
+  actorKind: LearningDeliveryActor['kind'],
   session: { app: unknown; institutions: unknown } | undefined,
 ): CourseSession | undefined {
   if (!session) return undefined
   const app = parseSessionApp(session.app)
-  if (!app || (actorKind === 'adult_account') === (app === 'kids'))
+  if (!app || (actorKind !== 'learner_profile') === (app === 'kids'))
     throw new ForbiddenError('A sessão não confere com quem baixa o material.')
-  return courseSessionOf({
-    app,
-    institutions: parseInstitutionLinkClaims(session.institutions),
-    subjectKind: actorKind,
-  })
+  return {
+    ...courseSessionOf({
+      app,
+      institutions: parseInstitutionLinkClaims(session.institutions),
+      subjectKind: actorKind === 'adult_account' ? 'adult_account' : 'learner_profile',
+    }),
+    presentationAudience: actorKind === 'learner_profile' ? 'kids' : 'adult',
+  }
 }
 
 /** Adult learners are authenticated accounts, never Kids student sessions. */

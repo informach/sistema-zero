@@ -63,29 +63,31 @@ export function nativeOwnGamificationFixture(input: {
 }) {
   const actors: CurrentLearningActorAuthority = input.authority ?? {
     resolve: async (actor) =>
-      currentLearningActorFixture(
-        actor.kind === 'adult_account'
-          ? {
-              kind: 'adult_account',
-              accountId: actor.accountId,
-              role: 'customer',
-              deliveryActor: actor,
-              clock: input.clock,
-              authCreatedAtUTC6: '2026-01-01T00:00:00.000001Z',
-            }
-          : {
-              kind: 'learner_profile',
-              profileId: actor.actor.profileId,
-              creatorAccountSnapshotId:
-                input.creators.get(actor.actor.profileId) ?? actor.actor.userId,
-              authorizerAccountId: actor.actor.userId,
-              familyId: randomUUID(),
-              financialOriginAccountId: actor.actor.userId,
-              deliveryActor: actor,
-              clock: input.clock,
-              authCreatedAtUTC6: '2026-01-01T00:00:00.000002Z',
-            },
-      ),
+      actor.kind === 'owned_learner_profile'
+        ? Promise.reject(new Error('Injete autoridade de titularidade explícita nesta fixture.'))
+        : currentLearningActorFixture(
+            actor.kind === 'adult_account'
+              ? {
+                  kind: 'adult_account',
+                  accountId: actor.accountId,
+                  role: 'customer',
+                  deliveryActor: actor,
+                  clock: input.clock,
+                  authCreatedAtUTC6: '2026-01-01T00:00:00.000001Z',
+                }
+              : {
+                  kind: 'learner_profile',
+                  profileId: actor.actor.profileId,
+                  creatorAccountSnapshotId:
+                    input.creators.get(actor.actor.profileId) ?? actor.actor.userId,
+                  authorizerAccountId: actor.actor.userId,
+                  familyId: randomUUID(),
+                  financialOriginAccountId: actor.actor.userId,
+                  deliveryActor: actor,
+                  clock: input.clock,
+                  authCreatedAtUTC6: '2026-01-01T00:00:00.000002Z',
+                },
+          ),
   }
   // O modelo HTTP antigo declara A=C=B na coorte default. Casos distintos injetam frames explícitos.
   const own = (context: LearningCreationContext) => {
@@ -226,8 +228,12 @@ export function nativeOwnGamificationFixture(input: {
     community: input.community,
     courses: {
       course: async (request, reference) => {
-        const context = await request.storage.resolve(),
-          window = captureLearningStorageWindow(context, input.clock),
+        const context = await request.storage.resolve()
+        if (context.kind === 'owned_learner_profile')
+          throw new Error(
+            'Esta fixture legada de cursos não declara titularidade adulta de perfil.',
+          )
+        const window = captureLearningStorageWindow(context, input.clock),
           delivery: LearningDeliveryActor =
             context.kind === 'learner_profile'
               ? {

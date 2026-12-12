@@ -86,6 +86,8 @@ export function courseMatchesAudience(
 export interface CourseSession {
   app: SessionApp | null
   subjectKind: 'learner_profile' | 'adult_account'
+  /** A titularidade adulta mantém o perfil físico e usa o catálogo adulto. */
+  presentationAudience?: 'kids' | 'adult'
   schoolStaff: boolean
   schoolStaffInstitutionIds?: readonly string[]
 }
@@ -112,7 +114,9 @@ export function courseServesSession(
   session: CourseSession,
 ): boolean {
   if (!course.origin) return true
-  const adult = session.subjectKind === 'adult_account'
+  const adult =
+    (session.presentationAudience ??
+      (session.subjectKind === 'adult_account' ? 'adult' : 'kids')) === 'adult'
   if (course.origin === 'shared_journey')
     return session.app === null ? !adult : adult ? session.app !== 'kids' : session.app === 'kids'
   if (course.origin === 'journey_copy') return adult && (session.app ?? 'familia') === 'familia'

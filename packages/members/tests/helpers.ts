@@ -1309,29 +1309,34 @@ export function buildApp(
       kidsPeerAccess: new KidsPeerAccessService({
         actors: {
           resolve: async (actor) =>
-            currentLearningActorFixture(
-              actor.kind === 'adult_account'
-                ? {
-                    kind: 'adult_account',
-                    accountId: actor.accountId,
-                    role: 'customer',
-                    clock,
-                    deliveryActor: actor,
-                    authCreatedAtUTC6: '2026-01-01T00:00:00.000001Z',
-                  }
-                : {
-                    kind: 'learner_profile',
-                    profileId: actor.actor.profileId,
-                    creatorAccountSnapshotId:
-                      kidsJourneySnapshots.owners.get(actor.actor.profileId) ?? actor.actor.userId,
-                    authorizerAccountId: actor.actor.userId,
-                    familyId: '90000000-0000-4000-8000-000000000077',
-                    financialOriginAccountId: actor.actor.userId,
-                    clock,
-                    deliveryActor: actor,
-                    authCreatedAtUTC6: '2026-01-01T00:00:00.000002Z',
-                  },
-            ),
+            actor.kind === 'owned_learner_profile'
+              ? Promise.reject(
+                  new Error('Esta fixture legada não declara titularidade adulta de perfil.'),
+                )
+              : currentLearningActorFixture(
+                  actor.kind === 'adult_account'
+                    ? {
+                        kind: 'adult_account',
+                        accountId: actor.accountId,
+                        role: 'customer',
+                        clock,
+                        deliveryActor: actor,
+                        authCreatedAtUTC6: '2026-01-01T00:00:00.000001Z',
+                      }
+                    : {
+                        kind: 'learner_profile',
+                        profileId: actor.actor.profileId,
+                        creatorAccountSnapshotId:
+                          kidsJourneySnapshots.owners.get(actor.actor.profileId) ??
+                          actor.actor.userId,
+                        authorizerAccountId: actor.actor.userId,
+                        familyId: '90000000-0000-4000-8000-000000000077',
+                        financialOriginAccountId: actor.actor.userId,
+                        clock,
+                        deliveryActor: actor,
+                        authCreatedAtUTC6: '2026-01-01T00:00:00.000002Z',
+                      },
+                ),
         },
         ages: {
           read: async (ids) => ({

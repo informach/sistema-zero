@@ -83,7 +83,7 @@ function identity(actor: LearningDeliveryActor) {
     ? { kind: 'adult_account' as const, accountId: actor.accountId }
     : {
         kind: 'learner_profile' as const,
-        profileId: actor.actor.profileId,
+        profileId: actor.kind === 'learner_profile' ? actor.actor.profileId : actor.profileId,
         creatorAccountSnapshotId: creator,
       }
 }

@@ -1,5 +1,8 @@
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
-import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
+import {
+  type LearningStorageContext,
+  learningStorageIdentity,
+} from '@sistemazero/core/learning-identity'
 import { and, eq, inArray } from 'drizzle-orm'
 import type { SubmissionBlockKind } from '../../../domain/course/lesson-block'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
@@ -35,7 +38,7 @@ export class DrizzleLearningLessonDraftReader implements LearningLessonDraftRead
     options: { schoolProfile?: 'canonical' | 'legacy' } = {},
   ) {
     const requested = [...new Set(blockIds.map((id) => IdentityUuidSchema.parse(id)))],
-      audience = learningAudience(context.kind)
+      audience = learningAudience(learningStorageIdentity(context).kind)
     return withLearningLessonRead(
       this.db,
       context,

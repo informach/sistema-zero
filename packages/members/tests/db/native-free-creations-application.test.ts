@@ -10,6 +10,7 @@ import { DrizzleFreeToolAccessReader } from '../../src/infrastructure/persistenc
 import { DrizzleCanonicalLearningCreationsRepository } from '../../src/infrastructure/persistence/drizzle/learning-creations.repository'
 import {
   entitlements,
+  learnerBandSnapshots,
   learningCreations,
   parentControls,
   profileAllocations,
@@ -144,7 +145,17 @@ describe.skipIf(!accessRightsDatabaseUrl)('aplicação nativa de criações livr
       familyId,
       dependency: { profileAgeVersion: 1, dependentUntil: '2025-01-01T03:00:00.000Z' },
     })
+    // Aquisição legada anterior às vagas da Família; a leitura adulta não herda essa licença.
     await grant(sponsor, null, 'molda', oldClock())
+    // O histórico já tinha a faixa da idade; licença comercial não concede ferramentas da faixa.
+    await db().insert(learnerBandSnapshots).values({
+      profileId,
+      band: 'realizador',
+      ageBand: 'realizador',
+      source: 'age',
+      computedOn: '2024-04-01',
+      updatedAt: oldClock(),
+    })
     const previous = create(old, oldClock).app
     const command = {
       ...input(),

@@ -45,7 +45,7 @@ export class InMemoryLearningLessonAssetsReader implements LearningLessonAssetsR
         : {
             userId: context.scope.identity.profileId,
             accountId: context.scope.identity.creatorAccountSnapshotId,
-            subjectKind: context.kind,
+            subjectKind: 'learner_profile',
           }
     return {
       lesson,
