@@ -92,16 +92,31 @@ Origens, histórico, secrets, buckets e namespaces anteriores não podem derivar
 
 ## Ordem operacional obrigatória
 
-1. Concluir matriz gameplay, CI final do PR e plano Railway. Revisar e mesclar por
+1. Matriz gameplay 49029745854 aprovada: 20 amostras corretas, três renomeadas e três de cada uma
+   das três soluções incompletas. Concluir CI final do PR e plano Railway. Revisar e mesclar por
    merge commit. Não substituir CI/plano da origem final por rodada anterior.
 2. Integrar em staging local/remoto os arquivos de política, descritores, scripts
    e correções; preservar Família, Multiplayer e as demais frentes. Esperar o CI
    de staging instalar o novo arquivo de política antes de selecioná-lo.
 3. No workflow main aprovado, subir os bytes imutáveis aos dois buckets R2.
    Isso ainda não ativa o seletor. Conferir recibos e hashes.
-4. Publicar a mesma imagem no Worker de staging, conferir containers/versão e
-   catálogo, depois fazer a prova hospedada. Produção exige essa imagem ativa em
-   staging e a versão observada ainda inalterada.
+4. A staging contém contratos de Multiplayer ainda ausentes em main: não publicar
+   a imagem reduzida de main sobre seu Worker compartilhado. Qualificar a candidata
+   de produção em Worker temporário, pelo mesmo workflow e operador canônicos,
+   com namespaces novos, apenas buckets de staging, sem rotas ou tarefas agendadas,
+   quatro instâncias Pro e uma ThreeD no máximo. Conferir bindings, imagem imutável
+   e prova hospedada real. Produção exige recibo desse run aprovado da mesma main,
+   com no máximo quatro horas, versão ainda ativa e ambas as imagens inalteradas.
+   Revalidar imediatamente antes da mutação. A alternativa anterior de conferir
+   a mesma imagem no Worker compartilhado permanece para releases compatíveis.
+   A staging recebe sua própria imagem integral, incluindo Multiplayer, após seu
+   CI e gameplay. A rodada nativa dessa imagem é 49033819473, aprovada; gameplay
+   49036924119 em andamento. O operador aquece as duas aplicações pelo endpoint
+   autenticado existente, antes de exigir instâncias saudáveis: um ambiente novo
+   pode estar em escala zero. Não enviar projetos, repetir POST ambíguo ou seguir
+   redirecionamentos com a credencial. No ambiente temporário, fazer isso depois
+   de liberar as leases da prova Python para respeitar o teto de quatro instâncias.
+   Credenciais temporárias do GitHub são separadas por ambiente e removidas ao fim.
 5. Em produção, preparar a chave transitória do Worker, publicar Worker compatível
    e conferir saúde. Atualizar as chaves primárias dos cinco consumidores com
    `skip-deploys`; manter o catálogo Members atual durante a primeira onda.
@@ -113,7 +128,10 @@ Origens, histórico, secrets, buckets e namespaces anteriores não podem derivar
    a onda canônica Members/Auth na mesma main aprovada para carregar o catálogo.
    Conferir descoberta, projetos existentes e criação na release nova.
 8. Provar o transporte hospedado de produção e fluxos/autorização dos aplicativos;
-   concluir a rotação e registrar IDs, hashes e resultados. Qualificação simulada
+   concluir a rotação e registrar IDs, hashes e resultados. Apagar exclusivamente
+   o Worker temporário e suas duas aplicações após conferir nome, proprietário e
+   versão do recibo; preservar SDKs históricos e o ambiente compartilhado.
+   Qualificação simulada
    e duas amostras funcionais não são uma promessa de desempenho em todo aparelho.
 
 A prova hospedada usa os serviços canônicos e o Worker/R2 reais, com projetos e
@@ -141,9 +159,16 @@ Não deixar duas chaves configuradas nem dois avaliadores.
 
 ## Aceite ainda pendente
 
+O CI completo 49030668132 passou nos demais grupos, mas a inspeção de símbolos
+Python falhou em cinco casos porque o runner usava Python anterior ao SDK. Fixar
+Python 3.14.2, a mesma versão já aprovada nos ensaios nativos; não acrescentar
+compatibilidade artificial ao código. Conferir a curadoria também na qualificação
+operacional curta e depois exigir nova tentativa integral da origem final.
+
 - [x] Reconstrução, auditoria readonly e correção de inicialização.
 - [x] Imagem integral e SDK aprovados; planos públicos preparados e revisados.
-- [ ] Matriz gameplay e CI/plano da origem final.
+- [x] Matriz gameplay na imagem imutável de produção.
+- [ ] CI/plano da origem final e operador isolado qualificado.
 - [ ] Integração/deploy de staging com políticas finais e prova hospedada.
 - [ ] Merge, uploads R2 e publicação canônica de produção.
 - [ ] Ativação após clientes novos, rotação, aceite e recibos finais.
