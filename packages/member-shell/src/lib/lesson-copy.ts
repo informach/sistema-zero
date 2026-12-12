@@ -304,11 +304,13 @@ function itemPendente(item: SectionPendingItem): string {
       return 'Envie o seu modelo 3D'
     // "Envio em dia": o rótulo do botão no Kids é "Enviar de novo" (Estúdio, Pinta e Molda).
     case 'submission-outdated':
-      return /desenho/i.test(item.text)
-        ? 'Você mudou o desenho depois de enviar. Clique em Enviar de novo'
-        : /modelo/i.test(item.text)
-          ? 'Você mudou o modelo 3D depois de enviar. Clique em Enviar de novo'
-          : 'Você mudou o projeto depois de enviar. Clique em Enviar de novo'
+      return /quadro/i.test(item.text)
+        ? 'Você mudou o quadro depois de enviar. Clique em Enviar de novo'
+        : /desenho/i.test(item.text)
+          ? 'Você mudou o desenho depois de enviar. Clique em Enviar de novo'
+          : /modelo/i.test(item.text)
+            ? 'Você mudou o modelo 3D depois de enviar. Clique em Enviar de novo'
+            : 'Você mudou o projeto depois de enviar. Clique em Enviar de novo'
     case 'LESSON_COMING_SOON':
       return 'Espere a aula ficar pronta'
     case 'locked':

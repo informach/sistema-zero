@@ -182,8 +182,9 @@ export interface LessonDraftCloud extends LessonDraftCoordinator {
    * O rascunho do bloco de Molda (`lesson-molda`, 29/11/2026). Opcional: quem implementa o contrato
    * sem ele deixa o bloco de Molda só com o rascunho deste aparelho.
    */
-  pensa?: LessonDraftChannel
   molda?: LessonDraftChannel
+  /** Quadro manual da aula; disponível apenas no armazenamento canônico. */
+  pensa?: LessonDraftChannel
   /** Melhor esforço para saída da página; não confirma que é seguro avançar/concluir. */
   flushAll(timeoutMs?: number): Promise<void>
 }
