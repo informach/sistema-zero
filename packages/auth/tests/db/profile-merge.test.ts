@@ -12,7 +12,7 @@ import {
   type PrepareProfileMergeStaffCase,
   profileMergeChoicesHash,
 } from '@sistemazero/core/profile-merge'
-import { eq } from 'drizzle-orm'
+import { and, eq } from 'drizzle-orm'
 import { SchoolAccessService } from '../../src/application/school-access/school-access.service'
 import {
   AccountRemovalRequiredError,
@@ -607,18 +607,25 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
     )
     const pair = { sourceProfileId: student.provisionalId, targetProfileId: target },
       runId = randomUUID()
-    const proof = await new DrizzleGuardianAuthorizationRepository(conn.db).authorize(
-      {
-        actor: { userId: adult.id, sessionId: adultSessionId },
-        profileId: student.provisionalId,
-        permission: 'organize_activities',
-      },
-      new Date(),
-    )
-    expect(proof.decision.allowed).toBe(true)
+    const authority = new DrizzleGuardianAuthorizationRepository(conn.db)
+    const prove = (profileId: string) =>
+      authority.authorize(
+        {
+          actor: { userId: adult.id, sessionId: adultSessionId },
+          profileId,
+          permission: 'organize_activities',
+        },
+        new Date(),
+      )
+    const [sourceProof, targetProof] = await Promise.all([
+      prove(student.provisionalId),
+      prove(target),
+    ])
+    expect(sourceProof.allowed).toBe(true)
+    expect(targetProof.allowed).toBe(true)
     const authorized = {
-      target: new Date(proof.decision.validUntil),
-      source: new Date(proof.decision.validUntil),
+      target: new Date(targetProof.validUntil),
+      source: new Date(sourceProof.validUntil),
     }
     expect(await merges.startFromProfiles(actor(), runId, pair, authorized)).toMatchObject({
       created: true,
